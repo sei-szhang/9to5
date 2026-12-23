@@ -1,3 +1,4 @@
+import { logoUrl as logo } from "../../ui";
 import type { JSX } from "preact";
 import { hrefFor, type Route } from "../router";
 import { GITHUB_URL, qrModules, qrPath } from "./qr";
@@ -91,11 +92,10 @@ export function MainMenu(): JSX.Element {
   return (
     <div class="lobby">
       <header class="lobby__header">
-        <div>
-          <h1 class="lobby__wordmark">
-            Nine <span class="lobby__to">to</span> Five
-          </h1>
-        </div>
+        <h1 class="lobby__wordmark">
+          <img class="lobby__logo" src={logo} alt="" />
+          Nine <span class="lobby__to">to</span> Five
+        </h1>
         <GithubLink />
       </header>
       <nav class="directory" aria-label="Main menu">

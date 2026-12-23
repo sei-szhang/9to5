@@ -245,6 +245,13 @@ not passed ends the run.
 | `checkIn` | `{ "at": "HH:MM" }`: a notice at that time if the day is not on track. |
 | `goHome`  | Leaving work early: `{ "tasks": [ids] }`. Once the objectives are met and those tasks finished, the computer offers to end the day. `tasks` may be left out. |
 
+### Minimum Reputation
+
+A variant may set `minReputation`, within the rules' Reputation range; left out, it is 0, which the
+scale cannot fall below. The moment Reputation is below it, on any day and from any cause, the run
+is lost (doc 05); at the number is still fine. An avatar whose starting Reputation, after its
+adjustment, is below it is an error. A perk that raises the start does not count.
+
 ### Places and endings
 
 A `minigame` activity names a `gameType` and picks its level with `selection` (`draw` 1, optionally

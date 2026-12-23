@@ -119,7 +119,7 @@ goes to another section.
 | Tab | File | What it holds |
 | --- | ---- | ------------- |
 | Avatars | `cfg/avatars.json` | Who the player can be: name, looks and strengths (**Visualize** sub-tab) |
-| Variants | `cfg/variants.json` | The ways to play: default avatar, job, intro, start room, difficulty, starting values, daily objectives, Manifest elements |
+| Variants | `cfg/variants.json` | The ways to play: default avatar, job, intro, start room, difficulty, starting values, daily objectives, minimum Reputation, Manifest elements |
 | Coworkers | `cfg/setup.json` | Where coworkers stand or walk, and their dialogue and tasks |
 | Furnishings | `cfg/furnishings.json` | Where each piece of furniture goes, and its palette |
 | Schedule | `cfg/player-schedule-setup.json` | When mail arrives and which meetings can happen, and where |

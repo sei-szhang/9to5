@@ -20,7 +20,7 @@ find out whether the week is fun: a person still has to play it.
 3. **Check that it can be won:** the perfect player passes every day, with every avatar.
 4. **Compare with the bands** below, for the whole week and for each day.
 5. **Change one thing and measure again.** A patch file tries numbers without editing the scenario.
-   It replaces the fields it names (`objectives`, `start`, `carryOver`, `helpCooldownHours`) in every
+   It replaces the fields it names (`objectives`, `start`, `carryOver`, `helpCooldownHours`, `minReputation`) in every
    variant, so give each list in full.
 
    ```sh
@@ -69,7 +69,9 @@ When real play disagrees with them, change the numbers and measure every scenari
 
 The clock holds during tasks, talks, mail and dialogs, so those take no game minutes; the table
 counts them instead. **Margin** is how far the last goal the day needed got (1.00 is just met), and
-**Passed** is the share of runs that passed the day at the first try.
+**Passed** is the share of runs that passed the day at the first try. A run whose Reputation falls
+below the variant's `minReputation` stops there: **Below minimum** is the share of such runs, and
+each later day counts as not passed in the avatar table (the day table counts only days played).
 
 ## Easy, normal or hard
 

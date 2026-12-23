@@ -68,7 +68,7 @@ Pages have a header with "‹ back" and a large title, and, where a screen needs
 ![Play lobby](ui/play-lobby.jpg)
 ![Variant popup](ui/variant-popup.jpg)
 
-The main menu is a large "Nine **to** Five" wordmark ("to" in accent) over a dark directory board
+The main menu is the logo (§8) at the top left, then a large "Nine **to** Five" wordmark ("to" in accent) over a dark directory board
 (`#23272d`): one row per destination with a round purple icon, name, description and a room-like
 location label. The QR code sits at the top right with the repository link under it. The version
 bar stays at the bottom of the window.
@@ -81,7 +81,7 @@ Background `#e9e7e2`; the 3D view fills the window and everything floats 16 px f
 
 | Place | Element |
 |---|---|
-| Top left | 68 px avatar tile (`#2b3340`), then a 68 px stat box (black 45 %, white): EP, PP, Reputation bar; Skill and Vibe; Power and Rules; then a mail icon with a red dot while mail is unread |
+| Top left | 68 px avatar tile (`#2b3340`), then a 68 px stat box (black 45 %, white): EP, PP, Reputation bar (a red tick at the minimum, on every Reputation bar); Skill and Vibe; Power and Rules; then a mail icon with a red dot while mail is unread |
 | Top right | 200 px column: 28 px icon buttons at the very top (first person, reset, lock, hide minimap), then the 200 px minimap with the floor name centered at the top inside its frame and the room name (`#cfc3e3` on dark) at the bottom; with the minimap hidden the room name stays under the buttons |
 | Under the player block | Tracker, 14 rem wide, dark and translucent: the day's objectives as small bars, then open epics (★, bold) with their tasks (◇) indented under them, one line per name. Hidden by its button beside the minimap's; scrolls when long. On phones 9.5 rem |
 | Bottom left | **Menu** button; a start-menu list (240 px) with each entry's hotkey in a key cap; chat window above (≤ 416 × 224 px, dark 80 %) |
@@ -146,3 +146,20 @@ Manifest, Library), element, EP, PP, epic.
 
 ![Scenario Inspector](ui/scenario-inspector.jpg)
 ![Scenario Editor](ui/scenario-editor.jpg)
+
+## 8. Logo
+
+![Logo](../../src/ui/brand/logo.svg)
+
+A white clock face with two hands on a rounded purple square.
+
+| | |
+|---|---|
+| Source | `src/ui/brand/logo.svg`, the only file to edit; `npm run icons` makes the rest |
+| Sizes made | `logo-32.png` (tab icon fallback), `logo-180.png` (phone home screen, filled to the edges), and the copy each test scenario shows as its company logo |
+| Colors | purple `#6e44a6` (the light accent), white `#ffffff`; the same in both themes |
+| Smallest size | 16 px |
+| Backgrounds | light or dark; keep it whole, in these colors, with space of a quarter of its width around it |
+| Used | main menu (left of the wordmark, as tall as the letters), browser tab, phone home screen, About, README, the computer desktop of test scenarios and of any scenario without its own picture |
+
+A scenario's company logo (Launch Week's Topple & Co.) belongs to its story and is not this logo.

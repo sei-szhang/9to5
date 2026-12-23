@@ -21,6 +21,7 @@ const FOCUSED = [
   "test-objectives",
   "test-personality-types",
   "test-reputation",
+  "test-minimum-reputation",
   "test-social-capital",
   "test-task-chains",
   "test-task-places",

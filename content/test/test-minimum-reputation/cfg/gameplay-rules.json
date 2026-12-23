@@ -1,0 +1,18 @@
+{
+  "format": "9to5-gameplay-rules",
+  "version": 1,
+  "id": "fst-rules",
+  "clock": {
+    "dayStart": "09:00",
+    "dayEnd": "17:00"
+  },
+  "reputation": {
+    "start": 50,
+    "min": 0,
+    "max": 100
+  },
+  "meeting": {
+    "joinCutoffMinutes": 15,
+    "latestEnd": "16:30"
+  }
+}

@@ -55,6 +55,8 @@ export interface Week {
   readonly ep: number;
   readonly pp: number;
   readonly reputation: number;
+  /** Reputation fell below the variant's minimum, which ends the run (SCR-1450). */
+  readonly lost: boolean;
 }
 
 const empty = (): Minutes => ({
@@ -202,8 +204,10 @@ export function playWeek(scenario: Scenario, seed: number, player: Player): Week
     if (!g.dayOver) jump(DAY_END);
     if (!g.dayOver) g.endDay();
     days.push(dayResult(g, day, today, talked.size));
+    if (g.run.belowMinimum) break;
   }
-  return { days, ep: g.run.ep, pp: g.run.pp, reputation: g.run.reputation };
+  const { ep, pp, reputation, belowMinimum: lost } = g.run;
+  return { days, ep, pp, reputation, lost };
 }
 
 function dayResult(g: Playtest, day: number, minutes: Minutes, talks: number): Day {
@@ -221,7 +225,7 @@ function dayResult(g: Playtest, day: number, minutes: Minutes, talks: number): D
     minutes,
     tasks: done.length,
     talks,
-    passed: report?.passed ?? true,
+    passed: !g.run.belowMinimum && (report?.passed ?? true),
     margin: report ? reached[report.need - 1] : undefined,
     goals,
     pp: Math.round(

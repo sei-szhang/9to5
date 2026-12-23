@@ -38,7 +38,7 @@
     {
       "id": "setup-parcel",
       "title": "Collect your welcome parcel",
-      "description": "Pick up the parcel from the shelf in the west office and take it to Mira in the team room. Mira then opens the supply storage for you.",
+      "description": "Pick up the parcel from the shelf in the west office and take it to Mira, who is in your office.",
       "difficulty": "easy",
       "activity": {
         "type": "fetch",
@@ -56,7 +56,7 @@
     {
       "id": "setup-stock",
       "title": "Count the stock with Sam",
-      "description": "Sam is in the supply storage. Find them and confirm the count.",
+      "description": "Sam is in your office. Talk to them and confirm the count.",
       "difficulty": "easy",
       "activity": {
         "type": "talk",

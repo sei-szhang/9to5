@@ -2,11 +2,11 @@
   "format": "9to5-scenario",
   "version": 3,
   "name": "Test: Object games",
-  "description": "Objects that offer a minigame: one of each, on the ground floor. Each pays a little EP once a day, harder as the week goes on, and can be practiced. Ground floor of the Full Scenario Test building.",
+  "description": "Objects that offer a minigame: one of each, all in your office. Each pays a little EP once a day, harder as the week goes on, and can be practiced. Ground floor of the Full Scenario Test building.",
   "author": "9to5 project",
   "source": "Written by hand for 9to5 (synthetic; reuses the Full Scenario Test blueprint).",
   "created": "2026-12-23",
-  "modified": "2026-12-23T05:00:00.000Z",
+  "modified": "2026-12-23T18:19:56.000Z",
   "blueprint": "bp/blueprint.json",
   "library": {
     "furnishingBank": "lib/furnishing-bank.json",

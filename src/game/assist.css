@@ -32,3 +32,10 @@
     max-width: 26rem;
   }
 }
+
+/* Phones: above the unread-mail line. */
+@media (max-width: 40rem) {
+  .play__assist {
+    bottom: 6.5rem;
+  }
+}

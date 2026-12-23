@@ -530,14 +530,11 @@ try {
     await page.keyboard.press("KeyG");
     await settings.getByRole("tab", { name: "Saves" }).click();
     await settings.getByRole("button", { name: /Start of the run/ }).click();
-    await page.waitForTimeout(500);
-    for (let i = 0; i < 4 && (await page.locator('[role="dialog"]:visible').count()) > 0; i += 1) {
-      await page.keyboard.press("Escape");
-      await page.waitForTimeout(300);
-    }
+    // The morning's briefing opens once the office is drawn again (SCR-1500), so wait for it.
+    await page.getByRole("button", { name: /^Start the day/ }).click({ timeout: TIMEOUT });
     await page.keyboard.press("KeyM");
     await map.getByText(/^1 \/ \d+$/).waitFor({ timeout: TIMEOUT });
-    await page.keyboard.press("Escape");
+    await map.getByRole("button", { name: /^Close/ }).click();
     await map.waitFor({ state: "detached", timeout: TIMEOUT });
   }
 

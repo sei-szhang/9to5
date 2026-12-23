@@ -2576,6 +2576,13 @@ single file (local build and CI artifact) is unchanged and needs no network.
 - Reason: human request.
 - Impact on other modules / phases: the voices' NOTICE, credits and schema descriptions.
 
+## SCR-1320: The menu player shows what is really playing
+
+Asked by human, 2026-12-23. When the browser blocks sound until the first click or key press, the
+menu player shows Play instead of Pause, and the music starts at that click or key, or at the Play
+key itself. It also shows Play when something outside the game pauses the music. Music the person
+paused is not started again.
+
 ## SCR-1340: Unused importer and content-pack code removed
 - Date / milestone: 2026-12-23
 - Status: implemented-pending-spec

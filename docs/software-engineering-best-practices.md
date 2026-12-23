@@ -181,7 +181,8 @@ A comment that changes a design costs far less than a rework of finished content
   made again. So are three plain wordless greetings.
 - Eight wordless greeting voices, four female and four male, were made with
   [ElevenLabs](https://elevenlabs.io). Their file names say the gender and character, which is what
-  Claude worked from, since it cannot listen to them.
+  Claude worked from, since it cannot listen to them. They were made on the free plan, so they are
+  [outside the MIT license](../src/game/sound/builtin/elevenlabs/NOTICE.md).
 
 ## Documents that brief other AIs
 

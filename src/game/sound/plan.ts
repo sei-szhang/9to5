@@ -60,14 +60,22 @@ export function soundPlan(
   // Voices of the scenario's own are shared out, one to keep, among coworkers who name none.
   const shared = (layout?.greetings?.voices ?? []).filter((id) => own.has(id));
   const people = new Map((layout?.greetings?.people ?? []).map((p) => [p.personId, p.clipId]));
+  const wordless = builtins((c) => c.kind === "voice" && c.gender === "neutral");
   const voiceFor = (who: Speaker, random: () => number): string | undefined => {
     const { voice, gender, personId } = who;
-    if (voice !== undefined && voice !== RANDOM_VOICE && there(voice)) return voice;
+    if (voice !== undefined && voice !== RANDOM_VOICE) {
+      if (there(voice)) return voice;
+      // A built-in voice whose file was removed (SCR-1212): one wordless voice, kept.
+      return wordless[seedFromString(personId ?? voice) % wordless.length];
+    }
     if (voice === undefined && personId !== undefined) {
       const kept = has(people.get(personId)) ?? shared[seedFromString(personId) % shared.length];
       if (kept !== undefined) return kept;
     }
-    const pool = builtins((c) => c.kind === "voice" && voiceSuits(c.gender, gender));
+    const suited = builtins((c) => c.kind === "voice" && voiceSuits(c.gender, gender)).filter(
+      there,
+    );
+    const pool = suited.length > 0 ? suited : wordless;
     return pool[Math.floor(random() * pool.length)];
   };
   return {

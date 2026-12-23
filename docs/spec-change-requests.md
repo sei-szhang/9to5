@@ -2425,3 +2425,12 @@ From SCR-013 on, entries use the owner's template (2026-12-15).
   when clicked; the avatar on sending a chat message and when picked in the start popup.
 - Reason: human asked for it. Only the same room, so that a busy floor stays quiet.
 - Impact on other modules / phases: `game`, `app`.
+
+## SCR-1212: ElevenLabs voices kept apart from the MIT license
+
+- Spec sections affected: 04-scenario-format.md ("Music and sound").
+- Change: the eight ElevenLabs clips live in `src/game/sound/builtin/elevenlabs/` with a NOTICE:
+  outside the MIT license, to be removed for commercial use. Without the folder the build works and
+  those voices fall back to the wordless ones.
+- Reason: human asked for it; the clips are from the free plan (non-commercial, credit required).
+- Impact on other modules / phases: `game`, `workweek`.

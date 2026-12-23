@@ -458,7 +458,7 @@ function VoiceFields(props: {
   const { avatar, disabled } = props;
   const gender = avatar.person?.gender ?? "neutral";
   const voice = avatar.person?.voice ?? RANDOM_VOICE;
-  const builtIn = BUILTIN_CLIPS.filter((c) => c.kind === "voice");
+  const builtIn = BUILTIN_CLIPS.filter((c) => c.kind === "voice" && BUILTIN_URLS.has(c.id));
   const offered: readonly Voice[] = [...builtIn, ...props.own].filter((v) =>
     voiceSuits(v.gender, gender),
   );

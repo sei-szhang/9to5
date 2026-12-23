@@ -318,7 +318,8 @@ scenario's own gets the built-in sound, so only music needs files or a layout.
 **Greeting voices.** A `person` (an avatar, or anyone in the people bank) may give `gender`
 (`female`, `male` or `neutral`, the default) and `voice`: a voice clip id, or `random` (also the
 default), which picks one of the gender's voices at every greeting. A neutral person may have any
-voice; others only their gender's, or a clip of the scenario's own.
+voice; others only their gender's, or a clip of the scenario's own. The
+ElevenLabs voices are not under the MIT license ([NOTICE](../src/game/sound/builtin/elevenlabs/NOTICE.md)).
 
 | Gender  | Built-in voices (`game-hello-…`)                                                            |
 | ------- | ------------------------------------------------------------------------------------------- |

@@ -3,9 +3,12 @@ import { bundledFolder } from "../../app/scenarios/bundled";
 import { openFolder } from "../../app/scenarios/open";
 import { soundPrompts, withSoundList } from "../../app/scenarios/sound-list";
 import { audioFileProblem, SOUND_CUES, type SoundLayout } from "../../workweek";
-import { builtinBytes, UI_SOUNDS } from "./builtin";
+import { builtinBytes, BUILTIN_URLS, UI_SOUNDS } from "./builtin";
 import { scenarioSounds, soundPlan } from "./plan";
 import { CUE_GAP_MS, SoundPlayer, UI_GAP_MS } from "./player";
+
+// Their folder may be deleted (SCR-1212).
+const HAS_ELEVENLABS = BUILTIN_URLS.has("game-hello-soft-f");
 
 const clips = new Map(["a", "b", "v1", "v2"].map((id) => [id, new Uint8Array(1)]));
 const layout: SoundLayout = {
@@ -47,7 +50,7 @@ describe("the sound plan (SCR-820)", () => {
     expect(plan.voiceOf("bo", last)).toBe(plan.voiceOf("bo", first));
   });
 
-  it("picks a random voice of the gender at each greeting (SCR-1210)", () => {
+  it.runIf(HAS_ELEVENLABS)("picks a random voice of the gender at each greeting (SCR-1210)", () => {
     const cast = {
       coworkers: new Map([
         ["f", { gender: "female" as const }],
@@ -151,7 +154,7 @@ describe("the interface's sounds (SCR-1002, SCR-1120)", () => {
   });
 });
 
-describe("Launch Week's voices (SCR-1210)", () => {
+describe.runIf(HAS_ELEVENLABS)("Launch Week's voices (SCR-1210)", () => {
   const folder = bundledFolder("preset/launch-week");
   const opened =
     folder &&

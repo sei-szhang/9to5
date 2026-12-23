@@ -99,7 +99,12 @@ const greeting = (name: string, label: string, gender: Gender = "neutral"): Buil
   kind: "voice",
   file: `sfx-${name}.mp3`,
   gender,
-  ...(gender === "neutral" ? {} : { credit: "ElevenLabs" as const }),
+});
+/** A voice made with ElevenLabs: its folder has its own terms, outside the MIT license (SCR-1212). */
+const voice = (name: string, label: string, gender: Gender): BuiltinClip => ({
+  ...greeting(name, `${label} (elevenlabs.io)`, gender),
+  file: `elevenlabs/sfx-${name}.mp3`,
+  credit: "ElevenLabs",
 });
 
 /** The music, sound effects and greetings every scenario can use. Music is in playlist order. */
@@ -124,14 +129,14 @@ export const BUILTIN_CLIPS: readonly BuiltinClip[] = [
   greeting("hello-low", "Greeting, low voice"),
   greeting("hello-mid", "Greeting, middle voice"),
   greeting("hello-high", "Greeting, high voice"),
-  greeting("hello-soft-f", "Soft", "female"),
-  greeting("hello-flat-f", "Flat", "female"),
-  greeting("hello-surprise-f", "Surprised", "female"),
-  greeting("hello-energy-f", "Energetic", "female"),
-  greeting("hello-rough-m", "Rough", "male"),
-  greeting("hello-cheery-m", "Cheery", "male"),
-  greeting("hello-vibrant-m", "Vibrant", "male"),
-  greeting("hello-profound-m", "Profound", "male"),
+  voice("hello-soft-f", "Soft", "female"),
+  voice("hello-flat-f", "Flat", "female"),
+  voice("hello-surprise-f", "Surprised", "female"),
+  voice("hello-energy-f", "Energetic", "female"),
+  voice("hello-rough-m", "Rough", "male"),
+  voice("hello-cheery-m", "Cheery", "male"),
+  voice("hello-vibrant-m", "Vibrant", "male"),
+  voice("hello-profound-m", "Profound", "male"),
 ];
 
 /**

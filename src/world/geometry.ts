@@ -98,6 +98,28 @@ export interface DynamicDoor {
   readonly roomIds: readonly string[];
 }
 
+/** Size of a room sign (m). */
+export const PLAQUE_SIZE_M = { width: 0.64, height: 0.36 } as const;
+
+/**
+ * What a room's name adds to its label: "West office 101" labeled "101" is "West office", and a
+ * name that only repeats the label is nothing (SCR-1691).
+ */
+export function otherName(label: string | undefined, name: string | undefined): string | undefined {
+  if (name === undefined || label === undefined) return name;
+  const words = (s: string) => s.trim().toLowerCase().split(/\s+/);
+  const drop = words(label);
+  const all = name.trim().split(/\s+/);
+  const at = words(name).findIndex((_, i, w) => drop.every((d, k) => w[i + k] === d));
+  if (at >= 0) all.splice(at, drop.length);
+  return all.join(" ") || undefined;
+}
+
+/** A room in one line: "101 · West office", or just "Kitchen" (SCR-1691). */
+export function roomLine(label: string | undefined, name: string | undefined): string {
+  return [label, otherName(label, name)].filter(Boolean).join(" · ");
+}
+
 /** Plain-data description of a floor's static geometry (doc 07 §2). No Three.js types. */
 export interface GeometryDescription {
   readonly slabs: readonly (PlanMesh & {
@@ -473,6 +495,30 @@ export function hingedLeaves(d: PlanDoor, config: WorldConfig, open: number): Bo
   return leaves(d, config, config.doorOpenRad * Math.min(1, Math.max(0, open)));
 }
 
+/** Height of a door knob's center, and its distance in from the leaf's free edge (m). */
+const KNOB_HEIGHT_M = 1;
+const KNOB_INSET_M = 0.09;
+
+/**
+ * Where each leaf's knobs sit (SCR-1690): near the free edge, away from the hinge, turning with
+ * the leaf. One per leaf, standing for the knob on each of its two faces.
+ */
+export function doorKnobs(d: PlanDoor, config: WorldConfig, open: number): BoxInstance[] {
+  return hingedLeaves(d, config, open).map((leaf) => {
+    // A leaf's length runs from its hinge toward its free edge.
+    const along = leaf.size[0] / 2 - KNOB_INSET_M;
+    return {
+      position: [
+        leaf.position[0] + Math.cos(leaf.rotationY) * along,
+        KNOB_HEIGHT_M,
+        leaf.position[2] - Math.sin(leaf.rotationY) * along,
+      ],
+      size: [1, 1, 1],
+      rotationY: leaf.rotationY,
+    };
+  });
+}
+
 /** The window of a glazed leaf: its bottom and top (m) and the width of the stiles beside it. */
 const GLASS_BOTTOM_M = 0.95;
 const GLASS_TOP_M = 1.85;
@@ -731,7 +777,7 @@ function props(
 }
 
 /** Plaque size on the wall (matches the rendered plaque) and its clearance from ends and joints. */
-const PLAQUE_HALF_M = 0.25;
+const PLAQUE_HALF_M = PLAQUE_SIZE_M.width / 2;
 const PLAQUE_CLEAR_M = 0.08;
 
 /**
@@ -797,7 +843,7 @@ function doorPlaque(
       const half = host.thickness / 2;
       return {
         text: room.label ?? "",
-        subtext: room.name,
+        subtext: otherName(room.label, room.name),
         position: [
           door.center[0] + door.dir[0] * t + out_[0] * (half + 0.02),
           1.55,
@@ -885,7 +931,7 @@ function alcovePlaque(
   if (!best) return undefined;
   return {
     text: room.label ?? "",
-    subtext: room.name,
+    subtext: otherName(room.label, room.name),
     position: [
       best.pos[0] + best.normal[0] * (best.half + 0.02),
       1.55,

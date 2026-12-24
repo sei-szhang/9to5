@@ -1,5 +1,5 @@
 import { distance, pixelToPlan, type BuildingSpec, type PoiKind, type Vec2 } from "../core";
-import { toGameSpec, type FloorModel, type RoomInfo } from "../world";
+import { roomLine, toGameSpec, type FloorModel, type RoomInfo } from "../world";
 
 /** An entry of an object's info menu. More actions (open door, buy) can be added later. */
 export interface ObjectAction {
@@ -50,7 +50,7 @@ const DOOR_TITLES = { single: "Door", double: "Double door", opening: "Opening" 
 /** "1121 · Main lobby", or the room type when it has neither label nor name. */
 export function roomTitle(room: RoomInfo | undefined): string {
   if (!room) return "Outside";
-  const text = [room.label, room.name].filter(Boolean).join(" · ");
+  const text = roomLine(room.label, room.name);
   return text || room.type.charAt(0).toUpperCase() + room.type.slice(1);
 }
 

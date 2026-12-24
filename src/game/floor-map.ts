@@ -244,7 +244,7 @@ export function drawMapLabels(
     const fits = (name: string) => l.label === undefined || ctx.measureText(name).width <= roomPx;
     const lines: [string, string][] = [];
     if (l.label !== undefined) lines.push([l.label, `700 ${String(size)}px sans-serif`]);
-    if (l.name !== undefined && fits(l.name)) {
+    if (l.name !== undefined && l.name !== l.label && fits(l.name)) {
       lines.push([l.name, `500 ${String(size - 2)}px sans-serif`]);
     }
     lines.forEach(([text, font], i) => {

@@ -1,6 +1,6 @@
 import { createContext } from "preact";
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
-import type { Levels, MinigameType, PeopleBank } from "../../workweek";
+import type { Difficulty, Levels, MinigameType, PeopleBank } from "../../workweek";
 import { PausedContext } from "../ww-hooks";
 
 /** What every minigame view gets. */
@@ -24,6 +24,9 @@ export interface GameProps<T extends MinigameType> {
   /** The world's colleagues, for the faces of Meeting Memory. */
   readonly people: PeopleBank["people"];
 }
+
+/** How hard the level being played is, for its Start button; unknown in the editor's preview. */
+export const DifficultyContext = createContext<Difficulty | undefined>(undefined);
 
 /** State that survives closing the panel. */
 export function useSaved<S>(

@@ -111,7 +111,7 @@ describe("minigames (SCR-500)", () => {
     g.run.abandon(first?.id ?? "");
     expect(g.run.canReplay(first?.id ?? "")).toBe(false);
     // Abandoning a replay keeps what the first play earned, and ends the replays.
-    const a = g.accept("offer-stapler-timing");
+    const a = g.accept("offer-meeting-memory");
     g.playGame(a?.id ?? "");
     const pp = g.run.pp;
     g.run.replay(a?.id ?? "");
@@ -119,6 +119,26 @@ describe("minigames (SCR-500)", () => {
     expect(g.run.attempts.get(a?.id ?? "")?.status).toBe("completed");
     expect(g.run.canReplay(a?.id ?? "")).toBe(false);
     expect(g.run.pp).toBe(pp);
+  });
+
+  it("offers a task that may be retried again after Abandon (SCR-1551)", () => {
+    const g = onFriday();
+    const first = g.accept("offer-stapler-timing");
+    const id = first?.id ?? "";
+    g.run.abandon(id);
+    expect(g.run.attempts.get(id)).toBeUndefined();
+    expect(g.run.canAccept(id)).toBe(true);
+    const again = g.accept("offer-stapler-timing");
+    expect(again?.game?.seed).not.toBe(first?.game?.seed);
+    expect(g.playGame(id)).toBe("solved");
+    // A replay given up keeps what was earned, says so, and can be played again.
+    const pp = g.run.pp;
+    g.run.replay(id);
+    g.run.abandon(id);
+    expect(g.run.attempts.get(id)).toMatchObject({ status: "completed", gaveUp: true });
+    expect(g.run.pp).toBe(pp);
+    expect(g.run.canReplay(id)).toBe(true);
+    expect(g.run.replay(id)?.gaveUp).toBeUndefined();
   });
 
   it("takes PP off a slow solve, but still counts it as solved (SCR-810)", () => {
@@ -249,7 +269,7 @@ describe("Test: Minigames", () => {
     }
   });
 
-  it("drops an abandoned task from the dialog", () => {
+  it("offers an abandoned game again from the dialog (SCR-1551)", () => {
     const g = new Playtest(world);
     const colleague = colleagueFor(world, "copier-jam");
     g.walkToColleague(colleague);
@@ -257,5 +277,7 @@ describe("Test: Minigames", () => {
     expect(g.run.startableFrom(colleague)).toEqual([a]);
     g.run.abandon(a?.id ?? "");
     expect(g.run.startableFrom(colleague)).toEqual([]);
+    expect(g.talkTo(colleague)?.offer?.id).toBe(a?.id);
+    expect(g.run.accept(a?.id ?? "")?.status).toBe("active");
   });
 });

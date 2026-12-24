@@ -587,6 +587,8 @@ export type TaskActivity =
       readonly seconds?: number;
       /** A finished attempt can be played again, and pays again (SCR-650). */
       readonly repeatable?: boolean;
+      /** An abandoned attempt is taken back: the task is offered again (SCR-1551). */
+      readonly retryAfterAbandon?: boolean;
     };
 
 /** A reusable task from the task bank. */

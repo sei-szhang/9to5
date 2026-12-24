@@ -1,6 +1,7 @@
 import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { modelPortrait } from "../render";
+import { HoldButton } from "../ui";
 import { gameLabel, type ObjectOffer, type TaskAttempt, type WorkWeekRun } from "../workweek";
 import { Minigame } from "./minigames/Minigame";
 import { Panel, Sudoku } from "./WorkWeekPanels";
@@ -43,15 +44,14 @@ function Abandon(props: {
   const { run, attempt } = props;
   if (attempt?.status !== "active") return null;
   return (
-    <button
-      type="button"
-      class="computer__button"
-      onClick={() => {
+    <HoldButton
+      class="computer__button ui-button--danger"
+      onHold={() => {
         run.abandon(attempt.id);
       }}
     >
       Abandon
-    </button>
+    </HoldButton>
   );
 }
 
@@ -65,11 +65,11 @@ function ObjectActions(props: {
   const { game, practice, ep } = offer;
   const id = offer.task.placementId;
   return (
-    <p class="ww-object__actions">
+    <p class="ww-object__actions ww-bottom">
       {offer.fresh && ep !== undefined ? (
         <button
           type="button"
-          class="computer__button ww-offer__accept"
+          class="computer__button ui-button--go mg__big"
           data-testid="object-play"
           onClick={() => {
             play(run.playObject(id));
@@ -81,7 +81,7 @@ function ObjectActions(props: {
       {game?.status === "active" ? (
         <button
           type="button"
-          class="computer__button ww-offer__accept"
+          class="computer__button ui-button--go mg__big"
           data-testid="object-resume"
           onClick={() => {
             play(game);
@@ -92,7 +92,7 @@ function ObjectActions(props: {
       ) : null}
       <button
         type="button"
-        class="computer__button"
+        class="computer__button ui-button--again mg__big"
         data-testid="object-practice"
         onClick={() => {
           play(practice?.status === "active" ? practice : run.practiceObject(id));

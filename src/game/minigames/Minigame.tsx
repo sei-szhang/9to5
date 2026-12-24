@@ -6,8 +6,17 @@ import { useRun } from "../ww-hooks";
 import { HelpButton } from "../HelpButton";
 import { bonusSeconds } from "../perks-in-play";
 import { Board } from "./Board";
-import { HelpUseless } from "./shared";
+import { DifficultyContext, HelpUseless } from "./shared";
 import { GameWords, useBacking } from "./looks";
+
+/** A replay given up: the task stays as it was finished before, and no result is repeated. */
+export function GaveUp(): JSX.Element {
+  return (
+    <p class="mg__result is-lose" data-testid="minigame-gave-up" role="status">
+      Abandoned.
+    </p>
+  );
+}
 
 /** How a try went and what it scored, in a banner. */
 export function GameResult({
@@ -59,52 +68,55 @@ export function Minigame({
   const active = attempt.status === "active";
   if (active) played.current = true;
   const q = attempt.quality;
+  if (attempt.gaveUp === true) return <GaveUp />;
   if (!active && !(played.current && attempt.status === "completed"))
     return q === undefined ? null : <GameResult quality={q} score={attempt.score} />;
   return (
-    <div
-      class={`mg${active ? "" : " is-over"}${backing.class}`}
-      style={backing.style}
-      data-game={g.gameType}
-    >
-      {active ? (
-        <div class="mg__head">
-          <p>{rules.instruction}</p>
-          <HelpButton
-            run={run}
-            active={!g.helped && !useless}
-            free={isPractice(attempt)}
-            effect={rules.helpEffect}
-            onAsking={setAsking}
-            onConfirm={() => {
-              run.helpGame(attempt.id);
+    <DifficultyContext.Provider value={attempt.offer.task.difficulty}>
+      <div
+        class={`mg${active ? "" : " is-over"}${backing.class}`}
+        style={backing.style}
+        data-game={g.gameType}
+      >
+        {active ? (
+          <div class="mg__head">
+            <p>{rules.instruction}</p>
+            <HelpButton
+              run={run}
+              active={!g.helped && !useless}
+              free={isPractice(attempt)}
+              effect={rules.helpEffect}
+              onAsking={setAsking}
+              onConfirm={() => {
+                run.helpGame(attempt.id);
+              }}
+            />
+          </div>
+        ) : q === undefined ? null : (
+          <GameResult quality={q} score={attempt.score} />
+        )}
+        <GameWords gameType={g.gameType} />
+        <HelpUseless.Provider value={setUseless}>
+          <Board
+            key={attempt.id}
+            gameType={g.gameType}
+            people={run.files.peopleBank.people}
+            level={g.level}
+            seed={g.seed}
+            helped={g.helped}
+            waiting={asking}
+            bonus={bonusSeconds(run)}
+            over={!active}
+            saved={g.progress}
+            save={(p) => {
+              run.setGameProgress(attempt.id, p);
+            }}
+            done={(answer, used) => {
+              run.submitGame(attempt.id, answer, used);
             }}
           />
-        </div>
-      ) : q === undefined ? null : (
-        <GameResult quality={q} score={attempt.score} />
-      )}
-      <GameWords gameType={g.gameType} />
-      <HelpUseless.Provider value={setUseless}>
-        <Board
-          key={attempt.id}
-          gameType={g.gameType}
-          people={run.files.peopleBank.people}
-          level={g.level}
-          seed={g.seed}
-          helped={g.helped}
-          waiting={asking}
-          bonus={bonusSeconds(run)}
-          over={!active}
-          saved={g.progress}
-          save={(p) => {
-            run.setGameProgress(attempt.id, p);
-          }}
-          done={(answer, used) => {
-            run.submitGame(attempt.id, answer, used);
-          }}
-        />
-      </HelpUseless.Provider>
-    </div>
+        </HelpUseless.Provider>
+      </div>
+    </DifficultyContext.Provider>
   );
 }

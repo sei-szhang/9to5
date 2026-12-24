@@ -205,7 +205,7 @@ function BlockList(props: {
   readonly over: boolean;
   readonly onPress: (e: PointerEvent, block: number) => void;
   readonly onPick: (block: number) => void;
-  readonly onGiveUp: () => void;
+  readonly onSubmit: () => void;
 }): JSX.Element {
   return (
     <div class="mg__blocks">
@@ -228,8 +228,12 @@ function BlockList(props: {
         </button>
       ))}
       {props.over ? null : (
-        <button type="button" class="computer__button" onClick={props.onGiveUp}>
-          Give up
+        <button
+          type="button"
+          class="computer__button ui-button--go mg__big mg__submit"
+          onClick={props.onSubmit}
+        >
+          Submit
         </button>
       )}
     </div>
@@ -350,7 +354,7 @@ export function CalendarTetris(props: GameProps<"calendar-tetris">): JSX.Element
           play("tap");
           set({ ...s, pick });
         }}
-        onGiveUp={() => {
+        onSubmit={() => {
           props.done(s.placed);
         }}
       />

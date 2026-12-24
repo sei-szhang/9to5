@@ -10,6 +10,7 @@ import type {
   StartValues,
 } from "./objective-schema";
 import type { Thoughts } from "./thoughts";
+import { collectiblesOf } from "./collectibles";
 import type { WorldFiles, WorldProblem } from "./types";
 
 /** What a scenario says about starting values and daily objectives (SCR-530). */
@@ -31,6 +32,8 @@ export interface ChallengePath {
   readonly finalTask: string;
   /** The placement that ends the run once the path is done. */
   readonly trophy: string;
+  /** A collectible that appears once the path is done (SCR-1672). */
+  readonly collectible?: string | undefined;
 }
 
 /** What a scenario asks of a run: its starting values, objectives and limits. */
@@ -112,6 +115,9 @@ function challengeProblems(files: WorldFiles, rules: ScenarioRules): string[] {
     if (!offered) out.push(`challenge: no NPC offers the final task "${p.finalTask}".`);
     if (!files.furnishingLayout.placements.some((f) => f.id === p.trophy))
       out.push(`challenge: there is no furnishing "${p.trophy}" for a trophy.`);
+    const items = collectiblesOf(files.collectibles);
+    if (p.collectible !== undefined && !items.some((i) => i.id === p.collectible))
+      out.push(`challenge: there is no collectible "${p.collectible}".`);
   }
   if (dayCount(files) > 1)
     out.push("challenge: a Challenge is one sitting, so the world has 1 day.");

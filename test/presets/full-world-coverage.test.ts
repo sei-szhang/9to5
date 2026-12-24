@@ -63,6 +63,7 @@ const EXEMPT: Readonly<Record<string, string>> = {
       "/paths",
       "/paths[]/finalTask",
       "/paths[]/trophy",
+      "/paths[]/collectible",
     ].map((k) => [
       `scenarios/scenarios[]/challenge${k}`,
       "A Challenge changes the whole scenario; Test: Challenge samples it (SCR-1630).",

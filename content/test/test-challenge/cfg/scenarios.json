@@ -23,7 +23,8 @@
         "rules": "cfg/gameplay-rules.json",
         "finishes": "cfg/building-finishes.json",
         "access": "cfg/access.json",
-        "sounds": "cfg/sounds.json"
+        "sounds": "cfg/sounds.json",
+        "collectibles": "cfg/collectibles.json"
       },
       "minReputation": 30,
       "challenge": {
@@ -33,7 +34,8 @@
         "paths": [
           {
             "finalTask": "boss",
-            "trophy": "trophy"
+            "trophy": "trophy",
+            "collectible": "path-token"
           }
         ]
       }

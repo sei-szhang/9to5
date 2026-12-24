@@ -501,6 +501,10 @@
                     "trophy": {
                       "type": "string",
                       "minLength": 1
+                    },
+                    "collectible": {
+                      "type": "string",
+                      "minLength": 1
                     }
                   },
                   "required": [

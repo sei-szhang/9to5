@@ -13,6 +13,8 @@ help, instead of a week in an office. It goes on top of the best practices and t
   `game-trophy`). Every NPC offers one task on Monday, with a deadline of 17:00. A trivia task draws
   one question; a minigame task works too.
 - The master's task `requires` the other tasks of the path.
+- A collectible per path (`cfg/collectibles.json`, an original object on its subject), in the end
+  room beside the trophy, named by the path's `collectible`.
 - An epic per first room holds its two tasks and unlocks the next door (`reward.unlock`, with `ep`
   and `pp` of 0). Locked doors have no unlock time.
 - Each scenario has `challenge` (`missCost`, `seconds`, `ppPerRight` of 1, `paths` with each

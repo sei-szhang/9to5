@@ -19,19 +19,23 @@
         "paths": [
           {
             "finalTask": "arcade-boss",
-            "trophy": "arcade-trophy"
+            "trophy": "arcade-trophy",
+            "collectible": "golden-joystick"
           },
           {
             "finalTask": "quest-boss",
-            "trophy": "quest-trophy"
+            "trophy": "quest-trophy",
+            "collectible": "dragon-egg"
           },
           {
             "finalTask": "action-boss",
-            "trophy": "action-trophy"
+            "trophy": "action-trophy",
+            "collectible": "rocket-boot"
           },
           {
             "finalTask": "studio-boss",
-            "trophy": "studio-trophy"
+            "trophy": "studio-trophy",
+            "collectible": "golden-piece"
           }
         ]
       },
@@ -48,7 +52,8 @@
         "finishes": "cfg/building-finishes.json",
         "access": "cfg/access.json",
         "pictures": "cfg/pictures.json",
-        "sounds": "cfg/sounds.json"
+        "sounds": "cfg/sounds.json",
+        "collectibles": "cfg/collectibles.json"
       }
     },
     {
@@ -67,19 +72,23 @@
         "paths": [
           {
             "finalTask": "arcade-boss",
-            "trophy": "arcade-trophy"
+            "trophy": "arcade-trophy",
+            "collectible": "golden-joystick"
           },
           {
             "finalTask": "quest-boss",
-            "trophy": "quest-trophy"
+            "trophy": "quest-trophy",
+            "collectible": "dragon-egg"
           },
           {
             "finalTask": "action-boss",
-            "trophy": "action-trophy"
+            "trophy": "action-trophy",
+            "collectible": "rocket-boot"
           },
           {
             "finalTask": "studio-boss",
-            "trophy": "studio-trophy"
+            "trophy": "studio-trophy",
+            "collectible": "golden-piece"
           }
         ]
       },
@@ -96,7 +105,8 @@
         "finishes": "cfg/building-finishes.json",
         "access": "cfg/access.json",
         "pictures": "cfg/pictures.json",
-        "sounds": "cfg/sounds.json"
+        "sounds": "cfg/sounds.json",
+        "collectibles": "cfg/collectibles.json"
       },
       "requires": "steady"
     },
@@ -116,19 +126,23 @@
         "paths": [
           {
             "finalTask": "arcade-boss",
-            "trophy": "arcade-trophy"
+            "trophy": "arcade-trophy",
+            "collectible": "golden-joystick"
           },
           {
             "finalTask": "quest-boss",
-            "trophy": "quest-trophy"
+            "trophy": "quest-trophy",
+            "collectible": "dragon-egg"
           },
           {
             "finalTask": "action-boss",
-            "trophy": "action-trophy"
+            "trophy": "action-trophy",
+            "collectible": "rocket-boot"
           },
           {
             "finalTask": "studio-boss",
-            "trophy": "studio-trophy"
+            "trophy": "studio-trophy",
+            "collectible": "golden-piece"
           }
         ]
       },
@@ -145,7 +159,8 @@
         "finishes": "cfg/building-finishes.json",
         "access": "cfg/access.json",
         "pictures": "cfg/pictures.json",
-        "sounds": "cfg/sounds.json"
+        "sounds": "cfg/sounds.json",
+        "collectibles": "cfg/collectibles.json"
       },
       "requires": "quick"
     }

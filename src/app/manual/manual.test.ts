@@ -4,6 +4,8 @@ import { HELP_PAGES } from "../../game/help-pages";
 import { CHAPTERS } from "./chapters";
 
 const source = readFileSync("docs/manual/user-manual.md", "utf8");
+/** The diagrams are shared with the page for world makers, which the app does not show. */
+const making = readFileSync("docs/manual/world-making.md", "utf8");
 
 describe("the user manual", () => {
   it("has chapters with unique addresses", () => {
@@ -11,18 +13,19 @@ describe("the user manual", () => {
     expect(new Set(CHAPTERS.map((c) => c.id)).size).toBe(CHAPTERS.length);
   });
 
-  it("includes every Help! page, the controls and the world map", () => {
+  it("includes the Help! pages and the controls", () => {
     const names = [...source.matchAll(/^<!-- (\S+) -->/gm)].map((m) => m[1]).sort();
-    // The chapters on the screen and on NPCs say in full what those two pages say in short.
-    const pages = HELP_PAGES.filter((p) => p.id !== "screen" && p.id !== "talk");
-    const want = [...pages.map((p) => `help:${p.id}`), "controls", "world-map"].sort();
+    // The chapters on the screen, the controls and talking say in full what those pages say.
+    const own = ["screen", "talk", "controls"];
+    const pages = HELP_PAGES.filter((p) => !own.includes(p.id));
+    const want = [...pages.map((p) => `help:${p.id}`), "controls"].sort();
     expect(names).toEqual(want);
   });
 
   it("shows every diagram, and names none that is missing", () => {
-    const used = [...source.matchAll(/^!\[[^\]]+\]\(diagrams\/([\w-]+)\.svg\)$/gm)].map(
-      (m) => m[1] ?? "",
-    );
+    const used = [
+      ...`${source}\n${making}`.matchAll(/^!\[[^\]]+\]\(diagrams\/([\w-]+)\.svg\)$/gm),
+    ].map((m) => m[1] ?? "");
     for (const name of used)
       expect(existsSync(`docs/manual/diagrams/${name}.svg`), name).toBe(true);
     const drawn = readdirSync("docs/manual/diagrams").filter((f) => f.endsWith(".mmd"));

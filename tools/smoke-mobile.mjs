@@ -81,6 +81,31 @@ function clockRowProblems() {
   return gap > 16 ? [`the clock bar stops ${String(gap)} px short`] : [];
 }
 
+/**
+ * With no notice left, the clock bar fills its row even if the width measured for the last one is
+ * still set, as after a missed measurement (SCR-1640). Read in one go, before anything re-measures.
+ */
+async function checkClockLetsGo(page, what, errors, timeout) {
+  await page.evaluate(() => {
+    for (const b of globalThis.document.querySelectorAll(".ui-toast .ui-close")) b.click();
+  });
+  const handle = await page.waitForFunction(
+    () => {
+      const doc = globalThis.document;
+      if (doc.querySelector(".ui-toast")) return false;
+      const play = doc.querySelector(".play");
+      play.style.setProperty("--clock-width", "100px");
+      const clock = doc.querySelector(".play__clock").getBoundingClientRect();
+      play.style.removeProperty("--clock-width");
+      return { gap: Math.round(globalThis.innerWidth - clock.right) };
+    },
+    null,
+    { timeout },
+  );
+  const { gap } = await handle.jsonValue();
+  if (gap > 16) errors.push(`${what}: the clock bar stays ${String(gap)} px short`);
+}
+
 /** Every popup's close button sits in the top right corner of its popup (SCR-370). */
 function closeButtonProblems() {
   const out = [];
@@ -134,6 +159,7 @@ export async function smokeMobile(browser, url, out, errors, timeout) {
       await intro.getByRole("button", { name: /^Start/ }).click();
       await intro.waitFor({ state: "detached", timeout });
       await check("hud");
+      await checkClockLetsGo(page, `${name} stale clock`, errors, timeout);
       // The prompt is a button that does what a tap on the object does (SCR-1461).
       await page.getByRole("button", { name: "Use the computer" }).tap();
       const computer = page.locator(".computer__screen");

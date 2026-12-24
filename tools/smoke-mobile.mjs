@@ -61,7 +61,24 @@ async function checkLayout(page, what, errors) {
     { panels: PANELS, hud: HUD },
   );
   problems.push(...(await page.evaluate(closeButtonProblems)));
+  problems.push(...(await page.evaluate(clockRowProblems)));
   for (const p of problems) errors.push(`${what}: ${p}`);
+}
+
+/**
+ * On an upright phone the clock bar reaches the notice in its row, or else the screen's edge
+ * (SCR-1596). A window open or not, a hidden notice takes no room.
+ */
+function clockRowProblems() {
+  const { innerWidth: w, innerHeight: h, document: doc } = globalThis;
+  const clock = doc.querySelector(".play__clock")?.getBoundingClientRect();
+  if (!clock || w > h) return [];
+  const row = [...doc.querySelectorAll(".ui-toast")]
+    .filter((t) => t.getClientRects().length > 0)
+    .map((t) => t.getBoundingClientRect())
+    .filter((t) => t.bottom > clock.top && t.top < clock.bottom);
+  const gap = Math.round(Math.min(w, ...row.map((t) => t.left)) - clock.right);
+  return gap > 16 ? [`the clock bar stops ${String(gap)} px short`] : [];
 }
 
 /** Every popup's close button sits in the top right corner of its popup (SCR-370). */

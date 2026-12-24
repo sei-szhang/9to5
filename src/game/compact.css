@@ -526,16 +526,13 @@
     -webkit-line-clamp: 2;
   }
 }
-/* An upright phone runs the clock bar to the right edge, and ends it short of a notice while one
-   stands there (SCR-1593). */
+/* An upright phone runs the clock bar to the right edge; notices.ts ends it short of a notice
+   that stands in its row (SCR-1596). */
 @media (max-width: 40rem) and (orientation: portrait) {
   .play {
     --clock-width: calc(100% - var(--clock-left) - var(--space-2));
   }
-  .app:has(.ui-toast) .play {
-    --clock-width: min(12rem, calc(100% - var(--clock-left) - var(--space-4)));
-  }
-  .app:has(.ui-toast) .play__clock-pct {
+  .play[data-notice-beside] .play__clock-pct {
     display: none;
   }
   .app:has(.play) .ui-toast {

@@ -57,10 +57,12 @@ button for a world with perks (else "–"). It opens the perk screen. The top li
 **EP: N / M** (unspent, and the price of every offered perk), with **+ All** (only when the unspent
 EP covers every disabled perk), **- All** (disable every perk) and **?** (a help page on how
 perks work, short enough not to scroll). The tree has tiers as columns, headed by the tier's price,
-and themes as rows. Each perk is a large icon with its name below; what it does shows in a box under
-the tree, outside the part that scrolls, for the perk last pressed or focused (before that it says to
-press one). Left of the icon is one button, **+** (enable) on a disabled perk and **−**
-(disable) on an enabled one; right of it a checkbox that equips an enabled perk and unequips the others of its tier.
+and themes as rows (on an upright phone a theme's tiers stack, each row labeled with its tier and
+price). Each perk is a large icon with its name below; what it does pops up beside the icon while a
+mouse or the keyboard is on it, or once tapped, and goes on leaving, on a press elsewhere, on scrolling
+or on Esc (which closes only the popup). The popup is not a dialog and stays on screen. Left of the
+icon are one button, **+** (enable) on a disabled perk and **−** (disable) on an enabled one, and
+under it a checkbox that equips an enabled perk and unequips the others of its tier.
 Disabled perks are grayed out; an equipped one has a green border. The start popup has no tree: at
 the top right, beside the characters (which scroll sideways when there are many), it shows the three
 equipped perks, one place per tier, empty places dashed; pointing at or pressing one tells what it

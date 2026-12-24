@@ -1,5 +1,6 @@
 /* The perk tree (SCR-1400): app-like icons in three tier columns. */
 .perks {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -42,18 +43,33 @@
   color: var(--perk-theme);
 }
 
-.perks__cell {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
+/* Named in the cell only where the tiers stack. */
+.perks__tier {
+  display: none;
 }
 
+.perks__cell {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+  align-content: flex-start;
+  align-items: flex-start;
+  gap: 0.5rem 0.75rem;
+}
+
+/* A perk's buttons hug its icon, closer than one perk is to the next. */
 .perk {
   display: flex;
   align-items: flex-start;
-  justify-content: center;
-  gap: 0.2rem;
+  gap: 0.15rem;
+}
+
+.perk__tools {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding-top: 0.15rem;
 }
 
 .perk__app {
@@ -61,7 +77,7 @@
   flex-direction: column;
   align-items: center;
   gap: 0.2rem;
-  width: 4.75rem;
+  width: 3.75rem;
   padding: 0;
   border: 0;
   background: none;
@@ -114,7 +130,7 @@
 .perk__check {
   width: 1.5rem;
   height: 1.5rem;
-  margin: 1rem 0 0;
+  margin: 0;
   flex: none;
   cursor: pointer;
 }
@@ -136,32 +152,23 @@
   cursor: default;
 }
 
-/* The tree scrolls by itself; what the picked perk does stays in a box under it. */
-.perks__scroll {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  min-height: 0;
-  max-height: 55dvh;
-  overflow: auto;
-}
-
-.perks__info {
-  flex: none;
-  width: 100%;
-  max-width: none;
-  height: 5.2em;
+/* What a perk does, beside its icon. */
+.perks__tip {
+  position: absolute;
+  z-index: 3;
+  width: max-content;
+  max-width: min(17rem, 100%);
   box-sizing: border-box;
-  margin: 0;
   padding: 0.4rem 0.6rem;
-  overflow: auto;
-  border: 1px solid var(--color-line);
+  border: 1px solid var(--color-line-strong);
   border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-overlay);
   font-size: 0.85rem;
   line-height: 1.35;
 }
 
-/* In the popup the tree takes what height is left, so only it scrolls. */
+/* In the popup only the tree scrolls; in the character sheet only the sheet does. */
 .ui-modal:has(.perk-shop) {
   grid-template-rows: auto minmax(0, 1fr);
   overflow: hidden;
@@ -178,18 +185,49 @@
   min-height: 0;
 }
 
-.perk-shop .perks__scroll {
-  flex: 1;
-  max-height: none;
+.perks__scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 0;
 }
 
+.perk-shop .perks__scroll {
+  flex: 1;
+  overflow: auto;
+}
+
+/* Upright phone: a theme's tiers stack, so a tier's three perks still share a row. */
 @media (max-width: 34rem) {
-  .perk {
-    gap: 0;
+  .perks__theme .perks__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+
+  .perks__head {
+    display: none;
+  }
+
+  .perks__tier strong {
+    display: block;
+    color: var(--color-ink);
+  }
+
+  .perks__tier {
+    display: block;
+    width: 2.6rem;
+    padding-top: 1rem;
+    font-size: 0.7rem;
+    color: var(--color-ink-muted);
+  }
+
+  .perks__cell {
+    justify-content: flex-start;
+    column-gap: 0.6rem;
   }
 
   .perk__app {
-    width: 3.9rem;
+    width: 3.5rem;
   }
 
   .perk__icon {
@@ -200,9 +238,8 @@
 
   .perk__step,
   .perk__check {
-    width: 1.35rem;
-    height: 1.35rem;
-    margin-top: 0.8rem;
+    width: 1.4rem;
+    height: 1.4rem;
   }
 
   .perk__name {
@@ -222,16 +259,18 @@
   gap: 0.35rem;
 }
 
-/* A wide screen puts a tier's perks side by side, so the tree fits without scrolling. */
+/* Wide enough for three perks side by side in a tier. */
 .ui-modal:has(.perk-shop) {
   width: min(58rem, 100%);
 }
 
-@media (min-width: 58rem) {
-  .ui-modal .perks__cell {
-    flex-flow: row wrap;
-    justify-content: center;
-    align-content: flex-start;
-    align-items: flex-start;
+/* A phone held sideways: less above the tree, which has little height. */
+@media (max-height: 30rem) {
+  .ui-modal:has(.perk-shop) {
+    gap: var(--space-2);
+  }
+
+  .perk-shop__top {
+    margin-bottom: 0;
   }
 }

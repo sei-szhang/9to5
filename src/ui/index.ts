@@ -24,6 +24,7 @@ export { HelpMark } from "./components/HelpMark";
 export { InfoTip } from "./components/InfoTip";
 export { ZoomImage } from "./components/ZoomImage";
 export { StatusArea } from "./components/StatusArea";
+export { dismissPopover, holdPopover } from "./popover";
 export { ModalHost } from "./components/ModalHost";
 export { StatusStore, type Toast, type ToastKind, type TaskHandle } from "./status-store";
 export { ModalStore, type ModalSpec } from "./modal-store";

@@ -137,6 +137,8 @@ title is that kind ("Chat", "Work talk", "Task offer", "Meeting invite") on a ba
 manual. An empty list stays blank. A line is shown only when it warns of something the player would
 lose or says why they are stuck. Prefer a picture (bars, dots) to a sentence.
 
+The answers of a timed question read from the left and wrap, and its time bar is as wide as they are.
+
 Offers are cards on the sunken color. Work talk odds sit on a white
 strip in each answer: green `#1f7a3d` gain, red-striped loss, percent inside each part, "▲ +N" and
 "−N ▼" at the ends. In the character sheet, Social capital, "Carrying now" and "Log" are each a

@@ -1,5 +1,5 @@
 /** Public API of `office`: derived models of a `BuildingSpec` (doc 07 §1, doc 02 §3). */
-export { glazedParts } from "./geometry";
+export { doorKnobs, glazedParts, otherName, PLAQUE_SIZE_M, roomLine } from "./geometry";
 export { CONNECTOR_LABEL_RADIUS_M, labelSpot } from "./connector-spot";
 export { WORLD_CONFIG, type WorldConfig } from "./config";
 export { NavGrid } from "./nav-grid";

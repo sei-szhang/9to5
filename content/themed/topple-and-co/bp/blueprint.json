@@ -220,6 +220,7 @@
           "id": "f1-desk",
           "kind": "room",
           "name": "Your office",
+          "label": "Your office",
           "type": "office",
           "polygon": [
             [
@@ -244,6 +245,7 @@
           "id": "f1-kitchen",
           "kind": "room",
           "name": "Kitchen",
+          "label": "Kitchen",
           "type": "kitchen",
           "polygon": [
             [
@@ -292,6 +294,7 @@
           "id": "f1-loading",
           "kind": "room",
           "name": "Loading bay",
+          "label": "Loading bay",
           "type": "mail",
           "polygon": [
             [
@@ -316,6 +319,7 @@
           "id": "f1-restroom",
           "kind": "room",
           "name": "Restroom",
+          "label": "Restroom",
           "type": "restroom",
           "polygon": [
             [
@@ -340,6 +344,7 @@
           "id": "f1-workshop",
           "kind": "room",
           "name": "Workshop",
+          "label": "Workshop",
           "type": "open-work",
           "polygon": [
             [
@@ -364,6 +369,7 @@
           "id": "f1-stockroom",
           "kind": "room",
           "name": "Stockroom",
+          "label": "Stockroom",
           "type": "storage",
           "polygon": [
             [
@@ -388,6 +394,7 @@
           "id": "f1-mail",
           "kind": "room",
           "name": "Mail room",
+          "label": "Mail room",
           "type": "mail",
           "polygon": [
             [
@@ -412,6 +419,7 @@
           "id": "f1-accounts",
           "kind": "room",
           "name": "Accounts",
+          "label": "Accounts",
           "type": "office",
           "polygon": [
             [
@@ -996,6 +1004,7 @@
           "id": "f2-studio",
           "kind": "room",
           "name": "Studio",
+          "label": "Studio",
           "type": "open-work",
           "polygon": [
             [
@@ -1020,6 +1029,7 @@
           "id": "f2-print",
           "kind": "room",
           "name": "Print room",
+          "label": "Print room",
           "type": "copy",
           "polygon": [
             [
@@ -1044,6 +1054,7 @@
           "id": "f2-sales",
           "kind": "room",
           "name": "Sales office",
+          "label": "Sales office",
           "type": "office",
           "polygon": [
             [
@@ -1068,6 +1079,7 @@
           "id": "f2-toybox",
           "kind": "room",
           "name": "Toy Box",
+          "label": "Toy Box",
           "type": "conference",
           "polygon": [
             [
@@ -1092,6 +1104,7 @@
           "id": "f2-care",
           "kind": "room",
           "name": "Customer care",
+          "label": "Customer care",
           "type": "office",
           "polygon": [
             [
@@ -1116,6 +1129,7 @@
           "id": "f2-playroom",
           "kind": "room",
           "name": "Playroom",
+          "label": "Playroom",
           "type": "open-work",
           "polygon": [
             [
@@ -1140,6 +1154,7 @@
           "id": "f2-nook",
           "kind": "room",
           "name": "Reading nook",
+          "label": "Reading nook",
           "type": "break",
           "polygon": [
             [
@@ -1164,6 +1179,7 @@
           "id": "f2-packaging",
           "kind": "room",
           "name": "Packaging lab",
+          "label": "Packaging lab",
           "type": "it",
           "polygon": [
             [
@@ -1690,6 +1706,7 @@
           "id": "f3-museum",
           "kind": "room",
           "name": "Museum",
+          "label": "Museum",
           "type": "open-work",
           "polygon": [
             [
@@ -1714,6 +1731,7 @@
           "id": "f3-winifred",
           "kind": "room",
           "name": "Winifred’s office",
+          "label": "Winifred’s office",
           "type": "conference",
           "polygon": [
             [
@@ -1738,6 +1756,7 @@
           "id": "f3-library",
           "kind": "room",
           "name": "Toy library",
+          "label": "Toy library",
           "type": "break",
           "polygon": [
             [
@@ -1762,6 +1781,7 @@
           "id": "f3-sitting",
           "kind": "room",
           "name": "Sitting room",
+          "label": "Sitting room",
           "type": "break",
           "polygon": [
             [
@@ -1786,6 +1806,7 @@
           "id": "f3-showroom",
           "kind": "room",
           "name": "Showroom",
+          "label": "Showroom",
           "type": "conference",
           "polygon": [
             [
@@ -1810,6 +1831,7 @@
           "id": "f3-terrace",
           "kind": "room",
           "name": "Terrace",
+          "label": "Terrace",
           "type": "open-work",
           "polygon": [
             [
@@ -1834,6 +1856,7 @@
           "id": "f3-archive",
           "kind": "room",
           "name": "Archive",
+          "label": "Archive",
           "type": "storage",
           "polygon": [
             [

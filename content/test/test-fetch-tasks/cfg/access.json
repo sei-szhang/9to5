@@ -1,0 +1,18 @@
+{
+  "format": "9to5-access",
+  "version": 1,
+  "id": "test-fetch-tasks-access",
+  "buildingId": "fb-full-world-test",
+  "doors": [
+    {
+      "connectionId": "f1-door-office-west",
+      "state": "closed",
+      "access": "locked",
+      "unlocksAt": {
+        "day": "mon",
+        "at": "16:59"
+      }
+    }
+  ],
+  "floors": []
+}

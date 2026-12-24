@@ -54,6 +54,31 @@ describe("focused test presets (round-3c)", () => {
     }
   });
 
+  it("lock the start room's door where everything happens in that room (SCR-1683)", () => {
+    const open = [
+      "test-challenge",
+      "test-locked-doors",
+      "test-locked-floors",
+      "test-meetings",
+      "test-npc-floors",
+      "test-npc-greetings",
+      "test-npc-walking",
+    ];
+    for (const id of FOCUSED.filter((w) => !open.includes(w))) {
+      const read = (n: string) => JSON.parse(readFileSync(dir(id) + n, "utf8")) as unknown;
+      const { scenarios } = read("cfg/scenarios.json") as {
+        scenarios: { startRoom: { spaceId: string } }[];
+      };
+      const { doors } = read("cfg/access.json") as {
+        doors: { connectionId: string; access: string }[];
+      };
+      for (const s of scenarios) {
+        const door = s.startRoom.spaceId.replace("f1-", "f1-door-");
+        expect(doors.find((d) => d.connectionId === door)?.access, id).toBe("locked");
+      }
+    }
+  });
+
   it("each is listed as a preset whose name and description state its scope", () => {
     const rows = bundledFolders().map(summarizeFolder);
     for (const id of FOCUSED) {

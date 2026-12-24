@@ -31,7 +31,8 @@ may pin `k`; furnishing sizes stay native and only their positions scale.
 | Elevator doors | Static frame with two panels parked open at the threshold; a locked one shows closed |
 | Stairs | 8 treads in the stairwell rising away from the stop (down treads darker), and a round "STAIRS" floor label |
 | Connector labels | "STAIRS" or "ELEVATOR", dark disc with white ring at each stop, turned upright to the camera; clicking it uses the connector |
-| Plaques | Room number beside each door on a flat wall piece that fits it, else none |
+| Door knobs | On both faces of every leaf, 1 m up, 9 cm in from the free edge, turning with it; one instanced draw call per floor |
+| Room signs | One for each room with a `label`, beside each door on a flat wall piece that fits it, else none. 0.64 × 0.36 m. The label, and under it what the name adds to it; long text wraps and shrinks, never cut |
 | Obstacles | Columns and shafts full height; fixtures and counters as boxes |
 | Furnishings | GLBs from the world (with palette variant) or built-in shapes; POIs are map markers only |
 

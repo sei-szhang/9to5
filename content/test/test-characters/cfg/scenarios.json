@@ -21,6 +21,7 @@
       },
       "difficulty": "easy",
       "config": {
+        "access": "cfg/access.json",
         "setup": "cfg/setup.json",
         "furnishingLayout": "cfg/furnishings.json",
         "playerSchedule": "cfg/player-schedule-setup.json",
@@ -53,6 +54,7 @@
       },
       "difficulty": "hard",
       "config": {
+        "access": "cfg/access.json",
         "setup": "cfg/setup.json",
         "furnishingLayout": "cfg/furnishings.json",
         "playerSchedule": "cfg/player-schedule-setup.json",

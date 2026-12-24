@@ -133,6 +133,18 @@ function easel(p, color) {
 }
 
 const PROPS = {
+  // The end of a Challenge path (SCR-1670): a gold cup on a plinth.
+  trophy() {
+    const p = prop().box(DARK, 0, 0, 0, 0.55, 0.5, 0.55).box(CREAM, 0, 0.5, 0, 0.62, 0.06, 0.62);
+    p.cylinder(BRASS, 0, 0.56, 0, 0.17, 0.07).cylinder(BRASS, 0, 0.63, 0, 0.045, 0.2);
+    p.cylinder(YELLOW, 0, 0.83, 0, 0.13, 0.1).cylinder(YELLOW, 0, 0.93, 0, 0.2, 0.3);
+    for (const x of [-1, 1]) {
+      p.box(YELLOW, x * 0.25, 1.17, 0, 0.14, 0.035, 0.05);
+      p.box(YELLOW, x * 0.31, 0.99, 0, 0.035, 0.21, 0.05);
+      p.box(YELLOW, x * 0.24, 0.98, 0, 0.13, 0.035, 0.05);
+    }
+    return p;
+  },
   sudoku() {
     const p = easel(prop(), WHITE);
     for (const x of [-0.12, 0.12]) p.box(INK, x, 0.74, 0.03, 0.018, 0.68, 0.01);

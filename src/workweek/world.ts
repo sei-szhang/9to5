@@ -147,6 +147,9 @@ export interface LoadOptions {
   readonly scenario?: PlayedScenario;
 }
 
+/** A Challenge may have no start computer (SCR-1671). */
+const isChallenge = (v: PlayedScenario | undefined): boolean => v?.challenge !== undefined;
+
 /**
  * Loads a scenario's files (named by the file list), validates the floor plan, the schemas, the
  * cross-file rules and the office (footprints, approaches, reachability), and returns the playable
@@ -166,7 +169,9 @@ export function loadWorld(reader: FileReader, list: LoadList, options: LoadOptio
   const startRoom = played?.player.startRoom;
   const own = forScenario(loaded.files, played);
   const files = played ? withPlayerName(own, played.player) : own;
-  problems.push(...checkWorld(files, indexPlan(plan)), ...checkAssets(files, options.asset));
+  const test = isChallenge(played);
+  problems.push(...checkWorld(files, indexPlan(plan), test));
+  problems.push(...checkAssets(files, options.asset));
   problems.push(...checkPlayed(files, options.scenario));
   problems.push(...checkImages(files, folderAssetOf(options)));
   problems.push(...checkAudio(files, folderAssetOf(options)));
@@ -176,7 +181,10 @@ export function loadWorld(reader: FileReader, list: LoadList, options: LoadOptio
   const layout = resolveLayout(files, plan);
   problems.push(...layout.problems);
   const base = compileBlueprint(plan, { now: options.now, appVersion: options.appVersion });
-  const office = buildOffice(base, plan, files, layout.furnishings, options.lazyFloors);
+  const office = buildOffice(base, plan, files, layout.furnishings, {
+    lazy: options.lazyFloors,
+    computerOptional: test,
+  });
   problems.push(...office.problems, ...checkStartRoom(files, office, options.scenario));
   if (problems.length > 0) return { world: undefined, problems };
   return {
@@ -247,7 +255,7 @@ export function checkReferences(
     }
     const bankDir = dirOf(list.paths.furnishingBank);
     const files = forScenario(loaded.files, v);
-    const links = checkWorld(files, indexPlan(check.plan));
+    const links = checkWorld(files, indexPlan(check.plan), v.challenge !== undefined);
     add(
       [
         ...checkScenarioNames(loaded.files, pkg.scenarios),
@@ -392,6 +400,8 @@ function checkStartRoom(
 ): WorldProblem[] {
   const room = scenario?.player.startRoom;
   if (!scenario || !room) return [];
+  // A Challenge without a computer starts at the blueprint's start point.
+  if (scenario.challenge && office.starts.length === 0) return [];
   if (office.starts.some((s) => s.floorId === room.floorId && s.spaceId === room.spaceId))
     return [];
   return [

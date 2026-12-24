@@ -19,7 +19,7 @@ import { overlayEsc, useCloseLock } from "./close-lock";
 import { HelpButton } from "./HelpButton";
 import { useTicker } from "./minigames/shared";
 import { TimerBar } from "./minigames/TimerBar";
-import { InsightHint, NoticedNote, OddsBar } from "./prompt-parts";
+import { InsightHint, NoticedNote, OddsBar, talkStakes } from "./prompt-parts";
 import { useModalKeys, useRun } from "./ww-hooks";
 import { choiceLetter, signed } from "./words";
 
@@ -293,7 +293,7 @@ function TalkQuestion({ run, id, onClose }: ViewProps): JSX.Element | null {
     >
       <WithWho run={run} id={id} />
       <p class="ww-tasks__meta" data-testid="talk-reward">
-        {start.conversationEp ?? 0} EP
+        {talkStakes(prompt, start.conversationEp ?? 0)}
       </p>
       <Asked
         question={prompt.question}
@@ -412,6 +412,10 @@ function quizChoices(
   }));
 }
 
+/** A Challenge gives every question the same time; elsewhere the words decide. */
+const quizSeconds = (run: WorkWeekRun, q: TriviaQuestion): number =>
+  run.challenge?.seconds ?? questionSeconds({ ...q, answers: q.choices.map((c) => c.text) });
+
 /** A quiz task, one question at a time, each against its own clock. */
 function TriviaQuestionView({ run, id, onClose }: ViewProps): JSX.Element | null {
   useRun(run);
@@ -456,7 +460,7 @@ function TriviaQuestionView({ run, id, onClose }: ViewProps): JSX.Element | null
         <Asked
           key={q.id}
           question={q.question}
-          seconds={questionSeconds({ ...q, answers: q.choices.map((c) => c.text) })}
+          seconds={quizSeconds(run, q)}
           answered={given !== undefined}
           onPick={pick}
           onTimeUp={() => {

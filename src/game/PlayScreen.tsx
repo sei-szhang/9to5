@@ -1225,6 +1225,12 @@ function fetchHandlers(
         ww.setModal({ t: "picture", id });
         return;
       }
+      // A Challenge's trophy ends the run, once its path is done (SCR-1670).
+      if (run?.trophyPath(id)) {
+        if (run.trophyReady(id)) ww.setModal({ t: "trophy", id });
+        else notify("Finish this path first.");
+        return;
+      }
       const used = run?.useObject(id);
       // A task played at this object opens here (SCR-570).
       if (used?.task) ww.setModal({ t: "task", id: used.task.id, atPlace: true });

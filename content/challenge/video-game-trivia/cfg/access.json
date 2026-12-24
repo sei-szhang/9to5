@@ -10,12 +10,37 @@
       "access": "unlocked"
     },
     {
-      "connectionId": "f1-door-level-select",
+      "connectionId": "f1-door-vault",
       "state": "closed",
       "access": "locked"
     },
     {
       "connectionId": "f1-door-tavern",
+      "state": "open",
+      "access": "unlocked"
+    },
+    {
+      "connectionId": "f1-door-keep",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-level-select",
+      "state": "open",
+      "access": "unlocked"
+    },
+    {
+      "connectionId": "f1-door-arena",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-workshop",
+      "state": "open",
+      "access": "unlocked"
+    },
+    {
+      "connectionId": "f1-door-studio",
       "state": "closed",
       "access": "locked"
     }

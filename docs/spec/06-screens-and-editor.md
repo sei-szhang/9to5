@@ -63,7 +63,8 @@ mouse or the keyboard is on it, or once tapped, and goes on leaving, on a press 
 or on Esc (which closes only the popup). The popup is not a dialog and stays on screen. Left of the
 icon are one button, **+** (enable) on a disabled perk and **−** (disable) on an enabled one, and
 under it a checkbox that equips an enabled perk and unequips the others of its tier.
-Disabled perks are grayed out; an equipped one has a green border. The start popup has no tree: at
+Disabled perks are grayed out; an equipped one has a green border. The character sheet's Perks tab
+shows the same tree and widens the sheet to the popup's width, so a tier's perks share a line. The start popup has no tree: at
 the top right, beside the characters (which scroll sideways when there are many), it shows the three
 equipped perks, one place per tier, empty places dashed; pointing at or pressing one tells what it
 does. Progress is wiped only in Settings > Data. In a run, perks add **Teleport** buttons to the map's popups, **Walk there** to the People directory, a

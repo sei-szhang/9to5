@@ -122,8 +122,12 @@ export function buildOffice(
   plan: Blueprint,
   files: WorldFiles,
   furnishings: readonly Furnishing[],
-  /** Check only the start computers' floors now; the rest on demand (Play, SCR-040). */
-  lazy = false,
+  options: {
+    /** Check only the start computers' floors now; the rest on demand (Play, SCR-040). */
+    readonly lazy?: boolean | undefined;
+    /** No start computer is fine: the run starts at the blueprint's start point (SCR-1671). */
+    readonly computerOptional?: boolean;
+  } = {},
 ): BuiltOffice {
   const k = resolveWorldScale(base).k;
   const pinned: BuildingSpec = { ...base, worldScale: k };
@@ -161,7 +165,10 @@ export function buildOffice(
       obstacles: [...f.obstacles, ...(extra.get(f.id) ?? [])],
     })),
   };
-  return checkWorld(spec, files, placed, npcs, lazy);
+  return checkWorld(spec, files, placed, npcs, {
+    lazy: options.lazy ?? false,
+    computerOptional: options.computerOptional ?? false,
+  });
 }
 
 /** NPCs face their room's center. */
@@ -182,6 +189,14 @@ const REACHED_KINDS = new Set(["workstation", "pickup"]);
 const isStartCandidate = (f: PlacedFurnishing): boolean =>
   f.canStart && f.def.kind === "workstation" && f.approach !== undefined;
 
+/** The blueprint's start point, when it is on `floorId`. */
+function entryPoint(spec: BuildingSpec, floorId: string): Vec2 | undefined {
+  const marker = spec.markers.spawn;
+  if (marker?.floorId !== floorId) return undefined;
+  const floor = toGameSpec(spec).floors.find((f) => f.id === floorId);
+  return floor && pixelToPlan(floor.transform, marker.position);
+}
+
 /** What the checks of one floor found. */
 interface FloorCheck {
   readonly problems: readonly WorldProblem[];
@@ -195,7 +210,7 @@ function checkWorld(
   files: WorldFiles,
   placed: readonly PlacedFurnishing[],
   npcs0: readonly PlacedNpc[],
-  lazy: boolean,
+  options: { readonly lazy: boolean; readonly computerOptional: boolean },
 ): BuiltOffice {
   const models = new FloorModelCache(spec);
   const checked = new Map<string, FloorCheck>();
@@ -220,13 +235,15 @@ function checkWorld(
     ...(files.pictures?.pictures ?? []).map((p) => p.floorId),
   ]);
   const startFloors = new Set(placed.filter(isStartCandidate).map((f) => f.floorId));
+  const entry = startFloors.size === 0 ? spec.markers.spawn?.floorId : undefined;
+  if (entry !== undefined) startFloors.add(entry);
   const floors = spec.floors.map((f) => f.id).filter((id) => busy.has(id));
   // In Play only the start computers' floors are built now; the rest wait for a visit (SCR-040).
-  const now = lazy ? floors.filter((id) => startFloors.has(id)) : floors;
+  const now = options.lazy ? floors.filter((id) => startFloors.has(id)) : floors;
   const results = now.map(check);
   const problems = results.flatMap((r) => r.problems);
   const starts = results.flatMap((r) => r.starts);
-  if (starts.length === 0)
+  if (starts.length === 0 && !options.computerOptional)
     problems.push({
       file: files.setup.files.furnishingLayout,
       id: undefined,
@@ -299,16 +316,15 @@ function checkFloor(
     (f) => isStartCandidate(f) && f.approach !== undefined && nav().canStand(f.approach),
   );
   const targets = reachTargets(spec, files, furnishings, npcs).filter((t) => t.floorId === floorId);
-  for (const s of starts) {
+  const origins = starts.map((s) => ({ at: s.approach, from: `the start computer "${s.id}"` }));
+  // Without a computer anywhere, everything is reached from where the run starts.
+  if (!placed.some(isStartCandidate))
+    origins.push({ at: entryPoint(spec, floorId), from: "the start point" });
+  for (const origin of origins) {
     for (const t of targets) {
-      if (!s.approach) continue;
-      if (!nav().find(s.approach, t.at).ok) {
-        problems.push({
-          file: t.file,
-          id: t.id,
-          message: `Not reachable from the start computer "${s.id}".`,
-        });
-      }
+      if (!origin.at) continue;
+      if (!nav().find(origin.at, t.at).ok)
+        problems.push({ file: t.file, id: t.id, message: `Not reachable from ${origin.from}.` });
     }
   }
   return { problems, npcs: new Map(npcs.map((c) => [c.placement.id, c])), starts };

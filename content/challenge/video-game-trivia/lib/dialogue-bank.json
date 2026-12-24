@@ -26,46 +26,13 @@
       ]
     },
     {
-      "id": "max-ambient",
-      "personId": "max",
+      "id": "dex-ambient",
+      "personId": "dex",
       "use": "ambient",
       "lines": [
         {
           "id": "line-1",
-          "text": "Beat the other two first."
-        }
-      ]
-    },
-    {
-      "id": "juno-ambient",
-      "personId": "juno",
-      "use": "ambient",
-      "lines": [
-        {
-          "id": "line-1",
-          "text": "Jump first, think later."
-        }
-      ]
-    },
-    {
-      "id": "ash-ambient",
-      "personId": "ash",
-      "use": "ambient",
-      "lines": [
-        {
-          "id": "line-1",
-          "text": "Ready when you are."
-        }
-      ]
-    },
-    {
-      "id": "vera-ambient",
-      "personId": "vera",
-      "use": "ambient",
-      "lines": [
-        {
-          "id": "line-1",
-          "text": "The last level of this room is me."
+          "text": "Fresh batteries. Go on."
         }
       ]
     },
@@ -92,13 +59,123 @@
       ]
     },
     {
+      "id": "isla-ambient",
+      "personId": "isla",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I map every cave."
+        }
+      ]
+    },
+    {
+      "id": "juno-ambient",
+      "personId": "juno",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Jump first, think later."
+        }
+      ]
+    },
+    {
+      "id": "ash-ambient",
+      "personId": "ash",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Ready when you are."
+        }
+      ]
+    },
+    {
+      "id": "cole-ambient",
+      "personId": "cole",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Check your corners."
+        }
+      ]
+    },
+    {
+      "id": "mina-ambient",
+      "personId": "mina",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Small teams, big ideas."
+        }
+      ]
+    },
+    {
+      "id": "theo-ambient",
+      "personId": "theo",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Every piece has a place."
+        }
+      ]
+    },
+    {
+      "id": "lena-ambient",
+      "personId": "lena",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "My city never floods. Twice."
+        }
+      ]
+    },
+    {
+      "id": "max-ambient",
+      "personId": "max",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Answer the other three first."
+        }
+      ]
+    },
+    {
       "id": "sol-ambient",
       "personId": "sol",
       "use": "ambient",
       "lines": [
         {
           "id": "line-1",
-          "text": "One last question stands between you and glory."
+          "text": "One last question before the hoard."
+        }
+      ]
+    },
+    {
+      "id": "vera-ambient",
+      "personId": "vera",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "The last level of this hall is me."
+        }
+      ]
+    },
+    {
+      "id": "orion-ambient",
+      "personId": "orion",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Last door on this side. Ready?"
         }
       ]
     },

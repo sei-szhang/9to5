@@ -5,147 +5,146 @@
   "buildingId": "fb-video-game-trivia",
   "placements": [
     {
-      "id": "start-desk",
-      "furnishingId": "desk-computer",
-      "floorId": "f1-hall",
-      "spaceId": "f1-entrance",
-      "yawDeg": 0,
-      "at": [
-        2.5,
-        1.4
-      ],
-      "canStart": true
-    },
-    {
-      "id": "entrance-plant",
+      "id": "crossroads-plant-1",
       "furnishingId": "plant",
       "floorId": "f1-hall",
-      "spaceId": "f1-entrance",
+      "spaceId": "f1-crossroads",
       "yawDeg": 0,
       "at": [
-        0.8,
-        7.2
+        14.6,
+        14.6
       ]
     },
     {
-      "id": "entrance-water",
-      "furnishingId": "water-fountain",
+      "id": "crossroads-plant-2",
+      "furnishingId": "plant",
       "floorId": "f1-hall",
-      "spaceId": "f1-entrance",
-      "yawDeg": 180,
+      "spaceId": "f1-crossroads",
+      "yawDeg": 0,
       "at": [
-        3,
-        7.2
+        21.4,
+        14.6
       ]
     },
     {
-      "id": "arcade-cab-a",
+      "id": "crossroads-plant-3",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-crossroads",
+      "yawDeg": 0,
+      "at": [
+        21.4,
+        21.4
+      ]
+    },
+    {
+      "id": "crossroads-plant-4",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-crossroads",
+      "yawDeg": 0,
+      "at": [
+        14.6,
+        21.4
+      ]
+    },
+    {
+      "id": "arcade-cab-0a",
       "furnishingId": "game-stapler-timing",
       "floorId": "f1-hall",
       "spaceId": "f1-arcade",
-      "yawDeg": 0,
+      "yawDeg": 270,
       "at": [
-        7.4,
-        0.8
+        14.6,
+        12.8
       ]
     },
     {
-      "id": "arcade-cab-b",
+      "id": "arcade-cab-0b",
+      "furnishingId": "game-stapler-timing",
+      "floorId": "f1-hall",
+      "spaceId": "f1-arcade",
+      "yawDeg": 90,
+      "at": [
+        21.4,
+        12.8
+      ]
+    },
+    {
+      "id": "arcade-cab-1a",
       "furnishingId": "game-meeting-memory",
       "floorId": "f1-hall",
       "spaceId": "f1-arcade",
-      "yawDeg": 0,
+      "yawDeg": 270,
       "at": [
-        9,
-        0.8
+        14.6,
+        10.4
       ]
     },
     {
-      "id": "arcade-cab-c",
+      "id": "arcade-cab-1b",
+      "furnishingId": "game-meeting-memory",
+      "floorId": "f1-hall",
+      "spaceId": "f1-arcade",
+      "yawDeg": 90,
+      "at": [
+        21.4,
+        10.4
+      ]
+    },
+    {
+      "id": "arcade-cab-2a",
       "furnishingId": "game-calendar-tetris",
       "floorId": "f1-hall",
       "spaceId": "f1-arcade",
-      "yawDeg": 0,
+      "yawDeg": 270,
       "at": [
-        10.6,
-        0.8
+        14.6,
+        8.2
       ]
     },
     {
-      "id": "arcade-cab-d",
+      "id": "arcade-cab-2b",
+      "furnishingId": "game-calendar-tetris",
+      "floorId": "f1-hall",
+      "spaceId": "f1-arcade",
+      "yawDeg": 90,
+      "at": [
+        21.4,
+        8.2
+      ]
+    },
+    {
+      "id": "vault-cab-a",
       "furnishingId": "game-copier-jam",
       "floorId": "f1-hall",
-      "spaceId": "f1-arcade",
+      "spaceId": "f1-vault",
+      "yawDeg": 270,
+      "at": [
+        14.6,
+        3.5
+      ]
+    },
+    {
+      "id": "vault-cab-b",
+      "furnishingId": "game-copier-jam",
+      "floorId": "f1-hall",
+      "spaceId": "f1-vault",
+      "yawDeg": 90,
+      "at": [
+        21.4,
+        3.5
+      ]
+    },
+    {
+      "id": "arcade-trophy",
+      "furnishingId": "trophy",
+      "floorId": "f1-hall",
+      "spaceId": "f1-vault",
       "yawDeg": 0,
       "at": [
-        12.2,
-        0.8
-      ]
-    },
-    {
-      "id": "arcade-cab-e",
-      "furnishingId": "game-stapler-timing",
-      "floorId": "f1-hall",
-      "spaceId": "f1-arcade",
-      "yawDeg": 180,
-      "at": [
-        7.4,
-        7.2
-      ]
-    },
-    {
-      "id": "arcade-cab-f",
-      "furnishingId": "game-calendar-tetris",
-      "floorId": "f1-hall",
-      "spaceId": "f1-arcade",
-      "yawDeg": 180,
-      "at": [
-        9,
-        7.2
-      ]
-    },
-    {
-      "id": "level-plant-a",
-      "furnishingId": "plant",
-      "floorId": "f1-hall",
-      "spaceId": "f1-level-select",
-      "yawDeg": 0,
-      "at": [
-        16.8,
-        0.8
-      ]
-    },
-    {
-      "id": "level-plant-b",
-      "furnishingId": "plant",
-      "floorId": "f1-hall",
-      "spaceId": "f1-level-select",
-      "yawDeg": 0,
-      "at": [
-        25.2,
-        0.8
-      ]
-    },
-    {
-      "id": "level-plant-c",
-      "furnishingId": "plant",
-      "floorId": "f1-hall",
-      "spaceId": "f1-level-select",
-      "yawDeg": 0,
-      "at": [
-        16.8,
-        7.2
-      ]
-    },
-    {
-      "id": "level-bunting",
-      "furnishingId": "bunting",
-      "floorId": "f1-hall",
-      "spaceId": "f1-level-select",
-      "yawDeg": 0,
-      "at": [
-        21,
-        0.4
+        18,
+        1
       ]
     },
     {
@@ -153,10 +152,10 @@
       "furnishingId": "conference-table",
       "floorId": "f1-hall",
       "spaceId": "f1-tavern",
-      "yawDeg": 0,
+      "yawDeg": 90,
       "at": [
-        30,
-        1.6
+        27.6,
+        15.7
       ]
     },
     {
@@ -164,21 +163,263 @@
       "furnishingId": "conference-table",
       "floorId": "f1-hall",
       "spaceId": "f1-tavern",
-      "yawDeg": 0,
+      "yawDeg": 90,
       "at": [
-        30,
-        6.4
+        27.6,
+        20.3
       ]
     },
     {
-      "id": "tavern-plant",
-      "furnishingId": "plant",
+      "id": "tavern-cart",
+      "furnishingId": "game-coffee-run",
+      "floorId": "f1-hall",
+      "spaceId": "f1-tavern",
+      "yawDeg": 180,
+      "at": [
+        23.2,
+        21.3
+      ]
+    },
+    {
+      "id": "tavern-ledger",
+      "furnishingId": "game-inbox-sort",
       "floorId": "f1-hall",
       "spaceId": "f1-tavern",
       "yawDeg": 0,
       "at": [
-        35.2,
-        0.8
+        23.2,
+        14.7
+      ]
+    },
+    {
+      "id": "keep-table",
+      "furnishingId": "conference-table",
+      "floorId": "f1-hall",
+      "spaceId": "f1-keep",
+      "yawDeg": 90,
+      "at": [
+        35,
+        20.3
+      ]
+    },
+    {
+      "id": "keep-plant-a",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-keep",
+      "yawDeg": 90,
+      "at": [
+        35.4,
+        14.6
+      ]
+    },
+    {
+      "id": "quest-trophy",
+      "furnishingId": "trophy",
+      "floorId": "f1-hall",
+      "spaceId": "f1-keep",
+      "yawDeg": 90,
+      "at": [
+        35,
+        18
+      ]
+    },
+    {
+      "id": "level-bunting-a",
+      "furnishingId": "bunting",
+      "floorId": "f1-hall",
+      "spaceId": "f1-level-select",
+      "yawDeg": 180,
+      "at": [
+        20.25,
+        27.6
+      ]
+    },
+    {
+      "id": "level-bunting-b",
+      "furnishingId": "bunting",
+      "floorId": "f1-hall",
+      "spaceId": "f1-level-select",
+      "yawDeg": 180,
+      "at": [
+        15.75,
+        27.6
+      ]
+    },
+    {
+      "id": "level-plant-a",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-level-select",
+      "yawDeg": 180,
+      "at": [
+        21.4,
+        22.8
+      ]
+    },
+    {
+      "id": "level-plant-b",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-level-select",
+      "yawDeg": 180,
+      "at": [
+        14.6,
+        22.8
+      ]
+    },
+    {
+      "id": "arena-bunting-a",
+      "furnishingId": "bunting",
+      "floorId": "f1-hall",
+      "spaceId": "f1-arena",
+      "yawDeg": 180,
+      "at": [
+        20,
+        35.6
+      ]
+    },
+    {
+      "id": "arena-bunting-b",
+      "furnishingId": "bunting",
+      "floorId": "f1-hall",
+      "spaceId": "f1-arena",
+      "yawDeg": 180,
+      "at": [
+        16,
+        35.6
+      ]
+    },
+    {
+      "id": "arena-rack-a",
+      "furnishingId": "game-cable-connect",
+      "floorId": "f1-hall",
+      "spaceId": "f1-arena",
+      "yawDeg": 90,
+      "at": [
+        21.4,
+        30.2
+      ]
+    },
+    {
+      "id": "arena-rack-b",
+      "furnishingId": "game-cable-connect",
+      "floorId": "f1-hall",
+      "spaceId": "f1-arena",
+      "yawDeg": 270,
+      "at": [
+        14.6,
+        30.2
+      ]
+    },
+    {
+      "id": "action-trophy",
+      "furnishingId": "trophy",
+      "floorId": "f1-hall",
+      "spaceId": "f1-arena",
+      "yawDeg": 180,
+      "at": [
+        18,
+        35
+      ]
+    },
+    {
+      "id": "workshop-board-a",
+      "furnishingId": "game-sudoku",
+      "floorId": "f1-hall",
+      "spaceId": "f1-workshop",
+      "yawDeg": 180,
+      "at": [
+        10.5,
+        21.4
+      ]
+    },
+    {
+      "id": "workshop-board-b",
+      "furnishingId": "game-sudoku",
+      "floorId": "f1-hall",
+      "spaceId": "f1-workshop",
+      "yawDeg": 0,
+      "at": [
+        10.5,
+        14.6
+      ]
+    },
+    {
+      "id": "workshop-desk",
+      "furnishingId": "desk",
+      "floorId": "f1-hall",
+      "spaceId": "f1-workshop",
+      "yawDeg": 270,
+      "at": [
+        8.2,
+        20.6
+      ]
+    },
+    {
+      "id": "workshop-plant",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-workshop",
+      "yawDeg": 270,
+      "at": [
+        7.8,
+        14.6
+      ]
+    },
+    {
+      "id": "studio-desk-a",
+      "furnishingId": "game-spot-the-typo",
+      "floorId": "f1-hall",
+      "spaceId": "f1-studio",
+      "yawDeg": 180,
+      "at": [
+        5,
+        21.3
+      ]
+    },
+    {
+      "id": "studio-desk-b",
+      "furnishingId": "desk",
+      "floorId": "f1-hall",
+      "spaceId": "f1-studio",
+      "yawDeg": 270,
+      "at": [
+        1.4,
+        15
+      ]
+    },
+    {
+      "id": "studio-fridge",
+      "furnishingId": "refrigerator",
+      "floorId": "f1-hall",
+      "spaceId": "f1-studio",
+      "yawDeg": 270,
+      "at": [
+        0.8,
+        21.3
+      ]
+    },
+    {
+      "id": "studio-plant",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-studio",
+      "yawDeg": 270,
+      "at": [
+        6,
+        14.6
+      ]
+    },
+    {
+      "id": "studio-trophy",
+      "furnishingId": "trophy",
+      "floorId": "f1-hall",
+      "spaceId": "f1-studio",
+      "yawDeg": 270,
+      "at": [
+        1,
+        18
       ]
     }
   ]

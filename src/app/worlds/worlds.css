@@ -623,3 +623,8 @@
   stroke-width: 1.4;
   vertical-align: 0.02em;
 }
+
+/* An open "i" at the foot of the table has room below it, not a scroll bar (SCR-1680). */
+.scn-table-wrap:has(.ui-infotip:hover, .ui-infotip:focus-within, .ui-infotip[data-open="true"]) {
+  padding-bottom: 7rem;
+}

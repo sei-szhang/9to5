@@ -193,6 +193,17 @@
         1.9,
         1.2
       ]
+    },
+    {
+      "id": "trophy",
+      "furnishingId": "trophy",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "yawDeg": 0,
+      "at": [
+        7.3,
+        0.8
+      ]
     }
   ]
 }

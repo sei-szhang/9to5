@@ -17,6 +17,7 @@
         "goal": "Meet everyone and filter the People menu."
       },
       "config": {
+        "access": "cfg/access.json",
         "setup": "cfg/setup.json",
         "furnishingLayout": "cfg/furnishings.json",
         "playerSchedule": "cfg/player-schedule-setup.json",

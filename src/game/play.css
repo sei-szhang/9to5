@@ -1069,6 +1069,10 @@
   width: min(40rem, 92%);
   height: min(640px, 92%);
 }
+/* The perk tree gets the room to lay three perks of a tier on one line, as in Customize (SCR-1682). */
+.computer__screen.charsheet:has(.perks) {
+  width: min(58rem, 92%);
+}
 .charsheet__body {
   display: grid;
   align-content: start;

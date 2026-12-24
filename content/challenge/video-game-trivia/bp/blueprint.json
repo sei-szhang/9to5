@@ -8,7 +8,7 @@
     "scale": {
       "method": "dimension",
       "estimated": false,
-      "notes": "Synthetic 36 m by 8 m hall: four rooms in a row."
+      "notes": "Synthetic 36 m by 36 m \"+\": a start room with a path of two rooms on each side."
     },
     "wallHeightM": 3.0,
     "floorToFloorM": 3.6
@@ -27,93 +27,195 @@
           "thicknessM": 0.25,
           "points": [
             [
-              0,
+              14,
               0
+            ],
+            [
+              22,
+              0
+            ],
+            [
+              22,
+              14
             ],
             [
               36,
-              0
+              14
             ],
             [
               36,
-              8
+              22
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              22,
+              36
+            ],
+            [
+              14,
+              36
+            ],
+            [
+              14,
+              22
             ],
             [
               0,
-              8
+              22
             ],
             [
               0,
+              14
+            ],
+            [
+              14,
+              14
+            ],
+            [
+              14,
               0
             ]
           ]
         },
         {
-          "id": "f1-wall-6",
+          "id": "f1-wall-arcade-entry",
           "kind": "interior",
           "points": [
             [
-              6,
-              0
+              14,
+              14
             ],
             [
-              6,
-              8
+              22,
+              14
             ]
           ]
         },
         {
-          "id": "f1-wall-16",
+          "id": "f1-wall-arcade-mid",
           "kind": "interior",
           "points": [
             [
-              16,
-              0
+              14,
+              7
             ],
             [
-              16,
-              8
+              22,
+              7
             ]
           ]
         },
         {
-          "id": "f1-wall-26",
+          "id": "f1-wall-quest-entry",
           "kind": "interior",
           "points": [
             [
-              26,
-              0
+              22,
+              14
             ],
             [
-              26,
-              8
+              22,
+              22
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-quest-mid",
+          "kind": "interior",
+          "points": [
+            [
+              29,
+              14
+            ],
+            [
+              29,
+              22
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-action-entry",
+          "kind": "interior",
+          "points": [
+            [
+              22,
+              22
+            ],
+            [
+              14,
+              22
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-action-mid",
+          "kind": "interior",
+          "points": [
+            [
+              22,
+              29
+            ],
+            [
+              14,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-studio-entry",
+          "kind": "interior",
+          "points": [
+            [
+              14,
+              22
+            ],
+            [
+              14,
+              14
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-studio-mid",
+          "kind": "interior",
+          "points": [
+            [
+              7,
+              22
+            ],
+            [
+              7,
+              14
             ]
           ]
         }
       ],
       "spaces": [
         {
-          "id": "f1-entrance",
+          "id": "f1-crossroads",
           "kind": "room",
-          "name": "Entrance",
-          "label": "Entrance",
+          "name": "The Crossroads",
+          "label": "Start",
           "type": "office",
           "polygon": [
             [
-              0,
-              0
+              14,
+              14
             ],
             [
-              6,
-              0
+              22,
+              14
             ],
             [
-              6,
-              8
+              22,
+              22
             ],
             [
-              0,
-              8
+              14,
+              22
             ]
           ]
         },
@@ -121,49 +223,49 @@
           "id": "f1-arcade",
           "kind": "room",
           "name": "The Arcade",
-          "label": "The Arcade",
+          "label": "Arcade",
           "type": "office",
           "polygon": [
             [
-              6,
-              0
+              14,
+              7
             ],
             [
-              16,
-              0
+              22,
+              7
             ],
             [
-              16,
-              8
+              22,
+              14
             ],
             [
-              6,
-              8
+              14,
+              14
             ]
           ]
         },
         {
-          "id": "f1-level-select",
+          "id": "f1-vault",
           "kind": "room",
-          "name": "The Level Select",
-          "label": "The Level Select",
+          "name": "The High Score Vault",
+          "label": "Vault",
           "type": "office",
           "polygon": [
             [
-              16,
+              14,
               0
             ],
             [
-              26,
+              22,
               0
             ],
             [
-              26,
-              8
+              22,
+              7
             ],
             [
-              16,
-              8
+              14,
+              7
             ]
           ]
         },
@@ -171,24 +273,149 @@
           "id": "f1-tavern",
           "kind": "room",
           "name": "The Tavern",
-          "label": "The Tavern",
+          "label": "Tavern",
           "type": "office",
           "polygon": [
             [
-              26,
-              0
+              22,
+              14
+            ],
+            [
+              29,
+              14
+            ],
+            [
+              29,
+              22
+            ],
+            [
+              22,
+              22
+            ]
+          ]
+        },
+        {
+          "id": "f1-keep",
+          "kind": "room",
+          "name": "The Dragon's Keep",
+          "label": "Keep",
+          "type": "office",
+          "polygon": [
+            [
+              29,
+              14
             ],
             [
               36,
-              0
+              14
             ],
             [
               36,
-              8
+              22
             ],
             [
-              26,
-              8
+              29,
+              22
+            ]
+          ]
+        },
+        {
+          "id": "f1-level-select",
+          "kind": "room",
+          "name": "The Level Select",
+          "label": "Levels",
+          "type": "office",
+          "polygon": [
+            [
+              14,
+              22
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              22,
+              29
+            ],
+            [
+              14,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-arena",
+          "kind": "room",
+          "name": "The Boss Arena",
+          "label": "Arena",
+          "type": "office",
+          "polygon": [
+            [
+              14,
+              29
+            ],
+            [
+              22,
+              29
+            ],
+            [
+              22,
+              36
+            ],
+            [
+              14,
+              36
+            ]
+          ]
+        },
+        {
+          "id": "f1-workshop",
+          "kind": "room",
+          "name": "The Puzzle Workshop",
+          "label": "Puzzles",
+          "type": "office",
+          "polygon": [
+            [
+              7,
+              14
+            ],
+            [
+              14,
+              14
+            ],
+            [
+              14,
+              22
+            ],
+            [
+              7,
+              22
+            ]
+          ]
+        },
+        {
+          "id": "f1-studio",
+          "kind": "room",
+          "name": "The Indie Studio",
+          "label": "Indie",
+          "type": "office",
+          "polygon": [
+            [
+              0,
+              14
+            ],
+            [
+              7,
+              14
+            ],
+            [
+              7,
+              22
+            ],
+            [
+              0,
+              22
             ]
           ]
         }
@@ -198,39 +425,104 @@
           "id": "f1-door-arcade",
           "kind": "door",
           "at": [
-            6,
-            4
+            18,
+            14
           ],
           "width": 1.2,
           "connects": [
-            "f1-entrance",
+            "f1-crossroads",
             "f1-arcade"
           ]
         },
         {
-          "id": "f1-door-level-select",
+          "id": "f1-door-vault",
           "kind": "door",
           "at": [
-            16,
-            4
+            18,
+            7
           ],
           "width": 1.2,
           "connects": [
             "f1-arcade",
-            "f1-level-select"
+            "f1-vault"
           ]
         },
         {
           "id": "f1-door-tavern",
           "kind": "door",
           "at": [
-            26,
-            4
+            22,
+            18
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-crossroads",
+            "f1-tavern"
+          ]
+        },
+        {
+          "id": "f1-door-keep",
+          "kind": "door",
+          "at": [
+            29,
+            18
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-tavern",
+            "f1-keep"
+          ]
+        },
+        {
+          "id": "f1-door-level-select",
+          "kind": "door",
+          "at": [
+            18,
+            22
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-crossroads",
+            "f1-level-select"
+          ]
+        },
+        {
+          "id": "f1-door-arena",
+          "kind": "door",
+          "at": [
+            18,
+            29
           ],
           "width": 1.2,
           "connects": [
             "f1-level-select",
-            "f1-tavern"
+            "f1-arena"
+          ]
+        },
+        {
+          "id": "f1-door-workshop",
+          "kind": "door",
+          "at": [
+            14,
+            18
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-crossroads",
+            "f1-workshop"
+          ]
+        },
+        {
+          "id": "f1-door-studio",
+          "kind": "door",
+          "at": [
+            7,
+            18
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-workshop",
+            "f1-studio"
           ]
         }
       ],
@@ -244,10 +536,10 @@
     {
       "floor": "f1-hall",
       "at": [
-        3,
-        4
+        18,
+        18
       ],
-      "name": "Entrance"
+      "name": "The Crossroads"
     }
   ],
   "uncertain": []

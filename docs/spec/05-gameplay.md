@@ -65,18 +65,22 @@ A scenario with a `challenge` field (doc 04) is a test with a few lives, played 
 
 - **No day clock.** The time stays at 9:00 and the clock bar is not shown, so nothing expires.
 - **Quiz NPCs.** An NPC's task has no offer to accept and no deadline: the dialog (titled **Quiz**)
-  has **Start**, which asks the question or opens the minigame.
+  has **Start**, which asks the question or opens the minigame. A question gives `seconds`.
 - **Misses.** A wrong answer, a timer that runs out (no answer is picked), a minigame not solved and
-  **Abandon** each take `missCost` Reputation. An abandoned task counts as answered, so its room
-  can still be finished.
+  **Abandon** each take `missCost` Reputation, counted over the whole run. An abandoned task counts
+  as answered, so its room can still be finished.
 - **None of:** Help, perks, hints, auto play, the social test, the AI chat bonus, Leave Work.
 - **Fresh questions.** Each attempt, **Try again** included, draws anew, asks none twice in a run
   while the pool lasts, and puts the answers in a new order.
-- **The end.** Below the minimum the run is over and scores nothing. Finishing `finalTask` with a
-  life left wins: PP is paid once (`pp.max` less `pp.perMiss` for each miss), and tasks pay none.
-  Either way the results open when the dialog is closed, with no walk back to the computer. They
-  show rooms (epics) finished, right answers, misses, PP and the EP banked, with **Try again** and
-  **End run**. Only a win beats the scenario.
+- **PP.** Each right answer pays `ppPerRight` at once. Tasks pay their EP as usual.
+- **Trophy.** Once a path's `finalTask` is answered, right or wrong, its trophy shows a "!". Using
+  it asks **End run** or **Keep playing**, and says more PP waits while a path is unfinished. Before
+  that it only says the path is not finished.
+- **The end.** Below the minimum the run is over. It keeps its PP for the record, banks no EP and
+  does not beat the scenario. **End run** at a trophy wins. The results open with no walk back to a
+  computer: paths finished, right answers, misses, PP and the EP banked, with **Try again** and
+  **End run**.
+- **No computer needed.** Without a start computer the run starts at the blueprint's start point.
 - The start popup says how many misses are allowed, in place of the day and the first-time hint.
 
 ## 2. Scores
@@ -212,7 +216,8 @@ Expiry and abandonment pay nothing.
 **Timed questions.** A quiz question, a work talk, a social question and a meeting's reputation
 question each sit behind a **Start** button, wherever they are offered, and open in a window of their
 own on top of that one; closing it goes back to where the player was (the NPC's dialog, the
-task list, the meeting, the task window). A quiz is asked one question at a time. While a question is
+task list, the meeting, the task window). Before a work talk that can change Reputation, the NPC's
+dialog and the window say "Your reputation is on the line!"; one that cannot shows its EP instead. A quiz is asked one question at a time. While a question is
 unanswered a time bar runs and the window cannot be closed: Esc and the window hotkeys do nothing,
 and the only way out is **Abandon** (a hold button). The time is the question's `seconds` (5–120),
 else 10 s plus 0.4 s a word of question and answers, held within 15–60 s. When it ends, one of the

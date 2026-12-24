@@ -257,11 +257,14 @@ adjustment, is below it is an error. A perk that raises the start does not count
 ### Challenge scenarios
 
 A scenario with `challenge` is a Challenge (doc 05 §1): `missCost` (1 to 100) is the Reputation a
-miss takes, `finalTask` the task whose end wins, and `pp` (`max`, `perMiss`, each up to 1000) what
-winning pays: `max` less `perMiss` for each miss, never below 0. The lives are the scenario's start
-Reputation and `minReputation`. Its world has 1 day, an NPC offers `finalTask`, and it names no
-Perks element; each of these is an error otherwise. Shipped Challenge worlds are in
-`content/challenge/`, where every trivia question has a `sourceUrl` (a test checks it).
+miss takes, `seconds` (5 to 120) the time for each quiz question, `ppPerRight` (0 to 100) the PP of
+a right answer or solved minigame, and `paths` the ways through, each a `finalTask` and a `trophy`
+(a furnishing placement). The lives are the scenario's start Reputation and `minReputation`. Its
+world has 1 day, an NPC offers every `finalTask`, every `trophy` exists, and it names no Perks
+element; each of these is an error otherwise. A Challenge's layout may have no `canStart`
+workstation: the run then starts at the blueprint's start point. A trivia question's `difficulty`
+is optional. Shipped Challenge worlds are in `content/challenge/`, where every trivia question has
+a `sourceUrl` (a test checks it).
 
 ### Locked scenarios
 
@@ -658,4 +661,4 @@ Check a package with the World Inspector, which lists every problem.
 
 ## Test worlds
 
-Besides the Full World Test, `content/test/` holds one small "Test: …" world per feature (`test-*/`). Each carries only what its feature needs, and all of it can be tried from the first morning; a timed unlock is on Monday morning, and its `days` ends on the last day with something new to try (most end on Monday). They ask for as little walking as possible: the people, objects and rewards a feature needs are in the starting room, unless leaving it is the feature itself (locked doors and floors, floor changes, walking NPCs, meetings). They use the Full World Test building: its ground floor alone, or all floors where the feature needs them (`test/e2e/play-presets.test.ts` checks the walls and rooms match). The format asks for at least one NPC, work-talk prompt, task and quiz question, so a world that uses none of one keeps a single quiet one. A change to a built-in world sets `modified` in its `.world` to the current time (a full ISO timestamp), so the lobby shows "Updated" until it is played again.
+Besides the Full World Test, `content/test/` holds one small "Test: …" world per feature (`test-*/`). Each carries only what its feature needs, and all of it can be tried from the first morning; a timed unlock is on Monday morning, and its `days` ends on the last day with something new to try (most end on Monday). They ask for as little walking as possible: the people, objects and rewards a feature needs are in the starting room, unless leaving it is the feature itself (locked doors and floors, floor changes, walking NPCs, meetings). Where everything is in the starting room, its door is locked until 16:59 on the last day (a lock on a start room needs an unlock time). Perks and Collectibles stay open: exploring is part of what they test. They use the Full World Test building: its ground floor alone, or all floors where the feature needs them (`test/e2e/play-presets.test.ts` checks the walls and rooms match). The format asks for at least one NPC, work-talk prompt, task and quiz question, so a world that uses none of one keeps a single quiet one. A change to a built-in world sets `modified` in its `.world` to the current time (a full ISO timestamp), so the lobby shows "Updated" until it is played again.

@@ -1,7 +1,6 @@
 # Challenge worlds: design
 
-- **Status:** built (SCR-1630). The points under [Open questions](#open-questions) were built as
-  proposed and can still change. A brief for writing one with an AI is in
+- **Status:** built (SCR-1630, four paths SCR-1670). A brief for writing one with an AI is in
   [challenge-brief.md](challenge-brief.md).
 - **First world:** the Video Game Trivia Challenge (`content/challenge/video-game-trivia/`).
 - **Folder:** `content/challenge/<name>/`, shown under the **Challenge** filter.
@@ -14,7 +13,7 @@ you do not, in one short sitting.
 
 | Themed world                           | Challenge world                         |
 | -------------------------------------- | --------------------------------------- |
-| A workplace and a story                | A string of rooms                       |
+| A workplace and a story                | Paths of rooms                          |
 | A five-day week                        | One sitting                             |
 | Help, perks, hints and auto play       | None of them                            |
 | A wrong answer costs some points       | A wrong answer costs one of a few lives |
@@ -22,56 +21,48 @@ you do not, in one short sitting.
 
 ## How it plays
 
-- The building is a row of rooms, with a locked door between each and the next.
-- Each room has a few quiz NPCs and one **master**.
-- Answer every quiz NPC's question, and the master offers a **boss question**, a harder one.
-- Once the boss question is answered, the door to the next room opens.
-- The run is won after the last master.
+- The run starts in a room with one door per **path**. Each path has its own subject, rooms, people
+  and decor, and the wall beside its door shows what is behind it.
+- A path is a few quiz NPCs, a locked door, more quiz NPCs and a **master**, whose boss question
+  comes last. Its **trophy** stands behind the master.
+- Every path is open from the start, in any order, and a run may play them all.
+- There is no start computer: the run starts in the middle of the first room.
 
 ### Misses
 
 Reputation is the life bar. A **miss** takes some of it away, and when it falls below the scenario's
-minimum the run is over. The red tick on the Reputation bar shows where that is, and the player's
-face shows how close it is.
-
-A miss is a wrong answer, a timer that runs out, or an abandoned question. A missed boss question
-costs the same, and the door still opens if you have a life left. With a start of 50 and 10 lost per
-miss, the scenarios differ only in their minimum:
-
-| Scenario (proposed names) | Minimum | Misses survived | The miss that ends it |
-| ------------------------- | ------- | --------------- | --------------------- |
-| Contender                 | 30      | 2               | third                 |
-| Expert                    | 40      | 1               | second                |
-| Sudden death              | 50      | 0               | first                 |
-
-Harder scenarios may also draw harder questions. The proposal is that Expert opens after Contender
-is beaten, and Sudden death after Expert.
+minimum the run is over. Misses count across the whole run, so going on to another path for more
+points is a real risk. A miss is a wrong answer, a timer that runs out, or an abandoned question.
 
 A timeout must be a miss here. Elsewhere in the game an answer is picked at random when time runs
-out, and a lucky pick would spoil sudden death.
+out, and a lucky pick would spoil the test.
 
-### Score
+### Time
 
-PP is awarded once, at the end of a run that is won: the fewer the misses, the higher. A world may
-add optional extra questions, off the main path, and then the score counts right answers, so that
-looking for more pays. A lost run scores nothing. The results show how far you got.
+The scenarios differ only in the seconds each question gives, never in how hard the questions are:
+difficulty is a matter of who is asked. Each scenario opens the next.
+
+### Score and the end
+
+Each right answer pays PP at once, so the PP record is the high score. Once a path's last question
+is answered, its trophy can be taken: that ends the run and wins it, and the dialog says when other
+paths still have PP to earn. A run that ends on a miss keeps its PP but does not count as beaten.
 
 ## The first world: Video Game Trivia Challenge
 
-| Room             | Theme                                         | Who is there                 |
-| ---------------- | --------------------------------------------- | ---------------------------- |
-| Entrance         | The rules, and the computer the run starts at | Nobody to beat               |
-| The Arcade       | Arcade and early console games                | Quiz NPCs and a master       |
-| The Level Select | Platformers and action games                  | Quiz NPCs and a master       |
-| The Tavern       | Role-playing and online games                 | Quiz NPCs and a final master |
+Three misses are allowed and the fourth ends the run. Steady gives 30 seconds a question, Quick 20,
+Lightning 12.
 
-The entrance has an open door to the first room. The other doors are locked. Room themes and the
-number of rooms are a starting proposal; a later world, or a later scenario, can swap in puzzle,
-strategy, racing or sports games.
+| Path (side)                  | Rooms                                 | Subjects                               |
+| ---------------------------- | ------------------------------------- | -------------------------------------- |
+| Arcade and retro (north)     | The Arcade, The High Score Vault      | Arcade, early consoles, handhelds      |
+| Role-playing and adventure   | The Tavern, The Dragon's Keep         | RPGs, online worlds, adventure games   |
+| Action and shooters (south)  | The Level Select, The Boss Arena      | Platformers, action, shooters          |
+| Indie, puzzle and simulation | The Puzzle Workshop, The Indie Studio | Indie games, puzzle games, simulations |
 
-Each quiz NPC asks from their own part of the room's theme, so one room does not repeat itself.
-Characters, rooms and art are original: the world names real games in its questions and copies
-nothing from them.
+Each path's master asks about the people who made its games. No path needs another, so a player who
+never saw an arcade can win on any of the other three. Characters, rooms and art are original: the
+world names real games in its questions and copies nothing from them.
 
 ## Questions
 
@@ -99,7 +90,7 @@ AI gets trivia wrong, and a wrong answer key costs a player a life. No question 
 ## Beyond video games
 
 The same shape works for any subject: history, science, geography, film, music, sport. A new world
-is a new set of rooms and a new question bank. Public figures may be asked about, within the
+is a new set of paths and a new question bank. Public figures may be asked about, within the
 rule under [Questions](#questions).
 
 It works for **minigames** too. Each quiz NPC gives a minigame, the master a hard one, and a miss
@@ -110,10 +101,10 @@ write or check, and speed can raise the score.
 
 | Need                                  | Existing feature ([world format](../spec/04-world-format.md))                               |
 | ------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Rooms behind locked doors             | The blueprint and the Access file                                                           |
+| Paths behind locked doors             | The blueprint and the Access file                                                           |
 | A door that opens when a room is done | An epic per room. Its `unlock` needs only that its tasks were answered, right or wrong      |
-| A master who waits for the others     | The boss task `requires` the other tasks of the room, and its offer stays hidden until then |
-| Questions by theme and difficulty     | Trivia bank categories, and a task that draws from one                                      |
+| A master who waits for the others     | The boss task `requires` the other tasks of the path, and its offer stays hidden until then |
+| Questions by subject                  | Trivia bank categories, and a task that draws from one                                      |
 | Lives                                 | The scenario's starting Reputation and `minReputation`                                      |
 | Harder scenarios that unlock          | A scenario's `requires`                                                                     |
 | No perks                              | A scenario without a Perks element                                                          |
@@ -121,14 +112,8 @@ write or check, and speed can raise the score.
 ## How it is built
 
 One sitting is a world with one day (`days` in the `.world`). A scenario becomes a Challenge with
-its `challenge` field (`missCost`, `finalTask`, `pp`; [world format](../spec/04-world-format.md));
-the rules it switches on are in [gameplay](../spec/05-gameplay.md). The world itself is configuration
-only ([how a world gets made](README.md#how-a-world-gets-made)).
-
-Not built, because the first world does not use it: optional extra questions and a score of right
-answers, and harder questions for the harder scenarios (all three draw from the same pools).
-
-## Open questions
-
-1. **Names and unlocking** of the harder scenarios, as proposed above.
-2. **Size:** how many rooms and quiz NPCs make one sitting. Start with the table above and play it.
+its `challenge` field (`missCost`, `seconds`, `ppPerRight`, `paths`;
+[world format](../spec/04-world-format.md)); the rules it switches on are in
+[gameplay](../spec/05-gameplay.md). Another Challenge reuses all of it: a path is named by its last
+task and its trophy, and a layout without a start computer starts at the blueprint's start point.
+The world itself is configuration only ([how a world gets made](README.md#how-a-world-gets-made)).

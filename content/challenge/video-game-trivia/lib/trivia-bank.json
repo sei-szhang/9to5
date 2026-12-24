@@ -5,7 +5,7 @@
   "categories": [
     {
       "id": "arcade",
-      "label": "Arcade and early consoles",
+      "label": "Arcade and retro",
       "subcategories": [
         {
           "id": "arcade-classics",
@@ -16,14 +16,40 @@
           "label": "Early consoles"
         },
         {
-          "id": "arcade-boss",
-          "label": "Arcade boss"
+          "id": "handhelds",
+          "label": "Handhelds"
+        },
+        {
+          "id": "arcade-makers",
+          "label": "Arcade makers"
         }
       ]
     },
     {
-      "id": "level-select",
-      "label": "Platformers and action",
+      "id": "quest",
+      "label": "Role-playing and adventure",
+      "subcategories": [
+        {
+          "id": "rpg",
+          "label": "Role-playing games"
+        },
+        {
+          "id": "online",
+          "label": "Online worlds"
+        },
+        {
+          "id": "adventure",
+          "label": "Adventure games"
+        },
+        {
+          "id": "quest-makers",
+          "label": "Quest makers"
+        }
+      ]
+    },
+    {
+      "id": "action",
+      "label": "Action and shooters",
       "subcategories": [
         {
           "id": "platformers",
@@ -31,29 +57,37 @@
         },
         {
           "id": "action",
-          "label": "Action"
+          "label": "Action games"
         },
         {
-          "id": "level-boss",
-          "label": "Level boss"
+          "id": "shooters",
+          "label": "Shooters"
+        },
+        {
+          "id": "action-makers",
+          "label": "Action makers"
         }
       ]
     },
     {
-      "id": "tavern",
-      "label": "Role-playing and online",
+      "id": "studio",
+      "label": "Indie, puzzle and simulation",
       "subcategories": [
         {
-          "id": "rpg",
-          "label": "Role-playing"
+          "id": "indie",
+          "label": "Indie games"
         },
         {
-          "id": "online",
-          "label": "Online"
+          "id": "puzzle",
+          "label": "Puzzle games"
         },
         {
-          "id": "tavern-boss",
-          "label": "Tavern boss"
+          "id": "simulation",
+          "label": "Simulations"
+        },
+        {
+          "id": "studio-makers",
+          "label": "Studio makers"
         }
       ]
     }
@@ -63,7 +97,6 @@
       "id": "arcade-classics-1",
       "categoryId": "arcade",
       "subcategoryId": "arcade-classics",
-      "difficulty": "easy",
       "question": "Which company first released Pac-Man in arcades in 1980?",
       "choices": [
         {
@@ -95,7 +128,6 @@
       "id": "arcade-classics-2",
       "categoryId": "arcade",
       "subcategoryId": "arcade-classics",
-      "difficulty": "easy",
       "question": "What is the name of the red ghost in Pac-Man?",
       "choices": [
         {
@@ -127,7 +159,6 @@
       "id": "arcade-classics-3",
       "categoryId": "arcade",
       "subcategoryId": "arcade-classics",
-      "difficulty": "easy",
       "question": "In Donkey Kong (1981), what do the original arcade manual and instructions call the hero?",
       "choices": [
         {
@@ -159,7 +190,6 @@
       "id": "arcade-classics-4",
       "categoryId": "arcade",
       "subcategoryId": "arcade-classics",
-      "difficulty": "medium",
       "question": "Which company developed and released Space Invaders in Japan in 1978?",
       "choices": [
         {
@@ -191,7 +221,6 @@
       "id": "arcade-classics-5",
       "categoryId": "arcade",
       "subcategoryId": "arcade-classics",
-      "difficulty": "medium",
       "question": "In Frogger, what must the frogs cross before reaching the river?",
       "choices": [
         {
@@ -223,7 +252,6 @@
       "id": "early-consoles-1",
       "categoryId": "arcade",
       "subcategoryId": "early-consoles",
-      "difficulty": "easy",
       "question": "Which company made the Intellivision, a console that competed with the Atari 2600?",
       "choices": [
         {
@@ -255,7 +283,6 @@
       "id": "early-consoles-2",
       "categoryId": "arcade",
       "subcategoryId": "early-consoles",
-      "difficulty": "easy",
       "question": "What was the Japanese name of the Nintendo Entertainment System?",
       "choices": [
         {
@@ -287,7 +314,6 @@
       "id": "early-consoles-3",
       "categoryId": "arcade",
       "subcategoryId": "early-consoles",
-      "difficulty": "medium",
       "question": "Which was the first commercial home video game console, released in 1972?",
       "choices": [
         {
@@ -319,7 +345,6 @@
       "id": "early-consoles-4",
       "categoryId": "arcade",
       "subcategoryId": "early-consoles",
-      "difficulty": "medium",
       "question": "Which game came bundled with the original Game Boy in North America?",
       "choices": [
         {
@@ -351,7 +376,6 @@
       "id": "early-consoles-5",
       "categoryId": "arcade",
       "subcategoryId": "early-consoles",
-      "difficulty": "medium",
       "question": "Which console did Sega sell in North America as the Genesis?",
       "choices": [
         {
@@ -380,10 +404,195 @@
       "sourceUrl": "https://en.wikipedia.org/wiki/Sega_Genesis"
     },
     {
-      "id": "arcade-boss-1",
+      "id": "handhelds-1",
       "categoryId": "arcade",
-      "subcategoryId": "arcade-boss",
-      "difficulty": "hard",
+      "subcategoryId": "handhelds",
+      "question": "Which company released the Game Boy?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Nintendo"
+        },
+        {
+          "id": "b",
+          "text": "Sega"
+        },
+        {
+          "id": "c",
+          "text": "Atari"
+        },
+        {
+          "id": "d",
+          "text": "Sony"
+        },
+        {
+          "id": "e",
+          "text": "NEC"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Nintendo released the Game Boy in 1989.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Game_Boy"
+    },
+    {
+      "id": "handhelds-2",
+      "categoryId": "arcade",
+      "subcategoryId": "handhelds",
+      "question": "What was Sega's color handheld of the early 1990s called?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Game Gear"
+        },
+        {
+          "id": "b",
+          "text": "Lynx"
+        },
+        {
+          "id": "c",
+          "text": "WonderSwan"
+        },
+        {
+          "id": "d",
+          "text": "Neo Geo Pocket"
+        },
+        {
+          "id": "e",
+          "text": "Nomad Pocket"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Sega's handheld was the Game Gear.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Game_Gear"
+    },
+    {
+      "id": "handhelds-3",
+      "categoryId": "arcade",
+      "subcategoryId": "handhelds",
+      "question": "Which company released the Lynx handheld in 1989?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Atari"
+        },
+        {
+          "id": "b",
+          "text": "Sega"
+        },
+        {
+          "id": "c",
+          "text": "NEC"
+        },
+        {
+          "id": "d",
+          "text": "Bandai"
+        },
+        {
+          "id": "e",
+          "text": "SNK"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Atari Lynx came out in 1989.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Atari_Lynx"
+    },
+    {
+      "id": "handhelds-4",
+      "categoryId": "arcade",
+      "subcategoryId": "handhelds",
+      "question": "How many screens does the original Nintendo DS have?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Two"
+        },
+        {
+          "id": "b",
+          "text": "One"
+        },
+        {
+          "id": "c",
+          "text": "Three"
+        },
+        {
+          "id": "d",
+          "text": "Four"
+        },
+        {
+          "id": "e",
+          "text": "Five"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The DS is a dual-screen handheld.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Nintendo_DS"
+    },
+    {
+      "id": "handhelds-5",
+      "categoryId": "arcade",
+      "subcategoryId": "handhelds",
+      "question": "What was the name of the handheld console Sony launched in Japan in December 2004?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "PlayStation Portable"
+        },
+        {
+          "id": "b",
+          "text": "PlayStation Vita"
+        },
+        {
+          "id": "c",
+          "text": "PocketStation"
+        },
+        {
+          "id": "d",
+          "text": "PlayStation Go"
+        },
+        {
+          "id": "e",
+          "text": "PlayStation Portal"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Sony launched the PlayStation Portable (PSP) in Japan on December 12, 2004.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/PlayStation_Portable"
+    },
+    {
+      "id": "handhelds-6",
+      "categoryId": "arcade",
+      "subcategoryId": "handhelds",
+      "question": "Which company made the WonderSwan handheld?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Bandai"
+        },
+        {
+          "id": "b",
+          "text": "Sega"
+        },
+        {
+          "id": "c",
+          "text": "SNK"
+        },
+        {
+          "id": "d",
+          "text": "Tiger Electronics"
+        },
+        {
+          "id": "e",
+          "text": "Casio"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Bandai released the WonderSwan in Japan in 1999.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/WonderSwan"
+    },
+    {
+      "id": "arcade-makers-1",
+      "categoryId": "arcade",
+      "subcategoryId": "arcade-makers",
       "question": "Who designed Pac-Man?",
       "choices": [
         {
@@ -412,10 +621,9 @@
       "sourceUrl": "https://en.wikipedia.org/wiki/Pac-Man"
     },
     {
-      "id": "arcade-boss-2",
+      "id": "arcade-makers-2",
       "categoryId": "arcade",
-      "subcategoryId": "arcade-boss",
-      "difficulty": "hard",
+      "subcategoryId": "arcade-makers",
       "question": "Who designed Space Invaders?",
       "choices": [
         {
@@ -444,10 +652,9 @@
       "sourceUrl": "https://en.wikipedia.org/wiki/Space_Invaders"
     },
     {
-      "id": "arcade-boss-3",
+      "id": "arcade-makers-3",
       "categoryId": "arcade",
-      "subcategoryId": "arcade-boss",
-      "difficulty": "hard",
+      "subcategoryId": "arcade-makers",
       "question": "Which Atari engineer built the original Pong arcade game?",
       "choices": [
         {
@@ -476,10 +683,9 @@
       "sourceUrl": "https://en.wikipedia.org/wiki/Pong"
     },
     {
-      "id": "arcade-boss-4",
+      "id": "arcade-makers-4",
       "categoryId": "arcade",
-      "subcategoryId": "arcade-boss",
-      "difficulty": "hard",
+      "subcategoryId": "arcade-makers",
       "question": "Which engineer led the design of Defender (1981)?",
       "choices": [
         {
@@ -508,10 +714,9 @@
       "sourceUrl": "https://en.wikipedia.org/wiki/Defender_(1981_video_game)"
     },
     {
-      "id": "arcade-boss-5",
+      "id": "arcade-makers-5",
       "categoryId": "arcade",
-      "subcategoryId": "arcade-boss",
-      "difficulty": "hard",
+      "subcategoryId": "arcade-makers",
       "question": "Who created the Atari 2600 game Adventure and hid his name in it?",
       "choices": [
         {
@@ -540,490 +745,9 @@
       "sourceUrl": "https://en.wikipedia.org/wiki/Adventure_(1980_video_game)"
     },
     {
-      "id": "platformers-1",
-      "categoryId": "level-select",
-      "subcategoryId": "platformers",
-      "difficulty": "easy",
-      "question": "What is the name of Mario's brother?",
-      "choices": [
-        {
-          "id": "a",
-          "text": "Luigi"
-        },
-        {
-          "id": "b",
-          "text": "Wario"
-        },
-        {
-          "id": "c",
-          "text": "Waluigi"
-        },
-        {
-          "id": "d",
-          "text": "Toad"
-        },
-        {
-          "id": "e",
-          "text": "Yoshi"
-        }
-      ],
-      "correctChoiceId": "a",
-      "explanation": "Luigi is Mario's younger twin brother.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Mario"
-    },
-    {
-      "id": "platformers-2",
-      "categoryId": "level-select",
-      "subcategoryId": "platformers",
-      "difficulty": "easy",
-      "question": "Which animal is Sonic?",
-      "choices": [
-        {
-          "id": "a",
-          "text": "A hedgehog"
-        },
-        {
-          "id": "b",
-          "text": "A fox"
-        },
-        {
-          "id": "c",
-          "text": "An echidna"
-        },
-        {
-          "id": "d",
-          "text": "A porcupine"
-        },
-        {
-          "id": "e",
-          "text": "A squirrel"
-        }
-      ],
-      "correctChoiceId": "a",
-      "explanation": "Sonic is a blue hedgehog.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Sonic_the_Hedgehog_(character)"
-    },
-    {
-      "id": "platformers-3",
-      "categoryId": "level-select",
-      "subcategoryId": "platformers",
-      "difficulty": "easy",
-      "question": "Which villain kidnaps Princess Peach in Super Mario Bros.?",
-      "choices": [
-        {
-          "id": "a",
-          "text": "Bowser"
-        },
-        {
-          "id": "b",
-          "text": "Wario"
-        },
-        {
-          "id": "c",
-          "text": "King Boo"
-        },
-        {
-          "id": "d",
-          "text": "Donkey Kong"
-        },
-        {
-          "id": "e",
-          "text": "Kamek"
-        }
-      ],
-      "correctChoiceId": "a",
-      "explanation": "Bowser, king of the Koopas, is the villain.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Super_Mario_Bros."
-    },
-    {
-      "id": "platformers-4",
-      "categoryId": "level-select",
-      "subcategoryId": "platformers",
-      "difficulty": "medium",
-      "question": "Who is the two-tailed fox that follows Sonic, introduced in Sonic the Hedgehog 2?",
-      "choices": [
-        {
-          "id": "a",
-          "text": "Tails"
-        },
-        {
-          "id": "b",
-          "text": "Knuckles"
-        },
-        {
-          "id": "c",
-          "text": "Shadow"
-        },
-        {
-          "id": "d",
-          "text": "Amy"
-        },
-        {
-          "id": "e",
-          "text": "Silver"
-        }
-      ],
-      "correctChoiceId": "a",
-      "explanation": "Miles 'Tails' Prower first appeared in Sonic 2.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Tails_(Sonic_the_Hedgehog)"
-    },
-    {
-      "id": "platformers-5",
-      "categoryId": "level-select",
-      "subcategoryId": "platformers",
-      "difficulty": "medium",
-      "question": "Which studio developed the original Crash Bandicoot (1996)?",
-      "choices": [
-        {
-          "id": "a",
-          "text": "Naughty Dog"
-        },
-        {
-          "id": "b",
-          "text": "Insomniac Games"
-        },
-        {
-          "id": "c",
-          "text": "Rare"
-        },
-        {
-          "id": "d",
-          "text": "Sucker Punch"
-        },
-        {
-          "id": "e",
-          "text": "Traveller's Tales"
-        }
-      ],
-      "correctChoiceId": "a",
-      "explanation": "Naughty Dog made the first Crash games.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Bandicoot_(video_game)"
-    },
-    {
-      "id": "action-1",
-      "categoryId": "level-select",
-      "subcategoryId": "action",
-      "difficulty": "easy",
-      "question": "What is the name of the hero you usually control in The Legend of Zelda?",
-      "choices": [
-        {
-          "id": "a",
-          "text": "Link"
-        },
-        {
-          "id": "b",
-          "text": "Zelda"
-        },
-        {
-          "id": "c",
-          "text": "Ganon"
-        },
-        {
-          "id": "d",
-          "text": "Epona"
-        },
-        {
-          "id": "e",
-          "text": "Navi"
-        }
-      ],
-      "correctChoiceId": "a",
-      "explanation": "Zelda is the princess; the hero is Link.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda"
-    },
-    {
-      "id": "action-2",
-      "categoryId": "level-select",
-      "subcategoryId": "action",
-      "difficulty": "easy",
-      "question": "Who is the armored bounty hunter at the center of Metroid?",
-      "choices": [
-        {
-          "id": "a",
-          "text": "Samus Aran"
-        },
-        {
-          "id": "b",
-          "text": "Mother Brain"
-        },
-        {
-          "id": "c",
-          "text": "Ridley"
-        },
-        {
-          "id": "d",
-          "text": "Adam Malkovich"
-        },
-        {
-          "id": "e",
-          "text": "Kraid"
-        }
-      ],
-      "correctChoiceId": "a",
-      "explanation": "Samus Aran is the series protagonist.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Samus_Aran"
-    },
-    {
-      "id": "action-3",
-      "categoryId": "level-select",
-      "subcategoryId": "action",
-      "difficulty": "medium",
-      "question": "Which company developed the first Mega Man game?",
-      "choices": [
-        {
-          "id": "a",
-          "text": "Capcom"
-        },
-        {
-          "id": "b",
-          "text": "Konami"
-        },
-        {
-          "id": "c",
-          "text": "Tecmo"
-        },
-        {
-          "id": "d",
-          "text": "Hudson Soft"
-        },
-        {
-          "id": "e",
-          "text": "SNK"
-        }
-      ],
-      "correctChoiceId": "a",
-      "explanation": "Mega Man is a Capcom series.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Mega_Man"
-    },
-    {
-      "id": "action-4",
-      "categoryId": "level-select",
-      "subcategoryId": "action",
-      "difficulty": "medium",
-      "question": "What is the name of the hero in the Metal Gear Solid games on the original PlayStation?",
-      "choices": [
-        {
-          "id": "a",
-          "text": "Solid Snake"
-        },
-        {
-          "id": "b",
-          "text": "Raiden"
-        },
-        {
-          "id": "c",
-          "text": "Big Boss"
-        },
-        {
-          "id": "d",
-          "text": "Otacon"
-        },
-        {
-          "id": "e",
-          "text": "Gray Fox"
-        }
-      ],
-      "correctChoiceId": "a",
-      "explanation": "Solid Snake leads the 1998 game.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Metal_Gear_Solid_(1998_video_game)"
-    },
-    {
-      "id": "action-5",
-      "categoryId": "level-select",
-      "subcategoryId": "action",
-      "difficulty": "medium",
-      "question": "In Castlevania, which family hunts Dracula?",
-      "choices": [
-        {
-          "id": "a",
-          "text": "Belmont"
-        },
-        {
-          "id": "b",
-          "text": "Redfield"
-        },
-        {
-          "id": "c",
-          "text": "Kennedy"
-        },
-        {
-          "id": "d",
-          "text": "Croft"
-        },
-        {
-          "id": "e",
-          "text": "Aran"
-        }
-      ],
-      "correctChoiceId": "a",
-      "explanation": "The Belmont clan are the vampire hunters.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Castlevania"
-    },
-    {
-      "id": "level-boss-1",
-      "categoryId": "level-select",
-      "subcategoryId": "level-boss",
-      "difficulty": "hard",
-      "question": "Who created Mario?",
-      "choices": [
-        {
-          "id": "a",
-          "text": "Shigeru Miyamoto"
-        },
-        {
-          "id": "b",
-          "text": "Gunpei Yokoi"
-        },
-        {
-          "id": "c",
-          "text": "Satoru Iwata"
-        },
-        {
-          "id": "d",
-          "text": "Yuji Naka"
-        },
-        {
-          "id": "e",
-          "text": "Hideo Kojima"
-        }
-      ],
-      "correctChoiceId": "a",
-      "explanation": "Miyamoto created Mario for Donkey Kong.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Mario"
-    },
-    {
-      "id": "level-boss-2",
-      "categoryId": "level-select",
-      "subcategoryId": "level-boss",
-      "difficulty": "hard",
-      "question": "Who directed Metal Gear Solid?",
-      "choices": [
-        {
-          "id": "a",
-          "text": "Hideo Kojima"
-        },
-        {
-          "id": "b",
-          "text": "Shinji Mikami"
-        },
-        {
-          "id": "c",
-          "text": "Hideki Kamiya"
-        },
-        {
-          "id": "d",
-          "text": "Keiji Inafune"
-        },
-        {
-          "id": "e",
-          "text": "Tomonobu Itagaki"
-        }
-      ],
-      "correctChoiceId": "a",
-      "explanation": "Hideo Kojima directed it.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Metal_Gear_Solid_(1998_video_game)"
-    },
-    {
-      "id": "level-boss-3",
-      "categoryId": "level-select",
-      "subcategoryId": "level-boss",
-      "difficulty": "hard",
-      "question": "Who was the programmer of the original Sonic the Hedgehog (1991)?",
-      "choices": [
-        {
-          "id": "a",
-          "text": "Yuji Naka"
-        },
-        {
-          "id": "b",
-          "text": "Naoto Ohshima"
-        },
-        {
-          "id": "c",
-          "text": "Hirokazu Yasuhara"
-        },
-        {
-          "id": "d",
-          "text": "Yu Suzuki"
-        },
-        {
-          "id": "e",
-          "text": "Rieko Kodama"
-        }
-      ],
-      "correctChoiceId": "a",
-      "explanation": "Yuji Naka programmed it; Ohshima designed Sonic and Yasuhara the levels.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Sonic_the_Hedgehog_(1991_video_game)"
-    },
-    {
-      "id": "level-boss-4",
-      "categoryId": "level-select",
-      "subcategoryId": "level-boss",
-      "difficulty": "hard",
-      "question": "In which year was Super Mario Bros. first released, in Japan?",
-      "choices": [
-        {
-          "id": "a",
-          "text": "1985"
-        },
-        {
-          "id": "b",
-          "text": "1983"
-        },
-        {
-          "id": "c",
-          "text": "1984"
-        },
-        {
-          "id": "d",
-          "text": "1986"
-        },
-        {
-          "id": "e",
-          "text": "1987"
-        }
-      ],
-      "correctChoiceId": "a",
-      "explanation": "It came out in Japan in September 1985.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Super_Mario_Bros."
-    },
-    {
-      "id": "level-boss-5",
-      "categoryId": "level-select",
-      "subcategoryId": "level-boss",
-      "difficulty": "hard",
-      "question": "Which studio developed the full release of Celeste (2018)?",
-      "choices": [
-        {
-          "id": "a",
-          "text": "Maddy Makes Games"
-        },
-        {
-          "id": "b",
-          "text": "Team Meat"
-        },
-        {
-          "id": "c",
-          "text": "Yacht Club Games"
-        },
-        {
-          "id": "d",
-          "text": "Moon Studios"
-        },
-        {
-          "id": "e",
-          "text": "Playdead"
-        }
-      ],
-      "correctChoiceId": "a",
-      "explanation": "Maddy Makes Games developed and published Celeste.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Celeste_(video_game)"
-    },
-    {
       "id": "rpg-1",
-      "categoryId": "tavern",
+      "categoryId": "quest",
       "subcategoryId": "rpg",
-      "difficulty": "easy",
       "question": "In Pokémon Red and Blue, which of these is one of the three starting Pokémon?",
       "choices": [
         {
@@ -1053,9 +777,8 @@
     },
     {
       "id": "rpg-2",
-      "categoryId": "tavern",
+      "categoryId": "quest",
       "subcategoryId": "rpg",
-      "difficulty": "easy",
       "question": "Which company created the Final Fantasy series?",
       "choices": [
         {
@@ -1085,9 +808,8 @@
     },
     {
       "id": "rpg-3",
-      "categoryId": "tavern",
+      "categoryId": "quest",
       "subcategoryId": "rpg",
-      "difficulty": "medium",
       "question": "In The Elder Scrolls V, what is the northern province the game is named after?",
       "choices": [
         {
@@ -1117,9 +839,8 @@
     },
     {
       "id": "rpg-4",
-      "categoryId": "tavern",
+      "categoryId": "quest",
       "subcategoryId": "rpg",
-      "difficulty": "medium",
       "question": "Which artist, known for Dragon Ball, designed the characters of Dragon Quest?",
       "choices": [
         {
@@ -1149,9 +870,8 @@
     },
     {
       "id": "rpg-5",
-      "categoryId": "tavern",
+      "categoryId": "quest",
       "subcategoryId": "rpg",
-      "difficulty": "medium",
       "question": "Geralt of Rivia is the player character of which 2007 role-playing game?",
       "choices": [
         {
@@ -1181,9 +901,8 @@
     },
     {
       "id": "online-1",
-      "categoryId": "tavern",
+      "categoryId": "quest",
       "subcategoryId": "online",
-      "difficulty": "easy",
       "question": "Which company developed World of Warcraft?",
       "choices": [
         {
@@ -1213,9 +932,8 @@
     },
     {
       "id": "online-2",
-      "categoryId": "tavern",
+      "categoryId": "quest",
       "subcategoryId": "online",
-      "difficulty": "easy",
       "question": "What are the two opposing factions in World of Warcraft?",
       "choices": [
         {
@@ -1245,9 +963,8 @@
     },
     {
       "id": "online-3",
-      "categoryId": "tavern",
+      "categoryId": "quest",
       "subcategoryId": "online",
-      "difficulty": "medium",
       "question": "Which studio developed Guild Wars (2005)?",
       "choices": [
         {
@@ -1277,9 +994,8 @@
     },
     {
       "id": "online-4",
-      "categoryId": "tavern",
+      "categoryId": "quest",
       "subcategoryId": "online",
-      "difficulty": "medium",
       "question": "In which year was World of Warcraft first released in North America?",
       "choices": [
         {
@@ -1309,9 +1025,8 @@
     },
     {
       "id": "online-5",
-      "categoryId": "tavern",
+      "categoryId": "quest",
       "subcategoryId": "online",
-      "difficulty": "medium",
       "question": "Which studio developed the original EverQuest (1999)?",
       "choices": [
         {
@@ -1340,10 +1055,195 @@
       "sourceUrl": "https://en.wikipedia.org/wiki/EverQuest"
     },
     {
-      "id": "tavern-boss-1",
-      "categoryId": "tavern",
-      "subcategoryId": "tavern-boss",
-      "difficulty": "hard",
+      "id": "adventure-1",
+      "categoryId": "quest",
+      "subcategoryId": "adventure",
+      "question": "Who is the archaeologist heroine of Tomb Raider?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Lara Croft"
+        },
+        {
+          "id": "b",
+          "text": "Elena Fisher"
+        },
+        {
+          "id": "c",
+          "text": "Jill Valentine"
+        },
+        {
+          "id": "d",
+          "text": "Samus Aran"
+        },
+        {
+          "id": "e",
+          "text": "Aloy"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Lara Croft is the protagonist of Tomb Raider.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Lara_Croft"
+    },
+    {
+      "id": "adventure-2",
+      "categoryId": "quest",
+      "subcategoryId": "adventure",
+      "question": "Who is the treasure hunter at the center of the Uncharted series?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Nathan Drake"
+        },
+        {
+          "id": "b",
+          "text": "Victor Sullivan"
+        },
+        {
+          "id": "c",
+          "text": "Indiana Jones"
+        },
+        {
+          "id": "d",
+          "text": "Joel Miller"
+        },
+        {
+          "id": "e",
+          "text": "Ezio Auditore"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Nathan Drake is the series protagonist.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Uncharted"
+    },
+    {
+      "id": "adventure-3",
+      "categoryId": "quest",
+      "subcategoryId": "adventure",
+      "question": "In The Secret of Monkey Island, what does Guybrush Threepwood want to become?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A pirate"
+        },
+        {
+          "id": "b",
+          "text": "A detective"
+        },
+        {
+          "id": "c",
+          "text": "A wizard"
+        },
+        {
+          "id": "d",
+          "text": "A knight"
+        },
+        {
+          "id": "e",
+          "text": "A sailor in the navy"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Guybrush arrives wanting to be a pirate.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Secret_of_Monkey_Island"
+    },
+    {
+      "id": "adventure-4",
+      "categoryId": "quest",
+      "subcategoryId": "adventure",
+      "question": "Which puzzle adventure, released in 1993, has the player explore a strange, deserted island in first person?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Myst"
+        },
+        {
+          "id": "b",
+          "text": "Riven"
+        },
+        {
+          "id": "c",
+          "text": "The 7th Guest"
+        },
+        {
+          "id": "d",
+          "text": "Zork"
+        },
+        {
+          "id": "e",
+          "text": "Grim Fandango"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Myst was released in 1993.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Myst"
+    },
+    {
+      "id": "adventure-5",
+      "categoryId": "quest",
+      "subcategoryId": "adventure",
+      "question": "What is the name of the skeleton-like travel agent who stars in Grim Fandango?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Manny Calavera"
+        },
+        {
+          "id": "b",
+          "text": "Glottis"
+        },
+        {
+          "id": "c",
+          "text": "Sam"
+        },
+        {
+          "id": "d",
+          "text": "Max"
+        },
+        {
+          "id": "e",
+          "text": "Ben Throttle"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Manny Calavera works at the Department of Death.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Grim_Fandango"
+    },
+    {
+      "id": "adventure-6",
+      "categoryId": "quest",
+      "subcategoryId": "adventure",
+      "question": "Which studio made Journey (2012)?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Thatgamecompany"
+        },
+        {
+          "id": "b",
+          "text": "Giant Sparrow"
+        },
+        {
+          "id": "c",
+          "text": "Campo Santo"
+        },
+        {
+          "id": "d",
+          "text": "Playdead"
+        },
+        {
+          "id": "e",
+          "text": "Quantic Dream"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Thatgamecompany developed Journey.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Journey_(2012_video_game)"
+    },
+    {
+      "id": "quest-makers-1",
+      "categoryId": "quest",
+      "subcategoryId": "quest-makers",
       "question": "Who created the Ultima series?",
       "choices": [
         {
@@ -1372,10 +1272,9 @@
       "sourceUrl": "https://en.wikipedia.org/wiki/Ultima_(series)"
     },
     {
-      "id": "tavern-boss-2",
-      "categoryId": "tavern",
-      "subcategoryId": "tavern-boss",
-      "difficulty": "hard",
+      "id": "quest-makers-2",
+      "categoryId": "quest",
+      "subcategoryId": "quest-makers",
       "question": "Who created the Final Fantasy series?",
       "choices": [
         {
@@ -1404,10 +1303,9 @@
       "sourceUrl": "https://en.wikipedia.org/wiki/Final_Fantasy_(video_game)"
     },
     {
-      "id": "tavern-boss-3",
-      "categoryId": "tavern",
-      "subcategoryId": "tavern-boss",
-      "difficulty": "hard",
+      "id": "quest-makers-3",
+      "categoryId": "quest",
+      "subcategoryId": "quest-makers",
       "question": "Who created the Dragon Quest series?",
       "choices": [
         {
@@ -1436,10 +1334,9 @@
       "sourceUrl": "https://en.wikipedia.org/wiki/Dragon_Quest"
     },
     {
-      "id": "tavern-boss-4",
-      "categoryId": "tavern",
-      "subcategoryId": "tavern-boss",
-      "difficulty": "hard",
+      "id": "quest-makers-4",
+      "categoryId": "quest",
+      "subcategoryId": "quest-makers",
       "question": "Which company developed RuneScape?",
       "choices": [
         {
@@ -1468,10 +1365,9 @@
       "sourceUrl": "https://en.wikipedia.org/wiki/RuneScape"
     },
     {
-      "id": "tavern-boss-5",
-      "categoryId": "tavern",
-      "subcategoryId": "tavern-boss",
-      "difficulty": "hard",
+      "id": "quest-makers-5",
+      "categoryId": "quest",
+      "subcategoryId": "quest-makers",
       "question": "Which studio developed EVE Online?",
       "choices": [
         {
@@ -1498,6 +1394,1401 @@
       "correctChoiceId": "a",
       "explanation": "CCP Games of Iceland released it in 2003; it has since been renamed Fenris Creations.",
       "sourceUrl": "https://en.wikipedia.org/wiki/EVE_Online"
+    },
+    {
+      "id": "platformers-1",
+      "categoryId": "action",
+      "subcategoryId": "platformers",
+      "question": "What is the name of Mario's brother?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Luigi"
+        },
+        {
+          "id": "b",
+          "text": "Wario"
+        },
+        {
+          "id": "c",
+          "text": "Waluigi"
+        },
+        {
+          "id": "d",
+          "text": "Toad"
+        },
+        {
+          "id": "e",
+          "text": "Yoshi"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Luigi is Mario's younger twin brother.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mario"
+    },
+    {
+      "id": "platformers-2",
+      "categoryId": "action",
+      "subcategoryId": "platformers",
+      "question": "Which animal is Sonic?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A hedgehog"
+        },
+        {
+          "id": "b",
+          "text": "A fox"
+        },
+        {
+          "id": "c",
+          "text": "An echidna"
+        },
+        {
+          "id": "d",
+          "text": "A porcupine"
+        },
+        {
+          "id": "e",
+          "text": "A squirrel"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Sonic is a blue hedgehog.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sonic_the_Hedgehog_(character)"
+    },
+    {
+      "id": "platformers-3",
+      "categoryId": "action",
+      "subcategoryId": "platformers",
+      "question": "Which villain kidnaps Princess Peach in Super Mario Bros.?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Bowser"
+        },
+        {
+          "id": "b",
+          "text": "Wario"
+        },
+        {
+          "id": "c",
+          "text": "King Boo"
+        },
+        {
+          "id": "d",
+          "text": "Donkey Kong"
+        },
+        {
+          "id": "e",
+          "text": "Kamek"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Bowser, king of the Koopas, is the villain.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Super_Mario_Bros."
+    },
+    {
+      "id": "platformers-4",
+      "categoryId": "action",
+      "subcategoryId": "platformers",
+      "question": "Who is the two-tailed fox that follows Sonic, introduced in Sonic the Hedgehog 2?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Tails"
+        },
+        {
+          "id": "b",
+          "text": "Knuckles"
+        },
+        {
+          "id": "c",
+          "text": "Shadow"
+        },
+        {
+          "id": "d",
+          "text": "Amy"
+        },
+        {
+          "id": "e",
+          "text": "Silver"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Miles 'Tails' Prower first appeared in Sonic 2.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Tails_(Sonic_the_Hedgehog)"
+    },
+    {
+      "id": "platformers-5",
+      "categoryId": "action",
+      "subcategoryId": "platformers",
+      "question": "Which studio developed the original Crash Bandicoot (1996)?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Naughty Dog"
+        },
+        {
+          "id": "b",
+          "text": "Insomniac Games"
+        },
+        {
+          "id": "c",
+          "text": "Rare"
+        },
+        {
+          "id": "d",
+          "text": "Sucker Punch"
+        },
+        {
+          "id": "e",
+          "text": "Traveller's Tales"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Naughty Dog made the first Crash games.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Bandicoot_(video_game)"
+    },
+    {
+      "id": "action-1",
+      "categoryId": "action",
+      "subcategoryId": "action",
+      "question": "What is the name of the hero you usually control in The Legend of Zelda?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Link"
+        },
+        {
+          "id": "b",
+          "text": "Zelda"
+        },
+        {
+          "id": "c",
+          "text": "Ganon"
+        },
+        {
+          "id": "d",
+          "text": "Epona"
+        },
+        {
+          "id": "e",
+          "text": "Navi"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Zelda is the princess; the hero is Link.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda"
+    },
+    {
+      "id": "action-2",
+      "categoryId": "action",
+      "subcategoryId": "action",
+      "question": "Who is the armored bounty hunter at the center of Metroid?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Samus Aran"
+        },
+        {
+          "id": "b",
+          "text": "Mother Brain"
+        },
+        {
+          "id": "c",
+          "text": "Ridley"
+        },
+        {
+          "id": "d",
+          "text": "Adam Malkovich"
+        },
+        {
+          "id": "e",
+          "text": "Kraid"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Samus Aran is the series protagonist.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Samus_Aran"
+    },
+    {
+      "id": "action-3",
+      "categoryId": "action",
+      "subcategoryId": "action",
+      "question": "Which company developed the first Mega Man game?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Capcom"
+        },
+        {
+          "id": "b",
+          "text": "Konami"
+        },
+        {
+          "id": "c",
+          "text": "Tecmo"
+        },
+        {
+          "id": "d",
+          "text": "Hudson Soft"
+        },
+        {
+          "id": "e",
+          "text": "SNK"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Mega Man is a Capcom series.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mega_Man"
+    },
+    {
+      "id": "action-4",
+      "categoryId": "action",
+      "subcategoryId": "action",
+      "question": "What is the name of the hero in the Metal Gear Solid games on the original PlayStation?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Solid Snake"
+        },
+        {
+          "id": "b",
+          "text": "Raiden"
+        },
+        {
+          "id": "c",
+          "text": "Big Boss"
+        },
+        {
+          "id": "d",
+          "text": "Otacon"
+        },
+        {
+          "id": "e",
+          "text": "Gray Fox"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Solid Snake leads the 1998 game.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Metal_Gear_Solid_(1998_video_game)"
+    },
+    {
+      "id": "action-5",
+      "categoryId": "action",
+      "subcategoryId": "action",
+      "question": "In Castlevania, which family hunts Dracula?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Belmont"
+        },
+        {
+          "id": "b",
+          "text": "Redfield"
+        },
+        {
+          "id": "c",
+          "text": "Kennedy"
+        },
+        {
+          "id": "d",
+          "text": "Croft"
+        },
+        {
+          "id": "e",
+          "text": "Aran"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Belmont clan are the vampire hunters.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Castlevania"
+    },
+    {
+      "id": "shooters-1",
+      "categoryId": "action",
+      "subcategoryId": "shooters",
+      "question": "In the Halo series, what is the name of the armored hero the player controls in the first game?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Master Chief"
+        },
+        {
+          "id": "b",
+          "text": "Marcus Fenix"
+        },
+        {
+          "id": "c",
+          "text": "Doom Slayer"
+        },
+        {
+          "id": "d",
+          "text": "Commander Shepard"
+        },
+        {
+          "id": "e",
+          "text": "Captain Price"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Master Chief is the protagonist of Halo: Combat Evolved.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Master_Chief_(Halo)"
+    },
+    {
+      "id": "shooters-2",
+      "categoryId": "action",
+      "subcategoryId": "shooters",
+      "question": "Which company released the original Doom in 1993?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "id Software"
+        },
+        {
+          "id": "b",
+          "text": "Epic MegaGames"
+        },
+        {
+          "id": "c",
+          "text": "3D Realms"
+        },
+        {
+          "id": "d",
+          "text": "Raven Software"
+        },
+        {
+          "id": "e",
+          "text": "Bungie"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "id Software developed and published Doom.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Doom_(1993_video_game)"
+    },
+    {
+      "id": "shooters-3",
+      "categoryId": "action",
+      "subcategoryId": "shooters",
+      "question": "Which studio developed the original Half-Life (1998)?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Valve"
+        },
+        {
+          "id": "b",
+          "text": "Gearbox Software"
+        },
+        {
+          "id": "c",
+          "text": "Ion Storm"
+        },
+        {
+          "id": "d",
+          "text": "Monolith Productions"
+        },
+        {
+          "id": "e",
+          "text": "Remedy"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Valve developed Half-Life.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Half-Life_(video_game)"
+    },
+    {
+      "id": "shooters-4",
+      "categoryId": "action",
+      "subcategoryId": "shooters",
+      "question": "What is the player character's name in the original Half-Life (1998)?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Gordon Freeman"
+        },
+        {
+          "id": "b",
+          "text": "Barney Calhoun"
+        },
+        {
+          "id": "c",
+          "text": "Adrian Shephard"
+        },
+        {
+          "id": "d",
+          "text": "Alyx Vance"
+        },
+        {
+          "id": "e",
+          "text": "Eli Vance"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Gordon Freeman is the protagonist.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Gordon_Freeman"
+    },
+    {
+      "id": "shooters-5",
+      "categoryId": "action",
+      "subcategoryId": "shooters",
+      "question": "Which company publishes and develops Overwatch?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Blizzard Entertainment"
+        },
+        {
+          "id": "b",
+          "text": "Valve"
+        },
+        {
+          "id": "c",
+          "text": "Riot Games"
+        },
+        {
+          "id": "d",
+          "text": "Epic Games"
+        },
+        {
+          "id": "e",
+          "text": "Respawn Entertainment"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Overwatch is a Blizzard game.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Overwatch_(video_game)"
+    },
+    {
+      "id": "shooters-6",
+      "categoryId": "action",
+      "subcategoryId": "shooters",
+      "question": "Which studio developed the original Team Fortress 2 release in 2007?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Valve"
+        },
+        {
+          "id": "b",
+          "text": "Bungie"
+        },
+        {
+          "id": "c",
+          "text": "DICE"
+        },
+        {
+          "id": "d",
+          "text": "Crytek"
+        },
+        {
+          "id": "e",
+          "text": "Irrational Games"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Valve developed Team Fortress 2.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Team_Fortress_2"
+    },
+    {
+      "id": "action-makers-1",
+      "categoryId": "action",
+      "subcategoryId": "action-makers",
+      "question": "Who created Mario?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Shigeru Miyamoto"
+        },
+        {
+          "id": "b",
+          "text": "Gunpei Yokoi"
+        },
+        {
+          "id": "c",
+          "text": "Satoru Iwata"
+        },
+        {
+          "id": "d",
+          "text": "Yuji Naka"
+        },
+        {
+          "id": "e",
+          "text": "Hideo Kojima"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Miyamoto created Mario for Donkey Kong.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mario"
+    },
+    {
+      "id": "action-makers-2",
+      "categoryId": "action",
+      "subcategoryId": "action-makers",
+      "question": "Who directed Metal Gear Solid?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Hideo Kojima"
+        },
+        {
+          "id": "b",
+          "text": "Shinji Mikami"
+        },
+        {
+          "id": "c",
+          "text": "Hideki Kamiya"
+        },
+        {
+          "id": "d",
+          "text": "Keiji Inafune"
+        },
+        {
+          "id": "e",
+          "text": "Tomonobu Itagaki"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Hideo Kojima directed it.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Metal_Gear_Solid_(1998_video_game)"
+    },
+    {
+      "id": "action-makers-3",
+      "categoryId": "action",
+      "subcategoryId": "action-makers",
+      "question": "Who was the programmer of the original Sonic the Hedgehog (1991)?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Yuji Naka"
+        },
+        {
+          "id": "b",
+          "text": "Naoto Ohshima"
+        },
+        {
+          "id": "c",
+          "text": "Hirokazu Yasuhara"
+        },
+        {
+          "id": "d",
+          "text": "Yu Suzuki"
+        },
+        {
+          "id": "e",
+          "text": "Rieko Kodama"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Yuji Naka programmed it; Ohshima designed Sonic and Yasuhara the levels.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sonic_the_Hedgehog_(1991_video_game)"
+    },
+    {
+      "id": "action-makers-4",
+      "categoryId": "action",
+      "subcategoryId": "action-makers",
+      "question": "In which year was Super Mario Bros. first released, in Japan?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "1985"
+        },
+        {
+          "id": "b",
+          "text": "1983"
+        },
+        {
+          "id": "c",
+          "text": "1984"
+        },
+        {
+          "id": "d",
+          "text": "1986"
+        },
+        {
+          "id": "e",
+          "text": "1987"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "It came out in Japan in September 1985.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Super_Mario_Bros."
+    },
+    {
+      "id": "action-makers-5",
+      "categoryId": "action",
+      "subcategoryId": "action-makers",
+      "question": "Which studio developed the full release of Celeste (2018)?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Maddy Makes Games"
+        },
+        {
+          "id": "b",
+          "text": "Team Meat"
+        },
+        {
+          "id": "c",
+          "text": "Yacht Club Games"
+        },
+        {
+          "id": "d",
+          "text": "Moon Studios"
+        },
+        {
+          "id": "e",
+          "text": "Playdead"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Maddy Makes Games developed and published Celeste.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Celeste_(video_game)"
+    },
+    {
+      "id": "indie-1",
+      "categoryId": "studio",
+      "subcategoryId": "indie",
+      "question": "Who created Minecraft?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Markus Persson"
+        },
+        {
+          "id": "b",
+          "text": "Jens Bergensten"
+        },
+        {
+          "id": "c",
+          "text": "Toby Fox"
+        },
+        {
+          "id": "d",
+          "text": "Edmund McMillen"
+        },
+        {
+          "id": "e",
+          "text": "Eric Barone"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Markus 'Notch' Persson created Minecraft.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Minecraft"
+    },
+    {
+      "id": "indie-2",
+      "categoryId": "studio",
+      "subcategoryId": "indie",
+      "question": "Who created Stardew Valley, largely on their own?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Eric Barone"
+        },
+        {
+          "id": "b",
+          "text": "Toby Fox"
+        },
+        {
+          "id": "c",
+          "text": "Lucas Pope"
+        },
+        {
+          "id": "d",
+          "text": "Jonathan Blow"
+        },
+        {
+          "id": "e",
+          "text": "Markus Persson"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Eric Barone, known as ConcernedApe, developed Stardew Valley alone.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Stardew_Valley"
+    },
+    {
+      "id": "indie-3",
+      "categoryId": "studio",
+      "subcategoryId": "indie",
+      "question": "Who created Undertale?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Toby Fox"
+        },
+        {
+          "id": "b",
+          "text": "Eric Barone"
+        },
+        {
+          "id": "c",
+          "text": "Derek Yu"
+        },
+        {
+          "id": "d",
+          "text": "Phil Fish"
+        },
+        {
+          "id": "e",
+          "text": "Scott Cawthon"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Toby Fox developed Undertale.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Undertale"
+    },
+    {
+      "id": "indie-4",
+      "categoryId": "studio",
+      "subcategoryId": "indie",
+      "question": "Which studio made Hollow Knight?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Team Cherry"
+        },
+        {
+          "id": "b",
+          "text": "Team Meat"
+        },
+        {
+          "id": "c",
+          "text": "Supergiant Games"
+        },
+        {
+          "id": "d",
+          "text": "Motion Twin"
+        },
+        {
+          "id": "e",
+          "text": "House House"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Team Cherry developed Hollow Knight.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hollow_Knight"
+    },
+    {
+      "id": "indie-5",
+      "categoryId": "studio",
+      "subcategoryId": "indie",
+      "question": "Which studio made Hades (2020)?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Supergiant Games"
+        },
+        {
+          "id": "b",
+          "text": "Klei Entertainment"
+        },
+        {
+          "id": "c",
+          "text": "Team Cherry"
+        },
+        {
+          "id": "d",
+          "text": "Motion Twin"
+        },
+        {
+          "id": "e",
+          "text": "Devolver Digital"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Supergiant Games developed Hades.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hades_(video_game)"
+    },
+    {
+      "id": "indie-6",
+      "categoryId": "studio",
+      "subcategoryId": "indie",
+      "question": "Which studio made the 2019 game in which a troublesome goose bothers an English village?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "House House"
+        },
+        {
+          "id": "b",
+          "text": "Team Meat"
+        },
+        {
+          "id": "c",
+          "text": "Playdead"
+        },
+        {
+          "id": "d",
+          "text": "Campo Santo"
+        },
+        {
+          "id": "e",
+          "text": "Giant Sparrow"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "House House developed Untitled Goose Game, published by Panic.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Untitled_Goose_Game"
+    },
+    {
+      "id": "puzzle-1",
+      "categoryId": "studio",
+      "subcategoryId": "puzzle",
+      "question": "Who designed the original Tetris?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Alexey Pajitnov"
+        },
+        {
+          "id": "b",
+          "text": "Henk Rogers"
+        },
+        {
+          "id": "c",
+          "text": "Vadim Gerasimov"
+        },
+        {
+          "id": "d",
+          "text": "Gunpei Yokoi"
+        },
+        {
+          "id": "e",
+          "text": "Will Wright"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Alexey Pajitnov created Tetris.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Tetris"
+    },
+    {
+      "id": "puzzle-2",
+      "categoryId": "studio",
+      "subcategoryId": "puzzle",
+      "question": "How many squares make up each Tetris piece?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Four"
+        },
+        {
+          "id": "b",
+          "text": "Three"
+        },
+        {
+          "id": "c",
+          "text": "Five"
+        },
+        {
+          "id": "d",
+          "text": "Six"
+        },
+        {
+          "id": "e",
+          "text": "Two"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Each piece is a tetromino of four squares.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Tetromino"
+    },
+    {
+      "id": "puzzle-3",
+      "categoryId": "studio",
+      "subcategoryId": "puzzle",
+      "question": "Which company developed the Portal games?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Valve"
+        },
+        {
+          "id": "b",
+          "text": "Nintendo"
+        },
+        {
+          "id": "c",
+          "text": "Ubisoft"
+        },
+        {
+          "id": "d",
+          "text": "Bethesda"
+        },
+        {
+          "id": "e",
+          "text": "Capcom"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Valve developed Portal and Portal 2.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Portal_(video_game)"
+    },
+    {
+      "id": "puzzle-4",
+      "categoryId": "studio",
+      "subcategoryId": "puzzle",
+      "question": "What is the name of the artificial intelligence that guides and taunts the player in Portal?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "GLaDOS"
+        },
+        {
+          "id": "b",
+          "text": "SHODAN"
+        },
+        {
+          "id": "c",
+          "text": "Cortana"
+        },
+        {
+          "id": "d",
+          "text": "HAL"
+        },
+        {
+          "id": "e",
+          "text": "Wheatley"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "GLaDOS is the antagonist of Portal.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/GLaDOS"
+    },
+    {
+      "id": "puzzle-5",
+      "categoryId": "studio",
+      "subcategoryId": "puzzle",
+      "question": "Who created the puzzle game Baba Is You?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Arvi Teikari"
+        },
+        {
+          "id": "b",
+          "text": "Jonathan Blow"
+        },
+        {
+          "id": "c",
+          "text": "Lucas Pope"
+        },
+        {
+          "id": "d",
+          "text": "Zach Barth"
+        },
+        {
+          "id": "e",
+          "text": "Alan Hazelden"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Arvi Teikari made it under the name Hempuli.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Baba_Is_You"
+    },
+    {
+      "id": "puzzle-6",
+      "categoryId": "studio",
+      "subcategoryId": "puzzle",
+      "question": "In Minesweeper, what does the number on an uncovered square tell you?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "How many of its neighbors hide mines"
+        },
+        {
+          "id": "b",
+          "text": "How many mines are left in total"
+        },
+        {
+          "id": "c",
+          "text": "The distance to the nearest mine"
+        },
+        {
+          "id": "d",
+          "text": "Your remaining moves"
+        },
+        {
+          "id": "e",
+          "text": "The number of flags placed"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The number counts the adjacent mines.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Minesweeper_(video_game)"
+    },
+    {
+      "id": "simulation-1",
+      "categoryId": "studio",
+      "subcategoryId": "simulation",
+      "question": "Who designed the original SimCity?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Will Wright"
+        },
+        {
+          "id": "b",
+          "text": "Sid Meier"
+        },
+        {
+          "id": "c",
+          "text": "Peter Molyneux"
+        },
+        {
+          "id": "d",
+          "text": "Chris Sawyer"
+        },
+        {
+          "id": "e",
+          "text": "Richard Garriott"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Will Wright designed SimCity.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/SimCity_(1989_video_game)"
+    },
+    {
+      "id": "simulation-2",
+      "categoryId": "studio",
+      "subcategoryId": "simulation",
+      "question": "Which company published The Sims in 2000?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Electronic Arts"
+        },
+        {
+          "id": "b",
+          "text": "Activision"
+        },
+        {
+          "id": "c",
+          "text": "Ubisoft"
+        },
+        {
+          "id": "d",
+          "text": "Microsoft"
+        },
+        {
+          "id": "e",
+          "text": "Infogrames"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Maxis developed it and Electronic Arts published it.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Sims_(video_game)"
+    },
+    {
+      "id": "simulation-3",
+      "categoryId": "studio",
+      "subcategoryId": "simulation",
+      "question": "Who designed RollerCoaster Tycoon?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Chris Sawyer"
+        },
+        {
+          "id": "b",
+          "text": "Will Wright"
+        },
+        {
+          "id": "c",
+          "text": "Sid Meier"
+        },
+        {
+          "id": "d",
+          "text": "Peter Molyneux"
+        },
+        {
+          "id": "e",
+          "text": "Frank Lantz"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Chris Sawyer designed it.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/RollerCoaster_Tycoon_(video_game)"
+    },
+    {
+      "id": "simulation-4",
+      "categoryId": "studio",
+      "subcategoryId": "simulation",
+      "question": "In Animal Crossing: New Horizons, who is the raccoon-like character you borrow money from for your home?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Tom Nook"
+        },
+        {
+          "id": "b",
+          "text": "K.K. Slider"
+        },
+        {
+          "id": "c",
+          "text": "Blathers"
+        },
+        {
+          "id": "d",
+          "text": "Isabelle"
+        },
+        {
+          "id": "e",
+          "text": "Redd"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Tom Nook handles the player's home loans.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Tom_Nook"
+    },
+    {
+      "id": "simulation-5",
+      "categoryId": "studio",
+      "subcategoryId": "simulation",
+      "question": "Which company developed the Microsoft Flight Simulator released in 2020?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Asobo Studio"
+        },
+        {
+          "id": "b",
+          "text": "Laminar Research"
+        },
+        {
+          "id": "c",
+          "text": "Playground Games"
+        },
+        {
+          "id": "d",
+          "text": "343 Industries"
+        },
+        {
+          "id": "e",
+          "text": "Ensemble Studios"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Asobo Studio developed it for Xbox Game Studios.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Microsoft_Flight_Simulator_(2020_video_game)"
+    },
+    {
+      "id": "simulation-6",
+      "categoryId": "studio",
+      "subcategoryId": "simulation",
+      "question": "What color are the Kerbals in Kerbal Space Program?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Green"
+        },
+        {
+          "id": "b",
+          "text": "Blue"
+        },
+        {
+          "id": "c",
+          "text": "Purple"
+        },
+        {
+          "id": "d",
+          "text": "Orange"
+        },
+        {
+          "id": "e",
+          "text": "Yellow"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Kerbals are small green aliens whose space program you run.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Kerbal_Space_Program"
+    },
+    {
+      "id": "studio-makers-1",
+      "categoryId": "studio",
+      "subcategoryId": "studio-makers",
+      "question": "Who co-created the 1984 space trading game Elite with Ian Bell?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "David Braben"
+        },
+        {
+          "id": "b",
+          "text": "Peter Molyneux"
+        },
+        {
+          "id": "c",
+          "text": "Jez San"
+        },
+        {
+          "id": "d",
+          "text": "Jeff Minter"
+        },
+        {
+          "id": "e",
+          "text": "Geoff Crammond"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Elite was written by David Braben and Ian Bell.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Elite_(video_game)"
+    },
+    {
+      "id": "studio-makers-2",
+      "categoryId": "studio",
+      "subcategoryId": "studio-makers",
+      "question": "Who designed the puzzle game Braid?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Jonathan Blow"
+        },
+        {
+          "id": "b",
+          "text": "Phil Fish"
+        },
+        {
+          "id": "c",
+          "text": "Edmund McMillen"
+        },
+        {
+          "id": "d",
+          "text": "Lucas Pope"
+        },
+        {
+          "id": "e",
+          "text": "Derek Yu"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Jonathan Blow designed Braid.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Braid_(video_game)"
+    },
+    {
+      "id": "studio-makers-3",
+      "categoryId": "studio",
+      "subcategoryId": "studio-makers",
+      "question": "Who created the game Papers, Please?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Lucas Pope"
+        },
+        {
+          "id": "b",
+          "text": "Jonathan Blow"
+        },
+        {
+          "id": "c",
+          "text": "Davey Wreden"
+        },
+        {
+          "id": "d",
+          "text": "Sam Barlow"
+        },
+        {
+          "id": "e",
+          "text": "Toby Fox"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Lucas Pope developed Papers, Please.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Papers,_Please"
+    },
+    {
+      "id": "studio-makers-4",
+      "categoryId": "studio",
+      "subcategoryId": "studio-makers",
+      "question": "Who created the Spelunky games?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Derek Yu"
+        },
+        {
+          "id": "b",
+          "text": "Tommy Refenes"
+        },
+        {
+          "id": "c",
+          "text": "Edmund McMillen"
+        },
+        {
+          "id": "d",
+          "text": "Toby Fox"
+        },
+        {
+          "id": "e",
+          "text": "Rami Ismail"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Derek Yu created Spelunky.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Spelunky"
+    },
+    {
+      "id": "studio-makers-5",
+      "categoryId": "studio",
+      "subcategoryId": "studio-makers",
+      "question": "Which designer led Populous, often called one of the first god games?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Peter Molyneux"
+        },
+        {
+          "id": "b",
+          "text": "Sid Meier"
+        },
+        {
+          "id": "c",
+          "text": "Will Wright"
+        },
+        {
+          "id": "d",
+          "text": "David Braben"
+        },
+        {
+          "id": "e",
+          "text": "Jeff Minter"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Peter Molyneux designed Populous at Bullfrog.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Populous_(video_game)"
+    },
+    {
+      "id": "studio-makers-6",
+      "categoryId": "studio",
+      "subcategoryId": "studio-makers",
+      "question": "Who created Fez?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Phil Fish"
+        },
+        {
+          "id": "b",
+          "text": "Jonathan Blow"
+        },
+        {
+          "id": "c",
+          "text": "Edmund McMillen"
+        },
+        {
+          "id": "d",
+          "text": "Derek Yu"
+        },
+        {
+          "id": "e",
+          "text": "Tommy Refenes"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Fez was designed by Phil Fish at Polytron.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Fez_(video_game)"
     }
   ]
 }

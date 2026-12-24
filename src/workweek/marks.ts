@@ -50,6 +50,9 @@ export function itemMarks(run: WorkWeekRun): Map<string, QuestMark> {
   }
   addPictureMarks(run, marks);
   addObjectMarks(run, marks);
+  // A trophy that can be taken (SCR-1670).
+  for (const p of run.challenge?.paths ?? [])
+    if (run.trophyReady(p.trophy)) marks.set(p.trophy, "!");
   return marks;
 }
 

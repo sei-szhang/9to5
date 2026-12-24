@@ -2,7 +2,7 @@
   "format": "9to5-world",
   "version": 3,
   "name": "Video Game Trivia Challenge",
-  "description": "Three rooms of video game questions. Miss too many and it is over.",
+  "description": "Four halls of video game questions around one crossroads. Three misses, then the fourth ends it.",
   "author": "9to5 project",
   "source": "Written for 9to5; facts checked against the sourceUrl of each question.",
   "created": "2026-12-24",

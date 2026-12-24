@@ -41,62 +41,18 @@
       }
     },
     {
-      "id": "max",
-      "name": "Max Ferreira",
-      "title": "Arcade master",
+      "id": "dex",
+      "name": "Dex Marlow",
+      "title": "Pocket player",
       "personalityId": "regular",
       "person": {
-        "top": "suit",
-        "height": "tall",
-        "size": "large",
-        "skinColor": "#c68642",
-        "clothingColor": "#7A4FA3",
-        "hair": false
-      }
-    },
-    {
-      "id": "juno",
-      "name": "Juno Bright",
-      "title": "Speedrunner",
-      "personalityId": "regular",
-      "person": {
-        "top": "long-shirt",
+        "top": "hoodie",
         "height": "medium",
         "size": "small",
-        "skinColor": "#f1c27d",
-        "clothingColor": "#5B8C5A",
+        "skinColor": "#c68642",
+        "clothingColor": "#3f74c4",
         "hair": true,
-        "hairColor": "#d9b45a"
-      }
-    },
-    {
-      "id": "ash",
-      "name": "Ash Kimura",
-      "title": "Action fan",
-      "personalityId": "regular",
-      "person": {
-        "top": "t-shirt",
-        "height": "medium",
-        "size": "medium",
-        "skinColor": "#f1c9a5",
-        "clothingColor": "#A33B3B",
-        "hair": true,
-        "hairColor": "#111111"
-      }
-    },
-    {
-      "id": "vera",
-      "name": "Vera Stone",
-      "title": "Level master",
-      "personalityId": "regular",
-      "person": {
-        "top": "dress",
-        "height": "tall",
-        "size": "medium",
-        "skinColor": "#8d5524",
-        "clothingColor": "#2F6F8F",
-        "hair": true,
-        "hairColor": "#3b2a1a"
+        "hairColor": "#2b1b12"
       }
     },
     {
@@ -130,9 +86,128 @@
       }
     },
     {
+      "id": "isla",
+      "name": "Isla Quill",
+      "title": "Explorer",
+      "personalityId": "regular",
+      "person": {
+        "top": "long-shirt",
+        "height": "medium",
+        "size": "medium",
+        "skinColor": "#f1c27d",
+        "clothingColor": "#8a6f4e",
+        "hair": true,
+        "hairColor": "#8b2f1c"
+      }
+    },
+    {
+      "id": "juno",
+      "name": "Juno Bright",
+      "title": "Speedrunner",
+      "personalityId": "regular",
+      "person": {
+        "top": "long-shirt",
+        "height": "medium",
+        "size": "small",
+        "skinColor": "#f1c27d",
+        "clothingColor": "#5B8C5A",
+        "hair": true,
+        "hairColor": "#d9b45a"
+      }
+    },
+    {
+      "id": "ash",
+      "name": "Ash Kimura",
+      "title": "Action fan",
+      "personalityId": "regular",
+      "person": {
+        "top": "t-shirt",
+        "height": "medium",
+        "size": "medium",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#A33B3B",
+        "hair": true,
+        "hairColor": "#111111"
+      }
+    },
+    {
+      "id": "cole",
+      "name": "Cole Banner",
+      "title": "Sharpshooter",
+      "personalityId": "regular",
+      "person": {
+        "top": "t-shirt",
+        "height": "tall",
+        "size": "large",
+        "skinColor": "#8d5524",
+        "clothingColor": "#55603a",
+        "hair": true,
+        "hairColor": "#111111"
+      }
+    },
+    {
+      "id": "mina",
+      "name": "Mina Sato",
+      "title": "Indie fan",
+      "personalityId": "regular",
+      "person": {
+        "top": "dress",
+        "height": "short",
+        "size": "small",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#d9707a",
+        "hair": true,
+        "hairColor": "#1a1a1a"
+      }
+    },
+    {
+      "id": "theo",
+      "name": "Theo Marsh",
+      "title": "Puzzle solver",
+      "personalityId": "regular",
+      "person": {
+        "top": "long-shirt",
+        "height": "medium",
+        "size": "medium",
+        "skinColor": "#c68642",
+        "clothingColor": "#2f7d7a",
+        "hair": true,
+        "hairColor": "#6b3e26"
+      }
+    },
+    {
+      "id": "lena",
+      "name": "Lena Ortiz",
+      "title": "City planner",
+      "personalityId": "regular",
+      "person": {
+        "top": "suit",
+        "height": "tall",
+        "size": "medium",
+        "skinColor": "#e0ac69",
+        "clothingColor": "#c79a3b",
+        "hair": true,
+        "hairColor": "#3b2a1a"
+      }
+    },
+    {
+      "id": "max",
+      "name": "Max Ferreira",
+      "title": "Vault master",
+      "personalityId": "regular",
+      "person": {
+        "top": "suit",
+        "height": "tall",
+        "size": "large",
+        "skinColor": "#c68642",
+        "clothingColor": "#7A4FA3",
+        "hair": false
+      }
+    },
+    {
       "id": "sol",
       "name": "Sol Arden",
-      "title": "Tavern master",
+      "title": "Keep master",
       "personalityId": "regular",
       "person": {
         "top": "suit",
@@ -140,6 +215,36 @@
         "size": "medium",
         "skinColor": "#f1c27d",
         "clothingColor": "#3b3560",
+        "hair": true,
+        "hairColor": "#cccccc"
+      }
+    },
+    {
+      "id": "vera",
+      "name": "Vera Stone",
+      "title": "Arena master",
+      "personalityId": "regular",
+      "person": {
+        "top": "dress",
+        "height": "tall",
+        "size": "medium",
+        "skinColor": "#8d5524",
+        "clothingColor": "#2F6F8F",
+        "hair": true,
+        "hairColor": "#3b2a1a"
+      }
+    },
+    {
+      "id": "orion",
+      "name": "Orion Keel",
+      "title": "Studio master",
+      "personalityId": "regular",
+      "person": {
+        "top": "suit",
+        "height": "tall",
+        "size": "large",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#14514a",
         "hair": true,
         "hairColor": "#cccccc"
       }

@@ -7,7 +7,7 @@ import type {
   SceneDecor,
   Usable,
 } from "../render";
-import type { FloorModel, FloorModelCache, SpawnPoint } from "../world";
+import { chooseSpawn, type FloorModel, type FloorModelCache, type SpawnPoint } from "../world";
 import {
   formatWorldProblem,
   startSpawn,
@@ -49,7 +49,8 @@ export interface Spot {
 export interface SessionScene {
   readonly decor: SceneDecor;
   readonly spawn: SpawnPoint;
-  readonly station: ComputerStation;
+  /** The start computer; a Challenge may have none (SCR-1671). */
+  readonly station?: ComputerStation | undefined;
   readonly spots: readonly Spot[];
   /** Pickups a fetch task names (a shelf, a parcel): walk up and use to take the item (SCR-190). */
   readonly pickups: readonly Spot[];
@@ -62,7 +63,7 @@ export interface SessionScene {
   /** Every NPC's live pose and the walkers' movement (SCR-110). */
   readonly walkers: Walkers;
   /** The start computer's placement id. */
-  readonly startId: string;
+  readonly startId?: string | undefined;
   /** The model shown in an object's dialog (SCR-1052). */
   readonly objectModel?: (placementId: string) => ArrayBuffer | undefined;
   /** NPCs flagged `greets` (SCR-170). */
@@ -350,14 +351,26 @@ function pickupSpots(world: World): Spot[] {
   const searched = new Set(
     setup.objectBindings.filter((b) => pickups.has(b.key)).map((b) => b.placementId),
   );
-  return boundFurnishings(world).map((f) => ({
+  const trophies = new Set(world.scenario?.challenge?.paths.map((p) => p.trophy));
+  const bound = [
+    ...boundFurnishings(world),
+    ...world.office.furnishings.filter((f) => trophies.has(f.id)),
+  ];
+  return bound.map((f) => ({
     id: f.id,
     floorId: f.floorId,
     roomId: f.spaceId,
     position: f.position,
     approach: f.approach ?? f.position,
-    label: spotLabel(world, f, searched.has(f.id)),
+    label: trophies.has(f.id) ? "Trophy" : spotLabel(world, f, searched.has(f.id)),
   }));
+}
+
+/** Where a run without a computer starts: the blueprint's start point, facing north. */
+function entrySpawn(world: World, seed: number): SpawnPoint {
+  const { spec, models } = world.office;
+  const spawn = chooseSpawn(spec, (id) => models.get(id), new Rng(seed));
+  return { ...spawn, facing: -Math.PI / 2 };
 }
 
 /**
@@ -370,7 +383,7 @@ export function sessionScene(
   assets: ReadonlyMap<string, ArrayBuffer>,
 ): SessionScene | undefined {
   const start = pickStart(world, seed);
-  if (!start) return undefined;
+  if (!start && !world.scenario?.challenge) return undefined;
   const walkers = new Walkers(world.office.npcs, seed);
   const { files } = world;
   const people = new Map(files.peopleBank.people.map((p) => [p.id, p]));
@@ -378,7 +391,7 @@ export function sessionScene(
   const furnishings = world.office.furnishings.map(furnishingVisual);
   const npcs: NpcVisual[] = [];
   const spots: Spot[] = [];
-  const markers: MapMarker[] = [startMarker(start)];
+  const markers: MapMarker[] = start ? [startMarker(start)] : [];
   for (const c of world.office.npcs) {
     const pose = walkers.pose(c.placement.id);
     if (!pose) continue;
@@ -428,8 +441,8 @@ export function sessionScene(
       assets: withBuiltins(world, assets),
       playerLook: world.scenario?.player.person,
     },
-    spawn: startSpawn(start),
-    station: { floorId: start.floorId, position: start.position },
+    spawn: start ? startSpawn(start) : entrySpawn(world, seed),
+    station: start && { floorId: start.floorId, position: start.position },
     spots,
     pickups: pickupSpots(world),
     readables,
@@ -439,7 +452,7 @@ export function sessionScene(
     walkers,
     greeters: greeterIds(world),
     peers: peerVoices(world, seed),
-    startId: start.id,
+    startId: start?.id,
     markers,
     models: world.office.models,
     checkFloor: (floorId) => world.office.checkFloor(floorId).map(formatWorldProblem),

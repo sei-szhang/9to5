@@ -412,6 +412,10 @@ function quizChoices(
   }));
 }
 
+/** A Challenge gives every question the same time; elsewhere the words decide. */
+const quizSeconds = (run: WorkWeekRun, q: TriviaQuestion): number =>
+  run.challenge?.seconds ?? questionSeconds({ ...q, answers: q.choices.map((c) => c.text) });
+
 /** A quiz task, one question at a time, each against its own clock. */
 function TriviaQuestionView({ run, id, onClose }: ViewProps): JSX.Element | null {
   useRun(run);
@@ -456,7 +460,7 @@ function TriviaQuestionView({ run, id, onClose }: ViewProps): JSX.Element | null
         <Asked
           key={q.id}
           question={q.question}
-          seconds={questionSeconds({ ...q, answers: q.choices.map((c) => c.text) })}
+          seconds={quizSeconds(run, q)}
           answered={given !== undefined}
           onPick={pick}
           onTimeUp={() => {

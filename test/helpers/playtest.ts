@@ -582,6 +582,7 @@ export class Playtest {
   /** Walks up to the start computer. */
   walkToComputer(): boolean {
     const s = this.scene.station;
+    if (!s) return false;
     return this.walkTo(s.floorId, this.scene.spawn.position);
   }
 
@@ -690,7 +691,7 @@ export class Playtest {
   /** True when the player is close enough to the start computer to use it. */
   canUseComputer(): boolean {
     const s = this.scene.station;
-    return s.floorId === this.floorId() && this.distanceTo(s.position) <= STATION_USE_M;
+    return s?.floorId === this.floorId() && this.distanceTo(s.position) <= STATION_USE_M;
   }
 
   /** Opens the start computer's Inbox: its messages, or undefined when out of reach. */

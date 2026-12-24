@@ -6,6 +6,7 @@ import {
   goalNames,
   objectiveDay,
   type DayReport,
+  type ChallengePath,
   type ScenarioRules,
 } from "./objectives";
 import { onDay, Rng, type PersonLookInput } from "../core";
@@ -641,7 +642,7 @@ export class WorkWeekRun {
   private readonly socialSkips = new Map<string, number>();
   /** Misses of a Challenge run so far (SCR-1630). */
   misses = 0;
-  /** True once a Challenge's final task was finished with a life left. */
+  /** True once a Challenge's trophy was taken. */
   won = false;
   /** Counts restores, so that a Challenge tried again draws new questions. */
   private round = 0;
@@ -1169,13 +1170,28 @@ export class WorkWeekRun {
     this.changeReputation(-c.missCost);
   }
 
-  /** Wins a Challenge when `task` was its last: pays the PP, once. */
-  private winWith(task: TaskDefinition): void {
-    const c = this.challenge;
-    if (!c || this.over || task.id !== c.finalTask) return;
+  /** The path of a Challenge whose trophy stands at `placementId`. */
+  trophyPath(placementId: string): ChallengePath | undefined {
+    return this.challenge?.paths.find((p) => p.trophy === placementId);
+  }
+
+  /** True once the last task of `path` is answered. */
+  pathDone(path: ChallengePath): boolean {
+    return this.finishedTaskIds().has(path.finalTask);
+  }
+
+  /** True when the trophy at `placementId` can be taken: its path is done and the run goes on. */
+  trophyReady(placementId: string): boolean {
+    const path = this.trophyPath(placementId);
+    return path !== undefined && !this.over && this.pathDone(path);
+  }
+
+  /** Takes a ready trophy: the Challenge is won and over. False when it is not ready. */
+  takeTrophy(placementId: string): boolean {
+    if (!this.trophyReady(placementId)) return false;
     this.won = true;
-    const pp = Math.max(0, c.pp.max - c.pp.perMiss * this.misses);
-    this.earnings.push({ day: this.today().day, ep: 0, pp, source: "challenge" });
+    this.changed();
+    return true;
   }
 
   /** True when the run has this perk (SCR-1290). */
@@ -2576,14 +2592,12 @@ export class WorkWeekRun {
     this.earnings.push({
       day: this.today().day,
       ep: reward.ep,
-      // A Challenge pays its PP once, on winning.
-      pp: this.challenge ? 0 : basePp(reward, score ?? quality),
+      pp: this.challenge ? this.rightPp(a) : basePp(reward, score ?? quality),
       source: a.id,
     });
     // Doors and floors only open for a fully right result (SCR-330).
     const unlocked = quality === 1 ? this.access.unlock(reward.unlock ?? []) : undefined;
     const epic = this.completeEpic(a);
-    this.winWith(a.offer.task);
     this.changed();
     for (const fn of this.completedListeners) fn(a);
     this.announce(unlocked);
@@ -2591,6 +2605,14 @@ export class WorkWeekRun {
     if (!epic) return;
     for (const fn of this.epicListeners) fn(epic.epic);
     this.announce(epic.unlocked);
+  }
+
+  /** A Challenge pays for each right answer, or a solved game. */
+  private rightPp(a: TaskAttempt): number {
+    const each = this.challenge?.ppPerRight ?? 0;
+    if (!a.trivia) return a.quality === 1 ? each : 0;
+    const { questions, answers } = a.trivia;
+    return each * questions.filter((q) => answers[q.id] === q.correctChoiceId).length;
   }
 
   /** Answers one trivia question; completes the task after the last answer. */

@@ -14,7 +14,7 @@
       "character": "alice",
       "intro": {
         "role": "You are {player}, in the west office.",
-        "goal": "Beat Devon and Sam, then Mira. The third miss ends it."
+        "goal": "Beat Devon and Sam, then Mira, and take the trophy. The third miss ends it."
       },
       "config": {
         "setup": "cfg/setup.json",
@@ -28,11 +28,14 @@
       "minReputation": 30,
       "challenge": {
         "missCost": 10,
-        "finalTask": "boss",
-        "pp": {
-          "max": 100,
-          "perMiss": 25
-        }
+        "seconds": 30,
+        "ppPerRight": 1,
+        "paths": [
+          {
+            "finalTask": "boss",
+            "trophy": "trophy"
+          }
+        ]
       }
     }
   ]

@@ -4,26 +4,41 @@
   "id": "video-game-trivia-scenarios",
   "scenarios": [
     {
-      "id": "contender",
-      "title": "Contender",
+      "id": "steady",
+      "title": "Steady",
       "difficulty": "easy",
       "startRoom": {
         "floorId": "f1-hall",
-        "spaceId": "f1-entrance"
+        "spaceId": "f1-crossroads"
       },
-      "minReputation": 30,
+      "minReputation": 20,
       "challenge": {
         "missCost": 10,
-        "finalTask": "tavern-boss",
-        "pp": {
-          "max": 100,
-          "perMiss": 25
-        }
+        "seconds": 30,
+        "ppPerRight": 1,
+        "paths": [
+          {
+            "finalTask": "arcade-boss",
+            "trophy": "arcade-trophy"
+          },
+          {
+            "finalTask": "quest-boss",
+            "trophy": "quest-trophy"
+          },
+          {
+            "finalTask": "action-boss",
+            "trophy": "action-trophy"
+          },
+          {
+            "finalTask": "studio-boss",
+            "trophy": "studio-trophy"
+          }
+        ]
       },
       "intro": {
-        "background": "Three rooms of video game trivia. Answer both players in a room, then its master's boss question opens the next door.",
+        "background": "Four halls of video game trivia, one through each door. Each ends in a master's boss question and a trophy.",
         "role": "You are {player}, the challenger.",
-        "goal": "Reach the end. You can miss twice; the third miss ends the run."
+        "goal": "Take a trophy to win; every right answer is 1 PP. 30 seconds a question, and the fourth miss ends the run."
       },
       "config": {
         "setup": "cfg/setup.json",
@@ -37,26 +52,41 @@
       }
     },
     {
-      "id": "expert",
-      "title": "Expert",
+      "id": "quick",
+      "title": "Quick",
       "difficulty": "medium",
       "startRoom": {
         "floorId": "f1-hall",
-        "spaceId": "f1-entrance"
+        "spaceId": "f1-crossroads"
       },
-      "minReputation": 40,
+      "minReputation": 20,
       "challenge": {
         "missCost": 10,
-        "finalTask": "tavern-boss",
-        "pp": {
-          "max": 150,
-          "perMiss": 50
-        }
+        "seconds": 20,
+        "ppPerRight": 1,
+        "paths": [
+          {
+            "finalTask": "arcade-boss",
+            "trophy": "arcade-trophy"
+          },
+          {
+            "finalTask": "quest-boss",
+            "trophy": "quest-trophy"
+          },
+          {
+            "finalTask": "action-boss",
+            "trophy": "action-trophy"
+          },
+          {
+            "finalTask": "studio-boss",
+            "trophy": "studio-trophy"
+          }
+        ]
       },
       "intro": {
-        "background": "Three rooms of video game trivia. Answer both players in a room, then its master's boss question opens the next door.",
+        "background": "Four halls of video game trivia, one through each door. Each ends in a master's boss question and a trophy.",
         "role": "You are {player}, the challenger.",
-        "goal": "Reach the end. You can miss once; the second miss ends the run."
+        "goal": "Take a trophy to win; every right answer is 1 PP. 20 seconds a question, and the fourth miss ends the run."
       },
       "config": {
         "setup": "cfg/setup.json",
@@ -68,29 +98,44 @@
         "pictures": "cfg/pictures.json",
         "sounds": "cfg/sounds.json"
       },
-      "requires": "contender"
+      "requires": "steady"
     },
     {
-      "id": "sudden-death",
-      "title": "Sudden death",
+      "id": "lightning",
+      "title": "Lightning",
       "difficulty": "hard",
       "startRoom": {
         "floorId": "f1-hall",
-        "spaceId": "f1-entrance"
+        "spaceId": "f1-crossroads"
       },
-      "minReputation": 50,
+      "minReputation": 20,
       "challenge": {
         "missCost": 10,
-        "finalTask": "tavern-boss",
-        "pp": {
-          "max": 200,
-          "perMiss": 0
-        }
+        "seconds": 12,
+        "ppPerRight": 1,
+        "paths": [
+          {
+            "finalTask": "arcade-boss",
+            "trophy": "arcade-trophy"
+          },
+          {
+            "finalTask": "quest-boss",
+            "trophy": "quest-trophy"
+          },
+          {
+            "finalTask": "action-boss",
+            "trophy": "action-trophy"
+          },
+          {
+            "finalTask": "studio-boss",
+            "trophy": "studio-trophy"
+          }
+        ]
       },
       "intro": {
-        "background": "Three rooms of video game trivia. Answer both players in a room, then its master's boss question opens the next door.",
+        "background": "Four halls of video game trivia, one through each door. Each ends in a master's boss question and a trophy.",
         "role": "You are {player}, the challenger.",
-        "goal": "Reach the end without a single miss."
+        "goal": "Take a trophy to win; every right answer is 1 PP. 12 seconds a question, and the fourth miss ends the run."
       },
       "config": {
         "setup": "cfg/setup.json",
@@ -102,7 +147,7 @@
         "pictures": "cfg/pictures.json",
         "sounds": "cfg/sounds.json"
       },
-      "requires": "expert"
+      "requires": "quick"
     }
   ]
 }

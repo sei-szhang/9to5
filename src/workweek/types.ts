@@ -514,7 +514,7 @@ export interface TriviaQuestion {
   readonly id: string;
   readonly categoryId: string;
   readonly subcategoryId?: string;
-  readonly difficulty: Difficulty;
+  readonly difficulty?: Difficulty;
   readonly question: string;
   readonly choices: readonly { readonly id: string; readonly text: string }[];
   readonly correctChoiceId: string;

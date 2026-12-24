@@ -4,33 +4,52 @@
   "id": "video-game-trivia-tasks",
   "epics": [
     {
-      "id": "arcade-room",
+      "id": "arcade-hall",
       "name": "The Arcade",
-      "description": "Answer everyone in The Arcade.",
+      "description": "Answer both players in The Arcade.",
       "reward": {
         "ep": 0,
         "pp": 0,
         "unlock": [
-          "f1-door-level-select"
+          "f1-door-vault"
         ]
       }
     },
     {
-      "id": "level-select-room",
-      "name": "The Level Select",
-      "description": "Answer everyone in The Level Select.",
-      "reward": {
-        "ep": 0,
-        "pp": 0,
-        "unlock": [
-          "f1-door-tavern"
-        ]
-      }
-    },
-    {
-      "id": "tavern-room",
+      "id": "quest-hall",
       "name": "The Tavern",
-      "description": "Answer everyone in The Tavern."
+      "description": "Answer both players in The Tavern.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-keep"
+        ]
+      }
+    },
+    {
+      "id": "action-hall",
+      "name": "The Level Select",
+      "description": "Answer both players in The Level Select.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-arena"
+        ]
+      }
+    },
+    {
+      "id": "studio-hall",
+      "name": "The Puzzle Workshop",
+      "description": "Answer both players in The Puzzle Workshop.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-studio"
+        ]
+      }
     }
   ],
   "tasks": [
@@ -38,7 +57,7 @@
       "id": "arcade-classics-quiz",
       "title": "Arcade classics",
       "description": "One question on arcade classics.",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -53,13 +72,13 @@
         "ppMin": 0,
         "ppMax": 0
       },
-      "epicId": "arcade-room"
+      "epicId": "arcade-hall"
     },
     {
       "id": "early-consoles-quiz",
       "title": "Early consoles",
       "description": "One question on early consoles.",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -74,19 +93,39 @@
         "ppMin": 0,
         "ppMax": 0
       },
-      "epicId": "arcade-room"
+      "epicId": "arcade-hall"
     },
     {
-      "id": "arcade-boss",
-      "title": "Boss: The Arcade",
-      "description": "The boss question of The Arcade.",
-      "difficulty": "hard",
+      "id": "handhelds-quiz",
+      "title": "Handhelds",
+      "description": "One question on handhelds.",
+      "difficulty": "medium",
       "activity": {
         "type": "trivia",
         "selection": {
           "mode": "draw",
           "categoryId": "arcade",
-          "subcategoryId": "arcade-boss",
+          "subcategoryId": "handhelds",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "arcade-boss",
+      "title": "Boss: Arcade and retro",
+      "description": "The boss question of arcade and retro.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "arcade",
+          "subcategoryId": "arcade-makers",
           "count": 1
         }
       },
@@ -95,89 +134,22 @@
         "ppMin": 0,
         "ppMax": 0
       },
-      "epicId": "arcade-room",
       "requires": [
         "arcade-classics-quiz",
-        "early-consoles-quiz"
-      ]
-    },
-    {
-      "id": "platformers-quiz",
-      "title": "Platformers",
-      "description": "One question on platformers.",
-      "difficulty": "easy",
-      "activity": {
-        "type": "trivia",
-        "selection": {
-          "mode": "draw",
-          "categoryId": "level-select",
-          "subcategoryId": "platformers",
-          "count": 1
-        }
-      },
-      "reward": {
-        "ep": 1,
-        "ppMin": 0,
-        "ppMax": 0
-      },
-      "epicId": "level-select-room"
-    },
-    {
-      "id": "action-quiz",
-      "title": "Action games",
-      "description": "One question on action games.",
-      "difficulty": "easy",
-      "activity": {
-        "type": "trivia",
-        "selection": {
-          "mode": "draw",
-          "categoryId": "level-select",
-          "subcategoryId": "action",
-          "count": 1
-        }
-      },
-      "reward": {
-        "ep": 1,
-        "ppMin": 0,
-        "ppMax": 0
-      },
-      "epicId": "level-select-room"
-    },
-    {
-      "id": "level-select-boss",
-      "title": "Boss: The Level Select",
-      "description": "The boss question of The Level Select.",
-      "difficulty": "hard",
-      "activity": {
-        "type": "trivia",
-        "selection": {
-          "mode": "draw",
-          "categoryId": "level-select",
-          "subcategoryId": "level-boss",
-          "count": 1
-        }
-      },
-      "reward": {
-        "ep": 2,
-        "ppMin": 0,
-        "ppMax": 0
-      },
-      "epicId": "level-select-room",
-      "requires": [
-        "platformers-quiz",
-        "action-quiz"
+        "early-consoles-quiz",
+        "handhelds-quiz"
       ]
     },
     {
       "id": "rpg-quiz",
       "title": "Role-playing games",
       "description": "One question on role-playing games.",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "activity": {
         "type": "trivia",
         "selection": {
           "mode": "draw",
-          "categoryId": "tavern",
+          "categoryId": "quest",
           "subcategoryId": "rpg",
           "count": 1
         }
@@ -187,18 +159,18 @@
         "ppMin": 0,
         "ppMax": 0
       },
-      "epicId": "tavern-room"
+      "epicId": "quest-hall"
     },
     {
       "id": "online-quiz",
-      "title": "Online games",
-      "description": "One question on online games.",
-      "difficulty": "easy",
+      "title": "Online worlds",
+      "description": "One question on online worlds.",
+      "difficulty": "medium",
       "activity": {
         "type": "trivia",
         "selection": {
           "mode": "draw",
-          "categoryId": "tavern",
+          "categoryId": "quest",
           "subcategoryId": "online",
           "count": 1
         }
@@ -208,19 +180,39 @@
         "ppMin": 0,
         "ppMax": 0
       },
-      "epicId": "tavern-room"
+      "epicId": "quest-hall"
     },
     {
-      "id": "tavern-boss",
-      "title": "Boss: The Tavern",
-      "description": "The boss question of The Tavern.",
-      "difficulty": "hard",
+      "id": "adventure-quiz",
+      "title": "Adventure games",
+      "description": "One question on adventure games.",
+      "difficulty": "medium",
       "activity": {
         "type": "trivia",
         "selection": {
           "mode": "draw",
-          "categoryId": "tavern",
-          "subcategoryId": "tavern-boss",
+          "categoryId": "quest",
+          "subcategoryId": "adventure",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "quest-boss",
+      "title": "Boss: Role-playing and adventure",
+      "description": "The boss question of role-playing and adventure.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "quest",
+          "subcategoryId": "quest-makers",
           "count": 1
         }
       },
@@ -229,10 +221,184 @@
         "ppMin": 0,
         "ppMax": 0
       },
-      "epicId": "tavern-room",
       "requires": [
         "rpg-quiz",
-        "online-quiz"
+        "online-quiz",
+        "adventure-quiz"
+      ]
+    },
+    {
+      "id": "platformers-quiz",
+      "title": "Platformers",
+      "description": "One question on platformers.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "action",
+          "subcategoryId": "platformers",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "action-hall"
+    },
+    {
+      "id": "action-quiz",
+      "title": "Action games",
+      "description": "One question on action games.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "action",
+          "subcategoryId": "action",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "action-hall"
+    },
+    {
+      "id": "shooters-quiz",
+      "title": "Shooters",
+      "description": "One question on shooters.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "action",
+          "subcategoryId": "shooters",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "action-boss",
+      "title": "Boss: Action and shooters",
+      "description": "The boss question of action and shooters.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "action",
+          "subcategoryId": "action-makers",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 2,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "requires": [
+        "platformers-quiz",
+        "action-quiz",
+        "shooters-quiz"
+      ]
+    },
+    {
+      "id": "indie-quiz",
+      "title": "Indie games",
+      "description": "One question on indie games.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "studio",
+          "subcategoryId": "indie",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "studio-hall"
+    },
+    {
+      "id": "puzzle-quiz",
+      "title": "Puzzle games",
+      "description": "One question on puzzle games.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "studio",
+          "subcategoryId": "puzzle",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "studio-hall"
+    },
+    {
+      "id": "simulation-quiz",
+      "title": "Simulations",
+      "description": "One question on simulations.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "studio",
+          "subcategoryId": "simulation",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "studio-boss",
+      "title": "Boss: Indie, puzzle and simulation",
+      "description": "The boss question of indie, puzzle and simulation.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "studio",
+          "subcategoryId": "studio-makers",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 2,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "requires": [
+        "indie-quiz",
+        "puzzle-quiz",
+        "simulation-quiz"
       ]
     }
   ]

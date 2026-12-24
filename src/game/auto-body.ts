@@ -29,6 +29,7 @@ function target(session: GameSession, scene: SessionScene, step: PlanStep): Targ
   switch (step.kind) {
     case "computer": {
       const s = scene.station;
+      if (!s) return undefined;
       const at = scene.spawn.position;
       const thing = { floorId: s.floorId, position: s.position, approach: at };
       return { floorId: s.floorId, walkTo: at, near: s.position, reach: STATION_USE_M, thing };

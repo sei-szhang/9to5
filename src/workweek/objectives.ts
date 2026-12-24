@@ -17,10 +17,20 @@ import type { WorldFiles, WorldProblem } from "./types";
 export interface ChallengeRules {
   /** Reputation a miss takes. */
   readonly missCost: number;
-  /** Finishing this task with a life left wins the run. */
+  /** Seconds to answer each quiz question. */
+  readonly seconds: number;
+  /** PP for each right answer. */
+  readonly ppPerRight: number;
+  /** The ways through; a finished one's trophy wins the run. */
+  readonly paths: readonly ChallengePath[];
+}
+
+/** One way through a Challenge. */
+export interface ChallengePath {
+  /** The last task of the path; with what it requires, it is the whole path. */
   readonly finalTask: string;
-  /** PP paid once on winning: `max` less `perMiss` for each miss. */
-  readonly pp: { readonly max: number; readonly perMiss: number };
+  /** The placement that ends the run once the path is done. */
+  readonly trophy: string;
 }
 
 /** What a scenario asks of a run: its starting values, objectives and limits. */
@@ -95,10 +105,14 @@ function challengeProblems(files: WorldFiles, rules: ScenarioRules): string[] {
   const c = rules.challenge;
   if (!c) return [];
   const out: string[] = [];
-  const offered = files.setup.npcPlacements.some((n) =>
-    n.days.some((d) => d.offer?.type === "task" && d.offer.taskId === c.finalTask),
-  );
-  if (!offered) out.push(`challenge: no NPC offers the final task "${c.finalTask}".`);
+  for (const p of c.paths) {
+    const offered = files.setup.npcPlacements.some((n) =>
+      n.days.some((d) => d.offer?.type === "task" && d.offer.taskId === p.finalTask),
+    );
+    if (!offered) out.push(`challenge: no NPC offers the final task "${p.finalTask}".`);
+    if (!files.furnishingLayout.placements.some((f) => f.id === p.trophy))
+      out.push(`challenge: there is no furnishing "${p.trophy}" for a trophy.`);
+  }
   if (dayCount(files) > 1)
     out.push("challenge: a Challenge is one sitting, so the world has 1 day.");
   return out;

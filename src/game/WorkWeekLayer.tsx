@@ -33,6 +33,7 @@ import { socialSummary } from "./chat";
 import type { HudState } from "./session";
 import { NpcPanel, CollectiblePanel, PicturePanel, TaskPanel } from "./WorkWeekPanels";
 import { ObjectPanel } from "./ObjectPanel";
+import { TrophyPanel } from "./TrophyPanel";
 import { MinigameLooks, minigameLooks } from "./minigames/looks";
 import { InboxApp, PausedContext, TasksList, useRun } from "./WorkWeekUi";
 import { LeaveWorkApp } from "./LeaveWork";
@@ -54,6 +55,8 @@ export type WorkWeekModal =
   | { readonly t: "collectible"; readonly id: string; readonly first: boolean }
   /** An object with a task of its own (SCR-1052), by placement id. */
   | { readonly t: "object"; readonly id: string }
+  /** A Challenge path's trophy (SCR-1670), by placement id. */
+  | { readonly t: "trophy"; readonly id: string }
   | { readonly t: "calendar"; readonly meetingId?: string }
   | { readonly t: "meeting-join"; readonly id: string }
   | { readonly t: "meeting"; readonly id: string };
@@ -74,10 +77,14 @@ const BADGE_LABEL: Readonly<Record<BadgeKind, string>> = {
 export type WorkWeekNotify = (kind: EventKind, text: string, action?: NotifyAction) => void;
 
 /** The text of a task-completion notification: outcome and the EP and PP it earned (SCR-039). */
-export function rewardNotice(a: TaskAttempt, challenge = false): string {
+export function rewardNotice(a: TaskAttempt, challengePp?: number): string {
   const { title, reward } = a.offer.task;
-  // A Challenge pays its PP at the end, so only EP is named here.
-  if (a.offer.source === "object" || challenge) return `${title}: +${String(reward.ep)} EP.`;
+  if (a.offer.source === "object") return `${title}: +${String(reward.ep)} EP.`;
+  // A Challenge pays PP for a right answer (SCR-1670).
+  if (challengePp !== undefined) {
+    const pp = a.quality === 1 ? `, +${String(challengePp)} PP` : "";
+    return `${title}: +${String(reward.ep)} EP${pp}.`;
+  }
   const pp = basePp(reward, a.score ?? a.quality ?? 0);
   const earned = `${String(reward.ep)} EP, ${String(pp)} PP`;
   if (a.outcome === "failed") return `${title}: submitted, not solved. Earned ${earned}.`;
@@ -358,6 +365,8 @@ function ThingPanels(props: {
         onClose={onClose}
       />
     );
+  if (modal?.t === "trophy")
+    return <TrophyPanel run={run} placementId={modal.id} onClose={onClose} />;
   if (modal?.t !== "object") return null;
   return (
     <ObjectPanel
@@ -599,7 +608,7 @@ function useNotifications(
         send.current("info", checkInNotice(report));
       }),
       run.onCompleted((a) => {
-        send.current("reward", rewardNotice(a, run.challenge !== undefined));
+        send.current("reward", rewardNotice(a, run.challenge?.ppPerRight));
       }),
       run.onTaskOpened((t) => {
         send.current("reward", openedNotice(t, run.whereToGet(t)));

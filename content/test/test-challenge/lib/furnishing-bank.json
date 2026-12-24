@@ -129,6 +129,22 @@
         2.8,
         1.1
       ]
+    },
+    {
+      "id": "trophy",
+      "label": "Trophy",
+      "kind": "pickup",
+      "sizeM": [
+        0.66,
+        0.62
+      ],
+      "solid": true,
+      "color": "#F2B632",
+      "modelKey": "game-trophy",
+      "interactionOffsetM": [
+        0,
+        0.9
+      ]
     }
   ]
 }

@@ -5,6 +5,86 @@ tables at the end of each version list every commit, oldest first. Behavior deta
 in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 [decisions-log.md](decisions-log.md) (D).
 
+## 2.2 (2026-12-24)
+
+The player manual is now a short guide in the style of a video game manual, with the pages for world
+makers in [world-making.md](../manual/world-making.md). Entries not yet folded into the logs are in
+[entries/](entries/README.md).
+
+### Changes since 2.1
+
+- New names: a world (was scenario) holds scenarios (was variants), played as a character (was
+  avatar) among NPCs (was coworkers); premade worlds are Themed, and a Challenge class is added
+  (`726a590`, `7777d2e`; SCR-1530, SCR-1531, SCR-1610).
+- Questions are timed and, like minigames, can only be answered or abandoned; each Help charge has
+  its own button (`f0057a2`; SCR-1540 to 1542).
+- One button style colored by what a press does, one Start and Submit for every minigame, and
+  talk dialogs titled by the kind of talk, with social gains as bars (`b021819`, `d48d815`,
+  `1a60e0b`; SCR-1550 to 1552, SCR-1560 to 1564).
+- Weeks of 1 to 5 days, a minimum Reputation, ending multipliers and locked scenarios (`f1e2f33`,
+  `6864e6b`, `24f9e11`; SCR-1585, SCR-1450, SCR-1510, SCR-1511).
+- Perks bought with EP (`67b0d8e`, `3287a6c`, `77d1a9d`; SCR-1290 to 1300, SCR-1400, SCR-1401).
+- Topple & Co. gains "Ep. 2: Return to Sender" (`751a58a`, `209cc48`; SCR-1520, SCR-1521).
+- A welcome screen, one logo, a UI scale for each screen area, a phone map that zooms, and pictures
+  that open larger (SCR-1380, SCR-1480, SCR-1462, SCR-1590, SCR-1430).
+
+### Commits after 2.1
+
+| Commit | Date | PR | Change | Log entries |
+|---|---|---|---|---|
+| c7ce144 | 2026-12-23 | #287 | Docs: refresh the manual and screenshots |  |
+| 06ef92a | 2026-12-23 | #288 | Add greeting voices by gender and character, and AI credits |  |
+| 7bfe7a2 | 2026-12-23 | #290 | Polish game screen and Play table | SCR-1220 to 1222 |
+| 8f2d746 | 2026-12-23 | #289 | Fix the game speed setting having no effect | D-1280 |
+| 7b746f0 | 2026-12-23 | #291 | Add four menu tracks and store menu music at 80 kbps | SCR-1250 |
+| a080fec | 2026-12-23 | #292 | Make voices easy to hear and set, and preview coworkers |  |
+| fb0d341 | 2026-12-23 | #293 | Raise the built file's size budget to 35 MB | SCR-1270 |
+| cc5a792 | 2026-12-23 | #294 | Smoke test: wait for the clock before reading the game speed |  |
+| 9ff7c37 | 2026-12-23 | #295 | Download the web version's songs when they play | SCR-1280 |
+| c6bd28f | 2026-12-23 | #297 | Edit coworkers visually, mark previewer tabs, drop the wordless voices | SCR-1310 to 1312 |
+| 68a87f6 | 2026-12-23 | #299 | Remove the unused importer and content-pack code | SCR-1340, D-1390 |
+| 67b0d8e | 2026-12-23 | #296 | Add perks bought with EP: the tree, equipping and the first eight | SCR-1290, SCR-1291 |
+| 3287a6c | 2026-12-23 | #301 | Add the other twelve perks and offer all of them in Launch Week | SCR-1300, D-1350 |
+| 1a22de2 | 2026-12-23 | #300 | Show the menu player as silent when the browser blocks sound | SCR-1320 |
+| b5b388a | 2026-12-23 | #298 | Halve the confirming hold to 1 second | SCR-1350 |
+| 97583f3 | 2026-12-23 | #303 | Remove the remaining unused leftovers | SCR-1341, D-1391 |
+| 52e1c8e | 2026-12-23 | #305 | Arrange docs/ in subfolders under one master README | D-1420 |
+| 0c6fc56 | 2026-12-23 | #304 | Harden scenario files and API key storage, audit dependencies in CI | SCR-1360, SCR-1361, D-1410 |
+| 289d530 | 2026-12-23 | #306 | Add a security section to the software engineering page |  |
+| d88c0c6 | 2026-12-23 | #310 | Polish social questions, test scenarios and the top right corner | SCR-1410 to 1412 |
+| 7015ebd | 2026-12-23 | #302 | Measure difficulty with auto play; propose a second Launch Week variant | SCR-1330, D-1380 |
+| 386b276 | 2026-12-23 | #307 | Add a welcome screen before the main menu | SCR-1380, D-1430 |
+| 9b04063 | 2026-12-23 | #312 | Show PP Record with a tooltip, add Leave Work, calm the sparkles | SCR-1420, SCR-1421, D-1470 |
+| 4c6f460 | 2026-12-23 | #314 | Document simulated play testing as a repeatable design step | D-1490 |
+| 54d7653 | 2026-12-23 | #311 | Parse and check each scenario folder once, so the Play list opens at once | D-1450 |
+| abe8f48 | 2026-12-23 | #308 | Manual: People editor, voices and other recent changes |  |
+| 7a6d09c | 2026-12-23 | #315 | Give the game one purple logo |  |
+| 6864e6b | 2026-12-23 | #319 | Add a minimum Reputation per variant and clearer day results | SCR-1450, SCR-1451 |
+| 12f4165 | 2026-12-23 | #317 | Show "Click to start" on the welcome screen as plain text |  |
+| 2e5ce8c | 2026-12-23 | #313 | Start notifications in the bottom right corner; make the use prompt a button | SCR-1460, SCR-1461 |
+| a16bde3 | 2026-12-23 | #316 | Name table units once, in the column heading |  |
+| 45d1502 | 2026-12-23 | #321 | Zoomable pictures everywhere and a numbered Help screen list | SCR-1430, SCR-1431 |
+| 232694a | 2026-12-23 | #320 | Open the start popup once the office has loaded, with the day held | SCR-1500 |
+| 77d1a9d | 2026-12-23 | #309 | Redesign the perk screen, add Remote Work and fix perks on reload | SCR-1390, SCR-1400, SCR-1401 |
+| 886ed10 | 2026-12-23 | #318 | Make the player's face follow Reputation | SCR-1470 |
+| c239270 | 2026-12-23 | #324 | Fix the smoke test's reload step on main |  |
+| f692699 | 2026-12-23 | #323 | Propose Ep. 2: Return to Sender in the Launch Week design | SCR-1520 |
+| 24f9e11 | 2026-12-23 | #325 | Endings multiply the week's EP and PP, and variants can require another | SCR-1510, SCR-1511 |
+| b122e25 | 2026-12-23 | #326 | One picture list, and the manual for the new screens | D-1481 |
+| a0e9829 | 2026-12-23 | #322 | Add a UI tab with a scale for each area of the screen | SCR-1462 |
+| 726a590 | 2026-12-23 | #327 | Rename Scenario to World, Variant to Scenario and related names | SCR-1530, SCR-1531, D-1580 |
+| f1e2f33 | 2026-12-23 | #330 | Shorten test worlds and add day counts | SCR-1585 |
+| 08942cb | 2026-12-23 | #329 | Make the phone map usable and tidy the phone screen | SCR-1590, SCR-1591, SCR-1595, D-1640 |
+| f0057a2 | 2026-12-23 | #331 | Time the questions, keep them open until answered, and show each Help charge | SCR-1540, SCR-1541, SCR-1542, D-1590 |
+| b021819 | 2026-12-23 | #333 | Give every button one style, colored by what a press does | SCR-1550 |
+| 751a58a | 2026-12-23 | #332 | Build Ep. 2: Return to Sender | SCR-1520 |
+| 0fbe6ca | 2026-12-23 | #328 | Add the game vision and the Challenge worlds design |  |
+| d48d815 | 2026-12-23 | #335 | Polish the minigames: one Start and Submit, Play again at the foot, retry after Abandon | SCR-1551, SCR-1552 |
+| 933c2a7 | 2026-12-23 | #337 | Fill the upright phone's row with the clock bar | SCR-1596, D-1646 |
+| 1a60e0b | 2026-12-23 | #336 | Polish talk dialogs and hints | SCR-1560 |
+| 209cc48 | 2026-12-23 | #334 | Share config between Topple & Co.'s episodes |  |
+| 7777d2e | 2026-12-23 | #338 | Rename colleague to NPC; offer Random only with a choice | SCR-1610, SCR-1611, D-1660 |
+
 ## 2.1 (2026-12-23)
 
 The design documents are tidied and brought in line with the code on `main`: game speed in place of

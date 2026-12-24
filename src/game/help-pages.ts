@@ -28,7 +28,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
     points: [
       "Get tasks from your Inbox and NPCs, and finish them on time.",
       "Talk to NPCs to build Reputation and social capital. Their types differ.",
-      "At 5 PM you see a scorecard, then a new day starts.",
+      "At 5 PM you see how the day went, then a new day starts.",
       "Some days have objectives: miss them and the run ends.",
     ],
     diagram: "flow",

@@ -1,3 +1,4 @@
+import { dismissPopover } from "../popover";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import type { JSX } from "preact";
 import type { ModalStore, OpenModal } from "../modal-store";
@@ -35,7 +36,7 @@ function ModalFrame({ modal }: { readonly modal: OpenModal }): JSX.Element {
   const onKeyDown = (event: KeyboardEvent): void => {
     if (event.key === "Escape") {
       event.stopPropagation();
-      modal.close(modal.spec.dismissResult);
+      if (!dismissPopover()) modal.close(modal.spec.dismissResult);
     } else if (event.key === "Tab") {
       trapFocus(event, dialogRef.current);
     }

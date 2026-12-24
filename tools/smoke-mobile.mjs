@@ -148,6 +148,25 @@ export async function smokeMobile(browser, url, out, errors, timeout) {
     try {
       await page.goto(`${url}#/play`);
       await page.getByRole("button", { name: "Test", exact: true }).click({ timeout });
+      // A tap on a perk pops its text up on screen; a tap elsewhere closes it (SCR-1660).
+      await page.getByRole("button", { name: "Customize perks of Test: Perks" }).tap({ timeout });
+      await page.locator(".perk__app").first().tap({ timeout });
+      const tip = page.getByTestId("perk-info");
+      await tip.waitFor({ timeout });
+      await check("perks");
+      const box = await tip.boundingBox();
+      const { width, height } = page.viewportSize();
+      if (
+        !box ||
+        box.x < 0 ||
+        box.y < 0 ||
+        box.x + box.width > width ||
+        box.y + box.height > height
+      )
+        errors.push(`${name} perks: the popup is off screen`);
+      await page.getByTestId("perk-ep").tap();
+      await tip.waitFor({ state: "detached", timeout });
+      await page.getByRole("button", { name: "Close" }).click();
       await page.locator('a[href="#/play/preset%2Ffull-world-test"]').click({ timeout });
       const picker = page.getByRole("dialog", { name: "Full World Test" });
       await picker.waitFor({ timeout });

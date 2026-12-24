@@ -1,6 +1,6 @@
 import type { ComponentChildren, JSX } from "preact";
 import { useLayoutEffect, useRef } from "preact/hooks";
-import { CloseButton } from "../ui";
+import { CloseButton, dismissPopover } from "../ui";
 import { isKey } from "./keybindings";
 import { releaseFocus } from "./ww-hooks";
 
@@ -44,7 +44,7 @@ export function AppKeys(props: {
     const onKey = (e: KeyboardEvent): void => {
       if (e.key === "Enter" && e.target instanceof HTMLInputElement) return;
       e.stopImmediatePropagation();
-      if (isKey(e, "cancel")) close.current();
+      if (isKey(e, "cancel") && !dismissPopover()) close.current();
     };
     window.addEventListener("keydown", onKey, { capture: true });
     return () => {

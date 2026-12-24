@@ -380,9 +380,9 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
 ## 10. Marks and notices
 
 Overhead marks over NPCs, items and rooms: **"!"** something new (an offer, meeting or work
-talk, an unread picture), **"?"** a goal is done here (talk or delivery target, item to fetch,
-destination room, joinable meeting room, placed task), none when nothing. "?" wins. The start
-computer always shows **"@"**.
+talk), **"?"** a goal is done here (talk or delivery target, item to fetch, destination room,
+joinable meeting room, placed task), a blue **"i"** something to read that gives no task (an unread
+picture), none when nothing. "?" wins. The start computer always shows **"@"**.
 
 Every reward, Reputation change, social capital award, unlock, finished meeting and new floor map
 is a notification. The chat window has tabs **Chat**, **Events** (notifications and updates

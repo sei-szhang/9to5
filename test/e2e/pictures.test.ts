@@ -20,7 +20,7 @@ describe("pictures", () => {
     const g = start();
     const poster = g.scene.readables.find((r) => r.id === "poster-office")!;
     expect(g.run.pictureSeen(poster.id)).toBe(false);
-    expect(itemMarks(g.run).get(poster.id)).toBe("!");
+    expect(itemMarks(g.run).get(poster.id)).toBe("i");
     expect(g.walkTo(poster.floorId, poster.approach)).toBe(true);
     g.step(1);
 

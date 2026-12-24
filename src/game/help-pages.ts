@@ -57,7 +57,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
       "Keys: Esc Menu, M map, T tasks, C calendar, P people, H me, G settings.",
       "WASD moves, right-drag turns, wheel zooms. Eye button: first person.",
       "On the map, click a room or person to go there.",
-      "Overhead: ! new, ? finishes a task, @ your computer.",
+      "Overhead: ! new, ? finishes a task, i to read, @ your computer.",
     ],
     diagram: "marks",
   },

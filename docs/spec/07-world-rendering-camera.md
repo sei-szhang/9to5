@@ -56,7 +56,7 @@ Idle breathing and a distance-driven
 walk cycle. Every figure stands on a flat navigation arrow that points where it faces: the player's
 in the accent color, an NPC's in the personality color. NPCs also have a name and title
 label. Sprites: speech bubbles, thought bubble, quest marks ("!" and "?" yellow `#FFC21C`, "@" cyan
-`#4FD8FF`, dark outline), gold social-question circles, the blue AI chat circle, the chat-cone triangle.
+`#4FD8FF`, dark outline), the unread-picture mark (a white "i" on a blue `#2563EB` disc), gold social-question circles, the blue AI chat circle, the chat-cone triangle.
 
 - **Facing arrow.** Under every person, the outline of an arrow in their accent color, 75% opaque,
   so the floor and anything on it show through.

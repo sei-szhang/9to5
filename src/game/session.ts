@@ -89,6 +89,7 @@ import {
   type FloorStatus,
 } from "./access-map";
 import { SPOT_USE_M, type SessionScene, type Spot } from "./workweek-scene";
+import { standSpot } from "./stand-spot";
 import { Discovery, drawMarkers, drawOffFloorGoals, goalDirections, shownRooms } from "./discovery";
 import type { NpcBadge, FirstPersonCamera } from "../render";
 import type { RunStats } from "./run-stats";
@@ -384,9 +385,18 @@ export interface MapView {
 }
 
 /** A walk to a room on another floor, one stairs or elevator leg at a time (SCR-022). */
+/** Something the player can walk up to: where it is, and where to stand for it if that is known. */
+export interface Thing {
+  readonly floorId: string;
+  readonly roomId?: string;
+  readonly position: Vec2;
+  readonly approach: Vec2;
+}
+
 interface Route {
   readonly floorId: string;
   readonly target: Vec2;
+  readonly thing: Thing | undefined;
   readonly leg: RouteLeg;
   readonly legFrom: string;
   readonly tick: number;
@@ -449,6 +459,8 @@ export class GameSession {
   private rotateFromX: number | undefined;
   private readonly cleanups: (() => void)[] = [];
   private route: Route | undefined;
+  /** What the walk under way ends turned to, and the tick the walk started on. */
+  private toFace: { readonly thing: Thing; readonly tick: number } | undefined;
   /** A floor choice was answered; let the sim step until it clears the choice. */
   private choiceAnswered = false;
 
@@ -754,7 +766,7 @@ export class GameSession {
     if (!spot) return;
     this.options.onManual?.();
     if (spot.floorId === this.sim.model.floorId) this.clickSpot(spot);
-    else this.goTo(spot.floorId, spot.approach);
+    else this.walkUpTo(spot);
   }
 
   /** Runs a map popup's command: walks there, by the named stairs or elevator if it is here. */
@@ -779,6 +791,11 @@ export class GameSession {
     if (zone && c.floorId !== here && !this.floorAccess(c.floorId)?.locked) {
       const leg = { connectorId: zone.connectorId, position: zone.position, floorId: c.floorId };
       this.followLeg(c.floorId, c.target, leg);
+      return;
+    }
+    const thing = this.thingAt(c.floorId, c.target);
+    if (thing) {
+      this.walkUpTo(thing);
       return;
     }
     const target =
@@ -1020,6 +1037,7 @@ export class GameSession {
       highlight: near?.spot,
       ...this.walkAhead(),
     });
+    if (!blocked) this.settleFacing();
     // WASD stays camera-relative while the camera turns (SCR-019).
     if (!blocked) this.pushMoveDir();
     this.drawMinimap();
@@ -1284,6 +1302,7 @@ export class GameSession {
         label: "Use the computer",
         run: () => {
           this.options.onObjectMenu?.(undefined);
+          this.turnTo(this.computer);
           this.options.onComputer?.();
         },
       };
@@ -1437,6 +1456,7 @@ export class GameSession {
   teleportTo(spot: SpawnPoint): void {
     this.sim.respawn(spot);
     this.route = undefined;
+    this.toFace = undefined;
     this.walkedFrom = undefined;
     this.countRoom();
   }
@@ -1579,6 +1599,7 @@ export class GameSession {
     if (dir[0] !== 0 || dir[1] !== 0) {
       this.options.onManual?.();
       this.route = undefined;
+      this.toFace = undefined;
     }
   }
 
@@ -1607,6 +1628,70 @@ export class GameSession {
     };
   }
 
+  /**
+   * The one way to walk up to something that can be used: ends right in front of it, turned to it
+   * (SCR-1641). Steering, or another walk, gives up the turn.
+   */
+  walkUpTo(thing: Thing): void {
+    this.route = undefined;
+    if (thing.floorId === this.sim.model.floorId) this.moveTo(this.inFrontOf(thing), false);
+    else if (!this.goTo(thing.floorId, thing.approach, false, thing)) return;
+    this.toFace = { thing, tick: this.sim.tick };
+  }
+
+  /** Stops where the player is and turns to something already in reach. */
+  private turnTo(thing: Thing): void {
+    this.route = undefined;
+    this.toFace = undefined;
+    this.sim.stopPlayer();
+    this.facePoint(thing.position);
+  }
+
+  private inFrontOf(thing: Thing): Vec2 {
+    const { nav, model } = this.sim;
+    const room = thing.roomId;
+    const inRoom = (p: Vec2): boolean =>
+      nav.canStand(p) && (room === undefined || roomAt(model, p)?.id === room);
+    return (
+      standSpot(this.sim.playerTransform().pos, thing, SPOT_USE_M, inRoom) ??
+      nav.nearestStandable(thing.approach, SPOT_USE_M) ??
+      thing.approach
+    );
+  }
+
+  /** The turn that ends a walk up to something, once the player has come to a stop. */
+  private settleFacing(): void {
+    const pending = this.toFace;
+    if (!pending || this.sim.tick <= pending.tick + 1 || this.walking || this.moving) return;
+    this.toFace = undefined;
+    const { floorId, position } = pending.thing;
+    const at = this.sim.playerTransform().pos;
+    // A walk that was blocked, or an NPC who has gone, leaves the player as they are.
+    const near = Math.hypot(position[0] - at[0], position[1] - at[1]) <= SPOT_USE_M + 1;
+    if (floorId === this.sim.model.floorId && near) this.facePoint(position);
+  }
+
+  /** True until the body has come to rest. */
+  get moving(): boolean {
+    const vel = this.sim.entities.motion.get(this.sim.player)?.vel;
+    return vel !== undefined && Math.hypot(vel[0], vel[1]) > 0.05;
+  }
+
+  private get computer(): Thing {
+    const { floorId, position } = this.station;
+    const approach = this.options.scene?.spawn.position ?? position;
+    return { floorId, position, approach };
+  }
+
+  /** The usable thing whose map symbol stands at `p` of a floor. */
+  private thingAt(floorId: string, p: Vec2): Thing | undefined {
+    const { spots = [], pickups = [], readables = [] } = this.options.scene ?? {};
+    const all = [this.computer, ...spots, ...pickups, ...readables, ...this.lyingCollectibles()];
+    return all.find(
+      (t) => t.floorId === floorId && Math.hypot(t.position[0] - p[0], t.position[1] - p[1]) < 0.05,
+    );
+  }
+
   /** Turns the player to look at `point`; false when they already do (SCR-1595). */
   facePoint(point: Vec2): boolean {
     const t = this.sim.playerTransform();
@@ -1614,7 +1699,7 @@ export class GameSession {
     if (Math.hypot(dx, dz) < 1e-6) return false;
     const angle = Math.atan2(dz, dx);
     const off = Math.atan2(Math.sin(angle - t.facing), Math.cos(angle - t.facing));
-    if (Math.abs(off) < 0.2) return false;
+    if (Math.abs(off) < 0.05) return false;
     this.sim.setPlayerFacing(angle);
     if (this.fp) this.fp.heading = angle;
     return true;
@@ -1625,8 +1710,9 @@ export class GameSession {
    * stairs or elevators one leg at a time and picks the floor on the way. With `interact`, a
    * target on a connector of the current floor is used. Returns false when no route starts.
    */
-  goTo(floorId: string, target: Vec2, interact = false): boolean {
+  goTo(floorId: string, target: Vec2, interact = false, thing?: Thing): boolean {
     this.route = undefined;
+    this.toFace = undefined;
     if (floorId === this.sim.model.floorId) {
       this.moveTo(target, interact);
       return true;
@@ -1637,10 +1723,10 @@ export class GameSession {
       this.options.onNotice(locked.text);
       return false;
     }
-    return this.startLeg(floorId, target);
+    return this.startLeg(floorId, target, thing);
   }
 
-  private startLeg(floorId: string, target: Vec2): boolean {
+  private startLeg(floorId: string, target: Vec2, thing?: Thing): boolean {
     const leg = nextLeg(
       this.spec,
       this.sim.model,
@@ -1654,19 +1740,28 @@ export class GameSession {
       this.options.onNotice(`No stairs or elevator on this floor lead toward ${name}.`);
       return false;
     }
-    this.followLeg(floorId, target, leg);
+    this.followLeg(floorId, target, leg, thing);
     return true;
   }
 
-  private followLeg(floorId: string, target: Vec2, leg: RouteLeg): void {
+  private followLeg(floorId: string, target: Vec2, leg: RouteLeg, thing?: Thing): void {
     const from = this.sim.model.floorId;
-    this.route = { floorId, target, leg, legFrom: from, tick: this.sim.tick, chosen: false };
+    const tick = this.sim.tick;
+    this.route = { floorId, target, thing, leg, legFrom: from, tick, chosen: false };
     this.queue.push({
       t: "MoveTo",
       tick: this.sim.tick,
       target: leg.position,
       interact: leg.connectorId,
     });
+  }
+
+  /** The last leg of a route, on the floor it leads to. */
+  private arrive(r: Route): void {
+    this.route = undefined;
+    // Where to stand is worked out here, on the thing's own floor.
+    this.moveTo(r.thing ? this.inFrontOf(r.thing) : r.target, false);
+    if (r.thing) this.toFace = { thing: r.thing, tick: this.sim.tick };
   }
 
   /** Answers the route's floor choice, and starts the next leg after each arrival. */
@@ -1691,12 +1786,8 @@ export class GameSession {
     if (this.sim.transition.phase !== "idle") return;
     const floor = this.sim.model.floorId;
     if (floor !== r.legFrom) {
-      if (floor === r.floorId) {
-        this.route = undefined;
-        this.moveTo(r.target, false);
-      } else {
-        this.startLeg(r.floorId, r.target);
-      }
+      if (floor === r.floorId) this.arrive(r);
+      else this.startLeg(r.floorId, r.target, r.thing);
     } else if (this.sim.tick > r.tick + 1 && !this.sim.entities.path.has(this.sim.player)) {
       // The walk ended on this floor without taking the connector (blocked or cancelled).
       if (!r.chosen) this.route = undefined;
@@ -1734,11 +1825,11 @@ export class GameSession {
       this.options.onObjectMenu?.(undefined);
       // Only within reach (issue #2 feedback); from afar a click walks toward the desk.
       if (this.nearStation(this.sim.playerTransform().pos, STATION_USE_M)) {
+        this.turnTo(this.computer);
         this.options.onComputer?.();
         return true;
       }
-      this.route = undefined;
-      this.moveTo(hit, false);
+      this.walkUpTo(this.computer);
       return false;
     }
     const spot = picked.objectPoint ? this.spotNear(picked.objectPoint, SPOT_CLICK_M) : undefined;
@@ -1760,14 +1851,11 @@ export class GameSession {
     this.options.onObjectMenu?.(undefined);
     this.route = undefined;
     if (this.pickupNear(this.sim.playerTransform().pos, SPOT_USE_M) === pickup) {
+      this.turnTo(pickup);
       this.options.onPickup?.(pickup.id);
       return true;
     }
-    const nav = this.sim.nav;
-    const target = nav.canStand(pickup.approach)
-      ? pickup.approach
-      : (nav.nearestStandable(pickup.approach, SPOT_USE_M) ?? pickup.approach);
-    this.moveTo(target, false);
+    this.walkUpTo(pickup);
     return false;
   }
 
@@ -1780,15 +1868,11 @@ export class GameSession {
     this.route = undefined;
     this.options.scene?.walkers.pause(spot.id, this.sim.playerTransform().pos);
     if (this.withinTalk(spot)) {
+      this.turnTo(spot);
       this.options.onSpot?.(spot.id);
       return true;
     }
-    // An NPC on a floor checked lazily (SCR-040) may have no approach yet: stand nearby.
-    const nav = this.sim.nav;
-    const target = nav.canStand(spot.approach)
-      ? spot.approach
-      : (nav.nearestStandable(spot.approach, SPOT_USE_M) ?? spot.approach);
-    this.moveTo(target, false);
+    this.walkUpTo(spot);
     return false;
   }
 
@@ -1809,6 +1893,7 @@ export class GameSession {
 
   /** Click-to-move; a click near a connector walks there and uses it (doc 08 §3). */
   private moveTo(target: Vec2, allowInteract: boolean): void {
+    this.toFace = undefined;
     const zone = allowInteract ? this.connectorAt(target) : undefined;
     this.queue.push(
       zone
@@ -1875,6 +1960,7 @@ export class GameSession {
    */
   private dragView(dxPx: number, dyPx: number): void {
     if (this.fp) {
+      this.toFace = undefined;
       this.fp.looking = true;
       this.fp.look(dxPx * this.rotationSpeed, dyPx * this.rotationSpeed);
     } else this.renderer.rotateByDrag(dxPx * this.rotationSpeed);

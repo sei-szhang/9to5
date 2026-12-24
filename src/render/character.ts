@@ -89,7 +89,7 @@ export class Character {
   private readonly figure: Figure;
   private time = 0;
 
-  /** `mood` is the player's face; colleagues keep their own. */
+  /** `mood` is the player's face; NPCs keep their own. */
   constructor(look: PersonLookInput | undefined, accentColor: string, mood?: Mood) {
     const params = lookParams(resolveLook(look));
     this.body.scale.set(params.scaleXZ, params.scaleY, params.scaleXZ);

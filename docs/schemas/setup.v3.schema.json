@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "9to5 setup version 3",
-  "description": "How a scenario sets up the world: colleague placements and bindings. The file list lives in the .world package (docs/spec/04-world-format.md, SCR-050).",
+  "description": "How a scenario sets up the world: NPC placements and bindings. The file list lives in the .world package (docs/spec/04-world-format.md, SCR-050).",
   "type": "object",
   "x-uses": [
     "9to5-blueprint",
@@ -26,7 +26,7 @@
       "minLength": 1,
       "maxLength": 200
     },
-    "colleaguePlacements": {
+    "npcPlacements": {
       "type": "array",
       "items": {
         "type": "object",
@@ -76,7 +76,7 @@
                   ]
                 },
                 "meetingOffer": {
-                  "description": "A meeting candidate of this day that the colleague invites the player to, beside any offer. Accepting puts it on the calendar.",
+                  "description": "A meeting candidate of this day that the NPC invites the player to, beside any offer. Accepting puts it on the calendar.",
                   "type": "object",
                   "properties": {
                     "meetingCandidateId": {
@@ -227,15 +227,15 @@
             "minItems": 1
           },
           "greets": {
-            "description": "The colleague greets the player once a day (SCR-170): a walker when the player enters their frontal cone, a colleague standing still when the player comes within a few meters. The line is drawn from a 'greeting' pool of the dialogue bank for their personality, with no LLM.",
+            "description": "The NPC greets the player once a day (SCR-170): a walker when the player enters their frontal cone, an NPC standing still when the player comes within a few meters. The line is drawn from a 'greeting' pool of the dialogue bank for their personality, with no LLM.",
             "type": "boolean"
           },
           "wander": {
-            "description": "true makes a colleague who stays in one room stroll about it now and then (SCR-976); false or omitted, they stand at 'at'. Not together with 'walk'.",
+            "description": "true makes an NPC who stays in one room stroll about it now and then (SCR-976); false or omitted, they stand at 'at'. Not together with 'walk'.",
             "type": "boolean"
           },
           "walk": {
-            "description": "Makes the colleague walk around the building during the day (SCR-110, SCR-450). Omit it for a colleague who stays at 'at'. A colleague named in personBindings (a task sends the player to them) must not walk.",
+            "description": "Makes the NPC walk around the building during the day (SCR-110, SCR-450). Omit it for an NPC who stays at 'at'. An NPC named in personBindings (a task sends the player to them) must not walk.",
             "type": "object",
             "properties": {
               "where": {
@@ -254,13 +254,13 @@
                           "anyOf": [
                             {
                               "type": "string",
-                              "description": "A space on the colleague's own floor.",
+                              "description": "A space on the NPC's own floor.",
                               "minLength": 1,
                               "maxLength": 200
                             },
                             {
                               "type": "object",
-                              "description": "A space on any floor; the colleague takes the stairs or elevator on their way (SCR-450).",
+                              "description": "A space on any floor; the NPC takes the stairs or elevator on their way (SCR-450).",
                               "properties": {
                                 "floorId": {
                                   "type": "string",
@@ -283,7 +283,7 @@
                         },
                         "minItems": 1,
                         "uniqueItems": true,
-                        "description": "Space ids on the colleague's own floor, or floor and space ids for other floors."
+                        "description": "Space ids on the NPC's own floor, or floor and space ids for other floors."
                       }
                     },
                     "required": [
@@ -305,13 +305,13 @@
                           "anyOf": [
                             {
                               "type": "string",
-                              "description": "A space on the colleague's own floor.",
+                              "description": "A space on the NPC's own floor.",
                               "minLength": 1,
                               "maxLength": 200
                             },
                             {
                               "type": "object",
-                              "description": "A space on any floor; the colleague takes the stairs or elevator on their way (SCR-450).",
+                              "description": "A space on any floor; the NPC takes the stairs or elevator on their way (SCR-450).",
                               "properties": {
                                 "floorId": {
                                   "type": "string",
@@ -334,7 +334,7 @@
                         },
                         "minItems": 2,
                         "uniqueItems": true,
-                        "description": "Space ids on the colleague's own floor, or floor and space ids for other floors."
+                        "description": "Space ids on the NPC's own floor, or floor and space ids for other floors."
                       }
                     },
                     "required": [
@@ -472,14 +472,14 @@
             "type": "string",
             "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
           },
-          "colleagueId": {
+          "npcId": {
             "type": "string",
             "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
           }
         },
         "required": [
           "key",
-          "colleagueId"
+          "npcId"
         ],
         "additionalProperties": false
       },
@@ -658,7 +658,7 @@
     "version",
     "id",
     "buildingId",
-    "colleaguePlacements",
+    "npcPlacements",
     "roomBindings",
     "personBindings",
     "objectBindings"

@@ -3,7 +3,7 @@
   "version": 3,
   "id": "test-access-setup",
   "buildingId": "fb-full-world-test",
-  "colleaguePlacements": [
+  "npcPlacements": [
     {
       "id": "devon-at-office",
       "personId": "devon",
@@ -228,11 +228,11 @@
   "personBindings": [
     {
       "key": "delivery-contact",
-      "colleagueId": "devon-at-office"
+      "npcId": "devon-at-office"
     },
     {
       "key": "quality-contact",
-      "colleagueId": "mira-at-office"
+      "npcId": "mira-at-office"
     }
   ],
   "objectBindings": [

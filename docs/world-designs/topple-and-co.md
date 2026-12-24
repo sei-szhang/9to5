@@ -145,7 +145,7 @@ The errands are extras. None of them is needed to pass a day, and the quizzes ne
 
 ### Things that play games
 
-Ten objects, one for each minigame, stand in the rooms off the main story. Each has a name, a “!” while it has a game to offer, and lines of its own. One game a day pays a little EP, less than a colleague’s task, and never PP or social capital. After that it is for practice. It gets harder during the week, and a floor starts easy on the day it opens, except floor 3.
+Ten objects, one for each minigame, stand in the rooms off the main story. Each has a name, a “!” while it has a game to offer, and lines of its own. One game a day pays a little EP, less than an NPC’s task, and never PP or social capital. After that it is for practice. It gets harder during the week, and a floor starts easy on the day it opens, except floor 3.
 
 | Object                           | Game            | Room          | Mon  | Tue  | Wed    | Thu    | Fri  |
 | -------------------------------- | --------------- | ------------- | ---- | ---- | ------ | ------ | ---- |
@@ -177,7 +177,7 @@ Rooms with a busy story of their own, such as the kitchen, the studio and the sh
 
 ### Hints that are true
 
-Once a day a colleague greets you with something worth seeing, and it is there if you go and look:
+Once a day an NPC greets you with something worth seeing, and it is there if you go and look:
 the note on the mirror, the last line of the parts list, the bill for buttons, the dragon in the
 nook, the motto upstairs, the chart. Each hint names a room that is open that day.
 
@@ -311,7 +311,7 @@ _Floor 2, studio side._
 6. **Extra: How to draw a dragon** (fetch). Rosa needs a book from the reading nook.
 7. **Extra: The Topple Times** (quiz). About Tuesday, such as what Otto needed from the stockroom.
 
-**New to the player:** stairs and elevator, invitations from colleagues, the People directory, social capital, choosing between meetings.
+**New to the player:** stairs and elevator, invitations from NPCs, the People directory, social capital, choosing between meetings.
 
 **Opens next:** the playroom.
 
@@ -350,7 +350,7 @@ _Floor 3, then the whole building._
 2. **Main: The star of the show** (fetch). Carry Wobbert from the workshop to the showroom, past every floor you have opened.
 3. **Main: Launch!** (meeting, 2:00 PM, showroom). Cut the ribbon (Stapler Timing), then take questions from the children (a quiz on the week’s story).
 4. **Extra: a launch moment** for each path you finished.
-5. **Extra: goodbyes.** Several colleagues have a last talk for you, and the terrace opens for the party at 3:00 PM.
+5. **Extra: goodbyes.** Several NPCs have a last talk for you, and the terrace opens for the party at 3:00 PM.
 6. **Extra: The ledger from 1962** (fetch). From the archive to Felix.
 7. **Extra: Cake with a view** (fetch). Carry the party cake from the sitting room to the terrace, once it opens.
 8. **Extra: The Topple Times** (quiz). The hardest one, about the whole week.
@@ -363,7 +363,7 @@ Most minigame tasks only name a game and a difficulty, and the game draws one of
 
 ## Music and thoughts
 
-**Music.** “Wind-up Waltz”, made by Gemini from a description of the story, plays on every floor (`lib/audio/wind-up-waltz.mp3`). Sound effects and greetings are the built-in ones. Each colleague and character keeps one voice, set in their `person`.
+**Music.** “Wind-up Waltz”, made by Gemini from a description of the story, plays on every floor (`lib/audio/wind-up-waltz.mp3`). Sound effects and greetings are the built-in ones. Each NPC and character keeps one voice, set in their `person`.
 
 **Thoughts.** What the player thinks when Reputation or a social capital reaches a mark stays with toys, springs, cake and falling over. Each character also has a few lines of their own, such as Amara pausing “the experiment”.
 
@@ -592,11 +592,11 @@ There is no bad ending. If you missed the decision meeting, Winifred decides for
 By Friday a player has met every main part of the game:
 
 - **Tasks:** talk, fetch, quiz and many of the minigames, task chains, deadlines, daily and bonus objectives, and Task Help Request.
-- **People:** greetings, a colleague who walks between floors, work talks, Reputation, social capital, chat and the People directory.
+- **People:** greetings, an NPC who walks between floors, work talks, Reputation, social capital, chat and the People directory.
 - **Building:** stairs, elevator, pictures to read, locked doors and floors, and every way to open them.
-- **Calendar:** invitations by mail and from colleagues, a clash of two meetings, and meetings with quizzes, minigames and opinion questions.
+- **Calendar:** invitations by mail and from NPCs, a clash of two meetings, and meetings with quizzes, minigames and opinion questions.
 
-Everything works without an AI model. With one, colleagues also chat in character, and one chat per person per day can raise social capital.
+Everything works without an AI model. With one, NPCs also chat in character, and one chat per person per day can raise social capital.
 
 ## How it is checked
 

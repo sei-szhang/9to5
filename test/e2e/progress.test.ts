@@ -19,7 +19,7 @@ const ID = "preset/full-world-test";
 /** Plays Monday as `scenario` up to the first finished quiz; returns the playtest. */
 function playMonday(scenario: string): Playtest {
   const g = new Playtest(demoWorld(scenario));
-  expect(g.walkToColleague("mira-at-office")).toBe(true);
+  expect(g.walkToNpc("mira-at-office")).toBe(true);
   const offer = g.talkTo("mira-at-office")?.offer;
   const attempt = g.accept(offer?.id ?? "");
   g.answerTrivia(attempt?.id ?? "", true);
@@ -41,7 +41,7 @@ describe("High scores and EP bank (round-3 15, 23, #98; SCR-310)", () => {
 
     const progress = runProgress(storage, warn, run);
     const played = new Playtest(demoWorld("alice"), { progress });
-    expect(played.walkToColleague("mira-at-office")).toBe(true);
+    expect(played.walkToNpc("mira-at-office")).toBe(true);
     played.answerTrivia(played.accept(played.talkTo("mira-at-office")?.offer?.id ?? "")?.id ?? "");
     const { ep, pp } = played.run;
     expect(ep).toBe(g.run.ep);

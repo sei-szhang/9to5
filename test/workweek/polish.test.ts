@@ -55,7 +55,7 @@ describe("playtest polish (SCR-034)", () => {
     expect(seen[0]).toMatch(/Task complete: .*\d+ EP, .*PP/);
   });
 
-  it("knows the room number a colleague sits in", () => {
+  it("knows the room number an NPC sits in", () => {
     const sc = world();
     const run = new WorkWeekRun(sc.files, 7, roomLabels(sc));
     const room = run.roomOf("devon-at-office");

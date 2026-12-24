@@ -29,8 +29,8 @@ function target(session: GameSession, scene: SessionScene, step: PlanStep): Targ
       const at = scene.spawn.position;
       return { floorId: s.floorId, walkTo: at, near: s.position, reach: STATION_USE_M };
     }
-    case "colleague": {
-      const s = scene.spots.find((x) => x.id === step.colleagueId);
+    case "npc": {
+      const s = scene.spots.find((x) => x.id === step.npcId);
       return s && spotTarget(s);
     }
     case "object": {
@@ -94,7 +94,7 @@ export function sessionBody(
       const t = target(session, scene, step);
       if (!t) return;
       // A walker stops for the player, as when the player talks to them.
-      if (step.kind === "colleague") session.pauseColleague(step.colleagueId);
+      if (step.kind === "npc") session.pauseNpc(step.npcId);
       session.goTo(t.floorId, t.walkTo);
     },
     face: (step) => {

@@ -30,7 +30,7 @@ function meetDevon(g: Playtest): void {
   g.walkToComputer();
   g.useComputer();
   expect(g.accept("mon-talk")?.status).toBe("active");
-  g.walkToColleague("devon-at-office");
+  g.walkToNpc("devon-at-office");
   expect(g.run.confirmTalk("mon-talk")).toBe(true);
 }
 

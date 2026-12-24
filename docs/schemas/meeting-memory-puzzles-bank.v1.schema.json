@@ -38,7 +38,7 @@
             "maximum": 30
           },
           "people": {
-            "description": "The faces to match, one per pair. Left out, they are drawn from the world's colleagues.",
+            "description": "The faces to match, one per pair. Left out, they are drawn from the world's NPCs.",
             "type": "array",
             "items": {
               "oneOf": [

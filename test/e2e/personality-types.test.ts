@@ -27,14 +27,14 @@ function preset(id: string): World {
 }
 
 const entry = (g: Playtest, id: string) =>
-  directory(g.run, g.scene.decor.colleagues, String).find((e) => e.id === id);
+  directory(g.run, g.scene.decor.npcs, String).find((e) => e.id === id);
 
 describe("Personality types", () => {
   it("stay unknown in the directory until the player shares a room with the person", () => {
     const g = new Playtest(preset("test-social-capital"));
     g.run.see([]);
     expect(entry(g, "sam-in-kitchen")?.type).toBeUndefined();
-    expect(g.walkToColleague("sam-in-kitchen")).toBe(true);
+    expect(g.walkToNpc("sam-in-kitchen")).toBe(true);
     expect(entry(g, "sam-in-kitchen")?.type).toEqual({
       label: "Regular",
       color: NEUTRAL_COLOR,
@@ -50,10 +50,10 @@ describe("Personality types", () => {
   it("filter by capital, leaving out neutral types and people not met yet (SCR-872)", () => {
     const g = new Playtest(preset("test-social-capital"));
     g.run.see([]);
-    const rows = () => directory(g.run, g.scene.decor.colleagues, String);
+    const rows = () => directory(g.run, g.scene.decor.npcs, String);
     expect(filterByCapital(rows(), "skill")).toEqual([]);
-    expect(g.walkToColleague("sam-in-kitchen")).toBe(true);
-    expect(g.walkToColleague("mira-at-office")).toBe(true);
+    expect(g.walkToNpc("sam-in-kitchen")).toBe(true);
+    expect(g.walkToNpc("mira-at-office")).toBe(true);
     const ids = (axis: "skill" | "rules" | "vibe") =>
       filterByCapital(rows(), axis).map((e) => e.id);
     expect(ids("skill")).toContain("mira-at-office");
@@ -64,7 +64,7 @@ describe("Personality types", () => {
 
   it("shows a pair type in both colors, in the order of the bars", () => {
     const g = new Playtest(preset("test-social-capital"));
-    expect(g.walkToColleague("mira-at-office")).toBe(true);
+    expect(g.walkToNpc("mira-at-office")).toBe(true);
     expect(entry(g, "mira-at-office")?.type).toEqual({
       label: "Auditor",
       color: SOCIAL_AXIS_INFO.skill.color,
@@ -100,8 +100,8 @@ describe("Personality types", () => {
 
   it("are all met in Test: Personality types", () => {
     const g = new Playtest(preset("test-personality-types"));
-    const met = g.scene.decor.colleagues.map((c) => {
-      expect(g.walkToColleague(c.id), c.id).toBe(true);
+    const met = g.scene.decor.npcs.map((c) => {
+      expect(g.walkToNpc(c.id), c.id).toBe(true);
       return entry(g, c.id)?.type?.label;
     });
     expect(new Set(met).size).toBe(11);
@@ -122,9 +122,9 @@ describe("Personality types", () => {
   it("let one person have their own greeting and work talk", () => {
     const g = new Playtest(preset("full-world-test"));
     expect(g.run.greetingLine("theo-mail-round")?.text).toMatch(/post|pigeonholes/);
-    expect(g.walkToColleague("priya-wanders")).toBe(true);
+    expect(g.walkToNpc("priya-wanders")).toBe(true);
     expect(g.talkTo("priya-wanders")?.prompt?.id).toBe("priya-welcome");
-    expect(g.scene.decor.colleagues.find((c) => c.id === "devon-at-office")?.manner).toMatch(
+    expect(g.scene.decor.npcs.find((c) => c.id === "devon-at-office")?.manner).toMatch(
       /next steps/,
     );
   });

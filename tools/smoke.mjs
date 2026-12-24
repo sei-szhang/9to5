@@ -64,7 +64,7 @@ const begin = async (name) => {
   }
 };
 // "previous step > dialog name" pairs that are meant to carry over into the next step.
-const CARRIED = new Set(["full world test > Welcome", "click a colleague > Work talk: Devon Hale"]);
+const CARRIED = new Set(["full world test > Welcome", "click an NPC > Work talk: Devon Hale"]);
 const shot = async (name) => {
   await page.screenshot({ path: join(OUT, `${name}.png`) });
   console.log(`ok  ${name}`);
@@ -269,13 +269,13 @@ try {
   await chat.getByRole("button", { name: "Close chat window" }).click();
   await chat.waitFor({ state: "detached", timeout: TIMEOUT });
 
-  await begin("click a colleague");
+  await begin("click an NPC");
   // Walk to a spot a few meters from Devon, then click his chest: the click must hit the person
   // (not the floor behind him), walk up to him and open the talk dialog (issue #111).
   const devon = await page.evaluate(() =>
     globalThis.__nineToFiveE2E.spots().find((s) => s.id === "devon-at-office"),
   );
-  if (!devon) throw new Error("no colleague devon-at-office in the demo");
+  if (!devon) throw new Error("no NPC devon-at-office in the demo");
   await page.evaluate(
     (d) => globalThis.__nineToFiveE2E.walkTo([d.position[0] - 3.5, d.position[1]]),
     devon,
@@ -289,16 +289,16 @@ try {
     { timeout: TIMEOUT },
   );
   const chest = await page.evaluate(() => globalThis.__nineToFiveE2E.spotScreen("devon-at-office"));
-  if (!chest) throw new Error("colleague is not on screen");
+  if (!chest) throw new Error("NPC is not on screen");
   // The ray hits the person: an object hit that names Devon, not the floor behind him.
   const hit = await page.evaluate(([x, y]) => globalThis.__nineToFiveE2E.pick(x, y), chest);
   if (hit.surface !== "object" || hit.objectPoint === undefined) {
-    throw new Error(`click on a colleague hit ${hit.surface}, not the person`);
+    throw new Error(`click on an NPC hit ${hit.surface}, not the person`);
   }
   if (
     Math.hypot(hit.objectPoint[0] - devon.position[0], hit.objectPoint[1] - devon.position[1]) > 0.1
   ) {
-    throw new Error("click on a colleague named another object");
+    throw new Error("click on an NPC named another object");
   }
   // A click from afar walks up to him; a second click, in reach, talks.
   await page.mouse.click(chest[0], chest[1]);
@@ -317,7 +317,7 @@ try {
   const close = page.getByRole("button", { name: "Close", exact: true });
   await close.waitFor({ timeout: TIMEOUT });
   await page.getByText("Delivery lead").first().waitFor({ timeout: TIMEOUT });
-  await shot("3f-click-colleague");
+  await shot("3f-click-npc");
 
   await begin("test social interaction");
   // No LLM in the smoke test: "Test social interaction" asks a question three times (SCR-160).
@@ -436,24 +436,20 @@ try {
   }
   await page.waitForTimeout(600);
   await shot("3i2-windows-first-person");
-  // Every colleague is behind a wall from here: no label shows through it (SCR-630).
-  const through = await page.evaluate(() => globalThis.__nineToFiveE2E.labelledColleagues());
+  // Every NPC is behind a wall from here: no label shows through it (SCR-630).
+  const through = await page.evaluate(() => globalThis.__nineToFiveE2E.labelledNpcs());
   if (through.length > 0)
     throw new Error(`first person shows labels through walls: ${through.join(", ")}`);
   await page.getByRole("button", { name: "Third-person view" }).click();
-  await page.waitForFunction(() => globalThis.__nineToFiveE2E.labelledColleagues().length > 0);
+  await page.waitForFunction(() => globalThis.__nineToFiveE2E.labelledNpcs().length > 0);
 
-  await begin("walking colleague");
+  await begin("walking NPC");
   // Lena walks her route at fixed times, the first at 09:05 (SCR-110): once she is on her way,
   // a click on her stops her and she turns toward the player.
-  await page.waitForFunction(
-    () => globalThis.__nineToFiveE2E.colleague("lena-meetings").moving,
-    null,
-    {
-      timeout: 120_000,
-    },
-  );
-  const lena0 = await page.evaluate(() => globalThis.__nineToFiveE2E.colleague("lena-meetings"));
+  await page.waitForFunction(() => globalThis.__nineToFiveE2E.npc("lena-meetings").moving, null, {
+    timeout: 120_000,
+  });
+  const lena0 = await page.evaluate(() => globalThis.__nineToFiveE2E.npc("lena-meetings"));
   // Stand still a few meters ahead of her (the camera follows the player, so clicks need a
   // steady view), then click her as she walks.
   const ahead = [
@@ -472,7 +468,7 @@ try {
       if (!at || globalThis.document.elementFromPoint(at[0], at[1])?.tagName !== "CANVAS")
         return false;
       const hit = h.pick(at[0], at[1]);
-      const p = h.colleague("lena-meetings").position;
+      const p = h.npc("lena-meetings").position;
       if (
         !hit.objectPoint ||
         Math.hypot(hit.objectPoint[0] - p[0], hit.objectPoint[1] - p[1]) > 0.3
@@ -486,15 +482,13 @@ try {
       const at = await page.evaluate(() => globalThis.__lenaClick);
       await page.mouse.click(at[0], at[1]);
       await page.waitForTimeout(100);
-      clicked = await page.evaluate(
-        () => globalThis.__nineToFiveE2E.colleague("lena-meetings").paused,
-      );
+      clicked = await page.evaluate(() => globalThis.__nineToFiveE2E.npc("lena-meetings").paused);
     }
   }
-  if (!clicked) throw new Error("the walking colleague could not be clicked");
-  const held = await page.evaluate(() => globalThis.__nineToFiveE2E.colleague("lena-meetings"));
-  if (!held.paused) throw new Error("a click did not stop the walking colleague");
-  await shot("3h-walking-colleague");
+  if (!clicked) throw new Error("the walking NPC could not be clicked");
+  const held = await page.evaluate(() => globalThis.__nineToFiveE2E.npc("lena-meetings"));
+  if (!held.paused) throw new Error("a click did not stop the walking NPC");
+  await shot("3h-walking-npc");
   await page.keyboard.press("Escape");
 
   await begin("map popup");
@@ -675,7 +669,7 @@ try {
   await page.getByRole("tab", { name: "Library" }).click();
   await page.getByRole("tab", { name: "Assets" }).click();
   await page.getByRole("tab", { name: "Manifest" }).click();
-  await page.getByRole("tab", { name: "Colleagues" }).click();
+  await page.getByRole("tab", { name: "NPCs" }).click();
   await shot("5a-go-to-buttons");
   await page.getByRole("button", { name: "Validate JSON" }).click();
   await page.getByText(/Valid: matches setup/).waitFor({ timeout: TIMEOUT });
@@ -687,7 +681,7 @@ try {
   await page.getByRole("tab", { name: "Characters" }).click();
   await page.getByTestId("character-preview").locator("canvas").waitFor({ timeout: TIMEOUT });
   await shot("5a3-character-editor");
-  await page.getByRole("tab", { name: "Colleagues" }).click();
+  await page.getByRole("tab", { name: "NPCs" }).click();
   await page
     .getByRole("group", { name: "Dependencies" })
     .getByRole("button", { name: "People" })

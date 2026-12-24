@@ -83,7 +83,7 @@ describe("Test: Locked doors and Test: Locked floors", () => {
     const g = game();
     expect(g.walkToRoom(F1, "f1-copy")).toBe(false);
     expect(g.notices).toEqual(["Copy room 110 is locked. A talk can unlock it."]);
-    expect(g.walkToColleague("sam-in-kitchen")).toBe(true);
+    expect(g.walkToNpc("sam-in-kitchen")).toBe(true);
     const prompt = g.talkTo("sam-in-kitchen")?.prompt;
     const reply = g.run.answerPrompt("sam-in-kitchen", prompt?.choices[1]?.id ?? "");
     expect(reply?.access).toBe("Unlocks the door to Copy room 110.");
@@ -95,13 +95,13 @@ describe("Test: Locked doors and Test: Locked floors", () => {
 
   it("unlocks the supply storage by delivering Devon's parcel", () => {
     const g = game();
-    expect(g.walkToColleague("devon-at-office")).toBe(true);
+    expect(g.walkToNpc("devon-at-office")).toBe(true);
     const offer = g.talkTo("devon-at-office")?.offer;
     expect(offer?.task.reward.unlock).toEqual([STORAGE]);
     g.accept(offer?.id ?? "");
     expect(g.walkToPickup("west-parcel")).toBe(true);
     expect(g.pickUp("west-parcel")).toHaveLength(1);
-    expect(g.walkToColleague("mira-at-office")).toBe(true);
+    expect(g.walkToNpc("mira-at-office")).toBe(true);
     expect(g.run.turnIn("mira-at-office")).toHaveLength(1);
     expect(g.run.access.isLocked(STORAGE)).toBe(false);
     expect(g.walkToRoom(F1, "f1-storage")).toBe(true);
@@ -114,7 +114,7 @@ describe("Test: Locked doors and Test: Locked floors", () => {
     expect(g.notices).toEqual([
       "Team office 103 is locked. Accept “Bring the parcel to Mira” first.",
     ]);
-    expect(g.walkToColleague("devon-at-office")).toBe(true);
+    expect(g.walkToNpc("devon-at-office")).toBe(true);
     g.accept(g.talkTo("devon-at-office")?.offer?.id ?? "");
     expect(g.run.access.isLocked(team)).toBe(false);
     expect(g.notifications.map((n) => n.text)).toContain("Now unlocked: Team office 103.");
@@ -172,12 +172,12 @@ describe("Test: Locked doors and Test: Locked floors", () => {
     expect(saved.hasEncountered("f3-floor")).toBe(true);
   });
 
-  it("does not hold back walking colleagues", () => {
+  it("does not hold back walking NPCs", () => {
     const g = game();
     let inside = false;
     for (let i = 0; i < 19 && !inside; i += 1) {
       g.wait(1);
-      inside = g.colleague("theo-mail-round").roomId === "f1-office-east";
+      inside = g.npc("theo-mail-round").roomId === "f1-office-east";
     }
     expect(inside).toBe(true);
     expect(g.run.access.isLocked(EAST)).toBe(true);

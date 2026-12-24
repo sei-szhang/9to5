@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { colleagueBadges } from "../../src/game/WorkWeekLayer";
+import { npcBadges } from "../../src/game/WorkWeekLayer";
 import { itemMarks, loadPackage, roomMarkId, type World } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
 import { testWorld } from "../helpers/test-world";
@@ -27,14 +27,14 @@ function world(): World {
 /** Quest marks overhead (SCR-560): "!" something new, "?" a goal of the player's. */
 describe("quest marks", () => {
   const s = world();
-  const mark = (g: Playtest, id: string) => colleagueBadges(g.run).get(id)?.mark;
+  const mark = (g: Playtest, id: string) => npcBadges(g.run).get(id)?.mark;
 
   it("follows a fetch task from the offer to the delivery", () => {
     const g = new Playtest(s, { seed: 7 });
     expect(mark(g, DEVON)).toBe("!");
     expect(itemMarks(g.run).has(PICKUP)).toBe(false);
 
-    expect(g.walkToColleague(DEVON)).toBe(true);
+    expect(g.walkToNpc(DEVON)).toBe(true);
     g.accept(g.talkTo(DEVON)?.offer?.id ?? "");
     expect(itemMarks(g.run).get(PICKUP)).toBe("?");
     expect(mark(g, DEVON)).not.toBe("?");
@@ -44,14 +44,14 @@ describe("quest marks", () => {
     expect(itemMarks(g.run).has(PICKUP)).toBe(false);
     expect(mark(g, MIRA)).toBe("?");
 
-    expect(g.walkToColleague(MIRA)).toBe(true);
+    expect(g.walkToNpc(MIRA)).toBe(true);
     g.run.turnIn(MIRA);
     expect(mark(g, MIRA)).not.toBe("?");
   });
 
   it("an abandoned task takes its mark with it", () => {
     const g = new Playtest(s, { seed: 7 });
-    g.walkToColleague(DEVON);
+    g.walkToNpc(DEVON);
     const a = g.accept(g.talkTo(DEVON)?.offer?.id ?? "");
     g.run.abandon(a?.id ?? "");
     expect(itemMarks(g.run).has(PICKUP)).toBe(false);

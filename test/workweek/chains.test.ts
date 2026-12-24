@@ -41,7 +41,7 @@ const refs = (f: WorldFiles): string[] =>
 const newRun = (): WorkWeekRun =>
   new WorkWeekRun(FILES, 7, new Map(), undefined, accessNames(PLAN));
 
-/** Signs in (the colleague's quiz), then returns the run. */
+/** Signs in (the NPC's quiz), then returns the run. */
 function signIn(run: WorkWeekRun): WorkWeekRun {
   const offer = run.view("devon-at-office")!.offer!;
   const a = run.accept(offer.id)!;
@@ -69,14 +69,14 @@ describe("task chains (SCR-240)", () => {
     expect(run.canAccept("mon-stock")).toBe(true);
   });
 
-  it("says where to get the next task, also from a colleague who offers it", () => {
+  it("says where to get the next task, also from an NPC who offers it", () => {
     const run = newRun();
     run.advance(0, 540);
     const task = (id: string): TaskDefinition => FILES.taskBank.tasks.find((t) => t.id === id)!;
     expect(run.whereToGet(task("setup-sign-in"))).toBe("Ask Devon Hale for it");
     expect(run.whereToGet(task("setup-stock"))).toBe("Accept it in your Inbox, at your computer");
     expect(run.whereToGet(task("sudoku-hard"))).toBe("It is not offered again this week");
-    // A colleague who offers a chained task says what comes first instead of staying silent.
+    // An NPC who offers a chained task says what comes first instead of staying silent.
     const files = withTask(FILES, "setup-sign-in", { requires: ["setup-parcel"] });
     const waiting = new WorkWeekRun(files, 7);
     waiting.advance(0, 540);
@@ -133,18 +133,18 @@ describe("task chains (SCR-240)", () => {
       ...walled,
       setup: {
         ...walled.setup,
-        colleaguePlacements: walled.setup.colleaguePlacements.map((c) =>
+        npcPlacements: walled.setup.npcPlacements.map((c) =>
           c.id === "devon-at-office" ? { ...c, spaceId: "f1-storage", at: [26.5, 12] as const } : c,
         ),
       },
     };
     expect(check(inside).join()).toContain(STORAGE);
-    // Only the finished epic opens floor 2: putting the last task's colleague there blocks it.
+    // Only the finished epic opens floor 2: putting the last task's NPC there blocks it.
     const upstairs = {
       ...FILES,
       setup: {
         ...FILES.setup,
-        colleaguePlacements: FILES.setup.colleaguePlacements.map((c) =>
+        npcPlacements: FILES.setup.npcPlacements.map((c) =>
           c.id === "sam-in-storage" ? { ...c, floorId: "f2-floor", spaceId: "f2-hoteling" } : c,
         ),
       },

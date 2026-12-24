@@ -126,9 +126,9 @@ its scenarios file is refused. Older versions of the setup (1, 2), decoration ba
 | Character field | Meaning |
 | ------------ | ------- |
 | `id`         | `alice` |
-| `firstName`  | Up to 30 characters; what colleagues call the player |
+| `firstName`  | Up to 30 characters; what NPCs call the player |
 | `lastName`   | Optional, up to 30 characters |
-| `person`     | Looks: `height` short/medium/tall, `size` small/medium/large, `skinColor`, `top` t-shirt/long-shirt/suit/hoodie/sleeveless/dress, `clothingColor` (the color of the top), `bottom` pants/shorts/skirt/long-skirt and `bottomColor` (both unused under a dress), `hair` true/false, `hairColor`, and `gender` and `voice` ("Music and sound"). Colors are `#RRGGBB`. Every field is optional; a missing one takes the default figure's. The same `person` object is allowed on each entry of `lib/people-bank.json`, so colleagues look different too. A colleague's `person` may also name `face` sad/neutral/happy. A character has none: its face follows Reputation (doc 05), and a file that still names one loads with it ignored. |
+| `person`     | Looks: `height` short/medium/tall, `size` small/medium/large, `skinColor`, `top` t-shirt/long-shirt/suit/hoodie/sleeveless/dress, `clothingColor` (the color of the top), `bottom` pants/shorts/skirt/long-skirt and `bottomColor` (both unused under a dress), `hair` true/false, `hairColor`, and `gender` and `voice` ("Music and sound"). Colors are `#RRGGBB`. Every field is optional; a missing one takes the default figure's. The same `person` object is allowed on each entry of `lib/people-bank.json`, so NPCs look different too. An NPC's `person` may also name `face` sad/neutral/happy. A character has none: its face follows Reputation (doc 05), and a file that still names one loads with it ignored. |
 | `adjust`     | Optional strengths and weaknesses: `reputation` and `social` (any of the four axes), each -30 to 30, added to the scenario's starting values and kept within the scales. Without it the character is neutral. The editor warns when a character meets a Monday goal before the day begins, or starts below a Monday Reputation floor. |
 
 Scenario fields:
@@ -146,7 +146,7 @@ Scenario fields:
 | `start`                 | Optional starting values: `reputation` (in place of the gameplay rules' start) and `social` (any of the four axes, -100 to 100). |
 | `objectives`            | Optional daily objectives, see "Daily objectives" below. |
 | `carryOver`             | Optional `{ percent, max }`: that share of a day's PP above its PP goal, at most `max`, comes off the next day's PP goal. |
-| `config.setup`          | `9to5-setup` version 3: colleague placements and bindings (no file list)    |
+| `config.setup`          | `9to5-setup` version 3: NPC placements and bindings (no file list)    |
 | `config.furnishingLayout` | The Furnishings layout: where each furnishing goes. One layout takes any mix of `paletteId` values, so a world needs one, shared by its scenarios |
 | `config.playerSchedule` | The Schedule: which schedule entries the player's day uses                 |
 | `config.rules`          | Gameplay rules (no day length: that is a game setting)                     |
@@ -339,7 +339,7 @@ world can list its sounds before they are made.
 `game-coffee-before-the-elevator` and `game-the-door-ajar` (ChatGPT), `game-desk-bell-routine`,
 `game-before-the-first-cup`, `game-ink-and-morning-light` and `game-arrival-at-desk-four`
 (Gemini), `game-paper-trail` and `game-window-seat` (Claude); the effects `game-<cue>` (plus `game-door-2`); and the
-greetings below. A bank clip with the same id wins. An event or colleague with no file of the
+greetings below. A bank clip with the same id wins. An event or NPC with no file of the
 world's own gets the built-in sound, so only music needs files or a layout.
 
 **Greeting voices.** A `person` (a character, or anyone in the people bank) may give `gender`
@@ -359,9 +359,9 @@ A build without them greets in text only. Files that name the former `game-hello
 - `music.floors[]` names a music clip per floor; `music.default` plays where none is named.
 - `effects[]` gives clips per `cue` (several are variations): `door`, `door-locked`, `stairs`,
   `elevator`, `mail`, `task-done`, `points`, `minigame-win`, `minigame-miss`, `meeting-start`.
-- `greetings.voices[]` are clips of the audio bank that colleagues without a `voice` share, one
+- `greetings.voices[]` are clips of the audio bank that NPCs without a `voice` share, one
   each; `greetings.people[]` fixes one for such a person. A person's own `voice` comes first.
-- A colleague is heard when they greet the player, greet another colleague in the player's room, or
+- An NPC is heard when they greet the player, greet another NPC in the player's room, or
   are clicked. The player's character is heard when a chat message is sent and when picked in the
   start popup. The World Editor's Visualize view (characters and people) sets gender and voice and plays it.
 - `mood` (layout) and each clip's `mood` go into the prompts an audio AI gets.
@@ -399,9 +399,9 @@ Schemas: [furnishing bank v2](../schemas/furnishing-bank.v2.schema.json) and [fu
 
 **Fit.** The percentages select a point. Validate the entire rotated, scaled footprint against the actual room polygon, solid neighbors, and accessible door clearance in the app. A percentage point can lie outside an irregular room. Diagnose the offending placement if it cannot fit. Placement code does not silently move or resize it.
 
-### Walking colleagues
+### Walking NPCs
 
-A colleague placement may add `walk`; without it the colleague stays at `at` all day.
+An NPC placement may add `walk`; without it the NPC stays at `at` all day.
 
 ```json
 "walk": {
@@ -412,29 +412,29 @@ A colleague placement may add `walk`; without it the colleague stays at `at` all
 
 - `where.type` `random`: each time they set off they head for a random room of `rooms` (never the room they are leaving, when there is a choice). `route`: the next room of `rooms` in order, starting again after the last (at least two rooms).
 - `when.type` `random`: they set off after a random wait of `everyMinutes.min`..`max` game minutes, again and again until 17:00. `scheduled`: at each `times` entry (09:00 to 16:59).
-- A room is a space id on the colleague's own floor, or `{ "floorId": "f2-floor", "spaceId": "f2-it" }` for any floor. Every walker starts the day at `at` (which must be free floor) at 09:00 and must be able to walk from there to each room.
+- A room is a space id on the NPC's own floor, or `{ "floorId": "f2-floor", "spaceId": "f2-it" }` for any floor. Every walker starts the day at `at` (which must be free floor) at 09:00 and must be able to walk from there to each room.
 - To reach another floor a walker takes the stairs or elevator on their way (the shortest walk to it and on from where it lets off), with locked floors and doors open to them. They are on the new floor as soon as they reach it; after a clock jump, or on a floor the game has not loaded yet, they are put straight in the room.
-- A colleague named in `personBindings` must not walk: a task sends the player to find them where the setup puts them.
+- An NPC named in `personBindings` must not walk: a task sends the player to find them where the setup puts them.
 - Walkers stop somewhere free inside the room, walk at 1.3 m/s (the player walks at 2.2 m/s), give way to the player and stop for a few seconds, turned toward the player, when clicked or addressed in chat. Their times and rooms are drawn from the run seed, so a run replays the same.
 - A walker's door is drawn open while they pass, but it does not explore the room for the player. Walkers are shown and hidden by the room they are in, like everything else in a room.
 
-### Wandering colleagues
+### Wandering NPCs
 
-A colleague without a `walk` may add `"wander": true`. Instead of standing at `at` all day they stroll
+An NPC without a `walk` may add `"wander": true`. Instead of standing at `at` all day they stroll
 now and then (every 4 to 14 real seconds, at 0.8 m/s) to another free spot in their own room, never
 leaving it. They start the day at `at`, which must be free floor, do not block the floor, give way to
-the player and stop when clicked, like a walker. A colleague a task sends the player to may wander,
+the player and stop when clicked, like a walker. An NPC a task sends the player to may wander,
 since they stay in their room. `wander` and `walk` together are an error.
 
-### Greeting colleagues
+### Greeting NPCs
 
-A colleague placement may add `"greets": true`. Once per game day that colleague says hello to the player, with no LLM: a bubble over their head and a line in the chat.
+An NPC placement may add `"greets": true`. Once per game day that NPC says hello to the player, with no LLM: a bubble over their head and a line in the chat.
 
-- A colleague who is walking greets when the player enters their frontal cone (35° either side, 4 m, same room). One who stands still (or is between walks) greets when the player is within 2.5 m in the same room.
+- An NPC who is walking greets when the player enters their frontal cone (35° either side, 4 m, same room). One who stands still (or is between walks) greets when the player is within 2.5 m in the same room.
 - The line is drawn from the dialogue bank line pools with `"use": "greeting"` for the person, or else for their personality (all such pools are merged). Each greeter needs at least one of them with lines.
 - Every greeting says the player's first name. A line that does not hold it (write `{first}` to place it) starts with it, as "Juno! Good shoes today."
 - A greeting is not a conversation: no EP, no NPC interaction entry, no social capital.
-- Colleagues also greet each other (SCR-1111), with or without `greets`, from the same pools. Only lines without `days` are used (dated lines are hints for the player). `{first}`, `{last}` and `{player}` then name the colleague greeted, and a line without their first name starts with it.
+- NPCs also greet each other (SCR-1111), with or without `greets`, from the same pools. Only lines without `days` are used (dated lines are hints for the player). `{first}`, `{last}` and `{player}` then name the NPC greeted, and a line without their first name starts with it.
 
 ## Library elements
 
@@ -444,7 +444,7 @@ Scenarios of one world share their config files. An entry that differs between t
 scenarios that use it (`scenarios`, a list of scenario ids):
 
 - line pools and work prompts of the dialogue bank, and social questions;
-- a day of a colleague in the setup (`colleaguePlacements[].days[]`), a day of an object task, and a
+- a day of an NPC in the setup (`npcPlacements[].days[]`), a day of an object task, and a
   `minigameText` entry;
 - a picture of the picture layout;
 - a headline and a line of the endings.
@@ -458,10 +458,10 @@ own, named by the scenario's `config`.
 
 ### Social questions
 
-A colleague asks their own questions when they have any, else their type's, else the ones that name
-nobody. Give each at least three, since a colleague asks three per run.
+An NPC asks their own questions when they have any, else their type's, else the ones that name
+nobody. Give each at least three, since an NPC asks three per run.
 
-An answer with a `result` rolls from that range of the colleague, on every axis: `good` the first of
+An answer with a `result` rolls from that range of the NPC, on every axis: `good` the first of
 the three, `okay` the second, `poor` the third. So the ranges of a type or person go from best to
 worst, and a poor one may be negative. A type without `socialCapital` then takes these defaults:
 
@@ -505,7 +505,7 @@ The test worlds use these types (a convention, not a rule of the format):
 
 Greetings, work talks and the AI chat manner follow the personality unless the person has their own:
 
-- A conversation offer in the setup may name its `promptId`, for a talk that belongs to one day (a goodbye on Friday, a question that opens a door). It must be one this colleague could ask, may be named only once, and is never drawn for another day. Without it a prompt is drawn from the rest.
+- A conversation offer in the setup may name its `promptId`, for a talk that belongs to one day (a goodbye on Friday, a question that opens a door). It must be one this NPC could ask, may be named only once, and is never drawn for another day. Without it a prompt is drawn from the rest.
 - `manner` on a person (people bank, up to 240 characters) replaces the personality label in chat prompts.
 - A greeting pool or work prompt in the dialogue bank names exactly one of `personalityId` and `personId`. A person who has greeting pools of their own uses only those; the same goes for work prompts. Meeting questions do not count.
 
@@ -524,13 +524,13 @@ is `scenariosMeta` in `src/workweek/package.ts`.
 | File | Owns | Resolves to |
 |---|---|---|
 | `bp/blueprint.json` | Building geometry, spaces, connections, start points | `blueprint-spec/` |
-| setup.json (version 3) | colleague placements and weekday offers, room/person/object aliases | Blueprint, furnishing layout, gameplay banks and player schedule |
+| setup.json (version 3) | NPC placements and weekday offers, room/person/object aliases | Blueprint, furnishing layout, gameplay banks and player schedule |
 | furnishing-bank.json | Reusable furnishing types, metric footprints, collision and interaction metadata, and optional GLB paths | Bundled assets relative to the bank, or existing built-in visuals |
 | furnishings.json | Fixed meter or percentage placements, yaw, optional scale and palette, approach overrides, eligible computer instances | Plan IDs and furnishing definitions |
 | decoration-bank.json | Reusable floor and wall color presets, with at least one color per preset | Loaded through the optional building finishes file |
 | building-finishes.json | Optional building-wide default preset, room preset overrides and procedural window opt-in | Blueprint building/floor/space IDs and the optional decoration bank |
 | access.json | Optional. Per door: `open`/`closed` and `locked`/`unlocked` at the start; per floor: accessible or not; an optional weekday and time when it unlocks; per door also `unlocksOnAccept`, a task whose acceptance unlocks it. A task's `reward.unlock` (fully right result) or a dialogue choice's `reward.unlock` (when it pays off) can open them too | Blueprint connection and floor IDs |
-| social-question-bank.json | Optional. Questions for the offline social test, each with exactly three answers (`id`, `text`); an answer may say how it lands (`result`: `good`, `okay` or `poor`, all three or none) and what the colleague says back (`reply`); a question may belong to one person (`personId`) or one type (`personalityId`). See "Social questions"; fewer than three questions repeat | Person or personality IDs |
+| social-question-bank.json | Optional. Questions for the offline social test, each with exactly three answers (`id`, `text`); an answer may say how it lands (`result`: `good`, `okay` or `poor`, all three or none) and what the NPC says back (`reply`); a question may belong to one person (`personId`) or one type (`personalityId`). See "Social questions"; fewer than three questions repeat | Person or personality IDs |
 | people-bank.json | Fictional people, personality types (see "Personality types"), optional `manner` for AI chat, optional looks (`person`: height, size, skin, clothing and hair colors, hair, face) and optional social capital ranges (`socialCapital`: for each of skill, vibe, power, rules, exactly three `{min, max}` ranges of whole numbers -10..10; without an LLM "Test social interaction" asks a question from social-question-bank.json and the chosen answer rolls from one of the three ranges, see "Social questions"; the LLM scorer reads them as leanings) | Personality IDs |
 | dialogue-bank.json | Ambient, follow-up and greeting pools, work prompts, signed Reputation choices, optional `insight` | Personality or person IDs, follow-up pool IDs, and picture IDs |
 | trivia-bank.json | Category/subcategory taxonomy, five-choice questions, answer IDs and explanations; a trivia question, a work prompt and a social question may each set `seconds`, its time to answer (doc 05 §4) | Local taxonomy and optional source URLs |
@@ -544,7 +544,7 @@ is `scenariosMeta` in `src/workweek/package.ts`.
 | audio-bank.json | Clips: `kind` (`music`, `effect`, `voice`), a file beside the bank (≤ 8 MB), optional `mood` for the AI prompt, optional `credit` (who made it) | None |
 | sounds.json | Music per floor, clips per event, greeting voices ([Music and sound](#music-and-sound)) | Clip ids, floors, people |
 | `lib/assets/*.glb` | Models: one JSON chunk, at most 2 MB, all data inside the file (no `uri` other than `data:`) | None |
-| `<game>-puzzles-bank.json` | Levels of one minigame (doc 05 §7). A world needs none: every game has built-in levels (doc 05 §7). A Meeting Memory level may name its faces in `people`: `{ "personId" }` for a colleague, or `{ "name", "person" }` (looks) for someone made up, such as a visitor | Puzzle-bank envelope plus the game's schema |
+| `<game>-puzzles-bank.json` | Levels of one minigame (doc 05 §7). A world needs none: every game has built-in levels (doc 05 §7). A Meeting Memory level may name its faces in `people`: `{ "personId" }` for an NPC, or `{ "name", "person" }` (looks) for someone made up, such as a visitor | Puzzle-bank envelope plus the game's schema |
 | endings.json | `headlines` and `lines` with `when` conditions | Tasks, epics, prompts, collectible sets |
 | collectibles.json | Optional. Sets of things hidden in the building, each with a hint, a flavor text and a place | Image ids, blueprint rooms |
 | perks.json | Optional. Whether players enable perks with EP, which ones and their prices | |
@@ -564,21 +564,21 @@ such as the company's logo.
 - Blueprint coordinates use meters, x right and y down. Convert placement centers and explicit approaches with the same plan-to-world transform used by the associated space. [Furnishing placement](#furnishing-placement) defines the room-relative option and asset alignment.
 - The furnishing layout places every object explicitly, including plants. The separate appearance file applies color presets to surfaces.
 - Keep instance IDs when moving or rotating an item. The floor plan continues to describe built geometry. Game content remains in the respective banks and setup.
-- A task can use a logical room, colleague or pickup key independently of the building. These aliases are resolved once against setup. Unknown targets are errors, with no silent substitute room.
-- A task may list `requires` (task ids finished first; no cycles, not on meeting tasks) and an `epicId`. Epics are declared in the task bank (`epics`: id, name, description, optional `reward` with `ep`, `pp`, `unlock`), paid once when all their tasks are finished. A finished task only makes the next offer available: each step still needs a mail or colleague offer that comes late enough.
-- The `.world`'s `days` (1 to 5, five when left out) says how many days are played, from Monday. The colleague and schedule day arrays hold exactly those days, once each, in order, and no deadline or objective may fall after the last one. The last day ends the run: its ending, finish bonus and the unlock of a scenario that `requires` this one happen then. A colleague's omitted daily offer is ambient only. Exactly one offer may exist for a single colleague and day. The authored schedule allows zero or more fixed-time email records and a meeting candidate pool with an explicit draw count.
-- All content IDs are unique within their collection. Question choice IDs and line IDs are local to their parent. Meeting candidate and email/offer occurrence IDs in the player schedule are unique across the week. Colleague offer IDs are derived deterministically from colleague instance ID and weekday. Meeting task instance IDs use occurrence ID plus task index. Reusing a task template produces a distinct attempt for each offer.
+- A task can use a logical room, NPC or pickup key independently of the building. These aliases are resolved once against setup. Unknown targets are errors, with no silent substitute room.
+- A task may list `requires` (task ids finished first; no cycles, not on meeting tasks) and an `epicId`. Epics are declared in the task bank (`epics`: id, name, description, optional `reward` with `ep`, `pp`, `unlock`), paid once when all their tasks are finished. A finished task only makes the next offer available: each step still needs a mail or NPC offer that comes late enough.
+- The `.world`'s `days` (1 to 5, five when left out) says how many days are played, from Monday. The NPC and schedule day arrays hold exactly those days, once each, in order, and no deadline or objective may fall after the last one. The last day ends the run: its ending, finish bonus and the unlock of a scenario that `requires` this one happen then. An NPC's omitted daily offer is ambient only. Exactly one offer may exist for a single NPC and day. The authored schedule allows zero or more fixed-time email records and a meeting candidate pool with an explicit draw count.
+- All content IDs are unique within their collection. Question choice IDs and line IDs are local to their parent. Meeting candidate and email/offer occurrence IDs in the player schedule are unique across the week. NPC offer IDs are derived deterministically from NPC instance ID and weekday. Meeting task instance IDs use occurrence ID plus task index. Reusing a task template produces a distinct attempt for each offer.
 
 ### Validation beyond JSON Schema
 
-Reject missing or incompatible files, duplicate IDs and weekdays, unresolved references, unknown game modules, invalid reward/reputation ranges, invalid question answer keys, invalid Sudoku solution grids or givens that disagree with the reference solution, empty or too-small task pools, and deadlines that are not strictly later than the offer time or are after 17:00. For a colleague slot use 09:00 as the earliest possible appearance. For meeting candidates enforce valid durations, earliest workday start, and latest end at 16:30. An invitation references a same-day candidate and must arrive before that candidate starts. A colleague day may offer a same-day candidate with `meetingOffer`. A candidate that neither an email nor a colleague offers gets an Inbox invitation written by the game at `appearsAt` (from 09:00, before its start; default 09:00). A meeting is on the calendar only once accepted.
+Reject missing or incompatible files, duplicate IDs and weekdays, unresolved references, unknown game modules, invalid reward/reputation ranges, invalid question answer keys, invalid Sudoku solution grids or givens that disagree with the reference solution, empty or too-small task pools, and deadlines that are not strictly later than the offer time or are after 17:00. For an NPC slot use 09:00 as the earliest possible appearance. For meeting candidates enforce valid durations, earliest workday start, and latest end at 16:30. An invitation references a same-day candidate and must arrive before that candidate starts. An NPC day may offer a same-day candidate with `meetingOffer`. A candidate that neither an email nor an NPC offers gets an Inbox invitation written by the game at `appearsAt` (from 09:00, before its start; default 09:00). A meeting is on the calendar only once accepted.
 
-Require at least one accessible author-marked workstation with a standable approach. Require all active colleagues, pickup points and meeting entrances to be reachable from each candidate start under the game's actual navigation rules and collision footprints. Validate furnishing footprints and approaches against plan geometry and other solids. Validate that an entrance connection touches its referenced room and has a walkable approach. Gaps and unmapped IDs need diagnostics naming the file and affected ID. 
+Require at least one accessible author-marked workstation with a standable approach. Require all active NPCs, pickup points and meeting entrances to be reachable from each candidate start under the game's actual navigation rules and collision footprints. Validate furnishing footprints and approaches against plan geometry and other solids. Validate that an entrance connection touches its referenced room and has a walkable approach. Gaps and unmapped IDs need diagnostics naming the file and affected ID. 
 
 **Access.** Anything not listed is closed, unlocked and accessible. The softlock check reports an
 **error** only when the player is truly stuck (start floor closed, or the start room can never be
 left, or only through a reward that can be missed); an unreachable meeting room, pickup, recipient
-or colleague is a **warning**. The door in front of a meeting room must be open by the end of the
+or NPC is a **warning**. The door in front of a meeting room must be open by the end of the
 joining window. Problems name the file and the id. Saving refuses any broken reference (a file the
 `.world` names that is missing, a failed schema, an unknown id or room, a missing start room, an
 invalid GLB).
@@ -589,7 +589,7 @@ invalid GLB).
 - Fixed selectors preserve authored order. Draw selectors filter by the listed game type or trivia taxonomy and optional difficulty, then sample the declared count without replacement within that task. Across tasks, prefer unseen items when possible and allow reuse when the bank is too small; explicit selections override that preference. If a task pool cannot supply its count before applying any cross-task preference, fail setup validation. Persist the selected task data/IDs by instance and restore the same results on reload or reopen.
 - Pick one eligible authored computer at run start. Reuse its approach and instance all week. The blueprint start list is for blueprint-only play.
 - Each day draw the specified count of meeting candidates, which may overlap. Sort eligible candidates by ID, seed-shuffle, and take the first ones. Reject a count larger than the pool. Save selected IDs for the week. An invitation to an unselected occurrence is suppressed. Calendar is a view of the selected occurrences.
-- Resolve timed Inbox offers and colleague schedules from authored entries. Runtime randomizes eligible puzzle, question and conversation content and the candidate meetings. It keeps email times, furniture, finishes and colleague positions fixed. It does not generate new levels or resample a previously shown offer. See doc 05 §8 for the answered-prompt exception.
+- Resolve timed Inbox offers and NPC schedules from authored entries. Runtime randomizes eligible puzzle, question and conversation content and the candidate meetings. It keeps email times, furniture, finishes and NPC positions fixed. It does not generate new levels or resample a previously shown offer. See doc 05 §8 for the answered-prompt exception.
 
 ## How to write a world
 
@@ -597,7 +597,7 @@ invalid GLB).
 2. Author the furnishing bank and fixed layout. Walk from each starting office to every interactive approach and test doors. Iterate on furnishing layout independently of the work schedule. Assign color presets with the separate building finishes file. Keep physical decor in the furnishing layout. Use plans, dimensions and stable placement IDs to describe wanted changes.
 3. Add fictional people and personality types (a label with `capital` or `capitals`). Use one distinct work stance per personality and author plausible tradeoffs with both positive and negative Reputation choices. Add ambient and follow-up lines in their own role-specific pools. Avoid a universal “correct” Reputation response.
 4. Author clearly tagged trivia and use prebuilt puzzle banks. Five plausible choices with one clear answer, an explanation, and a source when applicable make factual questions reviewable. Fit question subject and wording to the task context. Minigames need no authoring: name a game and a difficulty (doc 05 §7).
-5. Create reusable tasks first, then wire them to weekday Inbox or colleague offers with visible deadlines. Put times and allowed meeting candidates in the player schedule, and room bindings and colleague offers in the setup. Chain tasks with `requires` and group them with `epicId` and an entry in `epics`; offer each step on the same day as, or after, the step before it. Offer meetings with an email (`meetingCandidateId`) or a colleague day (`meetingOffer`); only accepted meetings reach the calendar, and meetings may overlap.
+5. Create reusable tasks first, then wire them to weekday Inbox or NPC offers with visible deadlines. Put times and allowed meeting candidates in the player schedule, and room bindings and NPC offers in the setup. Chain tasks with `requires` and group them with `epicId` and an entry in `epics`; offer each step on the same day as, or after, the step before it. Offer meetings with an email (`meetingCandidateId`) or an NPC day (`meetingOffer`); only accepted meetings reach the calendar, and meetings may overlap.
 6. Validate before sharing it. Test with fixed selections first, then add banks large enough for seeded variety. Load different seeds to verify diversity while the fixed layout stays consistent.
 7. Keep authorship and runtime separate. An AI can propose or generate bank data offline during authoring. A reviewer approves accuracy, fairness, level solutions and tone. Player Chat and Help are runtime features. They have no role in authoring puzzle or trivia banks.
 
@@ -649,4 +649,4 @@ Check a package with the World Inspector, which lists every problem.
 
 ## Test worlds
 
-Besides the Full World Test, `content/test/` holds one small "Test: …" world per feature (`test-*/`). Each carries only what its feature needs, and all of it can be tried from the first morning; a timed unlock is on Monday morning, and its `days` ends on the last day with something new to try (most end on Monday). They ask for as little walking as possible: the people, objects and rewards a feature needs are in the starting room, unless leaving it is the feature itself (locked doors and floors, floor changes, walking colleagues, meetings). They use the Full World Test building: its ground floor alone, or all floors where the feature needs them (`test/e2e/play-presets.test.ts` checks the walls and rooms match). The format asks for at least one colleague, work-talk prompt, task and quiz question, so a world that uses none of one keeps a single quiet one. A change to a built-in world sets `modified` in its `.world` to the current time (a full ISO timestamp), so the lobby shows "Updated" until it is played again.
+Besides the Full World Test, `content/test/` holds one small "Test: …" world per feature (`test-*/`). Each carries only what its feature needs, and all of it can be tried from the first morning; a timed unlock is on Monday morning, and its `days` ends on the last day with something new to try (most end on Monday). They ask for as little walking as possible: the people, objects and rewards a feature needs are in the starting room, unless leaving it is the feature itself (locked doors and floors, floor changes, walking NPCs, meetings). They use the Full World Test building: its ground floor alone, or all floors where the feature needs them (`test/e2e/play-presets.test.ts` checks the walls and rooms match). The format asks for at least one NPC, work-talk prompt, task and quiz question, so a world that uses none of one keeps a single quiet one. A change to a built-in world sets `modified` in its `.world` to the current time (a full ISO timestamp), so the lobby shows "Updated" until it is played again.

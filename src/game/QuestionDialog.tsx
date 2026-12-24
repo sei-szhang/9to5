@@ -38,10 +38,9 @@ export function QuestionHost({ run }: { readonly run: WorkWeekRun }): JSX.Elemen
     setAsked(undefined);
   };
   const { q, n } = asked;
-  if (q.kind === "talk")
-    return <TalkQuestion key={n} run={run} id={q.colleagueId} onClose={close} />;
+  if (q.kind === "talk") return <TalkQuestion key={n} run={run} id={q.npcId} onClose={close} />;
   if (q.kind === "social")
-    return <SocialQuestionView key={n} run={run} id={q.colleagueId} onClose={close} />;
+    return <SocialQuestionView key={n} run={run} id={q.npcId} onClose={close} />;
   if (q.kind === "trivia")
     return <TriviaQuestionView key={n} run={run} id={q.attemptId} onClose={close} />;
   return <MeetingQuestion key={n} run={run} id={q.meetingId} onClose={close} />;
@@ -229,7 +228,7 @@ interface Answered {
   readonly r: NonNullable<ReturnType<WorkWeekRun["answerPrompt"]>>;
 }
 
-/** How a work talk went: the colleague's line, Reputation, EP and what it unlocked. */
+/** How a work talk went: the NPC's line, Reputation, EP and what it unlocked. */
 function TalkResult(props: {
   readonly run: WorkWeekRun;
   readonly reply: Answered["r"];

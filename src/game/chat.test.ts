@@ -63,7 +63,7 @@ describe("nearestInCone", () => {
 });
 
 describe("replyMessages", () => {
-  it("starts with who the colleague is and ends with the new line", () => {
+  it("starts with who the NPC is and ends with the new line", () => {
     const m = replyMessages(person("a", "r1", 1), [], "hello");
     expect(m[0]?.role).toBe("system");
     expect(m[0]?.content).toContain("A");
@@ -155,7 +155,7 @@ describe("ChatController", () => {
 });
 
 describe("thinking bubble (SCR-300)", () => {
-  it("shows while the reply is pending, discards input to that colleague, then clears", async () => {
+  it("shows while the reply is pending, discards input to that NPC, then clears", async () => {
     let answer: (text: string) => void = () => undefined;
     const send = vi.fn(
       () =>

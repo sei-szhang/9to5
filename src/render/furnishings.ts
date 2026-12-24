@@ -6,7 +6,7 @@ import { offlineGltfLoader } from "./gltf";
 import { onDay, polygonContains, type PersonLookInput, type Vec2, type WeekdayKey } from "../core";
 import type { WindowConfig } from "../world";
 import { Character } from "./character";
-import { drawBadge, type ColleagueBadge } from "./badge";
+import { drawBadge, type NpcBadge } from "./badge";
 import { drawSpeech } from "./speech";
 import { MarkMaterials, USE_MARK_HEIGHT_M } from "./use-marks";
 
@@ -34,8 +34,8 @@ export interface FurnishingVisual {
   readonly days?: readonly WeekdayKey[];
 }
 
-/** A colleague as the renderer sees it. */
-export interface ColleagueVisual {
+/** An NPC as the renderer sees it. */
+export interface NpcVisual {
   readonly id: string;
   readonly floorId: string;
   readonly roomId: string;
@@ -74,13 +74,13 @@ export interface SurfaceFinishes {
   readonly windows?: WindowConfig;
 }
 
-/** Furnishings, colleagues, finishes and GLB files of a Work Week world. */
+/** Furnishings, NPCs, finishes and GLB files of a Work Week world. */
 export interface SceneDecor {
   readonly finishes: SurfaceFinishes | undefined;
   /** The wall and floor pictures of a floor, once it is built (SCR-550). */
   readonly pictures?: (model: FloorModel) => readonly PictureVisual[];
   readonly furnishings: readonly FurnishingVisual[];
-  readonly colleagues: readonly ColleagueVisual[];
+  readonly npcs: readonly NpcVisual[];
   readonly assets: ReadonlyMap<string, ArrayBuffer>;
   /** How the player looks (the variant's person); the default figure when unset. */
   readonly playerLook?: PersonLookInput | undefined;
@@ -176,16 +176,16 @@ function builtIn(f: FurnishingVisual): THREE.Object3D {
   return mesh;
 }
 
-/** From a colleague label's center to the bottom of the quest mark above it (screen meters). */
+/** From an NPC label's center to the bottom of the quest mark above it (screen meters). */
 const MARK_RISE_M = 0.4;
 
-/** A drawn colleague. */
+/** A drawn NPC. */
 interface PersonView {
   character: Character;
   badge: THREE.Sprite;
   /** The quest mark over the label; hidden without one and while they speak. */
   mark: THREE.Sprite;
-  visual: ColleagueVisual;
+  visual: NpcVisual;
   bubble: THREE.Sprite | undefined;
   /** A wall is between them and the first-person eye: no labels (SCR-630). */
   unseen: boolean;
@@ -204,7 +204,7 @@ export function concealed(
   return hidden.has(roomId) && !(views.get(roomId) ?? []).some((v) => polygonContains(v, at));
 }
 
-/** Draws a world's furnishings and colleagues on the loaded floor (SCR-033). */
+/** Draws a world's furnishings and NPCs on the loaded floor (SCR-033). */
 export class FurnishingLayer {
   readonly group = new THREE.Group();
   private templates = new Map<string, Template>();
@@ -216,10 +216,10 @@ export class FurnishingLayer {
   /** Height of each placed furnishing on the shown floor (m above the floor). */
   private tops = new Map<string, number>();
   private people = new Map<string, PersonView>();
-  /** Text of each colleague's speech bubble (chat), kept across floor changes. */
+  /** Text of each NPC's speech bubble (chat), kept across floor changes. */
   private speech = new Map<string, string>();
   private readonly markMaterials = new MarkMaterials(false);
-  private badges = new Map<string, ColleagueBadge | undefined>();
+  private badges = new Map<string, NpcBadge | undefined>();
   private hidden: ReadonlySet<string> = new Set();
   private views: RoomViews = new Map();
 
@@ -250,7 +250,7 @@ export class FurnishingLayer {
     this.show(this.floorId, this.elevation);
   }
 
-  /** Shows the furnishings and colleagues of `floorId`. */
+  /** Shows the furnishings and NPCs of `floorId`. */
   show(floorId: string, elevation: number): void {
     this.clear();
     this.floorId = floorId;
@@ -276,11 +276,11 @@ export class FurnishingLayer {
       this.group.add(object);
     }
     // Walkers are all made, hidden while elsewhere, so they can arrive from another floor.
-    for (const c of decor.colleagues) if (c.walker || c.floorId === floorId) this.addPerson(c);
+    for (const c of decor.npcs) if (c.walker || c.floorId === floorId) this.addPerson(c);
     this.setHidden(this.hidden);
   }
 
-  private addPerson(c: ColleagueVisual): void {
+  private addPerson(c: NpcVisual): void {
     const character = new Character(c.look, c.personality.color);
     character.update(
       c.position[0],
@@ -315,7 +315,7 @@ export class FurnishingLayer {
     this.paintSpeech(c.id);
   }
 
-  /** Puts a chat bubble over a colleague (undefined clears it). */
+  /** Puts a chat bubble over an NPC (undefined clears it). */
   setSpeech(id: string, text: string | undefined): void {
     if (text === undefined) this.speech.delete(id);
     else this.speech.set(id, text);
@@ -354,8 +354,8 @@ export class FurnishingLayer {
     this.showPerson(p);
   }
 
-  /** Sets what each colleague's badge shows (undefined hides it). */
-  setBadges(badges: ReadonlyMap<string, ColleagueBadge | undefined>): void {
+  /** Sets what each NPC's badge shows (undefined hides it). */
+  setBadges(badges: ReadonlyMap<string, NpcBadge | undefined>): void {
     this.badges = new Map(badges);
     for (const id of this.people.keys()) this.paintBadge(id);
   }
@@ -386,7 +386,7 @@ export class FurnishingLayer {
     return this.tops.get(id);
   }
 
-  /** Hides furnishings and colleagues in closed rooms (SCR-031). */
+  /** Hides furnishings and NPCs in closed rooms (SCR-031). */
   setHidden(hidden: ReadonlySet<string>, views: RoomViews = this.views): void {
     this.hidden = hidden;
     this.views = views;
@@ -412,8 +412,8 @@ export class FurnishingLayer {
   }
 
   /**
-   * Shows the labels of only the colleagues that `sees` finds at their plan position; without it
-   * (third person) every colleague's labels show (SCR-630).
+   * Shows the labels of only the NPCs that `sees` finds at their plan position; without it
+   * (third person) every NPC's labels show (SCR-630).
    */
   setSight(sees: ((x: number, z: number) => boolean) | undefined): void {
     for (const p of this.people.values()) {
@@ -424,13 +424,13 @@ export class FurnishingLayer {
     }
   }
 
-  /** Ids of the colleagues whose label is shown. */
+  /** Ids of the NPCs whose label is shown. */
   labelled(): string[] {
     return [...this.people].filter(([, p]) => p.badge.visible).map(([id]) => id);
   }
 
   /**
-   * Plays the colleagues' idle or walk animation and keeps walkers' badges, bubbles, pick anchors
+   * Plays the NPCs' idle or walk animation and keeps walkers' badges, bubbles, pick anchors
    * and room visibility where they are now (SCR-110).
    */
   update(dt: number): void {

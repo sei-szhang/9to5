@@ -2,7 +2,7 @@
   "format": "9to5-world",
   "version": 3,
   "name": "Test: NPC walking",
-  "description": "Colleagues who stay, wander, patrol and walk on time.",
+  "description": "NPCs who stay, wander, patrol and walk on time.",
   "author": "9to5 project",
   "source": "Written by hand for 9to5 (synthetic; reuses the Full World Test blueprint).",
   "created": "2026-12-22",

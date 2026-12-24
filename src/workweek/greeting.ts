@@ -4,19 +4,19 @@ import { greetingPoolsFor, type Person } from "./personality";
 import type { DialogueBank } from "./types";
 
 /**
- * NPC greetings (round-3 item 35, SCR-170): a colleague flagged `greets` says hello once a day. A
+ * NPC greetings (round-3 item 35, SCR-170): an NPC flagged `greets` says hello once a day. A
  * walker greets when the player steps into their frontal cone; one standing still greets when the
  * player comes close. Pure: the session feeds in poses, the UI shows the line.
  */
 export const GREETING_CONFIG = {
-  /** A colleague who stands still greets the player this close (m, same room). */
+  /** An NPC who stands still greets the player this close (m, same room). */
   proximityM: 2.5,
-  /** A walking colleague's frontal cone: half angle (radians) and range (m), same room. */
+  /** A walking NPC's frontal cone: half angle (radians) and range (m), same room. */
   coneHalfAngleRad: (35 * Math.PI) / 180,
   coneRangeM: 4,
 } as const;
 
-/** Where a colleague is and whether they are walking right now. */
+/** Where an NPC is and whether they are walking right now. */
 export interface GreeterPose {
   readonly id: string;
   readonly floorId: string;
@@ -42,7 +42,7 @@ function wrap(a: number): number {
   return x;
 }
 
-/** True when the player is where this colleague would greet them now. */
+/** True when the player is where this NPC would greet them now. */
 export function inGreetingRange(pose: GreeterPose, player: GreetPlayer): boolean {
   if (pose.floorId !== player.floorId || pose.roomId !== player.roomId) return false;
   const dx = player.position[0] - pose.position[0];
@@ -60,7 +60,7 @@ export class GreetingWatcher {
 
   constructor(private readonly greeters: ReadonlySet<string>) {}
 
-  /** The colleagues who greet the player now (each at most once per `day`). */
+  /** The NPCs who greet the player now (each at most once per `day`). */
   update(day: number, player: GreetPlayer, poses: Iterable<GreeterPose>): string[] {
     const out: string[] = [];
     for (const pose of poses) {
@@ -73,7 +73,7 @@ export class GreetingWatcher {
   }
 }
 
-/** The colleagues in the player's room now: the player has seen them (SCR-670). */
+/** The NPCs in the player's room now: the player has seen them (SCR-670). */
 export function inSameRoom(player: GreetPlayer, poses: Iterable<GreeterPose>): string[] {
   if (player.roomId === undefined) return [];
   const out: string[] = [];
@@ -106,7 +106,7 @@ export function greetByName(bank: DialogueBank, firstName: string): DialogueBank
   };
 }
 
-/** Colleagues greeting each other (SCR-1111). Times are simulated seconds. */
+/** NPCs greeting each other (SCR-1111). Times are simulated seconds. */
 export const PEER_GREETING = {
   /** How long a greeting keeps both of them from starting another: its bubble's time. */
   busyS: 6,
@@ -114,16 +114,16 @@ export const PEER_GREETING = {
   pairCooldownS: 45,
 } as const;
 
-/** What colleagues need to greet each other. */
+/** What NPCs need to greet each other. */
 export interface PeerVoices {
   /** The dialogue bank as written, `{first}` and the other names not filled in. */
   readonly bank: DialogueBank;
-  /** Who each colleague is, by placement id. */
+  /** Who each NPC is, by placement id. */
   readonly people: ReadonlyMap<string, Person>;
   readonly seed: number;
 }
 
-/** One colleague's hello to another. */
+/** One NPC's hello to another. */
 export interface PeerGreeting {
   readonly from: string;
   readonly to: string;
@@ -131,7 +131,7 @@ export interface PeerGreeting {
 }
 
 /**
- * A colleague who is not in a greeting and comes to see another one says hello to them, by first
+ * An NPC who is not in a greeting and comes to see another one says hello to them, by first
  * name. "Sees" is the rule for greeting the player ({@link inGreetingRange}).
  */
 export class PeerGreetings {

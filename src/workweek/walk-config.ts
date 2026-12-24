@@ -1,4 +1,4 @@
-/** Tunables of walking colleagues (round-3 item 25, SCR-110). Lengths in m, times in s. */
+/** Tunables of walking NPCs (round-3 item 25, SCR-110). Lengths in m, times in s. */
 export const WALK_CONFIG = {
   /** Walking speed (m/s): well under the player's 2.2 walk and 3.3 run. */
   speed: 1.3,

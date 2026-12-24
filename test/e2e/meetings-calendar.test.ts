@@ -11,7 +11,7 @@ const SEED = 1;
 // Building the demo office is slow on a busy CI runner (issue #112): allow 30 s a test.
 
 describe("Calendar and meetings (SCR-290, SCR-291)", () => {
-  it("shows a colleague's meeting only once accepted, and teleports once while starting", () => {
+  it("shows an NPC's meeting only once accepted, and teleports once while starting", () => {
     const g = new Playtest(demoWorld(), { seed: SEED });
     expect(g.calendar()).toEqual([]);
     expect(g.run.badge("mira-at-office")).toBe("task");

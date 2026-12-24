@@ -25,7 +25,7 @@ const emptyDay = (): DayTally => ({
   rooms: [],
 });
 
-/** One conversation with a colleague: a dialog opened or a chat answered (round-3 item 30). */
+/** One conversation with an NPC: a dialog opened or a chat answered (round-3 item 30). */
 export interface Interaction {
   readonly personId: string;
   readonly name: string;
@@ -62,12 +62,12 @@ export class RunStats {
     if (meters > 0) this.today.distanceM += meters;
   }
 
-  /** Counts a colleague talked to (each person once a day). */
+  /** Counts an NPC talked to (each person once a day). */
   talkedTo(id: string): void {
     if (!this.today.people.includes(id)) this.today.people.push(id);
   }
 
-  /** Logs a conversation with a colleague (every one counts, not once a day). */
+  /** Logs a conversation with an NPC (every one counts, not once a day). */
   interacted(entry: Interaction): void {
     this.interactions.push(entry);
   }

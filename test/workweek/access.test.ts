@@ -206,7 +206,7 @@ describe("Access element checks (SCR-201)", () => {
 describe("softlock check (SCR-203, SCR-332)", () => {
   it("lets a task that is accepted open the start room's door (SCR-1010)", () => {
     const door = "f1-door-office-west";
-    // No mail, so only the colleagues offer their tasks.
+    // No mail, so only the NPCs offer their tasks.
     const days = FILES.playerSchedule.days.map((d) => ({ ...d, emails: [] }));
     const noMail = { ...FILES, playerSchedule: { ...FILES.playerSchedule, days } };
     const waits = (taskId: string): string[] => {
@@ -274,14 +274,14 @@ describe("softlock check (SCR-203, SCR-332)", () => {
     expect(mira.some((m) => m.includes("mira-at-office/thu"))).toBe(false);
   });
 
-  it("finds a pickup and a colleague that are only reachable through a lock", () => {
+  it("finds a pickup and an NPC that are only reachable through a lock", () => {
     const kitchen = check(rewarding(withAccess([locked("f1-door-kitchen")]), "", [])).join("\n");
     expect(kitchen).toMatch(/The pickup of task "deliver-notebook" cannot be reached/);
-    expect(kitchen).toMatch(/sam-in-kitchen: The colleague cannot be reached/);
+    expect(kitchen).toMatch(/sam-in-kitchen: The NPC cannot be reached/);
     expect(kitchen).toMatch(/the lock on Break room 105 \(f1-door-kitchen\) never opens/);
   });
 
-  it("finds an unlock task whose colleague is behind the same lock", () => {
+  it("finds an unlock task whose NPC is behind the same lock", () => {
     const team = "f1-door-team-room";
     // The parcel goes to Mira in the team room, and finishing it would open her own door.
     const own = check(rewarding(withAccess([locked(team)]), "fetch-parcel", [team]));

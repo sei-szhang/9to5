@@ -25,7 +25,7 @@ const player = (x: number, z: number, roomId: string | undefined = "room"): Gree
 });
 
 describe("inGreetingRange", () => {
-  it("greets a still colleague's visitor by proximity, in any direction", () => {
+  it("greets a still NPC's visitor by proximity, in any direction", () => {
     const near = GREETING_CONFIG.proximityM - 0.1;
     expect(inGreetingRange(pose(), player(10 + near, 10))).toBe(true);
     expect(inGreetingRange(pose(), player(10 - near, 10))).toBe(true); // behind them
@@ -57,7 +57,7 @@ describe("GreetingWatcher", () => {
     expect(w.update(1, player(11, 10), [pose()])).toEqual(["ann"]);
   });
 
-  it("ignores colleagues who do not greet", () => {
+  it("ignores NPCs who do not greet", () => {
     const w = new GreetingWatcher(new Set(["bob"]));
     expect(w.update(0, player(11, 10), [pose()])).toEqual([]);
   });

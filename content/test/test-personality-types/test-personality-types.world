@@ -2,7 +2,7 @@
   "format": "9to5-world",
   "version": 3,
   "name": "Test: Personality types",
-  "description": "One colleague of each personality type.",
+  "description": "One NPC of each personality type.",
   "author": "9to5 project",
   "source": "Written by hand for 9to5 (synthetic; no real floor plan or people).",
   "created": "2026-12-22",

@@ -282,7 +282,7 @@ Show the process, and only enough game to make it real.
 | 2 | One [merged pull request](https://github.com/sei-szhang/9to5/pull/206) and its checks | The gate that makes hands-off merging reasonable |
 | 1 | The [decisions log](../history/decisions-log.md) | AI judgment is written down |
 | 1 | A screenshot of one comment and its reply from a design review | Design is a conversation before it is code |
-| 2 | [Live preview](https://sei-szhang.github.io/9to5/): play part of one day of Topple & Co. (walk, talk to a colleague, take a task, play a minigame) | It works |
+| 2 | [Live preview](https://sei-szhang.github.io/9to5/): play part of one day of Topple & Co. (walk, talk to an NPC, take a task, play a minigame) | It works |
 | 1 | World Editor, **Create from AI** | The next AI can add content |
 
 Keep the other game features for questions. The in-game **Manual** covers them. Rehearse once, check

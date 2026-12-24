@@ -36,12 +36,12 @@ export {
   type SceneHit,
 } from "./picking";
 export {
-  type ColleagueVisual,
+  type NpcVisual,
   type FurnishingVisual,
   type SceneDecor,
   type SurfaceFinishes,
 } from "./furnishings";
-export type { ColleagueBadge } from "./badge";
+export type { NpcBadge } from "./badge";
 export type { OverheadMark, Usable } from "./use-marks";
 export { COMPUTER_CALL } from "./use-marks";
 export type { PictureVisual } from "./pictures";

@@ -7,16 +7,16 @@ describe("People directory", () => {
   const entries = (g: Playtest) =>
     directory(
       g.run,
-      g.scene.decor.colleagues,
+      g.scene.decor.npcs,
       (id) => demoWorld().office.spec.floors.find((f) => f.id === id)?.name ?? id,
     );
 
-  it("lists every placed colleague with room, location and what they offer", () => {
+  it("lists every placed NPC with room, location and what they offer", () => {
     const g = new Playtest(demoWorld(), { seed: 7 });
     const list = entries(g);
     expect(list.map((e) => e.id).sort()).toEqual(
       demoWorld()
-        .files.setup.colleaguePlacements.map((c) => c.id)
+        .files.setup.npcPlacements.map((c) => c.id)
         .sort(),
     );
     expect(list.map((e) => e.name)).toEqual(
@@ -32,7 +32,7 @@ describe("People directory", () => {
     }
   });
 
-  it("follows a walking colleague's current location", () => {
+  it("follows a walking NPC's current location", () => {
     const g = new Playtest(demoWorld(), { seed: 7 });
     const id = "priya-wanders";
     const home = entries(g).find((e) => e.id === id)!.location;

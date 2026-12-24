@@ -31,7 +31,7 @@ describe("task goals on the map", () => {
 
     g.accept("mon-trivia");
     g.answerTrivia("mon-trivia");
-    expect(g.walkToColleague(MIRA)).toBe(true);
+    expect(g.walkToNpc(MIRA)).toBe(true);
     const sources = g.mapSources(F2);
     const poi = mapPoiAt(sources, goal.position, 1)!;
     expect(mapInfo(sources, poi)?.lines).toContain("Task goal");
@@ -42,7 +42,7 @@ describe("task goals on the map", () => {
 
   it("draws a goal in a room not explored yet in place of the usual symbol", () => {
     const g = new Playtest(testWorld("test-fetch-tasks"));
-    expect(g.walkToColleague(DEVON)).toBe(true);
+    expect(g.walkToNpc(DEVON)).toBe(true);
     g.accept(g.talkTo(DEVON)?.offer?.id ?? "");
     const [goal] = g.taskGoals();
     expect(goal).toMatchObject({ id: "west-parcel", goal: true, always: true });

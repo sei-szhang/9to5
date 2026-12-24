@@ -148,7 +148,7 @@ async function styleGuide() {
   await ui(page, "ui/world-inspector");
   await fromList(page, "plans", "Inspect");
   await page.getByRole("tab", { name: "Manifest" }).click();
-  await page.getByRole("tab", { name: "Colleagues" }).click();
+  await page.getByRole("tab", { name: "NPCs" }).click();
   await ui(page, "ui/world-editor");
   await page.context().close();
 
@@ -196,7 +196,7 @@ async function start(page, world, character) {
   await page.waitForTimeout(1500);
 }
 
-/** Walks up to a colleague and opens their dialog. */
+/** Walks up to an NPC and opens their dialog. */
 async function talkTo(page, id) {
   const spot = await page.evaluate(
     (id) => globalThis.__nineToFiveE2E.spots().find((s) => s.id === id),
@@ -289,7 +289,7 @@ try {
 
   await talkTo(page, "devon-at-office");
   const dialog = page.locator(".computer__screen--person");
-  await shot(page, "colleague", { of: dialog, width: 700 });
+  await shot(page, "npc", { of: dialog, width: 700 });
   await esc(page);
   await page.getByTestId("character-button").click();
   const sheet = page.getByRole("dialog", { name: "Character sheet" });
@@ -297,7 +297,7 @@ try {
   await shot(page, "character-sheet", { of: page.locator(".charsheet"), width: 600 });
   await page.context().close();
 
-  // The People directory, beside colleagues already seen, so their types show.
+  // The People directory, beside NPCs already seen, so their types show.
   page = await open();
   await start(page, "Test: Social capital", "Alice");
   await page.keyboard.press("KeyP");
@@ -380,7 +380,7 @@ try {
     .getByRole("link", { name: "Inspect" })
     .click();
   await page.getByRole("tab", { name: "Manifest" }).click();
-  await page.getByRole("tab", { name: "Colleagues" }).click();
+  await page.getByRole("tab", { name: "NPCs" }).click();
   await shot(page, "editor", { width: 800 });
   await page.context().close();
 

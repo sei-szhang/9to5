@@ -28,14 +28,14 @@ export interface DayTime {
   readonly at: string;
 }
 
-/** Inclusive Reputation bounds that gate a colleague entry. */
+/** Inclusive Reputation bounds that gate an NPC entry. */
 export interface ReputationGate {
   readonly min?: number;
   readonly max?: number;
 }
 
-/** A colleague's nonambient entry for one day: a work conversation or a task offer. */
-export type ColleagueOffer =
+/** An NPC's nonambient entry for one day: a work conversation or a task offer. */
+export type NpcOffer =
   | {
       readonly type: "conversation";
       readonly ep: number;
@@ -51,7 +51,7 @@ export type ColleagueOffer =
     };
 
 /**
- * Where a walking colleague goes (SCR-110): a random room of `rooms` each time, or the next room of
+ * Where a walking NPC goes (SCR-110): a random room of `rooms` each time, or the next room of
  * `rooms` in order, round and round.
  */
 export type WalkWhere =
@@ -62,7 +62,7 @@ export type WalkWhere =
 export type WalkRoom = string | { readonly floorId: string; readonly spaceId: string };
 
 /**
- * When a walking colleague sets off (SCR-110): after a random wait of `everyMinutes` game minutes,
+ * When a walking NPC sets off (SCR-110): after a random wait of `everyMinutes` game minutes,
  * again and again through the day, or at fixed times of day.
  */
 export type WalkWhen =
@@ -72,14 +72,14 @@ export type WalkWhen =
     }
   | { readonly type: "scheduled"; readonly times: readonly string[] };
 
-/** A colleague who walks around the floor during the day (round-3 item 25, SCR-110). */
-export interface ColleagueWalk {
+/** An NPC who walks around the floor during the day (round-3 item 25, SCR-110). */
+export interface NpcWalk {
   readonly where: WalkWhere;
   readonly when: WalkWhen;
 }
 
-/** A colleague: a person placed in a space, with an ambient pool and five daily entries. */
-export interface ColleaguePlacement {
+/** An NPC: a person placed in a space, with an ambient pool and five daily entries. */
+export interface NpcPlacement {
   readonly id: string;
   readonly personId: string;
   readonly floorId: string;
@@ -91,7 +91,7 @@ export interface ColleaguePlacement {
     readonly day: Weekday;
     /** The scenarios this entry is for; left out, all of them (SCR-1521). */
     readonly scenarios?: readonly string[];
-    readonly offer?: ColleagueOffer;
+    readonly offer?: NpcOffer;
     /** A meeting of that day they offer, beside any other offer (SCR-290). */
     readonly meetingOffer?: {
       readonly meetingCandidateId: string;
@@ -99,7 +99,7 @@ export interface ColleaguePlacement {
     };
   }[];
   /** Walks around the floor; omitted = stays at `at` all day (SCR-110). */
-  readonly walk?: ColleagueWalk;
+  readonly walk?: NpcWalk;
   /** Strolls about their own room now and then instead of standing still (SCR-976). */
   readonly wander?: boolean;
   /** Greets the player once a day (SCR-170); needs a greeting pool for their personality. */
@@ -134,7 +134,7 @@ export interface WorldPaths {
 }
 
 /**
- * `9to5-setup` v3 (SCR-050): how one scenario sets up the world (colleagues and bindings). The
+ * `9to5-setup` v3 (SCR-050): how one scenario sets up the world (NPCs and bindings). The
  * file list moved to the `.world` package; the loader fills in `files` and `puzzleBanks` from it.
  */
 export interface Setup {
@@ -146,14 +146,14 @@ export interface Setup {
   readonly files: WorldPaths;
   /** From the `.world` package's library (not in the setup file). */
   readonly puzzleBanks: readonly { readonly gameType: string; readonly file: string }[];
-  readonly colleaguePlacements: readonly ColleaguePlacement[];
+  readonly npcPlacements: readonly NpcPlacement[];
   readonly roomBindings: readonly {
     readonly key: string;
     readonly floorId: string;
     readonly spaceId: string;
     readonly entranceConnectionId: string;
   }[];
-  readonly personBindings: readonly { readonly key: string; readonly colleagueId: string }[];
+  readonly personBindings: readonly { readonly key: string; readonly npcId: string }[];
   readonly objectBindings: readonly { readonly key: string; readonly placementId: string }[];
   /** Objects with a task of their own (SCR-1050). */
   readonly objectTasks?: readonly ObjectTask[];
@@ -681,7 +681,7 @@ export interface MeetingCandidate {
   readonly end: string;
   readonly roomKey: string;
   /**
-   * For a meeting no email or colleague offers: "HH:MM" on its day when the game sends its
+   * For a meeting no email or NPC offers: "HH:MM" on its day when the game sends its
    * invitation (before its start). Absent: 09:00.
    */
   readonly appearsAt?: string;
@@ -807,9 +807,9 @@ export interface SoundLayout {
   /** Several clips for one cue are variations: one is picked each time. */
   readonly effects?: readonly { readonly cue: SoundCue; readonly clipIds: readonly string[] }[];
   readonly greetings?: {
-    /** The voices colleagues share out between them. */
+    /** The voices NPCs share out between them. */
     readonly voices: readonly string[];
-    /** A colleague who always has one voice. */
+    /** An NPC who always has one voice. */
     readonly people?: readonly { readonly personId: string; readonly clipId: string }[];
   };
 }

@@ -37,7 +37,7 @@ export interface Minutes {
 /** One measured day. */
 export interface Day {
   readonly minutes: Minutes;
-  /** Tasks finished and colleagues spoken with; the clock holds for both. */
+  /** Tasks finished and NPCs spoken with; the clock holds for both. */
   tasks: number;
   talks: number;
   passed: boolean;
@@ -89,8 +89,8 @@ function senses(g: Playtest): { at: AutoBody["at"]; distance: (s: PlanStep) => n
   /** Where a step happens, to choose the nearest, as the game's body does. */
   const distance = (s: PlanStep): number => {
     const spot =
-      s.kind === "colleague"
-        ? g.scene.spots.find((x) => x.id === s.colleagueId)
+      s.kind === "npc"
+        ? g.scene.spots.find((x) => x.id === s.npcId)
         : s.kind === "object"
           ? g.scene.pickups.find((x) => x.id === s.placementId)
           : s.kind === "computer"
@@ -110,8 +110,8 @@ function senses(g: Playtest): { at: AutoBody["at"]; distance: (s: PlanStep) => n
     switch (s.kind) {
       case "computer":
         return g.canUseComputer();
-      case "colleague":
-        return g.canTalkTo(s.colleagueId);
+      case "npc":
+        return g.canTalkTo(s.npcId);
       case "object": {
         const p = g.scene.pickups.find((x) => x.id === s.placementId);
         return !!p && p.floorId === g.floorId() && g.distanceTo(p.position) <= 1.8;
@@ -149,9 +149,9 @@ export function playWeek(world: World, seed: number, player: Player): Week {
   const walk = (s: PlanStep): void => {
     const from = g.sim.gameSeconds;
     if (s.kind === "computer") g.walkToComputer();
-    else if (s.kind === "colleague") {
-      g.scene.walkers.pause(s.colleagueId, g.position());
-      g.walkToColleague(s.colleagueId);
+    else if (s.kind === "npc") {
+      g.scene.walkers.pause(s.npcId, g.position());
+      g.walkToNpc(s.npcId);
     } else if (s.kind === "object") g.walkToPickup(s.placementId);
     else if (s.kind === "room") g.walkToRoom(s.room.floorId, s.room.spaceId);
     const walked = (g.sim.gameSeconds - from) * perSecond;
@@ -196,7 +196,7 @@ export function playWeek(world: World, seed: number, player: Player): Week {
     for (let i = 0; i < 2000 && !g.dayOver; i += 1) {
       step = pilot.next();
       const did = pilot.tick();
-      if (step.kind === "colleague" && did === "did") talked.add(step.colleagueId);
+      if (step.kind === "npc" && did === "did") talked.add(step.npcId);
       if (did === "day-over") break;
     }
     // Auto play stopped with nothing to do: the rest of the day is left over.

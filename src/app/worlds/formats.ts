@@ -80,14 +80,14 @@ export const FORMATS: readonly FormatInfo[] = [
     label: "People",
     group: "library",
     depends: ["9to5-dialogue-bank", "9to5-audio-bank"],
-    about: "the colleagues: who they are, personality, looks and voice",
+    about: "the NPCs: who they are, personality, looks and voice",
   },
   {
     format: "9to5-dialogue-bank",
     label: "Dialogue",
     group: "library",
     depends: [],
-    about: "what colleagues say",
+    about: "what NPCs say",
   },
   {
     format: "9to5-social-question-bank",
@@ -126,7 +126,7 @@ export const FORMATS: readonly FormatInfo[] = [
   },
   {
     format: "9to5-setup",
-    label: "Colleagues",
+    label: "NPCs",
     group: "manifest",
     depends: [
       FLOOR,
@@ -135,7 +135,7 @@ export const FORMATS: readonly FormatInfo[] = [
       "9to5-task-bank",
       "9to5-furnishing-layout",
     ],
-    about: "where colleagues stand or walk, what they offer, and which objects have games",
+    about: "where NPCs stand or walk, what they offer, and which objects have games",
   },
   {
     format: "9to5-furnishing-layout",

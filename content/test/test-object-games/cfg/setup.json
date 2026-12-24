@@ -3,7 +3,7 @@
   "version": 3,
   "id": "test-object-games-setup",
   "buildingId": "fb-full-world-test",
-  "colleaguePlacements": [
+  "npcPlacements": [
     {
       "id": "devon-at-office",
       "personId": "devon",

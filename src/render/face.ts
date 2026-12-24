@@ -1,5 +1,5 @@
 /**
- * Faces of the 3D figure (doc 07 §3): a colleague's own (`sad`, `neutral`, `happy`) and the five
+ * Faces of the 3D figure (doc 07 §3): an NPC's own (`sad`, `neutral`, `happy`) and the five
  * expressions of the player, which follow Reputation (SCR-1470). Features are drawn large and, for
  * the strong expressions, with shapes beside the head, so they read from the default camera.
  */
@@ -267,7 +267,7 @@ function addEffects(pieces: FacePieces, mood: Mood): void {
   }
 }
 
-/** A colleague's own face, as they were authored. */
+/** An NPC's own face, as they were authored. */
 function addOwnFace(pieces: FacePieces, look: LookParams, browColor: string): void {
   for (const side of [-1, 1]) {
     const z = side * EYE_Z;

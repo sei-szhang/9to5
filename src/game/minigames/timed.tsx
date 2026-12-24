@@ -294,7 +294,7 @@ export function StaplerTiming(props: GameProps<"stapler-timing">): JSX.Element {
 
 const SPARE_FACES = ["☕", "📎", "🖨️", "🌵", "🗂️", "💡", "🔑", "⏰"];
 
-/** One card of Meeting Memory: a colleague's face and name once it is up. */
+/** One card of Meeting Memory: an NPC's face and name once it is up. */
 function Card(props: {
   readonly face: number;
   readonly person: MemoryCard | undefined;
@@ -399,7 +399,7 @@ function useMemoryClock(
 /** Columns of the card table for this many cards. */
 const columnsFor = (cards: number): number => (cards === 6 ? 3 : cards === 10 ? 5 : 4);
 
-/** Flip two cards at a time to match the pairs of colleague faces. */
+/** Flip two cards at a time to match the pairs of NPC faces. */
 export function MeetingMemory(props: GameProps<"meeting-memory">): JSX.Element {
   const { level, people } = props;
   const pairs = memoryPairs(level);

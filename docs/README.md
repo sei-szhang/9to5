@@ -1,7 +1,7 @@
 # Nine to Five (9to5): documentation
 
 Nine to Five is a browser game played in an office building: a five-day work week of tasks,
-colleagues, meetings and short minigames, ending in a score. The building and every piece of
+NPCs, meetings and short minigames, ending in a score. The building and every piece of
 content are data files that an AI can write, so the app is an engine and a **world** is the
 game. It ships as one HTML file that runs offline.
 
@@ -28,7 +28,7 @@ Read in this order.
 | [02 Architecture](spec/02-architecture.md) | Modules and boundaries, technology, ports, runtime, delivery |
 | [03 Data model](spec/03-data-model.md) | Coordinates, compiled building, settings, run state, storage |
 | [04 World format](spec/04-world-format.md) | World folders, `.world`, every file and its cross-file rules, how to author |
-| [05 Gameplay](spec/05-gameplay.md) | The week, scores, tasks, minigames, colleagues, meetings, objectives |
+| [05 Gameplay](spec/05-gameplay.md) | The week, scores, tasks, minigames, NPCs, meetings, objectives |
 | [06 Screens and editor](spec/06-screens-and-editor.md) | Menu, lobby, settings, World Inspector and Editor, Create from AI |
 | [07 World, rendering, camera](spec/07-world-rendering-camera.md) | 3D level, camera, maps, performance |
 | [08 Simulation and movement](spec/08-simulation-movement.md) | Loop, movement, pathfinding, doors, controls |

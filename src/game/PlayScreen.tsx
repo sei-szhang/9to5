@@ -104,9 +104,9 @@ export interface PlayScreenProps {
   readonly speed?: number | undefined;
   /** The LLM for the computer station's AI Chat app (issue #40). */
   readonly chat?: ChatPort | undefined;
-  /** Work Week furnishings, colleagues and start computer (SCR-033). */
+  /** Work Week furnishings, NPCs and start computer (SCR-033). */
   readonly scene?: SessionScene | undefined;
-  /** The Work Week world whose run this screen plays (Inbox, tasks, colleagues). */
+  /** The Work Week world whose run this screen plays (Inbox, tasks, NPCs). */
   readonly world?: World | undefined;
   /**
    * The settings form shown in the Settings dialog; it puts the given tabs (Saves, Controls)
@@ -671,7 +671,7 @@ interface Recap {
   readonly resume: (save: RunSave | undefined) => void;
   /** Moves on from the scorecard of day `ended` to the next morning. */
   readonly startNextDay: (ended: number) => void;
-  /** Counts one AI reply (AI Chat or a colleague's chat answer) on the run and today's column. */
+  /** Counts one AI reply (AI Chat or an NPC's chat answer) on the run and today's column. */
   readonly countAi: () => void;
   /** The chat window's and AI Chat's lines, which a reload puts back (SCR-781). */
   readonly logs: ReturnType<typeof useRunLogs>;
@@ -815,12 +815,12 @@ function Briefing(props: {
   );
 }
 
-/** Enter-to-chat: bubbles, the chat log and colleague replies. */
+/** Enter-to-chat: bubbles, the chat log and NPC replies. */
 function PlayChat(props: {
   readonly props: PlayScreenProps;
   readonly session: { current: GameSession | undefined };
   readonly ww: PlayWorkWeek;
-  /** Counts each colleague LLM reply; no chat while its scorecard is up. */
+  /** Counts each NPC LLM reply; no chat while its scorecard is up. */
   readonly recap: Recap;
   /** The Settings dialog, a map, the Log, the object menu or a floor choice is open. */
   readonly blocked: boolean;
@@ -853,7 +853,7 @@ function PlayChat(props: {
         logInteraction(props.props, recap, id);
       }}
       onAddress={(id) => {
-        props.session.current?.pauseColleague(id);
+        props.session.current?.pauseNpc(id);
       }}
       social={ww.run ? runSocial(ww.run) : undefined}
       openSignal={props.openSignal}
@@ -867,10 +867,10 @@ function PlayChat(props: {
   );
 }
 
-/** The colleagues chat can reach: who they are and where they stand. */
+/** The NPCs chat can reach: who they are and where they stand. */
 /** Who can answer a chat; floor, room and position stay live for walkers (SCR-110). */
 function chatPeople(scene: SessionScene | undefined): ChatPerson[] {
-  return (scene?.decor.colleagues ?? []).map((c) => ({
+  return (scene?.decor.npcs ?? []).map((c) => ({
     id: c.id,
     name: c.name,
     title: c.title,
@@ -1095,7 +1095,7 @@ function useViewRefs(): {
   };
 }
 
-/** Colleague greetings (SCR-170): the line comes from the run, the chat shows it. */
+/** NPC greetings (SCR-170): the line comes from the run, the chat shows it. */
 function useGreeting(
   run: WorkWeekRun | undefined,
   player: SoundPlayer | undefined,
@@ -1109,7 +1109,7 @@ function useGreeting(
   };
   readonly handlers: {
     readonly greet: (id: string) => void;
-    /** One colleague greets another: a bubble, and their voice when `near` (SCR-1211). */
+    /** One NPC greets another: a bubble, and their voice when `near` (SCR-1211). */
     readonly peerGreet: (id: string, text: string, near: boolean) => void;
   };
 } {
@@ -1145,7 +1145,7 @@ function useGreeting(
   };
 }
 
-/** Talking to a colleague (logged on the run), using a pickup, entering a room. */
+/** Talking to an NPC (logged on the run), using a pickup, entering a room. */
 function spotHandlers(
   props: PlayScreenProps,
   recap: Recap,
@@ -1312,7 +1312,7 @@ function runHooks(set: SessionSetters) {
   return { access, perks, collected, explored, playerColor, playerMood };
 }
 
-/** The hellos the session reports: to the player, and between colleagues. */
+/** The hellos the session reports: to the player, and between NPCs. */
 function greetingHooks(set: SessionSetters) {
   return { onGreet: set.greet, onPeerGreet: set.peerGreet };
 }
@@ -1850,7 +1850,7 @@ interface PlayWorkWeek {
   readonly images: ReadonlyMap<string, string> | undefined;
   /** The model shown in an object's dialog (SCR-1052). */
   readonly objectModel: SessionScene["objectModel"];
-  /** Opens a colleague's panel. */
+  /** Opens an NPC's panel. */
   readonly openSpot: (id: string) => void;
 }
 
@@ -1871,7 +1871,7 @@ function usePlayWorkWeek(
     ready,
   );
   const openSpot = (id: string): void => {
-    setModal({ t: "colleague", id });
+    setModal({ t: "npc", id });
   };
   const images = props.world?.images;
   const objectModel = props.scene?.objectModel;
@@ -1889,7 +1889,7 @@ function layerModal(
 /** The world's people and floor names, for the People directory. */
 function peopleSource(props: PlayScreenProps): PeopleSource {
   return {
-    people: props.scene?.decor.colleagues ?? [],
+    people: props.scene?.decor.npcs ?? [],
     floorName: (id) => props.spec.floors.find((f) => f.id === id)?.name ?? id,
   };
 }
@@ -1983,7 +1983,7 @@ function DayAndComputer(props: {
     walkTo: (id) => {
       props.ww.setComputer(false);
       props.ww.setModal(undefined);
-      props.session.current?.walkToColleague(id);
+      props.session.current?.walkToNpc(id);
     },
   };
   const notify = props.screen.onNotify;
@@ -2121,7 +2121,7 @@ function playerCard(world: World | undefined): PlayerCard {
   return p ? { name: p.name, title: p.title, person: p.person } : ANONYMOUS_PLAYER;
 }
 
-/** Logs a conversation with colleague `id` (a dialog opened or a chat answered) for the run. */
+/** Logs a conversation with NPC `id` (a dialog opened or a chat answered) for the run. */
 function logInteraction(
   props: PlayScreenProps,
   recap: Recap,
@@ -2132,7 +2132,7 @@ function logInteraction(
     recap.stats.talkedTo(id);
     open(id);
   }
-  const c = props.scene?.decor.colleagues.find((x) => x.id === id);
+  const c = props.scene?.decor.npcs.find((x) => x.id === id);
   if (!c) return;
   recordInteraction(recap.stats, props.world, c, recap.now());
 }

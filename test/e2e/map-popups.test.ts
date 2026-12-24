@@ -36,12 +36,12 @@ describe("map info popups", () => {
     expect(tap(g, F1, room.interiorPoint!)!.lines).not.toContain("Not explored yet.");
   });
 
-  it("follows a walking colleague and lists them in their room", () => {
+  it("follows a walking NPC and lists them in their room", () => {
     const g = new Playtest(demoWorld(), { seed: 7 });
     const id = "priya-wanders";
-    const start = g.colleague(id);
+    const start = g.npc(id);
     g.walkTo(start.floorId, start.position);
-    const { floorId, position } = g.colleague(id);
+    const { floorId, position } = g.npc(id);
     const info = tap(g, floorId, position)!;
     expect(info.poi).toEqual({ kind: "person", id, floorId });
     expect(info.title).toBe("Priya Nair");
@@ -49,9 +49,9 @@ describe("map info popups", () => {
 
     // The same selection describes them where they have walked to since.
     g.skipTo(0, 9 * 60 + 30);
-    for (let i = 0; i < 4000 && !g.colleague(id).moving; i += 1) g.step();
+    for (let i = 0; i < 4000 && !g.npc(id).moving; i += 1) g.step();
     g.step(60);
-    const moved = g.colleague(id);
+    const moved = g.npc(id);
     expect(moved.position).not.toEqual(position);
     g.discovery.discover(floorId, [moved.roomId]);
     const later = read(g, info.poi)!;

@@ -274,11 +274,11 @@ describe("Test: Perks", () => {
 
   it("shows today's offers in the directory with Early Word", () => {
     const rows = (g: Playtest) =>
-      directory(g.run, g.scene.decor.colleagues, (id) => id).flatMap((p) => p.actions);
+      directory(g.run, g.scene.decor.npcs, (id) => id).flatMap((p) => p.actions);
     const today = (g: Playtest) => rows(g).filter((a) => a.startsWith("Today: "));
     expect(today(withPerks())).toEqual([]);
     const g = withPerks("early-word");
-    const offers = g.scene.decor.colleagues.flatMap((c) => g.run.todaysOffers(c.id));
+    const offers = g.scene.decor.npcs.flatMap((c) => g.run.todaysOffers(c.id));
     expect(offers.length).toBeGreaterThan(0);
     expect(today(g)).toHaveLength(offers.length);
   });
@@ -308,10 +308,10 @@ describe("Test: Perks", () => {
     expect(JSON.stringify(bar)).toContain("mg__timebar-bonus");
   });
 
-  it("reaches a colleague from 4 m, through walls, with Projecting Voice", () => {
+  it("reaches an NPC from 4 m, through walls, with Projecting Voice", () => {
     const reaches = (g: Playtest) => {
       const spot = g.scene.spots[0]!;
-      g.walkToColleague(spot.id);
+      g.walkToNpc(spot.id);
       // Step back to somewhere out of the usual reach and within 4 m.
       const back = [-3, 3, 0].flatMap((dx) =>
         [-3, 3, 0].map((dy): [number, number] => [spot.position[0] + dx, spot.position[1] + dy]),

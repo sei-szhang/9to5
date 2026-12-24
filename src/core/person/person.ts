@@ -1,5 +1,5 @@
 /**
- * Person attributes (round 3, item 14b, SCR-052): how a player or a colleague looks. Pure data and
+ * Person attributes (round 3, item 14b, SCR-052): how a player or an NPC looks. Pure data and
  * the mapping from attributes to mesh parameters, so the renderer and the tests share one rule.
  */
 /** Allowed heights. */
@@ -10,7 +10,7 @@ export const SIZES = ["small", "medium", "large"] as const;
 export const FACES = ["sad", "neutral", "happy"] as const;
 /**
  * The expressions of the player's face, worst first (SCR-1470). They follow Reputation and are not
- * authored; `face` above is a colleague's own.
+ * authored; `face` above is an NPC's own.
  */
 export const MOODS = ["very-sad", "sad", "neutral", "happy", "very-happy"] as const;
 /** How far past a border, as a share of the range, Reputation must go before the face changes. */

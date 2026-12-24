@@ -80,7 +80,7 @@ describe("Topple & Co.'s social questions", () => {
   const files = toppleAndCo().files;
   const questions = files.socialQuestionBank?.questions ?? [];
 
-  it("are three per colleague, each with one good, one okay and one poor answer and a reply", () => {
+  it("are three per NPC, each with one good, one okay and one poor answer and a reply", () => {
     for (const { id } of files.peopleBank.people)
       expect(
         questions.filter((q) => q.personId === id),
@@ -105,7 +105,7 @@ describe("Topple & Co.'s social questions", () => {
     const total = (choose: (run: WorkWeekRun, id: string) => void): number => {
       const { run } = new Playtest(toppleAndCo());
       const before = { ...run.social };
-      for (const c of files.setup.colleaguePlacements)
+      for (const c of files.setup.npcPlacements)
         for (let talk = 0; talk < 3; talk += 1) choose(run, c.id);
       return Object.values(main).reduce((sum, axis) => sum + run.social[axis] - before[axis], 0);
     };
@@ -210,7 +210,7 @@ describe("Topple & Co.'s rooms (SCR-1060)", () => {
     ) as { floors: { spaces: { id: string; type: string }[] }[] };
     const used = new Set(setup.objectBindings.map((b) => b.placementId));
     const reasons = new Set([
-      ...setup.colleaguePlacements.map((c) => c.spaceId),
+      ...setup.npcPlacements.map((c) => c.spaceId),
       ...setup.roomBindings.map((b) => b.spaceId),
       ...furnishingLayout.placements
         .filter((p) => used.has(p.id) || p.canStart)

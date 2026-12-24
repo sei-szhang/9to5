@@ -18,7 +18,7 @@ export const FADE_S = 1.5;
 export const CUE_GAP_MS = 400;
 /** The shortest time between two greetings. */
 export const GREET_GAP_MS = 2500;
-/** The shortest time between two greetings of one colleague to the player (SCR-1211). */
+/** The shortest time between two greetings of one NPC to the player (SCR-1211). */
 export const SELF_GREET_GAP_MS = 1500;
 /** The shortest time between two of the player's own. */
 export const SAY_GAP_MS = 600;
@@ -121,15 +121,15 @@ export class SoundPlayer {
     this.once(sound, `game-${sound}`, "effects", UI_GAP_MS, rate);
   }
 
-  /** A colleague greets the player, or the player clicks them (SCR-1211). */
-  greet(colleagueId: string): void {
-    const id = this.plan.voiceOf(colleagueId, this.host.random);
-    if (id !== undefined) this.once(`greeting:${colleagueId}`, id, "voices", SELF_GREET_GAP_MS);
+  /** An NPC greets the player, or the player clicks them (SCR-1211). */
+  greet(npcId: string): void {
+    const id = this.plan.voiceOf(npcId, this.host.random);
+    if (id !== undefined) this.once(`greeting:${npcId}`, id, "voices", SELF_GREET_GAP_MS);
   }
 
-  /** A colleague greets another nearby: one at a time, however many meet. */
-  overhear(colleagueId: string): void {
-    const id = this.plan.voiceOf(colleagueId, this.host.random);
+  /** An NPC greets another nearby: one at a time, however many meet. */
+  overhear(npcId: string): void {
+    const id = this.plan.voiceOf(npcId, this.host.random);
     if (id !== undefined) this.once("overheard", id, "voices", GREET_GAP_MS);
   }
 

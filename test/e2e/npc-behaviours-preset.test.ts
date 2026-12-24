@@ -6,9 +6,9 @@ import { testWorld } from "../helpers/test-world";
 describe("Test: NPC walking", () => {
   const s = testWorld("test-npc-walking");
 
-  it("has Alice only and one idle, random, route and scheduled colleague", () => {
+  it("has Alice only and one idle, random, route and scheduled NPC", () => {
     expect(s.scenario?.id).toBe("alice");
-    const walks = new Map(s.files.setup.colleaguePlacements.map((c) => [c.id, c.walk]));
+    const walks = new Map(s.files.setup.npcPlacements.map((c) => [c.id, c.walk]));
     expect(walks.get("devon-at-office")).toBeUndefined();
     expect(walks.get("priya-wanders")?.where.type).toBe("random");
     expect(walks.get("theo-mail-round")?.where.type).toBe("route");
@@ -19,11 +19,11 @@ describe("Test: NPC walking", () => {
     const g = new Playtest(s);
     expect(g.roomId()).toBe("f1-office-west");
     for (const id of ["priya-wanders", "theo-mail-round", "lena-meetings"])
-      expect(["f1-office-west", "f1-corridor"]).toContain(g.colleague(id).roomId);
-    const start = g.colleague("lena-meetings").position;
+      expect(["f1-office-west", "f1-corridor"]).toContain(g.npc(id).roomId);
+    const start = g.npc("lena-meetings").position;
     g.wait(3); // Lena's first walk is at 09:02
-    expect(g.colleague("lena-meetings").position).not.toEqual(start);
-    expect(g.colleague("devon-at-office").moving).toBe(false);
+    expect(g.npc("lena-meetings").position).not.toEqual(start);
+    expect(g.npc("devon-at-office").moving).toBe(false);
   });
 });
 
@@ -86,15 +86,15 @@ describe("Test: Reputation, Mira's gated task", () => {
 });
 
 describe("Test: NPC greetings", () => {
-  it("has two colleagues who greet, one of them on a round", () => {
+  it("has two NPCs who greet, one of them on a round", () => {
     const s = testWorld("test-npc-greetings");
-    const greeters = s.files.setup.colleaguePlacements.filter((c) => c.greets);
+    const greeters = s.files.setup.npcPlacements.filter((c) => c.greets);
     expect(greeters.map((c) => [c.id, c.walk?.where.type])).toEqual([
       ["devon-at-office", undefined],
       ["theo-mail-round", "route"],
     ]);
     const g = new Playtest(s);
-    expect(g.walkToColleague("devon-at-office")).toBe(true);
+    expect(g.walkToNpc("devon-at-office")).toBe(true);
     g.wait(1);
     expect(g.greetings.map((x) => x.id)).toContain("devon-at-office");
   });

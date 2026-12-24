@@ -202,7 +202,7 @@ function MeetingFacts(props: { readonly entry: CalendarEntry }): JSX.Element {
 }
 
 /**
- * A meeting offered in the Inbox or by a colleague: its details with Accept and
+ * A meeting offered in the Inbox or by an NPC: its details with Accept and
  * Decline, or why it can no longer be accepted (SCR-290). Accepted ones move to the calendar.
  */
 export function InviteCard(props: {
@@ -427,7 +427,7 @@ export function CalendarPanel(props: {
             <p class="computer__note">
               {view === "day"
                 ? "No meetings on your calendar for this day."
-                : "No meetings on your calendar yet. Accept invitations in your Inbox or from colleagues."}
+                : "No meetings on your calendar yet. Accept invitations in your Inbox or from NPCs."}
             </p>
           ) : null}
           {selected.map((e) => (

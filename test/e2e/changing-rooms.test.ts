@@ -40,7 +40,7 @@ describe("Rooms that change (SCR-1062)", () => {
 });
 
 describe("Overheard hints (SCR-1061)", () => {
-  it("are said on their day, before the colleague's other lines", () => {
+  it("are said on their day, before the NPC's other lines", () => {
     const g = week();
     expect(g.run.greetingLine("nell-at-work")?.text).toContain("restroom mirror");
     g.skipTo(1, 600);

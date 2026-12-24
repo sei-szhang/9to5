@@ -10,7 +10,7 @@ export interface VoiceRequest {
   readonly person: PersonSound & { readonly personId?: string };
   /** The world's own clips by id. */
   readonly own?: ReadonlyMap<string, Uint8Array>;
-  /** Its sound layout, for colleagues whose voice is named there. */
+  /** Its sound layout, for NPCs whose voice is named there. */
   readonly layout?: SoundLayout | undefined;
   /** 0 to 1. */
   readonly volume?: number;
@@ -34,8 +34,8 @@ export function bankClips(
 /** The bytes to play; a random voice is picked anew each time. */
 export function voiceBytes(request: VoiceRequest, random: () => number): Uint8Array | undefined {
   const { person, own = new Map<string, Uint8Array>(), layout } = request;
-  const colleagues = new Map(person.personId === undefined ? [] : [[person.personId, person]]);
-  const plan = soundPlan(layout, own, { colleagues, player: person });
+  const npcs = new Map(person.personId === undefined ? [] : [[person.personId, person]]);
+  const plan = soundPlan(layout, own, { npcs, player: person });
   const id =
     person.personId === undefined
       ? plan.playerVoice(random)

@@ -46,10 +46,10 @@ describe("Full World Test (as Alice), scripted playthrough", () => {
     expect(g.discovered(FLOOR, "f1-kitchen")).toBe(true);
   });
 
-  it("walks to a colleague, talks, confirms the talk task and gets the reward notice", () => {
+  it("walks to an NPC, talks, confirms the talk task and gets the reward notice", () => {
     const g = new Playtest(demoWorld());
     expect(g.accept("mon-talk")?.status).toBe("active");
-    expect(g.walkToColleague("devon-at-office")).toBe(true);
+    expect(g.walkToNpc("devon-at-office")).toBe(true);
     const view = g.talkTo("devon-at-office");
     expect(view?.name).toBeTruthy();
     expect(view?.talkTasks.map((t) => t.id)).toEqual(["mon-talk"]);
@@ -62,7 +62,7 @@ describe("Full World Test (as Alice), scripted playthrough", () => {
   it("lists mail, task rewards and a finished work talk as stamped events", () => {
     const g = new Playtest(demoWorld());
     g.skipTo(MON, 11 * 60 + 30);
-    g.walkToColleague("devon-at-office");
+    g.walkToNpc("devon-at-office");
     const choice = g.talkTo("devon-at-office")?.prompt?.choices[0];
     expect(choice).toBeDefined();
     g.run.answerPrompt("devon-at-office", choice?.id ?? "");
@@ -81,7 +81,7 @@ describe("Full World Test (as Alice), scripted playthrough", () => {
   it("takes Mira's task offer in person and finishes the quiz", () => {
     const g = new Playtest(demoWorld());
     expect(g.run.badge("mira-at-office")).toBe("task");
-    expect(g.walkToColleague("mira-at-office")).toBe(true);
+    expect(g.walkToNpc("mira-at-office")).toBe(true);
     const offer = g.talkTo("mira-at-office")?.offer;
     expect(offer?.task.id).toBe("planning-check");
     const attempt = g.accept(offer?.id ?? "");
@@ -105,7 +105,7 @@ describe("Full World Test (as Alice), scripted playthrough", () => {
 
   it("help in trivia hides wrong answers, then waits out the 2 h cooldown", () => {
     const g = new Playtest(demoWorld());
-    expect(g.walkToColleague("mira-at-office")).toBe(true);
+    expect(g.walkToNpc("mira-at-office")).toBe(true);
     const attempt = g.accept(g.talkTo("mira-at-office")?.offer?.id ?? "");
     const id = attempt?.id ?? "";
     expect(g.run.help).toMatchObject({ ready: true, uses: 0 });
@@ -162,7 +162,7 @@ describe("Full World Test (as Alice), scripted playthrough", () => {
   it("is deterministic: the same script gives the same state", () => {
     const script = (): unknown => {
       const g = new Playtest(demoWorld(), { seed: 11 });
-      g.walkToColleague("devon-at-office");
+      g.walkToNpc("devon-at-office");
       g.skipTo(MON, 12 * 60);
       return [g.state(), g.notifications];
     };
@@ -183,11 +183,11 @@ describe("Full World Test scenarios (SCR-050)", () => {
       expect(g.state().roomId).toBe(room);
       expect(g.canUseComputer()).toBe(true);
     }
-    // The run plays the same week: welcome mail, then a walk to a colleague and a talk.
+    // The run plays the same week: welcome mail, then a walk to an NPC and a talk.
     const g = new Playtest(world);
     expect(g.useComputer()?.[0]?.subject).toBe("Welcome to the office");
     expect(g.accept("mon-talk")?.status).toBe("active");
-    expect(g.walkToColleague("devon-at-office")).toBe(true);
+    expect(g.walkToNpc("devon-at-office")).toBe(true);
     expect(g.talkTo("devon-at-office")?.talkTasks.map((t) => t.id)).toEqual(["mon-talk"]);
     // The next morning starts in the scenario's room again.
     g.nextDay();
@@ -228,7 +228,7 @@ describe("per-scenario help cooldown (SCR-130)", () => {
   /** Accepts Mira's quiz and uses help once; returns the run and the minutes it was locked for. */
   function useHelp(scenario: string): Playtest {
     const g = new Playtest(demoWorld(scenario));
-    expect(g.walkToColleague("mira-at-office")).toBe(true);
+    expect(g.walkToNpc("mira-at-office")).toBe(true);
     const attempt = g.accept(g.talkTo("mira-at-office")?.offer?.id ?? "");
     expect(g.run.helpTrivia(attempt?.id ?? "")?.length).toBeGreaterThan(0);
     return g;

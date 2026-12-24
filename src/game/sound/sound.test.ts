@@ -43,7 +43,7 @@ describe("the sound plan (SCR-820)", () => {
     expect(bare.voiceOf("bo", () => 0) !== undefined).toBe(HAS_ELEVENLABS);
   });
 
-  it("shares out the world's own voices, or uses the one a colleague is given", () => {
+  it("shares out the world's own voices, or uses the one an NPC is given", () => {
     const first = () => 0;
     const last = () => 0.999;
     expect(plan.voiceOf("ann", first)).toBe("v2");
@@ -53,7 +53,7 @@ describe("the sound plan (SCR-820)", () => {
 
   it.runIf(HAS_ELEVENLABS)("picks a random voice of the gender at each greeting (SCR-1210)", () => {
     const cast = {
-      colleagues: new Map([
+      npcs: new Map([
         ["f", { gender: "female" as const }],
         ["m", { gender: "male" as const, voice: "random" }],
         ["n", { gender: "neutral" as const }],
@@ -76,10 +76,10 @@ describe("the sound plan (SCR-820)", () => {
   });
 
   it.runIf(HAS_ELEVENLABS)("takes a retired voice as a random one of the gender (SCR-1312)", () => {
-    const colleagues = new Map([
+    const npcs = new Map([
       ["old", { gender: "male" as const, voice: "game-hello-low", personId: "old" }],
     ]);
-    const voiced = soundPlan(undefined, new Map(), { colleagues });
+    const voiced = soundPlan(undefined, new Map(), { npcs });
     expect(voiced.voiceOf("old", () => 0)).toBe("game-hello-rough-m");
     expect(voiced.voiceOf("old", () => 0.99)).toBe("game-hello-profound-m");
   });
@@ -172,8 +172,8 @@ describe.runIf(HAS_ELEVENLABS)("Topple & Co.'s voices (SCR-1210)", () => {
   if (opened?.kind !== "world") throw new Error("not opened");
   const plan = worldSounds(opened.world);
 
-  it("gives every colleague and the character the voice their person names", () => {
-    for (const c of opened.world.files.setup.colleaguePlacements)
+  it("gives every NPC and the character the voice their person names", () => {
+    for (const c of opened.world.files.setup.npcPlacements)
       expect(
         plan?.voiceOf(c.id, () => 0),
         c.id,

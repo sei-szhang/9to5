@@ -1,7 +1,7 @@
 import { Rng, type Vec2, type WeekdayKey } from "../core";
 import type {
   CollectibleVisual,
-  ColleagueVisual,
+  NpcVisual,
   FurnishingVisual,
   PictureVisual,
   SceneDecor,
@@ -12,7 +12,7 @@ import {
   formatWorldProblem,
   startSpawn,
   Walkers,
-  type ColleaguePose,
+  type NpcPose,
   type PlacedFurnishing,
   type World,
   roomCenter,
@@ -28,10 +28,10 @@ import type { ComputerStation } from "./computer";
 import { builtinAssetKey, builtinProp } from "./props";
 import type { MapMarker } from "./discovery";
 
-/** How close (m) the player must stand to a colleague to talk. */
+/** How close (m) the player must stand to an NPC to talk. */
 export const SPOT_USE_M = 1.8;
 
-/** Something the player can walk up to and use (a colleague), in game meters; live for walkers. */
+/** Something the player can walk up to and use (an NPC), in game meters; live for walkers. */
 export interface Spot {
   readonly id: string;
   readonly floorId: string;
@@ -59,15 +59,15 @@ export interface SessionScene {
   readonly collectibles: readonly (CollectibleVisual & Spot)[];
   /** Rooms a task or meeting can end in: each carries a "?" while it is the player's goal. */
   readonly goalRooms: readonly Usable[];
-  /** Every colleague's live pose and the walkers' movement (SCR-110). */
+  /** Every NPC's live pose and the walkers' movement (SCR-110). */
   readonly walkers: Walkers;
   /** The start computer's placement id. */
   readonly startId: string;
   /** The model shown in an object's dialog (SCR-1052). */
   readonly objectModel?: (placementId: string) => ArrayBuffer | undefined;
-  /** Colleagues flagged `greets` (SCR-170). */
+  /** NPCs flagged `greets` (SCR-170). */
   readonly greeters: ReadonlySet<string>;
-  /** For colleagues greeting each other (SCR-1111). */
+  /** For NPCs greeting each other (SCR-1111). */
   readonly peers: PeerVoices;
   /** Floor models the world's checks built; the session reuses them (SCR-040). */
   readonly models?: FloorModelCache;
@@ -147,15 +147,15 @@ type PeopleBankPerson = World["files"]["peopleBank"]["people"][number];
 type Personality = World["files"]["peopleBank"]["personalities"][number];
 
 /**
- * The renderer's view of one placed colleague: name, title, personality and looks. Where they are
+ * The renderer's view of one placed NPC: name, title, personality and looks. Where they are
  * reads the live pose, so walkers move without rebuilding the scene (SCR-110).
  */
-function colleagueVisual(
-  c: World["office"]["colleagues"][number],
-  pose: ColleaguePose,
+function npcVisual(
+  c: World["office"]["npcs"][number],
+  pose: NpcPose,
   people: ReadonlyMap<string, PeopleBankPerson>,
   personalities: ReadonlyMap<string, Personality>,
-): ColleagueVisual {
+): NpcVisual {
   const person = people.get(c.placement.personId);
   const personality = personalities.get(person?.personalityId ?? "");
   return {
@@ -187,11 +187,11 @@ function colleagueVisual(
   };
 }
 
-/** Who every colleague is, and the lines they greet each other with (SCR-1111). */
+/** Who every NPC is, and the lines they greet each other with (SCR-1111). */
 function peerVoices(world: World, seed: number): PeerVoices {
   const byId = new Map(world.files.peopleBank.people.map((p) => [p.id, p]));
   const people = new Map(
-    world.office.colleagues.flatMap((c) => {
+    world.office.npcs.flatMap((c) => {
       const person = byId.get(c.placement.personId);
       return person ? [[c.placement.id, person] as const] : [];
     }),
@@ -199,11 +199,9 @@ function peerVoices(world: World, seed: number): PeerVoices {
   return { bank: world.peerBank, people, seed };
 }
 
-/** Colleagues flagged `greets` (SCR-170). */
+/** NPCs flagged `greets` (SCR-170). */
 function greeterIds(world: World): ReadonlySet<string> {
-  return new Set(
-    world.office.colleagues.filter((c) => c.placement.greets).map((c) => c.placement.id),
-  );
+  return new Set(world.office.npcs.filter((c) => c.placement.greets).map((c) => c.placement.id));
 }
 
 /** The map symbol of the start computer. */
@@ -363,8 +361,8 @@ function pickupSpots(world: World): Spot[] {
 }
 
 /**
- * Builds the session scene: furnishings and colleagues for the renderer, the spawn beside the
- * seeded start computer, the computer station, and one spot per colleague.
+ * Builds the session scene: furnishings and NPCs for the renderer, the spawn beside the
+ * seeded start computer, the computer station, and one spot per NPC.
  */
 export function sessionScene(
   world: World,
@@ -373,20 +371,20 @@ export function sessionScene(
 ): SessionScene | undefined {
   const start = pickStart(world, seed);
   if (!start) return undefined;
-  const walkers = new Walkers(world.office.colleagues, seed);
+  const walkers = new Walkers(world.office.npcs, seed);
   const { files } = world;
   const people = new Map(files.peopleBank.people.map((p) => [p.id, p]));
   const personalities = new Map(files.peopleBank.personalities.map((p) => [p.id, p]));
   const furnishings = world.office.furnishings.map(furnishingVisual);
-  const colleagues: ColleagueVisual[] = [];
+  const npcs: NpcVisual[] = [];
   const spots: Spot[] = [];
   const markers: MapMarker[] = [startMarker(start)];
-  for (const c of world.office.colleagues) {
+  for (const c of world.office.npcs) {
     const pose = walkers.pose(c.placement.id);
     if (!pose) continue;
-    const visual = colleagueVisual(c, pose, people, personalities);
+    const visual = npcVisual(c, pose, people, personalities);
     const name = visual.name;
-    colleagues.push(visual);
+    npcs.push(visual);
     markers.push({
       id: c.placement.id,
       get floorId() {
@@ -426,7 +424,7 @@ export function sessionScene(
       finishes: world.finishes,
       pictures: (model) => floorVisuals(world, model),
       furnishings,
-      colleagues,
+      npcs,
       assets: withBuiltins(world, assets),
       playerLook: world.scenario?.player.person,
     },

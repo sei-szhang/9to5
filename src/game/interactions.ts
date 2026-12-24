@@ -37,7 +37,7 @@ export function recordInteraction(
   });
 }
 
-/** Consecutive conversations with the same colleague, shown once (round-3b item 1). */
+/** Consecutive conversations with the same NPC, shown once (round-3b item 1). */
 export interface InteractionGroup {
   /** The latest conversation of the run of conversations. */
   readonly latest: Interaction;

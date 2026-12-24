@@ -2,8 +2,8 @@ import * as THREE from "three";
 import type { WindowPlacement } from "../world";
 
 /**
- * What first person can see of a colleague (SCR-630): their labels are drawn over everything, so
- * they are shown only while a sight line from the eye reaches the colleague's head or body.
+ * What first person can see of an NPC (SCR-630): their labels are drawn over everything, so
+ * they are shown only while a sight line from the eye reaches the NPC's head or body.
  */
 
 /** Points on a standing figure that are looked for: height (m) and sideways offset (m). */

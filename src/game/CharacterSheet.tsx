@@ -193,7 +193,7 @@ function IdentityTab(props: {
 }
 
 /**
- * Social capital gained from each colleague (SCR-791): one row each, every award of the run added
+ * Social capital gained from each NPC (SCR-791): one row each, every award of the run added
  * up, the most recently talked to first, with each row's total (SCR-1560). Nothing before the first.
  */
 export function SocialAwards(props: { readonly run: WorkWeekRun }): JSX.Element | null {
@@ -222,8 +222,8 @@ export function SocialAwards(props: { readonly run: WorkWeekRun }): JSX.Element 
       </thead>
       <tbody>
         {rows.map((w) => (
-          <tr key={w.colleagueId}>
-            <td>{run.view(w.colleagueId)?.name ?? w.colleagueId}</td>
+          <tr key={w.npcId}>
+            <td>{run.view(w.npcId)?.name ?? w.npcId}</td>
             {SOCIAL_AXES.map((a) => (
               <td key={a} class="num">
                 {signed(w.scores[a])}

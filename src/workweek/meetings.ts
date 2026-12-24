@@ -40,12 +40,12 @@ export interface Meeting {
   readonly reward: { readonly ep: number; readonly ppMin: number; readonly ppMax: number };
   /**
    * The Inbox invitation's occurrence id: the email's, `auto:<meeting id>` for a meeting nothing
-   * offers (SCR-290), or undefined when only a colleague offers it.
+   * offers (SCR-290), or undefined when only an NPC offers it.
    */
   readonly invitationId: string | undefined;
   /** Week minute the invitation arrives (0 when there is none). */
   readonly invitationAt: number;
-  /** The invitation is one the game writes, because no email or colleague offers the meeting. */
+  /** The invitation is one the game writes, because no email or NPC offers the meeting. */
   readonly automatic: boolean;
 }
 
@@ -97,7 +97,7 @@ export function chainReward(
   return { ep, ppMin, ppMax };
 }
 
-/** How meeting `c` of day `d` is offered: by email, by a colleague or by the game (SCR-290). */
+/** How meeting `c` of day `d` is offered: by email, by an NPC or by the game (SCR-290). */
 function invitation(
   files: WorldFiles,
   d: WorldFiles["playerSchedule"]["days"][number],
@@ -105,7 +105,7 @@ function invitation(
   day: number,
 ): Pick<Meeting, "invitationId" | "invitationAt" | "automatic"> {
   const email = d.emails.find((e) => e.meetingCandidateId === c.id);
-  const offered = files.setup.colleaguePlacements.some((p) =>
+  const offered = files.setup.npcPlacements.some((p) =>
     p.days.some((x) => x.day === d.day && x.meetingOffer?.meetingCandidateId === c.id),
   );
   const automatic = !email && !offered;

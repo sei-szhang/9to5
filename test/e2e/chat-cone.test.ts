@@ -38,7 +38,7 @@ function chatWith(g: Playtest, facing: number, along: number) {
 }
 
 describe("Chat cone (round-3 item 17)", () => {
-  it("a colleague in front answers; one behind does not", async () => {
+  it("an NPC in front answers; one behind does not", async () => {
     const g = new Playtest(demoWorld());
     expect(g.walkToRoom(FLOOR, ROOM)).toBe(true);
     const facing = g.sim.playerTransform().facing;

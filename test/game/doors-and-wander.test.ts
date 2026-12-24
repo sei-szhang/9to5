@@ -7,10 +7,10 @@ import { AccessState, Walkers } from "../../src/workweek";
 import { buildFloorModel, FloorModelCache, roomAt } from "../../src/world";
 import { testWorld } from "../helpers/test-world";
 
-describe("wandering colleagues (SCR-976)", () => {
+describe("wandering NPCs (SCR-976)", () => {
   it("strolls about their own room and never leaves it", () => {
     const { office } = testWorld("test-npc-walking");
-    const walkers = new Walkers(office.colleagues, 5);
+    const walkers = new Walkers(office.npcs, 5);
     const models = new FloorModelCache(office.spec);
     const pose = walkers.pose("devon-at-office")!;
     const model = models.get(pose.floorId);

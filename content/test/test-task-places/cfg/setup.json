@@ -3,7 +3,7 @@
   "version": 3,
   "id": "test-task-places-setup",
   "buildingId": "fb-full-world-test",
-  "colleaguePlacements": [
+  "npcPlacements": [
     {
       "id": "devon-at-office",
       "personId": "devon",

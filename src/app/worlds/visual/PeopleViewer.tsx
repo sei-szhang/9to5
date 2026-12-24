@@ -81,7 +81,7 @@ function TextField(props: {
   );
 }
 
-/** Every field of one colleague. */
+/** Every field of one NPC. */
 function PersonForm(props: {
   readonly doc: PeopleDoc;
   readonly index: number;
@@ -163,7 +163,7 @@ function PersonForm(props: {
   );
 }
 
-/** Why the picked colleague must stay, or undefined when they can be deleted. */
+/** Why the picked NPC must stay, or undefined when they can be deleted. */
 function keepReason(props: PeopleViewerProps, doc: PeopleDoc, person: PersonEntry) {
   if (doc.people.length < 2) return "A world needs at least one person.";
   const used = filesNaming(props.texts, props.file, person.id ?? "");
@@ -171,7 +171,7 @@ function keepReason(props: PeopleViewerProps, doc: PeopleDoc, person: PersonEntr
 }
 
 /**
- * The Visualize tab of the People bank (SCR-1310): the picked colleague turning in 3D beside their
+ * The Visualize tab of the People bank (SCR-1310): the picked NPC turning in 3D beside their
  * fields, edited as characters are. A new id is written into every file that names the person.
  */
 export function PeopleViewer(props: PeopleViewerProps): JSX.Element {

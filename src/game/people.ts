@@ -6,7 +6,7 @@ import type { PersonalityLook, SocialAxis, WorkWeekRun } from "../workweek";
  * floor and room only: whether that floor is locked is never part of it.
  */
 
-/** A colleague as the session draws them; floor and room are live for walkers. */
+/** An NPC as the session draws them; floor and room are live for walkers. */
 export interface DirectoryPerson {
   readonly id: string;
   readonly name: string;
@@ -20,7 +20,7 @@ export interface DirectoryPerson {
 export interface PeopleSource {
   readonly people: readonly DirectoryPerson[];
   readonly floorName: (floorId: string) => string;
-  /** Walks to a colleague (People Greeter, SCR-1300). */
+  /** Walks to an NPC (People Greeter, SCR-1300). */
   readonly walkTo?: (id: string) => void;
 }
 

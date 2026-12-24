@@ -115,7 +115,7 @@ interface TaskOffer {
   readonly task: TaskDefinition;
   readonly from: number;
   readonly by: number;
-  /** The colleague who offers it, or its meeting; none for a mail offer. */
+  /** The NPC who offers it, or its meeting; none for a mail offer. */
   readonly offeredIn: Need | undefined;
   readonly inMeeting?: boolean;
 }
@@ -139,15 +139,15 @@ function meetingsOf(files: WorldFiles): { need: Need; candidate: MeetingCandidat
   );
 }
 
-/** The rooms a colleague can be found in. */
-function roomsOf(files: WorldFiles, colleagueId: string): string[] {
-  const c = files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
+/** The rooms an NPC can be found in. */
+function roomsOf(files: WorldFiles, npcId: string): string[] {
+  const c = files.setup.npcPlacements.find((x) => x.id === npcId);
   if (!c) return [];
   const walked = c.walk ? walkRooms(c.walk, c.floorId) : [];
   return [{ floorId: c.floorId, spaceId: c.spaceId }, ...walked].map(node);
 }
 
-/** Every offer of the week: mail, colleagues and the tasks of meetings. */
+/** Every offer of the week: mail, NPCs and the tasks of meetings. */
 function offersOf(files: WorldFiles): TaskOffer[] {
   const tasks = new Map(files.taskBank.tasks.map((t) => [t.id, t]));
   const out: TaskOffer[] = [];
@@ -168,7 +168,7 @@ function offersOf(files: WorldFiles): TaskOffer[] {
           },
           o.taskId,
         );
-  for (const c of files.setup.colleaguePlacements)
+  for (const c of files.setup.npcPlacements)
     for (const d of c.days) {
       if (d.offer?.type !== "task") continue;
       const id = `${c.id}/${d.day}`;
@@ -177,7 +177,7 @@ function offersOf(files: WorldFiles): TaskOffer[] {
       const offeredIn: Need = {
         file,
         id,
-        what: `The colleague who offers task "${d.offer.taskId}"`,
+        what: `The NPC who offers task "${d.offer.taskId}"`,
         rooms: roomsOf(files, c.id),
         // The offer is only there on its own day.
         by: Math.min(by, weekMinute(d.day, "17:00")),
@@ -208,9 +208,9 @@ function talksOf(files: WorldFiles): TalkOffer[] {
   const meetingPrompts = new Set(files.scheduleBank.meetings.flatMap((m) => m.promptIds ?? []));
   const unlocks = (prompts: readonly DialoguePrompt[]): string[] =>
     prompts.flatMap((p) => p.choices.flatMap((c) => c.reward.unlock ?? []));
-  const pinned = pinnedPromptIds(files.setup.colleaguePlacements);
+  const pinned = pinnedPromptIds(files.setup.npcPlacements);
   const out: TalkOffer[] = [];
-  for (const c of files.setup.colleaguePlacements) {
+  for (const c of files.setup.npcPlacements) {
     const person = files.peopleBank.people.find((p) => p.id === c.personId);
     const drawn = workPromptsFor(
       files.dialogueBank.prompts.filter((p) => !meetingPrompts.has(p.id)),
@@ -225,7 +225,7 @@ function talksOf(files: WorldFiles): TalkOffer[] {
       const at: Need = {
         file: files.setup.files.setup,
         id: `${c.id}/${d.day}`,
-        what: "The colleague",
+        what: "The NPC",
         rooms: roomsOf(files, c.id),
         by: weekMinute(d.day, "17:00"),
       };
@@ -254,9 +254,9 @@ function needsOf(files: WorldFiles, o: TaskOffer): Need[] {
   });
   const person = (key: string): string[] => {
     const b = files.setup.personBindings.find((x) => x.key === key);
-    return b ? roomsOf(files, b.colleagueId) : [];
+    return b ? roomsOf(files, b.npcId) : [];
   };
-  if (a.type === "talk") return [need("The colleague", person(a.personKey))];
+  if (a.type === "talk") return [need("The NPC", person(a.personKey))];
   const object = (key: string): string[] => {
     const id = files.setup.objectBindings.find((b) => b.key === key)?.placementId;
     return files.furnishingLayout.placements.filter((p) => p.id === id).map(node);
@@ -427,11 +427,11 @@ function allNeeds(files: WorldFiles): Need[] {
   const out: Need[] = meetingsOf(files).map((m) => m.need);
   for (const o of offersOf(files))
     out.push(...(o.offeredIn ? [o.offeredIn] : []), ...needsOf(files, o));
-  for (const c of setup.colleaguePlacements)
+  for (const c of setup.npcPlacements)
     out.push({
       file: setup.files.setup,
       id: c.id,
-      what: "The colleague",
+      what: "The NPC",
       rooms: roomsOf(files, c.id),
       by: NEVER,
     });
@@ -535,7 +535,7 @@ export function explorableRooms(
 
 /**
  * The softlock check (SCR-203, SCR-332). An error where the player would be truly stuck in the
- * start room. A warning for every meeting room, pickup, recipient and colleague that the locks keep
+ * start room. A warning for every meeting room, pickup, recipient and NPC that the locks keep
  * out of reach whatever the player does: that may be meant, so the author decides. Places the
  * player could not reach without any locks are other checks' business.
  */
@@ -620,7 +620,7 @@ function acceptProblem(
     return `unlocksOnAccept names the unknown task "${taskId}".`;
   return firstOffers(files).has(taskId)
     ? undefined
-    : `No mail or colleague offers task "${taskId}", so accepting it cannot open the door.`;
+    : `No mail or NPC offers task "${taskId}", so accepting it cannot open the door.`;
 }
 
 /** Reference and shape checks of the Access element against the blueprint (SCR-201). */

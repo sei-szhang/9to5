@@ -11,7 +11,7 @@ import { isSongUrl } from "./songs";
 
 /**
  * What a world sounds like (SCR-820, SCR-821): the clips that can play on each floor, for each
- * cue and for each colleague. Effects and greetings without a sound of their own use the built-in
+ * cue and for each NPC. Effects and greetings without a sound of their own use the built-in
  * ones; music plays only where the layout names it.
  */
 export interface SoundPlan {
@@ -25,15 +25,15 @@ export interface SoundPlan {
   /** The variations of a cue that can play. */
   readonly effects: (cue: SoundCue) => readonly string[];
   /**
-   * A colleague's greeting (SCR-1210), by their placement id; `random` picks for a random voice.
-   * Undefined for anything that is no colleague.
+   * An NPC's greeting (SCR-1210), by their placement id; `random` picks for a random voice.
+   * Undefined for anything that is no NPC.
    */
   readonly voiceOf: (id: string, random: () => number) => string | undefined;
   /** The greeting of the character being played. */
   readonly playerVoice: (random: () => number) => string | undefined;
 }
 
-/** How a colleague sounds, and who they are in the people bank. */
+/** How an NPC sounds, and who they are in the people bank. */
 export interface Speaker extends PersonSound {
   readonly personId?: string | undefined;
 }
@@ -41,7 +41,7 @@ export interface Speaker extends PersonSound {
 /** Who speaks in a world. */
 export interface Cast {
   /** By placement id. */
-  readonly colleagues: ReadonlyMap<string, Speaker>;
+  readonly npcs: ReadonlyMap<string, Speaker>;
   readonly player?: PersonSound | undefined;
 }
 
@@ -50,7 +50,7 @@ const builtins = (match: (c: (typeof BUILTIN_CLIPS)[number]) => boolean): string
 
 /**
  * A plan from a world's layout, if it has one, and the clips whose files it brings. Without a
- * `cast`, every id is a colleague of that person id with a random voice.
+ * `cast`, every id is an NPC of that person id with a random voice.
  */
 export function soundPlan(
   layout: SoundLayout | undefined,
@@ -69,7 +69,7 @@ export function soundPlan(
     id !== undefined && there(id) ? id : undefined;
   const floors = new Map((layout?.music?.floors ?? []).map((f) => [f.floorId, f.clipId]));
   const effects = new Map((layout?.effects ?? []).map((e) => [e.cue, e.clipIds]));
-  // Voices of the world's own are shared out, one to keep, among colleagues who name none.
+  // Voices of the world's own are shared out, one to keep, among NPCs who name none.
   const shared = (layout?.greetings?.voices ?? []).filter((id) => own.has(id));
   const people = new Map((layout?.greetings?.people ?? []).map((p) => [p.personId, p.clipId]));
   const voiceFor = (who: Speaker, random: () => number): string | undefined => {
@@ -99,7 +99,7 @@ export function soundPlan(
       return mine.length > 0 ? mine : builtins((c) => c.cue === cue).filter(there);
     },
     voiceOf: (id, random) => {
-      const who = cast ? cast.colleagues.get(id) : { personId: id };
+      const who = cast ? cast.npcs.get(id) : { personId: id };
       return who && voiceFor(who, random);
     },
     playerVoice: (random) => voiceFor(cast?.player ?? {}, random),
@@ -109,8 +109,8 @@ export function soundPlan(
 function castOf(world: World): Cast {
   const people = new Map(world.files.peopleBank.people.map((p) => [p.id, p]));
   return {
-    colleagues: new Map(
-      world.files.setup.colleaguePlacements.map((c) => {
+    npcs: new Map(
+      world.files.setup.npcPlacements.map((c) => {
         const { gender, voice } = people.get(c.personId)?.person ?? {};
         return [c.id, { personId: c.personId, gender, voice }];
       }),

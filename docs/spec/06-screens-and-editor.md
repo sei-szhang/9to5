@@ -39,7 +39,7 @@ Requirements FR-PLY-01–05. The start popup has a small character picker across
 top, a divider, then the scenarios at the left and
 the selected scenario at the right (stacked on phones), showing what the two start with together (totals only, never the
 character's adjustments). The scenario's texts read Background, Your goal, Who you are. A chosen character
-is pictured beside "Random scenario"; "?" stands only for both left to chance.
+is pictured beside "Random scenario"; "?" stands only for both left to chance. "Random" (character) and "Random scenario" show only when there is more than one to pick from; a locked scenario does not count. A lone character or open scenario is already chosen.
 Starting Reputation and all four social capitals are drawn as the bars of the character sheet.
 Daily objectives have one tab per day, the first day open, as bars from the character's start.
 The character sheet and the windows of a run are in doc 05.
@@ -97,7 +97,7 @@ scenario: "World Tester" shows under "You".
 - Tabs **Blueprint**, **Manifest**, **Library**, **Create from AI**. The three section tabs carry
   the section colors (doc 09). Every manifest and library
   format has a sub-tab, also when the world has no file for it (saving content then creates the
-  file and names it). Sub-tab names: Scenarios, Colleagues, Furnishings, Schedule, Rules, Finishes,
+  file and names it). Sub-tab names: Scenarios, NPCs, Furnishings, Schedule, Rules, Finishes,
   Access, Pictures, Endings, Collectibles; Assets, Images, People, Dialogue, Tasks, Events, Trivia, Social, Decor,
   Minigames.
 - **Minigames** has a sub-tab per game, Sudoku first, in every world. A game with a puzzle bank
@@ -121,7 +121,7 @@ scenario: "World Tester" shows under "You".
   shows them, and **Save** writes them. Renaming or deleting a character updates the scenarios that default
   to it. On a narrow screen the figure stays at the top while the fields scroll. An older world shows
   one button that moves its characters out of the scenarios file.
-- **People** (Library) opens in **Visualize** too, and edits a colleague as a character is edited: the
+- **People** (Library) opens in **Visualize** too, and edits an NPC as a character is edited: the
   same list, figure, voice and looks, plus name, id, job title, personality and manner of speaking,
   and no strengths or weaknesses. A new id is written into every file that names the person
   (placements, dialogue, social questions, greeting voices, minigame faces), which then shows `*`;

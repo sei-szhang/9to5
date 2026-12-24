@@ -305,7 +305,7 @@ function Popup(props: {
 /** How near (CSS pixels) a click or a finger must land to a symbol, stairs or door. */
 const PICK_PX = { mouse: 10, touch: 22 } as const;
 const PICK_MAX_M = 2;
-/** How often the open popup reads the game again, so it follows a walking colleague. */
+/** How often the open popup reads the game again, so it follows a walking NPC. */
 const POPUP_REFRESH_MS = 200;
 
 /** The content of the open popup, kept current; undefined when nothing is picked. */

@@ -3,7 +3,7 @@
   "version": 3,
   "id": "topple-and-co-setup",
   "buildingId": "fb-topple-and-co",
-  "colleaguePlacements": [
+  "npcPlacements": [
     {
       "id": "nell-at-work",
       "personId": "nell",
@@ -1215,35 +1215,35 @@
   "personBindings": [
     {
       "key": "nell",
-      "colleagueId": "nell-at-work"
+      "npcId": "nell-at-work"
     },
     {
       "key": "bea",
-      "colleagueId": "bea-at-work"
+      "npcId": "bea-at-work"
     },
     {
       "key": "otto",
-      "colleagueId": "otto-at-work"
+      "npcId": "otto-at-work"
     },
     {
       "key": "ines",
-      "colleagueId": "ines-at-work"
+      "npcId": "ines-at-work"
     },
     {
       "key": "winifred",
-      "colleagueId": "winifred-at-work"
+      "npcId": "winifred-at-work"
     },
     {
       "key": "felix",
-      "colleagueId": "felix-at-work"
+      "npcId": "felix-at-work"
     },
     {
       "key": "rosa",
-      "colleagueId": "rosa-at-work"
+      "npcId": "rosa-at-work"
     },
     {
       "key": "marcus",
-      "colleagueId": "marcus-at-work"
+      "npcId": "marcus-at-work"
     }
   ],
   "minigameLogo": true,

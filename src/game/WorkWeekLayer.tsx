@@ -5,12 +5,12 @@ import type { PeopleSource } from "./people";
 import { isKey, type KeyAction } from "./keybindings";
 import type { JSX } from "preact";
 import { useEffect, useMemo, useRef } from "preact/hooks";
-import { COMPUTER_CALL, type ColleagueBadge } from "../render";
+import { COMPUTER_CALL, type NpcBadge } from "../render";
 import {
   accessNames,
   checkInNotice,
   basePp,
-  colleagueMark,
+  npcMark,
   itemMarks,
   type QuestMark,
   WorkWeekRun,
@@ -31,7 +31,7 @@ import {
 } from "../workweek";
 import { socialSummary } from "./chat";
 import type { HudState } from "./session";
-import { ColleaguePanel, CollectiblePanel, PicturePanel, TaskPanel } from "./WorkWeekPanels";
+import { NpcPanel, CollectiblePanel, PicturePanel, TaskPanel } from "./WorkWeekPanels";
 import { ObjectPanel } from "./ObjectPanel";
 import { MinigameLooks, minigameLooks } from "./minigames/looks";
 import { InboxApp, PausedContext, TasksList, useRun } from "./WorkWeekUi";
@@ -46,7 +46,7 @@ import { CloseButton } from "../ui";
 
 /** An open Work Week panel. */
 export type WorkWeekModal =
-  | { readonly t: "colleague"; readonly id: string }
+  | { readonly t: "npc"; readonly id: string }
   | { readonly t: "task"; readonly id: string; readonly atPlace?: boolean }
   | { readonly t: "tasks" }
   | { readonly t: "people" }
@@ -102,7 +102,7 @@ export function meetingDoneNotice(d: MeetingDone): string {
   return `${head}: ${d.meeting.title}. Rewards: ${earned}.`;
 }
 
-/** The text of the notification for social capital gained or lost with a colleague. */
+/** The text of the notification for social capital gained or lost with an NPC. */
 export function socialNotice(name: string, award: SocialAward): string {
   return `Social capital with ${name}: ${socialSummary(award.scores)}.`;
 }
@@ -110,7 +110,7 @@ export function socialNotice(name: string, award: SocialAward): string {
 /** The notification of an award, or undefined when no axis moved. */
 export function socialAwardNotice(run: WorkWeekRun, award: SocialAward): string | undefined {
   if (SOCIAL_AXES.every((a) => award.scores[a] === 0)) return undefined;
-  return socialNotice(run.view(award.colleagueId)?.name ?? award.colleagueId, award);
+  return socialNotice(run.view(award.npcId)?.name ?? award.npcId, award);
 }
 
 /** The text of the notification for exploring a room or a whole floor. */
@@ -140,7 +140,7 @@ export function epicNotice(e: EpicDefinition): string {
 }
 
 type SetBadges = (
-  badges: ReadonlyMap<string, ColleagueBadge | undefined>,
+  badges: ReadonlyMap<string, NpcBadge | undefined>,
   marks: ReadonlyMap<string, QuestMark>,
 ) => void;
 
@@ -214,15 +214,15 @@ export function workWeekApps(
 
 /**
  * The Work Week layer of the Play screen: moves the run's time with the clock, raises a
- * notification for new mail, keeps the colleague badges current and shows
- * the colleague, task and task-list panels (the task list opens from the start menu or T) (the clock is paused while one is open).
+ * notification for new mail, keeps the NPC badges current and shows
+ * the NPC, task and task-list panels (the task list opens from the start menu or T) (the clock is paused while one is open).
  */
 export function WorkWeekLayer(props: {
   readonly run: WorkWeekRun;
   /** For the People directory. */
   readonly directory: PeopleSource;
   readonly hud: HudState | undefined;
-  /** Sends the colleague labels, and the quest marks of items and goal rooms, to the 3D view. */
+  /** Sends the NPC labels, and the quest marks of items and goal rooms, to the 3D view. */
   readonly hintMark?: string | undefined;
   readonly setBadges: SetBadges;
   readonly modal: WorkWeekModal | undefined;
@@ -265,7 +265,7 @@ export function WorkWeekLayer(props: {
       <MinigameLooks.Provider value={minigameLooks(run, props.images)}>
         <PausedContext.Provider value={props.paused}>
           <div class={props.paused ? "ww-inert" : undefined}>
-            <ColleagueDialog run={run} modal={modal} setModal={setModal} />
+            <NpcDialog run={run} modal={modal} setModal={setModal} />
             {modal?.t === "task" ? (
               <TaskPanel
                 run={run}
@@ -323,7 +323,7 @@ function useBelowMinimum(
   dayOver: boolean,
   end: () => void,
 ): void {
-  const reading = modal?.t === "colleague" || modal?.t === "meeting";
+  const reading = modal?.t === "npc" || modal?.t === "meeting";
   useEffect(() => {
     if (run.belowMinimum && !reading && !dayOver) end();
   }, [run.belowMinimum, reading, dayOver]);
@@ -362,18 +362,18 @@ function ThingPanels(props: {
   );
 }
 
-/** The colleague dialog; its "Start now" swaps to the task's window (SCR-641). */
-function ColleagueDialog(props: {
+/** The NPC dialog; its "Start now" swaps to the task's window (SCR-641). */
+function NpcDialog(props: {
   readonly run: WorkWeekRun;
   readonly modal: WorkWeekModal | undefined;
   readonly setModal: (m: WorkWeekModal | undefined) => void;
 }): JSX.Element | null {
   const { run, modal, setModal } = props;
-  if (modal?.t !== "colleague") return null;
+  if (modal?.t !== "npc") return null;
   return (
-    <ColleaguePanel
+    <NpcPanel
       run={run}
-      colleagueId={modal.id}
+      npcId={modal.id}
       onClose={() => {
         setModal(undefined);
       }}
@@ -635,13 +635,13 @@ function useNotifications(
   }, [run]);
 }
 
-/** Sends the colleague badges to the 3D view when they change. */
-/** What each colleague's label shows: availability badge and social capital circles. */
-export function colleagueBadges(run: WorkWeekRun): Map<string, ColleagueBadge> {
-  const badges = new Map<string, ColleagueBadge>();
-  for (const c of run.files.setup.colleaguePlacements) {
+/** Sends the NPC badges to the 3D view when they change. */
+/** What each NPC's label shows: availability badge and social capital circles. */
+export function npcBadges(run: WorkWeekRun): Map<string, NpcBadge> {
+  const badges = new Map<string, NpcBadge>();
+  for (const c of run.files.setup.npcPlacements) {
     const kind = run.badge(c.id);
-    const mark = colleagueMark(run, c.id);
+    const mark = npcMark(run, c.id);
     badges.set(c.id, {
       kind,
       label: BADGE_LABEL[kind],
@@ -661,7 +661,7 @@ function useBadges(
   hint: string | undefined,
 ): void {
   const last = useRef("");
-  const badges = colleagueBadges(run);
+  const badges = npcBadges(run);
   const marks = itemMarks(run);
   // The computer calls while a door waits for a task from its Inbox (SCR-1010).
   if (run.access.awaitsMail()) marks.set(COMPUTER_CALL, "!");

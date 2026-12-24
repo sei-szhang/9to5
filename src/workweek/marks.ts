@@ -1,7 +1,7 @@
 import type { WorkWeekRun } from "./run";
 
 /**
- * The quest mark over a colleague, item or room (SCR-560): "!" something new to get there, "?" an
+ * The quest mark over an NPC, item or room (SCR-560): "!" something new to get there, "?" an
  * objective or goal of the player's is done there. No mark: nothing to do there now.
  */
 export type QuestMark = "!" | "?";
@@ -12,11 +12,11 @@ export function roomMarkId(floorId: string, spaceId: string): string {
 }
 
 /**
- * A colleague's mark: "?" while an active task ends with them (a talk, a delivery), else "!"
+ * An NPC's mark: "?" while an active task ends with them (a talk, a delivery), else "!"
  * while they offer a task, a meeting or a work talk.
  */
-export function colleagueMark(run: WorkWeekRun, colleagueId: string): QuestMark | undefined {
-  const v = run.view(colleagueId);
+export function npcMark(run: WorkWeekRun, npcId: string): QuestMark | undefined {
+  const v = run.view(npcId);
   if (!v) return undefined;
   if (v.talkTasks.length > 0 || v.turnInTasks.length > 0) return "?";
   return v.badge === "ambient" ? undefined : "!";

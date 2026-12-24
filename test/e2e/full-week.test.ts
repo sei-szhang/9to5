@@ -93,7 +93,7 @@ describe("Full World Test, Monday to Friday as Alice (#101)", () => {
     // Monday: a talk task, a work talk that backfires, a social test and a quiz.
     expect(g.state()).toMatchObject({ day: MON, minute: 540, roomId: START_ROOM });
     expect(g.accept("mon-talk")?.status).toBe("active");
-    expect(g.walkToColleague("devon-at-office")).toBe(true);
+    expect(g.walkToNpc("devon-at-office")).toBe(true);
     const talk = g.talkTo("devon-at-office");
     expect(g.run.confirmTalk("mon-talk")).toBe(true);
     const bold = talk?.prompt?.choices.find((c) => c.id === "bold");
@@ -101,7 +101,7 @@ describe("Full World Test, Monday to Friday as Alice (#101)", () => {
     expect(g.run.reputation).toBeLessThanOrEqual(45); // opens Mira's fetch offer on Tuesday
     expect(g.run.socialQuestion("devon-at-office")).toBeDefined();
     expect(g.run.testSocial("devon-at-office", 0)?.source).toBe("test");
-    expect(g.walkToColleague("mira-at-office")).toBe(true);
+    expect(g.walkToNpc("mira-at-office")).toBe(true);
     g.answerTrivia(g.accept(g.talkTo("mira-at-office")?.offer?.id ?? "")?.id ?? "");
     const monday = finishDay(g, MON);
     expect(row(monday, "completed").values[MON]).toBe(2);
@@ -112,13 +112,13 @@ describe("Full World Test, Monday to Friday as Alice (#101)", () => {
 
     // Tuesday: the fetch task, and one AI reply.
     startDay(g, TUE);
-    expect(g.walkToColleague("mira-at-office")).toBe(true);
+    expect(g.walkToNpc("mira-at-office")).toBe(true);
     const offer = g.talkTo("mira-at-office")?.offer;
     expect(offer?.task.id).toBe("deliver-notebook");
     const fetch = g.accept(offer?.id ?? "")?.id ?? "";
     expect(g.walkToPickup("break-shelf")).toBe(true);
     expect(g.pickUp("break-shelf")?.map((a) => a.id)).toEqual([fetch]);
-    expect(g.walkToColleague("mira-at-office")).toBe(true);
+    expect(g.walkToNpc("mira-at-office")).toBe(true);
     expect(g.run.turnIn("mira-at-office").map((a) => a.id)).toEqual([fetch]);
     g.aiReply();
     const tuesday = finishDay(g, TUE);
@@ -129,7 +129,7 @@ describe("Full World Test, Monday to Friday as Alice (#101)", () => {
     startDay(g, WED);
 
     // Wednesday: a task from Devon.
-    expect(g.walkToColleague("devon-at-office")).toBe(true);
+    expect(g.walkToNpc("devon-at-office")).toBe(true);
     g.answerTrivia(g.accept(g.talkTo("devon-at-office")?.offer?.id ?? "")?.id ?? "");
     const wednesday = finishDay(g, WED);
     expect(row(wednesday, "completed").values.slice(0, 3)).toEqual([2, 1, 1]);

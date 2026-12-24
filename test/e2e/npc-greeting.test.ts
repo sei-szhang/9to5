@@ -10,16 +10,16 @@ const THEO = "theo-mail-round"; // walks a mail round, greets
 const PRIYA = "priya-wanders"; // walks, does not greet
 
 /**
- * NPC greetings in the Full World Test (round-3 item 35, SCR-170): a colleague flagged `greets`
+ * NPC greetings in the Full World Test (round-3 item 35, SCR-170): an NPC flagged `greets`
  * says hello once a day. Devon (standing still) greets on approach; Theo (walking) greets when the
  * player enters his frontal cone.
  */
 describe("NPC greetings", () => {
   /** Walks until Theo is mid-walk, then to a spot ahead of him; false if he was never in a room we could stand in. */
   function meetTheo(g: Playtest, day: number): boolean {
-    for (let i = 0; i < 30 * 60 * 10 && !g.colleague(THEO).moving; i += 1) g.step();
+    for (let i = 0; i < 30 * 60 * 10 && !g.npc(THEO).moving; i += 1) g.step();
     for (let tries = 0; tries < 6 && !greeted(g, THEO, day); tries += 1) {
-      const t = g.colleague(THEO);
+      const t = g.npc(THEO);
       if (!t.moving) {
         g.step(30 * 20);
         continue;
@@ -45,9 +45,9 @@ describe("NPC greetings", () => {
     expect(greeted(g, PRIYA)).toBe(false);
   });
 
-  it("greets from a standing colleague on approach, once, and again the next day", () => {
+  it("greets from a standing NPC on approach, once, and again the next day", () => {
     const g = new Playtest(demoWorld());
-    expect(g.walkToColleague(DEVON)).toBe(true);
+    expect(g.walkToNpc(DEVON)).toBe(true);
     const first = g.greetings.filter((x) => x.id === DEVON);
     expect(first).toHaveLength(1);
     // The line comes from the greeting pool of Devon's personality (driver).
@@ -55,12 +55,12 @@ describe("NPC greetings", () => {
     expect(g.run.greetingLine(DEVON)?.text).toBe(first[0]?.text);
     // Walk away and come back: no second greeting today.
     expect(g.walkToRoom("f1-floor", "f1-restroom")).toBe(true);
-    expect(g.walkToColleague(DEVON)).toBe(true);
+    expect(g.walkToNpc(DEVON)).toBe(true);
     g.step(30);
     expect(g.greetings.filter((x) => x.id === DEVON)).toHaveLength(1);
     // Next day: greeted again.
     g.nextDay();
-    expect(g.walkToColleague(DEVON)).toBe(true);
+    expect(g.walkToNpc(DEVON)).toBe(true);
     const days = g.greetings.filter((x) => x.id === DEVON).map((x) => x.day);
     expect(days).toEqual([0, 1]);
   });
@@ -73,7 +73,7 @@ describe("NPC greetings", () => {
     expect(count()).toBe(1);
     // Cross his path again: he does not greet twice in a day.
     g.step(30 * 5);
-    g.walkTo(g.colleague(THEO).floorId, g.colleague(THEO).position);
+    g.walkTo(g.npc(THEO).floorId, g.npc(THEO).position);
     g.step(30 * 5);
     expect(count()).toBe(1);
     // Next day he greets again.
@@ -84,7 +84,7 @@ describe("NPC greetings", () => {
   });
 });
 
-describe("colleagues greeting each other (SCR-1111)", () => {
+describe("NPCs greeting each other (SCR-1111)", () => {
   it("says the other one's first name, never twice in a row, and the player hears no chat", () => {
     const g = new Playtest(demoWorld());
     g.skipTo(0, 9 * 60 + 1);

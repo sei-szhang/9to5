@@ -17,7 +17,7 @@ flowchart TD
   subgraph manifest [Manifest]
     scenarios[Scenarios]:::manifest
     characters[Characters]:::manifest
-    colleagues[Colleagues]:::manifest
+    npcs[NPCs]:::manifest
     layout[Furnishings]:::manifest
     schedule[Schedule]:::manifest
     finishes[Finishes]:::manifest
@@ -44,7 +44,7 @@ flowchart TD
   end
   blueprint[Blueprint]:::blueprint
   scenarios --> characters
-  scenarios --> colleagues
+  scenarios --> npcs
   scenarios --> layout
   scenarios --> schedule
   scenarios --> rules
@@ -67,16 +67,16 @@ flowchart TD
   collectibles --> blueprint
   scenarios --> blueprint
   scenarios --> tasks
-  colleagues --> people
-  colleagues --> dialogue
-  colleagues --> tasks
-  colleagues --> layout
-  colleagues --> blueprint
+  npcs --> people
+  npcs --> dialogue
+  npcs --> tasks
+  npcs --> layout
+  npcs --> blueprint
   layout --> assets
   layout --> blueprint
   schedule --> events
   schedule --> tasks
-  schedule --> colleagues
+  schedule --> npcs
   finishes --> decor
   finishes --> blueprint
   access --> blueprint
@@ -88,7 +88,7 @@ flowchart TD
   events --> dialogue
   tasks --> trivia
   tasks --> puzzles
-  tasks -.-> colleagues
+  tasks -.-> npcs
   tasks --> blueprint
   tasks --> images
   classDef blueprint fill:#cfe6fb,stroke:#1d5f99
@@ -97,10 +97,10 @@ flowchart TD
 ```
 
 The dotted arrow is for talk and fetch tasks, which name people, rooms and objects by keys that
-**Colleagues** sets. **Social** has no arrows: it only supplies the questions for the social test
+**NPCs** sets. **Social** has no arrows: it only supplies the questions for the social test
 used without an AI.
 
-**Colleagues**, **Schedule**, **Endings** and **Scenarios** name tasks, so their **Dependencies**
+**NPCs**, **Schedule**, **Endings** and **Scenarios** name tasks, so their **Dependencies**
 buttons also open the **Trivia** and **Minigames** that those tasks play.
 
 **Scenarios** (a Manifest element) picks the Manifest elements and a start room. In the editor, the **Dependencies** buttons next
@@ -120,7 +120,7 @@ goes to another section.
 | --- | ---- | ------------- |
 | Characters | `cfg/characters.json` | Who the player can be: name, looks and strengths (**Visualize** sub-tab) |
 | Scenarios | `cfg/scenarios.json` | The ways to play: default character, job, intro, start room, difficulty, starting values, daily objectives, minimum Reputation, Manifest elements |
-| Colleagues | `cfg/setup.json` | Where colleagues stand or walk, and their dialogue and tasks |
+| NPCs | `cfg/setup.json` | Where NPCs stand or walk, and their dialogue and tasks |
 | Furnishings | `cfg/furnishings.json` | Where each piece of furniture goes, and its palette |
 | Schedule | `cfg/player-schedule-setup.json` | When mail arrives and which meetings can happen, and where |
 | Rules | `cfg/gameplay-rules.json` | Clock, Reputation range and meeting limits |
@@ -140,8 +140,8 @@ goes to another section.
 | Decor | `lib/decoration-bank.json` | Finish and palette presets |
 | Images | `lib/image-bank.json`, `lib/images/*` (optional) | Pictures for walls and floors: SVG text or files (**Preview** sub-tab) |
 | Audio | `lib/audio-bank.json`, `lib/audio/*` (optional) | Music, sound effects and voices (**Preview** and **Create from AI** sub-tabs) |
-| People | `lib/people-bank.json` | Colleagues: name, title, personality and looks |
-| Dialogue | `lib/dialogue-bank.json` | What colleagues say, and work-talk answers and what they unlock |
+| People | `lib/people-bank.json` | NPCs: name, title, personality and looks |
+| Dialogue | `lib/dialogue-bank.json` | What NPCs say, and work-talk answers and what they unlock |
 | Social | `lib/social-question-bank.json` (optional) | Questions for "Test social interaction" without AI |
 | Events | `lib/schedule-bank.json` | Email texts and meeting templates |
 | Tasks | `lib/task-bank.json` | Tasks and epics: type, difficulty, rewards, timing, unlocks, which tasks come first and where one is played |

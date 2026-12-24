@@ -39,6 +39,10 @@
           "min": -100,
           "max": 100
         }
+      ],
+      "scenarios": [
+        "alice",
+        "bob"
       ]
     },
     {
@@ -119,6 +123,10 @@
           "kind": "collection",
           "setId": "old-toy"
         }
+      ],
+      "scenarios": [
+        "alice",
+        "bob"
       ]
     },
     {

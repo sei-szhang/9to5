@@ -1477,6 +1477,9 @@ export class GameSession {
     // Pretend the night's dark part just ended, so the screen fades in.
     this.nightRespawned = true;
     this.nightStart = performance.now() - NIGHT_FADE_MS - NIGHT_DARK_MS;
+    // Dark at once: the HUD's last report would let the morning's briefing show before the fade.
+    this.nightFade = 1;
+    this.options.onHud(this.hud(undefined));
   }
   private alpha = 0;
 

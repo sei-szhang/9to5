@@ -89,6 +89,8 @@ export interface ColleaguePlacement {
   readonly ambientPoolId: string;
   readonly days: readonly {
     readonly day: Weekday;
+    /** The scenarios this entry is for; left out, all of them (SCR-1521). */
+    readonly scenarios?: readonly string[];
     readonly offer?: ColleagueOffer;
     /** A meeting of that day they offer, beside any other offer (SCR-290). */
     readonly meetingOffer?: {
@@ -163,6 +165,7 @@ export interface Setup {
 
 /** A title and a flavor line for one game, shown above its board. */
 export interface MinigameText {
+  readonly scenarios?: readonly string[];
   readonly gameType: string;
   readonly title?: string;
   readonly line?: string;
@@ -178,6 +181,7 @@ export interface ObjectTask {
     readonly day: Weekday;
     readonly difficulty: Difficulty;
     readonly ep: number;
+    readonly scenarios?: readonly string[];
   }[];
 }
 
@@ -249,6 +253,7 @@ export interface ImageBank {
 
 /** One picture on a wall or floor; `popup` makes it something to look at. */
 export interface PictureEntry extends PictureSpec {
+  readonly scenarios?: readonly string[];
   readonly imageId: string;
   readonly popup?: { readonly title?: string; readonly text: string };
 }
@@ -392,6 +397,7 @@ export interface EndingsConfig {
     readonly title: string;
     readonly text?: string;
     readonly when?: readonly EndingCondition[];
+    readonly scenarios?: readonly string[];
     /** The week's EP and PP are multiplied by these when this ending is reached (SCR-1510). */
     readonly epMultiplier?: number;
     readonly ppMultiplier?: number;
@@ -399,6 +405,7 @@ export interface EndingsConfig {
   /** Every one whose conditions hold is added, in order. */
   readonly lines: readonly {
     readonly id: string;
+    readonly scenarios?: readonly string[];
     readonly text: string;
     readonly when?: readonly EndingCondition[];
   }[];

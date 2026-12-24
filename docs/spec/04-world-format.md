@@ -438,13 +438,23 @@ A colleague placement may add `"greets": true`. Once per game day that colleague
 
 ## Library elements
 
-### Lines and questions of one scenario
+### Entries of one scenario
 
-Line pools and work prompts of the dialogue bank, and social questions, may name the scenarios that
-use them (`scenarios`, a list of scenario ids). An entry without it is used by every scenario. A
-scenario plays the bank without the entries that do not name it, so every id its files point to must
-be left in. A meeting's question needs no `scenarios`: only a schedule with that meeting asks it.
-An unknown scenario id is an error.
+Scenarios of one world share their config files. An entry that differs between them names the
+scenarios that use it (`scenarios`, a list of scenario ids):
+
+- line pools and work prompts of the dialogue bank, and social questions;
+- a day of a colleague in the setup (`colleaguePlacements[].days[]`), a day of an object task, and a
+  `minigameText` entry;
+- a picture of the picture layout;
+- a headline and a line of the endings.
+
+An entry without `scenarios` is used by every scenario. A scenario plays the files without the
+entries that do not name it, so every id its files point to must be left in. Entries that share an id
+or a weekday must be for different scenarios. Order matters as before, among the entries the scenario
+keeps. A meeting's question needs no `scenarios`: only a schedule with that meeting asks it. An
+unknown scenario id is an error. A file that differs almost everywhere can still be a file of its
+own, named by the scenario's `config`.
 
 ### Social questions
 

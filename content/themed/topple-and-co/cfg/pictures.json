@@ -37,7 +37,25 @@
     },
     {
       "id": "kitchen-cake",
+      "scenarios": [
+        "the-new-hire"
+      ],
       "imageId": "cake-days",
+      "floorId": "f1-floor",
+      "spaceId": "f1-kitchen",
+      "on": "wall",
+      "side": "east",
+      "offsetM": 1.8,
+      "bottomM": 1.0,
+      "widthM": 1.6,
+      "heightM": 1.0
+    },
+    {
+      "id": "kitchen-cake",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "imageId": "r-came-back",
       "floorId": "f1-floor",
       "spaceId": "f1-kitchen",
       "on": "wall",
@@ -77,6 +95,9 @@
     },
     {
       "id": "sales-up",
+      "scenarios": [
+        "the-new-hire"
+      ],
       "imageId": "sales-chart",
       "floorId": "f2-floor",
       "spaceId": "f2-sales",
@@ -93,7 +114,25 @@
       ]
     },
     {
+      "id": "sales-up",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "imageId": "r-chart-down",
+      "floorId": "f2-floor",
+      "spaceId": "f2-sales",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 2.4,
+      "bottomM": 1.0,
+      "widthM": 1.8,
+      "heightM": 1.2
+    },
+    {
       "id": "sales-up-2",
+      "scenarios": [
+        "the-new-hire"
+      ],
       "imageId": "sales-chart-2",
       "floorId": "f2-floor",
       "spaceId": "f2-sales",
@@ -109,6 +148,9 @@
     },
     {
       "id": "sales-up-3",
+      "scenarios": [
+        "the-new-hire"
+      ],
       "imageId": "sales-chart-3",
       "floorId": "f2-floor",
       "spaceId": "f2-sales",
@@ -127,7 +169,28 @@
         "mon"
       ],
       "id": "lobby-count-mon",
+      "scenarios": [
+        "the-new-hire"
+      ],
       "imageId": "count-mon",
+      "floorId": "f1-floor",
+      "spaceId": "f1-lobby",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 5.2,
+      "bottomM": 1.0,
+      "widthM": 1.5,
+      "heightM": 1.2
+    },
+    {
+      "days": [
+        "mon"
+      ],
+      "id": "lobby-count-mon",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "imageId": "r-count-mon",
       "floorId": "f1-floor",
       "spaceId": "f1-lobby",
       "on": "wall",
@@ -142,7 +205,28 @@
         "tue"
       ],
       "id": "lobby-count-tue",
+      "scenarios": [
+        "the-new-hire"
+      ],
       "imageId": "count-tue",
+      "floorId": "f1-floor",
+      "spaceId": "f1-lobby",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 5.2,
+      "bottomM": 1.0,
+      "widthM": 1.5,
+      "heightM": 1.2
+    },
+    {
+      "days": [
+        "tue"
+      ],
+      "id": "lobby-count-tue",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "imageId": "r-count-tue",
       "floorId": "f1-floor",
       "spaceId": "f1-lobby",
       "on": "wall",
@@ -157,7 +241,28 @@
         "wed"
       ],
       "id": "lobby-count-wed",
+      "scenarios": [
+        "the-new-hire"
+      ],
       "imageId": "count-wed",
+      "floorId": "f1-floor",
+      "spaceId": "f1-lobby",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 5.2,
+      "bottomM": 1.0,
+      "widthM": 1.5,
+      "heightM": 1.2
+    },
+    {
+      "days": [
+        "wed"
+      ],
+      "id": "lobby-count-wed",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "imageId": "r-count-wed",
       "floorId": "f1-floor",
       "spaceId": "f1-lobby",
       "on": "wall",
@@ -172,7 +277,28 @@
         "thu"
       ],
       "id": "lobby-count-thu",
+      "scenarios": [
+        "the-new-hire"
+      ],
       "imageId": "count-thu",
+      "floorId": "f1-floor",
+      "spaceId": "f1-lobby",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 5.2,
+      "bottomM": 1.0,
+      "widthM": 1.5,
+      "heightM": 1.2
+    },
+    {
+      "days": [
+        "thu"
+      ],
+      "id": "lobby-count-thu",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "imageId": "r-count-thu",
       "floorId": "f1-floor",
       "spaceId": "f1-lobby",
       "on": "wall",
@@ -187,7 +313,28 @@
         "fri"
       ],
       "id": "lobby-count-fri",
+      "scenarios": [
+        "the-new-hire"
+      ],
       "imageId": "count-fri",
+      "floorId": "f1-floor",
+      "spaceId": "f1-lobby",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 5.2,
+      "bottomM": 1.0,
+      "widthM": 1.5,
+      "heightM": 1.2
+    },
+    {
+      "days": [
+        "fri"
+      ],
+      "id": "lobby-count-fri",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "imageId": "r-count-fri",
       "floorId": "f1-floor",
       "spaceId": "f1-lobby",
       "on": "wall",
@@ -278,6 +425,9 @@
         "thu"
       ],
       "id": "find-restroom-late",
+      "scenarios": [
+        "the-new-hire"
+      ],
       "imageId": "find-mirror-late",
       "floorId": "f1-floor",
       "spaceId": "f1-restroom",
@@ -297,6 +447,9 @@
         "fri"
       ],
       "id": "find-restroom-fri",
+      "scenarios": [
+        "the-new-hire"
+      ],
       "imageId": "find-mirror-fri",
       "floorId": "f1-floor",
       "spaceId": "f1-restroom",
@@ -316,6 +469,9 @@
         "fri"
       ],
       "id": "find-museum",
+      "scenarios": [
+        "the-new-hire"
+      ],
       "imageId": "find-away",
       "floorId": "f3-floor",
       "spaceId": "f3-museum",
@@ -708,6 +864,9 @@
     },
     {
       "id": "find-restroom",
+      "scenarios": [
+        "the-new-hire"
+      ],
       "imageId": "find-mirror",
       "floorId": "f1-floor",
       "spaceId": "f1-restroom",

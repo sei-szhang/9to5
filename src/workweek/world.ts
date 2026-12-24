@@ -252,19 +252,19 @@ export function checkReferences(
       [
         ...checkScenarioNames(loaded.files, pkg.scenarios),
         ...links,
-        ...checkObjectives(loaded.files, v.id, v).map((p) => ({
+        ...checkObjectives(files, v.id, v).map((p) => ({
           ...p,
           file: pkg.charactersFile ?? pkg.scenariosFile ?? packageFile,
         })),
-        ...(links.length === 0 ? checkAccess(loaded.files, check.plan, v.startRoom) : []),
+        ...(links.length === 0 ? checkAccess(files, check.plan, v.startRoom) : []),
         ...checkAssets(loaded.files, (p) => asset(bankDir + p)),
         ...checkImages(loaded.files, asset),
         ...checkAudio(loaded.files, asset),
-        ...checkMinimum(pkg, v, loaded.files).map((p) => ({
+        ...checkMinimum(pkg, v, files).map((p) => ({
           ...p,
           file: pkg.scenariosFile ?? packageFile,
         })),
-        ...checkCharacterStarts(pkg, v, loaded.files).map((p) => ({
+        ...checkCharacterStarts(pkg, v, files).map((p) => ({
           ...p,
           file: pkg.scenariosFile ?? packageFile,
         })),

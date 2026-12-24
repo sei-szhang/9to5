@@ -570,6 +570,46 @@ try {
     await map.getByRole("button", { name: /^Close/ }).click();
     await map.waitFor({ state: "detached", timeout: TIMEOUT });
   }
+  // A reload right after another, on slow frames: the clock still reads 9:00, and the briefing once
+  // showed over the old picture first and again after the fade, so a key could fall between the two.
+  await page.evaluate(() => {
+    const frame = globalThis.requestAnimationFrame.bind(globalThis);
+    globalThis.fastFrames = frame;
+    globalThis.requestAnimationFrame = (cb) => globalThis.setTimeout(() => frame(cb), 300);
+  });
+  for (let again = 0; again < 2; again += 1) {
+    // A key right after the briefing closes can be lost on slow frames.
+    await page.waitForTimeout(1000);
+    await page.keyboard.press("KeyG");
+    await settings.getByRole("tab", { name: "Saves" }).click();
+    // Counts how often a dialog's button to start the day appears.
+    await page.evaluate(() => {
+      const { document, MutationObserver } = globalThis;
+      let there = false;
+      globalThis.briefings = 0;
+      globalThis.briefingWatch?.disconnect();
+      globalThis.briefingWatch = new MutationObserver(() => {
+        const now = [...document.querySelectorAll('[role="dialog"] button')].some((b) =>
+          b.textContent.startsWith("Start the day"),
+        );
+        if (now && !there) globalThis.briefings += 1;
+        there = now;
+      });
+      globalThis.briefingWatch.observe(document.body, { childList: true, subtree: true });
+    });
+    await settings.getByRole("button", { name: /Start of the run/ }).click();
+    const startDay = page.getByRole("button", { name: /^Start the day/ });
+    await startDay.waitFor({ timeout: TIMEOUT });
+    await page.waitForTimeout(2000);
+    const shown = await page.evaluate(() => globalThis.briefings);
+    if (shown !== 1) throw new Error(`the briefing opened ${shown} times after a reload`);
+    await page.keyboard.press("Escape");
+    await startDay.waitFor({ state: "detached", timeout: TIMEOUT });
+  }
+  await page.evaluate(() => {
+    globalThis.briefingWatch.disconnect();
+    globalThis.requestAnimationFrame = globalThis.fastFrames;
+  });
 
   await begin("back during a run");
   // Back asks first and Stay keeps the run, however often; leaving goes where Back led (SCR-1130).

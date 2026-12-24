@@ -1,7 +1,8 @@
 import type { ButtonHTMLAttributes, ComponentChildren, JSX } from "preact";
 
-/** Visual weight of a button. */
-export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
+/** What a press does, which sets the color (doc 09 §3). */
+export type ButtonVariant =
+  "primary" | "secondary" | "go" | "again" | "help" | "control" | "ghost" | "danger";
 
 /** Props for {@link Button}. */
 export interface ButtonProps extends Omit<ButtonHTMLAttributes, "size"> {

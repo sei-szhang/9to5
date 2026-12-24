@@ -466,6 +466,8 @@ export interface DialoguePrompt {
     readonly pictureId?: string;
   }[];
   readonly followUpPoolId: string;
+  /** The scenarios that use it; left out, all of them (SCR-1520). */
+  readonly scenarios?: readonly string[];
   /** One more answer for a player who has looked at the picture it names (SCR-1063). */
   readonly insight?: DialogueInsight;
 }
@@ -487,6 +489,7 @@ export interface DialogueBank {
     readonly personalityId?: string;
     readonly personId?: string;
     readonly use: "ambient" | "follow-up" | "greeting";
+    readonly scenarios?: readonly string[];
     readonly lines: readonly DialogueLine[];
   }[];
   readonly prompts: readonly DialoguePrompt[];

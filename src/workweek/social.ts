@@ -280,6 +280,8 @@ export interface SocialQuestion {
   readonly personalityId?: string;
   readonly question: string;
   readonly answers: readonly SocialAnswer[];
+  /** The scenarios that ask it; left out, all of them (SCR-1520). */
+  readonly scenarios?: readonly string[];
 }
 
 /** `9to5-social-question-bank` (SCR-160). */

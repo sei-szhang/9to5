@@ -231,8 +231,17 @@ const scenario = z.strictObject({
     .min(HELP_COOLDOWN_HOURS.min)
     .max(HELP_COOLDOWN_HOURS.max)
     .default(HELP_COOLDOWN_HOURS.default),
-  /** The job title, and what the scenario is called in lists. */
+  /** The job title; what the scenario is called in lists when it has no episode name. */
   title: z.string().max(80).default(""),
+  /** The episode name, when a world's scenarios are episodes of one story (SCR-1520). */
+  episode: z
+    .string()
+    .min(1)
+    .max(60)
+    .optional()
+    .describe(
+      'What the scenario is called in lists, such as "Ep. 2: Return to Sender". The title stays the job title. Left out, lists show the title.',
+    ),
   startRoom: startRoom.optional(),
   /** The character used when none is chosen; else the first one. */
   character: z.string().regex(ID, "must be lower-case words with dashes").optional(),
@@ -644,9 +653,9 @@ export function pickCharacter(
   return byId(id) ?? byId(v.character) ?? pkg.characters[0];
 }
 
-/** What a scenario is called in lists: its job title, else its id. */
+/** What a scenario is called in lists: its episode name, else its job title, else its id. */
 export function scenarioLabel(v: WorldScenario): string {
-  return v.title || v.id;
+  return v.episode ?? (v.title || v.id);
 }
 
 /** The player of a run: the character in the scenario's job and room. */

@@ -307,6 +307,41 @@
       "id": "pocket-wobbert-zero",
       "label": "Wobbert Zero",
       "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><ellipse cx='60' cy='66' rx='30' ry='36' fill='#9A6235' /><path d='M42 44q9 12 18 0' stroke='#5F3A1C' stroke-width='3.5' fill='none'/><path d='M60 44q9 12 18 0' stroke='#5F3A1C' stroke-width='3.5' fill='none'/><path d='M33 58q9 12 18 0' stroke='#5F3A1C' stroke-width='3.5' fill='none'/><path d='M51 58q9 12 18 0' stroke='#5F3A1C' stroke-width='3.5' fill='none'/><path d='M69 58q9 12 18 0' stroke='#5F3A1C' stroke-width='3.5' fill='none'/><path d='M33 72q9 12 18 0' stroke='#5F3A1C' stroke-width='3.5' fill='none'/><path d='M51 72q9 12 18 0' stroke='#5F3A1C' stroke-width='3.5' fill='none'/><path d='M69 72q9 12 18 0' stroke='#5F3A1C' stroke-width='3.5' fill='none'/><path d='M42 86q9 12 18 0' stroke='#5F3A1C' stroke-width='3.5' fill='none'/><path d='M60 86q9 12 18 0' stroke='#5F3A1C' stroke-width='3.5' fill='none'/><ellipse cx='60' cy='30' rx='18' ry='16' fill='#2B2F38' /><ellipse cx='60' cy='34' rx='12' ry='9' fill='#FFFFFF' /><circle cx='55' cy='31' r='2.6' fill='#2B2F38'/><circle cx='65' cy='31' r='2.6' fill='#2B2F38'/><path d='M55 36h10l-5 8z' fill='#F08A24'/><ellipse cx='46' cy='103' rx='13' ry='6' fill='#F08A24' /><ellipse cx='74' cy='103' rx='13' ry='6' fill='#F08A24' /></svg>"
+    },
+    {
+      "id": "r-count-mon",
+      "label": "Mending countdown: 4",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 192'><rect width='240' height='192' fill='#FBF3E2'/><rect x='6' y='6' width='228' height='180' rx='12' fill='none' stroke='#3F74C4' stroke-width='6'/><text x='120' y='42' font-family='Trebuchet MS, Verdana, sans-serif' font-size='22' font-weight='700' text-anchor='middle' fill='#3F74C4'>MENDING IN</text><text x='120' y='146' font-family='Trebuchet MS, Verdana, sans-serif' font-size='92' font-weight='700' text-anchor='middle' fill='#C8452F'>4</text><text x='120' y='174' font-family='Trebuchet MS, Verdana, sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='#3F74C4'>days</text></svg>"
+    },
+    {
+      "id": "r-count-tue",
+      "label": "Mending countdown: 3",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 192'><rect width='240' height='192' fill='#FBF3E2'/><rect x='6' y='6' width='228' height='180' rx='12' fill='none' stroke='#3F74C4' stroke-width='6'/><text x='120' y='42' font-family='Trebuchet MS, Verdana, sans-serif' font-size='22' font-weight='700' text-anchor='middle' fill='#3F74C4'>MENDING IN</text><text x='120' y='146' font-family='Trebuchet MS, Verdana, sans-serif' font-size='92' font-weight='700' text-anchor='middle' fill='#C8452F'>3</text><text x='120' y='174' font-family='Trebuchet MS, Verdana, sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='#3F74C4'>days</text></svg>"
+    },
+    {
+      "id": "r-count-wed",
+      "label": "Mending countdown: 2",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 192'><rect width='240' height='192' fill='#FBF3E2'/><rect x='6' y='6' width='228' height='180' rx='12' fill='none' stroke='#3F74C4' stroke-width='6'/><text x='120' y='42' font-family='Trebuchet MS, Verdana, sans-serif' font-size='22' font-weight='700' text-anchor='middle' fill='#3F74C4'>MENDING IN</text><text x='120' y='146' font-family='Trebuchet MS, Verdana, sans-serif' font-size='92' font-weight='700' text-anchor='middle' fill='#C8452F'>2</text><text x='120' y='174' font-family='Trebuchet MS, Verdana, sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='#3F74C4'>days</text></svg>"
+    },
+    {
+      "id": "r-count-thu",
+      "label": "Mending countdown: 1",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 192'><rect width='240' height='192' fill='#FBF3E2'/><rect x='6' y='6' width='228' height='180' rx='12' fill='none' stroke='#3F74C4' stroke-width='6'/><text x='120' y='42' font-family='Trebuchet MS, Verdana, sans-serif' font-size='22' font-weight='700' text-anchor='middle' fill='#3F74C4'>MENDING IN</text><text x='120' y='146' font-family='Trebuchet MS, Verdana, sans-serif' font-size='92' font-weight='700' text-anchor='middle' fill='#C8452F'>1</text><text x='120' y='174' font-family='Trebuchet MS, Verdana, sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='#3F74C4'>day</text></svg>"
+    },
+    {
+      "id": "r-count-fri",
+      "label": "Mending countdown: 0",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 192'><rect width='240' height='192' fill='#F2B632'/><rect x='6' y='6' width='228' height='180' rx='12' fill='none' stroke='#C8452F' stroke-width='6'/><text x='120' y='46' font-family='Trebuchet MS, Verdana, sans-serif' font-size='22' font-weight='700' text-anchor='middle' fill='#3F74C4'>WOBBERT:</text><text x='120' y='108' font-family='Trebuchet MS, Verdana, sans-serif' font-size='46' font-weight='700' text-anchor='middle' fill='#C8452F'>TODAY!</text><text x='120' y='160' font-family='Trebuchet MS, Verdana, sans-serif' font-size='18' font-weight='400' text-anchor='middle' fill='#3F74C4'>Bring a friend</text></svg>"
+    },
+    {
+      "id": "r-came-back",
+      "label": "Days since last penguin came back",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 150'><rect width='240' height='150' fill='#FBF3E2'/><rect x='6' y='6' width='228' height='138' rx='10' fill='none' stroke='#C8452F' stroke-width='6'/><text x='120' y='40' font-family='Trebuchet MS, Verdana, sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='#C8452F'>DAYS SINCE</text><text x='120' y='62' font-family='Trebuchet MS, Verdana, sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='#C8452F'>ONE CAME BACK</text><rect x='88' y='74' width='64' height='60' rx='6' fill='#2B2F38'/><text x='120' y='122' font-family='Trebuchet MS, Verdana, sans-serif' font-size='50' font-weight='700' text-anchor='middle' fill='#FFFFFF'>0</text></svg>"
+    },
+    {
+      "id": "r-chart-down",
+      "label": "A chart that goes down",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 160'><rect width='240' height='160' fill='#FBF3E2'/><path d='M24 16v120h200' stroke='#2B2F38' stroke-width='4' fill='none'/><path d='M30 30l40 18 40 10 40 28 34 14 30 26' stroke='#C8452F' stroke-width='7' fill='none'/><path d='M206 136l22 2 -12 -20z' fill='#C8452F'/><text x='84' y='40' font-family='Trebuchet MS, Verdana, sans-serif' font-size='16' font-weight='700' text-anchor='middle' fill='#3F74C4'>CONFIDENCE</text><text x='120' y='152' font-family='Trebuchet MS, Verdana, sans-serif' font-size='11' font-weight='400' text-anchor='middle' fill='#2B2F38'>(not to scale)</text></svg>"
     }
   ]
 }

@@ -40,6 +40,12 @@
             "type": "string",
             "maxLength": 80
           },
+          "episode": {
+            "description": "What the scenario is called in lists, such as \"Ep. 2: Return to Sender\". The title stays the job title. Left out, lists show the title.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
           "startRoom": {
             "type": "object",
             "properties": {

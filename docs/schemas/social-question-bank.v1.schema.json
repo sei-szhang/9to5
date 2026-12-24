@@ -75,6 +75,16 @@
               ],
               "additionalProperties": false
             }
+          },
+          "scenarios": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+            },
+            "minItems": 1,
+            "uniqueItems": true,
+            "description": "The ids of the scenarios that use this entry. Left out, every scenario of the world does. A world whose scenarios tell different weeks names them here, so that nobody talks about another week."
           }
         },
         "required": [

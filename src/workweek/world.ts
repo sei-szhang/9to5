@@ -4,6 +4,7 @@ import { compileBlueprint, formatProblem, validateBlueprint, type Blueprint } fr
 import type { WindowConfig } from "../world";
 import { checkAccess, explorableRooms } from "./access-check";
 import { checkWorld, indexPlan } from "./check";
+import { checkScenarioNames, forScenario } from "./scenario-banks";
 import { resolveLayout } from "./furnish";
 import { glbProblem, glbVariants } from "./glb";
 import { loadWorldFiles, type FileReader } from "./load";
@@ -163,7 +164,8 @@ export function loadWorld(reader: FileReader, list: LoadList, options: LoadOptio
   if (!loaded.files || !plan || problems.length > 0) return { world: undefined, problems };
   const played = options.scenario;
   const startRoom = played?.player.startRoom;
-  const files = played ? withPlayerName(loaded.files, played.player) : loaded.files;
+  const own = forScenario(loaded.files, played);
+  const files = played ? withPlayerName(own, played.player) : own;
   problems.push(...checkWorld(files, indexPlan(plan)), ...checkAssets(files, options.asset));
   problems.push(...checkPlayed(files, options.scenario));
   problems.push(...checkImages(files, folderAssetOf(options)));
@@ -180,7 +182,7 @@ export function loadWorld(reader: FileReader, list: LoadList, options: LoadOptio
   return {
     world: {
       files: greeting(files, played),
-      peerBank: loaded.files.dialogueBank,
+      peerBank: own.dialogueBank,
       plan,
       office,
       finishes: resolveFinishes(files),
@@ -244,9 +246,11 @@ export function checkReferences(
       continue;
     }
     const bankDir = dirOf(list.paths.furnishingBank);
-    const links = checkWorld(loaded.files, indexPlan(check.plan));
+    const files = forScenario(loaded.files, v);
+    const links = checkWorld(files, indexPlan(check.plan));
     add(
       [
+        ...checkScenarioNames(loaded.files, pkg.scenarios),
         ...links,
         ...checkObjectives(loaded.files, v.id, v).map((p) => ({
           ...p,

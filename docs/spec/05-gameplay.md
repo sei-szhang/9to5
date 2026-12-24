@@ -76,6 +76,8 @@ A scenario with a `challenge` field (doc 04) is a test with a few lives, played 
 - **Trophy.** Once a path's `finalTask` is answered, right or wrong, its trophy shows a "!". Using
   it asks **End run** or **Keep playing**, and says more PP waits while a path is unfinished. Before
   that it only says the path is not finished.
+- **Path collectibles.** A path's collectible appears once its `finalTask` is answered, to show
+  which paths were finished. Like any collectible it stays found between runs.
 - **The end.** Below the minimum the run is over. It keeps its PP for the record, banks no EP and
   does not beat the scenario. **End run** at a trophy wins. The results open with no walk back to a
   computer: paths finished, right answers, misses, PP and the EP banked, with **Try again** and

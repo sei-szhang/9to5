@@ -73,6 +73,18 @@ describe("Challenge scenarios (SCR-1630)", () => {
     expect(run.over).toBe(true);
   });
 
+  it("lays out a path's collectible only once the path is done, and the trophy brings it", () => {
+    const run = start();
+    expect(run.collected("path-token")).toBe(true);
+    expect(run.takeCollectible("path-token")).toBeUndefined();
+    answer(run, "devon", true);
+    run.abandon(take(run, "sam").id);
+    answer(run, "mira", true);
+    expect(run.collected("path-token")).toBe(false);
+    run.takeTrophy("trophy");
+    expect(run.collections()[0]?.slots[0]?.found).toBe(true);
+  });
+
   it("ends the run at the miss that takes the last life, keeping the PP", () => {
     const run = start();
     answer(run, "devon", true);

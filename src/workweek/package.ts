@@ -228,7 +228,14 @@ const challenge = z.strictObject({
    * once it is answered, the `trophy` (a furnishing placement) ends the run and wins it.
    */
   paths: z
-    .array(z.strictObject({ finalTask: z.string().min(1), trophy: z.string().min(1) }))
+    .array(
+      z.strictObject({
+        finalTask: z.string().min(1),
+        trophy: z.string().min(1),
+        /** A collectible that appears once the path is done, to show which paths were. */
+        collectible: z.string().min(1).optional(),
+      }),
+    )
     .min(1),
 });
 

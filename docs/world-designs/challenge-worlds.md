@@ -42,6 +42,12 @@ out, and a lucky pick would spoil the test.
 The scenarios differ only in the seconds each question gives, never in how hard the questions are:
 difficulty is a matter of who is asked. Each scenario opens the next.
 
+### Collectibles
+
+PP does not tell which paths were played, so each path has a keepsake of its own subject, lying
+beside its trophy once the path is done. It stays in the inventory between runs, like every
+collectible, and taking any trophy picks up the keepsakes of the finished paths.
+
 ### Score and the end
 
 Each right answer pays PP at once, so the PP record is the high score. Once a path's last question

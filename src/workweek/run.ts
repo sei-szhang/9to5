@@ -819,9 +819,17 @@ export class WorkWeekRun {
     this.changed();
   }
 
-  /** True while the collectible is out of the office: picked up in this run. */
+  /**
+   * True while the collectible is not lying in the office: picked up in this run, or the reward of
+   * a Challenge path that is not done yet (SCR-1672).
+   */
   collected(id: string): boolean {
-    return this.picked.has(id);
+    return this.picked.has(id) || this.sealed(id);
+  }
+
+  private sealed(id: string): boolean {
+    const path = this.challenge?.paths.find((p) => p.collectible === id);
+    return path !== undefined && !this.pathDone(path);
   }
 
   /** Every set with its places, for the inventory. */
@@ -840,7 +848,7 @@ export class WorkWeekRun {
   /** Picks up collectible `id`; undefined for none such or one already picked up in this run. */
   takeCollectible(id: string): CollectibleFind | undefined {
     const item = collectiblesOf(this.files.collectibles).find((c) => c.id === id);
-    if (!item || this.picked.has(id)) return undefined;
+    if (!item || this.collected(id)) return undefined;
     const first = !this.record.has(id);
     this.picked.add(id);
     this.record.add(id);
@@ -1189,6 +1197,9 @@ export class WorkWeekRun {
   /** Takes a ready trophy: the Challenge is won and over. False when it is not ready. */
   takeTrophy(placementId: string): boolean {
     if (!this.trophyReady(placementId)) return false;
+    // Finished paths' collectibles come along, so that none is left behind by ending the run.
+    for (const p of this.challenge?.paths ?? [])
+      if (p.collectible !== undefined) this.takeCollectible(p.collectible);
     this.won = true;
     this.changed();
     return true;

@@ -1,0 +1,26 @@
+{
+  "format": "9to5-collectibles",
+  "version": 1,
+  "id": "test-challenge-collectibles",
+  "sets": [
+    {
+      "id": "tokens",
+      "name": "Tokens",
+      "items": [
+        {
+          "id": "path-token",
+          "name": "Path token",
+          "hint": "Beside the trophy.",
+          "flavor": "Proof you got this far.",
+          "imageId": "token",
+          "floorId": "f1-floor",
+          "spaceId": "f1-office-west",
+          "at": [
+            7.3,
+            3
+          ]
+        }
+      ]
+    }
+  ]
+}

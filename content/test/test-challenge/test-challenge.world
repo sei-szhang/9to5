@@ -16,7 +16,8 @@
     "dialogueBank": "lib/dialogue-bank.json",
     "triviaBank": "lib/trivia-bank.json",
     "taskBank": "lib/task-bank.json",
-    "scheduleBank": "lib/schedule-bank.json"
+    "scheduleBank": "lib/schedule-bank.json",
+    "imageBank": "lib/image-bank.json"
   },
   "scenarios": "cfg/scenarios.json",
   "characters": "cfg/characters.json"

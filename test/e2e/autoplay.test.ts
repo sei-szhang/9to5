@@ -1,4 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { Autopilot } from "../../src/game/autopilot";
+import { reachability, stepKey } from "../../src/workweek";
+import { Playtest } from "../helpers/playtest";
 import { toppleAndCo } from "../helpers/topple-and-co";
 import { testWorld } from "../helpers/test-world";
 import { autoPlay } from "../helpers/autoplay";
@@ -11,6 +14,33 @@ describe("auto play", () => {
       const r = autoPlay(toppleAndCo(character));
       expect(r.passed).toEqual(ALL_DAYS);
     });
+
+  it("turns to what it walked to before acting on it (SCR-1595)", () => {
+    const world = testWorld("test-objectives", "nia");
+    const g = new Playtest(world);
+    const turned = new Set<string>();
+    const acts: string[] = [];
+    const pilot = new Autopilot(g.run, {
+      context: () => ({ reachable: reachability(world)(g.run), whereIs: () => undefined }),
+      minute: () => g.state().minute,
+      at: () => true,
+      face: (step) => {
+        const key = stepKey(step);
+        const first = !turned.has(key);
+        turned.add(key);
+        acts.push(first ? "turn" : "act");
+        return first;
+      },
+      walk: () => undefined,
+      walking: () => false,
+      skipTo: () => undefined,
+      teleport: () => undefined,
+      stepOut: () => undefined,
+    });
+    expect(pilot.tick()).toBe("walking");
+    expect(pilot.tick()).toBe("did");
+    expect(acts).toEqual(["turn", "act"]);
+  });
 
   it("leaves out work that no objective needs", () => {
     const { g } = autoPlay(toppleAndCo());

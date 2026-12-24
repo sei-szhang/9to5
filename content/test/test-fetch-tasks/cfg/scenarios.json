@@ -13,10 +13,8 @@
       },
       "character": "alice",
       "intro": {
-        "background": "A short visit to Northwind Logistics to try one thing.",
-        "level": "A test of fetch tasks.",
-        "role": "You are {player}, an Analyst who sits in the west office.",
-        "goal": "Take Devon's errand and deliver the parcel to Mira."
+        "role": "You are {player}, an Analyst in the west office.",
+        "goal": "Deliver the parcel to Mira."
       },
       "config": {
         "setup": "cfg/setup.json",

@@ -26,6 +26,7 @@ const HUD = [
   ".play__corner",
   ".play__clock",
   ".play__start",
+  ".play__hint",
   ".chatwin",
   ".ui-toast",
 ];
@@ -158,6 +159,16 @@ export async function smokeMobile(browser, url, out, errors, timeout) {
       await page.locator(".play__minimap").tap();
       const map = page.getByRole("dialog", { name: "Building map" });
       await map.waitFor({ timeout });
+      // A phone's map opens around the player; the stairs may be off to a side (SCR-1590).
+      // It says so only once its canvas has a size, so wait, then let the whole floor be drawn.
+      await map.getByRole("button", { name: "Whole floor" }).tap({ timeout });
+      await map.getByRole("button", { name: "Zoom in" }).waitFor({ timeout });
+      await page.evaluate(
+        () =>
+          new Promise((done) => {
+            globalThis.requestAnimationFrame(() => globalThis.requestAnimationFrame(done));
+          }),
+      );
       const stairs = await (
         await page.waitForFunction(
           () => {

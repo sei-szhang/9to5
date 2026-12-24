@@ -29,7 +29,7 @@ import {
   toggleEquip,
 } from "../../src/app/worlds/progress";
 import { Playtest } from "../helpers/playtest";
-import { testWorld } from "../helpers/test-world";
+import { longer, testWorld } from "../helpers/test-world";
 
 const world = testWorld("test-perks");
 const collectibles = testWorld("test-collectibles");
@@ -373,7 +373,7 @@ describe("Test: Perks", () => {
   });
 
   it("shuts the doors Hold the Door opened since the reloaded morning", () => {
-    const g = withPerks("hold-the-door");
+    const g = playing(longer(world), "hold-the-door");
     g.endDay();
     const tuesday = g.saves.at(-1)!;
     g.nextDay();

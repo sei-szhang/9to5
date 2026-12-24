@@ -1,3 +1,4 @@
+import { dayCount } from "../../workweek";
 import {
   CHARACTERS_FORMAT,
   isPackageFile,
@@ -135,6 +136,8 @@ export interface WorldSummary {
   /** The class of a built-in world, from its folder under `content/` (SCR-600, SCR-1531). */
   readonly shelf: Shelf;
   readonly floors: number | undefined;
+  /** How many days it is played (SCR-1585); undefined without a setup to play. */
+  readonly days: number | undefined;
   /** The blueprint's building name, when it gives one. */
   readonly building?: string;
   /** The `.world` has scenarios (setups); without them only the blueprint can be played. */
@@ -325,6 +328,11 @@ function elementState(
   return { id: el.id, present: list.length > 0 && list.every((f) => f.present), files: list };
 }
 
+/** How many days a world with a setup is played (SCR-1585). */
+function playedDays(pkg: WorldPackage | undefined): number | undefined {
+  return pkg?.scenarios.length ? dayCount(pkg) : undefined;
+}
+
 /** Floor count and building name of the first present floor plan file. */
 function planInfo(
   blueprint: ElementState,
@@ -407,6 +415,7 @@ export function summarizeWorld(args: {
     source: args.source,
     shelf: args.shelf ?? "test",
     floors,
+    days: playedDays(pkg),
     ...building,
     hasSetup: (pkg?.scenarios.length ?? 0) > 0,
     scenarios: pkg?.scenarios.map((v) => ({ id: v.id, name: scenarioLabel(v) })) ?? [],

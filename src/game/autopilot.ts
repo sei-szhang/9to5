@@ -26,6 +26,8 @@ export interface AutoBody {
   at(step: PlanStep): boolean;
   /** Starts (or finishes) walking to where the step happens. */
   walk(step: PlanStep): void;
+  /** Turns to what the step is done with; true when the character had to turn. */
+  face?(step: PlanStep): boolean;
   /** Still on the way. */
   walking(): boolean;
   /** Jumps the clock forward to a time of today. */
@@ -84,7 +86,8 @@ export class Autopilot {
       this.body.skipTo(step.until);
       return "waited";
     }
-    if (!this.body.at(step)) return this.head(step, key);
+    const getting = this.arrive(step, key);
+    if (getting) return getting;
     if (step.kind === "room" && step.action.type === "meeting") {
       const m = this.run.meeting(step.action.meetingId);
       if (m && this.body.minute() < minutesOf(m.start)) {
@@ -96,6 +99,13 @@ export class Autopilot {
     else this.after(step);
     this.current = "";
     return "did";
+  }
+
+  /** Gets to a step and turns to it; undefined once it can be done. */
+  private arrive(step: PlanStep, key: string): TickResult | undefined {
+    if (!this.body.at(step)) return this.head(step, key);
+    // The turn gets a tick of its own, so that it is seen (SCR-1595).
+    return this.body.face?.(step) ? "walking" : undefined;
   }
 
   /** Walks toward a step, giving up on it for a while when walking does not get there. */

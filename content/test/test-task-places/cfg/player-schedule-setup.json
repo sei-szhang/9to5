@@ -40,30 +40,6 @@
       ],
       "meetingsToSelect": 0,
       "meetingCandidates": []
-    },
-    {
-      "day": "tue",
-      "emails": [],
-      "meetingsToSelect": 0,
-      "meetingCandidates": []
-    },
-    {
-      "day": "wed",
-      "emails": [],
-      "meetingsToSelect": 0,
-      "meetingCandidates": []
-    },
-    {
-      "day": "thu",
-      "emails": [],
-      "meetingsToSelect": 0,
-      "meetingCandidates": []
-    },
-    {
-      "day": "fri",
-      "emails": [],
-      "meetingsToSelect": 0,
-      "meetingCandidates": []
     }
   ]
 }

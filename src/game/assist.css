@@ -93,3 +93,7 @@
     background: color-mix(in srgb, var(--color-focus) 30%, transparent);
   }
 }
+/* The banner waits while the pop-up says the same. */
+.play:has(.ww-hintpop) .play__assist {
+  display: none;
+}

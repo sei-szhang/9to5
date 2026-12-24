@@ -410,7 +410,7 @@ function SocialPanel(props: {
       {count < cap ? (
         <button
           type="button"
-          class="computer__button"
+          class="computer__button ui-button--go"
           data-testid="social-test"
           onClick={() => {
             askQuestion({ kind: "social", colleagueId });

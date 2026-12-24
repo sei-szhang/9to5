@@ -97,6 +97,11 @@ export function sessionBody(
       if (step.kind === "colleague") session.pauseColleague(step.colleagueId);
       session.goTo(t.floorId, t.walkTo);
     },
+    face: (step) => {
+      // A room step is done by being in the room: there is nothing to look at.
+      const t = step.kind === "room" ? undefined : target(session, scene, step);
+      return t !== undefined && session.facePoint(t.near);
+    },
     walking: () => session.walking,
     skipTo: (to) => {
       session.advanceClockTo(to);

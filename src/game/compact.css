@@ -220,18 +220,19 @@
 
   /* Top right: a small minimap with the camera buttons two by two. */
   .play__corner {
+    /* Wide enough for the four camera buttons in a row (SCR-1592). */
+    --corner: max(7rem, calc(104px / var(--ui-scale, 1)));
     top: 2px;
     right: var(--space-2);
-    width: 7rem;
+    width: var(--corner);
   }
   .play__minimap {
-    width: 7rem;
-    height: 7rem;
+    width: var(--corner);
+    height: var(--corner);
   }
   .play__icons {
-    display: grid;
-    grid-template-columns: repeat(2, auto);
-    justify-content: end;
+    flex-wrap: wrap;
+    justify-content: flex-end;
     gap: 2px;
   }
   .play__icon-button {
@@ -282,12 +283,8 @@
     width: min(26rem, calc(100% - 2 * var(--space-2)));
     height: min(12rem, 35%);
   }
-  /* Above the joystick's height, which also clears a notice at the bottom right. */
   .play__hint {
-    bottom: calc(
-      (112px * var(--ui-joystick, 1) + (1.75rem + 3 * var(--space-2)) * var(--ui-bl, 1)) /
-        var(--ui-scale, 1)
-    );
+    bottom: calc(1.75rem + var(--space-2) + var(--space-1));
     width: max-content;
     max-width: 90%;
     text-align: center;
@@ -302,6 +299,12 @@
     height: 112px;
   }
   /* In first person the chat window and the hint keep clear of the joystick. */
+  .play:has(.play__joystick) .play__hint {
+    left: max(
+      var(--clock-left) + var(--clock-width) / 2,
+      112px * var(--ui-joystick, 1) / var(--ui-scale, 1) + 2 * var(--space-2) + 4.5rem
+    );
+  }
   .play:has(.play__joystick) .chatwin {
     left: calc(112px * var(--ui-joystick, 1) / var(--ui-scale, 1) + 2 * var(--space-2));
     width: min(
@@ -357,9 +360,30 @@
   .ww-cal__strip {
     height: 2.875rem;
   }
+  /* The map gets the room: one line for the floor and search, status beside exploring. */
   .play__map {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    gap: var(--space-1) var(--space-2);
+    padding: var(--space-1);
+  }
+  .play__map > :is(.play__map-head, .play__map-body, .ui-legend) {
+    grid-column: 1 / -1;
+  }
+  .play__map > .play__map-explored {
+    grid-column: 2;
+  }
+  .play__map-head {
+    flex-wrap: nowrap;
     gap: var(--space-2);
-    padding: var(--space-2);
+  }
+  .play .play__map-head .play__map-search {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+  }
+  .play__map .ui-legend {
+    gap: 0 var(--space-2);
   }
   .play .play__map-search {
     padding: 2px var(--space-2);
@@ -425,6 +449,34 @@
   }
 }
 
+/* A sideways phone: the map takes the height, with everything about it in a column beside it. */
+@media (max-height: 30rem) {
+  .play .play__map {
+    grid-template-columns: minmax(0, 1fr) 14rem;
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    align-content: start;
+  }
+  .play .play__map > .play__map-body {
+    grid-column: 1;
+    grid-row: 1 / -1;
+  }
+  .play .play__map > :is(.play__map-head, .play__map-access, .play__map-explored, .ui-legend) {
+    grid-column: 2;
+    align-self: start;
+  }
+  .play .play__map > .ui-legend {
+    max-height: 100%;
+    overflow: auto;
+  }
+  .play .play__map-head {
+    flex-wrap: wrap;
+  }
+  .play .play__map-head :is(.play__map-floors, .play__map-search) {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+}
+
 /* A sideways phone: a game window keeps its title bar and margins thin, so that the game fits
    between the popup lines without scrolling (SCR-962). */
 @media (max-height: 30rem) {
@@ -474,10 +526,17 @@
     -webkit-line-clamp: 2;
   }
 }
-/* An upright phone shortens the clock bar to leave the corner to notices, which are slim there. */
+/* An upright phone runs the clock bar to the right edge, and ends it short of a notice while one
+   stands there (SCR-1593). */
 @media (max-width: 40rem) and (orientation: portrait) {
   .play {
+    --clock-width: calc(100% - var(--clock-left) - var(--space-2));
+  }
+  .app:has(.ui-toast) .play {
     --clock-width: min(12rem, calc(100% - var(--clock-left) - var(--space-4)));
+  }
+  .app:has(.ui-toast) .play__clock-pct {
+    display: none;
   }
   .app:has(.play) .ui-toast {
     gap: var(--space-1);

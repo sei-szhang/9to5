@@ -38,6 +38,10 @@
   z-index: 5;
 }
 
+.play__assist button {
+  flex: none;
+}
+
 /* A hint keeps the bar that says what to click in view, under it. */
 .play:has(.play__hint) .play__assist {
   bottom: 7rem;
@@ -45,8 +49,10 @@
 
 /* Phones: just above the clock, under the chat window. */
 @media (max-width: 40rem), (max-height: 30rem) {
-  .play__assist,
-  .play:has(.play__hint) .play__assist {
+  .play__assist {
     bottom: calc(1.75rem + 2 * var(--space-2));
+  }
+  .play:has(.play__hint) .play__assist {
+    bottom: calc(1.75rem + 3 * var(--space-2) + 24px / var(--ui-scale, 1));
   }
 }

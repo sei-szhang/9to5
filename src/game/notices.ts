@@ -54,9 +54,10 @@ export function useNoticePlacement(scales: string): void {
     const place = (): void => {
       const menu = find(".play__start");
       if (!menu) return;
-      const bars = [find(".play__clock"), find(".play__assist")].flatMap((el) =>
-        el ? [el.getBoundingClientRect()] : [],
-      );
+      const bars = [".play__clock", ".play__assist", ".play__hint"].flatMap((s) => {
+        const el = find(s);
+        return el ? [el.getBoundingClientRect()] : [];
+      });
       // Offsets of a zoomed element are zoomed too, so they are written unzoomed.
       const zoom = Number(getComputedStyle(toasts).getPropertyValue("zoom")) || 1;
       const at = placeNotices(
@@ -74,7 +75,8 @@ export function useNoticePlacement(scales: string): void {
     const sizes = new ResizeObserver(place);
     const watch = (): void => {
       sizes.disconnect();
-      for (const s of [".play__start", ".play__clock", ".play__assist", ".play__joystick"]) {
+      const parts = [".play__start", ".play__clock", ".play__assist", ".play__hint"];
+      for (const s of [...parts, ".play__joystick"]) {
         const el = find(s);
         if (el) sizes.observe(el);
       }

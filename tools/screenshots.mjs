@@ -316,7 +316,7 @@ try {
   await page.locator(".mg").first().waitFor();
   // The "New mail" notice would cover the game: wait for it to go.
   await page.getByText(/^New mail:/).waitFor({ state: "hidden" });
-  await page.getByRole("button", { name: /^Start \(/ }).click();
+  await page.getByTestId("game-start").click();
   await shot(page, "minigame", { of: page.locator(".computer__screen--task"), width: 700 });
   await esc(page);
   await esc(page);

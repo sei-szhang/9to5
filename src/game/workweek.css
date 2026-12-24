@@ -7,10 +7,10 @@
   flex: none;
   width: 2rem;
   height: 2rem;
-  border: 1px solid var(--color-line-strong);
+  border: 1px solid var(--color-accent);
   border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: var(--color-ink);
+  background: var(--color-accent-soft);
+  color: var(--color-button-ink);
 }
 .mailicon__dot {
   position: absolute;
@@ -405,7 +405,8 @@
   cursor: pointer;
 }
 .ww-chip--on {
-  background: color-mix(in srgb, var(--color-ink) 12%, transparent);
+  background: var(--color-accent-soft);
+  color: var(--color-button-ink);
   font-weight: 700;
 }
 .ww-tasks__diff {
@@ -749,14 +750,16 @@
 }
 .ww-cal__day {
   padding: 2px var(--space-2);
-  border: 1px solid var(--color-line-strong);
+  border: 1px solid var(--color-accent);
   border-radius: var(--radius-md);
   background: transparent;
   color: inherit;
+  font: 600 var(--text-sm) / 1.4 var(--font-sign);
   cursor: pointer;
 }
 .ww-cal__day.is-on {
-  background: var(--color-line);
+  background: var(--color-accent-soft);
+  color: var(--color-button-ink);
 }
 .ww-cal__day.is-today,
 .ww-cal__label.is-today {
@@ -1035,6 +1038,18 @@
   flex: none;
 }
 
+/* Play again and Practice: centered, at the foot of the window (SCR-1552). */
+.ww-bottom {
+  display: flex;
+  justify-content: center;
+  margin: auto 0 0;
+  padding-top: var(--space-3);
+}
+.ww-panel__body:has(> .ww-bottom) {
+  display: flex;
+  flex-direction: column;
+}
+
 .ww-object__actions {
   display: flex;
   flex-wrap: wrap;
@@ -1046,4 +1061,9 @@
   padding: 0;
   font: inherit;
   cursor: pointer;
+}
+
+/* A Sudoku not yet started has only its button, centered like every game's. */
+.ww-sudoku-wrap > .mg__start {
+  align-self: center;
 }

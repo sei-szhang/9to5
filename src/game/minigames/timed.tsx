@@ -18,23 +18,11 @@ import { Rng } from "../../core";
 import { Character } from "../Character";
 import { useGameSound } from "../sound/context";
 import { useCloseLock } from "../close-lock";
+import { StartButton } from "./StartButton";
 import { TimerBar } from "./TimerBar";
 import { useGameKeys, useHelpUseless, useSaved, useTicker, type GameProps } from "./shared";
 
 const percent = (share: number): string => `${String(Math.round(share * 1000) / 10)}%`;
-
-function Start(props: { readonly onStart: () => void; readonly label: string }): JSX.Element {
-  const play = useGameSound();
-  const start = (): void => {
-    play("start");
-    props.onStart();
-  };
-  return (
-    <button type="button" class="computer__button mg__big" onClick={start}>
-      {props.label}
-    </button>
-  );
-}
 
 /** The email on its way to the end of the belt; swipe it left or right to file it. */
 function Belt(props: {
@@ -98,7 +86,7 @@ function FileButtons(props: { readonly onFile: (urgent: boolean) => void }): JSX
     <div class="mg__row">
       <button
         type="button"
-        class="computer__button mg__big"
+        class="computer__button ui-button--control mg__big"
         onClick={() => {
           props.onFile(true);
         }}
@@ -107,7 +95,7 @@ function FileButtons(props: { readonly onFile: (urgent: boolean) => void }): JSX
       </button>
       <button
         type="button"
-        class="computer__button mg__big"
+        class="computer__button ui-button--control mg__big"
         onClick={() => {
           props.onFile(false);
         }}
@@ -160,8 +148,8 @@ export function InboxSort(props: GameProps<"inbox-sort">): JSX.Element {
   const email = level.emails[s.answers.length];
   if (!s.started) {
     return (
-      <Start
-        label={`Start (${String(level.emails.length)} emails)`}
+      <StartButton
+        class="mg__start"
         onStart={() => {
           set({ ...s, started: true });
         }}
@@ -207,6 +195,25 @@ function LevelBar(props: {
   return <TimerBar left={seconds - t} total={seconds} bonus={bonus} label="left" />;
 }
 
+/** Start, then the stapler itself. */
+function StaplerButton(props: {
+  readonly started: boolean;
+  readonly onStart: () => void;
+  readonly onPress: () => void;
+}): JSX.Element {
+  if (!props.started) return <StartButton onStart={props.onStart} />;
+  // Pointer down, not click: the press counts the moment the finger lands.
+  return (
+    <button
+      type="button"
+      class="computer__button ui-button--control mg__big"
+      onPointerDown={props.onPress}
+    >
+      Staple!
+    </button>
+  );
+}
+
 /** A marker sweeps a bar; staple while it is in the green zone. */
 export function StaplerTiming(props: GameProps<"stapler-timing">): JSX.Element {
   const { level, helped } = props;
@@ -214,6 +221,7 @@ export function StaplerTiming(props: GameProps<"stapler-timing">): JSX.Element {
   const goal = staplerTargets(level);
   const presses = staplerPresses(level, helped, s.times);
   const hits = presses.filter((p) => p.hit).length;
+  useCloseLock(s.started && !props.over);
   const running = s.started && !props.waiting && !props.over;
   useTicker(running, (dt) => {
     const t = s.t + dt;
@@ -272,10 +280,13 @@ export function StaplerTiming(props: GameProps<"stapler-timing">): JSX.Element {
       >
         {stapled === undefined ? "" : stapled ? "✓ Ka-chunk!" : "✗ Missed"}
       </p>
-      {/* Pointer down, not click: the press counts the moment the finger lands. */}
-      <button type="button" class="computer__button mg__big" onPointerDown={press}>
-        {s.started ? "Staple!" : "Start"}
-      </button>
+      <StaplerButton
+        started={s.started}
+        onPress={press}
+        onStart={() => {
+          set({ ...s, started: true });
+        }}
+      />
       <LevelBar seconds={goal.seconds} t={s.t} bonus={props.bonus} />
     </>
   );
@@ -406,7 +417,6 @@ export function MeetingMemory(props: GameProps<"meeting-memory">): JSX.Element {
     moved: [],
   }));
   useCloseLock(s.started && !props.over);
-  useCloseLock(s.started && !props.over);
   const card = (i: number): number => s.order[i] ?? 0;
   const mismatch = s.open.length === 2;
   useMemoryClock(props, s, set, pairs);
@@ -428,8 +438,8 @@ export function MeetingMemory(props: GameProps<"meeting-memory">): JSX.Element {
   };
   if (!s.started && !props.over) {
     return (
-      <Start
-        label={`Start (${String(pairs)} pairs)`}
+      <StartButton
+        class="mg__start"
         onStart={() => {
           set({ ...s, started: true, peek: level.preview ?? 0 });
         }}
@@ -509,7 +519,7 @@ function Hall(props: {
       <div class="mg__cup" style={{ left: laneAt(props.lane) }}>
         ☕
       </div>
-      {props.onStart ? <Start label="Start" onStart={props.onStart} /> : null}
+      {props.onStart ? <StartButton onStart={props.onStart} /> : null}
     </div>
   );
 }
@@ -572,7 +582,7 @@ export function CoffeeRun(props: GameProps<"coffee-run">): JSX.Element {
       <div class="mg__row">
         <button
           type="button"
-          class="computer__button mg__big"
+          class="computer__button ui-button--control mg__big"
           aria-label="Move left"
           onPointerDown={() => {
             steer(-1);
@@ -582,7 +592,7 @@ export function CoffeeRun(props: GameProps<"coffee-run">): JSX.Element {
         </button>
         <button
           type="button"
-          class="computer__button mg__big"
+          class="computer__button ui-button--control mg__big"
           aria-label="Move right"
           onPointerDown={() => {
             steer(1);

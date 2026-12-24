@@ -173,7 +173,11 @@ Expiry and abandonment pay nothing.
 - **Repeatable minigames** (`repeatable`): the Inbox offer says **Play** and opens the game at once.
   A finished (not abandoned) attempt offers **Play again** (on the offer and in its window) until the deadline and
   before 17:00, with a newly drawn puzzle and shuffle. Each play pays and counts again; while a
-  replay is open the task counts as not finished.
+  replay is open the task counts as not finished. **Abandon** ends the replays and says "Abandoned";
+  what was earned before is kept.
+- **Retry after Abandon** (`retryAfterAbandon`, a minigame): an abandoned attempt is taken back, so
+  the task is offered again (mail and colleague) with a new puzzle; an abandoned replay leaves
+  **Play again**. Not for a task taken in a meeting.
 - **Chains and epics:** a task with `requires` cannot be accepted until those are finished (any
   result). An epic groups tasks; it pays its reward once when all are finished. The list shows an
   epic heading with progress once one of its tasks was accepted, the others as "Locked" or "Open",
@@ -261,9 +265,14 @@ corners free: the player, the minimap, the clock and the side controls stay visi
 dimming. A window wider than tall, on a desktop or a phone held sideways, puts the text and buttons
 in a column beside the board. The time bar stays at the bottom when a window has to scroll.
 
+**Start.** Every game first shows one **Start** button naming the level's difficulty; no seconds or
+counts. A game that can be handed in unfinished has **Submit** (Copier Jam and Calendar Tetris
+included). **Play again** sits centered at the foot of the window.
+
 **Leaving.** Before **Start** the window can be closed. Once a game's clock runs it cannot: it is
-finished or given up. **Abandon** ends it for good; abandoning a replay keeps what was earned before
-and offers no further replay.
+finished or abandoned. **Abandon** (a hold button) ends it for good; abandoning a replay keeps what
+was earned before and offers no further replay. A task with `retryAfterAbandon` (§4) can be taken
+again.
 
 **A world's own words** (`minigameText` in the setup, doc 04): a title and one line for a game,
 shown above its board wherever it is started (mail, colleague, object or meeting). The levels and

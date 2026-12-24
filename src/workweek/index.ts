@@ -84,6 +84,7 @@ export {
 export * from "./tasklist";
 export * from "./meetings";
 export * from "./help";
+export * from "./questions";
 export {
   departures,
   stopPoint,

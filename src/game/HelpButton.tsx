@@ -23,53 +23,87 @@ export function HelpButton(props: {
     setOpen(open);
     props.onAsking?.(open);
   };
-  const h = props.free ? { ready: true, minutesLeft: 0 } : run.help;
-  const two = !props.free && run.helpCharges > 1;
-  const label = `${props.label ?? "Help"}${two && run.help.ready ? ` ×${String(run.help.charges)}` : ""}`;
+  const h = props.free ? { ready: true, recharge: [] as readonly number[] } : run.help;
+  const charges = props.free ? 1 : run.helpCharges;
+  const label = props.label ?? "Help";
   const cool = `${(run.helpCooldownMinutes / 60).toFixed(run.helpCooldownMinutes % 60 === 0 ? 0 : 1)} h`;
   if (asking && h.ready) {
     return (
-      <div class="ww-help__confirm" role="alertdialog" aria-label="Confirm help">
-        <p>
-          <strong>Use help?</strong> {props.effect}
-          {props.free ? null : ` Cost: help is unavailable for ${cool} of game time afterwards.`}
-        </p>
-        <button
-          type="button"
-          class="computer__button ww-offer__accept"
-          data-testid="help-confirm"
-          onClick={() => {
-            setAsking(false);
-            props.onConfirm();
-          }}
-        >
-          Use help
-        </button>{" "}
-        <button
-          type="button"
-          class="computer__button"
-          onClick={() => {
-            setAsking(false);
-          }}
-        >
-          Cancel
-        </button>
-      </div>
+      <Confirm
+        effect={props.effect}
+        cost={
+          props.free ? undefined : `Cost: help is unavailable for ${cool} of game time afterwards.`
+        }
+        onUse={() => {
+          setAsking(false);
+          props.onConfirm();
+        }}
+        onCancel={() => {
+          setAsking(false);
+        }}
+      />
     );
   }
+  // One button for each help held: the ready ones first, each used one with its time to go.
+  const ready = charges - h.recharge.length;
   return (
-    <button
-      type="button"
-      class="computer__button ww-help"
-      data-testid="help-button"
-      disabled={!props.active || !h.ready}
-      title={h.ready ? props.effect : `Help is ready in ${hoursLeft(h.minutesLeft)}`}
-      onClick={() => {
-        setAsking(true);
-      }}
-    >
-      {h.ready ? label : `${label} (ready in ${hoursLeft(h.minutesLeft)})`}
-    </button>
+    <span class="ww-helps">
+      {Array.from({ length: ready }, (_, i) => (
+        <button
+          key={i}
+          type="button"
+          class="computer__button ww-help"
+          data-testid={i === 0 ? "help-button" : "help-button-spare"}
+          disabled={!props.active}
+          title={props.effect}
+          onClick={() => {
+            setAsking(true);
+          }}
+        >
+          {label}
+        </button>
+      ))}
+      {h.recharge.map((wait, i) => (
+        <button
+          key={ready + i}
+          type="button"
+          class="computer__button ww-help"
+          data-testid="help-button-used"
+          disabled
+          title={`${label} is ready in ${hoursLeft(wait)}`}
+        >
+          {label} (ready in {hoursLeft(wait)})
+        </button>
+      ))}
+    </span>
+  );
+}
+
+/** Says what help does and costs before it is spent. */
+function Confirm(props: {
+  readonly effect: string;
+  readonly cost: string | undefined;
+  readonly onUse: () => void;
+  readonly onCancel: () => void;
+}): JSX.Element {
+  return (
+    <div class="ww-help__confirm" role="alertdialog" aria-label="Confirm help">
+      <p>
+        <strong>Use help?</strong> {props.effect}
+        {props.cost === undefined ? null : ` ${props.cost}`}
+      </p>
+      <button
+        type="button"
+        class="computer__button ww-offer__accept"
+        data-testid="help-confirm"
+        onClick={props.onUse}
+      >
+        Use help
+      </button>{" "}
+      <button type="button" class="computer__button" onClick={props.onCancel}>
+        Cancel
+      </button>
+    </div>
   );
 }
 

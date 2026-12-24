@@ -36,6 +36,7 @@ import {
   typeLabel,
 } from "../workweek";
 
+import { askQuestion } from "./ask";
 import { useRun } from "./ww-hooks";
 export { PausedContext, useModalKeys, useRun } from "./ww-hooks";
 
@@ -559,6 +560,24 @@ function TaskFilterBar(props: {
   );
 }
 
+/** The way into an active quiz or game from its row. */
+function OpenTask({ run, attempt: a, onOpen }: Parameters<typeof TaskRow>[0]): JSX.Element {
+  // A quiz is asked right over the list; elsewhere the row opens its window, which says where.
+  const askHere = a.trivia !== undefined && run.placeToGo(a) === undefined;
+  return (
+    <button
+      type="button"
+      class="computer__button"
+      onClick={() => {
+        if (askHere) askQuestion({ kind: "trivia", attemptId: a.id });
+        else onOpen(a.id);
+      }}
+    >
+      {askHere ? "Start" : "Open"}
+    </button>
+  );
+}
+
 function TaskRow(props: {
   readonly run: WorkWeekRun;
   readonly attempt: TaskAttempt;
@@ -592,17 +611,7 @@ function TaskRow(props: {
               {unlocks.join(", ")}
             </span>
           ) : null}
-          {a.status === "active" && desk ? (
-            <button
-              type="button"
-              class="computer__button"
-              onClick={() => {
-                props.onOpen(a.id);
-              }}
-            >
-              Open
-            </button>
-          ) : null}
+          {a.status === "active" && desk ? <OpenTask {...props} /> : null}
         </div>
       </th>
       <td>

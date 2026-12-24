@@ -5,6 +5,7 @@
   "questions": [
     {
       "id": "late-deadline",
+      "seconds": 45,
       "question": "Your colleague asks: \"The deadline just moved up a day. Can you cover for me?\"",
       "answers": [
         {

@@ -272,6 +272,11 @@
             ],
             "additionalProperties": false
           },
+          "seconds": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 120
+          },
           "scenarios": {
             "type": "array",
             "items": {

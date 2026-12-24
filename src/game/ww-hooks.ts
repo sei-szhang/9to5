@@ -1,3 +1,4 @@
+import { closeLocked, overlayEsc } from "./close-lock";
 import { isKey } from "./keybindings";
 import { createContext } from "preact";
 import { useContext, useEffect, useReducer, useRef } from "preact/hooks";
@@ -30,8 +31,13 @@ export function useModalKeys(onClose: () => void): void {
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
       if (paused.current) return;
+      // Space or Enter held on a hold button has to reach it.
+      const hold = e.target instanceof Element && e.target.closest(".ui-hold") !== null;
+      if (hold && (e.key === "Enter" || e.key === " ")) return;
       e.stopImmediatePropagation();
-      if (isKey(e, "cancel")) close.current();
+      if (!isKey(e, "cancel")) return;
+      if (overlayEsc.current) overlayEsc.current();
+      else if (!closeLocked()) close.current();
     };
     window.addEventListener("keydown", onKey, { capture: true });
     return () => {

@@ -79,6 +79,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
     lead: "Click a colleague to talk, or press Enter to chat.",
     points: [
       "Work talk: each bar shows the chance to gain (▲) or lose (▼) Reputation.",
+      "Questions are timed: no answer picks one at random. Abandon is the only way out.",
       "Test social interaction: a type gains most in the colors it shows.",
       "With an AI model, one chat a day with each also counts.",
     ],

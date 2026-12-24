@@ -76,7 +76,7 @@ export function CharacterSheet(props: {
   const { player, run, stats } = props;
   const [tab, setTab] = useState<SheetTab>("identity");
   const collects = (run?.collections().length ?? 0) > 0;
-  const perks = sellablePerks(run);
+  const perks = treePerks(run);
   const tabs = SHEET_TABS.filter(
     (t) => (t.id !== "collectibles" || collects) && (t.id !== "perks" || perks.length > 0),
   );
@@ -94,10 +94,7 @@ export function CharacterSheet(props: {
             <h2 data-testid="sheet-name">{player.name}</h2>
             {player.title ? <p class="play__dialog-sub charsheet__title">{player.title}</p> : null}
           </div>
-          <HelpCooldown
-            remainingMin={run?.help.minutesLeft ?? 0}
-            totalMin={run?.helpCooldownMinutes ?? HELP_BAR_MINUTES}
-          />
+          <RunHelp run={run} />
         </header>
         <div class="charsheet__tabs" role="tablist" aria-label="Character sheet sections">
           {tabs.map((t) => (
@@ -131,9 +128,22 @@ export function CharacterSheet(props: {
   );
 }
 
+/** The run's help charges, or one ready one without a run. */
+function RunHelp({ run }: { readonly run: WorkWeekRun | undefined }): JSX.Element {
+  return (
+    <HelpCooldown
+      charges={run?.helpCharges ?? 1}
+      recharge={run?.help.recharge ?? []}
+      totalMin={run?.helpCooldownMinutes ?? HELP_BAR_MINUTES}
+    />
+  );
+}
+
 /** The perks of the world's tree; none without a run or with perks off (SCR-1291). */
-function sellablePerks(run: WorkWeekRun | undefined): readonly OfferedPerk[] {
-  return run?.files.perks?.enabled ? offeredPerks(run.files.perks) : [];
+function treePerks(run: WorkWeekRun | undefined): readonly OfferedPerk[] {
+  const config = run?.files.perks;
+  // A world may also give everyone every perk without selling any: they show as enabled.
+  return config && (config.enabled || config.all === "enabled") ? offeredPerks(config) : [];
 }
 
 /** The Identity tab: person attributes, EP, PP, the Reputation bar and social capital. */
@@ -244,30 +254,44 @@ const SHEET_TABS: readonly { id: SheetTab; label: string }[] = [
 const HELP_BAR_MINUTES = 120;
 
 /**
- * Task Help Request cooldown, top right: a bar shaded by the fraction of the cooldown still left
- * (empty = ready). The bar spans the scenario's whole cooldown (1 to 8 hours).
+ * Task Help Request cooldown, top right: one bar for each help the player can hold, shaded by the
+ * share of its cooldown still left (empty = ready). A bar spans the scenario's cooldown (1 to 8 h).
  */
 export function HelpCooldown(props: {
-  readonly remainingMin: number;
+  readonly charges: number;
+  /** Minutes until each used charge is back, the next one first. */
+  readonly recharge: readonly number[];
   readonly totalMin: number;
 }): JSX.Element {
-  const f = Math.min(1, Math.max(0, props.remainingMin / props.totalMin));
+  const ready = props.charges - props.recharge.length;
+  const waits = [...Array.from({ length: ready }, () => 0), ...props.recharge];
   return (
-    <div class="helpcd" data-testid="help-status" data-remaining={String(props.remainingMin)}>
+    <div
+      class="helpcd"
+      data-testid="help-status"
+      data-remaining={String(ready > 0 ? 0 : (props.recharge[0] ?? 0))}
+    >
       <span class="helpcd__label">Task Help Request</span>
-      <div
-        class="helpcd__bar"
-        role="meter"
-        aria-label="Task Help Request cooldown"
-        aria-valuemin={0}
-        aria-valuemax={props.totalMin}
-        aria-valuenow={Math.min(props.remainingMin, props.totalMin)}
-      >
-        <div class="helpcd__shade" style={{ width: `${String(Math.round(f * 100))}%` }} />
-      </div>
-      <span class="helpcd__text">
-        {props.remainingMin <= 0 ? "Ready" : `${String(Math.ceil(props.remainingMin))} min left`}
-      </span>
+      {waits.map((wait, i) => (
+        <div key={i} class="helpcd__charge">
+          <div
+            class="helpcd__bar"
+            role="meter"
+            aria-label="Task Help Request cooldown"
+            aria-valuemin={0}
+            aria-valuemax={props.totalMin}
+            aria-valuenow={Math.min(wait, props.totalMin)}
+          >
+            <div
+              class="helpcd__shade"
+              style={{ width: `${String(Math.round(Math.min(1, wait / props.totalMin) * 100))}%` }}
+            />
+          </div>
+          <span class="helpcd__text">
+            {wait <= 0 ? "Ready" : `${String(Math.ceil(wait))} min left`}
+          </span>
+        </div>
+      ))}
     </div>
   );
 }

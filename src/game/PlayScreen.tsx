@@ -11,6 +11,7 @@ import "./play.css";
 import { FloorMap } from "./FloorMap";
 import type { ObjectAction } from "./object-info";
 import { aiContext, officeContext, type AiContext, type AiLine } from "./ai-chat";
+import { closeLocked } from "./close-lock";
 import { ComputerScreen, type ChatPort } from "./ComputerScreen";
 import { menuApps } from "./menu-apps";
 import {
@@ -2008,7 +2009,8 @@ function DayAndComputer(props: {
             const now = latest.current;
             if (isMeetingModal(now.ww.modal) || now.recap.dayEnd !== undefined) return;
             now.ww.setComputer(false);
-            now.ww.setModal({ t: "calendar", meetingId });
+            // A notice must not take the window of a question or game under way.
+            if (!closeLocked()) now.ww.setModal({ t: "calendar", meetingId });
           }}
           llmOn={props.chat?.available === true}
           hintMark={props.hintMark}

@@ -282,6 +282,8 @@ export interface SocialQuestion {
   readonly answers: readonly SocialAnswer[];
   /** The scenarios that ask it; left out, all of them (SCR-1520). */
   readonly scenarios?: readonly string[];
+  /** Seconds to answer; left out, by how much there is to read. */
+  readonly seconds?: number;
 }
 
 /** `9to5-social-question-bank` (SCR-160). */

@@ -45,6 +45,7 @@ import {
   type FloorModel,
   type SpawnPoint,
   withBuildingPois,
+  roomLine,
 } from "../world";
 import type { ChatSpot } from "./chat";
 import {
@@ -1524,9 +1525,7 @@ export class GameSession {
 
   private hud(near: ConnectorZone | undefined): HudState {
     const room = this.sim.currentRoom();
-    const roomLabel = room
-      ? [room.label, room.name].filter(Boolean).join(" · ") || undefined
-      : undefined;
+    const roomLabel = room ? roomLine(room.label, room.name) || undefined : undefined;
     const stats = this.renderer.stats();
     return {
       floorName: this.sim.model.name,

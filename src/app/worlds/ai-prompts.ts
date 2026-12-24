@@ -19,6 +19,7 @@ export const RULES: Readonly<Partial<Record<string, readonly string[]>>> = {
     "Spaces do not overlap each other or a void.",
     "Ids are unique. Each floor and everything on it starts with that floor's f<number>- prefix, stairs and elevators with the first floor they serve, the building with fb-.",
     'A space "name" is unique on its floor and includes the room number in its "label".',
+    'Give each room a "label" (its number, else its name): the sign beside its door.',
     'An "elevator-door" joins the car (the space holding the elevator stop) to a space on the same floor.',
     'A stairs stop is inside a space of "type" "stair". The game draws the steps.',
     "Every space is reachable from a start with all doors open. Locks do not go in the blueprint; the Access element of the Manifest has them.",

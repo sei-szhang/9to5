@@ -66,6 +66,9 @@ with how and when each opens; the points per day; the ending.
 
 ## The building
 
+- **Give every room a sign.** Set each room's `label` in the blueprint: its room number, or else its
+  name. The game shows it beside the door, and a room without one has no sign. Stairs, elevators and
+  corridors need none.
 - **A loop is better than a dead end.** With two ways to a room, walking feels like exploring. A
   small floor needs only one corridor around a few inner rooms.
 - **Give each floor its own colors** and each important room one large thing you recognize from the

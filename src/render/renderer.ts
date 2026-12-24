@@ -2,6 +2,7 @@ import * as THREE from "three";
 import type { Mood, Vec2 } from "../core";
 import {
   glazedParts,
+  doorKnobs,
   hingedLeaves,
   placeWindows,
   type DynamicDoor,
@@ -42,6 +43,7 @@ import {
 import { WindowMeshes, WINDOW_COLORS } from "./windows";
 import { PictureMeshes } from "./pictures";
 import { CollectibleSprites, type CollectibleVisual } from "./collectibles";
+import { DOOR_KNOB_COLOR, knobGeometry } from "./door-knobs";
 import { plaqueMeshes } from "./plaques";
 import { propGeometry } from "./props";
 import {
@@ -918,10 +920,11 @@ class ThreeRenderer implements RenderHandle {
     const colorOf = (d: DynamicDoor): string =>
       finishes?.doors?.get(d.door.id) ?? finishes?.defaultDoor ?? PALETTE.door;
     const make = (
-      kind: "door-leaf" | "door-glass",
+      kind: "door-leaf" | "door-glass" | "door-knob",
       list: readonly DynamicDoor[],
       material: THREE.Material,
       shape: DoorBatch["shape"],
+      geometry: THREE.BufferGeometry = unitBox(),
     ): void => {
       if (list.length === 0) return;
       const offsets: number[] = [];
@@ -930,9 +933,13 @@ class ThreeRenderer implements RenderHandle {
         offsets.push(count);
         count += shape(d, 0).length;
       }
-      const mesh = new THREE.InstancedMesh(unitBox(), material, Math.max(1, count));
+      const mesh = new THREE.InstancedMesh(geometry, material, Math.max(1, count));
       mesh.name = `boxes:${kind}`;
       // Glass is not picked or sight-blocking: a click or a look goes through it into the room.
+      if (kind === "door-knob") {
+        mesh.userData.pick = "box";
+        mesh.userData.doorPart = true;
+      }
       if (kind === "door-leaf") {
         mesh.userData.pick = "box";
         mesh.userData.doorPart = true;
@@ -954,6 +961,13 @@ class ThreeRenderer implements RenderHandle {
     };
     make("door-leaf", doors, new THREE.MeshLambertMaterial(), (d, o) =>
       d.door.glazed ? glazedParts(d.door, config, o).frame : hingedLeaves(d.door, config, o),
+    );
+    make(
+      "door-knob",
+      doors,
+      new THREE.MeshLambertMaterial({ color: DOOR_KNOB_COLOR }),
+      (d, o) => doorKnobs(d.door, config, o),
+      knobGeometry(config.doorLeafThicknessM),
     );
     make(
       "door-glass",

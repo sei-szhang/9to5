@@ -130,9 +130,13 @@ export function finishDay(
   if (!last && !lost && objectives?.passed !== false) save(day);
   // A run auto play had a hand in is not recorded.
   if (!run || run.autoplayed) return undefined;
-  const passed = last && !lost && objectives?.passed !== false;
-  return bankDay(day, run, report, passed ? finishedWeek(run) : undefined);
+  // A Challenge is beaten only by winning it.
+  return bankDay(day, run, report, finishedIf(run, last && !lost && objectives?.passed !== false));
 }
+
+/** The finished week of a run that passed its last day; a Challenge must also be won. */
+const finishedIf = (run: WorkWeekRun, passed: boolean): FinishedWeek | undefined =>
+  passed && (!run.challenge || run.won) ? finishedWeek(run) : undefined;
 
 /** The week's EP and ending, for a run that passed its last day. */
 function finishedWeek(run: WorkWeekRun): FinishedWeek {

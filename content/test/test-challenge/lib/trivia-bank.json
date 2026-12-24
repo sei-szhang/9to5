@@ -1,0 +1,271 @@
+{
+  "format": "9to5-trivia-bank",
+  "version": 1,
+  "id": "test-challenge-trivia",
+  "categories": [
+    {
+      "id": "test",
+      "label": "Arithmetic",
+      "subcategories": [
+        {
+          "id": "sums",
+          "label": "Sums"
+        },
+        {
+          "id": "products",
+          "label": "Products"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "sum-2",
+      "categoryId": "test",
+      "subcategoryId": "sums",
+      "difficulty": "easy",
+      "question": "What is 2 plus 2?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "4"
+        },
+        {
+          "id": "b",
+          "text": "5"
+        },
+        {
+          "id": "c",
+          "text": "6"
+        },
+        {
+          "id": "d",
+          "text": "7"
+        },
+        {
+          "id": "e",
+          "text": "8"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "2 plus 2 is 4."
+    },
+    {
+      "id": "sum-3",
+      "categoryId": "test",
+      "subcategoryId": "sums",
+      "difficulty": "easy",
+      "question": "What is 3 plus 3?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "6"
+        },
+        {
+          "id": "b",
+          "text": "7"
+        },
+        {
+          "id": "c",
+          "text": "8"
+        },
+        {
+          "id": "d",
+          "text": "9"
+        },
+        {
+          "id": "e",
+          "text": "10"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "3 plus 3 is 6."
+    },
+    {
+      "id": "sum-4",
+      "categoryId": "test",
+      "subcategoryId": "sums",
+      "difficulty": "easy",
+      "question": "What is 4 plus 4?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "8"
+        },
+        {
+          "id": "b",
+          "text": "9"
+        },
+        {
+          "id": "c",
+          "text": "10"
+        },
+        {
+          "id": "d",
+          "text": "11"
+        },
+        {
+          "id": "e",
+          "text": "12"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "4 plus 4 is 8."
+    },
+    {
+      "id": "sum-5",
+      "categoryId": "test",
+      "subcategoryId": "sums",
+      "difficulty": "easy",
+      "question": "What is 5 plus 5?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "10"
+        },
+        {
+          "id": "b",
+          "text": "11"
+        },
+        {
+          "id": "c",
+          "text": "12"
+        },
+        {
+          "id": "d",
+          "text": "13"
+        },
+        {
+          "id": "e",
+          "text": "14"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "5 plus 5 is 10."
+    },
+    {
+      "id": "product-3",
+      "categoryId": "test",
+      "subcategoryId": "products",
+      "difficulty": "easy",
+      "question": "What is 3 times 4?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "12"
+        },
+        {
+          "id": "b",
+          "text": "13"
+        },
+        {
+          "id": "c",
+          "text": "14"
+        },
+        {
+          "id": "d",
+          "text": "15"
+        },
+        {
+          "id": "e",
+          "text": "16"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "3 times 4 is 12."
+    },
+    {
+      "id": "product-4",
+      "categoryId": "test",
+      "subcategoryId": "products",
+      "difficulty": "easy",
+      "question": "What is 4 times 5?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "20"
+        },
+        {
+          "id": "b",
+          "text": "21"
+        },
+        {
+          "id": "c",
+          "text": "22"
+        },
+        {
+          "id": "d",
+          "text": "23"
+        },
+        {
+          "id": "e",
+          "text": "24"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "4 times 5 is 20."
+    },
+    {
+      "id": "product-5",
+      "categoryId": "test",
+      "subcategoryId": "products",
+      "difficulty": "easy",
+      "question": "What is 5 times 6?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "30"
+        },
+        {
+          "id": "b",
+          "text": "31"
+        },
+        {
+          "id": "c",
+          "text": "32"
+        },
+        {
+          "id": "d",
+          "text": "33"
+        },
+        {
+          "id": "e",
+          "text": "34"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "5 times 6 is 30."
+    },
+    {
+      "id": "product-6",
+      "categoryId": "test",
+      "subcategoryId": "products",
+      "difficulty": "easy",
+      "question": "What is 6 times 7?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "42"
+        },
+        {
+          "id": "b",
+          "text": "43"
+        },
+        {
+          "id": "c",
+          "text": "44"
+        },
+        {
+          "id": "d",
+          "text": "45"
+        },
+        {
+          "id": "e",
+          "text": "46"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "6 times 7 is 42."
+    }
+  ]
+}

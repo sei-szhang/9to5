@@ -1,0 +1,15 @@
+{
+  "format": "9to5-sound-layout",
+  "version": 1,
+  "id": "video-game-trivia-sounds",
+  "buildingId": "fb-video-game-trivia",
+  "music": {
+    "default": "game-the-door-ajar",
+    "floors": [
+      {
+        "floorId": "f1-hall",
+        "clipId": "game-the-door-ajar"
+      }
+    ]
+  }
+}

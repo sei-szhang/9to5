@@ -446,6 +446,7 @@ export function loadPackage(
       start: v.start,
       objectives: v.objectives,
       minReputation: v.minReputation,
+      challenge: v.challenge,
       carryOver: v.carryOver,
       thoughts: mergeThoughts(read.pkg.thoughts, who.thoughts),
     },

@@ -1,9 +1,9 @@
 # Challenge worlds: design
 
-- **Status:** the idea and its rules are agreed with the human. Not built. It is built after Ep. 2 of
-  [Topple & Co.](topple-and-co.md), and the points under [Open questions](#open-questions) are still
-  to be settled.
-- **First world:** the Video Game Trivia Challenge.
+- **Status:** built (SCR-1630). The points under [Open questions](#open-questions) were built as
+  proposed and can still change. A brief for writing one with an AI is in
+  [challenge-brief.md](challenge-brief.md).
+- **First world:** the Video Game Trivia Challenge (`content/challenge/video-game-trivia/`).
 - **Folder:** `content/challenge/<name>/`, shown under the **Challenge** filter.
 
 ## The idea
@@ -118,25 +118,15 @@ write or check, and speed can raise the score.
 | Harder scenarios that unlock          | A scenario's `requires`                                                                     |
 | No perks                              | A scenario without a Perks element                                                          |
 
-## What has to be built
+## How it is built
 
-One sitting is a world with one day (`days` in the `.world`), and questions are already timed and can
-only be left by answering or abandoning. The rest is new:
-
-| #   | Feature                          | What it does                                                                                        |
-| --- | -------------------------------- | --------------------------------------------------------------------------------------------------- |
-| 1   | Cost of a miss                   | A scenario says how much Reputation a missed quiz or minigame takes                                 |
-| 2   | Misses from timeouts and Abandon | Both count as a miss and as answered, so the room can still be finished                             |
-| 3   | Quiz NPCs                        | Walk up and press **Start**: no offer to accept, no deadline, nothing in the Inbox                  |
-| 4   | Fresh questions                  | A new draw on every attempt (today **Try again** repeats it), no repeats in a run, shuffled answers |
-| 5   | Challenge switches               | No Help, hints or auto play (which would play for you), and no social test or chat bonus            |
-| 6   | Final score                      | PP from the whole run, awarded when the last master is beaten                                       |
-| 7   | Ending the run there             | The results open after the last boss, with no walk back to the computer                             |
-| 8   | Source check                     | The build check of step 6 under [Checking facts](#checking-facts)                                   |
-| 9   | Create from AI                   | A brief for a Challenge world, with these rules                                                     |
-
-Each is a general feature with a sample in a test world, and the world itself stays configuration
+One sitting is a world with one day (`days` in the `.world`). A scenario becomes a Challenge with
+its `challenge` field (`missCost`, `finalTask`, `pp`; [world format](../spec/04-world-format.md));
+the rules it switches on are in [gameplay](../spec/05-gameplay.md). The world itself is configuration
 only ([how a world gets made](README.md#how-a-world-gets-made)).
+
+Not built, because the first world does not use it: optional extra questions and a score of right
+answers, and harder questions for the harder scenarios (all three draw from the same pools).
 
 ## Open questions
 

@@ -1,0 +1,44 @@
+{
+  "format": "9to5-picture-layout",
+  "version": 1,
+  "id": "video-game-trivia-pictures",
+  "buildingId": "fb-video-game-trivia",
+  "pictures": [
+    {
+      "id": "arcade-sign",
+      "imageId": "sign-arcade",
+      "floorId": "f1-hall",
+      "spaceId": "f1-arcade",
+      "on": "wall",
+      "side": "north",
+      "offsetM": 6.6,
+      "bottomM": 1.6,
+      "widthM": 2.4,
+      "heightM": 0.75
+    },
+    {
+      "id": "level-select-sign",
+      "imageId": "sign-level-select",
+      "floorId": "f1-hall",
+      "spaceId": "f1-level-select",
+      "on": "wall",
+      "side": "north",
+      "offsetM": 3.5,
+      "bottomM": 1.6,
+      "widthM": 2.4,
+      "heightM": 0.75
+    },
+    {
+      "id": "tavern-sign",
+      "imageId": "sign-tavern",
+      "floorId": "f1-hall",
+      "spaceId": "f1-tavern",
+      "on": "wall",
+      "side": "north",
+      "offsetM": 3.5,
+      "bottomM": 1.6,
+      "widthM": 2.4,
+      "heightM": 0.75
+    }
+  ]
+}

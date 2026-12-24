@@ -1,0 +1,163 @@
+{
+  "format": "9to5-dialogue-bank",
+  "version": 1,
+  "id": "video-game-trivia-dialogue",
+  "linePools": [
+    {
+      "id": "pip-ambient",
+      "personId": "pip",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Quarters ready. Ask me about the classics."
+        }
+      ]
+    },
+    {
+      "id": "rowan-ambient",
+      "personId": "rowan",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I still keep the boxes."
+        }
+      ]
+    },
+    {
+      "id": "max-ambient",
+      "personId": "max",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Beat the other two first."
+        }
+      ]
+    },
+    {
+      "id": "juno-ambient",
+      "personId": "juno",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Jump first, think later."
+        }
+      ]
+    },
+    {
+      "id": "ash-ambient",
+      "personId": "ash",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Ready when you are."
+        }
+      ]
+    },
+    {
+      "id": "vera-ambient",
+      "personId": "vera",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "The last level of this room is me."
+        }
+      ]
+    },
+    {
+      "id": "bram-ambient",
+      "personId": "bram",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Pull up a chair, adventurer."
+        }
+      ]
+    },
+    {
+      "id": "nia-ambient",
+      "personId": "nia",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "My guild never sleeps."
+        }
+      ]
+    },
+    {
+      "id": "sol-ambient",
+      "personId": "sol",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "One last question stands between you and glory."
+        }
+      ]
+    },
+    {
+      "id": "follow-up",
+      "personalityId": "regular",
+      "use": "follow-up",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Good to know."
+        }
+      ]
+    }
+  ],
+  "prompts": [
+    {
+      "id": "quiet",
+      "personalityId": "regular",
+      "question": "Ready for the next room?",
+      "followUpPoolId": "follow-up",
+      "choices": [
+        {
+          "id": "yes",
+          "text": "Yes.",
+          "reward": {
+            "reputation": 1,
+            "percent": 100
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 0
+          }
+        },
+        {
+          "id": "soon",
+          "text": "Almost.",
+          "reward": {
+            "reputation": 1,
+            "percent": 100
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 0
+          }
+        },
+        {
+          "id": "no",
+          "text": "Not yet.",
+          "reward": {
+            "reputation": 1,
+            "percent": 100
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 0
+          }
+        }
+      ]
+    }
+  ]
+}

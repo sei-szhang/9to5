@@ -90,7 +90,7 @@ Each floor has its own colors: warm wood and red on 1, paint-box blue and yellow
 
 ## Pictures and props
 
-Pictures make the building feel like a toy company, and some of them let a curious player guess the secret early. Clue pictures have a “!” overhead until they are read.
+Pictures make the building feel like a toy company, and some of them let a curious player guess the secret early. Clue pictures have a blue “i” overhead until they are read.
 
 | Where        | Picture                                                                                     | Clue                                                            |
 | ------------ | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
@@ -276,7 +276,7 @@ The door of your desk room stays locked until you accept Nell’s hello at the c
 6. **Extra: Two minutes ahead** (fetch). Sol left a slip in the loading bay, and it goes to Felix.
 7. **Extra: Name that tool** (quiz). From Otto, only if you open the workshop on Monday. It rewards being quick.
 
-**New to the player:** the daily objective, the marks overhead (“!” new, “?” goal, “@” your computer), Inbox, walking, the map, talking, carrying, quizzes, one minigame, EP and PP, Task Help Request.
+**New to the player:** the daily objective, the marks overhead (“!” new, “?” goal, blue “i” something to read, “@” your computer), Inbox, walking, the map, talking, carrying, quizzes, one minigame, EP and PP, Task Help Request.
 
 **Opens next:** the workshop.
 

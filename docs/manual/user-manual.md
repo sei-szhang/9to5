@@ -72,12 +72,13 @@ there. On a phone, pinch and drag the map.
 
 Watch the marks over people and things:
 
-![The office from above with an @ over your computer and a ! over something new](screenshots/marks.webp)
+![The office from above with an @ over your computer and an i over an unread picture](screenshots/marks.webp)
 
 | Mark  | Meaning                      |
 | ----- | ---------------------------- |
 | **!** | Something new                |
 | **?** | A task of yours goes on here |
+| **i** | A picture you haven't read   |
 | **@** | Your computer                |
 
 Read the pictures on the walls and listen to what people say. What you learn can unlock a better

@@ -143,6 +143,7 @@ export function worldInstructions(order: readonly string[]): string {
     "- example/: a valid sample of each. Copy the structure, not the content.",
     "- current/: my world's elements as they are now, if any",
     "- BEST-PRACTICES.md: how to design a good world. Read it first.",
+    "- CHALLENGE.md: for a Challenge only.",
     "",
     "Before writing, ask me whatever is not already clear, in one short message:",
     "- Should you extend or change the current world, or start a new one?",

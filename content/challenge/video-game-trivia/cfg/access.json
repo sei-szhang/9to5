@@ -1,0 +1,24 @@
+{
+  "format": "9to5-access",
+  "version": 1,
+  "id": "video-game-trivia-access",
+  "buildingId": "fb-video-game-trivia",
+  "doors": [
+    {
+      "connectionId": "f1-door-arcade",
+      "state": "open",
+      "access": "unlocked"
+    },
+    {
+      "connectionId": "f1-door-level-select",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-tavern",
+      "state": "closed",
+      "access": "locked"
+    }
+  ],
+  "floors": []
+}

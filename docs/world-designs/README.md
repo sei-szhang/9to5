@@ -7,7 +7,7 @@ what the player does, meets and learns; the files in `content/themed/<name>/` ca
 | Design                                  | World folder                    | Status                             |
 | --------------------------------------- | ------------------------------- | ---------------------------------- |
 | [Topple & Co.](topple-and-co.md)        | `content/themed/topple-and-co/` | Ep. 1 and Ep. 2 approved and built |
-| [Challenge worlds](challenge-worlds.md) | `content/challenge/<name>/`     | Rules agreed, not built            |
+| [Challenge worlds](challenge-worlds.md) | `content/challenge/<name>/`     | Built                              |
 
 ## How a world gets made
 

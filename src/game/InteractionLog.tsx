@@ -24,9 +24,7 @@ export function InteractionLog(props: {
           Encounters <span class="ilog__total">{interactionCount(props.log)}</span>
         </h3>
       )}
-      {shown.length === 0 ? (
-        <p class="muted">Nobody yet. Click a colleague or press Enter and talk.</p>
-      ) : (
+      {shown.length === 0 ? null : (
         <ol class="ilog__list">
           {shown.map((g, i) => (
             <li key={groups.length - i} data-count={g.count}>

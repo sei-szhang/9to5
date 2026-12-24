@@ -10,8 +10,14 @@ export interface Assist {
   readonly active: boolean;
   /** Takes the wheel, or gives it back. */
   readonly toggle: () => void;
-  /** Spends a help and shows what to do next. */
-  readonly hint: () => void;
+  /** Spends a help and says what to do next; undefined when none was given. */
+  readonly hint: () => TaskHint | undefined;
+}
+
+/** What a hint says, and the task rows it is about (SCR-1563). */
+export interface TaskHint {
+  readonly text: string;
+  readonly taskIds: readonly string[];
 }
 
 /** Set by the Play screen; without it the task list has no auto play or Hint. */
@@ -72,8 +78,11 @@ function AutoPlayButton(props: {
   );
 }
 
-/** The auto play and Hint buttons. */
-export function AssistBar(props: { readonly run: WorkWeekRun }): JSX.Element | null {
+/** The auto play and Hint buttons; `onHint` gets the hint that was given. */
+export function AssistBar(props: {
+  readonly run: WorkWeekRun;
+  readonly onHint: (hint: TaskHint) => void;
+}): JSX.Element | null {
   const assist = useContext(AssistContext);
   if (!assist) return null;
   return (
@@ -84,7 +93,10 @@ export function AssistBar(props: { readonly run: WorkWeekRun }): JSX.Element | n
         active={!assist.active}
         label="Hint"
         effect="Shows what to do next and marks the place."
-        onConfirm={assist.hint}
+        onConfirm={() => {
+          const hint = assist.hint();
+          if (hint) props.onHint(hint);
+        }}
       />
     </div>
   );

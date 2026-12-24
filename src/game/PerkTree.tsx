@@ -89,9 +89,7 @@ export function PerkTree(props: PerkTreeProps): JSX.Element {
             </strong>{" "}
             {info.text}
           </>
-        ) : (
-          "Press a perk to see what it does."
-        )}
+        ) : null}
       </p>
     </div>
   );

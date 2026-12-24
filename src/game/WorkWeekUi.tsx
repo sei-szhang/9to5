@@ -1,5 +1,6 @@
-import type { ComponentChildren, JSX } from "preact";
-import { AssistBar } from "./AssistBar";
+import type { JSX } from "preact";
+import { AssistBar, type TaskHint } from "./AssistBar";
+import { HintPopup, useTaskHint } from "./TaskHint";
 import { ObjectiveList } from "./Objectives";
 import { useEffect, useState } from "preact/hooks";
 import { InviteCard } from "./Calendar";
@@ -187,7 +188,6 @@ export function InboxApp({
   return (
     <div class="ww-inbox">
       <ul class="ww-inbox__list" aria-label="Messages">
-        {run.inbox.length === 0 ? <li class="computer__note">No mail yet.</li> : null}
         {run.inbox.map((m) => (
           <li key={m.id}>
             <button
@@ -321,16 +321,6 @@ const COLUMNS: readonly [TaskSort, string][] = [
   ["due", "Due"],
 ];
 
-/** The task list before any task was accepted. */
-function NoTasks(props: { readonly children: ComponentChildren }): JSX.Element {
-  return (
-    <>
-      {props.children}
-      <p class="computer__note">No tasks yet. Accept offers in Inbox or from colleagues.</p>
-    </>
-  );
-}
-
 /** Where the player stands on today's objectives (SCR-531). */
 function TodaysObjectives(props: { readonly run: WorkWeekRun }): JSX.Element | null {
   const report = props.run.dayReport(Math.floor(props.run.now / 1440));
@@ -345,10 +335,14 @@ function TodaysObjectives(props: { readonly run: WorkWeekRun }): JSX.Element | n
 }
 
 /** Above the task table: auto play, Hint and the day's objectives. */
-function TaskListTop({ run }: { readonly run: WorkWeekRun }): JSX.Element {
+function TaskListTop(props: {
+  readonly run: WorkWeekRun;
+  readonly onHint: (hint: TaskHint) => void;
+}): JSX.Element {
+  const { run } = props;
   return (
     <>
-      <AssistBar run={run} />
+      <AssistBar run={run} onHint={props.onHint} />
       <TodaysObjectives run={run} />
     </>
   );
@@ -367,8 +361,16 @@ export function TasksList(props: {
   const [filters, setFilters] = useState<TaskFilters>({ ...NO_FILTERS, status: "open" });
   const [sort, setSort] = useState<{ key: TaskSort; dir: SortDir }>({ key: "due", dir: "asc" });
   const all = [...run.attempts.values()];
-  const today = <TaskListTop run={run} />;
-  if (all.length === 0) return <NoTasks>{today}</NoTasks>;
+  const hint = useTaskHint(() => {
+    setFilters({ ...NO_FILTERS, status: "open" });
+  });
+  const today = (
+    <>
+      <TaskListTop run={run} onHint={hint.give} />
+      {hint.popup === undefined ? null : <HintPopup text={hint.popup} onClose={hint.dismiss} />}
+    </>
+  );
+  if (all.length === 0) return today;
   const shown = arrangeTasks(all, filters, sort.key, sort.dir);
   const groups = groupTasks(all, shown, run.epics(), filters);
   const set = (patch: Partial<TaskFilters>): void => {
@@ -382,58 +384,80 @@ export function TasksList(props: {
     );
   };
   return (
-    <div class="ww-tasklist">
+    <div class="ww-tasklist" ref={hint.list}>
       {today}
       <TaskFilterBar filters={filters} set={set} />
       {groups.length === 0 ? <p class="computer__note">No tasks match these filters.</p> : null}
       {groups.length > 0 ? (
-        <table class="ww-table">
-          <thead>
-            <tr>
-              {COLUMNS.map(([key, label]) => {
-                const on = sort.key === key;
-                return (
-                  <th
-                    key={key}
-                    scope="col"
-                    class={key === "ep" || key === "pp" ? "ww-table__num" : undefined}
-                    aria-sort={on ? (sort.dir === "asc" ? "ascending" : "descending") : "none"}
-                  >
-                    <button
-                      type="button"
-                      class={`ww-table__sort${on ? " is-on" : ""}`}
-                      onClick={() => {
-                        choose(key);
-                      }}
-                    >
-                      {label}
-                      <span aria-hidden="true">{on ? (sort.dir === "asc" ? " ▲" : " ▼") : ""}</span>
-                    </button>
-                  </th>
-                );
-              })}
-            </tr>
-          </thead>
-          {groups.map((g) =>
-            g.kind === "task" ? (
-              <tbody key={g.attempt.id}>
-                <TaskRow run={run} attempt={g.attempt} onOpen={props.onOpen} />
-              </tbody>
-            ) : (
-              <tbody key={g.view.epic.id} class="ww-epic" data-epic={g.view.epic.id}>
-                <EpicHeader run={run} view={g.view} />
-                {g.attempts.map((a) => (
-                  <TaskRow key={a.id} run={run} attempt={a} onOpen={props.onOpen} />
-                ))}
-                {g.upcoming.map((t) => (
-                  <UpcomingRow key={t.task.id} item={t} />
-                ))}
-              </tbody>
-            ),
-          )}
-        </table>
+        <TaskTable
+          run={run}
+          groups={groups}
+          sort={sort}
+          onSort={choose}
+          onOpen={props.onOpen}
+          hinted={hint.ids}
+        />
       ) : null}
     </div>
+  );
+}
+
+/** The table itself: the column heads that sort it, then tasks and epics. */
+function TaskTable(props: {
+  readonly run: WorkWeekRun;
+  readonly groups: ReturnType<typeof groupTasks>;
+  readonly sort: { readonly key: TaskSort; readonly dir: SortDir };
+  readonly onSort: (key: TaskSort) => void;
+  readonly onOpen: (attemptId: string) => void;
+  readonly hinted: ReadonlySet<string>;
+}): JSX.Element {
+  const { run, sort, hinted } = props;
+  return (
+    <table class="ww-table">
+      <thead>
+        <tr>
+          {COLUMNS.map(([key, label]) => {
+            const on = sort.key === key;
+            return (
+              <th
+                key={key}
+                scope="col"
+                class={key === "ep" || key === "pp" ? "ww-table__num" : undefined}
+                aria-sort={on ? (sort.dir === "asc" ? "ascending" : "descending") : "none"}
+              >
+                <button
+                  type="button"
+                  class={`ww-table__sort${on ? " is-on" : ""}`}
+                  onClick={() => {
+                    props.onSort(key);
+                  }}
+                >
+                  {label}
+                  <span aria-hidden="true">{on ? (sort.dir === "asc" ? " ▲" : " ▼") : ""}</span>
+                </button>
+              </th>
+            );
+          })}
+        </tr>
+      </thead>
+      {props.groups.map((g) =>
+        g.kind === "task" ? (
+          <tbody key={g.attempt.id}>
+            <TaskRow run={run} attempt={g.attempt} onOpen={props.onOpen} hinted={hinted} />
+          </tbody>
+        ) : (
+          <tbody key={g.view.epic.id} class="ww-epic" data-epic={g.view.epic.id}>
+            <EpicHeader run={run} view={g.view} />
+            {g.attempts.map((a) => (
+              <TaskRow key={a.id} run={run} attempt={a} onOpen={props.onOpen} hinted={hinted} />
+            ))}
+            {g.upcoming.map((t) => (
+              <UpcomingRow key={t.task.id} item={t} hinted={hinted.has(t.task.id)} />
+            ))}
+          </tbody>
+        ),
+      )}
+    </table>
   );
 }
 
@@ -472,10 +496,14 @@ function EpicHeader(props: { readonly run: WorkWeekRun; readonly view: EpicView 
 }
 
 /** A task of a started epic that the player has not accepted yet. */
-function UpcomingRow(props: { readonly item: EpicTask }): JSX.Element {
+function UpcomingRow(props: { readonly item: EpicTask; readonly hinted: boolean }): JSX.Element {
   const { task: t, state, waitingFor, next } = props.item;
   return (
-    <tr class="ww-table__row ww-epic__next" data-epic-task={t.id} data-status={state}>
+    <tr
+      class={`ww-table__row ww-epic__next${props.hinted ? " is-hinted" : ""}`}
+      data-epic-task={t.id}
+      data-status={state}
+    >
       <th scope="row">
         <div class="ww-table__task">
           <strong>{t.title}</strong>
@@ -561,7 +589,11 @@ function TaskFilterBar(props: {
 }
 
 /** The way into an active quiz or game from its row. */
-function OpenTask({ run, attempt: a, onOpen }: Parameters<typeof TaskRow>[0]): JSX.Element {
+function OpenTask({
+  run,
+  attempt: a,
+  onOpen,
+}: Omit<Parameters<typeof TaskRow>[0], "hinted">): JSX.Element {
   // A quiz is asked right over the list; elsewhere the row opens its window, which says where.
   const askHere = a.trivia !== undefined && run.placeToGo(a) === undefined;
   return (
@@ -578,10 +610,17 @@ function OpenTask({ run, attempt: a, onOpen }: Parameters<typeof TaskRow>[0]): J
   );
 }
 
+/** A task's row: it flashes while a hint is about it and it is still open (SCR-1563). */
+function rowClass(a: TaskAttempt, hinted: ReadonlySet<string>): string {
+  return `ww-table__row${a.status === "active" && hinted.has(a.id) ? " is-hinted" : ""}`;
+}
+
 function TaskRow(props: {
   readonly run: WorkWeekRun;
   readonly attempt: TaskAttempt;
   readonly onOpen: (attemptId: string) => void;
+  /** The rows a hint is about: an open one among them flashes (SCR-1563). */
+  readonly hinted: ReadonlySet<string>;
 }): JSX.Element {
   const { run, attempt: a } = props;
   const t = a.offer.task;
@@ -595,7 +634,7 @@ function TaskRow(props: {
     return { color: lifted, borderColor: lifted };
   };
   return (
-    <tr class="ww-table__row" data-task={a.id} data-status={a.status}>
+    <tr class={rowClass(a, props.hinted)} data-task={a.id} data-status={a.status}>
       <th scope="row">
         <div class="ww-table__task">
           <strong>{t.title}</strong>

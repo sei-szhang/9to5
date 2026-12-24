@@ -5,6 +5,7 @@ import {
   planWeek,
   reachability,
   stepKey,
+  stepTaskIds,
   stepText,
   type PlanStep,
   type World,
@@ -61,7 +62,7 @@ interface AssistProps {
   readonly speed: number;
   readonly session: { current: GameSession | undefined };
   readonly screen: AssistScreen;
-  /** Puts away the window auto play or a hint was asked for in. */
+  /** Puts away the window auto play was asked for in. */
   readonly closeWindows: () => void;
 }
 
@@ -185,11 +186,12 @@ export function useAssist(props: AssistProps): Assistance {
     },
     hint: () => {
       const step = peek();
-      if (!run || !step) return;
+      if (!run || !step) return undefined;
       // Nothing to point at costs nothing.
-      if (step.kind !== "wait" && step.kind !== "day-over" && !run.useHint()) return;
-      setHint({ step, key: stepKey(step), text: stepText(run, step) });
-      props.closeWindows();
+      if (step.kind !== "wait" && step.kind !== "day-over" && !run.useHint()) return undefined;
+      const text = stepText(run, step);
+      setHint({ step, key: stepKey(step), text });
+      return { text, taskIds: stepTaskIds(run, step) };
     },
   };
 }

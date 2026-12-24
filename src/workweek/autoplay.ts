@@ -667,6 +667,23 @@ function roomStepText(run: WorkWeekRun, step: Of<"room">): string {
   return `Join ${meetingName(run, step.action.meetingId)}${where}${at}.`;
 }
 
+/**
+ * The rows of the task list a step is about, as attempt ids and, for an offer of a started epic
+ * that is still to be accepted, its task id (SCR-1563). Empty when no row stands for the step.
+ */
+export function stepTaskIds(run: WorkWeekRun, step: PlanStep): string[] {
+  if (step.kind === "object" || step.kind === "play") return [step.attemptId];
+  if (step.kind === "room") return step.action.type === "deliver" ? [step.action.attemptId] : [];
+  if (step.kind !== "colleague" && step.kind !== "computer") return [];
+  const action = step.action;
+  if (action.type === "confirm") return [action.attemptId];
+  if (action.type === "turn-in" && step.kind === "colleague")
+    return (run.view(step.colleagueId)?.turnInTasks ?? []).map((a) => a.id);
+  if (action.type !== "accept") return [];
+  const task = run.offers.get(action.offerId)?.task.id;
+  return task === undefined ? [action.offerId] : [action.offerId, task];
+}
+
 /** A step in words, for a hint or the auto play banner. It says where, not the answers. */
 export function stepText(run: WorkWeekRun, step: PlanStep): string {
   switch (step.kind) {

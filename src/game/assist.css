@@ -56,3 +56,40 @@
     bottom: calc(1.75rem + 3 * var(--space-2) + 24px / var(--ui-scale, 1));
   }
 }
+
+/* A hint over the task list, and the rows it is about (SCR-1563). */
+.ww-hintpop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-3);
+  background: rgb(0 0 0 / 35%);
+  z-index: 10;
+}
+.ww-hintpop__card {
+  max-width: 24rem;
+  padding: var(--space-3);
+  border: 2px solid var(--color-focus);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  text-align: center;
+}
+.ww-hintpop__card p {
+  margin-top: 0;
+}
+.ww-table__row.is-hinted > * {
+  animation: ww-hint-flash 0.7s ease-in-out infinite alternate;
+}
+@keyframes ww-hint-flash {
+  to {
+    background: color-mix(in srgb, var(--color-focus) 45%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ww-table__row.is-hinted > * {
+    animation: none;
+    background: color-mix(in srgb, var(--color-focus) 30%, transparent);
+  }
+}

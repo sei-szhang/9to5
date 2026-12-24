@@ -66,6 +66,9 @@ that used it is recorded, neither EP nor PP; PP still counts inside the run, for
 
 ## Hints
 
+A hint given from the task list pops up over it and flashes the rows of its step (`stepTaskIds`):
+the task, or the turned-in items' tasks, or an offer's row in a started epic.
+
 A hint costs a help: it shares the cooldown of quiz and minigame help, and counts against a day's
 help limit.
 

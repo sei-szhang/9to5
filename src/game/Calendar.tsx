@@ -271,9 +271,7 @@ export function MeetingCard(props: {
             type="button"
             class="computer__button ww-cal__teleport"
             disabled={!teleport.ok}
-            title={
-              teleport.ok ? "Go straight to the room's door (once per meeting)" : teleport.message
-            }
+            title={teleport.ok ? undefined : teleport.message}
             onClick={() => {
               setError(onTeleport(m.id));
             }}

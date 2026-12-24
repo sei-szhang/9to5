@@ -1,4 +1,4 @@
-import { closeLocked } from "./close-lock";
+import { closeLocked, overlayEsc } from "./close-lock";
 import { PeoplePanel } from "./PeoplePanel";
 import { QuestionHost } from "./QuestionDialog";
 import type { PeopleSource } from "./people";
@@ -240,8 +240,6 @@ export function WorkWeekLayer(props: {
   readonly notify: WorkWeekNotify;
   /** Opens the calendar with a meeting selected ("Details" on its notification). */
   readonly onShowMeeting: (id: string) => void;
-  /** An LLM is connected (social capital comes from chat then). */
-  readonly llmOn?: boolean;
   /** Moves the player to a meeting room's door (the calendar teleport, SCR-140). */
   readonly onTeleport?: TeleportFn;
   /** Where the player stands (joining a meeting is offered inside its room, SCR-210). */
@@ -267,12 +265,7 @@ export function WorkWeekLayer(props: {
       <MinigameLooks.Provider value={minigameLooks(run, props.images)}>
         <PausedContext.Provider value={props.paused}>
           <div class={props.paused ? "ww-inert" : undefined}>
-            <ColleagueDialog
-              run={run}
-              modal={modal}
-              setModal={setModal}
-              llmOn={props.llmOn === true}
-            />
+            <ColleagueDialog run={run} modal={modal} setModal={setModal} />
             {modal?.t === "task" ? (
               <TaskPanel
                 run={run}
@@ -374,7 +367,6 @@ function ColleagueDialog(props: {
   readonly run: WorkWeekRun;
   readonly modal: WorkWeekModal | undefined;
   readonly setModal: (m: WorkWeekModal | undefined) => void;
-  readonly llmOn: boolean;
 }): JSX.Element | null {
   const { run, modal, setModal } = props;
   if (modal?.t !== "colleague") return null;
@@ -382,7 +374,6 @@ function ColleagueDialog(props: {
     <ColleaguePanel
       run={run}
       colleagueId={modal.id}
-      llmOn={props.llmOn}
       onClose={() => {
         setModal(undefined);
       }}
@@ -491,6 +482,12 @@ function useTasksHotkey(
       // A meeting dialog cannot be closed or replaced by the task list or the calendar.
       if (s.blocked || isMeetingModal(s.modal) || closeLocked()) return;
       if (isKey(e, "cancel")) {
+        // A hint over the task list goes first (SCR-1563).
+        if (overlayEsc.current) {
+          e.stopImmediatePropagation();
+          overlayEsc.current();
+          return;
+        }
         // Esc closes the task list, calendar and directory; other panels close themselves.
         if (!["tasks", "calendar", "people"].includes(s.modal?.t ?? "")) return;
         e.stopImmediatePropagation();

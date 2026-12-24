@@ -33,6 +33,12 @@ some suit a scenario better than others.
 
 ![The start popup: characters in a row, scenarios at the left, details at the right](screenshots/start-popup.webp)
 
+## Challenges
+
+A **Challenge** world is a test with no clock on the day, no help and no perks. Reputation is your
+lives: a wrong answer, a timer that runs out or **Abandon** takes some, and when it drops too low the
+run is over. Finish a path and take its trophy to win.
+
 ## The screen
 
 ![The screen during a run, with its seven parts numbered](screenshots/screen.webp)

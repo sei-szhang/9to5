@@ -8,8 +8,7 @@ in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 ## 2.2 (2026-12-24)
 
 The player manual is now a short guide in the style of a video game manual, with the pages for world
-makers in [world-making.md](../manual/world-making.md). Entries not yet folded into the logs are in
-[entries/](entries/README.md).
+makers in [world-making.md](../manual/world-making.md).
 
 ### Changes since 2.1
 
@@ -27,6 +26,13 @@ makers in [world-making.md](../manual/world-making.md). Entries not yet folded i
 - Topple & Co. gains "Ep. 2: Return to Sender" (`751a58a`, `209cc48`; SCR-1520, SCR-1521).
 - A welcome screen, one logo, a UI scale for each screen area, a phone map that zooms, and pictures
   that open larger (SCR-1380, SCR-1480, SCR-1462, SCR-1590, SCR-1430).
+- The first Challenge world, the Video Game Trivia Challenge: four paths with a few lives, PP per
+  answer, a trophy and a keepsake per path (`a5593412`, `b491ddd7`, `949eda2b`; SCR-1630,
+  SCR-1670 to 1672).
+- Walks end facing what they were for, unread pictures show a blue "i", doors have knobs, rooms have
+  readable signs, perk descriptions pop up at the icon, and a building with no scenario is known
+  from the start (`a39b034e`, `51684fb8`, `de114dc5`, `ef621630`, `0bd6671b`; SCR-1641, SCR-1650,
+  SCR-1660, SCR-1685, SCR-1690, SCR-1691).
 
 ### Commits after 2.1
 
@@ -84,6 +90,17 @@ makers in [world-making.md](../manual/world-making.md). Entries not yet folded i
 | 1a60e0b | 2026-12-23 | #336 | Polish talk dialogs and hints | SCR-1560 |
 | 209cc48 | 2026-12-23 | #334 | Share config between Topple & Co.'s episodes |  |
 | 7777d2e | 2026-12-23 | #338 | Rename colleague to NPC; offer Random only with a choice | SCR-1610, SCR-1611, D-1660 |
+| 90c9917 | 2026-12-23 | #339 | Make the manual a short player's guide and retake the pictures | SCR-1620 |
+| fc2ca77 | 2026-12-23 | #340 | Keep the upright phone's clock bar from staying short | SCR-1640 |
+| a559341 | 2026-12-23 | #341 | Add the Video Game Trivia Challenge, the first Challenge world | SCR-1630 |
+| 51684fb | 2026-12-23 | #342 | Mark unread pictures with a blue "i" | SCR-1650 |
+| ef62163 | 2026-12-23 | #343 | Perk descriptions pop up beside the icon; checkbox under +/- | SCR-1660 |
+| a39b034 | 2026-12-23 | #344 | Walk up to things in front of them, facing them | SCR-1641 |
+| b491ddd | 2026-12-23 | #346 | Rebuild the Trivia Challenge as four paths with trophies | SCR-1670 |
+| de114dc | 2026-12-23 | #347 | Door knobs and room signs | SCR-1690, SCR-1691 |
+| 7ea4643 | 2026-12-23 | #345 | Polish questions, perk tree, tooltip and test worlds | SCR-1680 to 1684 |
+| 0bd6671 | 2026-12-23 | #348 | Know every floor of a building with no scenario | SCR-1685 |
+| 949eda2 | 2026-12-23 | #349 | Add a collectible at the end of each Challenge path | SCR-1672 |
 
 ## 2.1 (2026-12-23)
 

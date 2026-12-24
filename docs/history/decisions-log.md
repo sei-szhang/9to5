@@ -603,3 +603,126 @@ tool retakes them; they stay as they are when figures or the lobby change.
   Folders are therefore shared and must not be changed in place; a save makes a new one. A change
   from another tab is seen because the stored text differs.
 - `reread.test.ts` counts the decoding instead of timing it.
+
+## D-1440: Refunds, a full pool and Remote Work
+
+- Date: 2026-12-23
+- A refund is always the full price and never affects anything else: there are no dependencies, and
+  a running week keeps the perks it started with.
+- Past the cap only what fits is recorded as banked for that day, so a cap raised by a new perk can
+  still be earned.
+- Remote Work opens the same computer as the desk, holding the clock. Accepting a task or going home
+  from it works as at the desk.
+
+## D-1480: One file per new log entry
+
+- Date: 2026-12-23
+- Every branch appended to the end of the two history logs, so each merge broke the next pull
+  request. New entries are files in `docs/history/entries/`; `tools/fold-history.mjs` puts them into
+  the logs between rounds of work. A merge driver was not used: GitHub ignores it.
+
+## D-1481: One list of the pictures that show the game
+
+- Date: 2026-12-23
+- `tools/pictures.mjs` names each picture, what it shows, where it is used and how to retake it, and
+  a test keeps it complete. The style guide's pictures are now taken by `tools/screenshots.mjs`. The
+  welcome screen's two renders have no tool and are marked so. Drawn diagrams (SVG) are not listed:
+  they are rendered from text. Pictures are retaken once at the end of a round of changes.
+
+## D-1500: Minimum Reputation: edge cases the request left open
+
+- Date: 2026-12-23
+- The EP of a lost day is not banked (human: "Yes, absolutely"; the constant
+  `BELOW_MINIMUM_BANKS_EP`); the best PP record still counts it. A lost Monday shows one button,
+  since retrying it is restarting the run. First impression does not excuse an avatar that starts
+  below the minimum.
+- Why: the simplest reading of each.
+
+## D-1520: Details of the player's face
+
+- Date: 2026-12-23
+- Question: Details of SCR-1470 (the player's face).
+- Decision: (1) Coworkers share the `person` object, so the avatar schema is that object without `face` rather than removing it for everyone. (2) A buffer of 2 points in a hundred at each border. (3) The very sad and very happy faces add drops or sparkles beside the head, since the face itself is small from the default camera.
+- Reason: The smallest change that reads at the portrait's size and keeps coworkers as authored.
+
+## D-1560: Details of ending multipliers and variant unlocks
+
+- Multipliers are at least 1, so EP already banked at day ends never has to be taken back.
+- The extra EP is kept per variant like the finish bonus (the most ever given), and the finish
+  bonus is worked out from EP before multiplying.
+- `requires` must name a variant listed earlier, which rules out cycles and a locked first variant.
+- Weeks finished before this change are not counted as beaten: older progress does not say whether
+  a week was passed.
+- Test: Endings gained a locked second variant; the Full Scenario Test's Coordinator requires its
+  Analyst, to sample both fields.
+
+## D-1580: choices made in the rename
+
+- Date: 2026-12-23
+- The word "world" already meant the built 3D office in the code. That type and its variables are now
+  `office` (`src/workweek/office.ts`). The geometry module `src/world/` and the blueprint field
+  `worldScale` keep their names, so blueprints are unchanged.
+- "Variant" stays where it means something else: button styles, glTF material variants.
+- Older entries in docs/history/ keep the words they were written with.
+
+## D-1590: Details of the question timers
+
+- The clock keeps running while the Help confirm of a question is open (a minigame's still waits), so
+  the confirm cannot be used to stop time.
+- Abandon on a question is a hold button; on a task or game window it stays a click.
+- A meeting's abandoned question is remembered in the meeting's state, not as an answer.
+- The one open dialog of a question is outside the Work Week modal (`src/game/ask.ts`), so the window
+  that asked stays as it was; `src/game/close-lock.ts` is what keeps windows from closing.
+
+## D-1620: quiz questions may use public facts about public figures
+
+- Date / milestone: 2026-12-24
+- Decision: the rule that a real person needs consent to be in a world does not cover quiz
+  questions stating public facts about public figures (decided by the human). They still never appear
+  as a character in a world. README, NFR-USE-02 and the Challenge worlds design say so.
+
+## D-1640: A phone's map zooms rather than rotating
+
+A wide floor on an upright phone could be turned a quarter to fill more of the screen. It stays
+north-up like the minimap, and opens zoomed around the player instead; pinch and drag work for
+floors of any size.
+
+## D-1646: The clock's width is measured, not styled
+
+Whether a notice takes room in the clock's row depends on what is hidden, closed or moved, which a
+style rule cannot tell. `notices.ts` already measures the bottom row, so it sets the width too.
+
+## D-1660: what the NPC rename leaves as "colleague"
+
+- Date: 2026-12-23
+- Story text stays, including the lines a language model speaks from (an NPC's own prompt calls them
+  "a colleague") and the misspelled memo in the minigame levels.
+- Scenario descriptions and test-mail texts in `content/` count as story text. Descriptions of the
+  test worlds, screens, errors and help say NPC.
+- Older entries in docs/history/ keep the words they were written with.
+
+## D-1680: Choices made while building the first Challenge
+
+Where the design left something open, or did not say:
+
+- Scenario names and unlocking as proposed: Contender, Expert (after Contender), Sudden death
+  (after Expert).
+- Three rooms after the entrance, each with two quiz NPCs and a master: nine questions a run, from
+  a pool of five each.
+- All three scenarios draw from the same pools; no harder questions for the harder ones.
+- PP: Contender 100 less 25 a miss, Expert 150 less 50, Sudden death 200.
+- EP: 1 a quiz question and 2 a boss question, banked as usual on a won run. A lost run banks none.
+- The clock stands still and is hidden: one sitting has no time limit beyond each question's timer.
+- Abandoning a quiz task counts one miss for each question left.
+- One `challenge` object switches every rule on, rather than a switch for each.
+- The build check of question sources is a test over `content/challenge/`, not an error in
+  the app, so that a player's own Challenge loads without sources.
+- Optional extra questions were not built.
+
+## D-1720: Three misses a run in every Trivia Challenge scenario
+
+- Date: 2026-12-24
+- Decision: every scenario allows three misses over the whole run; the fourth ends it. The
+  scenarios give 30, 20 and 12 seconds a question, and are named Steady, Quick and Lightning.
+- Why: the human asked for misses to count over the whole scenario and for difficulty to be only the
+  time. "Sudden death" no longer fitted a scenario that differs in time alone.

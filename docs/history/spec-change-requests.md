@@ -2708,3 +2708,632 @@ paused is not started again.
   file keeps its name.
 - Reason: human request.
 - Impact on other modules / phases: none for data.
+
+## SCR-1390: A reloaded morning puts back what the perks hold
+
+- Date / milestone: 2026-12-23 / perk feedback.
+- Status: implemented.
+- Spec sections affected: spec/05-gameplay.md §1.
+- Change: returning to a morning from the Saves tab or a scorecard showed none of the start room's
+  symbols, lost Insider's map, kept Hold the door's doors open and could leave Help recharging. Each
+  is now as it was that morning. A day save keeps the held doors and the Help cooldown.
+- Reason: human bug report.
+- Impact on other modules / phases: `RunSave.doors`, `RunSnapshot.helpFullAt`.
+
+## SCR-1400: Perk screen with icons, an EP cap and equipping on Customize only
+
+- Date / milestone: 2026-12-23, feedback
+- Status: implemented
+- Spec sections affected: 05 Perks and EP bank, 06 main menu and start popup
+- Change: The tree shows large icons with names; descriptions of the pressed perk in a box under the scrolling
+  tree. One button
+  enables (+) or disables (−) a perk, with "+ All" and "- All"; equipping is a checkbox. The start popup only
+  shows the three equipped perks. A help page explains perks. The EP pool, spent and unspent, is
+  capped at the price of every offered perk. Perk names are title case; the locked tooltip reads
+  "Unlocks with perk: X". Test: Perks pays the cap with its one task.
+- Reason: Human feedback: too wordy, and EP is a closed system.
+- Wording (human feedback the same day): perks are enabled or disabled, equipped or unequipped; the
+  screen, help page, tooltips and docs no longer say buy, sell, own or refund.
+- Impact on other modules / phases: none on data formats. A saved pool above the cap is brought
+  down when shown or added to.
+
+## SCR-1401: Remote Work perk
+
+- Date / milestone: 2026-12-23, feedback
+- Status: implemented
+- Spec sections affected: 05 Perks, perks schema
+- Change: A tier 3 Knowledge perk, `remote-work`: the mail icon opens the computer from anywhere.
+- Reason: Human asked for it.
+- Impact on other modules / phases: one more perk id; auto play unchanged.
+
+## SCR-1430: Pictures that carry information can be zoomed
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md, 09-ui-style-guide.md.
+- Change: screenshots and diagrams in the manual and Help, the scenario map, pictures opened in a
+  run and the editor's image previews open over the whole screen. A tap or pinch looks closer; Esc
+  closes only the picture.
+- Reason: human request.
+- Impact on other modules / phases: `ui` gains `ZoomImage`.
+
+## SCR-1431: Help screen page as a numbered list; no grayed buttons
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 06-screens-and-editor.md §3.
+- Change: the Help page about the screen lists its parts as a numbered list matching the picture's
+  numbers. The first page has no Back button and the last no Next button.
+- Reason: human request.
+- Impact on other modules / phases: none.
+
+## SCR-1450: A variant can set a minimum Reputation
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: spec/04-scenario-format.md, spec/05-gameplay.md, spec/autoplay.md,
+  variants schema.
+- Change: optional `minReputation` on a variant, 0 when left out. Falling below it ends the run at
+  once (after the dialog that shows why): the day is a Failure, its EP is not banked and only the
+  day or the run can be played again. Every Reputation bar marks it with a red tick. An avatar
+  starting below it is an error.
+- Reason: human asked for another way to make a variant hard.
+- Impact on other modules / phases: `workweek` (run, auto play, validation), `game`, the
+  difficulty tool. Existing scenarios are unchanged.
+
+## SCR-1451: Day results say Success or Failure, and fold away the details
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: spec/05-gameplay.md, spec/09-ui-style-guide.md.
+- Change: the title is "End of <day>" with "Success" or "Failure" beside it. "Metric" is now
+  "Stats". Stats, Social capital and Encounters are sections that start closed. A day without
+  objectives is a Success unless the run fell below its minimum Reputation.
+- Reason: human asked.
+- Impact on other modules / phases: `game` only.
+
+## SCR-1460: Notices start in the bottom right corner
+
+- Change: in Play, notices appear in the very bottom right corner, level with the Menu button, and
+  stack upward, on desktop and on phones. Where the clock bar and the auto play or hint banner leave
+  too little of that corner (auto play on an upright phone, large UI scales, narrow windows), they
+  stand above those bars instead. An upright phone shortens the clock bar to make room.
+- Reason: human feedback that they appeared too high. They ended where popups end, above the clock
+  bar's height, although the corner itself was free.
+- Impact on other modules / phases: replaces the notice position of SCR-1192 and SCR-1221. The phone
+  smoke test checks that a notice covers neither the Menu button nor the clock bar.
+
+## SCR-1461: The prompt near a usable thing is a button
+
+- Change: the purple prompt drops "Click - " and is a button. A click or tap on it does what a click
+  on the object does: opens the computer, talks, picks up, or takes the stairs or elevator.
+- Reason: human asked for it.
+- Impact on other modules / phases: `game` only.
+
+## SCR-1462: A UI tab with a scale for each area of the screen
+
+- Spec sections affected: 06-screens-and-editor.md, 09-ui-style-guide.md, the settings schema.
+- Change: the in-game Settings have a UI tab (not the main menu's). It holds Master UI Scale (moved
+  from Display) and a scale for the top left, top right, bottom left, center bottom and bottom right,
+  each a slider over 80, 90, 100, 115 and 130 % with an Auto box. An area's scale multiplies the
+  master; Auto on an area follows the master. Dialogs, menus and minigames follow the master only.
+  Changing the bottom right shows a test notice that no window or log records.
+- Data: `ui.areas` is new in the settings, each "auto" by default, so saved settings look as before.
+- Limits: the two top blocks are held to what fits side by side, and on a sideways phone the minimap
+  column to the screen's height. The joystick follows the bottom left scale only, as it never
+  followed the master.
+- Reason: human asked for it.
+- Impact on other modules / phases: `core`, `game`, `app`.
+
+## SCR-1470: The player's face follows Reputation
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: 04-scenario-format.md (`person`), 05-gameplay.md (scores),
+  06-screens-and-editor.md (Avatars), 07-world-rendering-camera.md (figures); avatars and older
+  variants schemas.
+- Change: an avatar no longer names a `face`. The player's face has five expressions that follow
+  Reputation between the variant's minimum and 100. Coworkers keep their authored `face`. An avatar
+  file that still names one loads with it ignored; the visual editor drops it on the next edit.
+- Reason: human asked.
+- Impact on other modules / phases: `core` (moods), `workweek` (avatar schema), `render`, `game`.
+
+## SCR-1480: One logo for the game
+
+- Date / milestone: 2026-12-23
+- Status: implemented
+- Spec sections affected: doc 09 §3 and §8
+- Change: the game has one logo, `src/ui/brand/logo.svg` (a white clock on a purple square), shown
+  on the main menu, About, README, as the tab and home screen icon, as the company logo of the two
+  test scenarios that have one, and on the computer desktop of a scenario without its own picture
+  (before: the text "9to5"). The web build also publishes `apple-touch-icon.png` beside the page.
+- Reason: human request. The only logo was the test scenarios' yellow one.
+- Impact on other modules / phases: build (icons are put into the single file), no data format
+  change.
+
+## SCR-1490: Units are in the column heading
+
+- Date: 2026-12-23
+- Spec sections affected: doc 06 (Scenario Inspector, audio preview), doc 09 §3
+- Change: tables name a column's unit once, in its heading: "Config Size (Lines)", "File Size (KB)".
+  Each sound list is a table with "Length (s)" and "Size (KB)". Columns of numbers line up on the
+  right. A table whose rows measure different things keeps the unit in the cell.
+- Reason: human request.
+- Impact on other modules / phases: none for data.
+
+## SCR-1500: The start popup waits for the office
+
+- Date: 2026-12-23
+- Status: implemented
+- Spec sections affected: doc 05 (days and objectives)
+- Change: the popup that starts a run or a day opens only once the 3D world is loaded and drawn (and,
+  for a later or reloaded day, has faded in). From the start until it is closed the clock stands at
+  9:00:00, the day's mail and meetings are not delivered, auto play presses nothing and no key or
+  click reaches the game. Floor music plays as before.
+- Reason: human request.
+- Impact on other modules / phases: none for data.
+
+## SCR-1510: Endings can multiply a week's EP and PP
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: spec/04-scenario-format.md, spec/05-gameplay.md, endings schema.
+- Change: optional `epMultiplier` and `ppMultiplier` (1 to 3) on an ending headline. They apply to
+  the whole week when its last day is passed; replaying for a better ending banks only the
+  difference; auto play runs record nothing.
+- Reason: human asked that different endings be worth different EP and PP.
+- Impact on other modules / phases: `workweek` (endings, types), `game` (day end, scorecard), `app`
+  (progress). Existing scenarios are unchanged.
+
+## SCR-1511: A variant can require another to be beaten
+
+- Date / milestone: 2026-12-23 / feedback wave.
+- Status: implemented.
+- Spec sections affected: spec/04-scenario-format.md, spec/05-gameplay.md, variants schema, progress
+  file.
+- Change: optional `requires` on a variant naming an earlier one. The variant is locked in the
+  start popup until that one's week has been passed without auto play. The progress file gains
+  `beaten` (variant ids).
+- Reason: human asked for harder variants that open after the first.
+- Impact on other modules / phases: `workweek` (package checks), `app` (start popup, play route,
+  progress).
+
+## SCR-1520: episodes of a world
+
+- Date / milestone: 2026-12-23
+- Status: implemented
+- Spec sections affected: 04-world-format (scenarios, dialogue bank, social question bank)
+- Change: a scenario may have an episode name apart from its job title. Line pools, work prompts
+  and social questions may name the scenarios that use them. The locked-scenario note names the
+  scenario to finish by its name in lists.
+- Reason: Topple & Co.'s second scenario is a sequel (docs/world-designs/topple-and-co.md) and
+  replaces the approved but unbuilt "The Relative".
+- Impact on other modules / phases: scenarios and bank schemas, scenario picker.
+
+## SCR-1521: scenarios of a world share config files
+
+- Date / milestone: 2026-12-24
+- Status: implemented
+- Spec sections affected: 04-world-format (setup, picture layout, endings)
+- Change: days of a colleague or of an object task, minigame texts, pictures, ending headlines and
+  ending lines may name the scenarios that use them, as bank entries already could (SCR-1520). A list
+  of days may hold more than five entries, one per weekday and scenario. Topple & Co.'s two
+  scenarios now share one setup, one picture layout and one endings file.
+- Reason: human asked for less repeated config between the two scenarios.
+- Impact on other modules / phases: setup, picture layout and endings schemas; loading and checking
+  a world. What each scenario plays is unchanged.
+
+## SCR-1530: new names for the main elements
+
+- Date / milestone: 2026-12-23
+- Status: implemented
+- Spec sections affected: all of docs/spec/, docs/schemas/, the manual and the content
+- Change: Scenario is now **World**, Variant is **Scenario**, Coworker is **Colleague** (NPC is fine in
+  design docs), Avatar is **Character** and the Premade filter is **Themed**. The first themed world,
+  Launch Week, is **Topple & Co.** File formats follow: `<folder>.scnr` / `9to5-scenario` is
+  `<folder>.world` / `9to5-world`; `cfg/variants.json` / `9to5-variants` is `cfg/scenarios.json` /
+  `9to5-scenarios`; `cfg/avatars.json` / `9to5-avatars` is `cfg/characters.json` / `9to5-characters`;
+  `coworkerPlacements` and `coworkerId` are `colleaguePlacements` and `colleagueId`. Links use
+  `?scenario=` and `?character=`. Format versions are unchanged. The blueprint format is unchanged.
+- Old files and saved progress no longer load: the human said nothing but a v2 blueprint exists.
+- Reason: clearer to new players (human's feedback).
+- Impact on other modules / phases: everything that reads or writes world files.
+
+## SCR-1531: a Challenge class of worlds
+
+- Date / milestone: 2026-12-23
+- Status: implemented
+- Spec sections affected: 01-requirements FR-PLY-02, 04-world-format, 06-screens-and-editor
+- Change: a **Challenge** filter and the folder `content/challenge/`, beside Test, Themed and User.
+  No challenge world exists yet; its rules are a later design.
+- Reason: the human's feedback.
+- Impact on other modules / phases: the Play and World Inspector lists.
+
+## SCR-1540: Questions are timed and asked in a window of their own
+
+- Date / milestone: 2026-12-23
+- Status: implemented
+- Spec sections affected: 05 §4, §5, §8; 04 (question banks); schemas trivia-bank, dialogue-bank,
+  social-question-bank
+- Change: quiz, work talk, social and meeting questions start from a button and open in their own
+  window with a time limit (`seconds`, else from the word count). A timeout picks an answer at
+  random. Meeting questions, not named by the request, are treated like work talks.
+- Reason: human feedback (pressure, and no lingering answers).
+- Impact: a later Challenge setting can make a timeout a miss (`WorkWeekRun.timeoutChoice`).
+
+## SCR-1541: What runs on a clock can only be finished or abandoned
+
+- Date / milestone: 2026-12-23
+- Status: implemented
+- Spec sections affected: 05 §4, §7
+- Change: replaces "a closed game keeps its clock stopped until Resume". An unanswered question and a
+  started minigame or Sudoku have no Close, and Esc and the window hotkeys do nothing. Abandon gives
+  up one question; practice games at objects have Abandon too.
+- Reason: human feedback.
+
+## SCR-1542: One Help button per charge, off when it would do nothing
+
+- Date / milestone: 2026-12-23
+- Status: implemented
+- Spec sections affected: 05 §5
+- Change: two charges show as two buttons (and two Hint buttons) and two bars on the character sheet.
+  A world that gives everyone every perk now shows the Perks tab with all of them enabled, which is
+  where the second charge in the Full World Test's Coordinator scenario comes from.
+- Reason: human feedback.
+
+## SCR-1550: One button style, colored by what a press does
+
+- Date / milestone: 2026-12-23
+- Status: implemented
+- Spec sections affected: doc 09 §3 (Button)
+- Change: every button on menus, editors and in play shares one style in the heading face. Its color says
+  what a press does (open, main, start, again, aid, lose, game key). No button is gray. Minigame Submit
+  turns from blue to green, like every other commit button.
+- Reason: feedback from the human: buttons looked different from each other and like boring gray buttons.
+- Impact on other modules / phases: styles only; new buttons use a `ui-button--*` class.
+
+## SCR-1551: A minigame task can be offered again after Abandon
+
+- Date / milestone: 2026-12-23
+- Status: implemented
+- Spec sections affected: doc 04 (task bank), doc 05 §4 and §7; `task-bank.v1.schema.json`
+- Change: a `minigame` activity may set `retryAfterAbandon` (default false). An abandoned attempt is
+  then taken back and the task is offered again with a new puzzle. An abandoned replay keeps what was
+  earned and leaves Play again. Without the flag nothing changes. The minigame test world sets it.
+- Reason: feedback from the human: in the minigame test world, players want to keep practicing.
+- Impact on other modules / phases: none; meetings ignore the flag.
+
+## SCR-1552: One Start, Submit, Abandon and Play again for every minigame
+
+- Date / milestone: 2026-12-23
+- Status: implemented
+- Spec sections affected: doc 05 §7
+- Change: every game starts with a Start button that names the difficulty, not seconds or counts.
+  "Give up" in Copier Jam and Calendar Tetris is now Submit, as it always scored what was there.
+  Abandon is a hold button, as on questions. Play again is centered at the foot of the window. An
+  abandoned replay says "Abandoned" instead of repeating the earlier result. Stapler Timing now keeps
+  its window open while running, like the other games.
+- Reason: feedback from the human: unclear "27 s", uneven buttons, and "Solved!" after Abandon.
+- Impact on other modules / phases: none.
+
+## SCR-1560: Social gains as bars, and a total per colleague
+
+- Date / milestone: 2026-12-23
+- Status: implemented
+- Spec sections affected: 05 §8
+- Change: the colleague dialog shows "Social interactions:" with dots and, in place of the table of rolls, a "Gains" bar per social capital. The character sheet table has a Total column and nothing shows before the first award.
+- Reason: human feedback.
+
+## SCR-1561: The AI chat bonus is a secret
+
+- Date / milestone: 2026-12-23
+- Status: implemented
+- Spec sections affected: 05 §8
+- Change: the dialog line about a daily chat and the Help! line are gone; a counted chat only adds the fourth dot, over the head and in the dialog. The manual, at its end-of-wave rewrite, must not tell of the bonus either.
+- Reason: human feedback.
+
+## SCR-1562: Talk dialogs are titled by the kind of talk
+
+- Date / milestone: 2026-12-23
+- Status: implemented
+- Spec sections affected: 09
+- Change: the colleague dialog title is Chat, Work talk, Task offer or Meeting invite (the badge at the top right is gone, its color moved to the title bar); the work talk and social questions are titled "Work talk" and "Social interaction", with the colleague's portrait and name inside.
+- Reason: human feedback.
+
+## SCR-1563: A hint keeps the task list open
+
+- Date / milestone: 2026-12-23
+- Status: implemented
+- Spec sections affected: 05 §13, autoplay.md
+- Change: the hint pops up over the task list and the rows it is about flash until the list closes or the task is no longer open.
+- Reason: human feedback.
+
+## SCR-1564: Less help text in the game screens
+
+- Date / milestone: 2026-12-23
+- Status: implemented
+- Spec sections affected: 09
+- Change: empty Tasks, Notifications, Chat, Encounters, Inbox and social lists are blank; the perk screen and teleport button lost their instructions; the Help effect for a work talk or meeting reads "Raises every answer's odds." New style rule: help or manual text never sits in the game UI.
+- Reason: human feedback.
+
+## SCR-1585: a world can be 1 to 5 days long
+
+- Date / milestone: 2026-12-23
+- Status: implemented
+- Spec sections affected: 01-requirements FR-WW-01, 04-world-format, 05-gameplay, autoplay
+- Change: the `.world` takes an optional `days` (1 to 5, default 5). The run is Monday to that
+  day. The last day does what Friday did: the ending and its multipliers, the finish bonus, and the
+  unlock of a scenario that `requires` this one. The colleague and schedule day lists hold exactly
+  those days, and no deadline or objective may be later. The Play and World Inspector tables show a
+  **Days** column beside Floors. Test worlds now end on their last day with something new to try,
+  and their descriptions are shorter.
+- Reason: the human's feedback: no empty days to sit through, and endings can be tested quickly.
+- Impact on other modules / phases: the manual's pictures of the world tables (end-of-wave retake).
+
+## SCR-1590: The full map zooms and drags, and opens close on phones
+
+- Date / milestone: 2026-12-23
+- Status: implemented
+- Spec sections affected: 07 (full map)
+- Change: the full map pinches and drags (up to 6 times the whole floor). On a phone it opens zoomed
+  around the player when the floor would fill less than the frame, and a button switches between
+  "Whole floor" and "Zoom in". Its header is one line, and a sideways phone puts the floor, search,
+  status and legend in a column beside the map. A room search shows the whole floor.
+- Reason: human: the map on an upright phone was too small to use.
+- Impact: `floor-map.ts` (view maths), `map-view.ts` (gestures).
+
+## SCR-1591: Bottom center, clock bar, camera buttons and tracker headings
+
+- Date / milestone: 2026-12-23
+- Status: implemented
+- Spec sections affected: 07 (camera buttons), 09 (screen layout)
+- Change: the prompt for what the player can do stands right above the clock bar as part of the
+  bottom center, on every screen. On an upright phone the clock bar runs to the right edge, and ends
+  short of a notice while one shows (without its percentage). The camera buttons are one row, and
+  wrap only if they are wider than the minimap. The tracker names its two parts "Objectives" and
+  "Tasks".
+- Reason: human's phone feedback.
+- Impact: Play screen styles and `Tracker.tsx`.
+
+## SCR-1595: Auto play faces what it acts on
+
+- Date / milestone: 2026-12-23
+- Status: implemented
+- Spec sections affected: autoplay
+- Change: on arriving at a colleague, object or computer, auto play turns the character to it, and
+  acts a tick later.
+- Reason: human's phone feedback.
+- Impact: `Autopilot` and its live body.
+
+## SCR-1596: The upright phone's clock bar fills its row
+
+- Date / milestone: 2026-12-24
+- Status: implemented
+- Spec sections affected: 09 (screen layout)
+- Change: on an upright phone the clock bar ends one margin short of a notice beside it, and reaches
+  the right edge whenever none stands in its row: closed, faded, hidden by an open window, or moved
+  above. SCR-1591 kept it short while a hidden notice was in the page, and capped it on wide phones.
+- Reason: human: the bar still stopped short.
+- Impact: `notices.ts`.
+
+## SCR-1610: Colleague is now NPC
+
+- Date / milestone: 2026-12-23
+- Status: implemented
+- Spec sections affected: all of docs/spec/, docs/schemas/, the manual and the content
+- Change: the element SCR-1530 named **Colleague** is named **NPC**, in the screens, the code, the
+  docs and the file formats: `colleaguePlacements` and `colleagueId` are `npcPlacements` and `npcId`.
+  Format versions are unchanged, and so is the blueprint. What people in the story say or write
+  (dialog, mail, questions, task and scenario texts) keeps "colleague" or "coworker".
+- Old world files no longer load: the human said nothing but a v2 blueprint exists.
+- Reason: the human's feedback: "colleague" was a bad name for it.
+- Impact on other modules / phases: everything that reads or writes world files.
+
+## SCR-1611: Random shows only when there is a choice
+
+- Date / milestone: 2026-12-23
+- Status: implemented
+- Spec sections affected: 01-requirements FR-PLY-04, 06-screens-and-editor
+- Change: in the start popup, "Random" (character) and "Random scenario" show only when there is more
+  than one to pick from. A locked scenario cannot be picked, so it does not count. A lone character or
+  open scenario is already chosen.
+- Reason: the human's feedback.
+- Impact on other modules / phases: none.
+
+## SCR-1620: The user manual is a short player's guide
+
+- Date / milestone: 2026-12-24
+- Status: implemented
+- Spec sections affected: 06 §1
+- Change: the manual says only what a player needs in order to play, and lists no worlds or other
+  content. The world-making pages moved to `docs/manual/world-making.md`, which the app does not
+  show, and the manual no longer pulls in the world map. It has seven pictures of the game and no
+  diagrams of its own beyond those of the Help! pages' text it includes.
+- Reason: human: make it far shorter, like a video game's manual for the player.
+- Impact: `src/app/manual`, `tools/pictures.mjs`, `tools/screenshots.mjs`, the Manual line of the
+  main menu.
+
+## SCR-1630: Challenge scenarios
+
+- Date / milestone: 2026-12-24
+- Status: implemented
+- Spec sections affected: doc 04 (scenarios), doc 05 §1
+- Change: a scenario may have a `challenge` field (`missCost`, `finalTask`, `pp`). It plays as a
+  test with a few lives: no day clock, no offers or deadlines, no Help, perks, hints, auto play,
+  social test or chat bonus; misses cost Reputation; each attempt draws new questions with the
+  answers shuffled; winning pays PP once and ends the run. `content/challenge/video-game-trivia`
+  is the first such world and Test: Challenge samples the field. Create from AI's whole-world zip
+  gains `CHALLENGE.md`.
+- Reason: the human's feedback, point 6: a Video Game Trivia Challenge.
+- Impact on other modules / phases: scenarios schema, run rules, Play screen, results.
+
+## SCR-1640: The upright phone's clock bar cannot stay short
+
+- Date / milestone: 2026-12-24
+- Status: implemented
+- Spec sections affected: 09 (screen layout), no change to what it says
+- Change: with no notice in the page a style rule gives the clock bar its whole row, over any
+  measured width. The bottom row is also measured again once a second, for changes that nothing
+  reports, such as a notice hidden or shown by an attribute.
+- Reason: human saw the bar stay short once after a notice left. The cause was not found.
+- Impact: `notices.ts`, `compact.css`.
+
+## SCR-1641: Walking up to something ends in front of it, facing it
+
+- Date / milestone: 2026-12-24
+- Status: implemented
+- Spec sections affected: 08 (click to move), autoplay
+- Change: every walk to an NPC, item, picture or computer (a click, the People panel, a map popup,
+  auto play) ends about 0.9 m in front of it, or at its authored approach point, and the player
+  turns to it on stopping. Using something already in reach turns to it too. Steering or another
+  walk gives up the turn. Before, a walk to an NPC ended on them and only auto play turned.
+- Reason: human.
+- Impact: `GameSession.walkUpTo`, `stand-spot.ts`, the auto play body.
+
+## SCR-1650: unread pictures get a blue "i" overhead
+
+- Date / milestone: 2026-12-24.
+- Status: implemented.
+- Spec sections affected: docs/spec/05-gameplay.md §10, docs/spec/07-world-rendering-camera.md §2
+  (marks); changes the mark of SCR-550 and SCR-560.
+- Change: a picture with a popup that has not been read shows a white "i" on a blue disc instead
+  of "!". It goes once read. "!" is left for things that offer something to do (offers, work
+  talks, meetings, object games), "?" for goals, "@" for the computer.
+- Reason: human feedback: "!" reads as "gives a task", and a picture gives none.
+- Impact on other modules / phases: none. Maps draw no "!", and no world data changes.
+
+## SCR-1660: Perk descriptions pop up beside the icon
+
+- Date / milestone: 2026-12-24
+- Status: implemented
+- Spec sections affected: 06 §1
+
+Asked by the human, who found the description too far from its icon and the character sheet's two
+vertical scroll bars confusing.
+
+- The box under the perk tree is gone. A small popup sits beside the perk's icon while a mouse or
+  the keyboard is on it, or once tapped. It is not a dialog: a press elsewhere, scrolling, or Esc
+  closes it, and Esc leaves the window behind open.
+- No timer closes it, so nobody loses it halfway through reading.
+- The character sheet scrolls only as a whole; the tree has no scroll of its own there.
+- In Customize the checkbox sits under the +/− button, so a tier's three perks fit in one row.
+- On an upright phone a theme's tiers stack, each row labeled with its tier and price.
+
+## SCR-1670: Challenge paths, a trophy ending and PP per answer
+
+- Date / milestone: 2026-12-24
+- Status: implemented
+- Spec sections affected: doc 04 (scenarios, trivia bank), doc 05 §1
+- Change: a scenario's `challenge` is now `missCost`, `seconds`, `ppPerRight` and `paths`
+  (`finalTask`, `trophy`); `finalTask` and `pp` at its top are gone. Right answers pay PP at once, a
+  finished path's trophy ends and wins the run, a lost run keeps its PP, and scenarios differ in
+  time per question. A trivia question's `difficulty` is optional. The Video Game Trivia Challenge
+  is rebuilt as a "+" of four paths.
+- Reason: the human's feedback after test playing: not to gate the game behind old arcade trivia,
+  to let a long run score high, and not to rate questions by difficulty.
+- Impact on other modules / phases: scenarios and trivia schemas, run rules, results, content.
+
+## SCR-1671: A Challenge may have no start computer
+
+- Date / milestone: 2026-12-24
+- Status: implemented
+- Spec sections affected: doc 04, doc 05 §1
+- Change: the layout of a Challenge needs no `canStart` workstation. The run then starts at the
+  blueprint's start point, reachability is checked from there, and nothing opens a computer.
+- Reason: the human's feedback: a start desk in a Challenge only confuses.
+- Impact on other modules / phases: world checks, office checks, session scene, Play screen.
+
+## SCR-1672: A collectible at the end of each Challenge path
+
+- Date / milestone: 2026-12-24
+- Status: implemented
+- Spec sections affected: doc 04 (scenarios), doc 05 §1
+- Change: a Challenge path may name a `collectible`. It is in the building only once the path is
+  done, and taking a trophy also picks up those of finished paths. The Video Game Trivia Challenge
+  has one per path: a golden joystick, a dragon egg, a rocket boot and a golden puzzle piece, all
+  original objects rather than anything from a real game.
+- Reason: the human's feedback: PP alone does not show how many paths were completed.
+- Impact on other modules / phases: scenarios schema, run rules, content.
+
+## SCR-1680: An open info button gets room below its table
+
+- Date / milestone: 2026-12-24 / Challenge test play feedback.
+- Status: implemented.
+- Spec sections affected: spec/06.
+- Change: while the PP Record's "i" shows its lines, the Play table grows downward to hold them.
+- Reason: with one world listed, the lines caused a second scroll bar.
+- Impact on other modules / phases: None.
+
+## SCR-1681: Answers read from the left
+
+- Date / milestone: 2026-12-24 / Challenge test play feedback.
+- Status: implemented.
+- Spec sections affected: spec/09.
+- Change: the answers of a timed question are left aligned and wrap; the time bar is as wide as they are.
+- Reason: human feedback: easier to read.
+- Impact on other modules / phases: None.
+
+## SCR-1682: The character sheet's perk tree matches Customize
+
+- Date / milestone: 2026-12-24 / Challenge test play feedback.
+- Status: implemented.
+- Spec sections affected: spec/06.
+- Change: the sheet widens on its Perks tab, so three perks of a tier sit on one line.
+- Reason: human feedback.
+- Impact on other modules / phases: None.
+
+## SCR-1683: Small test worlds keep the player in the start room
+
+- Date / milestone: 2026-12-24 / Challenge test play feedback.
+- Status: implemented.
+- Spec sections affected: spec/04.
+- Change: a test world whose features are all in the start room locks its door until 16:59 on its last day.
+- Reason: human feedback: walking an empty building confuses. The world check refuses a start room that never opens, so the lock has an unlock time.
+- Impact on other modules / phases: None.
+
+## SCR-1684: A work talk warns that Reputation is at stake
+
+- Date / milestone: 2026-12-24 / Challenge test play feedback.
+- Status: implemented.
+- Spec sections affected: spec/05.
+- Change: before a work talk that can change Reputation, "Your reputation is on the line!" replaces its EP, in the NPC's dialog and the question window.
+- Reason: human feedback: the EP line left out what matters most.
+- Impact on other modules / phases: None.
+
+## SCR-1685: A building with no scenario is known from the start
+
+- Date / milestone: 2026-12-24 / Challenge test play feedback.
+- Status: implemented.
+- Spec sections affected: spec/05-gameplay.md §1.
+- Change: in a world with no scenario (nothing but a building), every floor and room is known on
+  arrival, so no floor reads as unknown on the maps. A world with a scenario explores as before.
+- Reason: human feedback: testing a blueprint should not hide its floors.
+- Impact on other modules / phases: none.
+
+## SCR-1690: Every hinged door has knobs
+
+- Date / milestone: 2026-12-24
+- Status: implemented
+- Spec sections affected: 07 §2
+
+Asked by the human.
+
+- Each leaf has a knob on both faces, away from the hinge, and it swings with the leaf. Double doors
+  have one per leaf; doors with a window have them too. Elevator doors and open passages have none.
+- The knobs of a floor are one instanced draw call.
+
+## SCR-1691: Readable room signs, and signs in Topple & Co.
+
+- Date / milestone: 2026-12-24
+- Status: implemented
+- Spec sections affected: 07 §2
+
+Asked by the human, who saw no room signs in the shipped worlds. Topple & Co. had no room labels,
+and a room without a label gets no sign. The test worlds had signs, but small, with names cut off.
+
+- Topple & Co.'s rooms are labeled with their names (not stairs, elevators or corridors). The
+  company has no room numbers.
+- Signs are larger (0.64 × 0.36 m). Long text wraps and shrinks instead of being cut.
+- A sign, a map label and a room line say a name once: a name equal to the label, or holding the
+  room number, is not repeated.
+- The world best practices and the blueprint rules in Create from AI ask for a label on every room.

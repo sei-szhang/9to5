@@ -96,6 +96,7 @@ worlds and contributions, not license terms.
 | FR-WW-07 | A day scorecard. Runs are not saved; EP bank, best PP and furthest day are. |
 | FR-WW-08 | Auto play walks and does the work toward the day's objectives, and a hint names the next step. Neither needs anything from the world's author. EP and PP of a run that used auto play are not recorded. |
 | FR-WW-09 | Optional things to find: collectibles kept in a record across runs, objects that offer a minigame, and EP for exploring rooms. |
+| FR-WW-10 | Challenge scenarios: a test with a few lives in one sitting, with no day clock, help or perks; PP per right answer and a trophy that ends the run (05 §1). |
 | FR-MTG-01 | Meetings are drawn per day from authored candidates with the run seed, and may overlap. |
 | FR-MTG-02 | Only accepted meetings are on the Calendar (Day and Week views). One teleport per meeting while it is starting. |
 | FR-MTG-03 | Join from inside the room during the first 15 minutes. No late joining. |

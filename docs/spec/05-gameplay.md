@@ -56,6 +56,8 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
   the door has open; what a perk gives from the start is there again.
 - Explored rooms, open doors and the like reset as follows: doors close each morning; explored maps
   and unlocked locks last for the run.
+- A world with no scenario is only a building, with no run: every floor and room is known from the
+  start. The maps, stairs and elevator show nothing as unknown. Tasks, Calendar and People are off.
 
 ### Challenge scenarios
 

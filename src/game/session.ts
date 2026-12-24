@@ -367,6 +367,8 @@ export interface SessionOptions {
   readonly playerColor?: () => string;
   /** The player's expression (SCR-1470). */
   readonly playerMood?: () => Mood;
+  /** A world with no scenario is only a building: nothing in it is unknown (SCR-1685). */
+  readonly everythingKnown?: boolean;
 }
 
 /** An open object info menu and the screen point (client pixels) it was opened at. */
@@ -497,8 +499,10 @@ export class GameSession {
     this.renderer.setCollectibles(options.scene?.collectibles ?? []);
     this.syncCollected();
     this.eyeHeightM = eyeHeightM(options.scene?.decor.playerLook);
-    // The start floor's map is known from the beginning.
+    // The start floor's map is known from the beginning, and all of a building with no run.
     this.discovery.visitFloor(spawn.floorId);
+    if (options.everythingKnown === true)
+      this.discovery.knowAll(spec.floors.map((f) => this.models.get(f.id)));
     this.syncFloor();
     this.bindInput();
     this.cleanups.push(

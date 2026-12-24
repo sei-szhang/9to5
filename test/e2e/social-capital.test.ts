@@ -1,16 +1,16 @@
 import { describe, expect, it, vi } from "vitest";
 import { ChatController, runSocial, type ChatPerson } from "../../src/game/chat";
 import { barFraction } from "../../src/game/StatBar";
-import { colleagueBadges } from "../../src/game/WorkWeekLayer";
+import { npcBadges } from "../../src/game/WorkWeekLayer";
 import { SOCIAL_AXES, SOCIAL_MAX, SOCIAL_MIN, zeroScores } from "../../src/workweek";
 import { demoWorld } from "../helpers/demo-world";
 import { Playtest } from "../helpers/playtest";
 
 const DEVON = "devon-at-office";
 
-/** A chat whose cone holds every colleague in the player's room, answered by `send`. */
+/** A chat whose cone holds every NPC in the player's room, answered by `send`. */
 function chatFor(g: Playtest, send: (m: readonly { content: string }[]) => Promise<string>) {
-  const people: ChatPerson[] = g.scene.decor.colleagues.map((c) => ({
+  const people: ChatPerson[] = g.scene.decor.npcs.map((c) => ({
     id: c.id,
     name: c.name,
     title: c.title,
@@ -37,9 +37,9 @@ function chatFor(g: Playtest, send: (m: readonly { content: string }[]) => Promi
 describe("Social capital (round-3 item 37)", () => {
   it("Test social interaction answers three questions offline, then stops", () => {
     const g = new Playtest(demoWorld());
-    expect(g.walkToColleague(DEVON)).toBe(true);
+    expect(g.walkToNpc(DEVON)).toBe(true);
     expect(g.talkTo(DEVON)).toBeDefined();
-    expect(colleagueBadges(g.run).get(DEVON)?.social).toBe(0);
+    expect(npcBadges(g.run).get(DEVON)?.social).toBe(0);
 
     const total = zeroScores();
     for (let i = 1; i <= 3; i += 1) {
@@ -49,13 +49,13 @@ describe("Social capital (round-3 item 37)", () => {
       expect(a?.question?.id).toBe(asked?.question.id);
       expect(a).toBeDefined();
       for (const axis of SOCIAL_AXES) total[axis] += a?.scores[axis] ?? 0;
-      expect(colleagueBadges(g.run).get(DEVON)?.social).toBe(i);
+      expect(npcBadges(g.run).get(DEVON)?.social).toBe(i);
     }
     expect(g.run.socialQuestion(DEVON)).toBeUndefined();
     expect(g.run.testSocial(DEVON, 0)).toBeUndefined();
     expect(g.run.aiMessages).toBe(0);
-    expect(colleagueBadges(g.run).get(DEVON)?.social).toBe(3);
-    expect(colleagueBadges(g.run).get("mira-at-office")?.social).toBe(0);
+    expect(npcBadges(g.run).get(DEVON)?.social).toBe(3);
+    expect(npcBadges(g.run).get("mira-at-office")?.social).toBe(0);
     expect(g.run.social).toEqual(total);
     // Every award that moved an axis is also a notification (SCR-304).
     expect(g.notifications.filter((n) => n.text.startsWith("Social capital with"))).toHaveLength(3);
@@ -73,9 +73,9 @@ describe("Social capital (round-3 item 37)", () => {
     expect(g2.run.testSocial(DEVON, 0)).toBeUndefined();
   });
 
-  it("scores a chat message with a stubbed LLM, once a day in the colleague's range and skips repeats", async () => {
+  it("scores a chat message with a stubbed LLM, once a day in the NPC's range and skips repeats", async () => {
     const g = new Playtest(demoWorld());
-    expect(g.walkToColleague(DEVON)).toBe(true);
+    expect(g.walkToNpc(DEVON)).toBe(true);
     const prompts: string[] = [];
     const send = vi.fn((m: readonly { content: string }[]) => {
       const sys = m[0]?.content ?? "";
@@ -105,8 +105,8 @@ describe("Social capital (round-3 item 37)", () => {
     expect(chat.log.at(-1)?.text).toMatch(/noticed: Skill \+/);
 
     // One blue circle over Devon's head for today's chat, no question circles (SCR-672).
-    expect(colleagueBadges(g.run).get(DEVON)).toMatchObject({ chat: true, social: 0 });
-    expect(colleagueBadges(g.run).get("mira-at-office")?.chat).toBe(false);
+    expect(npcBadges(g.run).get(DEVON)).toMatchObject({ chat: true, social: 0 });
+    expect(npcBadges(g.run).get("mira-at-office")?.chat).toBe(false);
 
     // Today's chat has counted: Devon still replies, but the scorer is not asked.
     await chat.say("Could you review my test plan before lunch?");
@@ -115,11 +115,11 @@ describe("Social capital (round-3 item 37)", () => {
 
     // The offline questions stay beside the chat, counted apart.
     expect(g.run.testSocial(DEVON, 0)?.source).toBe("test");
-    expect(colleagueBadges(g.run).get(DEVON)?.social).toBe(1);
+    expect(npcBadges(g.run).get(DEVON)?.social).toBe(1);
 
     // Next day a repeat is still not scored, a new message is.
     g.run.advance(1, 540);
-    expect(colleagueBadges(g.run).get(DEVON)).toMatchObject({ chat: false, social: 1 });
+    expect(npcBadges(g.run).get(DEVON)).toMatchObject({ chat: false, social: 1 });
     await chat.say("I finished the deployment checklist ahead of schedule!");
     expect(send).toHaveBeenCalledTimes(4);
     await chat.say("I disagree with skipping the security review.");
@@ -129,7 +129,7 @@ describe("Social capital (round-3 item 37)", () => {
 
   it("awards nothing when the scorer's reply is not valid JSON", async () => {
     const g = new Playtest(demoWorld());
-    expect(g.walkToColleague(DEVON)).toBe(true);
+    expect(g.walkToNpc(DEVON)).toBe(true);
     const chat = chatFor(g, (m) =>
       Promise.resolve(
         (m[0]?.content ?? "").includes("Reply with JSON only") ? "skill: high" : "Hi.",

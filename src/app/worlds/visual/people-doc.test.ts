@@ -35,7 +35,7 @@ describe("the People editor's changes (SCR-1310)", () => {
   it("leaves an emptied title out, and adds people under free ids", () => {
     expect(withText(first, "title", "")).not.toHaveProperty("title");
     const more = addPerson(addPerson(doc), doc.people[0]);
-    expect(more.people.map((p) => p.id)).toEqual(["a", "b", "new-colleague", "a-copy"]);
+    expect(more.people.map((p) => p.id)).toEqual(["a", "b", "new-npc", "a-copy"]);
     expect(more.people[2]?.personalityId).toBe("calm");
   });
 

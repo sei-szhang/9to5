@@ -7,14 +7,14 @@ describe("hearing a voice outside a run (SCR-1240)", () => {
     p === "lib/a.mp3" ? new Uint8Array([1]) : undefined,
   );
 
-  it("plays the named voice, a character's or a colleague's", () => {
+  it("plays the named voice, a character's or an NPC's", () => {
     expect(voiceBytes({ person: { voice: "mine" }, own }, () => 0)).toEqual(new Uint8Array([1]));
     expect(voiceBytes({ person: { personId: "a", voice: "game-hello-soft-f" } }, () => 0)).toEqual(
       builtinBytes("game-hello-soft-f"),
     );
   });
 
-  it("uses the voice the sound layout names for a colleague without one", () => {
+  it("uses the voice the sound layout names for an NPC without one", () => {
     const layout = {
       format: "9to5-sound-layout",
       version: 1,

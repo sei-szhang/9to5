@@ -55,7 +55,7 @@ function play(from: VoiceSources, person: PersonSound & { readonly personId?: st
 export function VoiceFields(props: {
   readonly sources: VoiceSources;
   readonly person: PersonSound;
-  /** For a colleague, whose voice the sound layout may name. */
+  /** For an NPC, whose voice the sound layout may name. */
   readonly personId?: string;
   readonly disabled: boolean;
   readonly onChange: (next: PersonSound) => void;

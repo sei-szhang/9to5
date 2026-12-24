@@ -30,9 +30,9 @@ export interface ChatLayerProps {
   readonly onAim?: (on: boolean) => void;
   readonly speak: (who: string, text: string | undefined) => void;
   readonly onAiMessage: () => void;
-  /** A colleague answered the player. */
+  /** An NPC answered the player. */
   readonly onInteraction?: (personId: string) => void;
-  /** The player's line is addressed to this colleague (walkers stop, SCR-110). */
+  /** The player's line is addressed to this NPC (walkers stop, SCR-110). */
   readonly onAddress?: (personId: string) => void;
   /** Social capital scoring of chat messages (SCR-090); left out, chat scores nothing. */
   readonly social?: ChatSocial | undefined;
@@ -44,9 +44,9 @@ export interface ChatLayerProps {
   readonly onSay?: () => void;
   /** Counts up each time something else (the start menu) asks to open the chat. */
   readonly openSignal?: number;
-  /** Filled with a function that shows a colleague's greeting (bubble and chat line, SCR-170). */
+  /** Filled with a function that shows an NPC's greeting (bubble and chat line, SCR-170). */
   readonly greetSink?: {
-    /** `overheard`: said to another colleague, so it gets a bubble and no chat line. */
+    /** `overheard`: said to another NPC, so it gets a bubble and no chat line. */
     current: ((personId: string, text: string, overheard?: boolean) => void) | undefined;
   };
   /** Filled with this screen's chat log, so a reloaded day can put it back (SCR-781). */
@@ -89,7 +89,7 @@ const TABS: readonly { readonly id: Tab; readonly label: string }[] = [
 /**
  * The chat window, in the manner of an MMO: tabs Chat, Events (notifications and updates together),
  * Notifications and Updates above a scrolling history, and the input at the bottom. Enter (or the start menu's Chat line) opens it and focuses the input;
- * what you type shows in a bubble over your head, and the nearest colleague in the frontal cone answers
+ * what you type shows in a bubble over your head, and the nearest NPC in the frontal cone answers
  * through the LLM (WW1.1 playtest 18; WW1.1 round 2, 4, 10-12).
  */
 export function ChatLayer(props: ChatLayerProps): JSX.Element | null {

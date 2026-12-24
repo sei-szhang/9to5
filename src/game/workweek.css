@@ -205,7 +205,7 @@
   border: 2px solid #333;
   border-radius: 4px;
 }
-/* The colleague dialog is titled with the kind of talk, its bar in that kind's color (SCR-1562). */
+/* The NPC dialog is titled with the kind of talk, its bar in that kind's color (SCR-1562). */
 .ww-panel--ambient .computer__bar {
   background: #3d4652;
 }
@@ -709,7 +709,7 @@
 .ww-social__dot--chat {
   color: var(--color-focus);
 }
-/* Gains with a colleague: a bar per social capital, from the middle (SCR-1560). */
+/* Gains with an NPC: a bar per social capital, from the middle (SCR-1560). */
 .ww-gains {
   display: grid;
   gap: 4px;
@@ -873,7 +873,7 @@
   font-weight: 700;
 }
 
-/* Colleague dialog: portrait header (SCR-303) and Reputation requirement bar (SCR-302). */
+/* NPC dialog: portrait header (SCR-303) and Reputation requirement bar (SCR-302). */
 .ww-person__who {
   display: grid;
 }

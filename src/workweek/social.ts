@@ -2,12 +2,12 @@ import type { Rng } from "../core";
 
 /**
  * Social capital (round-3 item 37, SCR-090): four axes the player builds up in a run by talking
- * to colleagues. Each runs from -100 to +100 and starts at 0. An award moves every axis by up to
+ * to NPCs. Each runs from -100 to +100 and starts at 0. An award moves every axis by up to
  * {@link SOCIAL_DELTA_MAX} points. There are two sources. "Test social interaction" (SCR-160):
- * the colleague asks a question from the social question bank and the chosen answer rolls from one
+ * the NPC asks a question from the social question bank and the chosen answer rolls from one
  * of their three preset ranges per axis, at most {@link SOCIAL_AWARD_CAP} times per run. With an
- * LLM connected, one scored chat per colleague per day counts as well (SCR-671), within the span of
- * that colleague's other ranges (SCR-873). Pure: no DOM.
+ * LLM connected, one scored chat per NPC per day counts as well (SCR-671), within the span of
+ * that NPC's other ranges (SCR-873). Pure: no DOM.
  */
 
 export const SOCIAL_AXES = ["skill", "vibe", "power", "rules"] as const;
@@ -32,9 +32,9 @@ export const SOCIAL_MIN = -100;
 export const SOCIAL_MAX = 100;
 /** Largest delta of one award on one axis. */
 export const SOCIAL_DELTA_MAX = 10;
-/** "Test social interaction" awards a colleague gives per run (per run, not per day). */
+/** "Test social interaction" awards an NPC gives per run (per run, not per day). */
 export const SOCIAL_AWARD_CAP = 3;
-/** Range used for a colleague the people bank gives no preset ranges. */
+/** Range used for an NPC the people bank gives no preset ranges. */
 export const DEFAULT_SOCIAL_RANGE: SocialRange = { min: -1, max: 1 };
 
 /** How each axis is shown: name, the poles and its color (SCR-870). */
@@ -214,7 +214,7 @@ export function dampenHalo(s: SocialScores): SocialScores {
   return { ...s, [lowest]: 0 };
 }
 
-/** The scorer's points held within a colleague's span ({@link spanOf}). */
+/** The scorer's points held within an NPC's span ({@link spanOf}). */
 export function boundScores(
   s: SocialScores,
   span: Readonly<Record<SocialAxis, SocialRange>>,
@@ -226,7 +226,7 @@ export function boundScores(
 
 /** One award, as the run keeps it. */
 export interface SocialAward {
-  readonly colleagueId: string;
+  readonly npcId: string;
   /** 0-based weekday and week minute it was earned. */
   readonly day: number;
   readonly minute: number;
@@ -268,7 +268,7 @@ export interface SocialAnswer {
   readonly text: string;
   /** How it lands: rolls from the first, second or third preset range. Without it, by chance. */
   readonly result?: SocialResult;
-  /** What the colleague says back. */
+  /** What the NPC says back. */
   readonly reply?: string;
 }
 
@@ -326,9 +326,9 @@ function shuffled<T>(items: readonly T[], rng: Rng): T[] {
 }
 
 /**
- * The question for award number `index` (0-based) of one colleague, and which preset range each of
+ * The question for award number `index` (0-based) of one NPC, and which preset range each of
  * its answers rolls from: the one its `result` names, else a random mapping on the run seed. `order` and `mapping` are streams of
- * that colleague and run. Questions come from `pool` in a seeded shuffle, so a colleague's three
+ * that NPC and run. Questions come from `pool` in a seeded shuffle, so an NPC's three
  * questions differ while the pool has three or more; a smaller pool repeats (index wraps).
  */
 export function askSocialQuestion(
@@ -346,23 +346,23 @@ export function askSocialQuestion(
   return { question, rangeOf };
 }
 
-/** All awards added up per colleague, the most recently awarded first (SCR-791). */
+/** All awards added up per NPC, the most recently awarded first (SCR-791). */
 export function awardTotals(
   awards: readonly SocialAward[],
-): readonly { readonly colleagueId: string; readonly scores: SocialScores }[] {
+): readonly { readonly npcId: string; readonly scores: SocialScores }[] {
   const totals = new Map<string, SocialScores>();
-  for (const { colleagueId, scores } of awards) {
-    const before = totals.get(colleagueId);
-    // Re-inserted, so the map's order is by each colleague's latest award.
-    totals.delete(colleagueId);
+  for (const { npcId, scores } of awards) {
+    const before = totals.get(npcId);
+    // Re-inserted, so the map's order is by each NPC's latest award.
+    totals.delete(npcId);
     totals.set(
-      colleagueId,
+      npcId,
       before
         ? (Object.fromEntries(SOCIAL_AXES.map((a) => [a, before[a] + scores[a]])) as SocialScores)
         : scores,
     );
   }
-  return [...totals].map(([colleagueId, scores]) => ({ colleagueId, scores })).reverse();
+  return [...totals].map(([npcId, scores]) => ({ npcId, scores })).reverse();
 }
 
 /** Which capital leads, and when each last moved: what colors the player's arrow (SCR-977). */

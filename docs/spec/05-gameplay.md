@@ -4,7 +4,7 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
 
 **Contents:** [1 A run](#1-a-run) · [2 Scores](#2-scores) · [3 The computer](#3-the-computer) ·
 [4 Tasks](#4-tasks) · [5 Help](#5-help) · [6 Access and places](#6-objectives-access-and-places) ·
-[7 Minigames](#7-minigames) · [8 Colleagues](#8-colleagues) ·
+[7 Minigames](#7-minigames) · [8 NPCs](#8-npcs) ·
 [9 Objectives and endings](#9-daily-objectives-leaving-work-endings) ·
 [10 Marks and notices](#10-marks-and-notices) · [11 Meetings](#11-meetings) ·
 [12 Collectibles](#12-collectibles-and-discovery) · [13 Auto play and hints](#13-auto-play-and-hints) ·
@@ -23,7 +23,7 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
 - A run is Monday to Friday, or fewer days when the world's `days` says so (the last of them then stands for Friday below), 09:00 to 17:00. A day takes 6 real minutes at normal **Game speed**.
   The HUD clock shows seconds and a progress bar.
 - **Game speed** (setting): Very slow ×0.6, Slow ×0.8, Normal ×1, Fast ×1.2, Very fast ×1.4. It
-  scales the time of the whole world: the clock, the player's and colleagues' walking, their pauses,
+  scales the time of the whole world: the clock, the player's and NPCs' walking, their pauses,
   doors, stairs and elevators, first-person turning, on-screen animation and the pace of auto play.
   So a game hour holds the same distance at every speed. Minigame timers, speech bubbles and
   interface transitions keep real time. A change applies as soon as it is saved, also in a run.
@@ -95,7 +95,7 @@ perks off, a run has all of the listed perks or none, as the world says; none is
 | Movement | Express Pass | 3 | Teleport to the stairs or elevator of a visited, unlocked floor |
 | Knowledge | Insider's Map | 1 | Every floor's map and every lock's condition known from the start; rooms still pay EP only when entered |
 | Knowledge | Process of Elimination | 1 | One wrong quiz answer starts grayed out; Help grays others |
-| Knowledge | Early Word | 2 | The People directory lists what each colleague offers today |
+| Knowledge | Early Word | 2 | The People directory lists what each NPC offers today |
 | Knowledge | Treasure Sense | 2 | The map stars rooms with a collectible not yet found |
 | Knowledge | Hold the Door | 2 | A door that opened stays open for the whole run |
 | Knowledge | Remote Work | 3 | The mail icon becomes a computer button that opens the computer from anywhere (not during a dialog that covers the screen). The clock holds while it is open, as at the desk. Auto play still walks to the desk |
@@ -106,9 +106,9 @@ perks off, a run has all of the listed perks or none, as the world says; none is
 | Focus | Better Hints | 3 | Help grays three quiz answers and fills 90 % of a Sudoku's open cells |
 | People | First Impression | 1 | Starting Reputation +10 |
 | People | Projecting Voice | 1 | Chat reaches anyone within 4 m in every direction, through walls; a click talks from 4 m |
-| People | People Greeter | 1 | **Walk there** in the People directory walks to that colleague |
+| People | People Greeter | 1 | **Walk there** in the People directory walks to that NPC |
 | People | Thick Skin | 3 | Reputation losses are halved, rounded up |
-| People | Networker | 3 | Four scored social questions per colleague instead of three |
+| People | Networker | 3 | Four scored social questions per NPC instead of three |
 
 Default prices are 25, 50 and 100 EP for tiers 1 to 3.
 
@@ -123,7 +123,7 @@ hint.
 no run has everything, and there are no dependencies, so disabling one never undoes anything else. Tiers
 are set so that the good pairs can be worn together (Quick Recharge with a teleport or Two in the
 tank, Process of Elimination with Better Hints, Early Word with People Greeter). Walking to rooms
-from the map and seeing colleagues on it are free for everyone, since taking them away would only
+from the map and seeing NPCs on it are free for everyone, since taking them away would only
 hurt a new player. No objective or lock depends on a perk, and a week that falls short of a price is
 meant to be played again. A best PP is kept with the perks it was scored with. Auto play walks and
 does not teleport.
@@ -154,7 +154,7 @@ while mail is unread. It only tells: mail is read at the start computer.
 
 ## 4. Tasks
 
-An **offer** comes from a scheduled email or from a colleague's entry for the day. It names a task in
+An **offer** comes from a scheduled email or from an NPC's entry for the day. It names a task in
 the bank, a deadline and shows title, type, difficulty (color plus text), EP, PP range, deadline,
 what it unlocks and, for a placed task, "Where". States: offered → active → completed (solved or
 not), abandoned or expired. Closing a panel keeps the attempt and its entries; **Abandon** ends it.
@@ -162,7 +162,7 @@ Expiry and abandonment pay nothing.
 
 | Type | How it is done | Quality |
 |---|---|---|
-| Talk | Reach the named colleague and confirm | 1 |
+| Talk | Reach the named NPC and confirm | 1 |
 | Fetch | Use the named item (`pickupKey`) to pick up; hand it to the person or enter the room (`recipientKey`) | 1 |
 | Trivia | Multiple choice (five choices, one right, explanation after) | share correct |
 | Minigame | One level of a game (§7) | per game |
@@ -176,7 +176,7 @@ Expiry and abandonment pay nothing.
   replay is open the task counts as not finished. **Abandon** ends the replays and says "Abandoned";
   what was earned before is kept.
 - **Retry after Abandon** (`retryAfterAbandon`, a minigame): an abandoned attempt is taken back, so
-  the task is offered again (mail and colleague) with a new puzzle; an abandoned replay leaves
+  the task is offered again (mail and NPC) with a new puzzle; an abandoned replay leaves
   **Play again**. Not for a task taken in a meeting.
 - **Chains and epics:** a task with `requires` cannot be accepted until those are finished (any
   result). An epic groups tasks; it pays its reward once when all are finished. The list shows an
@@ -185,18 +185,18 @@ Expiry and abandonment pay nothing.
 - **Task list:** a sortable table (Task, Type, Difficulty, EP, PP, Status, Due) with quick filters
   for status (default Open), type, difficulty and text. Minigames show as "Minigame · <name>".
   It only lists accepted tasks, under today's objectives. Tasks and meetings start in the Inbox
-  or with a colleague, never here.
+  or with an NPC, never here.
 
 **Timed questions.** A quiz question, a work talk, a social question and a meeting's reputation
 question each sit behind a **Start** button, wherever they are offered, and open in a window of their
-own on top of that one; closing it goes back to where the player was (the colleague's dialog, the
+own on top of that one; closing it goes back to where the player was (the NPC's dialog, the
 task list, the meeting, the task window). A quiz is asked one question at a time. While a question is
 unanswered a time bar runs and the window cannot be closed: Esc and the window hotkeys do nothing,
 and the only way out is **Abandon** (a hold button). The time is the question's `seconds` (5–120),
 else 10 s plus 0.4 s a word of question and answers, held within 15–60 s. When it ends, one of the
 answers still open is picked at random, and the window says so. Abandoning a quiz ends the task; a
 work talk is over for the day with no EP and no Reputation change; a social question counts toward
-the colleague's limit and scores nothing; a meeting goes on to its next step.
+the NPC's limit and scores nothing; a meeting goes on to its next step.
 
 ## 5. Help
 
@@ -218,7 +218,7 @@ puzzle solved, talk or delivery done), or from a talk or meeting answer's `unloc
 pays off. A door with `unlocksOnAccept` also opens as soon as that task is accepted, or at the
 deadline of the task's first offer if it never was; while it waits for a task offered by mail, the
 computer's mark pulses. The offer of such a task says that accepting it unlocks the door. Opened locks stay open for the run, with a notice. A locked door or closed floor refuses
-with the reason and, if known, when it opens. Walking colleagues ignore locks.
+with the reason and, if known, when it opens. Walking NPCs ignore locks.
 
 ## 7. Minigames
 
@@ -248,7 +248,7 @@ own) gets 30. Every level must be winnable (schema
 | `cable-connect` | 5×5 to 7×7 grid, join 3–6 color pairs without crossing (drawn as cables), around blocked cells, then **Submit** | share of cables | lays all but one |
 | `stapler-timing` | Press while the sweeping marker is in the green zone; a level sets hits and presses, and may make the zone move or shrink and the marker change speed. An arrow under the bar marks where each press landed | hits / hits needed | zone ×2.5 (max 80 %) |
 | `spreadsheet-sum` | Each round, pick the two or three cells that add to the target (exactly one choice) | share of rounds | greys wrong cells |
-| `meeting-memory` | Flip two cards, match 3–8 pairs of faces within the time: those the level names (`people`), else colleagues drawn by chance; a face-up card shows the first name. A level may show every card first, or swap two face-down cards after some misses | pairs found / pairs | shows all for 2 s |
+| `meeting-memory` | Flip two cards, match 3–8 pairs of faces within the time: those the level names (`people`), else NPCs drawn by chance; a face-up card shows the first name. A level may show every card first, or swap two face-down cards after some misses | pairs found / pairs | shows all for 2 s |
 | `copier-jam` | 3×3 sliding puzzle, 1–8 with the gap last; sheets slide, and those that can move are outlined | solved or not | all but last two moves |
 | `coffee-run` | Three lanes; dodge 4–30 obstacles carrying coffee, some two lanes wide | 1 − hits / obstacles | one obstacle left |
 | `spot-the-typo` | Mark the 2–5 typos in a memo, then **Submit**; a tap on a marked word unmarks it | typos found | highlights all but one |
@@ -275,7 +275,7 @@ was earned before and offers no further replay. A task with `retryAfterAbandon` 
 again.
 
 **A world's own words** (`minigameText` in the setup, doc 04): a title and one line for a game,
-shown above its board wherever it is started (mail, colleague, object or meeting). The levels and
+shown above its board wherever it is started (mail, NPC, object or meeting). The levels and
 rules stay the same, and a game without words looks as usual.
 
 With `"minigameLogo": true` the desktop picture (`desktopImageId`, the company logo) shows faintly
@@ -294,9 +294,9 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
   and starts no cooldown.
 - **Marks:** "!" while today's game is not started, "?" while it is under way, none otherwise.
 
-## 8. Colleagues
+## 8. NPCs
 
-- A colleague is a person from the people bank at an authored placement. Over their head: name and
+- An NPC is a person from the people bank at an authored placement. Over their head: name and
   title, and a quest mark (§10). Clicking (within 1.8 m) opens their dialog with a portrait header.
 - **Personality type:** the person's personality, shown with its label and color. A type stands for
   one social capital, a pair or none (neutral): it shows those bars' colors (grey for none) and its
@@ -306,46 +306,46 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
 - Each weekday a placement may offer one of: a work talk, a task offer or a meeting invitation,
   optionally gated by a Reputation minimum or maximum. A gated entry shows a bar with the accepted
   range, "YOU" and "REQ" marks and the day. Otherwise an ambient line.
-- **Work talk:** the prompt the day names (`promptId`), else one drawn from the person's own prompts, or their personality's, that no day names; fixed for that colleague and day,
-  retired for the run once answered (another colleague's unused copy is redrawn once). Three
+- **Work talk:** the prompt the day names (`promptId`), else one drawn from the person's own prompts, or their personality's, that no day names; fixed for that NPC and day,
+  retired for the run once answered (another NPC's unused copy is redrawn once). Three
   lettered answers, each with a Reputation **reward** and **penalty** and their percent chances
   (summing to 100), shown before choosing. A prompt's `insight` (doc 04) adds a fourth answer once
   the player has looked at the picture it names; what they have seen is kept in save points. One seeded roll applies one. The conversation pays its
   EP, shows a follow-up line and may unlock (§6). Each answer shows the stakes as one bar split by
   chance: gain at the left ("▲"), loss at the right ("▼", striped part).
-- **Starting from the dialog:** while a quiz or minigame task this colleague gave is active, their
+- **Starting from the dialog:** while a quiz or minigame task this NPC gave is active, their
   dialog lists it with **Start now**, which opens the game, or asks the quiz right there. A placed task says where to go instead. A repeatable minigame offered there says **Play** and opens at once.
 - **Chat:** Enter, type, Enter. A person's `manner`, or their personality's label, sets how they
-  speak (Projecting Voice widens this, §2). The nearest colleague within a 35° half-angle, 4 m cone in the same
+  speak (Projecting Voice widens this, §2). The nearest NPC within a 35° half-angle, 4 m cone in the same
   room answers through the LLM in one or two sentences, seeing only the last six lines; a thought
   bubble shows while waiting and further lines to them are refused. With no one in front: "No one
   in front of you. Face someone nearby and try again." With no LLM: "No one, not even AI, hears
   you...". A flashing triangle shows the cone while typing, wherever the player
   is.
 - **Greetings** (`greets`): once a day, without an LLM, a bubble and chat line when the player
-  enters a walking colleague's cone, or comes within 2.5 m of a standing one.
-- **Colleagues greet each other**: a colleague who comes to see another one (the same rule as for the
+  enters a walking NPC's cone, or comes within 2.5 m of a standing one.
+- **NPCs greet each other**: an NPC who comes to see another one (the same rule as for the
   player) says a greeting line of their own with the other's first name, as a bubble only, with no
   chat line. Not while either is in a greeting (6 s), and the same two not again for 45 s (one game
-  hour). Only colleagues on the player's floor do.
+  hour). Only NPCs on the player's floor do.
 - **Walking** (`walk`): doc 04. A click or chat stops a walker for 5 s, turned to the player.
   Walkers give way to the player for up to 3 s and use stairs and elevators.
 - **Social capital:** four axes with their own colors: skill (clueless–capable), vibe
   (cold–friendly), power (deferential–dominant), rules (rebel–corporate). One
   award moves each by −10…+10. There are two sources, counted apart.
-  - **Test social interaction**, with or without an LLM: at most 3 per colleague per run, shown as
-    gold circles after "Social interactions:" in the colleague's dialog. It asks a three-answer timed question (§4), and the button goes once
+  - **Test social interaction**, with or without an LLM: at most 3 per NPC per run, shown as
+    gold circles after "Social interactions:" in the NPC's dialog. It asks a three-answer timed question (§4), and the button goes once
     the last is used; the chosen answer rolls
-    from the colleague's good, okay or poor range, as its `result` says (by chance on the run seed
-    when the answers name none), and the colleague's reply to it shows.
-  - **AI chat**, with an LLM: one scored chat per colleague per day. A second call scores the
-    player's last message as that colleague would and must return exactly four integers in JSON;
+    from the NPC's good, okay or poor range, as its `result` says (by chance on the run seed
+    when the answers name none), and the NPC's reply to it shows.
+  - **AI chat**, with an LLM: one scored chat per NPC per day. A second call scores the
+    player's last message as that NPC would and must return exactly four integers in JSON;
     repeats (word overlap ≥ 0.6) are not scored. An all-positive score has its smallest axis set to
-    0; each axis is then held within the lowest to the highest range of that colleague's questions, 0 included (-1..1 where they have none), which the scorer is told; all of it counts. A score that cannot be read, a repeat and a score of nothing are each said in the chat. An all-zero score leaves today's chat open. Once today's chat has counted, one blue circle shows beside any gold ones until the next day, over the head and in the dialog. The chat bonus is a secret the player finds: no text in the game, Help! included, tells of it.
-  - The colleague's dialog shows "Gains": a bar per social capital with everything gained or lost
-    with that colleague added up, from the middle to the right or left, the number beside it; a full
+    0; each axis is then held within the lowest to the highest range of that NPC's questions, 0 included (-1..1 where they have none), which the scorer is told; all of it counts. A score that cannot be read, a repeat and a score of nothing are each said in the chat. An all-zero score leaves today's chat open. Once today's chat has counted, one blue circle shows beside any gold ones until the next day, over the head and in the dialog. The chat bonus is a secret the player finds: no text in the game, Help! included, tells of it.
+  - The NPC's dialog shows "Gains": a bar per social capital with everything gained or lost
+    with that NPC added up, from the middle to the right or left, the number beside it; a full
     half stands for 20, or for the largest total if that is more. Only the results are shown, never
-    the range they came from. The character sheet has one row per colleague, all their awards added
+    the range they came from. The character sheet has one row per NPC, all their awards added
     up with a Total column, the most recently talked to first. Neither shows anything before the
     first award.
   - The People directory has quick filters: All, Skill, Vibe, Power and Rules. A filter lists the
@@ -379,7 +379,7 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
 
 ## 10. Marks and notices
 
-Overhead marks over colleagues, items and rooms: **"!"** something new (an offer, meeting or work
+Overhead marks over NPCs, items and rooms: **"!"** something new (an offer, meeting or work
 talk, an unread picture), **"?"** a goal is done here (talk or delivery target, item to fetch,
 destination room, joinable meeting room, placed task), none when nothing. "?" wins. The start
 computer always shows **"@"**.
@@ -397,7 +397,7 @@ and after closing a minigame midway. The lines come from the characters file
 
 - At run start each day's `meetingsToSelect` candidates are drawn with the run seed (overlaps
   allowed); all end by 16:30.
-- A meeting reaches the player by Inbox invitation, by a colleague's `meetingOffer`, or unannounced
+- A meeting reaches the player by Inbox invitation, by an NPC's `meetingOffer`, or unannounced
   at `appearsAt` with a game-written invitation. It is on the Calendar only once **accepted**
   (until it stops being starting); the invitation then disappears. **Declining** is final: the
   invitation stays in the Inbox as "Declined." with no buttons.
@@ -448,10 +448,10 @@ these tabs:
 
 - **Identity:** height, size, skin, top, bottom and hair in words ("Blue long shirt", "Dress"; the
   face is in the picture), then EP, PP, Reputation and social capital, with a row of awards per
-  colleague (§8).
+  NPC (§8).
 - **Inventory:** what is carried now and the pick-up, delivery and drop log.
 - **Collectibles:** only where the world has some (§12).
-- **Encounters:** the log of dealings with colleagues.
+- **Encounters:** the log of dealings with NPCs.
 - **Stats:** the scorecard so far, including AI messages.
 
 ## 15. Music and sound
@@ -460,7 +460,7 @@ these tabs:
   the built-in tracks play.
 - **Events** of a run (doors, stairs, mail, finished tasks, points, meetings) each have a sound, the
   world's own or a built-in one. Greetings have short wordless
-  voices (doc 04, "Music and sound"): a colleague's when they greet or are opened, the player's when
+  voices (doc 04, "Music and sound"): an NPC's when they greet or are opened, the player's when
   they send a chat message or pick the character.
 - **The interface** has fixed sounds that a world does not name: opening an app (a double click),
   a tab or switch in a window (a soft key), finding a collectible (one for a first find, another for

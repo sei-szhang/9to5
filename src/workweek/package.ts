@@ -149,7 +149,7 @@ const characterBody = {
 /** Who the player is (SCR-620): a name, looks and optional strengths, separate from scenarios. */
 const character = z.strictObject({
   id: z.string().regex(ID, "must be lower-case words with dashes"),
-  /** What colleagues call the player; `{first}` in texts. */
+  /** What NPCs call the player; `{first}` in texts. */
   firstName: z.string().min(1).max(NAME_PART_MAX),
   /** `{last}` in texts. */
   lastName: z.string().max(NAME_PART_MAX).optional(),

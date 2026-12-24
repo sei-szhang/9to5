@@ -6,7 +6,7 @@ const DIR = "content/test/full-world-test/";
 type Json = Record<string, unknown>;
 
 interface SetupJson {
-  colleaguePlacements: {
+  npcPlacements: {
     id: string;
     days: { day: string; offer?: { type: string; ep?: number; promptId?: string } }[];
   }[];
@@ -29,11 +29,9 @@ function load(edit: (setup: SetupJson) => void) {
   );
 }
 
-/** Names `promptId` for `colleague`'s talk on `day`. */
-function name(setup: SetupJson, colleague: string, day: string, promptId: string): void {
-  const slot = setup.colleaguePlacements
-    .find((c) => c.id === colleague)
-    ?.days.find((d) => d.day === day);
+/** Names `promptId` for `NPC`'s talk on `day`. */
+function name(setup: SetupJson, npc: string, day: string, promptId: string): void {
+  const slot = setup.npcPlacements.find((c) => c.id === npc)?.days.find((d) => d.day === day);
   if (slot) slot.offer = { type: "conversation", ep: 1, promptId };
 }
 

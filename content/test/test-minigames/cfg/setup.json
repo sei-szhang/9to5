@@ -3,7 +3,7 @@
   "version": 3,
   "id": "test-minigames-setup",
   "buildingId": "fb-full-world-test",
-  "colleaguePlacements": [
+  "npcPlacements": [
     {
       "id": "sam-sudoku",
       "personId": "sam",
@@ -256,11 +256,11 @@
   "personBindings": [
     {
       "key": "delivery-contact",
-      "colleagueId": "sam-sudoku"
+      "npcId": "sam-sudoku"
     },
     {
       "key": "quality-contact",
-      "colleagueId": "ivy-inbox-sort"
+      "npcId": "ivy-inbox-sort"
     }
   ],
   "objectBindings": [

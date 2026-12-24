@@ -27,7 +27,7 @@ describe("On-screen tracker (SCR-1030, SCR-1031)", () => {
     g.accept("mon-talk");
     expect(openTaskCount(g.run.attempts.values())).toBe(1);
     expect(tasks().filter((t) => t.kind === "task")).toHaveLength(1);
-    g.walkToColleague("devon-at-office");
+    g.walkToNpc("devon-at-office");
     g.run.confirmTalk("mon-talk");
     expect(openTaskCount(g.run.attempts.values())).toBe(0);
     expect(tasks().filter((t) => t.kind === "task")).toHaveLength(0);

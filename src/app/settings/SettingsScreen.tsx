@@ -456,7 +456,7 @@ export function restoreTab(draft: Settings, tab: string): Settings {
 const VOLUMES = [
   ["music", "Music"],
   ["effects", "Sound effects"],
-  ["voices", "Colleague voices"],
+  ["voices", "NPC voices"],
 ] as const;
 
 function AudioSection({ draft, update }: SectionProps): JSX.Element {

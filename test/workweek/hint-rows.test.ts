@@ -29,8 +29,8 @@ describe("the task rows a hint is about (SCR-1563)", () => {
   it("names none for a step without a row", () => {
     expect(
       stepTaskIds(run, {
-        kind: "colleague",
-        colleagueId: "x",
+        kind: "npc",
+        npcId: "x",
         action: { type: "talk", choiceId: "y" },
       }),
     ).toEqual([]);

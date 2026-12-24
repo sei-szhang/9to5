@@ -1,5 +1,5 @@
 import { pixelToPlan, type BuildingSpec, type Vec2 } from "../core";
-import type { ColleagueWalk, WalkRoom } from "./types";
+import type { NpcWalk, WalkRoom } from "./types";
 
 /**
  * How a walker changes floors (SCR-450): which stairs or elevator to take, worked out from the
@@ -11,12 +11,12 @@ export interface SpaceRef {
   readonly spaceId: string;
 }
 
-/** A walk room with its floor; a plain space id is on the colleague's home floor. */
+/** A walk room with its floor; a plain space id is on the NPC's home floor. */
 export const walkRoom = (room: WalkRoom, homeFloorId: string): SpaceRef =>
   typeof room === "string" ? { floorId: homeFloorId, spaceId: room } : room;
 
 /** Every room of a walk with its floor. */
-export const walkRooms = (walk: ColleagueWalk, homeFloorId: string): SpaceRef[] =>
+export const walkRooms = (walk: NpcWalk, homeFloorId: string): SpaceRef[] =>
   walk.where.rooms.map((r) => walkRoom(r, homeFloorId));
 
 /** One ride: take this connector to that floor. */

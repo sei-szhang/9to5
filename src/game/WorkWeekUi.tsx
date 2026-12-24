@@ -263,22 +263,19 @@ export function attemptStatus(a: TaskAttempt): string {
   return `Done${score}`;
 }
 
-/** The name of the colleague a person binding points at (else the key itself). */
-function personName(
-  run: WorkWeekRun,
-  key: string,
-): { name: string; colleague: string | undefined } {
-  const colleague = run.files.setup.personBindings.find((b) => b.key === key)?.colleagueId;
-  const person = run.files.setup.colleaguePlacements.find((c) => c.id === colleague)?.personId;
-  return { name: run.files.peopleBank.people.find((p) => p.id === person)?.name ?? key, colleague };
+/** The name of the NPC a person binding points at (else the key itself). */
+function personName(run: WorkWeekRun, key: string): { name: string; npc: string | undefined } {
+  const npc = run.files.setup.personBindings.find((b) => b.key === key)?.npcId;
+  const person = run.files.setup.npcPlacements.find((c) => c.id === npc)?.personId;
+  return { name: run.files.peopleBank.people.find((p) => p.id === person)?.name ?? key, npc };
 }
 
 /** "Take it to ...": the recipient is a room or a person. */
 function recipientText(run: WorkWeekRun, key: string): string {
   const room = run.files.setup.roomBindings.find((b) => b.key === key);
   if (room) return `room ${run.roomLabel(room.floorId, room.spaceId) ?? key}`;
-  const { name, colleague } = personName(run, key);
-  const label = colleague ? run.roomOf(colleague) : undefined;
+  const { name, npc } = personName(run, key);
+  const label = npc ? run.roomOf(npc) : undefined;
   return label ? `${name} in room ${label}` : name;
 }
 
@@ -626,7 +623,7 @@ function TaskRow(props: {
   const t = a.offer.task;
   const unlocks = run.access.rewardNames(t.reward.unlock);
   const desk = a.trivia !== undefined || a.sudoku !== undefined || a.game !== undefined;
-  const fallback = a.offer.source === "mail" ? "Inbox" : "A colleague";
+  const fallback = a.offer.source === "mail" ? "Inbox" : "An NPC";
   const from = a.offer.origin !== undefined && a.offer.origin !== "" ? a.offer.origin : fallback;
   const pp = rewardText(a).split(" · PP ")[1] ?? "";
   const color = (c: string): { color: string; borderColor: string } => {

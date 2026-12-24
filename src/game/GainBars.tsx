@@ -5,7 +5,7 @@ import { awardTotals, signed, SOCIAL_AXES, SOCIAL_AXIS_INFO, type SocialAward } 
 const FULL_BAR = 20;
 
 /**
- * What the talks with one colleague have added up to (SCR-1560): a bar for each social capital,
+ * What the talks with one NPC have added up to (SCR-1560): a bar for each social capital,
  * from the middle to the right for a gain and to the left for a loss, with its number. Nothing is
  * drawn before the first award.
  */

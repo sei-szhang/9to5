@@ -4,7 +4,7 @@ import { testWorld } from "../helpers/test-world";
 
 /** Signs in with Devon, the first task of both worlds. */
 function signIn(g: Playtest): void {
-  expect(g.walkToColleague("devon-at-office")).toBe(true);
+  expect(g.walkToNpc("devon-at-office")).toBe(true);
   const id = g.talkTo("devon-at-office")?.offer?.id ?? "";
   g.accept(id);
   g.answerTrivia(id);
@@ -14,13 +14,13 @@ function parcel(g: Playtest): void {
   g.accept("mon-parcel");
   expect(g.walkToPickup("west-parcel")).toBe(true);
   expect(g.pickUp("west-parcel")).toHaveLength(1);
-  expect(g.walkToColleague("mira-at-office")).toBe(true);
+  expect(g.walkToNpc("mira-at-office")).toBe(true);
   expect(g.run.turnIn("mira-at-office")).toHaveLength(1);
 }
 
 function stock(g: Playtest): void {
   g.accept("mon-stock");
-  expect(g.walkToColleague("sam-in-kitchen")).toBe(true);
+  expect(g.walkToNpc("sam-in-kitchen")).toBe(true);
   expect(g.run.confirmTalk("mon-stock")).toBe(true);
 }
 

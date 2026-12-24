@@ -117,7 +117,7 @@ scrolls inside. A day popup that scrolls keeps its button in view.
 
 Stat bars are a thin gray track with a colored marker. Social capital colors: skill `#3B82C4`,
 vibe `#E07A3F`, power `#B5418A`, rules `#4E9A5B`. Chat line colors: you
-`#ffe08a`, colleague `#bfe6ff`, system `#ff9fb0` italic; Notifications blue, Updates green.
+`#ffe08a`, NPC `#bfe6ff`, system `#ff9fb0` italic; Notifications blue, Updates green.
 
 ![Start menu](ui/start-menu.jpg)
 ![Character sheet](ui/character-sheet.jpg)
@@ -127,10 +127,10 @@ vibe `#E07A3F`, power `#B5418A`, rules `#4E9A5B`. Chat line colors: you
 
 Anything read or answered is a window with a colored title bar and 10 px frame (radius 12), at most
 720 × 480 px. Its body follows the light or dark theme (§2), with task labels lightened in dark mode;
-title bars and minigame pieces keep their own colors. Bars: computer `#1f4e79` bar (frame `#1b2f45`), colleague brown `#5a3a1e` with a
+title bars and minigame pieces keep their own colors. Bars: computer `#1f4e79` bar (frame `#1b2f45`), NPC brown `#5a3a1e` with a
 serif face, task and minigame green `#1e4a2b`. Meeting, task list and calendar follow the same
 pattern. Desktop apps are 52 px rounded purple icons (`#7e57c2`) with labels. Availability badges:
-chat `#3d4652`, work talk `#2e6b57`, task `#8a5a14`, meeting `#5e35b1`. The colleague dialog's
+chat `#3d4652`, work talk `#2e6b57`, task `#8a5a14`, meeting `#5e35b1`. The NPC dialog's
 title is that kind ("Chat", "Work talk", "Task offer", "Meeting invite") on a bar of that color.
 
 **Minimal text:** help or manual text never sits in the game's screens; it belongs in Help! or the

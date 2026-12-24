@@ -36,7 +36,7 @@ export const RULES: Readonly<Partial<Record<string, readonly string[]>>> = {
   "9to5-schedule-bank": ["Meetings run only trivia or minigame tasks."],
   "9to5-trivia-bank": ["Each question has one clearly right answer."],
   "9to5-setup": [
-    "Colleagues stand inside their space; a walk can go to other floors linked by stairs or an elevator. A colleague a task sends the player to does not walk.",
+    "NPCs stand inside their space; a walk can go to other floors linked by stairs or an elevator. An NPC a task sends the player to does not walk.",
   ],
   "9to5-furnishing-layout": [
     'Furniture fits inside its room without overlapping, leaves doors clear and can be walked up to. At least one workstation is "canStart".',

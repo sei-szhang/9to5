@@ -7,7 +7,7 @@ instead of done. Neither needs anything from the world's author.
 
 The run (mail, offers, tasks, meetings, locks, objectives, Reputation and social capital), the
 world's files (when mail and meetings are due, when doors unlock), the rooms the player can
-reach with the locks as they are, and where the colleagues stand. It does not read the outcome of a
+reach with the locks as they are, and where the NPCs stand. It does not read the outcome of a
 roll that has not happened, and a hint says where to go, not the answer.
 
 ## What it aims for
@@ -32,7 +32,7 @@ a good greedy player, not a proof: it does not try every possible week.
 
 1. The meeting that is on, or starts within 30 game minutes.
 2. Anything due today: finishing accepted tasks, accepting mail and invitations at the computer,
-   colleagues' offers, work talks and social chats. Equally urgent steps go to named work before
+   NPCs' offers, work talks and social chats. Equally urgent steps go to named work before
    extra PP, then nearest first.
 3. Otherwise wait for the next mail, meeting or unlocking door, or leave work.
 

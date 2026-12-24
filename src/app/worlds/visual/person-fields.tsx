@@ -1,5 +1,5 @@
 /**
- * The fields that characters and colleagues share in their visual editors: the id, the looks and the
+ * The fields that characters and NPCs share in their visual editors: the id, the looks and the
  * list to pick, add, copy and delete from.
  */
 import type { JSX } from "preact";
@@ -99,10 +99,10 @@ function ClothesFields(props: {
   );
 }
 
-/** The looks of one person, a character or a colleague. */
+/** The looks of one person, a character or an NPC. */
 export function LooksFields(props: {
   readonly person: PersonLookInput | undefined;
-  /** A colleague picks a face; a character's follows Reputation (SCR-1470). */
+  /** An NPC picks a face; a character's follows Reputation (SCR-1470). */
   readonly ownFace?: boolean;
   readonly disabled: boolean;
   readonly set: (key: string, value: unknown) => void;

@@ -27,15 +27,15 @@ describe("entries kept to some scenarios (SCR-1520)", () => {
     ]);
   });
 
-  it("keeps a scenario its own day of a colleague, and reports a wrong name there (SCR-1521)", () => {
-    const [who, ...others] = files.setup.colleaguePlacements;
+  it("keeps a scenario its own day of an NPC, and reports a wrong name there (SCR-1521)", () => {
+    const [who, ...others] = files.setup.npcPlacements;
     const [monday, ...rest] = who!.days;
     const days = [{ ...monday!, scenarios: ["one"] }, { ...monday!, scenarios: ["two"] }, ...rest];
     const doubled = {
       ...files,
-      setup: { ...files.setup, colleaguePlacements: [{ ...who!, days }, ...others] },
+      setup: { ...files.setup, npcPlacements: [{ ...who!, days }, ...others] },
     };
-    const own = forScenario(doubled, { id: "two" }).setup.colleaguePlacements[0];
+    const own = forScenario(doubled, { id: "two" }).setup.npcPlacements[0];
     expect(own?.days).toEqual([days[1], ...rest]);
     expect(checkScenarioNames(doubled, [{ id: "alice" }, { id: "bob" }]).map((p) => p.id)).toEqual([
       who!.id,

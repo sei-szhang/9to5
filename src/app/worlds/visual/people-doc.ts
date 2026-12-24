@@ -5,7 +5,7 @@
 import type { PersonLookInput, PersonSound } from "../../../core";
 import { parseObject, takenIdProblem, toText } from "./character-doc";
 
-/** A colleague as the People bank writes them: every field may still be missing or half-typed. */
+/** An NPC as the People bank writes them: every field may still be missing or half-typed. */
 export interface PersonEntry {
   readonly id?: string;
   readonly name?: string;
@@ -55,7 +55,7 @@ export function withSound(p: PersonEntry, sound: PersonSound): PersonEntry {
 
 /** A copy of `from` (or a plain figure) added at the end, under an id nobody has. */
 export function addPerson(doc: PeopleDoc, from?: PersonEntry): PeopleDoc {
-  const base = from ? `${from.id ?? "colleague"}-copy` : "new-colleague";
+  const base = from ? `${from.id ?? "npc"}-copy` : "new-npc";
   const taken = new Set(doc.people.map((p) => p.id));
   let id = base;
   for (let n = 2; taken.has(id); n += 1) id = `${base}-${String(n)}`;
@@ -64,7 +64,7 @@ export function addPerson(doc: PeopleDoc, from?: PersonEntry): PeopleDoc {
     ? { ...from, id, name: `${from.name ?? ""} copy`.trim().slice(0, 80) }
     : {
         id,
-        name: "New colleague",
+        name: "New NPC",
         ...(personalityId === undefined ? {} : { personalityId }),
         person: {},
       };

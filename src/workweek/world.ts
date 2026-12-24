@@ -47,7 +47,7 @@ export interface Finishes {
 /** A loaded, validated Work Week world. */
 export interface World {
   readonly files: WorldFiles;
-  /** The dialogue bank before any name is filled in, for colleagues greeting each other. */
+  /** The dialogue bank before any name is filled in, for NPCs greeting each other. */
   readonly peerBank: DialogueBank;
   readonly plan: Blueprint;
   readonly office: BuiltOffice;

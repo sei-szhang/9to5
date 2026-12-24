@@ -82,7 +82,7 @@ export const PERKS = {
     2,
     "💬",
     "Early Word",
-    "The People directory shows what each colleague offers today.",
+    "The People directory shows what each NPC offers today.",
   ),
   "treasure-sense": perk(
     "knowledge",
@@ -140,14 +140,14 @@ export const PERKS = {
     1,
     "📣",
     "Projecting Voice",
-    "Chat reaches anyone within 4 m, in any direction and through walls. Click colleagues from 4 m.",
+    "Chat reaches anyone within 4 m, in any direction and through walls. Click NPCs from 4 m.",
   ),
   "people-greeter": perk(
     "people",
     1,
     "👋",
     "People Greeter",
-    "A button in the People directory walks you to a colleague.",
+    "A button in the People directory walks you to an NPC.",
   ),
   "thick-skin": perk("people", 3, "🛡️", "Thick Skin", "Reputation losses are halved."),
   networker: perk(
@@ -155,7 +155,7 @@ export const PERKS = {
     3,
     "🔗",
     "Networker",
-    "Each colleague's social question counts 4 times a run, not 3.",
+    "Each NPC's social question counts 4 times a run, not 3.",
   ),
 } as const;
 

@@ -21,7 +21,7 @@ function world(): World {
   return load.world;
 }
 
-/** Walking colleagues who change floors (SCR-450), in "Test: NPC floor changes". */
+/** Walking NPCs who change floors (SCR-450), in "Test: NPC floor changes". */
 describe("NPC walking between floors", () => {
   const s = world();
   const dist = (a: Vec2, b: Vec2): number => Math.hypot(a[0] - b[0], a[1] - b[1]);
@@ -35,19 +35,19 @@ describe("NPC walking between floors", () => {
 
   /** Steps until `id` is on `floorId`; returns where they stood just before. */
   function ride(g: Playtest, id: string, floorId: string): Vec2 {
-    let last = g.colleague(id).position;
+    let last = g.npc(id).position;
     for (let i = 0; i < 30 * 300; i += 1) {
-      if (g.colleague(id).floorId === floorId) return last;
+      if (g.npc(id).floorId === floorId) return last;
       g.step();
-      if (g.colleague(id).floorId === floorId) return last;
-      last = g.colleague(id).position;
+      if (g.npc(id).floorId === floorId) return last;
+      last = g.npc(id).position;
     }
     throw new Error(`${id} never reached ${floorId}`);
   }
 
   /** Steps until `id` has stopped in `roomId` (a walker also stops while giving way). */
   function arrive(g: Playtest, id: string, roomId: string): void {
-    const there = (): boolean => g.colleague(id).roomId === roomId && !g.colleague(id).moving;
+    const there = (): boolean => g.npc(id).roomId === roomId && !g.npc(id).moving;
     for (let i = 0; i < 30 * 120 && !there(); i += 1) g.step();
     expect(there()).toBe(true);
   }
@@ -59,20 +59,20 @@ describe("NPC walking between floors", () => {
     const g = new Playtest(s);
     const up = door(g, "f1-floor", kind);
     expect(dist(ride(g, id, "f2-floor"), up)).toBeLessThan(0.5);
-    expect(g.colleague(id).roomId).toBe(upstairs);
+    expect(g.npc(id).roomId).toBe(upstairs);
     // The player, still downstairs, can no longer reach them.
     expect(g.canTalkTo(id)).toBe(false);
 
     // Upstairs they are found where they went, and can be talked to.
     expect(g.walkToRoom("f2-floor", upstairs)).toBe(true);
-    expect(g.colleague(id).roomId).toBe(upstairs);
-    expect(g.walkToColleague(id)).toBe(true);
+    expect(g.npc(id).roomId).toBe(upstairs);
+    expect(g.walkToNpc(id)).toBe(true);
     expect(g.talkTo(id)).toBeDefined();
 
     // With both floors loaded their next walks ride back down and on from the door.
     ride(g, id, "f2-floor");
     ride(g, id, "f1-floor");
-    expect(dist(g.colleague(id).position, door(g, "f1-floor", kind))).toBeLessThan(0.5);
+    expect(dist(g.npc(id).position, door(g, "f1-floor", kind))).toBeLessThan(0.5);
     arrive(g, id, back);
   });
 
@@ -80,14 +80,14 @@ describe("NPC walking between floors", () => {
     const g = new Playtest(s);
     g.skipTo(0, 9 * 60 + 30); // long after 09:03: put straight upstairs
     g.step(2);
-    expect(g.colleague("omar-takes-stairs")).toMatchObject({
+    expect(g.npc("omar-takes-stairs")).toMatchObject({
       floorId: "f2-floor",
       roomId: "f2-hoteling",
     });
     g.skipTo(0, 10 * 60 + 20);
     g.step(2);
     expect(g.models.has("f2-floor")).toBe(false);
-    const omar = g.colleague("omar-takes-stairs");
+    const omar = g.npc("omar-takes-stairs");
     expect(omar).toMatchObject({ floorId: "f1-floor", moving: true });
     expect(dist(omar.position, door(g, "f1-floor", "stairs"))).toBeLessThan(0.5);
   });
@@ -98,6 +98,6 @@ describe("NPC walking between floors", () => {
     g.skipTo(0, 9 * 60 + 30);
     g.step(2);
     for (const id of ["omar-takes-stairs", "nia-takes-elevator"])
-      expect(g.colleague(id).floorId).toBe("f2-floor");
+      expect(g.npc(id).floorId).toBe("f2-floor");
   });
 });

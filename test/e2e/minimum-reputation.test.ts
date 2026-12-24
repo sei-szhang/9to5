@@ -21,7 +21,7 @@ function riskiest(g: Playtest): string {
 function failRun(): Playtest {
   for (let seed = 1; seed < 50; seed += 1) {
     const g = new Playtest(testWorld(ID), { seed });
-    expect(g.walkToColleague(SAM)).toBe(true);
+    expect(g.walkToNpc(SAM)).toBe(true);
     if (g.run.answerPrompt(SAM, riskiest(g))?.won === false) return g;
   }
   throw new Error("No seed backfires.");
@@ -74,7 +74,7 @@ describe("Test: Minimum Reputation (SCR-1450)", () => {
 
   it("auto play takes the answer least likely to lose the run", () => {
     const g = new Playtest(testWorld(ID));
-    g.walkToColleague(SAM);
+    g.walkToNpc(SAM);
     const view = g.talkTo(SAM);
     const best = view?.prompt && bestChoice(g.run, view.prompt, view.promptOdds);
     expect(best?.risk).toBe(0);

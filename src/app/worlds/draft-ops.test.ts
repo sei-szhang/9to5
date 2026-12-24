@@ -79,7 +79,7 @@ const diskText = async (path: string): Promise<string> => {
 };
 
 describe("access warnings (SCR-332)", () => {
-  it("saves a world whose locks close off a colleague, and lists what is out of reach", async () => {
+  it("saves a world whose locks close off an NPC, and lists what is out of reach", async () => {
     const access = JSON.parse(opened().texts.get("cfg/access.json") ?? "") as { doors: object[] };
     access.doors.push({ connectionId: "f1-door-kitchen", state: "closed", access: "locked" });
     const out = await saveDraft(opened({ "cfg/access.json": JSON.stringify(access) }), [

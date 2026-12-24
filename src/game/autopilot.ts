@@ -36,8 +36,8 @@ export interface AutoBody {
   teleport(meetingId: string): void;
   /** Puts the player outside a room after a meeting. */
   stepOut(entrance: RoomEntrance): void;
-  /** A colleague was dealt with, for the day's list of who the player talked to. */
-  met?(colleagueId: string): void;
+  /** An NPC was dealt with, for the day's list of who the player talked to. */
+  met?(npcId: string): void;
 }
 
 /** What a tick did. */
@@ -131,7 +131,7 @@ export class Autopilot {
 
   /** What follows a done step: the clock moves on after a meeting or leaving work. */
   private after(step: PlanStep): void {
-    if (step.kind === "colleague") this.body.met?.(step.colleagueId);
+    if (step.kind === "npc") this.body.met?.(step.npcId);
     if (step.kind === "computer" && step.action.type === "leave-work") {
       this.body.skipTo(DAY_END);
       return;

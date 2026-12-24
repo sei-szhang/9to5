@@ -12,7 +12,7 @@ interface Puzzle {
   readonly builtIn?: boolean;
 }
 
-/** The colleagues of the world's people bank, or none when there is no readable one. */
+/** The NPCs of the world's people bank, or none when there is no readable one. */
 function peopleOf(texts: ReadonlyMap<string, string>): PeopleBank["people"] {
   for (const text of texts.values()) {
     if (!text.includes('"9to5-people-bank"')) continue;

@@ -98,7 +98,7 @@
       },
       "minItems": 1
     },
-    "colleaguePlacements": {
+    "npcPlacements": {
       "type": "array",
       "items": {
         "type": "object",
@@ -312,14 +312,14 @@
             "type": "string",
             "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
           },
-          "colleagueId": {
+          "npcId": {
             "type": "string",
             "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
           }
         },
         "required": [
           "key",
-          "colleagueId"
+          "npcId"
         ],
         "additionalProperties": false
       },
@@ -355,7 +355,7 @@
     "buildingId",
     "files",
     "puzzleBanks",
-    "colleaguePlacements",
+    "npcPlacements",
     "roomBindings",
     "personBindings",
     "objectBindings"

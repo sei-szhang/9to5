@@ -24,7 +24,7 @@ function world(): World {
 
 /** Accepts Devon's Monday fetch offer: the parcel sits on a shelf in the start room. */
 function acceptParcel(g: Playtest): string {
-  expect(g.walkToColleague("devon-at-office")).toBe(true);
+  expect(g.walkToNpc("devon-at-office")).toBe(true);
   const offer = g.talkTo("devon-at-office")?.offer;
   expect(offer?.task.id).toBe("fetch-parcel");
   const attempt = g.accept(offer?.id ?? "");
@@ -65,12 +65,12 @@ describe("Fetch tasks", () => {
     expect(g.pickUp(PICKUP)).toEqual([]);
     expect(told).toEqual([id]); // nor another sound and notice
     // Handing it to the wrong person does nothing.
-    expect(g.walkToColleague("devon-at-office")).toBe(true);
+    expect(g.walkToNpc("devon-at-office")).toBe(true);
     expect(g.talkTo("devon-at-office")?.turnInTasks).toEqual([]);
     expect(g.run.turnIn("devon-at-office")).toEqual([]);
     // Mira is the recipient.
     const ep = g.run.ep - g.run.discoveryEp;
-    expect(g.walkToColleague("mira-at-office")).toBe(true);
+    expect(g.walkToNpc("mira-at-office")).toBe(true);
     expect(g.talkTo("mira-at-office")?.turnInTasks.map((a) => a.id)).toEqual([id]);
     expect(g.run.turnIn("mira-at-office").map((a) => a.id)).toEqual([id]);
     expect(g.tasks("completed").map((a) => a.id)).toEqual([id]);
@@ -84,7 +84,7 @@ describe("Fetch tasks", () => {
     acceptParcel(g);
     g.walkToPickup(PICKUP);
     g.pickUp(PICKUP);
-    expect(g.walkToColleague("mira-at-office")).toBe(true);
+    expect(g.walkToNpc("mira-at-office")).toBe(true);
     g.run.turnIn("mira-at-office");
     expect(g.run.inventory.map((e) => [e.action, e.item, e.floorId, e.spaceId, e.to])).toEqual([
       ["picked-up", "Parcel", "f1-floor", "f1-office-west", undefined],
@@ -111,7 +111,7 @@ describe("Fetch tasks", () => {
     expect(g.run.carried()).toEqual([]);
     expect(g.tasks("abandoned").map((a) => a.id)).toEqual([id]);
     expect(g.run.inventory.map((e) => e.action)).toEqual(["picked-up", "dropped"]);
-    expect(g.walkToColleague("mira-at-office")).toBe(true);
+    expect(g.walkToNpc("mira-at-office")).toBe(true);
     expect(g.run.turnIn("mira-at-office")).toEqual([]);
     expect(g.run.ep - g.run.discoveryEp).toBe(0);
   });
@@ -146,13 +146,13 @@ describe("Full World Test fetch sample", () => {
     const g = new Playtest(demoWorld());
     g.run.reputation = 40; // the offer opens at Reputation 45 or less
     g.skipTo(1, 9 * 60);
-    expect(g.walkToColleague("mira-at-office")).toBe(true);
+    expect(g.walkToNpc("mira-at-office")).toBe(true);
     const offer = g.talkTo("mira-at-office")?.offer;
     expect(offer?.task.id).toBe("deliver-notebook");
     const id = g.accept(offer?.id ?? "")?.id ?? "";
     expect(g.walkToPickup("break-shelf")).toBe(true);
     expect(g.pickUp("break-shelf")?.map((a) => a.id)).toEqual([id]);
-    expect(g.walkToColleague("mira-at-office")).toBe(true);
+    expect(g.walkToNpc("mira-at-office")).toBe(true);
     expect(g.run.turnIn("mira-at-office").map((a) => a.id)).toEqual([id]);
     expect(g.tasks("completed").map((a) => a.id)).toEqual([id]);
   });

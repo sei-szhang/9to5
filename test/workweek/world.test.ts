@@ -48,7 +48,7 @@ describe("Work Week fixture", () => {
     expect(messages(r)).toEqual([]);
     const office = r.world?.office;
     expect(office?.starts.map((s) => s.id)).toEqual(["west-desk", "east-desk"]);
-    expect(office?.colleagues.every((c) => c.approach !== undefined)).toBe(true);
+    expect(office?.npcs.every((c) => c.approach !== undefined)).toBe(true);
     expect(office?.spec.floors[0]?.obstacles.filter((o) => o.kind === "furnishing").length).toBe(
       17,
     );
@@ -84,7 +84,7 @@ describe("Work Week rejections", () => {
     [
       "invalid space",
       "cfg/setup.json",
-      (d) => (d.colleaguePlacements[0].spaceId = "f1-nowhere"),
+      (d) => (d.npcPlacements[0].spaceId = "f1-nowhere"),
       /Unknown space "f1-nowhere"/,
     ],
     [
@@ -96,8 +96,8 @@ describe("Work Week rejections", () => {
     [
       "stale instance id",
       "cfg/setup.json",
-      (d) => (d.personBindings[0].colleagueId = "devon-gone"),
-      /Unknown colleague "devon-gone"/,
+      (d) => (d.personBindings[0].npcId = "devon-gone"),
+      /Unknown NPC "devon-gone"/,
     ],
     [
       "stale placement id",
@@ -266,37 +266,37 @@ describe("Work Week rejections", () => {
       /setup/,
     ],
     [
-      "a walking colleague a task sends the player to",
+      "a walking NPC a task sends the player to",
       "cfg/setup.json",
       (d) =>
-        (d.colleaguePlacements[0].walk = {
+        (d.npcPlacements[0].walk = {
           where: { type: "route", rooms: ["f1-kitchen", "f1-mail"] },
           when: { type: "scheduled", times: ["10:00"] },
         }),
-      /Binding "delivery-contact" sends the player to this colleague, so they must not walk/,
+      /Binding "delivery-contact" sends the player to this NPC, so they must not walk/,
     ],
     [
       "a walk to an unknown room",
       "cfg/setup.json",
-      (d) => (d.colleaguePlacements[3].walk.where.rooms[0] = "f1-nowhere"),
+      (d) => (d.npcPlacements[3].walk.where.rooms[0] = "f1-nowhere"),
       /priya-wanders\/walk.*Unknown space "f1-nowhere"/,
     ],
     [
       "a walk time outside the workday",
       "cfg/setup.json",
-      (d) => (d.colleaguePlacements[5].walk.when.times[0] = "08:00"),
+      (d) => (d.npcPlacements[5].walk.when.times[0] = "08:00"),
       /Walk time 08:00 is outside the workday/,
     ],
     [
       "a random wait whose min is above its max",
       "cfg/setup.json",
-      (d) => (d.colleaguePlacements[3].walk.when.everyMinutes = { min: 40, max: 20 }),
+      (d) => (d.npcPlacements[3].walk.when.everyMinutes = { min: 40, max: 20 }),
       /everyMinutes.min is larger than everyMinutes.max/,
     ],
     [
       "a walker who starts inside a wall",
       "cfg/setup.json",
-      (d) => (d.colleaguePlacements[3].at = [29.05, 11]),
+      (d) => (d.npcPlacements[3].at = [29.05, 11]),
       /must be free floor|stands outside/,
     ],
   ];

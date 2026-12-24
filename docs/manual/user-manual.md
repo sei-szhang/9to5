@@ -7,7 +7,7 @@ list and the World Editor's help), so edit those at their source.
 ## Welcome
 
 9to5 turns an office building into a place you can walk around in, and runs a work week in it. You
-are an employee: you take on tasks, talk to colleagues, go to meetings and try to finish Friday with
+are an employee: you take on tasks, talk to NPCs, go to meetings and try to finish Friday with
 a good score.
 
 ![The main menu: Play, World Inspector, Manual, Settings and About, with a QR code at the top right and the music player at the bottom right](screenshots/main-menu.webp)
@@ -42,7 +42,7 @@ Click or tap a picture or diagram to see it larger, then tap or pinch to look cl
 
 ## Choosing a world
 
-A **world** is a building with its colleagues, tasks and schedule. A **character** is who you are:
+A **world** is a building with its NPCs, tasks and schedule. A **character** is who you are:
 a name and looks, sometimes with strengths and weaknesses. A **scenario** is how the week plays: a
 job with its own desk, story and difficulty. Any character goes with any scenario.
 
@@ -77,30 +77,30 @@ at or press one to read what it does.
 
 ### Test worlds that show one feature each
 
-| Test world                       | What to try there                                   |
-| -------------------------------- | --------------------------------------------------- |
-| Full World Test                  | Most features, on several floors, with scenarios.   |
-| Test: Minigames                  | Every minigame: a colleague each, or all by mail.   |
-| Test: Locked doors               | Locked doors and the ways to open them.             |
-| Test: Locked floors              | Locked floors, stairs and the elevator.             |
-| Test: Tasks at a place           | Tasks done at the copier, a shelf and a desk.       |
-| Test: Leaving work early         | Ending the day before 17:00.                        |
-| Test: Endings                    | The text shown when the week ends.                  |
-| Test: Task chains                | Tasks that open one after another.                  |
-| Test: Epics                      | Tasks grouped under one reward.                     |
-| Test: Fetch tasks                | Carrying an item, and the marks overhead.           |
-| Test: Meetings                   | Invitations and meetings from 9:10.                 |
-| Test: NPC walking                | Colleagues who walk around.                         |
-| Test: NPC floor changes          | Colleagues who take the stairs and elevator.        |
-| Test: NPC greetings              | Colleagues who greet you.                           |
-| Test: Objectives                 | Daily objectives, limits and the midday check-in.   |
-| Test: Scenarios and characters   | Starting values and character strengths.            |
-| Test: Social capital             | Work talks and the four social capitals.            |
-| Test: Reputation                 | Risky answers, and what Reputation opens.           |
-| Test: Personality types          | One colleague of each type, and the People filters. |
-| Test: Object games               | Objects that offer a minigame.                      |
-| Test: Collectibles and discovery | Hidden things to find and rooms to explore.         |
-| Blueprint Schema                 | A building only, for walking around.                |
+| Test world                       | What to try there                                 |
+| -------------------------------- | ------------------------------------------------- |
+| Full World Test                  | Most features, on several floors, with scenarios. |
+| Test: Minigames                  | Every minigame: an NPC each, or all by mail.      |
+| Test: Locked doors               | Locked doors and the ways to open them.           |
+| Test: Locked floors              | Locked floors, stairs and the elevator.           |
+| Test: Tasks at a place           | Tasks done at the copier, a shelf and a desk.     |
+| Test: Leaving work early         | Ending the day before 17:00.                      |
+| Test: Endings                    | The text shown when the week ends.                |
+| Test: Task chains                | Tasks that open one after another.                |
+| Test: Epics                      | Tasks grouped under one reward.                   |
+| Test: Fetch tasks                | Carrying an item, and the marks overhead.         |
+| Test: Meetings                   | Invitations and meetings from 9:10.               |
+| Test: NPC walking                | NPCs who walk around.                             |
+| Test: NPC floor changes          | NPCs who take the stairs and elevator.            |
+| Test: NPC greetings              | NPCs who greet you.                               |
+| Test: Objectives                 | Daily objectives, limits and the midday check-in. |
+| Test: Scenarios and characters   | Starting values and character strengths.          |
+| Test: Social capital             | Work talks and the four social capitals.          |
+| Test: Reputation                 | Risky answers, and what Reputation opens.         |
+| Test: Personality types          | One NPC of each type, and the People filters.     |
+| Test: Object games               | Objects that offer a minigame.                    |
+| Test: Collectibles and discovery | Hidden things to find and rooms to explore.       |
+| Blueprint Schema                 | A building only, for walking around.              |
 
 ## The screen
 
@@ -143,7 +143,7 @@ The menus and game windows are light or dark as your device is.
 Menus play music, with a small player at the bottom right: previous, play or pause, next, repeat,
 shuffle and mute. In a run a world may set music for each floor. Doors, lifts, mail, rewards and
 other events have sound effects, so do apps, window tabs, collectibles, items you pick up and the
-minigames, and colleagues greet you in wordless voices. A browser starts sound at your first click,
+minigames, and NPCs greet you in wordless voices. A browser starts sound at your first click,
 tap or key, such as the one on the welcome screen; until then the player shows **Play**. **Settings
 → Audio** mutes everything or sets the volume of music, effects and voices.
 
@@ -161,11 +161,11 @@ dealt with. **Perks**, where a world has them, shows the tree with the run's per
 
 ![The office from above with an @ over your computer and a ! over something new](screenshots/marks.webp)
 
-| Mark | Over                              | Meaning                                                      |
-| ---- | --------------------------------- | ------------------------------------------------------------ |
-| !    | A colleague or a picture          | Something new: a task, meeting or work talk, or unread words |
-| ?    | A colleague, item, object or room | A task or meeting of yours moves on there                    |
-| @    | Your computer                     | Always shown                                                 |
+| Mark | Over                         | Meaning                                                      |
+| ---- | ---------------------------- | ------------------------------------------------------------ |
+| !    | An NPC or a picture          | Something new: a task, meeting or work talk, or unread words |
+| ?    | An NPC, item, object or room | A task or meeting of yours moves on there                    |
+| @    | Your computer                | Always shown                                                 |
 
 No mark means there is nothing to do there now.
 
@@ -195,7 +195,7 @@ click it from inside its room to see it up close and read it. Reading it gives n
 
 ## Maps
 
-Press **M** or click the minimap. Click or tap a room, door, stairs, elevator, colleague or computer
+Press **M** or click the minimap. Click or tap a room, door, stairs, elevator, NPC or computer
 for a popup that says what and where it is. **Go here** or **Go to floor** walks you there. The
 search box finds rooms. A **?** marks each task goal, on any floor; the minimap points to those on
 other floors.
@@ -303,17 +303,17 @@ day or choose **End run**. After Friday you can play the week again.
 - **Inbox**: open it on your computer and pick a message. Some mail carries a task offer; a **!**
   marks one that still has something to do, and mail from earlier days is grayed. An offer that
   unlocks a door when you accept it says so.
-- **Colleagues**: click one to see what they offer today.
+- **NPCs**: click one to see what they offer today.
 - **Meetings**: their tasks happen inside the meeting.
 
-While a quiz or minigame from a colleague is waiting, their dialog also has **Start now**, which
+While a quiz or minigame from an NPC is waiting, their dialog also has **Start now**, which
 opens it. If it is played at a place, the dialog says where to go.
 
 ### Kinds of task
 
 | Kind     | What you do                                                                            | How PP is judged          |
 | -------- | -------------------------------------------------------------------------------------- | ------------------------- |
-| Talk     | Go to a colleague and have the talk.                                                   | Done or not               |
+| Talk     | Go to an NPC and have the talk.                                                        | Done or not               |
 | Fetch    | Use the named item to pick something up, then give it to the person or enter the room. | Done or not               |
 | Trivia   | Answer multiple-choice questions.                                                      | The share you got right   |
 | Minigame | A short game, shown as **Minigame · name** (below).                                    | Solved, or the share done |
@@ -393,7 +393,7 @@ can pay a reward.
 | ------------------ | -------------------------------------------------------------- | --------------------------- |
 | **EP**             | Experience: a fixed amount per submitted task                  | Yes, in the world's EP bank |
 | **PP**             | Performance: how well you did, between a minimum and a maximum | Best score per scenario     |
-| **Reputation**     | How colleagues see your work, 0 to 100, starting at 50         | No                          |
+| **Reputation**     | How NPCs see your work, 0 to 100, starting at 50               | No                          |
 | **Social capital** | How you come across, on four scales                            | No                          |
 
 The EP bank counts each day of a scenario once: playing Monday again adds only what you earn above
@@ -427,7 +427,7 @@ The usual prices are 25, 50 and 100 EP for tiers 1, 2 and 3.
 | Movement  | Express Pass           | 3    | Teleport to stairs or an elevator of a visited, unlocked floor      |
 | Knowledge | Insider's Map          | 1    | All floor maps and lock conditions known from the start             |
 | Knowledge | Process of Elimination | 1    | One wrong quiz answer starts grayed out                             |
-| Knowledge | Early Word             | 2    | **People** lists what each colleague offers today                   |
+| Knowledge | Early Word             | 2    | **People** lists what each NPC offers today                         |
 | Knowledge | Treasure Sense         | 2    | The map stars rooms with a collectible you have not found           |
 | Knowledge | Hold the Door          | 2    | An opened door stays open                                           |
 | Knowledge | Remote Work            | 3    | The mail icon opens your computer from anywhere                     |
@@ -438,18 +438,18 @@ The usual prices are 25, 50 and 100 EP for tiers 1, 2 and 3.
 | Focus     | Better Hints           | 3    | Help removes three quiz answers and fills most of a Sudoku          |
 | People    | First Impression       | 1    | Start with 10 more Reputation                                       |
 | People    | Projecting Voice       | 1    | Chat reaches anyone within 4 m, through walls                       |
-| People    | People Greeter         | 1    | **Walk there** in **People** takes you to that colleague            |
+| People    | People Greeter         | 1    | **Walk there** in **People** takes you to that NPC                  |
 | People    | Thick Skin             | 3    | You lose half as much Reputation                                    |
-| People    | Networker              | 3    | Four scored social questions per colleague instead of three         |
+| People    | Networker              | 3    | Four scored social questions per NPC instead of three               |
 
 Each teleport is used from the map, takes 2 game hours to recharge and is ready again each morning.
 A **Teleport** or **Walk there** button without its perk is grayed and reads **Unlocks with perk**
 and the name.
 
-## Colleagues
+## NPCs
 
-Click a colleague to open their dialog. Depending on the day it holds a **work talk**, a **task
-offer**, a **meeting invite** or a delivery to hand over. Some colleagues walk around, and may take the stairs or elevator to other floors. They stop when
+Click an NPC to open their dialog. Depending on the day it holds a **work talk**, a **task
+offer**, a **meeting invite** or a delivery to hand over. Some NPCs walk around, and may take the stairs or elevator to other floors. They stop when
 you click them or chat to them. Some greet you once a day, and they greet each other when one comes
 to see another. Others stroll about their room.
 
@@ -458,11 +458,11 @@ around could give you a better answer, there is a picture in the building that g
 come back, and a fourth answer waits, marked **You noticed this**. Some pictures and decorations
 change from day to day.
 
-![A colleague's dialog with a work talk: three answers with their odds bars](screenshots/colleague.webp)
+![An NPC's dialog with a work talk: three answers with their odds bars](screenshots/npc.webp)
 
 ### Personality types
 
-Each colleague has a type, shown in their dialog with its color or colors. The colors are those of
+Each NPC has a type, shown in their dialog with its color or colors. The colors are those of
 your social capital bars, and they tell you where talking to that person can move you most.
 
 | Type       | Scales       | How much they can move you |
@@ -484,12 +484,12 @@ use types of its own.
 
 ### Finding people
 
-Press **P** for the **People** directory, a list of every colleague that you can search: name, title,
+Press **P** for the **People** directory, a list of every NPC that you can search: name, title,
 their type, their own room, where they are now, and what there is to do with them. A type reads
 **Not met yet** until you have been in the same room as that person. The **Skill**, **Vibe**,
 **Power** and **Rules** buttons show only the people you have met whose type has that capital.
 
-![The People directory: each colleague's type, room, place and what you can do](screenshots/people.webp)
+![The People directory: each NPC's type, room, place and what you can do](screenshots/people.webp)
 
 ### Work talks and Reputation
 
@@ -499,7 +499,7 @@ Some answers open a door when they pay off.
 
 ### Chat
 
-Press **Enter**, type, and press Enter again. The nearest colleague in front of you, in the same
+Press **Enter**, type, and press Enter again. The nearest NPC in front of you, in the same
 room, hears it. Replies need a language model; a thought bubble shows while one is being written.
 
 ### Social capital
@@ -508,13 +508,13 @@ Four scales, each from -100 to 100, shown as colored bars: **Skill**, **Vibe**, 
 **Rules**. One answer or message moves a scale by up to 10 points. There are two ways, counted
 separately:
 
-- **Test social interaction** in a colleague's dialog: pick one of three answers, shown like a quiz
+- **Test social interaction** in an NPC's dialog: pick one of three answers, shown like a quiz
   question. Your pick and the reply stay on screen; no answer is marked right or wrong. In many worlds it
-  matters which: think about who is asking and what they care about. A poor answer can cost points. Each colleague asks
+  matters which: think about who is asking and what they care about. A poor answer can cost points. Each NPC asks
   up to three per run; the gold circles by their badge show how many are used. It needs no language
   model.
-- **Chat** (with a language model): one chat a day with each colleague can be scored, within the range that
-  colleague's questions can give. Once today's chat has counted, a **blue circle** shows over their head until the next
+- **Chat** (with a language model): one chat a day with each NPC can be scored, within the range that
+  NPC's questions can give. Once today's chat has counted, a **blue circle** shows over their head until the next
   day. Repeating yourself scores nothing.
 
 ![Answer a test question, or with a language model chat once a day](diagrams/social.svg)
@@ -530,7 +530,7 @@ reaches a mark, or after you close a minigame midway. A thought changes nothing.
 
 <!-- help:calendar -->
 
-- Accept an invitation in your Inbox or from the colleague who invites you. You can accept until the
+- Accept an invitation in your Inbox or from the NPC who invites you. You can accept until the
   meeting stops **Starting**. **Decline** is final.
 - Only accepted meetings are on your calendar. An entry shows the room, time, length, tasks,
   possible rewards and who invited you; after you attend, what you earned.
@@ -551,7 +551,7 @@ A locked door you have come across has a red border, green once unlocked, and so
 of stairs and elevators.
 
 A task opens its lock only with a fully right result: every quiz answer, or a solved minigame. A
-worse result still pays EP, but the lock stays unless something else opens it. Walking colleagues
+worse result still pays EP, but the lock stays unless something else opens it. Walking NPCs
 are not stopped by locks. Some answers in a work talk or meeting also open a door when they pay
 off; the dialog says what opened or stayed locked. What you unlock stays unlocked for the rest of
 the run.
@@ -603,7 +603,7 @@ change as you pick them, and closing without saving puts them back. **Restore de
 ### Connecting a language model
 
 The model is optional. 9to5 talks to any server with an OpenAI-compatible API, including one on
-your own computer. It is used for chat with colleagues, social scoring and AI Chat. The key stays
+your own computer. It is used for chat with NPCs, social scoring and AI Chat. The key stays
 on your device and goes only to your server. It is remembered after closing or reloading only if you
 tick **Remember key on this device**, which saves it unencrypted in this browser.
 
@@ -630,7 +630,7 @@ It lists every world and whether its parts are there.
 
 ## The World Editor
 
-![The World Editor on the Colleagues element of the Manifest](screenshots/editor.webp)
+![The World Editor on the NPCs element of the Manifest](screenshots/editor.webp)
 
 <!-- world-map -->
 
@@ -649,7 +649,7 @@ It lists every world and whether its parts are there.
 - **Save** keeps your changes. An older world first offers to move its characters into their own
   file.
 
-### Editing colleagues
+### Editing NPCs
 
 **Library**, **People** opens in **Visualize** too. It works like the character editor, with a job
 title, personality and manner of speaking, and no strengths or weaknesses. You can add, duplicate

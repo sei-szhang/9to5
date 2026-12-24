@@ -32,11 +32,12 @@ export function ScenarioSelect(props: {
   readonly onHear?: (characterId: string) => void;
 }): JSX.Element {
   const { cards, characters, progress } = props;
-  const [choice, setChoice] = useState(props.initial);
-  // Random play opens with both left to chance.
-  const [who, setWho] = useState(
-    () => cards.find((c) => c.id === props.initial)?.characterId ?? RANDOM,
-  );
+  const open = (c: ScenarioCard): boolean => isUnlocked(progress, c.requires);
+  // Chance is offered only where there is more than one to pick from (SCR-1611).
+  const openIds = cards.filter(open).map((c) => c.id);
+  const anyScenario = openIds.length > 1;
+  const anyCharacter = characters.length > 1;
+  const { choice, setChoice, who, setWho } = usePick(props, openIds, anyScenario, anyCharacter);
   // The character already picked greets as the popup opens (SCR-1240).
   useEffect(() => {
     if (who !== RANDOM) props.onHear?.(who);
@@ -44,11 +45,10 @@ export function ScenarioSelect(props: {
   const card = cards.find((c) => c.id === choice);
   const offered = props.perksOf?.(card?.id ?? cards[0]?.id ?? "") ?? [];
   const character = characters.find((a) => a.id === who);
-  const open = (c: ScenarioCard): boolean => isUnlocked(progress, c.requires);
   const locked = card !== undefined && !open(card);
   const start = (): void => {
     if (locked) return;
-    const id = card?.id ?? randomScenario(cards.filter(open).map((c) => c.id));
+    const id = card?.id ?? randomScenario(openIds);
     const as = character?.id ?? randomScenario(characters.map((a) => a.id));
     if (id !== undefined && as !== undefined) props.onStart(id, as);
   };
@@ -58,6 +58,7 @@ export function ScenarioSelect(props: {
         <Characters
           characters={characters}
           chosen={who}
+          random={anyCharacter}
           onChoose={(id) => {
             setWho(id);
             props.onHear?.(id);
@@ -66,7 +67,13 @@ export function ScenarioSelect(props: {
         <Equipped offered={offered} progress={progress} />
       </div>
       <hr class="scenarios__divider" />
-      <Scenarios cards={cards} choice={choice} open={open} onChoose={setChoice} />
+      <Scenarios
+        cards={cards}
+        choice={choice}
+        open={open}
+        random={anyScenario}
+        onChoose={setChoice}
+      />
       <section class="scenarios__detail" aria-live="polite" data-testid="scenario-detail">
         {card ? (
           <Detail
@@ -97,11 +104,31 @@ export function ScenarioSelect(props: {
   );
 }
 
-/** The scenarios and "Random scenario"; a locked one carries a lock (SCR-1511). */
+/** What is picked: as the popup opens, chance where there is a choice, else the only one. */
+function usePick(
+  props: Pick<Parameters<typeof ScenarioSelect>[0], "cards" | "characters" | "initial">,
+  openIds: readonly string[],
+  anyScenario: boolean,
+  anyCharacter: boolean,
+) {
+  const [choice, setChoice] = useState(() =>
+    props.initial === RANDOM && !anyScenario ? (openIds[0] ?? RANDOM) : props.initial,
+  );
+  // Random play opens with both left to chance.
+  const [who, setWho] = useState(
+    () =>
+      props.cards.find((c) => c.id === props.initial)?.characterId ??
+      (anyCharacter ? RANDOM : (props.characters[0]?.id ?? RANDOM)),
+  );
+  return { choice, setChoice, who, setWho };
+}
+
+/** The scenarios, and "Random scenario" if there is a choice; a locked one carries a lock (SCR-1511). */
 function Scenarios(props: {
   readonly cards: readonly ScenarioCard[];
   readonly choice: string;
   readonly open: (card: ScenarioCard) => boolean;
+  readonly random: boolean;
   readonly onChoose: (id: string) => void;
 }): JSX.Element {
   const option = (id: string, name: string, sub: string): JSX.Element => (
@@ -125,7 +152,7 @@ function Scenarios(props: {
       {props.cards.map((c) =>
         option(c.id, props.open(c) ? c.title : `🔒 ${c.title}`, c.difficulty ?? ""),
       )}
-      {option(RANDOM, "Random scenario", "Surprise me")}
+      {props.random ? option(RANDOM, "Random scenario", "Surprise me") : null}
     </fieldset>
   );
 }
@@ -189,6 +216,7 @@ function Equipped(props: {
 function Characters(props: {
   readonly characters: readonly CharacterCard[];
   readonly chosen: string;
+  readonly random: boolean;
   readonly onChoose: (id: string) => void;
 }): JSX.Element {
   const option = (id: string, name: string, picture: JSX.Element): JSX.Element => (
@@ -218,13 +246,15 @@ function Characters(props: {
             <Character look={a.look} size={44} label={`Character of ${a.name}`} />,
           ),
         )}
-        {option(
-          RANDOM,
-          "Random",
-          <span class="scenarios__mystery scenarios__mystery--small" aria-hidden="true">
-            ?
-          </span>,
-        )}
+        {props.random
+          ? option(
+              RANDOM,
+              "Random",
+              <span class="scenarios__mystery scenarios__mystery--small" aria-hidden="true">
+                ?
+              </span>,
+            )
+          : null}
       </fieldset>
     </div>
   );

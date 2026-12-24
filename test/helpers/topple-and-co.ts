@@ -11,11 +11,11 @@ import { Playtest } from "./playtest";
 const DIR = "content/themed/topple-and-co/";
 const cached = new Map<string, World>();
 
-/** Answers a colleague's next social question with the answer that lands as told. */
-export function answerSocial(run: WorkWeekRun, colleagueId: string, result: SocialResult): void {
-  const answers = run.socialQuestion(colleagueId)?.question.answers ?? [];
+/** Answers an NPC's next social question with the answer that lands as told. */
+export function answerSocial(run: WorkWeekRun, npcId: string, result: SocialResult): void {
+  const answers = run.socialQuestion(npcId)?.question.answers ?? [];
   run.testSocial(
-    colleagueId,
+    npcId,
     answers.findIndex((a) => a.result === result),
   );
 }
@@ -121,7 +121,7 @@ export class ToppleAndCoBot {
     for (const t of tasks) this.expectTrue(!!this.g.accept(`${day}-${t}`), `accept ${t} by mail`);
   }
 
-  /** Walks to a colleague and accepts the task they offer. */
+  /** Walks to an NPC and accepts the task they offer. */
   ask(person: string, task: string): void {
     if (!this.reach(person)) return;
     const offer = this.g.talkTo(`${person}-at-work`)?.offer;
@@ -131,7 +131,7 @@ export class ToppleAndCoBot {
     );
   }
 
-  /** Accepts an errand from a colleague and runs it at once. */
+  /** Accepts an errand from an NPC and runs it at once. */
   private errand(person: string, task: string): void {
     this.ask(person, task);
     this.play(task);
@@ -139,7 +139,7 @@ export class ToppleAndCoBot {
 
   private reach(person: string): boolean {
     const id = `${person}-at-work`;
-    for (let i = 0; i < 6 && !this.g.canTalkTo(id); i += 1) this.g.walkToColleague(id);
+    for (let i = 0; i < 6 && !this.g.canTalkTo(id); i += 1) this.g.walkToNpc(id);
     return this.expectTrue(this.g.canTalkTo(id), `reach ${person}`);
   }
 
@@ -179,7 +179,7 @@ export class ToppleAndCoBot {
     return sorted[this.plan.answer ?? 2]?.id ?? "";
   }
 
-  /** Answers a colleague's work talk. */
+  /** Answers an NPC's work talk. */
   talk(person: string, choice?: string): void {
     if (!this.reach(person)) return;
     const id = `${person}-at-work`;
@@ -188,7 +188,7 @@ export class ToppleAndCoBot {
     this.expectTrue(!!this.g.run.answerPrompt(id, pick), `${person} has a work talk`);
   }
 
-  /** Social talks with a colleague, up to three in the week, with the answer that suits them. */
+  /** Social talks with an NPC, up to three in the week, with the answer that suits them. */
   chat(person: string, times = 3): void {
     if (!this.reach(person)) return;
     this.g.talkTo(`${person}-at-work`);
@@ -197,7 +197,7 @@ export class ToppleAndCoBot {
     }
   }
 
-  /** Accepts a meeting invitation (from the mail or a colleague). */
+  /** Accepts a meeting invitation (from the mail or an NPC). */
   invite(id: string): void {
     this.expectTrue(this.g.run.respondToInvitation(id, true), `accept ${id}`);
   }

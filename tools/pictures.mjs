@@ -59,10 +59,10 @@ export const PICTURES = [
     take: "tasks",
   },
   {
-    file: "docs/manual/screenshots/colleague.webp",
-    shows: "A colleague's work talk",
+    file: "docs/manual/screenshots/npc.webp",
+    shows: "An NPC's work talk",
     usedIn: ["docs/manual/user-manual.md", "src/game/HelpApp.tsx"],
-    take: "colleague",
+    take: "npc",
   },
   {
     file: "docs/manual/screenshots/people.webp",

@@ -2,7 +2,7 @@
   "format": "9to5-world",
   "version": 3,
   "name": "Full World Test",
-  "description": "Everything at once: two floors, colleagues, tasks, mail, a quiz and a Sudoku over five days.",
+  "description": "Everything at once: two floors, NPCs, tasks, mail, a quiz and a Sudoku over five days.",
   "author": "9to5 project",
   "source": "Written by hand for 9to5 (synthetic; no real floor plan or people).",
   "created": "2026-12-18",

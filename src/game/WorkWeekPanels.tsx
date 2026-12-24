@@ -8,7 +8,7 @@ import {
   isFilled,
   setCell,
   type Board,
-  type ColleagueView,
+  type NpcView,
   swatchBackground,
   type DialogueLine,
   type ReputationGate,
@@ -66,7 +66,7 @@ export function Panel(props: {
   /** The dialog's accessible name, where the title alone does not say which. */
   readonly label?: string;
   /** Colors the title bar by the kind of talk. */
-  readonly kind?: ColleagueView["badge"];
+  readonly kind?: NpcView["badge"];
 }): JSX.Element {
   useModalKeys(props.onClose);
   const locked = useCloseLocked();
@@ -136,8 +136,8 @@ export function CollectiblePanel(props: {
   );
 }
 
-/** The colleague's portrait with name and title, as on the character sheet (SCR-303). */
-function PersonHeader({ view }: { readonly view: ColleagueView }): JSX.Element {
+/** The NPC's portrait with name and title, as on the character sheet (SCR-303). */
+function PersonHeader({ view }: { readonly view: NpcView }): JSX.Element {
   return (
     <div class="ww-person" data-testid="person-header">
       <Character look={view.look} size={64} label={`Portrait of ${view.name}`} />
@@ -221,21 +221,21 @@ function ReputationBar(props: {
 }
 
 /**
- * Talking to a colleague (WW1.1-03, WW1.1-05): the availability badge with its text, the
+ * Talking to an NPC (WW1.1-03, WW1.1-05): the availability badge with its text, the
  * personality label beside its color, an ambient line, today's work conversation or task offer,
  * and a separate Confirm for an active talk task.
  */
-export function ColleaguePanel(props: {
+export function NpcPanel(props: {
   readonly run: WorkWeekRun;
-  readonly colleagueId: string;
+  readonly npcId: string;
   readonly onClose: () => void;
   /** Opens a task's window, from the "Start now" button. */
   readonly onStart: (attemptId: string) => void;
 }): JSX.Element | null {
-  const { run, colleagueId } = props;
+  const { run, npcId } = props;
   useRun(run);
-  const [ambient] = useState<DialogueLine | undefined>(() => run.nextAmbient(colleagueId));
-  const view = run.view(colleagueId);
+  const [ambient] = useState<DialogueLine | undefined>(() => run.nextAmbient(npcId));
+  const view = run.view(npcId);
   if (!view) return null;
   return (
     <Panel
@@ -248,7 +248,7 @@ export function ColleaguePanel(props: {
       <PersonHeader view={view} />
       {ambient ? <p class="ww-line">“{ambient.text}”</p> : null}
       <PersonTasks run={run} view={view} />
-      {run.chainHints(colleagueId).map((hint) => (
+      {run.chainHints(npcId).map((hint) => (
         <p key={hint} class="ww-gatehint" data-testid="chain-hint">
           {hint}
         </p>
@@ -262,7 +262,7 @@ export function ColleaguePanel(props: {
             class="computer__button ww-offer__accept"
             data-testid="talk-start"
             onClick={() => {
-              askQuestion({ kind: "talk", colleagueId });
+              askQuestion({ kind: "talk", npcId });
             }}
           >
             Start
@@ -277,24 +277,21 @@ export function ColleaguePanel(props: {
         </p>
       ) : null}
       {view.offer ? <OfferCard run={run} offer={view.offer} onPlay={props.onStart} /> : null}
-      <StartableTasks run={run} colleagueId={colleagueId} onStart={props.onStart} />
+      <StartableTasks run={run} npcId={npcId} onStart={props.onStart} />
       {view.meetingOffer ? (
         <InviteCard
           run={run}
           entry={view.meetingOffer}
-          onRespond={(accept) => run.respondToMeetingOffer(colleagueId, accept)}
+          onRespond={(accept) => run.respondToMeetingOffer(npcId, accept)}
         />
       ) : null}
-      <SocialPanel key={colleagueId} run={run} colleagueId={colleagueId} />
+      <SocialPanel key={npcId} run={run} npcId={npcId} />
     </Panel>
   );
 }
 
-/** Active tasks this colleague can finish (a talk, a delivery), and what finishing them unlocked. */
-function PersonTasks(props: {
-  readonly run: WorkWeekRun;
-  readonly view: ColleagueView;
-}): JSX.Element {
+/** Active tasks this NPC can finish (a talk, a delivery), and what finishing them unlocked. */
+function PersonTasks(props: { readonly run: WorkWeekRun; readonly view: NpcView }): JSX.Element {
   const { run, view } = props;
   const [finished, setFinished] = useState<readonly TaskAttempt[]>([]);
   return (
@@ -338,18 +335,18 @@ function PersonTasks(props: {
 }
 
 /**
- * Tasks this colleague gave that can be played right here (SCR-641): a quiz or a minigame starts
+ * Tasks this NPC gave that can be played right here (SCR-641): a quiz or a minigame starts
  * from the dialog; one played at an object says where to go instead.
  */
 function StartableTasks(props: {
   readonly run: WorkWeekRun;
-  readonly colleagueId: string;
+  readonly npcId: string;
   readonly onStart: (attemptId: string) => void;
 }): JSX.Element {
   const { run } = props;
   return (
     <>
-      {run.startableFrom(props.colleagueId).map((a) => {
+      {run.startableFrom(props.npcId).map((a) => {
         const goTo = run.placeToGo(a);
         return (
           <div key={a.id} class="ww-offer" data-testid="accepted-task">
@@ -377,19 +374,16 @@ function StartableTasks(props: {
 }
 
 /**
- * Social interactions with this colleague (SCR-090): a dot for each test question (and one for
+ * Social interactions with this NPC (SCR-090): a dot for each test question (and one for
  * today's scored chat, SCR-1561), the "Test social interaction" button, which asks a question
  * from the social question bank (SCR-160), and what has been gained so far (SCR-1560).
  */
-function SocialPanel(props: {
-  readonly run: WorkWeekRun;
-  readonly colleagueId: string;
-}): JSX.Element {
-  const { run, colleagueId } = props;
-  const count = run.socialCount(colleagueId);
+function SocialPanel(props: { readonly run: WorkWeekRun; readonly npcId: string }): JSX.Element {
+  const { run, npcId } = props;
+  const count = run.socialCount(npcId);
   const cap = run.socialCap;
-  const chatted = run.chatScoredToday(colleagueId);
-  const rolls = run.socialAwards.filter((a) => a.colleagueId === colleagueId);
+  const chatted = run.chatScoredToday(npcId);
+  const rolls = run.socialAwards.filter((a) => a.npcId === npcId);
   return (
     <section class="ww-social" aria-label="Social interactions" data-testid="social-panel">
       <p class="ww-social__head">
@@ -414,7 +408,7 @@ function SocialPanel(props: {
           class="computer__button ui-button--go"
           data-testid="social-test"
           onClick={() => {
-            askQuestion({ kind: "social", colleagueId });
+            askQuestion({ kind: "social", npcId });
           }}
         >
           Test social interaction

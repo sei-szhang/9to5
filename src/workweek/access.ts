@@ -5,7 +5,7 @@ import type { AccessConfig, DayTime, WorldFiles } from "./types";
 /**
  * Access (SCR-201, SCR-202): which doors and floors a scenario starts with locked, and how they
  * open during the run (at a day and time, or as the reward of a task or a talk). An unlock lasts for the whole run.
- * Only the player is held back; walking colleagues have keys.
+ * Only the player is held back; walking NPCs have keys.
  */
 
 /** What the player is told about a lock: the thing's name and how it opens. */
@@ -24,7 +24,7 @@ export interface FirstOffer {
 }
 
 /**
- * The first offer of every task by mail or by a colleague. Meeting tasks are left out: they are
+ * The first offer of every task by mail or by an NPC. Meeting tasks are left out: they are
  * accepted with their meeting, which the player may decline.
  */
 export function firstOffers(
@@ -37,7 +37,7 @@ export function firstOffers(
   };
   for (const d of files.playerSchedule.days)
     for (const e of d.emails) for (const o of e.offers ?? []) add(o.taskId, o.deadline, true);
-  for (const c of files.setup.colleaguePlacements)
+  for (const c of files.setup.npcPlacements)
     for (const d of c.days)
       if (d.offer?.type === "task") add(d.offer.taskId, d.offer.deadline, false);
   return out;

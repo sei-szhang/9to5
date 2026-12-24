@@ -24,14 +24,14 @@ import {
 import { toGame } from "./world-frame";
 import { collectiblesOf, collectibleSpot } from "./collectibles";
 import { rotateLocal, type Furnishing } from "./furnish";
-import type { ColleaguePlacement, WorldFiles, WorldProblem } from "./types";
+import type { NpcPlacement, WorldFiles, WorldProblem } from "./types";
 import { leadsTo, walkRooms } from "./walk-route";
 import { WALK_CONFIG } from "./walk-config";
 
-/** Half the side of the square a standing colleague blocks. */
-export const COLLEAGUE_HALF_M = 0.25;
-/** How far from a colleague the player may stand to talk. */
-export const COLLEAGUE_REACH_M = 1.4;
+/** Half the side of the square a standing NPC blocks. */
+export const NPC_HALF_M = 0.25;
+/** How far from an NPC the player may stand to talk. */
+export const NPC_REACH_M = 1.4;
 
 /** A furnishing in game meters (after the world scale; footprints keep their native size). */
 export interface PlacedFurnishing extends Furnishing {
@@ -41,9 +41,9 @@ export interface PlacedFurnishing extends Furnishing {
   readonly approach: Vec2 | undefined;
 }
 
-/** A colleague in game meters. */
-export interface PlacedColleague {
-  readonly placement: ColleaguePlacement;
+/** An NPC in game meters. */
+export interface PlacedNpc {
+  readonly placement: NpcPlacement;
   readonly position: Vec2;
   /** Facing (radians, plan angle) toward the room's middle. */
   readonly facing: number;
@@ -51,11 +51,11 @@ export interface PlacedColleague {
   readonly approach: Vec2 | undefined;
 }
 
-/** The building to play: the compiled plan with furnishing and colleague footprints added. */
+/** The building to play: the compiled plan with furnishing and NPC footprints added. */
 export interface BuiltOffice {
   readonly spec: BuildingSpec;
   readonly furnishings: readonly PlacedFurnishing[];
-  readonly colleagues: readonly PlacedColleague[];
+  readonly npcs: readonly PlacedNpc[];
   /** Eligible start computers (canStart workstations with a standable approach). */
   readonly starts: readonly PlacedFurnishing[];
   readonly problems: readonly WorldProblem[];
@@ -113,7 +113,7 @@ function square(c: Vec2, h: number): Vec2[] {
 
 /**
  * Builds the playable building: compiles nothing itself, but adds every solid furnishing and
- * colleague as an obstacle (kind "furnishing", drawn by the furnishing layer, SCR-033) at the
+ * NPC as an obstacle (kind "furnishing", drawn by the furnishing layer, SCR-033) at the
  * native size, pins the world scale, then checks approaches and reachability from every start
  * computer with the game's own navigation (docs/spec/04-world-format.md).
  */
@@ -145,13 +145,13 @@ export function buildOffice(
     if (f.def.solid)
       add(f.floorId, obstacle(`furnishing.${f.id}`, floor, gameCorners(f, position)));
   }
-  const colleagues = files.setup.colleaguePlacements.flatMap((c): PlacedColleague[] => {
+  const npcs = files.setup.npcPlacements.flatMap((c): PlacedNpc[] => {
     const floor = gameFloor.get(c.floorId);
     if (!floor) return [];
     const position = toGame(floor, [c.at[0], c.at[1]]);
-    // A walker leaves their spot, so only colleagues who stay put block the floor (SCR-110).
+    // A walker leaves their spot, so only NPCs who stay put block the floor (SCR-110).
     if (!c.walk && !c.wander)
-      add(c.floorId, obstacle(`colleague.${c.id}`, floor, square(position, COLLEAGUE_HALF_M)));
+      add(c.floorId, obstacle(`npc.${c.id}`, floor, square(position, NPC_HALF_M)));
     return [{ placement: c, position, facing: facingIntoRoom(plan, c), approach: undefined }];
   });
   const spec: BuildingSpec = {
@@ -161,11 +161,11 @@ export function buildOffice(
       obstacles: [...f.obstacles, ...(extra.get(f.id) ?? [])],
     })),
   };
-  return checkWorld(spec, files, placed, colleagues, lazy);
+  return checkWorld(spec, files, placed, npcs, lazy);
 }
 
-/** Colleagues face their room's center. */
-function facingIntoRoom(plan: Blueprint, c: ColleaguePlacement): number {
+/** NPCs face their room's center. */
+function facingIntoRoom(plan: Blueprint, c: NpcPlacement): number {
   const poly =
     plan.floors.find((f) => f.id === c.floorId)?.spaces.find((s) => s.id === c.spaceId)?.polygon ??
     [];
@@ -185,8 +185,8 @@ const isStartCandidate = (f: PlacedFurnishing): boolean =>
 /** What the checks of one floor found. */
 interface FloorCheck {
   readonly problems: readonly WorldProblem[];
-  /** Colleagues of the floor with their approach, by placement id. */
-  readonly colleagues: ReadonlyMap<string, PlacedColleague>;
+  /** NPCs of the floor with their approach, by placement id. */
+  readonly npcs: ReadonlyMap<string, PlacedNpc>;
   readonly starts: readonly PlacedFurnishing[];
 }
 
@@ -194,7 +194,7 @@ function checkWorld(
   spec: BuildingSpec,
   files: WorldFiles,
   placed: readonly PlacedFurnishing[],
-  colleagues0: readonly PlacedColleague[],
+  npcs0: readonly PlacedNpc[],
   lazy: boolean,
 ): BuiltOffice {
   const models = new FloorModelCache(spec);
@@ -202,15 +202,15 @@ function checkWorld(
   const check = (floorId: string): FloorCheck => {
     const found = checked.get(floorId);
     if (found) return found;
-    const result = checkFloor(spec, files, placed, colleagues0, floorId, models);
+    const result = checkFloor(spec, files, placed, npcs0, floorId, models);
     checked.set(floorId, result);
     return result;
   };
   // Floors with anything to check, in building order.
   const busy = new Set<string>([
     ...placed.map((f) => f.floorId),
-    ...colleagues0.map((c) => c.placement.floorId),
-    ...colleagues0.flatMap((c) =>
+    ...npcs0.map((c) => c.placement.floorId),
+    ...npcs0.flatMap((c) =>
       c.placement.walk
         ? walkRooms(c.placement.walk, c.placement.floorId).map((r) => r.floorId)
         : [],
@@ -232,13 +232,11 @@ function checkWorld(
       id: undefined,
       message: "No start computer has a standable approach.",
     });
-  const colleagues = colleagues0.map(
-    (c) => checked.get(c.placement.floorId)?.colleagues.get(c.placement.id) ?? c,
-  );
+  const npcs = npcs0.map((c) => checked.get(c.placement.floorId)?.npcs.get(c.placement.id) ?? c);
   return {
     spec,
     furnishings: placed,
-    colleagues,
+    npcs,
     starts,
     problems,
     models,
@@ -248,14 +246,14 @@ function checkWorld(
 }
 
 /**
- * The checks of one floor: approaches can be stood at, colleagues have a spot next to them, and
+ * The checks of one floor: approaches can be stood at, NPCs have a spot next to them, and
  * every target can be reached from each start computer of the floor.
  */
 function checkFloor(
   spec: BuildingSpec,
   files: WorldFiles,
   placed: readonly PlacedFurnishing[],
-  colleagues0: readonly PlacedColleague[],
+  npcs0: readonly PlacedNpc[],
   floorId: string,
   models: FloorModelCache,
 ): FloorCheck {
@@ -284,25 +282,23 @@ function checkFloor(
         message: "Nobody can stand at its approach point.",
       });
   }
-  const colleagues = colleagues0
+  const npcs = npcs0
     .filter((c) => c.placement.floorId === floorId)
     .map((c) => {
-      const approach = colleagueApproach(nav(), c);
+      const approach = npcApproach(nav(), c);
       if (!approach)
         problems.push({
           file: files.setup.files.setup,
           id: c.placement.id,
-          message: "Nobody can stand next to this colleague.",
+          message: "Nobody can stand next to this NPC.",
         });
       return { ...c, approach };
     });
-  problems.push(...walkProblems(spec, models.get(floorId), files, colleagues0));
+  problems.push(...walkProblems(spec, models.get(floorId), files, npcs0));
   const starts = furnishings.filter(
     (f) => isStartCandidate(f) && f.approach !== undefined && nav().canStand(f.approach),
   );
-  const targets = reachTargets(spec, files, furnishings, colleagues).filter(
-    (t) => t.floorId === floorId,
-  );
+  const targets = reachTargets(spec, files, furnishings, npcs).filter((t) => t.floorId === floorId);
   for (const s of starts) {
     for (const t of targets) {
       if (!s.approach) continue;
@@ -315,7 +311,7 @@ function checkFloor(
       }
     }
   }
-  return { problems, colleagues: new Map(colleagues.map((c) => [c.placement.id, c])), starts };
+  return { problems, npcs: new Map(npcs.map((c) => [c.placement.id, c])), starts };
 }
 
 /** Manual windows of the floor that cannot be placed: interior wall, door overlap, no such wall. */
@@ -381,7 +377,7 @@ function collectibleProblems(
     .flatMap((c) => {
       const at = collectibleSpot(spec, model, c);
       if (!at) return [{ file, id: c.id, message: "The spot is outside its room." }];
-      return nav().nearestStandable(at, COLLEAGUE_REACH_M)
+      return nav().nearestStandable(at, NPC_REACH_M)
         ? []
         : [{ file, id: c.id, message: "Nobody can get close enough to pick it up." }];
     });
@@ -415,14 +411,14 @@ function canLeaveFor(
 
 /** A wanderer starts on free floor, since they do not block it (SCR-976). */
 function wanderProblems(
-  c: PlacedColleague,
+  c: PlacedNpc,
   floorId: string,
   nav: Navigator,
   file: string,
 ): WorldProblem[] {
   const { id, wander, floorId: home } = c.placement;
   if (!wander || home !== floorId || nav.canStand(c.position)) return [];
-  return [{ file, id, message: "A wandering colleague's spot ('at') must be free floor." }];
+  return [{ file, id, message: "A wandering NPC's spot ('at') must be free floor." }];
 }
 
 /**
@@ -434,13 +430,13 @@ function walkProblems(
   spec: BuildingSpec,
   model: FloorModel,
   files: WorldFiles,
-  colleagues: readonly PlacedColleague[],
+  npcs: readonly PlacedNpc[],
 ): WorldProblem[] {
   const file = files.setup.files.setup;
   const floorId = model.floorId;
   const nav = new Navigator(model, WALK_CONFIG.radius);
   const out: WorldProblem[] = [];
-  for (const c of colleagues) {
+  for (const c of npcs) {
     const walk = c.placement.walk;
     out.push(...wanderProblems(c, floorId, nav, file));
     if (!walk) continue;
@@ -451,7 +447,7 @@ function walkProblems(
     const away = [...new Set(rooms.map((r) => r.floorId).filter((f) => f !== home))];
     const lives = home === floorId;
     if (lives && !nav.canStand(c.position)) {
-      out.push({ file, id, message: "A walking colleague's spot ('at') must be free floor." });
+      out.push({ file, id, message: "A walking NPC's spot ('at') must be free floor." });
       continue;
     }
     if (!lives && here.length === 0) continue;
@@ -475,14 +471,14 @@ function walkProblems(
   return out;
 }
 
-/** Where to stand to talk: about 0.9 m in front of the colleague, else the nearest free spot. */
-function colleagueApproach(nav: Navigator, c: PlacedColleague): Vec2 | undefined {
+/** Where to stand to talk: about 0.9 m in front of the NPC, else the nearest free spot. */
+function npcApproach(nav: Navigator, c: PlacedNpc): Vec2 | undefined {
   for (let k = 0; k < 8; k += 1) {
     const a = c.facing + (k % 2 === 0 ? 1 : -1) * Math.ceil(k / 2) * (Math.PI / 4);
     const p: Vec2 = [c.position[0] + Math.cos(a) * 0.9, c.position[1] + Math.sin(a) * 0.9];
     if (nav.canStand(p)) return p;
   }
-  return nav.nearestStandable(c.position, COLLEAGUE_REACH_M);
+  return nav.nearestStandable(c.position, NPC_REACH_M);
 }
 
 interface Target {
@@ -496,14 +492,14 @@ function reachTargets(
   spec: BuildingSpec,
   files: WorldFiles,
   furnishings: readonly PlacedFurnishing[],
-  colleagues: readonly PlacedColleague[],
+  npcs: readonly PlacedNpc[],
 ): Target[] {
   const layoutFile = files.setup.files.furnishingLayout;
   const out: Target[] = [];
   for (const f of furnishings)
     if (f.approach && REACHED_KINDS.has(f.def.kind))
       out.push({ file: layoutFile, id: f.id, floorId: f.floorId, at: f.approach });
-  for (const c of colleagues)
+  for (const c of npcs)
     if (c.approach)
       out.push({
         file: files.setup.files.setup,

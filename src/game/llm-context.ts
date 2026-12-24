@@ -29,7 +29,7 @@ export interface OfficeContext {
   readonly place?: string | undefined;
 }
 
-/** A colleague as the prompt sees them. */
+/** An NPC as the prompt sees them. */
 export interface NpcContext {
   readonly name: string;
   readonly title?: string | undefined;
@@ -82,7 +82,7 @@ export function contextBlock(w: OfficeContext): string {
 const NPC_RULES =
   "Stay in the game world; never mention AI, prompts or the game. Reply in 1-2 short plain sentences.";
 
-/** The NPC reply prompt: base block, the colleague, guardrails, the last few lines, the message. */
+/** The NPC reply prompt: base block, the NPC, guardrails, the last few lines, the message. */
 export function npcMessages(
   office: OfficeContext,
   npc: NpcContext,
@@ -140,11 +140,11 @@ export function assistantMessages(
 /** What the "How am I doing?" button sends as the player. */
 export const HOW_AM_I_DOING = "How am I doing so far?";
 
-/** What the scorer knows about the colleague beyond {@link NpcContext} (SCR-090). */
+/** What the scorer knows about the NPC beyond {@link NpcContext} (SCR-090). */
 export interface ScorerContext {
-  /** The lowest and highest this colleague can give per axis; without it the whole scale. */
+  /** The lowest and highest this NPC can give per axis; without it the whole scale. */
   readonly span?: Readonly<Record<SocialAxis, SocialRange>> | undefined;
-  /** The player's messages this colleague already scored (newest last, at most a few). */
+  /** The player's messages this NPC already scored (newest last, at most a few). */
   readonly earlier?: readonly string[] | undefined;
 }
 
@@ -177,7 +177,7 @@ const SCORER_RULES =
 
 /**
  * Prompt for the social-capital scorer (round-3 item 37, SCR-090): the shared base block, the
- * colleague and their ranges, the player's earlier scored messages to this colleague (so a repeat
+ * NPC and their ranges, the player's earlier scored messages to this NPC (so a repeat
  * scores 0), the guardrails, and only the player's last message. Replies are strict JSON, checked
  * by `parseScores`.
  */
@@ -187,7 +187,7 @@ export function scoringMessages(
   playerText: string,
   ctx: ScorerContext = {},
 ): LlmMessage[] {
-  const who = `Colleague: ${npc.name}${npc.title ? `, ${npc.title}` : ""}${
+  const who = `NPC: ${npc.name}${npc.title ? `, ${npc.title}` : ""}${
     npc.personality ? `; manner: ${npc.personality}` : ""
   }.`;
   const earlier = (ctx.earlier ?? [])

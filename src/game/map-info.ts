@@ -15,7 +15,7 @@ import { roomTitle } from "./object-info";
  * The full-floor map's info popups (SCR-230): which point of interest a click or tap picks, what
  * its popup says and which commands it offers. Pure, so the map and the headless playtest harness
  * share it. A selection is kept by id and described again on every refresh, so the popup of a
- * walking colleague follows them.
+ * walking NPC follows them.
  */
 
 /** What the session and the maps read from the run's perks (SCR-1300). */
@@ -105,7 +105,7 @@ export interface GoalRoom {
 }
 
 /**
- * The goal symbols for `ids`, wherever they are now, explored or not. A colleague or item keeps its
+ * The goal symbols for `ids`, wherever they are now, explored or not. An NPC or item keeps its
  * id and label, and a meeting room its meeting symbol's, so their popups still work.
  */
 export function goalMarkers(
@@ -420,7 +420,7 @@ function linkInfo(s: MapSources, poi: MapPoi, zone: ConnectorZone): MapInfo {
   };
 }
 
-/** A colleague, where they are now, the start computer or a usable item. */
+/** An NPC, where they are now, the start computer or a usable item. */
 function symbolInfo(s: MapSources, model: FloorModel, poi: MapPoi): MapInfo | undefined {
   const marker = s.markers.find((m) => m.id === poi.id);
   if (!marker) return undefined;

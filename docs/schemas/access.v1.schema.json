@@ -70,7 +70,7 @@
           "unlocksOnAccept": {
             "type": "string",
             "minLength": 1,
-            "description": "Id of a task offered by mail or by a colleague. Accepting it unlocks the door at once. The door also opens at the deadline of the task's first offer, so nobody stays shut in."
+            "description": "Id of a task offered by mail or by an NPC. Accepting it unlocks the door at once. The door also opens at the deadline of the task's first offer, so nobody stays shut in."
           }
         },
         "required": [

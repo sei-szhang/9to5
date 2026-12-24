@@ -9,7 +9,7 @@ describe("Risky reputation answers (round-3 item 32, #96)", () => {
   it("shows three lettered choices with both outcomes, rolls once and changes Reputation", () => {
     const g = new Playtest(demoWorld());
     g.skipTo(MON, 11 * 60 + 30);
-    expect(g.walkToColleague("devon-at-office")).toBe(true);
+    expect(g.walkToNpc("devon-at-office")).toBe(true);
     const view = g.talkTo("devon-at-office");
     const prompt = view?.prompt;
     expect(prompt?.choices).toHaveLength(3);
@@ -28,10 +28,10 @@ describe("Risky reputation answers (round-3 item 32, #96)", () => {
     expect(g.run.answerPrompt("devon-at-office", "safe")).toBeUndefined();
   });
 
-  it("tells the player when more of a colleague's talk is locked behind Reputation", () => {
+  it("tells the player when more of an NPC's talk is locked behind Reputation", () => {
     const g = new Playtest(demoWorld());
     g.skipTo(MON, 11 * 60 + 30);
-    g.walkToColleague("devon-at-office");
+    g.walkToNpc("devon-at-office");
     const hint = g.talkTo("devon-at-office")?.gateHint;
     // Devon's Tuesday task needs Reputation 55 or more; the player starts at 50.
     expect(hint).toContain("task offer");

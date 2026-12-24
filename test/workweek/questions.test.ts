@@ -35,7 +35,7 @@ describe("giving up and running out of time (SCR-1541)", () => {
 
   it("ends an abandoned work talk without a reward or a risk", () => {
     const g = new Playtest(demoWorld());
-    const id = g.run.files.setup.colleaguePlacements.find((c) => g.run.view(c.id)?.prompt)?.id;
+    const id = g.run.files.setup.npcPlacements.find((c) => g.run.view(c.id)?.prompt)?.id;
     expect(id).toBeDefined();
     const before = g.run.reputation;
     g.run.abandonPrompt(id ?? "");
@@ -50,7 +50,7 @@ describe("giving up and running out of time (SCR-1541)", () => {
 
   it("offers help on a work talk only while it can still do something", () => {
     const g = new Playtest(demoWorld());
-    const id = g.run.files.setup.colleaguePlacements.find((c) => g.run.view(c.id)?.prompt)?.id;
+    const id = g.run.files.setup.npcPlacements.find((c) => g.run.view(c.id)?.prompt)?.id;
     expect(g.run.canHelpPrompt(id ?? "")).toBe(true);
     g.run.helpPrompt(id ?? "");
     expect(g.run.canHelpPrompt(id ?? "")).toBe(false);

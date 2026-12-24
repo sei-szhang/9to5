@@ -69,7 +69,7 @@ Version 1, validated with Zod; unknown old keys are ignored and missing keys tak
 
 The run holds: seed, day and minute, computer id, delivered and consumed mail and offer ids, task
 attempts with their drawn questions or levels and progress, carried items and inventory log,
-Reputation, social capital and awards per colleague, people seen, prompts frozen and answered, meetings with
+Reputation, social capital and awards per NPC, people seen, prompts frozen and answered, meetings with
 accepted/attended state, unlocked doors and floors, EP and PP per day, help cooldown, AI message
 count, NPC interaction log, collectibles picked up, explored rooms and encountered locks. A snapshot is taken each morning
 so the Saves tab can return to it. Nothing of a run survives leaving the world.

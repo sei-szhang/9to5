@@ -5,8 +5,8 @@
 
 /** A question to ask. */
 export type Question =
-  | { readonly kind: "talk"; readonly colleagueId: string }
-  | { readonly kind: "social"; readonly colleagueId: string }
+  | { readonly kind: "talk"; readonly npcId: string }
+  | { readonly kind: "social"; readonly npcId: string }
   | { readonly kind: "trivia"; readonly attemptId: string }
   | { readonly kind: "meeting"; readonly meetingId: string };
 

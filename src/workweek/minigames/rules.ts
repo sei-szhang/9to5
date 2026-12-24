@@ -52,7 +52,7 @@ export interface MemoryCard {
   readonly look: PersonLookInput | undefined;
 }
 
-type Colleagues = readonly {
+type Npcs = readonly {
   readonly id: string;
   readonly name: string;
   readonly person?: PersonLookInput | undefined;
@@ -62,38 +62,38 @@ type Colleagues = readonly {
 export const memoryPairs = (level: Levels["meeting-memory"]): number =>
   level.people?.length ?? level.pairs ?? 4;
 
-/** The faces of a level: the ones it names (SCR-711), else colleagues drawn by chance. */
+/** The faces of a level: the ones it names (SCR-711), else NPCs drawn by chance. */
 export function memoryFaces(
   level: Levels["meeting-memory"],
-  colleagues: Colleagues,
+  npcs: Npcs,
   rng: Rng,
 ): (MemoryCard | undefined)[] {
-  const card = (p: Colleagues[number] | undefined): MemoryCard | undefined =>
+  const card = (p: Npcs[number] | undefined): MemoryCard | undefined =>
     p && { label: p.name.split(" ")[0] ?? p.name, look: p.person };
   return (
     level.people?.map((face) =>
       "name" in face
         ? { label: face.name, look: face.person }
-        : card(colleagues.find((p) => p.id === face.personId)),
+        : card(npcs.find((p) => p.id === face.personId)),
     ) ??
-    shuffledOrder(colleagues.length, rng)
+    shuffledOrder(npcs.length, rng)
       .slice(0, memoryPairs(level))
-      .map((i) => card(colleagues[i]))
+      .map((i) => card(npcs[i]))
   );
 }
 
 /** What is wrong with the faces a level names, if anything. */
 export function memoryFacesProblem(
   level: Levels["meeting-memory"],
-  colleagues: Colleagues,
+  npcs: Npcs,
 ): string | undefined {
   const faces = level.people ?? [];
-  const lost = faces.find((f) => "personId" in f && !colleagues.some((p) => p.id === f.personId));
+  const lost = faces.find((f) => "personId" in f && !npcs.some((p) => p.id === f.personId));
   if (lost && "personId" in lost) return `Unknown person "${lost.personId}".`;
   if (level.pairs !== undefined && level.people && level.pairs !== level.people.length)
     return "Name as many faces as there are pairs.";
   const names = faces.map((f) =>
-    "name" in f ? f.name : colleagues.find((p) => p.id === f.personId)?.name.split(" ")[0],
+    "name" in f ? f.name : npcs.find((p) => p.id === f.personId)?.name.split(" ")[0],
   );
   return new Set(names).size === names.length ? undefined : "Two faces have the same name.";
 }

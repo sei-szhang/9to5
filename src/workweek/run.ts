@@ -84,7 +84,7 @@ import { dayName, deadlineMinute, formatClock, minutesOf, weekMinute } from "./t
 import {
   WEEKDAYS,
   dayCount,
-  type ColleaguePlacement,
+  type NpcPlacement,
   type DayTime,
   type DialogueLine,
   type DialoguePrompt,
@@ -109,15 +109,15 @@ const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
 /** 17:00: no offer can be accepted or activity started at or after it. */
 const DAY_END = minutesOf("17:00");
 
-/** An offer from Inbox or a colleague (docs/spec/05-gameplay.md, "Offers"). */
+/** An offer from Inbox or an NPC (docs/spec/05-gameplay.md, "Offers"). */
 export interface Offer {
   readonly id: string;
   readonly task: TaskDefinition;
   readonly deadline: DayTime;
   /** "object": a game an object offers (SCR-1050), rewarded or practice. */
-  readonly source: "mail" | "colleague" | "meeting" | "object";
-  readonly colleagueId?: string;
-  /** Who it came from: the email's sender or the colleague's name. */
+  readonly source: "mail" | "npc" | "meeting" | "object";
+  readonly npcId?: string;
+  /** Who it came from: the email's sender or the NPC's name. */
   readonly origin?: string;
   status: "open" | "accepted" | "expired";
   /** How often the task was abandoned and offered again (SCR-1551). */
@@ -358,14 +358,14 @@ export interface MeetingDone {
 
 /** A finished work conversation: who it was with and the EP it earned. */
 export interface TalkDone {
-  readonly colleagueId: string;
+  readonly npcId: string;
   readonly name: string;
   readonly ep: number;
   /** How far the answer moved Reputation, after clamping. */
   readonly reputation: number;
 }
 
-/** A Reputation requirement as the colleague dialog shows it (SCR-302). */
+/** A Reputation requirement as the NPC dialog shows it (SCR-302). */
 export interface ReputationGate {
   readonly min: number | undefined;
   readonly max: number | undefined;
@@ -382,7 +382,7 @@ export interface Earning {
   readonly day: number;
   readonly ep: number;
   readonly pp: number;
-  /** The attempt id, or `talk:<colleague>/<day>` for a conversation. */
+  /** The attempt id, or `talk:<NPC>/<day>` for a conversation. */
   readonly source: string;
 }
 
@@ -465,12 +465,12 @@ function placeKeyOf(t: TaskDefinition): string | undefined {
   return a.type === "trivia" || a.type === "minigame" ? a.placeKey : undefined;
 }
 
-/** The availability badge of a colleague. */
+/** The availability badge of an NPC. */
 export type BadgeKind = "ambient" | "conversation" | "task" | "meeting";
 
-/** What the colleague panel shows. */
-export interface ColleagueView {
-  readonly placement: ColleaguePlacement;
+/** What the NPC panel shows. */
+export interface NpcView {
+  readonly placement: NpcPlacement;
   readonly name: string;
   readonly title: string;
   readonly personality: { readonly label: string; readonly color: string };
@@ -480,19 +480,19 @@ export interface ColleagueView {
   readonly promptOdds: Readonly<Record<string, number>>;
   /** True when help already raised today's odds. */
   readonly promptHelped: boolean;
-  /** Says more of this colleague's entries open at another Reputation, when there are any. */
+  /** Says more of this NPC's entries open at another Reputation, when there are any. */
   readonly gateHint: string | undefined;
   /** Today's Reputation requirement, else the next one still closed (SCR-302). */
   readonly gate: ReputationGate | undefined;
-  /** The colleague's looks, for the portrait. */
+  /** The NPC's looks, for the portrait. */
   readonly look: PersonLookInput | undefined;
   readonly conversationEp: number | undefined;
   readonly offer: Offer | undefined;
   /** The meeting they offer today that can still be accepted (SCR-290). */
   readonly meetingOffer: CalendarEntry | undefined;
-  /** Active talk tasks whose objective is this colleague. */
+  /** Active talk tasks whose objective is this NPC. */
   readonly talkTasks: readonly TaskAttempt[];
-  /** Active fetch tasks whose item is carried and whose recipient is this colleague (SCR-190). */
+  /** Active fetch tasks whose item is carried and whose recipient is this NPC (SCR-190). */
   readonly turnInTasks: readonly TaskAttempt[];
 }
 
@@ -593,9 +593,9 @@ function canBoost(percents: readonly number[]): boolean {
 
 /**
  * One Work Week run (Work Week 1.1 rules): Inbox delivery, offers and their deadlines, task
- * attempts with trivia and Sudoku state, colleague badges and work conversations. Time comes in
+ * attempts with trivia and Sudoku state, NPC badges and work conversations. Time comes in
  * through {@link advance}; every random choice uses a stream seeded by the run seed and the
- * logical event (offer id, colleague/day), so unrelated actions never change it. Pure: no DOM.
+ * logical event (offer id, npc/day), so unrelated actions never change it. Pure: no DOM.
  */
 export class WorkWeekRun {
   readonly inbox: InboxMessage[] = [];
@@ -632,12 +632,12 @@ export class WorkWeekRun {
   readonly socialAwards: SocialAward[] = [];
   private readonly delivered = new Set<string>();
   private readonly retired = new Set<string>();
-  /** Frozen prompt per `colleague/day`, and conversations finished that day. */
+  /** Frozen prompt per `npc/day`, and conversations finished that day. */
   private readonly prompts = new Map<string, string>();
   private readonly talked = new Set<string>();
-  /** Social questions given up, by colleague. */
+  /** Social questions given up, by NPC. */
   private readonly socialSkips = new Map<string, number>();
-  /** Help boost (probability points, 0.05 to 0.25) on today's prompt, by `colleague/day`. */
+  /** Help boost (probability points, 0.05 to 0.25) on today's prompt, by `npc/day`. */
   private readonly promptBoost = new Map<string, number>();
   private readonly ambientCount = new Map<string, number>();
   private readonly listeners = new Set<() => void>();
@@ -707,7 +707,7 @@ export class WorkWeekRun {
     this.access.advance(this.now);
     this.meetings = resolveMeetings(files, (event) => this.rng(event));
     this.meetingPromptIds = new Set(files.scheduleBank.meetings.flatMap((m) => m.promptIds ?? []));
-    this.pinnedPrompts = pinnedPromptIds(files.setup.colleaguePlacements);
+    this.pinnedPrompts = pinnedPromptIds(files.setup.npcPlacements);
     this.syncMeetings(false);
   }
 
@@ -922,9 +922,9 @@ export class WorkWeekRun {
     return task.requires.filter((id) => !done.has(id)).map((id) => this.tasks.get(id)?.title ?? id);
   }
 
-  private personName(colleagueId: string): string {
-    const c = this.files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
-    return this.files.peopleBank.people.find((p) => p.id === c?.personId)?.name ?? colleagueId;
+  private personName(npcId: string): string {
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
+    return this.files.peopleBank.people.find((p) => p.id === c?.personId)?.name ?? npcId;
   }
 
   /** The delivered Inbox offer of a task that can still be taken. */
@@ -942,7 +942,7 @@ export class WorkWeekRun {
   private laterOffers(taskId: string): { at: number; text: string }[] {
     const today = this.today().day;
     const out: { at: number; text: string }[] = [];
-    for (const c of this.files.setup.colleaguePlacements)
+    for (const c of this.files.setup.npcPlacements)
       for (const d of c.days) {
         const day = WEEKDAYS.indexOf(d.day);
         if (d.offer?.type !== "task" || d.offer.taskId !== taskId || day < today) continue;
@@ -982,12 +982,12 @@ export class WorkWeekRun {
   }
 
   /**
-   * What a colleague says about chained tasks that involve them and cannot be taken from them yet:
+   * What an NPC says about chained tasks that involve them and cannot be taken from them yet:
    * what has to be finished first, or where to accept the task (SCR-360).
    */
-  chainHints(colleagueId: string): string[] {
-    const keys = new Set(this.personKeyOf(colleagueId));
-    const own = this.files.setup.colleaguePlacements.find((c) => c.id === colleagueId);
+  chainHints(npcId: string): string[] {
+    const keys = new Set(this.personKeyOf(npcId));
+    const own = this.files.setup.npcPlacements.find((c) => c.id === npcId);
     const today = own?.days[this.today().day % WEEKDAYS.length]?.offer;
     const offersToday = today?.type === "task" ? today.taskId : undefined;
     const attempts = [...this.attempts.values()];
@@ -1172,9 +1172,9 @@ export class WorkWeekRun {
     return this.entered.has(`${floorId}/${spaceId}`);
   }
 
-  /** What a colleague has for the player today, whether or not it is on offer yet (Early Word). */
-  todaysOffers(colleagueId: string): string[] {
-    const c = this.files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
+  /** What an NPC has for the player today, whether or not it is on offer yet (Early Word). */
+  todaysOffers(npcId: string): string[] {
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
     const today = c?.days[this.today().day % WEEKDAYS.length];
     if (!today) return [];
     const { offer, meetingOffer } = today;
@@ -1271,8 +1271,8 @@ export class WorkWeekRun {
   }
 
   /** Whether help would raise any answer's chance on today's work talk. */
-  canHelpPrompt(colleagueId: string): boolean {
-    const view = this.view(colleagueId);
+  canHelpPrompt(npcId: string): boolean {
+    const view = this.view(npcId);
     if (!view?.prompt || view.promptHelped) return false;
     return canBoost(Object.values(view.promptOdds));
   }
@@ -1292,9 +1292,9 @@ export class WorkWeekRun {
     return sample(choiceIds, 1, this.rng(`timeout:${event}`))[0];
   }
 
-  /** Gives up today's work talk with a colleague: nothing earned or lost, and it is over. */
-  abandonPrompt(colleagueId: string): void {
-    const c = this.files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
+  /** Gives up today's work talk with an NPC: nothing earned or lost, and it is over. */
+  abandonPrompt(npcId: string): void {
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
     const conv = c && this.conversation(c);
     if (!c || !conv) return;
     this.talked.add(this.slot(c).key);
@@ -1302,10 +1302,10 @@ export class WorkWeekRun {
     this.changed();
   }
 
-  /** Gives up the social question a colleague asked: it counts as asked and scores nothing. */
-  abandonSocial(colleagueId: string): void {
-    if (!this.socialQuestion(colleagueId)) return;
-    this.socialSkips.set(colleagueId, (this.socialSkips.get(colleagueId) ?? 0) + 1);
+  /** Gives up the social question an NPC asked: it counts as asked and scores nothing. */
+  abandonSocial(npcId: string): void {
+    if (!this.socialQuestion(npcId)) return;
+    this.socialSkips.set(npcId, (this.socialSkips.get(npcId) ?? 0) + 1);
     this.changed();
   }
 
@@ -1674,7 +1674,7 @@ export class WorkWeekRun {
         this.delivered.add(e.id);
         // An invitation to a meeting the seed did not pick is never sent (content-formats "Runtime").
         if (e.meetingCandidateId !== undefined && !this.meeting(e.meetingCandidateId)) continue;
-        // Already answered through a colleague: the invitation has nothing left to offer.
+        // Already answered through an NPC: the invitation has nothing left to offer.
         const rsvp = this.meetingStates.get(e.meetingCandidateId ?? "")?.rsvp;
         const answered = rsvp === "accepted" || rsvp === "removed";
         if (answered && (e.offers ?? []).length === 0) continue;
@@ -1688,7 +1688,7 @@ export class WorkWeekRun {
     return fresh;
   }
 
-  /** Invitations to meetings that no email or colleague offers (SCR-290). */
+  /** Invitations to meetings that no email or NPC offers (SCR-290). */
   private deliverAutomatic(now: number, fresh: InboxMessage[]): void {
     for (const m of this.meetings) {
       const id = m.invitationId;
@@ -1858,10 +1858,10 @@ export class WorkWeekRun {
     return this.respond(id, accept, from);
   }
 
-  /** The same for the meeting a colleague offers today (SCR-290). */
-  respondToMeetingOffer(colleagueId: string, accept: boolean): boolean {
-    const c = this.files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
-    const m = c ? this.colleagueMeeting(c) : undefined;
+  /** The same for the meeting an NPC offers today (SCR-290). */
+  respondToMeetingOffer(npcId: string, accept: boolean): boolean {
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
+    const m = c ? this.npcMeeting(c) : undefined;
     if (!c || !m) return false;
     return this.respond(m.id, accept, this.personOf(c).person?.name ?? c.id);
   }
@@ -1897,8 +1897,8 @@ export class WorkWeekRun {
     return true;
   }
 
-  /** The meeting a colleague offers today, while it can still be accepted. */
-  private colleagueMeeting(c: ColleaguePlacement): Meeting | undefined {
+  /** The meeting an NPC offers today, while it can still be accepted. */
+  private npcMeeting(c: NpcPlacement): Meeting | undefined {
     const { day } = this.today();
     const entry = c.days[day % WEEKDAYS.length]?.meetingOffer;
     if (!entry || !this.gateOpen(entry.reputation)) return undefined;
@@ -2308,9 +2308,9 @@ export class WorkWeekRun {
     return { sudoku: { ...sudoku, seconds: seconds ?? GAME_SECONDS, elapsed: 0 } };
   }
 
-  /** The room number (or name) a colleague sits in, if the plan labels it. */
-  roomOf(colleagueId: string): string | undefined {
-    const c = this.files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
+  /** The room number (or name) an NPC sits in, if the plan labels it. */
+  roomOf(npcId: string): string | undefined {
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
     return c ? this.roomLabels.get(`${c.floorId}/${c.spaceId}`) : undefined;
   }
 
@@ -2368,12 +2368,12 @@ export class WorkWeekRun {
     return a.game?.progress !== undefined || (a.sudoku?.elapsed ?? 0) > 0;
   }
 
-  /** Active quiz and minigame tasks this colleague gave, for "Start now" in their dialog. */
-  startableFrom(colleagueId: string): TaskAttempt[] {
+  /** Active quiz and minigame tasks this NPC gave, for "Start now" in their dialog. */
+  startableFrom(npcId: string): TaskAttempt[] {
     return this.activeAttempts().filter(
       (a) =>
-        a.offer.source === "colleague" &&
-        a.offer.colleagueId === colleagueId &&
+        a.offer.source === "npc" &&
+        a.offer.npcId === npcId &&
         (a.trivia !== undefined || a.sudoku !== undefined || a.game !== undefined),
     );
   }
@@ -2665,16 +2665,16 @@ export class WorkWeekRun {
     return act.type === "fetch" ? act.itemImageId : undefined;
   }
 
-  /** Turns in every carried item addressed to `colleagueId`; returns the finished attempts. */
-  turnIn(colleagueId: string): TaskAttempt[] {
-    const keys = new Set(this.personKeyOf(colleagueId));
+  /** Turns in every carried item addressed to `npcId`; returns the finished attempts. */
+  turnIn(npcId: string): TaskAttempt[] {
+    const keys = new Set(this.personKeyOf(npcId));
     const done = this.carried().filter((a) => {
       const act = a.offer.task.activity;
       return act.type === "fetch" && keys.has(act.recipientKey) && this.canProgress(a);
     });
-    const c = this.files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
     const name = this.files.peopleBank.people.find((p) => p.id === c?.personId)?.name;
-    for (const a of done) this.deliverItem(a, name ?? colleagueId);
+    for (const a of done) this.deliverItem(a, name ?? npcId);
     return done;
   }
 
@@ -2724,10 +2724,8 @@ export class WorkWeekRun {
     this.finish(a, 1, "done");
   }
 
-  private personKeyOf(colleagueId: string): string[] {
-    return this.files.setup.personBindings
-      .filter((b) => b.colleagueId === colleagueId)
-      .map((b) => b.key);
+  private personKeyOf(npcId: string): string[] {
+    return this.files.setup.personBindings.filter((b) => b.npcId === npcId).map((b) => b.key);
   }
 
   private gateOpen(g: { min?: number; max?: number } | undefined): boolean {
@@ -2737,13 +2735,13 @@ export class WorkWeekRun {
     );
   }
 
-  private slot(c: ColleaguePlacement): { day: number; key: string } {
+  private slot(c: NpcPlacement): { day: number; key: string } {
     const { day } = this.today();
     return { day, key: `${c.id}/${String(day)}` };
   }
 
-  /** The colleague's task offer for today (created once), if any. */
-  private colleagueOffer(c: ColleaguePlacement): Offer | undefined {
+  /** The NPC's task offer for today (created once), if any. */
+  private npcOffer(c: NpcPlacement): Offer | undefined {
     const { day, key } = this.slot(c);
     const entry = c.days[day % WEEKDAYS.length]?.offer;
     if (entry?.type !== "task") return undefined;
@@ -2762,8 +2760,8 @@ export class WorkWeekRun {
       id: key,
       task,
       deadline: this.graced(entry.deadline),
-      source: "colleague",
-      colleagueId: c.id,
+      source: "npc",
+      npcId: c.id,
       origin: this.files.peopleBank.people.find((p) => p.id === c.personId)?.name ?? "",
       status: "open",
     };
@@ -2772,7 +2770,7 @@ export class WorkWeekRun {
   }
 
   /** Today's work conversation prompt, frozen once offered; undefined when none is left. */
-  private conversation(c: ColleaguePlacement): { prompt: DialoguePrompt; ep: number } | undefined {
+  private conversation(c: NpcPlacement): { prompt: DialoguePrompt; ep: number } | undefined {
     const { day, key } = this.slot(c);
     const entry = c.days[day % WEEKDAYS.length]?.offer;
     if (entry?.type !== "conversation" || this.talked.has(key) || !this.gateOpen(entry.reputation))
@@ -2800,31 +2798,31 @@ export class WorkWeekRun {
   }
 
   /** The availability badge: task offer, work conversation, or ambient chat. */
-  badge(colleagueId: string): BadgeKind {
-    const c = this.files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
+  badge(npcId: string): BadgeKind {
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
     if (!c) return "ambient";
-    const offer = this.colleagueOffer(c);
+    const offer = this.npcOffer(c);
     if (offer?.status === "open" && this.canAccept(offer.id)) return "task";
-    if (this.colleagueMeeting(c)) return "meeting";
+    if (this.npcMeeting(c)) return "meeting";
     if (this.today().minute < DAY_END && this.conversation(c)) return "conversation";
     return "ambient";
   }
 
   /** The work talk the panel offers beside a meeting invitation or on its own. */
-  private openConversation(c: ColleaguePlacement, badge: BadgeKind) {
+  private openConversation(c: NpcPlacement, badge: BadgeKind) {
     return this.today().minute < DAY_END && badge !== "task" ? this.conversation(c) : undefined;
   }
 
-  /** Everything the colleague panel shows (the ambient line comes from {@link nextAmbient}). */
-  view(colleagueId: string): ColleagueView | undefined {
-    const c = this.files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
+  /** Everything the NPC panel shows (the ambient line comes from {@link nextAmbient}). */
+  view(npcId: string): NpcView | undefined {
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
     if (!c) return undefined;
     const { person, personality } = this.personOf(c);
-    const badge = this.badge(colleagueId);
+    const badge = this.badge(npcId);
     const conv = this.openConversation(c, badge);
-    const meeting = this.colleagueMeeting(c);
-    const offer = this.colleagueOffer(c);
-    const keys = new Set(this.personKeyOf(colleagueId));
+    const meeting = this.npcMeeting(c);
+    const offer = this.npcOffer(c);
+    const keys = new Set(this.personKeyOf(npcId));
     const talkTasks = this.activeAttempts().filter((a) => {
       const act = a.offer.task.activity;
       return act.type === "talk" && keys.has(act.personKey);
@@ -2852,16 +2850,16 @@ export class WorkWeekRun {
     };
   }
 
-  /** Who the colleague dialog is about: the portrait header's facts. */
+  /** Who the NPC dialog is about: the portrait header's facts. */
   private identity(
-    c: ColleaguePlacement,
+    c: NpcPlacement,
     person: WorldFiles["peopleBank"]["people"][number] | undefined,
   ): { name: string; title: string; look: PersonLookInput | undefined } {
     return { name: person?.name ?? c.id, title: person?.title ?? "", look: person?.person };
   }
 
   /** Reward chance (percent) of each choice today, with the help boost if help was used. */
-  private oddsOf(c: ColleaguePlacement, prompt: DialoguePrompt): Record<string, number> {
+  private oddsOf(c: NpcPlacement, prompt: DialoguePrompt): Record<string, number> {
     const boost = this.promptBoost.get(this.slot(c).key) ?? 0;
     const odds: Record<string, number> = {};
     for (const ch of prompt.choices) {
@@ -2870,8 +2868,8 @@ export class WorkWeekRun {
     return odds;
   }
 
-  /** Today's and the coming days' Reputation requirements with this colleague, in day order. */
-  private gates(c: ColleaguePlacement): ReputationGate[] {
+  /** Today's and the coming days' Reputation requirements with this NPC, in day order. */
+  private gates(c: NpcPlacement): ReputationGate[] {
     const first = this.today().day % WEEKDAYS.length;
     const names = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
     return c.days.slice(first).flatMap((d, i) => {
@@ -2895,7 +2893,7 @@ export class WorkWeekRun {
    * table, else the next closed one (which the hint names).
    */
   private shownGate(
-    c: ColleaguePlacement,
+    c: NpcPlacement,
     onTable: boolean,
   ): { gate: ReputationGate | undefined; closed: ReputationGate | undefined } {
     const gates = this.gates(c);
@@ -2922,8 +2920,8 @@ export class WorkWeekRun {
    * prompt by a random 5 to 25 points. Starts the cooldown. Once per prompt.
    * Returns the boost, or undefined when nothing happened.
    */
-  helpPrompt(colleagueId: string): number | undefined {
-    const c = this.files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
+  helpPrompt(npcId: string): number | undefined {
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
     if (!c || this.today().minute >= DAY_END || !this.help.ready) return undefined;
     if (!this.conversation(c)) return undefined;
     const { key } = this.slot(c);
@@ -2935,7 +2933,7 @@ export class WorkWeekRun {
     return boost;
   }
 
-  private personOf(c: ColleaguePlacement): {
+  private personOf(c: NpcPlacement): {
     person: WorldFiles["peopleBank"]["people"][number] | undefined;
     personality: { label: string; color: string };
   } {
@@ -2944,18 +2942,18 @@ export class WorkWeekRun {
     return { person, personality: personalityLook(p) };
   }
 
-  /** The colleague's next ambient line, from a stream of its own (it changes no other draw). */
-  nextAmbient(colleagueId: string): DialogueLine | undefined {
-    const c = this.files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
+  /** The NPC's next ambient line, from a stream of its own (it changes no other draw). */
+  nextAmbient(npcId: string): DialogueLine | undefined {
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
     return c ? this.ambientLine(c) : undefined;
   }
 
   /**
-   * The colleague's greeting for today, drawn from their own pools or their personality's on a stream of the run seed and the
+   * The NPC's greeting for today, drawn from their own pools or their personality's on a stream of the run seed and the
    * day (no LLM, SCR-170); undefined when they do not greet or have no greeting pool.
    */
-  greetingLine(colleagueId: string): DialogueLine | undefined {
-    const c = this.files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
+  greetingLine(npcId: string): DialogueLine | undefined {
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
     if (!c?.greets) return undefined;
     const { person } = this.personOf(c);
     const pools = greetingPoolsFor(this.files.dialogueBank, person);
@@ -2967,7 +2965,7 @@ export class WorkWeekRun {
     return sample(lines, 1, this.rng(`greet:${c.id}:${String(day)}`))[0];
   }
 
-  private ambientLine(c: ColleaguePlacement): DialogueLine | undefined {
+  private ambientLine(c: NpcPlacement): DialogueLine | undefined {
     const pool = this.files.dialogueBank.linePools.find((p) => p.id === c.ambientPoolId);
     const n = this.ambientCount.get(c.id) ?? 0;
     this.ambientCount.set(c.id, n + 1);
@@ -2984,8 +2982,8 @@ export class WorkWeekRun {
    * (clamped), retires the
    * prompt for the run, earns the conversation's EP and returns a follow-up line.
    */
-  answerPrompt(colleagueId: string, choiceId: string): TalkReply | undefined {
-    const c = this.files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
+  answerPrompt(npcId: string, choiceId: string): TalkReply | undefined {
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
     if (!c || this.talkingIsOver()) return undefined;
     const conv = this.conversation(c);
     const choice = conv?.prompt.choices.find((x) => x.id === choiceId);
@@ -3007,7 +3005,7 @@ export class WorkWeekRun {
     const line = this.lineOf(pool?.lines, `follow:${key}`);
     const who = this.files.peopleBank.people.find((p) => p.id === c.personId)?.name ?? c.id;
     for (const fn of this.talkListeners)
-      fn({ colleagueId: c.id, name: who, ep: conv.ep, reputation: this.reputation - before });
+      fn({ npcId: c.id, name: who, ep: conv.ep, reputation: this.reputation - before });
     const ids = choice.reward.unlock ?? [];
     const unlocked = won ? this.access.unlock(ids, "talk") : undefined;
     this.changed();
@@ -3021,7 +3019,7 @@ export class WorkWeekRun {
     return this.lost || this.today().minute >= DAY_END;
   }
 
-  /** Confirms a talk task's objective with its colleague (separate from the daily slot). */
+  /** Confirms a talk task's objective with its NPC (separate from the daily slot). */
   confirmTalk(attemptId: string): boolean {
     const a = this.attempts.get(attemptId);
     if (!this.canProgress(a) || a.offer.task.activity.type !== "talk") return false;
@@ -3031,11 +3029,11 @@ export class WorkWeekRun {
 
   // --- People the player has seen (SCR-670) ---
 
-  /** Notes colleagues the player shares a room with; their personality type is then known. */
-  see(colleagueIds: Iterable<string>): void {
+  /** Notes NPCs the player shares a room with; their personality type is then known. */
+  see(npcIds: Iterable<string>): void {
     let added = false;
-    for (const id of colleagueIds) {
-      const c = this.files.setup.colleaguePlacements.find((x) => x.id === id);
+    for (const id of npcIds) {
+      const c = this.files.setup.npcPlacements.find((x) => x.id === id);
       if (!c || this.seen.has(c.personId)) continue;
       this.seen.add(c.personId);
       added = true;
@@ -3043,90 +3041,86 @@ export class WorkWeekRun {
     if (added) this.changed();
   }
 
-  /** The colleague's personality type, or undefined while the player has not seen them. */
-  knownPersonality(colleagueId: string): PersonalityLook | undefined {
-    const c = this.files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
+  /** The NPC's personality type, or undefined while the player has not seen them. */
+  knownPersonality(npcId: string): PersonalityLook | undefined {
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
     return c && this.seen.has(c.personId) ? this.personOf(c).personality : undefined;
   }
 
   // --- Social capital (round-3 item 37, SCR-090) ---
 
   /**
-   * "Test social interaction" awards colleague `colleagueId` has given this run (0..3: the circles
+   * "Test social interaction" awards NPC `npcId` has given this run (0..3: the circles
    * over their head). AI chat awards do not count here (SCR-671).
    */
-  socialCount(colleagueId: string): number {
+  socialCount(npcId: string): number {
     const answered = this.socialAwards.filter(
-      (a) => a.colleagueId === colleagueId && a.source === "test",
+      (a) => a.npcId === npcId && a.source === "test",
     ).length;
-    return answered + (this.socialSkips.get(colleagueId) ?? 0);
+    return answered + (this.socialSkips.get(npcId) ?? 0);
   }
 
-  /** Scored social questions per colleague in a run: one more with Networker. */
+  /** Scored social questions per NPC in a run: one more with Networker. */
   get socialCap(): number {
     return SOCIAL_AWARD_CAP + (this.hasPerk("networker") ? 1 : 0);
   }
 
-  /** True once today's chat with this colleague has been scored. */
-  chatScoredToday(colleagueId: string): boolean {
+  /** True once today's chat with this NPC has been scored. */
+  chatScoredToday(npcId: string): boolean {
     const { day } = this.today();
-    return this.socialAwards.some(
-      (a) => a.colleagueId === colleagueId && a.source === "llm" && a.day === day,
-    );
+    return this.socialAwards.some((a) => a.npcId === npcId && a.source === "llm" && a.day === day);
   }
 
-  /** True while an AI chat with this colleague can still be scored today. */
-  canAwardSocial(colleagueId: string): boolean {
-    return !this.chatScoredToday(colleagueId);
+  /** True while an AI chat with this NPC can still be scored today. */
+  canAwardSocial(npcId: string): boolean {
+    return !this.chatScoredToday(npcId);
   }
 
-  /** The person and personality behind a colleague, for their social capital ranges. */
+  /** The person and personality behind an NPC, for their social capital ranges. */
   private socialOf(
-    colleagueId: string,
+    npcId: string,
     byResult = false,
   ): { person: Person | undefined; preset: Partial<SocialRanges> } {
-    const c = this.files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
     const person = this.files.peopleBank.people.find((p) => p.id === c?.personId);
     const type = this.files.peopleBank.personalities.find((x) => x.id === person?.personalityId);
     return { person, preset: socialPreset(person, type, byResult) };
   }
 
   /**
-   * The colleague's three preset ranges per axis (defaults where the people bank gives none).
+   * The NPC's three preset ranges per axis (defaults where the people bank gives none).
    * `byResult`: for a question whose answers say how they land, good, okay and poor.
    */
-  socialRanges(colleagueId: string, byResult = false): SocialRanges {
-    return presetRanges(this.socialOf(colleagueId, byResult).preset);
+  socialRanges(npcId: string, byResult = false): SocialRanges {
+    return presetRanges(this.socialOf(npcId, byResult).preset);
   }
 
   /**
-   * Per axis, the lowest to the highest the colleague's questions can give: the range an AI chat
+   * Per axis, the lowest to the highest the NPC's questions can give: the range an AI chat
    * with them is scored in (SCR-873).
    */
-  socialSpan(colleagueId: string): Record<SocialAxis, SocialRange> {
+  socialSpan(npcId: string): Record<SocialAxis, SocialRange> {
     const pool = socialQuestionsFor(
       this.files.socialQuestionBank?.questions ?? [],
-      this.socialOf(colleagueId).person,
+      this.socialOf(npcId).person,
     );
     const kinds = new Set(pool.map(hasResults));
     if (kinds.size === 0) kinds.add(false);
-    return spanOf([...kinds].map((byResult) => this.socialRanges(colleagueId, byResult)));
+    return spanOf([...kinds].map((byResult) => this.socialRanges(npcId, byResult)));
   }
 
-  /** What the colleague said to the player's latest answer, if the bank gives that answer a reply. */
-  socialReply(colleagueId: string): string | undefined {
-    const last = this.socialAwards.findLast(
-      (a) => a.colleagueId === colleagueId && a.question,
-    )?.question;
+  /** What the NPC said to the player's latest answer, if the bank gives that answer a reply. */
+  socialReply(npcId: string): string | undefined {
+    const last = this.socialAwards.findLast((a) => a.npcId === npcId && a.question)?.question;
     return this.files.socialQuestionBank?.questions
       .find((q) => q.id === last?.id)
       ?.answers.find((a) => a.id === last?.answerId)?.reply;
   }
 
-  /** The player's messages that earned this colleague's earlier LLM awards (anti-spam context). */
-  socialTexts(colleagueId: string): string[] {
+  /** The player's messages that earned this NPC's earlier LLM awards (anti-spam context). */
+  socialTexts(npcId: string): string[] {
     return this.socialAwards
-      .filter((a) => a.colleagueId === colleagueId && a.text !== undefined)
+      .filter((a) => a.npcId === npcId && a.text !== undefined)
       .map((a) => a.text ?? "");
   }
 
@@ -3150,22 +3144,22 @@ export class WorkWeekRun {
   /**
    * "Test social interaction" (no LLM): answer `answerIndex` (0..2) of {@link socialQuestion}
    * rolls the award from the preset range that answer is mapped to, with a stream seeded by the
-   * run seed; applies it and returns it. Undefined once the colleague has awarded three times.
+   * run seed; applies it and returns it. Undefined once the NPC has awarded three times.
    */
-  testSocial(colleagueId: string, answerIndex: number): SocialAward | undefined {
-    const asked = this.socialQuestion(colleagueId);
+  testSocial(npcId: string, answerIndex: number): SocialAward | undefined {
+    const asked = this.socialQuestion(npcId);
     if (!asked) return undefined;
     const answer = asked.question.answers[answerIndex];
     if (!answer) return undefined;
-    const n = this.socialCount(colleagueId);
+    const n = this.socialCount(npcId);
     const ranges = rangesFor(
-      this.socialRanges(colleagueId, hasResults(asked.question)),
+      this.socialRanges(npcId, hasResults(asked.question)),
       asked.rangeOf[answerIndex] ?? 0,
     );
-    const scores = rollScores(ranges, this.rng(`social:${colleagueId}:${String(n)}`));
+    const scores = rollScores(ranges, this.rng(`social:${npcId}:${String(n)}`));
     const { day } = this.today();
     return this.recordSocial({
-      colleagueId,
+      npcId,
       day,
       minute: this.now,
       source: "test",
@@ -3177,39 +3171,39 @@ export class WorkWeekRun {
 
   /**
    * The question "Test social interaction" asks next (SCR-160): drawn from the world's social
-   * question bank on the run seed: the colleague's own questions, else their type's, else the ones
+   * question bank on the run seed: the NPC's own questions, else their type's, else the ones
    * for anyone (SCR-800). An answer rolls from the range its result names, else from one by chance.
-   * Undefined for an unknown colleague or once they have awarded three times.
+   * Undefined for an unknown NPC or once they have awarded three times.
    */
-  socialQuestion(colleagueId: string): AskedSocialQuestion | undefined {
-    if (!this.files.setup.colleaguePlacements.some((c) => c.id === colleagueId)) return undefined;
-    const n = this.socialCount(colleagueId);
+  socialQuestion(npcId: string): AskedSocialQuestion | undefined {
+    if (!this.files.setup.npcPlacements.some((c) => c.id === npcId)) return undefined;
+    const n = this.socialCount(npcId);
     if (n >= this.socialCap) return undefined;
     return askSocialQuestion(
       socialQuestionsFor(
         this.files.socialQuestionBank?.questions ?? [],
-        this.socialOf(colleagueId).person,
+        this.socialOf(npcId).person,
       ),
       n,
-      this.rng(`socialq:${colleagueId}`),
-      this.rng(`socialmap:${colleagueId}:${String(n)}`),
+      this.rng(`socialq:${npcId}`),
+      this.rng(`socialmap:${npcId}:${String(n)}`),
     );
   }
 
   /**
    * Applies an LLM score of the player's message `text` (already validated): the anti-halo guard,
-   * then the colleague's span. An all-zero score is "not enough to judge" and leaves today's chat
-   * open. Undefined when today's chat with this colleague was already scored or the score was
+   * then the NPC's span. An all-zero score is "not enough to judge" and leaves today's chat
+   * open. Undefined when today's chat with this NPC was already scored or the score was
    * neutral.
    */
-  awardSocial(colleagueId: string, scores: SocialScores, text: string): SocialAward | undefined {
-    if (!this.files.setup.colleaguePlacements.some((c) => c.id === colleagueId)) return undefined;
-    if (!this.canAwardSocial(colleagueId)) return undefined;
-    const ranges = this.socialSpan(colleagueId);
+  awardSocial(npcId: string, scores: SocialScores, text: string): SocialAward | undefined {
+    if (!this.files.setup.npcPlacements.some((c) => c.id === npcId)) return undefined;
+    if (!this.canAwardSocial(npcId)) return undefined;
+    const ranges = this.socialSpan(npcId);
     const s = boundScores(dampenHalo(scores), ranges);
     if (SOCIAL_AXES.every((a) => s[a] === 0)) return undefined;
     return this.recordSocial({
-      colleagueId,
+      npcId,
       day: this.today().day,
       minute: this.now,
       source: "llm",

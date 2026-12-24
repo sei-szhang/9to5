@@ -35,8 +35,8 @@ export interface AssistScreen {
   readonly busy: boolean;
   /** Closes the popups the game opens by itself (start of day, meeting). */
   readonly pass: () => void;
-  /** Notes a conversation with a colleague on the day's counters. */
-  readonly met: (colleagueId: string) => void;
+  /** Notes a conversation with an NPC on the day's counters. */
+  readonly met: (npcId: string) => void;
   /** Minutes since midnight on the clock. */
   readonly minute: number | undefined;
 }
@@ -48,7 +48,7 @@ export interface Assistance extends Assist {
   /** Gives the wheel back to the player (they moved). */
   readonly stop: () => void;
   readonly dismiss: () => void;
-  /** The id of what a hint marks: a colleague, an object or a room. */
+  /** The id of what a hint marks: an NPC, an object or a room. */
   readonly mark: string | undefined;
 }
 
@@ -86,7 +86,7 @@ function useWeekPlan(world: World | undefined, seed: number) {
 }
 
 function markOf(step: PlanStep): string | undefined {
-  if (step.kind === "colleague") return step.colleagueId;
+  if (step.kind === "npc") return step.npcId;
   if (step.kind === "object") return step.placementId;
   if (step.kind === "room") return roomMarkId(step.room.floorId, step.room.spaceId);
   return undefined;

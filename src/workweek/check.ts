@@ -22,7 +22,7 @@ import {
   dayCount,
   type AudioClip,
   type SoundLayout,
-  type ColleaguePlacement,
+  type NpcPlacement,
   type DayTime,
   type MeetingCandidate,
   type ReputationGate,
@@ -154,11 +154,11 @@ function checkSetup(f: WorldFiles, plan: PlanIndex, out: Out): void {
   const placements = new Set(f.furnishingLayout.placements.map((p) => p.id));
   duplicates(
     file,
-    s.colleaguePlacements.map((c) => c.id),
-    "colleague",
+    s.npcPlacements.map((c) => c.id),
+    "NPC",
     out,
   );
-  for (const c of s.colleaguePlacements) {
+  for (const c of s.npcPlacements) {
     if (!people.has(c.personId))
       out.push({ file, id: c.id, message: `Unknown person "${c.personId}".` });
     if (!ambient.has(c.ambientPoolId)) {
@@ -166,7 +166,7 @@ function checkSetup(f: WorldFiles, plan: PlanIndex, out: Out): void {
     }
     const poly = space(plan, file, c.id, c.floorId, c.spaceId, out);
     if (poly && !polygonContains(poly, c.at)) {
-      out.push({ file, id: c.id, message: "The colleague stands outside their space." });
+      out.push({ file, id: c.id, message: "The NPC stands outside their space." });
     }
     weekdays(file, c.id, c.days, dayCount(f), out);
     if (c.greets) checkGreeter(f, c, out);
@@ -198,7 +198,7 @@ function checkSetup(f: WorldFiles, plan: PlanIndex, out: Out): void {
 /** Every work talk that names its prompt (SCR-710); a prompt is named at most once. */
 function checkNamedPrompts(f: WorldFiles, out: Out): void {
   const named: string[] = [];
-  for (const c of f.setup.colleaguePlacements)
+  for (const c of f.setup.npcPlacements)
     for (const { day, offer } of c.days) {
       if (offer?.type !== "conversation" || offer.promptId === undefined) continue;
       checkNamedPrompt(f, c, day, offer.promptId, out);
@@ -207,10 +207,10 @@ function checkNamedPrompts(f: WorldFiles, out: Out): void {
   duplicates(f.setup.files.setup, named, "work talk prompt", out);
 }
 
-/** A work talk that names its prompt needs one this colleague can ask. */
+/** A work talk that names its prompt needs one this NPC can ask. */
 function checkNamedPrompt(
   f: WorldFiles,
-  c: ColleaguePlacement,
+  c: NpcPlacement,
   day: string,
   promptId: string,
   out: Out,
@@ -233,8 +233,8 @@ function checkNamedPrompt(
     out.push({ file, id, message: `Prompt "${promptId}" is a meeting question.` });
 }
 
-/** A greeting colleague (SCR-170) needs a greeting pool for their personality. */
-function checkGreeter(f: WorldFiles, c: ColleaguePlacement, out: Out): void {
+/** A greeting NPC (SCR-170) needs a greeting pool for their personality. */
+function checkGreeter(f: WorldFiles, c: NpcPlacement, out: Out): void {
   const person = f.peopleBank.people.find((p) => p.id === c.personId);
   if (!person) return;
   const has = greetingPoolsFor(f.dialogueBank, person).some((p) => p.lines.length > 0);
@@ -248,13 +248,13 @@ function checkGreeter(f: WorldFiles, c: ColleaguePlacement, out: Out): void {
 }
 
 /**
- * A walking colleague (SCR-110): rooms on their own floor, sensible times, and no task that sends
+ * A walking NPC (SCR-110): rooms on their own floor, sensible times, and no task that sends
  * the player to them (a bound person must be found where the setup puts them).
  */
 function checkWalk(
   file: string,
   plan: PlanIndex,
-  c: ColleaguePlacement,
+  c: NpcPlacement,
   bindings: Setup["personBindings"],
   out: Out,
 ): void {
@@ -263,7 +263,7 @@ function checkWalk(
     out.push({
       file,
       id: c.id,
-      message: "'wander' is for a colleague who stays in their room; remove it or 'walk'.",
+      message: "'wander' is for an NPC who stays in their room; remove it or 'walk'.",
     });
   if (!walk) return;
   const id = `${c.id}/walk`;
@@ -271,7 +271,7 @@ function checkWalk(
   for (const r of rooms) space(plan, file, id, r.floorId, r.spaceId, out);
   const own = rooms.every((r) => r.floorId === c.floorId && r.spaceId === c.spaceId);
   if (walk.where.type === "random" && own)
-    out.push({ file, id, message: "A random walk needs a room other than the colleague's own." });
+    out.push({ file, id, message: "A random walk needs a room other than the NPC's own." });
   const when = walk.when;
   if (when.type === "random" && when.everyMinutes.min > when.everyMinutes.max)
     out.push({ file, id, message: "everyMinutes.min is larger than everyMinutes.max." });
@@ -283,18 +283,18 @@ function checkWalk(
     }
   }
   for (const b of bindings)
-    if (b.colleagueId === c.id)
+    if (b.npcId === c.id)
       out.push({
         file,
         id,
-        message: `Binding "${b.key}" sends the player to this colleague, so they must not walk.`,
+        message: `Binding "${b.key}" sends the player to this NPC, so they must not walk.`,
       });
 }
 
 function checkBindings(f: WorldFiles, plan: PlanIndex, placements: Set<string>, out: Out): void {
   const s = f.setup;
   const file = f.setup.files.setup;
-  const colleagues = new Set(s.colleaguePlacements.map((c) => c.id));
+  const npcs = new Set(s.npcPlacements.map((c) => c.id));
   duplicates(
     file,
     [...s.roomBindings, ...s.personBindings, ...s.objectBindings].map((b) => b.key),
@@ -311,8 +311,8 @@ function checkBindings(f: WorldFiles, plan: PlanIndex, placements: Set<string>, 
     }
   }
   for (const p of s.personBindings)
-    if (!colleagues.has(p.colleagueId)) {
-      out.push({ file, id: p.key, message: `Unknown colleague "${p.colleagueId}".` });
+    if (!npcs.has(p.npcId)) {
+      out.push({ file, id: p.key, message: `Unknown NPC "${p.npcId}".` });
     }
   for (const o of s.objectBindings)
     if (!placements.has(o.placementId)) {
@@ -766,21 +766,21 @@ export function requireCycles(tasks: readonly TaskDefinition[]): string[][] {
   return out;
 }
 
-/** A colleague's meeting offer names a meeting candidate of that same day (SCR-290). */
+/** An NPC's meeting offer names a meeting candidate of that same day (SCR-290). */
 function checkMeetingOffer(
   f: WorldFiles,
-  colleague: string,
+  npc: string,
   day: Weekday,
   offer: { meetingCandidateId: string; reputation?: { min?: number; max?: number } },
   out: Out,
 ): void {
   const file = f.setup.files.setup;
-  gate(file, colleague, offer.reputation, out);
+  gate(file, npc, offer.reputation, out);
   const today = f.playerSchedule.days.find((d) => d.day === day);
   if (!today?.meetingCandidates.some((c) => c.id === offer.meetingCandidateId))
     out.push({
       file,
-      id: colleague,
+      id: npc,
       message: `No meeting "${offer.meetingCandidateId}" on ${day}.`,
     });
 }
@@ -809,7 +809,7 @@ function checkSchedule(f: WorldFiles, out: Out): void {
       inviteCheck(file, e, d.meetingCandidates, out);
     }
     ids.push(...d.meetingCandidates.map((c) => c.id));
-    const offered = f.setup.colleaguePlacements.flatMap((c) =>
+    const offered = f.setup.npcPlacements.flatMap((c) =>
       c.days.flatMap((x) =>
         x.day === d.day && x.meetingOffer ? [x.meetingOffer.meetingCandidateId] : [],
       ),
@@ -834,7 +834,7 @@ function appearsCheck(
       out.push({
         file,
         id: c.id,
-        message: "A meeting that an email or a colleague offers cannot also have appearsAt.",
+        message: "A meeting that an email or an NPC offers cannot also have appearsAt.",
       });
     const at = minutesOf(c.appearsAt);
     if (!(at >= minutesOf(DAY_START) && at < minutesOf(c.start)))

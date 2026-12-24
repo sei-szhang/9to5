@@ -50,7 +50,7 @@ describe("Topple & Co., Ep. 2: Return to Sender (SCR-1520)", () => {
     expect(first.prompts.some((p) => p.id.startsWith("r-nell"))).toBe(false);
   });
 
-  it("asks every colleague three social questions", () => {
+  it("asks every NPC three social questions", () => {
     const questions = world.files.socialQuestionBank?.questions ?? [];
     for (const { id } of world.files.peopleBank.people)
       expect(

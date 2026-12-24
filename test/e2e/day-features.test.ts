@@ -31,7 +31,7 @@ function doTask(g: Playtest, offerId: string, place: string): void {
 function playWeek(choice: "bold" | "safe" | undefined): Playtest {
   const g = new Playtest(endings);
   if (choice) {
-    g.walkToColleague("devon-by-desk");
+    g.walkToNpc("devon-by-desk");
     expect(g.run.answerPrompt("devon-by-desk", choice)).toBeDefined();
   }
   for (let day = 0; day < g.run.dayCount; day += 1) {
@@ -94,7 +94,7 @@ describe("Test: Tasks at a place, Leaving work early and Endings (SCR-570 to 572
   it("forgets a day's answers when the day is tried again", () => {
     const g = new Playtest(endings);
     const start = g.run.snapshot();
-    g.walkToColleague("devon-by-desk");
+    g.walkToNpc("devon-by-desk");
     g.run.answerPrompt("devon-by-desk", "bold");
     expect(g.run.ending()?.title).toBe("The one who ships");
     g.run.restore(start);
@@ -108,7 +108,7 @@ describe("ending multipliers and scenario unlocks (SCR-1510, SCR-1511)", () => {
     const progress = runProgress(storage, vi.fn(), { id: "endings", scenario: "alice" });
     const g = new Playtest(endings, { progress });
     g.run.autoplayed = auto;
-    g.walkToColleague("devon-by-desk");
+    g.walkToNpc("devon-by-desk");
     g.run.answerPrompt("devon-by-desk", "bold");
     for (let day = 0; day < g.run.dayCount; day += 1) {
       g.walkToComputer();

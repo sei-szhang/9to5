@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { ColleagueWalk } from "./types";
+import type { NpcWalk } from "./types";
 import { departures, WALK_CONFIG } from "./walking";
 
 const ROOMS = ["a", "b", "c"];
@@ -7,7 +7,7 @@ const at = (spaceId: string) => ({ floorId: "f1", spaceId });
 
 describe("walker departures (SCR-110)", () => {
   it("leaves at the scheduled times in order, within the workday", () => {
-    const walk: ColleagueWalk = {
+    const walk: NpcWalk = {
       where: { type: "route", rooms: ROOMS },
       when: { type: "scheduled", times: ["14:00", "09:30", "11:15"] },
     };
@@ -19,7 +19,7 @@ describe("walker departures (SCR-110)", () => {
   });
 
   it("goes round a route again after its last room", () => {
-    const walk: ColleagueWalk = {
+    const walk: NpcWalk = {
       where: { type: "route", rooms: ["a", "b"] },
       when: { type: "random", everyMinutes: { min: 30, max: 30 } },
     };
@@ -30,7 +30,7 @@ describe("walker departures (SCR-110)", () => {
   });
 
   it("waits a random time in range and never stays in the same room when there is a choice", () => {
-    const walk: ColleagueWalk = {
+    const walk: NpcWalk = {
       where: { type: "random", rooms: ROOMS },
       when: { type: "random", everyMinutes: { min: 10, max: 25 } },
     };
@@ -47,8 +47,8 @@ describe("walker departures (SCR-110)", () => {
     }
   });
 
-  it("is the same for the same seed, colleague and day, and differs across days", () => {
-    const walk: ColleagueWalk = {
+  it("is the same for the same seed, NPC and day, and differs across days", () => {
+    const walk: NpcWalk = {
       where: { type: "random", rooms: ROOMS },
       when: { type: "random", everyMinutes: { min: 10, max: 60 } },
     };
@@ -57,7 +57,7 @@ describe("walker departures (SCR-110)", () => {
   });
 
   it("keeps the floor of a room on another floor, and treats the same id there as another room", () => {
-    const walk: ColleagueWalk = {
+    const walk: NpcWalk = {
       where: { type: "random", rooms: ["a", { floorId: "f2", spaceId: "a" }] },
       when: { type: "random", everyMinutes: { min: 30, max: 30 } },
     };

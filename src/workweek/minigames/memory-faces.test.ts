@@ -3,7 +3,7 @@ import { Rng } from "../../core";
 import { memoryFaces, memoryFacesProblem } from "./rules";
 import type { MemoryFace } from "./types";
 
-const colleagues = ["Ada Reed", "Ben Holt", "Cy Vale", "Dee Marsh", "Eli Stone"].map((name, i) => ({
+const npcs = ["Ada Reed", "Ben Holt", "Cy Vale", "Dee Marsh", "Eli Stone"].map((name, i) => ({
   id: name.split(" ")[0]?.toLowerCase() ?? "",
   name,
   person: { clothingColor: `#00000${String(i)}` },
@@ -24,7 +24,7 @@ const visitors: readonly MemoryFace[] = [
 describe("Meeting Memory faces (SCR-711)", () => {
   it("shows the four faces the level names, whatever the seed", () => {
     for (const seed of [1, 2, 3])
-      expect(memoryFaces(level(visitors), colleagues, new Rng(seed))).toEqual([
+      expect(memoryFaces(level(visitors), npcs, new Rng(seed))).toEqual([
         { label: "Dee", look: { clothingColor: "#000003" } },
         { label: "Mr. Pym", look: { hair: false } },
         { label: "Ms. Osgood", look: undefined },
@@ -32,18 +32,18 @@ describe("Meeting Memory faces (SCR-711)", () => {
       ]);
   });
 
-  it("draws four different colleagues when the level names none", () => {
-    const labels = memoryFaces(level(), colleagues, new Rng(5)).map((f) => f?.label);
+  it("draws four different NPCs when the level names none", () => {
+    const labels = memoryFaces(level(), npcs, new Rng(5)).map((f) => f?.label);
     expect(new Set(labels).size).toBe(4);
   });
 
   it("reports an unknown person and two faces with one name", () => {
-    expect(memoryFacesProblem(level(), colleagues)).toBeUndefined();
-    expect(memoryFacesProblem(level(visitors), colleagues)).toBeUndefined();
-    expect(
-      memoryFacesProblem(level([...visitors.slice(0, 3), { personId: "zed" }]), colleagues),
-    ).toBe('Unknown person "zed".');
-    expect(memoryFacesProblem(level([...visitors.slice(0, 3), { name: "Dee" }]), colleagues)).toBe(
+    expect(memoryFacesProblem(level(), npcs)).toBeUndefined();
+    expect(memoryFacesProblem(level(visitors), npcs)).toBeUndefined();
+    expect(memoryFacesProblem(level([...visitors.slice(0, 3), { personId: "zed" }]), npcs)).toBe(
+      'Unknown person "zed".',
+    );
+    expect(memoryFacesProblem(level([...visitors.slice(0, 3), { name: "Dee" }]), npcs)).toBe(
       "Two faces have the same name.",
     );
   });

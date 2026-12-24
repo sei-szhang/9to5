@@ -3,7 +3,7 @@
   "version": 3,
   "id": "test-epics-setup",
   "buildingId": "fb-full-world-test",
-  "colleaguePlacements": [
+  "npcPlacements": [
     {
       "id": "devon-at-office",
       "personId": "devon",
@@ -65,11 +65,11 @@
   "personBindings": [
     {
       "key": "quality-contact",
-      "colleagueId": "mira-at-office"
+      "npcId": "mira-at-office"
     },
     {
       "key": "stock-contact",
-      "colleagueId": "sam-in-kitchen"
+      "npcId": "sam-in-kitchen"
     }
   ],
   "objectBindings": [

@@ -68,8 +68,8 @@ describe("the Dependencies buttons of the editor", () => {
     const withTasks = manifest.filter((f) => dependenciesOf(f.format).includes("9to5-task-bank"));
     expect(withTasks.map((f) => f.label).sort()).toEqual([
       "Access",
-      "Colleagues",
       "Endings",
+      "NPCs",
       "Scenarios",
       "Schedule",
     ]);

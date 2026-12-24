@@ -2,7 +2,7 @@
  * Headless playtest harness: plays a Work Week world without rendering, the way a person would.
  *
  * It drives the real `Simulation` (movement, collision, doors, stairs, elevators), the real
- * `WorkWeekRun` (mail, offers, tasks, colleagues) and the real `Discovery`, with the same reach
+ * `WorkWeekRun` (mail, offers, tasks, NPCs) and the real `Discovery`, with the same reach
  * rules and notifications as the Play screen. It never touches the DOM or WebGL. Everything is
  * deterministic for a seed. See docs/engineering/playtest-harness.md for how to add a world test.
  */
@@ -37,8 +37,8 @@ import {
   inSameRoom,
   itemMarks,
   WorkWeekRun,
-  type ColleaguePose,
-  type ColleagueView,
+  type NpcPose,
+  type NpcView,
   type InboxMessage,
   type World,
   type TaskAttempt,
@@ -58,7 +58,7 @@ import {
   socialAwardNotice,
   meetingDoneNotice,
   unlockNotice,
-  colleagueBadges,
+  npcBadges,
 } from "../../src/game/WorkWeekLayer";
 import {
   goalIds,
@@ -140,7 +140,7 @@ export class Playtest {
   /** Every greeting so far, in order: who, on which day, and the line shown (SCR-170). */
   readonly greetings: { readonly id: string; readonly day: number; readonly text: string }[] = [];
   private readonly greetWatcher: GreetingWatcher;
-  /** What colleagues said to each other (SCR-1111). */
+  /** What NPCs said to each other (SCR-1111). */
   readonly peerGreetings: (PeerGreeting & { readonly day: number; readonly at: number })[] = [];
   private readonly peers: PeerGreetings;
   private readonly queue = new CommandQueue();
@@ -308,7 +308,7 @@ export class Playtest {
     this.deliver();
   }
 
-  /** Walking colleagues move on with the clock, as the session's `stepWalkers` does (SCR-110). */
+  /** Walking NPCs move on with the clock, as the session's `stepWalkers` does (SCR-110). */
   private stepWalkers(): void {
     const t = dayTime(this.sim.gameSeconds - this.dayStartSeconds, this.dayLengthMinutes, this.day);
     const p = this.sim.playerTransform();
@@ -337,10 +337,10 @@ export class Playtest {
       this.peerGreetings.push({ ...g, day: this.day, at: this.sim.gameSeconds });
   }
 
-  /** A colleague's live pose (room, position, facing, walking) and whether a talk holds them. */
-  colleague(id: string): ColleaguePose & { readonly paused: boolean } {
+  /** An NPC's live pose (room, position, facing, walking) and whether a talk holds them. */
+  npc(id: string): NpcPose & { readonly paused: boolean } {
     const pose = this.scene.walkers.pose(id);
-    if (!pose) throw new Error(`No colleague ${id}`);
+    if (!pose) throw new Error(`No NPC ${id}`);
     return { ...pose, paused: this.scene.walkers.isPaused(id) };
   }
 
@@ -400,7 +400,7 @@ export class Playtest {
 
   /** Where the goals of active tasks and meetings are, as the maps show them (SCR-1040). */
   taskGoals(): MapMarker[] {
-    const ids = goalIds(colleagueBadges(this.run), itemMarks(this.run));
+    const ids = goalIds(npcBadges(this.run), itemMarks(this.run));
     return goalMarkers(ids, this.scene.markers, this.scene.goalRooms);
   }
 
@@ -417,7 +417,7 @@ export class Playtest {
       perks: this.run,
       day: this.day,
       goals: this.taskGoals(),
-      person: (id) => this.scene.decor.colleagues.find((c) => c.id === id),
+      person: (id) => this.scene.decor.npcs.find((c) => c.id === id),
     });
   }
 
@@ -585,8 +585,8 @@ export class Playtest {
     return this.walkTo(s.floorId, this.scene.spawn.position);
   }
 
-  /** Walks up to a colleague (their approach point). */
-  walkToColleague(id: string): boolean {
+  /** Walks up to an NPC (their approach point). */
+  walkToNpc(id: string): boolean {
     const spot = this.spot(id);
     return this.walkTo(spot.floorId, spot.approach);
   }
@@ -608,11 +608,11 @@ export class Playtest {
 
   private spot(id: string): Spot {
     const s = this.scene.spots.find((x) => x.id === id);
-    if (!s) throw new Error(`No colleague ${id}`);
+    if (!s) throw new Error(`No NPC ${id}`);
     return s;
   }
 
-  /** True when the player is within talking reach of the colleague (on the same floor). */
+  /** True when the player is within talking reach of the NPC (on the same floor). */
   canTalkTo(id: string): boolean {
     const s = this.spot(id);
     const reach = talkReachM(this.run, SPOT_USE_M);
@@ -620,14 +620,14 @@ export class Playtest {
   }
 
   /**
-   * Talks to a colleague as the Play screen does on E or a click: only within reach. Returns what
+   * Talks to an NPC as the Play screen does on E or a click: only within reach. Returns what
    * the conversation panel would show, or undefined when too far away.
    */
-  talkTo(id: string): ColleagueView | undefined {
+  talkTo(id: string): NpcView | undefined {
     if (!this.canTalkTo(id)) return undefined;
     // A walker stops for a few seconds, turned toward the player (SCR-110).
     this.scene.walkers.pause(id, this.position());
-    const c = this.scene.decor.colleagues.find((x) => x.id === id);
+    const c = this.scene.decor.npcs.find((x) => x.id === id);
     this.stats.talkedTo(id);
     if (c) recordInteraction(this.stats, this.world, c, this.day * 1440 + this.minute);
     return this.run.view(id);
@@ -700,7 +700,7 @@ export class Playtest {
 
   // ---- Playing tasks ----------------------------------------------------------------------
 
-  /** Accepts an offer (from the Inbox or a colleague). Undefined when it cannot be accepted. */
+  /** Accepts an offer (from the Inbox or an NPC). Undefined when it cannot be accepted. */
   accept(offerId: string): TaskAttempt | undefined {
     return this.run.accept(offerId);
   }

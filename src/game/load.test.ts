@@ -98,8 +98,8 @@ describe("floor loading (SCR-040, SCR-770)", () => {
     expect(office?.deferred).toEqual(["f2-floor"]);
     expect(office?.checkFloor(start)).toEqual([]);
     expect(office?.checkFloor("f2-floor")).toEqual([]);
-    // Colleagues on a floor built later keep their own position as the spot to walk to.
-    const here = office?.colleagues.filter((c) => c.placement.floorId === start) ?? [];
+    // NPCs on a floor built later keep their own position as the spot to walk to.
+    const here = office?.npcs.filter((c) => c.placement.floorId === start) ?? [];
     expect(here.every((c) => c.approach !== undefined)).toBe(true);
   }, 30000);
 });

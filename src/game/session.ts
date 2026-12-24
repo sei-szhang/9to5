@@ -90,7 +90,7 @@ import {
 } from "./access-map";
 import { SPOT_USE_M, type SessionScene, type Spot } from "./workweek-scene";
 import { Discovery, drawMarkers, drawOffFloorGoals, goalDirections, shownRooms } from "./discovery";
-import type { ColleagueBadge, FirstPersonCamera } from "../render";
+import type { NpcBadge, FirstPersonCamera } from "../render";
 import type { RunStats } from "./run-stats";
 import { entranceSpot, type RoomEntrance } from "../workweek";
 
@@ -99,7 +99,7 @@ export { SPOT_USE_M };
 const WALKER_DOOR_AHEAD_M = 1.2;
 const WALKER_DOOR_BEHIND_M = 0.9;
 
-/** How close (m) a click must land to a colleague to pick them. */
+/** How close (m) a click must land to an NPC to pick them. */
 const SPOT_CLICK_M = 0.8;
 /** How near a click on an object must be to a pickup's center. */
 const PICKUP_CLICK_M = 1.0;
@@ -319,7 +319,7 @@ export interface SessionOptions {
   readonly onNotice: (text: string) => void;
   /** Opens the computer station's screen (issue #40). */
   readonly onComputer?: () => void;
-  /** Work Week furnishings, colleagues, start computer and spawn (SCR-033). */
+  /** Work Week furnishings, NPCs, start computer and spawn (SCR-033). */
   readonly scene?: SessionScene | undefined;
   /** Locked doors and floors of the run (SCR-201). */
   readonly access?: AccessState | undefined;
@@ -329,13 +329,13 @@ export interface SessionOptions {
   readonly onFloorDiscovered?: (floorName: string) => void;
   /** The player changed floor, or did something that makes a sound (SCR-820). */
   readonly onSound?: (sound: SessionSound) => void;
-  /** A colleague who greets says hello to the player (once a day each, SCR-170). */
-  readonly onGreet?: (colleagueId: string) => void;
-  /** A colleague says hello to another one on the player's floor (SCR-1111). */
-  readonly onPeerGreet?: (colleagueId: string, text: string, near: boolean) => void;
-  /** Colleagues in the player's room: seeing one reveals their personality type (SCR-670). */
-  readonly onSee?: (colleagueIds: readonly string[]) => void;
-  /** The player uses a spot (talks to a colleague) within reach. */
+  /** An NPC who greets says hello to the player (once a day each, SCR-170). */
+  readonly onGreet?: (npcId: string) => void;
+  /** An NPC says hello to another one on the player's floor (SCR-1111). */
+  readonly onPeerGreet?: (npcId: string, text: string, near: boolean) => void;
+  /** NPCs in the player's room: seeing one reveals their personality type (SCR-670). */
+  readonly onSee?: (npcIds: readonly string[]) => void;
+  /** The player uses a spot (talks to an NPC) within reach. */
   readonly onSpot?: (id: string) => void;
   /** The player uses a pickup (a shelf or parcel a fetch task names) within reach (SCR-190). */
   readonly onPickup?: (id: string) => void;
@@ -548,7 +548,7 @@ export class GameSession {
   }
 
   /**
-   * Under browser automation only (`navigator.webdriver`): lets the smoke test find a colleague on
+   * Under browser automation only (`navigator.webdriver`): lets the smoke test find an NPC on
    * screen, so it can click them like a player would.
    */
   private exposeE2E(): void {
@@ -557,11 +557,11 @@ export class GameSession {
     (globalThis as Record<string, unknown>).__nineToFiveE2E = {
       /** How many windows the floor on screen draws (SCR-180). */
       windowCount: (): number => this.renderer.windowCount(),
-      /** Colleagues whose overhead label is shown (SCR-630). */
-      labelledColleagues: (): string[] => this.renderer.labelledColleagues(),
+      /** NPCs whose overhead label is shown (SCR-630). */
+      labelledNpcs: (): string[] => this.renderer.labelledNpcs(),
       /** How many pictures the floor on screen draws (SCR-550). */
       pictureCount: (): number => this.renderer.pictureCount(),
-      /** Client pixel of a colleague's chest, or undefined when they are off screen. */
+      /** Client pixel of an NPC's chest, or undefined when they are off screen. */
       spotScreen: (id: string): Vec2 | undefined => {
         const spot = this.options.scene?.spots.find((s) => s.id === id);
         const px = spot && this.renderer.screenOf(spot.position, 1.1);
@@ -612,8 +612,8 @@ export class GameSession {
           approach: x.approach,
           label: x.label,
         })),
-      /** A colleague's live pose: room, position, facing, walking (SCR-110). */
-      colleague: (id: string) => {
+      /** An NPC's live pose: room, position, facing, walking (SCR-110). */
+      npc: (id: string) => {
         const p = this.options.scene?.walkers.pose(id);
         return p && { ...p, paused: this.options.scene?.walkers.isPaused(id) ?? false };
       },
@@ -739,7 +739,7 @@ export class GameSession {
       perks: this.options.perks,
       day: this.day,
       goals: this.taskGoals(),
-      person: (id) => scene?.decor.colleagues.find((c) => c.id === id),
+      person: (id) => scene?.decor.npcs.find((c) => c.id === id),
     });
   }
 
@@ -748,8 +748,8 @@ export class GameSession {
     return this.options.perks;
   }
 
-  /** Walks to a colleague wherever they are, and talks on arrival (People Greeter). */
-  walkToColleague(id: string): void {
+  /** Walks to an NPC wherever they are, and talks on arrival (People Greeter). */
+  walkToNpc(id: string): void {
     const spot = this.options.scene?.spots.find((s) => s.id === id);
     if (!spot) return;
     this.options.onManual?.();
@@ -824,7 +824,7 @@ export class GameSession {
   }
 
   /**
-   * Moves the walking colleagues on with the game clock (SCR-110). Without a clock (no day length)
+   * Moves the walking NPCs on with the game clock (SCR-110). Without a clock (no day length)
    * nobody sets off.
    */
   private stepWalkers(dt: number): void {
@@ -850,7 +850,7 @@ export class GameSession {
 
   private greetings: GreetingWatcher | undefined;
 
-  /** Colleagues who greet say hello when the player enters their cone or comes close (SCR-170). */
+  /** NPCs who greet say hello when the player enters their cone or comes close (SCR-170). */
   private checkGreetings(): void {
     const scene = this.options.scene;
     const onGreet = this.options.onGreet;
@@ -866,7 +866,7 @@ export class GameSession {
 
   private peers: PeerGreetings | undefined;
 
-  /** Colleagues who come to see each other say hello, in bubbles only (SCR-1111). */
+  /** NPCs who come to see each other say hello, in bubbles only (SCR-1111). */
   private checkPeerGreetings(): void {
     const scene = this.options.scene;
     const onPeerGreet = this.options.onPeerGreet;
@@ -1083,7 +1083,7 @@ export class GameSession {
     if (room !== undefined) onEnter(this.sim.model.floorId, room);
   }
 
-  /** Whether a click on a colleague talks from where the player stands. */
+  /** Whether a click on an NPC talks from where the player stands. */
   private withinTalk(spot: Spot): boolean {
     const p = this.sim.playerTransform().pos;
     const reach = talkReachM(this.options.perks, SPOT_USE_M);
@@ -1092,7 +1092,7 @@ export class GameSession {
     return spot.floorId === this.sim.model.floorId && d <= reach;
   }
 
-  /** The nearest spot (colleague) within `radius` of `p` on the current floor. */
+  /** The nearest spot (NPC) within `radius` of `p` on the current floor. */
   private spotNear(p: Vec2, radius: number): Spot | undefined {
     let best: { spot: Spot; d: number } | undefined;
     for (const spot of this.options.scene?.spots ?? []) {
@@ -1179,18 +1179,18 @@ export class GameSession {
   }
 
   /**
-   * Holds a walking colleague for a few seconds, facing the player (a chat addressed them, or a
-   * talk opened by other means). Does nothing for colleagues who stay put (SCR-110).
+   * Holds a walking NPC for a few seconds, facing the player (a chat addressed them, or a
+   * talk opened by other means). Does nothing for NPCs who stay put (SCR-110).
    */
-  pauseColleague(id: string): void {
+  pauseNpc(id: string): void {
     this.options.scene?.walkers.pause(id, this.sim.playerTransform().pos);
   }
 
   /**
-   * A colleague's frontal cone, like {@link viewCone} for the player: where they stand and face now
+   * An NPC's frontal cone, like {@link viewCone} for the player: where they stand and face now
    * (walkers turn as they walk). For NPC greetings (round-3 item 35).
    */
-  colleagueCone(
+  npcCone(
     id: string,
     halfAngle: number = FIRST_PERSON_CONFIG.coneHalfAngleRad,
     range: number = FIRST_PERSON_CONFIG.coneRangeM,
@@ -1244,17 +1244,17 @@ export class GameSession {
     this.renderer.setCameraLock(locked);
   }
 
-  /** What each colleague's label shows, and which items and goal rooms carry a quest mark. */
+  /** What each NPC's label shows, and which items and goal rooms carry a quest mark. */
   setMarks(
-    badges: ReadonlyMap<string, ColleagueBadge | undefined>,
+    badges: ReadonlyMap<string, NpcBadge | undefined>,
     marks: ReadonlyMap<string, OverheadMark>,
   ): void {
     this.goals = goalIds(badges, marks);
-    this.renderer.setColleagueBadges(badges);
+    this.renderer.setNpcBadges(badges);
     this.renderer.setUseMarks(marks);
   }
 
-  /** A chat bubble over the player (`"player"`) or a colleague; undefined clears it. */
+  /** A chat bubble over the player (`"player"`) or an NPC; undefined clears it. */
   setSpeech(who: string, text: string | undefined): void {
     this.renderer.setSpeech(who, text);
   }
@@ -1772,7 +1772,7 @@ export class GameSession {
   }
 
   /**
-   * A click on a colleague talks within reach and walks up to them otherwise. A walker stops for a
+   * A click on an NPC talks within reach and walks up to them otherwise. A walker stops for a
    * few seconds either way, turned toward the player (SCR-110).
    */
   private clickSpot(spot: Spot): boolean {
@@ -1783,7 +1783,7 @@ export class GameSession {
       this.options.onSpot?.(spot.id);
       return true;
     }
-    // A colleague on a floor checked lazily (SCR-040) may have no approach yet: stand nearby.
+    // An NPC on a floor checked lazily (SCR-040) may have no approach yet: stand nearby.
     const nav = this.sim.nav;
     const target = nav.canStand(spot.approach)
       ? spot.approach

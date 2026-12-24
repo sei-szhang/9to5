@@ -41,7 +41,7 @@ worked out from the files the `.world` names):
 | Blueprint        | the blueprint (`9to5-blueprint`)                                    |
 | Furnishings       | furnishing bank and layout, plus `lib/assets/*.glb`                  |
 | Finishes          | `building-finishes` and its decoration bank                          |
-| People            | people bank (colleague placements are in `cfg/setup.json`)            |
+| People            | people bank (NPC placements are in `cfg/setup.json`)            |
 | Dialogue          | dialogue bank                                                        |
 | Tasks             | task bank                                                            |
 | Schedule          | schedule bank and the player schedule                                |

@@ -106,7 +106,7 @@
             "type": "string",
             "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
           },
-          "description": "The voices colleagues without one of their own share; only clips of the audio bank are shared out."
+          "description": "The voices NPCs without one of their own share; only clips of the audio bank are shared out."
         },
         "people": {
           "type": "array",

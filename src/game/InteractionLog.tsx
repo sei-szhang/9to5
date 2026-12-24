@@ -4,7 +4,7 @@ import { groupInteractions, interactionCount } from "./interactions";
 import type { Interaction } from "./run-stats";
 
 /**
- * Every conversation with a colleague, newest first, with the total (round-3 item 30). Used by
+ * Every conversation with an NPC, newest first, with the total (round-3 item 30). Used by
  * the character sheet and the end-of-day scorecard.
  */
 export function InteractionLog(props: {

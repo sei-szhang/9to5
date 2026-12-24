@@ -18,9 +18,9 @@ describe("Person attributes in the Full World Test", () => {
     expect(a.hair).not.toBe(b.hair);
   });
 
-  it("covers every height, size and face value (and hair on and off) among the colleagues", () => {
+  it("covers every height, size and face value (and hair on and off) among the NPCs", () => {
     const scene = sessionScene(demoWorld("alice"), 1, new Map());
-    const looks = (scene?.decor.colleagues ?? []).map((c) => resolveLook(c.look));
+    const looks = (scene?.decor.npcs ?? []).map((c) => resolveLook(c.look));
     expect(new Set(looks.map((l) => l.height))).toEqual(new Set(HEIGHTS));
     expect(new Set(looks.map((l) => l.size))).toEqual(new Set(SIZES));
     expect(new Set(looks.map((l) => l.face))).toEqual(new Set(FACES));

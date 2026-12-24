@@ -112,7 +112,7 @@ with how and when each opens; the points per day; the ending.
   gives a medium gain in both, and Regular gives a small gain in all four. Set `capital`
   or `capitals` and leave out `socialCapital` to get these gains. Add ranges only for someone special, from the best to the worst
   answer.
-- **Make social questions worth reading.** Give each colleague at least three questions of their own,
+- **Make social questions worth reading.** Give each NPC at least three questions of their own,
   with a good, an okay and a poor answer (`result`) and a short `reply` to each. The good one fits what
   this person cares about: a Host wants kindness, an Expert facts, a Driver a decision, a Keeper the
   proper way. The poor one should be right for somebody else, not silly. Mix the order of the answers.
@@ -148,7 +148,7 @@ with how and when each opens; the points per day; the ending.
   one in the middle, one safe with a small reward.
 - **No answer that is always best.** Change the order too, so that the safe one is not always last.
 - **Tie important talks to a day** with `promptId`, so that they fit what has just happened.
-- **Let colleagues point at things.** A greeting with `days` can say what is worth seeing that day. Keep
+- **Let NPCs point at things.** A greeting with `days` can say what is worth seeing that day. Keep
   it under 45 characters, and only hint at what is really there and open.
 - **Reward a good eye.** An `insight` adds a better answer for a player who has read a picture. Put the
   picture where it can be reached before the talk, make the answer follow from it, and never need it.
@@ -253,7 +253,7 @@ Write the lesson, not the world's facts: counts, names and lists go out of date 
 ### Topple & Co.
 
 - A new player who walked away from the computer without a task was lost. Their door now stays
-  locked until they accept the task that sends them to their first colleague.
+  locked until they accept the task that sends them to their first NPC.
 
 - A week with one mystery made every task easier to write: each one could say what it added.
 - The first player found the social questions pointless: every answer gave +6 to +9, so there was no

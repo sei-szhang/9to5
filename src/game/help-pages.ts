@@ -26,8 +26,8 @@ export const HELP_PAGES: readonly HelpPage[] = [
     title: "Objective and flow",
     lead: "Work 9 to 5, Monday to Friday, and score as many points as you can.",
     points: [
-      "Get tasks from your Inbox and colleagues, and finish them on time.",
-      "Talk to colleagues to build Reputation and social capital. Their types differ.",
+      "Get tasks from your Inbox and NPCs, and finish them on time.",
+      "Talk to NPCs to build Reputation and social capital. Their types differ.",
       "At 5 PM you see a scorecard, then a new day starts.",
       "Some days have objectives: miss them and the run ends.",
     ],
@@ -66,7 +66,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
     title: "Tasks",
     lead: "Quizzes, minigames and errands, each with a deadline.",
     points: [
-      "Press T for your tasks. A colleague who gave one offers Start now.",
+      "Press T for your tasks. An NPC who gave one offers Start now.",
       "Stuck? Use help, or Hint on the task list. Both cool down.",
       "Auto play in Tasks plays for the objectives. Nothing is recorded.",
       "Epics are task chains: finish one step to open the next.",
@@ -75,8 +75,8 @@ export const HELP_PAGES: readonly HelpPage[] = [
   },
   {
     id: "talk",
-    title: "Colleagues",
-    lead: "Click a colleague to talk, or press Enter to chat.",
+    title: "NPCs",
+    lead: "Click an NPC to talk, or press Enter to chat.",
     points: [
       "Work talk: each bar shows the chance to gain (▲) or lose (▼) Reputation.",
       "Questions are timed: no answer picks one at random. Abandon is the only way out.",
@@ -100,7 +100,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
     title: "Calendar and meetings",
     lead: "Press C for your Calendar.",
     points: [
-      "Accept an invite (Inbox or colleague) to add a meeting. Meetings can overlap.",
+      "Accept an invite (Inbox or NPC) to add a meeting. Meetings can overlap.",
       "Join by being in the room in the first 15 minutes. You can teleport to its door once.",
       "You cannot close a meeting, only abandon it. You keep rewards for finished tasks.",
       "Meeting rooms have a purple calendar symbol on the maps.",

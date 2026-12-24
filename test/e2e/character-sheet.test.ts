@@ -8,9 +8,9 @@ import { Playtest } from "../helpers/playtest";
 describe("Character sheet data (round-3 item 22, 30)", () => {
   it("lists two conversations newest first with place, count and stats, and survives a save", () => {
     const g = new Playtest(demoWorld("alice"));
-    expect(g.walkToColleague("mira-at-office")).toBe(true);
+    expect(g.walkToNpc("mira-at-office")).toBe(true);
     g.talkTo("mira-at-office");
-    expect(g.walkToColleague("devon-at-office")).toBe(true);
+    expect(g.walkToNpc("devon-at-office")).toBe(true);
     g.wait(5);
     g.talkTo("devon-at-office");
 
@@ -33,17 +33,17 @@ describe("Character sheet data (round-3 item 22, 30)", () => {
     expect(restored.interactionLog()).toEqual([]);
   });
 
-  it("groups consecutive talks with one colleague into the latest time and a count", () => {
+  it("groups consecutive talks with one NPC into the latest time and a count", () => {
     const g = new Playtest(demoWorld("alice"));
-    expect(g.walkToColleague("mira-at-office")).toBe(true);
+    expect(g.walkToNpc("mira-at-office")).toBe(true);
     g.talkTo("mira-at-office");
     g.wait(2);
     g.talkTo("mira-at-office");
     g.wait(2);
     g.talkTo("mira-at-office");
-    expect(g.walkToColleague("devon-at-office")).toBe(true);
+    expect(g.walkToNpc("devon-at-office")).toBe(true);
     g.talkTo("devon-at-office");
-    expect(g.walkToColleague("mira-at-office")).toBe(true);
+    expect(g.walkToNpc("mira-at-office")).toBe(true);
     g.talkTo("mira-at-office");
 
     const log = g.stats.interactionLog();

@@ -19,7 +19,7 @@ import { Playtest } from "../helpers/playtest";
 
 const FRI = 4;
 
-/** Test: Minigames, where colleagues hand out games and quizzes. */
+/** Test: Minigames, where NPCs hand out games and quizzes. */
 function testMinigames(): World {
   const dir = "content/test/test-minigames/";
   const loaded = loadPackage(
@@ -218,11 +218,11 @@ describe("minigames (SCR-500)", () => {
 
 const GAME_TYPES = ["sudoku-4x4", ...MINIGAME_TYPES];
 
-/** The one colleague of Test: Minigames who hands out this game. */
-function colleagueFor(world: World, gameType: string): string {
+/** The one NPC of Test: Minigames who hands out this game. */
+function npcFor(world: World, gameType: string): string {
   const game = gameType === "sudoku-4x4" ? "sudoku" : gameType;
-  const found = world.files.setup.colleaguePlacements.find((c) => c.id.endsWith(`-${game}`));
-  if (!found) throw new Error(`no colleague for ${gameType}`);
+  const found = world.files.setup.npcPlacements.find((c) => c.id.endsWith(`-${game}`));
+  if (!found) throw new Error(`no NPC for ${gameType}`);
   return found.id;
 }
 
@@ -239,21 +239,21 @@ function win(g: Playtest, world: World, id: string): string | undefined {
 describe("Test: Minigames", () => {
   const world = testMinigames();
 
-  it("has one colleague per game, all in the room where the player starts", () => {
-    const { colleaguePlacements } = world.files.setup;
-    expect(colleaguePlacements).toHaveLength(GAME_TYPES.length);
-    expect(new Set(colleaguePlacements.map((c) => c.spaceId))).toEqual(new Set(["f1-office-west"]));
+  it("has one NPC per game, all in the room where the player starts", () => {
+    const { npcPlacements } = world.files.setup;
+    expect(npcPlacements).toHaveLength(GAME_TYPES.length);
+    expect(new Set(npcPlacements.map((c) => c.spaceId))).toEqual(new Set(["f1-office-west"]));
   });
 
   it.each(GAME_TYPES)("%s: offered right away, started from the dialog, played again", (type) => {
     const g = new Playtest(world);
     g.skipTo(0, 9 * 60 + 5);
-    const colleague = colleagueFor(world, type);
-    expect(g.walkToColleague(colleague)).toBe(true);
-    const offer = g.talkTo(colleague)?.offer;
+    const npc = npcFor(world, type);
+    expect(g.walkToNpc(npc)).toBe(true);
+    const offer = g.talkTo(npc)?.offer;
     expect(offer?.task.activity).toMatchObject({ gameType: type, repeatable: true });
     const a = g.run.accept(offer?.id ?? "");
-    expect(g.run.startableFrom(colleague)).toEqual([a]);
+    expect(g.run.startableFrom(npc)).toEqual([a]);
     expect(win(g, world, a?.id ?? "")).toBe("solved");
     expect(g.run.replay(a?.id ?? "")).toBeDefined();
     expect(win(g, world, a?.id ?? "")).toBe("solved");
@@ -271,13 +271,13 @@ describe("Test: Minigames", () => {
 
   it("offers an abandoned game again from the dialog (SCR-1551)", () => {
     const g = new Playtest(world);
-    const colleague = colleagueFor(world, "copier-jam");
-    g.walkToColleague(colleague);
-    const a = g.run.accept(g.talkTo(colleague)?.offer?.id ?? "");
-    expect(g.run.startableFrom(colleague)).toEqual([a]);
+    const npc = npcFor(world, "copier-jam");
+    g.walkToNpc(npc);
+    const a = g.run.accept(g.talkTo(npc)?.offer?.id ?? "");
+    expect(g.run.startableFrom(npc)).toEqual([a]);
     g.run.abandon(a?.id ?? "");
-    expect(g.run.startableFrom(colleague)).toEqual([]);
-    expect(g.talkTo(colleague)?.offer?.id).toBe(a?.id);
+    expect(g.run.startableFrom(npc)).toEqual([]);
+    expect(g.talkTo(npc)?.offer?.id).toBe(a?.id);
     expect(g.run.accept(a?.id ?? "")?.status).toBe("active");
   });
 });

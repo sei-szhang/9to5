@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "preact/hooks";
+import { useLayoutEffect, useRef } from "preact/hooks";
 import { isKey } from "./keybindings";
 
 /**
@@ -41,7 +41,9 @@ export function useStartPopupKeys(onClose: () => void): { current: HTMLDivElemen
   const dialog = useRef<HTMLDivElement>(null);
   const close = useRef(onClose);
   close.current = onClose;
-  useEffect(() => {
+  // A layout effect: the keys are taken as soon as the popup is on screen. A plain effect waits
+  // for the next frame, and an Esc pressed before that was lost.
+  useLayoutEffect(() => {
     dialog.current?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent): void => {
       e.stopImmediatePropagation();

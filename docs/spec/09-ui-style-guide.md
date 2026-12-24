@@ -161,8 +161,9 @@ headings), tight padding, small character and minimap, camera buttons in one row
 bars, a thin clock bar in one row with Menu, chat starts closed, windows take the whole width between
 the popup lines, controls ≥ 24 px with little room around the text (close buttons 26 px),
 each task a block of its own on upright phones so that nothing is cut off, the clock bar 14 rem wide
-and clear of the right edge (on upright phones it runs to the right edge, ending short of a notice
-while one shows). Toasts sit at the bottom right above the clock, small (two lines at most for mail and rewards),
+and clear of the right edge (on upright phones it fills the row from the Menu button: up to a
+notice standing beside it, which takes 40 % of the width, or else to the right edge. Where a notice
+would squeeze the clock, or the auto play banner is in the way, notices stand above instead). Toasts sit at the bottom right above the clock, small (two lines at most for mail and rewards),
 and mail and reward toasts wait while a window is open. Tables of worlds become cards. iOS is kept from
 enlarging text or zooming into a focused field. Nothing may overflow the window
 (`tools/smoke-mobile.mjs` checks this).

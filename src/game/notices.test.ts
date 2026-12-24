@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { placeNotices } from "./notices";
+import { placeBeside, placeNotices } from "./notices";
 
 const box = (left: number, top: number, right: number, bottom: number) => ({
   left,
@@ -31,5 +31,20 @@ describe("placeNotices (SCR-1460)", () => {
       bottom: 87,
       width: 260,
     });
+  });
+});
+
+describe("placeBeside (SCR-1596)", () => {
+  const menu = box(6, 634, 54, 658);
+
+  it("ends the clock one margin short of the notice at every phone width", () => {
+    for (const width of [320, 375, 390, 430]) {
+      const at = placeBeside({ width, height: 664 }, menu, 70, 100, 0.8);
+      expect(at && 70 + at.clockWidth + 6 + at.width + at.right).toBeCloseTo(width);
+    }
+  });
+
+  it("leaves the row to the clock when a notice would squeeze it", () => {
+    expect(placeBeside({ width: 320, height: 568 }, menu, 70, 150, 1)).toBeUndefined();
   });
 });

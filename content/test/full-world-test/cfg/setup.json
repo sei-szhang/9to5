@@ -20,7 +20,11 @@
           "offer": {
             "type": "conversation",
             "ep": 2
-          }
+          },
+          "scenarios": [
+            "alice",
+            "bob"
+          ]
         },
         {
           "day": "tue",
@@ -509,7 +513,11 @@
         {
           "day": "mon",
           "difficulty": "easy",
-          "ep": 2
+          "ep": 2,
+          "scenarios": [
+            "alice",
+            "bob"
+          ]
         },
         {
           "day": "tue",
@@ -538,7 +546,11 @@
     {
       "gameType": "copier-jam",
       "title": "Tray 2",
-      "line": "Slide the pages home before anyone needs a copy."
+      "line": "Slide the pages home before anyone needs a copy.",
+      "scenarios": [
+        "alice",
+        "bob"
+      ]
     }
   ],
   "minigameLogo": true

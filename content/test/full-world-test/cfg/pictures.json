@@ -15,7 +15,11 @@
       "widthM": 1.6,
       "heightM": 1.1,
       "bottomM": 1.1,
-      "offsetM": 4.8
+      "offsetM": 4.8,
+      "scenarios": [
+        "alice",
+        "bob"
+      ]
     },
     {
       "id": "poster-office",

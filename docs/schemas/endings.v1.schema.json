@@ -2,7 +2,11 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "9to5-endings version 1",
   "type": "object",
-  "x-uses": ["9to5-task-bank", "9to5-dialogue-bank", "9to5-collectibles"],
+  "x-uses": [
+    "9to5-task-bank",
+    "9to5-dialogue-bank",
+    "9to5-collectibles"
+  ],
   "properties": {
     "format": {
       "const": "9to5-endings"
@@ -49,6 +53,16 @@
             "minimum": 1,
             "maximum": 3,
             "description": "The week's PP is multiplied by this when the week ends this way; 1 when left out."
+          },
+          "scenarios": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+            },
+            "minItems": 1,
+            "uniqueItems": true,
+            "description": "The ids of the scenarios that use this entry. Left out, every scenario of the world does."
           }
         },
         "required": [
@@ -75,6 +89,16 @@
           },
           "when": {
             "$ref": "#/$defs/when"
+          },
+          "scenarios": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+            },
+            "minItems": 1,
+            "uniqueItems": true,
+            "description": "The ids of the scenarios that use this entry. Left out, every scenario of the world does."
           }
         },
         "required": [

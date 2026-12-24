@@ -3,7 +3,13 @@
   "title": "9to5 setup version 3",
   "description": "How a scenario sets up the world: colleague placements and bindings. The file list lives in the .world package (docs/spec/04-world-format.md, SCR-050).",
   "type": "object",
-  "x-uses": ["9to5-blueprint", "9to5-people-bank", "9to5-dialogue-bank", "9to5-task-bank", "9to5-furnishing-layout"],
+  "x-uses": [
+    "9to5-blueprint",
+    "9to5-people-bank",
+    "9to5-dialogue-bank",
+    "9to5-task-bank",
+    "9to5-furnishing-layout"
+  ],
   "properties": {
     "format": {
       "const": "9to5-setup"
@@ -80,13 +86,23 @@
                     "reputation": {
                       "type": "object",
                       "properties": {
-                        "min": { "type": "integer", "minimum": 0, "maximum": 100 },
-                        "max": { "type": "integer", "minimum": 0, "maximum": 100 }
+                        "min": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "max": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 100
+                        }
                       },
                       "additionalProperties": false
                     }
                   },
-                  "required": ["meetingCandidateId"],
+                  "required": [
+                    "meetingCandidateId"
+                  ],
                   "additionalProperties": false
                 },
                 "offer": {
@@ -191,6 +207,16 @@
                       "additionalProperties": false
                     }
                   ]
+                },
+                "scenarios": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "description": "The ids of the scenarios that use this entry. Left out, every scenario of the world does."
                 }
               },
               "required": [
@@ -198,8 +224,7 @@
               ],
               "additionalProperties": false
             },
-            "minItems": 1,
-            "maxItems": 5
+            "minItems": 1
           },
           "greets": {
             "description": "The colleague greets the player once a day (SCR-170): a walker when the player enters their frontal cone, a colleague standing still when the player comes within a few meters. The line is drawn from a 'greeting' pool of the dialogue bank for their personality, with no LLM.",
@@ -237,10 +262,21 @@
                               "type": "object",
                               "description": "A space on any floor; the colleague takes the stairs or elevator on their way (SCR-450).",
                               "properties": {
-                                "floorId": { "type": "string", "minLength": 1, "maxLength": 200 },
-                                "spaceId": { "type": "string", "minLength": 1, "maxLength": 200 }
+                                "floorId": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 200
+                                },
+                                "spaceId": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 200
+                                }
                               },
-                              "required": ["floorId", "spaceId"],
+                              "required": [
+                                "floorId",
+                                "spaceId"
+                              ],
                               "additionalProperties": false
                             }
                           ]
@@ -277,10 +313,21 @@
                               "type": "object",
                               "description": "A space on any floor; the colleague takes the stairs or elevator on their way (SCR-450).",
                               "properties": {
-                                "floorId": { "type": "string", "minLength": 1, "maxLength": 200 },
-                                "spaceId": { "type": "string", "minLength": 1, "maxLength": 200 }
+                                "floorId": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 200
+                                },
+                                "spaceId": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 200
+                                }
                               },
-                              "required": ["floorId", "spaceId"],
+                              "required": [
+                                "floorId",
+                                "spaceId"
+                              ],
                               "additionalProperties": false
                             }
                           ]
@@ -475,10 +522,30 @@
             "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
             "description": "sudoku-4x4, sudoku-6x6, inbox-sort, cable-connect, stapler-timing, spreadsheet-sum, meeting-memory, copier-jam, coffee-run, spot-the-typo or calendar-tetris."
           },
-          "title": { "type": "string", "minLength": 1, "maxLength": 40 },
-          "line": { "type": "string", "minLength": 1, "maxLength": 100 }
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "line": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "scenarios": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+            },
+            "minItems": 1,
+            "uniqueItems": true,
+            "description": "The ids of the scenarios that use this entry. Left out, every scenario of the world does."
+          }
         },
-        "required": ["gameType"],
+        "required": [
+          "gameType"
+        ],
         "additionalProperties": false
       }
     },
@@ -501,21 +568,30 @@
           "lines": {
             "description": "Short flavor lines the object says, one each time it is opened.",
             "type": "array",
-            "items": { "type": "string", "minLength": 1, "maxLength": 160 },
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
             "minItems": 1,
             "maxItems": 6
           },
           "activity": {
             "type": "object",
             "properties": {
-              "type": { "const": "minigame" },
+              "type": {
+                "const": "minigame"
+              },
               "gameType": {
                 "type": "string",
                 "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
                 "description": "sudoku-4x4, sudoku-6x6, inbox-sort, cable-connect, stapler-timing, spreadsheet-sum, meeting-memory, copier-jam, coffee-run, spot-the-typo or calendar-tetris."
               }
             },
-            "required": ["type", "gameType"],
+            "required": [
+              "type",
+              "gameType"
+            ],
             "additionalProperties": false
           },
           "days": {
@@ -524,18 +600,55 @@
             "items": {
               "type": "object",
               "properties": {
-                "day": { "enum": ["mon", "tue", "wed", "thu", "fri"] },
-                "difficulty": { "enum": ["easy", "medium", "hard"] },
-                "ep": { "type": "integer", "minimum": 1, "maximum": 10 }
+                "day": {
+                  "enum": [
+                    "mon",
+                    "tue",
+                    "wed",
+                    "thu",
+                    "fri"
+                  ]
+                },
+                "difficulty": {
+                  "enum": [
+                    "easy",
+                    "medium",
+                    "hard"
+                  ]
+                },
+                "ep": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10
+                },
+                "scenarios": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "description": "The ids of the scenarios that use this entry. Left out, every scenario of the world does."
+                }
               },
-              "required": ["day", "difficulty", "ep"],
+              "required": [
+                "day",
+                "difficulty",
+                "ep"
+              ],
               "additionalProperties": false
             },
-            "minItems": 1,
-            "maxItems": 5
+            "minItems": 1
           }
         },
-        "required": ["placementId", "name", "lines", "activity", "days"],
+        "required": [
+          "placementId",
+          "name",
+          "lines",
+          "activity",
+          "days"
+        ],
         "additionalProperties": false
       }
     }

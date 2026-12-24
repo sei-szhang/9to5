@@ -4,7 +4,71 @@
   "id": "topple-and-co-endings",
   "headlines": [
     {
+      "id": "button-party",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "title": "Come and get your button",
+      "text": "They came with their penguins in bags, prams and one wheelbarrow. You sewed until the cake ran out. Ada did her own, with Otto holding the boot.",
+      "epMultiplier": 2,
+      "ppMultiplier": 1.5,
+      "when": [
+        {
+          "kind": "choice",
+          "promptId": "r-relaunch-vote",
+          "choiceId": "party"
+        }
+      ]
+    },
+    {
+      "id": "with-a-pocket",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "title": "Now with a pocket",
+      "text": "The new box shows the flap and says why it is there. Shops that sent him back asked for more. One asked how the flap is sewn, and Otto told them.",
+      "epMultiplier": 1.7,
+      "ppMultiplier": 1.7,
+      "when": [
+        {
+          "kind": "choice",
+          "promptId": "r-relaunch-vote",
+          "choiceId": "pocket"
+        }
+      ]
+    },
+    {
+      "id": "we-come-round",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "title": "Falls down. Gets up. Or we come round.",
+      "text": "The promise is printed on every lid. Gus has added a third round on Fridays, and has not once been late.",
+      "epMultiplier": 1.5,
+      "ppMultiplier": 2,
+      "when": [
+        {
+          "kind": "choice",
+          "promptId": "r-relaunch-vote",
+          "choiceId": "promise"
+        }
+      ]
+    },
+    {
+      "id": "winifred-again",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "title": "Winifred’s way, once more",
+      "text": "You were not there when it was settled, so Winifred wrote to every parent by hand. She says it took her back to 1962.",
+      "epMultiplier": 1.2,
+      "ppMultiplier": 1.2
+    },
+    {
       "id": "gets-up",
+      "scenarios": [
+        "the-new-hire"
+      ],
       "title": "The penguin who gets up",
       "text": "You stayed until midnight, all of you, with needles and cocoa. Four thousand boots, four thousand buttons. On Friday two thousand penguins fell over at the same time, and two thousand penguins got up.",
       "when": [
@@ -19,6 +83,9 @@
     },
     {
       "id": "one-button",
+      "scenarios": [
+        "the-new-hire"
+      ],
       "title": "Some assembly, and one button, required",
       "text": "Every box had a penguin, a needle and one brass button. The children fixed him themselves. By Saturday they had also fixed two bears, a clock and somebody’s uncle’s hat.",
       "when": [
@@ -33,6 +100,9 @@
     },
     {
       "id": "honest-penguin",
+      "scenarios": [
+        "the-new-hire"
+      ],
       "title": "An honest penguin",
       "text": "The first hundred went out free, with a letter: “We got this wrong. Here is how to put it right.” Rosa has answered three hundred letters since. Not one of them is a complaint.",
       "when": [
@@ -47,6 +117,9 @@
     },
     {
       "id": "winifred-decides",
+      "scenarios": [
+        "the-new-hire"
+      ],
       "title": "Winifred’s way",
       "text": "You were not in the room when it was decided, so Winifred did it alone, with a needle, a lamp and one button at a time. She says she enjoyed it. She has done it before.",
       "epMultiplier": 1,
@@ -55,7 +128,52 @@
   ],
   "lines": [
     {
+      "id": "called-all",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "text": "Every Wobbert came home. Felix has added the postage twice and says it was worth it both times.",
+      "when": [
+        {
+          "kind": "choice",
+          "promptId": "r-recall-vote",
+          "choiceId": "all"
+        }
+      ]
+    },
+    {
+      "id": "called-batch",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "text": "The new batch came home, shop by shop. Sol crossed the last one off the list and sat down.",
+      "when": [
+        {
+          "kind": "choice",
+          "promptId": "r-recall-vote",
+          "choiceId": "batch"
+        }
+      ]
+    },
+    {
+      "id": "tested-first",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "text": "Hana tested a hundred more, then everyone moved fast. She has started testing on Mondays.",
+      "when": [
+        {
+          "kind": "choice",
+          "promptId": "r-recall-vote",
+          "choiceId": "test"
+        }
+      ]
+    },
+    {
       "id": "with-otto",
+      "scenarios": [
+        "the-new-hire"
+      ],
       "text": "Otto hung your first pinned wing over the bench. He says it is there to cover a crack. There is no crack.",
       "when": [
         {
@@ -65,7 +183,23 @@
       ]
     },
     {
+      "id": "with-otto",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "text": "Otto gave you a small file, the good one. He says Winifred lent him the idea.",
+      "when": [
+        {
+          "kind": "epic",
+          "epicId": "r-mend-it"
+        }
+      ]
+    },
+    {
       "id": "with-ines",
+      "scenarios": [
+        "the-new-hire"
+      ],
       "text": "Ines named the color after you. It is on the tin, in very small letters, next to the word “apricot”.",
       "when": [
         {
@@ -75,7 +209,23 @@
       ]
     },
     {
+      "id": "with-ines",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "text": "Ines drew you on the last page of the bedtime story, holding a button.",
+      "when": [
+        {
+          "kind": "epic",
+          "epicId": "r-redraw-it"
+        }
+      ]
+    },
+    {
       "id": "with-marcus",
+      "scenarios": [
+        "the-new-hire"
+      ],
       "text": "Marcus tells every buyer that he taught you everything. You know what the price was before you got there.",
       "when": [
         {
@@ -85,7 +235,23 @@
       ]
     },
     {
+      "id": "with-marcus",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "text": "Marcus told a buyer “I do not know, I will find out.” He rang you to say so.",
+      "when": [
+        {
+          "kind": "epic",
+          "epicId": "r-win-back"
+        }
+      ]
+    },
+    {
       "id": "offer",
+      "scenarios": [
+        "the-new-hire"
+      ],
       "text": "Winifred slides a key across the table. “Your own hook, dear. Gus has already written the name on it. Do stay.”",
       "when": [
         {
@@ -95,12 +261,41 @@
       ]
     },
     {
+      "id": "offer",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "text": "Winifred hands you the file she used on the bus. “It is yours to mind now, dear.”",
+      "when": [
+        {
+          "kind": "reputation",
+          "min": 60
+        }
+      ]
+    },
+    {
       "id": "open-door",
+      "scenarios": [
+        "the-new-hire"
+      ],
       "text": "Nell says the door is open, today and next week, and that your shoes are welcome too.",
       "when": [
         {
           "kind": "reputation",
           "max": 69
+        }
+      ]
+    },
+    {
+      "id": "open-door",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "text": "Nell says nobody looks at your idea any more. They look at the flap.",
+      "when": [
+        {
+          "kind": "reputation",
+          "max": 59
         }
       ]
     },
@@ -160,7 +355,17 @@
     },
     {
       "id": "last-line",
+      "scenarios": [
+        "the-new-hire"
+      ],
       "text": "Everyone falls over in their first week. You got up."
+    },
+    {
+      "id": "last-line",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "text": "Ada wrote again. “He fell down. He got up. I did not help.”"
     }
   ]
 }

@@ -1,8 +1,7 @@
 import type { WorldFiles, WorldProblem } from "./types";
 
-/** An entry of a bank that may be kept to some of a world's scenarios (SCR-1520). */
+/** An entry of a bank or an element that may be kept to some of a world's scenarios (SCR-1520). */
 interface Scoped {
-  readonly id: string;
   readonly scenarios?: readonly string[];
 }
 
@@ -12,8 +11,8 @@ const usedBy =
     entry.scenarios?.includes(scenarioId) ?? true;
 
 /**
- * The files as one scenario plays them: without the lines and questions of the other scenarios.
- * With no scenario to play, as they are.
+ * The files as one scenario plays them: without the lines, questions, offers, wall pictures and
+ * ending texts of the other scenarios. With no scenario to play, as they are.
  */
 export function forScenario(
   files: WorldFiles,
@@ -21,7 +20,11 @@ export function forScenario(
 ): WorldFiles {
   if (!scenario) return files;
   const keep = usedBy(scenario.id);
-  const { dialogueBank, socialQuestionBank } = files;
+  const { dialogueBank, socialQuestionBank, setup, pictures, endings } = files;
+  const ownDays = <T extends { readonly days: readonly Scoped[] }>(x: T): T => ({
+    ...x,
+    days: x.days.filter(keep),
+  });
   return {
     ...files,
     dialogueBank: {
@@ -33,27 +36,51 @@ export function forScenario(
       ...socialQuestionBank,
       questions: socialQuestionBank.questions.filter(keep),
     },
+    setup: {
+      ...setup,
+      colleaguePlacements: setup.colleaguePlacements.map(ownDays),
+      ...(setup.objectTasks ? { objectTasks: setup.objectTasks.map(ownDays) } : {}),
+      ...(setup.minigameText ? { minigameText: setup.minigameText.filter(keep) } : {}),
+    },
+    pictures: pictures && { ...pictures, pictures: pictures.pictures.filter(keep) },
+    endings: endings && {
+      ...endings,
+      headlines: endings.headlines.filter(keep),
+      lines: endings.lines.filter(keep),
+    },
   };
 }
 
-/** Lines and questions that name a scenario the world does not have. */
+/** An entry that names scenarios, with the file and id a problem with it is reported under. */
+type Named = readonly [file: string | undefined, id: string, entry: Scoped];
+
+function namedEntries(files: WorldFiles): Named[] {
+  const { setup, pictures, endings, dialogueBank, socialQuestionBank } = files;
+  const paths = setup.files;
+  const of = (file: string | undefined, list: readonly (Scoped & { readonly id: string })[]) =>
+    list.map((e): Named => [file, e.id, e]);
+  return [
+    ...of(paths.dialogueBank, [...dialogueBank.linePools, ...dialogueBank.prompts]),
+    ...of(paths.socialQuestionBank, socialQuestionBank?.questions ?? []),
+    ...of(paths.pictures, pictures?.pictures ?? []),
+    ...of(paths.endings, [...(endings?.headlines ?? []), ...(endings?.lines ?? [])]),
+    ...setup.colleaguePlacements.flatMap((c) => c.days.map((d): Named => [paths.setup, c.id, d])),
+    ...(setup.objectTasks ?? []).flatMap((t) =>
+      t.days.map((d): Named => [paths.setup, t.placementId, d]),
+    ),
+    ...(setup.minigameText ?? []).map((t): Named => [paths.setup, t.gameType, t]),
+  ];
+}
+
+/** Entries that name a scenario the world does not have. */
 export function checkScenarioNames(
   files: WorldFiles,
   scenarios: readonly { readonly id: string }[],
 ): WorldProblem[] {
   const known = new Set(scenarios.map((s) => s.id));
-  const banks: readonly (readonly [string | undefined, readonly Scoped[]])[] = [
-    [
-      files.setup.files.dialogueBank,
-      [...files.dialogueBank.linePools, ...files.dialogueBank.prompts],
-    ],
-    [files.setup.files.socialQuestionBank, files.socialQuestionBank?.questions ?? []],
-  ];
-  return banks.flatMap(([file, entries]) =>
-    entries.flatMap((e) =>
-      (e.scenarios ?? [])
-        .filter((id) => !known.has(id))
-        .map((id) => ({ file: file ?? "", id: e.id, message: `Unknown scenario "${id}".` })),
-    ),
+  return namedEntries(files).flatMap(([file, id, entry]) =>
+    (entry.scenarios ?? [])
+      .filter((name) => !known.has(name))
+      .map((name) => ({ file: file ?? "", id, message: `Unknown scenario "${name}".` })),
   );
 }

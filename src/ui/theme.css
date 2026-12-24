@@ -239,6 +239,10 @@ kbd,
   border-color: var(--color-control-line);
   color: var(--color-ink);
 }
+/* The buttons that stand apart are round-ended. */
+:is(.ui-button, .computer__button):is(.ui-button--again, .ui-button--help, .ww-help) {
+  border-radius: var(--radius-pill);
+}
 .ui-button--ghost,
 :is(.ui-button, .computer__button).ui-button--ghost {
   background: transparent;

@@ -126,7 +126,7 @@ function OfferAction(props: Parameters<typeof OfferCard>[0]): JSX.Element {
     return (
       <button
         type="button"
-        class="computer__button ww-offer__accept"
+        class={`computer__button ${again ? "ui-button--again" : "ui-button--go"}`}
         onClick={() => {
           if (again) run.replay(offer.id);
           onPlay(offer.id);

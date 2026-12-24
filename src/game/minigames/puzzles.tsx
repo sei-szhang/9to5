@@ -75,7 +75,7 @@ export function SpreadsheetSum(props: GameProps<"spreadsheet-sum">): JSX.Element
           <button
             key={`${String(index)}-${String(i)}`}
             type="button"
-            class={`computer__button mg__big${mark(i)}`}
+            class={`computer__button ui-button--control mg__big${mark(i)}`}
             aria-pressed={chosen.includes(i)}
             disabled={props.helped && !right.includes(i)}
             onClick={() => {
@@ -158,12 +158,12 @@ export function CopierJam(props: GameProps<"copier-jam">): JSX.Element {
       {props.over ? null : (
         <button
           type="button"
-          class="computer__button"
+          class="computer__button ui-button--go mg__big mg__submit"
           onClick={() => {
             props.done(s.moves);
           }}
         >
-          Give up
+          Submit
         </button>
       )}
     </>
@@ -230,7 +230,7 @@ export function SpotTheTypo(props: GameProps<"spot-the-typo">): JSX.Element {
       {shown ? null : (
         <button
           type="button"
-          class="computer__button mg__big mg__submit"
+          class="computer__button ui-button--go mg__big mg__submit"
           disabled={s.marks.length === 0}
           onClick={submit}
         >

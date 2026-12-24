@@ -93,7 +93,7 @@ function Frame(props: {
           <span>{props.title}</span>
           <span class="computer__bar-actions">
             {props.onAbandon ? (
-              <HoldButton class="computer__button" onHold={props.onAbandon}>
+              <HoldButton class="computer__button ui-button--danger" onHold={props.onAbandon}>
                 Abandon
               </HoldButton>
             ) : null}

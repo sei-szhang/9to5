@@ -66,6 +66,21 @@
 .mg .computer__button.mg__submit.is-ready {
   animation: mg-pulse 1s ease-in-out infinite;
 }
+/* How hard the level is, on its Start button. */
+.mg__level {
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: #fff;
+  color: #1b5e20;
+  font-size: var(--text-xs);
+  text-transform: capitalize;
+}
+.mg__level--medium {
+  color: #8a5a00;
+}
+.mg__level--hard {
+  color: #b8102b;
+}
 .mg__dots {
   display: flex;
   gap: 4px;
@@ -85,10 +100,10 @@
 .mg__dots li.is-wrong {
   background: #c62828;
 }
-.mg .computer__button.mg__big {
+.computer__button.mg__big {
   min-width: 8rem;
-  min-height: 3.5rem;
-  font-size: 1.15rem;
+  min-height: 3rem;
+  font-size: var(--text-md);
   touch-action: manipulation;
   user-select: none;
 }
@@ -718,6 +733,10 @@
     flex: 1;
     gap: var(--space-1);
   }
+  .mg .computer__button.mg__submit {
+    min-width: 0;
+    min-height: 2.25rem;
+  }
   .computer__button.mg__block {
     min-height: 2.25rem;
     padding: 2px 6px;
@@ -881,4 +900,17 @@
   opacity: 0.1;
   pointer-events: none;
   z-index: -1;
+}
+
+/* A finished board has no clock left to show, and leaves room for Play again under it. */
+.mg.is-over > .mg__timebar {
+  display: none;
+}
+.ww-panel__body:has(> .ww-bottom) > .mg {
+  flex: none;
+}
+@container mgwindow (min-width: 32rem) and (max-height: 32rem) {
+  .ww-panel__body:has(> .ww-bottom) > .mg {
+    --mg-fit: calc(100cqh - 5rem);
+  }
 }

@@ -12,6 +12,7 @@ and is meant to be enough to build the whole application again.
 
 | To | Read |
 | --- | --- |
+| Know what the game is for and where it could go | [Game vision](vision/game-vision.md) |
 | Play the game | [User manual](manual/user-manual.md), also shown in the app |
 | Understand what was built and how | [Requirements](spec/01-requirements.md), then [Architecture](spec/02-architecture.md) |
 | Write or change a world | [World format](spec/04-world-format.md) |
@@ -75,6 +76,12 @@ Decision records:
 | [Blueprint authoring handoff](blueprint-spec/authoring-handoff.md) | The contract an AI follows to write a building file |
 | [schemas/](schemas) | JSON Schemas of every world file |
 
+## Vision (`vision/`)
+
+| Document | Covers |
+| --- | --- |
+| [Game vision](vision/game-vision.md) | Who it is for, what inspired it, design rules, gaps and ideas |
+
 ## World designs (`world-designs/`)
 
 | Document | Covers |
@@ -82,6 +89,7 @@ Decision records:
 | [About world designs](world-designs/README.md) | How a themed world gets designed and built |
 | [Best practices for world design](world-designs/best-practices.md) | What makes a world good to play |
 | [Topple & Co.](world-designs/topple-and-co.md) | The design of the first themed world |
+| [Challenge worlds](world-designs/challenge-worlds.md) | Quiz and minigame challenges, and the first one (not built) |
 
 ## Briefs for other AIs (`prompts/`)
 

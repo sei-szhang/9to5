@@ -263,7 +263,8 @@ locked until that scenario's week has been finished (doc 05 §9).
 
 A `minigame` activity names a `gameType` and picks its level with `selection` (`draw` 1, optionally
 by `difficulty`, or `fixed` `puzzleIds`); `"seconds"` (5 to 30) shortens the level's time limit.
-A `minigame` activity with `"repeatable": true` can be played again after it is finished (doc 05).
+A `minigame` activity with `"repeatable": true` can be played again after it is finished, and one
+with `"retryAfterAbandon": true` is offered again after **Abandon** (doc 05).
 
 A `trivia` or `minigame` task with `"placeKey"` (an `objectBindings` key of the setup) is played at
 that object. A scenario's `config.endings` names a `9to5-endings` file:

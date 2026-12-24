@@ -150,7 +150,7 @@ function LeaveConfirm(props: {
       </p>
       <button
         type="button"
-        class="computer__button"
+        class="computer__button ui-button--danger"
         data-testid="meeting-leave-confirm"
         onClick={props.onLeave}
       >
@@ -219,7 +219,7 @@ export function MeetingDialog(props: {
           <span class="computer__bar-actions">
             <button
               type="button"
-              class="computer__button"
+              class="computer__button ui-button--danger"
               data-testid="meeting-leave"
               onClick={() => {
                 setLeaving(true);

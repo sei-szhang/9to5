@@ -17,7 +17,8 @@ import {
 } from "../workweek";
 import { Character } from "./Character";
 import { Clock, TimeUp } from "./minigames/Clock";
-import { GameResult, Minigame } from "./minigames/Minigame";
+import { GameResult, GaveUp, Minigame } from "./minigames/Minigame";
+import { DifficultyContext } from "./minigames/shared";
 import { askQuestion } from "./ask";
 import { useCloseLocked } from "./close-lock";
 import { useGameSound } from "./sound/context";
@@ -26,7 +27,7 @@ import { HelpButton } from "./HelpButton";
 import { GainBars } from "./GainBars";
 import { BelowMinimumLine } from "./BelowMinimumLine";
 import { OfferCard, PausedContext, attemptStatus, useModalKeys, useRun } from "./WorkWeekUi";
-import { CloseButton, ZoomImage } from "../ui";
+import { CloseButton, HoldButton, ZoomImage } from "../ui";
 
 const BADGE_TEXT = {
   ambient: "Chat",
@@ -304,7 +305,7 @@ function PersonTasks(props: {
           <p class="ww-offer__desc">{a.offer.task.description}</p>
           <button
             type="button"
-            class="computer__button"
+            class="computer__button ui-button--go"
             onClick={() => {
               if (run.confirmTalk(a.id)) setFinished([a]);
             }}
@@ -319,7 +320,7 @@ function PersonTasks(props: {
           <p class="ww-offer__desc">You are carrying: {run.itemLabel(a) ?? "the item"}.</p>
           <button
             type="button"
-            class="computer__button"
+            class="computer__button ui-button--go"
             data-testid="turn-in"
             onClick={() => {
               setFinished(run.turnIn(view.placement.id));
@@ -439,15 +440,16 @@ export function TaskPanel(props: {
   const goTo = props.atPlace === true ? undefined : run.placeToGo(a);
   const abandon =
     a.status === "active" ? (
-      <button
-        type="button"
-        class="computer__button"
-        onClick={() => {
+      <HoldButton
+        class="computer__button ui-button--danger"
+        onHold={() => {
           run.abandon(a.id);
+          // Taken back (SCR-1551): there is no attempt left to show.
+          if (!run.attempts.has(a.id)) props.onClose();
         }}
       >
         Abandon
-      </button>
+      </HoldButton>
     ) : null;
   return (
     <Panel
@@ -457,7 +459,7 @@ export function TaskPanel(props: {
       full={goTo === undefined && (!!a.sudoku || !!a.game)}
       theme="task"
     >
-      <p class="ww-tasks__meta">{attemptStatus(a)}</p>
+      {a.gaveUp === true ? null : <p class="ww-tasks__meta">{attemptStatus(a)}</p>}
       {goTo !== undefined ? (
         <p class="ww-place" role="status">
           This task is done {goTo}. Go there and use it (marked "?").
@@ -469,14 +471,18 @@ export function TaskPanel(props: {
           {a.game ? <Minigame key={a.plays ?? 0} run={run} attempt={a} /> : null}
         </>
       )}
+      <UnlockLine run={run} attempt={a} />
       {run.canReplay(a.id) ? (
-        <p>
-          <button type="button" class="computer__button" onClick={() => run.replay(a.id)}>
+        <p class="ww-bottom">
+          <button
+            type="button"
+            class="computer__button ui-button--again mg__big"
+            onClick={() => run.replay(a.id)}
+          >
             Play again
           </button>
         </p>
       ) : null}
-      <UnlockLine run={run} attempt={a} />
     </Panel>
   );
 }
@@ -650,7 +656,9 @@ export function Sudoku({
   );
   return (
     <div class={`ww-sudoku-wrap${backing.class}`} style={backing.style}>
-      {!active && attempt.quality !== undefined ? (
+      {attempt.gaveUp === true ? (
+        <GaveUp />
+      ) : !active && attempt.quality !== undefined ? (
         <GameResult quality={attempt.quality} score={attempt.score} />
       ) : null}
       <HelpButton
@@ -664,13 +672,15 @@ export function Sudoku({
         }}
       />
       <GameWords gameType={s.gameType} />
-      {s.seconds === undefined ? (
-        view
-      ) : (
-        <TimedSudoku run={run} attempt={attempt} seconds={s.seconds} stopped={asking}>
-          {view}
-        </TimedSudoku>
-      )}
+      <DifficultyContext.Provider value={attempt.offer.task.difficulty}>
+        {s.seconds === undefined ? (
+          view
+        ) : (
+          <TimedSudoku run={run} attempt={attempt} seconds={s.seconds} stopped={asking}>
+            {view}
+          </TimedSudoku>
+        )}
+      </DifficultyContext.Provider>
     </div>
   );
 }
@@ -727,7 +737,7 @@ export function SudokuPad(props: {
         <button
           key={n}
           type="button"
-          class="computer__button"
+          class="computer__button ui-button--control"
           disabled={!active}
           onClick={() => {
             props.onPut(n);
@@ -738,7 +748,7 @@ export function SudokuPad(props: {
       ))}
       <button
         type="button"
-        class="computer__button"
+        class="computer__button ui-button--control"
         disabled={!active}
         onClick={() => {
           props.onPut(0);
@@ -748,7 +758,7 @@ export function SudokuPad(props: {
       </button>
       <button
         type="button"
-        class="computer__button ww-offer__accept"
+        class="computer__button ui-button--go"
         disabled={!active || !props.filled}
         onClick={props.onSubmit}
       >

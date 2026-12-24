@@ -1,7 +1,8 @@
 # <img src="src/ui/brand/logo.svg" alt="" width="32" height="32"> Nine to Five (9to5)
 
 A browser game that plays a five-day work week in an office building described by data files an AI
-can write. All documentation: [`docs/README.md`](docs/README.md). How to play: the [user manual](docs/manual/user-manual.md).
+can write. What it is trying to be: the [game vision](docs/vision/game-vision.md). How to play: the
+[user manual](docs/manual/user-manual.md). All documentation: [`docs/README.md`](docs/README.md).
 
 It ships as one self-contained file, `dist/9to5.html`, that runs from `file://` in Chrome with no
 network and no server.
@@ -46,7 +47,8 @@ not terms of the license.
 
 - **No violence or harm.** The game must not be used to simulate violence or harm.
 - **Real people need consent.** Do not put a real person in a world (name, likeness, voice or
-  personal details) without their consent. When their details are fed to an AI, use a model
+  personal details) without their consent. Quiz questions may state public facts about public
+  figures. When their details are fed to an AI, use a model
   approved for that data's classification.
 - **Real building data stays protected.** Floor plans of a real building, and files made from them,
   may be sensitive. Feed them only to an AI model approved for that data's classification, and do

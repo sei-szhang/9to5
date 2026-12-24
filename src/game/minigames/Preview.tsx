@@ -55,7 +55,7 @@ export function PuzzlePreview(props: {
       <div class="mg-preview__actions">
         <button
           type="button"
-          class="computer__button"
+          class="computer__button ui-button--help"
           disabled={helped || quality !== undefined}
           title={game ? rulesOf(game).helpEffect : "Fills in most of the board."}
           onClick={() => {
@@ -64,7 +64,7 @@ export function PuzzlePreview(props: {
         >
           Help
         </button>
-        <button type="button" class="computer__button" onClick={restart}>
+        <button type="button" class="computer__button ui-button--again" onClick={restart}>
           Restart
         </button>
       </div>

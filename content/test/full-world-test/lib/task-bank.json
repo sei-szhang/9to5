@@ -335,6 +335,7 @@
       "activity": {
         "type": "minigame",
         "repeatable": true,
+        "retryAfterAbandon": true,
         "gameType": "stapler-timing",
         "selection": {
           "mode": "fixed",

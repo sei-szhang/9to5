@@ -80,6 +80,17 @@ export class Discovery {
     return added;
   }
 
+  /** Every floor and room is known from the start: a building with no run to explore it in. */
+  knowAll(models: readonly Pick<FloorModel, "floorId" | "rooms">[]): void {
+    for (const m of models) {
+      this.visitFloor(m.floorId);
+      this.discover(
+        m.floorId,
+        m.rooms.map((r) => r.id),
+      );
+    }
+  }
+
   /** Notes locks (door and floor ids) the player came across. */
   encounter(ids: Iterable<string>): void {
     for (const id of ids) {

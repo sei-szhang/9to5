@@ -133,9 +133,10 @@ function runHandlers(
   run: WorkWeekRun | undefined,
 ): Pick<
   SessionSetters,
-  "access" | "perks" | "playerColor" | "playerMood" | "collected" | "explored"
+  "access" | "perks" | "playerColor" | "playerMood" | "collected" | "explored" | "everythingKnown"
 > {
   return {
+    everythingKnown: run === undefined,
     access: run?.access,
     perks: run,
     playerColor: () => leadColor(run?.capitalLead),
@@ -1087,6 +1088,8 @@ interface SessionSetters {
   /** True once a collectible is out of the office. */
   readonly collected: (id: string) => boolean;
   readonly explored: (floorId: string) => ReturnType<WorkWeekRun["exploredOn"]>;
+  /** There is no run: the whole building is known (SCR-1685). */
+  readonly everythingKnown: boolean;
   /** The player moved or clicked themselves. */
   readonly manual: () => void;
   /** The color of the player's arrow and target (SCR-977). */
@@ -1327,8 +1330,8 @@ function useGameSession(
 
 /** What the session reads from the run. */
 function runHooks(set: SessionSetters) {
-  const { access, perks, collected, explored, playerColor, playerMood } = set;
-  return { access, perks, collected, explored, playerColor, playerMood };
+  const { access, perks, collected, explored, playerColor, playerMood, everythingKnown } = set;
+  return { access, perks, collected, explored, playerColor, playerMood, everythingKnown };
 }
 
 /** The hellos the session reports: to the player, and between NPCs. */

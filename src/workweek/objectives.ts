@@ -13,11 +13,24 @@ import type { Thoughts } from "./thoughts";
 import type { WorldFiles, WorldProblem } from "./types";
 
 /** What a scenario says about starting values and daily objectives (SCR-530). */
+/** How a Challenge scenario plays (SCR-1630). */
+export interface ChallengeRules {
+  /** Reputation a miss takes. */
+  readonly missCost: number;
+  /** Finishing this task with a life left wins the run. */
+  readonly finalTask: string;
+  /** PP paid once on winning: `max` less `perMiss` for each miss. */
+  readonly pp: { readonly max: number; readonly perMiss: number };
+}
+
+/** What a scenario asks of a run: its starting values, objectives and limits. */
 export interface ScenarioRules {
   readonly start?: StartValues | undefined;
   readonly objectives?: readonly ObjectiveDay[] | undefined;
   /** Reputation below this loses the run (SCR-1450). */
   readonly minReputation?: number | undefined;
+  /** Set for a Challenge scenario (SCR-1630). */
+  readonly challenge?: ChallengeRules | undefined;
   readonly carryOver?: CarryOver | undefined;
   /** What the player thinks, when the characters file says (SCR-854). */
   readonly thoughts?: Thoughts | undefined;
@@ -77,6 +90,20 @@ function lateDays(files: Pick<WorldFiles, "days">, rules: ScenarioRules): string
   return days.filter((d) => WEEKDAYS.indexOf(d) >= dayCount(files));
 }
 
+/** What keeps a Challenge (SCR-1630) from being played to its end. */
+function challengeProblems(files: WorldFiles, rules: ScenarioRules): string[] {
+  const c = rules.challenge;
+  if (!c) return [];
+  const out: string[] = [];
+  const offered = files.setup.npcPlacements.some((n) =>
+    n.days.some((d) => d.offer?.type === "task" && d.offer.taskId === c.finalTask),
+  );
+  if (!offered) out.push(`challenge: no NPC offers the final task "${c.finalTask}".`);
+  if (dayCount(files) > 1)
+    out.push("challenge: a Challenge is one sitting, so the world has 1 day.");
+  return out;
+}
+
 /** Problems of one scenario's starting values and objectives against its files. */
 export function checkObjectives(
   files: WorldFiles,
@@ -95,6 +122,7 @@ export function checkObjectives(
   };
   if (rules.start?.reputation !== undefined) reputation("start", rules.start.reputation);
   if (rules.minReputation !== undefined) reputation("minReputation", rules.minReputation);
+  challengeProblems(files, rules).forEach(add);
   lateDays(files, rules).forEach((d) => {
     add(`objectives ${d}: the world ends before that day.`);
   });

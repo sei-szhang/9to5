@@ -1,0 +1,14 @@
+{
+  "format": "9to5-access",
+  "version": 1,
+  "id": "test-challenge-access",
+  "buildingId": "fb-full-world-test",
+  "doors": [
+    {
+      "connectionId": "f1-door-copy",
+      "state": "closed",
+      "access": "locked"
+    }
+  ],
+  "floors": []
+}

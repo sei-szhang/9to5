@@ -135,6 +135,8 @@ function Asked(props: {
   readonly onPick: (choiceId: string) => void;
   /** The time is up: picks for the player. */
   readonly onTimeUp: () => void;
+  /** What running out of time did, when not a pick by chance. */
+  readonly lateText?: string | undefined;
   readonly children?: ComponentChildren;
 }): JSX.Element {
   const [used, setUsed] = useState(0);
@@ -170,7 +172,7 @@ function Asked(props: {
       ))}
       {late ? (
         <p class="ww-gatehint" role="status" data-testid="timed-out">
-          Time ran out: picked at random.
+          {props.lateText ?? "Time ran out: picked at random."}
         </p>
       ) : null}
       {props.children}
@@ -462,6 +464,7 @@ function TriviaQuestionView({ run, id, onClose }: ViewProps): JSX.Element | null
             pick(run.timeoutChoice(`trivia:${id}:${q.id}`, ids) ?? "");
           }}
           choices={quizChoices(q, given, out)}
+          lateText={run.challenge ? "Time ran out." : undefined}
         >
           {given === undefined ? null : (
             <>
@@ -477,7 +480,10 @@ function TriviaQuestionView({ run, id, onClose }: ViewProps): JSX.Element | null
                   }}
                 />
               ) : (
-                <Continue onClick={onClose} />
+                <>
+                  <BelowMinimumLine run={run} action="Close this to see the day results." />
+                  <Continue onClick={onClose} />
+                </>
               )}
             </>
           )}

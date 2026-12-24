@@ -215,6 +215,19 @@ const intro = z.strictObject({
   goal: z.string().min(1).max(600).optional(),
 });
 
+/** The rules of a Challenge scenario (SCR-1630): a pure test, with a few lives and no help. */
+const challenge = z.strictObject({
+  /** Reputation a miss takes: a wrong or late answer, an unsolved minigame, or Abandon. */
+  missCost: z.number().int().min(1).max(100),
+  /** The task whose end wins the run, when the player has a life left: the last boss question. */
+  finalTask: z.string().min(1),
+  /** PP paid once, on winning: `max` less `perMiss` for each miss, never below 0. */
+  pp: z.strictObject({
+    max: z.number().int().min(0).max(1000),
+    perMiss: z.number().int().min(0).max(1000),
+  }),
+});
+
 const scenario = z.strictObject({
   id: z.string().regex(ID, "must be lower-case words with dashes"),
   /** A scenario that must be beaten before this one can be started (SCR-1511). */
@@ -258,6 +271,12 @@ const scenario = z.strictObject({
     .optional()
     .describe(
       "The lowest Reputation the player may have. The moment it falls below this, at any time of the run, the day ends in failure and the day or the run must be played again. Reputation exactly at this number is fine. Left out, it is 0. No character may start below it.",
+    ),
+  /** Makes the scenario a Challenge (SCR-1630). */
+  challenge: challenge
+    .optional()
+    .describe(
+      "Makes the scenario a Challenge: each miss costs Reputation (start and minReputation set the lives), quiz NPCs are asked with Start, there is no Help, hint, auto play, social test or day clock, each attempt draws new questions with the answers shuffled, and finishing finalTask wins and pays PP once. Such a scenario has no perks.",
     ),
   /** A strong day lowers the next day's PP goal (SCR-530). */
   carryOver: carryOver.optional(),
@@ -598,7 +617,22 @@ function readCast(
           message: `Unknown character "${v.character}".`,
         });
   problems.push(...requiresProblems(scenariosFile, r.scenarios));
+  problems.push(...challengePerkProblems(scenariosFile, r.scenarios));
   return { characters, thoughts: forAll, scenarios: r.scenarios, problems };
+}
+
+/** A Challenge scenario names no perks file (SCR-1630). */
+function challengePerkProblems(
+  file: string,
+  scenarios: readonly {
+    readonly id: string;
+    readonly challenge?: unknown;
+    readonly config: { readonly perks?: string | undefined };
+  }[],
+): WorldProblem[] {
+  return scenarios
+    .filter((v) => v.challenge !== undefined && v.config.perks !== undefined)
+    .map((v) => ({ file, id: v.id, message: "A Challenge has no perks." }));
 }
 
 /** A scenario may require only one listed before it, so the first is never locked (SCR-1511). */

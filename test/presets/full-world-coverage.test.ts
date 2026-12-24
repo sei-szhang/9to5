@@ -54,6 +54,12 @@ const EXEMPT: Readonly<Record<string, string>> = {
   "access/floors[]/unlocksAt/day = thu": FLOOR_DAYS,
   "access/floors[]/unlocksAt/day = fri": FLOOR_DAYS,
   "scenarios/scenarios[]/difficulty = medium": "Two scenarios cannot show all three ratings.",
+  ...Object.fromEntries(
+    ["", "/missCost", "/finalTask", "/pp", "/pp/max", "/pp/perMiss"].map((k) => [
+      `scenarios/scenarios[]/challenge${k}`,
+      "A Challenge changes the whole scenario; Test: Challenge samples it (SCR-1630).",
+    ]),
+  ),
   "building-finishes/decorationBank":
     "Superseded by library.decorationBank in the .world (the loader ignores it).",
 };

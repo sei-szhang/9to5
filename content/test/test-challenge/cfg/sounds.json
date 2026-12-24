@@ -1,0 +1,15 @@
+{
+  "format": "9to5-sound-layout",
+  "version": 1,
+  "id": "test-challenge-sounds",
+  "buildingId": "fb-full-world-test",
+  "music": {
+    "default": "game-before-the-first-cup",
+    "floors": [
+      {
+        "floorId": "f1-floor",
+        "clipId": "game-before-the-first-cup"
+      }
+    ]
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "format": "9to5-people-bank",
+  "version": 1,
+  "id": "video-game-trivia-people",
+  "personalities": [
+    {
+      "id": "regular",
+      "label": "Regular",
+      "capitals": []
+    }
+  ],
+  "people": [
+    {
+      "id": "pip",
+      "name": "Pip Okafor",
+      "title": "Arcade regular",
+      "personalityId": "regular",
+      "person": {
+        "top": "hoodie",
+        "height": "short",
+        "size": "medium",
+        "skinColor": "#8d5524",
+        "clothingColor": "#C46A39",
+        "hair": true,
+        "hairColor": "#2b1b12"
+      }
+    },
+    {
+      "id": "rowan",
+      "name": "Rowan Vale",
+      "title": "Console collector",
+      "personalityId": "regular",
+      "person": {
+        "top": "t-shirt",
+        "height": "tall",
+        "size": "medium",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#4C78B8",
+        "hair": true,
+        "hairColor": "#6b3e26"
+      }
+    },
+    {
+      "id": "max",
+      "name": "Max Ferreira",
+      "title": "Arcade master",
+      "personalityId": "regular",
+      "person": {
+        "top": "suit",
+        "height": "tall",
+        "size": "large",
+        "skinColor": "#c68642",
+        "clothingColor": "#7A4FA3",
+        "hair": false
+      }
+    },
+    {
+      "id": "juno",
+      "name": "Juno Bright",
+      "title": "Speedrunner",
+      "personalityId": "regular",
+      "person": {
+        "top": "long-shirt",
+        "height": "medium",
+        "size": "small",
+        "skinColor": "#f1c27d",
+        "clothingColor": "#5B8C5A",
+        "hair": true,
+        "hairColor": "#d9b45a"
+      }
+    },
+    {
+      "id": "ash",
+      "name": "Ash Kimura",
+      "title": "Action fan",
+      "personalityId": "regular",
+      "person": {
+        "top": "t-shirt",
+        "height": "medium",
+        "size": "medium",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#A33B3B",
+        "hair": true,
+        "hairColor": "#111111"
+      }
+    },
+    {
+      "id": "vera",
+      "name": "Vera Stone",
+      "title": "Level master",
+      "personalityId": "regular",
+      "person": {
+        "top": "dress",
+        "height": "tall",
+        "size": "medium",
+        "skinColor": "#8d5524",
+        "clothingColor": "#2F6F8F",
+        "hair": true,
+        "hairColor": "#3b2a1a"
+      }
+    },
+    {
+      "id": "bram",
+      "name": "Bram Holloway",
+      "title": "Role player",
+      "personalityId": "regular",
+      "person": {
+        "top": "long-shirt",
+        "height": "medium",
+        "size": "large",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#7a5537",
+        "hair": true,
+        "hairColor": "#a0522d"
+      }
+    },
+    {
+      "id": "nia",
+      "name": "Nia Castell",
+      "title": "Guild leader",
+      "personalityId": "regular",
+      "person": {
+        "top": "hoodie",
+        "height": "short",
+        "size": "small",
+        "skinColor": "#c68642",
+        "clothingColor": "#2f7d4f",
+        "hair": true,
+        "hairColor": "#1a1a1a"
+      }
+    },
+    {
+      "id": "sol",
+      "name": "Sol Arden",
+      "title": "Tavern master",
+      "personalityId": "regular",
+      "person": {
+        "top": "suit",
+        "height": "tall",
+        "size": "medium",
+        "skinColor": "#f1c27d",
+        "clothingColor": "#3b3560",
+        "hair": true,
+        "hairColor": "#cccccc"
+      }
+    }
+  ]
+}

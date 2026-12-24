@@ -1,0 +1,39 @@
+{
+  "format": "9to5-scenarios",
+  "version": 3,
+  "id": "test-challenge-scenarios",
+  "scenarios": [
+    {
+      "id": "alice",
+      "helpCooldownHours": 2,
+      "title": "Analyst",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-office-west"
+      },
+      "character": "alice",
+      "intro": {
+        "role": "You are {player}, in the west office.",
+        "goal": "Beat Devon and Sam, then Mira. The third miss ends it."
+      },
+      "config": {
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "access": "cfg/access.json",
+        "sounds": "cfg/sounds.json"
+      },
+      "minReputation": 30,
+      "challenge": {
+        "missCost": 10,
+        "finalTask": "boss",
+        "pp": {
+          "max": 100,
+          "perMiss": 25
+        }
+      }
+    }
+  ]
+}

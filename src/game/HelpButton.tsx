@@ -15,7 +15,7 @@ export function HelpButton(props: {
   readonly free?: boolean;
   /** Called as the confirm dialog opens and closes, so a timed game can wait. */
   readonly onAsking?: (asking: boolean) => void;
-}): JSX.Element {
+}): JSX.Element | null {
   const { run } = props;
   useRun(run);
   const [asking, setOpen] = useState(false);
@@ -23,6 +23,8 @@ export function HelpButton(props: {
     setOpen(open);
     props.onAsking?.(open);
   };
+  // A Challenge gives no help of any kind (SCR-1630).
+  if (run.challenge) return null;
   const h = props.free ? { ready: true, recharge: [] as readonly number[] } : run.help;
   const charges = props.free ? 1 : run.helpCharges;
   const label = props.label ?? "Help";

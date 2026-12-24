@@ -12,6 +12,7 @@ import {
   swatchBackground,
   type DialogueLine,
   type ReputationGate,
+  type Offer,
   type TaskAttempt,
   type WorkWeekRun,
 } from "../workweek";
@@ -237,10 +238,11 @@ export function NpcPanel(props: {
   const [ambient] = useState<DialogueLine | undefined>(() => run.nextAmbient(npcId));
   const view = run.view(npcId);
   if (!view) return null;
+  const title = run.challenge && view.badge === "task" ? "Quiz" : BADGE_TEXT[view.badge];
   return (
     <Panel
-      title={BADGE_TEXT[view.badge]}
-      label={`${BADGE_TEXT[view.badge]}: ${view.name}`}
+      title={title}
+      label={`${title}: ${view.name}`}
       kind={view.badge}
       onClose={props.onClose}
       theme="person"
@@ -276,7 +278,12 @@ export function NpcPanel(props: {
           {view.gateHint}
         </p>
       ) : null}
-      {view.offer ? <OfferCard run={run} offer={view.offer} onPlay={props.onStart} /> : null}
+      {view.offer && !run.challenge ? (
+        <OfferCard run={run} offer={view.offer} onPlay={props.onStart} />
+      ) : null}
+      {view.offer && run.challenge ? (
+        <ChallengeCard run={run} offer={view.offer} onStart={props.onStart} />
+      ) : null}
       <StartableTasks run={run} npcId={npcId} onStart={props.onStart} />
       {view.meetingOffer ? (
         <InviteCard
@@ -285,8 +292,38 @@ export function NpcPanel(props: {
           onRespond={(accept) => run.respondToMeetingOffer(npcId, accept)}
         />
       ) : null}
-      <SocialPanel key={npcId} run={run} npcId={npcId} />
+      {run.challenge ? null : <SocialPanel key={npcId} run={run} npcId={npcId} />}
     </Panel>
+  );
+}
+
+/**
+ * A Challenge's quiz NPC (SCR-1630): nothing to accept and no deadline, only Start. A quiz is
+ * asked at once; a minigame opens its window.
+ */
+function ChallengeCard(props: {
+  readonly run: WorkWeekRun;
+  readonly offer: Offer;
+  readonly onStart: (attemptId: string) => void;
+}): JSX.Element {
+  const { run, offer } = props;
+  return (
+    <div class="ww-offer" data-testid="challenge-offer">
+      <strong>{offer.task.title}</strong>{" "}
+      <button
+        type="button"
+        class="computer__button ww-offer__accept"
+        data-testid="challenge-start"
+        onClick={() => {
+          const a = run.accept(offer.id);
+          if (!a) return;
+          if (a.trivia) askQuestion({ kind: "trivia", attemptId: a.id });
+          else props.onStart(a.id);
+        }}
+      >
+        Start
+      </button>
+    </div>
   );
 }
 

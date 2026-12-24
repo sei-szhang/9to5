@@ -532,7 +532,12 @@
   .play {
     --clock-width: calc(100% - var(--clock-left) - var(--space-2));
   }
-  .play[data-notice-beside] .play__clock-pct {
+  /* With no notice in the page the whole row is the clock's, whatever was last measured: a missed
+     measurement cannot leave it short (SCR-1640). */
+  .app:not(:has(.ui-toast)) .play {
+    --clock-width: calc(100% - var(--clock-left) - var(--space-2)) !important;
+  }
+  .app:has(.ui-toast) .play[data-notice-beside] .play__clock-pct {
     display: none;
   }
   .app:has(.play) .ui-toast {

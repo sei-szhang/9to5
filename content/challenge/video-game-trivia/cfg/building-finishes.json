@@ -1,0 +1,25 @@
+{
+  "format": "9to5-building-finishes",
+  "version": 1,
+  "id": "video-game-trivia-finishes-layout",
+  "buildingId": "fb-video-game-trivia",
+  "defaultPresetId": "hall-gray",
+  "proceduralWindows": false,
+  "roomOverrides": [
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-arcade",
+      "presetId": "arcade-night"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-level-select",
+      "presetId": "level-sky"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-tavern",
+      "presetId": "tavern-wood"
+    }
+  ]
+}

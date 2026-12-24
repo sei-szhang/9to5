@@ -254,6 +254,15 @@ scale cannot fall below. The moment Reputation is below it, on any day and from 
 is lost (doc 05); at the number is still fine. A character whose starting Reputation, after its
 adjustment, is below it is an error. A perk that raises the start does not count.
 
+### Challenge scenarios
+
+A scenario with `challenge` is a Challenge (doc 05 §1): `missCost` (1 to 100) is the Reputation a
+miss takes, `finalTask` the task whose end wins, and `pp` (`max`, `perMiss`, each up to 1000) what
+winning pays: `max` less `perMiss` for each miss, never below 0. The lives are the scenario's start
+Reputation and `minReputation`. Its world has 1 day, an NPC offers `finalTask`, and it names no
+Perks element; each of these is an error otherwise. Shipped Challenge worlds are in
+`content/challenge/`, where every trivia question has a `sourceUrl` (a test checks it).
+
 ### Locked scenarios
 
 A scenario may set `requires`, the id of a scenario listed before it (so never the first). It is

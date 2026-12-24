@@ -34,6 +34,38 @@
         {
           "id": "times-fri",
           "label": "The Topple Times, Friday"
+        },
+        {
+          "id": "r-monday",
+          "label": "Ada’s letter"
+        },
+        {
+          "id": "r-stitch",
+          "label": "Whose stitch?"
+        },
+        {
+          "id": "r-recall",
+          "label": "The recall"
+        },
+        {
+          "id": "r-kids",
+          "label": "The children’s questions, again"
+        },
+        {
+          "id": "r-times-tue",
+          "label": "The Topple Times, returns, Tuesday"
+        },
+        {
+          "id": "r-times-wed",
+          "label": "The Topple Times, returns, Wednesday"
+        },
+        {
+          "id": "r-times-thu",
+          "label": "The Topple Times, returns, Thursday"
+        },
+        {
+          "id": "r-times-fri",
+          "label": "The Topple Times, returns, Friday"
         }
       ]
     }
@@ -1061,6 +1093,812 @@
       ],
       "correctChoiceId": "c",
       "explanation": "On Thursday at 3:00 PM."
+    },
+    {
+      "id": "r-letter-what",
+      "categoryId": "topple",
+      "subcategoryId": "r-monday",
+      "difficulty": "medium",
+      "question": "What did Ada say she had done with the button?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Kept it safe"
+        },
+        {
+          "id": "b",
+          "text": "Sewn it back"
+        },
+        {
+          "id": "c",
+          "text": "Given it to Rosa’s cat"
+        },
+        {
+          "id": "d",
+          "text": "Posted it to Marcus"
+        },
+        {
+          "id": "e",
+          "text": "Put it in a cake"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Her letter said she kept it safe."
+    },
+    {
+      "id": "r-stitch-thread",
+      "categoryId": "topple",
+      "subcategoryId": "r-stitch",
+      "difficulty": "medium",
+      "question": "What did the tested threads look like where they broke?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Frayed and old"
+        },
+        {
+          "id": "b",
+          "text": "Cut clean"
+        },
+        {
+          "id": "c",
+          "text": "Melted"
+        },
+        {
+          "id": "d",
+          "text": "Never knotted"
+        },
+        {
+          "id": "e",
+          "text": "Tied in a bow"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "A clean cut means something sharp did it."
+    },
+    {
+      "id": "r-stitch-night",
+      "categoryId": "topple",
+      "subcategoryId": "r-stitch",
+      "difficulty": "medium",
+      "question": "Where do Dot’s photos put the buttons on launch week?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Inside the glass case"
+        },
+        {
+          "id": "b",
+          "text": "In Bea’s cake tin"
+        },
+        {
+          "id": "c",
+          "text": "A new paper bag beside the old crate"
+        },
+        {
+          "id": "d",
+          "text": "In Sol’s van"
+        },
+        {
+          "id": "e",
+          "text": "Under the hopscotch"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "The old crate ran out, and a new bag stands beside it."
+    },
+    {
+      "id": "r-recall-ledger",
+      "categoryId": "topple",
+      "subcategoryId": "r-recall",
+      "difficulty": "medium",
+      "question": "What does the 1962 ledger say beside the buttons?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Two for a penny"
+        },
+        {
+          "id": "b",
+          "text": "Ask Felix"
+        },
+        {
+          "id": "c",
+          "text": "Sew twice"
+        },
+        {
+          "id": "d",
+          "text": "Filed smooth, W.T."
+        },
+        {
+          "id": "e",
+          "text": "Red thread only"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "Winifred filed every button smooth."
+    },
+    {
+      "id": "r-recall-cause",
+      "categoryId": "topple",
+      "subcategoryId": "r-recall",
+      "difficulty": "medium",
+      "question": "Why did the buttons come out?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The thread was too old"
+        },
+        {
+          "id": "b",
+          "text": "The boots were too small"
+        },
+        {
+          "id": "c",
+          "text": "The buttons were too heavy"
+        },
+        {
+          "id": "d",
+          "text": "Children pulled them out on purpose"
+        },
+        {
+          "id": "e",
+          "text": "The new ones have a sharp rim that saws the thread"
+        }
+      ],
+      "correctChoiceId": "e",
+      "explanation": "The rim of the new batch cut the stitches."
+    },
+    {
+      "id": "r-recall-order",
+      "categoryId": "topple",
+      "subcategoryId": "r-recall",
+      "difficulty": "medium",
+      "question": "Who ordered the second batch of buttons?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Marcus"
+        },
+        {
+          "id": "b",
+          "text": "Otto"
+        },
+        {
+          "id": "c",
+          "text": "Bea"
+        },
+        {
+          "id": "d",
+          "text": "Hana"
+        },
+        {
+          "id": "e",
+          "text": "Felix"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Marcus ordered them in a hurry, and said so."
+    },
+    {
+      "id": "r-kids-cause",
+      "categoryId": "topple",
+      "subcategoryId": "r-kids",
+      "difficulty": "hard",
+      "question": "A child asks what was wrong with the first buttons of this batch. What is true?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "They were the wrong color"
+        },
+        {
+          "id": "b",
+          "text": "Their edge was sharp"
+        },
+        {
+          "id": "c",
+          "text": "They were chocolate"
+        },
+        {
+          "id": "d",
+          "text": "They were too small to see"
+        },
+        {
+          "id": "e",
+          "text": "They were made of wood"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "A sharp rim, and a filed one is smooth."
+    },
+    {
+      "id": "r-kids-pocket",
+      "categoryId": "topple",
+      "subcategoryId": "r-kids",
+      "difficulty": "hard",
+      "question": "What keeps the button in now?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Glue"
+        },
+        {
+          "id": "b",
+          "text": "A tiny lock"
+        },
+        {
+          "id": "c",
+          "text": "A filed button under a stitched flap"
+        },
+        {
+          "id": "d",
+          "text": "Tape"
+        },
+        {
+          "id": "e",
+          "text": "Nothing at all"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "Filed smooth, and a flap over the pocket."
+    },
+    {
+      "id": "r-kids-who",
+      "categoryId": "topple",
+      "subcategoryId": "r-kids",
+      "difficulty": "hard",
+      "question": "Who wrote first?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A shop owner"
+        },
+        {
+          "id": "b",
+          "text": "The reporter"
+        },
+        {
+          "id": "c",
+          "text": "Winifred"
+        },
+        {
+          "id": "d",
+          "text": "Ada, who is five"
+        },
+        {
+          "id": "e",
+          "text": "Sol"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "Ada’s letter started the week."
+    },
+    {
+      "id": "r-kids-filed",
+      "categoryId": "topple",
+      "subcategoryId": "r-kids",
+      "difficulty": "hard",
+      "question": "Who filed the very first buttons, and where?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Otto, at his bench"
+        },
+        {
+          "id": "b",
+          "text": "Felix, in accounts"
+        },
+        {
+          "id": "c",
+          "text": "Gus, on his round"
+        },
+        {
+          "id": "d",
+          "text": "Bea, in the kitchen"
+        },
+        {
+          "id": "e",
+          "text": "Winifred, on the bus"
+        }
+      ],
+      "correctChoiceId": "e",
+      "explanation": "She says she filed them on the bus in 1962."
+    },
+    {
+      "id": "r-t1",
+      "categoryId": "topple",
+      "subcategoryId": "r-times-tue",
+      "difficulty": "medium",
+      "question": "Who sent the first letter about a loose button?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ada"
+        },
+        {
+          "id": "b",
+          "text": "Mr. Pym"
+        },
+        {
+          "id": "c",
+          "text": "The reporter"
+        },
+        {
+          "id": "d",
+          "text": "Ms. Osgood"
+        },
+        {
+          "id": "e",
+          "text": "Dr. Lark"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Ada."
+    },
+    {
+      "id": "r-t2",
+      "categoryId": "topple",
+      "subcategoryId": "r-times-tue",
+      "difficulty": "medium",
+      "question": "Who was Ada’s button taken to?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Marcus"
+        },
+        {
+          "id": "b",
+          "text": "Otto"
+        },
+        {
+          "id": "c",
+          "text": "Sol"
+        },
+        {
+          "id": "d",
+          "text": "Dot"
+        },
+        {
+          "id": "e",
+          "text": "Felix"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "Otto."
+    },
+    {
+      "id": "r-t3",
+      "categoryId": "topple",
+      "subcategoryId": "r-times-tue",
+      "difficulty": "medium",
+      "question": "Where did the returned boxes pile up?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The museum"
+        },
+        {
+          "id": "b",
+          "text": "The terrace"
+        },
+        {
+          "id": "c",
+          "text": "The loading bay"
+        },
+        {
+          "id": "d",
+          "text": "The nook"
+        },
+        {
+          "id": "e",
+          "text": "The sitting room"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "The loading bay."
+    },
+    {
+      "id": "r-t4",
+      "categoryId": "topple",
+      "subcategoryId": "r-times-tue",
+      "difficulty": "medium",
+      "question": "What did Winifred ask you to do?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Say nothing"
+        },
+        {
+          "id": "b",
+          "text": "Sell more"
+        },
+        {
+          "id": "c",
+          "text": "Blame the thread"
+        },
+        {
+          "id": "d",
+          "text": "Find out why, then tell them"
+        },
+        {
+          "id": "e",
+          "text": "Go home early"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "Find out why, then tell them."
+    },
+    {
+      "id": "r-w1",
+      "categoryId": "topple",
+      "subcategoryId": "r-times-wed",
+      "difficulty": "medium",
+      "question": "What did Hana’s tester pull on?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The wind-up key"
+        },
+        {
+          "id": "b",
+          "text": "The stitched button"
+        },
+        {
+          "id": "c",
+          "text": "The beak"
+        },
+        {
+          "id": "d",
+          "text": "The box lid"
+        },
+        {
+          "id": "e",
+          "text": "The ribbon"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "The stitched button."
+    },
+    {
+      "id": "r-w2",
+      "categoryId": "topple",
+      "subcategoryId": "r-times-wed",
+      "difficulty": "medium",
+      "question": "Who thought it was their own stitch?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Bea"
+        },
+        {
+          "id": "b",
+          "text": "Nell"
+        },
+        {
+          "id": "c",
+          "text": "Otto"
+        },
+        {
+          "id": "d",
+          "text": "Rosa"
+        },
+        {
+          "id": "e",
+          "text": "Sol"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "Otto."
+    },
+    {
+      "id": "r-w3",
+      "categoryId": "topple",
+      "subcategoryId": "r-times-wed",
+      "difficulty": "medium",
+      "question": "Whose photos showed the night of the sewing?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ines’s"
+        },
+        {
+          "id": "b",
+          "text": "Gus’s"
+        },
+        {
+          "id": "c",
+          "text": "Hana’s"
+        },
+        {
+          "id": "d",
+          "text": "Dot’s"
+        },
+        {
+          "id": "e",
+          "text": "Winifred’s"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "Dot’s."
+    },
+    {
+      "id": "r-w4",
+      "categoryId": "topple",
+      "subcategoryId": "r-times-wed",
+      "difficulty": "medium",
+      "question": "What did the test show about the thread?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It was rotten"
+        },
+        {
+          "id": "b",
+          "text": "It was fine"
+        },
+        {
+          "id": "c",
+          "text": "It was blue"
+        },
+        {
+          "id": "d",
+          "text": "It was wire"
+        },
+        {
+          "id": "e",
+          "text": "It was cut"
+        }
+      ],
+      "correctChoiceId": "e",
+      "explanation": "It was cut."
+    },
+    {
+      "id": "r-h1",
+      "categoryId": "topple",
+      "subcategoryId": "r-times-thu",
+      "difficulty": "medium",
+      "question": "What did Winifred do to each button in 1962?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Painted it"
+        },
+        {
+          "id": "b",
+          "text": "Counted it twice"
+        },
+        {
+          "id": "c",
+          "text": "Filed it smooth"
+        },
+        {
+          "id": "d",
+          "text": "Boiled it"
+        },
+        {
+          "id": "e",
+          "text": "Signed it"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "Filed it smooth."
+    },
+    {
+      "id": "r-h2",
+      "categoryId": "topple",
+      "subcategoryId": "r-times-thu",
+      "difficulty": "medium",
+      "question": "Where is the first ledger?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "In the lobby"
+        },
+        {
+          "id": "b",
+          "text": "In the van"
+        },
+        {
+          "id": "c",
+          "text": "In the kitchen"
+        },
+        {
+          "id": "d",
+          "text": "In the archive"
+        },
+        {
+          "id": "e",
+          "text": "In the print room"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "In the archive."
+    },
+    {
+      "id": "r-h3",
+      "categoryId": "topple",
+      "subcategoryId": "r-times-thu",
+      "difficulty": "medium",
+      "question": "Which batch cut the thread?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The 1962 one"
+        },
+        {
+          "id": "b",
+          "text": "Both"
+        },
+        {
+          "id": "c",
+          "text": "Neither"
+        },
+        {
+          "id": "d",
+          "text": "The terrace one"
+        },
+        {
+          "id": "e",
+          "text": "The new one"
+        }
+      ],
+      "correctChoiceId": "e",
+      "explanation": "The new one."
+    },
+    {
+      "id": "r-h4",
+      "categoryId": "topple",
+      "subcategoryId": "r-times-thu",
+      "difficulty": "medium",
+      "question": "Who owned up to the order?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Marcus"
+        },
+        {
+          "id": "b",
+          "text": "Felix"
+        },
+        {
+          "id": "c",
+          "text": "Otto"
+        },
+        {
+          "id": "d",
+          "text": "Hana"
+        },
+        {
+          "id": "e",
+          "text": "Gus"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Marcus."
+    },
+    {
+      "id": "r-f1",
+      "categoryId": "topple",
+      "subcategoryId": "r-times-fri",
+      "difficulty": "hard",
+      "question": "What keeps the button from getting out now?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A rubber band"
+        },
+        {
+          "id": "b",
+          "text": "A second key"
+        },
+        {
+          "id": "c",
+          "text": "A sticker"
+        },
+        {
+          "id": "d",
+          "text": "A flap over the pocket"
+        },
+        {
+          "id": "e",
+          "text": "A paper bag"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "A flap over the pocket."
+    },
+    {
+      "id": "r-f2",
+      "categoryId": "topple",
+      "subcategoryId": "r-times-fri",
+      "difficulty": "hard",
+      "question": "Whose van route brings the penguins home?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Nell’s"
+        },
+        {
+          "id": "b",
+          "text": "Dot’s"
+        },
+        {
+          "id": "c",
+          "text": "Rosa’s"
+        },
+        {
+          "id": "d",
+          "text": "Bea’s"
+        },
+        {
+          "id": "e",
+          "text": "Sol’s"
+        }
+      ],
+      "correctChoiceId": "e",
+      "explanation": "Sol’s."
+    },
+    {
+      "id": "r-f3",
+      "categoryId": "topple",
+      "subcategoryId": "r-times-fri",
+      "difficulty": "hard",
+      "question": "What did Ada draw, before any of this?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A dragon"
+        },
+        {
+          "id": "b",
+          "text": "A duck"
+        },
+        {
+          "id": "c",
+          "text": "A robot"
+        },
+        {
+          "id": "d",
+          "text": "A snail"
+        },
+        {
+          "id": "e",
+          "text": "A bear"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A dragon."
+    },
+    {
+      "id": "r-f4",
+      "categoryId": "topple",
+      "subcategoryId": "r-times-fri",
+      "difficulty": "hard",
+      "question": "What did Sol say he was on Monday?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Two minutes early"
+        },
+        {
+          "id": "b",
+          "text": "Late, for once"
+        },
+        {
+          "id": "c",
+          "text": "On holiday"
+        },
+        {
+          "id": "d",
+          "text": "Out of boxes"
+        },
+        {
+          "id": "e",
+          "text": "Lost"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "Late, for once."
     }
   ]
 }

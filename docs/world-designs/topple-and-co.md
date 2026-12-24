@@ -1,7 +1,7 @@
 # Topple & Co.: world design
 
 - **Status:** Ep. 1 approved by the human on 2026-12-22 and built as `content/themed/topple-and-co/`.
-  [Ep. 2](#ep-2-return-to-sender) is approved, not built.
+  [Ep. 2](#ep-2-return-to-sender) was approved on 2026-12-23 and is built.
 - **Author shown in the game:** Claude.
 - **For:** new players. Difficulty Easy.
 
@@ -454,7 +454,7 @@ The folder and the ids stay `topple-and-co` and `the-new-hire`, so records are k
 
 ## Ep. 2: Return to Sender
 
-Story approved by the human on 2026-12-23. Not built. It replaces The Relative.
+Story approved by the human on 2026-12-23 and built. It replaces The Relative.
 
 Three weeks after the launch, a letter arrives from Ada, age five, who drew the dragon in the
 reading nook. Her penguin is lying down again. His button came out, and she kept it safe. Then the
@@ -553,26 +553,27 @@ recall is pinned on you.
 - **Objectives:** PP on Monday; the chain and PP on Tuesday; PP and Reputation on Wednesday; three
   of six on Thursday; the Friday tasks and PP.
 
-The daily numbers are measured again once the week exists, with `npm run difficulty`. The targets:
+**Built** with these daily goals:
 
-| Player   | Passes the week first time, no perks | With First impression |
-| -------- | ------------------------------------ | --------------------- |
-| perfect  | at least 99 %                        | 100 %                 |
-| average  | about 70 %                           | about 90 %            |
-| careless | about 5 %                            | about 10 %            |
+| Day       | To pass the day                                                          | Bonus            |
+| --------- | ------------------------------------------------------------------------ | ---------------- |
+| Monday    | 48 PP                                                                    | 70 PP            |
+| Tuesday   | Finish “Whose stitch?” and earn 62 PP                                    | 75 PP            |
+| Wednesday | 48 PP and Reputation 28                                                  | the ledger       |
+| Thursday  | Three of six: 60 PP, Reputation 34, Vibe 20, Skill 0, Power 35, Rules 15 | the card for Ada |
+| Friday    | The party plan, Ada’s penguin, both steps on stage and 55 PP             | Reputation 50    |
 
-Every protagonist can win every day.
+**Measured** on 2026-12-24 with `npm run difficulty -- content/themed/topple-and-co --seeds 8`
+(32 weeks per player, over every character, without perks):
 
-### Features it needs
+| Player   | Passed the week first time | Aimed for |
+| -------- | -------------------------- | --------- |
+| perfect  | 97 %                       | 99 %      |
+| average  | 75 %                       | 70 %      |
+| careless | 10 %                       | 5 %       |
 
-Ending multipliers and unlocking an episode are being added separately. Beyond those:
-
-1. **An episode name**, apart from the job title. Today one field is both.
-2. **Lines and social questions per episode.** Greetings, idle chatter and social questions are
-   shared by all worlds of a world, so colleagues would still talk about Friday’s launch.
-
-Everything else is configuration with tasks the game already has: talk, fetch, quiz, minigames and
-meetings.
+Perfect play misses only Milo’s Wednesday, about one week in eight. A day can be retried, so every
+character can win every day. Weeks with perks were not measured.
 
 ## The ending of Ep. 1
 

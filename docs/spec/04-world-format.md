@@ -137,7 +137,8 @@ Scenario fields:
 | ----------------------- | -------------------------------------------------------------------------- |
 | `id`                    | `alice`                                                                    |
 | `helpCooldownHours`     | Task Help Request cooldown in in-game hours, 1 to 8, default 2. The difficulty knob: a longer wait means less help. Help is ready again at the start of every day. |
-| `title`                 | Job title; also what the scenario is called in lists                         |
+| `title`                 | Job title; what the scenario is called in lists when it has no `episode`      |
+| `episode`               | Optional name in lists, for a world whose scenarios are episodes of one story |
 | `character`                | Optional id of the character picked when none is chosen; else the first        |
 | `startRoom`             | `{ "floorId", "spaceId" }`: the run starts at a start computer (`canStart`) in this room every morning. Without it the run seed picks among all start computers. |
 | `intro`                 | Optional text of the scenario popup shown before a run (SCR-120): `background` (the story), `level` (accepted, not shown), `role` (who you are; defaults to the character name and job title) and `goal` (what to do). Keep each under about 600 characters. Put a start computer (`canStart`) in `startRoom`, close to where the player stands, because the start-of-run popup tells new players to click it. |
@@ -435,6 +436,14 @@ A colleague placement may add `"greets": true`. Once per game day that colleague
 - Colleagues also greet each other (SCR-1111), with or without `greets`, from the same pools. Only lines without `days` are used (dated lines are hints for the player). `{first}`, `{last}` and `{player}` then name the colleague greeted, and a line without their first name starts with it.
 
 ## Library elements
+
+### Lines and questions of one scenario
+
+Line pools and work prompts of the dialogue bank, and social questions, may name the scenarios that
+use them (`scenarios`, a list of scenario ids). An entry without it is used by every scenario. A
+scenario plays the bank without the entries that do not name it, so every id its files point to must
+be left in. A meeting's question needs no `scenarios`: only a schedule with that meeting asks it.
+An unknown scenario id is an error.
 
 ### Social questions
 

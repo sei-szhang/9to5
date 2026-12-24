@@ -13,7 +13,9 @@
           "promptId": "decision-vote",
           "choiceId": "sew"
         }
-      ]
+      ],
+      "epMultiplier": 1,
+      "ppMultiplier": 1.2
     },
     {
       "id": "one-button",
@@ -25,7 +27,9 @@
           "promptId": "decision-vote",
           "choiceId": "box"
         }
-      ]
+      ],
+      "epMultiplier": 1.1,
+      "ppMultiplier": 1.1
     },
     {
       "id": "honest-penguin",
@@ -37,12 +41,16 @@
           "promptId": "decision-vote",
           "choiceId": "letter"
         }
-      ]
+      ],
+      "epMultiplier": 1.2,
+      "ppMultiplier": 1
     },
     {
       "id": "winifred-decides",
       "title": "Winifred’s way",
-      "text": "You were not in the room when it was decided, so Winifred did it alone, with a needle, a lamp and one button at a time. She says she enjoyed it. She has done it before."
+      "text": "You were not in the room when it was decided, so Winifred did it alone, with a needle, a lamp and one button at a time. She says she enjoyed it. She has done it before.",
+      "epMultiplier": 1,
+      "ppMultiplier": 1
     }
   ],
   "lines": [

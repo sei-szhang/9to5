@@ -3,9 +3,9 @@
 One design per themed world, written and approved before the world is built. A design says
 what the player does, meets and learns; the files in `content/themed/<name>/` carry it out.
 
-| Design                           | World folder                    | Status                                              |
-| -------------------------------- | ------------------------------- | --------------------------------------------------- |
-| [Topple & Co.](topple-and-co.md) | `content/themed/topple-and-co/` | Ep. 1 approved and built; Ep. 2 approved, not built |
+| Design                           | World folder                    | Status                             |
+| -------------------------------- | ------------------------------- | ---------------------------------- |
+| [Topple & Co.](topple-and-co.md) | `content/themed/topple-and-co/` | Ep. 1 and Ep. 2 approved and built |
 
 ## How a world gets made
 

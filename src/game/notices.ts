@@ -71,6 +71,9 @@ export function placeBeside(
   return { right: edge, bottom: screen.height - menu.bottom, width, clockWidth };
 }
 
+/** How often the row is measured again, for a change that nothing reported. */
+const AGAIN_MS = 1000;
+
 const PROPERTIES = ["--notice-right", "--notice-bottom", "--notice-width"] as const;
 /** Set on the Play screen while a notice stands in the clock's row. */
 const BESIDE_MARK = "data-notice-beside";
@@ -131,9 +134,9 @@ export function useNoticePlacement(scales: string): void {
     if (!play || !toasts || typeof ResizeObserver !== "function") return;
     const find = (selector: string): Element | null => play.querySelector(selector);
     const place = (): void => {
+      freeClock(play);
       const menu = find(".play__start");
       if (!menu) return;
-      freeClock(play);
       // Notices a window hides take no room.
       const shown = [...toasts.children].some((t) => t.getClientRects().length > 0);
       if (window.matchMedia(UPRIGHT).matches) {
@@ -171,11 +174,13 @@ export function useNoticePlacement(scales: string): void {
     parts.observe(play, { childList: true, subtree: true });
     parts.observe(toasts, { childList: true });
     window.addEventListener("resize", place);
+    const again = window.setInterval(place, AGAIN_MS);
     watch();
     return () => {
       parts.disconnect();
       sizes.disconnect();
       window.removeEventListener("resize", place);
+      window.clearInterval(again);
       for (const name of PROPERTIES) toasts.style.removeProperty(name);
       freeClock(play);
     };

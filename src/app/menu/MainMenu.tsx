@@ -67,7 +67,7 @@ const DESTINATIONS: readonly Destination[] = [
   {
     route: "manual",
     name: "Manual",
-    description: "How to play, and how to build worlds.",
+    description: "How to play.",
     location: "HR office",
     glyph: GLYPHS.manual,
   },

@@ -5,12 +5,6 @@
  */
 export const PICTURES = [
   {
-    file: "docs/manual/screenshots/main-menu.webp",
-    shows: "The main menu",
-    usedIn: ["docs/manual/user-manual.md"],
-    take: "main-menu",
-  },
-  {
     file: "docs/manual/screenshots/start-popup.webp",
     shows: "The start popup: characters, scenarios and details",
     usedIn: ["docs/manual/user-manual.md"],
@@ -27,12 +21,6 @@ export const PICTURES = [
     shows: "The marks over your computer and over something new",
     usedIn: ["docs/manual/user-manual.md", "src/game/HelpApp.tsx"],
     take: "marks",
-  },
-  {
-    file: "docs/manual/screenshots/character-sheet.webp",
-    shows: "The character sheet's Identity tab",
-    usedIn: ["docs/manual/user-manual.md"],
-    take: "character-sheet",
   },
   {
     file: "docs/manual/screenshots/map.webp",
@@ -53,40 +41,10 @@ export const PICTURES = [
     take: "minigame",
   },
   {
-    file: "docs/manual/screenshots/tasks.webp",
-    shows: "The task list",
-    usedIn: ["docs/manual/user-manual.md"],
-    take: "tasks",
-  },
-  {
     file: "docs/manual/screenshots/npc.webp",
     shows: "An NPC's work talk",
     usedIn: ["docs/manual/user-manual.md", "src/game/HelpApp.tsx"],
     take: "npc",
-  },
-  {
-    file: "docs/manual/screenshots/people.webp",
-    shows: "The People directory",
-    usedIn: ["docs/manual/user-manual.md"],
-    take: "people",
-  },
-  {
-    file: "docs/manual/screenshots/calendar.webp",
-    shows: "The calendar with a meeting",
-    usedIn: ["docs/manual/user-manual.md"],
-    take: "calendar",
-  },
-  {
-    file: "docs/manual/screenshots/computer.webp",
-    shows: "The computer's desktop",
-    usedIn: ["docs/manual/user-manual.md"],
-    take: "computer",
-  },
-  {
-    file: "docs/manual/screenshots/editor.webp",
-    shows: "The World Editor",
-    usedIn: ["docs/manual/user-manual.md"],
-    take: "editor",
   },
   {
     file: "docs/spec/ui/main-menu.jpg",

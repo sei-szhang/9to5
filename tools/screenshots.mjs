@@ -229,7 +229,6 @@ const esc = async (page) => {
 try {
   // Menu, start popup and the Full World Test.
   let page = await open();
-  await shot(page, "main-menu", { width: 700 });
   await page.goto(`${PAGE_URL}#/play`);
   await page.getByRole("button", { name: "Test", exact: true }).click();
   await page
@@ -266,10 +265,6 @@ try {
   }
   await chat.getByRole("button", { name: "Close chat window" }).click();
 
-  const desk = await computer(page);
-  await shot(page, "computer", { of: desk.locator(".computer__screen"), width: 700 });
-  await esc(page);
-
   await page.locator(".play__minimap").click();
   const map = page.getByRole("dialog", { name: "Building map" });
   await map.waitFor();
@@ -291,24 +286,12 @@ try {
   const dialog = page.locator(".computer__screen--person");
   await shot(page, "npc", { of: dialog, width: 700 });
   await esc(page);
-  await page.getByTestId("character-button").click();
-  const sheet = page.getByRole("dialog", { name: "Character sheet" });
-  await sheet.getByRole("tab", { name: "Identity" }).click();
-  await shot(page, "character-sheet", { of: page.locator(".charsheet"), width: 600 });
   await page.context().close();
 
-  // The People directory, beside NPCs already seen, so their types show.
-  page = await open();
-  await start(page, "Test: Social capital", "Alice");
-  await page.keyboard.press("KeyP");
-  const people = page.getByRole("dialog", { name: "People" });
-  await shot(page, "people", { of: people.locator(".computer__screen"), height: 420, width: 700 });
-  await page.context().close();
-
-  // Tasks and a minigame.
+  // A minigame.
   page = await open();
   await start(page, "Test: Minigames", "Alice");
-  let pc = await computer(page);
+  const pc = await computer(page);
   await pc.getByRole("button", { name: /Inbox/ }).click();
   await pc.getByText(/games/i).first().click();
   const plays = pc.getByRole("button", { name: "Play", exact: true });
@@ -318,35 +301,6 @@ try {
   await page.getByText(/^New mail:/).waitFor({ state: "hidden" });
   await page.getByTestId("game-start").click();
   await shot(page, "minigame", { of: page.locator(".computer__screen--task"), width: 700 });
-  await esc(page);
-  await esc(page);
-  await esc(page);
-  await page.keyboard.press("KeyT");
-  const tasks = page.getByRole("dialog", { name: "Tasks" });
-  await shot(page, "tasks", { of: tasks.locator(".computer__screen"), height: 300, width: 800 });
-  await page.context().close();
-
-  // Calendar.
-  page = await open();
-  await start(page, "Test: Meetings", "Alice");
-  await page.waitForTimeout(8000);
-  pc = await computer(page);
-  await pc.getByRole("button", { name: /Inbox/ }).click();
-  for (const mail of await pc.locator(".ww-inbox__item").all()) {
-    await mail.click();
-    const accept = pc.locator(".ww-inbox__body").getByRole("button", { name: "Accept" });
-    if (await accept.count()) await accept.first().click();
-  }
-  await esc(page);
-  await esc(page);
-  await page.keyboard.press("KeyC");
-  const calendar = page.getByRole("dialog", { name: "Calendar" });
-  await calendar.getByText(/No meetings on your calendar/).waitFor({ state: "hidden" });
-  await shot(page, "calendar", {
-    of: calendar.locator(".computer__screen"),
-    height: 420,
-    width: 800,
-  });
   await page.context().close();
 
   // An object that offers a game.
@@ -365,23 +319,8 @@ try {
   await play.waitFor();
   await shot(page, "object", {
     of: page.locator(".computer__screen").last(),
-    height: 240,
     width: 600,
   });
-  await page.context().close();
-
-  // The World Editor.
-  page = await open();
-  await page.goto(`${PAGE_URL}#/plans`);
-  await page.getByRole("button", { name: "Test", exact: true }).click();
-  await page
-    .locator("tr", { hasText: "Full World Test" })
-    .first()
-    .getByRole("link", { name: "Inspect" })
-    .click();
-  await page.getByRole("tab", { name: "Manifest" }).click();
-  await page.getByRole("tab", { name: "NPCs" }).click();
-  await shot(page, "editor", { width: 800 });
   await page.context().close();
 
   if (only.size === 0 || [...only].some((n) => n.startsWith("ui/"))) await styleGuide();

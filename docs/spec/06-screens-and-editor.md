@@ -4,16 +4,18 @@ The non-play screens. Their look is in doc 09; the Play screen's HUD and windows
 
 ## 1. Main menu, About, Manual
 
-Opening the game at the main menu first shows a welcome screen: the name over a picture of the Launch
-Week team. Any click, tap or key goes on, which also lets the music start. A link to any other screen
+Opening the game at the main menu first shows a welcome screen: the name over a picture of the Topple
+& Co. team. Any click, tap or key goes on, which also lets the music start. A link to any other screen
 skips it, and it does not return during the visit (SCR-1380).
 
 The menu lists Play, World Inspector, Manual, Settings and About, each with a one-line
 description, and the repository link with a QR code drawn in the page. About: version, build hash
 and time, capability list, diagnostics, log. The Manual: `manual/user-manual.md` by chapter with
-contents, search, previous/next; comments such as `<!-- help:tasks -->`, `<!-- controls -->` and
-`<!-- world-map -->` pull in the in-game Help! pages, the controls table and the world map so
-text is written once. Diagrams are Mermaid sources committed as SVG.
+contents, search, previous/next; comments such as `<!-- help:tasks -->` and `<!-- controls -->`
+pull in the in-game Help! pages and the controls table so text is written once. It is a short
+player's guide in the style of a video game manual: what a player needs in order to play, with no
+list of worlds or other content. `manual/world-making.md` holds the pages for world makers and is
+not shown in the app. Diagrams are Mermaid sources committed as SVG.
 
 Every screen but a run plays the built-in tracks, with a small player bottom right: previous, play or
 pause, next, repeat, shuffle and mute, the title and maker, and a line that fills as the song plays

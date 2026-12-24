@@ -130,7 +130,13 @@ Anything read or answered is a window with a colored title bar and 10 px frame (
 title bars and minigame pieces keep their own colors. Bars: computer `#1f4e79` bar (frame `#1b2f45`), colleague brown `#5a3a1e` with a
 serif face, task and minigame green `#1e4a2b`. Meeting, task list and calendar follow the same
 pattern. Desktop apps are 52 px rounded purple icons (`#7e57c2`) with labels. Availability badges:
-chat `#3d4652`, work talk `#2e6b57`, task `#8a5a14`, meeting `#5e35b1`, each with icon and text.
+chat `#3d4652`, work talk `#2e6b57`, task `#8a5a14`, meeting `#5e35b1`. The colleague dialog's
+title is that kind ("Chat", "Work talk", "Task offer", "Meeting invite") on a bar of that color.
+
+**Minimal text:** help or manual text never sits in the game's screens; it belongs in Help! or the
+manual. An empty list stays blank. A line is shown only when it warns of something the player would
+lose or says why they are stuck. Prefer a picture (bars, dots) to a sentence.
+
 Offers are cards on the sunken color. Work talk odds sit on a white
 strip in each answer: green `#1f7a3d` gain, red-striped loss, percent inside each part, "▲ +N" and
 "−N ▼" at the ends. In the character sheet, Social capital, "Carrying now" and "Log" are each a
@@ -161,8 +167,9 @@ headings), tight padding, small character and minimap, camera buttons in one row
 bars, a thin clock bar in one row with Menu, chat starts closed, windows take the whole width between
 the popup lines, controls ≥ 24 px with little room around the text (close buttons 26 px),
 each task a block of its own on upright phones so that nothing is cut off, the clock bar 14 rem wide
-and clear of the right edge (on upright phones it runs to the right edge, ending short of a notice
-while one shows). Toasts sit at the bottom right above the clock, small (two lines at most for mail and rewards),
+and clear of the right edge (on upright phones it fills the row from the Menu button: up to a
+notice standing beside it, which takes 40 % of the width, or else to the right edge. Where a notice
+would squeeze the clock, or the auto play banner is in the way, notices stand above instead). Toasts sit at the bottom right above the clock, small (two lines at most for mail and rewards),
 and mail and reward toasts wait while a window is open. Tables of worlds become cards. iOS is kept from
 enlarging text or zooming into a focused field. Nothing may overflow the window
 (`tools/smoke-mobile.mjs` checks this).

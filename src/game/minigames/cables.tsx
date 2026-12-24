@@ -85,7 +85,7 @@ export function CableConnect(props: GameProps<"cable-connect">): JSX.Element {
       {s.sent || props.over ? null : (
         <button
           type="button"
-          class={`computer__button mg__big mg__submit${count === pairs.length ? " is-ready" : ""}`}
+          class={`computer__button ui-button--go mg__big mg__submit${count === pairs.length ? " is-ready" : ""}`}
           disabled={count === 0}
           onClick={submit}
         >

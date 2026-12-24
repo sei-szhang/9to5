@@ -2012,7 +2012,6 @@ function DayAndComputer(props: {
             // A notice must not take the window of a question or game under way.
             if (!closeLocked()) now.ww.setModal({ t: "calendar", meetingId });
           }}
-          llmOn={props.chat?.available === true}
           hintMark={props.hintMark}
           setBadges={(badges, marks) => {
             props.session.current?.setMarks(badges, marks);

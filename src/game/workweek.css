@@ -7,10 +7,10 @@
   flex: none;
   width: 2rem;
   height: 2rem;
-  border: 1px solid var(--color-line-strong);
+  border: 1px solid var(--color-accent);
   border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: var(--color-ink);
+  background: var(--color-accent-soft);
+  color: var(--color-button-ink);
 }
 .mailicon__dot {
   position: absolute;
@@ -205,26 +205,17 @@
   border: 2px solid #333;
   border-radius: 4px;
 }
-.ww-badge {
-  margin-left: auto;
-  padding: 2px var(--space-2);
-  border-radius: var(--radius-sm);
-  font-size: var(--text-sm);
-  font-weight: 700;
-}
-.ww-badge--ambient {
+/* The colleague dialog is titled with the kind of talk, its bar in that kind's color (SCR-1562). */
+.ww-panel--ambient .computer__bar {
   background: #3d4652;
-  color: #fff;
 }
-.ww-badge--conversation {
+.ww-panel--conversation .computer__bar {
   background: #2e6b57;
-  color: #fff;
 }
-.ww-badge--task {
+.ww-panel--task .computer__bar {
   background: #8a5a14;
-  color: #fff;
 }
-.ww-badge--meeting {
+.ww-panel--meeting .computer__bar {
   background: #5e35b1;
 }
 .ww-line {
@@ -405,7 +396,8 @@
   cursor: pointer;
 }
 .ww-chip--on {
-  background: color-mix(in srgb, var(--color-ink) 12%, transparent);
+  background: var(--color-accent-soft);
+  color: var(--color-button-ink);
   font-weight: 700;
 }
 .ww-tasks__diff {
@@ -475,11 +467,6 @@
   flex: 1;
   overflow-y: auto;
   padding: var(--space-2) var(--space-3);
-}
-.chatwin__empty {
-  margin: 0;
-  color: rgb(255 255 255 / 0.6);
-  font-style: italic;
 }
 .chatwin__time {
   color: rgb(255 255 255 / 0.55);
@@ -700,8 +687,7 @@
   padding-top: 0.5rem;
   border-top: 1px solid rgb(128 128 128 / 0.35);
 }
-.ww-social__head,
-.ww-social__hint {
+.ww-social__head {
   margin: 0 0 0.4rem;
 }
 .ww-social__dots {
@@ -721,24 +707,44 @@
   opacity: 1;
 }
 .ww-social__dot--chat {
-  display: inline-block;
-  vertical-align: middle;
   color: var(--color-focus);
 }
-.ww-social__scroll {
-  overflow-x: auto;
+/* Gains with a colleague: a bar per social capital, from the middle (SCR-1560). */
+.ww-gains {
+  display: grid;
+  gap: 4px;
+  margin-top: 0.5rem;
+  max-width: 24rem;
 }
-.ww-social__rolls th[scope="row"] {
-  border-left: 3px solid transparent;
-  padding-left: var(--space-2);
-  text-align: left;
+.ww-gains__row {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr 2.5rem;
+  align-items: center;
+  gap: var(--space-2);
+}
+.ww-gains__track {
+  position: relative;
+  height: 8px;
+  background: var(--color-line);
+}
+.ww-gains__track::after {
+  content: "";
+  position: absolute;
+  inset: -2px auto -2px 50%;
+  width: 1px;
+  background: currentColor;
+}
+.ww-gains__fill {
+  position: absolute;
+  inset-block: 0;
+}
+.ww-gains__num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 .ww-social__reply {
   margin: 0 0 0.5rem;
   font-style: italic;
-}
-.ww-social__rolls {
-  margin-top: 0.5rem;
 }
 
 /* Calendar (round 3 item 27, SCR-140) */
@@ -749,14 +755,16 @@
 }
 .ww-cal__day {
   padding: 2px var(--space-2);
-  border: 1px solid var(--color-line-strong);
+  border: 1px solid var(--color-accent);
   border-radius: var(--radius-md);
   background: transparent;
   color: inherit;
+  font: 600 var(--text-sm) / 1.4 var(--font-sign);
   cursor: pointer;
 }
 .ww-cal__day.is-on {
-  background: var(--color-line);
+  background: var(--color-accent-soft);
+  color: var(--color-button-ink);
 }
 .ww-cal__day.is-today,
 .ww-cal__label.is-today {
@@ -1035,6 +1043,18 @@
   flex: none;
 }
 
+/* Play again and Practice: centered, at the foot of the window (SCR-1552). */
+.ww-bottom {
+  display: flex;
+  justify-content: center;
+  margin: auto 0 0;
+  padding-top: var(--space-3);
+}
+.ww-panel__body:has(> .ww-bottom) {
+  display: flex;
+  flex-direction: column;
+}
+
 .ww-object__actions {
   display: flex;
   flex-wrap: wrap;
@@ -1046,4 +1066,16 @@
   padding: 0;
   font: inherit;
   cursor: pointer;
+}
+
+.ww-question__who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+/* A Sudoku not yet started has only its button, centered like every game's. */
+.ww-sudoku-wrap > .mg__start {
+  align-self: center;
 }

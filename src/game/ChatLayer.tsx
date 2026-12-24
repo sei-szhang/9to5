@@ -86,12 +86,6 @@ const TABS: readonly { readonly id: Tab; readonly label: string }[] = [
   { id: "updates", label: "Updates" },
 ];
 
-const EMPTY_TEXT: Readonly<Record<Exclude<Tab, "chat">, string>> = {
-  events: "Nothing has happened yet. Notifications and updates are listed here.",
-  notifications: "No notifications yet. Mail and meetings are listed here.",
-  updates: "No updates yet. Rewards and finished tasks are listed here.",
-};
-
 /**
  * The chat window, in the manner of an MMO: tabs Chat, Events (notifications and updates together),
  * Notifications and Updates above a scrolling history, and the input at the bottom. Enter (or the start menu's Chat line) opens it and focuses the input;
@@ -357,17 +351,13 @@ function Scroller(props: {
 function ChatLog(props: { readonly entries: readonly ChatEntry[] }): JSX.Element {
   return (
     <Scroller count={props.entries.length} label="Chat">
-      {props.entries.length === 0 ? (
-        <p class="chatwin__empty">Nothing said yet. Type below and press Enter.</p>
-      ) : (
-        props.entries.map((e) => (
-          <p key={e.id} class={`chat__line chat__line--${e.from}`}>
-            <Stamp minute={e.minute} />
-            {e.name ? <strong>{e.name}: </strong> : null}
-            {e.text}
-          </p>
-        ))
-      )}
+      {props.entries.map((e) => (
+        <p key={e.id} class={`chat__line chat__line--${e.from}`}>
+          <Stamp minute={e.minute} />
+          {e.name ? <strong>{e.name}: </strong> : null}
+          {e.text}
+        </p>
+      ))}
     </Scroller>
   );
 }
@@ -385,21 +375,17 @@ function EventsList(props: {
       count={entries.length}
       label={TABS.find((t) => t.id === props.tab)?.label ?? ""}
     >
-      {entries.length === 0 ? (
-        <p class="chatwin__empty">{EMPTY_TEXT[props.tab]}</p>
-      ) : (
-        entries.map((e) => (
-          <p key={e.id} class={`chat__line chat__line--${eventTab(e.kind)}`}>
-            <Stamp minute={e.minute} />
-            {e.text}
-            {e.action ? (
-              <button type="button" class="chat__action" onClick={e.action.run}>
-                {e.action.label}
-              </button>
-            ) : null}
-          </p>
-        ))
-      )}
+      {entries.map((e) => (
+        <p key={e.id} class={`chat__line chat__line--${eventTab(e.kind)}`}>
+          <Stamp minute={e.minute} />
+          {e.text}
+          {e.action ? (
+            <button type="button" class="chat__action" onClick={e.action.run}>
+              {e.action.label}
+            </button>
+          ) : null}
+        </p>
+      ))}
     </Scroller>
   );
 }

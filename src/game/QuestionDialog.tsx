@@ -14,6 +14,7 @@ import {
 import { CloseButton, HoldButton } from "../ui";
 import { onQuestion, type Question } from "./ask";
 import { BelowMinimumLine } from "./BelowMinimumLine";
+import { Character } from "./Character";
 import { overlayEsc, useCloseLock } from "./close-lock";
 import { HelpButton } from "./HelpButton";
 import { useTicker } from "./minigames/shared";
@@ -59,6 +60,9 @@ interface ViewProps {
 function Frame(props: {
   readonly title: string;
   readonly theme: "person" | "task";
+  /** The dialog's accessible name, where the title alone does not say which. */
+  readonly label?: string;
+  readonly kind?: "conversation" | undefined;
   readonly onAbandon?: (() => void) | undefined;
   readonly onClose?: (() => void) | undefined;
   readonly children: ComponentChildren;
@@ -79,15 +83,17 @@ function Frame(props: {
       class="computer ww-question"
       role="dialog"
       aria-modal="true"
-      aria-label={props.title}
+      aria-label={props.label ?? props.title}
       data-testid="question-dialog"
     >
-      <div class={`computer__screen computer__screen--${props.theme} ww-panel`}>
+      <div
+        class={`computer__screen computer__screen--${props.theme} ww-panel${props.kind ? ` ww-panel--${props.kind}` : ""}`}
+      >
         <div class="computer__bar">
           <span>{props.title}</span>
           <span class="computer__bar-actions">
             {props.onAbandon ? (
-              <HoldButton class="computer__button" onHold={props.onAbandon}>
+              <HoldButton class="computer__button ui-button--danger" onHold={props.onAbandon}>
                 Abandon
               </HoldButton>
             ) : null}
@@ -97,6 +103,18 @@ function Frame(props: {
         <div class="ww-panel__body">{props.children}</div>
       </div>
     </div>
+  );
+}
+
+/** Who the question is from, under a title that says what kind of talk it is (SCR-1562). */
+function WithWho({ run, id }: { readonly run: WorkWeekRun; readonly id: string }) {
+  const view = run.view(id);
+  if (!view) return null;
+  return (
+    <p class="ww-question__who">
+      <Character look={view.look} size={40} label={`Portrait of ${view.name}`} />
+      <strong>{view.name}</strong>
+    </p>
   );
 }
 
@@ -258,7 +276,9 @@ function TalkQuestion({ run, id, onClose }: ViewProps): JSX.Element | null {
   };
   return (
     <Frame
-      title={start.name}
+      title="Work talk"
+      label={`Work talk: ${start.name}`}
+      kind="conversation"
       theme="person"
       onClose={reply ? onClose : undefined}
       onAbandon={
@@ -270,6 +290,7 @@ function TalkQuestion({ run, id, onClose }: ViewProps): JSX.Element | null {
             }
       }
     >
+      <WithWho run={run} id={id} />
       <p class="ww-tasks__meta" data-testid="talk-reward">
         {start.conversationEp ?? 0} EP
       </p>
@@ -296,7 +317,7 @@ function TalkQuestion({ run, id, onClose }: ViewProps): JSX.Element | null {
             <HelpButton
               run={run}
               active={run.canHelpPrompt(id)}
-              effect="Raises the chance of the good outcome of every answer by a random amount."
+              effect="Raises every answer's odds."
               onConfirm={() => run.helpPrompt(id)}
             />
           </>
@@ -327,7 +348,8 @@ function SocialQuestionView({ run, id, onClose }: ViewProps): JSX.Element | null
   const reply = picked === undefined ? undefined : run.socialReply(id);
   return (
     <Frame
-      title={start.name}
+      title="Social interaction"
+      label={`Social interaction: ${start.name}`}
       theme="person"
       onClose={picked === undefined ? undefined : onClose}
       onAbandon={
@@ -339,6 +361,7 @@ function SocialQuestionView({ run, id, onClose }: ViewProps): JSX.Element | null
           : undefined
       }
     >
+      <WithWho run={run} id={id} />
       <div data-testid="social-question">
         <Asked
           question={question.question}
@@ -519,7 +542,7 @@ function MeetingQuestion({ run, id, onClose }: ViewProps): JSX.Element | null {
             <HelpButton
               run={run}
               active={run.canHelpMeeting(id)}
-              effect="Raises the chance of the good outcome of every answer by a random amount."
+              effect="Raises every answer's odds."
               onConfirm={() => run.helpMeetingPrompt(id)}
             />
           </>

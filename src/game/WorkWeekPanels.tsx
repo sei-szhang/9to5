@@ -10,27 +10,24 @@ import {
   type Board,
   type ColleagueView,
   swatchBackground,
-  SOCIAL_AXES,
-  SOCIAL_AXIS_INFO,
   type DialogueLine,
   type ReputationGate,
-  type SocialAward,
   type TaskAttempt,
   type WorkWeekRun,
 } from "../workweek";
 import { Character } from "./Character";
 import { Clock, TimeUp } from "./minigames/Clock";
-import { GameResult, Minigame } from "./minigames/Minigame";
+import { GameResult, GaveUp, Minigame } from "./minigames/Minigame";
+import { DifficultyContext } from "./minigames/shared";
 import { askQuestion } from "./ask";
 import { useCloseLocked } from "./close-lock";
-import { signed } from "./words";
 import { useGameSound } from "./sound/context";
 import { GameWords, useBacking } from "./minigames/looks";
 import { HelpButton } from "./HelpButton";
-import { weekdayName } from "./Scorecard";
+import { GainBars } from "./GainBars";
 import { BelowMinimumLine } from "./BelowMinimumLine";
 import { OfferCard, PausedContext, attemptStatus, useModalKeys, useRun } from "./WorkWeekUi";
-import { CloseButton, ZoomImage } from "../ui";
+import { CloseButton, HoldButton, ZoomImage } from "../ui";
 
 const BADGE_TEXT = {
   ambient: "Chat",
@@ -66,13 +63,17 @@ export function Panel(props: {
   readonly theme: "person" | "task";
   /** Fills the window (minigames). */
   readonly full?: boolean;
+  /** The dialog's accessible name, where the title alone does not say which. */
+  readonly label?: string;
+  /** Colors the title bar by the kind of talk. */
+  readonly kind?: ColleagueView["badge"];
 }): JSX.Element {
   useModalKeys(props.onClose);
   const locked = useCloseLocked();
   return (
-    <div class="computer" role="dialog" aria-modal="true" aria-label={props.title}>
+    <div class="computer" role="dialog" aria-modal="true" aria-label={props.label ?? props.title}>
       <div
-        class={`computer__screen computer__screen--${props.theme} ww-panel${props.full ? " ww-panel--full" : ""}`}
+        class={`computer__screen computer__screen--${props.theme} ww-panel${props.full ? " ww-panel--full" : ""}${props.kind ? ` ww-panel--${props.kind}` : ""}`}
       >
         <div class="computer__bar">
           <span>{props.title}</span>
@@ -151,7 +152,6 @@ function PersonHeader({ view }: { readonly view: ColleagueView }): JSX.Element {
           {view.personality.label}
         </span>
       </div>
-      <span class={`ww-badge ww-badge--${view.badge}`}>{BADGE_TEXT[view.badge]}</span>
     </div>
   );
 }
@@ -231,8 +231,6 @@ export function ColleaguePanel(props: {
   readonly onClose: () => void;
   /** Opens a task's window, from the "Start now" button. */
   readonly onStart: (attemptId: string) => void;
-  /** An LLM is connected: social capital comes from chat, not the Test button (SCR-090). */
-  readonly llmOn?: boolean;
 }): JSX.Element | null {
   const { run, colleagueId } = props;
   useRun(run);
@@ -240,7 +238,13 @@ export function ColleaguePanel(props: {
   const view = run.view(colleagueId);
   if (!view) return null;
   return (
-    <Panel title={view.name} onClose={props.onClose} theme="person">
+    <Panel
+      title={BADGE_TEXT[view.badge]}
+      label={`${BADGE_TEXT[view.badge]}: ${view.name}`}
+      kind={view.badge}
+      onClose={props.onClose}
+      theme="person"
+    >
       <PersonHeader view={view} />
       {ambient ? <p class="ww-line">“{ambient.text}”</p> : null}
       <PersonTasks run={run} view={view} />
@@ -281,13 +285,7 @@ export function ColleaguePanel(props: {
           onRespond={(accept) => run.respondToMeetingOffer(colleagueId, accept)}
         />
       ) : null}
-      <SocialPanel
-        key={colleagueId}
-        run={run}
-        colleagueId={colleagueId}
-        name={view.name}
-        llmOn={props.llmOn === true}
-      />
+      <SocialPanel key={colleagueId} run={run} colleagueId={colleagueId} />
     </Panel>
   );
 }
@@ -307,7 +305,7 @@ function PersonTasks(props: {
           <p class="ww-offer__desc">{a.offer.task.description}</p>
           <button
             type="button"
-            class="computer__button"
+            class="computer__button ui-button--go"
             onClick={() => {
               if (run.confirmTalk(a.id)) setFinished([a]);
             }}
@@ -322,7 +320,7 @@ function PersonTasks(props: {
           <p class="ww-offer__desc">You are carrying: {run.itemLabel(a) ?? "the item"}.</p>
           <button
             type="button"
-            class="computer__button"
+            class="computer__button ui-button--go"
             data-testid="turn-in"
             onClick={() => {
               setFinished(run.turnIn(view.placement.id));
@@ -379,41 +377,41 @@ function StartableTasks(props: {
 }
 
 /**
- * Social capital with this colleague (SCR-090): the award counter (up to three circles), and
- * without an LLM the "Test social interaction" button, which asks a question from the social
- * question bank (SCR-160); the chosen answer rolls the award and the table shows the result (SCR-1193).
+ * Social interactions with this colleague (SCR-090): a dot for each test question (and one for
+ * today's scored chat, SCR-1561), the "Test social interaction" button, which asks a question
+ * from the social question bank (SCR-160), and what has been gained so far (SCR-1560).
  */
 function SocialPanel(props: {
   readonly run: WorkWeekRun;
   readonly colleagueId: string;
-  readonly name: string;
-  readonly llmOn: boolean;
 }): JSX.Element {
   const { run, colleagueId } = props;
   const count = run.socialCount(colleagueId);
   const cap = run.socialCap;
-  const left = cap - count;
+  const chatted = run.chatScoredToday(colleagueId);
   const rolls = run.socialAwards.filter((a) => a.colleagueId === colleagueId);
   return (
-    <section class="ww-social" aria-label="Social capital" data-testid="social-panel">
+    <section class="ww-social" aria-label="Social interactions" data-testid="social-panel">
       <p class="ww-social__head">
-        <strong>Social capital</strong>{" "}
-        <span class="ww-social__dots" aria-label={`${String(count)} of ${String(cap)}`}>
+        <strong>Social interactions:</strong>{" "}
+        <span
+          class="ww-social__dots"
+          role="img"
+          aria-label={`${String(count)} of ${String(cap)}`}
+          data-testid="social-dots"
+        >
           {Array.from({ length: cap }, (_, i) => (
             <span key={i} class={`ww-social__dot${i < count ? " is-on" : ""}`} />
           ))}
-        </span>{" "}
-        <span data-testid="social-count">
-          {left > 0
-            ? `${String(left)} of ${String(cap)} questions left this run`
-            : "No more questions this run"}
+          {chatted ? (
+            <span class="ww-social__dot ww-social__dot--chat is-on" data-testid="social-chat-dot" />
+          ) : null}
         </span>
       </p>
-      {props.llmOn ? <ChatHint run={run} colleagueId={colleagueId} name={props.name} /> : null}
-      {left > 0 ? (
+      {count < cap ? (
         <button
           type="button"
-          class="computer__button"
+          class="computer__button ui-button--go"
           data-testid="social-test"
           onClick={() => {
             askQuestion({ kind: "social", colleagueId });
@@ -422,70 +420,8 @@ function SocialPanel(props: {
           Test social interaction
         </button>
       ) : null}
-      {rolls.length > 0 ? <SocialRolls rolls={rolls} /> : null}
+      <GainBars rolls={rolls} />
     </section>
-  );
-}
-
-/** With an LLM, whether today's chat with this colleague has counted. */
-function ChatHint(props: {
-  readonly run: WorkWeekRun;
-  readonly colleagueId: string;
-  readonly name: string;
-}): JSX.Element {
-  const counted = props.run.chatScoredToday(props.colleagueId);
-  return (
-    <p class="ww-social__hint" data-testid="social-chat-hint">
-      <span
-        class={`ww-social__dot ww-social__dot--chat${counted ? " is-on" : ""}`}
-        data-testid="social-chat-dot"
-      />{" "}
-      {counted
-        ? `Today's chat with ${props.name} has counted.`
-        : `Chat with ${props.name} (Enter): one chat a day can also count.`}
-    </p>
-  );
-}
-
-/**
- * Each roll with this colleague (SCR-791): one row per social capital, one column per interaction,
- * with the result only (SCR-1193).
- */
-function SocialRolls(props: { readonly rolls: readonly SocialAward[] }): JSX.Element {
-  // Tests are numbered; a scored chat says so, with its day (SCR-874).
-  let tests = 0;
-  const heads = props.rolls.map((r) =>
-    r.source === "llm" ? `Chat ${weekdayName(r.day).slice(0, 3)}` : `#${String((tests += 1))}`,
-  );
-  return (
-    <div class="ww-social__scroll">
-      <table class="social-awards ww-social__rolls" data-testid="social-rolls">
-        <thead>
-          <tr>
-            <th scope="col">Capital</th>
-            {heads.map((head, i) => (
-              <th key={i} scope="col" class="num">
-                {head}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {SOCIAL_AXES.map((a) => (
-            <tr key={a}>
-              <th scope="row" style={{ borderLeftColor: SOCIAL_AXIS_INFO[a].color }}>
-                {SOCIAL_AXIS_INFO[a].label}
-              </th>
-              {props.rolls.map((r, i) => (
-                <td key={i} class="num">
-                  <strong>{signed(r.scores[a])}</strong>
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
   );
 }
 
@@ -504,15 +440,16 @@ export function TaskPanel(props: {
   const goTo = props.atPlace === true ? undefined : run.placeToGo(a);
   const abandon =
     a.status === "active" ? (
-      <button
-        type="button"
-        class="computer__button"
-        onClick={() => {
+      <HoldButton
+        class="computer__button ui-button--danger"
+        onHold={() => {
           run.abandon(a.id);
+          // Taken back (SCR-1551): there is no attempt left to show.
+          if (!run.attempts.has(a.id)) props.onClose();
         }}
       >
         Abandon
-      </button>
+      </HoldButton>
     ) : null;
   return (
     <Panel
@@ -522,7 +459,7 @@ export function TaskPanel(props: {
       full={goTo === undefined && (!!a.sudoku || !!a.game)}
       theme="task"
     >
-      <p class="ww-tasks__meta">{attemptStatus(a)}</p>
+      {a.gaveUp === true ? null : <p class="ww-tasks__meta">{attemptStatus(a)}</p>}
       {goTo !== undefined ? (
         <p class="ww-place" role="status">
           This task is done {goTo}. Go there and use it (marked "?").
@@ -534,14 +471,18 @@ export function TaskPanel(props: {
           {a.game ? <Minigame key={a.plays ?? 0} run={run} attempt={a} /> : null}
         </>
       )}
+      <UnlockLine run={run} attempt={a} />
       {run.canReplay(a.id) ? (
-        <p>
-          <button type="button" class="computer__button" onClick={() => run.replay(a.id)}>
+        <p class="ww-bottom">
+          <button
+            type="button"
+            class="computer__button ui-button--again mg__big"
+            onClick={() => run.replay(a.id)}
+          >
             Play again
           </button>
         </p>
       ) : null}
-      <UnlockLine run={run} attempt={a} />
     </Panel>
   );
 }
@@ -715,7 +656,9 @@ export function Sudoku({
   );
   return (
     <div class={`ww-sudoku-wrap${backing.class}`} style={backing.style}>
-      {!active && attempt.quality !== undefined ? (
+      {attempt.gaveUp === true ? (
+        <GaveUp />
+      ) : !active && attempt.quality !== undefined ? (
         <GameResult quality={attempt.quality} score={attempt.score} />
       ) : null}
       <HelpButton
@@ -729,13 +672,15 @@ export function Sudoku({
         }}
       />
       <GameWords gameType={s.gameType} />
-      {s.seconds === undefined ? (
-        view
-      ) : (
-        <TimedSudoku run={run} attempt={attempt} seconds={s.seconds} stopped={asking}>
-          {view}
-        </TimedSudoku>
-      )}
+      <DifficultyContext.Provider value={attempt.offer.task.difficulty}>
+        {s.seconds === undefined ? (
+          view
+        ) : (
+          <TimedSudoku run={run} attempt={attempt} seconds={s.seconds} stopped={asking}>
+            {view}
+          </TimedSudoku>
+        )}
+      </DifficultyContext.Provider>
     </div>
   );
 }
@@ -792,7 +737,7 @@ export function SudokuPad(props: {
         <button
           key={n}
           type="button"
-          class="computer__button"
+          class="computer__button ui-button--control"
           disabled={!active}
           onClick={() => {
             props.onPut(n);
@@ -803,7 +748,7 @@ export function SudokuPad(props: {
       ))}
       <button
         type="button"
-        class="computer__button"
+        class="computer__button ui-button--control"
         disabled={!active}
         onClick={() => {
           props.onPut(0);
@@ -813,7 +758,7 @@ export function SudokuPad(props: {
       </button>
       <button
         type="button"
-        class="computer__button ww-offer__accept"
+        class="computer__button ui-button--go"
         disabled={!active || !props.filled}
         onClick={props.onSubmit}
       >

@@ -120,6 +120,8 @@ export interface Offer {
   /** Who it came from: the email's sender or the colleague's name. */
   readonly origin?: string;
   status: "open" | "accepted" | "expired";
+  /** How often the task was abandoned and offered again (SCR-1551). */
+  abandoned?: number;
 }
 
 /** A delivered Inbox message. */
@@ -280,6 +282,8 @@ export interface TaskAttempt {
   previous?: TaskAttempt;
   /** No more replays: a replay was abandoned. */
   closed?: boolean;
+  /** The play given up last was a replay: this is the finished one it started from. */
+  gaveUp?: boolean;
   /** "solved", "failed" (submitted unsuccessful) or "done". */
   outcome?: "solved" | "failed" | "done";
   readonly trivia?: TriviaState;
@@ -2196,8 +2200,10 @@ export class WorkWeekRun {
     if (!offer || !this.canAccept(offerId)) return undefined;
     offer.status = "accepted";
     const a = offer.task.activity;
-    const rng = this.rng(`select:${offerId}`);
-    const puzzle = a.type === "minigame" ? this.pickPuzzle(offer.task, offerId, rng) : {};
+    // A task taken back after Abandon draws a new puzzle.
+    const seed = offer.abandoned ? `${offerId}:again-${String(offer.abandoned)}` : offerId;
+    const rng = this.rng(`select:${seed}`);
+    const puzzle = a.type === "minigame" ? this.pickPuzzle(offer.task, seed, rng) : {};
     const attempt: TaskAttempt = {
       id: offerId,
       offer,
@@ -2238,6 +2244,7 @@ export class WorkWeekRun {
     // One play back is enough to return to.
     const previous = { ...last };
     delete previous.previous;
+    delete previous.gaveUp;
     const seedId = `${attemptId}:${String(plays)}`;
     const attempt: TaskAttempt = {
       id: attemptId,
@@ -2547,9 +2554,22 @@ export class WorkWeekRun {
     const a = this.attemptOf(attemptId);
     if (a?.status !== "active") return;
     this.drop(a);
-    // A replay given up leaves the task as it was finished before, with no further try.
-    if (a.previous) this.attempts.set(attemptId, { ...a.previous, closed: true });
-    else a.status = "abandoned";
+    const act = a.offer.task.activity;
+    const retry = act.type === "minigame" && act.retryAfterAbandon === true;
+    const offer = this.offers.get(attemptId);
+    // A replay given up leaves the task as it was finished before; only a task that may be taken
+    // back (SCR-1551) offers another try.
+    if (a.previous)
+      this.attempts.set(attemptId, {
+        ...a.previous,
+        gaveUp: true,
+        ...(retry ? {} : { closed: true }),
+      });
+    else if (retry && offer?.status === "accepted") {
+      offer.status = "open";
+      offer.abandoned = (offer.abandoned ?? 0) + 1;
+      this.attempts.delete(attemptId);
+    } else a.status = "abandoned";
     this.changed();
   }
 

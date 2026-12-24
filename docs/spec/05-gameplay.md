@@ -173,7 +173,11 @@ Expiry and abandonment pay nothing.
 - **Repeatable minigames** (`repeatable`): the Inbox offer says **Play** and opens the game at once.
   A finished (not abandoned) attempt offers **Play again** (on the offer and in its window) until the deadline and
   before 17:00, with a newly drawn puzzle and shuffle. Each play pays and counts again; while a
-  replay is open the task counts as not finished.
+  replay is open the task counts as not finished. **Abandon** ends the replays and says "Abandoned";
+  what was earned before is kept.
+- **Retry after Abandon** (`retryAfterAbandon`, a minigame): an abandoned attempt is taken back, so
+  the task is offered again (mail and colleague) with a new puzzle; an abandoned replay leaves
+  **Play again**. Not for a task taken in a meeting.
 - **Chains and epics:** a task with `requires` cannot be accepted until those are finished (any
   result). An epic groups tasks; it pays its reward once when all are finished. The list shows an
   epic heading with progress once one of its tasks was accepted, the others as "Locked" or "Open",
@@ -261,9 +265,14 @@ corners free: the player, the minimap, the clock and the side controls stay visi
 dimming. A window wider than tall, on a desktop or a phone held sideways, puts the text and buttons
 in a column beside the board. The time bar stays at the bottom when a window has to scroll.
 
+**Start.** Every game first shows one **Start** button naming the level's difficulty; no seconds or
+counts. A game that can be handed in unfinished has **Submit** (Copier Jam and Calendar Tetris
+included). **Play again** sits centered at the foot of the window.
+
 **Leaving.** Before **Start** the window can be closed. Once a game's clock runs it cannot: it is
-finished or given up. **Abandon** ends it for good; abandoning a replay keeps what was earned before
-and offers no further replay.
+finished or abandoned. **Abandon** (a hold button) ends it for good; abandoning a replay keeps what
+was earned before and offers no further replay. A task with `retryAfterAbandon` (§4) can be taken
+again.
 
 **A world's own words** (`minigameText` in the setup, doc 04): a title and one line for a game,
 shown above its board wherever it is started (mail, colleague, object or meeting). The levels and
@@ -325,17 +334,20 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
   (cold–friendly), power (deferential–dominant), rules (rebel–corporate). One
   award moves each by −10…+10. There are two sources, counted apart.
   - **Test social interaction**, with or without an LLM: at most 3 per colleague per run, shown as
-    gold circles. It asks a three-answer timed question (§4), and the button goes once
+    gold circles after "Social interactions:" in the colleague's dialog. It asks a three-answer timed question (§4), and the button goes once
     the last is used; the chosen answer rolls
     from the colleague's good, okay or poor range, as its `result` says (by chance on the run seed
     when the answers name none), and the colleague's reply to it shows.
   - **AI chat**, with an LLM: one scored chat per colleague per day. A second call scores the
     player's last message as that colleague would and must return exactly four integers in JSON;
     repeats (word overlap ≥ 0.6) are not scored. An all-positive score has its smallest axis set to
-    0; each axis is then held within the lowest to the highest range of that colleague's questions, 0 included (-1..1 where they have none), which the scorer is told; all of it counts. A score that cannot be read, a repeat and a score of nothing are each said in the chat. An all-zero score leaves today's chat open. Once today's chat has counted, one blue circle shows beside any gold ones until the next day; the dialog shows that circle empty until then.
-  - The colleague's dialog lists the results with a row per social capital and a column per
-    interaction, a scored chat headed "Chat" with its day. Only the results are shown, never the range they came from. The character sheet has one row per colleague, all their awards added up, the most
-    recently talked to first.
+    0; each axis is then held within the lowest to the highest range of that colleague's questions, 0 included (-1..1 where they have none), which the scorer is told; all of it counts. A score that cannot be read, a repeat and a score of nothing are each said in the chat. An all-zero score leaves today's chat open. Once today's chat has counted, one blue circle shows beside any gold ones until the next day, over the head and in the dialog. The chat bonus is a secret the player finds: no text in the game, Help! included, tells of it.
+  - The colleague's dialog shows "Gains": a bar per social capital with everything gained or lost
+    with that colleague added up, from the middle to the right or left, the number beside it; a full
+    half stands for 20, or for the largest total if that is more. Only the results are shown, never
+    the range they came from. The character sheet has one row per colleague, all their awards added
+    up with a Total column, the most recently talked to first. Neither shows anything before the
+    first award.
   - The People directory has quick filters: All, Skill, Vibe, Power and Rules. A filter lists the
     people whose type stands for that capital; neutral types and people not met yet are left out.
 
@@ -424,6 +436,10 @@ opens, does not count. Nothing needs configuring.
 The task list offers both ([how the planner decides](autoplay.md)). Auto play walks and does each step toward the day's
 objectives, leaving other work alone, until the player moves or clicks; the day results still wait for the player. Its first start in a run asks to confirm,
 because EP and PP from that run are not recorded. A hint says the next step, marks the place and shares the help cooldown.
+
+The task list stays open for a hint. The hint pops up over it (OK or Esc puts it away), and the rows
+it is about flash until the list is closed or the task is no longer open; the filters go back to
+Open so that they can be seen. A step with no row of its own, such as a work talk, only pops up.
 
 ## 14. Character sheet
 

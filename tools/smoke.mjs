@@ -64,7 +64,7 @@ const begin = async (name) => {
   }
 };
 // "previous step > dialog name" pairs that are meant to carry over into the next step.
-const CARRIED = new Set(["full world test > Welcome", "click a colleague > Devon Hale"]);
+const CARRIED = new Set(["full world test > Welcome", "click a colleague > Work talk: Devon Hale"]);
 const shot = async (name) => {
   await page.screenshot({ path: join(OUT, `${name}.png`) });
   console.log(`ok  ${name}`);
@@ -330,13 +330,13 @@ try {
     await page.getByTestId("question-continue").click();
   }
   await page
-    .getByTestId("social-count")
-    .getByText("No more questions this run")
+    .getByTestId("social-dots")
+    .and(page.getByLabel("3 of 3"))
     .waitFor({ timeout: TIMEOUT });
   if ((await test.count()) !== 0) throw new Error("Test social interaction still shown after 3");
-  // One column per interaction, after the capital's name.
-  const rolls = (await page.getByTestId("social-rolls").locator("thead th").count()) - 1;
-  if (rolls !== 3) throw new Error(`expected 3 social rolls, saw ${String(rolls)}`);
+  // A bar for each social capital with what the three answers added up to.
+  const gains = await page.getByTestId("social-gains").locator("[data-axis]").count();
+  if (gains !== 4) throw new Error(`expected 4 gain bars, saw ${String(gains)}`);
   if ((await page.getByTestId("social-hud").getByRole("meter").count()) !== 4) {
     throw new Error("the HUD does not show four social capital bars");
   }
@@ -358,6 +358,20 @@ try {
   await shot("3g2-character-sheet-social");
   await page.keyboard.press("Escape");
   await sheet.waitFor({ state: "detached", timeout: TIMEOUT });
+
+  await begin("hint");
+  // A hint pops up over the task list, which stays open (SCR-1563).
+  await page.keyboard.press("t");
+  const list = page.getByRole("dialog", { name: "Tasks" });
+  await list.getByTestId("help-button").click();
+  await list.getByTestId("help-confirm").click();
+  await page.getByTestId("task-hint").waitFor({ timeout: TIMEOUT });
+  await shot("3g2-hint");
+  await page.keyboard.press("Escape");
+  await page.getByTestId("task-hint").waitFor({ state: "detached", timeout: TIMEOUT });
+  await list.waitFor({ timeout: TIMEOUT });
+  await page.keyboard.press("Escape");
+  await list.waitFor({ state: "detached", timeout: TIMEOUT });
 
   await begin("first person");
   // The eye button switches to first person at head height (SCR-049): S backs away from Devon

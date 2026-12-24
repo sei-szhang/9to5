@@ -1,0 +1,239 @@
+{
+  "format": "9to5-task-bank",
+  "version": 1,
+  "id": "video-game-trivia-tasks",
+  "epics": [
+    {
+      "id": "arcade-room",
+      "name": "The Arcade",
+      "description": "Answer everyone in The Arcade.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-level-select"
+        ]
+      }
+    },
+    {
+      "id": "level-select-room",
+      "name": "The Level Select",
+      "description": "Answer everyone in The Level Select.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-tavern"
+        ]
+      }
+    },
+    {
+      "id": "tavern-room",
+      "name": "The Tavern",
+      "description": "Answer everyone in The Tavern."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "arcade-classics-quiz",
+      "title": "Arcade classics",
+      "description": "One question on arcade classics.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "arcade",
+          "subcategoryId": "arcade-classics",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "arcade-room"
+    },
+    {
+      "id": "early-consoles-quiz",
+      "title": "Early consoles",
+      "description": "One question on early consoles.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "arcade",
+          "subcategoryId": "early-consoles",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "arcade-room"
+    },
+    {
+      "id": "arcade-boss",
+      "title": "Boss: The Arcade",
+      "description": "The boss question of The Arcade.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "arcade",
+          "subcategoryId": "arcade-boss",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 2,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "arcade-room",
+      "requires": [
+        "arcade-classics-quiz",
+        "early-consoles-quiz"
+      ]
+    },
+    {
+      "id": "platformers-quiz",
+      "title": "Platformers",
+      "description": "One question on platformers.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "level-select",
+          "subcategoryId": "platformers",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "level-select-room"
+    },
+    {
+      "id": "action-quiz",
+      "title": "Action games",
+      "description": "One question on action games.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "level-select",
+          "subcategoryId": "action",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "level-select-room"
+    },
+    {
+      "id": "level-select-boss",
+      "title": "Boss: The Level Select",
+      "description": "The boss question of The Level Select.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "level-select",
+          "subcategoryId": "level-boss",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 2,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "level-select-room",
+      "requires": [
+        "platformers-quiz",
+        "action-quiz"
+      ]
+    },
+    {
+      "id": "rpg-quiz",
+      "title": "Role-playing games",
+      "description": "One question on role-playing games.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "tavern",
+          "subcategoryId": "rpg",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "tavern-room"
+    },
+    {
+      "id": "online-quiz",
+      "title": "Online games",
+      "description": "One question on online games.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "tavern",
+          "subcategoryId": "online",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "tavern-room"
+    },
+    {
+      "id": "tavern-boss",
+      "title": "Boss: The Tavern",
+      "description": "The boss question of The Tavern.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "tavern",
+          "subcategoryId": "tavern-boss",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 2,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "tavern-room",
+      "requires": [
+        "rpg-quiz",
+        "online-quiz"
+      ]
+    }
+  ]
+}

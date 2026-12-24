@@ -1,0 +1,96 @@
+{
+  "format": "9to5-people-bank",
+  "version": 1,
+  "id": "fst-npcs",
+  "personalities": [
+    {
+      "id": "driver",
+      "label": "Driver",
+      "capital": "power"
+    },
+    {
+      "id": "auditor",
+      "label": "Auditor",
+      "capitals": [
+        "skill",
+        "rules"
+      ]
+    },
+    {
+      "id": "keeper",
+      "label": "Keeper",
+      "capital": "rules"
+    }
+  ],
+  "people": [
+    {
+      "id": "devon",
+      "name": "Devon Hale",
+      "title": "Delivery lead",
+      "personalityId": "driver",
+      "person": {
+        "top": "long-shirt",
+        "bottom": "pants",
+        "bottomColor": "#8a8f98",
+        "height": "tall",
+        "size": "large",
+        "skinColor": "#c68642",
+        "clothingColor": "#C46A39",
+        "hair": true,
+        "hairColor": "#2b1b12",
+        "face": "happy"
+      }
+    },
+    {
+      "id": "mira",
+      "name": "Mira Chen",
+      "title": "Quality engineer",
+      "personalityId": "auditor",
+      "person": {
+        "top": "suit",
+        "bottom": "pants",
+        "bottomColor": "#5a2f2f",
+        "height": "short",
+        "size": "small",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#4C78B8",
+        "hair": false,
+        "hairColor": "#000000",
+        "face": "neutral"
+      }
+    },
+    {
+      "id": "sam",
+      "name": "Sam Ortiz",
+      "title": "Facilities coordinator",
+      "personalityId": "auditor",
+      "person": {
+        "top": "hoodie",
+        "bottom": "long-skirt",
+        "bottomColor": "#1f4d3a",
+        "height": "medium",
+        "size": "medium",
+        "skinColor": "#8d5524",
+        "clothingColor": "#5B8C5A",
+        "hair": true,
+        "hairColor": "#d9b45a",
+        "face": "sad"
+      }
+    },
+    {
+      "id": "theo",
+      "name": "Theo Brandt",
+      "title": "Mail clerk",
+      "personalityId": "keeper",
+      "person": {
+        "top": "dress",
+        "height": "tall",
+        "size": "medium",
+        "skinColor": "#f1c27d",
+        "clothingColor": "#3B6EA5",
+        "hair": false,
+        "face": "neutral"
+      }
+    }
+  ]
+}

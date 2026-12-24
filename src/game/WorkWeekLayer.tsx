@@ -74,9 +74,10 @@ const BADGE_LABEL: Readonly<Record<BadgeKind, string>> = {
 export type WorkWeekNotify = (kind: EventKind, text: string, action?: NotifyAction) => void;
 
 /** The text of a task-completion notification: outcome and the EP and PP it earned (SCR-039). */
-export function rewardNotice(a: TaskAttempt): string {
+export function rewardNotice(a: TaskAttempt, challenge = false): string {
   const { title, reward } = a.offer.task;
-  if (a.offer.source === "object") return `${title}: +${String(reward.ep)} EP.`;
+  // A Challenge pays its PP at the end, so only EP is named here.
+  if (a.offer.source === "object" || challenge) return `${title}: +${String(reward.ep)} EP.`;
   const pp = basePp(reward, a.score ?? a.quality ?? 0);
   const earned = `${String(reward.ep)} EP, ${String(pp)} PP`;
   if (a.outcome === "failed") return `${title}: submitted, not solved. Earned ${earned}.`;
@@ -133,9 +134,11 @@ export function openedNotice(t: TaskDefinition, where: string): string {
 
 /** The text of the notification when the last task of an epic is finished (SCR-242). */
 export function epicNotice(e: EpicDefinition): string {
-  const reward = e.reward
-    ? ` Epic reward: ${String(e.reward.ep)} EP, ${String(e.reward.pp)} PP.`
-    : "";
+  // An epic may only open a door: then there is no reward to name.
+  const reward =
+    e.reward && (e.reward.ep > 0 || e.reward.pp > 0)
+      ? ` Epic reward: ${String(e.reward.ep)} EP, ${String(e.reward.pp)} PP.`
+      : "";
   return `Epic complete: ${e.name}.${reward}`;
 }
 
@@ -208,7 +211,8 @@ export function workWeekApps(
       badge: run.unread(),
       render: () => <InboxApp run={run} onPlay={onPlay} />,
     },
-    leaveWork,
+    // A Challenge has no workday to leave (SCR-1630).
+    ...(run.challenge ? [] : [leaveWork]),
   ];
 }
 
@@ -323,10 +327,14 @@ function useBelowMinimum(
   dayOver: boolean,
   end: () => void,
 ): void {
-  const reading = modal?.t === "npc" || modal?.t === "meeting";
+  // A Challenge is also played from a task's window and the task list: their answers stay up too.
+  const reading =
+    modal?.t === "npc" ||
+    modal?.t === "meeting" ||
+    (run.challenge !== undefined && (modal?.t === "task" || modal?.t === "tasks"));
   useEffect(() => {
-    if (run.belowMinimum && !reading && !dayOver) end();
-  }, [run.belowMinimum, reading, dayOver]);
+    if (run.over && !reading && !dayOver) end();
+  }, [run.over, reading, dayOver]);
 }
 
 /** The dialogs of things in the building: an object with a game, a picture, a new find. */
@@ -591,7 +599,7 @@ function useNotifications(
         send.current("info", checkInNotice(report));
       }),
       run.onCompleted((a) => {
-        send.current("reward", rewardNotice(a));
+        send.current("reward", rewardNotice(a, run.challenge !== undefined));
       }),
       run.onTaskOpened((t) => {
         send.current("reward", openedNotice(t, run.whereToGet(t)));

@@ -2,6 +2,7 @@ import { upgradeAxisNames } from "../../workweek";
 import { parseJson } from "./bundled";
 import floorExampleText from "../../../docs/blueprint-spec/schema-example.json?raw";
 import bestPractices from "../../../docs/world-designs/best-practices.md?raw";
+import challengeBrief from "../../../docs/world-designs/challenge-brief.md?raw";
 import { fileInstructions, worldInstructions } from "./ai-prompts";
 import { PACKAGE_FORMAT } from "../../workweek";
 import { bundledFolder } from "./bundled";
@@ -137,6 +138,7 @@ function wholePack(files: ReadonlyMap<string, string>): AiPack {
   const instructions = worldInstructions(writingOrder());
   entries.set("INSTRUCTIONS.md", entry("INSTRUCTIONS.md", instructions));
   entries.set("BEST-PRACTICES.md", entry("BEST-PRACTICES.md", bestPractices));
+  entries.set("CHALLENGE.md", entry("CHALLENGE.md", challengeBrief));
   return {
     zipName: "9to5-create-from-ai-world.zip",
     entries: [...entries.values()],

@@ -1,0 +1,31 @@
+{
+  "format": "9to5-decoration-bank",
+  "version": 2,
+  "id": "video-game-trivia-finishes",
+  "presets": [
+    {
+      "id": "hall-gray",
+      "label": "Hall gray",
+      "floorColor": "#8C8C8C",
+      "wallColor": "#F4F4F4"
+    },
+    {
+      "id": "arcade-night",
+      "label": "Arcade night",
+      "floorColor": "#3B3560",
+      "wallColor": "#D9D2F2"
+    },
+    {
+      "id": "level-sky",
+      "label": "Level sky",
+      "floorColor": "#6FA35B",
+      "wallColor": "#CFE6FA"
+    },
+    {
+      "id": "tavern-wood",
+      "label": "Tavern wood",
+      "floorColor": "#7A5537",
+      "wallColor": "#F1E3CB"
+    }
+  ]
+}

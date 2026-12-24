@@ -1,0 +1,22 @@
+{
+  "format": "9to5-image-bank",
+  "version": 1,
+  "id": "video-game-trivia-images",
+  "images": [
+    {
+      "id": "sign-arcade",
+      "label": "The Arcade",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 100\"><rect width=\"320\" height=\"100\" rx=\"12\" fill=\"#201a40\"/><rect x=\"8\" y=\"8\" width=\"304\" height=\"84\" rx=\"8\" fill=\"none\" stroke=\"#ffd23f\" stroke-width=\"4\"/><text x=\"160\" y=\"62\" font-family=\"monospace\" font-size=\"32\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffd23f\">THE ARCADE</text></svg>"
+    },
+    {
+      "id": "sign-level-select",
+      "label": "Level Select",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 100\"><rect width=\"320\" height=\"100\" rx=\"12\" fill=\"#1f5f9e\"/><rect x=\"8\" y=\"8\" width=\"304\" height=\"84\" rx=\"8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"4\"/><text x=\"160\" y=\"62\" font-family=\"monospace\" font-size=\"32\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">LEVEL SELECT</text></svg>"
+    },
+    {
+      "id": "sign-tavern",
+      "label": "The Tavern",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 100\"><rect width=\"320\" height=\"100\" rx=\"12\" fill=\"#4a2c17\"/><rect x=\"8\" y=\"8\" width=\"304\" height=\"84\" rx=\"8\" fill=\"none\" stroke=\"#f2d9a0\" stroke-width=\"4\"/><text x=\"160\" y=\"62\" font-family=\"monospace\" font-size=\"32\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#f2d9a0\">THE TAVERN</text></svg>"
+    }
+  ]
+}

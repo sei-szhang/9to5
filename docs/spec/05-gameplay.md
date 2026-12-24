@@ -57,6 +57,26 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
 - Explored rooms, open doors and the like reset as follows: doors close each morning; explored maps
   and unlocked locks last for the run.
 
+### Challenge scenarios
+
+A scenario with a `challenge` field (doc 04) is a test with a few lives, played in one sitting.
+
+- **No day clock.** The time stays at 9:00 and the clock bar is not shown, so nothing expires.
+- **Quiz NPCs.** An NPC's task has no offer to accept and no deadline: the dialog (titled **Quiz**)
+  has **Start**, which asks the question or opens the minigame.
+- **Misses.** A wrong answer, a timer that runs out (no answer is picked), a minigame not solved and
+  **Abandon** each take `missCost` Reputation. An abandoned task counts as answered, so its room
+  can still be finished.
+- **None of:** Help, perks, hints, auto play, the social test, the AI chat bonus, Leave Work.
+- **Fresh questions.** Each attempt, **Try again** included, draws anew, asks none twice in a run
+  while the pool lasts, and puts the answers in a new order.
+- **The end.** Below the minimum the run is over and scores nothing. Finishing `finalTask` with a
+  life left wins: PP is paid once (`pp.max` less `pp.perMiss` for each miss), and tasks pay none.
+  Either way the results open when the dialog is closed, with no walk back to the computer. They
+  show rooms (epics) finished, right answers, misses, PP and the EP banked, with **Try again** and
+  **End run**. Only a win beats the scenario.
+- The start popup says how many misses are allowed, in place of the day and the first-time hint.
+
 ## 2. Scores
 
 | Score | Rule | Kept after the run |

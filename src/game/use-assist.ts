@@ -147,7 +147,8 @@ function useAutoPlay(
 /** Runs auto play on the live session and keeps the current hint. */
 export function useAssist(props: AssistProps): Assistance {
   const { world, run } = props;
-  const plan = useWeekPlan(world, props.seed);
+  // A Challenge has no auto play or hints, so there is nothing to plan.
+  const plan = useWeekPlan(world?.scenario?.challenge ? undefined : world, props.seed);
   const screen = useRef(props.screen);
   screen.current = props.screen;
   const [active, setActive] = useState(false);

@@ -1,0 +1,108 @@
+{
+  "format": "9to5-scenarios",
+  "version": 3,
+  "id": "video-game-trivia-scenarios",
+  "scenarios": [
+    {
+      "id": "contender",
+      "title": "Contender",
+      "difficulty": "easy",
+      "startRoom": {
+        "floorId": "f1-hall",
+        "spaceId": "f1-entrance"
+      },
+      "minReputation": 30,
+      "challenge": {
+        "missCost": 10,
+        "finalTask": "tavern-boss",
+        "pp": {
+          "max": 100,
+          "perMiss": 25
+        }
+      },
+      "intro": {
+        "background": "Three rooms of video game trivia. Answer both players in a room, then its master's boss question opens the next door.",
+        "role": "You are {player}, the challenger.",
+        "goal": "Reach the end. You can miss twice; the third miss ends the run."
+      },
+      "config": {
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "access": "cfg/access.json",
+        "pictures": "cfg/pictures.json",
+        "sounds": "cfg/sounds.json"
+      }
+    },
+    {
+      "id": "expert",
+      "title": "Expert",
+      "difficulty": "medium",
+      "startRoom": {
+        "floorId": "f1-hall",
+        "spaceId": "f1-entrance"
+      },
+      "minReputation": 40,
+      "challenge": {
+        "missCost": 10,
+        "finalTask": "tavern-boss",
+        "pp": {
+          "max": 150,
+          "perMiss": 50
+        }
+      },
+      "intro": {
+        "background": "Three rooms of video game trivia. Answer both players in a room, then its master's boss question opens the next door.",
+        "role": "You are {player}, the challenger.",
+        "goal": "Reach the end. You can miss once; the second miss ends the run."
+      },
+      "config": {
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "access": "cfg/access.json",
+        "pictures": "cfg/pictures.json",
+        "sounds": "cfg/sounds.json"
+      },
+      "requires": "contender"
+    },
+    {
+      "id": "sudden-death",
+      "title": "Sudden death",
+      "difficulty": "hard",
+      "startRoom": {
+        "floorId": "f1-hall",
+        "spaceId": "f1-entrance"
+      },
+      "minReputation": 50,
+      "challenge": {
+        "missCost": 10,
+        "finalTask": "tavern-boss",
+        "pp": {
+          "max": 200,
+          "perMiss": 0
+        }
+      },
+      "intro": {
+        "background": "Three rooms of video game trivia. Answer both players in a room, then its master's boss question opens the next door.",
+        "role": "You are {player}, the challenger.",
+        "goal": "Reach the end without a single miss."
+      },
+      "config": {
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "access": "cfg/access.json",
+        "pictures": "cfg/pictures.json",
+        "sounds": "cfg/sounds.json"
+      },
+      "requires": "expert"
+    }
+  ]
+}

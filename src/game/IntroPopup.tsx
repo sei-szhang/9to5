@@ -15,6 +15,8 @@ export function IntroPopup(props: {
   readonly title: string;
   /** The first day's objectives, when the first day has some (SCR-531). */
   readonly objectives?: DayReport | undefined;
+  /** A Challenge's misses that can be survived; it has no day or first-time help to name. */
+  readonly lives?: number | undefined;
   readonly onClose: () => void;
 }): JSX.Element {
   const dialog = useStartPopupKeys(props.onClose);
@@ -29,16 +31,20 @@ export function IntroPopup(props: {
         aria-label="Welcome"
       >
         <h2>{props.title}</h2>
-        <p class="intro__day">{weekdayName(0)}</p>
+        <p class="intro__day">
+          {props.lives === undefined ? weekdayName(0) : livesText(props.lives)}
+        </p>
         {props.objectives ? (
           <section class="intro__section">
             <ObjectiveList report={props.objectives} view="asked" />
             <p>Miss them and the run ends at 17:00.</p>
           </section>
         ) : null}
-        <p class="intro__hint" data-testid="intro-hint">
-          {FIRST_TIME_HINT}
-        </p>
+        {props.lives === undefined ? (
+          <p class="intro__hint" data-testid="intro-hint">
+            {FIRST_TIME_HINT}
+          </p>
+        ) : null}
         <div class="play__pause-actions">
           <Button variant="primary" onClick={props.onClose}>
             Start <kbd>Esc</kbd>
@@ -47,4 +53,9 @@ export function IntroPopup(props: {
       </div>
     </div>
   );
+}
+
+function livesText(misses: number): string {
+  if (misses === 0) return "No misses allowed";
+  return misses === 1 ? "1 miss allowed" : `${String(misses)} misses allowed`;
 }

@@ -391,6 +391,8 @@ export interface Earning {
  * Opaque to callers: pass it back to {@link WorkWeekRun.restore} of the same world.
  */
 export interface RunSnapshot {
+  readonly misses?: number;
+  readonly won?: boolean;
   readonly inventory?: InventoryEntry[];
   readonly entered?: Set<string>;
   readonly helpFullAt?: number;
@@ -637,6 +639,12 @@ export class WorkWeekRun {
   private readonly talked = new Set<string>();
   /** Social questions given up, by NPC. */
   private readonly socialSkips = new Map<string, number>();
+  /** Misses of a Challenge run so far (SCR-1630). */
+  misses = 0;
+  /** True once a Challenge's final task was finished with a life left. */
+  won = false;
+  /** Counts restores, so that a Challenge tried again draws new questions. */
+  private round = 0;
   /** Help boost (probability points, 0.05 to 0.25) on today's prompt, by `npc/day`. */
   private readonly promptBoost = new Map<string, number>();
   private readonly ambientCount = new Map<string, number>();
@@ -1136,6 +1144,40 @@ export class WorkWeekRun {
   /** Help cooldown in in-game minutes (the scenario's `helpCooldownHours`, default 2 h). */
   readonly helpCooldownMinutes: number;
 
+  /** The rules of a Challenge scenario (SCR-1630); undefined otherwise. */
+  get challenge(): ScenarioRules["challenge"] {
+    return this.scenarioRules.challenge;
+  }
+
+  /** How many more misses a Challenge survives; undefined elsewhere. */
+  get spareMisses(): number | undefined {
+    const c = this.challenge;
+    if (!c) return undefined;
+    return Math.max(0, Math.floor((this.reputation - this.minReputation) / c.missCost));
+  }
+
+  /** True once nothing more can be played: the run is lost, or a Challenge is won. */
+  get over(): boolean {
+    return this.lost || this.won;
+  }
+
+  /** A miss of a Challenge costs a life's worth of Reputation; elsewhere nothing happens. */
+  private miss(): void {
+    const c = this.challenge;
+    if (!c) return;
+    this.misses += 1;
+    this.changeReputation(-c.missCost);
+  }
+
+  /** Wins a Challenge when `task` was its last: pays the PP, once. */
+  private winWith(task: TaskDefinition): void {
+    const c = this.challenge;
+    if (!c || this.over || task.id !== c.finalTask) return;
+    this.won = true;
+    const pp = Math.max(0, c.pp.max - c.pp.perMiss * this.misses);
+    this.earnings.push({ day: this.today().day, ep: 0, pp, source: "challenge" });
+  }
+
   /** True when the run has this perk (SCR-1290). */
   hasPerk(id: PerkId): boolean {
     return this.scenarioRules.perks?.includes(id) ?? false;
@@ -1210,7 +1252,13 @@ export class WorkWeekRun {
     const ready = Math.max(0, charges);
     const used = this.helpCharges - ready;
     const recharge = Array.from({ length: used }, (_, i) => refilling - (used - 1 - i) * cd);
-    return { ready: ready > 0, minutesLeft, uses: this.helpUses, charges: ready, recharge };
+    return {
+      ready: ready > 0 && !this.challenge,
+      minutesLeft,
+      uses: this.helpUses,
+      charges: ready,
+      recharge,
+    };
   }
 
   /** A hint about what to do next costs a help: false (nothing spent) while it cools down. */
@@ -1286,9 +1334,10 @@ export class WorkWeekRun {
 
   /**
    * The answer picked when a question's time runs out: any of those still open, by chance. A
-   * challenge will count a timeout as a miss instead, by picking none here.
+   * Challenge picks none, so that running out of time is a miss (SCR-1630).
    */
   timeoutChoice(event: string, choiceIds: readonly string[]): string | undefined {
+    if (this.challenge) return undefined;
     return sample(choiceIds, 1, this.rng(`timeout:${event}`))[0];
   }
 
@@ -1371,6 +1420,7 @@ export class WorkWeekRun {
     const rules = rulesOf(g.gameType);
     const typed = answer as Answers[MinigameType];
     const quality = rules.score(g.level, typed, g.helped);
+    if (quality < 1 && a.offer.source !== "object") this.miss();
     const outcome = quality === 1 ? "solved" : quality === 0 ? "failed" : "done";
     const care = rules.care?.(g.level, typed, g.helped) ?? 1;
     this.finish(a, quality, outcome, gameScore(quality * care, used));
@@ -1528,6 +1578,8 @@ export class WorkWeekRun {
       choices: this.choices,
       lowReputation: this.lowReputation,
       lost: this.lost,
+      misses: this.misses,
+      won: this.won,
       helpByDay: this.helpByDay,
       helpFullAt: this.helpFullAt,
       teleportReady: this.teleportReady,
@@ -1541,6 +1593,7 @@ export class WorkWeekRun {
   /** Puts the run back to a {@link snapshot}; the snapshot itself stays reusable. */
   restore(snapshot: RunSnapshot): void {
     const s = structuredClone(snapshot);
+    this.restoreChallenge(s);
     const refill = <K, V>(into: Map<K, V>, from: Map<K, V>): void => {
       into.clear();
       for (const [k, v] of from) into.set(k, v);
@@ -1583,6 +1636,13 @@ export class WorkWeekRun {
     this.lastStatus.clear();
     this.syncMeetings(false);
     this.changed();
+  }
+
+  /** Puts back a Challenge's misses; the next draws of questions are new ones. */
+  private restoreChallenge(s: RunSnapshot): void {
+    this.round += 1;
+    this.misses = s.misses ?? 0;
+    this.won = s.won ?? false;
   }
 
   /** Puts back the Help and teleport cooldowns, Second Wind and whether the run is lost. */
@@ -2260,15 +2320,37 @@ export class WorkWeekRun {
     return attempt;
   }
 
-  private pickTrivia(task: TaskDefinition, rng: Rng): TriviaState {
+  /** A Challenge's pool: without the questions this run has asked, while enough are left. */
+  private freshPool(pool: readonly string[], count: number): readonly string[] {
+    const asked = new Set(
+      [...this.attempts.values()].flatMap((x) => x.trivia?.questions.map((q) => q.id) ?? []),
+    );
+    const fresh = pool.filter((id) => !asked.has(id));
+    return fresh.length >= count ? fresh : pool;
+  }
+
+  private pickTrivia(task: TaskDefinition, taskRng: Rng): TriviaState {
     const a = task.activity;
-    const pool = triviaPool(this.files, task);
+    let rng = taskRng;
+    let pool = triviaPool(this.files, task);
+    if (this.challenge) {
+      // New draws every time the run is tried again.
+      rng = this.rng(`challenge:${task.id}:${String(this.round)}`);
+      pool = this.freshPool(
+        pool,
+        a.type === "trivia" && a.selection.mode === "draw" ? a.selection.count : 0,
+      );
+    }
     const ids =
       a.type === "trivia" && a.selection.mode === "draw"
         ? sample(pool, a.selection.count, rng)
         : pool;
     const byId = new Map(this.files.triviaBank.questions.map((q) => [q.id, q]));
-    const questions = ids.flatMap((id) => byId.get(id) ?? []);
+    const drawn = ids.flatMap((id) => byId.get(id) ?? []);
+    // A Challenge also mixes the answers, so that their place tells nothing.
+    const questions = this.challenge
+      ? drawn.map((q) => ({ ...q, choices: sample(q.choices, q.choices.length, rng) }))
+      : drawn;
     const eliminated: Record<string, string[]> = {};
     if (this.hasPerk("process-of-elimination")) {
       for (const q of questions) {
@@ -2494,12 +2576,14 @@ export class WorkWeekRun {
     this.earnings.push({
       day: this.today().day,
       ep: reward.ep,
-      pp: basePp(reward, score ?? quality),
+      // A Challenge pays its PP once, on winning.
+      pp: this.challenge ? 0 : basePp(reward, score ?? quality),
       source: a.id,
     });
     // Doors and floors only open for a fully right result (SCR-330).
     const unlocked = quality === 1 ? this.access.unlock(reward.unlock ?? []) : undefined;
     const epic = this.completeEpic(a);
+    this.winWith(a.offer.task);
     this.changed();
     for (const fn of this.completedListeners) fn(a);
     this.announce(unlocked);
@@ -2517,6 +2601,7 @@ export class WorkWeekRun {
     const q = a.trivia.questions.find((x) => x.id === questionId);
     if (!q) return undefined;
     a.trivia.answers[questionId] = choiceId;
+    if (q.correctChoiceId !== choiceId) this.miss();
     const qs = a.trivia.questions;
     if (qs.every((x) => a.trivia?.answers[x.id] !== undefined)) {
       const right = qs.filter((x) => a.trivia?.answers[x.id] === x.correctChoiceId).length;
@@ -2544,6 +2629,7 @@ export class WorkWeekRun {
     const solved = isSolved(a.sudoku.board);
     const { seconds, elapsed = 0 } = a.sudoku;
     const quality = solved ? 1 : 0;
+    if (!solved && a.offer.source !== "object") this.miss();
     const used = seconds ? elapsed / seconds : 0;
     this.finish(a, quality, solved ? "solved" : "failed", gameScore(quality, used));
     return solved ? "solved" : "failed";
@@ -2553,6 +2639,10 @@ export class WorkWeekRun {
   abandon(attemptId: string): void {
     const a = this.attemptOf(attemptId);
     if (a?.status !== "active") return;
+    if (this.challenge && a.offer.source !== "object") {
+      this.giveUp(a);
+      return;
+    }
     this.drop(a);
     const act = a.offer.task.activity;
     const retry = act.type === "minigame" && act.retryAfterAbandon === true;
@@ -2571,6 +2661,24 @@ export class WorkWeekRun {
       this.attempts.delete(attemptId);
     } else a.status = "abandoned";
     this.changed();
+  }
+
+  /**
+   * A Challenge's Abandon: each question left is a miss, and the task still counts as answered, so
+   * that its room can be finished (SCR-1630).
+   */
+  private giveUp(a: TaskAttempt): void {
+    let right = 0;
+    for (const q of a.trivia?.questions ?? []) {
+      const given = a.trivia?.answers[q.id];
+      if (given === q.correctChoiceId) right += 1;
+      if (!a.trivia || given !== undefined) continue;
+      a.trivia.answers[q.id] = "";
+      this.miss();
+    }
+    if (!a.trivia) this.miss();
+    this.drop(a);
+    this.finish(a, a.trivia ? right / a.trivia.questions.length : 0, "failed");
   }
 
   // --- Pictures (SCR-550) ---
@@ -3073,7 +3181,8 @@ export class WorkWeekRun {
 
   /** True while an AI chat with this NPC can still be scored today. */
   canAwardSocial(npcId: string): boolean {
-    return !this.chatScoredToday(npcId);
+    // A Challenge has no chat bonus.
+    return !this.challenge && !this.chatScoredToday(npcId);
   }
 
   /** The person and personality behind an NPC, for their social capital ranges. */

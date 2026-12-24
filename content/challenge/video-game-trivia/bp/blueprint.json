@@ -1,0 +1,254 @@
+{
+  "format": "9to5-blueprint",
+  "version": 2,
+  "building": {
+    "id": "fb-video-game-trivia",
+    "name": "Trivia hall",
+    "units": "m",
+    "scale": {
+      "method": "dimension",
+      "estimated": false,
+      "notes": "Synthetic 36 m by 8 m hall: four rooms in a row."
+    },
+    "wallHeightM": 3.0,
+    "floorToFloorM": 3.6
+  },
+  "floors": [
+    {
+      "id": "f1-hall",
+      "name": "Trivia hall",
+      "level": 1,
+      "elevationM": 0,
+      "wallHeightM": 3.0,
+      "walls": [
+        {
+          "id": "f1-outer",
+          "kind": "exterior",
+          "thicknessM": 0.25,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              36,
+              0
+            ],
+            [
+              36,
+              8
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-6",
+          "kind": "interior",
+          "points": [
+            [
+              6,
+              0
+            ],
+            [
+              6,
+              8
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-16",
+          "kind": "interior",
+          "points": [
+            [
+              16,
+              0
+            ],
+            [
+              16,
+              8
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-26",
+          "kind": "interior",
+          "points": [
+            [
+              26,
+              0
+            ],
+            [
+              26,
+              8
+            ]
+          ]
+        }
+      ],
+      "spaces": [
+        {
+          "id": "f1-entrance",
+          "kind": "room",
+          "name": "Entrance",
+          "label": "Entrance",
+          "type": "office",
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              0,
+              8
+            ]
+          ]
+        },
+        {
+          "id": "f1-arcade",
+          "kind": "room",
+          "name": "The Arcade",
+          "label": "The Arcade",
+          "type": "office",
+          "polygon": [
+            [
+              6,
+              0
+            ],
+            [
+              16,
+              0
+            ],
+            [
+              16,
+              8
+            ],
+            [
+              6,
+              8
+            ]
+          ]
+        },
+        {
+          "id": "f1-level-select",
+          "kind": "room",
+          "name": "The Level Select",
+          "label": "The Level Select",
+          "type": "office",
+          "polygon": [
+            [
+              16,
+              0
+            ],
+            [
+              26,
+              0
+            ],
+            [
+              26,
+              8
+            ],
+            [
+              16,
+              8
+            ]
+          ]
+        },
+        {
+          "id": "f1-tavern",
+          "kind": "room",
+          "name": "The Tavern",
+          "label": "The Tavern",
+          "type": "office",
+          "polygon": [
+            [
+              26,
+              0
+            ],
+            [
+              36,
+              0
+            ],
+            [
+              36,
+              8
+            ],
+            [
+              26,
+              8
+            ]
+          ]
+        }
+      ],
+      "connections": [
+        {
+          "id": "f1-door-arcade",
+          "kind": "door",
+          "at": [
+            6,
+            4
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-entrance",
+            "f1-arcade"
+          ]
+        },
+        {
+          "id": "f1-door-level-select",
+          "kind": "door",
+          "at": [
+            16,
+            4
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-arcade",
+            "f1-level-select"
+          ]
+        },
+        {
+          "id": "f1-door-tavern",
+          "kind": "door",
+          "at": [
+            26,
+            4
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-level-select",
+            "f1-tavern"
+          ]
+        }
+      ],
+      "obstacles": [],
+      "voids": [],
+      "pois": []
+    }
+  ],
+  "connectors": [],
+  "starts": [
+    {
+      "floor": "f1-hall",
+      "at": [
+        3,
+        4
+      ],
+      "name": "Entrance"
+    }
+  ],
+  "uncertain": []
+}

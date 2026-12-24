@@ -1,0 +1,88 @@
+{
+  "format": "9to5-task-bank",
+  "version": 1,
+  "id": "test-challenge-tasks",
+  "epics": [
+    {
+      "id": "room",
+      "name": "The office",
+      "description": "Answer everyone.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-copy"
+        ]
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "quiz",
+      "title": "A sum",
+      "description": "A sum.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "test",
+          "subcategoryId": "sums",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "room"
+    },
+    {
+      "id": "game",
+      "title": "Jam the copier free",
+      "description": "Clear the jam.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "copier-jam",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "room"
+    },
+    {
+      "id": "boss",
+      "title": "Boss question",
+      "description": "Boss question.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "test",
+          "subcategoryId": "products",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "room",
+      "requires": [
+        "quiz",
+        "game"
+      ]
+    }
+  ]
+}

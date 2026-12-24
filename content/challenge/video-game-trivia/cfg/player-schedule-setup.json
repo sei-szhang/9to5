@@ -1,0 +1,13 @@
+{
+  "format": "9to5-player-schedule-setup",
+  "version": 1,
+  "id": "video-game-trivia-schedule",
+  "days": [
+    {
+      "day": "mon",
+      "emails": [],
+      "meetingsToSelect": 0,
+      "meetingCandidates": []
+    }
+  ]
+}

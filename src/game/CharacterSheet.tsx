@@ -129,7 +129,8 @@ export function CharacterSheet(props: {
 }
 
 /** The run's help charges, or one ready one without a run. */
-function RunHelp({ run }: { readonly run: WorkWeekRun | undefined }): JSX.Element {
+function RunHelp({ run }: { readonly run: WorkWeekRun | undefined }): JSX.Element | null {
+  if (run?.challenge) return null;
   return (
     <HelpCooldown
       charges={run?.helpCharges ?? 1}

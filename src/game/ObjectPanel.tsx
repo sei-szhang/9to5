@@ -35,7 +35,7 @@ function stillShown(a: TaskAttempt | undefined): TaskAttempt | undefined {
 /** How often each object was opened, so it says its next line each time. */
 const opened = new Map<string, number>();
 
-/** Gives up today's rewarded game while it is under way. */
+/** Gives up the game on the board: the only way out once its clock runs. */
 function Abandon(props: {
   readonly run: WorkWeekRun;
   readonly attempt: TaskAttempt | undefined;
@@ -169,14 +169,13 @@ export function ObjectPanel(props: {
   if (!offer) return null;
   const { task, game } = offer;
   const shown = stillShown(playing);
-  const isGame = shown !== undefined && shown.id === game?.id;
   return (
     <Panel
       title={task.name}
       onClose={props.onClose}
       theme="task"
       full={shown !== undefined}
-      actions={<Abandon run={run} attempt={isGame ? shown : undefined} />}
+      actions={<Abandon run={run} attempt={shown} />}
     >
       <ObjectHeader offer={offer} shown={shown} glb={props.glb} said={said} />
       {shown ? <ObjectBoard run={run} attempt={shown} /> : null}

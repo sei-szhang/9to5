@@ -1,4 +1,6 @@
+import { closeLocked } from "./close-lock";
 import { PeoplePanel } from "./PeoplePanel";
+import { QuestionHost } from "./QuestionDialog";
 import type { PeopleSource } from "./people";
 import { isKey, type KeyAction } from "./keybindings";
 import type { JSX } from "preact";
@@ -302,7 +304,7 @@ export function WorkWeekLayer(props: {
               onDecline={props.onDeclineMeeting}
               onLeave={props.onLeaveMeeting}
             />
-            <ListPanels run={run} modal={modal} setModal={setModal} directory={props.directory} />
+            <TopPanels run={run} modal={modal} setModal={setModal} directory={props.directory} />
           </div>
         </PausedContext.Provider>
       </MinigameLooks.Provider>
@@ -388,6 +390,16 @@ function ColleagueDialog(props: {
         setModal({ t: "task", id });
       }}
     />
+  );
+}
+
+/** The panels that lie over the rest: the lists, then a timed question over whatever asked it. */
+function TopPanels(props: Parameters<typeof ListPanels>[0]): JSX.Element {
+  return (
+    <>
+      <ListPanels {...props} />
+      <QuestionHost run={props.run} />
+    </>
   );
 }
 
@@ -477,7 +489,7 @@ function useTasksHotkey(
       if (!isTasksKey(e)) return;
       const s = state.current;
       // A meeting dialog cannot be closed or replaced by the task list or the calendar.
-      if (s.blocked || isMeetingModal(s.modal)) return;
+      if (s.blocked || isMeetingModal(s.modal) || closeLocked()) return;
       if (isKey(e, "cancel")) {
         // Esc closes the task list, calendar and directory; other panels close themselves.
         if (!["tasks", "calendar", "people"].includes(s.modal?.t ?? "")) return;

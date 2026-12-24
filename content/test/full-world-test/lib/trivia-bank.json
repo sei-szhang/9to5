@@ -20,6 +20,7 @@
       "categoryId": "agile",
       "subcategoryId": "sprint-planning",
       "difficulty": "easy",
+      "seconds": 45,
       "question": "What does the Sprint Goal primarily communicate?",
       "choices": [
         {

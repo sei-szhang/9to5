@@ -102,6 +102,7 @@ export function HoldButton(props: {
       onKeyDown={(e) => {
         if (!isHoldKey(e.key)) return;
         e.preventDefault();
+        e.stopPropagation();
         if (!e.repeat) start();
       }}
       onKeyUp={(e) => {

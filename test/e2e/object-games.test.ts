@@ -80,7 +80,7 @@ describe("object games", () => {
     expect(g.run.playObject(id)?.status).toBe("abandoned");
     expect(g.run.practiceObject(id)).toBeDefined();
 
-    g.run.advance(4, 9 * 60);
+    g.run.advance(2, 9 * 60);
     expect(g.run.objectOffer(id)).toMatchObject({ fresh: true, ep: 4, difficulty: "hard" });
     expect(g.run.playObject(id)?.game?.level.difficulty).toBe("hard");
   });

@@ -78,6 +78,7 @@ it; a test fails when they differ).
 | `source`      | no       | Where the content came from (hand-written, AI and prompt, generator, ...)  |
 | `created`     | no       | `YYYY-MM-DD`                                                               |
 | `modified`    | no       | ISO timestamp (set by the Editor on save)                           |
+| `days`        | no       | Days played from Monday, 1 to 5; 5 when left out                   |
 | `blueprint`   | yes      | Path of the blueprint (`bp/blueprint.json`)                                 |
 | `library`     | with scenarios | Paths of the banks (below)                                            |
 | `scenarios`    | with library | Path of the scenarios file (`cfg/scenarios.json`, below); none means blueprint only |
@@ -136,7 +137,8 @@ Scenario fields:
 | ----------------------- | -------------------------------------------------------------------------- |
 | `id`                    | `alice`                                                                    |
 | `helpCooldownHours`     | Task Help Request cooldown in in-game hours, 1 to 8, default 2. The difficulty knob: a longer wait means less help. Help is ready again at the start of every day. |
-| `title`                 | Job title; also what the scenario is called in lists                         |
+| `title`                 | Job title; what the scenario is called in lists when it has no `episode`      |
+| `episode`               | Optional name in lists, for a world whose scenarios are episodes of one story |
 | `character`                | Optional id of the character picked when none is chosen; else the first        |
 | `startRoom`             | `{ "floorId", "spaceId" }`: the run starts at a start computer (`canStart`) in this room every morning. Without it the run seed picks among all start computers. |
 | `intro`                 | Optional text of the scenario popup shown before a run (SCR-120): `background` (the story), `level` (accepted, not shown), `role` (who you are; defaults to the character name and job title) and `goal` (what to do). Keep each under about 600 characters. Put a start computer (`canStart`) in `startRoom`, close to where the player stands, because the start-of-run popup tells new players to click it. |
@@ -435,6 +437,14 @@ A colleague placement may add `"greets": true`. Once per game day that colleague
 
 ## Library elements
 
+### Lines and questions of one scenario
+
+Line pools and work prompts of the dialogue bank, and social questions, may name the scenarios that
+use them (`scenarios`, a list of scenario ids). An entry without it is used by every scenario. A
+scenario plays the bank without the entries that do not name it, so every id its files point to must
+be left in. A meeting's question needs no `scenarios`: only a schedule with that meeting asks it.
+An unknown scenario id is an error.
+
 ### Social questions
 
 A colleague asks their own questions when they have any, else their type's, else the ones that name
@@ -512,7 +522,7 @@ is `scenariosMeta` in `src/workweek/package.ts`.
 | social-question-bank.json | Optional. Questions for the offline social test, each with exactly three answers (`id`, `text`); an answer may say how it lands (`result`: `good`, `okay` or `poor`, all three or none) and what the colleague says back (`reply`); a question may belong to one person (`personId`) or one type (`personalityId`). See "Social questions"; fewer than three questions repeat | Person or personality IDs |
 | people-bank.json | Fictional people, personality types (see "Personality types"), optional `manner` for AI chat, optional looks (`person`: height, size, skin, clothing and hair colors, hair, face) and optional social capital ranges (`socialCapital`: for each of skill, vibe, power, rules, exactly three `{min, max}` ranges of whole numbers -10..10; without an LLM "Test social interaction" asks a question from social-question-bank.json and the chosen answer rolls from one of the three ranges, see "Social questions"; the LLM scorer reads them as leanings) | Personality IDs |
 | dialogue-bank.json | Ambient, follow-up and greeting pools, work prompts, signed Reputation choices, optional `insight` | Personality or person IDs, follow-up pool IDs, and picture IDs |
-| trivia-bank.json | Category/subcategory taxonomy, five-choice questions, answer IDs and explanations | Local taxonomy and optional source URLs |
+| trivia-bank.json | Category/subcategory taxonomy, five-choice questions, answer IDs and explanations; a trivia question, a work prompt and a social question may each set `seconds`, its time to answer (doc 05 §4) | Local taxonomy and optional source URLs |
 | sudoku-puzzles-bank.json | Sudoku levels with givens and completed grids | Puzzle-bank envelope plus the Sudoku schema |
 | task-bank.json | Reusable task activities, difficulty, EP, PP range and trivia/puzzle selection rules | Logical setup aliases, question/puzzle IDs and pools |
 | schedule-bank.json | Reusable email text and meeting definitions, including ordered tasks | Task IDs for meeting activities |
@@ -545,7 +555,7 @@ such as the company's logo.
 - Keep instance IDs when moving or rotating an item. The floor plan continues to describe built geometry. Game content remains in the respective banks and setup.
 - A task can use a logical room, colleague or pickup key independently of the building. These aliases are resolved once against setup. Unknown targets are errors, with no silent substitute room.
 - A task may list `requires` (task ids finished first; no cycles, not on meeting tasks) and an `epicId`. Epics are declared in the task bank (`epics`: id, name, description, optional `reward` with `ep`, `pp`, `unlock`), paid once when all their tasks are finished. A finished task only makes the next offer available: each step still needs a mail or colleague offer that comes late enough.
-- All weekday arrays contain five unique entries, Monday through Friday. A colleague's omitted daily offer is ambient only. Exactly one offer may exist for a single colleague and day. The authored schedule allows zero or more fixed-time email records and a meeting candidate pool with an explicit draw count.
+- The `.world`'s `days` (1 to 5, five when left out) says how many days are played, from Monday. The colleague and schedule day arrays hold exactly those days, once each, in order, and no deadline or objective may fall after the last one. The last day ends the run: its ending, finish bonus and the unlock of a scenario that `requires` this one happen then. A colleague's omitted daily offer is ambient only. Exactly one offer may exist for a single colleague and day. The authored schedule allows zero or more fixed-time email records and a meeting candidate pool with an explicit draw count.
 - All content IDs are unique within their collection. Question choice IDs and line IDs are local to their parent. Meeting candidate and email/offer occurrence IDs in the player schedule are unique across the week. Colleague offer IDs are derived deterministically from colleague instance ID and weekday. Meeting task instance IDs use occurrence ID plus task index. Reusing a task template produces a distinct attempt for each offer.
 
 ### Validation beyond JSON Schema
@@ -628,4 +638,4 @@ Check a package with the World Inspector, which lists every problem.
 
 ## Test worlds
 
-Besides the Full World Test, `content/test/` holds one small "Test: …" world per feature (`test-*/`). Each carries only what its feature needs, and all of it can be tried from the first morning; a timed unlock is on Monday morning. They ask for as little walking as possible: the people, objects and rewards a feature needs are in the starting room, unless leaving it is the feature itself (locked doors and floors, floor changes, walking colleagues, meetings). They use the Full World Test building: its ground floor alone, or all floors where the feature needs them (`test/e2e/play-presets.test.ts` checks the walls and rooms match). The format asks for at least one colleague, work-talk prompt, task and quiz question, so a world that uses none of one keeps a single quiet one. A change to a built-in world sets `modified` in its `.world` to the current time (a full ISO timestamp), so the lobby shows "Updated" until it is played again.
+Besides the Full World Test, `content/test/` holds one small "Test: …" world per feature (`test-*/`). Each carries only what its feature needs, and all of it can be tried from the first morning; a timed unlock is on Monday morning, and its `days` ends on the last day with something new to try (most end on Monday). They ask for as little walking as possible: the people, objects and rewards a feature needs are in the starting room, unless leaving it is the feature itself (locked doors and floors, floor changes, walking colleagues, meetings). They use the Full World Test building: its ground floor alone, or all floors where the feature needs them (`test/e2e/play-presets.test.ts` checks the walls and rooms match). The format asks for at least one colleague, work-talk prompt, task and quiz question, so a world that uses none of one keeps a single quiet one. A change to a built-in world sets `modified` in its `.world` to the current time (a full ISO timestamp), so the lobby shows "Updated" until it is played again.

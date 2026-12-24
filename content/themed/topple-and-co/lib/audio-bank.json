@@ -10,6 +10,14 @@
       "file": "audio/wind-up-waltz.mp3",
       "credit": "Gemini",
       "mood": "The playful theme of a small toy company: toy piano, clarinet and pizzicato strings, a melody that stumbles, rests for a beat and hops back up."
+    },
+    {
+      "id": "fridays-final-penguin",
+      "label": "Friday’s Final Penguin",
+      "kind": "music",
+      "file": "audio/fridays-final-penguin.mp3",
+      "credit": "Gemini",
+      "mood": "The sequel’s theme: the same small toy company in a busier week, hopeful and determined."
     }
   ]
 }

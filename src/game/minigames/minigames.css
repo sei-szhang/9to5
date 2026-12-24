@@ -63,13 +63,6 @@
   font-size: 1.2rem;
   font-weight: 700;
 }
-.mg .computer__button.mg__submit {
-  background: #1d4ed8;
-  color: #fff;
-}
-.mg .computer__button.mg__submit:disabled {
-  opacity: 0.45;
-}
 .mg .computer__button.mg__submit.is-ready {
   animation: mg-pulse 1s ease-in-out infinite;
 }
@@ -751,7 +744,7 @@
 /* A glow, not a size change: the button holds still under the finger. */
 @keyframes mg-pulse {
   50% {
-    box-shadow: 0 0 0 6px rgb(29 78 216 / 35%);
+    box-shadow: 0 0 0 6px rgb(46 125 50 / 40%);
   }
 }
 @keyframes mg-shake {

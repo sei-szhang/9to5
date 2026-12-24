@@ -13,54 +13,12 @@
       },
       "character": "alice",
       "intro": {
-        "background": "A short visit to Northwind Logistics to try one thing.",
-        "level": "A test of perks.",
-        "role": "You are {player}, an Analyst who sits in the west office.",
-        "goal": "Earn EP, then enable perks with it."
+        "role": "You are {player}, an Analyst in the west office.",
+        "goal": "Earn EP, then enable perks."
       },
       "objectives": [
         {
           "day": "mon",
-          "limits": [
-            {
-              "kind": "reputation-floor",
-              "min": 0
-            }
-          ],
-          "goHome": {}
-        },
-        {
-          "day": "tue",
-          "limits": [
-            {
-              "kind": "reputation-floor",
-              "min": 0
-            }
-          ],
-          "goHome": {}
-        },
-        {
-          "day": "wed",
-          "limits": [
-            {
-              "kind": "reputation-floor",
-              "min": 0
-            }
-          ],
-          "goHome": {}
-        },
-        {
-          "day": "thu",
-          "limits": [
-            {
-              "kind": "reputation-floor",
-              "min": 0
-            }
-          ],
-          "goHome": {}
-        },
-        {
-          "day": "fri",
           "limits": [
             {
               "kind": "reputation-floor",

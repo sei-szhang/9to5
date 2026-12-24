@@ -20,7 +20,7 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
   the clock and the player stand still and no key opens anything behind it.
 - The scenario's start room holds the start computer (`canStart`); the run seed picks one when there
   are several. Every morning starts there at 09:00.
-- A week is Monday to Friday, 09:00 to 17:00. A day takes 6 real minutes at normal **Game speed**.
+- A run is Monday to Friday, or fewer days when the world's `days` says so (the last of them then stands for Friday below), 09:00 to 17:00. A day takes 6 real minutes at normal **Game speed**.
   The HUD clock shows seconds and a progress bar.
 - **Game speed** (setting): Very slow ×0.6, Slow ×0.8, Normal ×1, Fast ×1.2, Very fast ×1.4. It
   scales the time of the whole world: the clock, the player's and colleagues' walking, their pauses,
@@ -183,12 +183,26 @@ Expiry and abandonment pay nothing.
   It only lists accepted tasks, under today's objectives. Tasks and meetings start in the Inbox
   or with a colleague, never here.
 
+**Timed questions.** A quiz question, a work talk, a social question and a meeting's reputation
+question each sit behind a **Start** button, wherever they are offered, and open in a window of their
+own on top of that one; closing it goes back to where the player was (the colleague's dialog, the
+task list, the meeting, the task window). A quiz is asked one question at a time. While a question is
+unanswered a time bar runs and the window cannot be closed: Esc and the window hotkeys do nothing,
+and the only way out is **Abandon** (a hold button). The time is the question's `seconds` (5–120),
+else 10 s plus 0.4 s a word of question and answers, held within 15–60 s. When it ends, one of the
+answers still open is picked at random, and the window says so. Abandoning a quiz ends the task; a
+work talk is over for the day with no EP and no Reputation change; a social question counts toward
+the colleague's limit and scores nothing; a meeting goes on to its next step.
+
 ## 5. Help
 
 Every task panel has **Help**, with a confirm dialog naming the effect and cost. It starts one
 cooldown shared by all tasks: the scenario's `helpCooldownHours` (1–8, default 2), ready again each
-morning. The character sheet shows a bar for it. Help never changes grading. Trivia: hides about
-half the wrong answers of the first open question (they stay, grayed out). Sudoku: fills about 75 % of the empty or wrong
+morning. With two charges (Two in the Tank) there are two buttons, a used one grayed with its time
+to go, and the character sheet shows two bars; else one. A Help that would change nothing is off: a
+quiz question with one wrong answer left, a Sudoku with fewer than two cells to fill, a talk whose
+chances are at their cap, a board that already has what Help would give. Help never changes grading. Trivia: hides about
+half the wrong answers of the question asked (they stay, grayed out). Sudoku: fills about 75 % of the empty or wrong
 cells (small boards: all but one). Minigames: §7. Work talk: raises each answer's reward chance by
 5 to 25 points (cap 95 %) once for that prompt.
 
@@ -247,9 +261,9 @@ corners free: the player, the minimap, the clock and the side controls stay visi
 dimming. A window wider than tall, on a desktop or a phone held sideways, puts the text and buttons
 in a column beside the board. The time bar stays at the bottom when a window has to scroll.
 
-**Leaving.** Closing the window keeps the game: its clock stops where it is, with the same board,
-and the colleague's dialog and the offer say **Resume**. **Abandon** ends it for good; abandoning a
-replay keeps what was earned before and offers no further replay.
+**Leaving.** Before **Start** the window can be closed. Once a game's clock runs it cannot: it is
+finished or given up. **Abandon** ends it for good; abandoning a replay keeps what was earned before
+and offers no further replay.
 
 **A world's own words** (`minigameText` in the setup, doc 04): a title and one line for a game,
 shown above its board wherever it is started (mail, colleague, object or meeting). The levels and
@@ -263,8 +277,8 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
 **Practice**.
 
 - **Play** is today's rewarded game: one per object per day, at the day's difficulty. A finished
-  game pays its EP (in full, like a task) and never PP or social capital. Closing keeps it
-  (**Resume**); **Abandon** or 17:00 uses it up. It is not a task: it never appears in the Inbox,
+  game pays its EP (in full, like a task) and never PP or social capital. Closing before its clock
+  runs keeps it (**Resume**); **Abandon** or 17:00 uses it up. It is not a task: it never appears in the Inbox,
   the task list, objectives or leaving work.
 - **Practice** is always there, as often as wanted, with a new level each time, at today's
   difficulty (else the last earlier one, else the first). It pays nothing, and Help in it is free
@@ -291,7 +305,7 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
   EP, shows a follow-up line and may unlock (§6). Each answer shows the stakes as one bar split by
   chance: gain at the left ("▲"), loss at the right ("▼", striped part).
 - **Starting from the dialog:** while a quiz or minigame task this colleague gave is active, their
-  dialog lists it with **Start now**, which opens it. A placed task says where to go instead. A repeatable minigame offered there says **Play** and opens at once.
+  dialog lists it with **Start now**, which opens the game, or asks the quiz right there. A placed task says where to go instead. A repeatable minigame offered there says **Play** and opens at once.
 - **Chat:** Enter, type, Enter. A person's `manner`, or their personality's label, sets how they
   speak (Projecting Voice widens this, §2). The nearest colleague within a 35° half-angle, 4 m cone in the same
   room answers through the LLM in one or two sentences, seeing only the last six lines; a thought
@@ -311,8 +325,8 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
   (cold–friendly), power (deferential–dominant), rules (rebel–corporate). One
   award moves each by −10…+10. There are two sources, counted apart.
   - **Test social interaction**, with or without an LLM: at most 3 per colleague per run, shown as
-    gold circles. It asks a three-answer question, laid out as a quiz question is, with the pick
-    staying marked; the chosen answer rolls
+    gold circles. It asks a three-answer timed question (§4), and the button goes once
+    the last is used; the chosen answer rolls
     from the colleague's good, okay or poor range, as its `result` says (by chance on the run seed
     when the answers name none), and the colleague's reply to it shows.
   - **AI chat**, with an LLM: one scored chat per colleague per day. A second call scores the

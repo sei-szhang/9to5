@@ -53,6 +53,7 @@ export function WorldTable(props: {
             <th scope="col">Source</th>
             {storage ? <th scope="col">Storage</th> : null}
             <NumHead>Floors</NumHead>
+            <NumHead>Days</NumHead>
             <th scope="col" class="scn-table__el scn-section--blueprint">
               Blueprint
             </th>
@@ -81,6 +82,9 @@ export function WorldTable(props: {
               ) : null}
               <td class="scn-num" data-label="Floors">
                 {row.floors ?? "–"}
+              </td>
+              <td class="scn-num" data-label="Days">
+                {row.days ?? "–"}
               </td>
               <BlueprintCell row={row} named={lobby === undefined} />
               {COUNTED.map((c) => (

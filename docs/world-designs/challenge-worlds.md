@@ -120,8 +120,8 @@ write or check, and speed can raise the score.
 
 ## What has to be built
 
-One sitting of one day comes from worlds having one to five days, which is being built separately,
-as are timers on questions and questions that cannot be closed. The rest is new:
+One sitting is a world with one day (`days` in the `.world`), and questions are already timed and can
+only be left by answering or abandoning. The rest is new:
 
 | #   | Feature                          | What it does                                                                                        |
 | --- | -------------------------------- | --------------------------------------------------------------------------------------------------- |

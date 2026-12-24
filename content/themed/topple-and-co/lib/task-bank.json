@@ -86,6 +86,69 @@
           "f3-door-terrace"
         ]
       }
+    },
+    {
+      "id": "r-return",
+      "name": "Return to sender",
+      "description": "The letter, the mail, the button and a cup of tea.",
+      "reward": {
+        "ep": 2,
+        "pp": 3
+      }
+    },
+    {
+      "id": "r-stitch",
+      "name": "Whose stitch?",
+      "description": "Tests, numbers, photos and what they show.",
+      "reward": {
+        "ep": 3,
+        "pp": 3
+      }
+    },
+    {
+      "id": "r-mending",
+      "name": "Everyone with a file",
+      "description": "Labels, the van and the flap.",
+      "reward": {
+        "ep": 3,
+        "pp": 3
+      }
+    },
+    {
+      "id": "r-mend-it",
+      "name": "Mend it, with Otto",
+      "description": "Stitches, the old pattern and the filing. Finishing it opens the terrace.",
+      "reward": {
+        "ep": 5,
+        "pp": 5,
+        "unlock": [
+          "f3-door-terrace"
+        ]
+      }
+    },
+    {
+      "id": "r-redraw-it",
+      "name": "Redraw it, with Ines",
+      "description": "A story, a box and a lid. Finishing it opens the terrace.",
+      "reward": {
+        "ep": 5,
+        "pp": 5,
+        "unlock": [
+          "f3-door-terrace"
+        ]
+      }
+    },
+    {
+      "id": "r-win-back",
+      "name": "Win them back, with Marcus",
+      "description": "Letters, refunds and faces. Finishing it opens the terrace.",
+      "reward": {
+        "ep": 5,
+        "pp": 5,
+        "unlock": [
+          "f3-door-terrace"
+        ]
+      }
     }
   ],
   "tasks": [
@@ -1061,6 +1124,835 @@
       "requires": [
         "sell-3"
       ]
+    },
+    {
+      "id": "r-read-letter",
+      "title": "Ada’s letter",
+      "description": "Rosa has a letter in crayon. Go to customer care on floor 2 and read it with her.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "talk",
+        "personKey": "rosa"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 10
+      },
+      "epicId": "r-return"
+    },
+    {
+      "id": "r-returns-mail",
+      "title": "The returns mail",
+      "description": "Three hundred messages since breakfast. Decide which cannot wait.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "inbox-sort",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "r-returns-mail"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 14
+      },
+      "epicId": "r-return"
+    },
+    {
+      "id": "r-adas-button",
+      "title": "Ada’s button",
+      "description": "Rosa left the button in an envelope on the shelf in the reading nook, next to the dragon. Take it to Otto.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "dragon-shelf",
+        "recipientKey": "otto",
+        "itemLabel": "Ada’s button, in an envelope"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 12
+      },
+      "epicId": "r-return",
+      "requires": [
+        "r-read-letter"
+      ]
+    },
+    {
+      "id": "r-otto-tea",
+      "title": "Tea for Otto",
+      "description": "Otto has not left his bench. Carry him a full cup, and mind the returns.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "coffee-run",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 12
+      },
+      "epicId": "r-return"
+    },
+    {
+      "id": "r-pull-tester",
+      "title": "Wire up the pull tester",
+      "description": "Hana has borrowed Otto’s bench for a machine that tugs buttons. It needs its cables.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "cable-connect",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        },
+        "placeKey": "ottos-bench"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 14,
+        "unlock": [
+          "f1-door-stockroom"
+        ]
+      },
+      "epicId": "r-stitch"
+    },
+    {
+      "id": "r-pull-results",
+      "title": "Add up the pulls",
+      "description": "Hana’s numbers, round by round. Find the two that make each total.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spreadsheet-sum",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 14,
+        "unlock": [
+          "f2-door-print"
+        ]
+      },
+      "epicId": "r-stitch",
+      "requires": [
+        "r-pull-tester"
+      ]
+    },
+    {
+      "id": "r-dots-photos",
+      "title": "The night of the sewing",
+      "description": "Dot photographed everyone who sewed. Match the faces, and see who held which bag.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "meeting-memory",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 14
+      },
+      "epicId": "r-stitch"
+    },
+    {
+      "id": "r-whose-stitch",
+      "title": "Whose stitch?",
+      "description": "Two questions on what the tests and photos show.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "fixed",
+          "questionIds": [
+            "r-stitch-thread",
+            "r-stitch-night"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 12
+      },
+      "epicId": "r-stitch"
+    },
+    {
+      "id": "r-ledger-index",
+      "title": "The ledger’s index",
+      "description": "The 1962 ledger has lost its index cards. Put them back in order in the archive.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        },
+        "placeKey": "ledger-shelf"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 14
+      }
+    },
+    {
+      "id": "r-order-form",
+      "title": "The order form",
+      "description": "Marcus kept a copy of the rushed order. Find the three typos, and read what it asked for.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spot-the-typo",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "r-order-form"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 5,
+        "ppMin": 0,
+        "ppMax": 16
+      }
+    },
+    {
+      "id": "r-recall-quiz",
+      "title": "What cut the thread?",
+      "description": "Two questions before anyone votes.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "fixed",
+          "questionIds": [
+            "r-recall-ledger",
+            "r-recall-cause"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 12
+      }
+    },
+    {
+      "id": "r-return-labels",
+      "title": "Unjam the return labels",
+      "description": "Two thousand labels, one copier. Slide the sheets back in order.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "copier-jam",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        },
+        "placeKey": "print-copier"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 14
+      },
+      "epicId": "r-mending"
+    },
+    {
+      "id": "r-van-route",
+      "title": "The van route",
+      "description": "Sol needs every stop to fit the day, home and back.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "calendar-tetris",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 5,
+        "ppMin": 0,
+        "ppMax": 16
+      },
+      "epicId": "r-mending"
+    },
+    {
+      "id": "r-sew-flap",
+      "title": "Sew the flap",
+      "description": "Ines’s flap, Otto’s bench, one steady hand. Press when the needle is in the green.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        },
+        "placeKey": "ottos-bench"
+      },
+      "reward": {
+        "ep": 5,
+        "ppMin": 0,
+        "ppMax": 16
+      },
+      "epicId": "r-mending"
+    },
+    {
+      "id": "r-new-box",
+      "title": "The card in the new box",
+      "description": "Every box will carry a card. Take out the three typos.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spot-the-typo",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "r-new-box"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 12
+      }
+    },
+    {
+      "id": "r-party-plan",
+      "title": "Fit the mending party in",
+      "description": "Tables, needles, cake and children. Fit them all into the morning.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "calendar-tetris",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 14
+      }
+    },
+    {
+      "id": "r-carry-ada",
+      "title": "Ada’s penguin",
+      "description": "Take the mended penguin from the workshop up to the showroom. Ada is waiting in the front row.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "sample",
+        "recipientKey": "showroom",
+        "itemLabel": "Ada’s penguin"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 12
+      }
+    },
+    {
+      "id": "r-mend-on-stage",
+      "title": "Mend him on stage",
+      "description": "Everybody is watching. Press when the needle is in the green.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 5,
+        "ppMin": 0,
+        "ppMax": 14
+      }
+    },
+    {
+      "id": "r-kids-questions",
+      "title": "The children’s questions, again",
+      "description": "Three of them have their hands up, and this time they know a lot.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "fixed",
+          "questionIds": [
+            "r-kids-cause",
+            "r-kids-pocket",
+            "r-kids-filed"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 14
+      }
+    },
+    {
+      "id": "r-who-called",
+      "title": "Who telephoned?",
+      "description": "Nell took the calls. Match the faces to the messages.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "meeting-memory",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 10
+      }
+    },
+    {
+      "id": "r-tin-puzzle",
+      "title": "The sorry tins",
+      "description": "Bea packs a tin for every visitor, one of each kind to a row.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 10
+      }
+    },
+    {
+      "id": "r-late-van",
+      "title": "Two minutes behind",
+      "description": "Sol’s slip is still on the loading bay shelf. Felix needs it for the postage.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "loading-shelf",
+        "recipientKey": "felix",
+        "itemLabel": "Return slips"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "r-crayon-mail",
+      "title": "The crayon pile",
+      "description": "Rosa needs to know which letters cannot wait.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "inbox-sort",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 10
+      }
+    },
+    {
+      "id": "r-postage",
+      "title": "Postage both ways",
+      "description": "Marcus wants the cost of bringing them all home. Find the pairs.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spreadsheet-sum",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 10
+      }
+    },
+    {
+      "id": "r-thank-ada",
+      "title": "A card for Ada",
+      "description": "Dot printed a card for Ada. Take it from the print room cabinet to Rosa.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "card-cabinet",
+        "recipientKey": "rosa",
+        "itemLabel": "Card for Ada"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 10
+      }
+    },
+    {
+      "id": "r-the-cake",
+      "title": "Cake for the menders",
+      "description": "The terrace opens at three. Carry the cake over from the sitting room.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "party-cake",
+        "recipientKey": "terrace",
+        "itemLabel": "The menders’ cake"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "r-mend-1",
+      "title": "Practice stitches",
+      "description": "Otto wants a hundred stitches that hold before he lets anyone near a boot.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 12
+      },
+      "epicId": "r-mend-it"
+    },
+    {
+      "id": "r-mend-2",
+      "title": "The last old buttons",
+      "description": "A handful of 1962 buttons is left in the stockroom crate. Take them to Otto as a pattern.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "button-crate",
+        "recipientKey": "otto",
+        "itemLabel": "The last 1962 buttons"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 12,
+        "unlock": [
+          "f3-door-showroom"
+        ]
+      },
+      "epicId": "r-mend-it",
+      "requires": [
+        "r-mend-1"
+      ]
+    },
+    {
+      "id": "r-mend-3",
+      "title": "File them smooth",
+      "description": "Press when the file is in the green, the way Winifred did it on the bus.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        },
+        "placeKey": "ottos-bench"
+      },
+      "reward": {
+        "ep": 5,
+        "ppMin": 0,
+        "ppMax": 16
+      },
+      "epicId": "r-mend-it",
+      "requires": [
+        "r-mend-2"
+      ]
+    },
+    {
+      "id": "r-draw-1",
+      "title": "The bedtime story, again",
+      "description": "The story needs a new last page. Find the three typos.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spot-the-typo",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "r-bedtime-again"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 12
+      },
+      "epicId": "r-redraw-it"
+    },
+    {
+      "id": "r-draw-2",
+      "title": "The new box",
+      "description": "Four panels, four colors, none twice in a row. At the big table in the studio.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        },
+        "placeKey": "studio-table"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 12
+      },
+      "epicId": "r-redraw-it",
+      "requires": [
+        "r-draw-1"
+      ]
+    },
+    {
+      "id": "r-draw-3",
+      "title": "Fit it on the lid",
+      "description": "Name, penguin, card and promise, all on one lid.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "calendar-tetris",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 5,
+        "ppMin": 0,
+        "ppMax": 16
+      },
+      "epicId": "r-redraw-it",
+      "requires": [
+        "r-draw-2"
+      ]
+    },
+    {
+      "id": "r-win-1",
+      "title": "The shops write",
+      "description": "Marcus’s shop letters. Which need an answer today?",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "inbox-sort",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "r-shop-letters"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 12
+      },
+      "epicId": "r-win-back"
+    },
+    {
+      "id": "r-win-2",
+      "title": "Refunds that add up",
+      "description": "Every shop gets its money right. Find the pairs.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spreadsheet-sum",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 12,
+        "unlock": [
+          "f3-door-terrace"
+        ]
+      },
+      "epicId": "r-win-back",
+      "requires": [
+        "r-win-1"
+      ]
+    },
+    {
+      "id": "r-win-3",
+      "title": "Know who you are calling",
+      "description": "Learn the buyers’ faces again, harder, at Marcus’s desk.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "meeting-memory",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        },
+        "placeKey": "marcus-desk"
+      },
+      "reward": {
+        "ep": 5,
+        "ppMin": 0,
+        "ppMax": 16
+      },
+      "epicId": "r-win-back",
+      "requires": [
+        "r-win-2"
+      ]
+    },
+    {
+      "id": "r-times-tue",
+      "title": "The Topple Times: Tuesday quiz",
+      "description": "Three questions about the week so far.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "topple",
+          "subcategoryId": "r-times-tue",
+          "count": 3
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "r-times-wed",
+      "title": "The Topple Times: Wednesday quiz",
+      "description": "Three questions about the week so far.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "topple",
+          "subcategoryId": "r-times-wed",
+          "count": 3
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "r-times-thu",
+      "title": "The Topple Times: Thursday quiz",
+      "description": "Three questions about the week so far.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "topple",
+          "subcategoryId": "r-times-thu",
+          "count": 3
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "r-times-fri",
+      "title": "The Topple Times: Friday quiz",
+      "description": "Three questions about the week so far.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "topple",
+          "subcategoryId": "r-times-fri",
+          "count": 3
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 8
+      }
     }
   ]
 }

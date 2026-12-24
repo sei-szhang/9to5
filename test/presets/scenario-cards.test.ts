@@ -8,10 +8,10 @@ describe("scenario popup cards (SCR-540)", () => {
     const pkg = folder && packageOf(folder);
     if (!folder || !pkg) throw new Error("the Full World Test is missing");
     const cards = scenarioCards(pkg, (name) => folder.files.get(name));
-    expect(cards.map((c) => c.title)).toEqual(["Analyst", "Coordinator"]);
+    expect(cards.map((c) => c.title)).toEqual(["Ep. 1: The Analyst", "Coordinator"]);
     expect(cards.map((c) => c.characterId)).toEqual(["alice", "bob"]);
     expect(cards[0]).toMatchObject({
-      title: "Analyst",
+      title: "Ep. 1: The Analyst",
       startsIn: "Floor 1, West office 101",
       difficulty: "Easy",
     });

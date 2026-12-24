@@ -42,7 +42,7 @@ export const RULES: Readonly<Partial<Record<string, readonly string[]>>> = {
     'Furniture fits inside its room without overlapping, leaves doors clear and can be walked up to. At least one workstation is "canStart".',
   ],
   "9to5-player-schedule-setup": [
-    "The five weekdays are in order. Deadlines are by 17:00 and after the offer. Meetings end in time under the gameplay rules.",
+    "Lists of days hold Monday up to the world's last day, in order. Deadlines are by 17:00 and after the offer. Meetings end in time under the gameplay rules.",
   ],
   "9to5-building-finishes": ["A window goes on an exterior wall, clear of doors."],
   "9to5-image-bank": [

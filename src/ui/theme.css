@@ -51,6 +51,10 @@
   --color-danger: #b8102b;
   --color-danger-soft: #fbe5e8;
   --color-focus: #1f6feb;
+  /* Text on a plain button, and the fill of a game's own keys. */
+  --color-button-ink: #4c2d78;
+  --color-control: #dbe7ff;
+  --color-control-line: #1d4ed8;
   /* Headings inside the game's windows. */
   --color-heading: #1f4e79;
   /* How far a label's own color is lightened to read on the surface. */
@@ -82,6 +86,9 @@
     --color-danger: #ff7a8c;
     --color-danger-soft: #3a1a20;
     --color-focus: #58a6ff;
+    --color-button-ink: #e6dbf5;
+    --color-control: #1f2f55;
+    --color-control-line: #7ea2f5;
     --color-heading: #9cc7ee;
     --label-lift: 55%;
     --color-blueprint: #1c3b57;
@@ -159,47 +166,85 @@ kbd,
   }
 }
 
-/* ---------- Button ---------- */
-.ui-button {
+/* ---------- Button (doc 09 §3) ---------- */
+/* One look for every button, on menus and editors (.ui-button) and in play (.computer__button).
+   The color says what a press does:
+     (none)              purple tint: open, choose, go back, anything else
+     --primary           purple: the main action of a menu or editor screen
+     --go                green: start, play, accept, submit, join
+     --again             blue: play again, practice, restart
+     --help              amber: help and hints
+     --danger            red: abandon, give up, delete, discard
+     --control           blue tint: the keys a game is played with */
+.ui-button,
+.computer__button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
   min-height: 2.25rem;
   padding: 0 var(--space-4);
-  border: 1px solid var(--color-line-strong);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface);
-  color: var(--color-ink);
-  font: 500 var(--text-sm) / 1 var(--font-body);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-accent-soft);
+  color: var(--color-button-ink);
+  box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.16);
+  font: 600 var(--text-sm) / 1.2 var(--font-sign);
+  letter-spacing: 0.02em;
   white-space: nowrap;
   cursor: pointer;
   transition:
-    background var(--transition),
-    border-color var(--transition);
+    filter var(--transition),
+    background var(--transition);
 }
-.ui-button:hover:not(:disabled) {
-  background: var(--color-surface-sunken);
+:is(.ui-button, .computer__button):hover:not(:disabled) {
+  filter: brightness(1.08) saturate(1.15);
 }
-.ui-button:disabled {
+:is(.ui-button, .computer__button):active:not(:disabled) {
+  box-shadow: inset 0 2px 0 rgb(0 0 0 / 0.16);
+}
+:is(.ui-button, .computer__button):disabled {
   cursor: not-allowed;
-  opacity: 0.55;
+  opacity: 0.5;
+  filter: saturate(0.4);
 }
-.ui-button--primary {
+.ui-button--primary,
+:is(.ui-button, .computer__button).ui-button--primary {
   background: var(--color-accent);
   border-color: var(--color-accent);
   color: var(--color-accent-ink);
 }
-.ui-button--primary:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--color-accent) 85%, var(--color-ink));
+:is(.ui-button, .computer__button):is(.ui-button--go, .ww-offer__accept, .mg__submit, .mg__start) {
+  background: #2e7d32;
+  border-color: #1b5e20;
+  color: #fff;
 }
-.ui-button--ghost {
+:is(.ui-button, .computer__button).ui-button--again {
+  background: #1d4ed8;
+  border-color: #1e3a8a;
+  color: #fff;
+}
+:is(.ui-button, .computer__button):is(.ui-button--help, .ww-help) {
+  background: #f2b84b;
+  border-color: #8a5a00;
+  color: #2a1d00;
+}
+:is(.ui-button, .computer__button).ui-button--danger {
+  background: var(--color-danger-soft);
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+:is(.ui-button, .computer__button).ui-button--control {
+  background: var(--color-control);
+  border-color: var(--color-control-line);
+  color: var(--color-ink);
+}
+.ui-button--ghost,
+:is(.ui-button, .computer__button).ui-button--ghost {
   background: transparent;
   border-color: transparent;
-}
-.ui-button--danger {
-  color: var(--color-danger);
-  border-color: var(--color-danger);
+  box-shadow: none;
+  color: var(--color-ink);
 }
 .ui-button--small {
   min-height: 1.75rem;

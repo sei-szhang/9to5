@@ -23,12 +23,6 @@
         },
         {
           "day": "wed"
-        },
-        {
-          "day": "thu"
-        },
-        {
-          "day": "fri"
         }
       ]
     }
@@ -56,21 +50,11 @@
         },
         {
           "day": "tue",
-          "difficulty": "easy",
-          "ep": 2
+          "difficulty": "medium",
+          "ep": 3
         },
         {
           "day": "wed",
-          "difficulty": "medium",
-          "ep": 3
-        },
-        {
-          "day": "thu",
-          "difficulty": "medium",
-          "ep": 3
-        },
-        {
-          "day": "fri",
           "difficulty": "hard",
           "ep": 4
         }
@@ -94,21 +78,11 @@
         },
         {
           "day": "tue",
-          "difficulty": "easy",
-          "ep": 2
+          "difficulty": "medium",
+          "ep": 3
         },
         {
           "day": "wed",
-          "difficulty": "medium",
-          "ep": 3
-        },
-        {
-          "day": "thu",
-          "difficulty": "medium",
-          "ep": 3
-        },
-        {
-          "day": "fri",
           "difficulty": "hard",
           "ep": 4
         }
@@ -132,21 +106,11 @@
         },
         {
           "day": "tue",
-          "difficulty": "easy",
-          "ep": 2
+          "difficulty": "medium",
+          "ep": 3
         },
         {
           "day": "wed",
-          "difficulty": "medium",
-          "ep": 3
-        },
-        {
-          "day": "thu",
-          "difficulty": "medium",
-          "ep": 3
-        },
-        {
-          "day": "fri",
           "difficulty": "hard",
           "ep": 4
         }
@@ -170,21 +134,11 @@
         },
         {
           "day": "tue",
-          "difficulty": "easy",
-          "ep": 2
+          "difficulty": "medium",
+          "ep": 3
         },
         {
           "day": "wed",
-          "difficulty": "medium",
-          "ep": 3
-        },
-        {
-          "day": "thu",
-          "difficulty": "medium",
-          "ep": 3
-        },
-        {
-          "day": "fri",
           "difficulty": "hard",
           "ep": 4
         }
@@ -208,21 +162,11 @@
         },
         {
           "day": "tue",
-          "difficulty": "easy",
-          "ep": 2
+          "difficulty": "medium",
+          "ep": 3
         },
         {
           "day": "wed",
-          "difficulty": "medium",
-          "ep": 3
-        },
-        {
-          "day": "thu",
-          "difficulty": "medium",
-          "ep": 3
-        },
-        {
-          "day": "fri",
           "difficulty": "hard",
           "ep": 4
         }
@@ -246,21 +190,11 @@
         },
         {
           "day": "tue",
-          "difficulty": "easy",
-          "ep": 2
+          "difficulty": "medium",
+          "ep": 3
         },
         {
           "day": "wed",
-          "difficulty": "medium",
-          "ep": 3
-        },
-        {
-          "day": "thu",
-          "difficulty": "medium",
-          "ep": 3
-        },
-        {
-          "day": "fri",
           "difficulty": "hard",
           "ep": 4
         }
@@ -285,21 +219,11 @@
         },
         {
           "day": "tue",
-          "difficulty": "easy",
-          "ep": 2
+          "difficulty": "medium",
+          "ep": 3
         },
         {
           "day": "wed",
-          "difficulty": "medium",
-          "ep": 3
-        },
-        {
-          "day": "thu",
-          "difficulty": "medium",
-          "ep": 3
-        },
-        {
-          "day": "fri",
           "difficulty": "hard",
           "ep": 4
         }
@@ -323,21 +247,11 @@
         },
         {
           "day": "tue",
-          "difficulty": "easy",
-          "ep": 2
+          "difficulty": "medium",
+          "ep": 3
         },
         {
           "day": "wed",
-          "difficulty": "medium",
-          "ep": 3
-        },
-        {
-          "day": "thu",
-          "difficulty": "medium",
-          "ep": 3
-        },
-        {
-          "day": "fri",
           "difficulty": "hard",
           "ep": 4
         }
@@ -361,21 +275,11 @@
         },
         {
           "day": "tue",
-          "difficulty": "easy",
-          "ep": 2
+          "difficulty": "medium",
+          "ep": 3
         },
         {
           "day": "wed",
-          "difficulty": "medium",
-          "ep": 3
-        },
-        {
-          "day": "thu",
-          "difficulty": "medium",
-          "ep": 3
-        },
-        {
-          "day": "fri",
           "difficulty": "hard",
           "ep": 4
         }
@@ -399,21 +303,11 @@
         },
         {
           "day": "tue",
-          "difficulty": "easy",
-          "ep": 2
+          "difficulty": "medium",
+          "ep": 3
         },
         {
           "day": "wed",
-          "difficulty": "medium",
-          "ep": 3
-        },
-        {
-          "day": "thu",
-          "difficulty": "medium",
-          "ep": 3
-        },
-        {
-          "day": "fri",
           "difficulty": "hard",
           "ep": 4
         }

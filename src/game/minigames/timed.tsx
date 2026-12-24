@@ -17,8 +17,9 @@ import {
 import { Rng } from "../../core";
 import { Character } from "../Character";
 import { useGameSound } from "../sound/context";
+import { useCloseLock } from "../close-lock";
 import { TimerBar } from "./TimerBar";
-import { useGameKeys, useSaved, useTicker, type GameProps } from "./shared";
+import { useGameKeys, useHelpUseless, useSaved, useTicker, type GameProps } from "./shared";
 
 const percent = (share: number): string => `${String(Math.round(share * 1000) / 10)}%`;
 
@@ -126,6 +127,7 @@ export function InboxSort(props: GameProps<"inbox-sort">): JSX.Element {
     answers: [] as (boolean | null)[],
     helped: false,
   }));
+  useCloseLock(s.started && !props.over);
   // Extra seconds are shared over the emails.
   const each = (props.bonus ?? 0) / level.emails.length;
   const play = useGameSound();
@@ -403,6 +405,8 @@ export function MeetingMemory(props: GameProps<"meeting-memory">): JSX.Element {
     order: shuffledOrder(pairs * 2, rng).map((i) => i % pairs),
     moved: [],
   }));
+  useCloseLock(s.started && !props.over);
+  useCloseLock(s.started && !props.over);
   const card = (i: number): number => s.order[i] ?? 0;
   const mismatch = s.open.length === 2;
   useMemoryClock(props, s, set, pairs);
@@ -519,7 +523,14 @@ export function CoffeeRun(props: GameProps<"coffee-run">): JSX.Element {
     lane: 1,
     lanes: [] as number[],
   }));
+  useCloseLock(s.started && !props.over);
   const obstacles = coffeeObstacles(level, helped);
+  // Help leaves only the last obstacle, so it is no use once the others are behind.
+  useHelpUseless(
+    coffeeObstacles(level, false)
+      .slice(0, -1)
+      .every((o) => o.at <= s.t),
+  );
   const running = s.started && !props.waiting && !props.over;
   const play = useGameSound();
   useTicker(running, (dt) => {

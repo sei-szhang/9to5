@@ -1,0 +1,199 @@
+{
+  "format": "9to5-endings",
+  "version": 1,
+  "id": "topple-and-co-return-endings",
+  "headlines": [
+    {
+      "id": "button-party",
+      "title": "Come and get your button",
+      "text": "They came with their penguins in bags, prams and one wheelbarrow. You sewed until the cake ran out. Ada did her own, with Otto holding the boot.",
+      "epMultiplier": 2,
+      "ppMultiplier": 1.5,
+      "when": [
+        {
+          "kind": "choice",
+          "promptId": "r-relaunch-vote",
+          "choiceId": "party"
+        }
+      ]
+    },
+    {
+      "id": "with-a-pocket",
+      "title": "Now with a pocket",
+      "text": "The new box shows the flap and says why it is there. Shops that sent him back asked for more. One asked how the flap is sewn, and Otto told them.",
+      "epMultiplier": 1.7,
+      "ppMultiplier": 1.7,
+      "when": [
+        {
+          "kind": "choice",
+          "promptId": "r-relaunch-vote",
+          "choiceId": "pocket"
+        }
+      ]
+    },
+    {
+      "id": "we-come-round",
+      "title": "Falls down. Gets up. Or we come round.",
+      "text": "The promise is printed on every lid. Gus has added a third round on Fridays, and has not once been late.",
+      "epMultiplier": 1.5,
+      "ppMultiplier": 2,
+      "when": [
+        {
+          "kind": "choice",
+          "promptId": "r-relaunch-vote",
+          "choiceId": "promise"
+        }
+      ]
+    },
+    {
+      "id": "winifred-again",
+      "title": "Winifred’s way, once more",
+      "text": "You were not there when it was settled, so Winifred wrote to every parent by hand. She says it took her back to 1962.",
+      "epMultiplier": 1.2,
+      "ppMultiplier": 1.2
+    }
+  ],
+  "lines": [
+    {
+      "id": "called-all",
+      "text": "Every Wobbert came home. Felix has added the postage twice and says it was worth it both times.",
+      "when": [
+        {
+          "kind": "choice",
+          "promptId": "r-recall-vote",
+          "choiceId": "all"
+        }
+      ]
+    },
+    {
+      "id": "called-batch",
+      "text": "The new batch came home, shop by shop. Sol crossed the last one off the list and sat down.",
+      "when": [
+        {
+          "kind": "choice",
+          "promptId": "r-recall-vote",
+          "choiceId": "batch"
+        }
+      ]
+    },
+    {
+      "id": "tested-first",
+      "text": "Hana tested a hundred more, then everyone moved fast. She has started testing on Mondays.",
+      "when": [
+        {
+          "kind": "choice",
+          "promptId": "r-recall-vote",
+          "choiceId": "test"
+        }
+      ]
+    },
+    {
+      "id": "with-otto",
+      "text": "Otto gave you a small file, the good one. He says Winifred lent him the idea.",
+      "when": [
+        {
+          "kind": "epic",
+          "epicId": "r-mend-it"
+        }
+      ]
+    },
+    {
+      "id": "with-ines",
+      "text": "Ines drew you on the last page of the bedtime story, holding a button.",
+      "when": [
+        {
+          "kind": "epic",
+          "epicId": "r-redraw-it"
+        }
+      ]
+    },
+    {
+      "id": "with-marcus",
+      "text": "Marcus told a buyer “I do not know, I will find out.” He rang you to say so.",
+      "when": [
+        {
+          "kind": "epic",
+          "epicId": "r-win-back"
+        }
+      ]
+    },
+    {
+      "id": "offer",
+      "text": "Winifred hands you the file she used on the bus. “It is yours to mind now, dear.”",
+      "when": [
+        {
+          "kind": "reputation",
+          "min": 60
+        }
+      ]
+    },
+    {
+      "id": "open-door",
+      "text": "Nell says nobody looks at your idea any more. They look at the flap.",
+      "when": [
+        {
+          "kind": "reputation",
+          "max": 59
+        }
+      ]
+    },
+    {
+      "id": "known-for-skill",
+      "text": "Otto left the small screwdriver on your desk. The good one. There is no note, and none is needed.",
+      "when": [
+        {
+          "kind": "social",
+          "axis": "skill",
+          "min": 50
+        }
+      ]
+    },
+    {
+      "id": "known-for-vibe",
+      "text": "Bea has put your name on a cake tin. It is the highest honor the kitchen can give.",
+      "when": [
+        {
+          "kind": "social",
+          "axis": "vibe",
+          "min": 50
+        }
+      ]
+    },
+    {
+      "id": "known-for-power",
+      "text": "Sol asked you when the van should leave. You told him, and it left.",
+      "when": [
+        {
+          "kind": "social",
+          "axis": "power",
+          "min": 50
+        }
+      ]
+    },
+    {
+      "id": "known-for-rules",
+      "text": "Dot has a new folder with your name and the date on it. It is a very straight label.",
+      "when": [
+        {
+          "kind": "social",
+          "axis": "rules",
+          "min": 50
+        }
+      ]
+    },
+    {
+      "id": "pocket-toys",
+      "text": "All eight pocket toys are back. Winifred had stopped counting. She has started again.",
+      "when": [
+        {
+          "kind": "collection",
+          "setId": "pocket-toys"
+        }
+      ]
+    },
+    {
+      "id": "last-line",
+      "text": "Ada wrote again. “He fell down. He got up. I did not help.”"
+    }
+  ]
+}

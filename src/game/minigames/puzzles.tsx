@@ -1,8 +1,8 @@
 import type { JSX } from "preact";
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useState, useMemo } from "preact/hooks";
 import { memoWords, slide, solveSlide, sumChoices, tilesSolved, typoIndices } from "../../workweek";
 import { useGameSound } from "../sound/context";
-import { useSaved, useTimeUp, type GameProps } from "./shared";
+import { useSaved, useTimeUp, type GameProps, useHelpUseless } from "./shared";
 
 /** Milliseconds a finished round of Spreadsheet Sum stays up before the next. */
 const ROUND_FLASH_MS = 900;
@@ -102,6 +102,9 @@ export function CopierJam(props: GameProps<"copier-jam">): JSX.Element {
     set({ moves, helped });
     if (tilesSolved(moves.reduce((t, m) => slide(t, m), [...level.tiles]))) props.done(moves);
   };
+  // Help leaves the last two moves to the player.
+  const state = tiles.join();
+  useHelpUseless(useMemo(() => (solveSlide(tiles) ?? []).length <= 2, [state]));
   useEffect(() => {
     if (!props.helped || s.helped) return;
     const rest = solveSlide(tiles) ?? [];
@@ -174,6 +177,7 @@ export function SpotTheTypo(props: GameProps<"spot-the-typo">): JSX.Element {
   const typos = typoIndices(level);
   const play = useGameSound();
   const hinted = props.helped ? typos.slice(0, -1) : [];
+  useHelpUseless(typos.slice(0, -1).every((i) => s.marks.includes(i)));
   const shown = s.sent || props.over;
   const submit = (): void => {
     set({ ...s, sent: true });

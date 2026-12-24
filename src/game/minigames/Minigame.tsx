@@ -6,6 +6,7 @@ import { useRun } from "../ww-hooks";
 import { HelpButton } from "../HelpButton";
 import { bonusSeconds } from "../perks-in-play";
 import { Board } from "./Board";
+import { HelpUseless } from "./shared";
 import { GameWords, useBacking } from "./looks";
 
 /** How a try went and what it scored, in a banner. */
@@ -42,6 +43,7 @@ export function Minigame({
 }): JSX.Element | null {
   useRun(run);
   const [asking, setAsking] = useState(false);
+  const [useless, setUseless] = useState(false);
   const backing = useBacking();
   const played = useRef(false);
   // Closing the window in the middle of a game is tiring (SCR-854).
@@ -70,7 +72,7 @@ export function Minigame({
           <p>{rules.instruction}</p>
           <HelpButton
             run={run}
-            active={!g.helped}
+            active={!g.helped && !useless}
             free={isPractice(attempt)}
             effect={rules.helpEffect}
             onAsking={setAsking}
@@ -83,24 +85,26 @@ export function Minigame({
         <GameResult quality={q} score={attempt.score} />
       )}
       <GameWords gameType={g.gameType} />
-      <Board
-        key={attempt.id}
-        gameType={g.gameType}
-        people={run.files.peopleBank.people}
-        level={g.level}
-        seed={g.seed}
-        helped={g.helped}
-        waiting={asking}
-        bonus={bonusSeconds(run)}
-        over={!active}
-        saved={g.progress}
-        save={(p) => {
-          run.setGameProgress(attempt.id, p);
-        }}
-        done={(answer, used) => {
-          run.submitGame(attempt.id, answer, used);
-        }}
-      />
+      <HelpUseless.Provider value={setUseless}>
+        <Board
+          key={attempt.id}
+          gameType={g.gameType}
+          people={run.files.peopleBank.people}
+          level={g.level}
+          seed={g.seed}
+          helped={g.helped}
+          waiting={asking}
+          bonus={bonusSeconds(run)}
+          over={!active}
+          saved={g.progress}
+          save={(p) => {
+            run.setGameProgress(attempt.id, p);
+          }}
+          done={(answer, used) => {
+            run.submitGame(attempt.id, answer, used);
+          }}
+        />
+      </HelpUseless.Provider>
     </div>
   );
 }

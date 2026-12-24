@@ -14,6 +14,9 @@ import type { SocialAxis, SocialQuestionBank, SocialRanges } from "./social";
 export type Weekday = "mon" | "tue" | "wed" | "thu" | "fri";
 /** Workdays in order, Monday first. */
 export const WEEKDAYS: readonly Weekday[] = ["mon", "tue", "wed", "thu", "fri"];
+/** How many days the world is played, Monday first: its `days`, else all five (SCR-1585). */
+export const dayCount = (files: { readonly days?: number | undefined }): number =>
+  files.days ?? WEEKDAYS.length;
 /** Authored difficulty of a task, question or puzzle. */
 export type Difficulty = "easy" | "medium" | "hard";
 /** A plan point or size pair, meters. */
@@ -451,6 +454,8 @@ export interface ReputationOutcome {
 
 /** A work conversation prompt: exactly three lettered choices that each risk Reputation. */
 export interface DialoguePrompt {
+  /** Seconds to answer; left out, by how much there is to read. */
+  readonly seconds?: number;
   readonly id: string;
   /** Exactly one of `personalityId` (everyone of that type) and `personId` (one person). */
   readonly personalityId?: string;
@@ -466,6 +471,8 @@ export interface DialoguePrompt {
     readonly pictureId?: string;
   }[];
   readonly followUpPoolId: string;
+  /** The scenarios that use it; left out, all of them (SCR-1520). */
+  readonly scenarios?: readonly string[];
   /** One more answer for a player who has looked at the picture it names (SCR-1063). */
   readonly insight?: DialogueInsight;
 }
@@ -487,6 +494,7 @@ export interface DialogueBank {
     readonly personalityId?: string;
     readonly personId?: string;
     readonly use: "ambient" | "follow-up" | "greeting";
+    readonly scenarios?: readonly string[];
     readonly lines: readonly DialogueLine[];
   }[];
   readonly prompts: readonly DialoguePrompt[];
@@ -494,6 +502,8 @@ export interface DialogueBank {
 
 /** A five-choice question. */
 export interface TriviaQuestion {
+  /** Seconds to answer; left out, by how much there is to read. */
+  readonly seconds?: number;
   readonly id: string;
   readonly categoryId: string;
   readonly subcategoryId?: string;
@@ -701,6 +711,8 @@ export interface WorldFiles {
   readonly taskBank: TaskBank;
   readonly scheduleBank: ScheduleBank;
   readonly playerSchedule: PlayerSchedule;
+  /** How many days the world is played; five when left out (see {@link dayCount}). */
+  readonly days?: number | undefined;
   readonly rules: GameplayRules;
   readonly puzzleBanks: readonly PuzzleBank[];
   readonly finishes: BuildingFinishes | undefined;

@@ -86,7 +86,8 @@
         "endings": "cfg/endings.json",
         "collectibles": "cfg/collectibles.json",
         "perks": "cfg/perks.json"
-      }
+      },
+      "episode": "Ep. 1: The Analyst"
     },
     {
       "id": "bob",

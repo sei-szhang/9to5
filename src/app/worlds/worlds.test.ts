@@ -87,7 +87,7 @@ describe("world summaries (SCR-036, SCR-042)", () => {
   it("lists the scenarios of the Full World Test", () => {
     const demo = bundledSummaries().find((s) => s.id === DEMO_ID);
     expect(demo?.scenarios).toEqual([
-      { id: "alice", name: "Analyst" },
+      { id: "alice", name: "Ep. 1: The Analyst" },
       { id: "bob", name: "Coordinator" },
     ]);
   });

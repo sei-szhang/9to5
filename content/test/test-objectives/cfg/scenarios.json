@@ -13,10 +13,8 @@
       },
       "character": "nia",
       "intro": {
-        "background": "Northwind Logistics runs its back office from a small two-floor building. Month-end is close, the inbox is filling up and everyone is a little behind.",
-        "level": "Objectives test.",
         "role": "You are {player}, brand new and not yet trusted: your Reputation starts low.",
-        "goal": "Meet each day's objectives to reach the next day."
+        "goal": "Meet each day's objectives."
       },
       "objectives": [
         {
@@ -36,7 +34,8 @@
           ],
           "checkIn": {
             "at": "14:00"
-          }
+          },
+          "goHome": {}
         },
         {
           "day": "tue",
@@ -53,55 +52,8 @@
           "pick": 1,
           "checkIn": {
             "at": "14:00"
-          }
-        },
-        {
-          "day": "wed",
-          "goals": [
-            {
-              "kind": "pp",
-              "min": 8
-            }
-          ],
-          "checkIn": {
-            "at": "14:00"
-          }
-        },
-        {
-          "day": "thu",
-          "goals": [
-            {
-              "kind": "pp",
-              "min": 8
-            },
-            {
-              "kind": "social",
-              "axis": "vibe",
-              "min": 6
-            }
-          ],
-          "pick": 1
-        },
-        {
-          "day": "fri",
-          "goals": [
-            {
-              "kind": "epic",
-              "epicId": "puzzle-streak"
-            },
-            {
-              "kind": "reputation",
-              "min": 30
-            }
-          ],
-          "bonus": [
-            {
-              "kind": "social",
-              "axis": "vibe",
-              "min": 15,
-              "ep": 5
-            }
-          ]
+          },
+          "goHome": {}
         }
       ],
       "carryOver": {
@@ -131,10 +83,8 @@
       },
       "character": "vic",
       "intro": {
-        "background": "Northwind Logistics runs its back office from a small two-floor building. A new quarter has begun and the east office has been handed extra requests.",
-        "level": "Objectives test.",
         "role": "You are {player}, a long-time favorite with a reputation to protect and a sharp tongue.",
-        "goal": "Keep your standing while you get the work done."
+        "goal": "Meet each day's objectives."
       },
       "objectives": [
         {
@@ -174,7 +124,8 @@
           ],
           "checkIn": {
             "at": "13:00"
-          }
+          },
+          "goHome": {}
         },
         {
           "day": "tue",
@@ -197,7 +148,8 @@
           ],
           "checkIn": {
             "at": "13:00"
-          }
+          },
+          "goHome": {}
         }
       ],
       "carryOver": {

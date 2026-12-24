@@ -231,8 +231,17 @@ const scenario = z.strictObject({
     .min(HELP_COOLDOWN_HOURS.min)
     .max(HELP_COOLDOWN_HOURS.max)
     .default(HELP_COOLDOWN_HOURS.default),
-  /** The job title, and what the scenario is called in lists. */
+  /** The job title; what the scenario is called in lists when it has no episode name. */
   title: z.string().max(80).default(""),
+  /** The episode name, when a world's scenarios are episodes of one story (SCR-1520). */
+  episode: z
+    .string()
+    .min(1)
+    .max(60)
+    .optional()
+    .describe(
+      'What the scenario is called in lists, such as "Ep. 2: Return to Sender". The title stays the job title. Left out, lists show the title.',
+    ),
   startRoom: startRoom.optional(),
   /** The character used when none is chosen; else the first one. */
   character: z.string().regex(ID, "must be lower-case words with dashes").optional(),
@@ -400,6 +409,15 @@ export const packageSchema = z.strictObject({
   source: text.optional(),
   created: date.optional(),
   modified: date.optional(),
+  days: z
+    .number()
+    .int()
+    .min(1)
+    .max(5)
+    .optional()
+    .describe(
+      "How many days this world is played, from Monday: 1 is Monday only, 5 (also when left out) is Monday to Friday. The last one ends the run. Every list of days in the Manifest holds exactly these days.",
+    ),
   blueprint: path,
   library: library.optional(),
   /** Path of the scenarios file (`cfg/scenarios.json`); needed with a library. */
@@ -644,9 +662,9 @@ export function pickCharacter(
   return byId(id) ?? byId(v.character) ?? pkg.characters[0];
 }
 
-/** What a scenario is called in lists: its job title, else its id. */
+/** What a scenario is called in lists: its episode name, else its job title, else its id. */
 export function scenarioLabel(v: WorldScenario): string {
-  return v.title || v.id;
+  return v.episode ?? (v.title || v.id);
 }
 
 /** The player of a run: the character in the scenario's job and room. */
@@ -730,6 +748,8 @@ export function packageFiles(pkg: WorldPackage): string[] {
 /** The file paths one scenario loads with, for {@link loadWorldFiles}. */
 export interface LoadList {
   readonly paths: WorldPaths;
+  /** The package's `days`. */
+  readonly days?: number | undefined;
   readonly puzzleBanks: readonly { readonly gameType: string; readonly file: string }[];
 }
 
@@ -761,7 +781,7 @@ export function loadListOf(pkg: WorldPackage, v: WorldScenario): LoadList | unde
     ...(lib.decorationBank !== undefined ? { decorationBank: lib.decorationBank } : {}),
     ...(lib.socialQuestionBank !== undefined ? { socialQuestionBank: lib.socialQuestionBank } : {}),
   };
-  return { paths, puzzleBanks: lib.puzzleBanks };
+  return { paths, puzzleBanks: lib.puzzleBanks, ...(pkg.days ? { days: pkg.days } : {}) };
 }
 
 /** The folder part of a path (`lib/furnishing-bank.json` → `lib/`; top level → ""). */

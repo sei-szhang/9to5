@@ -51,7 +51,7 @@ stops.
 
 ## The plan made while loading
 
-`planWeek` (`rehearse.ts`) plays a copy of the run to Friday without walking. When a day falls
+`planWeek` (`rehearse.ts`) plays a copy of the run to its last day without walking. When a day falls
 short, it tries leaving a task open until that day (a task due later that pays that day's PP goal)
 and keeps the change if more days pass. Each rehearsal is one step of a generator, so the game
 spreads them out and the first screen is not held up. In play the planner starts from the present
@@ -59,7 +59,7 @@ state every time, so acting on your own, or a roll going the other way, needs no
 
 ## Auto play
 
-Its button is on the task list; the first start of a run asks to confirm. `src/game/autopilot.ts` walks to the step and does it. It passes every dialog except the end of the
+Its button is on the task list; the first start of a run asks to confirm. `src/game/autopilot.ts` walks to the step, turns to it and does it. It passes every dialog except the end of the
 day, which the player closes. Moving or clicking stops it, as with auto walk, and it resumes from
 the task menu. While it runs, the character has a thought now and then. Nothing of a run
 that used it is recorded, neither EP nor PP; PP still counts inside the run, for the objectives.

@@ -1,3 +1,4 @@
+import { dayCount, WEEKDAYS } from "./types";
 import type { PerkId } from "./perks";
 import { SOCIAL_AXIS_INFO, SOCIAL_MAX, SOCIAL_MIN, type SocialAxis } from "./social";
 import type {
@@ -70,6 +71,12 @@ function unknownMainTasks(d: ObjectiveDay, names: GoalNames): string[] {
   return (d.goHome?.tasks ?? []).filter((t) => names.task(t) === undefined);
 }
 
+/** Objective days after the world's last day (SCR-1585). */
+function lateDays(files: Pick<WorldFiles, "days">, rules: ScenarioRules): string[] {
+  const days = (rules.objectives ?? []).map((d) => d.day);
+  return days.filter((d) => WEEKDAYS.indexOf(d) >= dayCount(files));
+}
+
 /** Problems of one scenario's starting values and objectives against its files. */
 export function checkObjectives(
   files: WorldFiles,
@@ -88,6 +95,9 @@ export function checkObjectives(
   };
   if (rules.start?.reputation !== undefined) reputation("start", rules.start.reputation);
   if (rules.minReputation !== undefined) reputation("minReputation", rules.minReputation);
+  lateDays(files, rules).forEach((d) => {
+    add(`objectives ${d}: the world ends before that day.`);
+  });
   for (const d of rules.objectives ?? []) {
     for (const g of [...d.goals, ...d.bonus]) {
       if (g.kind === "task" && names.task(g.taskId) === undefined)

@@ -96,7 +96,7 @@ Ideas, not promises.
 
 - **Challenge worlds:** pure quizzes and minigames with a limited number of misses. The first is
   [designed](../world-designs/challenge-worlds.md).
-- **Episodes** that continue a world's story, and scenarios that open for the ending you reached.
+- **More episodes** that continue a world's story, and scenarios that open for the ending you reached.
 - **Visual editors** for every kind of file, so that a world can be made without reading JSON.
 - **More worlds** in other workplaces or in places that are not workplaces at all: a school, a
   museum, a space station.

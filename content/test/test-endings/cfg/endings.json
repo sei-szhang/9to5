@@ -8,7 +8,7 @@
       "epMultiplier": 2,
       "ppMultiplier": 1.5,
       "title": "The one who ships",
-      "text": "You told Devon to share the small change today. By Friday the whole floor says it that way.",
+      "text": "You told Devon to share the small change today. By evening the whole floor says it that way.",
       "when": [
         {
           "kind": "choice",
@@ -22,7 +22,7 @@
       "epMultiplier": 1.5,
       "ppMultiplier": 1.2,
       "title": "The careful one",
-      "text": "You told Devon to wait for the coordinated update, and nothing broke all week.",
+      "text": "You told Devon to wait for the coordinated update, and nothing broke.",
       "when": [
         {
           "kind": "choice",
@@ -46,8 +46,8 @@
     },
     {
       "id": "default",
-      "title": "A week done",
-      "text": "You got through the week without saying much."
+      "title": "A day done",
+      "text": "You got through the day without saying much."
     }
   ],
   "lines": [
@@ -73,7 +73,7 @@
     },
     {
       "id": "still-new",
-      "text": "Devon says the second week is usually easier.",
+      "text": "Devon says the second day is usually easier.",
       "when": [
         {
           "kind": "reputation",
@@ -83,7 +83,7 @@
     },
     {
       "id": "bye",
-      "text": "See you on Monday."
+      "text": "See you tomorrow."
     }
   ]
 }

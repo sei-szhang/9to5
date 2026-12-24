@@ -28,27 +28,6 @@
             "type": "conversation",
             "ep": 2
           }
-        },
-        {
-          "day": "wed",
-          "offer": {
-            "type": "conversation",
-            "ep": 2
-          }
-        },
-        {
-          "day": "thu",
-          "offer": {
-            "type": "conversation",
-            "ep": 2
-          }
-        },
-        {
-          "day": "fri",
-          "offer": {
-            "type": "conversation",
-            "ep": 2
-          }
         }
       ]
     },
@@ -72,27 +51,6 @@
         },
         {
           "day": "tue",
-          "offer": {
-            "type": "conversation",
-            "ep": 2
-          }
-        },
-        {
-          "day": "wed",
-          "offer": {
-            "type": "conversation",
-            "ep": 2
-          }
-        },
-        {
-          "day": "thu",
-          "offer": {
-            "type": "conversation",
-            "ep": 2
-          }
-        },
-        {
-          "day": "fri",
           "offer": {
             "type": "conversation",
             "ep": 2

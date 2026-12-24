@@ -34,36 +34,6 @@
               "min": 55
             }
           }
-        },
-        {
-          "day": "wed",
-          "offer": {
-            "type": "conversation",
-            "ep": 2,
-            "reputation": {
-              "min": 55
-            }
-          }
-        },
-        {
-          "day": "thu",
-          "offer": {
-            "type": "conversation",
-            "ep": 2,
-            "reputation": {
-              "min": 55
-            }
-          }
-        },
-        {
-          "day": "fri",
-          "offer": {
-            "type": "conversation",
-            "ep": 2,
-            "reputation": {
-              "min": 55
-            }
-          }
         }
       ]
     },
@@ -102,15 +72,6 @@
               "max": 45
             }
           }
-        },
-        {
-          "day": "wed"
-        },
-        {
-          "day": "thu"
-        },
-        {
-          "day": "fri"
         }
       ]
     },
@@ -134,27 +95,6 @@
         },
         {
           "day": "tue",
-          "offer": {
-            "type": "conversation",
-            "ep": 3
-          }
-        },
-        {
-          "day": "wed",
-          "offer": {
-            "type": "conversation",
-            "ep": 3
-          }
-        },
-        {
-          "day": "thu",
-          "offer": {
-            "type": "conversation",
-            "ep": 3
-          }
-        },
-        {
-          "day": "fri",
           "offer": {
             "type": "conversation",
             "ep": 3

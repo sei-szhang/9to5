@@ -451,6 +451,9 @@
           "result": "good",
           "reply": "Three hundred and twelve. He went quiet. It was wonderful."
         }
+      ],
+      "scenarios": [
+        "the-new-hire"
       ]
     },
     {
@@ -900,6 +903,34 @@
           "text": "You could teach someone to do it with you.",
           "result": "okay",
           "reply": "Hm. Two pens. That is not a no."
+        }
+      ]
+    },
+    {
+      "id": "r-felix-postage",
+      "personId": "felix",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "question": "“Return postage comes to more than the penguin. Marcus says charge the parents. You?”",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Show me the sum both ways, then we pay it.",
+          "result": "good",
+          "reply": "Both columns. Ruled. You have made my week."
+        },
+        {
+          "id": "b",
+          "text": "Do not worry about the money this week.",
+          "result": "poor",
+          "reply": "Somebody has to. It has always been me."
+        },
+        {
+          "id": "c",
+          "text": "We pay. It was our button.",
+          "result": "okay",
+          "reply": "Correct, though I would have liked a number."
         }
       ]
     }

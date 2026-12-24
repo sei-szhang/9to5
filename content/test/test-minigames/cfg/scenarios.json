@@ -13,10 +13,8 @@
       },
       "character": "alice",
       "intro": {
-        "background": "Northwind Logistics runs its back office from a small two-floor building. Month-end is close, the inbox is filling up and everyone is a little behind.",
-        "level": "Level 1: the west office. A friendly, compact workplace with a handful of colleagues, simple tasks and plenty of time between deadlines.",
-        "role": "You are {player}, an Analyst who sits in the west office on the first floor.",
-        "goal": "Get through the work week. Accept tasks from your Inbox and colleagues, finish them before their deadlines and earn as much EP and PP as you can while keeping your Reputation up."
+        "role": "You are {player}, an Analyst in the west office.",
+        "goal": "Play every game."
       },
       "config": {
         "setup": "cfg/setup.json",

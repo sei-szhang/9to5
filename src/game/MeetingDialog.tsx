@@ -5,16 +5,10 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { formatClock, minutesOf, type MeetingView, type WorkWeekRun } from "../workweek";
 import { isKey } from "./keybindings";
 import { rewardText } from "./Calendar";
-import {
-  choiceLetter,
-  HelpButton,
-  InsightHint,
-  NoticedNote,
-  Quiz,
-  signed,
-  Sudoku,
-  UnlockLine,
-} from "./WorkWeekPanels";
+import { askQuestion } from "./ask";
+import { signed } from "./words";
+import { Sudoku, UnlockLine, Quiz } from "./WorkWeekPanels";
+import { attemptStatus } from "./WorkWeekUi";
 import { releaseFocus, useRun } from "./ww-hooks";
 
 /**
@@ -96,50 +90,26 @@ export function JoinMeetingDialog(props: {
   );
 }
 
-/** One reputation question asked in the meeting, with its outcome once answered. */
+/** One reputation question of the meeting: the way in, then how it went. */
 function MeetingPrompt(props: {
   readonly run: WorkWeekRun;
   readonly meetingId: string;
   readonly step: Extract<MeetingView["step"], { kind: "prompt" }>;
+  readonly done: boolean;
 }): JSX.Element {
-  const { run, meetingId, step } = props;
-  const { prompt, odds, result } = step;
+  const { run, meetingId, step, done } = props;
+  const { prompt, result } = step;
   const chosen = prompt.choices.find((c) => c.id === result?.choiceId);
   const access = result && run.access.resultText(chosen?.reward.unlock, result.won);
   return (
     <div class="ww-prompt">
       <p>
-        <strong>Question for you:</strong> {prompt.question}
+        <strong>Question for you</strong>
       </p>
-      {prompt.choices.map((c, i) => {
-        const win = odds[c.id] ?? c.reward.percent;
-        return (
-          <button
-            key={c.id}
-            type="button"
-            class={`computer__button ww-choice${result?.choiceId === c.id ? (result.won ? " is-right" : " is-wrong") : ""}`}
-            data-testid={`prompt-choice-${c.id}`}
-            disabled={result !== undefined}
-            onClick={() => run.answerMeetingPrompt(meetingId, c.id)}
-          >
-            <b class="ww-choice__letter">{choiceLetter(i)}.</b> {c.text}
-            <NoticedNote choice={c} />
-            <span class="ww-odds">
-              <span class="ww-odds__win">
-                {signed(c.reward.reputation)}R ({win}%)
-              </span>
-              <span class="ww-odds__lose">
-                {signed(c.penalty.reputation)}R ({100 - win}%)
-              </span>
-            </span>
-          </button>
-        );
-      })}
-      {result ? null : <InsightHint prompt={prompt} />}
       {result ? (
-        <p class="ww-line" data-testid="prompt-result">
-          {result.won ? "Paid off" : "Backfired"}: Reputation {signed(result.delta)} (
-          {result.percent}% chance)
+        <p class="ww-line" data-testid="meeting-result">
+          {prompt.question} {result.won ? "Paid off" : "Backfired"}: Reputation{" "}
+          {signed(result.delta)}
           {access === undefined ? null : (
             <span class="ww-unlock" data-testid="unlock-result">
               {" "}
@@ -147,13 +117,21 @@ function MeetingPrompt(props: {
             </span>
           )}
         </p>
+      ) : done ? (
+        <p class="ww-line">Abandoned.</p>
       ) : (
-        <HelpButton
-          run={run}
-          active={!step.helped}
-          effect="Raises the chance of the good outcome of every answer by a random amount."
-          onConfirm={() => run.helpMeetingPrompt(meetingId)}
-        />
+        <p>
+          <button
+            type="button"
+            class="computer__button ww-offer__accept"
+            data-testid="question-start"
+            onClick={() => {
+              askQuestion({ kind: "meeting", meetingId });
+            }}
+          >
+            Start
+          </button>
+        </p>
       )}
     </div>
   );
@@ -190,16 +168,20 @@ function MeetingStep(props: {
   readonly run: WorkWeekRun;
   readonly meetingId: string;
   readonly step: MeetingView["step"];
+  readonly done: boolean;
 }): JSX.Element {
-  const { run, meetingId, step } = props;
+  const { run, meetingId, step, done } = props;
   if (step.kind === "prompt")
-    return <MeetingPrompt key={step.prompt.id} run={run} meetingId={meetingId} step={step} />;
+    return (
+      <MeetingPrompt key={step.prompt.id} run={run} meetingId={meetingId} step={step} done={done} />
+    );
   const a = step.attempt;
   return (
     <div key={a.id}>
       <h3 class="ww-cal__heading">{a.offer.task.title}</h3>
       <p class="ww-offer__desc">{a.offer.task.description}</p>
-      {a.trivia ? <Quiz run={run} attempt={a} /> : null}
+      {a.trivia ? <Quiz attempt={a} /> : null}
+      {a.trivia && a.status !== "active" ? <p class="ww-line">{attemptStatus(a)}.</p> : null}
       {a.sudoku ? <Sudoku run={run} attempt={a} /> : null}
       {a.game ? <Minigame run={run} attempt={a} /> : null}
       {a.outcome === "solved" ? <p class="ww-line">Solved.</p> : null}
@@ -266,7 +248,7 @@ export function MeetingDialog(props: {
                 </p>
               ))
             : null}
-          <MeetingStep run={run} meetingId={meetingId} step={step} />
+          <MeetingStep run={run} meetingId={meetingId} step={step} done={v.stepDone} />
           <BelowMinimumLine run={run} action="Press See day results." />
           {v.stepDone || run.belowMinimum ? (
             <div class="ww-cal__actions">

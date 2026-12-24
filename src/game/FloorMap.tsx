@@ -18,12 +18,12 @@ import {
   drawFloorSilhouette,
   drawMapLabels,
   drawRoomOutlines,
-  fitPlan,
   searchRooms,
   type RoomHit,
 } from "./floor-map";
 import { mapInfo, mapPoiAt, type MapInfo, type MapPoi } from "./map-info";
 import { MapPopup } from "./MapPopup";
+import { localPoint, useMapView, type MapViewing } from "./map-view";
 import { roomTitle } from "./object-info";
 import type { GameSession } from "./session";
 
@@ -49,13 +49,6 @@ const MAP_SYMBOLS: readonly MapSymbol[] = [
   "locked",
   "unlocked",
 ];
-
-/** A mouse event's position in the element's own pixels; the UI scale zooms what is on screen. */
-function localPoint(el: HTMLElement, e: MouseEvent): [number, number] {
-  const rect = el.getBoundingClientRect();
-  const k = el.clientWidth / Math.max(rect.width, 1);
-  return [(e.clientX - rect.left) * k, (e.clientY - rect.top) * k];
-}
 
 /**
  * Large full-floor map (issue #23, SCR-022): every room labelled, stairs and elevators, the
@@ -86,7 +79,8 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
   );
   const canvas = useRef<HTMLCanvasElement>(null);
   const shown = session.floorDiscovered(floorId);
-  const transform = useMapCanvas(canvas, session, model, highlight, symbolRef, shown);
+  const viewing = useMapView(model, () => session.mapView(), shown, picking.unpick);
+  const transform = useMapCanvas(canvas, session, model, highlight, symbolRef, shown, viewing);
   const onWalk = props.onWalk ?? props.onClose;
   const go = (target: RoomHit): void => {
     walkTo(session, target);
@@ -103,7 +97,10 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
           floorId={floorId}
           query={query}
           onFloor={setFloorId}
-          onQuery={setQuery}
+          onQuery={(q) => {
+            setQuery(q);
+            if (q.trim()) viewing.showAll();
+          }}
           onEnter={() => {
             const first = hits.find((h) => session.floorDiscovered(h.floorId));
             if (first) go(first);
@@ -116,6 +113,7 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
             canvas={canvas}
             transform={transform}
             picking={picking}
+            viewing={viewing}
             onHover={setHover}
             onWalk={onWalk}
           />
@@ -146,10 +144,11 @@ function MapFrame(props: {
   readonly canvas: { current: HTMLCanvasElement | null };
   readonly transform: { current: MinimapTransform | undefined };
   readonly picking: ReturnType<typeof usePicking>;
+  readonly viewing: MapViewing;
   readonly onHover: (roomId: string | undefined) => void;
   readonly onWalk: () => void;
 }): JSX.Element {
-  const { model, canvas, transform, picking } = props;
+  const { model, canvas, transform, picking, viewing } = props;
   const planAt = (e: MouseEvent): Vec2 | undefined => planPoint(e, canvas, transform.current);
   const { info } = picking;
   if (!props.session.floorDiscovered(model.floorId)) {
@@ -171,7 +170,10 @@ function MapFrame(props: {
         ref={canvas}
         class="play__map-canvas"
         aria-label={`Map of ${model.name}. Click or tap a point of interest for details.`}
+        onPointerUp={viewing.gestures.onPointerUp}
+        onPointerCancel={viewing.gestures.onPointerCancel}
         onPointerMove={(e) => {
+          viewing.gestures.onPointerMove(e);
           const p = planAt(e);
           props.onHover(p ? roomAt(model, p)?.id : undefined);
         }}
@@ -180,12 +182,19 @@ function MapFrame(props: {
         }}
         onPointerDown={(e) => {
           picking.pointer.current = e.pointerType;
+          viewing.gestures.onPointerDown(e);
         }}
         onClick={(e) => {
+          if (viewing.dragged()) return;
           const p = planAt(e);
           if (p) picking.pickAtPoint(p, transform.current);
         }}
       />
+      {viewing.canToggle ? (
+        <button type="button" class="play__map-zoom" onClick={viewing.toggle}>
+          {viewing.zoomed ? "Whole floor" : "Zoom in"}
+        </button>
+      ) : null}
       <Popup
         session={props.session}
         info={info?.poi.floorId === model.floorId ? info : undefined}
@@ -492,23 +501,28 @@ function useMapCanvas(
   symbol: { current: string | undefined },
   /** False while the floor is undiscovered: only its outline and task goals are drawn. */
   shown: boolean,
+  viewing: MapViewing,
 ): { current: MinimapTransform | undefined } {
   const transform = useRef<MinimapTransform | undefined>(undefined);
   const outline = useRef(highlight);
   outline.current = highlight;
+  const view = useRef(viewing);
+  view.current = viewing;
   useEffect(() => {
     const el = canvas.current;
     const ctx = el?.getContext("2d");
     if (!el || !ctx) return undefined;
     let base: HTMLCanvasElement | undefined;
     let frame = 0;
+    let drawn = 0;
     const layout = (): void => {
       const dpr = window.devicePixelRatio || 1;
       const w = Math.max(el.clientWidth, 1);
       const h = Math.max(el.clientHeight, 1);
       el.width = Math.round(w * dpr);
       el.height = Math.round(h * dpr);
-      const t = fitPlan(model, w, h);
+      const t = view.current.transformFor(w, h);
+      drawn = view.current.version.current;
       transform.current = t;
       base = document.createElement("canvas");
       base.width = el.width;
@@ -525,6 +539,7 @@ function useMapCanvas(
     };
     const draw = (): void => {
       frame = requestAnimationFrame(draw);
+      if (drawn !== view.current.version.current) layout();
       const t = transform.current;
       if (!base || !t) return;
       const dpr = window.devicePixelRatio || 1;
@@ -542,9 +557,9 @@ function useMapCanvas(
         7,
         symbol.current,
       );
-      const view = session.mapView();
-      if (view.floorId === model.floorId) {
-        drawMinimapPlayer(ctx, t, view.pos, view.facing, view.viewDir);
+      const me = session.mapView();
+      if (me.floorId === model.floorId) {
+        drawMinimapPlayer(ctx, t, me.pos, me.facing, me.viewDir);
       }
     };
     const observer = new ResizeObserver(layout);

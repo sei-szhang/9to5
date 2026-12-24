@@ -119,10 +119,11 @@
   margin-left: auto;
   transform: none;
 }
+/* What the player can do here: part of the bottom center, right above the clock (SCR-1591). */
 .play__hint {
   position: absolute;
-  bottom: 4.5rem;
-  left: 50%;
+  bottom: 4rem;
+  left: calc(var(--clock-left) + var(--clock-width) / 2);
   transform: translateX(-50%);
   padding: var(--space-1) var(--space-3);
   border: 0;
@@ -372,7 +373,21 @@
   border-radius: var(--radius-md);
   background: #14171b;
   cursor: pointer;
-  touch-action: manipulation;
+  /* Drags and pinches move the map, not the page. */
+  touch-action: none;
+}
+.play__map-zoom {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--text-xs);
+  cursor: pointer;
 }
 /* Info popup of a point of interest (SCR-230); placed beside the point by MapPopup. */
 .play__map-popup {
@@ -461,6 +476,10 @@
   background: none;
   color: inherit;
 }
+/* A timed question lies over the window it was asked from. */
+.computer.ww-question {
+  z-index: 31;
+}
 .computer {
   position: absolute;
   inset: 0;
@@ -512,20 +531,8 @@
   margin-left: auto;
   gap: var(--space-2);
 }
-.computer__button {
-  padding: var(--space-1) var(--space-3);
-  border: 1px solid var(--color-line-strong);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-sunken);
-  color: var(--color-ink);
-  cursor: pointer;
-}
-.computer__button:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
 /* Buttons on the colored title bar stay light (white dialog bodies, SCR-301). */
-.computer__bar .computer__button {
+.computer__bar .computer__button:not(.ui-button--danger, .ui-button--go, .ui-button--help) {
   border-color: rgb(255 255 255 / 0.6);
   background: rgb(255 255 255 / 0.15);
   color: #fff;
@@ -1183,6 +1190,13 @@
   height: 100%;
   background: #555;
 }
+/* One charge: its bar with its time beside it, so that two stay compact. */
+.helpcd__charge {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-2);
+}
 .helpcd__text {
   color: var(--color-ink-muted);
 }
@@ -1364,14 +1378,6 @@ ol.help__points {
 }
 .help__nav > :last-child {
   justify-self: end;
-}
-/* The window is white in either theme, so the unfilled Back button needs dark ink. */
-.help__nav .ui-button:not(.ui-button--primary) {
-  color: var(--color-ink);
-}
-/* A tap leaves :hover on a touch screen; the theme's dark hover fill would hide the dark ink. */
-.help__nav .ui-button:not(.ui-button--primary):hover:not(:disabled) {
-  background: var(--color-surface-sunken);
 }
 /* On an upright phone the diagrams would be too small to read; the points say the same. */
 @media (max-width: 40rem) and (orientation: portrait) {

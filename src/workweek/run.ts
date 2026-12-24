@@ -83,6 +83,7 @@ import {
 import { dayName, deadlineMinute, formatClock, minutesOf, weekMinute } from "./time";
 import {
   WEEKDAYS,
+  dayCount,
   type ColleaguePlacement,
   type DayTime,
   type DialogueLine,
@@ -159,6 +160,8 @@ export interface MeetingFlow {
   step: number;
   /** Help raised the chances of the current question by this much. */
   boost?: number;
+  /** The question given up, so that the meeting can go on. */
+  skipped?: string;
   /** The outcome of each answered question, by prompt id. */
   readonly answers: Record<string, PromptResult>;
 }
@@ -400,6 +403,7 @@ export interface RunSnapshot {
   readonly prompts: Map<string, string>;
   readonly promptBoost: Map<string, number>;
   readonly talked: Set<string>;
+  readonly socialSkips: Map<string, number>;
   readonly ambientCount: Map<string, number>;
   readonly objectGames?: Map<string, TaskAttempt>;
   readonly earnings: Earning[];
@@ -569,6 +573,20 @@ function sample<T>(items: readonly T[], count: number, rng: Rng): T[] {
   return pool.slice(0, count);
 }
 
+/** The open quiz question, when help can still gray a wrong answer of it. */
+function helpableQuestion(t: TriviaState): TriviaState["questions"][number] | undefined {
+  const q = t.questions.find((x) => t.answers[x.id] === undefined);
+  const wrong = q?.choices.filter(
+    (c) => c.id !== q.correctChoiceId && !t.eliminated[q.id]?.includes(c.id),
+  );
+  return (wrong?.length ?? 0) >= 2 ? q : undefined;
+}
+
+/** Whether help can still raise a chance (in percent) of a reputation question. */
+function canBoost(percents: readonly number[]): boolean {
+  return percents.some((p) => boostedProbability(p / 100, 0.05) * 100 > p);
+}
+
 /**
  * One Work Week run (Work Week 1.1 rules): Inbox delivery, offers and their deadlines, task
  * attempts with trivia and Sudoku state, colleague badges and work conversations. Time comes in
@@ -613,6 +631,8 @@ export class WorkWeekRun {
   /** Frozen prompt per `colleague/day`, and conversations finished that day. */
   private readonly prompts = new Map<string, string>();
   private readonly talked = new Set<string>();
+  /** Social questions given up, by colleague. */
+  private readonly socialSkips = new Map<string, number>();
   /** Help boost (probability points, 0.05 to 0.25) on today's prompt, by `colleague/day`. */
   private readonly promptBoost = new Map<string, number>();
   private readonly ambientCount = new Map<string, number>();
@@ -685,6 +705,11 @@ export class WorkWeekRun {
     this.meetingPromptIds = new Set(files.scheduleBank.meetings.flatMap((m) => m.promptIds ?? []));
     this.pinnedPrompts = pinnedPromptIds(files.setup.colleaguePlacements);
     this.syncMeetings(false);
+  }
+
+  /** How many days the run has, Monday first (SCR-1585). */
+  get dayCount(): number {
+    return dayCount(this.files);
   }
 
   /** Calls `fn` with each thought the player has; returns the unsubscribe function (SCR-854). */
@@ -1171,12 +1196,17 @@ export class WorkWeekRun {
     readonly minutesLeft: number;
     readonly uses: number;
     readonly charges: number;
+    /** Minutes until each used charge is back, the next one first. */
+    readonly recharge: readonly number[];
   } {
     const cd = this.helpCooldownMinutes;
     const refilling = Math.max(0, this.helpFullAt - this.now);
     const charges = this.helpCharges - Math.ceil(refilling / cd);
     const minutesLeft = charges > 0 ? 0 : refilling - (this.helpCharges - 1) * cd;
-    return { ready: charges > 0, minutesLeft, uses: this.helpUses, charges: Math.max(0, charges) };
+    const ready = Math.max(0, charges);
+    const used = this.helpCharges - ready;
+    const recharge = Array.from({ length: used }, (_, i) => refilling - (used - 1 - i) * cd);
+    return { ready: ready > 0, minutesLeft, uses: this.helpUses, charges: ready, recharge };
   }
 
   /** A hint about what to do next costs a help: false (nothing spent) while it cools down. */
@@ -1195,19 +1225,14 @@ export class WorkWeekRun {
   }
 
   /**
-   * Quiz help: hides about half of the wrong choices of the first unanswered question that has
-   * two or more still visible. Starts the cooldown. Returns the hidden choice ids.
+   * Quiz help: hides about half of the wrong choices of the question asked now (the first
+   * unanswered one), if two or more are still visible. Starts the cooldown. Returns their ids.
    */
   helpTrivia(attemptId: string): string[] | undefined {
     const a = this.attempts.get(attemptId);
     if (!this.canProgress(a) || !a.trivia || !this.help.ready) return undefined;
     const t = a.trivia;
-    const q = t.questions.find(
-      (x) =>
-        t.answers[x.id] === undefined &&
-        x.choices.filter((c) => c.id !== x.correctChoiceId && !t.eliminated[x.id]?.includes(c.id))
-          .length >= 2,
-    );
+    const q = helpableQuestion(t);
     if (!q) return undefined;
     const wrong = q.choices
       .filter((c) => c.id !== q.correctChoiceId && !t.eliminated[q.id]?.includes(c.id))
@@ -1222,6 +1247,71 @@ export class WorkWeekRun {
     this.spendHelp();
     this.changed();
     return hide;
+  }
+
+  /** Whether help would gray out anything more of a quiz. */
+  canHelpTrivia(attemptId: string): boolean {
+    const t = this.attemptOf(attemptId)?.trivia;
+    return t !== undefined && helpableQuestion(t) !== undefined;
+  }
+
+  /** Whether help would fill in any cell: it always leaves one open. */
+  canHelpSudoku(attemptId: string): boolean {
+    const s = this.attemptOf(attemptId)?.sudoku;
+    if (!s) return false;
+    const level = findLevel(this.files, s.gameType, s.puzzleId) as SudokuPuzzle | undefined;
+    const open = (level?.solution ?? []).flatMap((row, r) =>
+      row.filter((v, c) => s.board[r]?.[c] !== v),
+    );
+    return open.length >= 2;
+  }
+
+  /** Whether help would raise any answer's chance on today's work talk. */
+  canHelpPrompt(colleagueId: string): boolean {
+    const view = this.view(colleagueId);
+    if (!view?.prompt || view.promptHelped) return false;
+    return canBoost(Object.values(view.promptOdds));
+  }
+
+  /** As {@link canHelpPrompt}, for a meeting's question. */
+  canHelpMeeting(id: string): boolean {
+    const v = this.meetingView(id);
+    if (v?.step.kind !== "prompt" || v.stepDone || v.step.helped) return false;
+    return canBoost(Object.values(v.step.odds));
+  }
+
+  /**
+   * The answer picked when a question's time runs out: any of those still open, by chance. A
+   * challenge will count a timeout as a miss instead, by picking none here.
+   */
+  timeoutChoice(event: string, choiceIds: readonly string[]): string | undefined {
+    return sample(choiceIds, 1, this.rng(`timeout:${event}`))[0];
+  }
+
+  /** Gives up today's work talk with a colleague: nothing earned or lost, and it is over. */
+  abandonPrompt(colleagueId: string): void {
+    const c = this.files.setup.colleaguePlacements.find((x) => x.id === colleagueId);
+    const conv = c && this.conversation(c);
+    if (!c || !conv) return;
+    this.talked.add(this.slot(c).key);
+    this.retired.add(conv.prompt.id);
+    this.changed();
+  }
+
+  /** Gives up the social question a colleague asked: it counts as asked and scores nothing. */
+  abandonSocial(colleagueId: string): void {
+    if (!this.socialQuestion(colleagueId)) return;
+    this.socialSkips.set(colleagueId, (this.socialSkips.get(colleagueId) ?? 0) + 1);
+    this.changed();
+  }
+
+  /** Gives up the meeting's current question: the meeting goes on. */
+  abandonMeetingPrompt(id: string): void {
+    const v = this.meetingView(id);
+    const flow = this.meetingStates.get(id)?.flow;
+    if (v?.step.kind !== "prompt" || v.stepDone || !flow) return;
+    flow.skipped = v.step.prompt.id;
+    this.changed();
   }
 
   /** Sudoku help: fills most of the board with the solution's values. Starts the cooldown. */
@@ -1334,7 +1424,7 @@ export class WorkWeekRun {
     const game = this.objectGames.get(`object:${placementId}:${weekday}`);
     const last = this.objectGames.get(`practice:${placementId}`);
     const practice = last?.offer.deadline.day === weekday ? last : undefined;
-    const open = day < WEEKDAYS.length && minute < DAY_END;
+    const open = day < this.dayCount && minute < DAY_END;
     return {
       task,
       difficulty: objectDifficulty(task, weekday),
@@ -1418,6 +1508,7 @@ export class WorkWeekRun {
       prompts: this.prompts,
       promptBoost: this.promptBoost,
       talked: this.talked,
+      socialSkips: this.socialSkips,
       ambientCount: this.ambientCount,
       earnings: this.earnings,
       inventory: this.inventory,
@@ -1467,6 +1558,7 @@ export class WorkWeekRun {
     reset(this.delivered, s.delivered);
     reset(this.retired, s.retired);
     reset(this.talked, s.talked);
+    refill(this.socialSkips, s.socialSkips);
     this.reputation = s.reputation;
     this.now = s.now;
     this.aiMessages = s.aiMessages;
@@ -1923,7 +2015,7 @@ export class WorkWeekRun {
     return {
       ...base,
       step: { kind: "prompt", prompt, odds, helped: flow.boost !== undefined, result },
-      stepDone: result !== undefined,
+      stepDone: result !== undefined || flow.skipped === prompt.id,
     };
   }
 
@@ -2944,8 +3036,10 @@ export class WorkWeekRun {
    * over their head). AI chat awards do not count here (SCR-671).
    */
   socialCount(colleagueId: string): number {
-    return this.socialAwards.filter((a) => a.colleagueId === colleagueId && a.source === "test")
-      .length;
+    const answered = this.socialAwards.filter(
+      (a) => a.colleagueId === colleagueId && a.source === "test",
+    ).length;
+    return answered + (this.socialSkips.get(colleagueId) ?? 0);
   }
 
   /** Scored social questions per colleague in a run: one more with Networker. */

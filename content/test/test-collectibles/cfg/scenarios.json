@@ -13,54 +13,12 @@
       },
       "character": "alice",
       "intro": {
-        "background": "A short visit to Northwind Logistics to try one thing.",
-        "level": "A test of collectibles and discovery.",
-        "role": "You are {player}, an Analyst who sits in the west office.",
+        "role": "You are {player}, an Analyst in the west office.",
         "goal": "Find the hidden things. Your Inventory has hints."
       },
       "objectives": [
         {
           "day": "mon",
-          "limits": [
-            {
-              "kind": "reputation-floor",
-              "min": 0
-            }
-          ],
-          "goHome": {}
-        },
-        {
-          "day": "tue",
-          "limits": [
-            {
-              "kind": "reputation-floor",
-              "min": 0
-            }
-          ],
-          "goHome": {}
-        },
-        {
-          "day": "wed",
-          "limits": [
-            {
-              "kind": "reputation-floor",
-              "min": 0
-            }
-          ],
-          "goHome": {}
-        },
-        {
-          "day": "thu",
-          "limits": [
-            {
-              "kind": "reputation-floor",
-              "min": 0
-            }
-          ],
-          "goHome": {}
-        },
-        {
-          "day": "fri",
           "limits": [
             {
               "kind": "reputation-floor",

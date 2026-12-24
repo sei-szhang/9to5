@@ -1,8 +1,8 @@
 import type { JSX } from "preact";
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useRef, useState, useMemo } from "preact/hooks";
 import { blockFits, solveCalendar, type Cell, type Levels, type Placement } from "../../workweek";
 import { useGameSound } from "../sound/context";
-import { useSaved, useTimeUp, type GameProps } from "./shared";
+import { useSaved, useTimeUp, type GameProps, useHelpUseless } from "./shared";
 
 const BLOCK_COLORS = [
   "#c62828",
@@ -305,9 +305,16 @@ export function CalendarTetris(props: GameProps<"calendar-tetris">): JSX.Element
     set({ placed, pick: open, helped });
     if (open === -1) props.done(placed);
   };
+  // Help places every meeting of the solution but the last.
+  const given = useMemo(() => (solveCalendar(level) ?? []).slice(0, -1), [level]);
+  useHelpUseless(
+    given.every((g) =>
+      s.placed.some((p) => p.block === g.block && p.row === g.row && p.column === g.column),
+    ),
+  );
   useEffect(() => {
     if (!props.helped || s.helped) return;
-    place((solveCalendar(level) ?? []).slice(0, -1), true);
+    place(given, true);
   }, [props.helped]);
   useTimeUp(props.timeUp, over, () => {
     props.done(s.placed);

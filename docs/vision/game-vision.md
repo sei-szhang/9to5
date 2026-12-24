@@ -94,8 +94,8 @@ These have come out of playing it. A change that breaks one needs a good reason.
 
 Ideas, not promises.
 
-- **Challenge worlds:** pure quizzes and minigames with a limited number of misses. The first is
-  [designed](../world-designs/challenge-worlds.md).
+- **More Challenge worlds:** other quiz subjects, and minigames in place of questions. The
+  [first one](../world-designs/challenge-worlds.md) is about video games.
 - **More episodes** that continue a world's story, and scenarios that open for the ending you reached.
 - **Visual editors** for every kind of file, so that a world can be made without reading JSON.
 - **More worlds** in other workplaces or in places that are not workplaces at all: a school, a
@@ -109,7 +109,7 @@ Ideas, not promises.
 - **Play it** and say where you were lost or bored, in an issue on GitHub.
 - **Make a world.** Use Create from AI, and report what the AI got wrong. Start from
   [best practices for world design](../world-designs/best-practices.md).
-- **Build.** The visual editors and Challenge worlds are good places to start. Read
+- **Build.** The visual editors and new Challenge worlds are good places to start. Read
   [the architecture](../spec/02-architecture.md) first.
 - **Fork it.** It is under the MIT license, apart from the voice clips
   ([details](../../README.md#license-and-forking)).

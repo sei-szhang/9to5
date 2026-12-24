@@ -137,7 +137,6 @@
           "id",
           "categoryId",
           "subcategoryId",
-          "difficulty",
           "question",
           "choices",
           "correctChoiceId",

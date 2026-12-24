@@ -470,7 +470,7 @@
             "minimum": 0
           },
           "challenge": {
-            "description": "Makes the scenario a Challenge: each miss costs Reputation (start and minReputation set the lives), quiz NPCs are asked with Start, there is no Help, hint, auto play, social test or day clock, each attempt draws new questions with the answers shuffled, and finishing finalTask wins and pays PP once. Such a scenario has no perks.",
+            "description": "Makes the scenario a Challenge: each miss costs Reputation (start and minReputation set the misses allowed in the run), quiz NPCs are asked with Start, there is no Help, hint, auto play, social test or day clock, each attempt draws new questions with the answers shuffled, each right answer pays PP, and the trophy of a finished path ends and wins the run. Such a scenario has no perks, and its world may have no start computer.",
             "type": "object",
             "properties": {
               "missCost": {
@@ -478,35 +478,44 @@
                 "minimum": 1,
                 "maximum": 100
               },
-              "finalTask": {
-                "type": "string",
-                "minLength": 1
+              "seconds": {
+                "type": "integer",
+                "minimum": 5,
+                "maximum": 120
               },
-              "pp": {
-                "type": "object",
-                "properties": {
-                  "max": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 1000
+              "ppPerRight": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "paths": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "finalTask": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "trophy": {
+                      "type": "string",
+                      "minLength": 1
+                    }
                   },
-                  "perMiss": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 1000
-                  }
-                },
-                "required": [
-                  "max",
-                  "perMiss"
-                ],
-                "additionalProperties": false
+                  "required": [
+                    "finalTask",
+                    "trophy"
+                  ],
+                  "additionalProperties": false
+                }
               }
             },
             "required": [
               "missCost",
-              "finalTask",
-              "pp"
+              "seconds",
+              "ppPerRight",
+              "paths"
             ],
             "additionalProperties": false
           },

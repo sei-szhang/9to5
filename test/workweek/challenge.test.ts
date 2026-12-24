@@ -49,26 +49,43 @@ describe("Challenge scenarios (SCR-1630)", () => {
     expect(run.view("mira-at-office")?.offer).toBeDefined();
   });
 
-  it("wins on the boss question, opens the door and pays PP once, less for each miss", () => {
+  it("pays PP for each right answer as it is given, and opens the door", () => {
     const run = start();
-    answer(run, "devon", false);
+    answer(run, "devon", true);
+    expect(run.pp).toBe(1);
     run.abandon(take(run, "sam").id);
     expect(doorLocked(run)).toBe(true);
+    expect(run.trophyReady("trophy")).toBe(false);
     answer(run, "mira", true);
-    expect(run.won).toBe(true);
-    expect(run.over).toBe(true);
-    expect(run.pp).toBe(50);
+    expect(run.pp).toBe(2);
+    expect(run.won).toBe(false);
     expect(doorLocked(run)).toBe(false);
   });
 
-  it("ends the run at the miss that takes the last life, with no score", () => {
+  it("wins by the trophy once the path is done, right or wrong", () => {
     const run = start();
     answer(run, "devon", false);
+    expect(run.takeTrophy("trophy")).toBe(false);
+    run.abandon(take(run, "sam").id);
+    answer(run, "mira", true);
+    expect(run.takeTrophy("trophy")).toBe(true);
+    expect(run.won).toBe(true);
+    expect(run.over).toBe(true);
+  });
+
+  it("ends the run at the miss that takes the last life, keeping the PP", () => {
+    const run = start();
+    answer(run, "devon", true);
     run.abandon(take(run, "sam").id);
     answer(run, "mira", false);
-    expect(run.belowMinimum).toBe(true);
-    expect(run.won).toBe(false);
-    expect(run.pp).toBe(0);
+    expect(run.belowMinimum).toBe(false);
+    const other = start();
+    answer(other, "devon", false);
+    other.abandon(take(other, "sam").id);
+    answer(other, "mira", false);
+    expect(other.belowMinimum).toBe(true);
+    expect(other.trophyReady("trophy")).toBe(false);
+    expect(run.pp).toBe(1);
   });
 
   it("counts Abandon on a quiz as a miss and as answered", () => {

@@ -9,17 +9,42 @@
     {
       "floorId": "f1-hall",
       "spaceId": "f1-arcade",
-      "presetId": "arcade-night"
+      "presetId": "arcade"
     },
     {
       "floorId": "f1-hall",
-      "spaceId": "f1-level-select",
-      "presetId": "level-sky"
+      "spaceId": "f1-vault",
+      "presetId": "vault"
     },
     {
       "floorId": "f1-hall",
       "spaceId": "f1-tavern",
-      "presetId": "tavern-wood"
+      "presetId": "tavern"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-keep",
+      "presetId": "keep"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-level-select",
+      "presetId": "level-select"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-arena",
+      "presetId": "arena"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-workshop",
+      "presetId": "workshop"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-studio",
+      "presetId": "studio"
     }
   ]
 }

@@ -257,11 +257,14 @@ adjustment, is below it is an error. A perk that raises the start does not count
 ### Challenge scenarios
 
 A scenario with `challenge` is a Challenge (doc 05 §1): `missCost` (1 to 100) is the Reputation a
-miss takes, `finalTask` the task whose end wins, and `pp` (`max`, `perMiss`, each up to 1000) what
-winning pays: `max` less `perMiss` for each miss, never below 0. The lives are the scenario's start
-Reputation and `minReputation`. Its world has 1 day, an NPC offers `finalTask`, and it names no
-Perks element; each of these is an error otherwise. Shipped Challenge worlds are in
-`content/challenge/`, where every trivia question has a `sourceUrl` (a test checks it).
+miss takes, `seconds` (5 to 120) the time for each quiz question, `ppPerRight` (0 to 100) the PP of
+a right answer or solved minigame, and `paths` the ways through, each a `finalTask` and a `trophy`
+(a furnishing placement). The lives are the scenario's start Reputation and `minReputation`. Its
+world has 1 day, an NPC offers every `finalTask`, every `trophy` exists, and it names no Perks
+element; each of these is an error otherwise. A Challenge's layout may have no `canStart`
+workstation: the run then starts at the blueprint's start point. A trivia question's `difficulty`
+is optional. Shipped Challenge worlds are in `content/challenge/`, where every trivia question has
+a `sourceUrl` (a test checks it).
 
 ### Locked scenarios
 

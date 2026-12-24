@@ -10,8 +10,8 @@
       "floorId": "f1-hall",
       "spaceId": "f1-arcade",
       "at": [
-        9.5,
-        2.6
+        15.8,
+        10.8
       ],
       "ambientPoolId": "pip-ambient",
       "days": [
@@ -34,8 +34,8 @@
       "floorId": "f1-hall",
       "spaceId": "f1-arcade",
       "at": [
-        9.5,
-        5.4
+        20.2,
+        10.8
       ],
       "ambientPoolId": "rowan-ambient",
       "days": [
@@ -53,13 +53,37 @@
       ]
     },
     {
+      "id": "dex-npc",
+      "personId": "dex",
+      "floorId": "f1-hall",
+      "spaceId": "f1-vault",
+      "at": [
+        15.8,
+        4.6
+      ],
+      "ambientPoolId": "dex-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "handhelds-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "max-npc",
       "personId": "max",
       "floorId": "f1-hall",
-      "spaceId": "f1-arcade",
+      "spaceId": "f1-vault",
       "at": [
-        14.4,
-        2.8
+        18,
+        2.7
       ],
       "ambientPoolId": "max-ambient",
       "days": [
@@ -77,85 +101,13 @@
       ]
     },
     {
-      "id": "juno-npc",
-      "personId": "juno",
-      "floorId": "f1-hall",
-      "spaceId": "f1-level-select",
-      "at": [
-        19.5,
-        2.6
-      ],
-      "ambientPoolId": "juno-ambient",
-      "days": [
-        {
-          "day": "mon",
-          "offer": {
-            "type": "task",
-            "taskId": "platformers-quiz",
-            "deadline": {
-              "day": "mon",
-              "at": "17:00"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "ash-npc",
-      "personId": "ash",
-      "floorId": "f1-hall",
-      "spaceId": "f1-level-select",
-      "at": [
-        19.5,
-        5.4
-      ],
-      "ambientPoolId": "ash-ambient",
-      "days": [
-        {
-          "day": "mon",
-          "offer": {
-            "type": "task",
-            "taskId": "action-quiz",
-            "deadline": {
-              "day": "mon",
-              "at": "17:00"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "vera-npc",
-      "personId": "vera",
-      "floorId": "f1-hall",
-      "spaceId": "f1-level-select",
-      "at": [
-        24.4,
-        2.8
-      ],
-      "ambientPoolId": "vera-ambient",
-      "days": [
-        {
-          "day": "mon",
-          "offer": {
-            "type": "task",
-            "taskId": "level-select-boss",
-            "deadline": {
-              "day": "mon",
-              "at": "17:00"
-            }
-          }
-        }
-      ]
-    },
-    {
       "id": "bram-npc",
       "personId": "bram",
       "floorId": "f1-hall",
       "spaceId": "f1-tavern",
       "at": [
-        29.5,
-        2.9
+        25.2,
+        15.8
       ],
       "ambientPoolId": "bram-ambient",
       "days": [
@@ -178,8 +130,8 @@
       "floorId": "f1-hall",
       "spaceId": "f1-tavern",
       "at": [
-        29.5,
-        5.1
+        25.2,
+        20.2
       ],
       "ambientPoolId": "nia-ambient",
       "days": [
@@ -197,13 +149,37 @@
       ]
     },
     {
+      "id": "isla-npc",
+      "personId": "isla",
+      "floorId": "f1-hall",
+      "spaceId": "f1-keep",
+      "at": [
+        31.4,
+        15.8
+      ],
+      "ambientPoolId": "isla-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "adventure-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "sol-npc",
       "personId": "sol",
       "floorId": "f1-hall",
-      "spaceId": "f1-tavern",
+      "spaceId": "f1-keep",
       "at": [
-        34.2,
-        4
+        33.3,
+        18
       ],
       "ambientPoolId": "sol-ambient",
       "days": [
@@ -211,7 +187,199 @@
           "day": "mon",
           "offer": {
             "type": "task",
-            "taskId": "tavern-boss",
+            "taskId": "quest-boss",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "juno-npc",
+      "personId": "juno",
+      "floorId": "f1-hall",
+      "spaceId": "f1-level-select",
+      "at": [
+        20.2,
+        25.2
+      ],
+      "ambientPoolId": "juno-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "platformers-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ash-npc",
+      "personId": "ash",
+      "floorId": "f1-hall",
+      "spaceId": "f1-level-select",
+      "at": [
+        15.8,
+        25.2
+      ],
+      "ambientPoolId": "ash-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "action-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cole-npc",
+      "personId": "cole",
+      "floorId": "f1-hall",
+      "spaceId": "f1-arena",
+      "at": [
+        20.2,
+        31.4
+      ],
+      "ambientPoolId": "cole-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "shooters-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "vera-npc",
+      "personId": "vera",
+      "floorId": "f1-hall",
+      "spaceId": "f1-arena",
+      "at": [
+        18,
+        33.3
+      ],
+      "ambientPoolId": "vera-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "action-boss",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mina-npc",
+      "personId": "mina",
+      "floorId": "f1-hall",
+      "spaceId": "f1-workshop",
+      "at": [
+        10.8,
+        20.2
+      ],
+      "ambientPoolId": "mina-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "indie-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "theo-npc",
+      "personId": "theo",
+      "floorId": "f1-hall",
+      "spaceId": "f1-workshop",
+      "at": [
+        10.8,
+        15.8
+      ],
+      "ambientPoolId": "theo-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "puzzle-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lena-npc",
+      "personId": "lena",
+      "floorId": "f1-hall",
+      "spaceId": "f1-studio",
+      "at": [
+        4.6,
+        20.2
+      ],
+      "ambientPoolId": "lena-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "simulation-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "orion-npc",
+      "personId": "orion",
+      "floorId": "f1-hall",
+      "spaceId": "f1-studio",
+      "at": [
+        2.7,
+        18
+      ],
+      "ambientPoolId": "orion-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "studio-boss",
             "deadline": {
               "day": "mon",
               "at": "17:00"

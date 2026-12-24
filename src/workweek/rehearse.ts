@@ -99,7 +99,8 @@ const passed = (r: Rehearsal): number => r.passes.filter(Boolean).length;
 /** The spaces the player of a run of `world` can get to with the locks as they are. */
 export function reachability(world: World): (run: WorkWeekRun) => ReadonlySet<string> {
   // Every start computer reaches the same rooms, so any one will do.
-  const start = world.office.starts[0] ?? { floorId: "", spaceId: "" };
+  const start = world.office.starts[0] ??
+    world.scenario?.player.startRoom ?? { floorId: "", spaceId: "" };
   return (run) => reachableRooms(world.plan, start, (id) => run.access.isLocked(id));
 }
 

@@ -150,7 +150,10 @@ export interface DebugInfo {
 /** Start point, station and floor models, computed before the 3D scene (loading screen). */
 export interface PreparedSession {
   readonly spawn: SpawnPoint;
-  readonly placed: ReturnType<typeof placeStation>;
+  readonly placed: {
+    readonly spec: BuildingSpec;
+    readonly station: ComputerStation | undefined;
+  };
   readonly models: FloorModelCache;
   /** Milliseconds spent preparing (start point and floor models). */
   readonly loadMs?: number;
@@ -197,20 +200,29 @@ function finishPrepare(
   return { spawn, placed, models };
 }
 
-/** What can carry an overhead mark: the computer, what fetch tasks search, and goal rooms. */
-function usables(
-  station: ComputerStation,
+/** The computer as a usable thing; none where there is no computer. */
+function computerUse(
+  station: ComputerStation | undefined,
   models: FloorModelCache,
   scene: SessionScene | undefined,
 ): Usable[] {
+  if (!station) return [];
   // A world already knows the room its computer stands in.
   const room =
     scene?.markers.find((m) => m.id === scene.startId)?.roomId ??
     roomAt(models.get(station.floorId), station.position)?.id ??
     "";
-  const computer = { ...station, id: scene?.startId ?? "station", roomId: room };
+  return [{ ...station, id: scene?.startId ?? "station", roomId: room, mark: "computer" }];
+}
+
+/** What can carry an overhead mark: the computer, what fetch tasks search, and goal rooms. */
+function usables(
+  station: ComputerStation | undefined,
+  models: FloorModelCache,
+  scene: SessionScene | undefined,
+): Usable[] {
   return [
-    { ...computer, mark: "computer" },
+    ...computerUse(station, models, scene),
     ...(scene?.pickups ?? []),
     // A picture's mark stands a little off its wall, not half inside it.
     ...(scene?.readables ?? []).map((r) => ({
@@ -430,7 +442,7 @@ export class GameSession {
   readonly events = new EventBus<CoreEvents>();
   readonly sim: Simulation;
   private readonly models: FloorModelCache;
-  private readonly station: ComputerStation;
+  private readonly station: ComputerStation | undefined;
   private readonly queue = new CommandQueue();
   private readonly loop: FixedStepLoop;
   private readonly renderer: RenderHandle;
@@ -1049,7 +1061,7 @@ export class GameSession {
   private nearStation(p: Vec2, radius: number): boolean {
     const s = this.station;
     return (
-      s.floorId === this.sim.model.floorId &&
+      s?.floorId === this.sim.model.floorId &&
       Math.hypot(p[0] - s.position[0], p[1] - s.position[1]) <= radius
     );
   }
@@ -1297,12 +1309,13 @@ export class GameSession {
    */
   private hintTarget(near: ConnectorZone | undefined): HintTarget | undefined {
     const pos = this.sim.playerTransform().pos;
-    if (this.nearStation(pos, STATION_USE_M)) {
+    const computer = this.computer;
+    if (computer && this.nearStation(pos, STATION_USE_M)) {
       return {
         label: "Use the computer",
         run: () => {
           this.options.onObjectMenu?.(undefined);
-          this.turnTo(this.computer);
+          this.turnTo(computer);
           this.options.onComputer?.();
         },
       };
@@ -1677,7 +1690,8 @@ export class GameSession {
     return vel !== undefined && Math.hypot(vel[0], vel[1]) > 0.05;
   }
 
-  private get computer(): Thing {
+  private get computer(): Thing | undefined {
+    if (!this.station) return undefined;
     const { floorId, position } = this.station;
     const approach = this.options.scene?.spawn.position ?? position;
     return { floorId, position, approach };
@@ -1686,7 +1700,13 @@ export class GameSession {
   /** The usable thing whose map symbol stands at `p` of a floor. */
   private thingAt(floorId: string, p: Vec2): Thing | undefined {
     const { spots = [], pickups = [], readables = [] } = this.options.scene ?? {};
-    const all = [this.computer, ...spots, ...pickups, ...readables, ...this.lyingCollectibles()];
+    const all = [
+      ...(this.computer ? [this.computer] : []),
+      ...spots,
+      ...pickups,
+      ...readables,
+      ...this.lyingCollectibles(),
+    ];
     return all.find(
       (t) => t.floorId === floorId && Math.hypot(t.position[0] - p[0], t.position[1] - p[1]) < 0.05,
     );
@@ -1821,15 +1841,16 @@ export class GameSession {
     const hit = picked.floorPoint;
     if (!hit) return false;
     this.options.onManual?.();
-    if (picked.objectPoint && this.nearStation(picked.objectPoint, STATION_CLICK_M)) {
+    const computer = this.computer;
+    if (computer && picked.objectPoint && this.nearStation(picked.objectPoint, STATION_CLICK_M)) {
       this.options.onObjectMenu?.(undefined);
       // Only within reach (issue #2 feedback); from afar a click walks toward the desk.
       if (this.nearStation(this.sim.playerTransform().pos, STATION_USE_M)) {
-        this.turnTo(this.computer);
+        this.turnTo(computer);
         this.options.onComputer?.();
         return true;
       }
-      this.walkUpTo(this.computer);
+      this.walkUpTo(computer);
       return false;
     }
     const spot = picked.objectPoint ? this.spotNear(picked.objectPoint, SPOT_CLICK_M) : undefined;

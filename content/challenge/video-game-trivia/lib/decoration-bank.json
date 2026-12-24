@@ -10,22 +10,52 @@
       "wallColor": "#F4F4F4"
     },
     {
-      "id": "arcade-night",
-      "label": "Arcade night",
+      "id": "arcade",
+      "label": "The Arcade",
       "floorColor": "#3B3560",
       "wallColor": "#D9D2F2"
     },
     {
-      "id": "level-sky",
-      "label": "Level sky",
+      "id": "vault",
+      "label": "The High Score Vault",
+      "floorColor": "#241F45",
+      "wallColor": "#C9BFF0"
+    },
+    {
+      "id": "tavern",
+      "label": "The Tavern",
+      "floorColor": "#7A5537",
+      "wallColor": "#F1E3CB"
+    },
+    {
+      "id": "keep",
+      "label": "The Dragon's Keep",
+      "floorColor": "#6B6460",
+      "wallColor": "#D9CFC4"
+    },
+    {
+      "id": "level-select",
+      "label": "The Level Select",
       "floorColor": "#6FA35B",
       "wallColor": "#CFE6FA"
     },
     {
-      "id": "tavern-wood",
-      "label": "Tavern wood",
-      "floorColor": "#7A5537",
-      "wallColor": "#F1E3CB"
+      "id": "arena",
+      "label": "The Boss Arena",
+      "floorColor": "#8A4A3C",
+      "wallColor": "#F2D5CC"
+    },
+    {
+      "id": "workshop",
+      "label": "The Puzzle Workshop",
+      "floorColor": "#B59B72",
+      "wallColor": "#E3F2E6"
+    },
+    {
+      "id": "studio",
+      "label": "The Indie Studio",
+      "floorColor": "#4E7A70",
+      "wallColor": "#DDEFEA"
     }
   ]
 }

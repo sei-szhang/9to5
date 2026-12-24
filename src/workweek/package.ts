@@ -219,13 +219,17 @@ const intro = z.strictObject({
 const challenge = z.strictObject({
   /** Reputation a miss takes: a wrong or late answer, an unsolved minigame, or Abandon. */
   missCost: z.number().int().min(1).max(100),
-  /** The task whose end wins the run, when the player has a life left: the last boss question. */
-  finalTask: z.string().min(1),
-  /** PP paid once, on winning: `max` less `perMiss` for each miss, never below 0. */
-  pp: z.strictObject({
-    max: z.number().int().min(0).max(1000),
-    perMiss: z.number().int().min(0).max(1000),
-  }),
+  /** Seconds to answer each quiz question; the word count decides outside a Challenge. */
+  seconds: z.number().int().min(5).max(120),
+  /** PP for each right answer, or solved minigame. */
+  ppPerRight: z.number().int().min(0).max(100),
+  /**
+   * The ways through the building. A path is its `finalTask` with the tasks that one requires;
+   * once it is answered, the `trophy` (a furnishing placement) ends the run and wins it.
+   */
+  paths: z
+    .array(z.strictObject({ finalTask: z.string().min(1), trophy: z.string().min(1) }))
+    .min(1),
 });
 
 const scenario = z.strictObject({
@@ -276,7 +280,7 @@ const scenario = z.strictObject({
   challenge: challenge
     .optional()
     .describe(
-      "Makes the scenario a Challenge: each miss costs Reputation (start and minReputation set the lives), quiz NPCs are asked with Start, there is no Help, hint, auto play, social test or day clock, each attempt draws new questions with the answers shuffled, and finishing finalTask wins and pays PP once. Such a scenario has no perks.",
+      "Makes the scenario a Challenge: each miss costs Reputation (start and minReputation set the misses allowed in the run), quiz NPCs are asked with Start, there is no Help, hint, auto play, social test or day clock, each attempt draws new questions with the answers shuffled, each right answer pays PP, and the trophy of a finished path ends and wins the run. Such a scenario has no perks, and its world may have no start computer.",
     ),
   /** A strong day lowers the next day's PP goal (SCR-530). */
   carryOver: carryOver.optional(),

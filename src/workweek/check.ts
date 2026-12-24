@@ -915,7 +915,7 @@ function checkGameModels(f: WorldFiles, out: Out): void {
       out.push({ file, id: d.id, message: `Unknown game model "${d.modelKey}".` });
 }
 
-function checkLayout(f: WorldFiles, plan: PlanIndex, out: Out): void {
+function checkLayout(f: WorldFiles, plan: PlanIndex, out: Out, computerOptional: boolean): void {
   const file = f.setup.files.furnishingLayout;
   const bankFile = f.setup.files.furnishingBank;
   checkFurnishingDays(f, out);
@@ -960,6 +960,7 @@ function checkLayout(f: WorldFiles, plan: PlanIndex, out: Out): void {
     space(plan, file, p.id, p.floorId, p.spaceId, out);
   }
   if (
+    !computerOptional &&
     !f.furnishingLayout.placements.some(
       (p) => p.canStart && defs.get(p.furnishingId)?.kind === "workstation",
     )
@@ -1184,7 +1185,12 @@ function checkPersonVoices(f: WorldFiles, out: Out): void {
  * JSON Schema"): references, answer keys, Sudoku grids, pool sizes, deadlines and meeting pools.
  * World checks (footprints, approaches, reachability) are in {@link checkOffice}.
  */
-export function checkWorld(f: WorldFiles, plan: PlanIndex): WorldProblem[] {
+export function checkWorld(
+  f: WorldFiles,
+  plan: PlanIndex,
+  /** A Challenge may have no start computer (SCR-1671). */
+  computerOptional = false,
+): WorldProblem[] {
   const out: Out = [];
   checkSetup(f, plan, out);
   checkPeopleAndDialogue(f, out);
@@ -1193,7 +1199,7 @@ export function checkWorld(f: WorldFiles, plan: PlanIndex): WorldProblem[] {
   checkPuzzles(f, out);
   checkTasks(f, out);
   checkSchedule(f, out);
-  checkLayout(f, plan, out);
+  checkLayout(f, plan, out, computerOptional);
   checkFinishes(f, plan, out);
   checkPictures(f, plan, out);
   checkSounds(f, plan, out);

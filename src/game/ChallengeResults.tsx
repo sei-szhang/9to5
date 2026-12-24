@@ -4,9 +4,9 @@ import { Button } from "../ui";
 import type { WorkWeekRun } from "../workweek";
 import type { EpBanking } from "./day-end";
 
-/** The rooms cleared and the questions or games got right, of those the world has. */
+/** The paths finished and the questions or games got right, of those the world has. */
 export function challengeTally(run: WorkWeekRun): {
-  readonly rooms: { readonly done: number; readonly total: number };
+  readonly paths: { readonly done: number; readonly total: number };
   readonly right: number;
 } {
   const attempts = [...run.attempts.values()];
@@ -15,11 +15,9 @@ export function challengeTally(run: WorkWeekRun): {
     const { questions, answers } = a.trivia;
     return sum + questions.filter((q) => answers[q.id] === q.correctChoiceId).length;
   }, 0);
+  const paths = run.challenge?.paths ?? [];
   return {
-    rooms: {
-      done: run.epics().filter((e) => e.done === e.tasks.length).length,
-      total: run.files.taskBank.epics?.length ?? 0,
-    },
+    paths: { done: paths.filter((p) => run.pathDone(p)).length, total: paths.length },
     right,
   };
 }
@@ -32,12 +30,10 @@ export function ChallengeResults(props: {
   readonly onEndRun: () => void;
 }): JSX.Element {
   const { run, banking } = props;
-  const { rooms, right } = challengeTally(run);
+  const { paths, right } = challengeTally(run);
   const title = run.won ? "Challenge complete" : "Challenge over";
   const rows: readonly (readonly [string, string])[] = [
-    ...(rooms.total > 0
-      ? [["Rooms", `${String(rooms.done)} of ${String(rooms.total)}`] as const]
-      : []),
+    ["Paths", `${String(paths.done)} of ${String(paths.total)}`],
     ["Right", String(right)],
     ["Misses", String(run.misses)],
     ["PP", String(run.pp)],

@@ -4,32 +4,6 @@
   "id": "video-game-trivia-furnishings",
   "definitions": [
     {
-      "id": "desk-computer",
-      "label": "Desk with computer",
-      "kind": "workstation",
-      "sizeM": [
-        1.5,
-        0.8
-      ],
-      "solid": true,
-      "assetPath": "assets/desk-computer.glb",
-      "interactionOffsetM": [
-        0,
-        1
-      ]
-    },
-    {
-      "id": "guest-chair",
-      "label": "Chair",
-      "kind": "seat",
-      "sizeM": [
-        0.54,
-        0.54
-      ],
-      "solid": true,
-      "assetPath": "assets/chair.glb"
-    },
-    {
       "id": "plant",
       "label": "Potted plant",
       "kind": "decor",
@@ -79,6 +53,93 @@
       "assetPath": "assets/bunting.glb"
     },
     {
+      "id": "desk",
+      "kind": "furniture",
+      "solid": true,
+      "label": "Desk",
+      "assetPath": "assets/desk.glb",
+      "sizeM": [
+        1.5,
+        0.8
+      ]
+    },
+    {
+      "id": "refrigerator",
+      "kind": "furniture",
+      "solid": true,
+      "label": "Refrigerator",
+      "assetPath": "assets/refrigerator.glb",
+      "sizeM": [
+        0.67,
+        0.74
+      ],
+      "interactionOffsetM": [
+        0,
+        0.95
+      ]
+    },
+    {
+      "id": "trophy",
+      "label": "Trophy",
+      "kind": "pickup",
+      "sizeM": [
+        0.66,
+        0.62
+      ],
+      "solid": true,
+      "color": "#F2B632",
+      "modelKey": "game-trophy",
+      "interactionOffsetM": [
+        0,
+        0.9
+      ]
+    },
+    {
+      "id": "game-stapler-timing",
+      "label": "Arcade cabinet",
+      "kind": "furniture",
+      "sizeM": [
+        0.7,
+        0.7
+      ],
+      "solid": true,
+      "modelKey": "game-stapler-timing",
+      "interactionOffsetM": [
+        0,
+        0.85
+      ]
+    },
+    {
+      "id": "game-meeting-memory",
+      "label": "Arcade cabinet",
+      "kind": "furniture",
+      "sizeM": [
+        0.9,
+        0.45
+      ],
+      "solid": true,
+      "modelKey": "game-meeting-memory",
+      "interactionOffsetM": [
+        0,
+        0.85
+      ]
+    },
+    {
+      "id": "game-calendar-tetris",
+      "label": "Arcade cabinet",
+      "kind": "furniture",
+      "sizeM": [
+        0.9,
+        0.45
+      ],
+      "solid": true,
+      "modelKey": "game-calendar-tetris",
+      "interactionOffsetM": [
+        0,
+        0.85
+      ]
+    },
+    {
       "id": "game-copier-jam",
       "label": "Arcade cabinet",
       "kind": "furniture",
@@ -94,45 +155,75 @@
       ]
     },
     {
-      "id": "game-stapler-timing",
-      "label": "Arcade cabinet",
+      "id": "game-coffee-run",
+      "label": "Tavern bar cart",
       "kind": "furniture",
       "sizeM": [
-        0.76,
-        0.8
+        0.8,
+        0.55
       ],
       "solid": true,
-      "modelKey": "game-stapler-timing",
+      "modelKey": "game-coffee-run",
       "interactionOffsetM": [
         0,
         0.85
       ]
     },
     {
-      "id": "game-meeting-memory",
-      "label": "Arcade cabinet",
+      "id": "game-inbox-sort",
+      "label": "Quest ledger",
       "kind": "furniture",
       "sizeM": [
-        0.76,
-        0.8
+        0.9,
+        0.55
       ],
       "solid": true,
-      "modelKey": "game-meeting-memory",
+      "modelKey": "game-inbox-sort",
       "interactionOffsetM": [
         0,
         0.85
       ]
     },
     {
-      "id": "game-calendar-tetris",
-      "label": "Arcade cabinet",
+      "id": "game-cable-connect",
+      "label": "Server rack",
       "kind": "furniture",
       "sizeM": [
-        0.76,
-        0.8
+        0.75,
+        0.5
       ],
       "solid": true,
-      "modelKey": "game-calendar-tetris",
+      "modelKey": "game-cable-connect",
+      "interactionOffsetM": [
+        0,
+        0.85
+      ]
+    },
+    {
+      "id": "game-sudoku",
+      "label": "Puzzle board",
+      "kind": "furniture",
+      "sizeM": [
+        0.9,
+        0.45
+      ],
+      "solid": true,
+      "modelKey": "game-sudoku",
+      "interactionOffsetM": [
+        0,
+        0.85
+      ]
+    },
+    {
+      "id": "game-spot-the-typo",
+      "label": "Design desk",
+      "kind": "furniture",
+      "sizeM": [
+        0.75,
+        0.55
+      ],
+      "solid": true,
+      "modelKey": "game-spot-the-typo",
       "interactionOffsetM": [
         0,
         0.85

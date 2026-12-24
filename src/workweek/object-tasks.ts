@@ -39,6 +39,7 @@ export function objectGameTask(
 export const GAME_PROP_KEYS: readonly string[] = [
   "game-sudoku",
   ...MINIGAME_TYPES.map((g) => `game-${g}`),
+  "game-trophy",
 ];
 
 /** The built-in model key that suits a game type. */

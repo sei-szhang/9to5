@@ -140,7 +140,7 @@ worlds and contributions, not license terms.
 | ID | Requirement |
 |---|---|
 | NFR-USE-01 | The game MUST NOT be used to simulate violence or harm. No mechanic or built-in content depicts either. |
-| NFR-USE-02 | A world MUST NOT include a real person (name, likeness, voice or personal details) without their consent. |
+| NFR-USE-02 | A world MUST NOT include a real person (name, likeness, voice or personal details) without their consent. Quiz questions MAY state public facts about public figures. |
 | NFR-USE-03 | Real building data and real people's details are fed to an AI only if its model is approved for that data's classification. |
 
 The README states these rules, and the Create from AI instructions carry NFR-USE-01 and 02.

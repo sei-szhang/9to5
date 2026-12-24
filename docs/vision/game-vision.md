@@ -5,7 +5,7 @@ why. The exact rules are in [the gameplay spec](../spec/05-gameplay.md).
 
 ## What it is
 
-A game about a work week in an office. You take tasks from your computer and your colleagues, play
+A game about a work week in an office. You take tasks from your computer and from NPCs, play
 quizzes and short minigames, go to meetings, keep an eye on your Reputation and try to finish Friday
 with a good score. It is warm, a bit meta and safe to open at work.
 
@@ -41,9 +41,9 @@ Wars. The game is for one player, but it is laid out like an online one.
 | Borrowed                              | Here                                                                                                            |
 | ------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | A screen with everything at its edges | You and your stats at the top left, the minimap at the top right, the chat window and a Menu at the bottom left |
-| A chat window that is also the log    | Say something to the colleague in front of you; events and notifications share the window                       |
+| A chat window that is also the log    | Say something to the NPC in front of you; events and notifications share the window                             |
 | Hotkeys                               | M for the map, T for tasks, H for your character sheet, and so on                                               |
-| Quest givers with marks               | **!** over a colleague means something new, **?** means a goal is done here                                     |
+| Quest givers with marks               | **!** over an NPC means something new, **?** means a goal is done here                                          |
 | Quest chains and a tracker            | Tasks that lead to the next ones, grouped into epics and followed on screen                                     |
 | A character sheet                     | Who you are, what you carry, what you have found and whom you know                                              |
 | Fast travel                           | Teleports back to your desk, to rooms and to stairs, earned as perks                                            |
@@ -53,12 +53,12 @@ Wars. The game is for one player, but it is laid out like an online one.
 
 **From other games**, as borrowed ideas or close relatives:
 
-| Game          | What is alike                                                               | What is different                                                                            |
-| ------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Persona       | A calendar that fills up, and relationships that are worth spending time on | A week, not a school year. Colleagues have a personality type that says what they respond to |
-| WarioWare     | Very short games with one instruction                                       | Office chores, and each one is part of a task somebody asked for                             |
-| Job Simulator | The comedy of ordinary work                                                 | No headset, and the week has a score and a story                                             |
-| Diablo        | The camera of the first design                                              | No combat at all                                                                             |
+| Game          | What is alike                                                               | What is different                                                                      |
+| ------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Persona       | A calendar that fills up, and relationships that are worth spending time on | A week, not a school year. NPCs have a personality type that says what they respond to |
+| WarioWare     | Very short games with one instruction                                       | Office chores, and each one is part of a task somebody asked for                       |
+| Job Simulator | The comedy of ordinary work                                                 | No headset, and the week has a score and a story                                       |
+| Diablo        | The camera of the first design                                              | No combat at all                                                                       |
 
 ## Design rules
 
@@ -71,7 +71,8 @@ These have come out of playing it. A change that breaks one needs a good reason.
   keyboard.
 - **A reason for every room.** Each one is worth a visit at least once in the week.
 - **Secrets are a bonus, never a wall.** A curious player finds more; nobody else is held back.
-- **No violence or harm,** no real people without their consent, and no real building data in the
+- **No violence or harm,** no real people without their consent (public facts about public figures
+  may appear in quiz questions), and no real building data in the
   repository. See [the rules for worlds](../../README.md#rules-for-worlds-and-contributions).
 - **The engine owns the rules, AI writes the content.** A language model at play time is optional
   and only talks; it never changes what the game allows.

@@ -23,8 +23,8 @@ you do not, in one short sitting.
 ## How it plays
 
 - The building is a row of rooms, with a locked door between each and the next.
-- Each room has a few quiz givers and one **master**.
-- Answer every quiz giver's question, and the master offers a **boss question**, a harder one.
+- Each room has a few quiz NPCs and one **master**.
+- Answer every quiz NPC's question, and the master offers a **boss question**, a harder one.
 - Once the boss question is answered, the door to the next room opens.
 - The run is won after the last master.
 
@@ -58,28 +58,28 @@ looking for more pays. A lost run scores nothing. The results show how far you g
 
 ## The first world: Video Game Trivia Challenge
 
-| Room             | Theme                                         | Who is there                   |
-| ---------------- | --------------------------------------------- | ------------------------------ |
-| Entrance         | The rules, and the computer the run starts at | Nobody to beat                 |
-| The Arcade       | Arcade and early console games                | Quiz givers and a master       |
-| The Level Select | Platformers and action games                  | Quiz givers and a master       |
-| The Tavern       | Role-playing and online games                 | Quiz givers and a final master |
+| Room             | Theme                                         | Who is there                 |
+| ---------------- | --------------------------------------------- | ---------------------------- |
+| Entrance         | The rules, and the computer the run starts at | Nobody to beat               |
+| The Arcade       | Arcade and early console games                | Quiz NPCs and a master       |
+| The Level Select | Platformers and action games                  | Quiz NPCs and a master       |
+| The Tavern       | Role-playing and online games                 | Quiz NPCs and a final master |
 
 The entrance has an open door to the first room. The other doors are locked. Room themes and the
 number of rooms are a starting proposal; a later world, or a later scenario, can swap in puzzle,
 strategy, racing or sports games.
 
-Each quiz giver asks from their own part of the room's theme, so one room does not repeat itself.
+Each quiz NPC asks from their own part of the room's theme, so one room does not repeat itself.
 Characters, rooms and art are original: the world names real games in its questions and copies
 nothing from them.
 
 ## Questions
 
-- **A pool much bigger than one run,** at least four times as many for each quiz giver and master.
+- **A pool much bigger than one run,** at least four times as many for each quiz NPC and master.
   Each attempt draws new ones, including **Try again**, and no question comes twice in a run.
 - **Answers in a new order** each time, so that position is not a clue.
-- **About games, not people.** The project's rules keep real people out of a world without their
-  consent. Ask about titles, characters, studios and mechanics.
+- **Real people.** A question may ask about public facts about public figures, such as who
+  designed a game. Nothing private, and no real person ever appears as a character in the world.
 
 ### Checking facts
 
@@ -99,10 +99,10 @@ AI gets trivia wrong, and a wrong answer key costs a player a life. No question 
 ## Beyond video games
 
 The same shape works for any subject: history, science, geography, film, music, sport. A new world
-is a new set of rooms and a new question bank. Subjects that are mostly about people need the
-[open question](#open-questions) on real people answered first.
+is a new set of rooms and a new question bank. Public figures may be asked about, within the
+rule under [Questions](#questions).
 
-It works for **minigames** too. Each quiz giver gives a minigame, the master a hard one, and a miss
+It works for **minigames** too. Each quiz NPC gives a minigame, the master a hard one, and a miss
 is a game not solved or abandoned. The built-in levels are enough, so there are no questions to
 write or check, and speed can raise the score.
 
@@ -127,7 +127,7 @@ as are timers on questions and questions that cannot be closed. The rest is new:
 | --- | -------------------------------- | --------------------------------------------------------------------------------------------------- |
 | 1   | Cost of a miss                   | A scenario says how much Reputation a missed quiz or minigame takes                                 |
 | 2   | Misses from timeouts and Abandon | Both count as a miss and as answered, so the room can still be finished                             |
-| 3   | Quiz givers                      | Walk up and press **Start**: no offer to accept, no deadline, nothing in the Inbox                  |
+| 3   | Quiz NPCs                        | Walk up and press **Start**: no offer to accept, no deadline, nothing in the Inbox                  |
 | 4   | Fresh questions                  | A new draw on every attempt (today **Try again** repeats it), no repeats in a run, shuffled answers |
 | 5   | Challenge switches               | No Help, hints or auto play (which would play for you), and no social test or chat bonus            |
 | 6   | Final score                      | PP from the whole run, awarded when the last master is beaten                                       |
@@ -140,8 +140,5 @@ only ([how a world gets made](README.md#how-a-world-gets-made)).
 
 ## Open questions
 
-1. **Real people in trivia.** Much of history, film or sport is about people. Proposed: allow public
-   facts about public figures in Challenge questions only, never as a character in the world. Until
-   the human decides, ask about works and events.
-2. **Names and unlocking** of the harder scenarios, as proposed above.
-3. **Size:** how many rooms and quiz givers make one sitting. Start with the table above and play it.
+1. **Names and unlocking** of the harder scenarios, as proposed above.
+2. **Size:** how many rooms and quiz NPCs make one sitting. Start with the table above and play it.

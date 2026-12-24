@@ -14,6 +14,7 @@ and is meant to be enough to build the whole application again.
 | --- | --- |
 | Know what the game is for and where it could go | [Game vision](vision/game-vision.md) |
 | Play the game | [User manual](manual/user-manual.md), also shown in the app |
+| Make a world | [World making](manual/world-making.md): the Inspector, the editor and Create from AI |
 | Understand what was built and how | [Requirements](spec/01-requirements.md), then [Architecture](spec/02-architecture.md) |
 | Write or change a world | [World format](spec/04-world-format.md) |
 | See how AI was used to engineer it | [Software engineering best practices](engineering/software-engineering-best-practices.md) |

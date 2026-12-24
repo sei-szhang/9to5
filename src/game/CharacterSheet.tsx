@@ -194,19 +194,12 @@ function IdentityTab(props: {
 
 /**
  * Social capital gained from each colleague (SCR-791): one row each, every award of the run added
- * up, the most recently talked to first.
+ * up, the most recently talked to first, with each row's total (SCR-1560). Nothing before the first.
  */
-export function SocialAwards(props: { readonly run: WorkWeekRun }): JSX.Element {
+export function SocialAwards(props: { readonly run: WorkWeekRun }): JSX.Element | null {
   const { run } = props;
   const rows = awardTotals(run.socialAwards);
-  if (rows.length === 0) {
-    return (
-      <p class="charsheet__empty" data-testid="social-awards-empty">
-        No social capital yet. Use Test social interaction in a colleague's dialog, up to{" "}
-        {run.socialCap} times each. With an AI model, one chat a day with them also counts.
-      </p>
-    );
-  }
+  if (rows.length === 0) return null;
   return (
     <table class="social-awards" data-testid="social-awards">
       <thead>
@@ -222,6 +215,9 @@ export function SocialAwards(props: { readonly run: WorkWeekRun }): JSX.Element 
               {SOCIAL_AXIS_INFO[a].label}
             </th>
           ))}
+          <th scope="col" class="num">
+            Total
+          </th>
         </tr>
       </thead>
       <tbody>
@@ -233,6 +229,9 @@ export function SocialAwards(props: { readonly run: WorkWeekRun }): JSX.Element 
                 {signed(w.scores[a])}
               </td>
             ))}
+            <td class="num">
+              <strong>{signed(SOCIAL_AXES.reduce((sum, a) => sum + w.scores[a], 0))}</strong>
+            </td>
           </tr>
         ))}
       </tbody>

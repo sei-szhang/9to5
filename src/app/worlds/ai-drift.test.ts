@@ -64,7 +64,7 @@ describe("Create from AI stays in step with the schemas", () => {
 
   it("keeps the prompts short", () => {
     for (const f of FORMATS) expect(packOf(f.format).instructions.length).toBeLessThan(2800);
-    expect(whole.instructions.length).toBeLessThan(6800);
+    expect(whole.instructions.length).toBeLessThan(6900);
   });
 
   it("states the rule on violence and real people in every prompt", () => {

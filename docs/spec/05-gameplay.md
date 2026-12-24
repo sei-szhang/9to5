@@ -214,7 +214,8 @@ Expiry and abandonment pay nothing.
 **Timed questions.** A quiz question, a work talk, a social question and a meeting's reputation
 question each sit behind a **Start** button, wherever they are offered, and open in a window of their
 own on top of that one; closing it goes back to where the player was (the NPC's dialog, the
-task list, the meeting, the task window). A quiz is asked one question at a time. While a question is
+task list, the meeting, the task window). Before a work talk that can change Reputation, the NPC's
+dialog and the window say "Your reputation is on the line!"; one that cannot shows its EP instead. A quiz is asked one question at a time. While a question is
 unanswered a time bar runs and the window cannot be closed: Esc and the window hotkeys do nothing,
 and the only way out is **Abandon** (a hold button). The time is the question's `seconds` (5–120),
 else 10 s plus 0.4 s a word of question and answers, held within 15–60 s. When it ends, one of the

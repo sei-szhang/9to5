@@ -17,6 +17,7 @@
         "goal": "Talk to Sam and see what happens."
       },
       "config": {
+        "access": "cfg/access.json",
         "setup": "cfg/setup.json",
         "furnishingLayout": "cfg/furnishings.json",
         "playerSchedule": "cfg/player-schedule-setup.json",

@@ -46,7 +46,7 @@ that leaves the current section ends with `↗`. Use the tokens `--color-bluepri
 
 | Component | Look |
 |---|---|
-| Button | 36 px (small 28), 1 px strong-line border, radius 4, 14 px medium; primary filled accent; danger red outline; ghost borderless |
+| Button | 36 px (small 28), 1 px border, radius 6, 14 px semibold in the heading face, a 2 px darker bottom edge; its color says what a press does (below) |
 | Hold button | For what cannot be undone (delete, reset): acts after 1 s held by pointer, touch, Space or Enter, a tint filling it left to right; let go earlier and it shows "Hold" and does nothing |
 | Zoomable picture | Every picture that carries information (screenshot, diagram, picture to read): a tap fills the screen with it on white, another tap or a pinch looks closer, × or Esc closes only the picture. Icons, portraits and backgrounds do not |
 | Tabs | Text tabs over a 1 px rule; selected bold with a 3 px accent underline |
@@ -56,6 +56,24 @@ that leaves the current section ends with `↗`. Use the tokens `--color-bluepri
 | Pill | 12 px bold with a dot (circle ok, diamond warn, square danger) |
 | Dialog | Centered sideways, ≤ 512 px, padding 24, radius 6, sticky title row with a 40 px × at top right. Outside a run it sits between the page's top bar and the version bar, and scrolls inside |
 | Toast | Bottom right, text centered on the line of its ×, 4 px colored left edge; mail `#e8f1fc` / `#1f6fd0`, reward `#fff6d6` / `#c28a00`, always dark text |
+
+**Button colors.** One style for every button, on menus and editors and in play (`theme.css`). No
+button is gray.
+
+| Meaning | Look | Class | Examples |
+|---|---|---|---|
+| Open, choose, go back | purple tint, accent border | (none) | Cancel, Not now, Customize, answer choices |
+| Main action of a screen | filled accent | `ui-button--primary` | Save, Create, Run |
+| Start or commit | filled green `#2e7d32` | `ui-button--go` | Start, Play, Accept, Submit, Join |
+| Do it again | filled blue `#1d4ed8` | `ui-button--again` | Play again, Practice, Restart |
+| Aid | filled amber `#f2b84b`, dark text | `ui-button--help` | Help, Hint |
+| Lose something | red on soft red | `ui-button--danger` | Abandon, Delete, Discard |
+| A game's keys | blue tint | `ui-button--control` | Urgent, Later, Staple!, arrows, digits |
+| Barely there | borderless | `ui-button--ghost` | secondary links |
+
+A new button takes one of these; it gets no colors or font of its own. A disabled one fades. Buttons
+on a window's colored title bar are light, except those that start, help or lose something. Tabs,
+filter chips, icons and game pieces (cards, cells, words) are not buttons in this sense.
 
 **Units in tables.** A column whose values share a unit names it once, in its heading ("Config Size
 (Lines)", "File Size (KB)", "Length (s)"), and its cells hold bare numbers. Each column keeps one

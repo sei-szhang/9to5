@@ -33,6 +33,10 @@
             "fri"
           ]
         }
+      ],
+      "scenarios": [
+        "alice",
+        "bob"
       ]
     },
     {
@@ -191,7 +195,11 @@
           "reputation": -1,
           "percent": 5
         }
-      }
+      },
+      "scenarios": [
+        "alice",
+        "bob"
+      ]
     },
     {
       "id": "handoff-choice",

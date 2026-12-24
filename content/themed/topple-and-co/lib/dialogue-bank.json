@@ -41,6 +41,9 @@
             "fri"
           ]
         }
+      ],
+      "scenarios": [
+        "the-new-hire"
       ]
     },
     {
@@ -60,6 +63,9 @@
           "id": "line-3",
           "text": "The penguin on the counter is called Counter Wobbert. Obviously."
         }
+      ],
+      "scenarios": [
+        "the-new-hire"
       ]
     },
     {
@@ -108,6 +114,9 @@
             "thu"
           ]
         }
+      ],
+      "scenarios": [
+        "the-new-hire"
       ]
     },
     {
@@ -127,6 +136,9 @@
           "id": "line-3",
           "text": "A launch without cake is only a meeting with balloons."
         }
+      ],
+      "scenarios": [
+        "the-new-hire"
       ]
     },
     {
@@ -168,6 +180,9 @@
             "tue"
           ]
         }
+      ],
+      "scenarios": [
+        "the-new-hire"
       ]
     },
     {
@@ -187,6 +202,9 @@
           "id": "line-3",
           "text": "Measure twice, wind once."
         }
+      ],
+      "scenarios": [
+        "the-new-hire"
       ]
     },
     {
@@ -221,6 +239,9 @@
           "id": "line-3",
           "text": "Good to see you. Third corner, same as yesterday."
         }
+      ],
+      "scenarios": [
+        "the-new-hire"
       ]
     },
     {
@@ -240,6 +261,9 @@
           "id": "line-3",
           "text": "I have never lost a parcel. One was early, once."
         }
+      ],
+      "scenarios": [
+        "the-new-hire"
       ]
     },
     {
@@ -274,6 +298,9 @@
           "id": "line-3",
           "text": "Good, you. I need eyes."
         }
+      ],
+      "scenarios": [
+        "the-new-hire"
       ]
     },
     {
@@ -293,6 +320,9 @@
           "id": "line-3",
           "text": "If a toy needs a manual, it is a machine."
         }
+      ],
+      "scenarios": [
+        "the-new-hire"
       ]
     },
     {
@@ -348,6 +378,9 @@
             "fri"
           ]
         }
+      ],
+      "scenarios": [
+        "the-new-hire"
       ]
     },
     {
@@ -367,6 +400,9 @@
           "id": "line-3",
           "text": "Never say problem. Say sequel."
         }
+      ],
+      "scenarios": [
+        "the-new-hire"
       ]
     },
     {
@@ -401,6 +437,9 @@
           "id": "line-3",
           "text": "Hello. Mind the paper, it is in order."
         }
+      ],
+      "scenarios": [
+        "the-new-hire"
       ]
     },
     {
@@ -420,6 +459,9 @@
           "id": "line-3",
           "text": "Blurry only means something was happening."
         }
+      ],
+      "scenarios": [
+        "the-new-hire"
       ]
     },
     {
@@ -454,6 +496,9 @@
           "id": "line-3",
           "text": "Morning. Nothing is broken yet, so I have only started."
         }
+      ],
+      "scenarios": [
+        "the-new-hire"
       ]
     },
     {
@@ -473,6 +518,9 @@
           "id": "line-3",
           "text": "Everything falls. I just write down how."
         }
+      ],
+      "scenarios": [
+        "the-new-hire"
       ]
     },
     {
@@ -521,6 +569,9 @@
             "fri"
           ]
         }
+      ],
+      "scenarios": [
+        "the-new-hire"
       ]
     },
     {
@@ -540,6 +591,9 @@
           "id": "line-3",
           "text": "In 1962 we had one table, one lamp and no idea."
         }
+      ],
+      "scenarios": [
+        "the-new-hire"
       ]
     },
     {
@@ -581,6 +635,9 @@
             "tue"
           ]
         }
+      ],
+      "scenarios": [
+        "the-new-hire"
       ]
     },
     {
@@ -600,6 +657,9 @@
           "id": "line-3",
           "text": "The numbers are fine. The numbers are always fine. It is the pens."
         }
+      ],
+      "scenarios": [
+        "the-new-hire"
       ]
     },
     {
@@ -641,6 +701,9 @@
             "mon"
           ]
         }
+      ],
+      "scenarios": [
+        "the-new-hire"
       ]
     },
     {
@@ -660,6 +723,9 @@
           "id": "line-3",
           "text": "Slow is smooth, smooth is fast, fast is me."
         }
+      ],
+      "scenarios": [
+        "the-new-hire"
       ]
     },
     {
@@ -701,6 +767,9 @@
             "wed"
           ]
         }
+      ],
+      "scenarios": [
+        "the-new-hire"
       ]
     },
     {
@@ -720,6 +789,9 @@
           "id": "line-3",
           "text": "Children never ask if a toy is perfect. They ask what it is called."
         }
+      ],
+      "scenarios": [
+        "the-new-hire"
       ]
     },
     {
@@ -734,6 +806,625 @@
         {
           "id": "line-2",
           "text": "You would be good at letters."
+        }
+      ]
+    },
+    {
+      "id": "r-nell-greeting",
+      "personId": "nell",
+      "use": "greeting",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "There you are. Good shoes. You will need them this week."
+        },
+        {
+          "id": "line-2",
+          "text": "Morning! The telephone has not stopped, so I have stopped answering it in order."
+        },
+        {
+          "id": "line-3",
+          "text": "Hello, love. Kettle first, then bad news."
+        },
+        {
+          "id": "hint-mon",
+          "text": "Sol’s bay is filling up. Go and look.",
+          "days": [
+            "mon"
+          ]
+        },
+        {
+          "id": "hint-thu",
+          "text": "Ada’s drawing is still in the nook.",
+          "days": [
+            "thu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r-nell-ambient",
+      "personId": "nell",
+      "use": "ambient",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Red sandals, bought a penguin on Saturday. I remember everyone who did."
+        },
+        {
+          "id": "line-2",
+          "text": "We have had returns before. A kite, in 2003. It came back by itself."
+        },
+        {
+          "id": "line-3",
+          "text": "If you hear ringing, it is probably a parent. Be kind."
+        }
+      ]
+    },
+    {
+      "id": "r-bea-greeting",
+      "personId": "bea",
+      "use": "greeting",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "This is a two-cake week. I have started early."
+        },
+        {
+          "id": "line-2",
+          "text": "Sit. Eat. Then tell me how bad."
+        },
+        {
+          "id": "line-3",
+          "text": "Morning, love. Menders need feeding."
+        },
+        {
+          "id": "hint-tue",
+          "text": "I put the box count on the wall.",
+          "days": [
+            "tue"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r-bea-ambient",
+      "personId": "bea",
+      "use": "ambient",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Days since a penguin came back: none. I update it myself."
+        },
+        {
+          "id": "line-2",
+          "text": "Nobody sews well on an empty stomach."
+        },
+        {
+          "id": "line-3",
+          "text": "I have labeled a tin “sorry” and filled it. For visitors."
+        }
+      ]
+    },
+    {
+      "id": "r-otto-greeting",
+      "personId": "otto",
+      "use": "greeting",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Hello. I have checked my stitches twice. I will check them again."
+        },
+        {
+          "id": "line-2",
+          "text": "Morning. Do not lean on that. It is evidence."
+        },
+        {
+          "id": "line-3",
+          "text": "Ah. Hands. I could use steady ones."
+        },
+        {
+          "id": "hint-tue",
+          "text": "Look at a loose thread. A really close look.",
+          "days": [
+            "tue"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r-otto-ambient",
+      "personId": "otto",
+      "use": "ambient",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I measured twice. I should have measured the button."
+        },
+        {
+          "id": "line-2",
+          "text": "A thread does not lie. It does not say much either."
+        },
+        {
+          "id": "line-3",
+          "text": "When a toy comes back, you say thank you. Then you look."
+        }
+      ]
+    },
+    {
+      "id": "r-gus-greeting",
+      "personId": "gus",
+      "use": "greeting",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Good day. The round has grown."
+        },
+        {
+          "id": "line-2",
+          "text": "Hello there. Mind the parcels on the left. And the right."
+        },
+        {
+          "id": "line-3",
+          "text": "Right on time. The parcels are not."
+        }
+      ]
+    },
+    {
+      "id": "r-gus-ambient",
+      "personId": "gus",
+      "use": "ambient",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I have never lost a parcel. Now I have two hundred found ones."
+        },
+        {
+          "id": "line-2",
+          "text": "Every return gets a slip, every slip gets a hook."
+        },
+        {
+          "id": "line-3",
+          "text": "The route is the same. The bag is heavier."
+        }
+      ]
+    },
+    {
+      "id": "r-ines-greeting",
+      "personId": "ines",
+      "use": "greeting",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Good, you. I need a pocket that closes and does not look sorry."
+        },
+        {
+          "id": "line-2",
+          "text": "Hi! Apricot stays. Everything else is on the table."
+        },
+        {
+          "id": "line-3",
+          "text": "Quick: what shape is “safe”? Wrong. Round."
+        },
+        {
+          "id": "hint-thu",
+          "text": "The old drawing shows a rounder button.",
+          "days": [
+            "thu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r-ines-ambient",
+      "personId": "ines",
+      "use": "ambient",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "A flap, a loop and no sharp anything."
+        },
+        {
+          "id": "line-2",
+          "text": "The new box says what happened. In big friendly letters."
+        },
+        {
+          "id": "line-3",
+          "text": "Designing is mostly taking the edges off."
+        }
+      ]
+    },
+    {
+      "id": "r-marcus-greeting",
+      "personId": "marcus",
+      "use": "greeting",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "There is my favorite Recall Lead! That is a job now."
+        },
+        {
+          "id": "line-2",
+          "text": "Big week! I am saying fewer things. Watch."
+        },
+        {
+          "id": "line-3",
+          "text": "Hello! I have not promised anybody anything since Monday."
+        },
+        {
+          "id": "hint-mon",
+          "text": "Do not look at my chart.",
+          "days": [
+            "mon"
+          ]
+        },
+        {
+          "id": "hint-wed",
+          "text": "My desk drawer has an order form. Ask me.",
+          "days": [
+            "wed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r-marcus-ambient",
+      "personId": "marcus",
+      "use": "ambient",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I said never say problem. Problem. There. I said it."
+        },
+        {
+          "id": "line-2",
+          "text": "The chart goes down. I am holding it level."
+        },
+        {
+          "id": "line-3",
+          "text": "Every shop gets a call from me. A short one."
+        }
+      ]
+    },
+    {
+      "id": "r-dot-greeting",
+      "personId": "dot",
+      "use": "greeting",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Hold still. Thank you. Filed under this week."
+        },
+        {
+          "id": "line-2",
+          "text": "Good morning. I have every photo from that night."
+        },
+        {
+          "id": "line-3",
+          "text": "Hello. Touch by the edges."
+        },
+        {
+          "id": "hint-tue",
+          "text": "Friday, 11:52 PM. A very good picture.",
+          "days": [
+            "tue"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r-dot-ambient",
+      "personId": "dot",
+      "use": "ambient",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Friday, 11:52 PM. You are holding the wrong button. Filed."
+        },
+        {
+          "id": "line-2",
+          "text": "A date on the back solves most arguments."
+        },
+        {
+          "id": "line-3",
+          "text": "Blurry only means everyone was sewing."
+        }
+      ]
+    },
+    {
+      "id": "r-hana-greeting",
+      "personId": "hana",
+      "use": "greeting",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Stand there. Now tug this. Gently. Gentler."
+        },
+        {
+          "id": "line-2",
+          "text": "Good, a witness. Again."
+        },
+        {
+          "id": "line-3",
+          "text": "Morning. I have broken nothing, on purpose."
+        },
+        {
+          "id": "hint-tue",
+          "text": "My pull tester is set up downstairs.",
+          "days": [
+            "tue"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r-hana-ambient",
+      "personId": "hana",
+      "use": "ambient",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I drop things for a living. I should have tugged one."
+        },
+        {
+          "id": "line-2",
+          "text": "One button, one thread, one hundred pulls."
+        },
+        {
+          "id": "line-3",
+          "text": "When the answer is “it depends”, I find on what."
+        }
+      ]
+    },
+    {
+      "id": "r-winifred-greeting",
+      "personId": "winifred",
+      "use": "greeting",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Come in, dear. Recall Lead. Such a long name for “the one who minds”."
+        },
+        {
+          "id": "line-2",
+          "text": "Hello. You have the look. I had it on a bus once."
+        },
+        {
+          "id": "line-3",
+          "text": "Sit down. Nobody solves anything standing."
+        },
+        {
+          "id": "hint-wed",
+          "text": "The archive remembers more than I say.",
+          "days": [
+            "wed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r-winifred-ambient",
+      "personId": "winifred",
+      "use": "ambient",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "In 1962 I filed them on the bus."
+        },
+        {
+          "id": "line-2",
+          "text": "A toy that comes home is not a failure. It is a visit."
+        },
+        {
+          "id": "line-3",
+          "text": "Tell them early and tell them plainly."
+        }
+      ]
+    },
+    {
+      "id": "r-felix-greeting",
+      "personId": "felix",
+      "use": "greeting",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Good morning. Returns are a column of their own now."
+        },
+        {
+          "id": "line-2",
+          "text": "Hello. Line four is you again."
+        },
+        {
+          "id": "line-3",
+          "text": "Ah. A person. Have you a receipt?"
+        },
+        {
+          "id": "hint-wed",
+          "text": "Compare the old bill with the new one.",
+          "days": [
+            "wed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r-felix-ambient",
+      "personId": "felix",
+      "use": "ambient",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Same price. Worse button. I should have asked."
+        },
+        {
+          "id": "line-2",
+          "text": "Postage both ways. I have added it twice."
+        },
+        {
+          "id": "line-3",
+          "text": "A refund is a number. A letter is not. Send both."
+        }
+      ]
+    },
+    {
+      "id": "r-sol-greeting",
+      "personId": "sol",
+      "use": "greeting",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Coming through! Slowly. The van is full of penguins."
+        },
+        {
+          "id": "line-2",
+          "text": "Hey. Two minutes behind. Do not tell anyone."
+        },
+        {
+          "id": "line-3",
+          "text": "Morning! Outbound is inbound this week."
+        },
+        {
+          "id": "hint-mon",
+          "text": "The loading bay is wall to wall boxes.",
+          "days": [
+            "mon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r-sol-ambient",
+      "personId": "sol",
+      "use": "ambient",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I have not been late since 1991. Until today."
+        },
+        {
+          "id": "line-2",
+          "text": "Every box has a name. I am learning them."
+        },
+        {
+          "id": "line-3",
+          "text": "Reverse gear. Who knew."
+        }
+      ]
+    },
+    {
+      "id": "r-rosa-greeting",
+      "personId": "rosa",
+      "use": "greeting",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Hello, you. Ada says hello too."
+        },
+        {
+          "id": "line-2",
+          "text": "Come in. Three hundred letters, and I am answering all of them."
+        },
+        {
+          "id": "line-3",
+          "text": "Hi! Sit by me, and read the one with the crayon."
+        },
+        {
+          "id": "hint-mon",
+          "text": "Ada drew the dragon in the reading nook.",
+          "days": [
+            "mon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r-rosa-ambient",
+      "personId": "rosa",
+      "use": "ambient",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Ada asks if he is scared. What shall we say?"
+        },
+        {
+          "id": "line-2",
+          "text": "Every letter gets an answer. This week it gets one fast."
+        },
+        {
+          "id": "line-3",
+          "text": "Children tell you exactly what broke. Listen."
         }
       ]
     }
@@ -784,7 +1475,10 @@
           }
         }
       ],
-      "followUpPoolId": "gus-follow-up"
+      "followUpPoolId": "gus-follow-up",
+      "scenarios": [
+        "the-new-hire"
+      ]
     },
     {
       "id": "nell-visitors",
@@ -841,7 +1535,10 @@
           "reputation": -1,
           "percent": 5
         }
-      }
+      },
+      "scenarios": [
+        "the-new-hire"
+      ]
     },
     {
       "id": "bea-morale",
@@ -898,7 +1595,10 @@
           "reputation": -1,
           "percent": 5
         }
-      }
+      },
+      "scenarios": [
+        "the-new-hire"
+      ]
     },
     {
       "id": "nell-goodbye",
@@ -942,7 +1642,10 @@
           }
         }
       ],
-      "followUpPoolId": "nell-follow-up"
+      "followUpPoolId": "nell-follow-up",
+      "scenarios": [
+        "the-new-hire"
+      ]
     },
     {
       "id": "bea-goodbye",
@@ -986,7 +1689,10 @@
           }
         }
       ],
-      "followUpPoolId": "bea-follow-up"
+      "followUpPoolId": "bea-follow-up",
+      "scenarios": [
+        "the-new-hire"
+      ]
     },
     {
       "id": "gus-goodbye",
@@ -1030,7 +1736,10 @@
           }
         }
       ],
-      "followUpPoolId": "gus-follow-up"
+      "followUpPoolId": "gus-follow-up",
+      "scenarios": [
+        "the-new-hire"
+      ]
     },
     {
       "id": "dot-goodbye",
@@ -1074,7 +1783,10 @@
           }
         }
       ],
-      "followUpPoolId": "dot-follow-up"
+      "followUpPoolId": "dot-follow-up",
+      "scenarios": [
+        "the-new-hire"
+      ]
     },
     {
       "id": "hana-goodbye",
@@ -1118,7 +1830,10 @@
           }
         }
       ],
-      "followUpPoolId": "hana-follow-up"
+      "followUpPoolId": "hana-follow-up",
+      "scenarios": [
+        "the-new-hire"
+      ]
     },
     {
       "id": "winifred-goodbye",
@@ -1175,7 +1890,10 @@
           "reputation": -1,
           "percent": 5
         }
-      }
+      },
+      "scenarios": [
+        "the-new-hire"
+      ]
     },
     {
       "id": "rosa-goodbye",
@@ -1232,7 +1950,10 @@
           "reputation": -1,
           "percent": 5
         }
-      }
+      },
+      "scenarios": [
+        "the-new-hire"
+      ]
     },
     {
       "id": "sample-opinion",
@@ -1391,6 +2112,590 @@
         }
       ],
       "followUpPoolId": "winifred-follow-up"
+    },
+    {
+      "id": "r-winifred-start",
+      "personId": "winifred",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "question": "A button came out, dear. Some people say it was your idea that did it. What do you say to them?",
+      "choices": [
+        {
+          "id": "mine",
+          "text": "“Then I will be the one who finds out.”",
+          "reward": {
+            "reputation": 6,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -4,
+            "percent": 55
+          }
+        },
+        {
+          "id": "look",
+          "text": "“Maybe. Let us look before anyone says.”",
+          "reward": {
+            "reputation": 5,
+            "percent": 65
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 35
+          }
+        },
+        {
+          "id": "quiet",
+          "text": "“I say Ada kept the button safe. Start there.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        }
+      ],
+      "followUpPoolId": "winifred-follow-up"
+    },
+    {
+      "id": "r-otto-blame",
+      "personId": "otto",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "question": "It was my stitch. Tell Winifred it was my stitch, and be done with it.",
+      "choices": [
+        {
+          "id": "wait",
+          "text": "“Show me the thread first. Then we tell her together.”",
+          "reward": {
+            "reputation": 5,
+            "percent": 65
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 35
+          }
+        },
+        {
+          "id": "tea",
+          "text": "“Sit down. Nobody is blaming anyone today.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        },
+        {
+          "id": "no",
+          "text": "“No. Not until the thread says so.”",
+          "reward": {
+            "reputation": 6,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -4,
+            "percent": 55
+          }
+        }
+      ],
+      "followUpPoolId": "otto-follow-up"
+    },
+    {
+      "id": "r-gus-returns",
+      "personId": "gus",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "question": "The returns will not fit my round. Do I change the route, or make two?",
+      "choices": [
+        {
+          "id": "ask",
+          "text": "“Ask Sol to take the heavy ones.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        },
+        {
+          "id": "change",
+          "text": "“Change it. Penguins first this week.”",
+          "reward": {
+            "reputation": 6,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -4,
+            "percent": 55
+          }
+        },
+        {
+          "id": "two",
+          "text": "“Two rounds. The old one stays as it is.”",
+          "reward": {
+            "reputation": 5,
+            "percent": 65
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 35
+          }
+        }
+      ],
+      "followUpPoolId": "gus-follow-up"
+    },
+    {
+      "id": "r-bea-phones",
+      "personId": "bea",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "question": "A father on the telephone is very cross. Nell is at lunch. What do we tell him?",
+      "choices": [
+        {
+          "id": "sorry",
+          "text": "“That we are sorry, and that we will fetch it today.”",
+          "reward": {
+            "reputation": 6,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -4,
+            "percent": 55
+          }
+        },
+        {
+          "id": "listen",
+          "text": "“Let him finish. Then tell him what we know.”",
+          "reward": {
+            "reputation": 5,
+            "percent": 65
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 35
+          }
+        },
+        {
+          "id": "call",
+          "text": "“That someone will call him back by five.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        }
+      ],
+      "followUpPoolId": "bea-follow-up"
+    },
+    {
+      "id": "r-nell-goodbye",
+      "personId": "nell",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "question": "Two weeks, two different jobs. What do I tell the next person who gets yours?",
+      "choices": [
+        {
+          "id": "listen",
+          "text": "“Read the child’s letter twice.”",
+          "reward": {
+            "reputation": 5,
+            "percent": 65
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 35
+          }
+        },
+        {
+          "id": "cake",
+          "text": "“Find Bea before nine.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        },
+        {
+          "id": "early",
+          "text": "“Say sorry early. It is cheaper.”",
+          "reward": {
+            "reputation": 6,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -4,
+            "percent": 55
+          }
+        }
+      ],
+      "followUpPoolId": "nell-follow-up"
+    },
+    {
+      "id": "r-gus-goodbye",
+      "personId": "gus",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "question": "Every parcel is home and out again. Do I keep the second round?",
+      "choices": [
+        {
+          "id": "drop",
+          "text": "“Drop it. You have earned the old one.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        },
+        {
+          "id": "keep",
+          "text": "“Keep it. Call it the penguin round.”",
+          "reward": {
+            "reputation": 6,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -4,
+            "percent": 55
+          }
+        },
+        {
+          "id": "some",
+          "text": "“On Fridays only.”",
+          "reward": {
+            "reputation": 5,
+            "percent": 65
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 35
+          }
+        }
+      ],
+      "followUpPoolId": "gus-follow-up"
+    },
+    {
+      "id": "r-dot-goodbye",
+      "personId": "dot",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "question": "I have a picture of you at the mending table. Where does it go?",
+      "choices": [
+        {
+          "id": "wall",
+          "text": "“Next to Winifred’s, 1962.”",
+          "reward": {
+            "reputation": 6,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -4,
+            "percent": 55
+          }
+        },
+        {
+          "id": "album",
+          "text": "“In the album, under Fridays.”",
+          "reward": {
+            "reputation": 5,
+            "percent": 65
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 35
+          }
+        },
+        {
+          "id": "file",
+          "text": "“By date. Both dates.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        }
+      ],
+      "followUpPoolId": "dot-follow-up"
+    },
+    {
+      "id": "r-hana-goodbye",
+      "personId": "hana",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "question": "For my report: what should we test that we did not?",
+      "choices": [
+        {
+          "id": "pull",
+          "text": "“Anything new, a hundred pulls.”",
+          "reward": {
+            "reputation": 5,
+            "percent": 65
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 35
+          }
+        },
+        {
+          "id": "old",
+          "text": "“What changed since it last worked.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        },
+        {
+          "id": "all",
+          "text": "“Everything that a child can pull.”",
+          "reward": {
+            "reputation": 6,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -4,
+            "percent": 55
+          }
+        }
+      ],
+      "followUpPoolId": "hana-follow-up"
+    },
+    {
+      "id": "r-winifred-goodbye",
+      "personId": "winifred",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "question": "You have called a toy home and sent him out again. How does it feel, dear?",
+      "choices": [
+        {
+          "id": "ada",
+          "text": "“Ask me after Ada has seen him.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        },
+        {
+          "id": "again",
+          "text": "“Like I would do it sooner.”",
+          "reward": {
+            "reputation": 6,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -4,
+            "percent": 55
+          }
+        },
+        {
+          "id": "long",
+          "text": "“Long. Worth it.”",
+          "reward": {
+            "reputation": 5,
+            "percent": 65
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 35
+          }
+        }
+      ],
+      "followUpPoolId": "winifred-follow-up",
+      "insight": {
+        "id": "noticed",
+        "pictureId": "museum-drawing",
+        "text": "“Like your 1962 drawing: one red arrow, pointing at what matters.”",
+        "reward": {
+          "reputation": 8,
+          "percent": 95
+        },
+        "penalty": {
+          "reputation": -1,
+          "percent": 5
+        }
+      }
+    },
+    {
+      "id": "r-rosa-goodbye",
+      "personId": "rosa",
+      "scenarios": [
+        "return-to-sender"
+      ],
+      "question": "Ada wants to know if he will ever fall again. What do I write?",
+      "choices": [
+        {
+          "id": "yes",
+          "text": "“Yes! That is what he is for.”",
+          "reward": {
+            "reputation": 6,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -4,
+            "percent": 55
+          }
+        },
+        {
+          "id": "up",
+          "text": "“Often. And he will get up.”",
+          "reward": {
+            "reputation": 5,
+            "percent": 65
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 35
+          }
+        },
+        {
+          "id": "you",
+          "text": "“He might. You know what to do.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        }
+      ],
+      "followUpPoolId": "rosa-follow-up"
+    },
+    {
+      "id": "r-recall-vote",
+      "personId": "winifred",
+      "question": "Now you know what did it. Which penguins do we call home?",
+      "choices": [
+        {
+          "id": "batch",
+          "text": "“The new batch, today, shop by shop from the list.”",
+          "reward": {
+            "reputation": 5,
+            "percent": 70
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 30
+          }
+        },
+        {
+          "id": "test",
+          "text": "“Test a hundred more first, then decide.”",
+          "reward": {
+            "reputation": 4,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -4,
+            "percent": 55
+          }
+        },
+        {
+          "id": "all",
+          "text": "“Every one of them. Nobody should have to guess.”",
+          "reward": {
+            "reputation": 6,
+            "percent": 85
+          },
+          "penalty": {
+            "reputation": -2,
+            "percent": 15
+          }
+        }
+      ],
+      "followUpPoolId": "winifred-follow-up",
+      "insight": {
+        "id": "noticed",
+        "pictureId": "find-accounts",
+        "text": "“All of them. The 1962 bill shows how few old buttons there ever were.”",
+        "reward": {
+          "reputation": 8,
+          "percent": 95
+        },
+        "penalty": {
+          "reputation": -1,
+          "percent": 5
+        }
+      }
+    },
+    {
+      "id": "r-relaunch-vote",
+      "personId": "ines",
+      "question": "He is mended. How do we bring Wobbert back?",
+      "choices": [
+        {
+          "id": "promise",
+          "text": "“Falls down, gets up, or we come round: a promise for life.”",
+          "reward": {
+            "reputation": 6,
+            "percent": 65
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 35
+          }
+        },
+        {
+          "id": "party",
+          "text": "“Come and get your button: a mending party, everyone invited.”",
+          "reward": {
+            "reputation": 5,
+            "percent": 80
+          },
+          "penalty": {
+            "reputation": -2,
+            "percent": 20
+          }
+        },
+        {
+          "id": "pocket",
+          "text": "“Now with a pocket: show the new design and say why.”",
+          "reward": {
+            "reputation": 5,
+            "percent": 80
+          },
+          "penalty": {
+            "reputation": -2,
+            "percent": 20
+          }
+        }
+      ],
+      "followUpPoolId": "ines-follow-up"
     }
   ]
 }

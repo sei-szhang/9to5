@@ -20,6 +20,10 @@
           "id": "c",
           "text": "Sorry, my plate is full. Ask the lead."
         }
+      ],
+      "scenarios": [
+        "alice",
+        "bob"
       ]
     },
     {

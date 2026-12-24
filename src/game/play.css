@@ -531,20 +531,8 @@
   margin-left: auto;
   gap: var(--space-2);
 }
-.computer__button {
-  padding: var(--space-1) var(--space-3);
-  border: 1px solid var(--color-line-strong);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-sunken);
-  color: var(--color-ink);
-  cursor: pointer;
-}
-.computer__button:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
 /* Buttons on the colored title bar stay light (white dialog bodies, SCR-301). */
-.computer__bar .computer__button {
+.computer__bar .computer__button:not(.ui-button--danger, .ui-button--go, .ui-button--help) {
   border-color: rgb(255 255 255 / 0.6);
   background: rgb(255 255 255 / 0.15);
   color: #fff;
@@ -1390,14 +1378,6 @@ ol.help__points {
 }
 .help__nav > :last-child {
   justify-self: end;
-}
-/* The window is white in either theme, so the unfilled Back button needs dark ink. */
-.help__nav .ui-button:not(.ui-button--primary) {
-  color: var(--color-ink);
-}
-/* A tap leaves :hover on a touch screen; the theme's dark hover fill would hide the dark ink. */
-.help__nav .ui-button:not(.ui-button--primary):hover:not(:disabled) {
-  background: var(--color-surface-sunken);
 }
 /* On an upright phone the diagrams would be too small to read; the points say the same. */
 @media (max-width: 40rem) and (orientation: portrait) {

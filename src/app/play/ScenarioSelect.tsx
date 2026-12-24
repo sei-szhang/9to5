@@ -252,7 +252,7 @@ function Detail(props: {
         <h3>{card.title}</h3>
         {needs === undefined ? null : (
           <p class="scenarios__locked">
-            <strong>🔒 Locked.</strong> First finish the week as {needs}, without auto play.
+            <strong>🔒 Locked.</strong> First finish {needs}, without auto play.
           </p>
         )}
         {card.difficulty ? (

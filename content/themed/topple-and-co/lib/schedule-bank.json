@@ -116,6 +116,108 @@
       "sender": "The Topple Times",
       "subject": "Friday’s quiz",
       "body": "YESTERDAY: a decision.\nTODAY: him.\n\nThis is the hard one. It is about the whole week, and the winner gets to say so."
+    },
+    {
+      "id": "r-letter",
+      "sender": "Rosa Adeyemi",
+      "subject": "A letter from Ada",
+      "body": "Good morning.\n\nThis came in crayon: “Dear toy people. Wobbert is lying down again. His button came out. I kept it safe. Love, Ada, five.” She is the one who drew the dragon.\n\nHe was meant to get up. Come and read it with me in customer care, on floor 2.\n\nRosa"
+    },
+    {
+      "id": "r-winifred-why",
+      "sender": "Winifred Topple",
+      "subject": "Recall Lead",
+      "body": "Dear you,\n\nA loose button is no toy for a small child. Nobody has been hurt, and we will keep it that way. The buttons were your week’s big idea, so people will look at you. Let them. From today you are our Recall Lead.\n\nFind out why, then tell them.\n\nW."
+    },
+    {
+      "id": "r-returns",
+      "sender": "Nell Abernathy",
+      "subject": "They are coming back",
+      "body": "The post has arrived. All of it. Sol has nowhere left to stand.\n\nPlease sort what cannot wait. Parents first.\n\nNell"
+    },
+    {
+      "id": "r-tests",
+      "sender": "Hana Mori",
+      "subject": "Come and tug things",
+      "body": "I have twenty returned penguins and a machine that pulls buttons. The machine is at Otto’s bench and it has no wires in it yet.\n\nWire it, then we count.\n\nHana"
+    },
+    {
+      "id": "r-times-tue",
+      "sender": "The Topple Times",
+      "subject": "Tuesday’s quiz",
+      "body": "YESTERDAY: a letter in crayon and a very full loading bay.\nTODAY: whose stitch?\n\nThe quiz is about Monday."
+    },
+    {
+      "id": "r-ask-paths",
+      "sender": "Nell Abernathy",
+      "subject": "Three people need a hand",
+      "body": "Otto wants to practice stitches. Ines wants the bedtime story right. Marcus wants to answer the shops.\n\nTake on any that you like. Tomorrow is fine for the first step.\n\nNell"
+    },
+    {
+      "id": "r-ledger",
+      "sender": "Felix Ambrose",
+      "subject": "Two bills",
+      "body": "I have found two bills for brass buttons. 1962 and three weeks ago. Same price.\n\nThe 1962 ledger is in the archive and its index is in a heap. Come and see me.\n\nFelix"
+    },
+    {
+      "id": "r-marcus-owns",
+      "sender": "Marcus Bell",
+      "subject": "That order was mine",
+      "body": "No jokes. The crate of old buttons ran out on launch week, and I ordered two thousand pairs from the first place that could deliver. Here is the order. Read it, then tell me how bad.\n\nMarcus"
+    },
+    {
+      "id": "r-invite-recall",
+      "sender": "Winifred Topple",
+      "subject": "The recall meeting, 2:00 PM",
+      "body": "Today at two, in my office. Bring what you know and nothing you only think.\n\nW."
+    },
+    {
+      "id": "r-times-wed",
+      "sender": "The Topple Times",
+      "subject": "Wednesday’s quiz",
+      "body": "YESTERDAY: a pull tester, some photos and a cut thread.\nTODAY: the archive.\n\nThe quiz is about Tuesday."
+    },
+    {
+      "id": "r-labels",
+      "sender": "Gus Okafor",
+      "subject": "Labels",
+      "body": "Good day. Every home with a penguin gets a return label. The big copier has the sheets and will not give them up.\n\nGus"
+    },
+    {
+      "id": "r-invite-relaunch",
+      "sender": "Ines Duarte",
+      "subject": "How do we bring him back? 3:00 PM",
+      "body": "He is mendable. Now he needs a way back. Toy Box, three o’clock, and bring an opinion.\n\nInes"
+    },
+    {
+      "id": "r-times-thu",
+      "sender": "The Topple Times",
+      "subject": "Thursday’s quiz",
+      "body": "YESTERDAY: a ledger, an order form and a vote.\nTODAY: everyone with a file.\n\nThe quiz is about Wednesday."
+    },
+    {
+      "id": "r-path-ends",
+      "sender": "Nell Abernathy",
+      "subject": "Last steps",
+      "body": "If you have been helping Otto, Ines or Marcus, their last job is attached. If you have not, hello!\n\nNell"
+    },
+    {
+      "id": "r-mending-day",
+      "sender": "Winifred Topple",
+      "subject": "Mending day",
+      "body": "Good morning, dear.\n\nThe showroom is open. Fit the morning together, then carry Ada’s penguin up yourself. She is coming at two.\n\nThe terrace opens at three.\n\nW."
+    },
+    {
+      "id": "r-invite-mending",
+      "sender": "Rosa Adeyemi",
+      "subject": "Ada is coming, 2:00 PM in the showroom",
+      "body": "Ada, her mother, thirty children and their penguins. Two o’clock, showroom. Do not be late.\n\nRosa"
+    },
+    {
+      "id": "r-times-fri",
+      "sender": "The Topple Times",
+      "subject": "Friday’s quiz",
+      "body": "YESTERDAY: two thousand labels and one flap.\nTODAY: him, again.\n\nThis is the hard one."
     }
   ],
   "meetings": [
@@ -261,6 +363,84 @@
       "taskIds": [
         "cut-the-ribbon",
         "childrens-questions"
+      ]
+    },
+    {
+      "id": "r-recall",
+      "title": "The recall",
+      "dialogue": [
+        {
+          "speaker": "Winifred",
+          "text": "Two buttons on the table. One from 1962, one from three weeks ago. Feel the edges."
+        },
+        {
+          "speaker": "Otto",
+          "text": "The old one is smooth. The new one would cut bread."
+        },
+        {
+          "speaker": "Felix",
+          "text": "Same price."
+        },
+        {
+          "speaker": "Marcus",
+          "text": "I ordered them. In a hurry. Any finish, I wrote."
+        },
+        {
+          "speaker": "Winifred",
+          "text": "Thank you. That took longer than it should have, from all of us. Now: what do we know?"
+        }
+      ],
+      "taskIds": [
+        "r-recall-quiz"
+      ],
+      "promptIds": [
+        "r-recall-vote"
+      ]
+    },
+    {
+      "id": "r-relaunch",
+      "title": "Bring him back",
+      "dialogue": [
+        {
+          "speaker": "Ines",
+          "text": "Flap on, button filed. He is better than new. Nobody knows it yet."
+        },
+        {
+          "speaker": "Rosa",
+          "text": "They will believe us if we are plain. Check the card for the box."
+        },
+        {
+          "speaker": "Marcus",
+          "text": "I will say whatever we decide. Exactly that."
+        }
+      ],
+      "taskIds": [
+        "r-new-box"
+      ],
+      "promptIds": [
+        "r-relaunch-vote"
+      ]
+    },
+    {
+      "id": "r-mending",
+      "title": "Mending day",
+      "dialogue": [
+        {
+          "speaker": "Winifred",
+          "text": "Three weeks ago we told you he gets up. Then one did not. Thank you for telling us."
+        },
+        {
+          "speaker": "Nell",
+          "text": "Our Recall Lead will mend the first one here, where you can see."
+        },
+        {
+          "speaker": "Hana",
+          "text": "I have pulled it five hundred times. Pull it once more if you like."
+        }
+      ],
+      "taskIds": [
+        "r-mend-on-stage",
+        "r-kids-questions"
       ]
     }
   ]

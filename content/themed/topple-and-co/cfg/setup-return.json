@@ -1,0 +1,1207 @@
+{
+  "format": "9to5-setup",
+  "version": 3,
+  "id": "topple-and-co-return-setup",
+  "buildingId": "fb-topple-and-co",
+  "colleaguePlacements": [
+    {
+      "id": "nell-at-work",
+      "personId": "nell",
+      "floorId": "f1-floor",
+      "spaceId": "f1-lobby",
+      "at": [
+        19.4,
+        0.75
+      ],
+      "ambientPoolId": "r-nell-ambient",
+      "greets": true,
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "r-who-called",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "r-nell-goodbye"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bea-at-work",
+      "personId": "bea",
+      "floorId": "f1-floor",
+      "spaceId": "f1-kitchen",
+      "at": [
+        10.2,
+        2.2
+      ],
+      "ambientPoolId": "r-bea-ambient",
+      "greets": true,
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "r-otto-tea",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "tue",
+          "offer": {
+            "type": "task",
+            "taskId": "r-tin-puzzle",
+            "deadline": {
+              "day": "tue",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "r-bea-phones"
+          }
+        },
+        {
+          "day": "fri"
+        }
+      ]
+    },
+    {
+      "id": "otto-at-work",
+      "personId": "otto",
+      "floorId": "f1-floor",
+      "spaceId": "f1-workshop",
+      "at": [
+        4.6,
+        16.2
+      ],
+      "ambientPoolId": "r-otto-ambient",
+      "greets": true,
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "r-otto-blame"
+          }
+        },
+        {
+          "day": "wed",
+          "offer": {
+            "type": "task",
+            "taskId": "r-mend-2",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "thu",
+          "offer": {
+            "type": "task",
+            "taskId": "r-sew-flap",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "fri"
+        }
+      ]
+    },
+    {
+      "id": "gus-at-work",
+      "personId": "gus",
+      "floorId": "f1-floor",
+      "spaceId": "f1-mail",
+      "at": [
+        21.4,
+        16
+      ],
+      "ambientPoolId": "r-gus-ambient",
+      "greets": true,
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "r-gus-returns"
+          }
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "r-gus-goodbye"
+          }
+        }
+      ],
+      "walk": {
+        "where": {
+          "type": "route",
+          "rooms": [
+            "f1-kitchen",
+            "f1-loading",
+            "f1-lobby",
+            {
+              "floorId": "f2-floor",
+              "spaceId": "f2-studio"
+            },
+            {
+              "floorId": "f2-floor",
+              "spaceId": "f2-care"
+            },
+            {
+              "floorId": "f3-floor",
+              "spaceId": "f3-sitting"
+            },
+            {
+              "floorId": "f1-floor",
+              "spaceId": "f1-mail"
+            }
+          ]
+        },
+        "when": {
+          "type": "scheduled",
+          "times": [
+            "09:20",
+            "10:10",
+            "11:00",
+            "12:30",
+            "13:20",
+            "14:20",
+            "15:30"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ines-at-work",
+      "personId": "ines",
+      "floorId": "f2-floor",
+      "spaceId": "f2-studio",
+      "at": [
+        5.6,
+        2.9
+      ],
+      "ambientPoolId": "r-ines-ambient",
+      "greets": true,
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed",
+          "offer": {
+            "type": "task",
+            "taskId": "r-draw-2",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "thu",
+          "meetingOffer": {
+            "meetingCandidateId": "thu-relaunch"
+          }
+        },
+        {
+          "day": "fri"
+        }
+      ]
+    },
+    {
+      "id": "marcus-at-work",
+      "personId": "marcus",
+      "floorId": "f2-floor",
+      "spaceId": "f2-sales",
+      "at": [
+        20.2,
+        2.5
+      ],
+      "ambientPoolId": "r-marcus-ambient",
+      "greets": true,
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed",
+          "offer": {
+            "type": "task",
+            "taskId": "r-win-2",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "thu",
+          "offer": {
+            "type": "task",
+            "taskId": "r-postage",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "fri"
+        }
+      ],
+      "wander": true
+    },
+    {
+      "id": "dot-at-work",
+      "personId": "dot",
+      "floorId": "f2-floor",
+      "spaceId": "f2-print",
+      "at": [
+        12.4,
+        2.2
+      ],
+      "ambientPoolId": "r-dot-ambient",
+      "greets": true,
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue",
+          "offer": {
+            "type": "task",
+            "taskId": "r-dots-photos",
+            "deadline": {
+              "day": "tue",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu",
+          "offer": {
+            "type": "task",
+            "taskId": "r-thank-ada",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "r-dot-goodbye"
+          }
+        }
+      ],
+      "wander": true
+    },
+    {
+      "id": "hana-at-work",
+      "personId": "hana",
+      "floorId": "f2-floor",
+      "spaceId": "f2-playroom",
+      "at": [
+        11.6,
+        16.4
+      ],
+      "ambientPoolId": "r-hana-ambient",
+      "greets": true,
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue",
+          "offer": {
+            "type": "task",
+            "taskId": "r-pull-tester",
+            "deadline": {
+              "day": "tue",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "wed"
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "r-hana-goodbye"
+          }
+        }
+      ],
+      "wander": true
+    },
+    {
+      "id": "winifred-at-work",
+      "personId": "winifred",
+      "floorId": "f3-floor",
+      "spaceId": "f3-winifred",
+      "at": [
+        17,
+        2
+      ],
+      "ambientPoolId": "r-winifred-ambient",
+      "greets": true,
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "r-winifred-start"
+          }
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed",
+          "meetingOffer": {
+            "meetingCandidateId": "wed-recall"
+          }
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "r-winifred-goodbye"
+          }
+        }
+      ]
+    },
+    {
+      "id": "felix-at-work",
+      "personId": "felix",
+      "floorId": "f1-floor",
+      "spaceId": "f1-accounts",
+      "at": [
+        15.6,
+        9
+      ],
+      "ambientPoolId": "r-felix-ambient",
+      "greets": true,
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed",
+          "offer": {
+            "type": "task",
+            "taskId": "r-ledger-index",
+            "deadline": {
+              "day": "wed",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri"
+        }
+      ],
+      "wander": true
+    },
+    {
+      "id": "sol-at-work",
+      "personId": "sol",
+      "floorId": "f1-floor",
+      "spaceId": "f1-loading",
+      "at": [
+        2.8,
+        9
+      ],
+      "ambientPoolId": "r-sol-ambient",
+      "greets": true,
+      "days": [
+        {
+          "day": "mon"
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed",
+          "offer": {
+            "type": "task",
+            "taskId": "r-late-van",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "thu",
+          "offer": {
+            "type": "task",
+            "taskId": "r-van-route",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "fri"
+        }
+      ],
+      "walk": {
+        "where": {
+          "type": "random",
+          "rooms": [
+            "f1-loading",
+            "f1-corridor-south",
+            "f1-corridor-north"
+          ]
+        },
+        "when": {
+          "type": "random",
+          "everyMinutes": {
+            "min": 20,
+            "max": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "rosa-at-work",
+      "personId": "rosa",
+      "floorId": "f2-floor",
+      "spaceId": "f2-care",
+      "at": [
+        22.8,
+        8
+      ],
+      "ambientPoolId": "r-rosa-ambient",
+      "greets": true,
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "r-adas-button",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "tue"
+        },
+        {
+          "day": "wed",
+          "offer": {
+            "type": "task",
+            "taskId": "r-crayon-mail",
+            "deadline": {
+              "day": "wed",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "thu"
+        },
+        {
+          "day": "fri",
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "r-rosa-goodbye"
+          }
+        }
+      ],
+      "wander": true
+    }
+  ],
+  "roomBindings": [
+    {
+      "key": "kitchen",
+      "floorId": "f1-floor",
+      "spaceId": "f1-kitchen",
+      "entranceConnectionId": "f1-door-kitchen"
+    },
+    {
+      "key": "toybox",
+      "floorId": "f2-floor",
+      "spaceId": "f2-toybox",
+      "entranceConnectionId": "f2-door-toybox"
+    },
+    {
+      "key": "studio",
+      "floorId": "f2-floor",
+      "spaceId": "f2-studio",
+      "entranceConnectionId": "f2-door-studio"
+    },
+    {
+      "key": "sales",
+      "floorId": "f2-floor",
+      "spaceId": "f2-sales",
+      "entranceConnectionId": "f2-door-sales"
+    },
+    {
+      "key": "winifreds-office",
+      "floorId": "f3-floor",
+      "spaceId": "f3-winifred",
+      "entranceConnectionId": "f3-door-winifred"
+    },
+    {
+      "key": "showroom",
+      "floorId": "f3-floor",
+      "spaceId": "f3-showroom",
+      "entranceConnectionId": "f3-door-showroom"
+    },
+    {
+      "key": "terrace",
+      "floorId": "f3-floor",
+      "spaceId": "f3-terrace",
+      "entranceConnectionId": "f3-door-terrace"
+    }
+  ],
+  "personBindings": [
+    {
+      "key": "nell",
+      "colleagueId": "nell-at-work"
+    },
+    {
+      "key": "bea",
+      "colleagueId": "bea-at-work"
+    },
+    {
+      "key": "otto",
+      "colleagueId": "otto-at-work"
+    },
+    {
+      "key": "ines",
+      "colleagueId": "ines-at-work"
+    },
+    {
+      "key": "winifred",
+      "colleagueId": "winifred-at-work"
+    },
+    {
+      "key": "felix",
+      "colleagueId": "felix-at-work"
+    },
+    {
+      "key": "rosa",
+      "colleagueId": "rosa-at-work"
+    },
+    {
+      "key": "marcus",
+      "colleagueId": "marcus-at-work"
+    }
+  ],
+  "minigameLogo": true,
+  "minigameText": [
+    {
+      "gameType": "stapler-timing",
+      "title": "Close the box",
+      "line": "This time it stays shut, and so does the flap."
+    },
+    {
+      "gameType": "cable-connect",
+      "title": "Rewire the tester",
+      "line": "Red to red. It pulls buttons for a living."
+    },
+    {
+      "gameType": "spreadsheet-sum",
+      "title": "Postage both ways",
+      "line": "Felix wants it to the penny."
+    },
+    {
+      "gameType": "copier-jam",
+      "title": "Return labels",
+      "line": "Two thousand of them, all stuck together."
+    },
+    {
+      "gameType": "sudoku-4x4",
+      "title": "One of each",
+      "line": "No color twice. Ines is still strict."
+    },
+    {
+      "gameType": "calendar-tetris",
+      "title": "The van, coming home",
+      "line": "Sol would like a word about space."
+    },
+    {
+      "gameType": "inbox-sort",
+      "title": "The crayon post",
+      "line": "Parents first. Dragons later."
+    },
+    {
+      "gameType": "meeting-memory",
+      "title": "Who called?",
+      "line": "Nell remembers. Do you?"
+    },
+    {
+      "gameType": "coffee-run",
+      "title": "The mending round",
+      "line": "Full cups past piles of boxes."
+    },
+    {
+      "gameType": "spot-the-typo",
+      "title": "Say it plainly",
+      "line": "Parents will read every word."
+    }
+  ],
+  "objectTasks": [
+    {
+      "placementId": "big-stan",
+      "name": "Big Stan, the box stapler",
+      "lines": [
+        "I have closed ten thousand boxes. Two of them on purpose.",
+        "One press. Green zone. No crying.",
+        "Sol says I am loud. I say Sol is early."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "tue",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "wed",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "thu",
+          "difficulty": "hard",
+          "ep": 3
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 3
+        }
+      ]
+    },
+    {
+      "placementId": "old-hum",
+      "name": "Old Hum, the switch cabinet",
+      "lines": [
+        "I run the lights, the elevator and the hand dryer. One of them badly.",
+        "Why am I in the restroom? It was the only room with a free wall. In 1974.",
+        "Red goes to red. After that it is all jazz."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "cable-connect"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "tue",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "wed",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "thu",
+          "difficulty": "hard",
+          "ep": 3
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 3
+        }
+      ]
+    },
+    {
+      "placementId": "clara",
+      "name": "Clara, the adding machine",
+      "lines": [
+        "Installed in 1974. Wrong once, in 1975. It was a Tuesday.",
+        "You may use your fingers. I will not look.",
+        "Felix checks my sums. I check his ties."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "spreadsheet-sum"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "tue",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "wed",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "thu",
+          "difficulty": "hard",
+          "ep": 3
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 3
+        }
+      ]
+    },
+    {
+      "placementId": "grandpa-copy",
+      "name": "Grandpa Copy, the retired copier",
+      "lines": [
+        "They sent me down here for eating paper. I was hungry.",
+        "There is a sheet stuck in me from the spring of 1998. We are close now.",
+        "The new one upstairs jams too. I taught it everything it knows."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "copier-jam"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "tue",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "wed",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "thu",
+          "difficulty": "hard",
+          "ep": 3
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 3
+        }
+      ]
+    },
+    {
+      "placementId": "quadra",
+      "name": "Quadra, the puzzle board",
+      "lines": [
+        "Sixteen squares, and one of us is going to win.",
+        "Someone once solved me with a marker. We do not speak of it.",
+        "Shh. This is a reading nook. Puzzle quietly."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "tue",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "wed",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "thu",
+          "difficulty": "hard",
+          "ep": 3
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 3
+        }
+      ]
+    },
+    {
+      "placementId": "fitz",
+      "name": "Fitz, the packing plan",
+      "lines": [
+        "Everything fits. That is not a promise, it is a threat.",
+        "Hana says to fill the gaps with paper. I prefer good planning.",
+        "I once got nine ducks and a rocking horse into one van. Ask Sol."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "calendar-tetris"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "tue",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "wed",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "thu",
+          "difficulty": "hard",
+          "ep": 3
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 3
+        }
+      ]
+    },
+    {
+      "placementId": "letty",
+      "name": "Letty, the mail trays",
+      "lines": [
+        "Mind your fingers. I get a lot of dragons.",
+        "Urgent, not urgent, or drawn in crayon. Those are always urgent.",
+        "A girl of four posted me a sandwich. I kept it as long as I could."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "inbox-sort"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "tue",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "wed",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "thu",
+          "difficulty": "hard",
+          "ep": 3
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 3
+        }
+      ]
+    },
+    {
+      "placementId": "the-twins",
+      "name": "The Twins, a memory board",
+      "lines": [
+        "We never forget a face. We do forget where we put it.",
+        "Two of us are the same. No, not those two.",
+        "The bear always wins. The bear does not blink."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "meeting-memory"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "tue",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "wed",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "thu",
+          "difficulty": "hard",
+          "ep": 3
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 3
+        }
+      ]
+    },
+    {
+      "placementId": "theodora",
+      "name": "Theodora, the tea machine",
+      "lines": [
+        "They bought me for coffee. Winifred filled me with tea in 1988, and here we are.",
+        "Winifred likes her tea hot and her corridors straight.",
+        "Spill nothing, and I will tell nobody how close it was."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "coffee-run"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "tue",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "wed",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "thu",
+          "difficulty": "hard",
+          "ep": 3
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 3
+        }
+      ]
+    },
+    {
+      "placementId": "miss-tipp",
+      "name": "Miss Tipp, the typewriter",
+      "lines": [
+        "I typed the first leaflet. I have regretted one coma ever since.",
+        "Every letter in its place. Mostly. The E is moody.",
+        "Do not blame me. Blame the fingers."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "spot-the-typo"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "tue",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "wed",
+          "difficulty": "medium",
+          "ep": 2
+        },
+        {
+          "day": "thu",
+          "difficulty": "hard",
+          "ep": 3
+        },
+        {
+          "day": "fri",
+          "difficulty": "hard",
+          "ep": 3
+        }
+      ]
+    }
+  ],
+  "objectBindings": [
+    {
+      "key": "post-shelf",
+      "placementId": "post-shelf"
+    },
+    {
+      "key": "key-shelf",
+      "placementId": "key-shelf"
+    },
+    {
+      "key": "sample",
+      "placementId": "workshop-wobbert"
+    },
+    {
+      "key": "button-crate",
+      "placementId": "button-crate"
+    },
+    {
+      "key": "glass-case",
+      "placementId": "first-wobbert-case"
+    },
+    {
+      "key": "swatch-shelf",
+      "placementId": "swatch-shelf"
+    },
+    {
+      "key": "card-cabinet",
+      "placementId": "card-cabinet"
+    },
+    {
+      "key": "ottos-bench",
+      "placementId": "ottos-bench"
+    },
+    {
+      "key": "print-copier",
+      "placementId": "print-copier"
+    },
+    {
+      "key": "studio-table",
+      "placementId": "studio-table"
+    },
+    {
+      "key": "marcus-desk",
+      "placementId": "marcus-desk"
+    },
+    {
+      "key": "loading-shelf",
+      "placementId": "loading-shelf"
+    },
+    {
+      "key": "restroom-cabinet",
+      "placementId": "restroom-cabinet"
+    },
+    {
+      "key": "dragon-shelf",
+      "placementId": "dragon-shelf"
+    },
+    {
+      "key": "box-shelf",
+      "placementId": "box-shelf"
+    },
+    {
+      "key": "bear-shelf",
+      "placementId": "bear-shelf"
+    },
+    {
+      "key": "ledger-shelf",
+      "placementId": "ledger-shelf"
+    },
+    {
+      "key": "party-cake",
+      "placementId": "party-cake"
+    }
+  ]
+}

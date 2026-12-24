@@ -81,6 +81,84 @@
           "urgent": false
         }
       ]
+    },
+    {
+      "id": "r-returns-mail",
+      "difficulty": "medium",
+      "secondsPerEmail": 3.0,
+      "emails": [
+        {
+          "subject": "His button is in my hand and the baby is near",
+          "urgent": true
+        },
+        {
+          "subject": "Do you sell hats for him?",
+          "urgent": false
+        },
+        {
+          "subject": "Shop: shall we take them off the shelf today?",
+          "urgent": true
+        },
+        {
+          "subject": "A drawing of him swimming",
+          "urgent": false
+        },
+        {
+          "subject": "My boy sleeps with him and a seam is open",
+          "urgent": true
+        },
+        {
+          "subject": "Lovely penguin, when is the next toy?",
+          "urgent": false
+        },
+        {
+          "subject": "Newspaper asks for a comment by ten",
+          "urgent": true
+        },
+        {
+          "subject": "Recipe for penguin cake",
+          "urgent": false
+        }
+      ]
+    },
+    {
+      "id": "r-shop-letters",
+      "difficulty": "medium",
+      "secondsPerEmail": 3.0,
+      "emails": [
+        {
+          "subject": "We pulled him from the window. What now?",
+          "urgent": true
+        },
+        {
+          "subject": "Seasons greetings from all of us",
+          "urgent": false
+        },
+        {
+          "subject": "Cancel Friday’s order unless we hear today",
+          "urgent": true
+        },
+        {
+          "subject": "Catalog request for spring",
+          "urgent": false
+        },
+        {
+          "subject": "A parent is at the counter with one",
+          "urgent": true
+        },
+        {
+          "subject": "Our cat likes the box",
+          "urgent": false
+        },
+        {
+          "subject": "Refund or replacement? Need to know",
+          "urgent": true
+        },
+        {
+          "subject": "Where did you get your tins?",
+          "urgent": false
+        }
+      ]
     }
   ]
 }

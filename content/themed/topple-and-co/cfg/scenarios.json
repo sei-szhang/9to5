@@ -215,6 +215,229 @@
         "sounds": "cfg/sounds.json",
         "collectibles": "cfg/collectibles.json",
         "perks": "cfg/perks.json"
+      },
+      "episode": "Ep. 1: Launch Week"
+    },
+    {
+      "id": "return-to-sender",
+      "title": "Recall Lead",
+      "episode": "Ep. 2: Return to Sender",
+      "requires": "the-new-hire",
+      "character": "juno",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-desk"
+      },
+      "helpCooldownHours": 5,
+      "difficulty": "hard",
+      "start": {
+        "reputation": 25,
+        "social": {
+          "power": 20,
+          "skill": -20
+        }
+      },
+      "minReputation": 17,
+      "objectives": [
+        {
+          "day": "mon",
+          "goals": [
+            {
+              "kind": "pp",
+              "min": 48
+            }
+          ],
+          "bonus": [
+            {
+              "kind": "pp",
+              "min": 70,
+              "ep": 3
+            }
+          ],
+          "checkIn": {
+            "at": "14:00"
+          },
+          "goHome": {
+            "tasks": [
+              "r-read-letter",
+              "r-returns-mail",
+              "r-adas-button",
+              "r-otto-tea"
+            ]
+          }
+        },
+        {
+          "day": "tue",
+          "goals": [
+            {
+              "kind": "epic",
+              "epicId": "r-stitch"
+            },
+            {
+              "kind": "pp",
+              "min": 62
+            }
+          ],
+          "bonus": [
+            {
+              "kind": "pp",
+              "min": 75,
+              "ep": 3
+            }
+          ],
+          "checkIn": {
+            "at": "14:00"
+          },
+          "goHome": {
+            "tasks": [
+              "r-pull-tester",
+              "r-pull-results",
+              "r-dots-photos",
+              "r-whose-stitch"
+            ]
+          }
+        },
+        {
+          "day": "wed",
+          "goals": [
+            {
+              "kind": "pp",
+              "min": 48
+            },
+            {
+              "kind": "reputation",
+              "min": 28
+            }
+          ],
+          "bonus": [
+            {
+              "kind": "task",
+              "taskId": "r-ledger-index",
+              "ep": 3
+            }
+          ],
+          "checkIn": {
+            "at": "14:00"
+          },
+          "goHome": {
+            "tasks": [
+              "r-ledger-index",
+              "r-order-form",
+              "r-recall-quiz"
+            ]
+          }
+        },
+        {
+          "day": "thu",
+          "goals": [
+            {
+              "kind": "pp",
+              "min": 60
+            },
+            {
+              "kind": "reputation",
+              "min": 34
+            },
+            {
+              "kind": "social",
+              "axis": "vibe",
+              "min": 20
+            },
+            {
+              "kind": "social",
+              "axis": "skill",
+              "min": 0
+            },
+            {
+              "kind": "social",
+              "axis": "power",
+              "min": 35
+            },
+            {
+              "kind": "social",
+              "axis": "rules",
+              "min": 15
+            }
+          ],
+          "pick": 3,
+          "bonus": [
+            {
+              "kind": "task",
+              "taskId": "r-thank-ada",
+              "ep": 4
+            }
+          ],
+          "checkIn": {
+            "at": "14:00"
+          },
+          "goHome": {
+            "tasks": [
+              "r-return-labels",
+              "r-van-route",
+              "r-sew-flap",
+              "r-new-box"
+            ]
+          }
+        },
+        {
+          "day": "fri",
+          "goals": [
+            {
+              "kind": "task",
+              "taskId": "r-party-plan"
+            },
+            {
+              "kind": "task",
+              "taskId": "r-carry-ada"
+            },
+            {
+              "kind": "task",
+              "taskId": "r-mend-on-stage"
+            },
+            {
+              "kind": "task",
+              "taskId": "r-kids-questions"
+            },
+            {
+              "kind": "pp",
+              "min": 55
+            }
+          ],
+          "bonus": [
+            {
+              "kind": "reputation",
+              "min": 50,
+              "ep": 5
+            }
+          ],
+          "checkIn": {
+            "at": "12:30"
+          },
+          "goHome": {
+            "tasks": [
+              "r-kids-questions"
+            ]
+          }
+        }
+      ],
+      "intro": {
+        "background": "Three weeks after the launch, a letter arrives in crayon. Ada, who is five, says Wobbert is lying down again: his button came out. Then the boxes start coming back.",
+        "level": "Return to Sender: a harder week. Mostly games, fewer errands, and people who are not sure about you yet.",
+        "role": "You are {player}, now Recall Lead. The buttons were your week’s big idea, so people are looking at you.",
+        "goal": "Find out why the buttons come out, put it right, and bring Wobbert back on Friday at 2:00 PM. Fall below Reputation 17 and the run is lost."
+      },
+      "config": {
+        "setup": "cfg/setup-return.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup-return.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "access": "cfg/access-return.json",
+        "pictures": "cfg/pictures-return.json",
+        "endings": "cfg/endings-return.json",
+        "sounds": "cfg/sounds-return.json",
+        "collectibles": "cfg/collectibles.json",
+        "perks": "cfg/perks.json"
       }
     }
   ]

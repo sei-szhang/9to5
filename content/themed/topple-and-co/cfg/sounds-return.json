@@ -1,0 +1,10 @@
+{
+  "format": "9to5-sound-layout",
+  "version": 1,
+  "id": "topple-and-co-return-sounds",
+  "buildingId": "fb-topple-and-co",
+  "mood": "Busy and hopeful: a company putting something right.",
+  "music": {
+    "default": "fridays-final-penguin"
+  }
+}

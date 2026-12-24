@@ -28,6 +28,7 @@ import { HelpButton } from "./HelpButton";
 import { GainBars } from "./GainBars";
 import { BelowMinimumLine } from "./BelowMinimumLine";
 import { OfferCard, PausedContext, attemptStatus, useModalKeys, useRun } from "./WorkWeekUi";
+import { talkStakes } from "./prompt-parts";
 import { CloseButton, HoldButton, ZoomImage } from "../ui";
 
 const BADGE_TEXT = {
@@ -258,7 +259,7 @@ export function NpcPanel(props: {
       {view.prompt ? (
         <div class="ww-offer">
           <strong>Work talk</strong>{" "}
-          <span class="ww-tasks__meta">{view.conversationEp ?? 0} EP</span>{" "}
+          <span class="ww-tasks__meta">{talkStakes(view.prompt, view.conversationEp ?? 0)}</span>{" "}
           <button
             type="button"
             class="computer__button ww-offer__accept"

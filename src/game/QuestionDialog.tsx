@@ -19,7 +19,7 @@ import { overlayEsc, useCloseLock } from "./close-lock";
 import { HelpButton } from "./HelpButton";
 import { useTicker } from "./minigames/shared";
 import { TimerBar } from "./minigames/TimerBar";
-import { InsightHint, NoticedNote, OddsBar } from "./prompt-parts";
+import { InsightHint, NoticedNote, OddsBar, talkStakes } from "./prompt-parts";
 import { useModalKeys, useRun } from "./ww-hooks";
 import { choiceLetter, signed } from "./words";
 
@@ -293,7 +293,7 @@ function TalkQuestion({ run, id, onClose }: ViewProps): JSX.Element | null {
     >
       <WithWho run={run} id={id} />
       <p class="ww-tasks__meta" data-testid="talk-reward">
-        {start.conversationEp ?? 0} EP
+        {talkStakes(prompt, start.conversationEp ?? 0)}
       </p>
       <Asked
         question={prompt.question}

@@ -6,7 +6,7 @@
   "author": "9to5 project",
   "source": "Written by hand for 9to5 (synthetic; reuses the Full World Test blueprint).",
   "created": "2026-12-21",
-  "modified": "2026-12-23T23:30:00.000Z",
+  "modified": "2026-12-24T03:46:00.000Z",
   "days": 1,
   "blueprint": "bp/blueprint.json",
   "library": {

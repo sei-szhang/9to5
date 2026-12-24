@@ -236,8 +236,17 @@
   gap: var(--space-2);
   margin: var(--space-3) 0;
 }
-.ww-choice {
+/* An answer reads from the left, and wraps where it is long (SCR-1681). */
+.computer__button.ww-choice {
+  justify-content: flex-start;
+  padding-top: var(--space-1);
+  padding-bottom: var(--space-1);
   text-align: left;
+  white-space: normal;
+}
+/* A question's clock is as wide as its answers. */
+.ww-quiz__q > .mg__timebar {
+  width: 100%;
 }
 .computer__button.ww-choice.is-right {
   background: #2e7d32;

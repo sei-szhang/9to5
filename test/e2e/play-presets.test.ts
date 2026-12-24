@@ -5,6 +5,7 @@ import { bundledFolders, filterRows, summarizeFolder } from "../../src/app/world
 import { loadPackage } from "../../src/workweek";
 
 const FOCUSED = [
+  "test-challenge",
   "test-characters",
   "test-endings",
   "test-epics",
@@ -67,7 +68,8 @@ describe("focused test presets (round-3c)", () => {
     const rows = bundledFolders().map(summarizeFolder);
     expect(filterRows(rows, "user")).toHaveLength(0);
     expect(filterRows(rows, "themed").map((r) => r.id)).toEqual(["preset/topple-and-co"]);
-    expect(filterRows(rows, "test")).toHaveLength(rows.length - 1);
+    expect(filterRows(rows, "challenge").map((r) => r.id)).toEqual(["preset/video-game-trivia"]);
+    expect(filterRows(rows, "test")).toHaveLength(rows.length - 2);
     expect(pickRandomPlay(filterRows(rows, "user"))).toBeUndefined();
     const ids = new Set<string>();
     for (let i = 0; i < 40; i += 1) {

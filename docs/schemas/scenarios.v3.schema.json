@@ -469,6 +469,47 @@
             "type": "number",
             "minimum": 0
           },
+          "challenge": {
+            "description": "Makes the scenario a Challenge: each miss costs Reputation (start and minReputation set the lives), quiz NPCs are asked with Start, there is no Help, hint, auto play, social test or day clock, each attempt draws new questions with the answers shuffled, and finishing finalTask wins and pays PP once. Such a scenario has no perks.",
+            "type": "object",
+            "properties": {
+              "missCost": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "finalTask": {
+                "type": "string",
+                "minLength": 1
+              },
+              "pp": {
+                "type": "object",
+                "properties": {
+                  "max": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000
+                  },
+                  "perMiss": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000
+                  }
+                },
+                "required": [
+                  "max",
+                  "perMiss"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "missCost",
+              "finalTask",
+              "pp"
+            ],
+            "additionalProperties": false
+          },
           "carryOver": {
             "type": "object",
             "properties": {

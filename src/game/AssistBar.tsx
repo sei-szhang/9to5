@@ -84,7 +84,7 @@ export function AssistBar(props: {
   readonly onHint: (hint: TaskHint) => void;
 }): JSX.Element | null {
   const assist = useContext(AssistContext);
-  if (!assist) return null;
+  if (!assist || props.run.challenge) return null;
   return (
     <div class="ww-assist">
       <AutoPlayButton run={props.run} assist={assist} />

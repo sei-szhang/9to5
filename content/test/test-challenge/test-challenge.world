@@ -1,0 +1,23 @@
+{
+  "format": "9to5-world",
+  "version": 3,
+  "name": "Test: Challenge",
+  "description": "Lives, a quiz, a minigame and a boss question that opens a door.",
+  "author": "9to5 project",
+  "source": "Written by hand for 9to5 (synthetic; reuses the Full World Test blueprint).",
+  "created": "2026-12-24",
+  "modified": "2026-12-24T03:00:00.000Z",
+  "days": 1,
+  "blueprint": "bp/blueprint.json",
+  "library": {
+    "furnishingBank": "lib/furnishing-bank.json",
+    "decorationBank": "lib/decoration-bank.json",
+    "peopleBank": "lib/people-bank.json",
+    "dialogueBank": "lib/dialogue-bank.json",
+    "triviaBank": "lib/trivia-bank.json",
+    "taskBank": "lib/task-bank.json",
+    "scheduleBank": "lib/schedule-bank.json"
+  },
+  "scenarios": "cfg/scenarios.json",
+  "characters": "cfg/characters.json"
+}

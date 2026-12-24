@@ -69,6 +69,7 @@ import { useNewMeetings } from "./new-meetings";
 import "./compact.css";
 import "./assist.css";
 import { AssistBanner } from "./AssistBanner";
+import { ChallengeResults } from "./ChallengeResults";
 import { useNoticePlacement } from "./notices";
 import { AssistContext } from "./AssistBar";
 import { useAssist, type Assistance, type AssistScreen } from "./use-assist";
@@ -543,6 +544,7 @@ function Dialogs(p: {
         <IntroPopup
           title={p.props.title ?? p.props.spec.name}
           objectives={p.ww.run?.dayReport(0)}
+          lives={p.ww.run?.spareMisses}
           onClose={() => {
             p.overlays.setIntroOpen(false);
           }}
@@ -771,6 +773,17 @@ function RecapCard(props: {
   const { recap } = props;
   const day = recap.dayEnd;
   if (day === undefined) return null;
+  if (props.run?.challenge)
+    return (
+      <ChallengeResults
+        run={props.run}
+        banking={recap.banking?.day === day ? recap.banking : undefined}
+        onRestart={() => {
+          recap.resume(undefined);
+        }}
+        onEndRun={props.onQuit}
+      />
+    );
   return (
     <Scorecard
       day={day}
@@ -1263,7 +1276,7 @@ function useGameSession(
           onEnterRoom: set.enterRoom,
           stats: set.recap.stats,
           onDayEnd: set.recap.onDayEnd,
-          dayLengthMinutes: props.dayLengthMinutes,
+          dayLengthMinutes: workdayMinutes(props),
           speed: props.speed,
           onHud: set.setHud,
           onNotice: props.onNotice,
@@ -1823,6 +1836,14 @@ function DebugOverlay({ info }: { readonly info: DebugInfo }): JSX.Element {
   );
 }
 
+/** A workday so long, in real minutes, that its clock does not move: a Challenge's. */
+const NO_CLOCK_MINUTES = 1e7;
+
+/** Real minutes of the workday: a Challenge has no time of day to run out of (SCR-1630). */
+function workdayMinutes(props: PlayScreenProps): number | undefined {
+  return props.world?.scenario?.challenge ? NO_CLOCK_MINUTES : props.dayLengthMinutes;
+}
+
 /** The 9to5 clock at the bottom: day, ticking digital time and the workday's progress (#29). */
 function DayClock({ clock }: { readonly clock: NonNullable<HudState["clock"]> }): JSX.Element {
   const pct = Math.floor(clock.progress * 100);
@@ -1992,7 +2013,7 @@ function DayAndComputer(props: {
   latest.current = props;
   return (
     <>
-      {props.hud?.clock ? <DayClock clock={props.hud.clock} /> : null}
+      {props.hud?.clock && !run?.challenge ? <DayClock clock={props.hud.clock} /> : null}
       {run ? (
         <WorkWeekLayer
           run={run}

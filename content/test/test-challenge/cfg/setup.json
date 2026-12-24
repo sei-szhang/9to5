@@ -1,0 +1,83 @@
+{
+  "format": "9to5-setup",
+  "version": 3,
+  "id": "test-challenge-setup",
+  "buildingId": "fb-full-world-test",
+  "npcPlacements": [
+    {
+      "id": "devon-at-office",
+      "personId": "devon",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        2,
+        4.6
+      ],
+      "ambientPoolId": "review-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sam-at-office",
+      "personId": "sam",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        6,
+        4.6
+      ],
+      "ambientPoolId": "review-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "game",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mira-at-office",
+      "personId": "mira",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        6,
+        2
+      ],
+      "ambientPoolId": "review-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "boss",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "roomBindings": [],
+  "personBindings": [],
+  "objectBindings": []
+}

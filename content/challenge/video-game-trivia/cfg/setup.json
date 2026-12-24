@@ -1,0 +1,227 @@
+{
+  "format": "9to5-setup",
+  "version": 3,
+  "id": "video-game-trivia-setup",
+  "buildingId": "fb-video-game-trivia",
+  "npcPlacements": [
+    {
+      "id": "pip-npc",
+      "personId": "pip",
+      "floorId": "f1-hall",
+      "spaceId": "f1-arcade",
+      "at": [
+        9.5,
+        2.6
+      ],
+      "ambientPoolId": "pip-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "arcade-classics-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rowan-npc",
+      "personId": "rowan",
+      "floorId": "f1-hall",
+      "spaceId": "f1-arcade",
+      "at": [
+        9.5,
+        5.4
+      ],
+      "ambientPoolId": "rowan-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "early-consoles-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "max-npc",
+      "personId": "max",
+      "floorId": "f1-hall",
+      "spaceId": "f1-arcade",
+      "at": [
+        14.4,
+        2.8
+      ],
+      "ambientPoolId": "max-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "arcade-boss",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "juno-npc",
+      "personId": "juno",
+      "floorId": "f1-hall",
+      "spaceId": "f1-level-select",
+      "at": [
+        19.5,
+        2.6
+      ],
+      "ambientPoolId": "juno-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "platformers-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ash-npc",
+      "personId": "ash",
+      "floorId": "f1-hall",
+      "spaceId": "f1-level-select",
+      "at": [
+        19.5,
+        5.4
+      ],
+      "ambientPoolId": "ash-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "action-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "vera-npc",
+      "personId": "vera",
+      "floorId": "f1-hall",
+      "spaceId": "f1-level-select",
+      "at": [
+        24.4,
+        2.8
+      ],
+      "ambientPoolId": "vera-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "level-select-boss",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "bram-npc",
+      "personId": "bram",
+      "floorId": "f1-hall",
+      "spaceId": "f1-tavern",
+      "at": [
+        29.5,
+        2.9
+      ],
+      "ambientPoolId": "bram-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "rpg-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "nia-npc",
+      "personId": "nia",
+      "floorId": "f1-hall",
+      "spaceId": "f1-tavern",
+      "at": [
+        29.5,
+        5.1
+      ],
+      "ambientPoolId": "nia-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "online-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sol-npc",
+      "personId": "sol",
+      "floorId": "f1-hall",
+      "spaceId": "f1-tavern",
+      "at": [
+        34.2,
+        4
+      ],
+      "ambientPoolId": "sol-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "tavern-boss",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "roomBindings": [],
+  "personBindings": [],
+  "objectBindings": []
+}

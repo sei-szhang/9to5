@@ -63,6 +63,11 @@ smoothed by line of sight and recomputed when stuck (15 ticks, at most 3 times).
 First person: W/S or ↑/↓ forward and back, A/D or ←/→ turn, Q/E strafe, right-drag looks, a
 joystick on touch screens. Bindings live in `src/game/keybindings.ts`. Open panels swallow keys.
 
+A walk to something that can be used (by a click, the People panel, a map popup or auto play) ends
+about 0.9 m in front of it, or at its authored approach point, and the player turns to it on
+stopping. Using something already in reach turns to it as well. Steering or another walk gives up
+the turn.
+
 ## 6. Testing
 
 Collision property test over random input, determinism by snapshot hash, pathfinding edge cases,

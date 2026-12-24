@@ -4,7 +4,7 @@ import type { PlanStep, RoomRef, World, WorkWeekRun } from "../workweek";
 import { entranceSpot, reachability } from "../workweek";
 import type { AutoBody } from "./autopilot";
 import { STATION_USE_M } from "./computer";
-import type { GameSession } from "./session";
+import type { GameSession, Thing } from "./session";
 import { SPOT_USE_M, type SessionScene, type Spot } from "./workweek-scene";
 
 /** Where a step happens: the floor, the point to walk to, and how near is near enough. */
@@ -13,6 +13,8 @@ interface Target {
   readonly walkTo: Vec2;
   readonly near: Vec2;
   readonly reach: number;
+  /** What is walked up to; a room is only walked into. */
+  readonly thing?: Thing;
 }
 
 const spotTarget = (s: Spot): Target => ({
@@ -20,6 +22,7 @@ const spotTarget = (s: Spot): Target => ({
   walkTo: s.approach,
   near: s.position,
   reach: SPOT_USE_M,
+  thing: s,
 });
 
 function target(session: GameSession, scene: SessionScene, step: PlanStep): Target | undefined {
@@ -27,7 +30,8 @@ function target(session: GameSession, scene: SessionScene, step: PlanStep): Targ
     case "computer": {
       const s = scene.station;
       const at = scene.spawn.position;
-      return { floorId: s.floorId, walkTo: at, near: s.position, reach: STATION_USE_M };
+      const thing = { floorId: s.floorId, position: s.position, approach: at };
+      return { floorId: s.floorId, walkTo: at, near: s.position, reach: STATION_USE_M, thing };
     }
     case "npc": {
       const s = scene.spots.find((x) => x.id === step.npcId);
@@ -95,12 +99,15 @@ export function sessionBody(
       if (!t) return;
       // A walker stops for the player, as when the player talks to them.
       if (step.kind === "npc") session.pauseNpc(step.npcId);
-      session.goTo(t.floorId, t.walkTo);
+      if (t.thing) session.walkUpTo(t.thing);
+      else session.goTo(t.floorId, t.walkTo);
     },
     face: (step) => {
       // A room step is done by being in the room: there is nothing to look at.
       const t = step.kind === "room" ? undefined : target(session, scene, step);
-      return t !== undefined && session.facePoint(t.near);
+      if (!t?.thing) return false;
+      // Still coming to rest: the walk would turn the body back.
+      return session.moving || session.facePoint(t.near);
     },
     walking: () => session.walking,
     skipTo: (to) => {

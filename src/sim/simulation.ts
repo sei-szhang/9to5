@@ -221,6 +221,13 @@ export class Simulation {
     return t;
   }
 
+  /** Ends a walk where the player stands. */
+  stopPlayer(): void {
+    this.entities.path.delete(this.player);
+    const motion = this.entities.motion.get(this.player);
+    if (motion) motion.vel = [0, 0];
+  }
+
   /** Turns the player's body to `facing` (plan angle), e.g. first-person looking around. */
   setPlayerFacing(facing: number): void {
     const t = this.entities.transform.get(this.player);

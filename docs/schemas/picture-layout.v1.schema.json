@@ -115,7 +115,7 @@
             "maximum": 8
           },
           "popup": {
-            "description": "Makes the picture something to look at: a mark over it until read, and a window with the picture and this text.",
+            "description": "Makes the picture something to look at: a blue \"i\" over it until read, and a window with the picture and this text.",
             "type": "object",
             "properties": {
               "title": {

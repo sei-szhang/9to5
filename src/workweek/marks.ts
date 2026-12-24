@@ -2,9 +2,10 @@ import type { WorkWeekRun } from "./run";
 
 /**
  * The quest mark over an NPC, item or room (SCR-560): "!" something new to get there, "?" an
- * objective or goal of the player's is done there. No mark: nothing to do there now.
+ * objective or goal of the player's is done there, "i" something to read that gives no task
+ * (SCR-1650). No mark: nothing to do there now.
  */
-export type QuestMark = "!" | "?";
+export type QuestMark = "!" | "?" | "i";
 
 /** The id under which a room that is a goal (a delivery, a meeting) is marked. */
 export function roomMarkId(floorId: string, spaceId: string): string {
@@ -15,7 +16,7 @@ export function roomMarkId(floorId: string, spaceId: string): string {
  * An NPC's mark: "?" while an active task ends with them (a talk, a delivery), else "!"
  * while they offer a task, a meeting or a work talk.
  */
-export function npcMark(run: WorkWeekRun, npcId: string): QuestMark | undefined {
+export function npcMark(run: WorkWeekRun, npcId: string): Exclude<QuestMark, "i"> | undefined {
   const v = run.view(npcId);
   if (!v) return undefined;
   if (v.talkTasks.length > 0 || v.turnInTasks.length > 0) return "?";
@@ -24,8 +25,8 @@ export function npcMark(run: WorkWeekRun, npcId: string): QuestMark | undefined 
 
 /**
  * The marks over items and rooms, by id: a pickup whose item is still to be fetched, a room a
- * carried item goes to, the room of a meeting that can be joined now, and a "!" on each picture
- * with a popup that is there today and has not been read (SCR-550).
+ * carried item goes to, the room of a meeting that can be joined now, and an "i" on each picture
+ * with a popup that is there today and has not been read (SCR-550, SCR-1650).
  */
 export function itemMarks(run: WorkWeekRun): Map<string, QuestMark> {
   const marks = new Map<string, QuestMark>();
@@ -47,10 +48,15 @@ export function itemMarks(run: WorkWeekRun): Map<string, QuestMark> {
   for (const m of run.calendar()) {
     if (run.canJoin(m.meeting.id)) marks.set(roomMarkId(m.meeting.floorId, m.meeting.spaceId), "?");
   }
-  for (const p of run.files.pictures?.pictures ?? [])
-    if (run.picture(p.id) && !run.pictureSeen(p.id)) marks.set(p.id, "!");
+  addPictureMarks(run, marks);
   addObjectMarks(run, marks);
   return marks;
+}
+
+/** "i" on an unread picture that is there today; one that is already a goal keeps its "?". */
+function addPictureMarks(run: WorkWeekRun, marks: Map<string, QuestMark>): void {
+  for (const p of run.files.pictures?.pictures ?? [])
+    if (run.picture(p.id) && !run.pictureSeen(p.id) && !marks.has(p.id)) marks.set(p.id, "i");
 }
 
 /** An object's game not yet started is something new; a started one is still to be done. */

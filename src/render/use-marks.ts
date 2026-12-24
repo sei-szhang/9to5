@@ -12,8 +12,8 @@ export interface Usable {
   readonly mark?: OverheadMark;
 }
 
-/** What is drawn overhead: a new task "!", an objective "?", or the player's own computer. */
-export type OverheadMark = "!" | "?" | "computer";
+/** Overhead: a new task "!", an objective "?", something to read "i", or the player's computer. */
+export type OverheadMark = "!" | "?" | "i" | "computer";
 
 /** A key in the marks that makes the computer's mark pulse: something there is waiting (SCR-1010). */
 export const COMPUTER_CALL = "computer:call";
@@ -27,13 +27,34 @@ const DEFAULT_TOP_M = 1.2;
 /** The computer's own character, so it reads apart from the quest marks. */
 const COMPUTER_GLYPH = "@";
 
+/** The blue of the "i", a disc so it reads apart from the cyan "@" and the yellow marks. */
+const INFO_FILL = "#2563EB";
+
+/** A white "i" on a blue disc, rimmed white then dark so it shows on any wall. */
+function drawInfo(ctx: CanvasRenderingContext2D): void {
+  const disc = (radius: number, fill: string, y = 64): void => {
+    ctx.fillStyle = fill;
+    ctx.beginPath();
+    ctx.arc(64, y, radius, 0, Math.PI * 2);
+    ctx.fill();
+  };
+  disc(52, "#14213D");
+  disc(47, "#FFFFFF");
+  disc(41, INFO_FILL);
+  // Drawn as shapes, since a font's "i" can look like an "l" at this size.
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(57, 56, 14, 40);
+  disc(9, "#FFFFFF", 41);
+}
+
 /** A mark's picture: a character with a dark rim, so it contrasts with any wall. */
 function markTexture(mark: OverheadMark): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
   canvas.width = 128;
   canvas.height = 128;
   const ctx = canvas.getContext("2d");
-  if (ctx) {
+  if (ctx && mark === "i") drawInfo(ctx);
+  else if (ctx) {
     ctx.fillStyle = mark === "computer" ? "#4FD8FF" : "#FFC21C";
     ctx.strokeStyle = "#14213D";
     ctx.lineJoin = "round";

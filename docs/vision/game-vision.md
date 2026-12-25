@@ -95,7 +95,7 @@ These have come out of playing it. A change that breaks one needs a good reason.
 Ideas, not promises.
 
 - **More Challenge worlds:** other quiz subjects, and minigames in place of questions. The
-  [first one](../world-designs/challenge-worlds.md) is about video games.
+  [first one](../world-designs/challenge/challenge-worlds.md) is about video games.
 - **More episodes** that continue a world's story, and scenarios that open for the ending you reached.
 - **Visual editors** for every kind of file, so that a world can be made without reading JSON.
 - **More worlds** in other workplaces or in places that are not workplaces at all: a school, a

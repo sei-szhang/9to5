@@ -90,7 +90,10 @@ Decision records:
 | [About world designs](world-designs/README.md) | How a themed world gets designed and built |
 | [Best practices for world design](world-designs/best-practices.md) | What makes a world good to play |
 | [Topple & Co.](world-designs/topple-and-co.md) | The design of the first themed world |
-| [Challenge worlds](world-designs/challenge-worlds.md) | Quiz and minigame challenges, and the first one |
+| [Challenge worlds](world-designs/challenge/challenge-worlds.md) | Quiz and minigame challenges, and the first one |
+| [Sports 1](world-designs/challenge/sports-1.md) | Draft design of a sports trivia Challenge |
+| [Cinema 1](world-designs/challenge/cinema-1.md) | Draft design of a movie trivia Challenge |
+| [Culinary 1](world-designs/challenge/culinary-1.md) | Draft design of a food and drink trivia Challenge |
 | [Writing a Challenge world](world-designs/challenge-brief.md) | The brief Create from AI adds for a Challenge |
 
 ## Briefs for other AIs (`prompts/`)

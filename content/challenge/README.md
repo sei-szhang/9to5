@@ -6,4 +6,4 @@ per world (`<name>/<name>.world`), with synthetic data only. The folder name mus
 already used in `content/test/` or `content/themed/`.
 
 Every trivia question here carries a `sourceUrl`, opened and confirmed by a second checker before
-it ships (`docs/world-designs/challenge-worlds.md`, "Checking facts").
+it ships (`docs/world-designs/challenge/challenge-worlds.md`, "Checking facts").

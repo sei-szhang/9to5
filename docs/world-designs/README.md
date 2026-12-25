@@ -4,14 +4,17 @@ One design per themed world, and one for the Challenge class of worlds, written 
 the world is built. A design says
 what the player does, meets and learns; the files in `content/themed/<name>/` carry it out.
 
-| Design                                  | World folder                    | Status                             |
-| --------------------------------------- | ------------------------------- | ---------------------------------- |
-| [Topple & Co.](topple-and-co.md)        | `content/themed/topple-and-co/` | Ep. 1 and Ep. 2 approved and built |
-| [Challenge worlds](challenge-worlds.md) | `content/challenge/<name>/`     | Built                              |
+| Design                                            | World folder                    | Status                             |
+| ------------------------------------------------- | ------------------------------- | ---------------------------------- |
+| [Topple & Co.](topple-and-co.md)                  | `content/themed/topple-and-co/` | Ep. 1 and Ep. 2 approved and built |
+| [Challenge worlds](challenge/challenge-worlds.md) | `content/challenge/<name>/`     | Built                              |
+| [Sports 1](challenge/sports-1.md)                 | `content/challenge/sports-1/`   | Draft for review                   |
+| [Cinema 1](challenge/cinema-1.md)                 | `content/challenge/cinema-1/`   | Draft for review                   |
+| [Culinary 1](challenge/culinary-1.md)             | `content/challenge/culinary-1/` | Draft for review                   |
 
 ## How a world gets made
 
-1. **Design.** Write `<name>.md` here: the story, who the player is, the building, the people, each
+1. **Design.** Write `<name>.md` here (a Challenge world's goes in `challenge/`): the story, who the player is, the building, the people, each
    day with its objective, what opens when, points, and the ending. The human reviews and approves it.
 2. **Game changes first.** Check the design against [the world format](../spec/04-world-format.md)
    and [the gameplay](../spec/05-gameplay.md). Anything missing is added to the game as a general feature,

@@ -1,5 +1,7 @@
 # Cinema 1: design
 
+> This draft is under review elsewhere. This copy is brought up to date once the design is settled.
+
 - **Status:** draft for review. Nothing is built.
 - **Class:** Challenge. It plays as [Challenge worlds](challenge-worlds.md) describes, with the
   [longer trivia paths](challenge-worlds.md#proposed-longer-trivia-paths).

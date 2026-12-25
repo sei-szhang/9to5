@@ -2,7 +2,8 @@
 
 - **Status:** built (SCR-1630, four paths SCR-1670). A brief for writing one with an AI is in
   [challenge-brief.md](../challenge-brief.md).
-- **First world:** the Video Game Trivia Challenge (`content/challenge/video-game-trivia/`).
+- **First world:** [Video Game Trivia Challenge](video-game-trivia.md). This page holds what every
+  Challenge world shares; each world has a design of its own beside it.
 - **Folder:** `content/challenge/<name>/`, shown under the **Challenge** filter.
 
 ## The idea
@@ -53,22 +54,6 @@ collectible, and taking any trophy picks up the keepsakes of the finished paths.
 Each right answer pays PP at once, so the PP record is the high score. Once a path's last question
 is answered, its trophy can be taken: that ends the run and wins it, and the dialog says when other
 paths still have PP to earn. A run that ends on a miss keeps its PP but does not count as beaten.
-
-## The first world: Video Game Trivia Challenge
-
-Three misses are allowed and the fourth ends the run. Steady gives 30 seconds a question, Quick 20,
-Lightning 12.
-
-| Path (side)                  | Rooms                                 | Subjects                               |
-| ---------------------------- | ------------------------------------- | -------------------------------------- |
-| Arcade and retro (north)     | The Arcade, The High Score Vault      | Arcade, early consoles, handhelds      |
-| Role-playing and adventure   | The Tavern, The Dragon's Keep         | RPGs, online worlds, adventure games   |
-| Action and shooters (south)  | The Level Select, The Boss Arena      | Platformers, action, shooters          |
-| Indie, puzzle and simulation | The Puzzle Workshop, The Indie Studio | Indie games, puzzle games, simulations |
-
-Each path's master asks about the people who made its games. No path needs another, so a player who
-never saw an arcade can win on any of the other three. Characters, rooms and art are original: the
-world names real games in its questions and copies nothing from them.
 
 ## Questions
 

@@ -89,7 +89,11 @@ Decision records:
 | --- | --- |
 | [About world designs](world-designs/README.md) | How a themed world gets designed and built |
 | [Best practices for world design](world-designs/best-practices.md) | What makes a world good to play |
-| [Topple & Co.](world-designs/topple-and-co.md) | The design of the first themed world |
+| [Topple & Co.](world-designs/themed/topple-and-co.md) | The design of the first themed world |
+| [Night Shift at Tern Relay](world-designs/themed/night-shift.md) | Draft: a space station's night watch |
+| [Opening Night](world-designs/themed/opening-night.md) | Draft: a theater's first week of a new play |
+| [Storm Lodge](world-designs/themed/storm-lodge.md) | Draft: a mountain rescue base in a storm |
+| [Traditional office proposals](world-designs/themed/traditional-office-proposals.md) | Draft: six offices, to narrow to two |
 | [Challenge worlds](world-designs/challenge-worlds.md) | Quiz and minigame challenges, and the first one |
 | [Writing a Challenge world](world-designs/challenge-brief.md) | The brief Create from AI adds for a Challenge |
 

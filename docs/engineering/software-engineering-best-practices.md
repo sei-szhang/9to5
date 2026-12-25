@@ -198,7 +198,7 @@ The first themed world was designed before any of it was built:
    where it would push back.
 3. The AI kept the design up to date as new game mechanics were merged.
 4. Missing mechanics were added to the game as general features, so the approved
-   [world](../world-designs/topple-and-co.md) itself is data files, pictures and models.
+   [world](../world-designs/themed/topple-and-co.md) itself is data files, pictures and models.
 
 A comment that changes a design costs far less than a rework of finished content.
 

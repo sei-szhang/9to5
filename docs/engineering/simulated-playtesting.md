@@ -147,7 +147,7 @@ npm run difficulty -- --seeds 25 --patch tools/difficulty/examples/topple-and-co
 
 That is hard: an average player retries a day or two. It also shows what the check is for. With one
 character, Milo, the perfect player misses Wednesday in about 1 week in 25, so that day's Reputation
-target needs settling when the scenario is built. The [design](../world-designs/topple-and-co.md)
+target needs settling when the scenario is built. The [design](../world-designs/themed/topple-and-co.md)
 records the targets and the choice.
 
 The numbers in this example were measured on 2026-12-23. They move when the game or the world

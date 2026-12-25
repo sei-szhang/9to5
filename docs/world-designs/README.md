@@ -6,12 +6,19 @@ what the player does, meets and learns; the files in `content/themed/<name>/` ca
 
 | Design                                  | World folder                    | Status                             |
 | --------------------------------------- | ------------------------------- | ---------------------------------- |
-| [Topple & Co.](topple-and-co.md)        | `content/themed/topple-and-co/` | Ep. 1 and Ep. 2 approved and built |
+| [Topple & Co.](themed/topple-and-co.md) | `content/themed/topple-and-co/` | Ep. 1 and Ep. 2 approved and built |
 | [Challenge worlds](challenge-worlds.md) | `content/challenge/<name>/`     | Built                              |
+
+Drafts in [themed/](themed), for review and not built:
+
+- [Night Shift at Tern Relay](themed/night-shift.md)
+- [Opening Night](themed/opening-night.md)
+- [Storm Lodge](themed/storm-lodge.md)
+- [Traditional office proposals](themed/traditional-office-proposals.md): six, to narrow to two
 
 ## How a world gets made
 
-1. **Design.** Write `<name>.md` here: the story, who the player is, the building, the people, each
+1. **Design.** Write `<name>.md` in `themed/`: the story, who the player is, the building, the people, each
    day with its objective, what opens when, points, and the ending. The human reviews and approves it.
 2. **Game changes first.** Check the design against [the world format](../spec/04-world-format.md)
    and [the gameplay](../spec/05-gameplay.md). Anything missing is added to the game as a general feature,

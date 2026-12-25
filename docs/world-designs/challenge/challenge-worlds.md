@@ -1,7 +1,7 @@
 # Challenge worlds: design
 
 - **Status:** built (SCR-1630, four paths SCR-1670). A brief for writing one with an AI is in
-  [challenge-brief.md](challenge-brief.md).
+  [challenge-brief.md](../challenge-brief.md).
 - **First world:** the Video Game Trivia Challenge (`content/challenge/video-game-trivia/`).
 - **Folder:** `content/challenge/<name>/`, shown under the **Challenge** filter.
 
@@ -93,6 +93,25 @@ AI gets trivia wrong, and a wrong answer key costs a player a life. No question 
 6. A build check fails on a question in `content/challenge/` without a source. A player who finds a
    mistake reports it in an issue.
 
+## Proposed: longer trivia paths
+
+**Draft for review, not built.** [Sports 1](sports-1.md), [Cinema 1](cinema-1.md) and
+[Culinary 1](culinary-1.md) are designed to this shape. Everything not listed here stays as above.
+
+- A path is **three rooms of three NPCs**, with a locked door between one room and the next. Rooms
+  one and two hold quiz NPCs only. Room three holds two quiz NPCs and the master, and the trophy.
+- A door opens when the room before it is done, right or wrong. The master still waits for every
+  other question of the path.
+- Each NPC has a subject of their own, and a pool of at least four times what they draw.
+- The four paths are the four subjects of the world. All four worlds can share one building shape,
+  each with its own room labels, floor colors, decor and people.
+- A room has one label, in title case. The world's description says what the world is about and
+  nothing that belongs to a scenario, such as the number of misses.
+
+**To decide in review:** a run now holds far more questions than the first world did, and the same
+three misses would have to cover them. Keep three misses and play test it, or allow more. The draft
+keeps three.
+
 ## Beyond video games
 
 The same shape works for any subject: history, science, geography, film, music, sport. A new world
@@ -105,7 +124,7 @@ write or check, and speed can raise the score.
 
 ## What the game already has
 
-| Need                                  | Existing feature ([world format](../spec/04-world-format.md))                               |
+| Need                                  | Existing feature ([world format](../../spec/04-world-format.md))                            |
 | ------------------------------------- | ------------------------------------------------------------------------------------------- |
 | Paths behind locked doors             | The blueprint and the Access file                                                           |
 | A door that opens when a room is done | An epic per room. Its `unlock` needs only that its tasks were answered, right or wrong      |
@@ -119,7 +138,7 @@ write or check, and speed can raise the score.
 
 One sitting is a world with one day (`days` in the `.world`). A scenario becomes a Challenge with
 its `challenge` field (`missCost`, `seconds`, `ppPerRight`, `paths`;
-[world format](../spec/04-world-format.md)); the rules it switches on are in
-[gameplay](../spec/05-gameplay.md). Another Challenge reuses all of it: a path is named by its last
+[world format](../../spec/04-world-format.md)); the rules it switches on are in
+[gameplay](../../spec/05-gameplay.md). Another Challenge reuses all of it: a path is named by its last
 task and its trophy, and a layout without a start computer starts at the blueprint's start point.
-The world itself is configuration only ([how a world gets made](README.md#how-a-world-gets-made)).
+The world itself is configuration only ([how a world gets made](../README.md#how-a-world-gets-made)).

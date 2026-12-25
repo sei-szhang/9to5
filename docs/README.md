@@ -94,7 +94,10 @@ Decision records:
 | [Opening Night](world-designs/themed/opening-night.md) | Draft: a theater's first week of a new play |
 | [Storm Lodge](world-designs/themed/storm-lodge.md) | Draft: a mountain rescue base in a storm |
 | [Traditional office proposals](world-designs/themed/traditional-office-proposals.md) | Draft: six offices, to narrow to two |
-| [Challenge worlds](world-designs/challenge-worlds.md) | Quiz and minigame challenges, and the first one |
+| [Challenge worlds](world-designs/challenge/challenge-worlds.md) | Quiz and minigame challenges, and the first one |
+| [Sports 1](world-designs/challenge/sports-1.md) | Draft design of a sports trivia Challenge |
+| [Cinema 1](world-designs/challenge/cinema-1.md) | Draft design of a movie trivia Challenge |
+| [Culinary 1](world-designs/challenge/culinary-1.md) | Draft design of a food and drink trivia Challenge |
 | [Writing a Challenge world](world-designs/challenge-brief.md) | The brief Create from AI adds for a Challenge |
 
 ## Briefs for other AIs (`prompts/`)

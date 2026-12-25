@@ -67,6 +67,12 @@ Measured on 2026-12-22 at commit `af7e044`.
 
 Every choice the AI made on its own can be found and overruled later.
 
+**One tracker for feedback.** All of the human's feedback lives in one private spreadsheet, one
+request per row, with its status, pull request and owning thread. It is the source of truth: to find
+earlier work, look there first and go to old chats only for wording or detail the row lacks. Rows
+are added when feedback is triaged and updated when a pull request merges. Reading a few rows should
+cost less than searching a long chat history; that saving has not been measured.
+
 ## 3. Architecture the build enforces
 
 - **[Ports and adapters](../spec/02-architecture.md):** the rules of the game are pure code, apart from the
@@ -248,6 +254,7 @@ No savings were measured, so these are practices, not results.
 - A cheaper model (Sonnet) is the default for well-defined work; the strongest (Opus) is kept for
   design and hard problems.
 - A fresh thread per task, with a short brief, so no thread drags a long history along.
+- Past work is looked up in the [feedback tracker](#2-trace-every-decision) before old chats.
 - No polling: threads sleep until a message or CI event wakes them.
 - The manual and screenshots are updated once after a wave of changes, not after each one.
 

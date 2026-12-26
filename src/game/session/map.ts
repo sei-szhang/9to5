@@ -130,6 +130,22 @@ export abstract class SessionMap extends SessionDay {
     this.facePoint(npc.position);
   }
 
+  /** Back to Work from the mail icon: jumps to the day's start, by the computer (SCR-1782). */
+  teleportToComputer(): void {
+    this.options.onManual?.();
+    const to = useTeleportCommand(
+      { teleport: "back-to-work", floorId: this.spawn.floorId, target: this.spawn.position },
+      {
+        perks: this.options.perks,
+        models: this.models,
+        radius: this.sim.config.playerRadius,
+        start: this.spawn,
+        facing: this.playerFacing(),
+      },
+    );
+    if (to) this.teleportTo(to);
+  }
+
   /** Runs a map popup's command: walks there, by the named stairs or elevator if it is here. */
   runMapCommand(c: MapCommand): void {
     this.options.onManual?.();

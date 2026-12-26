@@ -13,6 +13,8 @@ export interface HudState {
   readonly hint: string | undefined;
   readonly choice: FloorChoice | undefined;
   readonly fade: number;
+  /** How many teleports there have been: each one plays a short effect (SCR-1782). */
+  readonly warp: number;
   readonly debug: DebugInfo | undefined;
   /** The 9to5 clock (issue #29). */
   readonly clock:

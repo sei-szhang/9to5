@@ -169,6 +169,36 @@
   background: #111;
   pointer-events: none;
 }
+/* A teleport: a ring of light closes in on the player and is gone (SCR-1782). */
+.play__warp {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at center,
+    transparent 0 12%,
+    rgb(120 200 255 / 85%) 26%,
+    rgb(255 255 255 / 95%) 45%
+  );
+  animation: play-warp 0.7s ease-out;
+}
+@keyframes play-warp {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .play__warp {
+    transform: none;
+    animation: none;
+  }
+}
 .play__wait {
   position: fixed;
   inset: 0;
@@ -263,14 +293,6 @@
   justify-content: flex-end;
 }
 /* The quit confirmation: its text on a line of its own above the row of buttons (SCR-311). */
-.play__quit {
-  display: contents;
-}
-.play__quit p {
-  order: -1;
-  flex-basis: 100%;
-  margin: 0;
-}
 .play__debug {
   position: absolute;
   /* Bottom left, above the chat window (3.75rem + 14rem high). */
@@ -886,6 +908,29 @@
   flex: none;
   flex-direction: column;
   gap: var(--space-1);
+}
+/* The mail icon's popup: the unread count and the teleport, beside the icon (SCR-1782). */
+.mailbox {
+  position: relative;
+  display: inline-grid;
+}
+.mailpop {
+  position: absolute;
+  top: 0;
+  left: calc(100% + var(--space-2));
+  z-index: 6;
+  display: grid;
+  gap: var(--space-2);
+  width: max-content;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 25%);
+}
+.mailpop p {
+  margin: 0;
 }
 .characterhud__side .play__icon-button {
   width: 2rem;

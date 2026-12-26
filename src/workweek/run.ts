@@ -1,4 +1,6 @@
 import { NO_LEAD, zeroScores } from "./social";
+import { workPromptsFor } from "./personality";
+import { WEEKDAYS, type DialoguePrompt } from "./types";
 import { RunEpics } from "./run/epics";
 import { type MeetingState, type RunSnapshot, type TaskAttempt } from "./run/types";
 
@@ -9,6 +11,50 @@ import { type MeetingState, type RunSnapshot, type TaskAttempt } from "./run/typ
  * logical event (offer id, npc/day), so unrelated actions never change it. Pure: no DOM.
  */
 export class WorkWeekRun extends RunEpics {
+  private bestReputation: number | undefined;
+
+  /**
+   * The highest Reputation this run can reach: the start plus the best result of every work talk
+   * and meeting question, within the rules' maximum. The player's face spans the minimum to this
+   * (SCR-1780).
+   */
+  get reachableReputation(): number {
+    if (this.bestReputation !== undefined) return this.bestReputation;
+    const all = this.files.questionBank.reputation;
+    const byId = new Map(all.map((p) => [p.id, p]));
+    const best = (prompts: readonly (DialoguePrompt | undefined)[]): number =>
+      Math.max(
+        0,
+        ...prompts.flatMap((p) =>
+          p
+            ? [...p.choices, ...(p.insight ? [p.insight] : [])].map((c) => c.reward.reputation)
+            : [],
+        ),
+      );
+    const work = all.filter(
+      (p) => !this.meetingPromptIds.has(p.id) && !this.pinnedPrompts.has(p.id),
+    );
+    let total = this.startReputation;
+    for (const c of this.files.setup.npcPlacements)
+      for (let day = 0; day < this.dayCount; day += 1) {
+        const entry = c.days[day % WEEKDAYS.length]?.offer;
+        if (entry?.type !== "conversation") continue;
+        total += best(
+          entry.promptId === undefined
+            ? workPromptsFor(work, this.personOf(c).person)
+            : [byId.get(entry.promptId)],
+        );
+      }
+    for (const m of this.meetings) for (const id of m.promptIds) total += best([byId.get(id)]);
+    this.bestReputation = Math.min(this.files.rules.reputation.max, total);
+    return this.bestReputation;
+  }
+
+  /** Auto play has taken away the run's gains: nothing more is recorded or found (SCR-1783). */
+  get gainsOff(): boolean {
+    return this.autoplayed && !this.cheats.has("auto") && !this.cheats.has("win");
+  }
+
   /** A deep copy of the run's state (a save point at a day boundary, SCR-039). */
   snapshot(): RunSnapshot {
     return structuredClone({

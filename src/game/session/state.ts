@@ -188,6 +188,8 @@ export abstract class SessionState {
   protected nightStart: number | undefined;
   protected nightRespawned = false;
   protected nightFade = 0;
+  /** Teleports so far, for their effect (SCR-1782). */
+  protected warps = 0;
 
   /** At 17:00 with `onDayEnd`: the session holds until the player moves on (human feedback 26). */
   protected dayOver = false;

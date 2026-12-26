@@ -3,6 +3,7 @@ import type { JSX } from "preact";
 import { Button } from "../ui";
 import type { WorkWeekRun } from "../workweek";
 import type { EpBanking } from "./day-end";
+import { DaySound } from "./Scorecard";
 
 /** The paths finished and the questions or games got right, of those the world has. */
 export function challengeTally(run: WorkWeekRun): {
@@ -49,6 +50,7 @@ export function ChallengeResults(props: {
         aria-modal="true"
         aria-label={title}
       >
+        <DaySound passed={run.won} />
         <h2 class="scorecard__title">
           <span class={`scorecard__result scorecard__result--${run.won ? "ok" : "fail"}`}>
             {title}

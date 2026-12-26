@@ -93,6 +93,7 @@ export abstract class SessionLoop extends SessionMap {
       hint: this.hintTarget(near)?.label,
       choice: this.sim.choice,
       fade: Math.max(this.sim.fade(), this.nightFade),
+      warp: this.warps,
       clock: this.clock(),
       debug: this.debug
         ? {

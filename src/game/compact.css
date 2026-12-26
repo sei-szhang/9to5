@@ -351,8 +351,8 @@
   .ww-inbox__list {
     max-height: 9rem;
   }
-  .ww-cal__strip {
-    height: 2.875rem;
+  .ww-cal__grid {
+    grid-template-rows: auto 19rem;
   }
   /* The map gets the room: one line for the floor and search, status beside exploring. */
   .play__map {

@@ -545,6 +545,15 @@
   border-top: 2px solid var(--color-line-strong);
   background: var(--color-surface-sunken);
 }
+.ww-epic__fold {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
 .ww-epic__progress {
   font-variant-numeric: tabular-nums;
 }
@@ -783,54 +792,65 @@
 .ww-cal__label.is-today {
   font-weight: 700;
 }
+/* Days are columns; the picked meetings' details sit at the right (SCR-1782). */
+.ww-panel.ww-cal {
+  width: min(58rem, 96%);
+}
+.ww-cal__split {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(12rem, 2fr);
+  gap: var(--space-3);
+  align-items: start;
+}
 .ww-cal__grid {
   display: grid;
-  grid-template-columns: 2.5rem 1fr;
-  gap: var(--space-1) var(--space-2);
-  align-items: center;
-}
-.ww-cal__row {
-  display: contents;
+  grid-template-columns: 1.5rem repeat(var(--ww-cal-days, 1), minmax(0, 1fr));
+  grid-template-rows: auto 24rem;
+  gap: var(--space-2) var(--space-1);
+  padding-bottom: 0.5rem;
 }
 .ww-cal__label {
   font-size: var(--text-sm);
+  text-align: center;
 }
 .ww-cal__scale {
   position: relative;
-  height: 1rem;
   font-size: var(--text-sm);
   color: var(--color-ink-muted);
 }
 .ww-cal__scale span {
   position: absolute;
-  transform: translateX(-50%);
+  right: 0;
+  transform: translateY(-50%);
 }
 .ww-cal__strip {
   position: relative;
-  height: calc(2.25rem * var(--ww-cal-lanes, 1));
   border-radius: var(--radius-md);
   background: var(--color-surface-sunken);
 }
 .ww-cal__hour {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  border-left: 1px solid var(--color-line);
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--color-line);
+}
+@media (max-width: 40rem) {
+  .ww-cal__split {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .ww-cal__block {
   position: absolute;
-  top: 3px;
-  bottom: 3px;
   overflow: hidden;
-  padding: 0 4px;
+  padding: 1px 3px;
   border: 1px solid rgb(0 0 0 / 0.25);
   border-radius: 4px;
   background: #7e57c2;
   color: #fff;
   font-size: var(--text-sm);
+  line-height: 1.15;
   text-align: left;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
   cursor: pointer;
 }
 .ww-cal__block.is-starting {
@@ -848,10 +868,10 @@
 }
 .ww-cal__now {
   position: absolute;
-  top: -3px;
-  bottom: -3px;
-  width: 2px;
-  margin-left: -1px;
+  left: -3px;
+  right: -3px;
+  height: 2px;
+  margin-top: -1px;
   background: #e53935;
   pointer-events: none;
 }

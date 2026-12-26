@@ -61,7 +61,7 @@ export const STATUS_COLORS: Readonly<Record<TaskAttempt["status"], string>> = {
   active: "#0277bd",
   completed: "#2e7d32",
   abandoned: "#616161",
-  expired: "#c62828",
+  expired: "#616161",
 };
 
 /** Difficulty color (also written out as text, so color is never the only cue). */
@@ -99,7 +99,7 @@ const STATUS_RANK: Readonly<Record<TaskAttempt["status"], number>> = {
   active: 0,
   completed: 1,
   abandoned: 2,
-  expired: 3,
+  expired: 2,
 };
 
 /** Whether a task passes all quick filters. */

@@ -476,19 +476,18 @@ export function TaskPanel(props: {
   const a = run.attempts.get(props.attemptId);
   if (!a) return null;
   const goTo = props.atPlace === true ? undefined : run.placeToGo(a);
-  const abandon =
-    a.status === "active" ? (
-      <HoldButton
-        class="computer__button ui-button--danger"
-        onHold={() => {
-          run.abandon(a.id);
-          // Taken back (SCR-1551): there is no attempt left to show.
-          if (!run.attempts.has(a.id)) props.onClose();
-        }}
-      >
-        Abandon
-      </HoldButton>
-    ) : null;
+  const abandon = run.canAbandon(a.id) ? (
+    <HoldButton
+      class="computer__button ui-button--danger"
+      onHold={() => {
+        run.abandon(a.id);
+        // Taken back (SCR-1551): there is no attempt left to show.
+        if (!run.attempts.has(a.id)) props.onClose();
+      }}
+    >
+      Abandon
+    </HoldButton>
+  ) : null;
   return (
     <Panel
       title={a.offer.task.title}

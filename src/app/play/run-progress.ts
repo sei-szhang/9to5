@@ -74,7 +74,7 @@ export function runProgress(
       write((p) => {
         const had = capEp(reprice(p, offered), cap);
         before = bankedOn(had, scenario, day + 1);
-        const best = Math.round(pp * (finished?.ppMultiplier ?? 1));
+        const best = finished?.pp ?? pp;
         const run = { scenario, pp: best, day: day + 1, dayEp, at, perks, cap, ...who };
         const earned = { ...run, noRecord };
         const banked = recordDay(had, earned);

@@ -35,7 +35,8 @@ function runHandlers(
     perks: run,
     playerColor: () => leadColor(run?.capitalLead),
     playerMood: () => playerMood(run),
-    collected: (id) => run?.collected(id) === true,
+    // Once auto play has been on there is nothing left to find (SCR-1783).
+    collected: (id) => run?.collected(id) === true || run?.gainsOff === true,
     explored: (floorId) => run?.exploredOn(floorId),
   };
 }
@@ -160,6 +161,7 @@ function assistScreen(
       held ||
       o.paused ||
       o.sheetOpen ||
+      o.exitOpen ||
       o.bigMap ||
       ww.computer ||
       (ww.modal !== undefined && !meeting),
@@ -285,6 +287,28 @@ export function spotHandlers(
     },
     ...fetchHandlers(ww, props.onNotice, sounds),
   };
+}
+
+/**
+ * One line in Updates when a hint comes off its cooldown; no notification (SCR-1783). Checked as
+ * the clock moves.
+ */
+export function useHintNews(
+  run: WorkWeekRun | undefined,
+  events: EventLog,
+  hud: HudState | undefined,
+): void {
+  const last = useRef<{ readonly now: number; readonly waiting: number } | undefined>(undefined);
+  const clock = hud?.clock;
+  useEffect(() => {
+    if (!run || run.challenge) return;
+    const waiting = run.help.recharge.length;
+    const before = last.current;
+    last.current = { now: run.now, waiting };
+    // A save loaded takes time back: that is no cooldown running out.
+    if (before && run.now >= before.now && waiting < before.waiting)
+      events.add("info", "Your hint is ready again.");
+  }, [run, clock?.day, clock?.minute]);
 }
 
 /** A task item taken in hand is heard and told, however it was picked up (SCR-1121). */

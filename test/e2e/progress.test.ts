@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { resetData } from "../../src/app/worlds/data";
 import { bankingText } from "../../src/game/day-end";
-import { quitNeedsConfirm } from "../../src/game/Scorecard";
 import { runProgress } from "../../src/app/play/run-progress";
 import {
   dropOldCheckpoints,
@@ -100,14 +99,7 @@ describe("High scores and EP bank (round-3 15, 23, #98; SCR-310)", () => {
   });
 });
 
-describe("Quit confirmation and Data reset (round-3b 12)", () => {
-  it("asks before quitting only when the run has EP or PP", () => {
-    expect(quitNeedsConfirm({ ep: 0, pp: 0 })).toBe(false);
-    expect(quitNeedsConfirm({ ep: 1, pp: 0 })).toBe(true);
-    expect(quitNeedsConfirm({ ep: 0, pp: 2 })).toBe(true);
-    expect(quitNeedsConfirm(undefined)).toBe(false);
-  });
-
+describe("Data reset (round-3b 12)", () => {
   it("the Data tab reset of progress leaves nothing behind", async () => {
     const storage = new MemoryStorage();
     await updateProgress(storage, ID, (p) =>

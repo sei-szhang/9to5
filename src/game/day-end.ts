@@ -49,10 +49,24 @@ export interface DayEndInfo {
 
 /** What a passed last day adds for its ending (SCR-1510). */
 export interface FinishedWeek {
-  /** The EP the ending's multiplier adds on top of the week's. */
+  /** The EP the Reputation and ending bonuses add on top of the week's. */
   readonly endingEp: number;
-  /** What the run's PP is multiplied by. */
+  /** The run's final PP, with both bonuses. */
+  readonly pp: number;
+}
+
+/** What a passed week's EP and PP come to (SCR-1781). */
+export interface WeekTotals {
+  /** Reputation at the end, added to EP and to PP. */
+  readonly reputation: number;
+  readonly epMultiplier: number;
   readonly ppMultiplier: number;
+  /** The week's EP with the Reputation bonus, times the ending's multiplier. */
+  readonly ep: number;
+  readonly pp: number;
+  /** What the ending's multiplier alone added. */
+  readonly endingEp: number;
+  readonly endingPp: number;
 }
 
 /** What a day end did to the EP bank (SCR-311), shown with the day's results. */
@@ -65,7 +79,7 @@ export interface EpBanking {
   readonly added: number;
   /** The finish bonus banked with the last day. */
   readonly bonus?: number | undefined;
-  /** The EP the ending's multiplier added (SCR-1510). */
+  /** The EP the Reputation and ending bonuses added (SCR-1510, SCR-1781). */
   readonly ending?: number | undefined;
   /** The pool is at its limit, so some of the EP did not go in (SCR-1400). */
   readonly full?: boolean | undefined;
@@ -83,7 +97,9 @@ export function bankingText(b: EpBanking, dayName: string): string {
   const week = b.bonus
     ? ` Week finished: a ${String(b.bonus)} EP bonus was added to your bank.`
     : "";
-  const ending = b.ending ? ` Your ending added ${String(b.ending)} EP more.` : "";
+  const ending = b.ending
+    ? ` Your Reputation and ending bonuses added ${String(b.ending)} EP more.`
+    : "";
   if (!b.full) return dayText(b, dayName) + week + ending;
   const earned = `You earned ${String(b.earned)} EP on ${dayName}.`;
   const added = b.added > 0 ? ` ${String(b.added)} EP added to your bank.` : "";
@@ -136,21 +152,41 @@ export function finishDay(
 }
 
 /** Whether the run's EP is banked: not with auto play, unless a tester code says so. */
-const recorded = (run: WorkWeekRun): boolean =>
-  !run.autoplayed || run.cheats.has("auto") || run.cheats.has("win");
+const recorded = (run: WorkWeekRun): boolean => !run.gainsOff;
 
 /** The finished week of a run that passed its last day; a Challenge must also be won. */
 const finishedIf = (run: WorkWeekRun, passed: boolean): FinishedWeek | undefined =>
   passed && (!run.challenge || run.won) ? finishedWeek(run) : undefined;
 
-/** The week's EP and ending, for a run that passed its last day. */
-function finishedWeek(run: WorkWeekRun): FinishedWeek {
-  const ending = run.ending();
-  const ep = run.earnings.reduce((s, e) => s + e.ep, 0);
+const weekEp = (run: WorkWeekRun): number => run.earnings.reduce((s, e) => s + e.ep, 0);
+
+/**
+ * The end of a passed week: Reputation is added to the week's EP and PP (bonus objectives
+ * included), and the ending's multiplier applies to the sum. A Challenge has neither.
+ */
+export function weekTotals(run: WorkWeekRun): WeekTotals {
+  const ending = run.challenge ? undefined : run.ending();
+  const reputation = run.challenge ? 0 : Math.round(run.reputation);
+  const epMultiplier = ending?.epMultiplier ?? 1;
+  const ppMultiplier = ending?.ppMultiplier ?? 1;
+  const before = { ep: weekEp(run) + reputation, pp: run.pp + reputation };
+  const ep = Math.round(before.ep * epMultiplier);
+  const pp = Math.round(before.pp * ppMultiplier);
   return {
-    endingEp: Math.round(ep * ((ending?.epMultiplier ?? 1) - 1)),
-    ppMultiplier: ending?.ppMultiplier ?? 1,
+    reputation,
+    epMultiplier,
+    ppMultiplier,
+    ep,
+    pp,
+    endingEp: ep - before.ep,
+    endingPp: pp - before.pp,
   };
+}
+
+/** What a run that passed its last day adds to the bank and the records. */
+function finishedWeek(run: WorkWeekRun): FinishedWeek {
+  const { ep, pp } = weekTotals(run);
+  return { endingEp: Math.max(0, ep - weekEp(run)), pp };
 }
 
 /** Reports the day's EP and the run's PP; a day lost to the minimum banks no EP (SCR-1450). */

@@ -113,6 +113,8 @@ export abstract class SessionDay extends SessionView {
     this.toFace = undefined;
     this.walkedFrom = undefined;
     this.countRoom();
+    this.warps += 1;
+    this.options.onHud(this.hud(undefined));
   }
 
   /**

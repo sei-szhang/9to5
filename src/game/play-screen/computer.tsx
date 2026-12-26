@@ -45,7 +45,7 @@ export function usePlayWorkWeek(
   const [modal, setModal] = useState<WorkWeekModal | undefined>(undefined);
   const [computer, setComputer] = usePausingComputer(
     session,
-    held || o.paused || o.sheetOpen || o.popupOpen || modal !== undefined,
+    held || o.paused || o.exitOpen || o.sheetOpen || o.popupOpen || modal !== undefined,
     ready,
   );
   const openSpot = (id: string): void => {

@@ -34,8 +34,8 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
 - At 17:00 the screen holds on the **scorecard**: **End of <day>** with **Success** (green) or
   **Failure** (red) beside it, the objective results (§9), then three sections that start closed:
   **Stats** (one row each for EP, PP, tasks completed and accepted, emails, people talked to,
-  distance, rooms visited, floor changes, AI messages and Reputation, a column per weekday and a
-  total), **Social capital** (with the day's change) and **Encounters**. A day is a Failure when
+  distance, rooms visited, floor changes, AI messages, Reputation and the day's change on each of
+  the four social capital axes, a column per weekday and a total) and **Encounters**. A day is a Failure when
   its objectives are not passed or Reputation fell below the minimum; any other day is a Success,
   also one that asked for nothing. From a successful day: **Start <next day>** or **End run**;
   after Friday, **Play the week again**.
@@ -50,7 +50,8 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
   tab brings up the browser's own question, where the browser has one.
 - Runs are **not saved**. Leaving the world discards the run; the day-end writes of the EP bank,
   best PP and furthest day stay. The Saves tab can return to any morning of the current run (and to
-  Monday 09:00). Quit asks first when something would be lost.
+  Monday 09:00). **Exit** (X, the Menu's last line) always asks, showing the run's EP and PP, then
+  leaves for the menus.
   Returning to a morning also puts the chat window (Chat and the event tabs) and AI Chat back to
   how they were then. So do the explored rooms, the hint and teleport cooldowns and the doors Hold
   the door has open; what a perk gives from the start is there again.
@@ -95,7 +96,8 @@ A scenario with a `challenge` field (doc 04) is a test with a few lives, played 
 | Social capital | Four axes −100…+100, starting 0 or the scenario's `start.social`, plus the character's adjustment | No |
 
 **The player's face** follows Reputation, on the figure and every portrait of a run. It is where
-Reputation sits between the scenario's minimum and 100, in five equal steps: very sad (tears and a
+Reputation sits between the scenario's minimum and the most this run can reach (the start plus the
+best of every source in the scenario, never above 100), in five equal steps: very sad (tears and a
 wail), sad (frown, one tear), neutral, happy (smile), very happy (:D and sparkles). The face only
 changes once Reputation is more than 2 points in a hundred past a border, so it does not flicker.
 The corner portrait hops when it changes; there is no notice. Outside a run it is neutral.
@@ -143,7 +145,7 @@ Default prices are 25, 50 and 100 EP for tiers 1 to 3. A replaced perk keeps its
 **Teleports** are used from the map: the room with the starting computer (or its symbol) for Back to
 work, another room for Room Hop, stairs or an elevator for Express Pass. Each recharges for 4 game
 hours, shown on its **Teleport** button, and is ready again each morning. The legend marks what
-teleports. A world with perks shows the Teleport and Walk there buttons without the perk
+teleports. A teleport plays a short effect over the screen (none with reduced motion). A world with perks shows the Teleport and Walk there buttons without the perk
 too, disabled, with "Unlocks with perk: [perk name]"; perks that only change text or behavior add no
 hint.
 
@@ -177,16 +179,20 @@ The Inbox opens with no mail selected, so the newest stays unread until picked. 
 shown as before; mail from earlier days is grayed in the list, and mail that still has a button to
 press (an offer to take or play, an unanswered invitation) has a **"!"** beside it.
 
-A mail icon (a computer with Remote Work) sits left of the player's character, over the button that hides the tracker, with a dot
-while mail is unread. It only tells: mail is read at the start computer.
+A mail icon (a computer with Remote Work) sits left of the player's character, over the button that
+hides the tracker, with a dot while mail is unread. It opens a small popup with the unread count and
+**Teleport to computer** (the Back to Work perk, grayed with the reason without it). Mail is read at
+the start computer; with Remote Work the icon opens the computer directly.
 
 ## 4. Tasks
 
 An **offer** comes from a scheduled email or from an NPC's entry for the day. It names a task in
 the bank, a deadline and shows title, type, difficulty (color plus text), EP, PP range, deadline,
 what it unlocks and, for a placed task, "Where". States: offered → active → completed (solved or
-not), abandoned or expired. Closing a panel keeps the attempt and its entries; **Abandon** ends it.
-Expiry and abandonment pay nothing.
+not), abandoned or expired. Closing a panel keeps the attempt and its entries. Only trivia and
+minigame tasks have **Abandon**; talk and fetch tasks stay until done or 17:00. Expiry and
+abandonment pay nothing. To the player a task's status is Open, Done, Abandoned or Declined, where
+an expired one reads Abandoned (the offer in the Inbox says Expired).
 
 | Type | How it is done | Quality |
 |---|---|---|
@@ -211,7 +217,7 @@ Expiry and abandonment pay nothing.
   epic heading with progress once one of its tasks was accepted, the others as "Locked" or "Open",
   with a hint where to get the next step. A notice says when finishing a task opens another.
 - **Task list:** a sortable table (Task, Type, Difficulty, EP, PP, Status, Due) with quick filters
-  for status (default Open), type, difficulty and text. Minigames show as "Minigame · <name>".
+  for status (default Open), type, difficulty and text. An epic's heading folds and opens its rows. Minigames show as "Minigame · <name>".
   It only lists accepted tasks, under today's objectives. Tasks and meetings start in the Inbox
   or with an NPC, never here.
 
@@ -414,11 +420,15 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
 - **Endings:** on passing the last day, the first matching headline and every matching line show on
   the scorecard. Conditions: a reputation answer chosen (whatever the roll), a task, an epic,
   Reputation, week PP, social capital.
-- **Ending multipliers:** the shown headline may multiply the week. The extra EP, the week's EP
-  times (multiplier − 1), is banked on top of the days; a scenario keeps the most extra any ending
-  has given, so a later week adds only the difference. The finish bonus is not multiplied. The
-  scenario's best PP is the week's PP times its multiplier. The scorecard says both. Ending
-  conditions are judged on PP before multiplying.
+- **Reputation and ending bonuses:** passing the last day adds the final Reputation, as a bonus,
+  to the week's EP and to its PP (bonus objective EP included), and the shown headline may then
+  multiply each sum:
+  week EP = (EP of all days + Reputation) × EP multiplier, and PP alike with its own multiplier
+  (1 without one). The extra EP, that sum minus the days' EP, is banked on top of the days; a
+  scenario keeps the most extra any week has given, so a later week adds only the difference. The
+  finish bonus is not multiplied. The scenario's best PP is the multiplied PP. The scorecard shows
+  both bonuses as a line and as table rows. Ending conditions are judged on PP before the bonuses.
+  A Challenge has neither.
 - **Beaten scenarios:** passing the last day, with any ending or none, marks the scenario beaten.
   A run auto play had a hand in does not. A scenario with `requires` shows a lock in the start popup,
   says which scenario to finish and cannot be started; "Random scenario" picks only open ones, and an
@@ -482,13 +492,16 @@ count. Nothing needs configuring.
 
 ## 13. Auto play and hints
 
-The task list offers both ([how the planner decides](autoplay.md)). Auto play walks and does each step toward the day's
-objectives, leaving other work alone, until the player moves or clicks; the day results still wait for the player. Its first start in a run asks to confirm,
-because EP and PP from that run are not recorded. A hint says the next step, marks the place and shares the hint cooldown (with Future Sight it is off, §2).
+The task list offers both, at the right of its "<weekday> objectives" line ([how the planner decides](autoplay.md)). Auto play walks and does each step toward the day's
+objectives, leaving other work alone, until the player moves or clicks; the day results still wait for the player. Its first start in a run asks to confirm in a
+popup, because any further EP and PP from the run, today's included, are not recorded. From then
+on a robot icon marks EP and PP, the day's save slots say "Auto play used", and collectibles are
+gone until the run is restarted (none can be picked up). A hint says the next step, marks the place and shares the hint cooldown (with Future Sight it is off, §2).
 
 The task list stays open for a hint. The hint pops up over it (OK or Esc puts it away), and the rows
 it is about flash until the list is closed or the task is no longer open; the filters go back to
-Open so that they can be seen. A step with no row of its own, such as a work talk, only pops up.
+Open so that they can be seen. A step with no row of its own, such as a work talk, only pops up. When the hint cooldown ends,
+Updates gets one line, "Your hint is ready again." (not a notification).
 
 ## 14. Character sheet
 
@@ -510,7 +523,8 @@ Open so that they can be seen. A step with no row of its own, such as a work tal
   world's own or a built-in one. Greetings have short wordless
   voices (doc 04, "Music and sound"): an NPC's when they greet or are opened, the player's when
   they send a chat message or pick the character.
-- **The interface** has fixed sounds that a world does not name: opening an app (a double click),
+- **The interface** has fixed sounds that a world does not name: the day's results (one for
+  Success, one for Failure), opening an app (a double click),
   a tab or switch in a window (a soft key), finding a collectible (one for a first find, another for
   a repeat), picking up a task item (with a notice, by hand or by auto play) and the moves and
   results in minigames.

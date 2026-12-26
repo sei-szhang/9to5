@@ -97,15 +97,10 @@
 .dock__floats:empty {
   display: none;
 }
-.dock__chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
-}
-.dock__chips span {
-  padding: 1px var(--space-2);
-  border: 1px solid var(--color-line);
-  border-radius: 99px;
+/* A task on offer: its name, then what it pays. */
+.dock__task strong {
+  display: block;
+  font-size: var(--text-lg);
 }
 .dock__menu {
   display: flex;
@@ -137,11 +132,6 @@
 .play .dock__option[aria-disabled="true"] {
   opacity: 0.55;
   cursor: default;
-}
-.play .dock__option--leave {
-  border-color: transparent;
-  background: transparent;
-  font-weight: 400;
 }
 .dock__label {
   flex: 1;
@@ -225,8 +215,17 @@
 }
 
 /* The panel takes the place of what stood in its corner, and windows end above it. */
-.app:has(.dock) .play :is(.chatwin, .tracker, .play__joystick, .play__hint) {
+.app:has(.dock) .play :is(.chatwin, .play__joystick, .play__hint) {
   display: none;
+}
+/* The task list stays up, to be read only, and ends above the panel (SCR-1903). */
+.app:has(.dock) .play .tracker {
+  z-index: 30;
+  max-height: max(
+    4rem,
+    calc((100dvh - var(--popup-bottom)) / var(--ui-scale, 1) - var(--tracker-top))
+  );
+  pointer-events: none;
 }
 .app:has(.dock) .play .computer {
   background: transparent;
@@ -294,6 +293,15 @@
   .dock__menu {
     max-height: 9.5rem;
     justify-content: flex-start;
+  }
+  /* Two by two, so that the way out stays in view. */
+  .dock:not(.dock--strip) {
+    grid-template-columns: 6.5rem minmax(0, 1fr) 21rem;
+  }
+  .dock:not(.dock--strip) .dock__menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: center;
   }
   .app:has(.play .ww-panel--full) .dock {
     display: none;

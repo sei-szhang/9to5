@@ -21,3 +21,6 @@ export type { CollectibleVisual } from "./collectibles";
 export { Character } from "./character";
 export { modelPortrait } from "./portrait";
 export { offlineGltfLoader } from "./gltf";
+// The flat figures' shapes, shared with the portraits (SCR-1891).
+export { pixelPerson } from "./styles/pixel-figure";
+export { paperSheets } from "./styles/paper-figure";

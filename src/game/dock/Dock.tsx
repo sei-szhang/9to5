@@ -171,11 +171,7 @@ export function Dock(props: DockProps): JSX.Element {
               </button>
             ))}
             {locked ? null : (
-              <button
-                type="button"
-                class="dock__option dock__option--leave"
-                onClick={props.onClose}
-              >
+              <button type="button" class="dock__option" onClick={props.onClose}>
                 <kbd>Esc</kbd>
                 <span class="dock__label">{props.leave ?? "Goodbye"}</span>
               </button>

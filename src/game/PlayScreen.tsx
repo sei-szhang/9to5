@@ -5,7 +5,6 @@ import "./compact.css";
 import "./assist.css";
 import { type ComponentChildren, type ComponentProps, type JSX } from "preact";
 import { useState } from "preact/hooks";
-import type { TextSpeed } from "../core";
 import { TextSpeedContext } from "./dock/Speech";
 import { type HudState } from "./session/types";
 import { useSounds } from "./sound/hooks";
@@ -13,6 +12,7 @@ import { aiContext } from "./ai-chat";
 import { AssistBanner } from "./AssistBanner";
 import { StartMenu } from "./StartMenu";
 import { AssistContext } from "./AssistBar";
+import { PortraitStyle } from "./portrait-style";
 import { type SoundPlayer } from "./sound/player";
 import { GameSound, type PlaySound } from "./sound/context";
 import { FIRST_LOADING, type Loading, type PlayScreenProps } from "./play-screen/types";
@@ -58,13 +58,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   });
   const entries = usePlayInput(props, session, o, recap, ww, hud, sounds.player);
   return (
-    <PlayContexts
-      assist={assist}
-      player={sounds.player}
-      textSpeed={props.textSpeed}
-      run={ww.run}
-      style={uiStyle}
-    >
+    <PlayContexts assist={assist} player={sounds.player} of={props} run={ww.run} style={uiStyle}>
       <canvas ref={canvas} class="play__view" aria-label={`3D view of ${props.spec.name}`} />
       {loading ? <LoadingScreen name={props.title ?? props.spec.name} loading={loading} /> : null}
       <Corner hud={hud} minimap={minimap} session={session} />
@@ -118,7 +112,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
 function PlayContexts(props: {
   readonly assist: ComponentProps<typeof AssistContext.Provider>["value"];
   readonly player: SoundPlayer | undefined;
-  readonly textSpeed: TextSpeed | undefined;
+  readonly of: PlayScreenProps;
   readonly run: WorkWeekRun | undefined;
   readonly style: Record<string, string | number>;
   readonly children: ComponentChildren;
@@ -127,10 +121,12 @@ function PlayContexts(props: {
   return (
     <AssistContext.Provider value={props.assist}>
       <GameSound.Provider value={play}>
-        <TextSpeedContext.Provider value={props.textSpeed ?? "normal"}>
-          <div class="play" style={props.style}>
-            <TeleportGate run={props.run}>{props.children}</TeleportGate>
-          </div>
+        <TextSpeedContext.Provider value={props.of.textSpeed ?? "normal"}>
+          <PortraitStyle.Provider value={props.of.graphics.style}>
+            <div class="play" style={props.style}>
+              <TeleportGate run={props.run}>{props.children}</TeleportGate>
+            </div>
+          </PortraitStyle.Provider>
         </TextSpeedContext.Provider>
       </GameSound.Provider>
     </AssistContext.Provider>

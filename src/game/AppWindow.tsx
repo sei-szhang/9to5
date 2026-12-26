@@ -6,7 +6,7 @@ import { releaseFocus } from "./ww-hooks";
 
 /**
  * The frame of the Map and Me windows (SCR-1000): the same title bar and border as Tasks, Calendar
- * and People, around a body that follows the light or dark theme. The in-game Menu and the
+ * and Directory, around a body that follows the light or dark theme. The in-game Menu and the
  * computer's apps both show these windows.
  */
 export function AppWindow(props: {

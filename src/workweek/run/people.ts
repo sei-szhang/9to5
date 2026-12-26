@@ -20,6 +20,9 @@ import {
 } from "./types";
 import { DAY_END, sample } from "./shared";
 
+/** EP for the first talk with a person (SCR-1770). */
+export const MET_EP = 1;
+
 /** What of `lines` can be said on `day`: the lines of that day, else those of every day (SCR-1061). */
 function linesToday(lines: readonly DialogueLine[], day: number): readonly DialogueLine[] {
   const today = lines.filter((l) => l.days && onDay(l.days, day));
@@ -332,6 +335,31 @@ export abstract class RunPeople extends RunClock {
     if (!this.canProgress(a) || a.offer.task.activity.type !== "talk") return false;
     this.finish(a, 1, "done");
     return true;
+  }
+
+  // --- People the player has met: talked with (SCR-1770) ---
+
+  /** Whether the player has talked with this NPC in this run. */
+  hasMet(npcId: string): boolean {
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
+    return c !== undefined && this.met.has(c.personId);
+  }
+
+  /** A talk with NPC `npcId`; the first one with a person pays {@link MET_EP}. */
+  meet(npcId: string): void {
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
+    if (!c || this.met.has(c.personId)) return;
+    this.met.add(c.personId);
+    const name = this.personName(npcId);
+    this.earnings.push({ day: this.today().day, ep: MET_EP, pp: 0, source: `met:${c.personId}` });
+    for (const fn of this.metListeners) fn({ name, ep: MET_EP });
+    this.changed();
+  }
+
+  /** Calls `fn` for each person met; returns the unsubscribe. */
+  onMet(fn: (m: { name: string; ep: number }) => void): () => void {
+    this.metListeners.add(fn);
+    return () => this.metListeners.delete(fn);
   }
 
   // --- People the player has seen (SCR-670) ---

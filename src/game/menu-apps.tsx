@@ -114,7 +114,7 @@ export function menuApps(d: MenuAppDeps): ComputerApp[] {
               <CalendarPanel run={run} onClose={back} onTeleport={d.onTeleport} />
             </AppKeys>
           )),
-          app("people", "People", "#00796b", (back) => (
+          app("people", "Directory", "#00796b", (back) => (
             <AppKeys onClose={back}>
               <PeoplePanel run={run} {...d.directory} onClose={back} />
             </AppKeys>

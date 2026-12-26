@@ -115,10 +115,7 @@ export abstract class SessionLoop extends SessionMap {
     if (model.floorId === this.loadedFloor) return;
     this.loadedFloor = model.floorId;
     this.options.onSound?.({ t: "floor", floorId: model.floorId });
-    if (this.discovery.visitFloor(model.floorId)) {
-      const name = this.spec.floors.find((f) => f.id === model.floorId)?.name ?? model.floorId;
-      this.options.onFloorDiscovered?.(name);
-    }
+    this.discovery.visitFloor(model.floorId);
     this.checkFloorOnce(model.floorId);
     this.renderer.loadFloor(model);
     this.floorLoads += 1;

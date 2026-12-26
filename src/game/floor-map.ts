@@ -155,6 +155,8 @@ export function searchRooms(
   model: (floorId: string) => FloorModel,
   query: string,
   limit = 12,
+  /** Rooms that may be found (the discovered ones, SCR-1770). */
+  include: (floorId: string, roomId: string) => boolean = () => true,
 ): RoomHit[] {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   if (words.length === 0) return [];
@@ -164,7 +166,7 @@ export function searchRooms(
     model(f.id)
       .rooms.filter((r) => {
         const text = [r.label, r.name, r.type].filter(Boolean).join(" ").toLowerCase();
-        return words.every((w) => text.includes(w));
+        return include(f.id, r.id) && words.every((w) => text.includes(w));
       })
       .map((room) => ({ floorId: f.id, floorName: f.name, room })),
   );
@@ -231,21 +233,23 @@ export function drawMapLabels(
   ctx: CanvasRenderingContext2D,
   model: FloorModel,
   t: MinimapTransform,
+  /** Rooms whose names and stairs are shown (SCR-1770). */
+  named: (roomId: string) => boolean = () => true,
 ): void {
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.lineJoin = "round";
   const size = Math.round(Math.min(Math.max(t.scale * 0.55, 10), 15));
-  for (const l of mapLabels(model)) {
+  for (const l of mapLabels(model).filter((x) => named(x.roomId))) {
     const q = toMinimap(t, l.at);
     const roomPx = l.widthM * t.scale - 4;
-    ctx.font = `600 ${String(size - 1)}px sans-serif`;
+    ctx.font = `700 ${String(size - 2)}px sans-serif`;
     // The description is left out of a room too narrow for it.
     const fits = (name: string) => l.label === undefined || ctx.measureText(name).width <= roomPx;
     const lines: [string, string][] = [];
     if (l.label !== undefined) lines.push([l.label, `700 ${String(size)}px sans-serif`]);
     if (l.name !== undefined && fits(l.name)) {
-      lines.push([l.name, `500 ${String(size - 2)}px sans-serif`]);
+      lines.push([l.name, `700 ${String(size - 2)}px sans-serif`]);
     }
     lines.forEach(([text, font], i) => {
       const y = q[1] + (i - (lines.length - 1) / 2) * size;
@@ -256,9 +260,10 @@ export function drawMapLabels(
   for (const c of model.connectors) {
     const room = roomAt(model, c.position);
     if (room?.label !== undefined || room?.name !== undefined) continue;
+    if (room && !named(room.id)) continue;
     const q = toMinimap(t, c.position);
     ctx.textAlign = "left";
-    haloText(ctx, c.name, `600 ${String(size - 2)}px sans-serif`, q[0] + 8, q[1]);
+    haloText(ctx, c.name, `700 ${String(size - 2)}px sans-serif`, q[0] + 8, q[1]);
     ctx.textAlign = "center";
   }
 }
@@ -271,6 +276,9 @@ function haloText(ctx: CanvasRenderingContext2D, text: string, font: string, x: 
   ctx.fillStyle = LABEL_INK;
   ctx.fillText(text, x, y);
 }
+
+/** The full map's two room colors (SCR-1770). */
+export const MAP_FILL = { known: "#ece8da", unknown: "#7d828c" } as const;
 
 /**
  * The shape of a floor the player has not been on (SCR-1041): all its rooms in one color, so no
@@ -297,6 +305,11 @@ export function drawFloorSilhouette(
     ctx.fill();
     ctx.stroke();
   }
+  const { width, height } = ctx.canvas;
+  const dpr = ctx.getTransform().a || 1;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  haloText(ctx, "Undiscovered", "700 16px sans-serif", width / dpr / 2, height / dpr / 2);
 }
 
 const SILHOUETTE = "#6b6f78";

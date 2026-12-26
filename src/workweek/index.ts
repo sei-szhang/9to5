@@ -45,6 +45,7 @@ export * from "./audio";
 export { basePp } from "./run/tasks";
 export { WorkWeekRun } from "./run";
 export { DISCOVERY_EP } from "./run/exploration";
+export { MET_EP } from "./run/people";
 export {
   type CollectibleSlot,
   type Discovered,

@@ -230,10 +230,10 @@ export abstract class RunHelp extends RunPeople {
     return this.earnings.reduce((s, e) => s + e.ep, 0);
   }
 
-  /** The part of {@link ep} that came from exploring rooms and floors. */
+  /** The part of {@link ep} that came from discovering rooms and floors and meeting people. */
   get discoveryEp(): number {
     return this.earnings
-      .filter((e) => e.source.startsWith("room:") || e.source.startsWith("floor:"))
+      .filter((e) => /^(room|floor|all|met):/.test(e.source))
       .reduce((s, e) => s + e.ep, 0);
   }
 

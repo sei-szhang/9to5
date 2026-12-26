@@ -9,7 +9,7 @@ import {
   type SessionPerks,
 } from "../map-info";
 import { SPOT_USE_M, type Spot } from "../workweek-scene";
-import { floorStatus, knownFloorAccess, type FloorStatus } from "../access-map";
+import { knownFloorAccess } from "../access-map";
 import { onDay, type Vec2 } from "../../core";
 import { roomAt } from "../../world";
 import { SessionDay } from "./day";
@@ -169,11 +169,6 @@ export abstract class SessionMap extends SessionDay {
   /** Whether a floor is locked, once the player knows (SCR-204); undefined for other floors. */
   floorAccess(floorId: string): ReturnType<typeof knownFloorAccess> {
     return knownFloorAccess(this.discovery, this.options.access, floorId);
-  }
-
-  /** Unlocked, unknown or locked, as far as the player knows (SCR-351). */
-  floorStatus(floorId: string): FloorStatus {
-    return floorStatus(this.discovery, this.options.access, floorId);
   }
 
   /** True once the player has been on the floor: its map can be shown (SCR-350). */

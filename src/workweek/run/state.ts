@@ -60,6 +60,7 @@ export abstract class RunState {
   protected readonly record = new Set<string>();
   protected readonly discoveredListeners = new Set<(d: Discovered) => void>();
   protected readonly foundListeners = new Set<(id: string) => void>();
+  protected readonly metListeners = new Set<(m: { name: string; ep: number }) => void>();
   /** Auto play had the wheel at some point: the run earns no EP and sets no records. */
   autoplayed = false;
   /** Tester codes typed in chat (SCR-1751). They stay for the whole run, reloads included. */
@@ -72,6 +73,10 @@ export abstract class RunState {
   social: Record<SocialAxis, number> = zeroScores();
   /** The leading social capital, which colors the player's arrow and target (SCR-977). */
   capitalLead: CapitalLead = NO_LEAD;
+  /** Person ids the player has talked with (SCR-1770). */
+  protected readonly met = new Set<string>();
+  /** Floor labels and door names by id. */
+  protected readonly placeNames: ReadonlyMap<string, string>;
   /** Person ids the player has shared a room with. */
   protected readonly seen = new Set<string>();
   /** Every social capital award of the run, oldest first. */
@@ -139,6 +144,7 @@ export abstract class RunState {
     /** The rooms of each floor that count as explorable ({@link explorableRooms}). */
     protected readonly rooms: ReadonlyMap<string, readonly string[]> = new Map(),
   ) {
+    this.placeNames = names ?? new Map();
     this.helpCooldownMinutes =
       helpCooldownHours === undefined
         ? DEFAULT_HELP_COOLDOWN_MINUTES

@@ -129,7 +129,7 @@ try {
   // nothing and Esc closes it.
   const clockAt = () => page.locator(".play__clock").innerText();
   const frozen = await clockAt();
-  for (const key of ["Enter", "KeyP", "KeyT", "KeyH", "KeyG", "KeyM", "Tab"])
+  for (const key of ["Enter", "KeyR", "KeyT", "KeyH", "KeyG", "KeyM", "Tab"])
     await page.keyboard.press(key);
   await page.waitForTimeout(1500);
   if ((await clockAt()) !== frozen) throw new Error("the clock ran behind the intro popup");
@@ -161,7 +161,12 @@ try {
   await computer.getByRole("button", { name: "Map", exact: true }).waitFor({ timeout: TIMEOUT });
   await computer.getByTestId("desktop-logo").waitFor({ timeout: TIMEOUT });
   await shot("3-desktop");
-  const apps = { Map: "Building map", Me: "Character sheet", Tasks: "Tasks", People: "People" };
+  const apps = {
+    Map: "Building map",
+    Me: "Character sheet",
+    Tasks: "Tasks",
+    Directory: "Directory",
+  };
   for (const [name, dialog] of Object.entries({ ...apps, Calendar: "Calendar" })) {
     await computer.getByRole("button", { name, exact: true }).click();
     const win = page.getByRole("dialog", { name: dialog });
@@ -241,11 +246,11 @@ try {
   await shot("calendar-week");
   await page.keyboard.press("Escape");
   await calendar.waitFor({ state: "detached", timeout: TIMEOUT });
-  step = "people: P opens, search, Esc closes";
-  const people = page.getByRole("dialog", { name: "People" });
-  await page.keyboard.press("KeyP");
+  step = "directory: R opens, search, Esc closes";
+  const people = page.getByRole("dialog", { name: "Directory" });
+  await page.keyboard.press("KeyR");
   await people.waitFor({ timeout: TIMEOUT });
-  await people.getByLabel("Search people").fill("priya");
+  await people.getByLabel("Search the directory").fill("priya");
   await shot("people");
   await page.keyboard.press("Escape");
   await people.waitFor({ state: "detached", timeout: TIMEOUT });
@@ -526,8 +531,7 @@ try {
   await page.keyboard.press("KeyM");
   await map.waitFor({ timeout: TIMEOUT });
   await map.getByRole("combobox", { name: "Floor" }).selectOption({ index: 2 });
-  await map.getByRole("img", { name: /not visited yet/ }).waitFor({ timeout: TIMEOUT });
-  await map.getByText(/Floor status:/).waitFor({ timeout: TIMEOUT });
+  await map.getByRole("img", { name: /: undiscovered/ }).waitFor({ timeout: TIMEOUT });
   await shot("3k-map-undiscovered");
   // The Close button, not Esc: an earlier step can leave the Menu open, which takes Esc first.
   await map.getByRole("button", { name: /^Close/ }).click();
@@ -564,7 +568,7 @@ try {
     const startDay = page.getByRole("button", { name: /^Start the day/ });
     await startDay.waitFor({ state: "detached", timeout: TIMEOUT });
     await page.keyboard.press("KeyM");
-    const startRoom = map.getByText(/^1 \/ \d+$/);
+    const startRoom = map.getByText(/^Discovered: 1 \/ \d+$/);
     await startRoom.waitFor({ timeout: 10_000 }).catch(async () => {
       // Seen only on CI's Chrome: the key right after the briefing opens no map. Say what was up.
       const up = await page.evaluate(() => {

@@ -33,6 +33,7 @@ describe("Personality types", () => {
   it("stay unknown in the directory until the player shares a room with the person", () => {
     const g = new Playtest(preset("test-social-capital"));
     g.run.see([]);
+    g.run.meet("sam-in-kitchen");
     expect(entry(g, "sam-in-kitchen")?.type).toBeUndefined();
     expect(g.walkToNpc("sam-in-kitchen")).toBe(true);
     expect(entry(g, "sam-in-kitchen")?.type).toEqual({
@@ -50,6 +51,7 @@ describe("Personality types", () => {
   it("filter by capital, leaving out neutral types and people not met yet (SCR-872)", () => {
     const g = new Playtest(preset("test-social-capital"));
     g.run.see([]);
+    for (const c of g.run.files.setup.npcPlacements) g.run.meet(c.id);
     const rows = () => directory(g.run, g.scene.decor.npcs, String);
     expect(filterByCapital(rows(), "skill")).toEqual([]);
     expect(g.walkToNpc("sam-in-kitchen")).toBe(true);
@@ -65,6 +67,7 @@ describe("Personality types", () => {
   it("shows a pair type in both colors, in the order of the bars", () => {
     const g = new Playtest(preset("test-social-capital"));
     expect(g.walkToNpc("mira-at-office")).toBe(true);
+    g.run.meet("mira-at-office");
     expect(entry(g, "mira-at-office")?.type).toEqual({
       label: "Auditor",
       color: SOCIAL_AXIS_INFO.skill.color,
@@ -102,6 +105,7 @@ describe("Personality types", () => {
     const g = new Playtest(preset("test-personality-types"));
     const met = g.scene.decor.npcs.map((c) => {
       expect(g.walkToNpc(c.id), c.id).toBe(true);
+      g.run.meet(c.id);
       return entry(g, c.id)?.type?.label;
     });
     expect(new Set(met).size).toBe(11);

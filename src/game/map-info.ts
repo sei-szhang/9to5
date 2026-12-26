@@ -71,7 +71,10 @@ export interface MapSources {
   readonly discovered: boolean;
   /** The symbols the map shows on this floor (explored rooms, known locks, meeting rooms). */
   readonly markers: readonly MapMarker[];
-  readonly explored: (roomId: string) => boolean;
+  /** The player has been in the room, so it is discovered (SCR-1770). */
+  readonly known: (roomId: string) => boolean;
+  /** Its name may be shown: discovered, or every name with Insider's Map. */
+  readonly named: (roomId: string) => boolean;
   /** Live state of a floor the player knows has a lock (SCR-204). */
   readonly floorAccess: (
     floorId: string,
@@ -154,6 +157,21 @@ export function mapMarkers(
   ];
 }
 
+/**
+ * A room not yet discovered still shows its task goals, locks and collectible stars, and the
+ * player always knows where their own computer is.
+ */
+const shownWhileUndiscovered = (m: MapMarker): boolean =>
+  m.goal === true ||
+  m.kind === "computer" ||
+  m.kind === "locked" ||
+  m.kind === "unlocked" ||
+  m.kind === "treasure";
+
+/** A room's title as far as the player knows it. */
+const knownTitle = (s: MapSources, room: RoomInfo | undefined): string =>
+  room && s.named(room.id) ? roomTitle(room) : "Undiscovered";
+
 /** {@link MapSources} of one floor, from the game's state. */
 export function mapSources(game: {
   readonly spec: BuildingSpec;
@@ -170,15 +188,25 @@ export function mapSources(game: {
   readonly person: MapSources["person"];
   readonly perks?: SessionPerks | undefined;
 }): MapSources {
-  const { floorId, discovery, access } = game;
+  const { floorId, discovery, access, perks } = game;
+  // A building with no run has nothing to discover.
+  const known = (roomId: string): boolean => perks?.hasEntered(floorId, roomId) ?? true;
   return {
     spec: game.spec,
     model: game.model,
     floorId,
     playerFloorId: game.playerFloorId,
     discovered: floorId === game.playerFloorId || discovery.visitedFloor(floorId),
-    markers: mapMarkers(discovery, access, game.markers, game.model(floorId), game.day, game.goals),
-    explored: (roomId) => discovery.has(floorId, roomId),
+    markers: mapMarkers(
+      discovery,
+      access,
+      game.markers,
+      game.model(floorId),
+      game.day,
+      game.goals,
+    ).filter((m) => shownWhileUndiscovered(m) || known(m.roomId)),
+    known,
+    named: (roomId) => known(roomId) || perks?.hasPerk("insiders-map") === true,
     floorAccess: (id) => knownFloorAccess(discovery, access, id),
     person: game.person,
     perks: game.perks,
@@ -228,7 +256,8 @@ export function mapPoiAt(s: MapSources, p: Vec2, radiusM: number): MapPoi | unde
       return at("room", marker.roomId);
     return at("door", marker.id.slice("access:".length));
   }
-  const link = nearest(model.connectors, p, () => radiusM);
+  const shown = model.connectors.filter((c) => s.known(roomAt(model, c.position)?.id ?? ""));
+  const link = nearest(shown, p, () => radiusM);
   if (link) return at("link", link.connectorId);
   const door = nearest(model.doors, p, (d) =>
     Math.min(Math.max(radiusM, d.widthM / 2), DOOR_PICK_MAX_M),
@@ -330,7 +359,7 @@ function roomInfo(
 ): MapInfo | undefined {
   const position = room.interiorPoint ?? room.polygon[0];
   if (!position) return undefined;
-  const title = roomTitle(room);
+  const title = knownTitle(s, room);
   const inside = s.markers.filter((m) => m.roomId === room.id);
   const zones = model.connectors.filter((c) => roomAt(model, c.position)?.id === room.id);
   const links = zones.flatMap((z) => floorCommands(s, z));
@@ -344,8 +373,8 @@ function roomInfo(
     ...(inside.some((m) => m.goal === true) ? ["Task goal"] : []),
     ...(inside.some((m) => m.kind === "meeting") ? ["Meeting room"] : []),
     ...(inside.some((m) => m.kind === "computer") ? ["Your computer is here."] : []),
-    ...(!s.explored(room.id)
-      ? ["Not explored yet."]
+    ...(!s.known(room.id)
+      ? ["Not discovered yet."]
       : here.length > 0
         ? [`Here now: ${here.join(", ")}`]
         : []),
@@ -383,7 +412,7 @@ const teleports = (c: MapCommand | undefined): MapCommand[] => (c ? [c] : []);
 
 function doorInfo(s: MapSources, model: FloorModel, poi: MapPoi, door: DoorInfo): MapInfo {
   const rooms = door.roomIds.flatMap((id) => model.rooms.filter((r) => r.id === id));
-  const names = rooms.map(roomTitle);
+  const names = rooms.map((r) => knownTitle(s, r));
   if (door.leadsOutside) names.push("Outside");
   const lock = s.markers.find((m) => m.id === `access:${door.id}`);
   const title = rooms.some((r) => r.type === "elevator")
@@ -437,7 +466,7 @@ function symbolInfo(s: MapSources, model: FloorModel, poi: MapPoi): MapInfo | un
     lines: [
       ...(marker.goal === true ? ["Task goal"] : []),
       ...(person?.title ? [person.title] : []),
-      `In ${roomTitle(room)}, ${floorName(s, s.floorId)}`,
+      `In ${knownTitle(s, room)}, ${floorName(s, s.floorId)}`,
       ...(person?.moving ? ["Walking"] : []),
       ...(poi.kind === "person" ? [] : ["To use it, walk up to it and click it."]),
       ...floorLines(s),

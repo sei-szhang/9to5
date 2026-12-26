@@ -1,5 +1,5 @@
 /** Pinch and drag on the full map, and the zoom a phone's map opens at (SCR-1590). */
-import type { TargetedPointerEvent } from "preact";
+import type { TargetedPointerEvent, TargetedWheelEvent } from "preact";
 import { useRef, useState } from "preact/hooks";
 import type { Vec2 } from "../core";
 import type { MinimapTransform } from "../render";
@@ -11,21 +11,19 @@ const PHONE = "(max-width: 40rem), (max-height: 30rem)";
 /** A finger that moves less than this (CSS pixels) is a tap. */
 const DRAG_PX = 8;
 
-/** "Zoom in" always brings the rooms closer, also where the map opens whole. */
-const TOGGLE_ZOOM = 2;
-
 /** The map's view as the canvas loop reads it, and the gestures that change it. */
 export interface MapViewing {
   /** The transform for a canvas of this size. */
   readonly transformFor: (width: number, height: number) => MinimapTransform;
   /** Counts up whenever the view changed, so the base layer is drawn again. */
   readonly version: { current: number };
-  /** True when the map shows less than the whole floor. */
-  readonly zoomed: boolean;
-  /** Offered on phones: the whole floor, or back to where the player is. */
-  readonly canToggle: boolean;
-  readonly toggle: () => void;
-  /** Shows the whole floor, for a room search. */
+  /** How far in the view is; 1 is the whole floor. */
+  readonly zoom: number;
+  /** Zooms about the middle of the frame (the slider). */
+  readonly zoomTo: (zoom: number) => void;
+  /** Zooms about the pointer. */
+  readonly onWheel: (e: TargetedWheelEvent<HTMLCanvasElement>) => void;
+  /** Shows the whole floor: the reset button and a room search. */
   readonly showAll: () => void;
   readonly gestures: {
     readonly onPointerDown: (e: TargetedPointerEvent<HTMLCanvasElement>) => void;
@@ -60,7 +58,7 @@ export function useMapView(
   onDrag: () => void,
 ): MapViewing {
   const [phone] = useState(() => window.matchMedia(PHONE).matches);
-  const [zoomed, setZoomed] = useState(false);
+  const [zoom, setZoom] = useState(1);
   const version = useRef(0);
   const held = useRef<Held>({ floorId: "", view: undefined, last: undefined, size: [1, 1] });
   if (held.current.floorId !== model.floorId) {
@@ -81,7 +79,7 @@ export function useMapView(
     held.current.view = next.view;
     held.current.last = next.t;
     version.current += 1;
-    setZoomed(next.view.zoom > 1.01);
+    setZoom(next.view.zoom);
     return next.t;
   };
   const gestures = useGestures((at, factor, drag) => {
@@ -97,17 +95,22 @@ export function useMapView(
       return apply(held.current.view ?? opening(width, height));
     },
     version,
-    zoomed,
-    canToggle: phone && discovered,
-    toggle: () => {
-      const [width, height] = held.current.size;
+    zoom,
+    zoomTo: (next) => {
       const view = held.current.view;
       if (!view) return;
-      if (view.zoom > 1.01) apply({ ...view, zoom: 1 });
-      else {
-        const near = opening(width, height);
-        apply({ ...near, zoom: Math.max(near.zoom, TOGGLE_ZOOM) });
-      }
+      apply({ ...view, zoom: next });
+      onDrag();
+    },
+    onWheel: (e) => {
+      const { view, last, size } = held.current;
+      if (!view || !last) return;
+      e.preventDefault();
+      // A trackpad pinch arrives as a wheel with Ctrl and small steps; some wheels count lines.
+      const step = e.deltaY * (e.deltaMode === 1 ? 16 : 1) * (e.ctrlKey ? 0.01 : 0.0015);
+      const at = localPoint(e.currentTarget, e);
+      apply(moveView(last, size[0], size[1], view, at, Math.exp(-step), [0, 0]));
+      onDrag();
     },
     showAll: () => {
       if (held.current.view) apply({ ...held.current.view, zoom: 1 });

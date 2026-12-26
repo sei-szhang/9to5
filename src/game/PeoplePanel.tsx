@@ -10,6 +10,7 @@ import {
   type WorkWeekRun,
 } from "../workweek";
 import { Button, CloseButton } from "../ui";
+import { Character } from "./Character";
 import { isKey } from "./keybindings";
 import {
   directory,
@@ -123,35 +124,32 @@ function PersonRow(props: {
   const p = props.person;
   return (
     <li class="ww-people__row">
-      <div>
-        <strong>{p.name}</strong>
-        <div class="ww-people__sub">{p.title}</div>
-        <PersonType type={p.type} />
-      </div>
-      <div>
-        <div>Room: {p.room ?? "none"}</div>
-        <div class="ww-people__sub">
-          Now: {p.location}
-          {p.walking ? " (walking)" : ""}
+      <Character look={p.look} size={40} label={`Portrait of ${p.name}`} />
+      <div class="ww-people__info">
+        <div>
+          <strong>{p.name}</strong>
+          <div class="ww-people__sub">{p.title}</div>
+          <PersonType type={p.type} />
         </div>
+        <div>
+          <div>Room: {p.room ?? "none"}</div>
+          <div class="ww-people__sub">
+            Now: {p.location}
+            {p.walking ? " (walking)" : ""}
+          </div>
+        </div>
+        <ul class="ww-people__actions">
+          {p.actions.map((a) => (
+            <li key={a}>{a}</li>
+          ))}
+        </ul>
+        <GoToPerson run={props.run} id={p.id} met={p.met} source={props} onClose={props.onClose} />
       </div>
-      <ul class="ww-people__actions">
-        {p.actions.map((a) => (
-          <li key={a}>{a}</li>
-        ))}
-      </ul>
-      <GoToPerson
-        run={props.run}
-        id={p.id}
-        met={p.type !== undefined}
-        source={props}
-        onClose={props.onClose}
-      />
     </li>
   );
 }
 
-/** The People directory (P): a searchable list of everyone in the world. */
+/** The Directory (R): a searchable list of the people met (SCR-1770). */
 export function PeoplePanel(props: {
   readonly run: WorkWeekRun;
   readonly people: readonly DirectoryPerson[];
@@ -173,10 +171,10 @@ export function PeoplePanel(props: {
   const [capital, setCapital] = useState<SocialAxis>();
   const shown = searchDirectory(filterByCapital(all, capital), query);
   return (
-    <div class="computer" role="dialog" aria-modal="true" aria-label="People">
+    <div class="computer" role="dialog" aria-modal="true" aria-label="Directory">
       <div class="computer__screen computer__screen--task ww-panel">
         <div class="computer__bar">
-          <span>People</span>
+          <span>Directory</span>
           <CloseButton onClose={props.onClose} />
         </div>
         <div class="ww-panel__body">
@@ -184,7 +182,7 @@ export function PeoplePanel(props: {
             ref={input}
             type="search"
             class="ww-people__search"
-            aria-label="Search people"
+            aria-label="Search the directory"
             placeholder="Search name, title, room or task"
             value={query}
             onInput={(e) => {
@@ -198,7 +196,9 @@ export function PeoplePanel(props: {
             }}
           />
           <CapitalFilters chosen={capital} onChoose={setCapital} />
-          {shown.length === 0 ? <p class="computer__note">No one matches.</p> : null}
+          {shown.length === 0 && all.length > 0 ? (
+            <p class="computer__note">No one matches.</p>
+          ) : null}
           <ul class="ww-people">
             {shown.map((p) => (
               <PersonRow key={p.id} person={p} {...props} />

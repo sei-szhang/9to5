@@ -1,5 +1,5 @@
 import type { Vec2 } from "../core";
-import { isStationPoi, type FloorModel } from "../world";
+import { roomAt, isStationPoi, type FloorModel } from "../world";
 
 /** Fits a floor's plan bounds into a square canvas. */
 export interface MinimapTransform {
@@ -47,6 +47,11 @@ export function drawMinimapBase(
   ctx: CanvasRenderingContext2D,
   model: FloorModel,
   t: MinimapTransform,
+  /** The full map's colors: one for discovered rooms, one for the rest, which show no icons. */
+  rooms?: {
+    readonly known: (roomId: string) => boolean;
+    readonly fill: { readonly known: string; readonly unknown: string };
+  },
 ): void {
   const { width, height } = ctx.canvas;
   ctx.clearRect(0, 0, width, height);
@@ -60,7 +65,9 @@ export function drawMinimapBase(
       else ctx.lineTo(q[0], q[1]);
     });
     ctx.closePath();
-    ctx.fillStyle = ROOM_FILL[room.type] ?? "#bdb9b0";
+    ctx.fillStyle = rooms
+      ? rooms.fill[rooms.known(room.id) ? "known" : "unknown"]
+      : (ROOM_FILL[room.type] ?? "#bdb9b0");
     ctx.fill();
   }
   ctx.strokeStyle = "#f2f1ed";
@@ -85,6 +92,8 @@ export function drawMinimapBase(
     ctx.fillRect(q[0] - 3, q[1] - 3, 6, 4);
   }
   for (const c of model.connectors) {
+    const inside = rooms && roomAt(model, c.position);
+    if (inside && !rooms.known(inside.id)) continue;
     const q = toMinimap(t, c.position);
     ctx.fillStyle = "#2f80ed";
     ctx.fillRect(q[0] - 4, q[1] - 4, 8, 8);

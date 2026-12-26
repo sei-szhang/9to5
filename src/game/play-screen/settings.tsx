@@ -200,7 +200,7 @@ export const CONTROLS: readonly (readonly [string, string])[] = [
   ["M or Tab", "Map"],
   ["T", "Tasks"],
   ["C", "Calendar"],
-  ["P", "People"],
+  ["R", "Directory"],
   ["H", "Me"],
   ["G", "Settings"],
   ["Enter", "Chat"],

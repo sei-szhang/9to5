@@ -10,6 +10,7 @@ import { type JSX } from "preact";
 import { ChallengeResults } from "../ChallengeResults";
 import { ObjectivesPopup } from "../Objectives";
 import { recordInteraction } from "../interactions";
+import type { WorkWeekRun } from "../../workweek";
 import { useRunLogs } from "./run-logs";
 
 /** Counters, saves and the end-of-day scorecard of the run on screen (human feedback 26). */
@@ -141,6 +142,7 @@ export function Briefing(props: {
 export function logInteraction(
   props: PlayScreenProps,
   recap: Recap,
+  run: WorkWeekRun | undefined,
   id: string,
   open?: (id: string) => void,
 ): void {
@@ -148,6 +150,7 @@ export function logInteraction(
     recap.stats.talkedTo(id);
     open(id);
   }
+  run?.meet(id);
   const c = props.scene?.decor.npcs.find((x) => x.id === id);
   if (!c) return;
   recordInteraction(recap.stats, props.world, c, recap.now());

@@ -11,7 +11,7 @@ import { codeOf, isKey } from "../keybindings";
 import { openTaskCount } from "../tracker-model";
 import { type PlayScreenProps, type PlayWorkWeek, type Recap } from "./types";
 
-/** The Menu window on screen, if any: Map, Tasks, Calendar, People, Me or Settings. */
+/** The Menu window on screen, if any: Map, Tasks, Calendar, Directory, Me or Settings. */
 function menuDialog(o: ReturnType<typeof useOverlayState>, ww: PlayWorkWeek): string | undefined {
   if (o.paused) return "settings";
   if (o.sheetOpen) return "me";
@@ -179,7 +179,7 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
     },
     {
       id: "people",
-      label: "People",
+      label: "Directory",
       key: "P",
       enabled: ww.run !== undefined,
       run: () => {

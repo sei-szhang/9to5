@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { directory, searchDirectory } from "../../src/game/people";
+import { MET_EP } from "../../src/workweek";
 import { demoWorld } from "../helpers/demo-world";
 import { Playtest } from "../helpers/playtest";
 
-describe("People directory", () => {
+describe("Directory", () => {
   const entries = (g: Playtest) =>
     directory(
       g.run,
@@ -11,8 +12,32 @@ describe("People directory", () => {
       (id) => demoWorld().office.spec.floors.find((f) => f.id === id)?.name ?? id,
     );
 
-  it("lists every placed NPC with room, location and what they offer", () => {
+  /** A run that has talked with everyone. */
+  const metAll = () => {
     const g = new Playtest(demoWorld(), { seed: 7 });
+    for (const c of g.run.files.setup.npcPlacements) g.run.meet(c.id);
+    return g;
+  };
+
+  it("lists only the people met, and pays for each first talk", () => {
+    const g = new Playtest(demoWorld(), { seed: 7 });
+    expect(entries(g)).toEqual([]);
+    const id = g.run.files.setup.npcPlacements[0]!.id;
+    g.walkToNpc(id);
+    const ep = g.run.ep;
+    g.talkTo(id);
+    g.talkTo(id);
+    expect(entries(g).map((e) => e.id)).toEqual([id]);
+    expect(g.run.ep).toBe(ep + MET_EP);
+    expect(g.notifications.filter((n) => n.text.startsWith("Met "))).toHaveLength(1);
+    const snapshot = g.run.snapshot();
+    g.run.meet(g.run.files.setup.npcPlacements[1]!.id);
+    g.run.restore(snapshot);
+    expect(entries(g).map((e) => e.id)).toEqual([id]);
+  });
+
+  it("lists every NPC met with room, location and what they offer", () => {
+    const g = metAll();
     const list = entries(g);
     expect(list.map((e) => e.id).sort()).toEqual(
       demoWorld()
@@ -33,7 +58,7 @@ describe("People directory", () => {
   });
 
   it("follows a walking NPC's current location", () => {
-    const g = new Playtest(demoWorld(), { seed: 7 });
+    const g = metAll();
     const id = "priya-wanders";
     const home = entries(g).find((e) => e.id === id)!.location;
     const seen = new Set([home]);
@@ -45,7 +70,7 @@ describe("People directory", () => {
   });
 
   it("searches names, titles, rooms and actions by every word", () => {
-    const g = new Playtest(demoWorld(), { seed: 7 });
+    const g = metAll();
     const list = entries(g);
     const first = list[0]!;
     expect(searchDirectory(list, "")).toEqual(list);

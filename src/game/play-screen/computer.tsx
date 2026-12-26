@@ -64,7 +64,7 @@ function layerModal(
   return { modal, setModal, images, objectModel };
 }
 
-/** The world's people and floor names, for the People directory. */
+/** The world's people and floor names, for the Directory. */
 function peopleSource(props: PlayScreenProps): PeopleSource {
   return {
     people: props.scene?.decor.npcs ?? [],
@@ -136,7 +136,7 @@ function teleport(
   return undefined;
 }
 
-/** The People directory's source, with walking and teleporting to a person (SCR-1750). */
+/** The Directory's source, with walking and teleporting to a person (SCR-1750). */
 function directoryFor(props: {
   readonly ww: PlayWorkWeek;
   readonly session: { current: GameSession | undefined };

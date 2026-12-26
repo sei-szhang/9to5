@@ -1,7 +1,8 @@
+import type { PersonLookInput } from "../core";
 import type { PersonalityLook, SocialAxis, WorkWeekRun } from "../workweek";
 
 /**
- * The People directory (P): everyone placed in the world, where they sit, where they are now and
+ * The Directory (R): the people of the world the player has met, where they sit, where they are now and
  * what they have for the player. Pure, so the panel and the headless tests share it. It names a
  * floor and room only: whether that floor is locked is never part of it.
  */
@@ -14,6 +15,8 @@ export interface DirectoryPerson {
   readonly floorId: string;
   readonly roomId: string;
   readonly moving?: boolean;
+  /** How they look, for their picture. */
+  readonly look?: PersonLookInput | undefined;
 }
 
 /** Where the directory reads its people from. */
@@ -38,6 +41,9 @@ export interface DirectoryEntry {
   /** Floor, and the room when the plan labels it. */
   readonly location: string;
   readonly walking: boolean;
+  readonly look: PersonLookInput | undefined;
+  /** Whether the player has talked with them (SCR-1770). */
+  readonly met: boolean;
   /** Personality type; undefined until the player has seen them (SCR-670). */
   readonly type: PersonalityLook | undefined;
   /** What there is to do with them now; always at least "Chat". */
@@ -57,13 +63,17 @@ function actionsFor(run: WorkWeekRun, id: string): string[] {
   ];
 }
 
-/** Everyone's entry, sorted by name. */
+/**
+ * The entries of the people met, sorted by name; with People Greeter, everyone's (SCR-1770).
+ */
 export function directory(
   run: WorkWeekRun,
   people: readonly DirectoryPerson[],
   floorName: (floorId: string) => string,
 ): DirectoryEntry[] {
+  const all = run.hasPerk("people-greeter");
   return people
+    .filter((p) => all || run.hasMet(p.id))
     .map((p) => {
       const here = run.roomLabel(p.floorId, p.roomId);
       return {
@@ -73,6 +83,8 @@ export function directory(
         room: run.roomOf(p.id),
         location: here ? `${floorName(p.floorId)}, ${here}` : floorName(p.floorId),
         walking: p.moving === true,
+        look: p.look,
+        met: run.hasMet(p.id),
         type: run.knownPersonality(p.id),
         actions: actionsFor(run, p.id),
       };

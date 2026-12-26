@@ -105,7 +105,7 @@ export const PERKS = {
     1,
     "👋",
     "People Greeter",
-    "The People list walks you to anyone you have met.",
+    "The Directory lists everyone and walks you to people you have met.",
   ),
   "thick-skin": perk("people", 2, "🛡️", "Thick Skin", "Reputation losses are halved."),
   networker: perk(

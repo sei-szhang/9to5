@@ -119,7 +119,7 @@ export function useAssistedSession(
       ...assistScreen(o, ww, recap, hud, props.held === true || (o.popupOpen && !o.popupShown)),
       met: (id) => {
         recap.stats.talkedTo(id);
-        logInteraction(props, recap, id);
+        logInteraction(props, recap, ww.run, id);
       },
     },
     closeWindows: () => {
@@ -281,7 +281,7 @@ export function spotHandlers(
     },
     openSpot: (id) => {
       sounds.player?.greet(id);
-      logInteraction(props, recap, id, ww.openSpot);
+      logInteraction(props, recap, ww.run, id, ww.openSpot);
     },
     ...fetchHandlers(ww, props.onNotice, sounds),
   };
@@ -395,9 +395,6 @@ function useGameSession(
           speed: props.speed,
           onHud: set.setHud,
           onNotice: props.onNotice,
-          onFloorDiscovered: (name) => {
-            props.onNotify?.("info", `New floor map discovered: ${name}.`);
-          },
           onComputer: () => {
             set.setComputer(true);
           },

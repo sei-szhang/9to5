@@ -26,13 +26,16 @@ const COUNTED: readonly { readonly id: CountGroup; readonly label: string }[] = 
 /**
  * Table of worlds (human feedback 13, 14): Blueprint, Manifest and Library (SCR-320, SCR-470).
  * The World Inspector ends a row in the two sizes and one actions cell; with `lobby` (the Play
- * lobby) it ends in Play, PP Record, EP and Perks cells.
+ * lobby) it ends in PP Record, EP, Perks and Play cells, and shows the world's parts only when
+ * `detailed`.
  */
 export function WorldTable(props: {
   readonly rows: readonly WorldSummary[];
   readonly actions?: (row: WorldSummary) => JSX.Element | null;
-  /** Renders a row's last four cells: Play, PP Record, EP and Perks. */
+  /** Renders a row's last four cells: PP Record, EP, Perks and Play. */
   readonly lobby?: (row: WorldSummary) => JSX.Element;
+  /** The lobby's extra columns: source, storage, floors, days and the world's parts. */
+  readonly detailed?: boolean;
   readonly selectedId?: string | undefined;
   /** A small mark shown beside the world name (the New and Updated icons). */
   readonly badge?: (row: WorldSummary) => JSX.Element | null;
@@ -41,6 +44,7 @@ export function WorldTable(props: {
   readonly caption?: string;
 }): JSX.Element {
   const { lobby } = props;
+  const parts = !lobby || props.detailed === true;
   // Only your own worlds are stored somewhere worth naming.
   const storage = props.rows.some((r) => r.source === "user");
   return (
@@ -50,18 +54,7 @@ export function WorldTable(props: {
         <thead>
           <tr>
             <th scope="col">World</th>
-            <th scope="col">Source</th>
-            {storage ? <th scope="col">Storage</th> : null}
-            <NumHead>Floors</NumHead>
-            <NumHead>Days</NumHead>
-            <th scope="col" class="scn-table__el scn-section--blueprint">
-              Blueprint
-            </th>
-            {COUNTED.map((c) => (
-              <th key={c.id} scope="col" class={`scn-table__el scn-section--${c.id}`}>
-                {c.label}
-              </th>
-            ))}
+            {parts ? <PartHeads storage={storage} /> : null}
             {lobby ? <NumHead>Collectibles</NumHead> : null}
             <LastHeads lobby={lobby !== undefined} />
           </tr>
@@ -74,22 +67,7 @@ export function WorldTable(props: {
                 {props.badge?.(row)}
                 {row.description ? <span class="scn-table__desc">{row.description}</span> : null}
               </th>
-              <td data-label="Source">
-                {row.source === "preset" ? SHELF_LABEL[row.shelf] : SOURCE_LABEL[row.source]}
-              </td>
-              {storage ? (
-                <td data-label="Storage">{row.location ? STORAGE_LABEL[row.location] : "–"}</td>
-              ) : null}
-              <td class="scn-num" data-label="Floors">
-                {row.floors ?? "–"}
-              </td>
-              <td class="scn-num" data-label="Days">
-                {row.days ?? "–"}
-              </td>
-              <BlueprintCell row={row} named={lobby === undefined} />
-              {COUNTED.map((c) => (
-                <CountCell key={c.id} row={row} group={c.id} label={c.label} />
-              ))}
+              {parts ? <PartCells row={row} storage={storage} named={!lobby} /> : null}
               {lobby ? <FoundCell row={row} found={props.found?.get(row.id)} /> : null}
               {lobby ? (
                 lobby(row)
@@ -109,6 +87,54 @@ export function WorldTable(props: {
         </tbody>
       </table>
     </div>
+  );
+}
+
+/** The headings of what a world is made of and where it is from. */
+function PartHeads(props: { readonly storage: boolean }): JSX.Element {
+  return (
+    <>
+      <th scope="col">Source</th>
+      {props.storage ? <th scope="col">Storage</th> : null}
+      <NumHead>Floors</NumHead>
+      <NumHead>Days</NumHead>
+      <th scope="col" class="scn-table__el scn-section--blueprint">
+        Blueprint
+      </th>
+      {COUNTED.map((c) => (
+        <th key={c.id} scope="col" class={`scn-table__el scn-section--${c.id}`}>
+          {c.label}
+        </th>
+      ))}
+    </>
+  );
+}
+
+function PartCells(props: {
+  readonly row: WorldSummary;
+  readonly storage: boolean;
+  readonly named: boolean;
+}): JSX.Element {
+  const { row } = props;
+  return (
+    <>
+      <td data-label="Source">
+        {row.source === "preset" ? SHELF_LABEL[row.shelf] : SOURCE_LABEL[row.source]}
+      </td>
+      {props.storage ? (
+        <td data-label="Storage">{row.location ? STORAGE_LABEL[row.location] : "–"}</td>
+      ) : null}
+      <td class="scn-num" data-label="Floors">
+        {row.floors ?? "–"}
+      </td>
+      <td class="scn-num" data-label="Days">
+        {row.days ?? "–"}
+      </td>
+      <BlueprintCell row={row} named={props.named} />
+      {COUNTED.map((c) => (
+        <CountCell key={c.id} row={row} group={c.id} label={c.label} />
+      ))}
+    </>
   );
 }
 
@@ -142,7 +168,6 @@ function LastHeads(props: { readonly lobby: boolean }): JSX.Element {
   if (props.lobby)
     return (
       <>
-        <th scope="col">Play</th>
         <th scope="col" class="scn-num">
           PP Record
         </th>
@@ -150,6 +175,9 @@ function LastHeads(props: { readonly lobby: boolean }): JSX.Element {
           EP
         </th>
         <th scope="col">Perks</th>
+        <th scope="col" class="scn-table__play">
+          Play
+        </th>
       </>
     );
   return (

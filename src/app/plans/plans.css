@@ -41,6 +41,9 @@
 .fp-view {
   min-width: 0;
 }
+.fp-zoomed {
+  position: relative;
+}
 .fp-floorbar {
   display: flex;
   flex-wrap: wrap;

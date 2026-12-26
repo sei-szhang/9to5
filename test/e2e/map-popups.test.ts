@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import type { Vec2 } from "../../src/core";
-import { floorStatus } from "../../src/game/access-map";
 import { mapInfo, mapPoiAt, type MapInfo, type MapPoi } from "../../src/game/map-info";
 import { demoWorld } from "../helpers/demo-world";
 import { Playtest } from "../helpers/playtest";
@@ -28,12 +27,12 @@ describe("map info popups", () => {
     const info = tap(g, F1, room.interiorPoint!)!;
     expect(info.poi).toEqual({ kind: "room", id: room.id, floorId: F1 });
     expect(info.lines).toContain("Floor 1");
-    expect(info.lines).toContain("Not explored yet.");
+    expect(info.lines).toContain("Not discovered yet.");
     const go = info.commands[0]!;
     expect(go.label).toBe("Go here");
     g.walkTo(go.floorId, go.target);
     expect(g.roomId()).toBe(room.id);
-    expect(tap(g, F1, room.interiorPoint!)!.lines).not.toContain("Not explored yet.");
+    expect(tap(g, F1, room.interiorPoint!)!.lines).not.toContain("Not discovered yet.");
   });
 
   it("follows a walking NPC and lists them in their room", () => {
@@ -93,11 +92,9 @@ describe("map info popups", () => {
     expect(g.floorId()).toBe(F2);
   });
 
-  it("shows a floor's map and status only as the player learns of it", () => {
+  it("shows a floor's map only once the player has been on it", () => {
     const g = new Playtest(testWorld("test-locked-floors"), { dayLengthMinutes: 60 });
-    const status = () => [F1, F2, "f3-floor"].map((f) => floorStatus(g.discovery, g.run.access, f));
     g.walkToRoom(F1, "f1-corridor");
-    expect(status()).toEqual(["unlocked", "unknown", "unknown"]);
     // Nothing on a floor not been to can be tapped.
     const room = g.models.get(F2).rooms.find((r) => r.interiorPoint)!;
     expect(tap(g, F2, room.interiorPoint!)).toBeUndefined();
@@ -105,16 +102,14 @@ describe("map info popups", () => {
     const stairs = g.models.get(F1).connectors.find((c) => c.kind === "stairs")!;
     g.walkTo(F1, stairs.position);
     g.interact(stairs.connectorId);
-    expect(status()).toEqual(["unlocked", "locked", "unknown"]);
 
     g.accept("mon-trivia");
     g.answerTrivia("mon-trivia");
-    expect(status()[1]).toBe("unlocked");
     expect(tap(g, F2, room.interiorPoint!)).toBeUndefined();
-    const found = () => g.notifications.filter((n) => n.text.startsWith("New floor map"));
+    const found = () => g.notifications.filter((n) => n.text.startsWith("Discovered Floor 2"));
     expect(found()).toEqual([]);
     g.walkToRoom(F2, room.id);
-    expect(found().map((n) => n.text)).toEqual(["New floor map discovered: Floor 2."]);
+    expect(found().map((n) => n.text)).toEqual(["Discovered Floor 2: +5 EP."]);
     expect(tap(g, F2, room.interiorPoint!)).toBeDefined();
   });
 });

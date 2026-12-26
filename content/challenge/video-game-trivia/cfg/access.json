@@ -44,6 +44,26 @@
       "connectionId": "f1-door-studio",
       "state": "closed",
       "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-back-room",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-board",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-training",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-lab",
+      "state": "closed",
+      "access": "locked"
     }
   ],
   "floors": []

@@ -17,7 +17,7 @@
           "floorId": "f1-hall",
           "spaceId": "f1-vault",
           "at": [
-            16.6,
+            23.6,
             1.6
           ]
         },
@@ -30,8 +30,8 @@
           "floorId": "f1-hall",
           "spaceId": "f1-keep",
           "at": [
-            34.4,
-            16.6
+            48.4,
+            23.6
           ]
         },
         {
@@ -43,8 +43,8 @@
           "floorId": "f1-hall",
           "spaceId": "f1-arena",
           "at": [
-            19.4,
-            34.4
+            26.4,
+            48.4
           ]
         },
         {
@@ -57,7 +57,7 @@
           "spaceId": "f1-studio",
           "at": [
             1.6,
-            19.4
+            26.4
           ]
         }
       ]

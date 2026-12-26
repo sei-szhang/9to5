@@ -12,8 +12,8 @@
       "spaceId": "f1-crossroads",
       "yawDeg": 0,
       "at": [
-        14.6,
-        14.6
+        21.6,
+        21.6
       ]
     },
     {
@@ -23,8 +23,8 @@
       "spaceId": "f1-crossroads",
       "yawDeg": 0,
       "at": [
-        21.4,
-        14.6
+        28.4,
+        21.6
       ]
     },
     {
@@ -34,8 +34,8 @@
       "spaceId": "f1-crossroads",
       "yawDeg": 0,
       "at": [
-        21.4,
-        21.4
+        28.4,
+        28.4
       ]
     },
     {
@@ -45,8 +45,8 @@
       "spaceId": "f1-crossroads",
       "yawDeg": 0,
       "at": [
-        14.6,
-        21.4
+        21.6,
+        28.4
       ]
     },
     {
@@ -56,8 +56,8 @@
       "spaceId": "f1-arcade",
       "yawDeg": 270,
       "at": [
-        14.6,
-        12.8
+        21.6,
+        19.8
       ]
     },
     {
@@ -67,8 +67,8 @@
       "spaceId": "f1-arcade",
       "yawDeg": 90,
       "at": [
-        21.4,
-        12.8
+        28.4,
+        19.8
       ]
     },
     {
@@ -78,8 +78,8 @@
       "spaceId": "f1-arcade",
       "yawDeg": 270,
       "at": [
-        14.6,
-        10.4
+        21.6,
+        17.4
       ]
     },
     {
@@ -89,8 +89,8 @@
       "spaceId": "f1-arcade",
       "yawDeg": 90,
       "at": [
-        21.4,
-        10.4
+        28.4,
+        17.4
       ]
     },
     {
@@ -100,8 +100,8 @@
       "spaceId": "f1-arcade",
       "yawDeg": 270,
       "at": [
-        14.6,
-        8.2
+        21.6,
+        15.2
       ]
     },
     {
@@ -111,8 +111,8 @@
       "spaceId": "f1-arcade",
       "yawDeg": 90,
       "at": [
-        21.4,
-        8.2
+        28.4,
+        15.2
       ]
     },
     {
@@ -122,7 +122,7 @@
       "spaceId": "f1-vault",
       "yawDeg": 270,
       "at": [
-        14.6,
+        21.6,
         3.5
       ]
     },
@@ -133,7 +133,7 @@
       "spaceId": "f1-vault",
       "yawDeg": 90,
       "at": [
-        21.4,
+        28.4,
         3.5
       ]
     },
@@ -144,7 +144,7 @@
       "spaceId": "f1-vault",
       "yawDeg": 0,
       "at": [
-        18,
+        25,
         1
       ]
     },
@@ -155,8 +155,8 @@
       "spaceId": "f1-tavern",
       "yawDeg": 90,
       "at": [
-        27.6,
-        15.7
+        34.6,
+        22.7
       ]
     },
     {
@@ -166,8 +166,8 @@
       "spaceId": "f1-tavern",
       "yawDeg": 90,
       "at": [
-        27.6,
-        20.3
+        34.6,
+        27.3
       ]
     },
     {
@@ -177,8 +177,8 @@
       "spaceId": "f1-tavern",
       "yawDeg": 180,
       "at": [
-        23.2,
-        21.3
+        30.2,
+        28.3
       ]
     },
     {
@@ -188,8 +188,8 @@
       "spaceId": "f1-tavern",
       "yawDeg": 0,
       "at": [
-        23.2,
-        14.7
+        30.2,
+        21.7
       ]
     },
     {
@@ -199,8 +199,8 @@
       "spaceId": "f1-keep",
       "yawDeg": 90,
       "at": [
-        35,
-        20.3
+        49,
+        27.3
       ]
     },
     {
@@ -210,8 +210,8 @@
       "spaceId": "f1-keep",
       "yawDeg": 90,
       "at": [
-        35.4,
-        14.6
+        49.4,
+        21.6
       ]
     },
     {
@@ -221,8 +221,8 @@
       "spaceId": "f1-keep",
       "yawDeg": 90,
       "at": [
-        35,
-        18
+        49,
+        25
       ]
     },
     {
@@ -232,8 +232,8 @@
       "spaceId": "f1-level-select",
       "yawDeg": 180,
       "at": [
-        20.25,
-        27.6
+        27.25,
+        34.6
       ]
     },
     {
@@ -243,8 +243,8 @@
       "spaceId": "f1-level-select",
       "yawDeg": 180,
       "at": [
-        15.75,
-        27.6
+        22.75,
+        34.6
       ]
     },
     {
@@ -254,8 +254,8 @@
       "spaceId": "f1-level-select",
       "yawDeg": 180,
       "at": [
-        21.4,
-        22.8
+        28.4,
+        29.8
       ]
     },
     {
@@ -265,8 +265,8 @@
       "spaceId": "f1-level-select",
       "yawDeg": 180,
       "at": [
-        14.6,
-        22.8
+        21.6,
+        29.8
       ]
     },
     {
@@ -276,8 +276,8 @@
       "spaceId": "f1-arena",
       "yawDeg": 180,
       "at": [
-        20,
-        35.6
+        27,
+        49.6
       ]
     },
     {
@@ -287,8 +287,8 @@
       "spaceId": "f1-arena",
       "yawDeg": 180,
       "at": [
-        16,
-        35.6
+        23,
+        49.6
       ]
     },
     {
@@ -298,8 +298,8 @@
       "spaceId": "f1-arena",
       "yawDeg": 90,
       "at": [
-        21.4,
-        30.2
+        28.4,
+        44.2
       ]
     },
     {
@@ -309,8 +309,8 @@
       "spaceId": "f1-arena",
       "yawDeg": 270,
       "at": [
-        14.6,
-        30.2
+        21.6,
+        44.2
       ]
     },
     {
@@ -320,8 +320,8 @@
       "spaceId": "f1-arena",
       "yawDeg": 180,
       "at": [
-        18,
-        35
+        25,
+        49
       ]
     },
     {
@@ -331,8 +331,8 @@
       "spaceId": "f1-workshop",
       "yawDeg": 180,
       "at": [
-        10.5,
-        21.4
+        17.5,
+        28.4
       ]
     },
     {
@@ -342,8 +342,8 @@
       "spaceId": "f1-workshop",
       "yawDeg": 0,
       "at": [
-        10.5,
-        14.6
+        17.5,
+        21.6
       ]
     },
     {
@@ -353,8 +353,8 @@
       "spaceId": "f1-workshop",
       "yawDeg": 270,
       "at": [
-        8.2,
-        20.6
+        15.2,
+        27.6
       ]
     },
     {
@@ -364,8 +364,8 @@
       "spaceId": "f1-workshop",
       "yawDeg": 270,
       "at": [
-        7.8,
-        14.6
+        14.8,
+        21.6
       ]
     },
     {
@@ -376,7 +376,7 @@
       "yawDeg": 180,
       "at": [
         5,
-        21.3
+        28.3
       ]
     },
     {
@@ -387,7 +387,7 @@
       "yawDeg": 270,
       "at": [
         1.4,
-        15
+        22
       ]
     },
     {
@@ -398,7 +398,7 @@
       "yawDeg": 270,
       "at": [
         0.8,
-        21.3
+        28.3
       ]
     },
     {
@@ -409,7 +409,7 @@
       "yawDeg": 270,
       "at": [
         6,
-        14.6
+        21.6
       ]
     },
     {
@@ -420,7 +420,183 @@
       "yawDeg": 270,
       "at": [
         1,
-        18
+        25
+      ]
+    },
+    {
+      "id": "back-room-cab-0",
+      "furnishingId": "game-stapler-timing",
+      "floorId": "f1-hall",
+      "spaceId": "f1-back-room",
+      "yawDeg": 270,
+      "at": [
+        21.6,
+        12.4
+      ]
+    },
+    {
+      "id": "back-room-plant-0",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-back-room",
+      "yawDeg": 0,
+      "at": [
+        21.6,
+        7.7
+      ]
+    },
+    {
+      "id": "board-plant-0",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-board",
+      "yawDeg": 0,
+      "at": [
+        42.3,
+        21.6
+      ]
+    },
+    {
+      "id": "training-plant-0",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-training",
+      "yawDeg": 0,
+      "at": [
+        28.4,
+        42.3
+      ]
+    },
+    {
+      "id": "lab-plant-0",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-lab",
+      "yawDeg": 0,
+      "at": [
+        7.7,
+        28.4
+      ]
+    },
+    {
+      "id": "back-room-cab-1",
+      "furnishingId": "game-stapler-timing",
+      "floorId": "f1-hall",
+      "spaceId": "f1-back-room",
+      "yawDeg": 90,
+      "at": [
+        28.4,
+        12.4
+      ]
+    },
+    {
+      "id": "back-room-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-back-room",
+      "yawDeg": 0,
+      "at": [
+        28.4,
+        7.7
+      ]
+    },
+    {
+      "id": "board-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-board",
+      "yawDeg": 0,
+      "at": [
+        42.3,
+        28.4
+      ]
+    },
+    {
+      "id": "training-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-training",
+      "yawDeg": 0,
+      "at": [
+        21.6,
+        42.3
+      ]
+    },
+    {
+      "id": "lab-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-lab",
+      "yawDeg": 0,
+      "at": [
+        7.7,
+        21.6
+      ]
+    },
+    {
+      "id": "board-table-a",
+      "furnishingId": "conference-table",
+      "floorId": "f1-hall",
+      "spaceId": "f1-board",
+      "yawDeg": 90,
+      "at": [
+        41.2,
+        22.7
+      ]
+    },
+    {
+      "id": "board-table-b",
+      "furnishingId": "conference-table",
+      "floorId": "f1-hall",
+      "spaceId": "f1-board",
+      "yawDeg": 90,
+      "at": [
+        41.2,
+        27.3
+      ]
+    },
+    {
+      "id": "training-bunting-a",
+      "furnishingId": "bunting",
+      "floorId": "f1-hall",
+      "spaceId": "f1-training",
+      "yawDeg": 180,
+      "at": [
+        27.25,
+        41.6
+      ]
+    },
+    {
+      "id": "training-bunting-b",
+      "furnishingId": "bunting",
+      "floorId": "f1-hall",
+      "spaceId": "f1-training",
+      "yawDeg": 180,
+      "at": [
+        22.75,
+        41.6
+      ]
+    },
+    {
+      "id": "lab-desk-a",
+      "furnishingId": "desk",
+      "floorId": "f1-hall",
+      "spaceId": "f1-lab",
+      "yawDeg": 270,
+      "at": [
+        12.2,
+        28.2
+      ]
+    },
+    {
+      "id": "lab-desk-b",
+      "furnishingId": "desk",
+      "floorId": "f1-hall",
+      "spaceId": "f1-lab",
+      "yawDeg": 90,
+      "at": [
+        12.2,
+        21.8
       ]
     }
   ]

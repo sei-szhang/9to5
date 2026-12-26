@@ -12,7 +12,7 @@ what the player does, meets and learns; the files in `content/themed/<name>/` ca
 | [Storm Lodge](themed/storm-lodge.md)                                   | `content/themed/storm-lodge/`          | Draft for review                   |
 | [Traditional office proposals](themed/traditional-office-proposals.md) | two of six, to be chosen               | Draft for review                   |
 | [Challenge worlds](challenge/challenge-worlds.md)                      | `content/challenge/<name>/`            | Built                              |
-| [Video Game Trivia Challenge](challenge/video-game-trivia.md)          | `content/challenge/video-game-trivia/` | Built                              |
+| [Video Game 1](challenge/video-game-trivia.md)                         | `content/challenge/video-game-trivia/` | Built                              |
 | [Sports 1](challenge/sports-1.md)                                      | `content/challenge/sports-1/`          | Draft for review                   |
 | [Cinema 1](challenge/cinema-1.md)                                      | `content/challenge/cinema-1/`          | Draft for review                   |
 | [Culinary 1](challenge/culinary-1.md)                                  | `content/challenge/culinary-1/`        | Draft for review                   |

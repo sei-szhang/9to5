@@ -2,7 +2,7 @@
 
 - **Status:** built (SCR-1630, four paths SCR-1670). A brief for writing one with an AI is in
   [challenge-brief.md](../challenge-brief.md).
-- **First world:** [Video Game Trivia Challenge](video-game-trivia.md). This page holds what every
+- **First world:** [Video Game 1](video-game-trivia.md). This page holds what every
   Challenge world shares; each world has a design of its own beside it.
 - **Folder:** `content/challenge/<name>/`, shown under the **Challenge** filter.
 
@@ -80,8 +80,8 @@ AI gets trivia wrong, and a wrong answer key costs a player a life. No question 
 
 ## Proposed: longer trivia paths
 
-**Draft for review, not built.** [Sports 1](sports-1.md), [Cinema 1](cinema-1.md) and
-[Culinary 1](culinary-1.md) are designed to this shape. Everything not listed here stays as above.
+[Video Game 1](video-game-trivia.md) is built to this shape. [Sports 1](sports-1.md),
+[Cinema 1](cinema-1.md) and [Culinary 1](culinary-1.md) are drafts for review, not built. Everything not listed here stays as above.
 
 - A path is **three rooms of three NPCs**, with a locked door between one room and the next. Rooms
   one and two hold quiz NPCs only. Room three holds two quiz NPCs and the master, and the trophy.

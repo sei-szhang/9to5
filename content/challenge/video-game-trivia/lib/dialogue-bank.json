@@ -143,7 +143,7 @@
       "lines": [
         {
           "id": "line-1",
-          "text": "Answer the other three first."
+          "text": "Answer the others first."
         }
       ]
     },
@@ -188,6 +188,226 @@
         {
           "id": "line-1",
           "text": "Good to know."
+        }
+      ]
+    },
+    {
+      "id": "gil-ambient",
+      "personId": "gil",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Press play on tape."
+        }
+      ]
+    },
+    {
+      "id": "hazel-ambient",
+      "personId": "hazel",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Pick a side. Any side."
+        }
+      ]
+    },
+    {
+      "id": "omar-ambient",
+      "personId": "omar",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I have a cable for that."
+        }
+      ]
+    },
+    {
+      "id": "penny-ambient",
+      "personId": "penny",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "One more coin, one more go."
+        }
+      ]
+    },
+    {
+      "id": "rico-ambient",
+      "personId": "rico",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Hold the pedal down."
+        }
+      ]
+    },
+    {
+      "id": "yuki-ambient",
+      "personId": "yuki",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Save before you ask."
+        }
+      ]
+    },
+    {
+      "id": "garth-ambient",
+      "personId": "garth",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Choose your words."
+        }
+      ]
+    },
+    {
+      "id": "wren-ambient",
+      "personId": "wren",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Use rubber chicken on door."
+        }
+      ]
+    },
+    {
+      "id": "tamsin-ambient",
+      "personId": "tamsin",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Gentle. It bites."
+        }
+      ]
+    },
+    {
+      "id": "kofi-ambient",
+      "personId": "kofi",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I took the long way here."
+        }
+      ]
+    },
+    {
+      "id": "dana-ambient",
+      "personId": "dana",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Best of one."
+        }
+      ]
+    },
+    {
+      "id": "enzo-ambient",
+      "personId": "enzo",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Brake late."
+        }
+      ]
+    },
+    {
+      "id": "morgan-ambient",
+      "personId": "morgan",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Did you hear that?"
+        }
+      ]
+    },
+    {
+      "id": "priya-ambient",
+      "personId": "priya",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Good game. Next game."
+        }
+      ]
+    },
+    {
+      "id": "silas-ambient",
+      "personId": "silas",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "You never saw me."
+        }
+      ]
+    },
+    {
+      "id": "ingrid-ambient",
+      "personId": "ingrid",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "One more turn."
+        }
+      ]
+    },
+    {
+      "id": "jojo-ambient",
+      "personId": "jojo",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Feel the count."
+        }
+      ]
+    },
+    {
+      "id": "amir-ambient",
+      "personId": "amir",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Two stops left."
+        }
+      ]
+    },
+    {
+      "id": "bea-ambient",
+      "personId": "bea",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Shelter first."
+        }
+      ]
+    },
+    {
+      "id": "cyrus-ambient",
+      "personId": "cyrus",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "No spoilers."
         }
       ]
     }

@@ -422,7 +422,11 @@ No task can lose PP, so new players are never punished for trying.
 
 Task Help Request is ready every 2 hours.
 
-**Reputation check.** Six answers come before the end of Thursday: work talks with Gus, Nell and Bea, and an opinion in each of the three main meetings. With Juno, a player who picks the safest answer in all six ends Thursday at 50 or more about 99% of the time. Middle answers get there about 75% of the time, and bold ones about a third of the time. Milo starts lower and Kit higher. Thursday also passes without Reputation.
+**Reputation swings.** Winifred’s answers move Reputation twice as far as other people’s work talks,
+and Bea’s one and a half times as far, both ways.
+
+**Reputation check.** Six answers come before the end of Thursday: work talks with Gus, Nell and Bea, and an opinion in each of the three main meetings. With Juno, a player who picks the safest answer in all six ends Thursday at 50 or more about 99% of the time. Middle answers get there about 75% of the time, and bold ones about a third of the time. Milo starts lower and Kit higher. Thursday also passes without Reputation. These shares were worked out before Bea’s and Winifred’s
+reputation swings were widened (SCR-1801): safe answers now gain more, and bold ones vary more.
 
 ## Features it relies on
 

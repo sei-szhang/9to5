@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import type { LlmMessage } from "../core";
 import { askAssistant, type AiContext, type AiLine } from "./ai-chat";
 import { HOW_AM_I_DOING, stampOf } from "./llm-context";
-import { CloseButton, logoUrl as gameLogo } from "../ui";
+import { CloseButton, logoUrl as gameLogo, off } from "../ui";
 
 export type { AiContext, AiLine };
 
@@ -127,17 +127,13 @@ function AppTile(props: {
   readonly onOpen: (app: string) => void;
 }): JSX.Element {
   const a = props.app;
-  const [told, setTold] = useState(false);
   return (
     <button
       type="button"
       class="computer__app"
-      // Not `disabled`: a tap has to reach it to show the reason.
-      aria-disabled={a.blocked !== undefined}
-      title={a.blocked}
+      {...off(a.blocked)}
       onClick={() => {
-        if (a.blocked !== undefined) setTold(true);
-        else props.onOpen(a.id);
+        props.onOpen(a.id);
       }}
     >
       <span
@@ -149,11 +145,6 @@ function AppTile(props: {
       </span>
       {a.label}
       {a.badge ? <span class="computer__app-badge">{a.badge}</span> : null}
-      {told && a.blocked !== undefined ? (
-        <small class="computer__app-why" role="status">
-          {a.blocked}
-        </small>
-      ) : null}
     </button>
   );
 }
@@ -186,8 +177,8 @@ function Desktop(props: {
         <button
           type="button"
           class="computer__app"
-          disabled={!chatOk}
-          title={chatOk ? "Chat with the AI" : "No LLM is set up. Add one in Settings."}
+          title="Chat with the AI"
+          {...off(!chatOk && "No LLM is set up. Add one in Settings.")}
           onClick={() => {
             props.onOpen("chat");
           }}

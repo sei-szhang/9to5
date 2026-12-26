@@ -8,7 +8,7 @@ import {
   toMinimap,
   type MinimapTransform,
 } from "../render";
-import { MapLegend, type MapSymbol } from "../ui";
+import { MapLegend, type MapSymbol, off } from "../ui";
 import { mapLegend } from "./perks-in-play";
 import { AppWindow } from "./AppWindow";
 import { roomAt, type FloorModel, type RoomInfo } from "../world";
@@ -455,7 +455,7 @@ function SearchResults(props: {
         <li key={`${hit.floorId}/${hit.room.id}`}>
           <button
             type="button"
-            disabled={!props.discovered(hit.floorId)}
+            {...off(!props.discovered(hit.floorId) && "Not discovered yet.")}
             onMouseEnter={() => {
               props.onShow(hit);
             }}

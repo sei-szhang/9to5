@@ -14,6 +14,7 @@ import { menuPlayer } from "../menu/menu-player";
 import { soundPrompts, withSoundList } from "./sound-list";
 import { formatKB } from "./WorldTable";
 import { makeZip } from "./zip";
+import { off } from "../../ui";
 
 interface Props {
   /** The audio bank's path. */
@@ -60,7 +61,7 @@ function ListButton(props: Props & { readonly has: boolean }): JSX.Element {
     <button
       type="button"
       class="ui-button"
-      disabled={props.readOnly}
+      {...off(props.readOnly && "This world cannot be changed. Copy it first.")}
       onClick={() => {
         for (const [name, text] of withSoundList(props.files)) props.onChange(name, text);
       }}
@@ -169,7 +170,7 @@ async function placeAll(props: Props, files: FileList): Promise<string> {
 function FilePicker(props: {
   readonly label: string;
   readonly multiple?: boolean;
-  readonly disabled: boolean;
+  readonly why?: string | false | undefined;
   readonly testId: string;
   readonly onFiles: (files: FileList) => Promise<void>;
 }): JSX.Element {
@@ -179,7 +180,7 @@ function FilePicker(props: {
       <button
         type="button"
         class="ui-button"
-        disabled={props.disabled}
+        {...off(props.why)}
         onClick={() => {
           input.current?.click();
         }}
@@ -249,7 +250,7 @@ function ClipRow(props: {
         <button
           type="button"
           class="ui-button"
-          disabled={!bytes}
+          {...off(!bytes && "No file yet.")}
           aria-label={`${on ? "Stop" : "Play"} ${props.label}`}
           onClick={() => {
             if (bytes) preview.toggle(props, bytes);
@@ -395,7 +396,7 @@ export function AudioBankPreview(props: Props): JSX.Element {
       <FilePicker
         label="Choose file"
         testId={`audio-${c.id}`}
-        disabled={props.readOnly}
+        why={props.readOnly && "This world cannot be changed. Copy it first."}
         onFiles={async (files) => {
           const file = files[0];
           if (!file) return;
@@ -413,7 +414,10 @@ export function AudioBankPreview(props: Props): JSX.Element {
           label="Add audio files"
           multiple
           testId="add-audio"
-          disabled={props.readOnly || clips.length === 0}
+          why={
+            (props.readOnly && "This world cannot be changed. Copy it first.") ||
+            (clips.length === 0 && "Make the sound list first.")
+          }
           onFiles={async (files) => {
             setNote(await placeAll(props, files));
           }}
@@ -471,7 +475,7 @@ export function SoundAiPane(props: Props): JSX.Element {
         <button
           type="button"
           class="ui-button"
-          disabled={clips.length === 0}
+          {...off(clips.length === 0 && "Make the sound list first.")}
           onClick={() => {
             void navigator.clipboard.writeText(text).then(
               () => {
@@ -489,7 +493,7 @@ export function SoundAiPane(props: Props): JSX.Element {
         <button
           type="button"
           class="ui-button"
-          disabled={clips.length === 0}
+          {...off(clips.length === 0 && "Make the sound list first.")}
           onClick={() => {
             const data = new TextEncoder().encode(text);
             const zip = makeZip([{ path: "SOUNDS.md", data }]);

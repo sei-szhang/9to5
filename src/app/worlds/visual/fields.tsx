@@ -3,6 +3,7 @@
  * slider and a text. Each shows the value it is given and reports the new one.
  */
 import type { JSX } from "preact";
+import { off } from "../../../ui";
 
 const capital = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -24,7 +25,7 @@ export function ChoiceField<T extends string>(props: {
             type="button"
             class={`ui-button ui-button--small${props.value === o ? " vis-choice--on" : ""}`}
             aria-pressed={props.value === o}
-            disabled={props.disabled}
+            {...off(props.disabled && "This world cannot be changed. Copy it first.")}
             onClick={() => {
               props.onChange(o);
             }}
@@ -67,7 +68,7 @@ export function ColorField(props: {
             style={{ background: c }}
             aria-label={`${props.label} ${c}`}
             aria-pressed={props.value.toLowerCase() === c}
-            disabled={props.disabled}
+            {...off(props.disabled && "This world cannot be changed. Copy it first.")}
             onClick={() => {
               props.onChange(c);
             }}

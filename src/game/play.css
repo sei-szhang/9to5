@@ -556,13 +556,6 @@
   color: var(--color-ink-muted);
   cursor: not-allowed;
 }
-/* The reason reads across the row, not squeezed into the tile. */
-.computer__app-why {
-  width: max-content;
-  max-width: 20rem;
-  font-size: var(--text-xs);
-  line-height: 1.2;
-}
 /* A short screen: smaller icons, so all three rows of the desktop show. */
 @media (max-height: 700px) {
   .computer__desktop .computer__app {

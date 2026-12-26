@@ -9,7 +9,7 @@ import {
   type WorkWeekRun,
 } from "../workweek";
 import { useRun } from "./ww-hooks";
-import { CloseButton, HoldButton } from "../ui";
+import { CloseButton, HoldButton, off } from "../ui";
 
 /** The calendar's time span: 09:00 to 17:00. */
 const DAY_FROM = 9 * 60;
@@ -270,8 +270,7 @@ export function MeetingCard(props: {
           <button
             type="button"
             class="computer__button ww-cal__teleport"
-            disabled={!teleport.ok}
-            title={teleport.ok ? undefined : teleport.message}
+            {...off(!teleport.ok && teleport.message)}
             onClick={() => {
               setError(onTeleport(m.id));
             }}

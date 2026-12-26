@@ -3,6 +3,7 @@ import { useEffect, useState } from "preact/hooks";
 import type { Settings } from "../../core";
 import type { AppServices } from "../composition-root";
 import { menuPlayer, TRACKS } from "./menu-player";
+import { off } from "../../ui";
 
 const ICONS = {
   previous: "M7 6h2v12H7zM19 6v12l-9-6z",
@@ -31,7 +32,7 @@ function Key(props: {
       aria-label={props.label}
       title={props.label}
       aria-pressed={props.pressed}
-      disabled={props.disabled}
+      {...off(props.disabled && "Off while you listen to the sounds here.")}
       onClick={props.onClick}
     >
       <svg viewBox="0 0 24 24" aria-hidden="true">

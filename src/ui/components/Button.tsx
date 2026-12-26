@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes, ComponentChildren, JSX } from "preact";
+import { off } from "../why";
 
 /** What a press does, which sets the color (doc 09 §3). */
 export type ButtonVariant =
@@ -10,6 +11,8 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes, "size"> {
   readonly small?: boolean;
   /** Shows a spinner and disables the button. */
   readonly busy?: boolean;
+  /** Why the button is off: it shows grayed, and says so when pressed. */
+  readonly why?: string | false | undefined;
   readonly children?: ComponentChildren;
 }
 
@@ -19,6 +22,7 @@ export function Button({
   small = false,
   busy = false,
   disabled,
+  why,
   type = "button",
   children,
   ...rest
@@ -31,7 +35,8 @@ export function Button({
       {...rest}
       type={type}
       class={classes}
-      disabled={Boolean(disabled) || busy}
+      disabled={busy || (!why && Boolean(disabled))}
+      {...off(why)}
       aria-busy={busy}
     >
       {busy ? <span class="ui-button__spinner" aria-hidden="true" /> : null}

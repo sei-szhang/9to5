@@ -823,3 +823,23 @@ kbd,
 .ui-infotip[data-open="true"] .ui-infotip__body {
   display: block;
 }
+
+/* A button that is off and says why when pressed (SCR-1731). */
+button[data-why]:not(.computer__app),
+button[data-why]:not(.computer__app):hover {
+  cursor: not-allowed;
+  opacity: 0.5;
+  filter: saturate(0.4);
+}
+.ui-why {
+  position: fixed;
+  z-index: 1000;
+  max-width: min(20rem, calc(100vw - 16px));
+  padding: var(--space-2) var(--space-3, 12px);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.25);
+}

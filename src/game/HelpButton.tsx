@@ -2,6 +2,7 @@ import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import type { WorkWeekRun } from "../workweek";
 import { useRun } from "./ww-hooks";
+import { off } from "../ui";
 
 /** Contextual Help button: a confirm dialog states the cost and the effect; one shared cooldown. */
 export function HelpButton(props: {
@@ -56,8 +57,8 @@ export function HelpButton(props: {
           type="button"
           class="computer__button ww-help"
           data-testid={i === 0 ? "help-button" : "help-button-spare"}
-          disabled={!props.active}
           title={props.effect}
+          {...off(!props.active && "Not available now.")}
           onClick={() => {
             setAsking(true);
           }}
@@ -71,8 +72,7 @@ export function HelpButton(props: {
           type="button"
           class="computer__button ww-help"
           data-testid="help-button-used"
-          disabled
-          title={`${label} is ready in ${hoursLeft(wait)}`}
+          {...off(`${label} is ready in ${hoursLeft(wait)}`)}
         >
           {label} (ready in {hoursLeft(wait)})
         </button>

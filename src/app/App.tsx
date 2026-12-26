@@ -1,7 +1,7 @@
-import { useMemo } from "preact/hooks";
+import { useEffect, useMemo } from "preact/hooks";
 import type { JSX } from "preact";
 import { useUiScaleStyle } from "../game";
-import { ModalHost, StatusArea } from "../ui";
+import { ModalHost, StatusArea, watchOff } from "../ui";
 import { WorldStorage } from "./worlds";
 import { AboutScreen } from "./about/AboutScreen";
 import type { AppServices } from "./composition-root";
@@ -45,6 +45,7 @@ export interface AppProps {
 /** App shell: screen header, the routed screen, status area and modal host. */
 export function App({ services, route, param, spikes }: AppProps): JSX.Element {
   useMenuMusic(services, route, param);
+  useEffect(() => watchOff(), []);
   const screen = useMemo(() => renderScreen(route, param, services, spikes), [route, param]);
   // Play mode is fullscreen, with its own pause menu instead of the header.
   const fullscreen = route === "play" && param !== undefined;

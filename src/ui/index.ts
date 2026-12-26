@@ -24,6 +24,7 @@ export { InfoTip } from "./components/InfoTip";
 export { ZoomImage } from "./components/ZoomImage";
 export { StatusArea } from "./components/StatusArea";
 export { dismissPopover, holdPopover } from "./popover";
+export { off, watchOff, type OffProps } from "./why";
 export { ModalHost } from "./components/ModalHost";
 export { StatusStore } from "./status-store";
 export { ModalStore } from "./modal-store";

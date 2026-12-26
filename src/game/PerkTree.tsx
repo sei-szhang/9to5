@@ -9,6 +9,7 @@ import {
 } from "../workweek";
 import { PerkTip } from "./PerkTip";
 import "./perks.css";
+import { off } from "../ui";
 
 /** Buying and equipping, in the lobby's Customize popup. */
 export interface PerkShopActions {
@@ -193,7 +194,7 @@ function Step(props: {
       class="perk__step"
       aria-label={owned ? `Disable ${perk.name}` : `Enable ${perk.name}`}
       title={owned ? `Disable ${perk.name}` : `Enable ${perk.name}`}
-      disabled={!owned && shop.ep < perk.cost}
+      {...off(!owned && shop.ep < perk.cost && "Not enough EP.")}
       onClick={() => {
         if (owned) shop.onRefund(perk);
         else shop.onBuy(perk);

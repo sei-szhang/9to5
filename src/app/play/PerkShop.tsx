@@ -1,7 +1,7 @@
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import { PerkTree } from "../../game";
-import { HelpMark } from "../../ui";
+import { HelpMark, off } from "../../ui";
 import {
   epCap,
   offeredPerks,
@@ -88,7 +88,7 @@ export function PerkShop(props: {
             type="button"
             class="ui-button"
             title="Disable every perk"
-            disabled={owned.size === 0}
+            {...off(owned.size === 0 && "No perk is enabled.")}
             onClick={() => {
               apply(refundAllPerks(progress));
             }}

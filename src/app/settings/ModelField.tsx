@@ -4,6 +4,22 @@ import type { Settings } from "../../core";
 import { Button, Field, TextInput } from "../../ui";
 import type { AppServices } from "../composition-root";
 
+function GetModels(props: {
+  readonly busy: boolean;
+  readonly endpoint: string;
+  readonly onClick: () => void;
+}): JSX.Element {
+  return (
+    <Button
+      busy={props.busy}
+      why={props.endpoint === "" && "Enter the endpoint first."}
+      onClick={props.onClick}
+    >
+      Get models
+    </Button>
+  );
+}
+
 /** The dropdown entry that swaps the dropdown for a text box. */
 const TYPE_A_NAME = "\u0000type";
 
@@ -81,9 +97,7 @@ export function ModelField({ services, draft, update }: ModelFieldProps): JSX.El
         )}
       </Field>
       <div class="button-row">
-        <Button busy={busy} disabled={draft.llm.endpoint === ""} onClick={() => void getModels()}>
-          Get models
-        </Button>
+        <GetModels busy={busy} endpoint={draft.llm.endpoint} onClick={() => void getModels()} />
         {typing ? (
           <Button
             variant="ghost"

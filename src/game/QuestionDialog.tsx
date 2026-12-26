@@ -11,7 +11,7 @@ import {
   type TriviaQuestion,
   type WorkWeekRun,
 } from "../workweek";
-import { CloseButton, HoldButton } from "../ui";
+import { CloseButton, HoldButton, off } from "../ui";
 import { onQuestion, type Question } from "./ask";
 import { BelowMinimumLine } from "./BelowMinimumLine";
 import { Character } from "./Character";
@@ -161,7 +161,8 @@ function Asked(props: {
           type="button"
           class={`computer__button ww-choice ${c.mark ?? ""}${c.out === true ? " is-out" : ""}`}
           data-testid={c.testId}
-          disabled={props.answered || c.out === true}
+          disabled={props.answered}
+          {...off(!props.answered && c.out === true && "Ruled out by your hint.")}
           onClick={() => {
             props.onPick(c.id);
           }}

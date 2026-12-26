@@ -51,7 +51,7 @@ collectible, and taking any trophy picks up the keepsakes of the finished paths.
 
 ### Score and the end
 
-Each right answer pays PP at once, so the PP record is the high score. Once a path's last question
+Each right answer pays PP at once, so the best PP is the high score. Once a path's last question
 is answered, its trophy can be taken: that ends the run and wins it, and the dialog says when other
 paths still have PP to earn. A run that ends on a miss keeps its PP but does not count as beaten.
 

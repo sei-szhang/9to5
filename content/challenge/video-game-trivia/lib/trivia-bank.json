@@ -531,32 +531,32 @@
       "categoryId": "arcade",
       "subcategoryId": "early-consoles",
       "difficulty": "easy",
-      "question": "Which company made the Atari 2600's rival console, the ColecoVision?",
+      "question": "Which robot accessory did Nintendo sell alongside the NES?",
       "choices": [
         {
           "id": "a",
-          "text": "Coleco"
+          "text": "R.O.B."
         },
         {
           "id": "b",
-          "text": "Mattel"
+          "text": "B.U.D."
         },
         {
           "id": "c",
-          "text": "Magnavox"
+          "text": "R.U.D.I."
         },
         {
           "id": "d",
-          "text": "Sega"
+          "text": "A.S.T.R.O."
         },
         {
           "id": "e",
-          "text": "Fairchild"
+          "text": "T.I.M."
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "ColecoVision is by Coleco.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/ColecoVision"
+      "explanation": "R.O.B., the Robotic Operating Buddy.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/R.O.B."
     },
     {
       "id": "handhelds-1",
@@ -863,7 +863,7 @@
         },
         {
           "id": "c",
-          "text": "Atari Falcon only"
+          "text": "Atari Falcon"
         },
         {
           "id": "d",
@@ -871,7 +871,7 @@
         },
         {
           "id": "e",
-          "text": "Atari TT only"
+          "text": "Atari TT"
         }
       ],
       "correctChoiceId": "a",
@@ -883,7 +883,7 @@
       "categoryId": "arcade",
       "subcategoryId": "home-computers",
       "difficulty": "medium",
-      "question": "Which Japanese Sharp computer of 1987 was known for near-arcade ports?",
+      "question": "Which Sharp home computer was released only in Japan in 1987?",
       "choices": [
         {
           "id": "a",
@@ -907,7 +907,7 @@
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "X68000.",
+      "explanation": "The X68000.",
       "sourceUrl": "https://en.wikipedia.org/wiki/X68000"
     },
     {
@@ -947,7 +947,7 @@
       "categoryId": "arcade",
       "subcategoryId": "sixteen-bit",
       "difficulty": "medium",
-      "question": "What was Sega's slogan advertising the Genesis processing speed?",
+      "question": "Which marketing term did Sega coin to suggest the Genesis was far faster than the Super NES?",
       "choices": [
         {
           "id": "a",
@@ -955,19 +955,19 @@
         },
         {
           "id": "b",
-          "text": "Power in your hands"
+          "text": "Turbo drive"
         },
         {
           "id": "c",
-          "text": "Play it loud"
+          "text": "Hyper mode"
         },
         {
           "id": "d",
-          "text": "Welcome to the next level only"
+          "text": "Mode 7"
         },
         {
           "id": "e",
-          "text": "Now you're playing with power"
+          "text": "Super FX"
         }
       ],
       "correctChoiceId": "a",
@@ -1107,7 +1107,7 @@
       "categoryId": "arcade",
       "subcategoryId": "sixteen-bit",
       "difficulty": "medium",
-      "question": "Which company released the 32-bit-era 3DO Interactive Multiplayer's first model?",
+      "question": "Which company released the first 3DO Interactive Multiplayer model, the FZ-1?",
       "choices": [
         {
           "id": "a",
@@ -1139,7 +1139,7 @@
       "categoryId": "arcade",
       "subcategoryId": "controllers",
       "difficulty": "medium",
-      "question": "What was the SNES light gun called?",
+      "question": "What was Nintendo's own light gun for the SNES called?",
       "choices": [
         {
           "id": "a",
@@ -1427,32 +1427,32 @@
       "categoryId": "arcade",
       "subcategoryId": "golden-age",
       "difficulty": "hard",
-      "question": "Which 1983 Atari vector arcade game was based on a 1977 film?",
+      "question": "Who was the programmer of the arcade game Joust (1982)?",
       "choices": [
         {
           "id": "a",
-          "text": "Star Wars"
+          "text": "Bill Pfutzenreuter"
         },
         {
           "id": "b",
-          "text": "Tron"
+          "text": "Larry DeMar"
         },
         {
           "id": "c",
-          "text": "Krull"
+          "text": "Eugene Jarvis"
         },
         {
           "id": "d",
-          "text": "Alien"
+          "text": "Sam Dicker"
         },
         {
           "id": "e",
-          "text": "Battlestar Galactica"
+          "text": "Noah Falstein"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Atari's Star Wars.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Star_Wars_(1983_video_game)"
+      "explanation": "Bill Pfutzenreuter.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Joust_(video_game)"
     },
     {
       "id": "golden-age-5",
@@ -1491,31 +1491,31 @@
       "categoryId": "arcade",
       "subcategoryId": "golden-age",
       "difficulty": "hard",
-      "question": "Which 1979 Namco shooter preceded Galaga?",
+      "question": "In which year did Namco release Galaxian, the shooter that Galaga followed?",
       "choices": [
         {
           "id": "a",
-          "text": "Galaxian"
+          "text": "1979"
         },
         {
           "id": "b",
-          "text": "Xevious"
+          "text": "1977"
         },
         {
           "id": "c",
-          "text": "Bosconian"
+          "text": "1978"
         },
         {
           "id": "d",
-          "text": "Rally-X"
+          "text": "1980"
         },
         {
           "id": "e",
-          "text": "Pac-Man"
+          "text": "1981"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Galaga followed Galaxian.",
+      "explanation": "1979.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Galaxian"
     },
     {
@@ -1555,7 +1555,7 @@
       "categoryId": "arcade",
       "subcategoryId": "arcade-sports",
       "difficulty": "hard",
-      "question": "Which 1989 Atari arcade driving game used filled 3D polygons and a stunt track?",
+      "question": "Which 1989 Atari arcade driving game used 3D polygons and had a stunt track?",
       "choices": [
         {
           "id": "a",
@@ -1587,31 +1587,31 @@
       "categoryId": "arcade",
       "subcategoryId": "arcade-sports",
       "difficulty": "hard",
-      "question": "Which 1987 Taito driving game has you chase criminals?",
+      "question": "In Taito's 1988 arcade game Chase H.Q., which car does the officer drive?",
       "choices": [
         {
           "id": "a",
-          "text": "Chase H.Q."
+          "text": "Porsche 928"
         },
         {
           "id": "b",
-          "text": "Road Blasters"
+          "text": "Ferrari Testarossa"
         },
         {
           "id": "c",
-          "text": "Turbo"
+          "text": "Lamborghini Countach"
         },
         {
           "id": "d",
-          "text": "Super Sprint"
+          "text": "Chevrolet Corvette"
         },
         {
           "id": "e",
-          "text": "Continental Circus"
+          "text": "Nissan 300ZX"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Chase H.Q.",
+      "explanation": "A black Porsche 928.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Chase_H.Q."
     },
     {
@@ -1703,7 +1703,7 @@
         },
         {
           "id": "e",
-          "text": "Championship Sprint only"
+          "text": "Badlands"
         }
       ],
       "correctChoiceId": "a",
@@ -1715,11 +1715,11 @@
       "categoryId": "arcade",
       "subcategoryId": "arcade-makers",
       "difficulty": "hard",
-      "question": "Who founded Atari together with Ted Dabney?",
+      "question": "Who founded Atari together with Nolan Bushnell?",
       "choices": [
         {
           "id": "a",
-          "text": "Nolan Bushnell"
+          "text": "Ted Dabney"
         },
         {
           "id": "b",
@@ -1735,7 +1735,7 @@
         },
         {
           "id": "e",
-          "text": "Warren Robinett"
+          "text": "Steve Bristow"
         }
       ],
       "correctChoiceId": "a",
@@ -1747,7 +1747,7 @@
       "categoryId": "arcade",
       "subcategoryId": "arcade-makers",
       "difficulty": "hard",
-      "question": "Who is known as the \"father of video games\" for designing the Magnavox Odyssey?",
+      "question": "Who is known as the \"father of video games\" and built the \"Brown Box\" prototype?",
       "choices": [
         {
           "id": "a",
@@ -1779,31 +1779,31 @@
       "categoryId": "arcade",
       "subcategoryId": "arcade-makers",
       "difficulty": "hard",
-      "question": "Who designed Donkey Kong?",
+      "question": "Which Nintendo engineer produced the arcade game Donkey Kong and worked on its design with Shigeru Miyamoto?",
       "choices": [
         {
           "id": "a",
-          "text": "Shigeru Miyamoto"
-        },
-        {
-          "id": "b",
           "text": "Gunpei Yokoi"
         },
         {
-          "id": "c",
+          "id": "b",
           "text": "Masayuki Uemura"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "Genyo Takeda"
         },
         {
-          "id": "e",
+          "id": "d",
           "text": "Satoru Iwata"
+        },
+        {
+          "id": "e",
+          "text": "Hiroshi Yamauchi"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Miyamoto.",
+      "explanation": "Yokoi was the producer.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Donkey_Kong_(1981_video_game)"
     },
     {
@@ -1875,7 +1875,7 @@
       "categoryId": "arcade",
       "subcategoryId": "arcade-makers",
       "difficulty": "hard",
-      "question": "Who created Centipede with Donna Bailey?",
+      "question": "Who created Centipede with Dona Bailey?",
       "choices": [
         {
           "id": "a",
@@ -2519,7 +2519,7 @@
       "choices": [
         {
           "id": "a",
-          "text": "Atlus (P-Studio)"
+          "text": "Atlus"
         },
         {
           "id": "b",
@@ -2539,7 +2539,7 @@
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Atlus P-Studio.",
+      "explanation": "Atlus.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Persona_5"
     },
     {
@@ -2547,32 +2547,32 @@
       "categoryId": "quest",
       "subcategoryId": "jrpg",
       "difficulty": "medium",
-      "question": "Which series features the Phantom Thieves of Hearts?",
+      "question": "In Chrono Trigger, what is the name of the silent hero?",
       "choices": [
         {
           "id": "a",
-          "text": "Persona"
+          "text": "Crono"
         },
         {
           "id": "b",
-          "text": "Tales of"
+          "text": "Serge"
         },
         {
           "id": "c",
-          "text": "Trails"
+          "text": "Fei"
         },
         {
           "id": "d",
-          "text": "Xenoblade"
+          "text": "Randi"
         },
         {
           "id": "e",
-          "text": "Ys"
+          "text": "Ryu"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Persona 5.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Persona_5"
+      "explanation": "The protagonist is Crono.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Chrono_Trigger"
     },
     {
       "id": "jrpg-4",
@@ -2695,7 +2695,7 @@
         },
         {
           "id": "e",
-          "text": "Interplay Studios only"
+          "text": "Westwood Studios"
         }
       ],
       "correctChoiceId": "a",
@@ -2739,7 +2739,7 @@
       "categoryId": "quest",
       "subcategoryId": "western-rpg",
       "difficulty": "medium",
-      "question": "In Dragon Age: Origins, what is the order the hero joins?",
+      "question": "In Dragon Age: Origins, which order does the hero join?",
       "choices": [
         {
           "id": "a",
@@ -2956,7 +2956,7 @@
       ],
       "correctChoiceId": "a",
       "explanation": "George.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/George_Stobbart"
+      "sourceUrl": "https://en.wikipedia.org/wiki/Broken_Sword"
     },
     {
       "id": "point-click-4",
@@ -3059,32 +3059,32 @@
       "categoryId": "quest",
       "subcategoryId": "monsters",
       "difficulty": "hard",
-      "question": "What is the Pokédex number of Pikachu?",
+      "question": "Under what working title did Satoshi Tajiri first pitch Pokémon to Nintendo?",
       "choices": [
         {
           "id": "a",
-          "text": "25"
+          "text": "Capsule Monsters"
         },
         {
           "id": "b",
-          "text": "1"
+          "text": "Pocket Creatures"
         },
         {
           "id": "c",
-          "text": "151"
+          "text": "Bug Hunters"
         },
         {
           "id": "d",
-          "text": "133"
+          "text": "Monster Link"
         },
         {
           "id": "e",
-          "text": "39"
+          "text": "Card Beasts"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "No. 025.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Pikachu"
+      "explanation": "Tajiri's concept was Capsule Monsters before it became Pocket Monsters.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Red,_Blue,_and_Yellow"
     },
     {
       "id": "monsters-2",
@@ -3123,31 +3123,31 @@
       "categoryId": "quest",
       "subcategoryId": "monsters",
       "difficulty": "hard",
-      "question": "In Dragon Quest V, what can the hero recruit?",
+      "question": "How many monsters can be recruited in the Super Famicom version of Dragon Quest V?",
       "choices": [
         {
           "id": "a",
-          "text": "Monsters"
+          "text": "40"
         },
         {
           "id": "b",
-          "text": "Espers"
+          "text": "20"
         },
         {
           "id": "c",
-          "text": "Personas"
+          "text": "60"
         },
         {
           "id": "d",
-          "text": "Summons"
+          "text": "80"
         },
         {
           "id": "e",
-          "text": "Guardians"
+          "text": "151"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Monsters join the party.",
+      "explanation": "The Super Famicom version has 40.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Dragon_Quest_V"
     },
     {
@@ -3251,32 +3251,32 @@
       "categoryId": "quest",
       "subcategoryId": "open-worlds",
       "difficulty": "hard",
-      "question": "What is the fictional city of Grand Theft Auto III?",
+      "question": "Under what name was the studio that made Grand Theft Auto III trading before it became Rockstar North?",
       "choices": [
         {
           "id": "a",
-          "text": "Liberty City"
+          "text": "DMA Design"
         },
         {
           "id": "b",
-          "text": "Vice City"
+          "text": "Reflections"
         },
         {
           "id": "c",
-          "text": "San Andreas"
+          "text": "Angel Studios"
         },
         {
           "id": "d",
-          "text": "Los Santos"
+          "text": "Tarantula Studios"
         },
         {
           "id": "e",
-          "text": "Carcer City"
+          "text": "Mobius Entertainment"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Liberty City.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_III"
+      "explanation": "DMA Design was renamed Rockstar North in 2002.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Rockstar_North"
     },
     {
       "id": "open-worlds-2",
@@ -3379,31 +3379,31 @@
       "categoryId": "quest",
       "subcategoryId": "open-worlds",
       "difficulty": "hard",
-      "question": "In Death Stranding, what does the hero Sam mainly do?",
+      "question": "In Death Stranding, what is the name of the network Sam connects cities to?",
       "choices": [
         {
           "id": "a",
-          "text": "Deliver cargo"
+          "text": "The Chiral Network"
         },
         {
           "id": "b",
-          "text": "Hunt beasts"
+          "text": "The Odradek Network"
         },
         {
           "id": "c",
-          "text": "Solve murders"
+          "text": "The Beach Network"
         },
         {
           "id": "d",
-          "text": "Run a farm"
+          "text": "The Timefall Grid"
         },
         {
           "id": "e",
-          "text": "Race cars"
+          "text": "The Bridge Web"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Sam is a porter.",
+      "explanation": "The Chiral Network.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Death_Stranding"
     },
     {
@@ -3443,32 +3443,32 @@
       "categoryId": "quest",
       "subcategoryId": "quest-makers",
       "difficulty": "hard",
-      "question": "Which studio did Hidetaka Miyazaki direct Dark Souls at?",
+      "question": "Who produced Gabriel Knight: Sins of the Fathers and composed its music?",
       "choices": [
         {
           "id": "a",
-          "text": "FromSoftware"
+          "text": "Robert Holmes"
         },
         {
           "id": "b",
-          "text": "Capcom"
+          "text": "Bill Crow"
         },
         {
           "id": "c",
-          "text": "Team Ninja"
+          "text": "Michael Land"
         },
         {
           "id": "d",
-          "text": "PlatinumGames"
+          "text": "Mark Seibert"
         },
         {
           "id": "e",
-          "text": "Level-5"
+          "text": "Peter McConnell"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "FromSoftware.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Dark_Souls_(video_game)"
+      "explanation": "Robert Holmes.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Gabriel_Knight:_Sins_of_the_Fathers"
     },
     {
       "id": "quest-makers-2",
@@ -3507,7 +3507,7 @@
       "categoryId": "quest",
       "subcategoryId": "quest-makers",
       "difficulty": "hard",
-      "question": "Who designed EarthBound (Mother 2)?",
+      "question": "Who wrote and directed EarthBound (Mother 2)?",
       "choices": [
         {
           "id": "a",
@@ -3795,32 +3795,32 @@
       "categoryId": "action",
       "subcategoryId": "platformers",
       "difficulty": "easy",
-      "question": "What is the name of the boy hero of the Commander Keen games?",
+      "question": "What kind of animal is the thief Sly Cooper?",
       "choices": [
         {
           "id": "a",
-          "text": "Billy Blaze"
+          "text": "A raccoon"
         },
         {
           "id": "b",
-          "text": "Duke Nukem"
+          "text": "A fox"
         },
         {
           "id": "c",
-          "text": "Jazz Jackrabbit"
+          "text": "A cat"
         },
         {
           "id": "d",
-          "text": "Cosmo"
+          "text": "A wolf"
         },
         {
           "id": "e",
-          "text": "Max Payne"
+          "text": "A badger"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Billy Blaze.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Commander_Keen"
+      "explanation": "A raccoon.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sly_Cooper"
     },
     {
       "id": "action-1",
@@ -4243,64 +4243,64 @@
       "categoryId": "action",
       "subcategoryId": "fighting",
       "difficulty": "medium",
-      "question": "Which SNK series is known as The King of what?",
+      "question": "Which artist created the Guilty Gear series?",
       "choices": [
         {
           "id": "a",
-          "text": "Fighters"
+          "text": "Daisuke Ishiwatari"
         },
         {
           "id": "b",
-          "text": "Fighting"
+          "text": "Toshimichi Mori"
         },
         {
           "id": "c",
-          "text": "Iron"
+          "text": "Akira Yasuda"
         },
         {
           "id": "d",
-          "text": "Dragons"
+          "text": "Shinkiro"
         },
         {
           "id": "e",
-          "text": "Masters"
+          "text": "Daigo Ikeno"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "The King of Fighters.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/The_King_of_Fighters"
+      "explanation": "Daisuke Ishiwatari.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Guilty_Gear"
     },
     {
       "id": "fighting-3",
       "categoryId": "action",
       "subcategoryId": "fighting",
       "difficulty": "medium",
-      "question": "Which Soul series weapon fighter began as Soul Edge?",
+      "question": "Which Sega series, begun in 1993, was an early 3D fighting game?",
       "choices": [
         {
           "id": "a",
-          "text": "Soulcalibur"
+          "text": "Virtua Fighter"
         },
         {
           "id": "b",
-          "text": "Bushido Blade"
+          "text": "Tekken"
         },
         {
           "id": "c",
-          "text": "Samurai Shodown"
+          "text": "Battle Arena Toshinden"
         },
         {
           "id": "d",
-          "text": "Toshinden"
+          "text": "Fighting Vipers"
         },
         {
           "id": "e",
-          "text": "Last Blade"
+          "text": "Soul Edge"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Soul Edge led to Soulcalibur.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Soul_Edge"
+      "explanation": "Virtua Fighter.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Virtua_Fighter"
     },
     {
       "id": "fighting-4",
@@ -4339,31 +4339,31 @@
       "categoryId": "action",
       "subcategoryId": "fighting",
       "difficulty": "medium",
-      "question": "Which company created Dead or Alive?",
+      "question": "Who created the Dead or Alive series?",
       "choices": [
         {
           "id": "a",
-          "text": "Tecmo (Team Ninja)"
+          "text": "Tomonobu Itagaki"
         },
         {
           "id": "b",
-          "text": "Sega AM2"
+          "text": "Katsuhiro Harada"
         },
         {
           "id": "c",
-          "text": "Namco"
+          "text": "Yu Suzuki"
         },
         {
           "id": "d",
-          "text": "Capcom"
+          "text": "Yoshinori Ono"
         },
         {
           "id": "e",
-          "text": "SNK"
+          "text": "Masahiro Sakurai"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Tecmo.",
+      "explanation": "Tomonobu Itagaki.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Dead_or_Alive_(franchise)"
     },
     {
@@ -4883,31 +4883,31 @@
       "categoryId": "action",
       "subcategoryId": "sports-games",
       "difficulty": "hard",
-      "question": "Which Sports Interactive series lets you manage a football club?",
+      "question": "Under what name did Sports Interactive's football management series begin in 1992?",
       "choices": [
         {
           "id": "a",
-          "text": "Football Manager"
+          "text": "Championship Manager"
         },
         {
           "id": "b",
-          "text": "Pro Evolution Soccer"
+          "text": "Premier Manager"
         },
         {
           "id": "c",
-          "text": "Kick Off"
+          "text": "LMA Manager"
         },
         {
           "id": "d",
-          "text": "Sensible World of Soccer"
+          "text": "Total Club Manager"
         },
         {
           "id": "e",
-          "text": "LMA Manager"
+          "text": "Ultimate Soccer Manager"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Football Manager.",
+      "explanation": "It began as Championship Manager.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Football_Manager"
     },
     {
@@ -4915,31 +4915,31 @@
       "categoryId": "action",
       "subcategoryId": "sports-games",
       "difficulty": "hard",
-      "question": "Which British studio created Sensible Soccer?",
+      "question": "Who created the Sensible Soccer series?",
       "choices": [
         {
           "id": "a",
-          "text": "Sensible Software"
+          "text": "Jon Hare and Chris Yates"
         },
         {
           "id": "b",
-          "text": "Bitmap Brothers"
+          "text": "Dino Dini and Steve Screech"
         },
         {
           "id": "c",
-          "text": "Codemasters"
+          "text": "David and Richard Darling"
         },
         {
           "id": "d",
-          "text": "Ocean"
+          "text": "Andrew and Philip Oliver"
         },
         {
           "id": "e",
-          "text": "Team17"
+          "text": "Eric and Steve Matthews"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Sensible.",
+      "explanation": "Jon Hare and Chris Yates.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Sensible_Soccer"
     },
     {
@@ -4947,31 +4947,31 @@
       "categoryId": "action",
       "subcategoryId": "sports-games",
       "difficulty": "hard",
-      "question": "What was the earlier name of Konami's eFootball series?",
+      "question": "Under what name was Pro Evolution Soccer known in Japan?",
       "choices": [
         {
           "id": "a",
-          "text": "Pro Evolution Soccer"
+          "text": "Winning Eleven"
         },
         {
           "id": "b",
-          "text": "FIFA Street"
+          "text": "Prime Goal"
         },
         {
           "id": "c",
-          "text": "Winning Post"
+          "text": "Victory Goal"
         },
         {
           "id": "d",
-          "text": "ISS 64 only"
+          "text": "Hyper Soccer"
         },
         {
           "id": "e",
-          "text": "Power Pros"
+          "text": "Virtua Striker"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "PES became eFootball.",
+      "explanation": "Winning Eleven.",
       "sourceUrl": "https://en.wikipedia.org/wiki/EFootball"
     },
     {
@@ -4979,32 +4979,32 @@
       "categoryId": "action",
       "subcategoryId": "stealth",
       "difficulty": "hard",
-      "question": "What is the name of the protagonist of Hitman?",
+      "question": "In which city is Dishonored set?",
       "choices": [
         {
           "id": "a",
-          "text": "Agent 47"
+          "text": "Dunwall"
         },
         {
           "id": "b",
-          "text": "Sam Fisher"
+          "text": "Karnaca"
         },
         {
           "id": "c",
-          "text": "Solid Snake"
+          "text": "Rapture"
         },
         {
           "id": "d",
-          "text": "Garrett"
+          "text": "Columbia"
         },
         {
           "id": "e",
-          "text": "Corvo"
+          "text": "Yharnam"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Agent 47.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Agent_47"
+      "explanation": "Dunwall.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Dishonored"
     },
     {
       "id": "stealth-2",
@@ -5075,31 +5075,31 @@
       "categoryId": "action",
       "subcategoryId": "stealth",
       "difficulty": "hard",
-      "question": "Which 1987 MSX2 game introduced Solid Snake?",
+      "question": "What is the name of the fortress nation infiltrated in the 1987 MSX2 game Metal Gear?",
       "choices": [
         {
           "id": "a",
-          "text": "Metal Gear"
+          "text": "Outer Heaven"
         },
         {
           "id": "b",
-          "text": "Castle Wolfenstein"
+          "text": "Zanzibar Land"
         },
         {
           "id": "c",
-          "text": "Snatcher"
+          "text": "Shadow Moses"
         },
         {
           "id": "d",
-          "text": "Penguin Adventure"
+          "text": "Galzburg"
         },
         {
           "id": "e",
-          "text": "Contra"
+          "text": "Selinoyarsk"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Metal Gear.",
+      "explanation": "Outer Heaven.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Metal_Gear_(video_game)"
     },
     {
@@ -5939,7 +5939,7 @@
       "categoryId": "studio",
       "subcategoryId": "strategy",
       "difficulty": "medium",
-      "question": "Which studio developed Total War: Shogun?",
+      "question": "Which studio developed Shogun: Total War?",
       "choices": [
         {
           "id": "a",
@@ -6003,7 +6003,7 @@
       "categoryId": "studio",
       "subcategoryId": "strategy",
       "difficulty": "medium",
-      "question": "Which Swedish company publishes Crusader Kings?",
+      "question": "Which company publishes Crusader Kings?",
       "choices": [
         {
           "id": "a",
@@ -6087,7 +6087,7 @@
         },
         {
           "id": "e",
-          "text": "Heroes of the Storm only"
+          "text": "Heroes of the Storm"
         }
       ],
       "correctChoiceId": "a",
@@ -6143,7 +6143,7 @@
         },
         {
           "id": "c",
-          "text": "RedOctane only"
+          "text": "RedOctane"
         },
         {
           "id": "d",
@@ -6195,32 +6195,32 @@
       "categoryId": "studio",
       "subcategoryId": "rhythm",
       "difficulty": "medium",
-      "question": "Which Namco series has players drum on a taiko?",
+      "question": "In which game do you slice blocks with two sabers in virtual reality, to music?",
       "choices": [
         {
           "id": "a",
-          "text": "Taiko no Tatsujin"
+          "text": "Beat Saber"
         },
         {
           "id": "b",
-          "text": "DrumMania"
+          "text": "Synth Riders"
         },
         {
           "id": "c",
-          "text": "Donkey Konga"
+          "text": "Audica"
         },
         {
           "id": "d",
-          "text": "Samba de Amigo"
+          "text": "Pistol Whip"
         },
         {
           "id": "e",
-          "text": "Rhythm Heaven"
+          "text": "Thumper"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Taiko.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Taiko_no_Tatsujin"
+      "explanation": "Beat Saber.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Beat_Saber"
     },
     {
       "id": "rhythm-4",
@@ -6355,7 +6355,7 @@
       "categoryId": "studio",
       "subcategoryId": "mobile",
       "difficulty": "medium",
-      "question": "Which Australian studio made Fruit Ninja?",
+      "question": "Which studio made Fruit Ninja?",
       "choices": [
         {
           "id": "a",
@@ -6371,7 +6371,7 @@
         },
         {
           "id": "d",
-          "text": "Firemonkeys only"
+          "text": "Firemonkeys"
         },
         {
           "id": "e",
@@ -6803,31 +6803,31 @@
       "categoryId": "studio",
       "subcategoryId": "story",
       "difficulty": "hard",
-      "question": "Which 2012 Telltale game follows Clementine and Lee?",
+      "question": "In Telltale's The Walking Dead (2012), what is Lee's surname?",
       "choices": [
         {
           "id": "a",
-          "text": "The Walking Dead"
+          "text": "Everett"
         },
         {
           "id": "b",
-          "text": "The Wolf Among Us"
+          "text": "Grimes"
         },
         {
           "id": "c",
-          "text": "Tales from the Borderlands"
+          "text": "Greene"
         },
         {
           "id": "d",
-          "text": "Game of Thrones"
+          "text": "Dixon"
         },
         {
           "id": "e",
-          "text": "Jurassic Park"
+          "text": "Walsh"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "The Walking Dead.",
+      "explanation": "Lee Everett.",
       "sourceUrl": "https://en.wikipedia.org/wiki/The_Walking_Dead_(video_game)"
     },
     {
@@ -7039,7 +7039,7 @@
         },
         {
           "id": "c",
-          "text": "Bennett Foddy"
+          "text": "Phil Fish"
         },
         {
           "id": "d",

@@ -32,7 +32,7 @@ may pin `k`; furnishing sizes stay native and only their positions scale.
 | Stairs | 8 treads in the stairwell rising away from the stop (down treads darker), and a round "STAIRS" floor label |
 | Connector labels | "STAIRS" or "ELEVATOR", dark disc with white ring at each stop, turned upright to the camera; clicking it uses the connector |
 | Door knobs | On both faces of every leaf, 1 m up, 9 cm in from the free edge, turning with it; one instanced draw call per floor |
-| Room signs | One for each room with a `label`, beside each door on a flat wall piece that fits it, else none. 0.64 × 0.36 m. The label, and under it what the name adds to it; long text wraps and shrinks, never cut |
+| Room signs | One for each room with a `label`, beside each door on a flat wall piece that fits it, else none. 0.64 × 0.36 m. The label large, and the description small under it; long text wraps and shrinks, never cut. A building may set its sign colors (`signColors`) |
 | Obstacles | Columns and shafts full height; fixtures and counters as boxes |
 | Furnishings | GLBs from the world (with palette variant) or built-in shapes; POIs are map markers only |
 
@@ -46,7 +46,7 @@ around, it hides too.
 Low-poly figures from primitives, about 1.75 m, scaled by `height` (short 0.88, tall 1.12) and
 `size`, tinted skin and hair. The head is large (radius 0.215 m, center 1.5 m) on short legs (hips
 at 0.7 m), so faces and hair read from the default camera. The face is modelled: eyes, brows, ears
-and a mouth. An NPC's follows `face`, with pink cheeks when happy; the player's follows
+and a mouth. An NPC's is neutral; the player's follows
 Reputation in five expressions ([05](05-gameplay.md)), drawn larger (the head also a fifth bigger and tipped up toward the camera), with tears at the bottom and
 sparkles at the top that stand beside the head so they show from any side. Hair has a fringe. Hands and shoes end
 the limbs. Clothes follow `top` (sleeve length; a t-shirt has a neckline, a long shirt a collar, a
@@ -85,7 +85,8 @@ label. Sprites: speech bubbles, thought bubble, quest marks ("!" and "?" yellow 
 ## 5. Camera
 
 Third person: perspective, vertical FOV 30°, yaw 45° (right-drag 0.008 rad per pixel times the
-rotation speed setting; a reset button eases back), pitch 55°, distance 12–34 m starting fully
+rotation speed setting; a reset button eases back and restores the zoom, and is off while the camera
+is locked; leaving first person resets too), pitch 55°, distance 12–34 m starting fully
 zoomed out (wheel or pinch), critically damped follow (0.15 s). Buttons above the minimap: first
 person, reset, lock behind the player, hide minimap, in one row.
 

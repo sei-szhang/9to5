@@ -17,7 +17,7 @@ player's guide in the style of a video game manual: what a player needs in order
 list of worlds or other content. `manual/world-making.md` holds the pages for world makers and is
 not shown in the app. Diagrams are Mermaid sources committed as SVG.
 
-Every screen but a run plays the built-in tracks, with a small player bottom right: previous, play or
+Every screen but a run plays the built-in tracks, with a small player at the bottom center: previous, play or
 pause, next, repeat, shuffle and mute, the title and maker, and a line that fills as the song plays
 (no times, no dragging).
 
@@ -115,15 +115,15 @@ scenario: "World Tester" shows under "You".
   the section colors (doc 09). Every manifest and library
   format has a sub-tab, also when the world has no file for it (saving content then creates the
   file and names it). Sub-tab names: Scenarios, NPCs, Furnishings, Schedule, Rules, Finishes,
-  Access, Pictures, Endings, Collectibles; Objects, Images, People, Dialogue, Tasks, Events, Trivia, Social, Decor,
-  Minigames.
+  Access, Sounds, Pictures, Perks, Endings, Collectibles, Characters; Objects, Images, Audio, People,
+  Dialogue, Questions, Tasks, Events, Trivia, Decor, Minigames.
 - **Minigames** has a sub-tab per game, Sudoku first, in every world. A game with a puzzle bank
   of the world's own opens that file, with the built-in levels listed read-only under its text.
   Any other game shows its built-in levels as a read-only file.
 - Each file: **Edit** (JSON text with search, line and column, **Validate JSON**, **Dependencies:**
   buttons for the files it uses (one **Minigames** button for all puzzle banks; a Manifest element
   that names tasks also gets Trivia and Minigames), in tab order, colored by the section they open
-  with `↗` when that is another section, Save, Discard), **Schema**, **Create from AI**. Nothing is parsed while
+  with `↗` when that is another section, **Used by** buttons for the files that use it, Save, Discard), **Schema**, **Create from AI**. Nothing is parsed while
   typing. A file with a syntax error opens as text. Unsaved tabs and title show `*`.
 - **Validate JSON** checks syntax, format, version and schema and lists each problem with path,
   line and expectation; older versions get a note on what to change.

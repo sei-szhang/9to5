@@ -53,8 +53,8 @@ still names cannot be deleted.
 
 ### Editing a file
 
-- **Edit** is the JSON itself, with search. The **Dependencies:** buttons open what it
-  uses, in tab order and in the color of the section they open: light blue for the Blueprint, light
+- **Edit** is the JSON itself, with search. The **Dependencies** buttons open what it
+  uses and the **Used by** buttons what uses it, in tab order and in the color of the section they open: light blue for the Blueprint, light
   green for the Manifest, light orange for the Library. **↗** marks one in another section.
 - **Schema** shows what the file must look like. **Validate JSON** lists each problem with its line
   and what was expected.

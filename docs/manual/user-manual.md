@@ -49,11 +49,12 @@ run is over. Finish a path and take its trophy to win.
 3. **Tracker**: today's objectives and your tasks. Click it for the task list.
 4. **Minimap**: click it for the full map. The camera buttons are above it.
 5. **Chat window**: what was said, what needs you and what happened.
-6. **Menu**: the map, tasks, calendar, directory, you, chat and settings.
+6. **Menu**: the map, tasks, calendar, directory, you, chat, settings and **Exit** (**X**).
 7. **Clock**: the day and the time.
 
 Stand next to something you can use and a button above the clock names it. Every window closes with
-**×** or **Esc**, except while a timed question or minigame is running.
+**×** or **Esc**, except while a timed question or minigame is running. A grayed button says why
+when you press it.
 
 ## Moving and looking
 
@@ -110,13 +111,15 @@ computer, in windows and in meetings.
 <!-- help:tasks -->
 
 Tasks come from your **Inbox**, from people and from meetings. Some ask you to talk to someone,
-fetch something, answer questions or play a minigame.
+fetch something, answer questions or play a minigame. Only quizzes and minigames can be abandoned.
+The mail button can teleport you to your computer, with a perk.
 
 - **Questions are timed.** Press **Start** when you are ready. If time runs out, an answer is
   picked for you.
 - The **hint** button (a lightbulb) removes wrong answers, helps with a minigame, improves your
   odds or says what to do next. Then it recharges. If you have two, each has its own button.
-- **Auto play** works toward the day's objectives until you take over, but its run is not recorded.
+- **Auto play** (the robot in the task list) works toward the day's objectives until you take over.
+  The run is then not recorded, and it finds no collectibles.
 - An **epic** is a chain of tasks: finish one to open the next.
 
 ## Minigames
@@ -154,7 +157,7 @@ delivery.
 - **Types:** each person's colors show which capital they can move most. One color moves you a lot,
   two move you less each.
 - **Chat:** press **Enter** and type to whoever is in front of you. Replies need a language model.
-- **People** (**P**) lists everyone and where they are.
+- The **Directory** (**R**) lists the people you have talked with and where they are.
 
 ## Meetings and calendar
 
@@ -169,6 +172,7 @@ delivery.
 <!-- help:points -->
 
 **Reputation** (0 to 100) is how others see your work. It and your social capital last for one run.
+Pass the week and your Reputation is added to your EP and PP.
 
 **Perks** change the rules in your favor, in worlds that offer them. In **Play**, press
 **Customize** to spend banked EP: **+** enables a perk, **−** gives the EP back. Equip one perk in

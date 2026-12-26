@@ -71,7 +71,9 @@ button is gray.
 | A game's keys | blue tint | `ui-button--control` | Urgent, Later, Staple!, arrows, digits |
 | Barely there | borderless | `ui-button--ghost` | secondary links |
 
-A new button takes one of these; it gets no colors or font of its own. A disabled one fades. Buttons
+A new button takes one of these; it gets no colors or font of its own. One that cannot be used now
+fades but stays pressable, and answers a press with a small popup that says why (`off()` in `ui`).
+Busy buttons, finished minigame pieces and form fields are simply disabled. Buttons
 on a window's colored title bar are light, except those that start, help or lose something. Tabs,
 filter chips, icons and game pieces (cards, cells, words) are not buttons in this sense.
 
@@ -110,6 +112,10 @@ Background `#e9e7e2`; the 3D view fills the window and everything floats 16 px f
 | Bottom center | Clock pill (≤ 480 px, dark 85 %): day and time with seconds, bar with `#f2b84b` fill, percent. Accent button right above it naming what is usable here ("Use the computer"); a press does what a click on the object does |
 | Bottom right | Toasts, stacked above the clock and never up to the minimap; the oldest drop out of view. Phones too |
 | Bottom left, touch screens | First-person joystick, just above Menu |
+
+**Menu music.** Outside a run the small player (doc 06 §1) sits at the bottom center, above the
+version bar. **Mail.** The mail icon opens a small popup with the unread count and **Teleport to
+computer**.
 
 **Popup bounds.** Every dialog, window, map and menu starts just below the character and stat box and
 ends above the clock bar at the latest. Its height follows its content up to that line, then it
@@ -150,8 +156,8 @@ flat Lambert shading, one hemisphere and one sun light.
 
 ## 6. Phones and scale
 
-The **UI scale** setting (auto, 80–130 %, default 100 %) sizes HUD and windows, not the 3D view;
-auto is 90 % when the short side is under 360 px and 115 % from 1300 px. On a phone (at most 640 px
+The **UI scale** setting (Auto, or 60–140 % in tens; default 100 %) sizes HUD and windows, not the 3D
+view; Auto is 90 % when the short side is under 360 px and 110 % from 1300 px. On a phone (at most 640 px
 wide or 480 px high) every setting is shown at 80 % of that, so 100 % there is 0.8 of the desktop
 size. It covers text, dialogs and notices, on the Play screen and on the menu, Play list, Manual and
 Settings screens. The World Inspector and Editor keep their size. The main menu is not shrunk.

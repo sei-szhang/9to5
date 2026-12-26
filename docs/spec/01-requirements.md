@@ -67,7 +67,7 @@ worlds and contributions, not license terms.
 
 | ID | Requirement |
 |---|---|
-| FR-BLD-01 | The only building input is a `9to5-blueprint` v2 JSON file (`blueprint-spec/`). |
+| FR-BLD-01 | The only building input is a `9to5-blueprint` v3 JSON file (`blueprint-spec/`). |
 | FR-BLD-02 | A validator returns a problem list (severity, code, floor, element ids, message, fix hint) that can be copied back to the authoring AI. Errors block play; warnings do not. |
 | FR-BLD-03 | A deterministic compiler turns a valid blueprint into a `BuildingSpec` (doc 03). |
 | FR-BLD-04 | The game enlarges the building by one world scale so corridors and doors are roomy (doc 07 §2). |
@@ -112,7 +112,7 @@ worlds and contributions, not license terms.
 | FR-SCN-04 | **Create from AI** on every element and on the whole world: a downloadable spec zip and copyable instructions. |
 | FR-SCN-05 | Saving refuses a world with any broken reference. |
 | FR-SCN-06 | The bundled **Full World Test** samples every property and enum value of every schema; a test enforces it. |
-| FR-SCN-07 | Built-in worlds have the id `preset/<name>` in either `content/test/` or `content/themed/`; a name is used in only one of them. |
+| FR-SCN-07 | Built-in worlds have the id `preset/<name>` in `content/test/`, `content/themed/` or `content/challenge/`; a name is used in only one of them. |
 
 ### 4.7 LLM (LLM)
 

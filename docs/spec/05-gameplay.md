@@ -461,10 +461,11 @@ and after closing a minigame midway. The lines come from the characters file
   invitation stays in the Inbox as "Declined." with no buttons.
 - Status: Not started, **Starting** (first 15 minutes), Started, Done. A "starting" notice has a
   **Details** button to the Calendar.
-- Calendar (C): Day view (a 9-to-5 strip per day with a now line) and Week view. An entry shows
+- Calendar (C): Day view (one 9-to-5 column with a now line) and Week view (the days as columns), the details of
+  the picked meeting at the right. An entry shows
   name, room, day, time, length, task count, reward range, who invited, and after attending what was
-  earned. Buttons: **Delete** (permanent, a hold button) and **Teleport** (to outside the room's door, once, while
-  starting, refused if locked).
+  earned. It has one button, **Teleport** (to outside the room's door, once, while starting, off
+  with the reason if locked).
 - **Join** from inside the room while starting; a dialog offers it, "Not now" puts the player
   outside and walking in asks again. No late joining, no penalty for missing.
 - The meeting dialog cannot be closed, only **Abandon** (confirmed; keeps what was earned; no

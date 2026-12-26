@@ -400,6 +400,27 @@ a.ui-button {
   }
 }
 
+/* A short window: the main menu closes up so that the floating player covers none of it, and a
+   shorter one takes the player into the page. */
+@media (max-height: 43rem) and (min-width: 40.01rem) {
+  .lobby {
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+  }
+  .directory__row {
+    padding-block: var(--space-2);
+  }
+}
+@media (max-height: 36rem) {
+  .app:has(.lobby) .mini-player {
+    position: static;
+    align-self: flex-end;
+  }
+  .app:has(.mini-player):has(.lobby) .app-main {
+    padding-bottom: 0;
+  }
+}
+
 /* Settings → UI: a name, a slider with a mark under each step, and "Auto" (SCR-1462). */
 .scale-row {
   display: grid;

@@ -496,6 +496,19 @@
     {
       "key": "test-bench",
       "placementId": "team-desk"
+    },
+    {
+      "key": "spare-key-hook",
+      "placementId": "break-counter"
+    }
+  ],
+  "keptItems": [
+    {
+      "id": "spare-key",
+      "key": "spare-key-hook",
+      "label": "Spare key",
+      "imageId": "toy-key",
+      "scenarios": ["alice", "bob"]
     }
   ],
   "objectTasks": [

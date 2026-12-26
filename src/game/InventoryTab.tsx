@@ -46,10 +46,13 @@ function Carried(props: {
 }): JSX.Element {
   const { run, images } = props;
   const carried = run?.carried() ?? [];
+  const kept = run?.keptItems() ?? [];
+  const url = (image: string | undefined): string | undefined =>
+    image === undefined ? undefined : images?.get(image);
   return (
     <div class="charsheet__box" data-testid="inventory-carried-box">
       <h3>Carrying now</h3>
-      {carried.length === 0 ? (
+      {carried.length + kept.length === 0 ? (
         <p class="charsheet__empty">Nothing.</p>
       ) : (
         <ul class="inventory__grid" data-testid="inventory-carried">
@@ -58,12 +61,18 @@ function Carried(props: {
             const image = run?.itemImage(a);
             return (
               <li key={a.id} class="inventory__slot">
-                <ItemIcon name={name} url={image === undefined ? undefined : images?.get(image)} />
+                <ItemIcon name={name} url={url(image)} />
                 <strong>{name}</strong>
                 <p>for {a.offer.task.title}</p>
               </li>
             );
           })}
+          {kept.map((item) => (
+            <li key={item.id} class="inventory__slot" data-testid="inventory-kept">
+              <ItemIcon name={item.label} url={url(item.imageId)} />
+              <strong>{item.label}</strong>
+            </li>
+          ))}
         </ul>
       )}
     </div>
@@ -150,7 +159,7 @@ function Log(props: {
                   <td>{formatStamp(e.minute)}</td>
                   <td>
                     {ACTION_TEXT[e.action]}: <strong>{e.item}</strong>
-                    <div class="inventory__task">{e.task}</div>
+                    {e.task === undefined ? null : <div class="inventory__task">{e.task}</div>}
                   </td>
                   <td>
                     {e.to === undefined ? null : <div>To {e.to}</div>}

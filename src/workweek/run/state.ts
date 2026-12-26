@@ -8,7 +8,13 @@ import {
   type SocialAxis,
   zeroScores,
 } from "../social";
-import { dayCount, type EpicDefinition, type TaskDefinition, type WorldFiles } from "../types";
+import {
+  dayCount,
+  type EpicDefinition,
+  type TaskDefinition,
+  type KeptItem,
+  type WorldFiles,
+} from "../types";
 import { AccessState, firstOffers, type Unlocked } from "../access";
 import { resolveMeetings, type Meeting, type MeetingStatus } from "../meetings";
 import { type DayReport, type ScenarioRules } from "../objectives";
@@ -56,6 +62,8 @@ export abstract class RunState {
   protected readonly entered = new Set<string>();
   /** Collectibles picked up in this run (SCR-1070). */
   protected readonly picked = new Set<string>();
+  /** Kept items taken in this run, by id (SCR-1913). */
+  protected readonly kept = new Set<string>();
   /** Every collectible ever found: the world's records, not part of a day's save. */
   protected readonly record = new Set<string>();
   protected readonly discoveredListeners = new Set<(d: Discovered) => void>();
@@ -101,7 +109,9 @@ export abstract class RunState {
   protected readonly ambientCount = new Map<string, number>();
   protected readonly listeners = new Set<() => void>();
   protected readonly completedListeners = new Set<(a: TaskAttempt) => void>();
-  protected readonly pickedListeners = new Set<(got: readonly TaskAttempt[]) => void>();
+  protected readonly pickedListeners = new Set<
+    (got: readonly TaskAttempt[], kept: readonly KeptItem[]) => void
+  >();
   protected readonly talkListeners = new Set<(t: TalkDone) => void>();
   protected readonly meetingAnswerListeners = new Set<(change: number) => void>();
   protected readonly meetingDoneListeners = new Set<(d: MeetingDone) => void>();
@@ -220,7 +230,7 @@ export abstract class RunState {
   }
 
   /** Calls `fn` when task items are picked up, by hand or by auto play (SCR-1121). */
-  onPickedUp(fn: (got: readonly TaskAttempt[]) => void): () => void {
+  onPickedUp(fn: (got: readonly TaskAttempt[], kept: readonly KeptItem[]) => void): () => void {
     this.pickedListeners.add(fn);
     return () => this.pickedListeners.delete(fn);
   }

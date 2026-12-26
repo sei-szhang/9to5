@@ -41,6 +41,7 @@ export function forScenario(
       npcPlacements: setup.npcPlacements.map(ownDays),
       ...(setup.objectTasks ? { objectTasks: setup.objectTasks.map(ownDays) } : {}),
       ...(setup.minigameText ? { minigameText: setup.minigameText.filter(keep) } : {}),
+      ...(setup.keptItems ? { keptItems: setup.keptItems.filter(keep) } : {}),
     },
     pictures: pictures && { ...pictures, pictures: pictures.pictures.filter(keep) },
     endings: endings && {
@@ -69,6 +70,7 @@ function namedEntries(files: WorldFiles): Named[] {
       t.days.map((d): Named => [paths.setup, t.placementId, d]),
     ),
     ...(setup.minigameText ?? []).map((t): Named => [paths.setup, t.gameType, t]),
+    ...of(paths.setup, setup.keptItems ?? []),
     ...ownParts(paths.access, files.access),
     ...ownParts(paths.playerSchedule, files.playerSchedule),
   ];

@@ -141,17 +141,40 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
-  # Build, size budget and the browser smoke test.
+  # Build, size budget and the browser smoke test. A change to documents alone skips the browser
+  # tests (tools/docs-only.mjs); the job still builds, so the required check passes.
   build-smoke:
     name: Build and smoke test
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2 # a pull request's merge commit and its base
       - uses: actions/setup-node@v7
         with:
           node-version: 26
           cache: npm
+      # Anything that cannot be compared runs the browser tests.
+      - id: changes
+        name: Only documents changed?
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          base=
+          case "$GITHUB_EVENT_NAME" in
+            pull_request) base=HEAD^1 ;;
+            push) git fetch --quiet --depth=1 origin "$BEFORE" && base=$BEFORE || true ;;
+          esac
+          docs=false
+          if [ -n "$base" ]; then
+            docs=$(git diff --name-only --no-renames -z "$base" HEAD | node tools/docs-only.mjs) || docs=false
+          fi
+          echo "docs-only=$docs" >> "$GITHUB_OUTPUT"
+          if [ "$docs" = true ]; then
+            echo "Only documents changed: the browser smoke tests are skipped." >> "$GITHUB_STEP_SUMMARY"
+          fi
       - run: npm ci --no-audit --no-fund
       - name: Build 9to5.html
         run: npm run build
@@ -162,13 +185,14 @@ jobs:
           (cd dist && sha256sum 9to5.html > 9to5.html.sha256)
           echo "Built \`9to5.html\`: $(du -h dist/9to5.html | cut -f1), commit ${GITHUB_SHA::10}" >> "$GITHUB_STEP_SUMMARY"
       - name: Browser smoke test
+        if: steps.changes.outputs.docs-only != 'true'
         run: npm run smoke
       # The page published on GitHub Pages, whose songs are files beside it (SCR-1280).
-      - name: Build and test the web version
-        shell: bash
-        run: |
-          npm run build:web
-          npm run smoke:web
+      - name: Build the web version
+        run: npm run build:web
+      - name: Test the web version
+        if: steps.changes.outputs.docs-only != 'true'
+        run: npm run smoke:web
       - name: Upload smoke screenshots
         if: always()
         uses: actions/upload-artifact@v7

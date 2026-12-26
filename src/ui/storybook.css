@@ -1,0 +1,62 @@
+/* The Storybook skin of the play screen and its windows (see lifelike.css). */
+:root:root[data-style="storybook"] {
+  --font-body: "9to5 Cinzel", serif;
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --color-paper: #e9d3a0;
+  --color-surface: #efddb0;
+  --color-surface-sunken: #d9c08a;
+  --color-line: #6b4a1f;
+  --color-line-strong: #6b4a1f;
+  --color-ink: #3a2410;
+  --color-ink-muted: #6b4a1f;
+  --color-accent: #7a2f2f;
+  --color-accent-ink: #f6e8c4;
+  --color-accent-soft: #d9c08a;
+  --color-button-ink: #3a2410;
+  --color-control: #d9c08a;
+  --color-control-line: #6b4a1f;
+  --color-heading: #3a2410;
+  color-scheme: light;
+}
+
+:root[data-style="storybook"] :is(.play, [role="dialog"]) {
+  font-family: var(--font-body);
+}
+
+:root[data-style="storybook"]
+  :is(
+    .characterhud__stats,
+    .characterhud__character,
+    .tracker,
+    .play__minimap-frame,
+    .play__clock
+  ) {
+  background: radial-gradient(ellipse at center, #f6e8c4 40%, #cfae70);
+  border: 2px solid #7a5a22;
+  border-radius: 3px;
+  box-shadow:
+    0 0 0 4px #3a2410,
+    0 0 0 6px #c9a14a,
+    0 10px 24px #000a;
+  color: #3a2410;
+}
+
+:root[data-style="storybook"] :is(.characterhud__stats, .tracker, .play__clock) * {
+  color: #3a2410;
+  text-shadow: none;
+}
+
+:root[data-style="storybook"] :is(.play__floor, .play__room) {
+  background: #efddb0;
+  color: #3a2410;
+  text-shadow: none;
+}
+
+:root[data-style="storybook"] .play__minimap {
+  filter: sepia(0.85) contrast(1.1);
+}
+
+:root[data-style="storybook"] .characterhud__face {
+  filter: sepia(0.45) saturate(1.2);
+}

@@ -5,8 +5,11 @@ import bangers from "@fontsource/bangers/files/bangers-latin-400-normal.woff2?in
 import comic from "@fontsource/comic-neue/files/comic-neue-latin-700-normal.woff2?inline";
 import pixel from "@fontsource/press-start-2p/files/press-start-2p-latin-400-normal.woff2?inline";
 
+import cinzel from "@fontsource/cinzel/files/cinzel-latin-700-normal.woff2?inline";
+
 const FACES = [
   { family: "9to5 Inter", weight: "400", source: inter400 },
+  { family: "9to5 Cinzel", weight: "700", source: cinzel },
   { family: "9to5 Inter", weight: "600", source: inter600 },
   { family: "9to5 Bangers", weight: "400", source: bangers },
   { family: "9to5 Comic", weight: "700", source: comic },

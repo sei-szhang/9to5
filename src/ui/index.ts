@@ -2,6 +2,7 @@
 import "./theme.css";
 import "./lifelike.css";
 import "./comic-pixel.css";
+import "./storybook.css";
 
 export { Button } from "./components/Button";
 export { HoldButton } from "./components/HoldButton";

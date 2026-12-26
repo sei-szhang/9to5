@@ -8,7 +8,7 @@ import * as THREE from "three";
 export type SurfaceKind = "floor" | "wall" | "object";
 
 /** How a material takes light and what is drawn on it. */
-export type SurfaceLook = "matte" | "shine" | "comic" | "pixel";
+export type SurfaceLook = "matte" | "shine" | "comic" | "pixel" | "storybook";
 
 const NOISE = `
 float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
@@ -77,11 +77,43 @@ const PIXEL: Pattern = {
     }`,
 };
 
+/** Broad planks or irregular flagstones; stone below, timbered plaster above. */
+const STORYBOOK: Pattern = {
+  floor: `
+    vec2 p = vW.xz;
+    if (diffuseColor.r - diffuseColor.b > 0.07) {
+      float row = floor(p.y/0.3); float plank = floor((p.x+h21(vec2(row,2.0))*4.0)/1.6);
+      diffuseColor.rgb *= (0.6+0.45*h21(vec2(row,plank))) * (0.85+0.3*vn(vec2(p.x*3.0,p.y*40.0)));
+      diffuseColor.rgb *= 1.0 - 0.7*seam(p.y/0.3,0.035);
+    } else {
+      vec2 q = p/0.55; q.x += 0.5*mod(floor(q.y),2.0);
+      q += (vec2(vn(p*3.0), vn(p*3.0+9.0))-0.5)*0.22;
+      float t = h21(floor(q));
+      diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb*vec3(1.05,0.95,0.8), t)
+        * (0.62+0.45*t) * (0.85+0.3*vn(p*11.0));
+      diffuseColor.rgb *= 1.0 - 0.65*max(seam(q.x,0.05), seam(q.y,0.05));
+    }`,
+  wall: `
+    if (abs(vN.y) < 0.5) {
+      float u = abs(vN.x) > 0.5 ? vW.z : vW.x;
+      float h = mod(vW.y, 4.0);
+      vec2 q = vec2(u/0.5, h/0.28); q.x += 0.5*mod(floor(q.y),2.0);
+      if (h < 1.15) {
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.25,.22,.2), 0.65)*(0.65+0.6*h21(floor(q)))
+          * (0.85+0.3*vn(vec2(u,h)*14.0));
+        diffuseColor.rgb *= 1.0 - 0.6*max(seam(q.x,0.04), seam(q.y,0.07));
+      } else diffuseColor.rgb *= vec3(1.0,0.93,0.78)*(0.88+0.2*vn(vec2(u,h)*5.0));
+      if (seam(u/1.6,0.035) > 0.5 || abs(h-1.2) < 0.07 || abs(h-2.93) < 0.07)
+        diffuseColor.rgb = vec3(.09,.045,.02)*(0.7+0.6*vn(vec2(u*30.0,h*4.0)));
+    }`,
+};
+
 const PATTERNS: Readonly<Record<SurfaceLook, Pattern>> = {
   matte: LIFELIKE,
   shine: LIFELIKE,
   comic: COMIC,
   pixel: PIXEL,
+  storybook: STORYBOOK,
 };
 
 /** The light steps of cel shading, dark to lit. */
@@ -131,7 +163,7 @@ export function styledMaterial(
   const material =
     look === "shine"
       ? new THREE.MeshStandardMaterial({ ...base, roughness: ROUGHNESS[kind], metalness: 0.02 })
-      : look === "matte"
+      : look === "matte" || look === "storybook"
         ? new THREE.MeshLambertMaterial(base)
         : new THREE.MeshToonMaterial({ ...base, gradientMap: ramp(look) });
   // The source's own shader changes (the walls' cuts and openings) still apply.

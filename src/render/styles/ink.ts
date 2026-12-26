@@ -42,8 +42,40 @@ void main(){
   #include <colorspace_fragment>
 }`;
 
+/** A style's own way of drawing a frame. */
+export interface FramePass {
+  render(scene: THREE.Scene, camera: THREE.PerspectiveCamera): void;
+  dispose(): void;
+}
+
+/**
+ * Draws the picture with `picture`, then the labels on top of it, so that a pass over the picture
+ * leaves words sharp. People drawn as sprites belong to the picture.
+ */
+export function withLabelsOnTop(
+  renderer: THREE.WebGLRenderer,
+  scene: THREE.Scene,
+  camera: THREE.PerspectiveCamera,
+  picture: () => void,
+): void {
+  const labels: THREE.Object3D[] = [];
+  scene.traverse((o) => {
+    if (o instanceof THREE.Sprite && !o.userData.figure) labels.push(o);
+  });
+  for (const label of labels) label.layers.set(LABEL_LAYER);
+  picture();
+  renderer.autoClear = false;
+  renderer.clearDepth();
+  camera.layers.set(LABEL_LAYER);
+  renderer.render(scene, camera);
+  camera.layers.set(0);
+  renderer.autoClear = true;
+  // Back where ray tests look, so a label can be clicked.
+  for (const label of labels) label.layers.set(0);
+}
+
 /** Draws frames through a buffer, inking outlines. */
-export class InkPass {
+export class InkPass implements FramePass {
   private readonly target: THREE.WebGLRenderTarget;
   private readonly quad: THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial>;
   private readonly screen = new THREE.Scene();
@@ -83,25 +115,12 @@ export class InkPass {
 
   render(scene: THREE.Scene, camera: THREE.PerspectiveCamera): void {
     this.fit(camera);
-    // Labels, bubbles and marks stay sharp: they are drawn after the picture. People drawn as
-    // sprites belong to the picture.
-    const labels: THREE.Object3D[] = [];
-    scene.traverse((o) => {
-      if (o instanceof THREE.Sprite && !o.userData.figure) labels.push(o);
+    withLabelsOnTop(this.renderer, scene, camera, () => {
+      this.renderer.setRenderTarget(this.target);
+      this.renderer.render(scene, camera);
+      this.renderer.setRenderTarget(null);
+      this.renderer.render(this.screen, this.flat);
     });
-    for (const label of labels) label.layers.set(LABEL_LAYER);
-    this.renderer.setRenderTarget(this.target);
-    this.renderer.render(scene, camera);
-    this.renderer.setRenderTarget(null);
-    this.renderer.render(this.screen, this.flat);
-    this.renderer.autoClear = false;
-    this.renderer.clearDepth();
-    camera.layers.set(LABEL_LAYER);
-    this.renderer.render(scene, camera);
-    camera.layers.set(0);
-    this.renderer.autoClear = true;
-    // Back where ray tests look, so a label can be clicked.
-    for (const label of labels) label.layers.set(0);
   }
 
   private fit(camera: THREE.PerspectiveCamera): void {

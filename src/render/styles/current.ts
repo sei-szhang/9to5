@@ -3,12 +3,20 @@
  * from many places, so the choice is module state the renderer sets.
  */
 import type { StyleId } from "../../core";
-import { COMIC_SKIN, LIFELIKE_SKIN, PIXEL_SKIN, TOYBOX_SKIN, type Skin } from "./skin";
+import {
+  COMIC_SKIN,
+  LIFELIKE_SKIN,
+  PIXEL_SKIN,
+  STORYBOOK_SKIN,
+  TOYBOX_SKIN,
+  type Skin,
+} from "./skin";
 
 const SKINS: Readonly<Record<StyleId, Skin>> = {
   lifelike: LIFELIKE_SKIN,
   comic: COMIC_SKIN,
   pixel: PIXEL_SKIN,
+  storybook: STORYBOOK_SKIN,
   toybox: TOYBOX_SKIN,
 };
 

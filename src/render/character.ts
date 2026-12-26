@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { lookParams, resolveLook, type Mood, type PersonLookInput, type StyleId } from "../core";
 import { buildComicFigure } from "./styles/comic-figure";
 import { buildPixelFigure } from "./styles/pixel-figure";
+import { buildStorybookFigure } from "./styles/storybook-figure";
 import { buildFigure, type Figure } from "./figure";
 
 /** Animation input of a character (mirrors sim snapshots without depending on `sim`). */
@@ -101,6 +102,7 @@ const FIGURES: Readonly<Record<StyleId, typeof buildFigure>> = {
   lifelike: buildLifelikeFigure,
   comic: buildComicFigure,
   pixel: buildPixelFigure,
+  storybook: buildStorybookFigure,
   toybox: buildFigure,
 };
 
@@ -158,12 +160,42 @@ function blockMarker(color: string, player: boolean): THREE.Mesh {
   return mesh;
 }
 
+/** A circle of runes: two thin rings with marks between them. */
+function runeMarker(color: string, player: boolean): THREE.Mesh {
+  const parts: THREE.BufferGeometry[] = [
+    new THREE.RingGeometry(0.58, 0.61, 48),
+    new THREE.RingGeometry(0.43, 0.45, 48),
+  ];
+  for (let i = 0; i < 12; i += 1) {
+    const rune = new THREE.RingGeometry(0.012, 0.045, 4).translate(0.52, 0, 0);
+    parts.push(rune.rotateZ((i * Math.PI) / 6));
+  }
+  if (player) parts.push(new THREE.RingGeometry(0, 0.11, 3).translate(0.73, 0, 0));
+  const geometry = mergeGeometries(parts);
+  for (const part of parts) part.dispose();
+  const mesh = new THREE.Mesh(
+    geometry,
+    new THREE.MeshBasicMaterial({
+      color,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: player ? 0.95 : 0.55,
+      depthWrite: false,
+    }),
+  );
+  mesh.name = "facing-arrow";
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.position.y = 0.022;
+  return mesh;
+}
+
 /** The style's marker on the floor under a person. */
 function floorMarker(color: string, player: boolean): THREE.Mesh {
   const marker = skin().marker;
   if (marker === "ring") return ringMarker(color, player);
   if (marker === "wedge") return wedgeMarker(color, player);
   if (marker === "blocks") return blockMarker(color, player);
+  if (marker === "rune") return runeMarker(color, player);
   return facingArrow(color);
 }
 

@@ -351,6 +351,7 @@ function StyleAndRate({ draft, update }: SectionProps): JSX.Element {
             { value: "lifelike", label: "Lifelike" },
             { value: "comic", label: "Comic" },
             { value: "pixel", label: "Pixel" },
+            { value: "storybook", label: "Storybook" },
             { value: "toybox", label: "Toybox" },
           ]}
           onChange={(v) => {

@@ -13,7 +13,8 @@ import { type SurfaceFinishes } from "../furnishings";
 import { PALETTE } from "../palette";
 import { boxMatrix, unitBox } from "../meshes";
 import { knobGeometry } from "../door-knobs";
-import { skin } from "../styles/current";
+import { skin, styleId } from "../styles/current";
+import { lanternGroup } from "../styles/lanterns";
 import { WINDOW_COLORS } from "../windows";
 import { RendererState, type DoorBatch } from "./state";
 import { stepDoors } from "./door-steps";
@@ -53,6 +54,8 @@ export abstract class RendererDoors extends RendererState {
     const lowered = this.fullWalls() ? undefined : CUTAWAY_CONFIG.cutHeightM;
     this.doorFrames = new DoorFrames(doors, this.elevation, config.lintelBottomM, lowered);
     group.add(this.doorFrames.group);
+    const lanterns = styleId() === "storybook" ? lanternGroup(doors, this.elevation) : undefined;
+    if (lanterns) group.add(lanterns);
   }
 
   /** Hinged leaves of the automatic doors, all shut at first (SCR-031). */

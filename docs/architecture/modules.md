@@ -31,11 +31,11 @@ Read the file for the feature you are changing; you rarely need the others.
 | Walking, input, camera                |                                           | `travel.ts`, `input.ts`, `view.ts`   | `overlays.ts` (keys, start menu)  |
 | HUD and settings                      |                                           | `loop.ts`                            | `hud.tsx`, `settings.tsx`         |
 
-| Area                                                      | Files                                                                                                                                                               |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| World viewer and editor (`app/worlds/viewer/`)            | `draft.tsx` (edits, save, refresh, open tab), `header.tsx`, `tabs.tsx`, `files.tsx` (file tabs), `previews.tsx`, `floor-tab.tsx`, `world-file.tsx`, `export-zip.ts` |
-| Content checks (`workweek/check/`, run by `check.ts`)     | `setup.ts`, `dialogue.ts` (people, quizzes), `tasks.ts`, `schedule.ts`, `decor.ts` (furnishings, pictures, collectibles), `sound.ts`                                |
-| Renderer (`render/renderer/`, completed by `renderer.ts`) | `state.ts`, `floor.ts`, `doors.ts`, `view.ts` (camera, cutaway), `scenery.ts`                                                                                       |
+| Area                                                      | Files                                                                                                                                                                                                                       |
+| --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| World viewer and editor (`app/worlds/viewer/`)            | `draft.tsx` (edits, save, refresh, open tab), `header.tsx`, `tabs.tsx`, `files.tsx` (file tabs), `previews.tsx`, `floor-tab.tsx`, `world-file.tsx`, `export-zip.ts`, `upgrade-offer.tsx` (converter: `workweek/upgrade.ts`) |
+| Content checks (`workweek/check/`, run by `check.ts`)     | `setup.ts`, `dialogue.ts` (people, quizzes), `tasks.ts`, `schedule.ts`, `decor.ts` (furnishings, pictures, collectibles), `sound.ts`                                                                                        |
+| Renderer (`render/renderer/`, completed by `renderer.ts`) | `state.ts`, `floor.ts`, `doors.ts`, `view.ts` (camera, cutaway), `scenery.ts`                                                                                                                                               |
 
 `WorkWeekRun`, `GameSession` and `ThreeRenderer` are each one object built as a chain of classes,
 one per file. A new member goes in the file of its feature and new fields go in `state.ts`. A file

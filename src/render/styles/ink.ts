@@ -51,8 +51,8 @@ void main(){
     vec3 tint = mix(vec3(.97,.95,.89), mix(vec3(lum), sqrt(col), 0.75), 0.8);
     float hatch = step(0.55, fract((px.x + px.y)/7.0 + 0.15*hh(floor(px/9.0))));
     float cross = step(0.55, fract((px.x - px.y)/7.0));
-    if (lum < 0.6) tint *= 1.0 - 0.28*hatch;
-    if (lum < 0.38) tint *= 1.0 - 0.3*cross;
+    if (lum < 0.45) tint *= 1.0 - 0.12*hatch;
+    if (lum < 0.28) tint *= 1.0 - 0.14*cross;
     tint *= 0.93 + 0.1*hh(floor(px/2.0));
     float line = max(max(edge, bend(uv + j, t)*0.6), ce*0.7);
     tint = mix(tint, vec3(.16,.15,.2), line*(0.75 + 0.25*hh(floor(px/3.0))));

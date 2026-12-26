@@ -11,7 +11,7 @@ import { buildNoirFigure } from "./styles/noir-figure";
 import { buildPaperFigure } from "./styles/paper-figure";
 import { buildCyberFigure } from "./styles/cyber-figure";
 import { styledMarker } from "./styles/markers";
-import { buildFigure, type Figure } from "./figure";
+import type { Figure } from "./figure";
 
 /** Animation input of a character (mirrors sim snapshots without depending on `sim`). */
 export interface CharacterPose {
@@ -55,41 +55,6 @@ function arrowRim(): THREE.Mesh {
 export const ARROW_OPACITY = 0.75;
 
 /**
- * The outline of a flat navigation arrow on the floor under a person, pointing where they face (+x). It reaches
- * past the body on every side, so the tip and both tails stay visible from above.
- */
-function facingArrow(color: string): THREE.Mesh {
-  const shape = new THREE.Shape();
-  shape.moveTo(0.6, 0);
-  shape.lineTo(-0.36, 0.4);
-  shape.lineTo(-0.16, 0);
-  shape.lineTo(-0.36, -0.4);
-  shape.closePath();
-  // Only the border: the same arrow, smaller, is cut out of the middle.
-  const hole = new THREE.Path();
-  hole.moveTo(0.45, 0);
-  hole.lineTo(-0.26, 0.296);
-  hole.lineTo(-0.09, 0);
-  hole.lineTo(-0.26, -0.296);
-  hole.closePath();
-  shape.holes.push(hole);
-  const arrow = new THREE.Mesh(
-    new THREE.ShapeGeometry(shape),
-    new THREE.MeshBasicMaterial({
-      color,
-      side: THREE.DoubleSide,
-      transparent: true,
-      opacity: ARROW_OPACITY,
-      depthWrite: false,
-    }),
-  );
-  arrow.name = "facing-arrow";
-  arrow.rotation.x = -Math.PI / 2;
-  arrow.position.y = 0.02;
-  return arrow;
-}
-
-/**
  * An unseen column around a person, so a tap between their legs or beside a slim figure is still
  * a tap on them, whatever the style draws.
  */
@@ -103,7 +68,7 @@ function tapTarget(): THREE.Mesh {
 }
 
 /** Each style's way of building a person. */
-const FIGURES: Readonly<Record<StyleId, typeof buildFigure>> = {
+const FIGURES: Readonly<Record<StyleId, typeof buildLifelikeFigure>> = {
   lifelike: buildLifelikeFigure,
   comic: buildComicFigure,
   pixel: buildPixelFigure,
@@ -112,7 +77,6 @@ const FIGURES: Readonly<Record<StyleId, typeof buildFigure>> = {
   noir: buildNoirFigure,
   papercraft: buildPaperFigure,
   cyber: buildCyberFigure,
-  toybox: buildFigure,
 };
 
 /** A filled, black-edged wedge ahead of a person; the player also stands in a ring. */
@@ -205,7 +169,7 @@ function floorMarker(color: string, player: boolean): THREE.Mesh {
   if (marker === "wedge") return wedgeMarker(color, player);
   if (marker === "blocks") return blockMarker(color, player);
   if (marker === "rune") return runeMarker(color, player);
-  return styledMarker(marker, color, player) ?? facingArrow(color);
+  return styledMarker(marker, color, player) ?? ringMarker(color, player);
 }
 
 /**

@@ -9,7 +9,7 @@ import { withLabelsOnTop, type FramePass } from "./ink";
 /** Strength, radius and threshold of each bloom: only what is near white or past it glows. */
 const BLOOMS: Readonly<Record<"storybook" | "cyber", [number, number, number]>> = {
   storybook: [0.55, 0.5, 0.95],
-  cyber: [0.7, 0.55, 0.85],
+  cyber: [0.25, 0.3, 0.92],
 };
 
 /** Draws frames with a bloom over the picture. */

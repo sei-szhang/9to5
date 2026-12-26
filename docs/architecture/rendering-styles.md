@@ -8,7 +8,7 @@ behavior is specified in [07 §10](../spec/07-world-rendering-camera.md).
 
 | Question                | Decision (human, 2026-12-26)                                                  |
 | ----------------------- | ----------------------------------------------------------------------------- |
-| Default style           | Lifelike, which replaces the first look (Toybox)                              |
+| Default style           | Lifelike, which replaced the first look, Toybox (removed 2026-12-26)          |
 | Who picks the style     | The player, in Settings, at any time                                          |
 | What world files know   | Nothing: no style field, and Create from AI is not told about styles          |
 | Objects                 | One shared model per object, restyled by code. No per-style files in worlds   |
@@ -27,13 +27,10 @@ behavior is specified in [07 §10](../spec/07-world-rendering-camera.md).
 | Noir       | Trench coats, one red item | Gray with true reds, hard contrast, vignette | Typed captions, spotlights   | Special Elite       |
 | Papercraft | Flat cut-outs              | Card grain, cut edges, drop shadows          | Paper tags, folded arrows    | Fredoka             |
 | Cyber      | Lit jackets and visors     | Night panels, neon seams, glow               | Neon frames, split hex rings | Orbitron, Rajdhani  |
-| Toybox     | The first figure           | Flat color                                   | The first labels and arrows  | System              |
 
 Each style also has its own doors (trim on the leaf, knob or lever and its color), room signs, stair
 and elevator floor labels, marks, speech bubbles and play screen interface. Lock borders keep the
 same colors in every style. The main menu and the World Editor keep one interface.
-
-Toybox stays selectable until Lifelike has been checked on a phone, then it is removed.
 
 ## How it is built
 

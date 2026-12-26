@@ -2,7 +2,7 @@ import { useEffect, useMemo } from "preact/hooks";
 import type { JSX } from "preact";
 import { PreviewVolumes, useUiScaleStyle } from "../game";
 import { ModalHost, StatusArea, watchOff } from "../ui";
-import { WorldStorage } from "./worlds";
+import { EditorRefresh, WorldStorage } from "./worlds";
 import { AboutScreen } from "./about/AboutScreen";
 import type { AppServices } from "./composition-root";
 import { DiagnosticsScreen } from "./diagnostics/DiagnosticsScreen";
@@ -83,6 +83,7 @@ function Header({ route, param }: Pick<AppProps, "route" | "param">): JSX.Elemen
         {route === "plans" && param !== undefined ? "World Editor" : TITLES[route]}
       </h1>
       {(route === "play" || route === "plans") && param === undefined ? <WorldStorage /> : null}
+      {route === "plans" && param !== undefined ? <EditorRefresh /> : null}
     </header>
   );
 }

@@ -200,8 +200,49 @@
 .ui-modal:has(.scn-map) {
   width: min(82rem, 100%);
 }
+/* The editor's help: sections and search on the left, one section beside them (SCR-1790). */
 .scn-map {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
   min-width: 0;
+}
+.scn-map__contents {
+  position: sticky;
+  top: 0;
+}
+.scn-map__sections {
+  padding: 0;
+  list-style: none;
+}
+.scn-map__section {
+  width: 100%;
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.scn-map__section[aria-current="page"] {
+  background: var(--color-line);
+  font-weight: 700;
+}
+.scn-map__page {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+@media (max-width: 720px) {
+  .scn-map {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .scn-map__contents {
+    position: static;
+  }
 }
 .scn-map code {
   overflow-wrap: anywhere;

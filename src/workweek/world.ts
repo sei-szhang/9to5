@@ -141,6 +141,8 @@ function imageUrls(files: WorldFiles, asset: FolderAsset): Map<string, string> {
 export interface LoadOptions {
   /** Reads a file by its path in the world folder: picture files of the image bank. */
   readonly folderAsset?: FolderAsset;
+  /** A file of the world folder that is there but not read yet (a song of the web build). */
+  readonly laterAsset?: (path: string) => boolean;
   /** Reads a bundled asset (a GLB) by its path relative to the furnishing bank. */
   readonly asset: (path: string) => Uint8Array | undefined;
   readonly now: string;
@@ -178,7 +180,7 @@ export function loadWorld(reader: FileReader, list: LoadList, options: LoadOptio
   problems.push(...checkAssets(files, options.asset));
   problems.push(...checkPlayed(files, options.scenario));
   problems.push(...checkImages(files, folderAssetOf(options)));
-  problems.push(...checkAudio(files, folderAssetOf(options)));
+  problems.push(...checkAudio(files, folderAssetOf(options), options.laterAsset));
   // The softlock check follows ids across files, so it needs them all to be right.
   if (problems.length === 0) problems.push(...checkAccess(files, plan, startRoom).filter(isError));
   if (problems.length > 0) return { world: undefined, problems };

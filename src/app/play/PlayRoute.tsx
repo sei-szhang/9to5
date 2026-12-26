@@ -1,3 +1,4 @@
+import { editorHashFor } from "../plans/test-return";
 import { DAY_MINUTES } from "./day-length";
 import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
@@ -287,7 +288,7 @@ export function PlayRoute(props: {
       onQuit={() => {
         // Quit has asked already.
         navGuard.set(undefined);
-        location.hash = hrefFor("play");
+        location.hash = editorHashFor(buildingId) ?? hrefFor("play");
       }}
       onNotify={(kind, text, action) => {
         services.status.notify(kind, text, action);

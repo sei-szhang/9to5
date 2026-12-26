@@ -59,7 +59,10 @@ still names cannot be deleted.
 - **Schema** shows what the file must look like. **Validate JSON** lists each problem with its line
   and what was expected.
 - A tab with an eye icon has a preview or a visual editor.
-- **Save** and **Discard** work per file. Leaving with unsaved changes asks first.
+- **Save** and **Discard** work per file; hold **Discard changes** for a second. Leaving with
+  unsaved changes asks first.
+- Models, pictures and sounds are added as files in the world's folder. A world that names a
+  missing one cannot be saved or played.
 - The Library's **Minigames** tab has a tab for every game, with the built-in levels and the
   world's own. **Preview** there plays them with the hint button and **Restart**; nothing is scored.
 - The Library's **Audio** element has a **Preview** that lists music and sounds apart, with each
@@ -67,12 +70,11 @@ still names cannot be deleted.
   one prompt per sound file for any audio AI. The Manifest's **Sounds** says where each one plays.
 - Every element has a tab, even one the world has no file for. It opens empty; if you save
   content there, the file is created and added to the world.
-- The Library's **Images** and the Manifest's **Pictures** elements have a **Preview**; Images also
-  has **Add image** (SVG, PNG or JPEG).
+- The Library's **Images** and the Manifest's **Pictures** elements have a **Preview**.
 - The box above the tabs edits the world's name, description and author.
 - **Export zip** downloads the world. Presets are read-only: use **Copy** in the
   World Inspector.
-- Assets has a **GLB** preview of 3D models.
+- **Objects** has a **Preview** of the 3D models.
 
 ### Looking over and testing the building
 

@@ -8,7 +8,7 @@ import { join } from "node:path";
 const SIMPLE_NAMES = {
   "9to5-world": "Package",
   "9to5-blueprint": "Blueprint",
-  "9to5-furnishing-bank": "Assets",
+  "9to5-furnishing-bank": "Objects",
   "9to5-decoration-bank": "Decor",
   "9to5-image-bank": "Images",
   "9to5-audio-bank": "Audio",

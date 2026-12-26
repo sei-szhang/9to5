@@ -1,17 +1,10 @@
 import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { builtinBytes, UI_SOUNDS, BUILTIN_URLS, isSongUrl, songSize, songSource } from "../../game";
-import {
-  AUDIO_FILE,
-  audioFileProblem,
-  BUILTIN_CLIPS,
-  dirOf,
-  type AudioClip,
-  type ClipKind,
-} from "../../workweek";
+import { BUILTIN_CLIPS, dirOf, type AudioClip, type ClipKind } from "../../workweek";
 import { downloadBytes, downloadText } from "../download";
 import { menuPlayer } from "../menu/menu-player";
-import { soundPrompts, withSoundList } from "./sound-list";
+import { soundPrompts, withFoundSounds } from "./sound-list";
 import { formatKB } from "./WorldTable";
 import { makeZip } from "./zip";
 import { off } from "../../ui";
@@ -23,50 +16,40 @@ interface Props {
   readonly files: ReadonlyMap<string, string>;
   readonly assets: ReadonlyMap<string, Uint8Array>;
   readonly readOnly: boolean;
-  readonly onAdd: (path: string, bytes: Uint8Array) => void;
   readonly onChange: (name: string, text: string) => void;
 }
 
-interface Bank {
-  readonly doc: Record<string, unknown>;
-  readonly clips: readonly AudioClip[];
-}
-
-function bankOf(text: string | undefined): Bank | undefined {
+/** The clips of an audio bank's text; none when it does not parse. */
+function clipsOf(text: string | undefined): readonly AudioClip[] {
   try {
-    const doc = JSON.parse(text ?? "null") as Record<string, unknown> | null;
-    const clips = doc?.clips;
-    if (!doc || !Array.isArray(clips)) return undefined;
-    return {
-      doc,
-      clips: clips.filter(
-        (c): c is AudioClip =>
-          typeof c === "object" && c !== null && typeof (c as AudioClip).file === "string",
-      ),
-    };
+    const clips = (JSON.parse(text ?? "null") as Record<string, unknown> | null)?.clips;
+    if (!Array.isArray(clips)) return [];
+    return clips.filter(
+      (c): c is AudioClip =>
+        typeof c === "object" && c !== null && typeof (c as AudioClip).file === "string",
+    );
   } catch {
-    return undefined;
+    return [];
   }
 }
 
-const baseName = (path: string): string =>
-  path
-    .slice(path.lastIndexOf("/") + 1)
-    .replace(AUDIO_FILE, "")
-    .toLowerCase();
-
-/** Fills in the sound list: every floor, event and voice gets a clip to make. */
-function ListButton(props: Props & { readonly has: boolean }): JSX.Element {
+/** Lists the sounds whose files are in `lib/audio/` and not in the bank yet. */
+function ListButton(props: Props): JSX.Element {
+  const found = withFoundSounds(props.files, props.assets);
   return (
     <button
       type="button"
       class="ui-button"
-      {...off(props.readOnly && "This world cannot be changed. Copy it first.")}
+      {...off(
+        (props.readOnly && "This world cannot be changed. Copy it first.") ||
+          (found.size === 0 &&
+            "No new sound file was found. Put the files in lib/audio/ and press Refresh."),
+      )}
       onClick={() => {
-        for (const [name, text] of withSoundList(props.files)) props.onChange(name, text);
+        for (const [name, text] of found) props.onChange(name, text);
       }}
     >
-      {props.has ? "Add missing sounds to the list" : "Make the sound list"}
+      Add found sounds to the list
     </button>
   );
 }
@@ -120,92 +103,6 @@ function usePreviewPlayer() {
   return { playing, toggle };
 }
 
-/**
- * Puts a picked file where `clip` expects it. The clip takes the picked file's type, so a WAV can
- * stand where the list said MP3. Returns words about what happened.
- */
-function place(props: Props, clip: AudioClip, name: string, bytes: Uint8Array): string {
-  const ext = AUDIO_FILE.exec(name)?.[1]?.toLowerCase();
-  if (ext === undefined) return `${name} is not an .mp3, .ogg, .wav or .m4a file.`;
-  const file = clip.file.replace(AUDIO_FILE, `.${ext}`);
-  const problem = audioFileProblem(file, bytes);
-  if (problem !== undefined) return `${name} was not added. ${problem}`;
-  props.onAdd(`${dirOf(props.bankPath)}${file}`, bytes);
-  const bank = bankOf(props.files.get(props.bankPath));
-  if (bank && file !== clip.file) {
-    const clips = bank.clips.map((c) => (c.id === clip.id ? { ...c, file } : c));
-    props.onChange(props.bankPath, JSON.stringify({ ...bank.doc, clips }, null, 2));
-  }
-  return `Added ${file}.`;
-}
-
-/** Files picked together go to the clips their names match. */
-async function placeAll(props: Props, files: FileList): Promise<string> {
-  const notes: string[] = [];
-  let bankText = props.files.get(props.bankPath);
-  const tracked: Props = {
-    ...props,
-    // Several files can each change the bank, so each sees the others' change.
-    onChange: (n, t) => {
-      bankText = t;
-      props.onChange(n, t);
-    },
-  };
-  for (const file of [...files]) {
-    const bytes = new Uint8Array(await file.arrayBuffer());
-    const clip = bankOf(bankText)?.clips.find((c) => baseName(c.file) === baseName(file.name));
-    const now: Props = {
-      ...tracked,
-      files: new Map(props.files).set(props.bankPath, bankText ?? ""),
-    };
-    notes.push(
-      clip
-        ? place(now, clip, file.name, bytes)
-        : `No clip is waiting for ${file.name}; use Choose file beside one.`,
-    );
-  }
-  return notes.join(" ");
-}
-
-function FilePicker(props: {
-  readonly label: string;
-  readonly multiple?: boolean;
-  readonly why?: string | false | undefined;
-  readonly testId: string;
-  readonly onFiles: (files: FileList) => Promise<void>;
-}): JSX.Element {
-  const input = useRef<HTMLInputElement>(null);
-  return (
-    <>
-      <button
-        type="button"
-        class="ui-button"
-        {...off(props.why)}
-        onClick={() => {
-          input.current?.click();
-        }}
-      >
-        {props.label}
-      </button>
-      <input
-        ref={input}
-        type="file"
-        hidden
-        multiple={props.multiple}
-        accept=".mp3,.ogg,.wav,.m4a"
-        data-testid={props.testId}
-        onChange={(e) => {
-          const el = e.currentTarget;
-          if (el.files)
-            void props.onFiles(el.files).then(() => {
-              el.value = "";
-            });
-        }}
-      />
-    </>
-  );
-}
-
 /** A length for a column headed "(s)": 0.4, 12.3, 92.0. */
 export function formatLength(seconds: number): string {
   return seconds.toFixed(1);
@@ -238,7 +135,6 @@ function ClipRow(props: {
   readonly about: string;
   readonly bytes: Sound | undefined;
   readonly preview: ReturnType<typeof usePreviewPlayer>;
-  readonly children?: JSX.Element;
 }): JSX.Element {
   const { bytes, preview } = props;
   const length = useLength(props.file, bytes);
@@ -250,7 +146,7 @@ function ClipRow(props: {
         <button
           type="button"
           class="ui-button"
-          {...off(!bytes && "No file yet.")}
+          {...off(!bytes && "The file is missing.")}
           aria-label={`${on ? "Stop" : "Play"} ${props.label}`}
           onClick={() => {
             if (bytes) preview.toggle(props, bytes);
@@ -261,7 +157,7 @@ function ClipRow(props: {
       </td>
       <th scope="row">
         <strong>{props.label}</strong> <span class="muted">{props.about}</span>
-        {bytes ? null : <span class="muted"> (no file yet)</span>}
+        {bytes ? null : <span class="scn-detail__missing"> (file missing)</span>}
       </th>
       <td class="scn-num" data-label="Length (s)">
         {bytes ? (length === undefined ? "…" : formatLength(length)) : "–"}
@@ -269,15 +165,13 @@ function ClipRow(props: {
       <td class="scn-num" data-label="Size (KB)">
         {size === undefined ? "–" : formatKB(size)}
       </td>
-      {props.children ? <td>{props.children}</td> : null}
     </tr>
   );
 }
 
-/** A table of sounds; `picks` adds the column of file pickers. */
+/** A table of sounds. */
 function ClipTable(props: {
   readonly title: string;
-  readonly picks?: boolean;
   readonly children: ComponentChildren;
 }): JSX.Element {
   return (
@@ -295,11 +189,6 @@ function ClipTable(props: {
             <th scope="col" class="scn-num">
               Size (KB)
             </th>
-            {props.picks ? (
-              <th scope="col">
-                <span class="visually-hidden">File</span>
-              </th>
-            ) : null}
           </tr>
         </thead>
         <tbody>{props.children}</tbody>
@@ -376,13 +265,12 @@ function BuiltinSounds({ preview }: { readonly preview: ReturnType<typeof usePre
 
 /** Library → Audio → Preview (SCR-820): every clip, whether its file is there, and Play. */
 export function AudioBankPreview(props: Props): JSX.Element {
-  const [note, setNote] = useState("");
   const preview = usePreviewPlayer();
   // The menu music waits while the sounds are being listened to (SCR-910).
   useEffect(() => menuPlayer.hold(), []);
-  const clips = bankOf(props.files.get(props.bankPath))?.clips ?? [];
+  const clips = clipsOf(props.files.get(props.bankPath));
   const bytesOf = (c: AudioClip) => props.assets.get(`${dirOf(props.bankPath)}${c.file}`);
-  const ready = clips.filter((c) => bytesOf(c)).length;
+  const missing = clips.filter((c) => !bytesOf(c)).length;
   const row = (c: AudioClip): JSX.Element => (
     <ClipRow
       key={c.id}
@@ -392,51 +280,24 @@ export function AudioBankPreview(props: Props): JSX.Element {
       about={`${c.file}${c.credit ? `, by ${c.credit}` : ""}`}
       bytes={bytesOf(c)}
       preview={preview}
-    >
-      <FilePicker
-        label="Choose file"
-        testId={`audio-${c.id}`}
-        why={props.readOnly && "This world cannot be changed. Copy it first."}
-        onFiles={async (files) => {
-          const file = files[0];
-          if (!file) return;
-          const bytes = new Uint8Array(await file.arrayBuffer());
-          setNote(place(props, c, file.name, bytes));
-        }}
-      />
-    </ClipRow>
+    />
   );
   return (
     <div data-testid="audio-bank-preview">
       <p class="scn-actions">
-        <ListButton {...props} has={clips.length > 0} />
-        <FilePicker
-          label="Add audio files"
-          multiple
-          testId="add-audio"
-          why={
-            (props.readOnly && "This world cannot be changed. Copy it first.") ||
-            (clips.length === 0 && "Make the sound list first.")
-          }
-          onFiles={async (files) => {
-            setNote(await placeAll(props, files));
-          }}
-        />
-        <span class="muted">
-          {ready} of {clips.length} have a file. The rest stay silent.
-        </span>
-      </p>
-      <p class="muted" aria-live="polite">
-        {note}
+        <ListButton {...props} />
+        {missing > 0 ? (
+          <span class="scn-detail__missing">
+            {missing === 1 ? "1 file is missing." : `${String(missing)} files are missing.`}
+          </span>
+        ) : null}
       </p>
       {LISTS.map(([title, has]) => {
         const listed = clips.filter((c) => has(c.kind));
         return listed.length === 0 ? null : (
           <section key={title}>
             <h3>{title}</h3>
-            <ClipTable title={title} picks>
-              {listed.map(row)}
-            </ClipTable>
+            <ClipTable title={title}>{listed.map(row)}</ClipTable>
           </section>
         );
       })}
@@ -448,7 +309,6 @@ export function AudioBankPreview(props: Props): JSX.Element {
 /** Library → Audio → Create from AI (SCR-820): prompts for any audio AI, one per file. */
 export function SoundAiPane(props: Props): JSX.Element {
   const [note, setNote] = useState("");
-  const clips = bankOf(props.files.get(props.bankPath))?.clips ?? [];
   const text = soundPrompts(props.files);
   return (
     <section class="fp-help">
@@ -459,23 +319,21 @@ export function SoundAiPane(props: Props): JSX.Element {
       </p>
       <ol>
         <li>
-          <strong>Make the sound list</strong>: a clip for each floor, event and voice.
-        </li>
-        <li>
           <strong>Copy AI instructions</strong> (or download them) and give them to any AI that
           makes audio.
         </li>
         <li>
-          Add the files it makes with <strong>Add audio files</strong> on the Preview tab, then
-          save.
+          Put the files it makes in <code>lib/audio/</code> in the world&apos;s folder, then press{" "}
+          <strong>Refresh</strong>.
+        </li>
+        <li>
+          On the Preview tab press <strong>Add found sounds to the list</strong>, then save.
         </li>
       </ol>
       <div class="fp-actions">
-        <ListButton {...props} has={clips.length > 0} />
         <button
           type="button"
           class="ui-button"
-          {...off(clips.length === 0 && "Make the sound list first.")}
           onClick={() => {
             void navigator.clipboard.writeText(text).then(
               () => {
@@ -493,7 +351,6 @@ export function SoundAiPane(props: Props): JSX.Element {
         <button
           type="button"
           class="ui-button"
-          {...off(clips.length === 0 && "Make the sound list first.")}
           onClick={() => {
             const data = new TextEncoder().encode(text);
             const zip = makeZip([{ path: "SOUNDS.md", data }]);
@@ -507,7 +364,7 @@ export function SoundAiPane(props: Props): JSX.Element {
           {note}
         </span>
       </div>
-      {clips.length > 0 ? <pre class="fp-prompt">{text}</pre> : null}
+      <pre class="fp-prompt">{text}</pre>
     </section>
   );
 }

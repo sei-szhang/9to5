@@ -1,16 +1,77 @@
 # How a world fits together
 
-A world is one folder. The World Editor shows it as tabs: **Blueprint** is the building,
-**Library** holds content that every scenario shares, and **Manifest** says how a scenario uses it. These three are the
-world's **sections**, and each holds **elements**.
+This page is the World Editor's **Help**. Each `##` heading is one of its sections.
 
-A file at the top of the folder, the **world package**, lists everything in it. In the
-**World Inspector**, **Create world** makes a new one and **Copy** gives you your own copy of
-any world, kept in `content/user/<name>/` or in this browser. **Inspect** opens one to view or
-edit.
+## Start here
 
-Each section has its own color, on its tab, its **Dependencies** buttons and in the diagram:
-**light blue** is the Blueprint, **light green** the Manifest and **light orange** the Library. An arrow means "uses names from". If you rename or delete something, fix whatever points to it.
+A **world** is one office you can play: the building, the people in it, their tasks and the rules.
+In the **World Inspector**, **Create world** starts a new one and **Copy** gives you your own copy
+of any world. **Inspect** opens one to look at or change. Built-in worlds are read-only, so copy
+one first.
+
+The editor has four tabs:
+
+- **Blueprint** is the building.
+- **Manifest** says how this world uses it: who stands where, what happens when, and the rules.
+- **Library** holds the content itself: people, tasks, objects, pictures and sounds.
+- **Create from AI** asks an AI to write the whole world.
+
+The box above the tabs holds the world's name, description, author and source.
+
+## The building
+
+**Blueprint** has these views:
+
+- **Edit**: the building as text. **Validate JSON** lists anything that is wrong.
+- **View**: the map of each floor. Drag to move, zoom with the slider and click a room. Click it
+  again to try the game from there.
+- **Test**: pick a room, then **Play from** that room. Leaving the game brings you back here.
+- **Create from AI**: describe your office, or show an AI a floor plan.
+
+**View**, **Test** and **Create from AI** need your changes saved or discarded first.
+
+## Manifest
+
+| Tab | What you set there |
+| --- | ------------------ |
+| Characters | Who the player can be, with their looks and strengths |
+| Scenarios | The ways to play: intro, start room, difficulty and daily objectives |
+| NPCs | Where other people stand or walk, what they say and which tasks they give |
+| Furnishings | Where each object goes and which colors it has |
+| Schedule | When mail arrives and which meetings happen where |
+| Rules | The clock, Reputation and meeting limits |
+| Finishes | Walls, floors, doors and windows |
+| Access | Locked doors, closed floors and when they open |
+| Pictures | Which pictures hang on walls or lie on floors |
+| Sounds | Which music plays on each floor and which sound each event makes |
+| Endings | What a finished week says |
+| Collectibles | Things hidden in the building, each with a hint |
+| Perks | Which perks players can turn on, and their prices |
+
+A world only needs the tabs it uses. **Visualize** and **Preview** show some of them as they look
+in the game.
+
+## Library
+
+| Tab | What it holds |
+| --- | ------------- |
+| Objects | Furniture and props, with their 3D models |
+| Decor | Wall, floor and color styles |
+| Images | Pictures for walls and floors |
+| Audio | Music, sound effects and voices |
+| People | Names, titles, personalities and looks |
+| Dialogue | Greetings and small talk |
+| Questions | Work talk and social questions |
+| Events | Emails and meetings |
+| Tasks | What there is to do, what it pays and what it unlocks |
+| Trivia | Multiple-choice questions |
+| Minigames | Levels for Sudoku and each minigame, which you can try in **Preview** |
+
+## How it fits together
+
+Each tab has a color: **light blue** is the Blueprint, **light green** the Manifest and
+**light orange** the Library. An arrow means "uses names from". If you rename or delete something,
+fix whatever points to it.
 
 ```mermaid
 flowchart TD
@@ -33,7 +94,7 @@ flowchart TD
     events[Events]:::library
     dialogue[Dialogue]:::library
     tasks[Tasks]:::library
-    assets[Assets]:::library
+    objects[Objects]:::library
     decor[Decor]:::library
     images[Images]:::library
     audio[Audio]:::library
@@ -74,7 +135,7 @@ flowchart TD
   npcs --> layout
   npcs --> schedule
   npcs --> blueprint
-  layout --> assets
+  layout --> objects
   layout --> blueprint
   schedule --> events
   schedule --> tasks
@@ -102,58 +163,63 @@ flowchart TD
   classDef library fill:#ffe0bd,stroke:#a85a00
 ```
 
-The dotted arrow is for talk and fetch tasks, which name people, rooms and objects by keys that
-**NPCs** sets.
+The dotted arrow is for talk and fetch tasks, which name people, rooms and objects that **NPCs**
+sets. In the editor, the **Dependencies** buttons next to **Validate JSON** open what the current
+tab uses, and **Used by** opens what uses it. **↗** marks a button that goes to another tab group.
 
-**NPCs**, **Schedule**, **Endings** and **Scenarios** name tasks, so their **Dependencies**
-buttons also open the **Trivia** and **Minigames** that those tasks play.
+## Saving and playing
 
-**Scenarios** (a Manifest element) picks the Manifest elements and a start room. In the editor, the **Dependencies** buttons next
-to **Validate JSON** open whatever the current element uses, and whatever uses it, in tab order. **↗** marks a button that
-goes to another section.
+- **Save** keeps your changes. **Discard changes** throws them away: hold it for a second.
+- A world with a broken link cannot be saved. The editor lists what is missing.
+- **Play** at the top runs the saved world. Leaving the game brings you back to the editor.
+- A grayed button says why when you press it.
+- **Export zip** downloads the whole world.
 
-## Blueprint and package
+## Making content with AI
 
-| Tab | File | What it holds |
-| --- | ---- | ------------- |
-| Blueprint | `bp/blueprint.json` | Floors, walls, rooms, doors, stairs and elevators |
-| Box above the tabs | `<name>.world` | Name, author and the list of every element's file |
+Each tab has **Create from AI**. **Download spec** and **Copy AI instructions** give any AI what
+it needs. Paste its answer into **Edit** and press **Validate JSON**. If something is wrong, give
+the list back to the AI. Save your changes before you start, so the AI sees what you see.
 
-## Manifest
+For sounds, the AI makes audio files instead. Put them in the world's folder, then press
+**Add found sounds to the list** on the **Audio** tab's **Preview**.
 
-| Tab | File | What it holds |
-| --- | ---- | ------------- |
-| Characters | `cfg/characters.json` | Who the player can be: name, looks and strengths (**Visualize** sub-tab) |
-| Scenarios | `cfg/scenarios.json` | The ways to play: default character, job, intro, start room, difficulty, starting values, daily objectives, minimum Reputation, Manifest elements |
-| NPCs | `cfg/setup.json` | Where NPCs stand or walk, and their dialogue and tasks |
-| Furnishings | `cfg/furnishings.json` | Where each piece of furniture goes, and its palette |
-| Schedule | `cfg/player-schedule-setup.json` | When mail arrives and which meetings can happen, and where |
-| Rules | `cfg/gameplay-rules.json` | Clock, Reputation range and meeting limits |
-| Finishes | `cfg/building-finishes.json` | Wall, floor and door finishes and windows |
-| Access | `cfg/access.json` (optional) | Locked doors, closed floors and when they open |
-| Pictures | `cfg/pictures.json` (optional) | Which pictures hang on walls and lie on floors (**Preview** sub-tab) |
-| Sounds | `cfg/sounds.json` (optional) | Which music plays on each floor and which sound each event makes |
-| Endings | `cfg/endings.json` (optional) | The text a finished week ends with |
-| Collectibles | `cfg/collectibles.json` (optional) | Things hidden in the building, in sets, with a hint and a few words each |
-| Perks | `cfg/perks.json` (optional) | Whether players enable perks with EP, which ones and their prices |
+## Working with files
 
-## Library
+Connect your `content/user` folder (top right of the World Inspector) to keep each world as files
+on your computer. You can then edit them in any editor and press **Refresh** to load the changes.
 
-| Tab | File | What it holds |
-| --- | ---- | ------------- |
-| Assets | `lib/furnishing-bank.json`, `lib/assets/*.glb` | Furniture and props: size, color and 3D model (**GLB** sub-tab) |
-| Decor | `lib/decoration-bank.json` | Finish and palette presets |
-| Images | `lib/image-bank.json`, `lib/images/*` (optional) | Pictures for walls and floors: SVG text or files (**Preview** sub-tab) |
-| Audio | `lib/audio-bank.json`, `lib/audio/*` (optional) | Music, sound effects and voices (**Preview** and **Create from AI** sub-tabs) |
-| People | `lib/people-bank.json` | NPCs: name, title, personality and looks |
-| Dialogue | `lib/dialogue-bank.json` | What NPCs say: greetings and small talk |
-| Questions | `lib/question-bank.json` | Work talk (answers change Reputation and can unlock things) and social questions |
-| Events | `lib/schedule-bank.json` | Email texts and meeting templates |
-| Tasks | `lib/task-bank.json` | Tasks and epics: type, difficulty, rewards, timing, unlocks, which tasks come first and where one is played |
-| Trivia | `lib/trivia-bank.json` | Multiple-choice questions |
-| Minigames | `lib/sudoku-puzzles-bank.json` and one per minigame | Levels for Sudoku and each minigame |
+3D models, pictures and sounds are added here, as files: put them in the world's folder, name them
+in the matching tab, and press **Refresh**. A world that names a missing file cannot be saved or
+played.
 
-## Saving and outside editing
+The world's folder holds these files:
 
-A world with a broken link cannot be saved. The editor lists what is missing; fix it and save
-again. If you edit the files in another editor, press **Refresh** to load them.
+| Tab | File |
+| --- | ---- |
+| Box above the tabs | `<name>.world` |
+| Blueprint | `bp/blueprint.json` |
+| Characters | `cfg/characters.json` |
+| Scenarios | `cfg/scenarios.json` |
+| NPCs | `cfg/setup.json` |
+| Furnishings | `cfg/furnishings.json` |
+| Schedule | `cfg/player-schedule-setup.json` |
+| Rules | `cfg/gameplay-rules.json` |
+| Finishes | `cfg/building-finishes.json` |
+| Access | `cfg/access.json` (optional) |
+| Pictures | `cfg/pictures.json` (optional) |
+| Sounds | `cfg/sounds.json` (optional) |
+| Endings | `cfg/endings.json` (optional) |
+| Collectibles | `cfg/collectibles.json` (optional) |
+| Perks | `cfg/perks.json` (optional) |
+| Objects | `lib/furnishing-bank.json`, models in `lib/assets/` |
+| Decor | `lib/decoration-bank.json` |
+| Images | `lib/image-bank.json`, pictures in `lib/images/` |
+| Audio | `lib/audio-bank.json`, sounds in `lib/audio/` |
+| People | `lib/people-bank.json` |
+| Dialogue | `lib/dialogue-bank.json` |
+| Questions | `lib/question-bank.json` |
+| Events | `lib/schedule-bank.json` |
+| Tasks | `lib/task-bank.json` |
+| Trivia | `lib/trivia-bank.json` |
+| Minigames | `lib/sudoku-puzzles-bank.json` and one per minigame |

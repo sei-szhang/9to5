@@ -199,7 +199,7 @@ export function useDraft(props: {
   const [epoch, setEpoch] = useState(0);
   const [note, setNote] = useState("");
   const [refProblems, setRefProblems] = useState<readonly string[]>([]);
-  const gl = useAssetDraft(folder);
+  const assets: ReadonlyMap<string, Uint8Array> = folder?.assets ?? new Map();
   const g = useGroups(row, folder, baseline, texts);
   const { groups, floorFile, metaFile, scopeOf, versionProblems, allNames } = g;
   const state: DraftState = {
@@ -209,22 +209,15 @@ export function useDraft(props: {
     metaFile,
     texts,
     baseline,
-    added: gl.added,
-    savedAdded: gl.savedAdded,
   };
   const dirtyIn = (names: readonly string[]): string[] =>
-    names.filter((n) =>
-      gl.added.has(n) ? !gl.savedAdded.has(n) : texts.get(n) !== baseline.get(n),
-    );
-  /** A section has unsaved edits: in its files, and for the Library in its added GLBs. */
-  const tabDirty = (id: keyof typeof groups): boolean =>
-    dirtyIn([...groups[id], ...(id === "library" ? gl.unsaved : [])]).length > 0;
+    names.filter((n) => texts.get(n) !== baseline.get(n));
+  const tabDirty = (id: keyof typeof groups): boolean => dirtyIn(groups[id]).length > 0;
   const change = (name: string, text: string): void => {
     setTexts((m) => edited(m, baseline, name, text));
   };
   const { discard, save, refresh } = useDraftActions({
     state,
-    gl,
     dirtyIn,
     set: { setTexts, setBaseline, setEpoch, setNote, setRefProblems },
     onSaved: props.onSaved,
@@ -243,23 +236,18 @@ export function useDraft(props: {
     epoch,
     note,
     groups,
-    scopeOf: (id: keyof typeof groups): readonly string[] => [
-      ...scopeOf(id),
-      ...(id === "library" ? gl.unsaved : []),
-    ],
+    scopeOf,
     labels: g.labels,
     formatOfName: g.formatOfName,
     versionProblems,
     floorFile,
     metaFile,
-    allNames: [...allNames, ...gl.unsaved],
-    assets: gl.assets,
-    unsavedAssets: gl.unsaved,
+    allNames,
+    assets,
     refProblems,
     tabDirty,
     dirtyIn,
     change,
-    addAsset: gl.add,
     discard,
     save,
     refresh,
@@ -286,7 +274,6 @@ function useWithSongs(folder: WorldFolder | undefined): WorldFolder | undefined 
 /** The setters and facts the draft's save, discard and refresh need. */
 interface ActionArgs {
   readonly state: DraftState;
-  readonly gl: ReturnType<typeof useAssetDraft>;
   readonly dirtyIn: (names: readonly string[]) => string[];
   readonly set: {
     readonly setTexts: (m: Texts | ((m: Texts) => Texts)) => void;
@@ -300,17 +287,10 @@ interface ActionArgs {
 
 /** Discard, Save and Refresh of one world draft (SCR-101, SCR-103). */
 function useDraftActions(a: ActionArgs) {
-  const { state, gl, set } = a;
+  const { state, set } = a;
   const { services, row, baseline } = state;
   const discard = (names: readonly string[]): void => {
-    gl.discard(names);
-    set.setTexts((m) =>
-      restored(
-        m,
-        baseline,
-        names.filter((n) => !gl.added.has(n)),
-      ),
-    );
+    set.setTexts((m) => restored(m, baseline, names));
     set.setEpoch((e) => e + 1);
     set.setNote("Discarded unsaved changes.");
   };
@@ -325,7 +305,6 @@ function useDraftActions(a: ActionArgs) {
     set.setRefProblems(out.warnings.map((w) => `Warning: ${w}`));
     set.setTexts((m) => new Map([...m, ...out.changed]));
     set.setBaseline((b) => new Map([...b, ...out.changed]));
-    gl.markSaved(out.assetNames);
     set.setEpoch((e) => e + 1);
     a.onSaved?.();
   };
@@ -336,38 +315,11 @@ function useDraftActions(a: ActionArgs) {
     if (!out.merged) return;
     set.setBaseline(out.next.baseline);
     set.setTexts(out.next.texts);
-    gl.markSaved(out.nowSaved);
     set.setRefProblems([]);
     set.setEpoch((e) => e + 1);
     a.onSaved?.();
   };
   return { discard, save, refresh };
-}
-
-/** GLBs added in the editor, which of them are saved by now, and all the world's GLBs (SCR-102). */
-function useAssetDraft(folder: WorldFolder | undefined) {
-  const [added, setAdded] = useState<ReadonlyMap<string, Uint8Array>>(new Map());
-  const [savedAdded, setSavedAdded] = useState<ReadonlySet<string>>(new Set());
-  const assets = useMemo(
-    () => new Map<string, Uint8Array>([...(folder?.assets ?? []), ...added]),
-    [folder, added],
-  );
-  return {
-    added,
-    savedAdded,
-    assets,
-    unsaved: [...added.keys()].filter((n) => !savedAdded.has(n)),
-    add: (path: string, bytes: Uint8Array): void => {
-      setAdded((m) => new Map(m).set(path, bytes));
-      setSavedAdded((s) => new Set([...s].filter((n) => n !== path)));
-    },
-    markSaved: (names: readonly string[]): void => {
-      setSavedAdded((s) => new Set([...s, ...names]));
-    },
-    discard: (names: readonly string[]): void => {
-      setAdded((m) => new Map([...m].filter(([k]) => !names.includes(k))));
-    },
-  };
 }
 
 /** `texts` with one file edited. A new file left blank is no file: it stays out (SCR-471). */

@@ -12,7 +12,8 @@ import { type AppServices } from "../../composition-root";
 import { previewersOf } from "../previewers";
 import { SchemaView } from "../SchemaView";
 import { AiPane } from "../AiPane";
-import { type Texts } from "./types";
+import { type Texts, UNSAVED } from "./types";
+import { takeTestReturn } from "../../plans/test-return";
 import { Tabs } from "./tabs";
 
 function FloorEdit(
@@ -78,6 +79,46 @@ function useViewable(text: string | undefined): boolean {
   return ok;
 }
 
+/** Why View and Test are off, if they are (SCR-1790). */
+function mapOffOf(unsaved: boolean, viewable: boolean): string | undefined {
+  if (unsaved) return UNSAVED;
+  return viewable ? undefined : "Fix the JSON in Edit to see the map";
+}
+
+/** The sub-tab shown: Edit in place of one that is off. */
+function shownSub(sub: FloorSub, unsaved: boolean, mapOff: string | undefined): FloorSub {
+  const off = sub === "ai" ? unsaved : (sub === "view" || sub === "test") && mapOff !== undefined;
+  return off ? "edit" : sub;
+}
+
+/** The sub-tabs of the Blueprint. */
+function subTabs(at: {
+  readonly isSpec: boolean;
+  readonly dirty: boolean;
+  readonly unsaved: boolean;
+  readonly mapOff: string | undefined;
+}) {
+  const map = at.isSpec ? previewersOf("9to5-blueprint") : [];
+  return [
+    { id: "edit" as const, label: "Edit", dirty: at.dirty },
+    { id: "schema" as const, label: "Schema", dirty: false },
+    ...map.map((p) => ({
+      id: p.id as "view" | "test",
+      label: p.label,
+      dirty: false,
+      disabled: at.mapOff !== undefined,
+      hint: at.mapOff,
+    })),
+    {
+      id: "ai" as const,
+      label: "Create from AI",
+      dirty: false,
+      disabled: at.unsaved,
+      hint: at.unsaved ? UNSAVED : undefined,
+    },
+  ];
+}
+
 /** Blueprint tab: Edit (JSON and its controls), View (map and problems), Test and Create from AI. */
 export function FloorSpecTab(props: {
   readonly services: AppServices;
@@ -91,9 +132,13 @@ export function FloorSpecTab(props: {
   readonly onSave: (name: string) => void;
   readonly onDiscard: (name: string) => void;
   readonly onAdd: (name: string) => void;
+  readonly worldId: string;
+  /** Something in the world is not saved: View, Test and Create from AI are off (SCR-1790). */
+  readonly unsaved: boolean;
 }): JSX.Element {
-  const { file, text } = props;
-  const [sub, setSub] = useState<FloorSub>("edit");
+  const { file, text, unsaved } = props;
+  const [back] = useState(() => takeTestReturn(props.worldId));
+  const [sub, setSub] = useState<FloorSub>(back ? "test" : "edit");
   // Decided once per file from its saved text, so a typo while editing never swaps the editor.
   const isSpec = useMemo(
     () => /"format"\s*:\s*"9to5-blueprint"/.test(props.baselineText ?? text ?? ""),
@@ -102,28 +147,16 @@ export function FloorSpecTab(props: {
   const viewable = useViewable(isSpec ? text : undefined);
   const dirty = text !== props.baselineText;
   const [floorId, setFloorId] = useState<string | undefined>();
-  const [pick, setPick] = useState<TestPick>({ filter: "", start: undefined });
-  const active = (sub === "view" || sub === "test") && !viewable ? "edit" : sub;
+  const [pick, setPick] = useState<TestPick>(back?.pick ?? { filter: "", start: undefined });
+  const mapOff = mapOffOf(unsaved, viewable);
+  const active = shownSub(sub, unsaved, mapOff);
   return (
     <div class="scn-floor">
       <Tabs
         nested
         active={active}
         onPick={setSub}
-        items={[
-          { id: "edit" as const, label: "Edit", dirty },
-          { id: "schema" as const, label: "Schema", dirty: false },
-          ...(isSpec
-            ? previewersOf("9to5-blueprint").map((p) => ({
-                id: p.id as "view" | "test",
-                label: p.label,
-                dirty: false,
-                disabled: !viewable,
-                hint: viewable ? undefined : "Fix the JSON in Edit to see the map",
-              }))
-            : []),
-          { id: "ai" as const, label: "Create from AI", dirty: false },
-        ]}
+        items={subTabs({ isSpec, dirty, unsaved, mapOff })}
       />
       <div hidden={active !== "edit"}>
         <FloorEdit {...props} dirty={dirty} isSpec={isSpec} />
@@ -142,7 +175,13 @@ export function FloorSpecTab(props: {
         />
       ) : null}
       {active === "test" && text !== undefined ? (
-        <BlueprintTest services={props.services} text={text} pick={pick} onPick={setPick} />
+        <BlueprintTest
+          services={props.services}
+          text={text}
+          pick={pick}
+          onPick={setPick}
+          worldId={props.worldId}
+        />
       ) : null}
       {active === "ai" ? (
         <AiPane

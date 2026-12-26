@@ -33,14 +33,7 @@ function PicturePreview(props: FilesProps & { readonly current: string }): JSX.E
   const { current, images } = props;
   if (props.formatOf(current) === IMAGE_BANK) {
     return (
-      <ImageBankPreview
-        bankPath={current}
-        text={props.texts.get(current)}
-        assets={images.files}
-        unsaved={images.unsaved}
-        readOnly={props.readOnly}
-        onAdd={images.onAdd}
-      />
+      <ImageBankPreview bankPath={current} text={props.texts.get(current)} assets={images.files} />
     );
   }
   const bank = [...props.texts.keys()].find((n) => props.formatOf(n) === IMAGE_BANK);
@@ -61,7 +54,6 @@ export function soundProps(props: FilesProps & { readonly current: string }) {
     files: props.texts,
     assets: props.images.files,
     readOnly: props.readOnly,
-    onAdd: props.images.onAdd,
     onChange: props.onChange,
   };
 }

@@ -11,7 +11,7 @@ import { userFolderState } from "../worlds/user-folder";
 import { SourceFilterButtons } from "../worlds/SourceFilterButtons";
 import { WorldHelpButton } from "../worlds/MapHelp";
 import { WorldTable } from "../worlds/WorldTable";
-import { WorldToolbar, useStorageNews } from "../worlds/WorldToolbar";
+import { useStorageNews } from "../worlds/WorldToolbar";
 import { WorldViewer } from "../worlds/WorldViewer";
 import { useWorlds } from "../worlds/useWorlds";
 import "./plans.css";
@@ -50,7 +50,7 @@ export function PlanViewerScreen(props: {
   }
   return (
     <div class="screen fp-screen">
-      <NewWorld services={services} onNote={setNote} onChanged={bump} />
+      <NewWorld services={services} onChanged={bump} />
       {note ? (
         <p class="muted" aria-live="polite">
           {note}
@@ -77,10 +77,9 @@ export function PlanViewerScreen(props: {
   );
 }
 
-/** Refresh and Create world (from scratch). */
+/** Create world (from scratch), and the way to Play. */
 function NewWorld(props: {
   readonly services: AppServices;
-  readonly onNote: (text: string) => void;
   readonly onChanged: () => void;
 }): JSX.Element {
   const { services } = props;
@@ -91,7 +90,7 @@ function NewWorld(props: {
   };
   return (
     <>
-      <WorldToolbar onNote={props.onNote} onChanged={props.onChanged}>
+      <p class="scn-actions">
         <button
           type="button"
           class="ui-button ui-button--primary"
@@ -105,7 +104,7 @@ function NewWorld(props: {
           Switch to Play
         </a>
         <WorldHelpButton modals={services.modals} />
-      </WorldToolbar>
+      </p>
       {naming === undefined ? null : (
         <NameForm
           value={naming}

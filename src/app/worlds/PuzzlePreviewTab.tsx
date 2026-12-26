@@ -32,44 +32,28 @@ function unwinnable(gameType: string, level: Puzzle): string | undefined {
   return isMinigameType(gameType) ? rulesOf(gameType).check(level as never) : undefined;
 }
 
-/** Picks a difficulty and a level of one game, and plays it. */
+/** Picks a level of one game, and plays it. */
 function LevelPlayer(props: {
   readonly gameType: string;
   readonly levels: readonly Puzzle[];
   readonly people: PeopleBank["people"];
 }): JSX.Element {
-  const [tier, setTier] = useState("");
   const [picked, setPicked] = useState<string | undefined>();
-  const inTier = props.levels.filter((p) => tier === "" || p.difficulty === tier);
-  const shown = inTier.length > 0 ? inTier : props.levels;
-  const level = shown.find((p) => p.id === picked) ?? shown[0];
+  const level = props.levels.find((p) => p.id === picked) ?? props.levels[0];
   if (!level) return <p class="muted">This bank has no puzzles.</p>;
   const problem = unwinnable(props.gameType, level);
   return (
     <>
-      <label class="scn-worldfile__field mg-preview__pick">
-        <span>Difficulty</span>
+      <label class="mg-preview__pick">
+        Level{" "}
         <select
-          value={tier}
-          onChange={(e) => {
-            setTier(e.currentTarget.value);
-          }}
-        >
-          <option value="">All</option>
-          <option value="easy">Easy</option>
-          <option value="medium">Medium</option>
-          <option value="hard">Hard</option>
-        </select>
-      </label>
-      <label class="scn-worldfile__field mg-preview__pick">
-        <span>Level</span>
-        <select
+          class="ui-input"
           value={level.id}
           onChange={(e) => {
             setPicked(e.currentTarget.value);
           }}
         >
-          {shown.map((p) => (
+          {props.levels.map((p) => (
             <option key={p.id} value={p.id}>
               {p.difficulty ? `${p.id} (${p.difficulty})` : p.id}
               {p.builtIn ? " · built in" : ""}

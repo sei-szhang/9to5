@@ -45,7 +45,7 @@
           "file": {
             "type": "string",
             "pattern": "^(?:[a-z0-9][a-z0-9_-]*/)*[a-z0-9][a-z0-9._-]*[.](?:mp3|ogg|wav|m4a)$",
-            "description": "The sound file next to the bank. Until the file is there, the clip is silent."
+            "description": "The sound file next to the bank. The file must be there."
           },
           "mood": {
             "type": "string",

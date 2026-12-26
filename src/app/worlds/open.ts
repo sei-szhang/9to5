@@ -93,6 +93,7 @@ export function openFolder(
       file,
       {
         asset: (path) => folder.assets.get(path),
+        laterAsset: (path) => folder.songs?.has(path) === true,
         ...stamp,
         lazyFloors,
         ...(scenarioId !== undefined ? { scenarioId } : {}),

@@ -12,7 +12,7 @@ import { folderById } from "./useWorlds";
 
 type Texts = ReadonlyMap<string, string>;
 
-/** What a save or refresh works on: the editor's texts, the saved baseline and the added GLBs. */
+/** What a save or refresh works on: the editor's texts and the saved baseline. */
 export interface DraftState {
   readonly services: AppServices;
   readonly row: WorldSummary;
@@ -20,9 +20,6 @@ export interface DraftState {
   readonly metaFile: string;
   readonly texts: Texts;
   readonly baseline: Texts;
-  /** GLBs added in the editor by path, and which of them are saved already. */
-  readonly added: ReadonlyMap<string, Uint8Array>;
-  readonly savedAdded: ReadonlySet<string>;
 }
 
 /** How a save went: stopped (with the note and any broken links), or done. */
@@ -32,7 +29,6 @@ export type SaveOutcome =
       readonly saved: true;
       readonly note: string;
       readonly changed: ReadonlyMap<string, string>;
-      readonly assetNames: readonly string[];
       /** Not broken, but worth a look (SCR-332). */
       readonly warnings: readonly string[];
     };
@@ -83,27 +79,22 @@ function nameNewFiles(s: DraftState, changed: Map<string, string>): readonly str
 /**
  * Saves the dirty files among `dirty` (SCR-103). Every file must be valid JSON, and the world as
  * it will be on disk must have no broken link: a missing file, an id no bank holds, a room the
- * blueprint lacks or a GLB that is not there. Otherwise nothing is written.
+ * blueprint lacks, or a model, picture or sound file that is not there. Otherwise nothing is
+ * written.
  */
 export async function saveDraft(
   s: DraftState,
   dirty: readonly string[],
 ): Promise<SaveOutcome | undefined> {
-  const assetNames = dirty.filter((n) => s.added.has(n));
-  const changed = syntaxChecked(
-    s.texts,
-    dirty.filter((n) => !s.added.has(n)),
-  );
+  const changed = syntaxChecked(s.texts, dirty);
   if (typeof changed === "string") return { saved: false, note: changed, problems: [] };
-  if (changed.size === 0 && assetNames.length === 0) return undefined;
+  if (changed.size === 0) return undefined;
   const meta = s.texts.get(s.metaFile);
   if (meta !== undefined) changed.set(s.metaFile, meta);
   const unnamed = nameNewFiles(s, changed);
-  const bins = new Map(assetNames.map((n) => [n, s.added.get(n) ?? new Uint8Array()] as const));
-  const keptAssets = [...s.added].filter(([k]) => s.savedAdded.has(k));
   const { problems, warnings } = referenceCheck(
     new Map([...s.baseline, ...changed]),
-    new Map([...(s.folder?.assets ?? []), ...keptAssets, ...bins]),
+    s.folder?.assets ?? new Map<string, Uint8Array>(),
   );
   if (problems.length > 0) {
     const n = String(problems.length);
@@ -115,7 +106,7 @@ export async function saveDraft(
         "Fix them, or use Save for the whole world to save related files together.",
     };
   }
-  const where = await saveFolder(s.services.storage, s.row.id, changed, bins);
+  const where = await saveFolder(s.services.storage, s.row.id, changed);
   const waiting =
     unnamed.length === 0
       ? ""
@@ -125,7 +116,6 @@ export async function saveDraft(
     saved: true,
     note: `${savedNote(where, s.row.id)}${waiting}`,
     changed,
-    assetNames,
     warnings,
   };
 }
@@ -140,8 +130,6 @@ export type RefreshOutcome =
       readonly merged: true;
       readonly note: string;
       readonly next: Refreshed;
-      /** Added GLBs that the saved folder has now. */
-      readonly nowSaved: readonly string[];
     };
 
 /**
@@ -165,7 +153,6 @@ export async function refreshDraft(
   }
   const next = applyRefresh(s.baseline, s.texts, disk, choice);
   const gone = missingOnDisk(next.texts, disk);
-  const where = fresh ? "the saved files" : "storage (the world is not saved anywhere now)";
   const decided =
     conflicts.length === 0
       ? ""
@@ -180,7 +167,7 @@ export async function refreshDraft(
   return {
     merged: true,
     next,
-    note: `Refreshed from ${where}.${decided}${lost}`,
-    nowSaved: [...s.added.keys()].filter((n) => fresh?.assets.has(n)),
+    // Nothing to say when all went as expected (SCR-1790).
+    note: `${decided}${lost}`.trim(),
   };
 }

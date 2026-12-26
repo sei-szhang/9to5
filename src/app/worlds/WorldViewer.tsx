@@ -1,7 +1,7 @@
 import { type AppServices } from "../composition-root";
 import { type WorldSummary } from "./analyze";
 import { type JSX } from "preact";
-import { useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import { previewersOf } from "./previewers";
 import { newBlueprintText } from "./template";
 import { AiPane } from "./AiPane";
@@ -14,7 +14,8 @@ import {
   type Picked,
   useDraft,
 } from "./viewer/draft";
-import { TOP_LABEL, type TabId } from "./viewer/types";
+import { TOP_LABEL, UNSAVED, type TabId } from "./viewer/types";
+import { editorRefresh } from "./WorldToolbar";
 import { BrokenLinks, VersionList, ViewerHeader, useLeaveGuard } from "./viewer/header";
 import { WorldFileBox } from "./viewer/world-file";
 import { Tabs } from "./viewer/tabs";
@@ -44,7 +45,10 @@ export function WorldViewer(props: {
   const [picked, setPicked] = useState<Picked>({});
   const dirtyAll = d.dirtyIn(d.allNames);
   useLeaveGuard(services, row.name, dirtyAll.length > 0);
-  const scope = tab === "ai" ? [] : d.scopeOf(tab);
+  useEditorRefresh(d, row);
+  const unsaved = dirtyAll.length > 0;
+  const shown = tab === "ai" && unsaved ? "blueprint" : tab;
+  const scope = shown === "ai" ? [] : d.scopeOf(shown);
   return (
     <section class="scn-viewer">
       <ViewerHeader row={row} d={d} readOnly={readOnly} services={services} dirty={dirtyAll} />
@@ -65,13 +69,15 @@ export function WorldViewer(props: {
           dirty: id !== "ai" && d.tabDirty(id),
           missing: id === "blueprint" && d.floorFile === undefined,
           previewer: id === "blueprint" ? previewersOf("9to5-blueprint") : undefined,
+          disabled: id === "ai" && unsaved,
+          hint: id === "ai" && unsaved ? UNSAVED : undefined,
         }))}
-        active={tab}
+        active={shown}
         onPick={setTab}
       />
-      {readOnly || tab === "ai" || tab === "blueprint" ? null : (
+      {readOnly || shown === "ai" || shown === "blueprint" ? null : (
         <TabScope
-          label={TOP_LABEL[tab]}
+          label={TOP_LABEL[shown]}
           dirty={d.dirtyIn(scope)}
           onSave={() => {
             void d.save(scope);
@@ -82,7 +88,8 @@ export function WorldViewer(props: {
         />
       )}
       <TabBody
-        tab={tab}
+        tab={shown}
+        unsaved={unsaved}
         d={d}
         row={row}
         services={services}
@@ -105,19 +112,37 @@ export function WorldViewer(props: {
   );
 }
 
+/** Offers Refresh at the top right while the world shown is one read from disk (SCR-1790). */
+function useEditorRefresh(d: Draft, row: WorldSummary): void {
+  const refresh = useRef(d.refresh);
+  refresh.current = d.refresh;
+  const onDisk = row.source === "user" && row.location === "disk";
+  useEffect(() => {
+    if (!onDisk) return;
+    editorRefresh.value = () => {
+      void refresh.current();
+    };
+    return () => {
+      editorRefresh.value = undefined;
+    };
+  }, [onDisk]);
+}
+
 function TabBody(props: {
   readonly tab: TabId;
   readonly d: Draft;
   readonly row: WorldSummary;
   readonly services: AppServices;
   readonly readOnly: boolean;
+  /** Something is not saved, so Create from AI is off (SCR-1790). */
+  readonly unsaved: boolean;
   readonly picked: Picked;
   readonly onPick: (group: keyof Picked, name: string) => void;
   readonly onGo: (name: string) => void;
 }): JSX.Element {
   const { tab, d, row, services, readOnly } = props;
   const shared = {
-    images: { files: d.assets, unsaved: new Set(d.unsavedAssets), onAdd: d.addAsset },
+    images: { files: d.assets },
     row,
     texts: d.texts,
     baseline: d.baseline,
@@ -128,6 +153,7 @@ function TabBody(props: {
     problems: d.versionProblems,
     links: (name: string) => linksOf(d, name),
     onGo: props.onGo,
+    aiOff: props.unsaved ? UNSAVED : undefined,
     onChange: d.change,
     onSave: (name: string) => {
       void d.save([name]);
@@ -159,6 +185,8 @@ function TabBody(props: {
           onChange={d.change}
           onSave={shared.onSave}
           onDiscard={shared.onDiscard}
+          worldId={row.id}
+          unsaved={props.unsaved}
           onAdd={(name) => {
             d.change(name, newBlueprintText(row.name));
           }}
@@ -170,11 +198,7 @@ function TabBody(props: {
           {...pickOf(props, "library")}
           section="library"
           empty="This world has no Library elements."
-          assets={{
-            files: d.assets,
-            unsaved: new Set(d.unsavedAssets),
-            onAdd: d.addAsset,
-          }}
+          assets={{ files: d.assets }}
         />
       ) : null}
       {tab === "ai" ? <AiPane scope={{ kind: "all" }} files={d.texts} what="whole world" /> : null}

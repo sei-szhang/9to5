@@ -2,7 +2,7 @@
 // Week Demo and the World Inspector, saves a screenshot of each to test-output/smoke/ and fails on
 // any page error or console error. Then checks the phone layout (smoke-mobile.mjs). Usage: npm run smoke (after npm run build).
 // Env: CHROME_PATH overrides the browser. The page is opened from file://, like a real download.
-import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
@@ -659,7 +659,7 @@ try {
     .first()
     .waitFor({ timeout: TIMEOUT });
   await page.getByRole("tab", { name: "Library" }).click();
-  await page.getByRole("tab", { name: "Assets" }).click();
+  await page.getByRole("tab", { name: "Objects" }).click();
   await page.getByText("lib/furnishing-bank.json").first().waitFor({ timeout: TIMEOUT });
   await shot("5-world-viewer");
 
@@ -686,7 +686,7 @@ try {
   }
   // Back where the next step expects to be.
   await page.getByRole("tab", { name: "Library" }).click();
-  await page.getByRole("tab", { name: "Assets" }).click();
+  await page.getByRole("tab", { name: "Objects" }).click();
   await page.getByRole("tab", { name: "Manifest" }).click();
   await page.getByRole("tab", { name: "NPCs" }).click();
   await shot("5a-go-to-buttons");
@@ -711,7 +711,7 @@ try {
   await shot("5a4-people-view");
   await page.getByRole("tab", { name: "Edit" }).click();
   await page.getByText("lib/people-bank.json").first().waitFor({ timeout: TIMEOUT });
-  await page.getByRole("tab", { name: "Assets" }).click();
+  await page.getByRole("tab", { name: "Objects" }).click();
 
   await begin("world editor create from ai");
   await page.getByRole("tab", { name: "Create from AI" }).first().click();
@@ -740,7 +740,23 @@ try {
   if (await save.first().isEnabled()) throw new Error("Save is enabled with no edits");
   await dirtyEdit();
   if (!(await save.first().isEnabled())) throw new Error("an edit did not enable Save");
+  // While unsaved, View, Play and Create from AI are off (SCR-1790).
+  for (const off of [
+    page.getByRole("tab", { name: "View" }),
+    page.getByRole("button", { name: "Play", exact: true }),
+    page.getByRole("tab", { name: "Create from AI" }).first(),
+  ])
+    if ((await off.getAttribute("aria-disabled")) !== "true")
+      throw new Error("something is on while the world is unsaved");
+  // Discard is held: a click keeps the edit.
   await discard.last().click();
+  await page.waitForTimeout(300);
+  if (!(await save.first().isEnabled())) throw new Error("a click discarded the edit");
+  await discard.last().hover();
+  await page.mouse.down();
+  for (let i = 0; i < 50 && (await save.first().isEnabled()); i += 1)
+    await page.waitForTimeout(100);
+  await page.mouse.up();
   if (await save.first().isEnabled()) throw new Error("Discard did not clear the edit");
   await dirtyEdit();
   await page.getByRole("link", { name: /World Inspector/ }).click();
@@ -766,33 +782,45 @@ try {
   await page.getByRole("heading", { name: "Test in Play" }).waitFor({ timeout: TIMEOUT });
   if ((await page.getByLabel("Filter start rooms").inputValue()) === "")
     throw new Error("the clicked room is not filtered in Test");
+  // Leaving a run started here comes back to Test with the room still picked (SCR-1790).
+  const playFrom = page.getByRole("button", { name: /^Play from / });
+  const label = await playFrom.textContent();
+  await playFrom.click();
+  await page.locator(".play canvas").first().waitFor({ timeout: TIMEOUT });
+  await page.waitForTimeout(1500);
+  await page.keyboard.press("KeyX");
+  await page
+    .getByRole("alertdialog", { name: "Exit?" })
+    .getByRole("button", { name: "Exit" })
+    .click();
+  await page.getByRole("heading", { name: "Test in Play" }).waitFor({ timeout: TIMEOUT });
+  if ((await playFrom.textContent()) !== label)
+    throw new Error("the picked start room was not kept");
   await page.getByRole("tab", { name: "Edit" }).first().click();
   await page.getByRole("button", { name: "Help", exact: true }).click();
+  await page.getByRole("searchbox", { name: "Search the help" }).waitFor({ timeout: TIMEOUT });
+  await shot("5e0-world-editor-help");
+  await page.getByRole("button", { name: "How it fits together" }).click();
   await page.getByRole("img", { name: /use names from/ }).waitFor({ timeout: TIMEOUT });
   const overflow = await page.getByRole("dialog").evaluate((el) => el.scrollWidth - el.clientWidth);
   if (overflow > 0) throw new Error(`the world help scrolls sideways by ${overflow}px`);
   await shot("5e-world-map-help");
   await page.getByRole("button", { name: "Close", exact: true }).click();
 
-  await begin("world editor assets");
-  const glbDir = join(ROOT, "content/test/full-world-test/lib/assets");
-  const glb = readdirSync(glbDir).find((n) => n.endsWith(".glb"));
-  const bad = join(OUT, "not-a-model.glb");
-  writeFileSync(bad, "this is not a model");
+  await begin("world editor objects");
+  // A world with models: the built-in Full World Test's Objects preview (SCR-1790).
+  await page.getByRole("link", { name: /World Inspector/ }).click();
+  await page.getByRole("button", { name: "Test", exact: true }).click();
+  await page
+    .locator("tr", { hasText: "Full World Test" })
+    .first()
+    .getByRole("link", { name: "Inspect" })
+    .click();
   await page.getByRole("tab", { name: "Library" }).click();
-  await page.getByRole("tab", { name: "Assets" }).click();
-  await page.getByRole("tab", { name: "GLB" }).click();
-  const addGlb = page.getByTestId("add-glb");
-  await addGlb.setInputFiles(bad);
-  await page.getByText(/not a valid GLB/).waitFor({ timeout: TIMEOUT });
-  await addGlb.setInputFiles(join(glbDir, glb));
-  await page.getByText(/Save the world to keep it/).waitFor({ timeout: TIMEOUT });
+  await page.getByRole("tab", { name: "Objects" }).click();
+  await page.getByRole("tab", { name: "Preview" }).click();
   await page.getByTestId("glb-preview").locator("canvas").waitFor({ timeout: TIMEOUT });
-  await shot("5f-assets-preview");
-  await save.first().click();
-  for (let i = 0; i < 100 && (await save.first().isEnabled()); i += 1)
-    await page.waitForTimeout(100);
-  if (await save.first().isEnabled()) throw new Error("Save did not keep the added GLB");
+  await shot("5f-objects-preview");
   // Nothing unsaved now, so leaving asks nothing.
   await page.getByRole("link", { name: /World Inspector/ }).click();
   await page.getByRole("button", { name: "Create world" }).waitFor({ timeout: TIMEOUT });

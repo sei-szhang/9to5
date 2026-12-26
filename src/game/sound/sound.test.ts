@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { bundledFolder } from "../../app/worlds/bundled";
 import { openFolder } from "../../app/worlds/open";
-import { soundPrompts, withSoundList } from "../../app/worlds/sound-list";
+import { soundPrompts, withFoundSounds, withSoundList } from "../../app/worlds/sound-list";
 import { audioFileProblem, SOUND_CUES, type SoundLayout } from "../../workweek";
 import { builtinBytes, BUILTIN_URLS, UI_SOUNDS } from "./builtin";
 import { worldSounds, soundPlan } from "./plan";
@@ -127,7 +127,7 @@ describe("the sound list for an audio AI", () => {
   it("adds a clip for every floor, cue and voice, and keeps what is there", () => {
     const made = withSoundList(texts);
     const all = new Map([...texts, ...made]);
-    expect([...withSoundList(all)].map(([, t]) => t)).toEqual([...made.values()]);
+    expect(withSoundList(all).size).toBe(0);
     const bank = JSON.parse(made.get("lib/audio-bank.json") ?? "") as { clips: { id: string }[] };
     expect(bank.clips.map((c) => c.id)).toEqual(
       expect.arrayContaining(["door", "door-2", "elevator", "hello-mid"]),
@@ -135,6 +135,18 @@ describe("the sound list for an audio AI", () => {
     const prompts = soundPrompts(all);
     for (const c of bank.clips) expect(prompts).toContain(`${c.id}.mp3`);
     expect(prompts).toContain("This track plays on:");
+  });
+
+  it("lists only the files that are there, since a world cannot name a missing one", () => {
+    expect(withFoundSounds(texts, new Map()).size).toBe(0);
+    const wav = new TextEncoder().encode("RIFF0000WAVE");
+    const made = withFoundSounds(texts, new Map([["lib/audio/door.wav", wav]]));
+    const bank = JSON.parse(made.get("lib/audio-bank.json") ?? "") as { clips: unknown[] };
+    expect(bank.clips).toEqual([expect.objectContaining({ id: "door", file: "audio/door.wav" })]);
+    const layout = JSON.parse(made.get("cfg/sounds.json") ?? "") as Record<string, unknown>;
+    expect(layout.effects).toEqual([{ cue: "door", clipIds: ["door"] }]);
+    expect(layout.music).toBeUndefined();
+    expect(layout.greetings).toBeUndefined();
   });
 });
 

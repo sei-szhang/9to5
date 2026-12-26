@@ -8,7 +8,7 @@ import { CHARACTERS_FORMAT } from "../../workweek";
 /** One way an element can be seen: the sub-tab it adds. */
 export interface Previewer {
   /** The sub-tab it opens in. */
-  readonly id: "visual" | "glb" | "preview" | "view" | "test";
+  readonly id: "visual" | "preview" | "view" | "test";
   readonly label: string;
 }
 
@@ -23,7 +23,7 @@ const PREVIEWERS: Readonly<Record<string, readonly Previewer[]>> = {
   ],
   [CHARACTERS_FORMAT]: VISUALIZE,
   "9to5-people-bank": VISUALIZE,
-  "9to5-furnishing-bank": [{ id: "glb", label: "GLB" }],
+  "9to5-furnishing-bank": PREVIEW,
   "9to5-image-bank": PREVIEW,
   "9to5-picture-layout": PREVIEW,
   "9to5-audio-bank": PREVIEW,

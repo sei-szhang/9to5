@@ -103,21 +103,21 @@ describe("Full World Test (as Alice), scripted playthrough", () => {
     expect(g.state().completedTasks).toEqual(["mon-puzzle", "mon-puzzle-two"]);
   });
 
-  it("help in trivia hides wrong answers, then waits out the 2 h cooldown", () => {
+  it("help in trivia hides wrong answers, then waits out the 4 h cooldown", () => {
     const g = new Playtest(demoWorld());
     expect(g.walkToNpc("mira-at-office")).toBe(true);
     const attempt = g.accept(g.talkTo("mira-at-office")?.offer?.id ?? "");
     const id = attempt?.id ?? "";
     expect(g.run.help).toMatchObject({ ready: true, uses: 0 });
-    expect(g.run.helpCooldownMinutes).toBe(120);
+    expect(g.run.helpCooldownMinutes).toBe(240);
     const hidden = g.run.helpTrivia(id) ?? [];
     expect(hidden.length).toBeGreaterThan(0);
     const q = attempt?.trivia?.questions[0];
     expect(hidden).not.toContain(q?.correctChoiceId);
     expect(attempt?.trivia?.eliminated[q?.id ?? ""]).toEqual(hidden);
-    expect(g.run.help).toMatchObject({ ready: false, minutesLeft: 120, uses: 1 });
+    expect(g.run.help).toMatchObject({ ready: false, minutesLeft: 240, uses: 1 });
     expect(g.run.helpTrivia(id)).toBeUndefined(); // cooling down
-    g.wait(100);
+    g.wait(220);
     expect(g.run.help.ready).toBe(false);
     g.wait(25);
     expect(g.run.help.ready).toBe(true);
@@ -234,15 +234,15 @@ describe("per-scenario help cooldown (SCR-130)", () => {
     return g;
   }
 
-  it("Alice waits 2 h and Bob 5 h", () => {
+  it("Alice waits 4 h and Bob 5 h", () => {
     const alice = useHelp("alice");
     const bob = useHelp("bob");
-    expect(alice.run.helpCooldownMinutes).toBe(120);
+    expect(alice.run.helpCooldownMinutes).toBe(240);
     expect(bob.run.helpCooldownMinutes).toBe(300);
-    expect(alice.run.help.minutesLeft).toBe(120);
+    expect(alice.run.help.minutesLeft).toBe(240);
     expect(bob.run.help.minutesLeft).toBe(300);
-    alice.wait(130);
-    bob.wait(130);
+    alice.wait(250);
+    bob.wait(250);
     expect(alice.run.help.ready).toBe(true);
     expect(bob.run.help.ready).toBe(false);
   });

@@ -1,6 +1,7 @@
 import type { JSX } from "preact";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { holdPopover } from "../ui";
+import { PerkIcon } from "./PerkIcon";
 import type { OfferedPerk } from "../workweek";
 
 /** The nearest ancestor that cuts off what is inside it. */
@@ -84,7 +85,7 @@ export function PerkTip(props: {
       }
     >
       <strong>
-        {perk.icon} {perk.name}
+        <PerkIcon icon={perk.icon} /> {perk.name}
       </strong>{" "}
       {perk.text}
     </div>

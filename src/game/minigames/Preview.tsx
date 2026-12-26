@@ -21,13 +21,14 @@ import {
   type SudokuPuzzle,
 } from "../../workweek";
 import { SudokuGrid, SudokuPad, useDigitKeys } from "../WorkWeekPanels";
+import { Bulb } from "../HintButton";
 import { Board } from "./Board";
 import { Clock, TimeUp } from "./Clock";
 import { GameResult } from "./Minigame";
 
 /**
  * One puzzle of a bank, played outside a run for the World Editor (SCR-651): the game's own
- * screen, with Help to try at no cost and Restart for another shuffle. Give it a `key` per puzzle.
+ * screen, with the hint to try at no cost and Restart for another shuffle. Give it a `key` per puzzle.
  */
 export function PuzzlePreview(props: {
   readonly gameType: string;
@@ -53,17 +54,14 @@ export function PuzzlePreview(props: {
     <div class="mg-preview" data-game={props.gameType}>
       <p>{game ? rulesOf(game).instruction : `Solve the ${gameLabel(props.gameType)}.`}</p>
       <div class="mg-preview__actions">
-        <button
-          type="button"
-          class="computer__button ui-button--help"
-          disabled={helped || quality !== undefined}
-          title={game ? rulesOf(game).helpEffect : "Fills in most of the board."}
+        <Bulb
+          testId="hint-button"
+          effect={game ? rulesOf(game).helpEffect : "Fills in most of the board."}
+          why={(helped || quality !== undefined) && "Restart to try the hint again."}
           onClick={() => {
             setHelped(true);
           }}
-        >
-          Help
-        </button>
+        />
         <button type="button" class="computer__button ui-button--again" onClick={restart}>
           Restart
         </button>

@@ -20,7 +20,7 @@
         "placeKey": "shelf"
       },
       "reward": {
-        "ep": 1150,
+        "ep": 1100,
         "ppMin": 0,
         "ppMax": 8
       }

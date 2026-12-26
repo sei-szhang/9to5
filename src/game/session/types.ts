@@ -52,8 +52,6 @@ export interface ViewCone {
   readonly direction: Vec2;
   readonly halfAngle: number;
   readonly range: number;
-  /** Projecting Voice (SCR-1300): the cone is a full circle that walls do not stop. */
-  readonly throughWalls?: boolean;
   /** True when a plan point on `floorId` lies in the cone. */
   readonly contains: (p: Vec2) => boolean;
 }

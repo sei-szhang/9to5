@@ -151,7 +151,7 @@ scenario: "World Tester" shows under "You".
   name and **Make the sound list**. Its Create from AI gives a prompt per file, not a schema. While
   the Preview is open the menu music waits and its player is grayed out; leaving the tab resumes it,
   unless it was paused.
-- **Minigames** adds **Preview**: pick a puzzle and play it on the game's own screen, with **Help**
+- **Minigames** adds **Preview**: pick a puzzle and play it on the game's own screen, with the hint button
   (no cost) and **Restart**. It lists the world's own levels, then the built-in ones. It plays the
   edited text, saved or not, and lists the problems instead
   when the text breaks the schema. Nothing is scored or stored.

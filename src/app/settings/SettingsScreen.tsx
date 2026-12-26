@@ -208,7 +208,7 @@ function LlmSection(
   return (
     <Section
       title="LLM API"
-      description="Optional. Used for workstation Chat and in-task help; the game never depends on it."
+      description="Optional. Used for workstation Chat and in-task hints; the game never depends on it."
     >
       <Switch
         id="llm-enabled"

@@ -61,7 +61,7 @@ still names cannot be deleted.
 - A tab with an eye icon has a preview or a visual editor.
 - **Save** and **Discard** work per file. Leaving with unsaved changes asks first.
 - The Library's **Minigames** tab has a tab for every game, with the built-in levels and the
-  world's own. **Preview** there plays them with **Help** and **Restart**; nothing is scored.
+  world's own. **Preview** there plays them with the hint button and **Restart**; nothing is scored.
 - The Library's **Audio** element has a **Preview** that lists music and sounds apart, with each
   clip's length and size, and plays it, and a **Create from AI** with
   one prompt per sound file for any audio AI. The Manifest's **Sounds** says where each one plays.

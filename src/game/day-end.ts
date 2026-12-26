@@ -1,4 +1,4 @@
-import type { RunSnapshot, WorkWeekRun } from "../workweek";
+import type { CheatCode, RunSnapshot, WorkWeekRun } from "../workweek";
 import type { AiLine } from "./ai-chat";
 import type { ChatEntry } from "./chat";
 import type { DiscoveryState } from "./discovery";
@@ -41,6 +41,8 @@ export interface DayEndInfo {
   readonly pp: number;
   /** The bonus of a week just finished (SCR-1291); 0 on other days. */
   readonly bonus?: number | undefined;
+  /** A tester code was used: the run sets no PP record (SCR-1751). */
+  readonly noRecord?: boolean | undefined;
   /** Set when this day finished the week: the scenario is beaten (SCR-1511). */
   readonly finished?: FinishedWeek | undefined;
 }
@@ -128,11 +130,14 @@ export function finishDay(
   const lost = run?.belowMinimum === true;
   const last = isLastDay(day, run?.dayCount);
   if (!last && !lost && objectives?.passed !== false) save(day);
-  // A run auto play had a hand in is not recorded.
-  if (!run || run.autoplayed) return undefined;
+  if (!run || !recorded(run)) return undefined;
   // A Challenge is beaten only by winning it.
   return bankDay(day, run, report, finishedIf(run, last && !lost && objectives?.passed !== false));
 }
+
+/** Whether the run's EP is banked: not with auto play, unless a tester code says so. */
+const recorded = (run: WorkWeekRun): boolean =>
+  !run.autoplayed || run.cheats.has("auto") || run.cheats.has("win");
 
 /** The finished week of a run that passed its last day; a Challenge must also be won. */
 const finishedIf = (run: WorkWeekRun, passed: boolean): FinishedWeek | undefined =>
@@ -155,7 +160,10 @@ function bankDay(
   report: ((info: DayEndInfo) => Promise<EpBanking>) | undefined,
   finished: FinishedWeek | undefined,
 ): Promise<EpBanking> | undefined {
-  const dayEp = run.earnings.filter((e) => e.day === day).reduce((s, e) => s + e.ep, 0);
+  // /win jumps to the last day: what was earned on the day it was typed is that day's EP.
+  const played = run.cheats.has("win") ? Math.floor(run.now / 1440) : day;
+  const dayEp = run.earnings.filter((e) => e.day === played).reduce((s, e) => s + e.ep, 0);
+  const noRecord = ["epm", "win", "unl"].some((c) => run.cheats.has(c as CheatCode));
   const share =
     isLastDay(day, run.dayCount) && !run.belowMinimum ? (run.scenarioRules.finishBonus ?? 0) : 0;
   const forfeit = run.belowMinimum && !BELOW_MINIMUM_BANKS_EP;
@@ -165,6 +173,7 @@ function bankDay(
     pp: run.pp,
     bonus: Math.round(run.ep * share),
     finished,
+    ...(noRecord ? { noRecord } : {}),
   });
   return forfeit ? banked?.then((b) => ({ ...b, forfeited: dayEp })) : banked;
 }

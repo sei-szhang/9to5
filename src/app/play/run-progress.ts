@@ -5,12 +5,14 @@ import {
   bonusOn,
   capEp,
   endingOn,
+  fillEp,
   markPlayed,
   recordBeaten,
   recordBonus,
   recordDay,
   recordEnding,
   recordFound,
+  reprice,
   updateProgress,
   type WorldProgress,
 } from "../worlds/progress";
@@ -31,13 +33,15 @@ export function runProgress(
     readonly perks?: readonly string[];
     /** The most EP the pool holds; no limit when unset. */
     readonly cap?: number | undefined;
+    /** The perks on sale, for the prices owned ones are held at. */
+    readonly offered?: readonly { readonly id: string; readonly cost: number }[];
     /** The player's name, kept with a best PP (SCR-1420). */
     readonly character?: string | undefined;
   },
   /** The collectibles found by earlier runs. */
   found: readonly string[] = [],
 ): PlayProgress & { readonly settled: () => Promise<void> } {
-  const { id, scenario, perks = [], cap, character } = run;
+  const { id, scenario, perks = [], offered = [], cap, character } = run;
   const who = character ? { character } : {};
   let queue: Promise<void> = Promise.resolve();
   const write = (change: (p: WorldProgress) => WorldProgress): void => {
@@ -49,10 +53,18 @@ export function runProgress(
   write((p) => markPlayed(p, new Date().toISOString()));
   return {
     found,
+    ...(cap === undefined
+      ? {}
+      : {
+          fillEp: () => {
+            write((p) => fillEp(capEp(reprice(p, offered), cap), cap));
+            return cap;
+          },
+        }),
     onFound: (item) => {
       write((p) => recordFound(p, item));
     },
-    onDayEnd: ({ day, dayEp, pp, bonus = 0, finished }) => {
+    onDayEnd: ({ day, dayEp, pp, bonus = 0, finished, noRecord }) => {
       const at = new Date().toISOString();
       let before = 0;
       let added = 0;
@@ -60,10 +72,11 @@ export function runProgress(
       let ending = 0;
       let full = false;
       write((p) => {
-        const had = capEp(p, cap);
+        const had = capEp(reprice(p, offered), cap);
         before = bankedOn(had, scenario, day + 1);
         const best = Math.round(pp * (finished?.ppMultiplier ?? 1));
-        const earned = { scenario, pp: best, day: day + 1, dayEp, at, perks, cap, ...who };
+        const run = { scenario, pp: best, day: day + 1, dayEp, at, perks, cap, ...who };
+        const earned = { ...run, noRecord };
         const banked = recordDay(had, earned);
         const withBonus = recordBonus(banked, scenario, bonus, cap);
         const endingEp = finished?.endingEp ?? 0;

@@ -44,7 +44,6 @@ export abstract class RunReputation extends RunSocial {
 
   protected newDayPerks(): void {
     this.helpFullAt = 0;
-    this.windUntil = 0;
     this.teleportReady.clear();
   }
 

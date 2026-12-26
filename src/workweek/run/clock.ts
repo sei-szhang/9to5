@@ -79,10 +79,10 @@ export abstract class RunClock extends RunPerks {
     }
   }
 
-  /** A task's deadline as this run has it: Grace Period adds 2 hours, up to 17:00. */
+  /** A task's deadline as this run has it: Grace Period moves it to the end of the day. */
   protected graced(d: DayTime): DayTime {
     if (!this.hasPerk("grace-period")) return d;
-    const at = Math.max(minutesOf(d.at), Math.min(DAY_END, minutesOf(d.at) + 120));
+    const at = Math.max(minutesOf(d.at), DAY_END);
     return { day: d.day, at: clockText(at) };
   }
 

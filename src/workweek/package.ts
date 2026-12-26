@@ -208,7 +208,7 @@ const intro = z.strictObject({
   goal: z.string().min(1).max(600).optional(),
 });
 
-/** The rules of a Challenge scenario (SCR-1630): a pure test, with a few lives and no help. */
+/** The rules of a Challenge scenario (SCR-1630): a pure test, with a few lives and no hints. */
 const challenge = z.strictObject({
   /** Reputation a miss takes: a wrong or late answer, an unsolved minigame, or Abandon. */
   missCost: z.number().int().min(1).max(100),
@@ -242,7 +242,7 @@ const scenario = z.strictObject({
     .describe(
       "The id of a scenario listed before this one. This scenario is locked until that one's week has been finished, with any ending and without auto play. Never on the first scenario.",
     ),
-  /** Task Help Request cooldown in in-game hours, 1 to 8 (difficulty); help is ready again every morning. */
+  /** Hint cooldown in in-game hours, 1 to 8 (difficulty); hints are ready again every morning. */
   helpCooldownHours: z
     .number()
     .min(HELP_COOLDOWN_HOURS.min)
@@ -280,7 +280,7 @@ const scenario = z.strictObject({
   challenge: challenge
     .optional()
     .describe(
-      "Makes the scenario a Challenge: each miss costs Reputation (start and minReputation set the misses allowed in the run), quiz NPCs are asked with Start, there is no Help, hint, auto play, social test or day clock, each attempt draws new questions with the answers shuffled, each right answer pays PP, and the trophy of a finished path ends and wins the run. Such a scenario has no perks, and its world may have no start computer.",
+      "Makes the scenario a Challenge: each miss costs Reputation (start and minReputation set the misses allowed in the run), quiz NPCs are asked with Start, there is no hint, auto play, social test or day clock, each attempt draws new questions with the answers shuffled, each right answer pays PP, and the trophy of a finished path ends and wins the run. Such a scenario has no perks, and its world may have no start computer.",
     ),
   /** A strong day lowers the next day's PP goal (SCR-530). */
   carryOver: carryOver.optional(),

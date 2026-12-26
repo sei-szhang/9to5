@@ -35,7 +35,7 @@ some suit a scenario better than others.
 
 ## Challenges
 
-A **Challenge** world is a test with no clock on the day, no help and no perks. Reputation is your
+A **Challenge** world is a test with no clock on the day, no hints and no perks. Reputation is your
 lives: a wrong answer, a timer that runs out or **Abandon** takes some, and when it drops too low the
 run is over. Finish a path and take its trophy to win.
 
@@ -114,10 +114,9 @@ fetch something, answer questions or play a minigame.
 
 - **Questions are timed.** Press **Start** when you are ready. If time runs out, an answer is
   picked for you.
-- **Help** removes wrong answers, helps with a minigame or improves your odds. Then it recharges.
-  If you have two, each has its own button.
-- **Hint** says what to do next and costs a help. **Auto play** works toward the day's objectives
-  until you take over, but its run is not recorded.
+- The **hint** button (a lightbulb) removes wrong answers, helps with a minigame, improves your
+  odds or says what to do next. Then it recharges. If you have two, each has its own button.
+- **Auto play** works toward the day's objectives until you take over, but its run is not recorded.
 - An **epic** is a chain of tasks: finish one to open the next.
 
 ## Minigames

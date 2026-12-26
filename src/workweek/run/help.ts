@@ -11,13 +11,17 @@ export function isPractice(a: TaskAttempt): boolean {
   return a.offer.source === "object" && a.offer.task.reward.ep === 0;
 }
 
-/** The open quiz question, when help can still gray a wrong answer of it. */
-function helpableQuestion(t: TriviaState): TriviaState["questions"][number] | undefined {
+/** The open quiz question, when a hint can still gray a wrong answer of it. */
+function helpableQuestion(
+  t: TriviaState,
+  /** Wrong answers a hint needs: with Process of Elimination it takes even the last one. */
+  need: number,
+): TriviaState["questions"][number] | undefined {
   const q = t.questions.find((x) => t.answers[x.id] === undefined);
   const wrong = q?.choices.filter(
     (c) => c.id !== q.correctChoiceId && !t.eliminated[q.id]?.includes(c.id),
   );
-  return (wrong?.length ?? 0) >= 2 ? q : undefined;
+  return (wrong?.length ?? 0) >= need ? q : undefined;
 }
 
 /** Whether help can still raise a chance (in percent) of a reputation question. */
@@ -25,8 +29,20 @@ function canBoost(percents: readonly number[]): boolean {
   return percents.some((p) => boostedProbability(p / 100, 0.05) * 100 > p);
 }
 
-/** Task Help Requests. */
+/** Hints (in data and code still "help"). */
 export abstract class RunHelp extends RunPeople {
+  /** The wrong answers a quiz question needs for a hint to do something. */
+  private get hintNeeds(): number {
+    return this.hasPerk("process-of-elimination") ? 1 : 2;
+  }
+
+  /** Mastermind: the hint ends the task with a perfect score (SCR-1750). */
+  private solve(a: TaskAttempt, outcome: "solved" | "done", score?: number): void {
+    a.solvedByHint = true;
+    if (!isPractice(a)) this.spendHelp();
+    this.finish(a, 1, outcome, score);
+  }
+
   protected spendHelp(): void {
     this.helpFullAt = Math.max(this.helpFullAt, this.now) + this.helpCooldownMinutes;
     this.helpUses += 1;
@@ -35,14 +51,21 @@ export abstract class RunHelp extends RunPeople {
   }
 
   /**
-   * Quiz help: hides about half of the wrong choices of the question asked now (the first
-   * unanswered one), if two or more are still visible. Starts the cooldown. Returns their ids.
+   * Quiz hint: hides about half of the wrong choices of the question asked now (the first
+   * unanswered one), if two or more are still visible; after Process of Elimination, all that
+   * are left. Mastermind answers the whole quiz instead. Starts the cooldown. Returns the ids
+   * hidden.
    */
   helpTrivia(attemptId: string): string[] | undefined {
     const a = this.attempts.get(attemptId);
     if (!this.canProgress(a) || !a.trivia || !this.help.ready) return undefined;
     const t = a.trivia;
-    const q = helpableQuestion(t);
+    if (this.hasPerk("better-hints")) {
+      for (const q of t.questions) t.answers[q.id] = q.correctChoiceId;
+      this.solve(a, "done");
+      return [];
+    }
+    const q = helpableQuestion(t, this.hintNeeds);
     if (!q) return undefined;
     const wrong = q.choices
       .filter((c) => c.id !== q.correctChoiceId && !t.eliminated[q.id]?.includes(c.id))
@@ -50,8 +73,7 @@ export abstract class RunHelp extends RunPeople {
     const hide = pickEliminations(
       wrong,
       this.rng(`help:${a.id}:${String(this.helpUses)}`),
-      // Better Hints grays three, always leaving the right one.
-      this.hasPerk("better-hints") ? 3 : undefined,
+      this.hasPerk("process-of-elimination") ? wrong.length : undefined,
     );
     t.eliminated[q.id] = [...(t.eliminated[q.id] ?? []), ...hide];
     this.spendHelp();
@@ -59,10 +81,11 @@ export abstract class RunHelp extends RunPeople {
     return hide;
   }
 
-  /** Whether help would gray out anything more of a quiz. */
+  /** Whether a hint would do anything more for a quiz. */
   canHelpTrivia(attemptId: string): boolean {
     const t = this.attemptOf(attemptId)?.trivia;
-    return t !== undefined && helpableQuestion(t) !== undefined;
+    if (t === undefined) return false;
+    return this.hasPerk("better-hints") || helpableQuestion(t, this.hintNeeds) !== undefined;
   }
 
   /** Whether help would fill in any cell: it always leaves one open. */
@@ -73,7 +96,7 @@ export abstract class RunHelp extends RunPeople {
     const open = (level?.solution ?? []).flatMap((row, r) =>
       row.filter((v, c) => s.board[r]?.[c] !== v),
     );
-    return open.length >= 2;
+    return open.length >= (this.hasPerk("better-hints") ? 1 : 2);
   }
 
   /** Whether help would raise any answer's chance on today's work talk. */
@@ -133,11 +156,15 @@ export abstract class RunHelp extends RunPeople {
     const level = findLevel(this.files, gameType, puzzleId) as SudokuPuzzle | undefined;
     const solution = level?.solution;
     if (!solution) return false;
+    if (this.hasPerk("better-hints")) {
+      a.sudoku.board = solution.map((row) => [...row]);
+      this.solve(a, "solved", gameScore(1, 0));
+      return true;
+    }
     a.sudoku.board = solveMost(
       a.sudoku.board,
       solution,
       this.rng(`help:${a.id}:${String(this.helpUses)}`),
-      this.hasPerk("better-hints") ? 0.9 : undefined,
     );
     if (!isPractice(a)) this.spendHelp();
     this.changed();
@@ -153,6 +180,10 @@ export abstract class RunHelp extends RunPeople {
   helpGame(attemptId: string): boolean {
     const a = this.attemptOf(attemptId);
     if (!this.canProgress(a) || !a.game || a.game.helped || !this.helpAllowed(a)) return false;
+    if (this.hasPerk("better-hints")) {
+      this.solve(a, "solved", gameScore(1, 0));
+      return true;
+    }
     a.game.helped = true;
     if (!isPractice(a)) this.spendHelp();
     this.changed();

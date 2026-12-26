@@ -5,6 +5,7 @@ import { type JSX } from "preact";
 import { useMemo } from "preact/hooks";
 import { ChatLayer } from "../ChatLayer";
 import { officeContext } from "../ai-chat";
+import { runCheat } from "../cheats";
 import { runSocial, type ChatPerson } from "../chat";
 import { type SessionScene } from "../workweek-scene";
 import { type ChatPort } from "../ComputerScreen";
@@ -46,6 +47,13 @@ export function PlayChat(props: {
       speak={(who, text) => {
         props.session.current?.setSpeech(who, text);
       }}
+      command={(text) =>
+        runCheat(text, {
+          run: ww.run,
+          progress: props.props.progress,
+          endWeek: (day) => props.session.current?.endDayNow(day),
+        })
+      }
       onAiMessage={recap.countAi}
       onInteraction={(id) => {
         logInteraction(props.props, recap, id);

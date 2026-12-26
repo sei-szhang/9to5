@@ -16,7 +16,7 @@ import { onQuestion, type Question } from "./ask";
 import { BelowMinimumLine } from "./BelowMinimumLine";
 import { Character } from "./Character";
 import { overlayEsc, useCloseLock } from "./close-lock";
-import { HelpButton } from "./HelpButton";
+import { HintButton } from "./HintButton";
 import { useTicker } from "./minigames/shared";
 import { TimerBar } from "./minigames/TimerBar";
 import { InsightHint, NoticedNote, OddsBar, talkStakes } from "./prompt-parts";
@@ -261,7 +261,7 @@ function TalkResult(props: {
   );
 }
 
-/** A work talk: each answer with both outcomes, and Help. */
+/** A work talk: each answer with both outcomes, and a hint. */
 function TalkQuestion({ run, id, onClose }: ViewProps): JSX.Element | null {
   useRun(run);
   const [start] = useState(() => run.view(id));
@@ -316,7 +316,7 @@ function TalkQuestion({ run, id, onClose }: ViewProps): JSX.Element | null {
         ) : (
           <>
             <InsightHint prompt={prompt} />
-            <HelpButton
+            <HintButton
               run={run}
               active={run.canHelpPrompt(id)}
               effect="Raises every answer's odds."
@@ -449,7 +449,8 @@ function TriviaQuestionView({ run, id, onClose }: ViewProps): JSX.Element | null
     >
       <div class="ww-quiz">
         {given === undefined ? (
-          <HelpButton
+          <HintButton
+            solves
             run={run}
             active={run.canHelpTrivia(id)}
             effect="Grays out some of the wrong answers."
@@ -549,7 +550,7 @@ function MeetingQuestion({ run, id, onClose }: ViewProps): JSX.Element | null {
         ) : (
           <>
             <InsightHint prompt={prompt} />
-            <HelpButton
+            <HintButton
               run={run}
               active={run.canHelpMeeting(id)}
               effect="Raises every answer's odds."

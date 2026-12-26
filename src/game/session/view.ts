@@ -94,21 +94,14 @@ export abstract class SessionView extends SessionInput {
   ): ViewCone {
     const t = this.sim.playerTransform();
     const facing = this.playerFacing();
-    // Projecting Voice: all around, and through walls.
-    const around = this.options.perks?.hasPerk("projecting-voice") === true;
-    const half = around ? Math.PI : halfAngle;
     return {
       floorId: t.floorId,
       origin: t.pos,
       facing,
       direction: planVector(facing),
-      halfAngle: half,
+      halfAngle,
       range,
-      throughWalls: around,
-      contains: (p: Vec2) =>
-        around
-          ? Math.hypot(p[0] - t.pos[0], p[1] - t.pos[1]) <= range
-          : inViewCone(t.pos, facing, p, half, range),
+      contains: (p: Vec2) => inViewCone(t.pos, facing, p, halfAngle, range),
     };
   }
 

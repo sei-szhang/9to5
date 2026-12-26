@@ -73,6 +73,8 @@ export interface PlayProgress {
   readonly found: readonly string[];
   /** One was found for the first time: kept at once, whatever becomes of the run. */
   readonly onFound: (id: string) => void;
+  /** Fills the EP pool and returns its size; absent where the world sells no perks (/epm). */
+  readonly fillEp?: (() => number) | undefined;
   /** A day ended (its scorecard is up): records it and says what reached the EP bank. */
   readonly onDayEnd: (info: DayEndInfo) => Promise<EpBanking>;
 }

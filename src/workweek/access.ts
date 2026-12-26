@@ -49,7 +49,7 @@ export interface Unlocked {
   readonly ids: readonly string[];
   /** Their names ("Supply storage 108", "Floor 3"), for the notice. */
   readonly names: readonly string[];
-  readonly by: "time" | "task" | "talk" | "accept";
+  readonly by: "time" | "task" | "talk" | "accept" | "cheat";
 }
 
 /** Access of one door or floor, for the map. */
@@ -222,6 +222,11 @@ export class AccessState {
   /** Unlocks the doors and floors a reward names; undefined when none was locked. */
   unlock(ids: readonly string[], by: "task" | "talk" = "task"): Unlocked | undefined {
     return this.apply(ids, by);
+  }
+
+  /** Unlocks every door and floor (the tester code /unl). */
+  unlockAll(): Unlocked | undefined {
+    return this.apply([...this.locks.keys()], "cheat");
   }
 
   /** Puts the unlocks of a save back. */

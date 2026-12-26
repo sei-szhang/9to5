@@ -7,6 +7,7 @@ import {
   type OfferedPerk,
   type PerkTier,
 } from "../workweek";
+import { PerkIcon } from "./PerkIcon";
 import { PerkTip } from "./PerkTip";
 import "./perks.css";
 import { off } from "../ui";
@@ -172,7 +173,7 @@ function Perk(
         }}
       >
         <span class="perk__icon" aria-hidden="true">
-          {perk.icon}
+          <PerkIcon icon={perk.icon} />
         </span>
         <span class="perk__name">{perk.name}</span>
         {shop && props.price ? <span class="perk__price">{String(perk.cost)} EP</span> : null}

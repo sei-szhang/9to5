@@ -29,8 +29,6 @@ export function basePp(
   return Math.floor(reward.ppMin + quality * (reward.ppMax - reward.ppMin) + 0.5);
 }
 
-const WIND_MINUTES = 30;
-
 /** Accepting, answering and finishing tasks. */
 export abstract class RunTasks extends RunObjects {
   /** Implemented in the epics layer. */
@@ -153,7 +151,7 @@ export abstract class RunTasks extends RunObjects {
     if (this.hasPerk("process-of-elimination")) {
       for (const q of questions) {
         const wrong = q.choices.filter((c) => c.id !== q.correctChoiceId).map((c) => c.id);
-        eliminated[q.id] = pickEliminations(wrong, this.rng(`perk:${task.id}:${q.id}`), 1);
+        eliminated[q.id] = pickEliminations(wrong, this.rng(`perk:${task.id}:${q.id}`), 2);
       }
     }
     return { questions, answers: {}, eliminated };
@@ -212,7 +210,6 @@ export abstract class RunTasks extends RunObjects {
       this.finishObjectGame(a);
       return;
     }
-    if (this.hasPerk("second-wind")) this.windUntil = this.now + WIND_MINUTES;
     // Every submitted result earns the full EP; PP scales with quality (gameplay-design "Rewards").
     const reward = a.offer.task.reward;
     this.earnings.push({

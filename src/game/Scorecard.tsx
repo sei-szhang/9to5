@@ -235,7 +235,9 @@ function EndingText(props: { readonly run: WorkWeekRun | undefined }): JSX.Eleme
       {ending.lines.map((l, i) => (
         <p key={i}>{l}</p>
       ))}
-      {props.run?.autoplayed ? null : <Multipliers ending={ending} pp={props.run?.pp ?? 0} />}
+      {props.run?.autoplayed && !props.run.cheats.has("auto") ? null : (
+        <Multipliers ending={ending} pp={props.run?.pp ?? 0} />
+      )}
     </section>
   );
 }
@@ -410,7 +412,7 @@ function ScoreTable(props: {
 }
 
 function AutoPlayNote({ run }: { readonly run: WorkWeekRun | undefined }): JSX.Element | null {
-  return run?.autoplayed ? (
+  return run?.autoplayed && !run.cheats.has("auto") ? (
     <p class="scorecard__banked" role="status">
       Auto play was used: EP and PP from this run are not recorded.
     </p>

@@ -173,6 +173,8 @@ export interface GameState {
 
 /** An accepted task (one attempt per offer). */
 export interface TaskAttempt {
+  /** Mastermind solved it: the panel goes straight to the result (SCR-1750). */
+  solvedByHint?: boolean;
   readonly id: string;
   readonly offer: Offer;
   status: "active" | "completed" | "abandoned" | "expired";
@@ -305,7 +307,6 @@ export interface RunSnapshot {
   readonly entered?: Set<string>;
   readonly helpFullAt?: number;
   readonly teleportReady?: Map<PerkId, number>;
-  readonly windUntil?: number;
   readonly picked?: Set<string>;
   readonly inbox: InboxMessage[];
   readonly offers: Map<string, Offer>;
@@ -412,3 +413,6 @@ export interface CollectibleFind {
   readonly got: number;
   readonly total: number;
 }
+
+/** A tester code typed in chat (SCR-1751). */
+export type CheatCode = "epm" | "win" | "unl" | "auto";

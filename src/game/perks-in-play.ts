@@ -6,9 +6,6 @@ import { Navigator, type FloorModelCache, type SpawnPoint } from "../world";
 import type { Discovery, DiscoveryState, MapMarker } from "./discovery";
 import type { MapCommand, SessionPerks } from "./map-info";
 
-/** How far Projecting Voice reaches, to chat and to click an NPC (m). */
-export const PROJECTING_REACH_M = 4;
-
 /** The map's legend with the run's perks: what teleports, and the mark Treasure Sense adds. */
 export function mapLegend(
   symbols: readonly MapSymbol[],
@@ -23,11 +20,6 @@ export function mapLegend(
       ...(stairs ? { stairs: teleport, elevator: teleport } : {}),
     },
   };
-}
-
-/** How far from an NPC a click talks with them. */
-export function talkReachM(perks: SessionPerks | undefined, usual: number): number {
-  return perks?.hasPerk("projecting-voice") === true ? PROJECTING_REACH_M : usual;
 }
 
 /**
@@ -96,7 +88,7 @@ export function treasureMarkers(
  * nearest the target. Starts the cooldown; undefined when the perk cannot be used now.
  */
 export function useTeleportCommand(
-  command: MapCommand & { readonly teleport: PerkId },
+  command: Pick<MapCommand, "floorId" | "target"> & { readonly teleport: PerkId },
   from: {
     readonly perks: SessionPerks | undefined;
     readonly models: FloorModelCache;

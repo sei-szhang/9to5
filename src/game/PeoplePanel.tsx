@@ -4,13 +4,21 @@ import {
   SOCIAL_AXES,
   SOCIAL_AXIS_INFO,
   swatchBackground,
+  type PerkId,
   type PersonalityLook,
   type SocialAxis,
   type WorkWeekRun,
 } from "../workweek";
 import { Button, CloseButton } from "../ui";
 import { isKey } from "./keybindings";
-import { directory, filterByCapital, searchDirectory, type DirectoryPerson } from "./people";
+import {
+  directory,
+  filterByCapital,
+  searchDirectory,
+  type DirectoryEntry,
+  type DirectoryPerson,
+  type PeopleSource,
+} from "./people";
 import { isCompactScreen } from "./ui-scale";
 import { releaseFocus, useRun } from "./ww-hooks";
 
@@ -56,29 +64,90 @@ function CapitalFilters(props: {
   );
 }
 
-/** People Greeter's button: walks to the person, or says what unlocks it (SCR-1300). */
-function WalkThere(props: {
+/**
+ * People Greeter's walk and Networker's teleport, to people the player has met (SCR-1750), or
+ * what unlocks them (SCR-1300).
+ */
+function GoToPerson(props: {
   readonly run: WorkWeekRun;
   readonly id: string;
-  readonly walkTo: ((id: string) => void) | undefined;
+  readonly met: boolean;
+  readonly source: Pick<PeopleSource, "walkTo" | "teleportTo" | "canReach">;
   readonly onClose: () => void;
-}): JSX.Element | null {
-  const { walkTo } = props;
-  const lock = props.run.perkLock("people-greeter");
-  if (!walkTo || (!props.run.hasPerk("people-greeter") && lock === undefined)) return null;
+}): JSX.Element {
+  const { run, id, met, source } = props;
+  const button = (
+    perk: PerkId,
+    label: string,
+    go: ((id: string) => void) | undefined,
+    blocked: () => string | false,
+  ): JSX.Element | null => {
+    const lock = run.perkLock(perk);
+    if (!go || (!run.hasPerk(perk) && lock === undefined)) return null;
+    return (
+      <span>
+        <Button
+          variant="secondary"
+          why={lock ?? ((!met && `${label} works for people you have met.`) || blocked())}
+          onClick={() => {
+            props.onClose();
+            go(id);
+          }}
+        >
+          {label}
+        </Button>
+      </span>
+    );
+  };
   return (
-    <span>
-      <Button
-        variant="secondary"
-        why={lock}
-        onClick={() => {
-          props.onClose();
-          walkTo(props.id);
-        }}
-      >
-        Walk there
-      </Button>
-    </span>
+    <>
+      {button("people-greeter", "Walk there", source.walkTo, () => false)}
+      {button("networker", "Teleport", source.teleportTo, () => {
+        const wait = Math.ceil(run.teleportWait("networker"));
+        if (wait > 0) return `Teleport is ready in ${String(wait)} min.`;
+        return source.canReach?.(id) === false && "A lock is in the way.";
+      })}
+    </>
+  );
+}
+
+/** One person of the directory, with what there is to do and how to get to them. */
+function PersonRow(props: {
+  readonly person: DirectoryEntry;
+  readonly run: WorkWeekRun;
+  readonly walkTo?: (id: string) => void;
+  readonly teleportTo?: (id: string) => void;
+  readonly canReach?: (id: string) => boolean;
+  readonly onClose: () => void;
+}): JSX.Element {
+  const p = props.person;
+  return (
+    <li class="ww-people__row">
+      <div>
+        <strong>{p.name}</strong>
+        <div class="ww-people__sub">{p.title}</div>
+        <PersonType type={p.type} />
+      </div>
+      <div>
+        <div>Room: {p.room ?? "none"}</div>
+        <div class="ww-people__sub">
+          Now: {p.location}
+          {p.walking ? " (walking)" : ""}
+        </div>
+      </div>
+      <ul class="ww-people__actions">
+        {p.actions.map((a) => (
+          <li key={a}>{a}</li>
+        ))}
+      </ul>
+      <GoToPerson
+        run={props.run}
+        id={p.id}
+        met={p.type !== undefined}
+        source={props}
+        onClose={props.onClose}
+      />
+    </li>
   );
 }
 
@@ -88,6 +157,8 @@ export function PeoplePanel(props: {
   readonly people: readonly DirectoryPerson[];
   readonly floorName: (floorId: string) => string;
   readonly walkTo?: (id: string) => void;
+  readonly teleportTo?: (id: string) => void;
+  readonly canReach?: (id: string) => boolean;
   readonly onClose: () => void;
 }): JSX.Element {
   useRun(props.run);
@@ -130,31 +201,7 @@ export function PeoplePanel(props: {
           {shown.length === 0 ? <p class="computer__note">No one matches.</p> : null}
           <ul class="ww-people">
             {shown.map((p) => (
-              <li key={p.id} class="ww-people__row">
-                <div>
-                  <strong>{p.name}</strong>
-                  <div class="ww-people__sub">{p.title}</div>
-                  <PersonType type={p.type} />
-                </div>
-                <div>
-                  <div>Room: {p.room ?? "none"}</div>
-                  <div class="ww-people__sub">
-                    Now: {p.location}
-                    {p.walking ? " (walking)" : ""}
-                  </div>
-                </div>
-                <ul class="ww-people__actions">
-                  {p.actions.map((a) => (
-                    <li key={a}>{a}</li>
-                  ))}
-                </ul>
-                <WalkThere
-                  run={props.run}
-                  id={p.id}
-                  walkTo={props.walkTo}
-                  onClose={props.onClose}
-                />
-              </li>
+              <PersonRow key={p.id} person={p} {...props} />
             ))}
           </ul>
         </div>

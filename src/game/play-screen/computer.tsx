@@ -10,7 +10,13 @@ import {
 import { useEffect, useRef, useState } from "preact/hooks";
 import { type PeopleSource } from "../people";
 import { type BuildingSpec } from "../../core";
-import { minutesOf, type Meeting, type WorkWeekRun, type World } from "../../workweek";
+import {
+  reachability,
+  minutesOf,
+  type Meeting,
+  type WorkWeekRun,
+  type World,
+} from "../../workweek";
 import { ComputerScreen, type ChatPort, type ComputerApp } from "../ComputerScreen";
 import { menuApps } from "../menu-apps";
 import { placeName } from "../interactions";
@@ -130,6 +136,36 @@ function teleport(
   return undefined;
 }
 
+/** The People directory's source, with walking and teleporting to a person (SCR-1750). */
+function directoryFor(props: {
+  readonly ww: PlayWorkWeek;
+  readonly session: { current: GameSession | undefined };
+  readonly screen: PlayScreenProps;
+}): PeopleSource {
+  const leave = (): void => {
+    props.ww.setComputer(false);
+    props.ww.setModal(undefined);
+  };
+  return {
+    ...peopleSource(props.screen),
+    walkTo: (id) => {
+      leave();
+      props.session.current?.walkToNpc(id);
+    },
+    teleportTo: (id) => {
+      leave();
+      props.session.current?.teleportToNpc(id);
+    },
+    canReach: (id) => {
+      const { world, scene } = props.screen;
+      const { run } = props.ww;
+      const npc = scene?.decor.npcs.find((c) => c.id === id);
+      if (!world || !run || !npc) return true;
+      return reachability(world)(run).has(`${npc.floorId}/${npc.roomId}`);
+    },
+  };
+}
+
 /** The day's clock and the computer on the desk. */
 export function DayAndComputer(props: {
   readonly hud: HudState | undefined;
@@ -151,14 +187,7 @@ export function DayAndComputer(props: {
   readonly hintMark: string | undefined;
 }): JSX.Element {
   const { run, setModal } = props.ww;
-  const directory: PeopleSource = {
-    ...peopleSource(props.screen),
-    walkTo: (id) => {
-      props.ww.setComputer(false);
-      props.ww.setModal(undefined);
-      props.session.current?.walkToNpc(id);
-    },
-  };
+  const directory = directoryFor(props);
   const notify = props.screen.onNotify;
   // "Details" on a notification is used later: read the latest screen then.
   const latest = useRef(props);

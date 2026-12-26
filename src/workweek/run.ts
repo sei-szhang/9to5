@@ -44,7 +44,6 @@ export class WorkWeekRun extends RunEpics {
       helpByDay: this.helpByDay,
       helpFullAt: this.helpFullAt,
       teleportReady: this.teleportReady,
-      windUntil: this.windUntil,
       checkedIn: this.checkedIn,
       seenPictures: this.seenPictures,
       unlocked: new Set(this.access.unlocked),
@@ -106,12 +105,11 @@ export class WorkWeekRun extends RunEpics {
     this.won = s.won ?? false;
   }
 
-  /** Puts back the Help and teleport cooldowns, Second Wind and whether the run is lost. */
+  /** Puts back the hint and teleport cooldowns and whether the run is lost. */
   private restorePerks(s: RunSnapshot): void {
     this.helpFullAt = s.helpFullAt ?? 0;
     this.teleportReady.clear();
     for (const [id, at] of s.teleportReady ?? []) this.teleportReady.set(id, at);
-    this.windUntil = s.windUntil ?? 0;
     this.lost = s.lost ?? false;
   }
 

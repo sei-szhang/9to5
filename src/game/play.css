@@ -1129,33 +1129,6 @@
   border-bottom-color: var(--color-accent);
   font-weight: 600;
 }
-.helpcd {
-  display: grid;
-  gap: 2px;
-  align-self: flex-start;
-  width: 9rem;
-  font-size: var(--text-xs);
-}
-.helpcd__bar {
-  height: 10px;
-  overflow: hidden;
-  border-radius: 5px;
-  background: #3fa56b;
-}
-.helpcd__shade {
-  height: 100%;
-  background: #555;
-}
-/* One charge: its bar with its time beside it, so that two stay compact. */
-.helpcd__charge {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: var(--space-2);
-}
-.helpcd__text {
-  color: var(--color-ink-muted);
-}
 .ilog__count {
   font-weight: 600;
 }

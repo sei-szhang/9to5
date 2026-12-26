@@ -70,7 +70,6 @@ import {
 import {
   applyPerks,
   restoreWorld,
-  talkReachM,
   treasureMarkers,
   useTeleportCommand,
 } from "../../src/game/perks-in-play";
@@ -616,8 +615,7 @@ export class Playtest {
   /** True when the player is within talking reach of the NPC (on the same floor). */
   canTalkTo(id: string): boolean {
     const s = this.spot(id);
-    const reach = talkReachM(this.run, SPOT_USE_M);
-    return s.floorId === this.floorId() && this.distanceTo(s.position) <= reach;
+    return s.floorId === this.floorId() && this.distanceTo(s.position) <= SPOT_USE_M;
   }
 
   /**

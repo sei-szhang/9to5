@@ -17,6 +17,7 @@ import {
 import { TOP_LABEL, UNSAVED, type TabId } from "./viewer/types";
 import { editorRefresh } from "./WorldToolbar";
 import { BrokenLinks, VersionList, ViewerHeader, useLeaveGuard } from "./viewer/header";
+import { UpgradeOffer } from "./viewer/upgrade-offer";
 import { WorldFileBox } from "./viewer/world-file";
 import { Tabs } from "./viewer/tabs";
 import { FileTabs } from "./viewer/files";
@@ -58,6 +59,7 @@ export function WorldViewer(props: {
           : ""}
         {d.note}
       </p>
+      <UpgradeOffer d={d} row={row} services={services} onMade={props.onSaved} />
       <VersionList problems={d.versionProblems} />
       <BrokenLinks problems={d.refProblems} />
       <WorldFileBox row={row} d={d} readOnly={readOnly} />

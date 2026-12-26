@@ -9,6 +9,7 @@ export * from "./access";
 export { checkAccess, type RoomRef } from "./access-check";
 export { collectiblesOf, collectibleSpot } from "./collectibles";
 export * from "./autoplay";
+export { upgradeBlueprintText, upgradeWorldFiles, type Upgrade } from "./upgrade";
 export { planWeek, reachability } from "./rehearse";
 export { checkWorld } from "./check";
 export { indexPlan } from "./check/shared";

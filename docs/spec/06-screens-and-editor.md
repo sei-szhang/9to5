@@ -111,6 +111,10 @@ scenario: "World Tester" shows under "You".
   content.
 - The editor adds no files. Models, pictures and sounds are put in the world folder on disk, and a
   world that names a missing one cannot be saved or played.
+- A user world of the older format (blueprint version 2 and the files that went with it) says so
+  under the header, with **Upgrade a copy** (off while anything is unsaved). It opens a new world,
+  "... (upgraded)", with the records; the original is not changed. A missing file or bad JSON is
+  named, and nothing is made.
 - A box above the tabs shows the `.world`; name, description, author and source are editable.
 - Tabs **Blueprint**, **Manifest**, **Library**, **Create from AI**. The three section tabs carry
   the section colors (doc 09). Every manifest and library

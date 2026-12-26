@@ -102,10 +102,10 @@ export async function createWorld(storage: StoragePort, title: string): Promise<
 }
 
 /** "Office (copy)", or "Office (copy 2)", ...: a title no listed world has. */
-export function copyTitle(name: string, taken: ReadonlySet<string>): string {
-  const base = name.replace(/ \(copy(?: \d+)?\)$/, "");
-  let title = `${base} (copy)`;
-  for (let n = 2; taken.has(title); n += 1) title = `${base} (copy ${String(n)})`;
+export function copyTitle(name: string, taken: ReadonlySet<string>, word = "copy"): string {
+  const base = name.replace(new RegExp(` \\(${word}(?: \\d+)?\\)$`), "");
+  let title = `${base} (${word})`;
+  for (let n = 2; taken.has(title); n += 1) title = `${base} (${word} ${String(n)})`;
   return title;
 }
 
@@ -121,19 +121,32 @@ function retitled(text: string | undefined, title: string): string {
   }
 }
 
-/** Copies any world, with all its files, into a new one of yours under a new name. */
+/** A new world made from another. */
+export interface MadeWorld {
+  readonly id: string;
+  readonly title: string;
+  readonly where: SavedTo;
+}
+
+/**
+ * Copies any world, with all its files, into a new one of yours under a new name; the original is
+ * only read. `change` may rewrite the copied texts first, and `word` marks the new title.
+ */
 export async function copyWorld(
   storage: StoragePort,
-  from: WorldSummary,
-): Promise<{ readonly id: string; readonly title: string; readonly where: SavedTo }> {
+  from: Pick<WorldSummary, "id" | "name">,
+  change: (texts: Map<string, string>) => void = () => undefined,
+  word = "copy",
+): Promise<MadeWorld> {
   const found = folderById(from.id);
   if (!found) throw new Error(`There is no world called ${from.id}.`);
   const folder = await withSongs(found);
   const titles = new Set(allFolders().map((f) => summarizeFolder(f).name));
-  const title = copyTitle(from.name, titles);
+  const title = copyTitle(from.name, titles, word);
   const name = freeName(folderName(title), takenIds());
   const id = `user/${name}`;
   const texts = textsOfFolder(folder);
+  change(texts);
   const old = [...texts.keys()].find(isPackageFile);
   const meta = retitled(old === undefined ? undefined : texts.get(old), title);
   if (old !== undefined) texts.delete(old);

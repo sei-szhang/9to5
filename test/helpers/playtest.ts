@@ -46,7 +46,7 @@ import {
 import { EventLog } from "../../src/game/events";
 import { recordInteraction } from "../../src/game/interactions";
 import { countAiReply, daySave, finishDay } from "../../src/game/day-end";
-import type { PlayProgress } from "../../src/game/PlayScreen";
+import type { PlayProgress } from "../../src/game/play-screen/types";
 import { isLastDay, RunStats, scorecardRows, type ScoreRow } from "../../src/game/run-stats";
 import { applySave, type RunSave } from "../../src/game/Scorecard";
 import {

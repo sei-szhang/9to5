@@ -1,11 +1,8 @@
 /** Play mode (doc 08): session wiring and the Play screen. */
-export {
-  LoadingScreen,
-  CONTROLS,
-  PlayScreen,
-  type PlayGraphics,
-  type PlayProgress,
-} from "./PlayScreen";
+export { LoadingScreen } from "./play-screen/hud";
+export { CONTROLS } from "./play-screen/settings";
+export { PlayScreen } from "./PlayScreen";
+export { type PlayGraphics, type PlayProgress } from "./play-screen/types";
 export { type ChatPort } from "./ComputerScreen";
 export { SocialBars } from "./SocialBars";
 export { StatBar } from "./StatBar";

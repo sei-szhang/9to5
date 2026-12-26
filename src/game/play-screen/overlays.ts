@@ -207,7 +207,7 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
     {
       id: "people",
       label: "Directory",
-      key: "P",
+      key: "R",
       enabled: ww.run !== undefined,
       run: () => {
         ww.setModal({ t: "people" });

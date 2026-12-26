@@ -19,7 +19,8 @@ not shown in the app. Diagrams are Mermaid sources committed as SVG.
 
 Every screen but a run plays the built-in tracks, with a small player at the bottom center: previous, play or
 pause, next, repeat, shuffle and mute, the title and maker, and a line that fills as the song plays
-(no times, no dragging).
+(no times, no dragging). It covers none of the main menu: the menu closes up on a short window, and on a
+shorter one, a phone or a touch screen the player sits in the page.
 
 ## 2. Settings
 

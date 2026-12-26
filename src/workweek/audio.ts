@@ -4,8 +4,8 @@ import type { ClipKind, WorldFiles, WorldProblem, SoundCue } from "./types";
 
 /**
  * Music and sound effects (SCR-820). The audio bank (`lib/audio-bank.json`) lists the clips and
- * the sound layout (`cfg/sounds.json`) says which clip plays where. A clip whose file is not there
- * yet is silent, so a world can name its sounds before anyone has made them.
+ * the sound layout (`cfg/sounds.json`) says which clip plays where. Every listed clip needs its
+ * file (SCR-1790).
  */
 export const AUDIO_FILE = /\.(mp3|ogg|wav|m4a)$/i;
 
@@ -44,17 +44,26 @@ export function clipBytes(
   return out;
 }
 
-/** A file that is there must be a sound. A missing one is silent, not a problem. */
+/**
+ * Every clip's file must be there and be a sound. `later` names files that are there but not read
+ * yet (the web build downloads its songs when they are needed).
+ */
 export function checkAudio(
   files: WorldFiles,
   asset: (path: string) => Uint8Array | undefined,
+  later: (path: string) => boolean = () => false,
 ): WorldProblem[] {
   const file = files.setup.files.audioBank;
   if (file === undefined) return [];
   const out: WorldProblem[] = [];
   for (const c of files.audioBank?.clips ?? []) {
-    const bytes = asset(dirOf(file) + c.file);
-    const message = bytes && audioFileProblem(c.file, bytes);
+    const path = dirOf(file) + c.file;
+    const bytes = asset(path);
+    const message = bytes
+      ? audioFileProblem(c.file, bytes)
+      : later(path)
+        ? undefined
+        : `The sound file "${c.file}" is missing.`;
     if (message !== undefined) out.push({ file, id: c.id, message });
   }
   return out;

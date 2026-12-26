@@ -61,8 +61,6 @@ function opened(edits: Record<string, string> = {}): DraftState {
     metaFile: "mine.world",
     texts: new Map([...baseline, ...Object.entries(edits)]),
     baseline,
-    added: new Map(),
-    savedAdded: new Set(),
   };
 }
 
@@ -155,17 +153,6 @@ describe("cross-reference check (SCR-103)", () => {
     expect(out?.saved).toBe(true);
     expect(await diskText("cfg/gameplay-rules.json")).toContain("55");
     expect(await diskText("mine.world")).toContain("modified");
-  });
-
-  it("saves a valid GLB added in the editor", async () => {
-    const s = opened();
-    const glb = [...(s.folder?.assets ?? [])][0];
-    expect(glb).toBeDefined();
-    const added = new Map([["lib/assets/extra.glb", glb?.[1] ?? new Uint8Array()]]);
-    const out = await saveDraft({ ...s, added }, ["lib/assets/extra.glb"]);
-    expect(out?.saved).toBe(true);
-    expect(root.children.get("mine")).toBeInstanceOf(FakeDir);
-    expect(await diskText("lib/assets/extra.glb")).not.toBe("");
   });
 });
 

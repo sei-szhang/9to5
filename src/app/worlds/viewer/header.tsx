@@ -8,6 +8,9 @@ import { playHref } from "../../router";
 import { kindOf, type Draft } from "./draft";
 import { ScopeButtons } from "./tabs";
 import { HeaderTools } from "./files";
+import { rememberTest } from "../../plans/test-return";
+import { off } from "../../../ui";
+import { UNSAVED } from "./types";
 
 /** Asks before the page changes or closes while the world has unsaved edits (SCR-054). */
 export function useLeaveGuard(services: AppServices, name: string, dirty: boolean): void {
@@ -114,9 +117,17 @@ export function ViewerHeader(props: {
         </span>
       </div>
       <span class="scn-actions">
-        <a class="ui-button ui-button--primary" href={playHref(row.id)}>
+        <button
+          type="button"
+          class="ui-button ui-button--go"
+          {...off(dirtyAll.length > 0 && UNSAVED)}
+          onClick={() => {
+            rememberTest({ buildingId: row.id, worldId: row.id });
+            location.hash = playHref(row.id);
+          }}
+        >
           Play
-        </a>
+        </button>
         {readOnly ? null : (
           <ScopeButtons
             label="world"
@@ -129,7 +140,7 @@ export function ViewerHeader(props: {
             }}
           />
         )}
-        <HeaderTools d={d} services={services} readOnly={readOnly} />
+        <HeaderTools d={d} services={services} />
       </span>
     </header>
   );

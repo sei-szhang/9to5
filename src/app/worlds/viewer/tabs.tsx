@@ -1,7 +1,7 @@
 import { type JSX } from "preact";
 import { type Previewer } from "../previewers";
 import { type Section } from "./types";
-import { off } from "../../../ui";
+import { HoldButton, off } from "../../../ui";
 
 /** The Setup and Library switch in the header. */
 export function ScopeButtons(props: {
@@ -20,14 +20,9 @@ export function ScopeButtons(props: {
       >
         Save
       </button>
-      <button
-        type="button"
-        class="ui-button"
-        {...off(props.dirty === 0 && "No changes to discard.")}
-        onClick={props.onDiscard}
-      >
+      <HoldButton why={props.dirty === 0 && "No changes to discard."} onHold={props.onDiscard}>
         Discard changes
-      </button>
+      </HoldButton>
     </span>
   );
 }

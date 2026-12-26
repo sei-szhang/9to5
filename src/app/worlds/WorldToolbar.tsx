@@ -1,5 +1,5 @@
 import { signal } from "@preact/signals";
-import type { ComponentChildren, JSX } from "preact";
+import type { JSX } from "preact";
 import { useEffect, useRef } from "preact/hooks";
 import type { StoragePort } from "../../core";
 import type { ModalStore } from "../../ui";
@@ -132,6 +132,16 @@ export function WorldStorage(): JSX.Element {
         </button>
       ) : null}
       {state.kind !== "browser" ? <ChangeFolderButton done={done} /> : null}
+      {state.kind === "folder" ? (
+        <RefreshButton
+          onRefresh={() => {
+            // No status text: the list simply reads the folder again (SCR-1790).
+            void refreshUserFolder().then(() => {
+              done("");
+            });
+          }}
+        />
+      ) : null}
       {state.kind === "browser" && !state.canConnect ? (
         <span>This browser cannot use a folder on disk; Export zip saves files.</span>
       ) : null}
@@ -139,37 +149,28 @@ export function WorldStorage(): JSX.Element {
   );
 }
 
-/** Refresh (re-reads the folder) and the other actions above the world list. */
-export function WorldToolbar(props: {
-  readonly onNote: (text: string) => void;
-  readonly onChanged: () => void;
-  readonly children?: ComponentChildren;
-}): JSX.Element {
-  const state = userFolderState.value;
-  const done = (message: string): void => {
-    props.onNote(message);
-    props.onChanged();
-  };
+/** What Refresh does while the World Editor shows a world kept on disk. */
+export const editorRefresh = signal<(() => void) | undefined>(undefined);
+
+function RefreshButton({ onRefresh }: { readonly onRefresh: () => void }): JSX.Element {
   return (
-    <p class="scn-actions">
-      <button
-        type="button"
-        class="ui-button"
-        onClick={() => {
-          void refreshUserFolder().then((ok) => {
-            done(
-              ok
-                ? "Refreshed from content/user."
-                : state.kind === "reconnect"
-                  ? "Reconnect the content/user folder to read it again."
-                  : "Refreshed. Your worlds are kept in this browser.",
-            );
-          });
-        }}
-      >
-        Refresh
-      </button>
-      {props.children}
+    <button
+      type="button"
+      class="ui-button ui-button--small"
+      title="Read the saved files again, for changes made outside the game"
+      onClick={onRefresh}
+    >
+      Refresh
+    </button>
+  );
+}
+
+/** The World Editor's Refresh, at the top right: nothing for a world not read from disk. */
+export function EditorRefresh(): JSX.Element | null {
+  const refresh = editorRefresh.value;
+  return refresh === undefined ? null : (
+    <p class="scn-storage muted">
+      <RefreshButton onRefresh={refresh} />
     </p>
   );
 }

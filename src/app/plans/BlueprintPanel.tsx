@@ -17,6 +17,9 @@ import { playHref } from "../router";
 import { saveSpec } from "./spec-store";
 import { validateFile, type FileVerdict } from "../worlds/validate-file";
 import { StartPicker, type StartRoom } from "./StartPicker";
+import { rememberTest, type TestPick } from "./test-return";
+
+export type { TestPick };
 import { FloorViewport } from "./FloorViewport";
 import {
   boxOf,
@@ -33,14 +36,18 @@ import "./plans.css";
 /** What the legend under the floor drawing explains (FloorSvg's shapes). */
 const PLAN_SYMBOLS: readonly MapSymbol[] = ["door", "opening", "stop", "start", "block"];
 
-/** The schema check of a blueprint and, once it passes, the first line of the geometry check. */
+/**
+ * The schema check of a blueprint and, once it passes, the geometry check with its problems: the
+ * View tab is off while the text is not saved (SCR-1790).
+ */
 export function blueprintVerdict(name: string, text: string): FileVerdict {
   const schema = validateFile(name, text, "9to5-blueprint");
   if (!schema.ok) return schema;
   const { problems } = validateBlueprintText(text);
   const first = formatProblemList(problems).split("\n")[0] ?? "";
   const ok = !problems.some((p) => p.severity === "error");
-  return { ok, summary: `${schema.summary} ${first}`, problems: [] };
+  const listed = problems.slice(0, 20).map(formatProblem);
+  return { ok, summary: `${schema.summary} ${first}`, problems: listed };
 }
 
 /** The check of a blueprint text, or undefined when it is not valid enough to show a map. */
@@ -258,18 +265,14 @@ function Summary({ check, name }: { check: PlanCheck; name: string }): JSX.Eleme
   );
 }
 
-/** What the Test tab holds: the list's filter and the picked start room. */
-export interface TestPick {
-  readonly filter: string;
-  readonly start: StartRoom | undefined;
-}
-
 /** The Test tab (SCR-741): pick a start room and Test in Play from it. */
 export function BlueprintTest(props: {
   readonly services: AppServices;
   readonly text: string;
   readonly pick: TestPick;
   readonly onPick: (pick: TestPick) => void;
+  /** The world the editor has open, to come back to. */
+  readonly worldId: string;
 }): JSX.Element {
   const { services, pick } = props;
   const check = useMemo(() => validateBlueprintText(props.text), [props.text]);
@@ -289,7 +292,9 @@ export function BlueprintTest(props: {
       appVersion: __APP_VERSION__,
     });
     await saveSpec(services.storage, spec, props.text);
-    if (start) location.hash = playHref(spec.id, start);
+    if (!start) return;
+    rememberTest({ buildingId: spec.id, worldId: props.worldId, pick });
+    location.hash = playHref(spec.id, start);
   };
   return (
     <div class="fp-test">
@@ -307,13 +312,13 @@ export function BlueprintTest(props: {
       />
       <button
         type="button"
-        class="ui-button ui-button--primary"
+        class="ui-button ui-button--go"
         {...off(!start && "Pick a start room first.")}
         onClick={() => {
           void test();
         }}
       >
-        {start ? `Test in Play from ${start.roomId}` : "Pick a start room to test"}
+        {start ? `Play from ${start.roomId}` : "Pick a start room to play"}
       </button>
     </div>
   );

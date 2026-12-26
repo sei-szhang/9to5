@@ -15,7 +15,7 @@ see [`world-map.md`](world-map.md) (the World Editor shows it behind its Help bu
 ## Words we use
 
 A world has three **sections**, and each section holds **elements** (one JSON file each, plus the
-GLB models that the Assets element names). Use these words in the app, the docs and AI prompts.
+GLB models that the Objects element names). Use these words in the app, the docs and AI prompts.
 
 | Section       | Folder | Holds                                                |
 | ------------- | ------ | ---------------------------------------------------- |
@@ -351,8 +351,8 @@ Three small options give players a reason to look around again (SCR-1061 to 1063
 
 `cfg/sounds.json` (`9to5-sound-layout`) says what plays; `lib/audio-bank.json`
 (`9to5-audio-bank`) holds the clips. Both are optional. A file that is there must be the kind
-its name says, else it is a problem. A clip whose file is not there is passed over, so a
-world can list its sounds before they are made.
+its name says, else it is a problem. Every listed clip needs its file: a missing sound is an
+error, like a missing picture or model, so the world cannot be saved or played.
 
 **Built-in clips** ship with the game, and a layout names them like its own: the music
 `game-clock-in`, `game-first-light`,

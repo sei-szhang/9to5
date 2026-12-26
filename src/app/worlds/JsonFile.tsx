@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { JsonEditor } from "../plans/JsonEditor";
 import { validateFile, type FileVerdict } from "./validate-file";
 import { Verdict } from "./Verdict";
-import { off } from "../../ui";
+import { HoldButton, off } from "../../ui";
 
 /**
  * One world JSON file in the viewer: the shared box with search and a status bar, and a
@@ -98,14 +98,9 @@ export function FileActions(props: {
       >
         Save
       </button>
-      <button
-        type="button"
-        class="ui-button"
-        {...off(!props.dirty && "No changes to discard.")}
-        onClick={props.onDiscard}
-      >
+      <HoldButton why={!props.dirty && "No changes to discard."} onHold={props.onDiscard}>
         Discard changes
-      </button>
+      </HoldButton>
     </>
   );
 }

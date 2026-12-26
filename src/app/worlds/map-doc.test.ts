@@ -60,6 +60,6 @@ describe("the world map page (SCR-100)", () => {
     const labels = FORMATS.map((f) => `${f.group}/${f.label}`);
     expect(new Set(labels).size).toBe(labels.length);
     const banks = FORMATS.filter((f) => f.group === "library").map((f) => f.label);
-    for (const label of ["Assets", "Events"]) expect(banks).toContain(label);
+    for (const label of ["Objects", "Events"]) expect(banks).toContain(label);
   });
 });

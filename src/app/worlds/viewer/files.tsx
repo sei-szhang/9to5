@@ -17,29 +17,16 @@ import { BUILT_IN_TAB, EditPane, Preview, builtInGame, builtInText, soundProps }
 import { AUDIO_BANK, FURNISHING_BANK, type AssetsProps, type FilesProps } from "./types";
 import { Tabs } from "./tabs";
 
-type FileSub = "visual" | "edit" | "schema" | "glb" | "preview" | "ai";
+type FileSub = "visual" | "edit" | "schema" | "preview" | "ai";
 
-/** Refresh, Export zip and Help of the world header (SCR-100, SCR-101). */
+/** Export zip and Help of the world header (SCR-100). Refresh is in the screen's header. */
 export function HeaderTools(props: {
   readonly d: Draft;
   readonly services: AppServices;
-  readonly readOnly: boolean;
 }): JSX.Element {
   const { d, services } = props;
   return (
     <>
-      {props.readOnly ? null : (
-        <button
-          type="button"
-          class="ui-button"
-          title="Read the saved files again, for changes made outside the editor"
-          onClick={() => {
-            void d.refresh();
-          }}
-        >
-          Refresh
-        </button>
-      )}
       <button type="button" class="ui-button" onClick={d.exportZip}>
         Export zip
       </button>
@@ -122,11 +109,9 @@ export function FileTabs(
             return { id: n, label: "Minigames", dirty, previewer: previewersOf(PUZZLE_BANK) };
           }
           if (n !== assetsId) return fileTab(n, props.labels.get(n) ?? n);
-          const unsaved = (assets?.unsaved.size ?? 0) > 0;
           const previewer = previewersOf(FURNISHING_BANK);
-          if (n === ASSETS_TAB) return { id: n, label: "Assets", dirty: unsaved, previewer };
-          const tab = { ...fileTab(n, props.labels.get(n) ?? "Assets"), previewer };
-          return { ...tab, dirty: tab.dirty || unsaved };
+          if (n === ASSETS_TAB) return { id: n, label: "Objects", dirty: false, previewer };
+          return { ...fileTab(n, props.labels.get(n) ?? "Objects"), previewer };
         })}
       />
       {inGames ? <Tabs nested active={current} onPick={props.onPick} items={gameTabs} /> : null}
@@ -141,7 +126,7 @@ export function FileTabs(
         }
         {...props}
         current={current}
-        glb={current === assetsId ? assets : undefined}
+        models={current === assetsId ? assets : undefined}
       />
     </div>
   );
@@ -154,10 +139,11 @@ function subTabs(
   format: string | undefined,
   hasFile: boolean,
   dirty: boolean,
-  glb: AssetsProps | undefined,
-): { id: FileSub; label: string; dirty: boolean }[] {
-  // The Assets tab has its models even without a furnishing bank.
-  const found = previewersOf(glb ? FURNISHING_BANK : format);
+  models: AssetsProps | undefined,
+  aiOff: string | undefined,
+): { id: FileSub; label: string; dirty: boolean; disabled?: boolean; hint?: string }[] {
+  // The Objects tab has its models even without a furnishing bank.
+  const found = previewersOf(models ? FURNISHING_BANK : format);
   const tabs = (id: FileSub, changed: boolean) =>
     found.flatMap((p) => (p.id === id ? [{ id, label: p.label, dirty: changed }] : []));
   return [
@@ -165,29 +151,37 @@ function subTabs(
     ...tabs("visual", dirty),
     ...(hasFile ? [{ id: "edit" as const, label: "Edit", dirty }] : []),
     ...(hasFile ? [{ id: "schema" as const, label: "Schema", dirty: false }] : []),
-    ...tabs("glb", (glb?.unsaved.size ?? 0) > 0),
     ...tabs("preview", false),
     // Minigame levels are built in, so no AI is asked to write them (SCR-760).
     ...(hasFile && format !== PUZZLE_BANK
-      ? [{ id: "ai" as const, label: "Create from AI", dirty: false }]
+      ? [
+          {
+            id: "ai" as const,
+            label: "Create from AI",
+            dirty: false,
+            ...(aiOff === undefined ? {} : { disabled: true, hint: aiOff }),
+          },
+        ]
       : []),
   ];
 }
 
-/** One element of the Library or Manifest: Edit and Create from AI, and GLB for the Assets sub-tab. */
+/** One element of the Library or Manifest: its Edit, Schema, Preview and Create from AI. */
 function FileBody(
-  props: FilesProps & { readonly current: string; readonly glb: AssetsProps | undefined },
+  props: FilesProps & { readonly current: string; readonly models: AssetsProps | undefined },
 ): JSX.Element {
-  const { current, glb } = props;
+  const { current, models } = props;
   const hasFile = current !== ASSETS_TAB;
   const [picked, setSub] = useState<FileSub | undefined>();
   const built = builtInGame(current);
   const text = built === undefined ? props.texts.get(current) : builtInText(built);
   const dirty = built === undefined && text !== props.baseline.get(current);
   const format = built === undefined ? props.formatOf(current) : PUZZLE_BANK;
-  const items = subTabs(format, hasFile, dirty, glb);
-  // The tab picked on another file may not exist on this one.
-  const sub = !hasFile ? "glb" : (items.find((i) => i.id === picked)?.id ?? items[0]?.id);
+  const items = subTabs(format, hasFile, dirty, models, props.aiOff);
+  // The tab picked on another file may not exist on this one, or be off now.
+  const sub = !hasFile
+    ? "preview"
+    : (items.find((i) => i.id === picked && !i.disabled)?.id ?? items[0]?.id);
   return (
     <>
       <Tabs nested active={sub ?? "edit"} onPick={setSub} items={items} />
@@ -200,7 +194,7 @@ function FileBody(
 function SubBody(
   props: FilesProps & {
     readonly current: string;
-    readonly glb: AssetsProps | undefined;
+    readonly models: AssetsProps | undefined;
     readonly sub: FileSub | undefined;
     readonly text: string | undefined;
     readonly dirty: boolean;
@@ -208,16 +202,11 @@ function SubBody(
     readonly built: string | undefined;
   },
 ): JSX.Element {
-  const { current, glb, sub, text, dirty, format, built } = props;
+  const { current, models, sub, text, dirty, format, built } = props;
   return (
     <>
-      {sub === "glb" && glb ? (
-        <AssetsTab
-          assets={glb.files}
-          unsaved={glb.unsaved}
-          readOnly={props.readOnly}
-          onAdd={glb.onAdd}
-        />
+      {sub === "preview" && models ? (
+        <AssetsTab assets={models.files} />
       ) : sub === "visual" && format === PEOPLE_BANK ? (
         <PeopleViewer key={current} {...props} file={current} />
       ) : sub === "visual" ? (

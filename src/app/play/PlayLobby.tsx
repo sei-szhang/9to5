@@ -26,7 +26,6 @@ import {
   type WorldProgress,
   saveProgress,
   WorldTable,
-  WorldToolbar,
   useStorageNews,
   SourceFilterButtons,
   useWorlds,
@@ -93,7 +92,7 @@ export function PlayLobby({
   );
   return (
     <div class="screen play-lobby">
-      <WorldToolbar onNote={setNote} onChanged={bump}>
+      <p class="scn-actions">
         <a class="ui-button" href={hrefFor("plans")}>
           Switch to World Inspector
         </a>
@@ -111,7 +110,7 @@ export function PlayLobby({
         >
           Random play
         </button>
-      </WorldToolbar>
+      </p>
       {note ? (
         <p class="muted" aria-live="polite">
           {note}

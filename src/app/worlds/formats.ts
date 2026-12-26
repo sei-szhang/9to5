@@ -49,7 +49,7 @@ export const FORMATS: readonly FormatInfo[] = [
   },
   {
     format: "9to5-furnishing-bank",
-    label: "Assets",
+    label: "Objects",
     group: "library",
     depends: [],
     about: "the furniture and props that can be placed",

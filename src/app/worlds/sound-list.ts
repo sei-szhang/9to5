@@ -3,7 +3,15 @@
  * layout get, and the prompt for each file that any audio AI can follow. Music prompts draw on the
  * world (mood, story, floors); effect prompts only say what the sound is.
  */
-import { SOUND_CUES, type AudioClip, type SoundCue, type SoundLayout } from "../../workweek";
+import {
+  AUDIO_FILE,
+  audioFileProblem,
+  dirOf,
+  SOUND_CUES,
+  type AudioClip,
+  type SoundCue,
+  type SoundLayout,
+} from "../../workweek";
 
 /** What the sounds are made from: the world's current texts by path. */
 type Files = ReadonlyMap<string, string>;
@@ -149,53 +157,67 @@ const BANK_PATH = "lib/audio-bank.json";
 /** Where a new sound layout goes. */
 const LAYOUT_PATH = "cfg/sounds.json";
 
+/** The file a new clip gets, or undefined to leave the clip out. */
+type Locate = (clip: AudioClip) => string | undefined;
+
+/** Adds a clip and answers its id; undefined when it was left out. */
+type Add = (clip: AudioClip) => string | undefined;
+
 /** The bank's clips as they are, and a way to add one unless its id is there. */
-function clipList(doc: Json | undefined) {
+function clipList(doc: Json | undefined, locate: Locate) {
   const clips = list(doc?.clips) as unknown as AudioClip[];
   const ids = new Set(clips.map((c) => c.id));
   return {
     clips,
-    add: (c: AudioClip): string => {
-      if (!ids.has(c.id)) clips.push(c);
+    add: (c: AudioClip): string | undefined => {
+      if (ids.has(c.id)) return c.id;
+      const file = locate(c);
+      if (file === undefined) return undefined;
+      clips.push({ ...c, file });
       ids.add(c.id);
       return c.id;
     },
   };
 }
 
+const present = (ids: readonly (string | undefined)[]): string[] =>
+  ids.filter((id): id is string => id !== undefined);
+
 /** Music for every floor that has none yet. */
-function musicFor(layout: Layout, info: Info, add: (c: AudioClip) => string) {
+function musicFor(layout: Layout, info: Info, add: Add) {
   const floors = [...(layout.music?.floors ?? [])];
   for (const f of info.floors) {
     if (floors.some((x) => x.floorId === f.id)) continue;
     const id = add(clip(`music-${slug(f.id)}`, `Music: ${f.name}`, "music"));
-    floors.push({ floorId: f.id, clipId: id });
+    if (id !== undefined) floors.push({ floorId: f.id, clipId: id });
   }
   const fallback = layout.music?.default ?? floors[0]?.clipId;
   return { ...(fallback === undefined ? {} : { default: fallback }), floors };
 }
 
 /** A sound for every cue that has none yet. */
-function effectsFor(layout: Layout, add: (c: AudioClip) => string) {
+function effectsFor(layout: Layout, add: Add) {
   const effects = [...(layout.effects ?? [])];
   for (const cue of SOUND_CUES) {
     if (effects.some((e) => e.cue === cue)) continue;
     const takes = VARIED.includes(cue) ? [cue, `${cue}-2`] : [cue];
-    const clipIds = takes.map((id) => add(clip(id, EFFECTS[cue].label, "effect")));
-    effects.push({ cue, clipIds });
+    const clipIds = present(takes.map((id) => add(clip(id, EFFECTS[cue].label, "effect"))));
+    if (clipIds.length > 0) effects.push({ cue, clipIds });
   }
   return effects;
 }
 
 /**
  * The audio bank and sound layout with every sound the world can use: what is there stays, and
- * floors, cues and voices that have nothing yet get a clip to make. Returns the changed files.
+ * floors, cues and voices that have nothing yet get a clip to make. `locate` leaves out the clips
+ * without a file. Returns the changed files, none when no clip was added.
  */
-export function withSoundList(files: Files): Map<string, string> {
+export function withSoundList(files: Files, locate: Locate = (c) => c.file): Map<string, string> {
   const info = infoOf(files);
   const bank = find(files, BANK);
   const found = find(files, LAYOUT);
-  const { clips, add } = clipList(bank?.doc);
+  const { clips, add } = clipList(bank?.doc, locate);
+  const had = clips.length;
   const layout = {
     format: LAYOUT,
     version: 1,
@@ -204,9 +226,14 @@ export function withSoundList(files: Files): Map<string, string> {
     buildingId: info.buildingId,
     ...found?.doc,
   } as Layout;
-  layout.music = musicFor(layout, info, add);
+  const music = musicFor(layout, info, add);
+  if (music.floors.length > 0 || music.default !== undefined) layout.music = music;
   layout.effects = effectsFor(layout, add);
-  layout.greetings ??= { voices: VOICES.map(([id, label]) => add(clip(id, label, "voice"))) };
+  if (layout.greetings === undefined) {
+    const voices = present(VOICES.map(([id, label]) => add(clip(id, label, "voice"))));
+    if (voices.length > 0) layout.greetings = { voices };
+  }
+  if (clips.length === had) return new Map();
   const pretty = (doc: object): string => JSON.stringify(doc, null, 2);
   return new Map([
     [
@@ -301,8 +328,30 @@ const SPECS = [
   "- Greetings: mono, 96 kbps, about -16 LUFS, under 15 KB each. Dry voice, no reverb or background noise.",
 ];
 
-/** The instructions for an audio AI: every file of the bank with its name, length and prompt. */
-export function soundPrompts(files: Files): string {
+/**
+ * The sounds listed for files that are there (`lib/audio/<clip id>.mp3`, `.ogg`, `.wav` or
+ * `.m4a`), since a world cannot name a missing one (SCR-1790). Returns the changed files.
+ */
+export function withFoundSounds(
+  files: Files,
+  assets: ReadonlyMap<string, Uint8Array>,
+): Map<string, string> {
+  const dir = dirOf(find(files, BANK)?.path ?? BANK_PATH);
+  return withSoundList(files, (c) =>
+    ["mp3", "ogg", "wav", "m4a"]
+      .map((ext) => c.file.replace(AUDIO_FILE, `.${ext}`))
+      .find((file) => {
+        const bytes = assets.get(`${dir}${file}`);
+        return bytes !== undefined && audioFileProblem(file, bytes) === undefined;
+      }),
+  );
+}
+
+/**
+ * The instructions for an audio AI: every file the world can use with its name, length and prompt.
+ */
+export function soundPrompts(world: Files): string {
+  const files = new Map([...world, ...withSoundList(world)]);
   const info = infoOf(files);
   const bank = find(files, BANK)?.doc;
   const layout = find(files, LAYOUT)?.doc;

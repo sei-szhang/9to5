@@ -30,16 +30,17 @@ export interface Link {
   readonly back?: boolean;
 }
 
-/** The GLB view of the Library's Assets tab: models, with the ones added and not saved yet (SCR-102). */
+/** The world's binary files (models, pictures, sounds), added on disk (SCR-1790). */
 export interface AssetsProps {
   readonly files: ReadonlyMap<string, Uint8Array>;
-  readonly unsaved: ReadonlySet<string>;
-  readonly onAdd: (path: string, bytes: Uint8Array) => void;
 }
 
 /** What the tabs of a file need. */
 export interface FilesProps {
+  /** Set in the Library only: it has the Objects and Minigames tabs. */
   readonly assets?: AssetsProps;
+  /** Why "Create from AI" is off: it includes the current content, so that must be saved. */
+  readonly aiOff?: string | undefined;
   /** The world's picture files, for the Images and Pictures previews (SCR-550). */
   readonly images: AssetsProps;
   readonly files: readonly string[];
@@ -64,6 +65,9 @@ export interface FilesProps {
   readonly onSaveMany: (names: readonly string[]) => void;
   readonly onDiscardMany: (names: readonly string[]) => void;
 }
+
+/** Why Play, View, Test and Create from AI are off. */
+export const UNSAVED = "Save or discard your changes first.";
 
 /** The furnishing bank's file name. */
 export const FURNISHING_BANK = "9to5-furnishing-bank";

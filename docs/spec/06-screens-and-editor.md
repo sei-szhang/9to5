@@ -81,10 +81,11 @@ shows the building's name (✓ when it gives none). Each row has
 **Inspect**, **Copy** and, for user worlds, **Delete** (a hold button, doc 09). **Copy** makes a user
 world with all the files and a name no other has ("Office (copy)", "Office (copy 2)"), and
 switches the filter to User. Above the table: **Create world** (a `.world` and a small valid
-blueprint), **Refresh**, **Switch to Play** (the Play lobby, on the same filter) and **Help** (the
+blueprint), **Switch to Play** (the Play lobby, on the same filter) and **Help** (the
 same popup as the editor's). There is no text above them. There is no import: a folder put into `content/user/` is listed. Both
 screens show where worlds are saved, with the connect, reconnect or change folder button, at the
-right of the page header. An empty list says so and points to Test.
+right of the page header. While they are saved to a folder, **Refresh** stands beside it and reads
+the folder again without a status line; saving in the browser has no Refresh. An empty list says so and points to Test.
 
 A user world behaves the same whether it is a local file or in the browser cache. It stays where
 it is until moved: after a folder is connected, reconnected or changed, the game asks whether to move
@@ -98,15 +99,23 @@ scenario: "World Tester" shows under "You".
 
 - The top bar's back button returns to the list. Under the world's name the header says whether it
   is a Test, Themed, Challenge or User world.
-- Header: **Play**, **Export zip** (built-in worlds are read-only), **Help**
-  (the world map diagram and file list), **Refresh** (rereads; files edited both here and on disk
-  open a keep/use/cancel dialog; files deleted on disk stay as unsaved).
+- Header: **Play** (green, off while anything is unsaved; leaving that run returns to the editor's
+  Blueprint **Test** tab), **Export zip** (built-in worlds are read-only) and **Help**: searchable
+  sections beside the one shown, with the world map diagram and, under "Working with files", the
+  file list. At the right of the page header, a world kept in a folder has **Refresh** (rereads;
+  files edited both here and on disk open a keep/use/cancel dialog; files deleted on disk stay as
+  unsaved).
+- **Discard changes** is held for one second, everywhere in the editor. **Create from AI** is off,
+  for the world and for each element, while anything is unsaved, since it includes the current
+  content.
+- The editor adds no files. Models, pictures and sounds are put in the world folder on disk, and a
+  world that names a missing one cannot be saved or played.
 - A box above the tabs shows the `.world`; name, description, author and source are editable.
 - Tabs **Blueprint**, **Manifest**, **Library**, **Create from AI**. The three section tabs carry
   the section colors (doc 09). Every manifest and library
   format has a sub-tab, also when the world has no file for it (saving content then creates the
   file and names it). Sub-tab names: Scenarios, NPCs, Furnishings, Schedule, Rules, Finishes,
-  Access, Pictures, Endings, Collectibles; Assets, Images, People, Dialogue, Tasks, Events, Trivia, Social, Decor,
+  Access, Pictures, Endings, Collectibles; Objects, Images, People, Dialogue, Tasks, Events, Trivia, Social, Decor,
   Minigames.
 - **Minigames** has a sub-tab per game, Sudoku first, in every world. A game with a puzzle bank
   of the world's own opens that file, with the built-in levels listed read-only under its text.
@@ -135,26 +144,28 @@ scenario: "World Tester" shows under "You".
   (placements, dialogue, social questions, greeting voices, minigame faces), which then shows `*`;
   **Save** there writes them together. An id that is empty, badly formed or taken is refused. A person
   whom a file names cannot be deleted. Social capital ranges are edited in **Edit**.
-- A tab whose element has a previewer (Blueprint, Characters, People, Assets, Images, Audio, Pictures,
+- A tab whose element has a previewer (Blueprint, Characters, People, Objects, Images, Audio, Pictures,
   Minigames and each game) shows an eye beside its name. `worlds/previewers.ts` is the one list.
 - **Blueprint** is one file, so it has no "Save Blueprint" bar. Its Edit tab has Validate JSON, Save
   and Discard above the text, like every other file. Validate also reports the geometry check.
-- **Blueprint** adds **View** and **Test**, both off while the JSON does not parse.
+- **Blueprint** adds **View** and **Test**, both off while the JSON does not parse or anything is
+  unsaved (Validate JSON lists the geometry problems too).
   - **View**: a floor dropdown with that floor's counts (rooms, other areas, doors, openings,
     stairways, elevators), the floor map, and the problem list with Copy and Download. A legend
     under the map names its dots and shapes (door, opening, stairs or elevator, start, column).
     Drag moves the map; a slider, the mouse wheel or a pinch zooms it; **↺** or another floor resets
     it. A click on a room makes it flash; a second click on it opens **Test** filtered to that room
     (only with no errors).
-  - **Test**: the filterable list of rooms and **Test in Play** from the picked one.
-- **Assets** adds **GLB**: list, rotating preview, size and palettes, **Add GLB** (valid GLBs only,
-  lower-case name). **Images** and **Pictures** have a Preview and **Add image**.
+  - **Test**: the filterable list of rooms and a green **Play from (room id)**. Leaving that run
+    returns here with the room still picked.
+- **Objects** adds **Preview**: the GLB models, one turning, with size and palettes. **Images** and
+  **Pictures** have a Preview.
 - **Audio** has a Preview that lists music and sounds apart, the world's and the built-in ones,
-  each with Play first in its row and its length and size; **Choose file**, **Add audio files** by
-  name and **Make the sound list**. Its Create from AI gives a prompt per file, not a schema. While
+  each with Play first in its row and its length and size; **Add found sounds to the list** names
+  the files in `lib/audio/` that the world can use and does not list yet. Its Create from AI gives a prompt per file, not a schema. While
   the Preview is open the menu music waits and its player is grayed out; leaving the tab resumes it,
   unless it was paused.
-- **Minigames** adds **Preview**: pick a puzzle and play it on the game's own screen, with the hint button
+- **Minigames** adds **Preview**: pick a level in one dropdown and play it on the game's own screen, with the hint button
   (no cost) and **Restart**. It lists the world's own levels, then the built-in ones. It plays the
   edited text, saved or not, and lists the problems instead
   when the text breaks the schema. Nothing is scored or stored.

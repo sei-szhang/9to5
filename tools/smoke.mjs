@@ -2,7 +2,7 @@
 // Week Demo and the World Inspector, saves a screenshot of each to test-output/smoke/ and fails on
 // any page error or console error. Then checks the phone layout (smoke-mobile.mjs). Usage: npm run smoke (after npm run build).
 // Env: CHROME_PATH overrides the browser. The page is opened from file://, like a real download.
-import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";

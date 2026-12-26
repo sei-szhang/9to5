@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { FloorModel } from "../world";
 import { floorStatus } from "./access-map";
-import { Discovery, markerAt, type DiscoveryState, type MapMarker } from "./discovery";
+import { Discovery, type DiscoveryState, type MapMarker } from "./discovery";
 
 const markers: MapMarker[] = [
   {
@@ -54,10 +54,5 @@ describe("Discovery", () => {
     d.clear();
     expect(d.has("f1", "a")).toBe(false);
     expect(d.revision).toBe(1);
-  });
-
-  it("finds the marker nearest a point", () => {
-    expect(markerAt(markers, [1.2, 1], 0.5)?.id).toBe("pc");
-    expect(markerAt(markers, [3, 3], 0.5)).toBeUndefined();
   });
 });

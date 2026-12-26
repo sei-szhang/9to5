@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { renderPixelRatio } from "../../render/renderer";
+import { renderPixelRatio } from "../../render/renderer/view";
 import { GAME_SPEED_FACTORS, GAME_SPEEDS, parseSettings } from "../../core";
 import { modelOptions } from "./ModelField";
 

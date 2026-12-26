@@ -1,24 +1,8 @@
 /** Public API of `render`: Three.js scene from `office` geometry, camera, cutaway, minimap (doc 07). */
-export {
-  createRenderer,
-  type FirstPersonCamera,
-  type FrameInput,
-  type QualityPreset,
-  type RenderEntity,
-  type RenderHandle,
-  type RenderOptions,
-  type RenderStats,
-} from "./renderer";
-export {
-  CAMERA_CONFIG,
-  cameraOffset,
-  rayPlaneY,
-  screenToPlanDirection,
-  springStep,
-  wrapAngle,
-  yawAfterDrag,
-} from "./camera-math";
-export { CUTAWAY_CONFIG, animateCuts, cutTargets } from "./cutaway";
+export { createRenderer } from "./renderer";
+export { type FirstPersonCamera, type QualityPreset, type RenderHandle } from "./renderer/types";
+export { CAMERA_CONFIG, screenToPlanDirection } from "./camera-math";
+
 export {
   drawMinimapBase,
   drawMinimapPlayer,
@@ -27,20 +11,8 @@ export {
   toMinimap,
   type MinimapTransform,
 } from "./minimap";
-export { PALETTE } from "./palette";
-export {
-  resolvePick,
-  cutWallHeight,
-  WALL_STEP_BACK_M,
-  type PickResult,
-  type SceneHit,
-} from "./picking";
-export {
-  type NpcVisual,
-  type FurnishingVisual,
-  type SceneDecor,
-  type SurfaceFinishes,
-} from "./furnishings";
+
+export { type NpcVisual, type FurnishingVisual, type SceneDecor } from "./furnishings";
 export type { NpcBadge } from "./badge";
 export type { OverheadMark, Usable } from "./use-marks";
 export { COMPUTER_CALL } from "./use-marks";

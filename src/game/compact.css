@@ -104,10 +104,6 @@
   max-height: calc((100dvh - var(--popup-top) - var(--popup-bottom)) / var(--ui-scale, 1) - 3rem);
   overflow: auto;
 }
-.play .play__menu {
-  max-height: calc((100dvh - var(--popup-top) - var(--popup-bottom)) / var(--menu-zoom, 1));
-  overflow: auto;
-}
 /*
  * Notices start in the bottom right corner, level with the Menu button, and stack upward
  * (SCR-1460). notices.ts measures what the bottom row leaves free and sets the --notice values;
@@ -132,12 +128,9 @@
     --clock-width: min(14rem, calc(100% - var(--clock-left) - var(--space-4)));
   }
 
-  /* Also the object menu and the loading screen (SCR-861); the menu's place is in screen pixels. */
-  .play :is(.play__menu, .play__loading) {
+  /* Also the loading screen (SCR-861). */
+  .play .play__loading {
     zoom: var(--ui-scale, 1);
-  }
-  .play__menu {
-    --menu-zoom: var(--ui-scale, 1);
   }
 
   .app:has(.play) {

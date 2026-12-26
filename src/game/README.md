@@ -4,10 +4,11 @@ Play mode (doc 08 §8): composes `sim`, `render`, input, minimap and HUD. Area: 
 rendering** (Play screen and HUD); input and interaction rules touch **Simulation**.
 
 - **Public API** (`index.ts`): `PlayScreen` (Preact), `GameSession` (owns the sim, the fixed
-  step loop, the renderer and input), `HudState`, input helpers (`applyKey`, `directionFor`), object info menus (`objectAt`, `ObjectInfo`,
-  SCR-020: a click on an object opens a menu of facts and actions; add new actions there),
+  step loop, the renderer and input), `HudState`, input helpers (`applyKey`, `directionFor`), room titles (`roomTitle`),
   full-floor map (`FloorMap.tsx`, pure helpers in `floor-map.ts`: `fitPlan`, `mapLabels`,
   `searchRooms`, `nextLeg`; SCR-022).
+- **Files**: `session.ts` and `session/` are `GameSession`, `PlayScreen.tsx` and `play-screen/` are
+  the screen; [which file owns what](../../docs/architecture/modules.md#which-file-owns-a-feature).
 - **Work Week** (SCR-033): `workweek-scene.ts` turns a loaded `World` into a `SessionScene`
   (render decor, the seeded start computer and its spawn, one `Spot` per NPC). With a scene
   the session uses that computer instead of placing a station, and E or a click within 1.8 m of a

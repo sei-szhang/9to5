@@ -9,7 +9,7 @@ import {
 } from "../world";
 import { accessMarkers, knownFloorAccess } from "./access-map";
 import type { Discovery, MapMarker } from "./discovery";
-import { roomTitle } from "./object-info";
+import { roomTitle } from "./room-title";
 
 /**
  * The full-floor map's info popups (SCR-230): which point of interest a click or tap picks, what

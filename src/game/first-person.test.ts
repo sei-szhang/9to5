@@ -1,13 +1,8 @@
 import { describe, expect, it } from "vitest";
-import {
-  easeToward,
-  FIRST_PERSON_CONFIG,
-  FirstPersonView,
-  inViewCone,
-  NO_FIRST_PERSON_INPUT,
-} from "./first-person";
+import { easeToward, FIRST_PERSON_CONFIG, FirstPersonView, inViewCone } from "./first-person";
 import { applyKey, firstPersonInput, noKeys } from "./input";
 
+const NO_INPUT = { forward: 0, strafe: 0, turn: 0 };
 const STILL = { moving: false, facing: 0 };
 
 describe("first-person view (SCR-049)", () => {
@@ -33,7 +28,7 @@ describe("first-person view (SCR-049)", () => {
     expect(right[1]).toBeCloseTo(1, 9);
     const diag = new FirstPersonView(0).moveDir({ forward: 1, strafe: -1, turn: 0 });
     expect(Math.hypot(...diag)).toBeCloseTo(1, 9);
-    expect(new FirstPersonView(0).moveDir(NO_FIRST_PERSON_INPUT)).toEqual([0, 0]);
+    expect(new FirstPersonView(0).moveDir(NO_INPUT)).toEqual([0, 0]);
   });
 
   it("turns the body when looking sideways, and eases the pitch back while moving", () => {
@@ -44,9 +39,9 @@ describe("first-person view (SCR-049)", () => {
     expect(v.lookYaw).toBe(0);
     const pitch = v.lookPitch;
     expect(pitch).toBeCloseTo(50 * k, 9);
-    v.update(1, NO_FIRST_PERSON_INPUT, STILL);
+    v.update(1, NO_INPUT, STILL);
     expect(v.lookPitch).toBe(pitch);
-    v.update(FIRST_PERSON_CONFIG.easeBackTimeConstant, NO_FIRST_PERSON_INPUT, {
+    v.update(FIRST_PERSON_CONFIG.easeBackTimeConstant, NO_INPUT, {
       moving: true,
       facing: 100 * k,
     });
@@ -66,8 +61,7 @@ describe("first-person view (SCR-049)", () => {
 
   it("follows the body's facing while click-walking, but not while steering", () => {
     const v = new FirstPersonView(0);
-    for (let i = 0; i < 60; i += 1)
-      v.update(1 / 30, NO_FIRST_PERSON_INPUT, { moving: true, facing: 1 });
+    for (let i = 0; i < 60; i += 1) v.update(1 / 30, NO_INPUT, { moving: true, facing: 1 });
     expect(v.heading).toBeCloseTo(1, 2);
     const s = new FirstPersonView(0);
     s.update(1, { forward: -1, strafe: 0, turn: 0 }, { moving: true, facing: Math.PI });

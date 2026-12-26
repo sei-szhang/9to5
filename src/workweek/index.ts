@@ -1,38 +1,33 @@
 /** Public API of `workweek`: Work Week content loading, validation and run rules (SCR-033). */
 export * from "./types";
-export { bundledSchemas, checkDocument, latestVersion, schemaFor } from "./schemas";
-export { loadWorldFiles, type FileReader, type LoadedFiles } from "./load";
+export { bundledSchemas, checkDocument, latestVersion } from "./schemas";
+export { loadWorldFiles } from "./load";
 export * from "./package";
 export * from "./thoughts";
 export * from "./perks";
 export * from "./access";
-export { checkAccess, explorableRooms, type RoomRef } from "./access-check";
-export { collectiblesOf, collectibleSpot, completeSets } from "./collectibles";
+export { checkAccess, type RoomRef } from "./access-check";
+export { collectiblesOf, collectibleSpot } from "./collectibles";
 export * from "./autoplay";
 export { planWeek, reachability } from "./rehearse";
-export { checkWorld, indexPlan, puzzlePool, requireCycles, triviaPool } from "./check";
-export { resolveLayout, resolvePlacement, rotateLocal, type Furnishing } from "./furnish";
+export { checkWorld } from "./check";
+export { indexPlan } from "./check/shared";
+export { requireCycles } from "./check/tasks";
+export { triviaPool } from "./check/dialogue";
+
 export {
-  buildOffice,
   startSpawn,
   floorPictures,
   entranceSpot,
   roomCenter,
-  NPC_REACH_M,
   type RoomEntrance,
-  type PlacedNpc,
   type PlacedFurnishing,
-  type BuiltOffice,
 } from "./office";
 export {
   checkReferences,
   formatWorldProblem,
   isError,
   loadPackage,
-  loadWorld,
-  type LoadOptions,
-  resolveFinishes,
-  type Finishes,
   type World,
   type WorldLoad,
 } from "./world";
@@ -43,67 +38,39 @@ export * from "./object-tasks";
 export * from "./sudoku";
 export * from "./minigames";
 export * from "./time";
-export { endingOf, type Ending } from "./endings";
-export { glbJson, glbProblem, MAX_GLB_BYTES, glbVariants } from "./glb";
+export { type Ending } from "./endings";
+export { glbProblem, MAX_GLB_BYTES, glbVariants } from "./glb";
 export * from "./images";
 export * from "./audio";
+export { basePp } from "./run/tasks";
+export { WorkWeekRun } from "./run";
+export { DISCOVERY_EP } from "./run/exploration";
 export {
-  basePp,
-  hashString,
-  WorkWeekRun,
-  DISCOVERY_EP,
-  type CollectibleFind,
   type CollectibleSlot,
   type Discovered,
-  isPractice,
   type ObjectOffer,
   type BadgeKind,
-  type GoHome,
   type EpicTask,
   type EpicView,
-  type Earning,
   type RunSnapshot,
   type NpcView,
   type CalendarEntry,
   type InboxMessage,
-  type MeetingState,
-  type MeetingStatusChange,
-  type MeetingFlow,
   type MeetingView,
-  type PromptResult,
   type Offer,
-  type TeleportCheck,
-  type SudokuState,
   type TalkDone,
   type InventoryEntry,
   type ReputationGate,
   type MeetingDone,
   type TaskAttempt,
-  type TriviaState,
-} from "./run";
+} from "./run/types";
+export { isPractice } from "./run/help";
 export * from "./tasklist";
 export * from "./meetings";
 export * from "./help";
 export * from "./questions";
-export {
-  departures,
-  stopPoint,
-  Walkers,
-  WALK_CONFIG,
-  type NpcPose,
-  type Departure,
-  type WalkObstacle,
-} from "./walking";
+export { Walkers, WALK_CONFIG, type NpcPose } from "./walking";
 export * from "./objectives";
-export {
-  DIFFICULTIES,
-  type BonusGoal,
-  type CarryOver,
-  type Difficulty as ScenarioDifficulty,
-  type Goal,
-  type Limit,
-  type ObjectiveDay,
-  type StartValues,
-} from "./objective-schema";
+export { type StartValues } from "./objective-schema";
 export * from "./marks";
 export * from "./personality";

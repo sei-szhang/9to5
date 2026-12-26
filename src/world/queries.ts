@@ -16,11 +16,6 @@ export function roomsWhere(model: FloorModel, selector: (room: RoomInfo) => bool
   return model.rooms.filter(selector);
 }
 
-/** POIs matching a predicate. */
-export function poisWhere(model: FloorModel, selector: (poi: PoiInfo) => boolean): PoiInfo[] {
-  return model.pois.filter(selector);
-}
-
 /** The POI of `kind` nearest to `from` (straight-line distance; ties by ID). */
 export function nearestPoi(model: FloorModel, kind: PoiKind, from: Vec2): PoiInfo | undefined {
   return model.pois

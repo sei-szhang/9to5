@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { ELEMENTS, isComplete, presentCount, summarizeWorld } from "./analyze";
+import { ELEMENTS, summarizeWorld } from "./analyze";
 import { bundledFolder, bundledFolders, bundledSummaries, sourceOf } from "./bundled";
 import { openFolder } from "./open";
 
@@ -20,7 +20,7 @@ describe("world summaries (SCR-036, SCR-042)", () => {
   it("shows the Full World Test as a complete preset, named by its metadata", () => {
     const demo = bundledSummaries().find((s) => s.id === DEMO_ID);
     expect(demo).toBeDefined();
-    expect(demo && isComplete(demo)).toBe(true);
+    expect(ELEMENTS.filter((e) => !demo?.elements[e.id].present)).toEqual([]);
     expect(demo?.source).toBe("preset");
     expect(demo?.name).toBe("Full World Test");
     expect(demo?.meta.author).toBe("9to5 project");
@@ -102,7 +102,6 @@ describe("world summaries (SCR-036, SCR-042)", () => {
     expect(s.elements.tasks.present).toBe(false);
     expect(s.elements.tasks.files).toEqual([{ name: "lib/task-bank.json", present: false }]);
     expect(s.elements.people.present).toBe(true);
-    expect(isComplete(s)).toBe(false);
   });
 
   it("reports problems in a bad metadata file and still names the world", () => {
@@ -148,7 +147,7 @@ describe("the content folder layout (SCR-042)", () => {
     );
     const row = bundledSummaries().find((s) => s.id === "preset/blueprint-schema");
     expect(row?.floors).toBe(2);
-    expect(row && presentCount(row)).toBe(1);
+    expect(ELEMENTS.filter((e) => row?.elements[e.id].present)).toHaveLength(1);
   });
 });
 

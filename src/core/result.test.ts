@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { domainError, err, ok, unwrapOr } from "./result";
+import { domainError, err, ok } from "./result";
 
 describe("Result (doc 02 §8)", () => {
   it("wraps values and errors", () => {
@@ -8,10 +8,5 @@ describe("Result (doc 02 §8)", () => {
       ok: false,
       error: { code: "E", message: "bad" },
     });
-  });
-
-  it("unwraps with a fallback", () => {
-    expect(unwrapOr(ok(1), 2)).toBe(1);
-    expect(unwrapOr(err("x"), 2)).toBe(2);
   });
 });

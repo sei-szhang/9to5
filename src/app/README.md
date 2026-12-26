@@ -18,10 +18,11 @@ Shell, routing, screens and the composition root. Area: **Shell**.
   `user-folder.ts` reads and writes the connected `content/user/` folder (File System Access, grant
   kept in IndexedDB) and holds the storage status; `store.ts` saves, creates, imports and deletes
   (connected folder, else `browser.ts` browser storage); `import.ts` imports a `.world` (or a .zip);
-  `open.ts` loads a folder through its `.world` as a world scenario or a lone blueprint; `WorldTable`, `WorldToolbar` and `WorldViewer` (Blueprint / Manifest / Library tabs with Save and
+  `open.ts` loads a folder through its `.world` as a world scenario or a lone blueprint; `WorldTable`, `WorldToolbar` and `WorldViewer` (parts in `viewer/`;
+  Blueprint / Manifest / Library tabs with Save and
   Discard, `JsonFile`, `zip.ts` for Export zip) are the shared UI.
 - **Play lobby**: `play/PlayLobby.tsx` is the table, with a Play button for every
-  world. `play/building-catalog.ts` only lists buildings saved in the browser.
+  world. `play/building-catalog.ts` loads a building saved in the browser.
 - **Welcome**: `welcome/` shows before the main menu, once per load (SCR-1380).
 - **Main menu**: `menu/MainMenu.tsx`, with the GitHub link and a locally drawn QR code (`menu/qr.ts`).
 - **Tests**: `npx vitest run --project unit src/app`.

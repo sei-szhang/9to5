@@ -7,7 +7,8 @@ import { aimsOf, type Aims } from "./aims";
 import { objectiveDay } from "./objectives";
 import { deadlineMinute, formatClock, minutesOf, weekMinute } from "./time";
 import { findLevel, rulesOf } from "./minigames";
-import type { TaskAttempt, WorkWeekRun } from "./run";
+import type { TaskAttempt } from "./run/types";
+import type { WorkWeekRun } from "./run";
 import type { RoomRef } from "./access-check";
 import { SOCIAL_AXES, SOCIAL_AXIS_INFO, rangesFor, type SocialAxis } from "./social";
 import {

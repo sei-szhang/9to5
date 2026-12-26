@@ -432,16 +432,6 @@ export function summarizeWorld(args: {
   };
 }
 
-/** True when the whole world (every element) is present. */
-export function isComplete(s: WorldSummary): boolean {
-  return ELEMENTS.every((e) => s.elements[e.id].present);
-}
-
-/** Number of elements present, for sorting the table. */
-export function presentCount(s: WorldSummary): number {
-  return ELEMENTS.filter((e) => s.elements[e.id].present).length;
-}
-
 /** Where a file sits in the World Editor: the floor plan, Setup or the Library of banks. */
 export type FileGroup = "blueprint" | "setup" | "library";
 

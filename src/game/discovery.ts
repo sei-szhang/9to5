@@ -144,20 +144,6 @@ export class Discovery {
   }
 }
 
-/** Marker nearest to `p` (plan meters) within `radius`, for hover text. */
-export function markerAt(
-  markers: readonly MapMarker[],
-  p: Vec2,
-  radius: number,
-): MapMarker | undefined {
-  let best: { m: MapMarker; d: number } | undefined;
-  for (const m of markers) {
-    const d = Math.hypot(m.position[0] - p[0], m.position[1] - p[1]);
-    if (d <= radius && (!best || d < best.d)) best = { m, d };
-  }
-  return best?.m;
-}
-
 /** Draws marker symbols with `toPx` mapping plan meters to canvas pixels. */
 export function drawMarkers(
   ctx: CanvasRenderingContext2D,

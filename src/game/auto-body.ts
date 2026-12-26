@@ -4,7 +4,8 @@ import type { PlanStep, RoomRef, World, WorkWeekRun } from "../workweek";
 import { entranceSpot, reachability } from "../workweek";
 import type { AutoBody } from "./autopilot";
 import { STATION_USE_M } from "./computer";
-import type { GameSession, Thing } from "./session";
+import type { GameSession } from "./session";
+import type { Thing } from "./session/state";
 import { SPOT_USE_M, type SessionScene, type Spot } from "./workweek-scene";
 
 /** Where a step happens: the floor, the point to walk to, and how near is near enough. */

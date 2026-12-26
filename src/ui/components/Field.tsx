@@ -30,16 +30,3 @@ export function Field({ id, label, hint, error, children }: FieldProps): JSX.Ele
     </div>
   );
 }
-
-/** ARIA attributes linking a control to its field hint and error. */
-export function describedBy(
-  id: string,
-  hasHint: boolean,
-  error: string | undefined,
-): { "aria-describedby"?: string; "aria-invalid"?: boolean } {
-  const ids = [hasHint ? `${id}-hint` : "", error ? `${id}-error` : ""].filter(Boolean).join(" ");
-  return {
-    ...(ids ? { "aria-describedby": ids } : {}),
-    ...(error ? { "aria-invalid": true } : {}),
-  };
-}

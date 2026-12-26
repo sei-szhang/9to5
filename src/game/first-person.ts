@@ -41,9 +41,6 @@ export interface BodyMotion {
   readonly facing: number;
 }
 
-/** No input. */
-export const NO_FIRST_PERSON_INPUT: FirstPersonInput = { forward: 0, strafe: 0, turn: 0 };
-
 /** Wraps an angle into (−π, π]. */
 function wrap(a: number): number {
   const t = (((a + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);

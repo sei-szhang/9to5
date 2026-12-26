@@ -168,11 +168,6 @@ export function parseScores(reply: string): SocialScores | undefined {
   return out;
 }
 
-/** True when every axis is 0 (the scorer found nothing to judge). */
-export function isNeutral(s: SocialScores): boolean {
-  return SOCIAL_AXES.every((a) => s[a] === 0);
-}
-
 /** Lower-case words of a message, for the repeat check. */
 function words(text: string): Set<string> {
   return new Set(

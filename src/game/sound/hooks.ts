@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from "preact/hooks";
-import type { SessionSound } from "../session";
+import type { SessionSound } from "../session/types";
 import type { World, SoundCue, TaskAttempt, WorkWeekRun } from "../../workweek";
 import { worldSounds } from "./plan";
 import { SoundPlayer, type Volumes } from "./player";

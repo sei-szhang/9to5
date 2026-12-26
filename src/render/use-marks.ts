@@ -1,3 +1,4 @@
+import { skin } from "./styles/current";
 import * as THREE from "three";
 import type { Vec2 } from "../core";
 
@@ -55,14 +56,24 @@ function markTexture(mark: OverheadMark): THREE.CanvasTexture {
   const ctx = canvas.getContext("2d");
   if (ctx && mark === "i") drawInfo(ctx);
   else if (ctx) {
-    ctx.fillStyle = mark === "computer" ? "#4FD8FF" : "#FFC21C";
-    ctx.strokeStyle = "#14213D";
+    const { font, mark: look } = skin();
+    if (look.plate) {
+      ctx.fillStyle = look.plate;
+      ctx.strokeStyle = look.rim;
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.arc(64, 64, 56, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+    ctx.fillStyle = mark === "computer" ? look.computer : look.quest;
+    ctx.strokeStyle = look.plate ?? look.rim;
     ctx.lineJoin = "round";
-    ctx.font = "900 112px system-ui, sans-serif";
+    ctx.font = `900 ${look.plate ? "78" : "112"}px ${font}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     const glyph = mark === "computer" ? COMPUTER_GLYPH : mark;
-    ctx.lineWidth = 14;
+    ctx.lineWidth = look.plate ? 0.1 : 14;
     ctx.strokeText(glyph, 64, 68);
     ctx.fillText(glyph, 64, 68);
   }

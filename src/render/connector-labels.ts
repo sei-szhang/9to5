@@ -1,15 +1,14 @@
+import { skin } from "./styles/current";
 import * as THREE from "three";
 import type { Vec2 } from "../core";
 import { CONNECTOR_LABEL_RADIUS_M, type ConnectorZone } from "../world";
 
 /**
- * Colors of the entry labels: dark disc and white ring, so one of them contrasts with any floor.
+ * The entry labels are a dark plate with a light ring, so one of them contrasts with any floor.
  * Once the player knows whether the stairs or elevator lead anywhere open to them, the ring turns
  * green or red.
  */
 export const CONNECTOR_LABEL_COLORS = {
-  fill: "#14213D",
-  ink: "#FFFFFF",
   open: "#43A047",
   shut: "#E53935",
 } as const;
@@ -24,23 +23,25 @@ function labelTexture(kind: ConnectorZone["kind"], state: ConnectorState): THREE
   canvas.width = canvas.height = 256;
   const ctx = canvas.getContext("2d");
   if (ctx) {
+    const { font, connector } = skin();
     const disc = (r: number, color: string): void => {
       ctx.fillStyle = color;
       ctx.beginPath();
-      ctx.arc(128, 128, r, 0, Math.PI * 2);
+      if (connector.square) ctx.roundRect(128 - r, 128 - r, 2 * r, 2 * r, r * 0.32);
+      else ctx.arc(128, 128, r, 0, Math.PI * 2);
       ctx.fill();
     };
     // Dark rim, white ring, dark center.
-    disc(127, CONNECTOR_LABEL_COLORS.fill);
+    disc(127, connector.fill);
     // A colored ring is wider, so it reads from the camera.
-    disc(state ? 122 : 119, CONNECTOR_LABEL_COLORS[state ?? "ink"]);
-    disc(state ? 101 : 105, CONNECTOR_LABEL_COLORS.fill);
-    ctx.fillStyle = CONNECTOR_LABEL_COLORS.ink;
+    disc(state ? 122 : 119, state ? CONNECTOR_LABEL_COLORS[state] : connector.ink);
+    disc(state ? 101 : 105, connector.fill);
+    ctx.fillStyle = connector.ink;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.font = "700 76px sans-serif";
+    ctx.font = `700 76px ${font}`;
     ctx.fillText(kind === "stairs" ? "⇅" : "▲▼", 128, 84);
-    ctx.font = "700 44px sans-serif";
+    ctx.font = `700 44px ${font}`;
     ctx.fillText(TEXT[kind], 128, 160, 190);
   }
   const tex = new THREE.CanvasTexture(canvas);

@@ -154,3 +154,17 @@ geometry cached. A stats overlay is a setting.
 A kind of built-in prop with more than 48 copies is one instanced mesh per 16 m floor tile, so tiles
 out of view are not drawn. A frame rate limit setting (Off, 60, 30, Auto) skips screen refreshes;
 Auto drops to 30 while frames keep coming late.
+
+## 10. Rendering styles
+
+The **Style** setting (Settings > Display) chooses how the world and the play screen are drawn:
+**Lifelike** (the default) or **Toybox** (the first look; it goes once Lifelike has been checked on
+a phone). Switching while playing redraws the floor; the run, clock and position stay. World and
+scenario files know nothing about styles. A style changes looks only: same floor plan, collision,
+speeds, timers, words and meanings (lock and connector colors), and world colors keep their hue.
+
+`render/styles/` holds each style's skin (labels, signs, marks, floor markers, knobs), materials,
+lights and figure. Lifelike: adult proportions, planks, carpet, tiles and plaster drawn in the
+shader, warm light and the Inter font built into the file. High adds gloss, reflections and soft
+shadows; Low keeps plain surfaces. The play screen wears the style's interface skin; the main
+menu and editor keep their own.

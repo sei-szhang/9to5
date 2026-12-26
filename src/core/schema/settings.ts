@@ -11,6 +11,10 @@ export const GRAPHICS_QUALITIES = ["low", "medium", "high"] as const;
 export const FPS_CAPS = ["off", "60", "30", "auto"] as const;
 /** A frame rate limit setting. */
 export type FpsCap = (typeof FPS_CAPS)[number];
+/** The rendering styles the game can draw. */
+export const STYLE_IDS = ["lifelike", "toybox"] as const;
+/** A rendering style. */
+export type StyleId = (typeof STYLE_IDS)[number];
 
 /** Play-screen UI scale choices: automatic, or a fixed percentage (SCR-250). */
 export const UI_SCALES = [
@@ -90,6 +94,8 @@ export const settingsSchema = z.object({
   graphics: z
     .object({
       quality: z.enum(GRAPHICS_QUALITIES).default("medium"),
+      /** How the world and the play screen are drawn. World files know nothing about it. */
+      style: z.enum(STYLE_IDS).default("lifelike"),
       lowWalls: z.boolean().default(false),
       minimap: z.boolean().default(true),
       /** Camera turn speed multiplier for drags. */

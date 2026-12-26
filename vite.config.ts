@@ -117,7 +117,8 @@ const CSP = [
   // The built-in tracks are data URLs, and the editor previews a sound from a blob (SCR-821).
   MEDIA_SRC,
   "connect-src 'self' data: blob: http: https:",
-  "font-src 'none'",
+  // The styles' fonts are data URLs.
+  "font-src data:",
   "object-src 'none'",
   "base-uri 'none'",
   "form-action 'none'",

@@ -1,3 +1,4 @@
+import { dressSurfaces } from "../styles/scene";
 import { type FloorModel } from "../../world";
 import * as THREE from "three";
 import { WallMesh, boxBatch, planGeometry } from "../meshes";
@@ -18,8 +19,12 @@ const DOOR_PARTS = new Set(["lintel", "door-leaf", "elevator-frame", "elevator-p
 
 /** Loading and disposing a floor. */
 export abstract class RendererFloor extends RendererDoors {
+  /** The floor on screen, to draw it again in another style. */
+  protected model: FloorModel | undefined;
+
   loadFloor(model: FloorModel): void {
     this.disposeFloor();
+    this.model = model;
     this.elevation = model.elevationM;
     this.doorPoints = model.doors.map((d) => d.position);
     const g = model.geometry;
@@ -95,6 +100,7 @@ export abstract class RendererFloor extends RendererDoors {
     this.floorGroup = group;
     this.scene.add(group);
     this.furnish.show(model.floorId, this.elevation);
+    dressSurfaces(this.scene, this.quality);
     this.outdoors.position.y = this.elevation - 0.05;
     this.follow.ready = false;
   }
@@ -148,6 +154,7 @@ export abstract class RendererFloor extends RendererDoors {
         new THREE.MeshLambertMaterial({ color, side: THREE.DoubleSide }),
       );
       mesh.receiveShadow = true;
+      mesh.userData.surface = "floor";
       group.add(mesh);
     }
   }

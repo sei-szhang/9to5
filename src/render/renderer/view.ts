@@ -1,3 +1,4 @@
+import { backgroundColor } from "../styles/scene";
 import {
   CAMERA_CONFIG,
   cameraOffset,
@@ -63,7 +64,7 @@ export abstract class RendererView extends RendererFloor {
     if (Boolean(was) === Boolean(view)) return;
     this.player.root.visible = !view;
     // At eye height a window looks out: give it a sky and ground to the horizon (SCR-270).
-    this.renderer.setClearColor(view ? PALETTE.sky : PALETTE.background);
+    this.renderer.setClearColor(view ? PALETTE.sky : backgroundColor());
     this.outdoors.visible = Boolean(view);
     if (this.ceiling) this.ceiling.visible = Boolean(view);
     this.showWalls();

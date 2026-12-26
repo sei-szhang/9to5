@@ -46,7 +46,8 @@ export interface Skin {
   };
   readonly knob: { readonly color: string; readonly lever: boolean };
   /** What lies under a person: an arrow outline, a thin ring, a wedge or square blocks. */
-  readonly marker: "arrow" | "ring" | "wedge" | "blocks" | "rune";
+  readonly marker:
+    "arrow" | "ring" | "wedge" | "blocks" | "rune" | "scribble" | "spot" | "fold" | "hex";
 }
 
 /** The bright, rounded-box look the game started with. */
@@ -155,4 +156,87 @@ export const STORYBOOK_SKIN: Skin = {
   mark: { quest: "#7a4a12", computer: "#14546e", rim: "#2a1406", plate: "#ffcf4d" },
   knob: { color: "#c9a14a", lever: false },
   marker: "rune",
+};
+
+/** A pencil drawing on ruled paper, marked up in red and blue. */
+export const SKETCH_SKIN: Skin = {
+  font: '"9to5 Hand", cursive',
+  textScale: 1.15,
+  badge: {
+    kind: { ambient: "#fffef8", conversation: "#dff0d8", task: "#ffe3c2", meeting: "#e4dcf7" },
+    ink: "#1d3f9e",
+    plate: "#fffef8",
+    plateInk: "#222222",
+    radius: 4,
+    plateRadius: 2,
+    outline: "#222222",
+  },
+  speech: { fill: "#fffef8", ink: "#222222", radius: 6 },
+  sign: { board: "#fffef8", text: "#222222", radius: 4 },
+  connector: { fill: "#fffef8", ink: "#1d3f9e", square: true },
+  mark: { quest: "#c0392b", computer: "#1d3f9e", rim: "#222222", plate: "#fffef8" },
+  knob: { color: "#3a3a44", lever: false },
+  marker: "scribble",
+};
+
+/** A detective film: black, bone white and one red. */
+export const NOIR_SKIN: Skin = {
+  font: '"9to5 Typewriter", serif',
+  textScale: 0.95,
+  badge: {
+    kind: { ambient: "#0b0b0b", conversation: "#0b0b0b", task: "#0b0b0b", meeting: "#0b0b0b" },
+    ink: "#eeeeee",
+    plate: "#ece6d6",
+    plateInk: "#111111",
+    radius: 0,
+    plateRadius: 0,
+    outline: "#eeeeee",
+  },
+  speech: { fill: "#ece6d6", ink: "#111111", radius: 0 },
+  sign: { board: "#111111", text: "#ece6d6", radius: 0 },
+  connector: { fill: "#ece6d6", ink: "#111111", square: true },
+  mark: { quest: "#ffffff", computer: "#ffffff", rim: "#0b0b0b", plate: "#e0121f" },
+  knob: { color: "#d8d2c2", lever: true },
+  marker: "spot",
+};
+
+/** Cut and folded card stock. */
+export const PAPERCRAFT_SKIN: Skin = {
+  font: '"9to5 Round", system-ui, sans-serif',
+  textScale: 1,
+  badge: {
+    kind: { ambient: "#ffd6a5", conversation: "#9fe0b8", task: "#ffb59a", meeting: "#cdbdf2" },
+    ink: "#4a3426",
+    plate: "#fffaf0",
+    plateInk: "#4a3426",
+    radius: 17,
+    plateRadius: 2,
+  },
+  speech: { fill: "#fffaf0", ink: "#4a3426", radius: 18 },
+  sign: { board: "#c9a577", text: "#fffaf0", radius: 6 },
+  connector: { fill: "#e0684a", ink: "#fffaf0", square: false },
+  mark: { quest: "#fffaf0", computer: "#fffaf0", rim: "#4a3426", plate: "#ff8a65" },
+  knob: { color: "#e0684a", lever: false },
+  marker: "fold",
+};
+
+/** A neon night: dark glass, light seams, hexagons. */
+export const CYBER_SKIN: Skin = {
+  font: '"9to5 Orbit", sans-serif',
+  textScale: 0.85,
+  badge: {
+    kind: { ambient: "#1a0a33", conversation: "#0d2a24", task: "#2e0a3a", meeting: "#0a2240" },
+    ink: "#ffffff",
+    plate: "#0e041e",
+    plateInk: "#d8fbff",
+    radius: 2,
+    plateRadius: 2,
+    outline: "#27e8ff",
+  },
+  speech: { fill: "#12082a", ink: "#f4ecff", radius: 2 },
+  sign: { board: "#12082a", text: "#27e8ff", radius: 2 },
+  connector: { fill: "#12082a", ink: "#ff3fd0", square: true },
+  mark: { quest: "#ffffff", computer: "#27e8ff", rim: "#ff3fd0", plate: "#14062a" },
+  knob: { color: "#27e8ff", lever: true },
+  marker: "hex",
 };

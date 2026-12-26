@@ -5,6 +5,7 @@
 import * as THREE from "three";
 import type { LookParams, Mood } from "../../core";
 import type { Figure } from "../figure";
+import { lookHash, spriteFigure } from "./rig";
 
 const WIDTH = 20;
 const HEIGHT = 28;
@@ -16,14 +17,6 @@ type Rect = readonly [x: number, y: number, w: number, h: number, color: string]
 
 const shade = (color: string, k: number): string =>
   `#${new THREE.Color(color).multiplyScalar(k).getHexString()}`;
-
-/** A small, steady number from a look, to vary hair. */
-function hash(look: LookParams): number {
-  let h = 0;
-  for (const c of look.clothingColor + look.skinColor + look.hairColor + look.top)
-    h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return h;
-}
 
 /** The mouth, by expression. */
 const MOUTHS: Readonly<Record<Mood, readonly Rect[]>> = {
@@ -85,7 +78,7 @@ export function pixelPerson(look: LookParams, mood: Mood = "neutral"): Rect[] {
     [11, 8, 1, 1, "#ffffff"],
     ...MOUTHS[mood],
   );
-  if (hash(look) % 2) rects.push([4, 9, 2, 6, hair], [14, 9, 2, 6, hair]);
+  if (lookHash(look) % 2) rects.push([4, 9, 2, 6, hair], [14, 9, 2, 6, hair]);
   return rects;
 }
 
@@ -122,21 +115,6 @@ function paint(look: LookParams, mood: Mood | undefined): THREE.CanvasTexture {
 
 /** Builds the sprite of one look. */
 export function buildPixelFigure(look: LookParams, mood?: Mood): Figure {
-  const material = new THREE.SpriteMaterial({ map: paint(look, mood), alphaTest: 0.5 });
-  const sprite = new THREE.Sprite(material);
-  sprite.center.set(0.5, 0);
-  sprite.scale.set((HEIGHT_M * WIDTH) / HEIGHT, HEIGHT_M, 1);
-  sprite.userData.figure = true;
-  const torso = new THREE.Group();
-  torso.name = "torso";
-  torso.userData.restY = 0;
-  torso.add(sprite);
-  let shown = mood;
-  const setMood = (next: Mood): void => {
-    if (next === shown) return;
-    shown = next;
-    material.map?.dispose();
-    material.map = paint(look, next);
-  };
-  return { parts: [torso], torso, limbs: [], setMood };
+  const size = { width: (HEIGHT_M * WIDTH) / HEIGHT, height: HEIGHT_M };
+  return spriteFigure((next) => paint(look, next), size, mood);
 }

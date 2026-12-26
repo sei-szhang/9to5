@@ -3,12 +3,14 @@
  * the shader from the plan position, over the colors the world chose.
  */
 import * as THREE from "three";
+import { DOOR_HEADER, DOOR_TRIM } from "./doors";
 
 /** Which surface pattern a material gets. */
-export type SurfaceKind = "floor" | "wall" | "object";
+export type SurfaceKind = "floor" | "wall" | "door" | "object";
 
 /** How a material takes light and what is drawn on it. */
-export type SurfaceLook = "matte" | "shine" | "comic" | "pixel" | "storybook";
+export type SurfaceLook =
+  "matte" | "shine" | "comic" | "pixel" | "storybook" | "sketch" | "noir" | "papercraft" | "cyber";
 
 const NOISE = `
 float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
@@ -17,7 +19,10 @@ float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
 float seam(float x, float w){ float f=fract(x); return 1.0 - step(w, min(f,1.0-f)); }
 `;
 
-type Pattern = Readonly<Record<Exclude<SurfaceKind, "object">, string>>;
+type Pattern = Readonly<Record<"floor" | "wall", string>> & {
+  /** Applied to everything else, where a style changes it too. */
+  readonly object?: string;
+};
 
 /** Changes `diffuseColor` in place. Warm floors are planks, cool ones carpet, the rest tiles. */
 const LIFELIKE: Pattern = {
@@ -108,12 +113,81 @@ const STORYBOOK: Pattern = {
     }`,
 };
 
+/** Pale pencil wash, with ruled floor squares. */
+const SKETCH: Pattern = {
+  floor: `
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.93,.9,.82), .72);
+    diffuseColor.rgb *= 1.0 - 0.18*max(seam(vW.x/0.6,0.015), seam(vW.z/0.6,0.015));`,
+  wall: `diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.95,.93,.86), .66);`,
+};
+
+/** Drains a color to gray, keeping true reds. */
+const DRAIN = `
+  float v = dot(diffuseColor.rgb, vec3(.3,.6,.1));
+  float red = step(5.0*max(diffuseColor.g, diffuseColor.b), diffuseColor.r)*step(0.1, diffuseColor.r);
+  diffuseColor.rgb = mix(vec3(v), diffuseColor.rgb, red);`;
+
+/** A checkered floor and striped walls with a dark base, all in gray. */
+const NOIR: Pattern = {
+  floor: `${DRAIN}
+    vec2 g = floor(vW.xz/0.45);
+    diffuseColor.rgb *= mod(g.x+g.y,2.0) < 1.0 ? 1.15 : 0.55;`,
+  wall: `${DRAIN}
+    if (abs(vN.y) < 0.5) {
+      float u = abs(vN.x) > 0.5 ? vW.z : vW.x;
+      diffuseColor.rgb *= 0.75 + 0.3*step(0.5, fract(u*3.0));
+      if (mod(vW.y, 4.0) < 1.0) diffuseColor.rgb *= 0.4;
+    }`,
+  object: DRAIN,
+};
+
+/** Card stock with grain, and a torn paper strip along the foot of the walls. */
+const PAPERCRAFT: Pattern = {
+  floor: `
+    diffuseColor.rgb *= 0.9 + 0.12*vn(vW.xz*55.0) + 0.1*vn(vW.xz*7.0);
+    diffuseColor.rgb *= 0.94 + 0.12*h21(floor(vW.xz/1.3 + 0.04*vn(vW.xz*4.0)));`,
+  wall: `
+    if (abs(vN.y) < 0.5) {
+      float u = abs(vN.x) > 0.5 ? vW.z : vW.x;
+      float h = mod(vW.y, 4.0);
+      float torn = 0.35 + 0.05*vn(vec2(u*9.0,3.0));
+      if (h < torn) diffuseColor.rgb *= 0.72;
+      else if (h < torn + 0.07) diffuseColor.rgb = vec3(1.,.97,.9);
+      diffuseColor.rgb *= 0.92 + 0.14*vn(vec2(u,h)*45.0);
+    }`,
+};
+
+/** Dark panels with faint seams; a pink strip and glow at the foot of the walls, cyan on top. */
+const CYBER: Pattern = {
+  floor: `
+    vec2 q = vW.xz/2.0;
+    vec3 c = diffuseColor.rgb*0.9 + vec3(.006,.004,.018);
+    c *= 0.85 + 0.3*h21(floor(q));
+    c *= 1.0 - 0.35*max(seam(q.x,0.006), seam(q.y,0.006));
+    diffuseColor.rgb = c + vec3(.008,.004,.02)*vn(vW.xz*0.7);`,
+  wall: `
+    float u = abs(vN.x) > 0.5 ? vW.z : vW.x;
+    float h = mod(vW.y, 4.0);
+    vec3 c = diffuseColor.rgb*(abs(vN.x) > 0.5 ? 0.7 : 1.0) + vec3(.008,.005,.022);
+    if (abs(vN.y) < 0.5) {
+      c *= 0.6 + 0.4*smoothstep(0.0, 2.6, h);
+      c *= 1.0 - 0.5*seam(u/1.5, 0.008);
+      if (h > 0.04 && h < 0.085) c = vec3(2.4,0.12,1.5);
+      c += vec3(.12,.005,.075)*smoothstep(0.55, 0.0, h);
+    } else c = h > 2.5 ? vec3(0.04,0.8,1.15) : (h > 0.9 ? vec3(0.015,0.32,0.5) : c);
+    diffuseColor.rgb = c;`,
+};
+
 const PATTERNS: Readonly<Record<SurfaceLook, Pattern>> = {
   matte: LIFELIKE,
   shine: LIFELIKE,
   comic: COMIC,
   pixel: PIXEL,
   storybook: STORYBOOK,
+  sketch: SKETCH,
+  noir: NOIR,
+  papercraft: PAPERCRAFT,
+  cyber: CYBER,
 };
 
 /** The light steps of cel shading, dark to lit. */
@@ -135,43 +209,112 @@ function ramp(look: "comic" | "pixel"): THREE.DataTexture {
   return texture;
 }
 
-/** Cel-shaded styles push colors a little further, never to another hue. */
-function boosted(color: THREE.Color, look: SurfaceLook): THREE.Color {
+/**
+ * The world's color as a style draws it: richer when cel shaded, lighter on card stock, darkened
+ * to night in Cyber. The hue stays, so a world's colors still tell its rooms apart.
+ */
+function toned(color: THREE.Color, look: SurfaceLook, kind: SurfaceKind): THREE.Color {
   const out = color.clone();
-  if (look !== "comic" && look !== "pixel") return out;
   const hsl = { h: 0, s: 0, l: 0 };
   out.getHSL(hsl);
-  return out.setHSL(hsl.h, Math.min(1, hsl.s * (look === "comic" ? 1.35 : 1.2)), hsl.l);
+  const { h, s, l } = hsl;
+  if (look === "comic") return out.setHSL(h, Math.min(1, s * 1.35), l);
+  if (look === "pixel") return out.setHSL(h, Math.min(1, s * 1.2), l);
+  if (look === "papercraft") return out.setHSL(h, s * 0.8, Math.min(0.88, l * 1.2 + 0.06));
+  if (look !== "cyber") return out;
+  const flat = kind === "floor" || kind === "wall";
+  // Grays turn violet; white instance-colored things keep a mid tone for their own color.
+  const hue = s < 0.15 ? 0.68 : h;
+  return flat ? out.setHSL(hue, 0.55, 0.006 + l * 0.025) : out.setHSL(hue, 0.85, 0.08 + l * 0.28);
 }
 
-const ROUGHNESS: Readonly<Record<SurfaceKind, number>> = { floor: 0.55, wall: 0.85, object: 0.7 };
+/** Vertex-colored surfaces keep their colors; Cyber lays its violet night over them. */
+function tint(color: THREE.Color, look: SurfaceLook, kind: SurfaceKind): THREE.Color {
+  if (look !== "cyber") return color;
+  return kind === "floor" || kind === "wall"
+    ? new THREE.Color(0.045, 0.035, 0.11)
+    : new THREE.Color(0.3, 0.27, 0.55);
+}
+
+const ROUGHNESS: Readonly<Record<SurfaceKind, number>> = {
+  floor: 0.55,
+  wall: 0.85,
+  door: 0.6,
+  object: 0.7,
+};
+
+type Styled = THREE.MeshLambertMaterial | THREE.MeshStandardMaterial | THREE.MeshToonMaterial;
+
+function materialFor(
+  look: SurfaceLook,
+  kind: SurfaceKind,
+  base: THREE.MeshLambertMaterialParameters,
+): Styled | THREE.MeshBasicMaterial {
+  if (look === "shine")
+    return new THREE.MeshStandardMaterial({
+      ...base,
+      roughness: ROUGHNESS[kind],
+      metalness: 0.02,
+    });
+  if (look === "comic" || look === "pixel")
+    return new THREE.MeshToonMaterial({ ...base, gradientMap: ramp(look) });
+  // Cyber's floors and walls make their own light.
+  if (look === "cyber" && (kind === "floor" || kind === "wall")) {
+    const { emissive: _glow, emissiveIntensity: _strength, ...plain } = base;
+    return new THREE.MeshBasicMaterial(plain);
+  }
+  return new THREE.MeshLambertMaterial({ ...base, flatShading: look === "papercraft" });
+}
+
+/** Gives a door leaf's shader its trim, and in Noir drains its color like everything else. */
+function trimDoor(shader: THREE.WebGLProgramParametersWithUniforms, look: SurfaceLook): void {
+  shader.vertexShader = shader.vertexShader
+    .replace(
+      "#include <common>",
+      "#include <common>\nvarying vec3 vP; varying vec3 vFace; varying vec2 vS;",
+    )
+    .replace(
+      "#include <fog_vertex>",
+      `#include <fog_vertex>
+      vP = position; vFace = normal; vS = vec2(1.0);
+      #ifdef USE_INSTANCING
+        vS = vec2(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz));
+      #endif`,
+    );
+  shader.fragmentShader = shader.fragmentShader
+    .replace("#include <common>", `#include <common>\n${DOOR_HEADER}`)
+    .replace(
+      "#include <alphamap_fragment>",
+      `#include <alphamap_fragment>\n{ ${PATTERNS[look].object ?? ""} }\n{ ${DOOR_TRIM[look]} }`,
+    );
+}
 
 /** The style's material standing in for `source`, a Lambert material of the floor. */
 export function styledMaterial(
   source: THREE.MeshLambertMaterial,
   kind: SurfaceKind,
   look: SurfaceLook,
-): THREE.MeshLambertMaterial | THREE.MeshStandardMaterial | THREE.MeshToonMaterial {
+): Styled | THREE.MeshBasicMaterial {
   const base = {
-    color: source.vertexColors ? source.color : boosted(source.color, look),
+    color: source.vertexColors ? tint(source.color, look, kind) : toned(source.color, look, kind),
     vertexColors: source.vertexColors,
     side: source.side,
     map: source.map,
     emissive: source.emissive,
     emissiveIntensity: source.emissiveIntensity,
   };
-  const material =
-    look === "shine"
-      ? new THREE.MeshStandardMaterial({ ...base, roughness: ROUGHNESS[kind], metalness: 0.02 })
-      : look === "matte" || look === "storybook"
-        ? new THREE.MeshLambertMaterial(base)
-        : new THREE.MeshToonMaterial({ ...base, gradientMap: ramp(look) });
+  const material = materialFor(look, kind, base);
   // The source's own shader changes (the walls' cuts and openings) still apply.
   const before = source.onBeforeCompile.bind(source);
   const key = source.customProgramCacheKey();
   material.onBeforeCompile = (shader, renderer) => {
     before(shader, renderer);
-    if (kind === "object") return;
+    if (kind === "door") {
+      trimDoor(shader, look);
+      return;
+    }
+    const pattern = PATTERNS[look][kind];
+    if (pattern === undefined) return;
     shader.vertexShader = shader.vertexShader
       .replace("#include <common>", "#include <common>\nvarying vec3 vW; varying vec3 vN;")
       .replace(
@@ -185,10 +328,7 @@ export function styledMaterial(
       );
     shader.fragmentShader = shader.fragmentShader
       .replace("#include <common>", `#include <common>\nvarying vec3 vW; varying vec3 vN;${NOISE}`)
-      .replace(
-        "#include <alphamap_fragment>",
-        `#include <alphamap_fragment>\n{ ${PATTERNS[look][kind]} }`,
-      );
+      .replace("#include <alphamap_fragment>", `#include <alphamap_fragment>\n{ ${pattern} }`);
   };
   material.customProgramCacheKey = () => `${look}:${kind}:${key}`;
   return material;

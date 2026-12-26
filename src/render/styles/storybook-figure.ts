@@ -4,7 +4,8 @@
  */
 import * as THREE from "three";
 import type { LookParams, Mood } from "../../core";
-import { ball, box, Pieces, tube, type Figure, type Limb } from "../figure";
+import { ball, box, Pieces, tube, type Figure } from "../figure";
+import { addMouth, lookHash, rigged } from "./rig";
 
 /** Heights of the unscaled figure, meters. It faces local +x; y is up. */
 const HIP_Y = 0.5;
@@ -13,23 +14,6 @@ const HEAD_Y = 1.24;
 const CLOAKS = ["#4b2f7a", "#7a2f2f", "#24573f", "#2b4374", "#7a5a22"];
 const BRASS = "#e6c15a";
 const LEATHER = "#5a3a1c";
-
-/** A small, steady number from a look, to vary dress. */
-function hash(look: LookParams): number {
-  let h = 0;
-  for (const c of look.clothingColor + look.skinColor + look.hairColor + look.top)
-    h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return h;
-}
-
-/** How far the middle of the mouth sits below its corners, meters. */
-const SMILE: Readonly<Record<Mood, number>> = {
-  "very-sad": -0.022,
-  sad: -0.012,
-  neutral: 0,
-  happy: 0.012,
-  "very-happy": 0.022,
-};
 
 function buildTorso(look: LookParams, cloak: string): Pieces {
   const pieces = new Pieces();
@@ -49,15 +33,11 @@ function buildTorso(look: LookParams, cloak: string): Pieces {
 
 function buildHead(look: LookParams, cloak: string, mood: Mood | undefined): Pieces {
   const pieces = new Pieces();
-  const h = hash(look);
+  const h = lookHash(look);
   pieces.add(ball(0.19, 3), look.skinColor, { at: [0, HEAD_Y, 0] });
   for (const side of [-1, 1])
     pieces.add(ball(0.027, 1), "#1d1410", { at: [0.175, HEAD_Y + 0.02, side * 0.065] });
-  const smile = SMILE[mood ?? "neutral"];
-  for (const step of [-1, 0, 1])
-    pieces.add(box(0.012, 0.014, 0.034), "#7a1f24", {
-      at: [0.18 - Math.abs(step) * 0.008, HEAD_Y - 0.07 - (step === 0 ? smile : 0), step * 0.03],
-    });
+  addMouth(pieces, mood, { x: 0.18, y: HEAD_Y - 0.07 });
   if (look.hasHair)
     pieces.add(new THREE.CapsuleGeometry(0.11, 0.2, 3, 10), look.hairColor, {
       at: [-0.11, HEAD_Y - 0.1, 0],
@@ -124,29 +104,19 @@ function staff(): THREE.Group {
 
 /** Builds the meshes of one look. */
 export function buildStorybookFigure(look: LookParams, mood?: Mood): Figure {
-  const material = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
-  const cloak = CLOAKS[hash(look) % CLOAKS.length] ?? "#4b2f7a";
-  const torso = buildTorso(look, cloak).mesh(material, "torso", HIP_Y);
-  const headMesh = (next: Mood | undefined): THREE.Mesh =>
-    buildHead(look, cloak, next).mesh(material, "head");
-  const head = headMesh(mood);
-  const limbs: Limb[] = [];
-  for (const side of [-1, 1]) {
-    for (const arm of [false, true]) {
-      const pivot = new THREE.Group();
-      pivot.position.set(0, arm ? SHOULDER_Y : HIP_Y, side * (arm ? 0.27 : 0.12));
-      if (arm) pivot.rotation.x = -side * 0.3;
-      pivot.add((arm ? buildArm(look) : buildBoot()).mesh(material, arm ? "arm" : "leg"));
-      limbs.push({ pivot, sign: arm ? -side : side, arm });
-    }
-  }
-  let shown = mood;
-  const setMood = (next: Mood): void => {
-    if (next === shown) return;
-    shown = next;
-    head.geometry.dispose();
-    head.geometry = headMesh(next).geometry;
-  };
-  const extras = mood !== undefined || hash(look) % 3 === 1 ? [staff()] : [];
-  return { parts: [torso, head, ...extras, ...limbs.map((l) => l.pivot)], torso, limbs, setMood };
+  const cloak = CLOAKS[lookHash(look) % CLOAKS.length] ?? "#4b2f7a";
+  return rigged(
+    {
+      material: new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }),
+      torso: buildTorso(look, cloak),
+      head: (next) => buildHead(look, cloak, next),
+      arm: () => buildArm(look),
+      leg: buildBoot,
+      hip: { y: HIP_Y, z: 0.12 },
+      shoulder: { y: SHOULDER_Y, z: 0.27 },
+      spread: 0.3,
+      extras: mood !== undefined || lookHash(look) % 3 === 1 ? [staff()] : [],
+    },
+    mood,
+  );
 }

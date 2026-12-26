@@ -196,6 +196,7 @@ device**, which saves it unencrypted.
 | Problem                  | What to do                                            |
 | ------------------------ | ----------------------------------------------------- |
 | The game is slow         | Settings: graphics quality **Low**, **Low walls** on. |
+| It looks different       | Settings → Display → **Style** picks the look.        |
 | Text is too small or big | In a run, Settings → **UI**.                          |
 | There is no sound        | Click once in the page, then check Settings → Audio.  |
 | A door will not open     | Walk up to it: it says when or how it opens.          |

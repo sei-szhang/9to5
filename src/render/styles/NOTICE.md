@@ -6,3 +6,6 @@ Authors); Pixel embeds Press Start 2P (CodeMan38). All three are under the SIL O
 1.1, from the matching `@fontsource` packages.
 
 Storybook embeds Cinzel (The Cinzel Project Authors), SIL Open Font License 1.1.
+
+Sketch embeds Patrick Hand, Papercraft Fredoka, Cyber Orbitron and Rajdhani (SIL Open Font License
+1.1). Noir embeds Special Elite (Apache License 2.0).

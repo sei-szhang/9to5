@@ -1,6 +1,7 @@
 /** The lights, sky and materials of the style in force. */
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import type { StyleId } from "../../core";
 import { PALETTE } from "../palette";
 import type { QualityPreset } from "../renderer/types";
 import { styleId } from "./current";
@@ -14,19 +15,29 @@ export interface SceneLights {
   readonly sun: THREE.DirectionalLight;
 }
 
+/** The sky of each style that is not Toybox or a plain dark gray. */
+const SKIES: Partial<Record<StyleId, string>> = {
+  storybook: "#05030c",
+  sketch: "#e9e3d2",
+  noir: "#08080a",
+  papercraft: "#c9b48f",
+  cyber: "#07030f",
+};
+
 /** What shows where nothing is drawn (third person). */
 export function backgroundColor(): string {
   if (styleId() === "toybox") return PALETTE.background;
-  return styleId() === "storybook" ? "#05030c" : "#14181d";
+  return SKIES[styleId()] ?? "#14181d";
 }
 
 /** The style's own surfaces, or undefined for the plain ones. */
 function surfaceLook(quality: QualityPreset): SurfaceLook | undefined {
   const id = styleId();
-  if (id === "comic" || id === "pixel") return id;
-  if (id === "storybook") return quality === "low" ? undefined : id;
-  // Lifelike: Low keeps the plain surfaces; Medium draws the patterns; High adds gloss.
-  if (id !== "lifelike" || quality === "low") return undefined;
+  if (id === "toybox") return undefined;
+  // Low keeps the plain surfaces where the patterns are detail only; elsewhere they are the look.
+  if (quality === "low" && (id === "lifelike" || id === "storybook")) return undefined;
+  if (id !== "lifelike") return id;
+  // Lifelike: Medium draws the patterns; High adds gloss.
   return quality === "high" ? "shine" : "matte";
 }
 
@@ -49,60 +60,104 @@ function environmentFor(renderer: THREE.WebGLRenderer): THREE.Texture {
   return environment.map;
 }
 
-/** Sky and ground fill, then sun, for the styles that do not use the plain lights. */
-const LIGHTS: Partial<Record<SurfaceLook, readonly [number, number]>> = {
+/** The lights of a look: a sky and ground fill, then the sun. */
+interface Lighting {
+  readonly fill: number;
+  readonly sun: number;
+  readonly sky?: string;
+  readonly ground?: string;
+  readonly sunColor?: string;
+  /** Film-like tone mapping, at this exposure. */
+  readonly exposure?: number;
+}
+
+const WARM = { sky: "#dfeaff", ground: "#6b5a48", sunColor: "#ffe4bf", exposure: 1 };
+
+const PLAIN: Lighting = { fill: 1.6, sun: 1.4 };
+
+const LIGHTS: Readonly<Record<SurfaceLook, Lighting>> = {
   // Reflections give some of the fill light on High.
-  shine: [0.75, 2.6],
-  matte: [1.15, 2.6],
-  comic: [1.5, 1.9],
-  pixel: [1.5, 1.7],
-  storybook: [1.05, 1.3],
+  shine: { fill: 0.75, sun: 2.6, ...WARM },
+  matte: { fill: 1.15, sun: 2.6, ...WARM },
+  comic: { fill: 1.5, sun: 1.9 },
+  pixel: { fill: 1.5, sun: 1.7 },
+  storybook: {
+    fill: 1.05,
+    sun: 1.3,
+    sky: "#b9a8ff",
+    ground: "#4a2c22",
+    sunColor: "#ffc07a",
+    exposure: 1.15,
+  },
+  sketch: { fill: 2, sun: 1.4 },
+  noir: { fill: 0.8, sun: 2.8, sunColor: "#fff6e6" },
+  papercraft: { fill: 1.6, sun: 1.6, ground: "#b59a7a", sunColor: "#fff0d6" },
+  cyber: { fill: 1.5, sun: 1.7, sky: "#8fdcff", ground: "#8a2a9a", sunColor: "#ff9ae0" },
 };
 
 /** Sets the lights, reflections and tone mapping of the style in force. */
 export function lightScene(at: SceneLights, quality: QualityPreset): void {
   const look = surfaceLook(quality);
-  const warm = look === "matte" || look === "shine";
-  const [fill, sun] = (look && LIGHTS[look]) ?? [1.6, 1.4];
-  const dusk = look === "storybook";
-  at.renderer.toneMapping = warm || dusk ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
-  at.renderer.toneMappingExposure = dusk ? 1.15 : 1;
+  const light = look ? LIGHTS[look] : PLAIN;
+  at.renderer.toneMapping = light.exposure ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
+  at.renderer.toneMappingExposure = light.exposure ?? 1;
   at.renderer.shadowMap.type = THREE.PCFShadowMap;
   at.sun.shadow.radius = styleId() === "lifelike" ? 5 : 1;
   at.scene.environment = look === "shine" ? environmentFor(at.renderer) : null;
   at.scene.environmentIntensity = 0.3;
-  at.hemi.color.set(dusk ? "#b9a8ff" : warm ? "#dfeaff" : "#ffffff");
-  at.hemi.groundColor.set(dusk ? "#4a2c22" : warm ? "#6b5a48" : "#8a8f98");
-  at.hemi.intensity = fill;
-  at.sun.color.set(dusk ? "#ffc07a" : warm ? "#ffe4bf" : "#ffffff");
-  at.sun.intensity = sun;
+  at.hemi.color.set(light.sky ?? "#ffffff");
+  at.hemi.groundColor.set(light.ground ?? "#8a8f98");
+  at.hemi.intensity = light.fill;
+  at.sun.color.set(light.sunColor ?? "#ffffff");
+  at.sun.intensity = light.sun;
 }
 
-const made = new WeakMap<THREE.Material, THREE.Material>();
+/** The styled materials made from each plain one, by look. */
+const made = new WeakMap<THREE.Material, Map<SurfaceLook, THREE.Material>>();
+/** The plain material each styled one stands in for. */
+const origins = new WeakMap<THREE.Material, THREE.Material>();
 
 function surfaceOf(mesh: THREE.Mesh, material: THREE.Material): SurfaceKind {
   if (material.customProgramCacheKey().startsWith("wall")) return "wall";
+  if (mesh.name === "boxes:door-leaf") return "door";
   return mesh.userData.surface === "floor" ? "floor" : "object";
 }
 
+function dressed(
+  mesh: THREE.Mesh,
+  source: THREE.MeshLambertMaterial,
+  look: SurfaceLook,
+): THREE.Material {
+  let byLook = made.get(source);
+  if (!byLook) made.set(source, (byLook = new Map<SurfaceLook, THREE.Material>()));
+  let material = byLook.get(look);
+  if (!material) {
+    material = styledMaterial(source, surfaceOf(mesh, source), look);
+    byLook.set(look, material);
+    origins.set(material, source);
+  }
+  return material;
+}
+
 /**
- * Gives every solid Lambert surface under `root` the style's own material. See-through ones
- * (glass, faded walls) stay as they are: the code that fades them swaps materials itself.
+ * Gives every solid Lambert surface under `root` the style's own material, always made from the
+ * plain one, so what an earlier style dressed is redressed or restored. See-through ones (glass,
+ * faded walls) stay as they are: the code that fades them swaps materials itself.
  */
 export function dressSurfaces(root: THREE.Object3D, quality: QualityPreset): void {
   const look = surfaceLook(quality);
-  if (!look) return;
   root.traverse((o) => {
     if (!(o instanceof THREE.Mesh)) return;
     const mesh = o as THREE.Mesh;
-    const source = mesh.material;
-    if (!(source instanceof THREE.MeshLambertMaterial) || source.transparent) return;
-    let material = made.get(source);
-    if (!material) {
-      material = styledMaterial(source, surfaceOf(mesh, source), look);
-      made.set(source, material);
+    const current = mesh.material;
+    if (Array.isArray(current)) return;
+    const source = origins.get(current) ?? current;
+    if (!look) {
+      mesh.material = source;
+      return;
     }
-    mesh.material = material;
+    if (!(source instanceof THREE.MeshLambertMaterial) || source.transparent) return;
+    mesh.material = dressed(mesh, source, look);
     mesh.receiveShadow = true;
   });
 }

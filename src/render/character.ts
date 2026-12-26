@@ -6,6 +6,11 @@ import { lookParams, resolveLook, type Mood, type PersonLookInput, type StyleId 
 import { buildComicFigure } from "./styles/comic-figure";
 import { buildPixelFigure } from "./styles/pixel-figure";
 import { buildStorybookFigure } from "./styles/storybook-figure";
+import { buildSketchFigure } from "./styles/sketch-figure";
+import { buildNoirFigure } from "./styles/noir-figure";
+import { buildPaperFigure } from "./styles/paper-figure";
+import { buildCyberFigure } from "./styles/cyber-figure";
+import { styledMarker } from "./styles/markers";
 import { buildFigure, type Figure } from "./figure";
 
 /** Animation input of a character (mirrors sim snapshots without depending on `sim`). */
@@ -103,6 +108,10 @@ const FIGURES: Readonly<Record<StyleId, typeof buildFigure>> = {
   comic: buildComicFigure,
   pixel: buildPixelFigure,
   storybook: buildStorybookFigure,
+  sketch: buildSketchFigure,
+  noir: buildNoirFigure,
+  papercraft: buildPaperFigure,
+  cyber: buildCyberFigure,
   toybox: buildFigure,
 };
 
@@ -196,7 +205,7 @@ function floorMarker(color: string, player: boolean): THREE.Mesh {
   if (marker === "wedge") return wedgeMarker(color, player);
   if (marker === "blocks") return blockMarker(color, player);
   if (marker === "rune") return runeMarker(color, player);
-  return facingArrow(color);
+  return styledMarker(marker, color, player) ?? facingArrow(color);
 }
 
 /**

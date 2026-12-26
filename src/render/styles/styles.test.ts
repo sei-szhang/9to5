@@ -7,8 +7,13 @@ import { buildComicFigure } from "./comic-figure";
 import { pixelPerson } from "./pixel-figure";
 import { buildStorybookFigure } from "./storybook-figure";
 import { lanternGroup, lanternSpots } from "./lanterns";
+import { buildSketchFigure } from "./sketch-figure";
+import { buildNoirFigure } from "./noir-figure";
+import { buildCyberFigure } from "./cyber-figure";
+import { paperSheets } from "./paper-figure";
+import { styledMarker } from "./markers";
+import { backgroundColor, dressSurfaces } from "./scene";
 import type { DynamicDoor } from "../../world";
-import { dressSurfaces } from "./scene";
 
 const lambert = (options: THREE.MeshLambertMaterialParameters = {}): THREE.Mesh =>
   new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshLambertMaterial(options));
@@ -100,5 +105,75 @@ describe("rendering styles", () => {
     expect(lanternSpots(doors)).toHaveLength(2);
     expect(lanternGroup(doors, 0)?.children).toHaveLength(3);
     expect(lanternGroup([], 0)).toBeUndefined();
+  });
+
+  it.each([
+    ["Sketch", buildSketchFigure],
+    ["Noir", buildNoirFigure],
+    ["Cyber", buildCyberFigure],
+  ])("gives the %s person limbs and changes its expression", (_name, build) => {
+    const figure = build(lookParams(resolveLook(undefined)), "neutral");
+    expect(figure.limbs).toHaveLength(4);
+    const head = figure.parts[1] as THREE.Mesh;
+    const before = head.geometry;
+    figure.setMood("very-sad");
+    expect(head.geometry).not.toBe(before);
+  });
+
+  it("cuts the Papercraft person inside its card, in the look's colors", () => {
+    const look = lookParams(resolveLook(undefined));
+    const sheets = paperSheets(look);
+    expect(sheets.map((s) => s.color)).toContain(look.skinColor);
+    for (const { points } of sheets) {
+      const xs = points.filter((_, i) => i % 2 === 0 && points.length > 3);
+      for (const x of xs) expect(x >= 0 && x <= 200).toBe(true);
+    }
+  });
+
+  it("draws the floor markers of the drawn styles, and leaves the others alone", () => {
+    for (const marker of ["scribble", "spot", "fold", "hex"] as const) {
+      expect(styledMarker(marker, "#ff0000", true)?.name).toBe("facing-arrow");
+    }
+    expect(styledMarker("arrow", "#ff0000", true)).toBeUndefined();
+  });
+
+  it("drains Noir's surfaces in the shader and darkens Cyber's to night, keeping their hue", () => {
+    setStyleId("cyber");
+    const floor = lambert({ color: "#c09060" });
+    floor.userData.surface = "floor";
+    dressSurfaces(floor, "low");
+    const night = floor.material as THREE.MeshBasicMaterial;
+    expect(night).toBeInstanceOf(THREE.MeshBasicMaterial);
+    const hue = (c: THREE.Color): number => c.getHSL({ h: 0, s: 0, l: 0 }).h;
+    expect(hue(night.color)).toBeCloseTo(hue(new THREE.Color("#c09060")), 2);
+    expect(backgroundColor()).toBe("#07030f");
+  });
+
+  it("redresses from the plain material when the style changes, and restores it", () => {
+    const floor = lambert({ color: "#c09060" });
+    floor.userData.surface = "floor";
+    const plain = floor.material;
+    dressSurfaces(floor, "medium");
+    const lifelike = floor.material;
+    setStyleId("noir");
+    dressSurfaces(floor, "medium");
+    expect(floor.material).not.toBe(lifelike);
+    expect((floor.material as THREE.Material).customProgramCacheKey()).toContain("noir:floor:");
+    expect((floor.material as THREE.Material).customProgramCacheKey()).not.toContain("matte");
+    setStyleId("toybox");
+    dressSurfaces(floor, "medium");
+    expect(floor.material).toBe(plain);
+  });
+
+  it("trims door leaves in each style", () => {
+    const keys = (["lifelike", "noir", "cyber"] as const).map((id) => {
+      setStyleId(id);
+      const leaf = lambert();
+      leaf.name = "boxes:door-leaf";
+      dressSurfaces(leaf, "medium");
+      return (leaf.material as THREE.Material).customProgramCacheKey();
+    });
+    for (const key of keys) expect(key).toContain(":door:");
+    expect(new Set(keys).size).toBe(3);
   });
 });

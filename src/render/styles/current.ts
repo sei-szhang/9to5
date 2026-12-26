@@ -5,8 +5,12 @@
 import type { StyleId } from "../../core";
 import {
   COMIC_SKIN,
+  CYBER_SKIN,
   LIFELIKE_SKIN,
+  NOIR_SKIN,
+  PAPERCRAFT_SKIN,
   PIXEL_SKIN,
+  SKETCH_SKIN,
   STORYBOOK_SKIN,
   TOYBOX_SKIN,
   type Skin,
@@ -17,6 +21,10 @@ const SKINS: Readonly<Record<StyleId, Skin>> = {
   comic: COMIC_SKIN,
   pixel: PIXEL_SKIN,
   storybook: STORYBOOK_SKIN,
+  sketch: SKETCH_SKIN,
+  noir: NOIR_SKIN,
+  papercraft: PAPERCRAFT_SKIN,
+  cyber: CYBER_SKIN,
   toybox: TOYBOX_SKIN,
 };
 

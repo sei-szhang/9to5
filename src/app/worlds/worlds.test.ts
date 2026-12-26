@@ -118,9 +118,9 @@ describe("world summaries (SCR-036, SCR-042)", () => {
 });
 
 describe("the content folder layout (SCR-042)", () => {
-  it("has only challenge/, test/, themed/ and user/ under content/, one per list filter", () => {
+  it("has only challenge/, story/, test/ and user/ under content/, one per list filter", () => {
     const dirs = readdirSync("content", { withFileTypes: true }).filter((e) => e.isDirectory());
-    expect(dirs.map((d) => d.name).sort()).toEqual(["challenge", "test", "themed", "user"]);
+    expect(dirs.map((d) => d.name).sort()).toEqual(["challenge", "story", "test", "user"]);
   });
 
   it("holds one folder per world, each with a valid <folder>.world", () => {
@@ -133,8 +133,8 @@ describe("the content folder layout (SCR-042)", () => {
       expect(f.files.has(worldFile), `${f.id} has ${worldFile}`).toBe(true);
       expect(s.metaProblems, f.id).toEqual([]);
     }
-    // Test and themed share the `preset/<name>` id, so a name may be used in only one of them.
-    const names = ["test", "themed", "challenge"].flatMap((list) =>
+    // Test and story share the `preset/<name>` id, so a name may be used in only one of them.
+    const names = ["test", "story", "challenge"].flatMap((list) =>
       readdirSync(`content/${list}`, { withFileTypes: true })
         .filter((e) => e.isDirectory())
         .map((e) => e.name),

@@ -171,7 +171,7 @@ describe("Topple & Co.'s people (SCR-920)", () => {
   it("all dress differently, the four characters too", () => {
     const people = toppleAndCo().files.peopleBank.people.map((p) => p.person);
     const characters = (
-      JSON.parse(readFileSync("content/themed/topple-and-co/cfg/characters.json", "utf8")) as {
+      JSON.parse(readFileSync("content/story/topple-and-co/cfg/characters.json", "utf8")) as {
         characters: { person: (typeof people)[number] }[];
       }
     ).characters.map((a) => a.person);
@@ -205,7 +205,7 @@ describe("Topple & Co.'s rooms (SCR-1060)", () => {
   it("all have a reason to visit: somebody, something a task needs, or a task's destination", () => {
     const { setup, furnishingLayout } = toppleAndCo().files;
     const plan = JSON.parse(
-      readFileSync("content/themed/topple-and-co/bp/blueprint.json", "utf8"),
+      readFileSync("content/story/topple-and-co/bp/blueprint.json", "utf8"),
     ) as { floors: { spaces: { id: string; type: string }[] }[] };
     const used = new Set(setup.objectBindings.map((b) => b.placementId));
     const reasons = new Set([

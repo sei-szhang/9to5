@@ -10,7 +10,10 @@ export { checkAccess, type RoomRef } from "./access-check";
 export { collectiblesOf, collectibleSpot } from "./collectibles";
 export * from "./autoplay";
 export { planWeek, reachability } from "./rehearse";
-export { checkWorld, indexPlan, requireCycles, triviaPool } from "./check";
+export { checkWorld } from "./check";
+export { indexPlan } from "./check/shared";
+export { requireCycles } from "./check/tasks";
+export { triviaPool } from "./check/dialogue";
 
 export {
   startSpawn,

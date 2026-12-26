@@ -1,10 +1,6 @@
 /** Public API of `render`: Three.js scene from `office` geometry, camera, cutaway, minimap (doc 07). */
-export {
-  createRenderer,
-  type FirstPersonCamera,
-  type QualityPreset,
-  type RenderHandle,
-} from "./renderer";
+export { createRenderer } from "./renderer";
+export { type FirstPersonCamera, type QualityPreset, type RenderHandle } from "./renderer/types";
 export { CAMERA_CONFIG, screenToPlanDirection } from "./camera-math";
 
 export {

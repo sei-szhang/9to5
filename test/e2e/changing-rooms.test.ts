@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { itemMarks, type WorkWeekRun, type WorldFiles } from "../../src/workweek";
-import { checkWorld, indexPlan } from "../../src/workweek/check";
+import { checkWorld } from "../../src/workweek/check";
+import { indexPlan } from "../../src/workweek/check/shared";
 import { demoWorld } from "../helpers/demo-world";
 import { Playtest } from "../helpers/playtest";
 import { toppleAndCo } from "../helpers/topple-and-co";

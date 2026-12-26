@@ -2,7 +2,7 @@ import { type Unlocked } from "../access";
 import { type EpicDefinition, type SudokuPuzzle, type TaskDefinition } from "../types";
 import { deadlineMinute } from "../time";
 import type { Rng } from "../../core";
-import { puzzlePool, triviaPool } from "../check";
+import { puzzlePool, triviaPool } from "../check/dialogue";
 import { pickEliminations } from "../help";
 import {
   GAME_SECONDS,

@@ -2,7 +2,7 @@
 import { createContext, type JSX } from "preact";
 import { useContext, useState } from "preact/hooks";
 import type { WorkWeekRun } from "../workweek";
-import { HelpButton } from "./HelpButton";
+import { HintButton } from "./HintButton";
 
 /** What the Play screen lets the task list ask for. */
 export interface Assist {
@@ -10,8 +10,10 @@ export interface Assist {
   readonly active: boolean;
   /** Takes the wheel, or gives it back. */
   readonly toggle: () => void;
-  /** Spends a help and says what to do next; undefined when none was given. */
+  /** Spends a hint and says what to do next; undefined when none was given. */
   readonly hint: () => TaskHint | undefined;
+  /** What Future Sight shows: what to do next, at no cost. */
+  readonly future: () => string | undefined;
 }
 
 /** What a hint says, and the task rows it is about (SCR-1563). */
@@ -69,7 +71,7 @@ function AutoPlayButton(props: {
       data-testid="auto-play"
       title="Plays for you until you move or click."
       onClick={() => {
-        if (assist.active || run.autoplayed) assist.toggle();
+        if (assist.active || run.autoplayed || run.cheats.has("auto")) assist.toggle();
         else setAsking(true);
       }}
     >
@@ -78,26 +80,34 @@ function AutoPlayButton(props: {
   );
 }
 
-/** The auto play and Hint buttons; `onHint` gets the hint that was given. */
+/** The auto play and hint buttons; `onHint` gets the hint that was given. */
 export function AssistBar(props: {
   readonly run: WorkWeekRun;
   readonly onHint: (hint: TaskHint) => void;
 }): JSX.Element | null {
   const assist = useContext(AssistContext);
   if (!assist || props.run.challenge) return null;
+  // Future Sight says it anyway, so there is nothing to ask for (SCR-1750).
+  const seer = props.run.hasPerk("early-word");
+  const future = seer ? assist.future() : undefined;
   return (
     <div class="ww-assist">
       <AutoPlayButton run={props.run} assist={assist} />
-      <HelpButton
+      <HintButton
         run={props.run}
-        active={!assist.active}
-        label="Hint"
+        active={!assist.active && !seer}
+        {...(seer ? { why: "You can see the future already." } : {})}
         effect="Shows what to do next and marks the place."
         onConfirm={() => {
           const hint = assist.hint();
           if (hint) props.onHint(hint);
         }}
       />
+      {future === undefined ? null : (
+        <p class="ww-future" data-testid="future">
+          The future says: "{future}"
+        </p>
+      )}
     </div>
   );
 }

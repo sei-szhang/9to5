@@ -229,7 +229,7 @@ kbd,
   border-color: #1e3a8a;
   color: #fff;
 }
-:is(.ui-button, .computer__button):is(.ui-button--help, .ww-help) {
+:is(.ui-button, .computer__button):is(.ui-button--help, .ww-bulb) {
   background: #f2b84b;
   border-color: #8a5a00;
   color: #2a1d00;
@@ -245,7 +245,7 @@ kbd,
   color: var(--color-ink);
 }
 /* The buttons that stand apart are round-ended. */
-:is(.ui-button, .computer__button):is(.ui-button--again, .ui-button--help, .ww-help) {
+:is(.ui-button, .computer__button):is(.ui-button--again, .ui-button--help, .ww-bulb) {
   border-radius: var(--radius-pill);
 }
 .ui-button--ghost,

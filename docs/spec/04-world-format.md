@@ -143,7 +143,7 @@ Scenario fields:
 | Field                   | Meaning                                                                    |
 | ----------------------- | -------------------------------------------------------------------------- |
 | `id`                    | `alice`                                                                    |
-| `helpCooldownHours`     | Task Help Request cooldown in in-game hours, 1 to 8, default 2. The difficulty knob: a longer wait means less help. Help is ready again at the start of every day. |
+| `helpCooldownHours`     | Hint cooldown in in-game hours, 1 to 8, default 4. The difficulty knob: a longer wait means fewer hints. Hints are ready again at the start of every day. |
 | `title`                 | Job title; what the scenario is called in lists when it has no `episode`      |
 | `episode`               | Optional name in lists, for a world whose scenarios are episodes of one story |
 | `character`                | Optional id of the character picked when none is chosen; else the first        |
@@ -250,7 +250,7 @@ not passed ends the run.
 | `goals`   | What the day asks for. `kind` is `pp` (`min`: PP earned that day), `task` (`taskId` finished by the end of the day), `epic` (`epicId`), `reputation` (`min` at the end of the day) or `social` (`axis`, `min`). |
 | `pick`    | Choose your path: how many of `goals` must be met. All of them when left out. |
 | `bonus`   | Optional goals (same kinds) that pay `ep` when met. Missing one never fails the day. |
-| `limits`  | Rules to keep all day: `reputation-floor` (`min`) or `help` (`max` uses; 0 forbids Help). |
+| `limits`  | Rules to keep all day: `reputation-floor` (`min`) or `help` (`max` hints; 0 forbids them). |
 | `checkIn` | `{ "at": "HH:MM" }`: a notice at that time if the day is not on track. |
 | `goHome`  | Leaving work early: `{ "tasks": [ids] }`. Once the objectives are met and those tasks finished, the computer offers to end the day. `tasks` may be left out. |
 
@@ -624,7 +624,7 @@ invalid GLB).
 4. Author clearly tagged trivia and use prebuilt puzzle banks. Five plausible choices with one clear answer, an explanation, and a source when applicable make factual questions reviewable. Fit question subject and wording to the task context. Minigames need no authoring: name a game and a difficulty (doc 05 §7).
 5. Create reusable tasks first, then wire them to weekday Inbox or NPC offers with visible deadlines. Put times and allowed meeting candidates in the player schedule, and room bindings and NPC offers in the setup. Chain tasks with `requires` and group them with `epicId` and an entry in `epics`; offer each step on the same day as, or after, the step before it. Offer meetings with an email (`meetingCandidateId`) or an NPC day (`meetingOffer`); only accepted meetings reach the calendar, and meetings may overlap.
 6. Validate before sharing it. Test with fixed selections first, then add banks large enough for seeded variety. Load different seeds to verify diversity while the fixed layout stays consistent.
-7. Keep authorship and runtime separate. An AI can propose or generate bank data offline during authoring. A reviewer approves accuracy, fairness, level solutions and tone. Player Chat and Help are runtime features. They have no role in authoring puzzle or trivia banks.
+7. Keep authorship and runtime separate. An AI can propose or generate bank data offline during authoring. A reviewer approves accuracy, fairness, level solutions and tone. Player Chat and hints are runtime features. They have no role in authoring puzzle or trivia banks.
 
 ## For an AI writing a world
 

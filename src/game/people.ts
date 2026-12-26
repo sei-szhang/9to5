@@ -22,6 +22,10 @@ export interface PeopleSource {
   readonly floorName: (floorId: string) => string;
   /** Walks to an NPC (People Greeter, SCR-1300). */
   readonly walkTo?: (id: string) => void;
+  /** Jumps to an NPC (Networker, SCR-1750). */
+  readonly teleportTo?: (id: string) => void;
+  /** Whether locks leave an NPC's room open to the player; a teleport never passes them. */
+  readonly canReach?: (id: string) => boolean;
 }
 
 /** One row of the directory. */
@@ -49,7 +53,6 @@ function actionsFor(run: WorkWeekRun, id: string): string[] {
     ...(v.offer ? [`Offers a task: ${v.offer.task.title}`] : []),
     ...(v.meetingOffer ? [`Meeting invitation: ${v.meetingOffer.meeting.title}`] : []),
     ...(v.prompt ? ["Work talk"] : []),
-    ...(run.hasPerk("early-word") ? run.todaysOffers(id).map((o) => `Today: ${o}`) : []),
     "Chat",
   ];
 }

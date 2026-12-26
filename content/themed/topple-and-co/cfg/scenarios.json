@@ -12,7 +12,7 @@
         "floorId": "f1-floor",
         "spaceId": "f1-desk"
       },
-      "helpCooldownHours": 2,
+      "helpCooldownHours": 4,
       "difficulty": "easy",
       "start": {
         "reputation": 40,

@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { mapInfo, type MapCommand, type MapPoi } from "../../src/game/map-info";
 import { TimerBar } from "../../src/game/minigames/TimerBar";
-import { nearestInCone } from "../../src/game/chat";
-import { directory } from "../../src/game/people";
+import { runCheat } from "../../src/game/cheats";
 import { bonusSeconds, mapLegend } from "../../src/game/perks-in-play";
 import {
   activePerks,
@@ -25,6 +24,7 @@ import {
   recordDay,
   refundAllPerks,
   refundPerk,
+  reprice,
   resetScores,
   toggleEquip,
 } from "../../src/app/worlds/progress";
@@ -32,6 +32,7 @@ import { Playtest } from "../helpers/playtest";
 import { longer, testWorld } from "../helpers/test-world";
 
 const world = testWorld("test-perks");
+const never = (): Promise<never> => new Promise(() => undefined);
 const collectibles = testWorld("test-collectibles");
 
 /** The test world played with `perks` equipped. */
@@ -70,7 +71,7 @@ describe("Test: Perks", () => {
       at: "2026-12-23T00:00:00Z",
       day: 1,
     });
-    for (const id of ["first-impression", "quick-recharge", "thick-skin"]) {
+    for (const id of ["first-impression", "quick-recharge", "networker"]) {
       p = buyPerk(p, id, offered.find((x) => x.id === id)!.cost);
       const tier = offered.find((x) => x.id === id)!.tier;
       p = toggleEquip(
@@ -84,10 +85,10 @@ describe("Test: Perks", () => {
     expect(activePerks(world.files.perks, ownedPerks(p), p.perks!.equipped)).toEqual([
       "quick-recharge",
       "first-impression",
-      "thick-skin",
+      "networker",
     ]);
     // Refunds give back what was paid; the data wipe takes perks too.
-    expect(refundPerk(p, "thick-skin").ep).toBe(p.ep + 100);
+    expect(refundPerk(p, "networker").ep).toBe(p.ep + 100);
     expect(refundAllPerks(p)).toMatchObject({ ep: g.run.ep });
     expect(refundAllPerks(p).perks).toBeUndefined();
     expect(resetScores(p).perks).toBeUndefined();
@@ -153,7 +154,7 @@ describe("Test: Perks", () => {
 
   it("changes the run as each perk says", () => {
     const plain = withPerks().run;
-    expect(withPerks("first-impression").run.reputation).toBe(plain.reputation + 10);
+    expect(withPerks("first-impression").run.reputation).toBe(plain.reputation + 20);
     expect(withPerks("networker").run.socialCap).toBe(plain.socialCap + 1);
     expect(withPerks("quick-recharge").run.helpCooldownMinutes).toBe(plain.helpCooldownMinutes / 2);
 
@@ -180,12 +181,10 @@ describe("Test: Perks", () => {
       return [before, gray().length];
     };
     expect(run()).toEqual([0, 2]);
-    expect(run("process-of-elimination")).toEqual([1, 3]);
-    expect(run("better-hints")).toEqual([0, 3]);
-    expect(run("process-of-elimination", "better-hints")).toEqual([1, 4]);
+    expect(run("process-of-elimination")).toEqual([2, 4]);
   });
 
-  it("moves deadlines no later than 17:00", () => {
+  it("moves deadlines to the end of the day", () => {
     const g = withPerks("grace-period");
     g.walkToComputer();
     g.useComputer();
@@ -203,27 +202,25 @@ describe("Test: Perks", () => {
     return g.sim.tick - from;
   };
 
-  it("walks faster with Brisk Walk, and with Second Wind after a task", () => {
+  it("walks faster with Brisk Walk, and with Errand Runner per task done", () => {
     const plain = withPerks();
     const room = otherRoom(plain);
     expect(walk(withPerks("brisk-walk"), room)).toBeLessThan(walk(plain, room));
 
-    const g = withPerks("second-wind");
-    expect(g.run.walkPace()).toBe(1);
+    const g = withPerks("brisk-walk", "second-wind");
+    expect(g.run.walkPace()).toBeCloseTo(1.15);
     g.walkToComputer();
     g.useComputer();
     g.accept("mon-shelf-check");
     g.walkToPickup("break-shelf");
     g.answerTrivia(g.tasks("active")[0]!.id, true);
-    expect(g.run.walkPace()).toBe(1.25);
-    g.wait(31);
-    expect(g.run.walkPace()).toBe(1);
+    expect(g.run.walkPace()).toBeCloseTo(1.2);
   });
 
   it("teleports back to the computer, with a cooldown Quick Recharge halves", () => {
     for (const [perks, minutes] of [
-      [["back-to-work"], 120],
-      [["back-to-work", "quick-recharge"], 60],
+      [["back-to-work"], 240],
+      [["back-to-work", "quick-recharge"], 120],
     ] as const) {
       const g = withPerks(...perks);
       const start = g.position();
@@ -272,17 +269,6 @@ describe("Test: Perks", () => {
     expect(floors.every((id) => withPerks().mapSources(id).discovered)).toBe(floors.length === 1);
   });
 
-  it("shows today's offers in the directory with Early Word", () => {
-    const rows = (g: Playtest) =>
-      directory(g.run, g.scene.decor.npcs, (id) => id).flatMap((p) => p.actions);
-    const today = (g: Playtest) => rows(g).filter((a) => a.startsWith("Today: "));
-    expect(today(withPerks())).toEqual([]);
-    const g = withPerks("early-word");
-    const offers = g.scene.decor.npcs.flatMap((c) => g.run.todaysOffers(c.id));
-    expect(offers.length).toBeGreaterThan(0);
-    expect(today(g)).toHaveLength(offers.length);
-  });
-
   it("marks rooms that hold a collectible with Treasure Sense", () => {
     const marks = (g: Playtest) =>
       g.mapSources(g.floorId()).markers.filter((m) => m.kind === "treasure");
@@ -308,34 +294,64 @@ describe("Test: Perks", () => {
     expect(JSON.stringify(bar)).toContain("mg__timebar-bonus");
   });
 
-  it("reaches an NPC from 4 m, through walls, with Projecting Voice", () => {
-    const reaches = (g: Playtest) => {
-      const spot = g.scene.spots[0]!;
-      g.walkToNpc(spot.id);
-      // Step back to somewhere out of the usual reach and within 4 m.
-      const back = [-3, 3, 0].flatMap((dx) =>
-        [-3, 3, 0].map((dy): [number, number] => [spot.position[0] + dx, spot.position[1] + dy]),
+  it("never loses social capital with Social Butterfly", () => {
+    const totals = (g: Playtest) => {
+      const id = g.scene.spots[0]!.id;
+      while (g.run.socialQuestion(id)) g.run.testSocial(id, 2);
+      return g.run.socialAwards.flatMap((a) => Object.values(a.scores));
+    };
+    expect(totals(withPerks("projecting-voice")).every((n) => n >= 0)).toBe(true);
+  });
+
+  it("solves a quiz outright with Mastermind", () => {
+    const g = withPerks("better-hints");
+    g.walkToComputer();
+    g.useComputer();
+    g.accept("mon-shelf-check");
+    g.walkToPickup("break-shelf");
+    const a = g.tasks("active")[0]!;
+    expect(g.run.canHelpTrivia(a.id)).toBe(true);
+    g.run.helpTrivia(a.id);
+    expect(a).toMatchObject({ status: "completed", quality: 1, solvedByHint: true });
+    expect(g.run.help.ready).toBe(false);
+  });
+
+  it("teleports to a person with Networker, on a 4 hour cooldown", () => {
+    const g = withPerks("networker");
+    expect(g.run.useTeleport("networker")).toBe(true);
+    expect(g.run.teleportWait("networker")).toBe(240);
+  });
+
+  it("runs the tester codes, which set no PP record", () => {
+    const plain = withPerks().run;
+    const said: string[] = [];
+    const ends: number[] = [];
+    const type = (text: string) =>
+      said.push(
+        runCheat(text, {
+          run: plain,
+          progress: { found: [], onFound: () => undefined, onDayEnd: never, fillEp: () => 7 },
+          endWeek: (day) => ends.push(day),
+        }) ?? "",
       );
-      const far = back.find((p) => {
-        if (!g.sim.nav.canStand(p) || !g.walkTo(spot.floorId, p)) return false;
-        const d = g.distanceTo(spot.position);
-        return d > 2 && d <= 4;
-      });
-      expect(far).toBeDefined();
-      return g.canTalkTo(spot.id);
-    };
-    expect(reaches(withPerks())).toBe(false);
-    expect(reaches(withPerks("projecting-voice"))).toBe(true);
-    const cone = {
-      floorId: "f",
-      origin: [0, 0] as [number, number],
-      contains: () => true,
-      throughWalls: true,
-    };
-    const next = { id: "n", name: "N", personality: "p", floorId: "f", roomId: "other" };
-    const people = [{ ...next, position: [0, 3] as [number, number] }];
-    expect(nearestInCone(cone, "mine", people)?.id).toBe("n");
-    expect(nearestInCone({ ...cone, throughWalls: false }, "mine", people)).toBeUndefined();
+    for (const code of ["hello", "/EPM", "/unl", "/auto", "/win"]) type(code);
+    expect(said).toEqual([
+      "",
+      "/epm: your EP pool is full (7).",
+      "/unl: every door and floor is unlocked.",
+      "/auto: auto play now earns EP and PP.",
+      "/win: the run is won.",
+    ]);
+    expect(ends).toEqual([plain.dayCount - 1]);
+    expect(plain.dayReport(plain.dayCount - 1)?.passed ?? true).toBe(true);
+    const day = { scenario: "alice", pp: 9, dayEp: 5, at: "2026-12-26T00:00:00Z", day: 1 };
+    expect(recordDay(emptyProgress(), { ...day, noRecord: true }).best).toEqual({});
+  });
+
+  it("gives back what a perk now costs less than was paid", () => {
+    const offered = offeredPerks(world.files.perks);
+    const old = buyPerk({ ...emptyProgress(), ep: 100 }, "thick-skin", 100);
+    expect(reprice(old, offered)).toMatchObject({ ep: 50, perks: { owned: { "thick-skin": 50 } } });
   });
 
   it("offers a locked button for People Greeter", () => {

@@ -592,10 +592,39 @@
   min-width: 6em;
 }
 
-.ww-help {
+/* The hint button (SCR-1752): a round lightbulb; gray with a ring while it recharges. */
+.ww-bulb {
+  position: relative;
+  isolation: isolate;
+  width: 2.75rem;
+  min-width: 2.75rem;
+  height: 2.75rem;
   margin: 4px 0;
+  padding: 0;
+  font-size: 1.35rem;
 }
-.ww-helps {
+:is(.ui-button, .computer__button).ww-bulb.is-cooling {
+  border: 0;
+  background: conic-gradient(#565f6b calc(var(--left) * 1turn), #c9ced6 0);
+  opacity: 1;
+}
+.ww-bulb.is-cooling::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: #e4e7eb;
+  z-index: -1;
+}
+.ww-bulb.is-cooling .ww-bulb__icon {
+  filter: grayscale(1);
+}
+.ww-future {
+  margin: 0;
+  flex: 1 1 12rem;
+  font-style: italic;
+}
+.ww-bulbs {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);

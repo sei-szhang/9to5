@@ -16,6 +16,7 @@ import { DEFAULT_HELP_COOLDOWN_MINUTES } from "../help";
 import { pinnedPromptIds } from "../personality";
 import { AUTOPLAY_THOUGHTS, BREAK_THOUGHT, type Mark } from "../thoughts";
 import {
+  type CheatCode,
   type Discovered,
   type Earning,
   type InboxMessage,
@@ -28,6 +29,9 @@ import {
   type TaskAttempt,
 } from "./types";
 import { sample } from "./shared";
+
+/** First Impression: Reputation on top of the start. */
+const FIRST_IMPRESSION_BONUS = 20;
 
 /** The state of a run, its listeners and its random streams. */
 export abstract class RunState {
@@ -58,6 +62,8 @@ export abstract class RunState {
   protected readonly foundListeners = new Set<(id: string) => void>();
   /** Auto play had the wheel at some point: the run earns no EP and sets no records. */
   autoplayed = false;
+  /** Tester codes typed in chat (SCR-1751). They stay for the whole run, reloads included. */
+  readonly cheats = new Set<CheatCode>();
   /** LLM replies received in chat (local chat and AI Chat); the end-of-day scorecard reads it. */
   aiMessages = 0;
   /** Week minute of the last {@link advance}. */
@@ -124,7 +130,7 @@ export abstract class RunState {
     readonly seed: number,
     /** Room number or name by `floorId/spaceId`, for "where is it" texts. */
     protected readonly roomLabels: ReadonlyMap<string, string> = new Map(),
-    /** The scenario's Task Help Request cooldown in in-game hours (1 to 8, default 2). */
+    /** The scenario's Task Help Request cooldown in in-game hours (1 to 8, default 4). */
     helpCooldownHours?: number,
     /** Names of the blueprint's doors and floors by id ({@link accessNames}). */
     names?: ReadonlyMap<string, string>,
@@ -140,7 +146,10 @@ export abstract class RunState {
     if (this.hasPerk("quick-recharge")) this.helpCooldownMinutes /= 2;
     this.reputation = scenarioRules.start?.reputation ?? files.rules.reputation.start;
     if (this.hasPerk("first-impression"))
-      this.reputation = Math.min(files.rules.reputation.max, this.reputation + 10);
+      this.reputation = Math.min(
+        files.rules.reputation.max,
+        this.reputation + FIRST_IMPRESSION_BONUS,
+      );
     this.social = { ...this.social, ...scenarioRules.start?.social } as Record<SocialAxis, number>;
     this.tasks = new Map(files.taskBank.tasks.map((t) => [t.id, t]));
     this.access = new AccessState(
@@ -228,12 +237,10 @@ export abstract class RunState {
   protected helpFullAt = 0;
   /** When each teleport perk is ready again, in week minutes. */
   protected readonly teleportReady = new Map<PerkId, number>();
-  /** Second Wind lasts until this week minute. */
-  protected windUntil = 0;
   /** Times help was used in this run. */
   helpUses = 0;
 
-  /** Help cooldown in in-game minutes (the scenario's `helpCooldownHours`, default 2 h). */
+  /** Help cooldown in in-game minutes (the scenario's `helpCooldownHours`, default 4 h). */
   readonly helpCooldownMinutes: number;
 
   // --- Objects with a task (SCR-1050) ---

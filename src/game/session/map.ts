@@ -1,4 +1,4 @@
-import { restoreWorld, talkReachM, treasureMarkers, useTeleportCommand } from "../perks-in-play";
+import { restoreWorld, treasureMarkers, useTeleportCommand } from "../perks-in-play";
 import { type MapMarker } from "../discovery";
 import {
   goalMarkers,
@@ -110,6 +110,26 @@ export abstract class SessionMap extends SessionDay {
     else this.walkUpTo(spot);
   }
 
+  /** Networker: jumps to beside an NPC and faces them (SCR-1750). */
+  teleportToNpc(id: string): void {
+    const npc = this.options.scene?.spots.find((s) => s.id === id);
+    if (!npc) return;
+    this.options.onManual?.();
+    const to = useTeleportCommand(
+      { teleport: "networker", floorId: npc.floorId, target: npc.approach },
+      {
+        perks: this.options.perks,
+        models: this.models,
+        radius: this.sim.config.playerRadius,
+        start: this.spawn,
+        facing: this.playerFacing(),
+      },
+    );
+    if (!to) return;
+    this.teleportTo(to);
+    this.facePoint(npc.position);
+  }
+
   /** Runs a map popup's command: walks there, by the named stairs or elevator if it is here. */
   runMapCommand(c: MapCommand): void {
     this.options.onManual?.();
@@ -209,10 +229,7 @@ export abstract class SessionMap extends SessionDay {
   /** Whether a click on an NPC talks from where the player stands. */
   protected withinTalk(spot: Spot): boolean {
     const p = this.sim.playerTransform().pos;
-    const reach = talkReachM(this.options.perks, SPOT_USE_M);
-    if (reach === SPOT_USE_M) return this.spotNear(p, reach) === spot;
-    const d = Math.hypot(p[0] - spot.position[0], p[1] - spot.position[1]);
-    return spot.floorId === this.sim.model.floorId && d <= reach;
+    return this.spotNear(p, SPOT_USE_M) === spot;
   }
 
   /** The nearest spot (NPC) within `radius` of `p` on the current floor. */

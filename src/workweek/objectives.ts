@@ -88,8 +88,8 @@ export function goalText(g: Goal, names: GoalNames): string {
 /** A limit as one line. */
 export function limitText(l: Limit): string {
   if (l.kind === "reputation-floor") return `Keep Reputation at ${String(l.min)} or more all day`;
-  if (l.max === 0) return "Do not use Help";
-  return `Use Help at most ${l.max === 1 ? "once" : `${String(l.max)} times`}`;
+  if (l.max === 0) return "Do not use hints";
+  return `Use a hint at most ${l.max === 1 ? "once" : `${String(l.max)} times`}`;
 }
 
 /** The `goHome` tasks of a day that the task bank does not have (SCR-571). */
@@ -320,7 +320,7 @@ function limitStatus(l: Limit, state: ObjectiveState, day: number): GoalStatus {
       current: String(used),
       target: `at most ${String(l.max)}`,
       met: used <= l.max,
-      meter: counting("Help used", used, l.max, true),
+      meter: counting("Hints used", used, l.max, true),
     };
   }
   const low = state.lowestReputation(day);

@@ -57,7 +57,7 @@ describe("scenario popup cards (SCR-540)", () => {
       { label: "PP", value: 0, target: 10 },
       { label: "Reputation", value: 20, target: 30 },
     ]);
-    expect(day?.limits[0]?.meter).toMatchObject({ label: "Help used", target: 0, atMost: true });
+    expect(day?.limits[0]?.meter).toMatchObject({ label: "Hints used", target: 0, atMost: true });
     expect(day?.bonus[0]).toMatchObject({ ep: 5, meter: { target: 20 } });
     // The character's start moves where the bars stand.
     expect(card?.days({ reputation: 5 })[0]?.goals[1]?.meter.value).toBe(25);

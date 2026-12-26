@@ -130,7 +130,7 @@ export function discoveryNotice(d: Discovered): string {
 /** The text of the notification when doors or floors unlock, by time or as a reward. */
 export function unlockNotice(u: Unlocked): string {
   const what = u.names.join(" and ");
-  if (u.by === "time" || u.by === "accept") return `Now unlocked: ${what}.`;
+  if (u.by === "time" || u.by === "accept" || u.by === "cheat") return `Now unlocked: ${what}.`;
   return `${u.by === "task" ? "Task" : "Talk"} reward: you unlocked ${what}.`;
 }
 

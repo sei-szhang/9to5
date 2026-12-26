@@ -24,7 +24,7 @@ import { askQuestion } from "./ask";
 import { useCloseLocked } from "./close-lock";
 import { useGameSound } from "./sound/context";
 import { GameWords, useBacking } from "./minigames/looks";
-import { HelpButton } from "./HelpButton";
+import { HintButton } from "./HintButton";
 import { GainBars } from "./GainBars";
 import { BelowMinimumLine } from "./BelowMinimumLine";
 import { OfferCard, PausedContext, attemptStatus, useModalKeys, useRun } from "./WorkWeekUi";
@@ -53,7 +53,7 @@ export function UnlockLine(props: {
   );
 }
 
-export { HelpButton };
+export { HintButton };
 
 /** A modal panel in the computer's style. */
 export function Panel(props: {
@@ -634,7 +634,14 @@ export function SudokuGrid(props: {
   );
 }
 
-/** The grid of a Sudoku attempt, with Help and the number pad. */
+/** How a finished Sudoku went; nothing while it is being played. */
+function SudokuEnd({ attempt }: { readonly attempt: TaskAttempt }): JSX.Element | null {
+  if (attempt.gaveUp === true) return <GaveUp />;
+  if (attempt.status === "active" || attempt.quality === undefined) return null;
+  return <GameResult quality={attempt.quality} score={attempt.score} />;
+}
+
+/** The grid of a Sudoku attempt, with the hint button and the number pad. */
 export function Sudoku({
   run,
   attempt,
@@ -688,12 +695,9 @@ export function Sudoku({
   );
   return (
     <div class={`ww-sudoku-wrap${backing.class}`} style={backing.style}>
-      {attempt.gaveUp === true ? (
-        <GaveUp />
-      ) : !active && attempt.quality !== undefined ? (
-        <GameResult quality={attempt.quality} score={attempt.score} />
-      ) : null}
-      <HelpButton
+      <SudokuEnd attempt={attempt} />
+      <HintButton
+        solves
         run={run}
         active={active}
         free={isPractice(attempt)}

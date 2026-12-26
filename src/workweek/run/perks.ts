@@ -8,17 +8,16 @@ import {
 } from "../objectives";
 import { minutesOf } from "../time";
 import { type PerkId } from "../perks";
-import { WEEKDAYS } from "../types";
 import { meetingStatus } from "../meetings";
 import { RunMeetings } from "./meetings";
-import { type TeleportCheck } from "./types";
+import { type CheatCode, type TeleportCheck } from "./types";
 
 /** Perk tuning (SCR-1300): the walking perks, and how long a teleport takes to recharge. */
-const BRISK_PACE = 1.1;
+const BRISK_BONUS = 0.15;
+/** Errand Runner: what each finished task adds to the pace. */
+const ERRAND_BONUS = 0.05;
 
-const WIND_PACE = 1.25;
-
-const TELEPORT_COOLDOWN_MINUTES = 120;
+const TELEPORT_COOLDOWN_MINUTES = 240;
 
 /** Perks, Challenge misses and teleporting. */
 export abstract class RunPerks extends RunMeetings {
@@ -42,6 +41,7 @@ export abstract class RunPerks extends RunMeetings {
       },
       day,
     );
+    if (report && this.cheats.has("win")) return { ...report, passed: true };
     // The day Reputation fell below the minimum is not passed, whatever its goals say (SCR-1450).
     return report && this.lost && day === this.today().day ? { ...report, passed: false } : report;
   }
@@ -82,6 +82,17 @@ export abstract class RunPerks extends RunMeetings {
     const c = this.challenge;
     if (!c) return undefined;
     return Math.max(0, Math.floor((this.reputation - this.minReputation) / c.missCost));
+  }
+
+  /** A tester code typed in chat (SCR-1751); the caller ends the week for "win". */
+  useCheat(code: CheatCode): void {
+    this.cheats.add(code);
+    if (code === "unl") this.announce(this.access.unlockAll());
+    if (code === "win") {
+      this.lost = false;
+      this.won = this.challenge !== undefined;
+    }
+    this.changed();
   }
 
   /** True once nothing more can be played: the run is lost, or a Challenge is won. */
@@ -135,10 +146,16 @@ export abstract class RunPerks extends RunMeetings {
     return name === undefined ? undefined : `Unlocks with perk: ${name}`;
   }
 
-  /** How much faster the player walks: Brisk Walk, and Second Wind after a task. */
+  /** How much faster the player walks: Brisk Walk and Errand Runner add up (SCR-1750). */
   walkPace(): number {
-    const brisk = this.hasPerk("brisk-walk") ? BRISK_PACE : 1;
-    return brisk * (this.now < this.windUntil ? WIND_PACE : 1);
+    const brisk = this.hasPerk("brisk-walk") ? BRISK_BONUS : 0;
+    const errands = this.hasPerk("second-wind") ? ERRAND_BONUS * this.tasksDone() : 0;
+    return 1 + brisk + errands;
+  }
+
+  /** Finished tasks of this run; games played at objects do not count. */
+  private tasksDone(): number {
+    return [...this.attempts.values()].filter((a) => a.status === "completed").length;
   }
 
   /** Game minutes until a teleport perk can be used again; 0 when it is ready. */
@@ -158,20 +175,6 @@ export abstract class RunPerks extends RunMeetings {
   /** Whether the player has been in a room this run. */
   hasEntered(floorId: string, spaceId: string): boolean {
     return this.entered.has(`${floorId}/${spaceId}`);
-  }
-
-  /** What an NPC has for the player today, whether or not it is on offer yet (Early Word). */
-  todaysOffers(npcId: string): string[] {
-    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
-    const today = c?.days[this.today().day % WEEKDAYS.length];
-    if (!today) return [];
-    const { offer, meetingOffer } = today;
-    const out: string[] = [];
-    if (offer?.type === "task") out.push(`task "${this.tasks.get(offer.taskId)?.title ?? ""}"`);
-    if (offer?.type === "conversation") out.push("work talk");
-    const meeting = meetingOffer && this.meeting(meetingOffer.meetingCandidateId);
-    if (meeting) out.push(`meeting "${meeting.title}"`);
-    return out;
   }
 
   /** Help charges the player can hold. */

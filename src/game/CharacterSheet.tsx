@@ -61,7 +61,7 @@ export function lookLines(person: PersonLookInput | undefined): [string, string]
 /**
  * The character sheet (round-3 item 22): tabs Identity (attributes, EP, PP, Reputation, social
  * capital), Inventory (SCR-340), Collectibles (SCR-1191, only where the world has some),
- * Encounters and Stats (scorecard so far, AI usage); the Task Help Request cooldown sits top right.
+ * Encounters and Stats (scorecard so far, AI usage).
  */
 export function CharacterSheet(props: {
   readonly player: PlayerCard;
@@ -94,7 +94,6 @@ export function CharacterSheet(props: {
             <h2 data-testid="sheet-name">{player.name}</h2>
             {player.title ? <p class="play__dialog-sub charsheet__title">{player.title}</p> : null}
           </div>
-          <RunHelp run={run} />
         </header>
         <div class="charsheet__tabs" role="tablist" aria-label="Character sheet sections">
           {tabs.map((t) => (
@@ -125,18 +124,6 @@ export function CharacterSheet(props: {
         ) : null}
       </div>
     </AppWindow>
-  );
-}
-
-/** The run's help charges, or one ready one without a run. */
-function RunHelp({ run }: { readonly run: WorkWeekRun | undefined }): JSX.Element | null {
-  if (run?.challenge) return null;
-  return (
-    <HelpCooldown
-      charges={run?.helpCharges ?? 1}
-      recharge={run?.help.recharge ?? []}
-      totalMin={run?.helpCooldownMinutes ?? HELP_BAR_MINUTES}
-    />
   );
 }
 
@@ -172,6 +159,9 @@ function IdentityTab(props: {
             </span>
             <span>
               PP <strong data-testid="sheet-pp">{String(run.pp)}</strong>
+            </span>
+            <span>
+              Speed: <strong data-testid="sheet-speed">{Math.round(run.walkPace() * 100)}</strong>
             </span>
           </p>
           <StatBar
@@ -249,52 +239,6 @@ const SHEET_TABS: readonly { id: SheetTab; label: string }[] = [
   { id: "npc", label: "Encounters" },
   { id: "stats", label: "Stats" },
 ];
-
-/** Bar length, in game minutes, when there is no run (the 2-hour default). */
-const HELP_BAR_MINUTES = 120;
-
-/**
- * Task Help Request cooldown, top right: one bar for each help the player can hold, shaded by the
- * share of its cooldown still left (empty = ready). A bar spans the scenario's cooldown (1 to 8 h).
- */
-export function HelpCooldown(props: {
-  readonly charges: number;
-  /** Minutes until each used charge is back, the next one first. */
-  readonly recharge: readonly number[];
-  readonly totalMin: number;
-}): JSX.Element {
-  const ready = props.charges - props.recharge.length;
-  const waits = [...Array.from({ length: ready }, () => 0), ...props.recharge];
-  return (
-    <div
-      class="helpcd"
-      data-testid="help-status"
-      data-remaining={String(ready > 0 ? 0 : (props.recharge[0] ?? 0))}
-    >
-      <span class="helpcd__label">Task Help Request</span>
-      {waits.map((wait, i) => (
-        <div key={i} class="helpcd__charge">
-          <div
-            class="helpcd__bar"
-            role="meter"
-            aria-label="Task Help Request cooldown"
-            aria-valuemin={0}
-            aria-valuemax={props.totalMin}
-            aria-valuenow={Math.min(wait, props.totalMin)}
-          >
-            <div
-              class="helpcd__shade"
-              style={{ width: `${String(Math.round(Math.min(1, wait / props.totalMin) * 100))}%` }}
-            />
-          </div>
-          <span class="helpcd__text">
-            {wait <= 0 ? "Ready" : `${String(Math.ceil(wait))} min left`}
-          </span>
-        </div>
-      ))}
-    </div>
-  );
-}
 
 /** The scorecard rows as one total each, (including the AI messages used). */
 function StatsTable(props: {

@@ -363,8 +363,8 @@ try {
   // A hint pops up over the task list, which stays open (SCR-1563).
   await page.keyboard.press("t");
   const list = page.getByRole("dialog", { name: "Tasks" });
-  await list.getByTestId("help-button").click();
-  await list.getByTestId("help-confirm").click();
+  await list.getByTestId("hint-button").click();
+  await list.getByTestId("hint-confirm").click();
   await page.getByTestId("task-hint").waitFor({ timeout: TIMEOUT });
   await shot("3g2-hint");
   await page.keyboard.press("Escape");

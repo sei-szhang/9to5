@@ -161,7 +161,8 @@ function withProgress(
   const perks = perkNames(opened);
   const cap = opened.kind === "world" ? epCap(opened.world.files.perks) : undefined;
   const character = opened.kind === "world" ? opened.world.scenario?.player.name : undefined;
-  const run = { id, scenario, perks, cap, character };
+  const offered = opened.kind === "world" ? offeredPerks(opened.world.files.perks) : [];
+  const run = { id, scenario, perks, offered, cap, character };
   return { ...state, progress: runProgress(services.storage, warn, run, found) };
 }
 

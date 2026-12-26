@@ -68,8 +68,6 @@ export function truncateBubble(text: string, max = BUBBLE_MAX_CHARS): string {
 export interface ChatCone {
   readonly floorId: string;
   readonly origin: Vec2;
-  /** Projecting Voice (SCR-1300): it also reaches people in other rooms. */
-  readonly throughWalls?: boolean;
   /** True when a plan point lies in the cone. */
   readonly contains: (p: Vec2) => boolean;
 }
@@ -83,11 +81,10 @@ export function nearestInCone(
   roomId: string | undefined,
   people: readonly ChatPerson[],
 ): ChatPerson | undefined {
-  const around = cone.throughWalls === true;
-  if (roomId === undefined && !around) return undefined;
+  if (roomId === undefined) return undefined;
   let best: { p: ChatPerson; d: number } | undefined;
   for (const p of people) {
-    if (p.floorId !== cone.floorId || (!around && p.roomId !== roomId)) continue;
+    if (p.floorId !== cone.floorId || p.roomId !== roomId) continue;
     if (!cone.contains(p.position)) continue;
     const d = Math.hypot(p.position[0] - cone.origin[0], p.position[1] - cone.origin[1]);
     if (!best || d < best.d) best = { p, d };
@@ -172,6 +169,8 @@ export interface ChatDeps {
   readonly office?: () => OfficeContext;
   /** Social capital scoring; left out, chat scores nothing. */
   readonly social?: ChatSocial | undefined;
+  /** A line that is a command, not speech: it is run, and this says what it did. */
+  readonly command?: (text: string) => string | undefined;
   readonly setTimer?: (fn: () => void, ms: number) => unknown;
   readonly clearTimer?: (handle: unknown) => void;
 }
@@ -208,7 +207,7 @@ export class ChatController {
   /** Says `raw` as the player, then lets the nearest person in the frontal cone reply. */
   async say(raw: string): Promise<void> {
     const text = raw.replace(/\s+/g, " ").trim().slice(0, CHAT_MAX_CHARS);
-    if (text === "") return;
+    if (text === "" || this.ran(text)) return;
     const llm = this.deps.llm;
     const person = llm?.available ? this.addressee() : undefined;
     // Input to an NPC who is still thinking is discarded (SCR-300).
@@ -236,9 +235,7 @@ export class ChatController {
       this.stopThinking(person.id);
       this.deps.onAiMessage();
       if (reply === "") return;
-      this.deps.onInteraction?.(person.id);
-      this.add("npc", person.name, reply);
-      this.bubble(person.id, reply);
+      this.answered(person, reply);
     } catch (error) {
       this.stopThinking(person.id);
       const why = error instanceof Error ? error.message : "unknown error";
@@ -246,6 +243,20 @@ export class ChatController {
       return;
     }
     await this.score(llm, person, text);
+  }
+
+  /** An NPC's reply: in the chat and over their head. */
+  private answered(person: ChatPerson, reply: string): void {
+    this.deps.onInteraction?.(person.id);
+    this.add("npc", person.name, reply);
+    this.bubble(person.id, reply);
+  }
+
+  /** Runs a line that is a command and says what it did; false for speech. */
+  private ran(text: string): boolean {
+    const done = this.deps.command?.(text);
+    if (done !== undefined) this.add("system", "", done);
+    return done !== undefined;
   }
 
   /** The nearest NPC in the player's frontal cone. */

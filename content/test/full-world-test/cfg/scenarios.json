@@ -6,7 +6,7 @@
   "scenarios": [
     {
       "id": "alice",
-      "helpCooldownHours": 2,
+      "helpCooldownHours": 4,
       "minReputation": 5,
       "title": "Analyst",
       "startRoom": {

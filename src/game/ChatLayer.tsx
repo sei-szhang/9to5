@@ -30,6 +30,8 @@ export interface ChatLayerProps {
   readonly onAim?: (on: boolean) => void;
   readonly speak: (who: string, text: string | undefined) => void;
   readonly onAiMessage: () => void;
+  /** A typed command (a tester code); returns what it did. */
+  readonly command?: (text: string) => string | undefined;
   /** An NPC answered the player. */
   readonly onInteraction?: (personId: string) => void;
   /** The player's line is addressed to this NPC (walkers stop, SCR-110). */
@@ -241,6 +243,7 @@ function useChatController(latest: { current: ChatLayerProps }): ChatController 
         onAddress: (id) => {
           latest.current.onAddress?.(id);
         },
+        command: (text) => latest.current.command?.(text),
         now: () => latest.current.events.now(),
         office: () => latest.current.office?.() ?? {},
         get social() {

@@ -149,6 +149,8 @@ export function recordDay(
     readonly cap?: number | undefined;
     /** The player's name in the run. */
     readonly character?: string;
+    /** The run used a tester code: no best PP or furthest day is kept (SCR-1751). */
+    readonly noRecord?: boolean | undefined;
   },
 ): WorldProgress {
   const old = p.best[day.scenario];
@@ -163,7 +165,7 @@ export function recordDay(
         ...(day.character ? { character: day.character } : {}),
       }
     : { ...old, day: reached };
-  const next = { ...p, best: { ...p.best, [day.scenario]: entry } };
+  const next = day.noRecord ? p : { ...p, best: { ...p.best, [day.scenario]: entry } };
   const before = bankedOn(p, day.scenario, day.day);
   const added = Math.min(day.dayEp - before, room(p, day.cap));
   if (added <= 0) return next;
@@ -177,6 +179,31 @@ function room(p: WorldProgress, cap: number | undefined): number {
   if (cap === undefined) return Infinity;
   const spent = Object.values(p.perks?.owned ?? {}).reduce((sum, paid) => sum + paid, 0);
   return Math.max(0, cap - spent - p.ep);
+}
+
+/**
+ * Perks now priced below what was paid give the difference back, so that a perk moved to a
+ * cheaper tier neither keeps the old price nor costs EP under the lower limit (SCR-1750).
+ */
+export function reprice(
+  p: WorldProgress,
+  offered: readonly { readonly id: string; readonly cost: number }[],
+): WorldProgress {
+  if (!p.perks) return p;
+  const owned = { ...p.perks.owned };
+  let back = 0;
+  for (const { id, cost } of offered) {
+    const paid = owned[id];
+    if (paid === undefined || paid <= cost) continue;
+    back += paid - cost;
+    owned[id] = cost;
+  }
+  return back === 0 ? p : { ...p, ep: p.ep + back, perks: { ...p.perks, owned } };
+}
+
+/** Fills the pool to its limit (the tester code /epm). */
+export function fillEp(p: WorldProgress, cap: number): WorldProgress {
+  return { ...p, ep: p.ep + room(p, cap) };
 }
 
 /** Brings a pool that is above `cap` down to it: the unspent EP gives way. */

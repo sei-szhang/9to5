@@ -185,6 +185,10 @@ export function useAssist(props: AssistProps): Assistance {
     dismiss: () => {
       setHint(undefined);
     },
+    future: () => {
+      const step = peek();
+      return run && step && stepText(run, step);
+    },
     hint: () => {
       const step = peek();
       if (!run || !step) return undefined;

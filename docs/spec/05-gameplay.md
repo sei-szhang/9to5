@@ -3,7 +3,7 @@
 What happens in a run. The files that configure it are in doc 04; the screens are in docs 06 and 09.
 
 **Contents:** [1 A run](#1-a-run) · [2 Scores](#2-scores) · [3 The computer](#3-the-computer) ·
-[4 Tasks](#4-tasks) · [5 Help](#5-help) · [6 Access and places](#6-objectives-access-and-places) ·
+[4 Tasks](#4-tasks) · [5 Hints](#5-hints) · [6 Access and places](#6-objectives-access-and-places) ·
 [7 Minigames](#7-minigames) · [8 NPCs](#8-npcs) ·
 [9 Objectives and endings](#9-daily-objectives-leaving-work-endings) ·
 [10 Marks and notices](#10-marks-and-notices) · [11 Meetings](#11-meetings) ·
@@ -52,7 +52,7 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
   best PP and furthest day stay. The Saves tab can return to any morning of the current run (and to
   Monday 09:00). Quit asks first when something would be lost.
   Returning to a morning also puts the chat window (Chat and the event tabs) and AI Chat back to
-  how they were then. So do the explored rooms, the Help and teleport cooldowns and the doors Hold
+  how they were then. So do the explored rooms, the hint and teleport cooldowns and the doors Hold
   the door has open; what a perk gives from the start is there again.
 - Explored rooms, open doors and the like reset as follows: doors close each morning; explored maps
   and unlocked locks last for the run.
@@ -69,7 +69,7 @@ A scenario with a `challenge` field (doc 04) is a test with a few lives, played 
 - **Misses.** A wrong answer, a timer that runs out (no answer is picked), a minigame not solved and
   **Abandon** each take `missCost` Reputation, counted over the whole run. An abandoned task counts
   as answered, so its room can still be finished.
-- **None of:** Help, perks, hints, auto play, the social test, the AI chat bonus, Leave Work.
+- **None of:** perks, hints, auto play, the social test, the AI chat bonus, Leave Work.
 - **Fresh questions.** Each attempt, **Try again** included, draws anew, asks none twice in a run
   while the pool lasts, and puts the answers in a new order.
 - **PP.** Each right answer pays `ppPerRight` at once. Tasks pay their EP as usual.
@@ -116,32 +116,32 @@ perks off, a run has all of the listed perks or none, as the world says; none is
 
 | Theme | Perk | Tier | Effect |
 |---|---|---|---|
-| Movement | Brisk Walk | 1 | Walk 10 % faster, on top of game speed |
-| Movement | Second Wind | 2 | Walk 25 % faster for 30 game minutes after finishing a task; stacks |
+| Movement | Brisk Walk | 1 | Walk 15 % faster, on top of game speed |
+| Movement | Errand Runner (`second-wind`) | 2 | Walk 5 % faster for each task finished in the run; adds to Brisk Walk before game speed applies |
 | Movement | Back to Work | 2 | Teleport to the starting computer |
 | Movement | Room Hop | 3 | Teleport to any room on this floor entered before |
 | Movement | Express Pass | 3 | Teleport to the stairs or elevator of a visited, unlocked floor |
 | Knowledge | Insider's Map | 1 | Every floor's map and every lock's condition known from the start; rooms still pay EP only when entered |
-| Knowledge | Process of Elimination | 1 | One wrong quiz answer starts grayed out; Help grays others |
-| Knowledge | Early Word | 2 | The People directory lists what each NPC offers today |
-| Knowledge | Treasure Sense | 2 | The map stars rooms with a collectible not yet found |
+| Knowledge | Process of Elimination | 1 | Two wrong quiz answers start grayed out; a hint then grays all the other wrong ones |
+| Knowledge | Future Sight (`early-word`) | 2 | The task list always reads *The future says: "…"*, the next step a hint would give; its hint button is off ("You can see the future already.") |
+| Knowledge | Treasure Sense | 2 | The map stars rooms with a collectible not yet found, also unexplored rooms of floors on the map |
 | Knowledge | Hold the Door | 2 | A door that opened stays open for the whole run |
 | Knowledge | Remote Work | 3 | The mail icon becomes a computer button that opens the computer from anywhere (not during a dialog that covers the screen). The clock holds while it is open, as at the desk. Auto play still walks to the desk |
-| Focus | Grace Period | 1 | Task offers get 2 more game hours, never past 17:00 |
-| Focus | Two in the Tank | 1 | Two Help charges, refilling one at a time; both full each morning |
+| Focus | Grace Period | 1 | Task offers are due at the end of their day |
+| Focus | Two in the Tank | 1 | Two hint charges, refilling one at a time; both full each morning |
 | Focus | Extra Seconds | 2 | 5 more seconds on a minigame's countdown, drawn in their own color; speed is scored on the original time, so finishing in the bonus counts as using all of it. Inbox Sort shares them over its emails; Coffee Run, a walk of fixed length, has none |
-| Focus | Quick Recharge | 2 | Help and every teleport recharge in half the time |
-| Focus | Better Hints | 3 | Help grays three quiz answers and fills 90 % of a Sudoku's open cells |
-| People | First Impression | 1 | Starting Reputation +10 |
-| People | Projecting Voice | 1 | Chat reaches anyone within 4 m in every direction, through walls; a click talks from 4 m |
-| People | People Greeter | 1 | **Walk there** in the People directory walks to that NPC |
-| People | Thick Skin | 3 | Reputation losses are halved, rounded up |
-| People | Networker | 3 | Four scored social questions per NPC instead of three |
+| Focus | Quick Recharge | 2 | Hints and every teleport recharge in half the time |
+| Focus | Mastermind (`better-hints`) | 3 | A hint on a quiz, Sudoku or minigame finishes it with a perfect score and shows the result |
+| People | First Impression | 1 | Starting Reputation +20 |
+| People | Social Butterfly (`projecting-voice`) | 1 | Social capital never drops: a loss counts as 0 |
+| People | People Greeter | 1 | **Walk there** in the People directory walks to an NPC the player has met |
+| People | Thick Skin | 2 | Reputation losses are halved, rounded up |
+| People | Networker | 3 | **Teleport** in the People directory jumps to an NPC the player has met, unless a lock is in the way; four scored social questions per NPC instead of three |
 
-Default prices are 25, 50 and 100 EP for tiers 1 to 3.
+Default prices are 25, 50 and 100 EP for tiers 1 to 3. A replaced perk keeps its id, so world files still name it. An owned perk whose price has dropped since it was enabled gives back the difference.
 
 **Teleports** are used from the map: the room with the starting computer (or its symbol) for Back to
-work, another room for Room Hop, stairs or an elevator for Express Pass. Each recharges for 2 game
+work, another room for Room Hop, stairs or an elevator for Express Pass. Each recharges for 4 game
 hours, shown on its **Teleport** button, and is ready again each morning. The legend marks what
 teleports. A world with perks shows the Teleport and Walk there buttons without the perk
 too, disabled, with "Unlocks with perk: [perk name]"; perks that only change text or behavior add no
@@ -150,7 +150,7 @@ hint.
 **Why it works this way.** Perks give EP a use and a reason to play a week again: one per tier means
 no run has everything, and there are no dependencies, so disabling one never undoes anything else. Tiers
 are set so that the good pairs can be worn together (Quick Recharge with a teleport or Two in the
-tank, Process of Elimination with Better Hints, Early Word with People Greeter). Walking to rooms
+tank, Process of Elimination with Mastermind). Walking to rooms
 from the map and seeing NPCs on it are free for everyone, since taking them away would only
 hurt a new player. No objective or lock depends on a perk, and a week that falls short of a price is
 meant to be played again. A best PP is kept with the perks it was scored with. Auto play walks and
@@ -227,17 +227,24 @@ answers still open is picked at random, and the window says so. Abandoning a qui
 work talk is over for the day with no EP and no Reputation change; a social question counts toward
 the NPC's limit and scores nothing; a meeting goes on to its next step.
 
-## 5. Help
+## 5. Hints
 
-Every task panel has **Help**, with a confirm dialog naming the effect and cost. It starts one
-cooldown shared by all tasks: the scenario's `helpCooldownHours` (1–8, default 2), ready again each
-morning. With two charges (Two in the Tank) there are two buttons, a used one grayed with its time
-to go, and the character sheet shows two bars; else one. A Help that would change nothing is off: a
-quiz question with one wrong answer left, a Sudoku with fewer than two cells to fill, a talk whose
-chances are at their cap, a board that already has what Help would give. Help never changes grading. Trivia: hides about
-half the wrong answers of the question asked (they stay, grayed out). Sudoku: fills about 75 % of the empty or wrong
-cells (small boards: all but one). Minigames: §7. Work talk: raises each answer's reward chance by
-5 to 25 points (cap 95 %) once for that prompt.
+Every task panel has one hint button, a round lightbulb (data and code call it `help`), with a
+confirm dialog naming the effect and cost. It starts one cooldown shared by all tasks and the task
+list: the scenario's `helpCooldownHours` (1–8, default 4), ready again each morning. A recharging
+button is gray with a ring for the time left; pressing it says how long that is. With two charges
+(Two in the Tank) there are two buttons. A hint that would change nothing is off: a quiz question
+with one wrong answer left (none, with Process of Elimination), a Sudoku with fewer than two cells
+to fill, a talk whose chances are at their cap, a board that already has what the hint would give.
+Apart from Mastermind, a hint never changes grading. Trivia: hides about half the wrong answers of
+the question asked (they stay, grayed out). Sudoku: fills about 75 % of the empty or wrong cells
+(small boards: all but one). Minigames: §7. Work talk: raises each answer's reward chance by 5 to
+25 points (cap 95 %) once for that prompt.
+
+**Tester codes**, typed in chat (the line is not said to anyone; the chat says what it did):
+`/epm` fills the EP pool, `/win` ends the last day as passed (a Challenge as won), `/unl` unlocks
+every door and floor, and `/auto` lets a run with auto play bank EP and keep its PP. A run that used
+`/epm`, `/win` or `/unl` sets no best PP or furthest day.
 
 ## 6. Objectives, access and places
 
@@ -255,7 +262,7 @@ Each under 30 seconds, playable by touch, mouse and keyboard, opened in the comp
 one-line instruction. Every step shows what happened (a mark, a flash or a short movement;
 reduced-motion settings cut the movement), and a game that ends while its window is open keeps its
 board up under the result. A partly right result earns PP in proportion and counts as done, not
-solved. Timed games wait while the Help confirm is open, and show the time left in one shared timer
+solved. Timed games wait while the hint confirm is open, and show the time left in one shared timer
 bar at the bottom of the game, the seconds written inside it. Meeting Memory deals nothing until
 **Start**, on every level.
 
@@ -270,7 +277,7 @@ when the time runs out, what is on the board is submitted. A level without `seco
 own) gets 30. Every level must be winnable (schema
 `schemas/<game>-puzzles-bank.v1.schema.json`).
 
-| `gameType` | Play | Quality | Help |
+| `gameType` | Play | Quality | Hint |
 |---|---|---|---|
 | `sudoku-4x4` (also `sudoku-6x6`) | Fill the grid; not checked until Submit, then locked. 4×4 has 2×2 boxes | solved or not | fills cells |
 | `inbox-sort` | File each email (6–12) Urgent or Later before it reaches the end of the belt | share right | files the next 6 |
@@ -319,7 +326,7 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
   runs keeps it (**Resume**); **Abandon** or 17:00 uses it up. It is not a task: it never appears in the Inbox,
   the task list, objectives or leaving work.
 - **Practice** is always there, as often as wanted, with a new level each time, at today's
-  difficulty (else the last earlier one, else the first). It pays nothing, and Help in it is free
+  difficulty (else the last earlier one, else the first). It pays nothing, and a hint in it is free
   and starts no cooldown.
 - **Marks:** "!" while today's game is not started, "?" while it is under way, none otherwise.
 
@@ -345,7 +352,7 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
 - **Starting from the dialog:** while a quiz or minigame task this NPC gave is active, their
   dialog lists it with **Start now**, which opens the game, or asks the quiz right there. A placed task says where to go instead. A repeatable minigame offered there says **Play** and opens at once.
 - **Chat:** Enter, type, Enter. A person's `manner`, or their personality's label, sets how they
-  speak (Projecting Voice widens this, §2). The nearest NPC within a 35° half-angle, 4 m cone in the same
+  speak. The nearest NPC within a 35° half-angle, 4 m cone in the same
   room answers through the LLM in one or two sentences, seeing only the last six lines; a thought
   bubble shows while waiting and further lines to them are refused. With no one in front: "No one
   in front of you. Face someone nearby and try again." With no LLM: "No one, not even AI, hears
@@ -464,7 +471,7 @@ opens, does not count. Nothing needs configuring.
 
 The task list offers both ([how the planner decides](autoplay.md)). Auto play walks and does each step toward the day's
 objectives, leaving other work alone, until the player moves or clicks; the day results still wait for the player. Its first start in a run asks to confirm,
-because EP and PP from that run are not recorded. A hint says the next step, marks the place and shares the help cooldown.
+because EP and PP from that run are not recorded. A hint says the next step, marks the place and shares the hint cooldown (with Future Sight it is off, §2).
 
 The task list stays open for a hint. The hint pops up over it (OK or Esc puts it away), and the rows
 it is about flash until the list is closed or the task is no longer open; the filters go back to
@@ -472,11 +479,10 @@ Open so that they can be seen. A step with no row of its own, such as a work tal
 
 ## 14. Character sheet
 
-**Me** (H, or the app on the computer) shows the help cooldown (§5) as a bar at the top right and has
-these tabs:
+**Me** (H, or the app on the computer) has these tabs:
 
 - **Identity:** height, size, skin, top, bottom and hair in words ("Blue long shirt", "Dress"; the
-  face is in the picture), then EP, PP, Reputation and social capital, with a row of awards per
+  face is in the picture), then EP, PP, **Speed** (walking pace, 100 without perks), Reputation and social capital, with a row of awards per
   NPC (§8).
 - **Inventory:** what is carried now and the pick-up, delivery and drop log.
 - **Collectibles:** only where the world has some (§12).

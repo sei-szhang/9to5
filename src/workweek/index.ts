@@ -63,6 +63,7 @@ export {
   type ReputationGate,
   type MeetingDone,
   type TaskAttempt,
+  type CheatCode,
 } from "./run/types";
 export { isPractice } from "./run/help";
 export * from "./tasklist";

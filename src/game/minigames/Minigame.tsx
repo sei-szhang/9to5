@@ -3,7 +3,7 @@ import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { isPractice, rulesOf, type TaskAttempt, type WorkWeekRun } from "../../workweek";
 import { useRun } from "../ww-hooks";
-import { HelpButton } from "../HelpButton";
+import { HintButton } from "../HintButton";
 import { bonusSeconds } from "../perks-in-play";
 import { Board } from "./Board";
 import { DifficultyContext, HelpUseless } from "./shared";
@@ -69,7 +69,8 @@ export function Minigame({
   if (active) played.current = true;
   const q = attempt.quality;
   if (attempt.gaveUp === true) return <GaveUp />;
-  if (!active && !(played.current && attempt.status === "completed"))
+  // Mastermind goes straight to the result, not to a board it did not play.
+  if (!active && (attempt.solvedByHint || !(played.current && attempt.status === "completed")))
     return q === undefined ? null : <GameResult quality={q} score={attempt.score} />;
   return (
     <DifficultyContext.Provider value={attempt.offer.task.difficulty}>
@@ -81,9 +82,10 @@ export function Minigame({
         {active ? (
           <div class="mg__head">
             <p>{rules.instruction}</p>
-            <HelpButton
+            <HintButton
+              solves
               run={run}
-              active={!g.helped && !useless}
+              active={run.hasPerk("better-hints") || (!g.helped && !useless)}
               free={isPractice(attempt)}
               effect={rules.helpEffect}
               onAsking={setAsking}

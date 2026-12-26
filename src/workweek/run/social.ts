@@ -30,6 +30,10 @@ import {
 import { SOCIAL_MARKS, markPassed, strongest } from "../thoughts";
 import { RunState } from "./state";
 
+/** The scores with every loss turned into 0. */
+const withoutLosses = (s: SocialScores): SocialScores =>
+  Object.fromEntries(SOCIAL_AXES.map((a) => [a, Math.max(0, s[a])])) as SocialScores;
+
 /** Social capital. */
 export abstract class RunSocial extends RunState {
   /** Implemented in the help layer. */
@@ -123,7 +127,11 @@ export abstract class RunSocial extends RunState {
       .map((a) => a.text ?? "");
   }
 
-  private recordSocial(award: SocialAward): SocialAward {
+  private recordSocial(given: SocialAward): SocialAward {
+    // Social Butterfly: social capital never drops (SCR-1750).
+    const award = this.hasPerk("projecting-voice")
+      ? { ...given, scores: withoutLosses(given.scores) }
+      : given;
     const before = this.social;
     this.social = addScores(this.social, award.scores);
     this.socialAwards.push(award);

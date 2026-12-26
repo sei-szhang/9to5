@@ -67,7 +67,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
     lead: "Quizzes, minigames and errands, each with a deadline.",
     points: [
       "Press T for your tasks. An NPC who gave one offers Start now.",
-      "Stuck? Use help, or Hint on the task list. Both cool down.",
+      "Stuck? Press the lightbulb for a hint. It then recharges.",
       "Auto play in Tasks plays for the objectives. Nothing is recorded.",
       "Epics are task chains: finish one step to open the next.",
     ],

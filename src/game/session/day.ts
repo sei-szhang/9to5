@@ -65,9 +65,14 @@ export abstract class SessionDay extends SessionView {
     return false;
   }
 
-  /** Ends the day at once: the run is lost (SCR-1450). Holds like 17:00 does. */
-  endDayNow(): void {
+  /**
+   * Ends the day at once: the run is lost (SCR-1450), or /win ends `day`, the last one. Holds
+   * like 17:00 does.
+   */
+  endDayNow(day = this.day): void {
     if (this.dayOver || !this.options.onDayEnd) return;
+    this.day = day;
+    if (this.options.stats) this.options.stats.day = day;
     this.nightStart = undefined;
     this.nightFade = 0;
     this.dayOver = true;

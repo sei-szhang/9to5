@@ -1,4 +1,5 @@
 import { backgroundColor, dressSurfaces } from "../styles/scene";
+import type { InkPass } from "../styles/ink";
 import * as THREE from "three";
 import type { hingedLeaves } from "../../world";
 import { type DynamicDoor, type WindowPlacement } from "../../world";
@@ -81,6 +82,8 @@ export abstract class RendererState {
   protected playerColor: string = PALETTE.accent;
   protected playerMood: Mood = "neutral";
   protected doorFrames: DoorFrames | undefined;
+  /** The outline pass of the styles that have one. */
+  protected ink: InkPass | undefined;
   protected floorGroup = new THREE.Group();
   protected readonly furnish = new FurnishingLayer();
   protected walls: WallMesh | undefined;
@@ -229,7 +232,8 @@ export abstract class RendererState {
     placeRing(this.marker, frame.marker, this.elevation + 0.02);
     this.useMarks?.tick(performance.now());
     this.pathDots.show(frame.route ?? [], this.elevation + 0.019);
-    this.renderer.render(this.scene, this.camera);
+    if (this.ink) this.ink.render(this.scene, this.camera);
+    else this.renderer.render(this.scene, this.camera);
     this.frameMs = performance.now() - start;
   }
 }

@@ -48,6 +48,16 @@ function drawInfo(ctx: CanvasRenderingContext2D): void {
   disc(9, "#FFFFFF", 41);
 }
 
+/** An eleven-pointed star around the middle of a mark. */
+function burst(ctx: CanvasRenderingContext2D): void {
+  for (let i = 0; i < 22; i += 1) {
+    const r = i % 2 ? 44 : 61;
+    const a = (i * Math.PI) / 11;
+    ctx[i ? "lineTo" : "moveTo"](64 + r * Math.cos(a), 64 + r * Math.sin(a));
+  }
+  ctx.closePath();
+}
+
 /** A mark's picture: a character with a dark rim, so it contrasts with any wall. */
 function markTexture(mark: OverheadMark): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
@@ -62,7 +72,8 @@ function markTexture(mark: OverheadMark): THREE.CanvasTexture {
       ctx.strokeStyle = look.rim;
       ctx.lineWidth = 6;
       ctx.beginPath();
-      ctx.arc(64, 64, 56, 0, Math.PI * 2);
+      if (look.burst) burst(ctx);
+      else ctx.arc(64, 64, 56, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
     }

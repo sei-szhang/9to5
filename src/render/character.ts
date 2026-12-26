@@ -2,7 +2,9 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import { skin, styleId } from "./styles/current";
 import { buildLifelikeFigure } from "./styles/lifelike-figure";
 import * as THREE from "three";
-import { lookParams, resolveLook, type Mood, type PersonLookInput } from "../core";
+import { lookParams, resolveLook, type Mood, type PersonLookInput, type StyleId } from "../core";
+import { buildComicFigure } from "./styles/comic-figure";
+import { buildPixelFigure } from "./styles/pixel-figure";
 import { buildFigure, type Figure } from "./figure";
 
 /** Animation input of a character (mirrors sim snapshots without depending on `sim`). */
@@ -94,6 +96,77 @@ function tapTarget(): THREE.Mesh {
   return mesh;
 }
 
+/** Each style's way of building a person. */
+const FIGURES: Readonly<Record<StyleId, typeof buildFigure>> = {
+  lifelike: buildLifelikeFigure,
+  comic: buildComicFigure,
+  pixel: buildPixelFigure,
+  toybox: buildFigure,
+};
+
+/** A filled, black-edged wedge ahead of a person; the player also stands in a ring. */
+function wedgeMarker(color: string, player: boolean): THREE.Mesh {
+  const tip = (grow: number): THREE.ShapeGeometry =>
+    new THREE.ShapeGeometry(
+      new THREE.Shape([
+        new THREE.Vector2(0.74 + grow, 0),
+        new THREE.Vector2(0.3 - grow, 0.3 + grow),
+        new THREE.Vector2(0.3 - grow, -0.3 - grow),
+      ]),
+    );
+  const flat = (geometry: THREE.BufferGeometry, tint: string): THREE.Mesh =>
+    new THREE.Mesh(
+      geometry,
+      new THREE.MeshBasicMaterial({ color: tint, side: THREE.DoubleSide, depthWrite: false }),
+    );
+  const wedge = player
+    ? mergeGeometries(
+        [tip(0), new THREE.RingGeometry(0.38, 0.45, 40).toNonIndexed()].map((g) =>
+          g.index ? g.toNonIndexed() : g,
+        ),
+      )
+    : tip(0);
+  const mesh = flat(wedge, color);
+  const edge = flat(tip(0.05), "#111111");
+  edge.position.z = -0.003;
+  edge.renderOrder = -1;
+  mesh.add(edge);
+  mesh.name = "facing-arrow";
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.position.y = 0.022;
+  return mesh;
+}
+
+/** A stepped arrow of square blocks. */
+function blockMarker(color: string, player: boolean): THREE.Mesh {
+  const size = 0.11;
+  const block = (col: number, row: number): THREE.BufferGeometry =>
+    new THREE.PlaneGeometry(size, size).translate(col * size, row * size, 0);
+  const parts: THREE.BufferGeometry[] = [];
+  for (let i = 0; i <= 3; i += 1)
+    for (let row = -i; row <= i; row += 1) parts.push(block(6 - i, row));
+  if (player) for (let col = -4; col <= 2; col += 1) parts.push(block(col, -4), block(col, 4));
+  const geometry = mergeGeometries(parts);
+  for (const part of parts) part.dispose();
+  const mesh = new THREE.Mesh(
+    geometry,
+    new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, depthWrite: false }),
+  );
+  mesh.name = "facing-arrow";
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.position.y = 0.022;
+  return mesh;
+}
+
+/** The style's marker on the floor under a person. */
+function floorMarker(color: string, player: boolean): THREE.Mesh {
+  const marker = skin().marker;
+  if (marker === "ring") return ringMarker(color, player);
+  if (marker === "wedge") return wedgeMarker(color, player);
+  if (marker === "blocks") return blockMarker(color, player);
+  return facingArrow(color);
+}
+
 /**
  * A thin ring with a brighter arc ahead. A coworker's is faint; the player's is solid, with a
  * point ahead, so their facing reads from the default camera.
@@ -143,16 +216,14 @@ export class Character {
   constructor(look: PersonLookInput | undefined, accentColor: string, mood?: Mood) {
     const params = lookParams(resolveLook(look));
     this.body.scale.set(params.scaleXZ, params.scaleY, params.scaleXZ);
-    this.figure = (styleId() === "lifelike" ? buildLifelikeFigure : buildFigure)(params, mood);
+    this.figure = FIGURES[styleId()](params, mood);
     this.body.add(...this.figure.parts);
     this.body.add(tapTarget());
     this.root.add(this.body);
     this.root.traverse((o) => {
       o.castShadow = true;
     });
-    this.root.add(
-      skin().ringMarker ? ringMarker(accentColor, mood !== undefined) : facingArrow(accentColor),
-    );
+    this.root.add(floorMarker(accentColor, mood !== undefined));
   }
 
   setMood(mood: Mood): void {
@@ -164,7 +235,8 @@ export class Character {
    * on a grey floor (SCR-977).
    */
   setAccent(color: string): void {
-    if (!skin().ringMarker && !this.root.getObjectByName("arrow-rim")) this.root.add(arrowRim());
+    if (skin().marker === "arrow" && !this.root.getObjectByName("arrow-rim"))
+      this.root.add(arrowRim());
     const arrow = this.root.getObjectByName("facing-arrow") as THREE.Mesh | undefined;
     (arrow?.material as THREE.MeshBasicMaterial | undefined)?.color.set(color);
   }
@@ -189,6 +261,10 @@ export class Character {
   dispose(): void {
     this.root.traverse((o) => {
       if (o instanceof THREE.Mesh) disposeMesh(o as THREE.Mesh);
+      else if (o instanceof THREE.Sprite) {
+        o.material.map?.dispose();
+        o.material.dispose();
+      }
     });
   }
 }

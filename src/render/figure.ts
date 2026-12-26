@@ -111,7 +111,7 @@ export interface Limb {
 /** A built figure: `torso` breathes and bobs, the limbs swing. */
 export interface Figure {
   readonly parts: readonly THREE.Object3D[];
-  readonly torso: THREE.Mesh;
+  readonly torso: THREE.Object3D;
   /** Redraws the player's face; an NPC's stays as built. */
   setMood(mood: Mood): void;
   readonly limbs: readonly Limb[];

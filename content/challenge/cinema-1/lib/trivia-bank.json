@@ -1,0 +1,7090 @@
+{
+  "format": "9to5-trivia-bank",
+  "version": 1,
+  "simplename": "Trivia",
+  "id": "cinema-1-trivia",
+  "categories": [
+    {
+      "id": "movie",
+      "label": "Name That Movie",
+      "subcategories": [
+        {
+          "id": "family",
+          "label": "Family films"
+        },
+        {
+          "id": "animated",
+          "label": "Animated features"
+        },
+        {
+          "id": "adventure-sf",
+          "label": "Adventure and science fiction"
+        },
+        {
+          "id": "comedies",
+          "label": "Comedies"
+        },
+        {
+          "id": "dramas",
+          "label": "Dramas"
+        },
+        {
+          "id": "old-films",
+          "label": "Films from before 1990"
+        },
+        {
+          "id": "romances",
+          "label": "Romances"
+        },
+        {
+          "id": "mysteries",
+          "label": "Mysteries and thrillers"
+        },
+        {
+          "id": "movie-master",
+          "label": "A film from its year, maker and setting"
+        }
+      ]
+    },
+    {
+      "id": "stars",
+      "label": "Movie Stars",
+      "subcategories": [
+        {
+          "id": "stars-today",
+          "label": "Stars of today"
+        },
+        {
+          "id": "studio-stars",
+          "label": "Stars of the studio years"
+        },
+        {
+          "id": "voices",
+          "label": "Voices in animation"
+        },
+        {
+          "id": "comedy-stars",
+          "label": "Comedy stars"
+        },
+        {
+          "id": "action-stars",
+          "label": "Action stars"
+        },
+        {
+          "id": "world-cinema",
+          "label": "Stars of cinema outside Hollywood"
+        },
+        {
+          "id": "directors",
+          "label": "Stars who also direct"
+        },
+        {
+          "id": "singers",
+          "label": "Stars who also sing"
+        },
+        {
+          "id": "award-winners",
+          "label": "Award winners, by film and year"
+        }
+      ]
+    },
+    {
+      "id": "characters",
+      "label": "Movie Characters",
+      "subcategories": [
+        {
+          "id": "animated-heroes",
+          "label": "Animated heroes"
+        },
+        {
+          "id": "villains",
+          "label": "Villains"
+        },
+        {
+          "id": "sidekicks",
+          "label": "Sidekicks, animals and robots"
+        },
+        {
+          "id": "adventure-heroes",
+          "label": "Adventure heroes"
+        },
+        {
+          "id": "older-characters",
+          "label": "Characters from older films"
+        },
+        {
+          "id": "jobs",
+          "label": "Characters' jobs"
+        },
+        {
+          "id": "who-played",
+          "label": "Who played whom"
+        },
+        {
+          "id": "families",
+          "label": "Families and friends on screen"
+        },
+        {
+          "id": "back-story",
+          "label": "A character from their back story"
+        }
+      ]
+    },
+    {
+      "id": "places",
+      "label": "Movie Places & Props",
+      "subcategories": [
+        {
+          "id": "objects",
+          "label": "Famous objects"
+        },
+        {
+          "id": "vehicles",
+          "label": "Vehicles"
+        },
+        {
+          "id": "costumes",
+          "label": "Costumes and masks"
+        },
+        {
+          "id": "made-up-places",
+          "label": "Made-up places"
+        },
+        {
+          "id": "animated-worlds",
+          "label": "Animated worlds"
+        },
+        {
+          "id": "homes",
+          "label": "Homes and buildings on screen"
+        },
+        {
+          "id": "filming",
+          "label": "Real filming locations"
+        },
+        {
+          "id": "effects",
+          "label": "How sets and effects were made"
+        },
+        {
+          "id": "prop-master",
+          "label": "A prop or place from a film before 1990"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "family-1",
+      "categoryId": "movie",
+      "subcategoryId": "family",
+      "difficulty": "easy",
+      "question": "In which film does a boy befriend a stranded alien who wants to \"phone home\"?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "E.T. the Extra-Terrestrial"
+        },
+        {
+          "id": "b",
+          "text": "Close Encounters of the Third Kind"
+        },
+        {
+          "id": "c",
+          "text": "Flight of the Navigator"
+        },
+        {
+          "id": "d",
+          "text": "Batteries Not Included"
+        },
+        {
+          "id": "e",
+          "text": "Mac and Me"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "E.T. tries to phone home.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial"
+    },
+    {
+      "id": "family-2",
+      "categoryId": "movie",
+      "subcategoryId": "family",
+      "difficulty": "easy",
+      "question": "A girl is swept by a tornado to a land with a yellow brick road. Which film is this?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The Wizard of Oz"
+        },
+        {
+          "id": "b",
+          "text": "Alice in Wonderland"
+        },
+        {
+          "id": "c",
+          "text": "The NeverEnding Story"
+        },
+        {
+          "id": "d",
+          "text": "Labyrinth"
+        },
+        {
+          "id": "e",
+          "text": "Peter Pan"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Dorothy goes to Oz.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Wizard_of_Oz"
+    },
+    {
+      "id": "family-3",
+      "categoryId": "movie",
+      "subcategoryId": "family",
+      "difficulty": "easy",
+      "question": "An eight-year-old is left behind at home when his family flies to Paris for Christmas. Which film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Home Alone"
+        },
+        {
+          "id": "b",
+          "text": "The Santa Clause"
+        },
+        {
+          "id": "c",
+          "text": "Elf"
+        },
+        {
+          "id": "d",
+          "text": "Uncle Buck"
+        },
+        {
+          "id": "e",
+          "text": "Jingle All the Way"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Kevin is left behind.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Home_Alone"
+    },
+    {
+      "id": "family-4",
+      "categoryId": "movie",
+      "subcategoryId": "family",
+      "difficulty": "easy",
+      "question": "A young boy at a school for witchcraft learns he is famous. Which 2001 film is this?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Harry Potter and the Philosopher's Stone"
+        },
+        {
+          "id": "b",
+          "text": "The Chronicles of Narnia"
+        },
+        {
+          "id": "c",
+          "text": "Percy Jackson"
+        },
+        {
+          "id": "d",
+          "text": "Matilda"
+        },
+        {
+          "id": "e",
+          "text": "The Worst Witch"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The first Harry Potter film.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher's_Stone_(film)"
+    },
+    {
+      "id": "family-5",
+      "categoryId": "movie",
+      "subcategoryId": "family",
+      "difficulty": "easy",
+      "question": "A magical nanny arrives by umbrella to look after two London children. Which film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Mary Poppins"
+        },
+        {
+          "id": "b",
+          "text": "Nanny McPhee"
+        },
+        {
+          "id": "c",
+          "text": "Bedknobs and Broomsticks"
+        },
+        {
+          "id": "d",
+          "text": "Matilda"
+        },
+        {
+          "id": "e",
+          "text": "Chitty Chitty Bang Bang"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Mary Poppins.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mary_Poppins_(film)"
+    },
+    {
+      "id": "family-6",
+      "categoryId": "movie",
+      "subcategoryId": "family",
+      "difficulty": "easy",
+      "question": "A small bear from Peru comes to London and lives with the Brown family. Which film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Paddington"
+        },
+        {
+          "id": "b",
+          "text": "Winnie the Pooh"
+        },
+        {
+          "id": "c",
+          "text": "Ted"
+        },
+        {
+          "id": "d",
+          "text": "Yogi Bear"
+        },
+        {
+          "id": "e",
+          "text": "Brother Bear"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Paddington Bear.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Paddington_(film)"
+    },
+    {
+      "id": "animated-1",
+      "categoryId": "movie",
+      "subcategoryId": "animated",
+      "difficulty": "easy",
+      "question": "Toys come to life when their owner is not looking; a cowboy feels threatened by a space ranger. Which film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Toy Story"
+        },
+        {
+          "id": "b",
+          "text": "Small Soldiers"
+        },
+        {
+          "id": "c",
+          "text": "The Brave Little Toaster"
+        },
+        {
+          "id": "d",
+          "text": "The Indian in the Cupboard"
+        },
+        {
+          "id": "e",
+          "text": "Wall-E"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Woody and Buzz.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Toy_Story"
+    },
+    {
+      "id": "animated-2",
+      "categoryId": "movie",
+      "subcategoryId": "animated",
+      "difficulty": "easy",
+      "question": "A young lion flees after his father's death and grows up with a meerkat and a warthog. Which film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The Lion King"
+        },
+        {
+          "id": "b",
+          "text": "Madagascar"
+        },
+        {
+          "id": "c",
+          "text": "Bambi"
+        },
+        {
+          "id": "d",
+          "text": "The Jungle Book"
+        },
+        {
+          "id": "e",
+          "text": "Kimba"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Simba.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Lion_King"
+    },
+    {
+      "id": "animated-3",
+      "categoryId": "movie",
+      "subcategoryId": "animated",
+      "difficulty": "easy",
+      "question": "A clownfish crosses the ocean to find his captured son. Which film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Finding Nemo"
+        },
+        {
+          "id": "b",
+          "text": "Shark Tale"
+        },
+        {
+          "id": "c",
+          "text": "The Little Mermaid"
+        },
+        {
+          "id": "d",
+          "text": "Ponyo"
+        },
+        {
+          "id": "e",
+          "text": "Luca"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Marlin seeks Nemo.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Finding_Nemo"
+    },
+    {
+      "id": "animated-4",
+      "categoryId": "movie",
+      "subcategoryId": "animated",
+      "difficulty": "easy",
+      "question": "A rat who dreams of cooking helps a young man in a Paris restaurant. Which film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ratatouille"
+        },
+        {
+          "id": "b",
+          "text": "Flushed Away"
+        },
+        {
+          "id": "c",
+          "text": "The Tale of Despereaux"
+        },
+        {
+          "id": "d",
+          "text": "Fantastic Mr. Fox"
+        },
+        {
+          "id": "e",
+          "text": "Ratchet"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Remy.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ratatouille_(film)"
+    },
+    {
+      "id": "animated-5",
+      "categoryId": "movie",
+      "subcategoryId": "animated",
+      "difficulty": "easy",
+      "question": "A queen with ice powers flees her kingdom; her sister goes after her. Which film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Frozen"
+        },
+        {
+          "id": "b",
+          "text": "Tangled"
+        },
+        {
+          "id": "c",
+          "text": "Brave"
+        },
+        {
+          "id": "d",
+          "text": "The Snow Queen"
+        },
+        {
+          "id": "e",
+          "text": "Moana"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Elsa and Anna.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Frozen_(2013_film)"
+    },
+    {
+      "id": "animated-6",
+      "categoryId": "movie",
+      "subcategoryId": "animated",
+      "difficulty": "easy",
+      "question": "A girl must work in a bathhouse for spirits after her parents turn into pigs. Which film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Spirited Away"
+        },
+        {
+          "id": "b",
+          "text": "My Neighbor Totoro"
+        },
+        {
+          "id": "c",
+          "text": "Kiki's Delivery Service"
+        },
+        {
+          "id": "d",
+          "text": "Princess Mononoke"
+        },
+        {
+          "id": "e",
+          "text": "Howl's Moving Castle"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Chihiro.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Spirited_Away"
+    },
+    {
+      "id": "adventure-sf-1",
+      "categoryId": "movie",
+      "subcategoryId": "adventure-sf",
+      "difficulty": "easy",
+      "question": "A farm boy joins a rebellion against a galactic empire and learns about the Force. Which film began this saga in 1977?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Star Wars"
+        },
+        {
+          "id": "b",
+          "text": "Dune"
+        },
+        {
+          "id": "c",
+          "text": "Flash Gordon"
+        },
+        {
+          "id": "d",
+          "text": "Star Trek: The Motion Picture"
+        },
+        {
+          "id": "e",
+          "text": "Battle Beyond the Stars"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Star Wars (1977).",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Star_Wars_(film)"
+    },
+    {
+      "id": "adventure-sf-2",
+      "categoryId": "movie",
+      "subcategoryId": "adventure-sf",
+      "difficulty": "easy",
+      "question": "An archaeologist with a whip races Nazis to find the Ark of the Covenant. Which film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Raiders of the Lost Ark"
+        },
+        {
+          "id": "b",
+          "text": "The Mummy"
+        },
+        {
+          "id": "c",
+          "text": "National Treasure"
+        },
+        {
+          "id": "d",
+          "text": "Romancing the Stone"
+        },
+        {
+          "id": "e",
+          "text": "King Solomon's Mines"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Indiana Jones.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Raiders_of_the_Lost_Ark"
+    },
+    {
+      "id": "adventure-sf-3",
+      "categoryId": "movie",
+      "subcategoryId": "adventure-sf",
+      "difficulty": "easy",
+      "question": "A teenager travels to 1955 in a car built by an eccentric scientist. Which film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Back to the Future"
+        },
+        {
+          "id": "b",
+          "text": "Bill & Ted's Excellent Adventure"
+        },
+        {
+          "id": "c",
+          "text": "Time Bandits"
+        },
+        {
+          "id": "d",
+          "text": "Peggy Sue Got Married"
+        },
+        {
+          "id": "e",
+          "text": "Hot Tub Time Machine"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Marty McFly.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Back_to_the_Future"
+    },
+    {
+      "id": "adventure-sf-4",
+      "categoryId": "movie",
+      "subcategoryId": "adventure-sf",
+      "difficulty": "easy",
+      "question": "A millionaire opens a theme park of cloned dinosaurs that break loose. Which film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Jurassic Park"
+        },
+        {
+          "id": "b",
+          "text": "Westworld"
+        },
+        {
+          "id": "c",
+          "text": "The Lost World (1925)"
+        },
+        {
+          "id": "d",
+          "text": "Carnosaur"
+        },
+        {
+          "id": "e",
+          "text": "Dinosaur"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "John Hammond's park.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Jurassic_Park_(film)"
+    },
+    {
+      "id": "adventure-sf-5",
+      "categoryId": "movie",
+      "subcategoryId": "adventure-sf",
+      "difficulty": "easy",
+      "question": "A computer hacker learns that his world is a simulation. Which 1999 film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The Matrix"
+        },
+        {
+          "id": "b",
+          "text": "Dark City"
+        },
+        {
+          "id": "c",
+          "text": "Tron"
+        },
+        {
+          "id": "d",
+          "text": "eXistenZ"
+        },
+        {
+          "id": "e",
+          "text": "The Thirteenth Floor"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Neo.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Matrix"
+    },
+    {
+      "id": "adventure-sf-6",
+      "categoryId": "movie",
+      "subcategoryId": "adventure-sf",
+      "difficulty": "easy",
+      "question": "A crew of a commercial towing ship is hunted by a creature that bursts from a crewmate's chest. Which film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Alien"
+        },
+        {
+          "id": "b",
+          "text": "The Thing"
+        },
+        {
+          "id": "c",
+          "text": "Event Horizon"
+        },
+        {
+          "id": "d",
+          "text": "Life"
+        },
+        {
+          "id": "e",
+          "text": "Sunshine"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Nostromo crew.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Alien_(film)"
+    },
+    {
+      "id": "comedies-1",
+      "categoryId": "movie",
+      "subcategoryId": "comedies",
+      "difficulty": "medium",
+      "question": "A weatherman relives the same February day again and again. Which film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Groundhog Day"
+        },
+        {
+          "id": "b",
+          "text": "Palm Springs"
+        },
+        {
+          "id": "c",
+          "text": "Edge of Tomorrow"
+        },
+        {
+          "id": "d",
+          "text": "Happy Death Day"
+        },
+        {
+          "id": "e",
+          "text": "Big"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Phil Connors.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Groundhog_Day_(film)"
+    },
+    {
+      "id": "comedies-2",
+      "categoryId": "movie",
+      "subcategoryId": "comedies",
+      "difficulty": "medium",
+      "question": "Two Chicago musicians dress as women to join an all-female band after witnessing a mob killing. Which 1959 film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Some Like It Hot"
+        },
+        {
+          "id": "b",
+          "text": "Tootsie"
+        },
+        {
+          "id": "c",
+          "text": "Victor/Victoria"
+        },
+        {
+          "id": "d",
+          "text": "The Producers"
+        },
+        {
+          "id": "e",
+          "text": "Sister Act"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Jerry and Joe.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Some_Like_It_Hot"
+    },
+    {
+      "id": "comedies-3",
+      "categoryId": "movie",
+      "subcategoryId": "comedies",
+      "difficulty": "medium",
+      "question": "Three scientists start a ghost-catching business in New York. Which film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ghostbusters"
+        },
+        {
+          "id": "b",
+          "text": "The Frighteners"
+        },
+        {
+          "id": "c",
+          "text": "Beetlejuice"
+        },
+        {
+          "id": "d",
+          "text": "Haunted Mansion"
+        },
+        {
+          "id": "e",
+          "text": "R.I.P.D."
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "1984.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ghostbusters"
+    },
+    {
+      "id": "comedies-4",
+      "categoryId": "movie",
+      "subcategoryId": "comedies",
+      "difficulty": "medium",
+      "question": "A struggling actor disguises himself as a woman to get a soap opera role. Which film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Tootsie"
+        },
+        {
+          "id": "b",
+          "text": "Mrs. Doubtfire"
+        },
+        {
+          "id": "c",
+          "text": "Big Momma's House"
+        },
+        {
+          "id": "d",
+          "text": "White Chicks"
+        },
+        {
+          "id": "e",
+          "text": "Some Like It Hot"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Michael Dorsey.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Tootsie"
+    },
+    {
+      "id": "comedies-5",
+      "categoryId": "movie",
+      "subcategoryId": "comedies",
+      "difficulty": "medium",
+      "question": "A boy wakes up in the body of a 30-year-old man after making a wish at a carnival machine. Which film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Big"
+        },
+        {
+          "id": "b",
+          "text": "13 Going on 30"
+        },
+        {
+          "id": "c",
+          "text": "17 Again"
+        },
+        {
+          "id": "d",
+          "text": "Freaky Friday"
+        },
+        {
+          "id": "e",
+          "text": "Vice Versa"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Josh Baskin.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Big_(film)"
+    },
+    {
+      "id": "comedies-6",
+      "categoryId": "movie",
+      "subcategoryId": "comedies",
+      "difficulty": "medium",
+      "question": "A clueless newsman with a big moustache anchors in 1970s San Diego. Which film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Anchorman"
+        },
+        {
+          "id": "b",
+          "text": "Broadcast News"
+        },
+        {
+          "id": "c",
+          "text": "Network"
+        },
+        {
+          "id": "d",
+          "text": "The Other Guys"
+        },
+        {
+          "id": "e",
+          "text": "Zoolander"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Ron Burgundy.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Anchorman:_The_Legend_of_Ron_Burgundy"
+    },
+    {
+      "id": "dramas-1",
+      "categoryId": "movie",
+      "subcategoryId": "dramas",
+      "difficulty": "medium",
+      "question": "A banker is sent to prison for a crime he says he did not commit and befriends a man who can get things. Which film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The Shawshank Redemption"
+        },
+        {
+          "id": "b",
+          "text": "The Green Mile"
+        },
+        {
+          "id": "c",
+          "text": "Escape from Alcatraz"
+        },
+        {
+          "id": "d",
+          "text": "Papillon"
+        },
+        {
+          "id": "e",
+          "text": "Cool Hand Luke"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Andy and Red.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Shawshank_Redemption"
+    },
+    {
+      "id": "dramas-2",
+      "categoryId": "movie",
+      "subcategoryId": "dramas",
+      "difficulty": "medium",
+      "question": "A man of low IQ lives through decades of American history while pining for Jenny. Which film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Forrest Gump"
+        },
+        {
+          "id": "b",
+          "text": "Rain Man"
+        },
+        {
+          "id": "c",
+          "text": "I Am Sam"
+        },
+        {
+          "id": "d",
+          "text": "Big Fish"
+        },
+        {
+          "id": "e",
+          "text": "The Curious Case of Benjamin Button"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Forrest Gump.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Forrest_Gump"
+    },
+    {
+      "id": "dramas-3",
+      "categoryId": "movie",
+      "subcategoryId": "dramas",
+      "difficulty": "medium",
+      "question": "A Mafia patriarch's youngest son is drawn into the family business. Which 1972 film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The Godfather"
+        },
+        {
+          "id": "b",
+          "text": "Goodfellas"
+        },
+        {
+          "id": "c",
+          "text": "Scarface"
+        },
+        {
+          "id": "d",
+          "text": "Once Upon a Time in America"
+        },
+        {
+          "id": "e",
+          "text": "Mean Streets"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Michael Corleone.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Godfather"
+    },
+    {
+      "id": "dramas-4",
+      "categoryId": "movie",
+      "subcategoryId": "dramas",
+      "difficulty": "medium",
+      "question": "An English teacher at a strict boys' school urges his pupils to seize the day. Which film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Dead Poets Society"
+        },
+        {
+          "id": "b",
+          "text": "Mona Lisa Smile"
+        },
+        {
+          "id": "c",
+          "text": "Dangerous Minds"
+        },
+        {
+          "id": "d",
+          "text": "Goodbye, Mr. Chips"
+        },
+        {
+          "id": "e",
+          "text": "The History Boys"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Mr. Keating.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Dead_Poets_Society"
+    },
+    {
+      "id": "dramas-5",
+      "categoryId": "movie",
+      "subcategoryId": "dramas",
+      "difficulty": "medium",
+      "question": "A German businessman saves over a thousand Jews by employing them in his factories. Which film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Schindler's List"
+        },
+        {
+          "id": "b",
+          "text": "The Pianist"
+        },
+        {
+          "id": "c",
+          "text": "Life Is Beautiful"
+        },
+        {
+          "id": "d",
+          "text": "Defiance"
+        },
+        {
+          "id": "e",
+          "text": "The Zone of Interest"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Oskar Schindler.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Schindler's_List"
+    },
+    {
+      "id": "dramas-6",
+      "categoryId": "movie",
+      "subcategoryId": "dramas",
+      "difficulty": "medium",
+      "question": "A jazz drummer is pushed to extremes by a brutal instructor. Which film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Whiplash"
+        },
+        {
+          "id": "b",
+          "text": "Black Swan"
+        },
+        {
+          "id": "c",
+          "text": "The Red Shoes"
+        },
+        {
+          "id": "d",
+          "text": "Drumline"
+        },
+        {
+          "id": "e",
+          "text": "Amadeus"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Andrew and Fletcher.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Whiplash_(2014_film)"
+    },
+    {
+      "id": "old-films-1",
+      "categoryId": "movie",
+      "subcategoryId": "old-films",
+      "difficulty": "medium",
+      "question": "A nightclub owner in wartime Morocco meets an old love again. Which 1942 film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Casablanca"
+        },
+        {
+          "id": "b",
+          "text": "To Have and Have Not"
+        },
+        {
+          "id": "c",
+          "text": "Gilda"
+        },
+        {
+          "id": "d",
+          "text": "The Maltese Falcon"
+        },
+        {
+          "id": "e",
+          "text": "Notorious"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Rick's Café.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Casablanca_(film)"
+    },
+    {
+      "id": "old-films-2",
+      "categoryId": "movie",
+      "subcategoryId": "old-films",
+      "difficulty": "medium",
+      "question": "A newspaper magnate dies whispering \"Rosebud\". Which 1941 film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Citizen Kane"
+        },
+        {
+          "id": "b",
+          "text": "The Magnificent Ambersons"
+        },
+        {
+          "id": "c",
+          "text": "Sunset Boulevard"
+        },
+        {
+          "id": "d",
+          "text": "All the President's Men"
+        },
+        {
+          "id": "e",
+          "text": "Meet John Doe"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Charles Foster Kane.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Citizen_Kane"
+    },
+    {
+      "id": "old-films-3",
+      "categoryId": "movie",
+      "subcategoryId": "old-films",
+      "difficulty": "medium",
+      "question": "A silent-film star's career falters as talkies arrive in this 1952 musical comedy. Which film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Singin' in the Rain"
+        },
+        {
+          "id": "b",
+          "text": "Sunset Boulevard"
+        },
+        {
+          "id": "c",
+          "text": "The Artist"
+        },
+        {
+          "id": "d",
+          "text": "A Star Is Born"
+        },
+        {
+          "id": "e",
+          "text": "The Band Wagon"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Don Lockwood.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Singin'_in_the_Rain"
+    },
+    {
+      "id": "old-films-4",
+      "categoryId": "movie",
+      "subcategoryId": "old-films",
+      "difficulty": "medium",
+      "question": "A photographer confined with a broken leg suspects a neighbour of murder. Which 1954 film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Rear Window"
+        },
+        {
+          "id": "b",
+          "text": "Vertigo"
+        },
+        {
+          "id": "c",
+          "text": "Dial M for Murder"
+        },
+        {
+          "id": "d",
+          "text": "Blow-Up"
+        },
+        {
+          "id": "e",
+          "text": "Peeping Tom"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Jeff watches from his window.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Rear_Window"
+    },
+    {
+      "id": "old-films-5",
+      "categoryId": "movie",
+      "subcategoryId": "old-films",
+      "difficulty": "medium",
+      "question": "A police chief, a scientist and a shark hunter go after a great white off a summer town. Which film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Jaws"
+        },
+        {
+          "id": "b",
+          "text": "Orca"
+        },
+        {
+          "id": "c",
+          "text": "The Deep"
+        },
+        {
+          "id": "d",
+          "text": "Piranha"
+        },
+        {
+          "id": "e",
+          "text": "Deep Blue Sea"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Amity Island.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Jaws_(film)"
+    },
+    {
+      "id": "old-films-6",
+      "categoryId": "movie",
+      "subcategoryId": "old-films",
+      "difficulty": "medium",
+      "question": "A ronin band of swordsmen is hired to defend a village from bandits. Which 1954 film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Seven Samurai"
+        },
+        {
+          "id": "b",
+          "text": "Yojimbo"
+        },
+        {
+          "id": "c",
+          "text": "Rashomon"
+        },
+        {
+          "id": "d",
+          "text": "The Magnificent Seven"
+        },
+        {
+          "id": "e",
+          "text": "Sanjuro"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Kurosawa's film.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Seven_Samurai"
+    },
+    {
+      "id": "romances-1",
+      "categoryId": "movie",
+      "subcategoryId": "romances",
+      "difficulty": "hard",
+      "question": "In which 1945 British film do two married strangers meet in a railway station tea room?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Brief Encounter"
+        },
+        {
+          "id": "b",
+          "text": "Now, Voyager"
+        },
+        {
+          "id": "c",
+          "text": "Waterloo Bridge"
+        },
+        {
+          "id": "d",
+          "text": "The Passionate Friends"
+        },
+        {
+          "id": "e",
+          "text": "Summertime"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "David Lean's film.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Brief_Encounter"
+    },
+    {
+      "id": "romances-2",
+      "categoryId": "movie",
+      "subcategoryId": "romances",
+      "difficulty": "hard",
+      "question": "Which 1955 film stars Katharine Hepburn as an American secretary finding love in Venice?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Summertime"
+        },
+        {
+          "id": "b",
+          "text": "Roman Holiday"
+        },
+        {
+          "id": "c",
+          "text": "The Rainmaker"
+        },
+        {
+          "id": "d",
+          "text": "A Farewell to Arms"
+        },
+        {
+          "id": "e",
+          "text": "Indiscreet"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "David Lean's Summertime.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Summertime_(1955_film)"
+    },
+    {
+      "id": "romances-3",
+      "categoryId": "movie",
+      "subcategoryId": "romances",
+      "difficulty": "hard",
+      "question": "In which 1940 film do two bickering shop clerks not know they are each other's pen pals?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The Shop Around the Corner"
+        },
+        {
+          "id": "b",
+          "text": "The Philadelphia Story"
+        },
+        {
+          "id": "c",
+          "text": "His Girl Friday"
+        },
+        {
+          "id": "d",
+          "text": "Holiday"
+        },
+        {
+          "id": "e",
+          "text": "Bachelor Mother"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Lubitsch.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Shop_Around_the_Corner"
+    },
+    {
+      "id": "romances-4",
+      "categoryId": "movie",
+      "subcategoryId": "romances",
+      "difficulty": "hard",
+      "question": "Which film ends with the line \"Shut up and deal\"?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The Apartment"
+        },
+        {
+          "id": "b",
+          "text": "Some Like It Hot"
+        },
+        {
+          "id": "c",
+          "text": "Sabrina"
+        },
+        {
+          "id": "d",
+          "text": "The Seven Year Itch"
+        },
+        {
+          "id": "e",
+          "text": "Irma la Douce"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Fran says it to Baxter.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Apartment"
+    },
+    {
+      "id": "romances-5",
+      "categoryId": "movie",
+      "subcategoryId": "romances",
+      "difficulty": "hard",
+      "question": "In which Jane Campion film does a mute Scottish woman arrive in New Zealand with her instrument?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The Piano"
+        },
+        {
+          "id": "b",
+          "text": "Bright Star"
+        },
+        {
+          "id": "c",
+          "text": "Angel at My Table"
+        },
+        {
+          "id": "d",
+          "text": "Sweetie"
+        },
+        {
+          "id": "e",
+          "text": "The Portrait of a Lady"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Ada.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Piano"
+    },
+    {
+      "id": "romances-6",
+      "categoryId": "movie",
+      "subcategoryId": "romances",
+      "difficulty": "hard",
+      "question": "Which 1957 film has lovers agreeing to meet at the top of the Empire State Building?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "An Affair to Remember"
+        },
+        {
+          "id": "b",
+          "text": "Love Affair"
+        },
+        {
+          "id": "c",
+          "text": "Sleepless in Seattle"
+        },
+        {
+          "id": "d",
+          "text": "Indiscreet"
+        },
+        {
+          "id": "e",
+          "text": "Houseboat"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Nickie and Terry.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/An_Affair_to_Remember"
+    },
+    {
+      "id": "mysteries-1",
+      "categoryId": "movie",
+      "subcategoryId": "mysteries",
+      "difficulty": "hard",
+      "question": "Which 1944 film has an insurance man and a housewife plot a murder, told as a dictated confession?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Double Indemnity"
+        },
+        {
+          "id": "b",
+          "text": "The Postman Always Rings Twice"
+        },
+        {
+          "id": "c",
+          "text": "Laura"
+        },
+        {
+          "id": "d",
+          "text": "Gaslight"
+        },
+        {
+          "id": "e",
+          "text": "Murder, My Sweet"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Walter Neff.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Double_Indemnity"
+    },
+    {
+      "id": "mysteries-2",
+      "categoryId": "movie",
+      "subcategoryId": "mysteries",
+      "difficulty": "hard",
+      "question": "Who directed the 1955 French thriller Les Diaboliques?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Henri-Georges Clouzot"
+        },
+        {
+          "id": "b",
+          "text": "Claude Chabrol"
+        },
+        {
+          "id": "c",
+          "text": "Jean-Pierre Melville"
+        },
+        {
+          "id": "d",
+          "text": "Louis Malle"
+        },
+        {
+          "id": "e",
+          "text": "René Clément"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Clouzot.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Les_Diaboliques_(film)"
+    },
+    {
+      "id": "mysteries-3",
+      "categoryId": "movie",
+      "subcategoryId": "mysteries",
+      "difficulty": "hard",
+      "question": "In which 1974 film does a surveillance expert become obsessed with a recorded conversation?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The Conversation"
+        },
+        {
+          "id": "b",
+          "text": "Klute"
+        },
+        {
+          "id": "c",
+          "text": "The Parallax View"
+        },
+        {
+          "id": "d",
+          "text": "Blow Out"
+        },
+        {
+          "id": "e",
+          "text": "Three Days of the Condor"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Harry Caul.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Conversation"
+    },
+    {
+      "id": "mysteries-4",
+      "categoryId": "movie",
+      "subcategoryId": "mysteries",
+      "difficulty": "hard",
+      "question": "In The Third Man (1949), in which city is Harry Lime sought?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Vienna"
+        },
+        {
+          "id": "b",
+          "text": "Berlin"
+        },
+        {
+          "id": "c",
+          "text": "Prague"
+        },
+        {
+          "id": "d",
+          "text": "Trieste"
+        },
+        {
+          "id": "e",
+          "text": "Budapest"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Postwar Vienna.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Third_Man"
+    },
+    {
+      "id": "mysteries-5",
+      "categoryId": "movie",
+      "subcategoryId": "mysteries",
+      "difficulty": "hard",
+      "question": "Which 1995 film's twist turns on a lineup of five and a coffee mug?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The Usual Suspects"
+        },
+        {
+          "id": "b",
+          "text": "Se7en"
+        },
+        {
+          "id": "c",
+          "text": "Primal Fear"
+        },
+        {
+          "id": "d",
+          "text": "Fallen"
+        },
+        {
+          "id": "e",
+          "text": "Devil in a Blue Dress"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Kobayashi mug.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Usual_Suspects"
+    },
+    {
+      "id": "mysteries-6",
+      "categoryId": "movie",
+      "subcategoryId": "mysteries",
+      "difficulty": "hard",
+      "question": "Which 2003 film, from Park Chan-wook, follows a man freed after 15 years of unexplained confinement?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Oldboy"
+        },
+        {
+          "id": "b",
+          "text": "Memories of Murder"
+        },
+        {
+          "id": "c",
+          "text": "Sympathy for Mr. Vengeance"
+        },
+        {
+          "id": "d",
+          "text": "The Chaser"
+        },
+        {
+          "id": "e",
+          "text": "Lady Vengeance"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Oh Dae-su.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Oldboy_(2003_film)"
+    },
+    {
+      "id": "movie-master-1",
+      "categoryId": "movie",
+      "subcategoryId": "movie-master",
+      "difficulty": "hard",
+      "question": "A 2001 French film by Jean-Pierre Jeunet, set in Montmartre. Which is it?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Amélie"
+        },
+        {
+          "id": "b",
+          "text": "Delicatessen"
+        },
+        {
+          "id": "c",
+          "text": "A Very Long Engagement"
+        },
+        {
+          "id": "d",
+          "text": "The Red Balloon"
+        },
+        {
+          "id": "e",
+          "text": "Micmacs"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Amélie.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Am%C3%A9lie"
+    },
+    {
+      "id": "movie-master-2",
+      "categoryId": "movie",
+      "subcategoryId": "movie-master",
+      "difficulty": "hard",
+      "question": "A 1982 film by Ridley Scott, set in a rainy future Los Angeles of 2019. Which is it?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Blade Runner"
+        },
+        {
+          "id": "b",
+          "text": "Alien"
+        },
+        {
+          "id": "c",
+          "text": "Legend"
+        },
+        {
+          "id": "d",
+          "text": "Total Recall"
+        },
+        {
+          "id": "e",
+          "text": "Brazil"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Blade Runner.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Blade_Runner"
+    },
+    {
+      "id": "movie-master-3",
+      "categoryId": "movie",
+      "subcategoryId": "movie-master",
+      "difficulty": "hard",
+      "question": "A 2006 Spanish-language film by Guillermo del Toro, set in Spain in 1944. Which is it?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Pan's Labyrinth"
+        },
+        {
+          "id": "b",
+          "text": "The Devil's Backbone"
+        },
+        {
+          "id": "c",
+          "text": "Cronos"
+        },
+        {
+          "id": "d",
+          "text": "The Orphanage"
+        },
+        {
+          "id": "e",
+          "text": "Mama"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Pan's Labyrinth.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Pan's_Labyrinth"
+    },
+    {
+      "id": "movie-master-4",
+      "categoryId": "movie",
+      "subcategoryId": "movie-master",
+      "difficulty": "hard",
+      "question": "A 1979 film by Francis Ford Coppola, set during the Vietnam War and based on a novella by Conrad. Which is it?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Apocalypse Now"
+        },
+        {
+          "id": "b",
+          "text": "The Conversation"
+        },
+        {
+          "id": "c",
+          "text": "Platoon"
+        },
+        {
+          "id": "d",
+          "text": "Full Metal Jacket"
+        },
+        {
+          "id": "e",
+          "text": "The Deer Hunter"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Apocalypse Now.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Apocalypse_Now"
+    },
+    {
+      "id": "movie-master-5",
+      "categoryId": "movie",
+      "subcategoryId": "movie-master",
+      "difficulty": "hard",
+      "question": "A 2000 film by Wong Kar-wai, set in 1960s Hong Kong. Which is it?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "In the Mood for Love"
+        },
+        {
+          "id": "b",
+          "text": "Chungking Express"
+        },
+        {
+          "id": "c",
+          "text": "2046"
+        },
+        {
+          "id": "d",
+          "text": "Days of Being Wild"
+        },
+        {
+          "id": "e",
+          "text": "Happy Together"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "In the Mood for Love.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/In_the_Mood_for_Love"
+    },
+    {
+      "id": "movie-master-6",
+      "categoryId": "movie",
+      "subcategoryId": "movie-master",
+      "difficulty": "hard",
+      "question": "A 1948 film by Vittorio De Sica, set in postwar Rome, about a stolen bicycle. Which is it?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Bicycle Thieves"
+        },
+        {
+          "id": "b",
+          "text": "Umberto D."
+        },
+        {
+          "id": "c",
+          "text": "Rome, Open City"
+        },
+        {
+          "id": "d",
+          "text": "Shoeshine"
+        },
+        {
+          "id": "e",
+          "text": "La Strada"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Bicycle Thieves.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bicycle_Thieves"
+    },
+    {
+      "id": "stars-today-1",
+      "categoryId": "stars",
+      "subcategoryId": "stars-today",
+      "difficulty": "easy",
+      "question": "Which actor played Paul Atreides in Dune (2021)?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Timothée Chalamet"
+        },
+        {
+          "id": "b",
+          "text": "Austin Butler"
+        },
+        {
+          "id": "c",
+          "text": "Tom Holland"
+        },
+        {
+          "id": "d",
+          "text": "Ansel Elgort"
+        },
+        {
+          "id": "e",
+          "text": "Paul Mescal"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Chalamet plays Paul.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Timoth%C3%A9e_Chalamet"
+    },
+    {
+      "id": "stars-today-2",
+      "categoryId": "stars",
+      "subcategoryId": "stars-today",
+      "difficulty": "easy",
+      "question": "Which actress played Barbie in the 2023 film Barbie?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Margot Robbie"
+        },
+        {
+          "id": "b",
+          "text": "Emma Stone"
+        },
+        {
+          "id": "c",
+          "text": "Saoirse Ronan"
+        },
+        {
+          "id": "d",
+          "text": "Florence Pugh"
+        },
+        {
+          "id": "e",
+          "text": "Amy Adams"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Robbie played Barbie.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Barbie_(film)"
+    },
+    {
+      "id": "stars-today-3",
+      "categoryId": "stars",
+      "subcategoryId": "stars-today",
+      "difficulty": "easy",
+      "question": "Which actor played Spider-Man in Spider-Man: Homecoming?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Tom Holland"
+        },
+        {
+          "id": "b",
+          "text": "Andrew Garfield"
+        },
+        {
+          "id": "c",
+          "text": "Tobey Maguire"
+        },
+        {
+          "id": "d",
+          "text": "Jacob Batalon"
+        },
+        {
+          "id": "e",
+          "text": "Asa Butterfield"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Holland.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Tom_Holland"
+    },
+    {
+      "id": "stars-today-4",
+      "categoryId": "stars",
+      "subcategoryId": "stars-today",
+      "difficulty": "easy",
+      "question": "Which actress won an Oscar for La La Land?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Emma Stone"
+        },
+        {
+          "id": "b",
+          "text": "Jennifer Lawrence"
+        },
+        {
+          "id": "c",
+          "text": "Natalie Portman"
+        },
+        {
+          "id": "d",
+          "text": "Brie Larson"
+        },
+        {
+          "id": "e",
+          "text": "Amy Adams"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Stone won for La La Land.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Emma_Stone"
+    },
+    {
+      "id": "stars-today-5",
+      "categoryId": "stars",
+      "subcategoryId": "stars-today",
+      "difficulty": "easy",
+      "question": "Which actor starred as the title character in Oppenheimer?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Cillian Murphy"
+        },
+        {
+          "id": "b",
+          "text": "Robert Downey Jr."
+        },
+        {
+          "id": "c",
+          "text": "Matt Damon"
+        },
+        {
+          "id": "d",
+          "text": "Josh Hartnett"
+        },
+        {
+          "id": "e",
+          "text": "Ryan Gosling"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Murphy played Oppenheimer.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Oppenheimer_(film)"
+    },
+    {
+      "id": "stars-today-6",
+      "categoryId": "stars",
+      "subcategoryId": "stars-today",
+      "difficulty": "easy",
+      "question": "Which actress played Katniss Everdeen in The Hunger Games?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Jennifer Lawrence"
+        },
+        {
+          "id": "b",
+          "text": "Shailene Woodley"
+        },
+        {
+          "id": "c",
+          "text": "Kristen Stewart"
+        },
+        {
+          "id": "d",
+          "text": "Emma Watson"
+        },
+        {
+          "id": "e",
+          "text": "Hailee Steinfeld"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Lawrence.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Hunger_Games_(film)"
+    },
+    {
+      "id": "studio-stars-1",
+      "categoryId": "stars",
+      "subcategoryId": "studio-stars",
+      "difficulty": "easy",
+      "question": "Which actor, known for Casablanca and The Maltese Falcon, was nicknamed \"Bogie\"?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Humphrey Bogart"
+        },
+        {
+          "id": "b",
+          "text": "Cary Grant"
+        },
+        {
+          "id": "c",
+          "text": "James Cagney"
+        },
+        {
+          "id": "d",
+          "text": "Spencer Tracy"
+        },
+        {
+          "id": "e",
+          "text": "Errol Flynn"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Bogart.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Humphrey_Bogart"
+    },
+    {
+      "id": "studio-stars-2",
+      "categoryId": "stars",
+      "subcategoryId": "studio-stars",
+      "difficulty": "easy",
+      "question": "Which actress starred in Breakfast at Tiffany's?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Audrey Hepburn"
+        },
+        {
+          "id": "b",
+          "text": "Grace Kelly"
+        },
+        {
+          "id": "c",
+          "text": "Katharine Hepburn"
+        },
+        {
+          "id": "d",
+          "text": "Marilyn Monroe"
+        },
+        {
+          "id": "e",
+          "text": "Doris Day"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Audrey Hepburn.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Breakfast_at_Tiffany's_(film)"
+    },
+    {
+      "id": "studio-stars-3",
+      "categoryId": "stars",
+      "subcategoryId": "studio-stars",
+      "difficulty": "easy",
+      "question": "Which actress played Scarlett O'Hara in Gone with the Wind?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Vivien Leigh"
+        },
+        {
+          "id": "b",
+          "text": "Bette Davis"
+        },
+        {
+          "id": "c",
+          "text": "Olivia de Havilland"
+        },
+        {
+          "id": "d",
+          "text": "Joan Crawford"
+        },
+        {
+          "id": "e",
+          "text": "Ingrid Bergman"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Vivien Leigh.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Vivien_Leigh"
+    },
+    {
+      "id": "studio-stars-4",
+      "categoryId": "stars",
+      "subcategoryId": "studio-stars",
+      "difficulty": "easy",
+      "question": "Which actor was famous as the Tramp with bowler hat and cane?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Charlie Chaplin"
+        },
+        {
+          "id": "b",
+          "text": "Buster Keaton"
+        },
+        {
+          "id": "c",
+          "text": "Harold Lloyd"
+        },
+        {
+          "id": "d",
+          "text": "Stan Laurel"
+        },
+        {
+          "id": "e",
+          "text": "Groucho Marx"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Chaplin's Tramp.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Tramp"
+    },
+    {
+      "id": "studio-stars-5",
+      "categoryId": "stars",
+      "subcategoryId": "studio-stars",
+      "difficulty": "easy",
+      "question": "Who played the theatre star Margo Channing in All About Eve?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Bette Davis"
+        },
+        {
+          "id": "b",
+          "text": "Anne Baxter"
+        },
+        {
+          "id": "c",
+          "text": "Celeste Holm"
+        },
+        {
+          "id": "d",
+          "text": "Joan Crawford"
+        },
+        {
+          "id": "e",
+          "text": "Barbara Stanwyck"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Davis played Margo.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/All_About_Eve"
+    },
+    {
+      "id": "studio-stars-6",
+      "categoryId": "stars",
+      "subcategoryId": "studio-stars",
+      "difficulty": "easy",
+      "question": "Which actor starred in It's a Wonderful Life as George Bailey?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "James Stewart"
+        },
+        {
+          "id": "b",
+          "text": "Henry Fonda"
+        },
+        {
+          "id": "c",
+          "text": "Gary Cooper"
+        },
+        {
+          "id": "d",
+          "text": "Clark Gable"
+        },
+        {
+          "id": "e",
+          "text": "Gregory Peck"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Stewart played George.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/It's_a_Wonderful_Life"
+    },
+    {
+      "id": "voices-1",
+      "categoryId": "stars",
+      "subcategoryId": "voices",
+      "difficulty": "easy",
+      "question": "Who voiced Woody in the Toy Story films?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Tom Hanks"
+        },
+        {
+          "id": "b",
+          "text": "Tim Allen"
+        },
+        {
+          "id": "c",
+          "text": "Billy Crystal"
+        },
+        {
+          "id": "d",
+          "text": "John Goodman"
+        },
+        {
+          "id": "e",
+          "text": "Robin Williams"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Hanks.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Toy_Story"
+    },
+    {
+      "id": "voices-2",
+      "categoryId": "stars",
+      "subcategoryId": "voices",
+      "difficulty": "easy",
+      "question": "Who voiced the Genie in Disney's Aladdin (1992)?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Robin Williams"
+        },
+        {
+          "id": "b",
+          "text": "Billy Crystal"
+        },
+        {
+          "id": "c",
+          "text": "Eddie Murphy"
+        },
+        {
+          "id": "d",
+          "text": "Danny DeVito"
+        },
+        {
+          "id": "e",
+          "text": "Martin Short"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Williams.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Aladdin_(1992_Disney_film)"
+    },
+    {
+      "id": "voices-3",
+      "categoryId": "stars",
+      "subcategoryId": "voices",
+      "difficulty": "easy",
+      "question": "Who voiced Shrek in the film series?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Mike Myers"
+        },
+        {
+          "id": "b",
+          "text": "Eddie Murphy"
+        },
+        {
+          "id": "c",
+          "text": "Chris Farley"
+        },
+        {
+          "id": "d",
+          "text": "Jack Black"
+        },
+        {
+          "id": "e",
+          "text": "John Lithgow"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Myers.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Shrek"
+    },
+    {
+      "id": "voices-4",
+      "categoryId": "stars",
+      "subcategoryId": "voices",
+      "difficulty": "easy",
+      "question": "Who voiced Donkey in Shrek?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Eddie Murphy"
+        },
+        {
+          "id": "b",
+          "text": "Chris Rock"
+        },
+        {
+          "id": "c",
+          "text": "Mike Myers"
+        },
+        {
+          "id": "d",
+          "text": "Kevin Hart"
+        },
+        {
+          "id": "e",
+          "text": "Dave Chappelle"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Murphy.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Shrek"
+    },
+    {
+      "id": "voices-5",
+      "categoryId": "stars",
+      "subcategoryId": "voices",
+      "difficulty": "easy",
+      "question": "Who voiced Dory in Finding Nemo?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ellen DeGeneres"
+        },
+        {
+          "id": "b",
+          "text": "Joan Cusack"
+        },
+        {
+          "id": "c",
+          "text": "Amy Poehler"
+        },
+        {
+          "id": "d",
+          "text": "Kathy Najimy"
+        },
+        {
+          "id": "e",
+          "text": "Bonnie Hunt"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "DeGeneres.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Finding_Nemo"
+    },
+    {
+      "id": "voices-6",
+      "categoryId": "stars",
+      "subcategoryId": "voices",
+      "difficulty": "easy",
+      "question": "Who voiced Mufasa in the 1994 The Lion King?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "James Earl Jones"
+        },
+        {
+          "id": "b",
+          "text": "Jeremy Irons"
+        },
+        {
+          "id": "c",
+          "text": "Morgan Freeman"
+        },
+        {
+          "id": "d",
+          "text": "Laurence Fishburne"
+        },
+        {
+          "id": "e",
+          "text": "Keith David"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Jones.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Lion_King"
+    },
+    {
+      "id": "comedy-stars-1",
+      "categoryId": "stars",
+      "subcategoryId": "comedy-stars",
+      "difficulty": "medium",
+      "question": "Which comedian starred in Ace Ventura: Pet Detective and The Mask?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Jim Carrey"
+        },
+        {
+          "id": "b",
+          "text": "Adam Sandler"
+        },
+        {
+          "id": "c",
+          "text": "Will Ferrell"
+        },
+        {
+          "id": "d",
+          "text": "Steve Martin"
+        },
+        {
+          "id": "e",
+          "text": "Mike Myers"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Carrey.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Jim_Carrey"
+    },
+    {
+      "id": "comedy-stars-2",
+      "categoryId": "stars",
+      "subcategoryId": "comedy-stars",
+      "difficulty": "medium",
+      "question": "Which actress starred in Bridesmaids and Spy?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Melissa McCarthy"
+        },
+        {
+          "id": "b",
+          "text": "Kristen Wiig"
+        },
+        {
+          "id": "c",
+          "text": "Rebel Wilson"
+        },
+        {
+          "id": "d",
+          "text": "Tina Fey"
+        },
+        {
+          "id": "e",
+          "text": "Amy Schumer"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "McCarthy starred in Spy.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Melissa_McCarthy"
+    },
+    {
+      "id": "comedy-stars-3",
+      "categoryId": "stars",
+      "subcategoryId": "comedy-stars",
+      "difficulty": "medium",
+      "question": "Which actor starred in Mrs. Doubtfire as the title nanny?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Robin Williams"
+        },
+        {
+          "id": "b",
+          "text": "Tom Hanks"
+        },
+        {
+          "id": "c",
+          "text": "Dustin Hoffman"
+        },
+        {
+          "id": "d",
+          "text": "Steve Martin"
+        },
+        {
+          "id": "e",
+          "text": "Martin Lawrence"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Williams.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mrs._Doubtfire"
+    },
+    {
+      "id": "comedy-stars-4",
+      "categoryId": "stars",
+      "subcategoryId": "comedy-stars",
+      "difficulty": "medium",
+      "question": "Which actor co-wrote and starred as Austin Powers?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Mike Myers"
+        },
+        {
+          "id": "b",
+          "text": "Dana Carvey"
+        },
+        {
+          "id": "c",
+          "text": "Sacha Baron Cohen"
+        },
+        {
+          "id": "d",
+          "text": "Steve Coogan"
+        },
+        {
+          "id": "e",
+          "text": "Rowan Atkinson"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Myers.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Austin_Powers:_International_Man_of_Mystery"
+    },
+    {
+      "id": "comedy-stars-5",
+      "categoryId": "stars",
+      "subcategoryId": "comedy-stars",
+      "difficulty": "medium",
+      "question": "Which British actor played Mr. Bean in films and television?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Rowan Atkinson"
+        },
+        {
+          "id": "b",
+          "text": "John Cleese"
+        },
+        {
+          "id": "c",
+          "text": "Eric Idle"
+        },
+        {
+          "id": "d",
+          "text": "Peter Sellers"
+        },
+        {
+          "id": "e",
+          "text": "Hugh Laurie"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Atkinson.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Rowan_Atkinson"
+    },
+    {
+      "id": "comedy-stars-6",
+      "categoryId": "stars",
+      "subcategoryId": "comedy-stars",
+      "difficulty": "medium",
+      "question": "Who played Inspector Clouseau in The Pink Panther (1963)?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Peter Sellers"
+        },
+        {
+          "id": "b",
+          "text": "Steve Martin"
+        },
+        {
+          "id": "c",
+          "text": "Alan Arkin"
+        },
+        {
+          "id": "d",
+          "text": "Ted Wass"
+        },
+        {
+          "id": "e",
+          "text": "Roger Moore"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Sellers.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Peter_Sellers"
+    },
+    {
+      "id": "action-stars-1",
+      "categoryId": "stars",
+      "subcategoryId": "action-stars",
+      "difficulty": "medium",
+      "question": "Which Austrian-born actor played the title role in The Terminator?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Arnold Schwarzenegger"
+        },
+        {
+          "id": "b",
+          "text": "Sylvester Stallone"
+        },
+        {
+          "id": "c",
+          "text": "Jean-Claude Van Damme"
+        },
+        {
+          "id": "d",
+          "text": "Dolph Lundgren"
+        },
+        {
+          "id": "e",
+          "text": "Michael Biehn"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Schwarzenegger.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Terminator"
+    },
+    {
+      "id": "action-stars-2",
+      "categoryId": "stars",
+      "subcategoryId": "action-stars",
+      "difficulty": "medium",
+      "question": "Which martial artist starred in Enter the Dragon?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Bruce Lee"
+        },
+        {
+          "id": "b",
+          "text": "Jackie Chan"
+        },
+        {
+          "id": "c",
+          "text": "Jet Li"
+        },
+        {
+          "id": "d",
+          "text": "Chuck Norris"
+        },
+        {
+          "id": "e",
+          "text": "Sammo Hung"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Lee.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Enter_the_Dragon"
+    },
+    {
+      "id": "action-stars-3",
+      "categoryId": "stars",
+      "subcategoryId": "action-stars",
+      "difficulty": "medium",
+      "question": "Which actor plays John Wick?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Keanu Reeves"
+        },
+        {
+          "id": "b",
+          "text": "Vin Diesel"
+        },
+        {
+          "id": "c",
+          "text": "Jason Statham"
+        },
+        {
+          "id": "d",
+          "text": "Gerard Butler"
+        },
+        {
+          "id": "e",
+          "text": "Scott Adkins"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Reeves.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/John_Wick_(film)"
+    },
+    {
+      "id": "action-stars-4",
+      "categoryId": "stars",
+      "subcategoryId": "action-stars",
+      "difficulty": "medium",
+      "question": "Which actress played Ripley in the Alien films?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Sigourney Weaver"
+        },
+        {
+          "id": "b",
+          "text": "Linda Hamilton"
+        },
+        {
+          "id": "c",
+          "text": "Jamie Lee Curtis"
+        },
+        {
+          "id": "d",
+          "text": "Milla Jovovich"
+        },
+        {
+          "id": "e",
+          "text": "Carrie Fisher"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Weaver.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sigourney_Weaver"
+    },
+    {
+      "id": "action-stars-5",
+      "categoryId": "stars",
+      "subcategoryId": "action-stars",
+      "difficulty": "medium",
+      "question": "Which actor plays Ethan Hunt in the Mission: Impossible films?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Tom Cruise"
+        },
+        {
+          "id": "b",
+          "text": "Brad Pitt"
+        },
+        {
+          "id": "c",
+          "text": "Matt Damon"
+        },
+        {
+          "id": "d",
+          "text": "Daniel Craig"
+        },
+        {
+          "id": "e",
+          "text": "Jeremy Renner"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Cruise.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mission:_Impossible_(film)"
+    },
+    {
+      "id": "action-stars-6",
+      "categoryId": "stars",
+      "subcategoryId": "action-stars",
+      "difficulty": "medium",
+      "question": "Which actress played Furiosa in Mad Max: Fury Road?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Charlize Theron"
+        },
+        {
+          "id": "b",
+          "text": "Anya Taylor-Joy"
+        },
+        {
+          "id": "c",
+          "text": "Michelle Rodriguez"
+        },
+        {
+          "id": "d",
+          "text": "Uma Thurman"
+        },
+        {
+          "id": "e",
+          "text": "Zoe Saldaña"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Theron.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mad_Max:_Fury_Road"
+    },
+    {
+      "id": "world-cinema-1",
+      "categoryId": "stars",
+      "subcategoryId": "world-cinema",
+      "difficulty": "medium",
+      "question": "Which Indian actor, \"King Khan\", starred in Dilwale Dulhania Le Jayenge?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Shah Rukh Khan"
+        },
+        {
+          "id": "b",
+          "text": "Aamir Khan"
+        },
+        {
+          "id": "c",
+          "text": "Salman Khan"
+        },
+        {
+          "id": "d",
+          "text": "Hrithik Roshan"
+        },
+        {
+          "id": "e",
+          "text": "Amitabh Bachchan"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "SRK.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Dilwale_Dulhania_Le_Jayenge"
+    },
+    {
+      "id": "world-cinema-2",
+      "categoryId": "stars",
+      "subcategoryId": "world-cinema",
+      "difficulty": "medium",
+      "question": "Which Japanese actor starred in many of Kurosawa's films, including Yojimbo?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Toshiro Mifune"
+        },
+        {
+          "id": "b",
+          "text": "Takashi Shimura"
+        },
+        {
+          "id": "c",
+          "text": "Tatsuya Nakadai"
+        },
+        {
+          "id": "d",
+          "text": "Ken Watanabe"
+        },
+        {
+          "id": "e",
+          "text": "Chishū Ryū"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Mifune.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Toshiro_Mifune"
+    },
+    {
+      "id": "world-cinema-3",
+      "categoryId": "stars",
+      "subcategoryId": "world-cinema",
+      "difficulty": "medium",
+      "question": "Which Spanish actress won an Oscar for Vicky Cristina Barcelona?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Penélope Cruz"
+        },
+        {
+          "id": "b",
+          "text": "Paz Vega"
+        },
+        {
+          "id": "c",
+          "text": "Elena Anaya"
+        },
+        {
+          "id": "d",
+          "text": "Victoria Abril"
+        },
+        {
+          "id": "e",
+          "text": "Carmen Maura"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Cruz.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Pen%C3%A9lope_Cruz"
+    },
+    {
+      "id": "world-cinema-4",
+      "categoryId": "stars",
+      "subcategoryId": "world-cinema",
+      "difficulty": "medium",
+      "question": "Which French actress starred as Amélie?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Audrey Tautou"
+        },
+        {
+          "id": "b",
+          "text": "Marion Cotillard"
+        },
+        {
+          "id": "c",
+          "text": "Juliette Binoche"
+        },
+        {
+          "id": "d",
+          "text": "Sophie Marceau"
+        },
+        {
+          "id": "e",
+          "text": "Eva Green"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Tautou.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Audrey_Tautou"
+    },
+    {
+      "id": "world-cinema-5",
+      "categoryId": "stars",
+      "subcategoryId": "world-cinema",
+      "difficulty": "medium",
+      "question": "Which South Korean actor starred in Oldboy?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Choi Min-sik"
+        },
+        {
+          "id": "b",
+          "text": "Song Kang-ho"
+        },
+        {
+          "id": "c",
+          "text": "Lee Byung-hun"
+        },
+        {
+          "id": "d",
+          "text": "Ha Jung-woo"
+        },
+        {
+          "id": "e",
+          "text": "Gong Yoo"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Choi Min-sik.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Oldboy_(2003_film)"
+    },
+    {
+      "id": "world-cinema-6",
+      "categoryId": "stars",
+      "subcategoryId": "world-cinema",
+      "difficulty": "medium",
+      "question": "Which Italian actress won an Oscar for Two Women (1960)?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Sophia Loren"
+        },
+        {
+          "id": "b",
+          "text": "Gina Lollobrigida"
+        },
+        {
+          "id": "c",
+          "text": "Anna Magnani"
+        },
+        {
+          "id": "d",
+          "text": "Claudia Cardinale"
+        },
+        {
+          "id": "e",
+          "text": "Monica Vitti"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Loren.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Two_Women"
+    },
+    {
+      "id": "directors-1",
+      "categoryId": "stars",
+      "subcategoryId": "directors",
+      "difficulty": "hard",
+      "question": "Which actor directed Ordinary People, winning the Best Director Oscar?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Robert Redford"
+        },
+        {
+          "id": "b",
+          "text": "Warren Beatty"
+        },
+        {
+          "id": "c",
+          "text": "Clint Eastwood"
+        },
+        {
+          "id": "d",
+          "text": "Paul Newman"
+        },
+        {
+          "id": "e",
+          "text": "Kevin Costner"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Redford's debut.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ordinary_People"
+    },
+    {
+      "id": "directors-2",
+      "categoryId": "stars",
+      "subcategoryId": "directors",
+      "difficulty": "hard",
+      "question": "Who was the first woman to win the Best Director Oscar?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Kathryn Bigelow"
+        },
+        {
+          "id": "b",
+          "text": "Sofia Coppola"
+        },
+        {
+          "id": "c",
+          "text": "Jane Campion"
+        },
+        {
+          "id": "d",
+          "text": "Lina Wertmüller"
+        },
+        {
+          "id": "e",
+          "text": "Barbra Streisand"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Hurt Locker.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Kathryn_Bigelow"
+    },
+    {
+      "id": "directors-3",
+      "categoryId": "stars",
+      "subcategoryId": "directors",
+      "difficulty": "hard",
+      "question": "Which actor directed Reds (1981), winning Best Director?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Warren Beatty"
+        },
+        {
+          "id": "b",
+          "text": "Robert Redford"
+        },
+        {
+          "id": "c",
+          "text": "Dustin Hoffman"
+        },
+        {
+          "id": "d",
+          "text": "Jack Nicholson"
+        },
+        {
+          "id": "e",
+          "text": "Richard Attenborough"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Beatty.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Reds_(film)"
+    },
+    {
+      "id": "directors-4",
+      "categoryId": "stars",
+      "subcategoryId": "directors",
+      "difficulty": "hard",
+      "question": "Which actor directed the 1982 epic Gandhi?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Richard Attenborough"
+        },
+        {
+          "id": "b",
+          "text": "Ben Kingsley"
+        },
+        {
+          "id": "c",
+          "text": "Laurence Olivier"
+        },
+        {
+          "id": "d",
+          "text": "David Lean"
+        },
+        {
+          "id": "e",
+          "text": "John Mills"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Attenborough.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Gandhi_(film)"
+    },
+    {
+      "id": "directors-5",
+      "categoryId": "stars",
+      "subcategoryId": "directors",
+      "difficulty": "hard",
+      "question": "Which star of the silent era directed and starred in The General (1926)?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Buster Keaton"
+        },
+        {
+          "id": "b",
+          "text": "Charlie Chaplin"
+        },
+        {
+          "id": "c",
+          "text": "Harold Lloyd"
+        },
+        {
+          "id": "d",
+          "text": "Douglas Fairbanks"
+        },
+        {
+          "id": "e",
+          "text": "Harry Langdon"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Keaton co-directed.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_General_(1926_film)"
+    },
+    {
+      "id": "directors-6",
+      "categoryId": "stars",
+      "subcategoryId": "directors",
+      "difficulty": "hard",
+      "question": "Which actress directed the 1953 noir The Hitch-Hiker?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ida Lupino"
+        },
+        {
+          "id": "b",
+          "text": "Bette Davis"
+        },
+        {
+          "id": "c",
+          "text": "Joan Crawford"
+        },
+        {
+          "id": "d",
+          "text": "Lillian Gish"
+        },
+        {
+          "id": "e",
+          "text": "Mae West"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Lupino.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Hitch-Hiker"
+    },
+    {
+      "id": "singers-1",
+      "categoryId": "stars",
+      "subcategoryId": "singers",
+      "difficulty": "hard",
+      "question": "Who sang \"Moon River\" on screen in Breakfast at Tiffany's?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Audrey Hepburn"
+        },
+        {
+          "id": "b",
+          "text": "Julie Andrews"
+        },
+        {
+          "id": "c",
+          "text": "Andy Williams"
+        },
+        {
+          "id": "d",
+          "text": "Doris Day"
+        },
+        {
+          "id": "e",
+          "text": "Marni Nixon"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Hepburn sings it.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Moon_River"
+    },
+    {
+      "id": "singers-2",
+      "categoryId": "stars",
+      "subcategoryId": "singers",
+      "difficulty": "hard",
+      "question": "Which singer dubbed Audrey Hepburn's singing in My Fair Lady?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Marni Nixon"
+        },
+        {
+          "id": "b",
+          "text": "Julie Andrews"
+        },
+        {
+          "id": "c",
+          "text": "Kathryn Grayson"
+        },
+        {
+          "id": "d",
+          "text": "Jane Powell"
+        },
+        {
+          "id": "e",
+          "text": "Deborah Kerr"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Nixon.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Marni_Nixon"
+    },
+    {
+      "id": "singers-3",
+      "categoryId": "stars",
+      "subcategoryId": "singers",
+      "difficulty": "hard",
+      "question": "Which crooner won a supporting actor Oscar for From Here to Eternity?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Frank Sinatra"
+        },
+        {
+          "id": "b",
+          "text": "Bing Crosby"
+        },
+        {
+          "id": "c",
+          "text": "Dean Martin"
+        },
+        {
+          "id": "d",
+          "text": "Perry Como"
+        },
+        {
+          "id": "e",
+          "text": "Tony Bennett"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Sinatra.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/From_Here_to_Eternity"
+    },
+    {
+      "id": "singers-4",
+      "categoryId": "stars",
+      "subcategoryId": "singers",
+      "difficulty": "hard",
+      "question": "Which singer won a Best Actor Oscar for Going My Way (1944)?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Bing Crosby"
+        },
+        {
+          "id": "b",
+          "text": "Frank Sinatra"
+        },
+        {
+          "id": "c",
+          "text": "Fred Astaire"
+        },
+        {
+          "id": "d",
+          "text": "Mario Lanza"
+        },
+        {
+          "id": "e",
+          "text": "Al Jolson"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Crosby.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Going_My_Way"
+    },
+    {
+      "id": "singers-5",
+      "categoryId": "stars",
+      "subcategoryId": "singers",
+      "difficulty": "hard",
+      "question": "Which Icelandic singer starred in Dancer in the Dark?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Björk"
+        },
+        {
+          "id": "b",
+          "text": "Emilíana Torrini"
+        },
+        {
+          "id": "c",
+          "text": "Sóley"
+        },
+        {
+          "id": "d",
+          "text": "Jóhanna Guðrún"
+        },
+        {
+          "id": "e",
+          "text": "Ragga Gísla"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Björk.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Dancer_in_the_Dark"
+    },
+    {
+      "id": "singers-6",
+      "categoryId": "stars",
+      "subcategoryId": "singers",
+      "difficulty": "hard",
+      "question": "Which rapper starred in 8 Mile?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Eminem"
+        },
+        {
+          "id": "b",
+          "text": "50 Cent"
+        },
+        {
+          "id": "c",
+          "text": "Ice Cube"
+        },
+        {
+          "id": "d",
+          "text": "Ludacris"
+        },
+        {
+          "id": "e",
+          "text": "Mos Def"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Eminem.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/8_Mile"
+    },
+    {
+      "id": "award-winners-1",
+      "categoryId": "stars",
+      "subcategoryId": "award-winners",
+      "difficulty": "hard",
+      "question": "Who won the Best Actor Oscar for The Silence of the Lambs (at the 1992 ceremony)?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Anthony Hopkins"
+        },
+        {
+          "id": "b",
+          "text": "Scott Glenn"
+        },
+        {
+          "id": "c",
+          "text": "Nick Nolte"
+        },
+        {
+          "id": "d",
+          "text": "Robert De Niro"
+        },
+        {
+          "id": "e",
+          "text": "Warren Beatty"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Hopkins.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/64th_Academy_Awards"
+    },
+    {
+      "id": "award-winners-2",
+      "categoryId": "stars",
+      "subcategoryId": "award-winners",
+      "difficulty": "hard",
+      "question": "Who won the Best Actress Oscar for Fargo (1996)?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Frances McDormand"
+        },
+        {
+          "id": "b",
+          "text": "Brenda Blethyn"
+        },
+        {
+          "id": "c",
+          "text": "Diane Keaton"
+        },
+        {
+          "id": "d",
+          "text": "Kristin Scott Thomas"
+        },
+        {
+          "id": "e",
+          "text": "Emily Watson"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "McDormand.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/69th_Academy_Awards"
+    },
+    {
+      "id": "award-winners-3",
+      "categoryId": "stars",
+      "subcategoryId": "award-winners",
+      "difficulty": "hard",
+      "question": "Who won the Best Actor Oscar for Philadelphia (1993)?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Tom Hanks"
+        },
+        {
+          "id": "b",
+          "text": "Denzel Washington"
+        },
+        {
+          "id": "c",
+          "text": "Anthony Hopkins"
+        },
+        {
+          "id": "d",
+          "text": "Liam Neeson"
+        },
+        {
+          "id": "e",
+          "text": "Daniel Day-Lewis"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Hanks.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/66th_Academy_Awards"
+    },
+    {
+      "id": "award-winners-4",
+      "categoryId": "stars",
+      "subcategoryId": "award-winners",
+      "difficulty": "hard",
+      "question": "Who won the Best Actress Oscar for Monster (2003)?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Charlize Theron"
+        },
+        {
+          "id": "b",
+          "text": "Naomi Watts"
+        },
+        {
+          "id": "c",
+          "text": "Diane Keaton"
+        },
+        {
+          "id": "d",
+          "text": "Samantha Morton"
+        },
+        {
+          "id": "e",
+          "text": "Keisha Castle-Hughes"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Theron.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/76th_Academy_Awards"
+    },
+    {
+      "id": "award-winners-5",
+      "categoryId": "stars",
+      "subcategoryId": "award-winners",
+      "difficulty": "hard",
+      "question": "Who won the Best Supporting Actor Oscar for The Dark Knight (2008)?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Heath Ledger"
+        },
+        {
+          "id": "b",
+          "text": "Robert Downey Jr."
+        },
+        {
+          "id": "c",
+          "text": "Josh Brolin"
+        },
+        {
+          "id": "d",
+          "text": "Philip Seymour Hoffman"
+        },
+        {
+          "id": "e",
+          "text": "Michael Shannon"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Ledger, awarded posthumously.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/81st_Academy_Awards"
+    },
+    {
+      "id": "award-winners-6",
+      "categoryId": "stars",
+      "subcategoryId": "award-winners",
+      "difficulty": "hard",
+      "question": "Who won the Best Actress Oscar for Roman Holiday (1953)?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Audrey Hepburn"
+        },
+        {
+          "id": "b",
+          "text": "Deborah Kerr"
+        },
+        {
+          "id": "c",
+          "text": "Ava Gardner"
+        },
+        {
+          "id": "d",
+          "text": "Leslie Caron"
+        },
+        {
+          "id": "e",
+          "text": "Maggie McNamara"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Hepburn.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/26th_Academy_Awards"
+    },
+    {
+      "id": "animated-heroes-1",
+      "categoryId": "characters",
+      "subcategoryId": "animated-heroes",
+      "difficulty": "easy",
+      "question": "Which green ogre lives in a swamp and marries Princess Fiona?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Shrek"
+        },
+        {
+          "id": "b",
+          "text": "Fiona's father"
+        },
+        {
+          "id": "c",
+          "text": "Sulley"
+        },
+        {
+          "id": "d",
+          "text": "Mike"
+        },
+        {
+          "id": "e",
+          "text": "Grinch"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Shrek.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Shrek"
+    },
+    {
+      "id": "animated-heroes-2",
+      "categoryId": "characters",
+      "subcategoryId": "animated-heroes",
+      "difficulty": "easy",
+      "question": "Which panda becomes the Dragon Warrior?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Po"
+        },
+        {
+          "id": "b",
+          "text": "Shifu"
+        },
+        {
+          "id": "c",
+          "text": "Tai Lung"
+        },
+        {
+          "id": "d",
+          "text": "Bao"
+        },
+        {
+          "id": "e",
+          "text": "Gui"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Po.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Kung_Fu_Panda"
+    },
+    {
+      "id": "animated-heroes-3",
+      "categoryId": "characters",
+      "subcategoryId": "animated-heroes",
+      "difficulty": "easy",
+      "question": "Which robot is left on Earth to compact trash?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "WALL-E"
+        },
+        {
+          "id": "b",
+          "text": "EVE"
+        },
+        {
+          "id": "c",
+          "text": "Baymax"
+        },
+        {
+          "id": "d",
+          "text": "Bender"
+        },
+        {
+          "id": "e",
+          "text": "R2-D2"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "WALL-E.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/WALL-E"
+    },
+    {
+      "id": "animated-heroes-4",
+      "categoryId": "characters",
+      "subcategoryId": "animated-heroes",
+      "difficulty": "easy",
+      "question": "Which young mermaid trades her voice for legs?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ariel"
+        },
+        {
+          "id": "b",
+          "text": "Ursula"
+        },
+        {
+          "id": "c",
+          "text": "Moana"
+        },
+        {
+          "id": "d",
+          "text": "Melody"
+        },
+        {
+          "id": "e",
+          "text": "Luca"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Ariel.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(1989_film)"
+    },
+    {
+      "id": "animated-heroes-5",
+      "categoryId": "characters",
+      "subcategoryId": "animated-heroes",
+      "difficulty": "easy",
+      "question": "Which Polynesian girl sails to restore the heart of Te Fiti?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Moana"
+        },
+        {
+          "id": "b",
+          "text": "Lilo"
+        },
+        {
+          "id": "c",
+          "text": "Mulan"
+        },
+        {
+          "id": "d",
+          "text": "Raya"
+        },
+        {
+          "id": "e",
+          "text": "Kida"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Moana.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Moana_(2016_film)"
+    },
+    {
+      "id": "animated-heroes-6",
+      "categoryId": "characters",
+      "subcategoryId": "animated-heroes",
+      "difficulty": "easy",
+      "question": "Which young Viking befriends a dragon named Toothless?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Hiccup"
+        },
+        {
+          "id": "b",
+          "text": "Astrid"
+        },
+        {
+          "id": "c",
+          "text": "Snotlout"
+        },
+        {
+          "id": "d",
+          "text": "Fishlegs"
+        },
+        {
+          "id": "e",
+          "text": "Stoick"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Hiccup.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/How_to_Train_Your_Dragon_(film)"
+    },
+    {
+      "id": "villains-1",
+      "categoryId": "characters",
+      "subcategoryId": "villains",
+      "difficulty": "easy",
+      "question": "Which villain in Star Wars is Luke Skywalker's father?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Darth Vader"
+        },
+        {
+          "id": "b",
+          "text": "Emperor Palpatine"
+        },
+        {
+          "id": "c",
+          "text": "Darth Maul"
+        },
+        {
+          "id": "d",
+          "text": "Grand Moff Tarkin"
+        },
+        {
+          "id": "e",
+          "text": "Boba Fett"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Vader.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Darth_Vader"
+    },
+    {
+      "id": "villains-2",
+      "categoryId": "characters",
+      "subcategoryId": "villains",
+      "difficulty": "easy",
+      "question": "Which Disney villain wants a coat made of Dalmatian puppies?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Cruella de Vil"
+        },
+        {
+          "id": "b",
+          "text": "Maleficent"
+        },
+        {
+          "id": "c",
+          "text": "Ursula"
+        },
+        {
+          "id": "d",
+          "text": "Lady Tremaine"
+        },
+        {
+          "id": "e",
+          "text": "Yzma"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Cruella.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/One_Hundred_and_One_Dalmatians"
+    },
+    {
+      "id": "villains-3",
+      "categoryId": "characters",
+      "subcategoryId": "villains",
+      "difficulty": "easy",
+      "question": "In The Dark Knight, who is the Joker's great adversary?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Batman"
+        },
+        {
+          "id": "b",
+          "text": "Superman"
+        },
+        {
+          "id": "c",
+          "text": "Penguin"
+        },
+        {
+          "id": "d",
+          "text": "Two-Face"
+        },
+        {
+          "id": "e",
+          "text": "Riddler"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Joker's nemesis is Batman.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Dark_Knight"
+    },
+    {
+      "id": "villains-4",
+      "categoryId": "characters",
+      "subcategoryId": "villains",
+      "difficulty": "easy",
+      "question": "Which sea witch takes Ariel's voice?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ursula"
+        },
+        {
+          "id": "b",
+          "text": "Maleficent"
+        },
+        {
+          "id": "c",
+          "text": "Mother Gothel"
+        },
+        {
+          "id": "d",
+          "text": "Gaston"
+        },
+        {
+          "id": "e",
+          "text": "Hades"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Ursula.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ursula_(The_Little_Mermaid)"
+    },
+    {
+      "id": "villains-5",
+      "categoryId": "characters",
+      "subcategoryId": "villains",
+      "difficulty": "easy",
+      "question": "Which lion kills his brother Mufasa?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Scar"
+        },
+        {
+          "id": "b",
+          "text": "Shere Khan"
+        },
+        {
+          "id": "c",
+          "text": "Zira"
+        },
+        {
+          "id": "d",
+          "text": "Kovu"
+        },
+        {
+          "id": "e",
+          "text": "Nuka"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Scar.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Lion_King"
+    },
+    {
+      "id": "villains-6",
+      "categoryId": "characters",
+      "subcategoryId": "villains",
+      "difficulty": "easy",
+      "question": "Which Harry Potter villain is also called \"He Who Must Not Be Named\"?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Voldemort"
+        },
+        {
+          "id": "b",
+          "text": "Lucius Malfoy"
+        },
+        {
+          "id": "c",
+          "text": "Bellatrix"
+        },
+        {
+          "id": "d",
+          "text": "Snape"
+        },
+        {
+          "id": "e",
+          "text": "Grindelwald"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Voldemort.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Lord_Voldemort"
+    },
+    {
+      "id": "sidekicks-1",
+      "categoryId": "characters",
+      "subcategoryId": "sidekicks",
+      "difficulty": "easy",
+      "question": "What is the name of the gold droid who speaks millions of languages in Star Wars?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "C-3PO"
+        },
+        {
+          "id": "b",
+          "text": "R2-D2"
+        },
+        {
+          "id": "c",
+          "text": "BB-8"
+        },
+        {
+          "id": "d",
+          "text": "K-2SO"
+        },
+        {
+          "id": "e",
+          "text": "IG-11"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "C-3PO.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/C-3PO"
+    },
+    {
+      "id": "sidekicks-2",
+      "categoryId": "characters",
+      "subcategoryId": "sidekicks",
+      "difficulty": "easy",
+      "question": "Which donkey accompanies Shrek?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Donkey"
+        },
+        {
+          "id": "b",
+          "text": "Puss"
+        },
+        {
+          "id": "c",
+          "text": "Sven"
+        },
+        {
+          "id": "d",
+          "text": "Pascal"
+        },
+        {
+          "id": "e",
+          "text": "Mushu"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Donkey.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Shrek"
+    },
+    {
+      "id": "sidekicks-3",
+      "categoryId": "characters",
+      "subcategoryId": "sidekicks",
+      "difficulty": "easy",
+      "question": "What is the name of the reindeer in Frozen?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Sven"
+        },
+        {
+          "id": "b",
+          "text": "Olaf"
+        },
+        {
+          "id": "c",
+          "text": "Kristoff"
+        },
+        {
+          "id": "d",
+          "text": "Bruni"
+        },
+        {
+          "id": "e",
+          "text": "Rudolph"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Sven.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Frozen_(2013_film)"
+    },
+    {
+      "id": "sidekicks-4",
+      "categoryId": "characters",
+      "subcategoryId": "sidekicks",
+      "difficulty": "easy",
+      "question": "What is the name of Dorothy's little dog?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Toto"
+        },
+        {
+          "id": "b",
+          "text": "Lassie"
+        },
+        {
+          "id": "c",
+          "text": "Rin Tin Tin"
+        },
+        {
+          "id": "d",
+          "text": "Benji"
+        },
+        {
+          "id": "e",
+          "text": "Fang"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Toto.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Toto_(Oz)"
+    },
+    {
+      "id": "sidekicks-5",
+      "categoryId": "characters",
+      "subcategoryId": "sidekicks",
+      "difficulty": "easy",
+      "question": "Which small dragon guides Mulan?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Mushu"
+        },
+        {
+          "id": "b",
+          "text": "Sisu"
+        },
+        {
+          "id": "c",
+          "text": "Toothless"
+        },
+        {
+          "id": "d",
+          "text": "Draco"
+        },
+        {
+          "id": "e",
+          "text": "Haku"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Mushu.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mulan_(1998_film)"
+    },
+    {
+      "id": "sidekicks-6",
+      "categoryId": "characters",
+      "subcategoryId": "sidekicks",
+      "difficulty": "easy",
+      "question": "Which inflatable healthcare robot appears in Big Hero 6?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Baymax"
+        },
+        {
+          "id": "b",
+          "text": "WALL-E"
+        },
+        {
+          "id": "c",
+          "text": "Gort"
+        },
+        {
+          "id": "d",
+          "text": "Robby"
+        },
+        {
+          "id": "e",
+          "text": "Chappie"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Baymax.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Big_Hero_6_(film)"
+    },
+    {
+      "id": "adventure-heroes-1",
+      "categoryId": "characters",
+      "subcategoryId": "adventure-heroes",
+      "difficulty": "medium",
+      "question": "Which adventurer says \"It's not the years, honey, it's the mileage\"?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Indiana Jones"
+        },
+        {
+          "id": "b",
+          "text": "Han Solo"
+        },
+        {
+          "id": "c",
+          "text": "Rick O'Connell"
+        },
+        {
+          "id": "d",
+          "text": "Jack Colton"
+        },
+        {
+          "id": "e",
+          "text": "Nathan Drake"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Jones, in Raiders.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Indiana_Jones"
+    },
+    {
+      "id": "adventure-heroes-2",
+      "categoryId": "characters",
+      "subcategoryId": "adventure-heroes",
+      "difficulty": "medium",
+      "question": "Which pirate captain is played by Johnny Depp in Pirates of the Caribbean?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Jack Sparrow"
+        },
+        {
+          "id": "b",
+          "text": "Hector Barbossa"
+        },
+        {
+          "id": "c",
+          "text": "Davy Jones"
+        },
+        {
+          "id": "d",
+          "text": "Will Turner"
+        },
+        {
+          "id": "e",
+          "text": "Blackbeard"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Jack Sparrow.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Jack_Sparrow"
+    },
+    {
+      "id": "adventure-heroes-3",
+      "categoryId": "characters",
+      "subcategoryId": "adventure-heroes",
+      "difficulty": "medium",
+      "question": "Which British secret agent is code-named 007?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "James Bond"
+        },
+        {
+          "id": "b",
+          "text": "Jason Bourne"
+        },
+        {
+          "id": "c",
+          "text": "Ethan Hunt"
+        },
+        {
+          "id": "d",
+          "text": "Harry Palmer"
+        },
+        {
+          "id": "e",
+          "text": "Kingsman"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Bond.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/James_Bond"
+    },
+    {
+      "id": "adventure-heroes-4",
+      "categoryId": "characters",
+      "subcategoryId": "adventure-heroes",
+      "difficulty": "medium",
+      "question": "Which hobbit carries the One Ring to Mordor?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Frodo Baggins"
+        },
+        {
+          "id": "b",
+          "text": "Bilbo Baggins"
+        },
+        {
+          "id": "c",
+          "text": "Samwise Gamgee"
+        },
+        {
+          "id": "d",
+          "text": "Pippin"
+        },
+        {
+          "id": "e",
+          "text": "Merry"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Frodo.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Frodo_Baggins"
+    },
+    {
+      "id": "adventure-heroes-5",
+      "categoryId": "characters",
+      "subcategoryId": "adventure-heroes",
+      "difficulty": "medium",
+      "question": "Which hero wears a green hat and lives in Sherwood Forest?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Robin Hood"
+        },
+        {
+          "id": "b",
+          "text": "William Tell"
+        },
+        {
+          "id": "c",
+          "text": "Zorro"
+        },
+        {
+          "id": "d",
+          "text": "Peter Pan"
+        },
+        {
+          "id": "e",
+          "text": "Ivanhoe"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Robin Hood.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Robin_Hood"
+    },
+    {
+      "id": "adventure-heroes-6",
+      "categoryId": "characters",
+      "subcategoryId": "adventure-heroes",
+      "difficulty": "medium",
+      "question": "Which New York cop fights thieves at Nakatomi Plaza?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "John McClane"
+        },
+        {
+          "id": "b",
+          "text": "Martin Riggs"
+        },
+        {
+          "id": "c",
+          "text": "Harry Callahan"
+        },
+        {
+          "id": "d",
+          "text": "Axel Foley"
+        },
+        {
+          "id": "e",
+          "text": "Jack Traven"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "McClane, in Die Hard.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/John_McClane"
+    },
+    {
+      "id": "older-characters-1",
+      "categoryId": "characters",
+      "subcategoryId": "older-characters",
+      "difficulty": "medium",
+      "question": "Which motel owner is at the center of Psycho?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Norman Bates"
+        },
+        {
+          "id": "b",
+          "text": "Norman Osborn"
+        },
+        {
+          "id": "c",
+          "text": "Mitch Brenner"
+        },
+        {
+          "id": "d",
+          "text": "Scottie Ferguson"
+        },
+        {
+          "id": "e",
+          "text": "Sam Loomis"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Norman Bates.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Norman_Bates"
+    },
+    {
+      "id": "older-characters-2",
+      "categoryId": "characters",
+      "subcategoryId": "older-characters",
+      "difficulty": "medium",
+      "question": "Which Italian-American boxer is the hero of a 1976 film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Rocky Balboa"
+        },
+        {
+          "id": "b",
+          "text": "Jake LaMotta"
+        },
+        {
+          "id": "c",
+          "text": "Apollo Creed"
+        },
+        {
+          "id": "d",
+          "text": "Tommy Gunn"
+        },
+        {
+          "id": "e",
+          "text": "Vito Corleone"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Rocky.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Rocky_Balboa"
+    },
+    {
+      "id": "older-characters-3",
+      "categoryId": "characters",
+      "subcategoryId": "older-characters",
+      "difficulty": "medium",
+      "question": "Which computer says \"I'm sorry, Dave\"?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "HAL 9000"
+        },
+        {
+          "id": "b",
+          "text": "Skynet"
+        },
+        {
+          "id": "c",
+          "text": "Mother"
+        },
+        {
+          "id": "d",
+          "text": "Proteus"
+        },
+        {
+          "id": "e",
+          "text": "WOPR"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "HAL.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/HAL_9000"
+    },
+    {
+      "id": "older-characters-4",
+      "categoryId": "characters",
+      "subcategoryId": "older-characters",
+      "difficulty": "medium",
+      "question": "Who is the heroine of Breakfast at Tiffany's?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Holly Golightly"
+        },
+        {
+          "id": "b",
+          "text": "Sabrina Fairchild"
+        },
+        {
+          "id": "c",
+          "text": "Eliza Doolittle"
+        },
+        {
+          "id": "d",
+          "text": "Sugar Kane"
+        },
+        {
+          "id": "e",
+          "text": "Jo March"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Holly Golightly.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Holly_Golightly"
+    },
+    {
+      "id": "older-characters-5",
+      "categoryId": "characters",
+      "subcategoryId": "older-characters",
+      "difficulty": "medium",
+      "question": "Which character in Taxi Driver says \"You talkin' to me?\"",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Travis Bickle"
+        },
+        {
+          "id": "b",
+          "text": "Rupert Pupkin"
+        },
+        {
+          "id": "c",
+          "text": "Jimmy Doyle"
+        },
+        {
+          "id": "d",
+          "text": "Tony Montana"
+        },
+        {
+          "id": "e",
+          "text": "Frank Serpico"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Bickle.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Travis_Bickle"
+    },
+    {
+      "id": "older-characters-6",
+      "categoryId": "characters",
+      "subcategoryId": "older-characters",
+      "difficulty": "medium",
+      "question": "Which character says \"Frankly, my dear, I don't give a damn\"?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Rhett Butler"
+        },
+        {
+          "id": "b",
+          "text": "Ashley Wilkes"
+        },
+        {
+          "id": "c",
+          "text": "Rick Blaine"
+        },
+        {
+          "id": "d",
+          "text": "Sam Spade"
+        },
+        {
+          "id": "e",
+          "text": "Mr. Darcy"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Rhett Butler.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Rhett_Butler"
+    },
+    {
+      "id": "jobs-1",
+      "categoryId": "characters",
+      "subcategoryId": "jobs",
+      "difficulty": "medium",
+      "question": "What is Indiana Jones's day job?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Archaeology professor"
+        },
+        {
+          "id": "b",
+          "text": "Museum guard"
+        },
+        {
+          "id": "c",
+          "text": "Historian of art"
+        },
+        {
+          "id": "d",
+          "text": "Pilot"
+        },
+        {
+          "id": "e",
+          "text": "Explorer for hire"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "He teaches archaeology.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Indiana_Jones"
+    },
+    {
+      "id": "jobs-2",
+      "categoryId": "characters",
+      "subcategoryId": "jobs",
+      "difficulty": "medium",
+      "question": "What is Clarice Starling in The Silence of the Lambs?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "FBI trainee"
+        },
+        {
+          "id": "b",
+          "text": "Nurse"
+        },
+        {
+          "id": "c",
+          "text": "Police detective"
+        },
+        {
+          "id": "d",
+          "text": "Psychiatrist"
+        },
+        {
+          "id": "e",
+          "text": "Reporter"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "FBI trainee.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Clarice_Starling"
+    },
+    {
+      "id": "jobs-3",
+      "categoryId": "characters",
+      "subcategoryId": "jobs",
+      "difficulty": "medium",
+      "question": "What job does Travis Bickle take in Taxi Driver?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Taxi driver"
+        },
+        {
+          "id": "b",
+          "text": "Bus driver"
+        },
+        {
+          "id": "c",
+          "text": "Courier"
+        },
+        {
+          "id": "d",
+          "text": "Security guard"
+        },
+        {
+          "id": "e",
+          "text": "Mechanic"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "He drives a cab.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Taxi_Driver"
+    },
+    {
+      "id": "jobs-4",
+      "categoryId": "characters",
+      "subcategoryId": "jobs",
+      "difficulty": "medium",
+      "question": "What is Walter Neff's job in Double Indemnity?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Insurance salesman"
+        },
+        {
+          "id": "b",
+          "text": "Lawyer"
+        },
+        {
+          "id": "c",
+          "text": "Private detective"
+        },
+        {
+          "id": "d",
+          "text": "Banker"
+        },
+        {
+          "id": "e",
+          "text": "Newsman"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Neff sells insurance.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Double_Indemnity"
+    },
+    {
+      "id": "jobs-5",
+      "categoryId": "characters",
+      "subcategoryId": "jobs",
+      "difficulty": "medium",
+      "question": "What is Truman Burbank's job in The Truman Show?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Insurance salesman"
+        },
+        {
+          "id": "b",
+          "text": "Accountant"
+        },
+        {
+          "id": "c",
+          "text": "Radio host"
+        },
+        {
+          "id": "d",
+          "text": "Mailman"
+        },
+        {
+          "id": "e",
+          "text": "Car dealer"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "He sells insurance.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Truman_Show"
+    },
+    {
+      "id": "jobs-6",
+      "categoryId": "characters",
+      "subcategoryId": "jobs",
+      "difficulty": "medium",
+      "question": "In Legally Blonde, what does Elle Woods study at Harvard to become?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Lawyer"
+        },
+        {
+          "id": "b",
+          "text": "Doctor"
+        },
+        {
+          "id": "c",
+          "text": "Journalist"
+        },
+        {
+          "id": "d",
+          "text": "Professor"
+        },
+        {
+          "id": "e",
+          "text": "Senator"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "She enrolls at Harvard Law.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Legally_Blonde"
+    },
+    {
+      "id": "who-played-1",
+      "categoryId": "characters",
+      "subcategoryId": "who-played",
+      "difficulty": "hard",
+      "question": "Who played Norman Bates in Psycho (1960)?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Anthony Perkins"
+        },
+        {
+          "id": "b",
+          "text": "Vince Vaughn"
+        },
+        {
+          "id": "c",
+          "text": "John Gavin"
+        },
+        {
+          "id": "d",
+          "text": "Farley Granger"
+        },
+        {
+          "id": "e",
+          "text": "Martin Balsam"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Perkins.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Norman_Bates"
+    },
+    {
+      "id": "who-played-2",
+      "categoryId": "characters",
+      "subcategoryId": "who-played",
+      "difficulty": "hard",
+      "question": "Who voiced HAL 9000 in 2001: A Space Odyssey?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Douglas Rain"
+        },
+        {
+          "id": "b",
+          "text": "Martin Balsam"
+        },
+        {
+          "id": "c",
+          "text": "Keir Dullea"
+        },
+        {
+          "id": "d",
+          "text": "William Sylvester"
+        },
+        {
+          "id": "e",
+          "text": "James Earl Jones"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Rain.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/HAL_9000"
+    },
+    {
+      "id": "who-played-3",
+      "categoryId": "characters",
+      "subcategoryId": "who-played",
+      "difficulty": "hard",
+      "question": "Who played the replicant Roy Batty in Blade Runner?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Rutger Hauer"
+        },
+        {
+          "id": "b",
+          "text": "Edward James Olmos"
+        },
+        {
+          "id": "c",
+          "text": "M. Emmet Walsh"
+        },
+        {
+          "id": "d",
+          "text": "Brion James"
+        },
+        {
+          "id": "e",
+          "text": "William Sanderson"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Hauer.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Roy_Batty"
+    },
+    {
+      "id": "who-played-4",
+      "categoryId": "characters",
+      "subcategoryId": "who-played",
+      "difficulty": "hard",
+      "question": "Who played Nurse Ratched in One Flew Over the Cuckoo's Nest?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Louise Fletcher"
+        },
+        {
+          "id": "b",
+          "text": "Ellen Burstyn"
+        },
+        {
+          "id": "c",
+          "text": "Jane Fonda"
+        },
+        {
+          "id": "d",
+          "text": "Angela Lansbury"
+        },
+        {
+          "id": "e",
+          "text": "Anne Bancroft"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Fletcher.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Nurse_Ratched"
+    },
+    {
+      "id": "who-played-5",
+      "categoryId": "characters",
+      "subcategoryId": "who-played",
+      "difficulty": "hard",
+      "question": "Who played Harry Lime in The Third Man?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Orson Welles"
+        },
+        {
+          "id": "b",
+          "text": "Joseph Cotten"
+        },
+        {
+          "id": "c",
+          "text": "Trevor Howard"
+        },
+        {
+          "id": "d",
+          "text": "Claude Rains"
+        },
+        {
+          "id": "e",
+          "text": "James Mason"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Welles.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Third_Man"
+    },
+    {
+      "id": "who-played-6",
+      "categoryId": "characters",
+      "subcategoryId": "who-played",
+      "difficulty": "hard",
+      "question": "Who played Anton Chigurh in No Country for Old Men?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Javier Bardem"
+        },
+        {
+          "id": "b",
+          "text": "Josh Brolin"
+        },
+        {
+          "id": "c",
+          "text": "Tommy Lee Jones"
+        },
+        {
+          "id": "d",
+          "text": "Woody Harrelson"
+        },
+        {
+          "id": "e",
+          "text": "Benicio del Toro"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Bardem.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Anton_Chigurh"
+    },
+    {
+      "id": "families-1",
+      "categoryId": "characters",
+      "subcategoryId": "families",
+      "difficulty": "hard",
+      "question": "In The Godfather, what is the name of Michael's first wife, whom he marries in Sicily?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Apollonia"
+        },
+        {
+          "id": "b",
+          "text": "Kay"
+        },
+        {
+          "id": "c",
+          "text": "Connie"
+        },
+        {
+          "id": "d",
+          "text": "Sandra"
+        },
+        {
+          "id": "e",
+          "text": "Lucia"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Apollonia Vitelli.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Apollonia_Vitelli-Corleone"
+    },
+    {
+      "id": "families-2",
+      "categoryId": "characters",
+      "subcategoryId": "families",
+      "difficulty": "hard",
+      "question": "In It's a Wonderful Life, what is the name of George Bailey's wife?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Mary"
+        },
+        {
+          "id": "b",
+          "text": "Violet"
+        },
+        {
+          "id": "c",
+          "text": "Ruth"
+        },
+        {
+          "id": "d",
+          "text": "Millie"
+        },
+        {
+          "id": "e",
+          "text": "Janie"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Mary Hatch.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/It's_a_Wonderful_Life"
+    },
+    {
+      "id": "families-3",
+      "categoryId": "characters",
+      "subcategoryId": "families",
+      "difficulty": "hard",
+      "question": "In Pixar's Up, what was the name of Carl's late wife?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ellie"
+        },
+        {
+          "id": "b",
+          "text": "Edna"
+        },
+        {
+          "id": "c",
+          "text": "Bonnie"
+        },
+        {
+          "id": "d",
+          "text": "Sally"
+        },
+        {
+          "id": "e",
+          "text": "Anna"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Ellie.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Up_(2009_film)"
+    },
+    {
+      "id": "families-4",
+      "categoryId": "characters",
+      "subcategoryId": "families",
+      "difficulty": "hard",
+      "question": "In The Royal Tenenbaums, what is the first name of the family patriarch?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Royal"
+        },
+        {
+          "id": "b",
+          "text": "Chas"
+        },
+        {
+          "id": "c",
+          "text": "Richie"
+        },
+        {
+          "id": "d",
+          "text": "Eli"
+        },
+        {
+          "id": "e",
+          "text": "Raleigh"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Royal Tenenbaum.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Royal_Tenenbaums"
+    },
+    {
+      "id": "families-5",
+      "categoryId": "characters",
+      "subcategoryId": "families",
+      "difficulty": "hard",
+      "question": "In Rain Man, what is the name of Raymond's brother, played by Tom Cruise?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Charlie"
+        },
+        {
+          "id": "b",
+          "text": "Danny"
+        },
+        {
+          "id": "c",
+          "text": "Frankie"
+        },
+        {
+          "id": "d",
+          "text": "Joel"
+        },
+        {
+          "id": "e",
+          "text": "Vincent"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Charlie Babbitt.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Rain_Man"
+    },
+    {
+      "id": "families-6",
+      "categoryId": "characters",
+      "subcategoryId": "families",
+      "difficulty": "hard",
+      "question": "In Stand by Me, which friend does the narrator recall as their leader, played by River Phoenix?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Chris Chambers"
+        },
+        {
+          "id": "b",
+          "text": "Teddy Duchamp"
+        },
+        {
+          "id": "c",
+          "text": "Vern Tessio"
+        },
+        {
+          "id": "d",
+          "text": "Ace Merrill"
+        },
+        {
+          "id": "e",
+          "text": "Gordie Lachance"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Chris.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Stand_by_Me_(film)"
+    },
+    {
+      "id": "back-story-1",
+      "categoryId": "characters",
+      "subcategoryId": "back-story",
+      "difficulty": "hard",
+      "question": "Which motel keeper preserved his mother's body and spoke in her voice?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Norman Bates"
+        },
+        {
+          "id": "b",
+          "text": "Buffalo Bill"
+        },
+        {
+          "id": "c",
+          "text": "Mark Lewis"
+        },
+        {
+          "id": "d",
+          "text": "Frank Zito"
+        },
+        {
+          "id": "e",
+          "text": "Leatherface"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Psycho.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Psycho_(1960_film)"
+    },
+    {
+      "id": "back-story-2",
+      "categoryId": "characters",
+      "subcategoryId": "back-story",
+      "difficulty": "hard",
+      "question": "Which character was a Vietnam veteran working nights as a cabbie, keeping a diary?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Travis Bickle"
+        },
+        {
+          "id": "b",
+          "text": "John Rambo"
+        },
+        {
+          "id": "c",
+          "text": "Nick Chevotarevich"
+        },
+        {
+          "id": "d",
+          "text": "Captain Willard"
+        },
+        {
+          "id": "e",
+          "text": "Frank Serpico"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Travis.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Taxi_Driver"
+    },
+    {
+      "id": "back-story-3",
+      "categoryId": "characters",
+      "subcategoryId": "back-story",
+      "difficulty": "hard",
+      "question": "Which character, born Oswald Cobblepot, was abandoned by his parents and raised in a sewer in Batman Returns?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The Penguin"
+        },
+        {
+          "id": "b",
+          "text": "The Riddler"
+        },
+        {
+          "id": "c",
+          "text": "Killer Croc"
+        },
+        {
+          "id": "d",
+          "text": "Max Shreck"
+        },
+        {
+          "id": "e",
+          "text": "The Scarecrow"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Penguin.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Batman_Returns"
+    },
+    {
+      "id": "back-story-4",
+      "categoryId": "characters",
+      "subcategoryId": "back-story",
+      "difficulty": "hard",
+      "question": "Which Holocaust survivor becomes the mutant Magneto?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Erik Lehnsherr"
+        },
+        {
+          "id": "b",
+          "text": "Charles Xavier"
+        },
+        {
+          "id": "c",
+          "text": "Kurt Wagner"
+        },
+        {
+          "id": "d",
+          "text": "Victor Creed"
+        },
+        {
+          "id": "e",
+          "text": "Sebastian Shaw"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Magneto.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Magneto_(Marvel_Comics)"
+    },
+    {
+      "id": "back-story-5",
+      "categoryId": "characters",
+      "subcategoryId": "back-story",
+      "difficulty": "hard",
+      "question": "Which character, a former replicant hunter, is brought out of retirement in 2019 Los Angeles?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Rick Deckard"
+        },
+        {
+          "id": "b",
+          "text": "Roy Batty"
+        },
+        {
+          "id": "c",
+          "text": "Gaff"
+        },
+        {
+          "id": "d",
+          "text": "J.F. Sebastian"
+        },
+        {
+          "id": "e",
+          "text": "Holden"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Deckard.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Rick_Deckard"
+    },
+    {
+      "id": "back-story-6",
+      "categoryId": "characters",
+      "subcategoryId": "back-story",
+      "difficulty": "hard",
+      "question": "Which character was once Tom Marvolo Riddle?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Voldemort"
+        },
+        {
+          "id": "b",
+          "text": "Grindelwald"
+        },
+        {
+          "id": "c",
+          "text": "Snape"
+        },
+        {
+          "id": "d",
+          "text": "Sirius Black"
+        },
+        {
+          "id": "e",
+          "text": "Peter Pettigrew"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Voldemort.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Lord_Voldemort"
+    },
+    {
+      "id": "objects-1",
+      "categoryId": "places",
+      "subcategoryId": "objects",
+      "difficulty": "easy",
+      "question": "What glowing object does the plot of Raiders of the Lost Ark chase?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ark of the Covenant"
+        },
+        {
+          "id": "b",
+          "text": "Holy Grail"
+        },
+        {
+          "id": "c",
+          "text": "Sankara stones"
+        },
+        {
+          "id": "d",
+          "text": "Crystal skull"
+        },
+        {
+          "id": "e",
+          "text": "Staff of Ra"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Ark.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Raiders_of_the_Lost_Ark"
+    },
+    {
+      "id": "objects-2",
+      "categoryId": "places",
+      "subcategoryId": "objects",
+      "difficulty": "easy",
+      "question": "What object is Excalibur?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A sword"
+        },
+        {
+          "id": "b",
+          "text": "A ring"
+        },
+        {
+          "id": "c",
+          "text": "A cup"
+        },
+        {
+          "id": "d",
+          "text": "A crown"
+        },
+        {
+          "id": "e",
+          "text": "A shield"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A sword.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Excalibur"
+    },
+    {
+      "id": "objects-3",
+      "categoryId": "places",
+      "subcategoryId": "objects",
+      "difficulty": "easy",
+      "question": "What must be destroyed in Mount Doom?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The One Ring"
+        },
+        {
+          "id": "b",
+          "text": "A sword"
+        },
+        {
+          "id": "c",
+          "text": "A stone"
+        },
+        {
+          "id": "d",
+          "text": "A crown"
+        },
+        {
+          "id": "e",
+          "text": "A book"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The One Ring.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/One_Ring"
+    },
+    {
+      "id": "objects-4",
+      "categoryId": "places",
+      "subcategoryId": "objects",
+      "difficulty": "easy",
+      "question": "What is the sought-after statuette in The Maltese Falcon?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A falcon"
+        },
+        {
+          "id": "b",
+          "text": "An eagle"
+        },
+        {
+          "id": "c",
+          "text": "A raven"
+        },
+        {
+          "id": "d",
+          "text": "An owl"
+        },
+        {
+          "id": "e",
+          "text": "A cat"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A bird statuette.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Maltese_Falcon_(1941_film)"
+    },
+    {
+      "id": "objects-5",
+      "categoryId": "places",
+      "subcategoryId": "objects",
+      "difficulty": "easy",
+      "question": "What is the name of the child's sled in Citizen Kane?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Rosebud"
+        },
+        {
+          "id": "b",
+          "text": "Snowbird"
+        },
+        {
+          "id": "c",
+          "text": "Lucky"
+        },
+        {
+          "id": "d",
+          "text": "Silver Streak"
+        },
+        {
+          "id": "e",
+          "text": "Junior"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Rosebud.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Citizen_Kane"
+    },
+    {
+      "id": "objects-6",
+      "categoryId": "places",
+      "subcategoryId": "objects",
+      "difficulty": "easy",
+      "question": "What weapon does a Jedi carry?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Lightsaber"
+        },
+        {
+          "id": "b",
+          "text": "Blaster"
+        },
+        {
+          "id": "c",
+          "text": "Bowcaster"
+        },
+        {
+          "id": "d",
+          "text": "Laser sword gun"
+        },
+        {
+          "id": "e",
+          "text": "Electrostaff"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The lightsaber.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Lightsaber"
+    },
+    {
+      "id": "vehicles-1",
+      "categoryId": "places",
+      "subcategoryId": "vehicles",
+      "difficulty": "easy",
+      "question": "What make of car is the time machine in Back to the Future?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "DeLorean"
+        },
+        {
+          "id": "b",
+          "text": "Ferrari"
+        },
+        {
+          "id": "c",
+          "text": "Porsche"
+        },
+        {
+          "id": "d",
+          "text": "Lamborghini"
+        },
+        {
+          "id": "e",
+          "text": "Mustang"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A DeLorean.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/DeLorean_time_machine"
+    },
+    {
+      "id": "vehicles-2",
+      "categoryId": "places",
+      "subcategoryId": "vehicles",
+      "difficulty": "easy",
+      "question": "What is the name of Han Solo's ship?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Millennium Falcon"
+        },
+        {
+          "id": "b",
+          "text": "Slave I"
+        },
+        {
+          "id": "c",
+          "text": "Tantive IV"
+        },
+        {
+          "id": "d",
+          "text": "Executor"
+        },
+        {
+          "id": "e",
+          "text": "Ghost"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Millennium Falcon.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Millennium_Falcon"
+    },
+    {
+      "id": "vehicles-3",
+      "categoryId": "places",
+      "subcategoryId": "vehicles",
+      "difficulty": "easy",
+      "question": "Which car is James Bond's famous one in Goldfinger?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Aston Martin DB5"
+        },
+        {
+          "id": "b",
+          "text": "Lotus Esprit"
+        },
+        {
+          "id": "c",
+          "text": "Bentley"
+        },
+        {
+          "id": "d",
+          "text": "Jaguar E-Type"
+        },
+        {
+          "id": "e",
+          "text": "BMW Z3"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The DB5.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Aston_Martin_DB5"
+    },
+    {
+      "id": "vehicles-4",
+      "categoryId": "places",
+      "subcategoryId": "vehicles",
+      "difficulty": "easy",
+      "question": "What is the name of the submarine in Twenty Thousand Leagues Under the Sea?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Nautilus"
+        },
+        {
+          "id": "b",
+          "text": "Seaview"
+        },
+        {
+          "id": "c",
+          "text": "Red October"
+        },
+        {
+          "id": "d",
+          "text": "Proteus"
+        },
+        {
+          "id": "e",
+          "text": "Triton"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Nautilus.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Nautilus_(fictional_submarine)"
+    },
+    {
+      "id": "vehicles-5",
+      "categoryId": "places",
+      "subcategoryId": "vehicles",
+      "difficulty": "easy",
+      "question": "What is the name of the vehicle the Ghostbusters drive?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ecto-1"
+        },
+        {
+          "id": "b",
+          "text": "Mystery Machine"
+        },
+        {
+          "id": "c",
+          "text": "KITT"
+        },
+        {
+          "id": "d",
+          "text": "Herbie"
+        },
+        {
+          "id": "e",
+          "text": "Bumblebee"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Ecto-1.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ecto-1"
+    },
+    {
+      "id": "vehicles-6",
+      "categoryId": "places",
+      "subcategoryId": "vehicles",
+      "difficulty": "easy",
+      "question": "What is the name of the living Volkswagen Beetle in The Love Bug?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Herbie"
+        },
+        {
+          "id": "b",
+          "text": "Bumblebee"
+        },
+        {
+          "id": "c",
+          "text": "Lightning"
+        },
+        {
+          "id": "d",
+          "text": "Christine"
+        },
+        {
+          "id": "e",
+          "text": "Benny"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Herbie.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Herbie"
+    },
+    {
+      "id": "costumes-1",
+      "categoryId": "places",
+      "subcategoryId": "costumes",
+      "difficulty": "easy",
+      "question": "What hockey mask wearing killer appears in Friday the 13th sequels?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Jason Voorhees"
+        },
+        {
+          "id": "b",
+          "text": "Michael Myers"
+        },
+        {
+          "id": "c",
+          "text": "Freddy Krueger"
+        },
+        {
+          "id": "d",
+          "text": "Leatherface"
+        },
+        {
+          "id": "e",
+          "text": "Ghostface"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Jason.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Jason_Voorhees"
+    },
+    {
+      "id": "costumes-2",
+      "categoryId": "places",
+      "subcategoryId": "costumes",
+      "difficulty": "easy",
+      "question": "What shoes does Dorothy wear in the 1939 film The Wizard of Oz?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ruby slippers"
+        },
+        {
+          "id": "b",
+          "text": "Silver slippers"
+        },
+        {
+          "id": "c",
+          "text": "Glass slippers"
+        },
+        {
+          "id": "d",
+          "text": "Red boots"
+        },
+        {
+          "id": "e",
+          "text": "Golden sandals"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Ruby in the film.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ruby_slippers"
+    },
+    {
+      "id": "costumes-3",
+      "categoryId": "places",
+      "subcategoryId": "costumes",
+      "difficulty": "easy",
+      "question": "What colour is the dress Marilyn Monroe wears over a subway grate in The Seven Year Itch?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "White"
+        },
+        {
+          "id": "b",
+          "text": "Red"
+        },
+        {
+          "id": "c",
+          "text": "Gold"
+        },
+        {
+          "id": "d",
+          "text": "Black"
+        },
+        {
+          "id": "e",
+          "text": "Pink"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "White.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/White_dress_of_Marilyn_Monroe"
+    },
+    {
+      "id": "costumes-4",
+      "categoryId": "places",
+      "subcategoryId": "costumes",
+      "difficulty": "easy",
+      "question": "Who wears a black helmet and breathing suit in Star Wars?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Darth Vader"
+        },
+        {
+          "id": "b",
+          "text": "Boba Fett"
+        },
+        {
+          "id": "c",
+          "text": "Kylo Ren"
+        },
+        {
+          "id": "d",
+          "text": "Captain Phasma"
+        },
+        {
+          "id": "e",
+          "text": "Emperor Palpatine"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Vader.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Darth_Vader"
+    },
+    {
+      "id": "costumes-5",
+      "categoryId": "places",
+      "subcategoryId": "costumes",
+      "difficulty": "easy",
+      "question": "Which slasher in Scream wears a ghost-faced mask?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ghostface"
+        },
+        {
+          "id": "b",
+          "text": "Jason"
+        },
+        {
+          "id": "c",
+          "text": "Michael Myers"
+        },
+        {
+          "id": "d",
+          "text": "Leatherface"
+        },
+        {
+          "id": "e",
+          "text": "Jigsaw"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Ghostface.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ghostface_(identity)"
+    },
+    {
+      "id": "costumes-6",
+      "categoryId": "places",
+      "subcategoryId": "costumes",
+      "difficulty": "easy",
+      "question": "Which hero wears a fedora and leather jacket with a bullwhip?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Indiana Jones"
+        },
+        {
+          "id": "b",
+          "text": "Zorro"
+        },
+        {
+          "id": "c",
+          "text": "Allan Quatermain"
+        },
+        {
+          "id": "d",
+          "text": "The Rocketeer"
+        },
+        {
+          "id": "e",
+          "text": "Dick Tracy"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Jones.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Indiana_Jones"
+    },
+    {
+      "id": "made-up-places-1",
+      "categoryId": "places",
+      "subcategoryId": "made-up-places",
+      "difficulty": "medium",
+      "question": "What is the name of the fictional African nation in Black Panther?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Wakanda"
+        },
+        {
+          "id": "b",
+          "text": "Genovia"
+        },
+        {
+          "id": "c",
+          "text": "Zamunda"
+        },
+        {
+          "id": "d",
+          "text": "Latveria"
+        },
+        {
+          "id": "e",
+          "text": "Sokovia"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Wakanda.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Wakanda"
+    },
+    {
+      "id": "made-up-places-2",
+      "categoryId": "places",
+      "subcategoryId": "made-up-places",
+      "difficulty": "medium",
+      "question": "What is the home of the hobbits in Middle-earth called?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The Shire"
+        },
+        {
+          "id": "b",
+          "text": "Rohan"
+        },
+        {
+          "id": "c",
+          "text": "Gondor"
+        },
+        {
+          "id": "d",
+          "text": "Rivendell"
+        },
+        {
+          "id": "e",
+          "text": "Mordor"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Shire.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Shire_(Middle-earth)"
+    },
+    {
+      "id": "made-up-places-3",
+      "categoryId": "places",
+      "subcategoryId": "made-up-places",
+      "difficulty": "medium",
+      "question": "What is the city of the Wizard in Oz?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Emerald City"
+        },
+        {
+          "id": "b",
+          "text": "Crystal City"
+        },
+        {
+          "id": "c",
+          "text": "Golden Town"
+        },
+        {
+          "id": "d",
+          "text": "Ruby City"
+        },
+        {
+          "id": "e",
+          "text": "Munchkinland"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Emerald City.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Emerald_City"
+    },
+    {
+      "id": "made-up-places-4",
+      "categoryId": "places",
+      "subcategoryId": "made-up-places",
+      "difficulty": "medium",
+      "question": "What is the African kingdom in Coming to America?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Zamunda"
+        },
+        {
+          "id": "b",
+          "text": "Wakanda"
+        },
+        {
+          "id": "c",
+          "text": "Genovia"
+        },
+        {
+          "id": "d",
+          "text": "Nambutu"
+        },
+        {
+          "id": "e",
+          "text": "Kahndaq"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Zamunda.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Coming_to_America"
+    },
+    {
+      "id": "made-up-places-5",
+      "categoryId": "places",
+      "subcategoryId": "made-up-places",
+      "difficulty": "medium",
+      "question": "What small principality do the Princess Diaries films take place in?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Genovia"
+        },
+        {
+          "id": "b",
+          "text": "Aldovia"
+        },
+        {
+          "id": "c",
+          "text": "Belgravia"
+        },
+        {
+          "id": "d",
+          "text": "Sokovia"
+        },
+        {
+          "id": "e",
+          "text": "Latveria"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Genovia.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Princess_Diaries_(film)"
+    },
+    {
+      "id": "made-up-places-6",
+      "categoryId": "places",
+      "subcategoryId": "made-up-places",
+      "difficulty": "medium",
+      "question": "What is the desert planet in Dune?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Arrakis"
+        },
+        {
+          "id": "b",
+          "text": "Tatooine"
+        },
+        {
+          "id": "c",
+          "text": "Caladan"
+        },
+        {
+          "id": "d",
+          "text": "Giedi Prime"
+        },
+        {
+          "id": "e",
+          "text": "Vulcan"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Arrakis.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Arrakis"
+    },
+    {
+      "id": "animated-worlds-1",
+      "categoryId": "places",
+      "subcategoryId": "animated-worlds",
+      "difficulty": "medium",
+      "question": "In which fictional city do Monsters, Inc. employees work?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Monstropolis"
+        },
+        {
+          "id": "b",
+          "text": "Zootopia"
+        },
+        {
+          "id": "c",
+          "text": "Metroville"
+        },
+        {
+          "id": "d",
+          "text": "Municiburg"
+        },
+        {
+          "id": "e",
+          "text": "Radiator Springs"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Monstropolis.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Monsters,_Inc."
+    },
+    {
+      "id": "animated-worlds-2",
+      "categoryId": "places",
+      "subcategoryId": "animated-worlds",
+      "difficulty": "medium",
+      "question": "What is the name of the mammal city where Judy Hopps works?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Zootopia"
+        },
+        {
+          "id": "b",
+          "text": "Monstropolis"
+        },
+        {
+          "id": "c",
+          "text": "New Quahog"
+        },
+        {
+          "id": "d",
+          "text": "Animalia"
+        },
+        {
+          "id": "e",
+          "text": "Furrytown"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Zootopia.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Zootopia"
+    },
+    {
+      "id": "animated-worlds-3",
+      "categoryId": "places",
+      "subcategoryId": "animated-worlds",
+      "difficulty": "medium",
+      "question": "In Cars, what is the small town on Route 66 called?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Radiator Springs"
+        },
+        {
+          "id": "b",
+          "text": "Ornament Valley"
+        },
+        {
+          "id": "c",
+          "text": "Tailfin Pass"
+        },
+        {
+          "id": "d",
+          "text": "Carburetor County"
+        },
+        {
+          "id": "e",
+          "text": "Gasprin City"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Radiator Springs.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Cars_(film)"
+    },
+    {
+      "id": "animated-worlds-4",
+      "categoryId": "places",
+      "subcategoryId": "animated-worlds",
+      "difficulty": "medium",
+      "question": "In Toy Story 3, what is the name of the daycare the toys are sent to?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Sunnyside"
+        },
+        {
+          "id": "b",
+          "text": "Pizza Planet"
+        },
+        {
+          "id": "c",
+          "text": "Little Feet"
+        },
+        {
+          "id": "d",
+          "text": "Butterfly"
+        },
+        {
+          "id": "e",
+          "text": "Rainbow"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Sunnyside.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Toy_Story_3"
+    },
+    {
+      "id": "animated-worlds-5",
+      "categoryId": "places",
+      "subcategoryId": "animated-worlds",
+      "difficulty": "medium",
+      "question": "In Coco, what is the world where Miguel meets his ancestors?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Land of the Dead"
+        },
+        {
+          "id": "b",
+          "text": "Spirit World"
+        },
+        {
+          "id": "c",
+          "text": "Underworld"
+        },
+        {
+          "id": "d",
+          "text": "Elysium"
+        },
+        {
+          "id": "e",
+          "text": "Valhalla"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Land of the Dead.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Coco_(2017_film)"
+    },
+    {
+      "id": "animated-worlds-6",
+      "categoryId": "places",
+      "subcategoryId": "animated-worlds",
+      "difficulty": "medium",
+      "question": "In Aladdin, what is the name of the city?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Agrabah"
+        },
+        {
+          "id": "b",
+          "text": "Baghdad"
+        },
+        {
+          "id": "c",
+          "text": "Cairo"
+        },
+        {
+          "id": "d",
+          "text": "Arendelle"
+        },
+        {
+          "id": "e",
+          "text": "Corona"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Agrabah.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Aladdin_(1992_Disney_film)"
+    },
+    {
+      "id": "homes-1",
+      "categoryId": "places",
+      "subcategoryId": "homes",
+      "difficulty": "medium",
+      "question": "In Beauty and the Beast (1991), what is the name of the servant turned into a candelabrum?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Lumière"
+        },
+        {
+          "id": "b",
+          "text": "Cogsworth"
+        },
+        {
+          "id": "c",
+          "text": "Babette"
+        },
+        {
+          "id": "d",
+          "text": "Chip"
+        },
+        {
+          "id": "e",
+          "text": "Plumette"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Lumière is the candelabrum.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Beauty_and_the_Beast_(1991_film)"
+    },
+    {
+      "id": "homes-2",
+      "categoryId": "places",
+      "subcategoryId": "homes",
+      "difficulty": "medium",
+      "question": "What is the school Harry Potter attends?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Hogwarts"
+        },
+        {
+          "id": "b",
+          "text": "Beauxbatons"
+        },
+        {
+          "id": "c",
+          "text": "Durmstrang"
+        },
+        {
+          "id": "d",
+          "text": "Ilvermorny"
+        },
+        {
+          "id": "e",
+          "text": "Brakebills"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Hogwarts.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hogwarts"
+    },
+    {
+      "id": "homes-3",
+      "categoryId": "places",
+      "subcategoryId": "homes",
+      "difficulty": "medium",
+      "question": "What is the estate of Charles Foster Kane called?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Xanadu"
+        },
+        {
+          "id": "b",
+          "text": "Manderley"
+        },
+        {
+          "id": "c",
+          "text": "Tara"
+        },
+        {
+          "id": "d",
+          "text": "Thornfield"
+        },
+        {
+          "id": "e",
+          "text": "Pemberley"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Xanadu.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Citizen_Kane"
+    },
+    {
+      "id": "homes-4",
+      "categoryId": "places",
+      "subcategoryId": "homes",
+      "difficulty": "medium",
+      "question": "What is the plantation home in Gone with the Wind?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Tara"
+        },
+        {
+          "id": "b",
+          "text": "Twelve Oaks"
+        },
+        {
+          "id": "c",
+          "text": "Manderley"
+        },
+        {
+          "id": "d",
+          "text": "Belle Reve"
+        },
+        {
+          "id": "e",
+          "text": "Monticello"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Tara.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Gone_with_the_Wind_(film)"
+    },
+    {
+      "id": "homes-5",
+      "categoryId": "places",
+      "subcategoryId": "homes",
+      "difficulty": "medium",
+      "question": "What is the hotel in The Shining?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The Overlook"
+        },
+        {
+          "id": "b",
+          "text": "The Timberline"
+        },
+        {
+          "id": "c",
+          "text": "The Bates"
+        },
+        {
+          "id": "d",
+          "text": "The Grand Budapest"
+        },
+        {
+          "id": "e",
+          "text": "The Continental"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Overlook Hotel.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Shining_(film)"
+    },
+    {
+      "id": "homes-6",
+      "categoryId": "places",
+      "subcategoryId": "homes",
+      "difficulty": "medium",
+      "question": "What is the name of the house in Hitchcock's Rebecca?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Manderley"
+        },
+        {
+          "id": "b",
+          "text": "Xanadu"
+        },
+        {
+          "id": "c",
+          "text": "Tara"
+        },
+        {
+          "id": "d",
+          "text": "Howards End"
+        },
+        {
+          "id": "e",
+          "text": "Brideshead"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Manderley.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Rebecca_(1940_film)"
+    },
+    {
+      "id": "filming-1",
+      "categoryId": "places",
+      "subcategoryId": "filming",
+      "difficulty": "hard",
+      "question": "Which Northern Irish landmark of basalt columns featured in the Hellboy II film?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Giant's Causeway"
+        },
+        {
+          "id": "b",
+          "text": "Dark Hedges"
+        },
+        {
+          "id": "c",
+          "text": "Carrick-a-Rede"
+        },
+        {
+          "id": "d",
+          "text": "Mourne Mountains"
+        },
+        {
+          "id": "e",
+          "text": "Dunluce Castle"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Giant's Causeway.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Giant's_Causeway"
+    },
+    {
+      "id": "filming-2",
+      "categoryId": "places",
+      "subcategoryId": "filming",
+      "difficulty": "hard",
+      "question": "In which country is Petra, the site of the temple in Indiana Jones and the Last Crusade?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Jordan"
+        },
+        {
+          "id": "b",
+          "text": "Egypt"
+        },
+        {
+          "id": "c",
+          "text": "Syria"
+        },
+        {
+          "id": "d",
+          "text": "Israel"
+        },
+        {
+          "id": "e",
+          "text": "Turkey"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Al-Khazneh.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Al-Khazneh"
+    },
+    {
+      "id": "filming-3",
+      "categoryId": "places",
+      "subcategoryId": "filming",
+      "difficulty": "hard",
+      "question": "Which US landmark is the site of the alien meeting in Close Encounters of the Third Kind?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Devils Tower"
+        },
+        {
+          "id": "b",
+          "text": "Monument Valley"
+        },
+        {
+          "id": "c",
+          "text": "Half Dome"
+        },
+        {
+          "id": "d",
+          "text": "Mount Rushmore"
+        },
+        {
+          "id": "e",
+          "text": "Shiprock"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Devils Tower, Wyoming.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Devils_Tower"
+    },
+    {
+      "id": "filming-4",
+      "categoryId": "places",
+      "subcategoryId": "filming",
+      "difficulty": "hard",
+      "question": "Which Scottish viaduct carries the Hogwarts Express in the Harry Potter films?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Glenfinnan Viaduct"
+        },
+        {
+          "id": "b",
+          "text": "Ribblehead Viaduct"
+        },
+        {
+          "id": "c",
+          "text": "Forth Bridge"
+        },
+        {
+          "id": "d",
+          "text": "Culloden Viaduct"
+        },
+        {
+          "id": "e",
+          "text": "Leaderfoot Viaduct"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Glenfinnan.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Glenfinnan_Viaduct"
+    },
+    {
+      "id": "filming-5",
+      "categoryId": "places",
+      "subcategoryId": "filming",
+      "difficulty": "hard",
+      "question": "Which Croatian city stood in for Canto Bight in The Last Jedi?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Dubrovnik"
+        },
+        {
+          "id": "b",
+          "text": "Split"
+        },
+        {
+          "id": "c",
+          "text": "Pula"
+        },
+        {
+          "id": "d",
+          "text": "Zadar"
+        },
+        {
+          "id": "e",
+          "text": "Rijeka"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Dubrovnik.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Star_Wars:_The_Last_Jedi"
+    },
+    {
+      "id": "filming-6",
+      "categoryId": "places",
+      "subcategoryId": "filming",
+      "difficulty": "hard",
+      "question": "In which Utah-Arizona valley did John Ford shoot Stagecoach?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Monument Valley"
+        },
+        {
+          "id": "b",
+          "text": "Death Valley"
+        },
+        {
+          "id": "c",
+          "text": "Zion Canyon"
+        },
+        {
+          "id": "d",
+          "text": "Red Rock Canyon"
+        },
+        {
+          "id": "e",
+          "text": "Canyonlands"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Monument Valley.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Monument_Valley"
+    },
+    {
+      "id": "effects-1",
+      "categoryId": "places",
+      "subcategoryId": "effects",
+      "difficulty": "hard",
+      "question": "Which animator created the fighting skeletons in Jason and the Argonauts (1963)?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ray Harryhausen"
+        },
+        {
+          "id": "b",
+          "text": "Willis O'Brien"
+        },
+        {
+          "id": "c",
+          "text": "Phil Tippett"
+        },
+        {
+          "id": "d",
+          "text": "Stan Winston"
+        },
+        {
+          "id": "e",
+          "text": "Douglas Trumbull"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Harryhausen.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Jason_and_the_Argonauts_(1963_film)"
+    },
+    {
+      "id": "effects-2",
+      "categoryId": "places",
+      "subcategoryId": "effects",
+      "difficulty": "hard",
+      "question": "What name is given to the in-camera process of filming actors with a reflective screen and projected background used in 2001?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Front projection"
+        },
+        {
+          "id": "b",
+          "text": "Chroma key"
+        },
+        {
+          "id": "c",
+          "text": "Rotoscoping"
+        },
+        {
+          "id": "d",
+          "text": "Schüfftan process"
+        },
+        {
+          "id": "e",
+          "text": "Sodium vapour"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Front projection.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Front_projection_effect"
+    },
+    {
+      "id": "effects-3",
+      "categoryId": "places",
+      "subcategoryId": "effects",
+      "difficulty": "hard",
+      "question": "Which mirror-based trick was used in Metropolis to put actors into miniature sets?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Schüfftan process"
+        },
+        {
+          "id": "b",
+          "text": "Dolly zoom"
+        },
+        {
+          "id": "c",
+          "text": "Matte painting"
+        },
+        {
+          "id": "d",
+          "text": "Front projection"
+        },
+        {
+          "id": "e",
+          "text": "Pepper's ghost"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Eugen Schüfftan.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sch%C3%BCfftan_process"
+    },
+    {
+      "id": "effects-4",
+      "categoryId": "places",
+      "subcategoryId": "effects",
+      "difficulty": "hard",
+      "question": "What camera effect, moving while zooming the opposite way, is often called the \"Vertigo effect\"?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Dolly zoom"
+        },
+        {
+          "id": "b",
+          "text": "Whip pan"
+        },
+        {
+          "id": "c",
+          "text": "Rack focus"
+        },
+        {
+          "id": "d",
+          "text": "Dutch angle"
+        },
+        {
+          "id": "e",
+          "text": "Crash zoom"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Dolly zoom.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Dolly_zoom"
+    },
+    {
+      "id": "effects-5",
+      "categoryId": "places",
+      "subcategoryId": "effects",
+      "difficulty": "hard",
+      "question": "What computer-controlled camera system did ILM build for Star Wars in 1977?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Dykstraflex"
+        },
+        {
+          "id": "b",
+          "text": "Technocrane"
+        },
+        {
+          "id": "c",
+          "text": "Steadicam"
+        },
+        {
+          "id": "d",
+          "text": "Zoptic"
+        },
+        {
+          "id": "e",
+          "text": "Go motion"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "John Dykstra's rig.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Dykstraflex"
+    },
+    {
+      "id": "effects-6",
+      "categoryId": "places",
+      "subcategoryId": "effects",
+      "difficulty": "hard",
+      "question": "Which stabilised camera rig, used in Rocky and The Shining, was invented by Garrett Brown?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Steadicam"
+        },
+        {
+          "id": "b",
+          "text": "SnorriCam"
+        },
+        {
+          "id": "c",
+          "text": "Louma crane"
+        },
+        {
+          "id": "d",
+          "text": "Skycam"
+        },
+        {
+          "id": "e",
+          "text": "Technocrane"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Steadicam.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Steadicam"
+    },
+    {
+      "id": "prop-master-1",
+      "categoryId": "places",
+      "subcategoryId": "prop-master",
+      "difficulty": "hard",
+      "question": "In which 1946 film does a bell ringing mean an angel has got its wings?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It's a Wonderful Life"
+        },
+        {
+          "id": "b",
+          "text": "Miracle on 34th Street"
+        },
+        {
+          "id": "c",
+          "text": "A Christmas Carol"
+        },
+        {
+          "id": "d",
+          "text": "The Bishop's Wife"
+        },
+        {
+          "id": "e",
+          "text": "Holiday Inn"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Clarence's bell.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/It's_a_Wonderful_Life"
+    },
+    {
+      "id": "prop-master-2",
+      "categoryId": "places",
+      "subcategoryId": "prop-master",
+      "difficulty": "hard",
+      "question": "Which 1958 Hitchcock film features a bell tower at Mission San Juan Bautista?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Vertigo"
+        },
+        {
+          "id": "b",
+          "text": "North by Northwest"
+        },
+        {
+          "id": "c",
+          "text": "Psycho"
+        },
+        {
+          "id": "d",
+          "text": "The Birds"
+        },
+        {
+          "id": "e",
+          "text": "Rope"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Vertigo.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Vertigo_(film)"
+    },
+    {
+      "id": "prop-master-3",
+      "categoryId": "places",
+      "subcategoryId": "prop-master",
+      "difficulty": "hard",
+      "question": "In which 1959 film does a crop duster chase the hero in a flat field?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "North by Northwest"
+        },
+        {
+          "id": "b",
+          "text": "The 39 Steps"
+        },
+        {
+          "id": "c",
+          "text": "Saboteur"
+        },
+        {
+          "id": "d",
+          "text": "Foreign Correspondent"
+        },
+        {
+          "id": "e",
+          "text": "Charade"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The crop duster scene.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/North_by_Northwest"
+    },
+    {
+      "id": "prop-master-4",
+      "categoryId": "places",
+      "subcategoryId": "prop-master",
+      "difficulty": "hard",
+      "question": "Which 1968 film has a black monolith?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "2001: A Space Odyssey"
+        },
+        {
+          "id": "b",
+          "text": "Planet of the Apes"
+        },
+        {
+          "id": "c",
+          "text": "Solaris"
+        },
+        {
+          "id": "d",
+          "text": "Silent Running"
+        },
+        {
+          "id": "e",
+          "text": "Barbarella"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The monolith.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/2001:_A_Space_Odyssey"
+    },
+    {
+      "id": "prop-master-5",
+      "categoryId": "places",
+      "subcategoryId": "prop-master",
+      "difficulty": "hard",
+      "question": "In which 1975 film is the Bridge of Death guarded by a keeper who asks three questions?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Monty Python and the Holy Grail"
+        },
+        {
+          "id": "b",
+          "text": "Jabberwocky"
+        },
+        {
+          "id": "c",
+          "text": "The Princess Bride"
+        },
+        {
+          "id": "d",
+          "text": "Excalibur"
+        },
+        {
+          "id": "e",
+          "text": "Time Bandits"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Holy Grail.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Monty_Python_and_the_Holy_Grail"
+    },
+    {
+      "id": "prop-master-6",
+      "categoryId": "places",
+      "subcategoryId": "prop-master",
+      "difficulty": "hard",
+      "question": "In which 1987 film is the Cliffs of Insanity climbed by a masked man in black?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The Princess Bride"
+        },
+        {
+          "id": "b",
+          "text": "Willow"
+        },
+        {
+          "id": "c",
+          "text": "Labyrinth"
+        },
+        {
+          "id": "d",
+          "text": "Ladyhawke"
+        },
+        {
+          "id": "e",
+          "text": "Legend"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Princess Bride.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Princess_Bride_(film)"
+    }
+  ]
+}

@@ -1,0 +1,876 @@
+{
+  "format": "9to5-setup",
+  "version": 3,
+  "simplename": "NPCs",
+  "id": "sports-1-setup",
+  "buildingId": "fb-sports-1",
+  "npcPlacements": [
+    {
+      "id": "tess-npc",
+      "personId": "tess",
+      "floorId": "f1-hall",
+      "spaceId": "f1-warm-up",
+      "at": [
+        22.8,
+        17.8
+      ],
+      "ambientPoolId": "tess-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "ball-games-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "bo-npc",
+      "personId": "bo",
+      "floorId": "f1-hall",
+      "spaceId": "f1-warm-up",
+      "at": [
+        27.2,
+        17.8
+      ],
+      "ambientPoolId": "bo-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "racket-games-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ines-npc",
+      "personId": "ines",
+      "floorId": "f1-hall",
+      "spaceId": "f1-warm-up",
+      "at": [
+        25,
+        15.8
+      ],
+      "ambientPoolId": "ines-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "water-sports-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "duke-npc",
+      "personId": "duke",
+      "floorId": "f1-hall",
+      "spaceId": "f1-practice-field",
+      "at": [
+        22.8,
+        10.8
+      ],
+      "ambientPoolId": "duke-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "winter-sports-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hana-npc",
+      "personId": "hana",
+      "floorId": "f1-hall",
+      "spaceId": "f1-practice-field",
+      "at": [
+        27.2,
+        10.8
+      ],
+      "ambientPoolId": "hana-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "combat-sports-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "otto-npc",
+      "personId": "otto",
+      "floorId": "f1-hall",
+      "spaceId": "f1-practice-field",
+      "at": [
+        25,
+        9.2
+      ],
+      "ambientPoolId": "otto-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "target-sports-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lu-npc",
+      "personId": "lu",
+      "floorId": "f1-hall",
+      "spaceId": "f1-mystery-arena",
+      "at": [
+        22.8,
+        4.6
+      ],
+      "ambientPoolId": "lu-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "regional-sports-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gwen-npc",
+      "personId": "gwen",
+      "floorId": "f1-hall",
+      "spaceId": "f1-mystery-arena",
+      "at": [
+        27.2,
+        4.6
+      ],
+      "ambientPoolId": "gwen-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "athletics-events-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ezra-npc",
+      "personId": "ezra",
+      "floorId": "f1-hall",
+      "spaceId": "f1-mystery-arena",
+      "at": [
+        25,
+        2.7
+      ],
+      "ambientPoolId": "ezra-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "sport-boss",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "priya-npc",
+      "personId": "priya",
+      "floorId": "f1-hall",
+      "spaceId": "f1-locker-room",
+      "at": [
+        32.2,
+        22.8
+      ],
+      "ambientPoolId": "priya-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "summer-olympians-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sven-npc",
+      "personId": "sven",
+      "floorId": "f1-hall",
+      "spaceId": "f1-locker-room",
+      "at": [
+        32.2,
+        27.2
+      ],
+      "ambientPoolId": "sven-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "winter-olympians-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "carla-npc",
+      "personId": "carla",
+      "floorId": "f1-hall",
+      "spaceId": "f1-locker-room",
+      "at": [
+        34.2,
+        25
+      ],
+      "ambientPoolId": "carla-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "tennis-golf-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mateo-npc",
+      "personId": "mateo",
+      "floorId": "f1-hall",
+      "spaceId": "f1-team-bench",
+      "at": [
+        39.2,
+        22.8
+      ],
+      "ambientPoolId": "mateo-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "soccer-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dee-npc",
+      "personId": "dee",
+      "floorId": "f1-hall",
+      "spaceId": "f1-team-bench",
+      "at": [
+        39.2,
+        27.2
+      ],
+      "ambientPoolId": "dee-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "basketball-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ravi-npc",
+      "personId": "ravi",
+      "floorId": "f1-hall",
+      "spaceId": "f1-team-bench",
+      "at": [
+        40.8,
+        25
+      ],
+      "ambientPoolId": "ravi-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "other-team-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "molly-npc",
+      "personId": "molly",
+      "floorId": "f1-hall",
+      "spaceId": "f1-hall-of-fame",
+      "at": [
+        45.4,
+        22.8
+      ],
+      "ambientPoolId": "molly-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "nicknames-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ken-npc",
+      "personId": "ken",
+      "floorId": "f1-hall",
+      "spaceId": "f1-hall-of-fame",
+      "at": [
+        45.4,
+        27.2
+      ],
+      "ambientPoolId": "ken-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "motor-cycling-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "nadia-npc",
+      "personId": "nadia",
+      "floorId": "f1-hall",
+      "spaceId": "f1-hall-of-fame",
+      "at": [
+        47.3,
+        25
+      ],
+      "ambientPoolId": "nadia-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "athletes-boss",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "alec-npc",
+      "personId": "alec",
+      "floorId": "f1-hall",
+      "spaceId": "f1-rule-room",
+      "at": [
+        27.2,
+        32.2
+      ],
+      "ambientPoolId": "alec-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "ball-points-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "june-npc",
+      "personId": "june",
+      "floorId": "f1-hall",
+      "spaceId": "f1-rule-room",
+      "at": [
+        22.8,
+        32.2
+      ],
+      "ambientPoolId": "june-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "racket-scoring-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pavel-npc",
+      "personId": "pavel",
+      "floorId": "f1-hall",
+      "spaceId": "f1-rule-room",
+      "at": [
+        25,
+        34.2
+      ],
+      "ambientPoolId": "pavel-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "team-sizes-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rosa-npc",
+      "personId": "rosa",
+      "floorId": "f1-hall",
+      "spaceId": "f1-scorers-table",
+      "at": [
+        27.2,
+        39.2
+      ],
+      "ambientPoolId": "rosa-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "fouls-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "felix-npc",
+      "personId": "felix",
+      "floorId": "f1-hall",
+      "spaceId": "f1-scorers-table",
+      "at": [
+        22.8,
+        39.2
+      ],
+      "ambientPoolId": "felix-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "judged-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "amara-npc",
+      "personId": "amara",
+      "floorId": "f1-hall",
+      "spaceId": "f1-scorers-table",
+      "at": [
+        25,
+        40.8
+      ],
+      "ambientPoolId": "amara-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "timed-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hugo-npc",
+      "personId": "hugo",
+      "floorId": "f1-hall",
+      "spaceId": "f1-replay-booth",
+      "at": [
+        27.2,
+        45.4
+      ],
+      "ambientPoolId": "hugo-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "golf-bowling-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "bea-npc",
+      "personId": "bea",
+      "floorId": "f1-hall",
+      "spaceId": "f1-replay-booth",
+      "at": [
+        22.8,
+        45.4
+      ],
+      "ambientPoolId": "bea-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "cricket-baseball-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cyrus-npc",
+      "personId": "cyrus",
+      "floorId": "f1-hall",
+      "spaceId": "f1-replay-booth",
+      "at": [
+        25,
+        47.3
+      ],
+      "ambientPoolId": "cyrus-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "rules-boss",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ollie-npc",
+      "personId": "ollie",
+      "floorId": "f1-hall",
+      "spaceId": "f1-equipment-closet",
+      "at": [
+        17.8,
+        27.2
+      ],
+      "ambientPoolId": "ollie-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "balls-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wen-npc",
+      "personId": "wen",
+      "floorId": "f1-hall",
+      "spaceId": "f1-equipment-closet",
+      "at": [
+        17.8,
+        22.8
+      ],
+      "ambientPoolId": "wen-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "protective-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ida-npc",
+      "personId": "ida",
+      "floorId": "f1-hall",
+      "spaceId": "f1-equipment-closet",
+      "at": [
+        15.8,
+        25
+      ],
+      "ambientPoolId": "ida-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "footwear-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "jonah-npc",
+      "personId": "jonah",
+      "floorId": "f1-hall",
+      "spaceId": "f1-pro-shop",
+      "at": [
+        10.8,
+        27.2
+      ],
+      "ambientPoolId": "jonah-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "snow-ice-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sadie-npc",
+      "personId": "sadie",
+      "floorId": "f1-hall",
+      "spaceId": "f1-pro-shop",
+      "at": [
+        10.8,
+        22.8
+      ],
+      "ambientPoolId": "sadie-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "water-gear-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "marco-npc",
+      "personId": "marco",
+      "floorId": "f1-hall",
+      "spaceId": "f1-pro-shop",
+      "at": [
+        9.2,
+        25
+      ],
+      "ambientPoolId": "marco-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "clubs-bats-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tova-npc",
+      "personId": "tova",
+      "floorId": "f1-hall",
+      "spaceId": "f1-workshop",
+      "at": [
+        4.6,
+        27.2
+      ],
+      "ambientPoolId": "tova-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "climb-cycle-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "elias-npc",
+      "personId": "elias",
+      "floorId": "f1-hall",
+      "spaceId": "f1-workshop",
+      "at": [
+        4.6,
+        22.8
+      ],
+      "ambientPoolId": "elias-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "riding-archery-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "greta-npc",
+      "personId": "greta",
+      "floorId": "f1-hall",
+      "spaceId": "f1-workshop",
+      "at": [
+        2.7,
+        25
+      ],
+      "ambientPoolId": "greta-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "gear-boss",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "roomBindings": [],
+  "personBindings": [],
+  "objectBindings": []
+}

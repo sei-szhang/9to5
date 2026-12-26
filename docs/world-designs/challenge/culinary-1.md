@@ -1,13 +1,11 @@
 # Culinary 1: design
 
-> This draft is under review elsewhere. This copy is brought up to date once the design is settled.
-
-- **Status:** draft for review. Nothing is built.
+- **Status:** built (SCR-1930).
 - **Class:** Challenge. It plays as [Challenge worlds](challenge-worlds.md) describes, with the
-  [longer trivia paths](challenge-worlds.md#proposed-longer-trivia-paths).
+  [shape of a trivia path](challenge-worlds.md#the-shape-of-a-trivia-path).
 - **Folder:** `content/challenge/culinary-1/`
 - **Description in the game:** "Four halls of food and drink questions around one crossroads."
-- **Scenarios:** Steady, Quick and Lightning, with the same seconds a question as the first world.
+- **Scenarios:** Three Lives and Sudden Death, 30 seconds a question.
 
 ## The idea
 
@@ -67,6 +65,8 @@ A long bar, a fruit stand and shelves of unlabeled bottles.
 
 ## Questions
 
+Six for each NPC, 216 in all: easy in a path's first room, medium in its second, hard in its third.
+
 - **Name That Dish** uses text clues.
 - When a food has two common names, the answer gives both, such as "cilantro (coriander)".
 - Recipes vary by cook and country. Ask only what defines a dish or a drink, and name the recipe
@@ -76,14 +76,3 @@ A long bar, a fruit stand and shelves of unlabeled bottles.
 - Good places for a `sourceUrl`: established encyclopedias, national food agencies and, for cocktails, the International Bartenders
   Association's official list.
 - Every question is checked as [Checking facts](challenge-worlds.md#checking-facts) says.
-
-## What has to be made
-
-- People, decor and one keepsake for each path, all original. No logos, likenesses or artwork from
-  real teams, films or brands.
-- A question pool for each NPC. It is not written until this design is approved.
-- The trophy is the one the first world uses, unless review asks for one of this world's own.
-
-## To decide in review
-
-- Whether alcoholic drinks are fine for this game's players, or the drinks path should be mocktails only.

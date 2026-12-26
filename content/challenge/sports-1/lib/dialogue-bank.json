@@ -1,0 +1,415 @@
+{
+  "format": "9to5-dialogue-bank",
+  "version": 1,
+  "simplename": "Dialogue",
+  "id": "sports-1-dialogue",
+  "linePools": [
+    {
+      "id": "tess-ambient",
+      "personId": "tess",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Stretch first, answer second."
+        }
+      ]
+    },
+    {
+      "id": "bo-ambient",
+      "personId": "bo",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Name it from the sound of it."
+        }
+      ]
+    },
+    {
+      "id": "ines-ambient",
+      "personId": "ines",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "No running by the pool."
+        }
+      ]
+    },
+    {
+      "id": "duke-ambient",
+      "personId": "duke",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Cold enough for you?"
+        }
+      ]
+    },
+    {
+      "id": "hana-ambient",
+      "personId": "hana",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Gloves on."
+        }
+      ]
+    },
+    {
+      "id": "otto-ambient",
+      "personId": "otto",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Steady hands."
+        }
+      ]
+    },
+    {
+      "id": "lu-ambient",
+      "personId": "lu",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Every village has its game."
+        }
+      ]
+    },
+    {
+      "id": "gwen-ambient",
+      "personId": "gwen",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "On your marks."
+        }
+      ]
+    },
+    {
+      "id": "ezra-ambient",
+      "personId": "ezra",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Sports come and go. I keep the list."
+        }
+      ]
+    },
+    {
+      "id": "priya-ambient",
+      "personId": "priya",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Gold, silver, bronze."
+        }
+      ]
+    },
+    {
+      "id": "sven-ambient",
+      "personId": "sven",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I brought my own ice."
+        }
+      ]
+    },
+    {
+      "id": "carla-ambient",
+      "personId": "carla",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Game, set, lunch."
+        }
+      ]
+    },
+    {
+      "id": "mateo-ambient",
+      "personId": "mateo",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Heads up."
+        }
+      ]
+    },
+    {
+      "id": "dee-ambient",
+      "personId": "dee",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Swish."
+        }
+      ]
+    },
+    {
+      "id": "ravi-ambient",
+      "personId": "ravi",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Three strikes, you know."
+        }
+      ]
+    },
+    {
+      "id": "molly-ambient",
+      "personId": "molly",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I have one in every color."
+        }
+      ]
+    },
+    {
+      "id": "ken-ambient",
+      "personId": "ken",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Fresh tires."
+        }
+      ]
+    },
+    {
+      "id": "nadia-ambient",
+      "personId": "nadia",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Someone always does it first."
+        }
+      ]
+    },
+    {
+      "id": "alec-ambient",
+      "personId": "alec",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Page forty, paragraph two."
+        }
+      ]
+    },
+    {
+      "id": "june-ambient",
+      "personId": "june",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "In or out?"
+        }
+      ]
+    },
+    {
+      "id": "pavel-ambient",
+      "personId": "pavel",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I never leave without a tape."
+        }
+      ]
+    },
+    {
+      "id": "rosa-ambient",
+      "personId": "rosa",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Play on."
+        }
+      ]
+    },
+    {
+      "id": "felix-ambient",
+      "personId": "felix",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I give it a nine."
+        }
+      ]
+    },
+    {
+      "id": "amara-ambient",
+      "personId": "amara",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Hundredths matter."
+        }
+      ]
+    },
+    {
+      "id": "hugo-ambient",
+      "personId": "hugo",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Count every stroke."
+        }
+      ]
+    },
+    {
+      "id": "bea-ambient",
+      "personId": "bea",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Not out, by my count."
+        }
+      ]
+    },
+    {
+      "id": "cyrus-ambient",
+      "personId": "cyrus",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Let's look at that again."
+        }
+      ]
+    },
+    {
+      "id": "ollie-ambient",
+      "personId": "ollie",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I count them twice."
+        }
+      ]
+    },
+    {
+      "id": "wen-ambient",
+      "personId": "wen",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Try this size."
+        }
+      ]
+    },
+    {
+      "id": "ida-ambient",
+      "personId": "ida",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Mind the laces."
+        }
+      ]
+    },
+    {
+      "id": "jonah-ambient",
+      "personId": "jonah",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Wax on."
+        }
+      ]
+    },
+    {
+      "id": "sadie-ambient",
+      "personId": "sadie",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Watch the drips."
+        }
+      ]
+    },
+    {
+      "id": "marco-ambient",
+      "personId": "marco",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "New grip, new game."
+        }
+      ]
+    },
+    {
+      "id": "tova-ambient",
+      "personId": "tova",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Check your knot."
+        }
+      ]
+    },
+    {
+      "id": "elias-ambient",
+      "personId": "elias",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Easy now."
+        }
+      ]
+    },
+    {
+      "id": "greta-ambient",
+      "personId": "greta",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "To the millimeter."
+        }
+      ]
+    },
+    {
+      "id": "follow-up",
+      "personalityId": "regular",
+      "use": "follow-up",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Good to know."
+        }
+      ]
+    }
+  ]
+}

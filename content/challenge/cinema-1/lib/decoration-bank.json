@@ -1,0 +1,86 @@
+{
+  "format": "9to5-decoration-bank",
+  "version": 2,
+  "simplename": "Decor",
+  "id": "cinema-1-finishes",
+  "presets": [
+    {
+      "id": "hall-gray",
+      "label": "Hall gray",
+      "floorColor": "#8C8C8C",
+      "wallColor": "#F4F4F4"
+    },
+    {
+      "id": "ticket-lobby",
+      "label": "The Ticket Lobby",
+      "floorColor": "#8A2F3C",
+      "wallColor": "#F6DADF"
+    },
+    {
+      "id": "projection-booth",
+      "label": "The Projection Booth",
+      "floorColor": "#2E2E38",
+      "wallColor": "#D8D8E2"
+    },
+    {
+      "id": "red-carpet",
+      "label": "The Red Carpet",
+      "floorColor": "#A8323E",
+      "wallColor": "#F8E0E3"
+    },
+    {
+      "id": "awards-hall",
+      "label": "The Awards Hall",
+      "floorColor": "#8A6D2F",
+      "wallColor": "#F6EAC6"
+    },
+    {
+      "id": "casting-office",
+      "label": "The Casting Office",
+      "floorColor": "#3C5A7D",
+      "wallColor": "#DDE7F3"
+    },
+    {
+      "id": "writers-room",
+      "label": "The Writers' Room",
+      "floorColor": "#4E7A70",
+      "wallColor": "#DDEFEA"
+    },
+    {
+      "id": "prop-store",
+      "label": "The Prop Store",
+      "floorColor": "#6B6460",
+      "wallColor": "#D9CFC4"
+    },
+    {
+      "id": "soundstage",
+      "label": "The Soundstage",
+      "floorColor": "#3B3560",
+      "wallColor": "#D9D2F2"
+    },
+    {
+      "id": "screening-room",
+      "label": "The Screening Room",
+      "floorColor": "#5A1F2A",
+      "wallColor": "#EBCDD2"
+    },
+    {
+      "id": "dressing-room",
+      "label": "The Dressing Room",
+      "floorColor": "#7D4F7A",
+      "wallColor": "#F0DDEE"
+    },
+    {
+      "id": "costume-shop",
+      "label": "The Costume Shop",
+      "floorColor": "#7A5537",
+      "wallColor": "#F1E3CB"
+    },
+    {
+      "id": "backlot",
+      "label": "The Backlot",
+      "floorColor": "#6FA35B",
+      "wallColor": "#CFE6FA"
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "format": "9to5-furnishing-bank",
+  "version": 2,
+  "simplename": "Objects",
+  "id": "culinary-1-furnishings",
+  "definitions": [
+    {
+      "id": "plant",
+      "label": "Potted plant",
+      "kind": "decor",
+      "sizeM": [
+        0.45,
+        0.45
+      ],
+      "solid": true,
+      "color": "#4F7F4A",
+      "modelKey": "plant"
+    },
+    {
+      "id": "conference-table",
+      "kind": "furniture",
+      "solid": true,
+      "label": "Conference room table",
+      "assetPath": "assets/conference-table.glb",
+      "sizeM": [
+        2.8,
+        1.1
+      ]
+    },
+    {
+      "id": "water-fountain",
+      "label": "Water fountain",
+      "kind": "furniture",
+      "sizeM": [
+        0.58,
+        0.54
+      ],
+      "solid": true,
+      "assetPath": "assets/water-fountain.glb",
+      "interactionOffsetM": [
+        0,
+        0.9
+      ]
+    },
+    {
+      "id": "bunting",
+      "label": "Bunting",
+      "kind": "decor",
+      "sizeM": [
+        3.4,
+        0.19
+      ],
+      "solid": false,
+      "assetPath": "assets/bunting.glb"
+    },
+    {
+      "id": "desk",
+      "kind": "furniture",
+      "solid": true,
+      "label": "Desk",
+      "assetPath": "assets/desk.glb",
+      "sizeM": [
+        1.5,
+        0.8
+      ]
+    },
+    {
+      "id": "refrigerator",
+      "kind": "furniture",
+      "solid": true,
+      "label": "Refrigerator",
+      "assetPath": "assets/refrigerator.glb",
+      "sizeM": [
+        0.67,
+        0.74
+      ],
+      "interactionOffsetM": [
+        0,
+        0.95
+      ]
+    },
+    {
+      "id": "trophy",
+      "label": "Trophy",
+      "kind": "pickup",
+      "sizeM": [
+        0.66,
+        0.62
+      ],
+      "solid": true,
+      "color": "#F2B632",
+      "modelKey": "game-trophy",
+      "interactionOffsetM": [
+        0,
+        0.9
+      ]
+    },
+    {
+      "id": "game-stapler-timing",
+      "label": "Kitchen station",
+      "kind": "furniture",
+      "sizeM": [
+        0.7,
+        0.7
+      ],
+      "solid": true,
+      "modelKey": "game-stapler-timing",
+      "interactionOffsetM": [
+        0,
+        0.85
+      ]
+    },
+    {
+      "id": "game-meeting-memory",
+      "label": "Kitchen station",
+      "kind": "furniture",
+      "sizeM": [
+        0.9,
+        0.45
+      ],
+      "solid": true,
+      "modelKey": "game-meeting-memory",
+      "interactionOffsetM": [
+        0,
+        0.85
+      ]
+    },
+    {
+      "id": "game-calendar-tetris",
+      "label": "Kitchen station",
+      "kind": "furniture",
+      "sizeM": [
+        0.9,
+        0.45
+      ],
+      "solid": true,
+      "modelKey": "game-calendar-tetris",
+      "interactionOffsetM": [
+        0,
+        0.85
+      ]
+    },
+    {
+      "id": "game-copier-jam",
+      "label": "Kitchen station",
+      "kind": "furniture",
+      "sizeM": [
+        0.76,
+        0.8
+      ],
+      "solid": true,
+      "modelKey": "game-copier-jam",
+      "interactionOffsetM": [
+        0,
+        0.85
+      ]
+    },
+    {
+      "id": "game-coffee-run",
+      "label": "Drinks trolley",
+      "kind": "furniture",
+      "sizeM": [
+        0.8,
+        0.55
+      ],
+      "solid": true,
+      "modelKey": "game-coffee-run",
+      "interactionOffsetM": [
+        0,
+        0.85
+      ]
+    },
+    {
+      "id": "game-inbox-sort",
+      "label": "Recipe book",
+      "kind": "furniture",
+      "sizeM": [
+        0.9,
+        0.55
+      ],
+      "solid": true,
+      "modelKey": "game-inbox-sort",
+      "interactionOffsetM": [
+        0,
+        0.85
+      ]
+    },
+    {
+      "id": "game-cable-connect",
+      "label": "Appliance rack",
+      "kind": "furniture",
+      "sizeM": [
+        0.75,
+        0.5
+      ],
+      "solid": true,
+      "modelKey": "game-cable-connect",
+      "interactionOffsetM": [
+        0,
+        0.85
+      ]
+    },
+    {
+      "id": "game-sudoku",
+      "label": "Menu board",
+      "kind": "furniture",
+      "sizeM": [
+        0.9,
+        0.45
+      ],
+      "solid": true,
+      "modelKey": "game-sudoku",
+      "interactionOffsetM": [
+        0,
+        0.85
+      ]
+    },
+    {
+      "id": "game-spot-the-typo",
+      "label": "Recipe desk",
+      "kind": "furniture",
+      "sizeM": [
+        0.75,
+        0.55
+      ],
+      "solid": true,
+      "modelKey": "game-spot-the-typo",
+      "interactionOffsetM": [
+        0,
+        0.85
+      ]
+    }
+  ]
+}

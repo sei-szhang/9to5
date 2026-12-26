@@ -1,0 +1,7090 @@
+{
+  "format": "9to5-trivia-bank",
+  "version": 1,
+  "simplename": "Trivia",
+  "id": "sports-1-trivia",
+  "categories": [
+    {
+      "id": "sport",
+      "label": "Name That Sport",
+      "subcategories": [
+        {
+          "id": "ball-games",
+          "label": "Ball games"
+        },
+        {
+          "id": "racket-games",
+          "label": "Racket and paddle games"
+        },
+        {
+          "id": "water-sports",
+          "label": "Water sports"
+        },
+        {
+          "id": "winter-sports",
+          "label": "Winter sports"
+        },
+        {
+          "id": "combat-sports",
+          "label": "Combat sports"
+        },
+        {
+          "id": "target-sports",
+          "label": "Target and precision sports"
+        },
+        {
+          "id": "regional-sports",
+          "label": "Sports found mostly in one part of the world"
+        },
+        {
+          "id": "athletics-events",
+          "label": "Athletics and gymnastics events"
+        },
+        {
+          "id": "olympic-changes",
+          "label": "Sports that have joined or left the Olympic Games"
+        }
+      ]
+    },
+    {
+      "id": "athletes",
+      "label": "Athletes & Teams",
+      "subcategories": [
+        {
+          "id": "summer-olympians",
+          "label": "Summer Olympians"
+        },
+        {
+          "id": "winter-olympians",
+          "label": "Winter Olympians"
+        },
+        {
+          "id": "tennis-golf",
+          "label": "Tennis and golf players"
+        },
+        {
+          "id": "soccer",
+          "label": "Football (soccer)"
+        },
+        {
+          "id": "basketball",
+          "label": "Basketball"
+        },
+        {
+          "id": "other-team",
+          "label": "Baseball, gridiron football and ice hockey"
+        },
+        {
+          "id": "nicknames",
+          "label": "Team nicknames and home cities"
+        },
+        {
+          "id": "motor-cycling",
+          "label": "Motor racing and cycling"
+        },
+        {
+          "id": "firsts",
+          "label": "Famous firsts in sport"
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "label": "Rules & Scoring",
+      "subcategories": [
+        {
+          "id": "ball-points",
+          "label": "Points in ball games"
+        },
+        {
+          "id": "racket-scoring",
+          "label": "Scoring in racket sports"
+        },
+        {
+          "id": "team-sizes",
+          "label": "Team sizes and playing areas"
+        },
+        {
+          "id": "fouls",
+          "label": "Fouls and penalties"
+        },
+        {
+          "id": "judged",
+          "label": "Judged sports"
+        },
+        {
+          "id": "timed",
+          "label": "Timed and measured events"
+        },
+        {
+          "id": "golf-bowling",
+          "label": "Golf and bowling scores"
+        },
+        {
+          "id": "cricket-baseball",
+          "label": "Cricket and baseball terms"
+        },
+        {
+          "id": "calls",
+          "label": "A described play: what is the call?"
+        }
+      ]
+    },
+    {
+      "id": "gear",
+      "label": "Sports Gear",
+      "subcategories": [
+        {
+          "id": "balls",
+          "label": "Balls, pucks and shuttles"
+        },
+        {
+          "id": "protective",
+          "label": "Protective gear"
+        },
+        {
+          "id": "footwear",
+          "label": "Footwear"
+        },
+        {
+          "id": "snow-ice",
+          "label": "Snow and ice gear"
+        },
+        {
+          "id": "water-gear",
+          "label": "Water sports gear"
+        },
+        {
+          "id": "clubs-bats",
+          "label": "Rackets, clubs and bats"
+        },
+        {
+          "id": "climb-cycle",
+          "label": "Climbing and cycling gear"
+        },
+        {
+          "id": "riding-archery",
+          "label": "Riding and archery gear"
+        },
+        {
+          "id": "materials",
+          "label": "Materials and official sizes"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "ball-games-1",
+      "categoryId": "sport",
+      "subcategoryId": "ball-games",
+      "difficulty": "easy",
+      "question": "In which sport do players shoot a ball through a raised hoop with a net?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Basketball"
+        },
+        {
+          "id": "b",
+          "text": "Volleyball"
+        },
+        {
+          "id": "c",
+          "text": "Handball"
+        },
+        {
+          "id": "d",
+          "text": "Water polo"
+        },
+        {
+          "id": "e",
+          "text": "Netherlands korfball shooting"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A basket is scored through the hoop.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Basketball"
+    },
+    {
+      "id": "ball-games-2",
+      "categoryId": "sport",
+      "subcategoryId": "ball-games",
+      "difficulty": "easy",
+      "question": "In which sport do two teams hit a ball back and forth over a high net with their hands, allowing three touches a side?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Volleyball"
+        },
+        {
+          "id": "b",
+          "text": "Tennis"
+        },
+        {
+          "id": "c",
+          "text": "Handball"
+        },
+        {
+          "id": "d",
+          "text": "Basketball"
+        },
+        {
+          "id": "e",
+          "text": "Dodgeball"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A team may touch the ball three times before returning it.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Volleyball"
+    },
+    {
+      "id": "ball-games-3",
+      "categoryId": "sport",
+      "subcategoryId": "ball-games",
+      "difficulty": "easy",
+      "question": "In which sport may only the goalkeeper usually handle the ball, while others use mostly their feet?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Association football"
+        },
+        {
+          "id": "b",
+          "text": "Rugby union"
+        },
+        {
+          "id": "c",
+          "text": "Netball"
+        },
+        {
+          "id": "d",
+          "text": "Handball"
+        },
+        {
+          "id": "e",
+          "text": "Basketball"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Outfield players may not handle the ball.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Association_football"
+    },
+    {
+      "id": "ball-games-4",
+      "categoryId": "sport",
+      "subcategoryId": "ball-games",
+      "difficulty": "easy",
+      "question": "Which sport is played with a bat and ball on a diamond with four bases?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Baseball"
+        },
+        {
+          "id": "b",
+          "text": "Cricket"
+        },
+        {
+          "id": "c",
+          "text": "Lacrosse"
+        },
+        {
+          "id": "d",
+          "text": "Field hockey"
+        },
+        {
+          "id": "e",
+          "text": "Rounders polo"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Runners circle four bases.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Baseball"
+    },
+    {
+      "id": "ball-games-5",
+      "categoryId": "sport",
+      "subcategoryId": "ball-games",
+      "difficulty": "easy",
+      "question": "In which ball sport do players score a try by grounding the ball beyond the goal line?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Rugby"
+        },
+        {
+          "id": "b",
+          "text": "Association football"
+        },
+        {
+          "id": "c",
+          "text": "Basketball"
+        },
+        {
+          "id": "d",
+          "text": "Volleyball"
+        },
+        {
+          "id": "e",
+          "text": "Water polo"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A try is grounded in the in-goal area.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Try_(rugby)"
+    },
+    {
+      "id": "ball-games-6",
+      "categoryId": "sport",
+      "subcategoryId": "ball-games",
+      "difficulty": "easy",
+      "question": "Which sport uses the words \"spike\", \"set\" and \"libero\"?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Volleyball"
+        },
+        {
+          "id": "b",
+          "text": "Cricket"
+        },
+        {
+          "id": "c",
+          "text": "Netball"
+        },
+        {
+          "id": "d",
+          "text": "Basketball"
+        },
+        {
+          "id": "e",
+          "text": "Handball"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The libero is a defensive specialist.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Volleyball"
+    },
+    {
+      "id": "racket-games-1",
+      "categoryId": "sport",
+      "subcategoryId": "racket-games",
+      "difficulty": "easy",
+      "question": "In which racket sport do players hit a shuttlecock?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Badminton"
+        },
+        {
+          "id": "b",
+          "text": "Tennis"
+        },
+        {
+          "id": "c",
+          "text": "Squash"
+        },
+        {
+          "id": "d",
+          "text": "Table tennis"
+        },
+        {
+          "id": "e",
+          "text": "Pickleball"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Badminton uses a shuttlecock.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Badminton"
+    },
+    {
+      "id": "racket-games-2",
+      "categoryId": "sport",
+      "subcategoryId": "racket-games",
+      "difficulty": "easy",
+      "question": "Which sport is played on a table divided by a low net, with small paddles?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Table tennis"
+        },
+        {
+          "id": "b",
+          "text": "Badminton"
+        },
+        {
+          "id": "c",
+          "text": "Squash"
+        },
+        {
+          "id": "d",
+          "text": "Tennis"
+        },
+        {
+          "id": "e",
+          "text": "Racquetball"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "It is also called ping-pong.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Table_tennis"
+    },
+    {
+      "id": "racket-games-3",
+      "categoryId": "sport",
+      "subcategoryId": "racket-games",
+      "difficulty": "easy",
+      "question": "Which sport uses the scores \"love\", \"fifteen\" and \"deuce\"?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Tennis"
+        },
+        {
+          "id": "b",
+          "text": "Badminton"
+        },
+        {
+          "id": "c",
+          "text": "Squash"
+        },
+        {
+          "id": "d",
+          "text": "Table tennis"
+        },
+        {
+          "id": "e",
+          "text": "Golf"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Tennis counts love, 15, 30, 40.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Tennis_scoring_system"
+    },
+    {
+      "id": "racket-games-4",
+      "categoryId": "sport",
+      "subcategoryId": "racket-games",
+      "difficulty": "easy",
+      "question": "In which racket sport do both players hit the ball against the front wall of an enclosed court?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Squash"
+        },
+        {
+          "id": "b",
+          "text": "Badminton"
+        },
+        {
+          "id": "c",
+          "text": "Tennis"
+        },
+        {
+          "id": "d",
+          "text": "Table tennis"
+        },
+        {
+          "id": "e",
+          "text": "Lacrosse"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Squash is played against the front wall.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Squash_(sport)"
+    },
+    {
+      "id": "racket-games-5",
+      "categoryId": "sport",
+      "subcategoryId": "racket-games",
+      "difficulty": "easy",
+      "question": "Which sport, played with paddles and a perforated plastic ball on a badminton-sized court, has a no-volley zone called \"the kitchen\"?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Pickleball"
+        },
+        {
+          "id": "b",
+          "text": "Padel"
+        },
+        {
+          "id": "c",
+          "text": "Racquetball"
+        },
+        {
+          "id": "d",
+          "text": "Squash"
+        },
+        {
+          "id": "e",
+          "text": "Platform tennis"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The non-volley zone is nicknamed the kitchen.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Pickleball"
+    },
+    {
+      "id": "racket-games-6",
+      "categoryId": "sport",
+      "subcategoryId": "racket-games",
+      "difficulty": "easy",
+      "question": "Which sport is played in doubles on an enclosed court with glass walls that are in play, using solid stringless rackets?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Padel"
+        },
+        {
+          "id": "b",
+          "text": "Squash"
+        },
+        {
+          "id": "c",
+          "text": "Tennis"
+        },
+        {
+          "id": "d",
+          "text": "Badminton"
+        },
+        {
+          "id": "e",
+          "text": "Racquetball"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Padel uses solid rackets and walls.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Padel"
+    },
+    {
+      "id": "water-sports-1",
+      "categoryId": "sport",
+      "subcategoryId": "water-sports",
+      "difficulty": "easy",
+      "question": "In which sport do teams in the water try to throw a ball into the opposing goal?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Water polo"
+        },
+        {
+          "id": "b",
+          "text": "Synchronized swimming"
+        },
+        {
+          "id": "c",
+          "text": "Rowing"
+        },
+        {
+          "id": "d",
+          "text": "Canoe slalom"
+        },
+        {
+          "id": "e",
+          "text": "Diving"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Water polo is a team game in a pool.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Water_polo"
+    },
+    {
+      "id": "water-sports-2",
+      "categoryId": "sport",
+      "subcategoryId": "water-sports",
+      "difficulty": "easy",
+      "question": "In which sport do athletes leap from a platform or springboard and are judged on their form entering the water?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Diving"
+        },
+        {
+          "id": "b",
+          "text": "Surfing"
+        },
+        {
+          "id": "c",
+          "text": "Water polo"
+        },
+        {
+          "id": "d",
+          "text": "Rowing"
+        },
+        {
+          "id": "e",
+          "text": "Sailing"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Divers are judged.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Diving_(sport)"
+    },
+    {
+      "id": "water-sports-3",
+      "categoryId": "sport",
+      "subcategoryId": "water-sports",
+      "difficulty": "easy",
+      "question": "In which sport do crews move a boat backwards using oars?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Rowing"
+        },
+        {
+          "id": "b",
+          "text": "Canoeing"
+        },
+        {
+          "id": "c",
+          "text": "Sailing"
+        },
+        {
+          "id": "d",
+          "text": "Surfing"
+        },
+        {
+          "id": "e",
+          "text": "Kitesurfing"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Rowers face the stern.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Rowing_(sport)"
+    },
+    {
+      "id": "water-sports-4",
+      "categoryId": "sport",
+      "subcategoryId": "water-sports",
+      "difficulty": "easy",
+      "question": "In which sport do competitors stand on a board and ride breaking waves?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Surfing"
+        },
+        {
+          "id": "b",
+          "text": "Water skiing"
+        },
+        {
+          "id": "c",
+          "text": "Sailing"
+        },
+        {
+          "id": "d",
+          "text": "Rowing"
+        },
+        {
+          "id": "e",
+          "text": "Water polo"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Surfers ride waves.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Surfing"
+    },
+    {
+      "id": "water-sports-5",
+      "categoryId": "sport",
+      "subcategoryId": "water-sports",
+      "difficulty": "easy",
+      "question": "Which pool stroke is swum on the back?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Backstroke"
+        },
+        {
+          "id": "b",
+          "text": "Butterfly"
+        },
+        {
+          "id": "c",
+          "text": "Breaststroke"
+        },
+        {
+          "id": "d",
+          "text": "Freestyle"
+        },
+        {
+          "id": "e",
+          "text": "Sidestroke"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Backstroke is swum supine.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Backstroke"
+    },
+    {
+      "id": "water-sports-6",
+      "categoryId": "sport",
+      "subcategoryId": "water-sports",
+      "difficulty": "easy",
+      "question": "Which sport, once called synchronized swimming, has been renamed \"artistic swimming\"?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Artistic swimming"
+        },
+        {
+          "id": "b",
+          "text": "Water polo"
+        },
+        {
+          "id": "c",
+          "text": "Diving"
+        },
+        {
+          "id": "d",
+          "text": "Water aerobics"
+        },
+        {
+          "id": "e",
+          "text": "Finswimming"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "FINA renamed it in 2017.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Artistic_swimming"
+    },
+    {
+      "id": "winter-sports-1",
+      "categoryId": "sport",
+      "subcategoryId": "winter-sports",
+      "difficulty": "medium",
+      "question": "Players sweep the ice ahead of a sliding stone. Which sport is this?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Curling"
+        },
+        {
+          "id": "b",
+          "text": "Bobsleigh"
+        },
+        {
+          "id": "c",
+          "text": "Ice hockey"
+        },
+        {
+          "id": "d",
+          "text": "Skeleton"
+        },
+        {
+          "id": "e",
+          "text": "Luge"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Sweeping changes the stone's path.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Curling"
+    },
+    {
+      "id": "winter-sports-2",
+      "categoryId": "sport",
+      "subcategoryId": "winter-sports",
+      "difficulty": "medium",
+      "question": "Which winter sport combines cross-country skiing with rifle shooting?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Biathlon"
+        },
+        {
+          "id": "b",
+          "text": "Nordic combined"
+        },
+        {
+          "id": "c",
+          "text": "Triathlon"
+        },
+        {
+          "id": "d",
+          "text": "Alpine skiing"
+        },
+        {
+          "id": "e",
+          "text": "Ski jumping"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Biathlon mixes skiing and shooting.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Biathlon"
+    },
+    {
+      "id": "winter-sports-3",
+      "categoryId": "sport",
+      "subcategoryId": "winter-sports",
+      "difficulty": "medium",
+      "question": "Which winter sport combines ski jumping with cross-country skiing?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Nordic combined"
+        },
+        {
+          "id": "b",
+          "text": "Biathlon"
+        },
+        {
+          "id": "c",
+          "text": "Freestyle skiing"
+        },
+        {
+          "id": "d",
+          "text": "Snowboard cross"
+        },
+        {
+          "id": "e",
+          "text": "Ski cross"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Nordic combined has both.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Nordic_combined"
+    },
+    {
+      "id": "winter-sports-4",
+      "categoryId": "sport",
+      "subcategoryId": "winter-sports",
+      "difficulty": "medium",
+      "question": "In which sliding sport does a single athlete ride head first down an ice track?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Skeleton"
+        },
+        {
+          "id": "b",
+          "text": "Luge"
+        },
+        {
+          "id": "c",
+          "text": "Bobsleigh"
+        },
+        {
+          "id": "d",
+          "text": "Speed skating"
+        },
+        {
+          "id": "e",
+          "text": "Snowboarding"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Skeleton riders go face down, head first.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Skeleton_(sport)"
+    },
+    {
+      "id": "winter-sports-5",
+      "categoryId": "sport",
+      "subcategoryId": "winter-sports",
+      "difficulty": "medium",
+      "question": "In which sliding sport do riders lie on their backs and go feet first?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Luge"
+        },
+        {
+          "id": "b",
+          "text": "Skeleton"
+        },
+        {
+          "id": "c",
+          "text": "Bobsleigh"
+        },
+        {
+          "id": "d",
+          "text": "Ski jumping"
+        },
+        {
+          "id": "e",
+          "text": "Curling"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Lugers lie supine, feet first.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Luge"
+    },
+    {
+      "id": "winter-sports-6",
+      "categoryId": "sport",
+      "subcategoryId": "winter-sports",
+      "difficulty": "medium",
+      "question": "In which skiing discipline do racers make quick turns around closely spaced gates, the most turns of the alpine events?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Slalom"
+        },
+        {
+          "id": "b",
+          "text": "Downhill"
+        },
+        {
+          "id": "c",
+          "text": "Super-G"
+        },
+        {
+          "id": "d",
+          "text": "Moguls"
+        },
+        {
+          "id": "e",
+          "text": "Ski flying"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Slalom gates are closest together.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Slalom_skiing"
+    },
+    {
+      "id": "combat-sports-1",
+      "categoryId": "sport",
+      "subcategoryId": "combat-sports",
+      "difficulty": "medium",
+      "question": "In which combat sport do fighters wear padded gloves and may only punch?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Boxing"
+        },
+        {
+          "id": "b",
+          "text": "Kickboxing"
+        },
+        {
+          "id": "c",
+          "text": "Judo"
+        },
+        {
+          "id": "d",
+          "text": "Wrestling"
+        },
+        {
+          "id": "e",
+          "text": "Karate"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Boxing allows only punches.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Boxing"
+    },
+    {
+      "id": "combat-sports-2",
+      "categoryId": "sport",
+      "subcategoryId": "combat-sports",
+      "difficulty": "medium",
+      "question": "Which Japanese sport has two large wrestlers try to force each other out of a ring?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Sumo"
+        },
+        {
+          "id": "b",
+          "text": "Judo"
+        },
+        {
+          "id": "c",
+          "text": "Aikido"
+        },
+        {
+          "id": "d",
+          "text": "Kendo"
+        },
+        {
+          "id": "e",
+          "text": "Karate"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Sumo is won by push-out or by making the opponent touch down.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sumo"
+    },
+    {
+      "id": "combat-sports-3",
+      "categoryId": "sport",
+      "subcategoryId": "combat-sports",
+      "difficulty": "medium",
+      "question": "Which martial art, founded by Kano Jigoro, centres on throws and ground holds?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Judo"
+        },
+        {
+          "id": "b",
+          "text": "Karate"
+        },
+        {
+          "id": "c",
+          "text": "Taekwondo"
+        },
+        {
+          "id": "d",
+          "text": "Kendo"
+        },
+        {
+          "id": "e",
+          "text": "Muay Thai"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Kano founded judo in 1882.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Judo"
+    },
+    {
+      "id": "combat-sports-4",
+      "categoryId": "sport",
+      "subcategoryId": "combat-sports",
+      "difficulty": "medium",
+      "question": "Which Korean martial art, an Olympic sport, is known for high and spinning kicks?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Taekwondo"
+        },
+        {
+          "id": "b",
+          "text": "Judo"
+        },
+        {
+          "id": "c",
+          "text": "Karate"
+        },
+        {
+          "id": "d",
+          "text": "Capoeira"
+        },
+        {
+          "id": "e",
+          "text": "Sambo"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Taekwondo emphasizes kicks.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Taekwondo"
+    },
+    {
+      "id": "combat-sports-5",
+      "categoryId": "sport",
+      "subcategoryId": "combat-sports",
+      "difficulty": "medium",
+      "question": "In which sport do fighters use bamboo swords and armor?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Kendo"
+        },
+        {
+          "id": "b",
+          "text": "Fencing"
+        },
+        {
+          "id": "c",
+          "text": "Judo"
+        },
+        {
+          "id": "d",
+          "text": "Aikido"
+        },
+        {
+          "id": "e",
+          "text": "Kyudo"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Kendo uses shinai.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Kendo"
+    },
+    {
+      "id": "combat-sports-6",
+      "categoryId": "sport",
+      "subcategoryId": "combat-sports",
+      "difficulty": "medium",
+      "question": "Which fencing weapon allows touches anywhere on the body?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Épée"
+        },
+        {
+          "id": "b",
+          "text": "Foil"
+        },
+        {
+          "id": "c",
+          "text": "Sabre"
+        },
+        {
+          "id": "d",
+          "text": "Rapier"
+        },
+        {
+          "id": "e",
+          "text": "Katana"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The whole body is target in épée.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/%C3%89p%C3%A9e"
+    },
+    {
+      "id": "target-sports-1",
+      "categoryId": "sport",
+      "subcategoryId": "target-sports",
+      "difficulty": "medium",
+      "question": "In which sport do players throw small pointed missiles at a round board divided into numbered sectors?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Darts"
+        },
+        {
+          "id": "b",
+          "text": "Archery"
+        },
+        {
+          "id": "c",
+          "text": "Bowls"
+        },
+        {
+          "id": "d",
+          "text": "Shooting"
+        },
+        {
+          "id": "e",
+          "text": "Curling"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Darts is played on a sectored board.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Darts"
+    },
+    {
+      "id": "target-sports-2",
+      "categoryId": "sport",
+      "subcategoryId": "target-sports",
+      "difficulty": "medium",
+      "question": "In which sport do athletes shoot arrows at a target?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Archery"
+        },
+        {
+          "id": "b",
+          "text": "Darts"
+        },
+        {
+          "id": "c",
+          "text": "Biathlon"
+        },
+        {
+          "id": "d",
+          "text": "Shot put"
+        },
+        {
+          "id": "e",
+          "text": "Javelin"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Archers shoot arrows.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Archery"
+    },
+    {
+      "id": "target-sports-3",
+      "categoryId": "sport",
+      "subcategoryId": "target-sports",
+      "difficulty": "medium",
+      "question": "In which sport do players roll heavy balls to knock down ten pins?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ten-pin bowling"
+        },
+        {
+          "id": "b",
+          "text": "Skittles bowls"
+        },
+        {
+          "id": "c",
+          "text": "Boules"
+        },
+        {
+          "id": "d",
+          "text": "Curling"
+        },
+        {
+          "id": "e",
+          "text": "Croquet"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Ten-pin bowling uses ten pins.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ten-pin_bowling"
+    },
+    {
+      "id": "target-sports-4",
+      "categoryId": "sport",
+      "subcategoryId": "target-sports",
+      "difficulty": "medium",
+      "question": "In which cue sport do players pot fifteen red balls and six colours?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Snooker"
+        },
+        {
+          "id": "b",
+          "text": "Eight-ball pool"
+        },
+        {
+          "id": "c",
+          "text": "Carom billiards"
+        },
+        {
+          "id": "d",
+          "text": "Nine-ball"
+        },
+        {
+          "id": "e",
+          "text": "Croquet"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Snooker starts with fifteen reds.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Snooker"
+    },
+    {
+      "id": "target-sports-5",
+      "categoryId": "sport",
+      "subcategoryId": "target-sports",
+      "difficulty": "medium",
+      "question": "In which game do players throw metal balls to land as close as possible to a small wooden jack?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Pétanque"
+        },
+        {
+          "id": "b",
+          "text": "Curling"
+        },
+        {
+          "id": "c",
+          "text": "Croquet"
+        },
+        {
+          "id": "d",
+          "text": "Shuffleboard"
+        },
+        {
+          "id": "e",
+          "text": "Horseshoes"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Pétanque is a boules game with a jack called the cochonnet.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/P%C3%A9tanque"
+    },
+    {
+      "id": "target-sports-6",
+      "categoryId": "sport",
+      "subcategoryId": "target-sports",
+      "difficulty": "medium",
+      "question": "In which sport do players use mallets to drive balls through hoops set in a lawn?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Croquet"
+        },
+        {
+          "id": "b",
+          "text": "Polo"
+        },
+        {
+          "id": "c",
+          "text": "Golf"
+        },
+        {
+          "id": "d",
+          "text": "Hurling"
+        },
+        {
+          "id": "e",
+          "text": "Bowls"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Croquet players hit balls through hoops.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Croquet"
+    },
+    {
+      "id": "regional-sports-1",
+      "categoryId": "sport",
+      "subcategoryId": "regional-sports",
+      "difficulty": "hard",
+      "question": "Which fast team sport, played with a wooden stick called a hurley, is native to Ireland?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Hurling"
+        },
+        {
+          "id": "b",
+          "text": "Shinty"
+        },
+        {
+          "id": "c",
+          "text": "Lacrosse"
+        },
+        {
+          "id": "d",
+          "text": "Bandy"
+        },
+        {
+          "id": "e",
+          "text": "Camogie for men"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Hurling is a Gaelic game.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hurling"
+    },
+    {
+      "id": "regional-sports-2",
+      "categoryId": "sport",
+      "subcategoryId": "regional-sports",
+      "difficulty": "hard",
+      "question": "In which South Asian contact sport must a raider tag opponents while holding one breath?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Kabaddi"
+        },
+        {
+          "id": "b",
+          "text": "Kho kho"
+        },
+        {
+          "id": "c",
+          "text": "Sepak takraw"
+        },
+        {
+          "id": "d",
+          "text": "Buzkashi"
+        },
+        {
+          "id": "e",
+          "text": "Mallakhamb"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The raider chants to show one breath.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Kabaddi"
+    },
+    {
+      "id": "regional-sports-3",
+      "categoryId": "sport",
+      "subcategoryId": "regional-sports",
+      "difficulty": "hard",
+      "question": "Which Southeast Asian sport is like volleyball played with the feet, head and knees, using a rattan ball?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Sepak takraw"
+        },
+        {
+          "id": "b",
+          "text": "Footvolley"
+        },
+        {
+          "id": "c",
+          "text": "Jianzi"
+        },
+        {
+          "id": "d",
+          "text": "Chinlone"
+        },
+        {
+          "id": "e",
+          "text": "Kabaddi"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Sepak takraw uses a rattan ball.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sepak_takraw"
+    },
+    {
+      "id": "regional-sports-4",
+      "categoryId": "sport",
+      "subcategoryId": "regional-sports",
+      "difficulty": "hard",
+      "question": "In which Central Asian horseback game do riders fight over a goat or calf carcass?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Buzkashi"
+        },
+        {
+          "id": "b",
+          "text": "Polo"
+        },
+        {
+          "id": "c",
+          "text": "Pato"
+        },
+        {
+          "id": "d",
+          "text": "Jereed"
+        },
+        {
+          "id": "e",
+          "text": "Campdrafting"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Buzkashi is Afghanistan's national game.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Buzkashi"
+    },
+    {
+      "id": "regional-sports-5",
+      "categoryId": "sport",
+      "subcategoryId": "regional-sports",
+      "difficulty": "hard",
+      "question": "Which sport, Argentina's official national sport, is played on horseback with a ball that has handles?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Pato"
+        },
+        {
+          "id": "b",
+          "text": "Polo"
+        },
+        {
+          "id": "c",
+          "text": "Buzkashi"
+        },
+        {
+          "id": "d",
+          "text": "Rodeo"
+        },
+        {
+          "id": "e",
+          "text": "Jousting"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Pato was declared the national sport in 1953.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Pato"
+    },
+    {
+      "id": "regional-sports-6",
+      "categoryId": "sport",
+      "subcategoryId": "regional-sports",
+      "difficulty": "hard",
+      "question": "Which Basque-born sport has players fling a ball off a wall with a curved wicker basket?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Jai alai"
+        },
+        {
+          "id": "b",
+          "text": "Racquets"
+        },
+        {
+          "id": "c",
+          "text": "Fives"
+        },
+        {
+          "id": "d",
+          "text": "Tamburello"
+        },
+        {
+          "id": "e",
+          "text": "Frontenis"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Jai alai uses a cesta.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Jai_alai"
+    },
+    {
+      "id": "athletics-events-1",
+      "categoryId": "sport",
+      "subcategoryId": "athletics-events",
+      "difficulty": "hard",
+      "question": "Which event is the last of the ten in a men's decathlon?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "1500 metres"
+        },
+        {
+          "id": "b",
+          "text": "400 metres"
+        },
+        {
+          "id": "c",
+          "text": "Javelin throw"
+        },
+        {
+          "id": "d",
+          "text": "Pole vault"
+        },
+        {
+          "id": "e",
+          "text": "110 m hurdles"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Day two ends with the 1500 m.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Decathlon"
+    },
+    {
+      "id": "athletics-events-2",
+      "categoryId": "sport",
+      "subcategoryId": "athletics-events",
+      "difficulty": "hard",
+      "question": "Which is the first event of the women's heptathlon?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "100 m hurdles"
+        },
+        {
+          "id": "b",
+          "text": "High jump"
+        },
+        {
+          "id": "c",
+          "text": "Shot put"
+        },
+        {
+          "id": "d",
+          "text": "200 metres"
+        },
+        {
+          "id": "e",
+          "text": "Long jump"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The hurdles open the heptathlon.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Heptathlon"
+    },
+    {
+      "id": "athletics-events-3",
+      "categoryId": "sport",
+      "subcategoryId": "athletics-events",
+      "difficulty": "hard",
+      "question": "Which high jump technique, going over the bar backwards, was popularised at the 1968 Games?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Fosbury Flop"
+        },
+        {
+          "id": "b",
+          "text": "Western roll"
+        },
+        {
+          "id": "c",
+          "text": "Straddle"
+        },
+        {
+          "id": "d",
+          "text": "Scissors"
+        },
+        {
+          "id": "e",
+          "text": "Eastern cut-off"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Dick Fosbury won with it.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Fosbury_Flop"
+    },
+    {
+      "id": "athletics-events-4",
+      "categoryId": "sport",
+      "subcategoryId": "athletics-events",
+      "difficulty": "hard",
+      "question": "How many barriers does a men's 3000 m steeplechase include in total, water jumps and all?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "35"
+        },
+        {
+          "id": "b",
+          "text": "28"
+        },
+        {
+          "id": "c",
+          "text": "40"
+        },
+        {
+          "id": "d",
+          "text": "30"
+        },
+        {
+          "id": "e",
+          "text": "24"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "28 hurdle jumps and 7 water jumps.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Steeplechase_(athletics)"
+    },
+    {
+      "id": "athletics-events-5",
+      "categoryId": "sport",
+      "subcategoryId": "athletics-events",
+      "difficulty": "hard",
+      "question": "On which gymnastics apparatus is the \"Tkachev\" release move performed?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "High bar and uneven bars"
+        },
+        {
+          "id": "b",
+          "text": "Pommel horse"
+        },
+        {
+          "id": "c",
+          "text": "Balance beam"
+        },
+        {
+          "id": "d",
+          "text": "Vault"
+        },
+        {
+          "id": "e",
+          "text": "Floor"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Tkachev is a bar release.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Tkatchev_salto"
+    },
+    {
+      "id": "athletics-events-6",
+      "categoryId": "sport",
+      "subcategoryId": "athletics-events",
+      "difficulty": "hard",
+      "question": "How heavy is the men's senior shot?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "7.26 kg"
+        },
+        {
+          "id": "b",
+          "text": "5 kg"
+        },
+        {
+          "id": "c",
+          "text": "6 kg"
+        },
+        {
+          "id": "d",
+          "text": "8 kg"
+        },
+        {
+          "id": "e",
+          "text": "10 kg"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "16 pounds.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Shot_put"
+    },
+    {
+      "id": "olympic-changes-1",
+      "categoryId": "sport",
+      "subcategoryId": "olympic-changes",
+      "difficulty": "hard",
+      "question": "Which sport made its Olympic debut at Tokyo 2020 in park and street events?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Skateboarding"
+        },
+        {
+          "id": "b",
+          "text": "Breaking"
+        },
+        {
+          "id": "c",
+          "text": "Parkour"
+        },
+        {
+          "id": "d",
+          "text": "BMX freestyle"
+        },
+        {
+          "id": "e",
+          "text": "Roller derby"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Skateboarding debuted in Tokyo.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Skateboarding_at_the_2020_Summer_Olympics"
+    },
+    {
+      "id": "olympic-changes-2",
+      "categoryId": "sport",
+      "subcategoryId": "olympic-changes",
+      "difficulty": "hard",
+      "question": "Which dance sport made its Olympic debut at Paris 2024?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Breaking"
+        },
+        {
+          "id": "b",
+          "text": "Ballroom"
+        },
+        {
+          "id": "c",
+          "text": "Tango"
+        },
+        {
+          "id": "d",
+          "text": "Cheerleading"
+        },
+        {
+          "id": "e",
+          "text": "Pole dance"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Breaking debuted in Paris.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Breaking_at_the_2024_Summer_Olympics"
+    },
+    {
+      "id": "olympic-changes-3",
+      "categoryId": "sport",
+      "subcategoryId": "olympic-changes",
+      "difficulty": "hard",
+      "question": "Which team sport of pulling a rope was part of the Olympics until 1920?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Tug of war"
+        },
+        {
+          "id": "b",
+          "text": "Lacrosse"
+        },
+        {
+          "id": "c",
+          "text": "Rackets"
+        },
+        {
+          "id": "d",
+          "text": "Croquet"
+        },
+        {
+          "id": "e",
+          "text": "Roque"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Tug of war was last held in 1920.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Tug_of_war_at_the_Summer_Olympics"
+    },
+    {
+      "id": "olympic-changes-4",
+      "categoryId": "sport",
+      "subcategoryId": "olympic-changes",
+      "difficulty": "hard",
+      "question": "Which sport returned to the Olympics in 2016 after being absent since 1904?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Golf"
+        },
+        {
+          "id": "b",
+          "text": "Rugby sevens"
+        },
+        {
+          "id": "c",
+          "text": "Cricket"
+        },
+        {
+          "id": "d",
+          "text": "Polo"
+        },
+        {
+          "id": "e",
+          "text": "Lacrosse"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Golf was last played in 1904.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Golf_at_the_Summer_Olympics"
+    },
+    {
+      "id": "olympic-changes-5",
+      "categoryId": "sport",
+      "subcategoryId": "olympic-changes",
+      "difficulty": "hard",
+      "question": "Which sport was held at the Paris 1900 Games and is set to return at Los Angeles 2028?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Cricket"
+        },
+        {
+          "id": "b",
+          "text": "Softball"
+        },
+        {
+          "id": "c",
+          "text": "Squash"
+        },
+        {
+          "id": "d",
+          "text": "Flag football"
+        },
+        {
+          "id": "e",
+          "text": "Netball"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Cricket was last played in 1900.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Cricket_at_the_1900_Summer_Olympics"
+    },
+    {
+      "id": "olympic-changes-6",
+      "categoryId": "sport",
+      "subcategoryId": "olympic-changes",
+      "difficulty": "hard",
+      "question": "Which sport made its only Olympic appearance so far at the 1900 Games, with mallets and hoops, and was not held after 1900?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Croquet"
+        },
+        {
+          "id": "b",
+          "text": "Tug of war"
+        },
+        {
+          "id": "c",
+          "text": "Jeu de paume"
+        },
+        {
+          "id": "d",
+          "text": "Motor boating"
+        },
+        {
+          "id": "e",
+          "text": "Basque pelota"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Croquet was held only in 1900.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Croquet_at_the_1900_Summer_Olympics"
+    },
+    {
+      "id": "summer-olympians-1",
+      "categoryId": "athletes",
+      "subcategoryId": "summer-olympians",
+      "difficulty": "easy",
+      "question": "Which American swimmer holds the record for most Olympic gold medals by any athlete?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Michael Phelps"
+        },
+        {
+          "id": "b",
+          "text": "Mark Spitz"
+        },
+        {
+          "id": "c",
+          "text": "Ryan Lochte"
+        },
+        {
+          "id": "d",
+          "text": "Caeleb Dressel"
+        },
+        {
+          "id": "e",
+          "text": "Ian Thorpe"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Phelps won 23 golds.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Michael_Phelps"
+    },
+    {
+      "id": "summer-olympians-2",
+      "categoryId": "athletes",
+      "subcategoryId": "summer-olympians",
+      "difficulty": "easy",
+      "question": "Which Jamaican sprinter won the 100 m at the 2008, 2012 and 2016 Games?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Usain Bolt"
+        },
+        {
+          "id": "b",
+          "text": "Yohan Blake"
+        },
+        {
+          "id": "c",
+          "text": "Asafa Powell"
+        },
+        {
+          "id": "d",
+          "text": "Tyson Gay"
+        },
+        {
+          "id": "e",
+          "text": "Justin Gatlin"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Bolt won three straight 100 m titles.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Usain_Bolt"
+    },
+    {
+      "id": "summer-olympians-3",
+      "categoryId": "athletes",
+      "subcategoryId": "summer-olympians",
+      "difficulty": "easy",
+      "question": "Which American gymnast won four gold medals at the 2016 Rio Games?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Simone Biles"
+        },
+        {
+          "id": "b",
+          "text": "Gabby Douglas"
+        },
+        {
+          "id": "c",
+          "text": "Aly Raisman"
+        },
+        {
+          "id": "d",
+          "text": "Suni Lee"
+        },
+        {
+          "id": "e",
+          "text": "Nastia Liukin"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Biles won four golds in Rio.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Simone_Biles"
+    },
+    {
+      "id": "summer-olympians-4",
+      "categoryId": "athletes",
+      "subcategoryId": "summer-olympians",
+      "difficulty": "easy",
+      "question": "Which American track athlete won four gold medals at the 1936 Berlin Games?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Jesse Owens"
+        },
+        {
+          "id": "b",
+          "text": "Carl Lewis"
+        },
+        {
+          "id": "c",
+          "text": "Jim Thorpe"
+        },
+        {
+          "id": "d",
+          "text": "Ralph Metcalfe"
+        },
+        {
+          "id": "e",
+          "text": "Paavo Nurmi"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Owens won four golds.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Jesse_Owens"
+    },
+    {
+      "id": "summer-olympians-5",
+      "categoryId": "athletes",
+      "subcategoryId": "summer-olympians",
+      "difficulty": "easy",
+      "question": "Which Romanian gymnast scored the first perfect 10 in Olympic gymnastics in 1976?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Nadia Comăneci"
+        },
+        {
+          "id": "b",
+          "text": "Olga Korbut"
+        },
+        {
+          "id": "c",
+          "text": "Mary Lou Retton"
+        },
+        {
+          "id": "d",
+          "text": "Larisa Latynina"
+        },
+        {
+          "id": "e",
+          "text": "Nellie Kim"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Comăneci was 14.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Nadia_Com%C4%83neci"
+    },
+    {
+      "id": "summer-olympians-6",
+      "categoryId": "athletes",
+      "subcategoryId": "summer-olympians",
+      "difficulty": "easy",
+      "question": "Which American swimmer won multiple freestyle golds across 2012, 2016, 2020 and 2024?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Katie Ledecky"
+        },
+        {
+          "id": "b",
+          "text": "Missy Franklin"
+        },
+        {
+          "id": "c",
+          "text": "Allison Schmitt"
+        },
+        {
+          "id": "d",
+          "text": "Ariarne Titmus"
+        },
+        {
+          "id": "e",
+          "text": "Simone Manuel"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Ledecky has won gold at four Games.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Katie_Ledecky"
+    },
+    {
+      "id": "winter-olympians-1",
+      "categoryId": "athletes",
+      "subcategoryId": "winter-olympians",
+      "difficulty": "easy",
+      "question": "Which American snowboarder, nicknamed \"The Flying Tomato\", won halfpipe gold in 2006, 2010 and 2018?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Shaun White"
+        },
+        {
+          "id": "b",
+          "text": "Kelly Clark"
+        },
+        {
+          "id": "c",
+          "text": "Danny Kass"
+        },
+        {
+          "id": "d",
+          "text": "Louie Vito"
+        },
+        {
+          "id": "e",
+          "text": "Ayumu Hirano"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "White won three halfpipe golds.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Shaun_White"
+    },
+    {
+      "id": "winter-olympians-2",
+      "categoryId": "athletes",
+      "subcategoryId": "winter-olympians",
+      "difficulty": "easy",
+      "question": "Which American skier is a three-time Olympic gold medalist known for slalom, debuting at Sochi 2014?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Mikaela Shiffrin"
+        },
+        {
+          "id": "b",
+          "text": "Lindsey Vonn"
+        },
+        {
+          "id": "c",
+          "text": "Julia Mancuso"
+        },
+        {
+          "id": "d",
+          "text": "Picabo Street"
+        },
+        {
+          "id": "e",
+          "text": "Bode Miller"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Shiffrin won slalom in 2014.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mikaela_Shiffrin"
+    },
+    {
+      "id": "winter-olympians-3",
+      "categoryId": "athletes",
+      "subcategoryId": "winter-olympians",
+      "difficulty": "easy",
+      "question": "Which Norwegian biathlete, \"the King of Biathlon\", won eight Olympic gold medals?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ole Einar Bjørndalen"
+        },
+        {
+          "id": "b",
+          "text": "Martin Fourcade"
+        },
+        {
+          "id": "c",
+          "text": "Johannes Thingnes Bø"
+        },
+        {
+          "id": "d",
+          "text": "Emil Hegle Svendsen"
+        },
+        {
+          "id": "e",
+          "text": "Raphaël Poirée"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Bjørndalen won eight golds.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ole_Einar_Bj%C3%B8rndalen"
+    },
+    {
+      "id": "winter-olympians-4",
+      "categoryId": "athletes",
+      "subcategoryId": "winter-olympians",
+      "difficulty": "easy",
+      "question": "Which American speed skater won all five men's individual speed skating golds in 1980?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Eric Heiden"
+        },
+        {
+          "id": "b",
+          "text": "Dan Jansen"
+        },
+        {
+          "id": "c",
+          "text": "Apolo Ohno"
+        },
+        {
+          "id": "d",
+          "text": "Shani Davis"
+        },
+        {
+          "id": "e",
+          "text": "Peter Mueller"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Heiden swept five distances.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Eric_Heiden"
+    },
+    {
+      "id": "winter-olympians-5",
+      "categoryId": "athletes",
+      "subcategoryId": "winter-olympians",
+      "difficulty": "easy",
+      "question": "Which German figure skater won women's singles gold in 1984 and 1988?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Katarina Witt"
+        },
+        {
+          "id": "b",
+          "text": "Peggy Fleming"
+        },
+        {
+          "id": "c",
+          "text": "Kristi Yamaguchi"
+        },
+        {
+          "id": "d",
+          "text": "Oksana Baiul"
+        },
+        {
+          "id": "e",
+          "text": "Midori Ito"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Witt won twice.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Katarina_Witt"
+    },
+    {
+      "id": "winter-olympians-6",
+      "categoryId": "athletes",
+      "subcategoryId": "winter-olympians",
+      "difficulty": "easy",
+      "question": "Which Norwegian cross-country skier won eight Olympic gold medals, the last in 1998?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Bjørn Dæhlie"
+        },
+        {
+          "id": "b",
+          "text": "Vegard Ulvang"
+        },
+        {
+          "id": "c",
+          "text": "Thomas Alsgaard"
+        },
+        {
+          "id": "d",
+          "text": "Petter Northug"
+        },
+        {
+          "id": "e",
+          "text": "Gunde Svan"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Dæhlie won eight golds.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bj%C3%B8rn_D%C3%A6hlie"
+    },
+    {
+      "id": "tennis-golf-1",
+      "categoryId": "athletes",
+      "subcategoryId": "tennis-golf",
+      "difficulty": "easy",
+      "question": "Venus Williams and which sister have both been world number one in tennis?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Serena"
+        },
+        {
+          "id": "b",
+          "text": "Lindsay"
+        },
+        {
+          "id": "c",
+          "text": "Jennifer"
+        },
+        {
+          "id": "d",
+          "text": "Monica"
+        },
+        {
+          "id": "e",
+          "text": "Sloane"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Serena and Venus Williams.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Serena_Williams"
+    },
+    {
+      "id": "tennis-golf-2",
+      "categoryId": "athletes",
+      "subcategoryId": "tennis-golf",
+      "difficulty": "easy",
+      "question": "Which Swiss tennis player won 20 Grand Slam singles titles and retired in 2022?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Roger Federer"
+        },
+        {
+          "id": "b",
+          "text": "Stan Wawrinka"
+        },
+        {
+          "id": "c",
+          "text": "Martina Hingis"
+        },
+        {
+          "id": "d",
+          "text": "Novak Djokovic"
+        },
+        {
+          "id": "e",
+          "text": "Andy Murray"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Federer won 20 majors.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Roger_Federer"
+    },
+    {
+      "id": "tennis-golf-3",
+      "categoryId": "athletes",
+      "subcategoryId": "tennis-golf",
+      "difficulty": "easy",
+      "question": "Which golfer's 1997 Masters win by 12 strokes was his first major?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Tiger Woods"
+        },
+        {
+          "id": "b",
+          "text": "Phil Mickelson"
+        },
+        {
+          "id": "c",
+          "text": "Rory McIlroy"
+        },
+        {
+          "id": "d",
+          "text": "Greg Norman"
+        },
+        {
+          "id": "e",
+          "text": "Nick Faldo"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Woods won by a record margin.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/1997_Masters_Tournament"
+    },
+    {
+      "id": "tennis-golf-4",
+      "categoryId": "athletes",
+      "subcategoryId": "tennis-golf",
+      "difficulty": "easy",
+      "question": "Which Spanish player is nicknamed the \"King of Clay\"?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Rafael Nadal"
+        },
+        {
+          "id": "b",
+          "text": "Carlos Moyá"
+        },
+        {
+          "id": "c",
+          "text": "David Ferrer"
+        },
+        {
+          "id": "d",
+          "text": "Juan Carlos Ferrero"
+        },
+        {
+          "id": "e",
+          "text": "Carlos Alcaraz"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Nadal dominated the French Open.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Rafael_Nadal"
+    },
+    {
+      "id": "tennis-golf-5",
+      "categoryId": "athletes",
+      "subcategoryId": "tennis-golf",
+      "difficulty": "easy",
+      "question": "Which Swedish golfer is the only woman to shoot a 59 in LPGA competition?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Annika Sörenstam"
+        },
+        {
+          "id": "b",
+          "text": "Lorena Ochoa"
+        },
+        {
+          "id": "c",
+          "text": "Karrie Webb"
+        },
+        {
+          "id": "d",
+          "text": "Inbee Park"
+        },
+        {
+          "id": "e",
+          "text": "Laura Davies"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Sörenstam shot 59 in 2001.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Annika_S%C3%B6renstam"
+    },
+    {
+      "id": "tennis-golf-6",
+      "categoryId": "athletes",
+      "subcategoryId": "tennis-golf",
+      "difficulty": "easy",
+      "question": "Which player won the women's \"Golden Slam\" in 1988: all four majors and Olympic gold?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Steffi Graf"
+        },
+        {
+          "id": "b",
+          "text": "Martina Navratilova"
+        },
+        {
+          "id": "c",
+          "text": "Chris Evert"
+        },
+        {
+          "id": "d",
+          "text": "Monica Seles"
+        },
+        {
+          "id": "e",
+          "text": "Gabriela Sabatini"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Graf won all five in 1988.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Steffi_Graf"
+    },
+    {
+      "id": "soccer-1",
+      "categoryId": "athletes",
+      "subcategoryId": "soccer",
+      "difficulty": "medium",
+      "question": "Which Argentine forward captained his country to the 2022 World Cup title?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Lionel Messi"
+        },
+        {
+          "id": "b",
+          "text": "Ángel Di María"
+        },
+        {
+          "id": "c",
+          "text": "Sergio Agüero"
+        },
+        {
+          "id": "d",
+          "text": "Julián Álvarez"
+        },
+        {
+          "id": "e",
+          "text": "Gonzalo Higuaín"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Messi captained Argentina in Qatar.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Lionel_Messi"
+    },
+    {
+      "id": "soccer-2",
+      "categoryId": "athletes",
+      "subcategoryId": "soccer",
+      "difficulty": "medium",
+      "question": "Which Brazilian won three World Cups, in 1958, 1962 and 1970?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Pelé"
+        },
+        {
+          "id": "b",
+          "text": "Garrincha"
+        },
+        {
+          "id": "c",
+          "text": "Zico"
+        },
+        {
+          "id": "d",
+          "text": "Ronaldo"
+        },
+        {
+          "id": "e",
+          "text": "Romário"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Pelé is the only player with three.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Pel%C3%A9"
+    },
+    {
+      "id": "soccer-3",
+      "categoryId": "athletes",
+      "subcategoryId": "soccer",
+      "difficulty": "medium",
+      "question": "Which country won the first men's FIFA World Cup in 1930?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Uruguay"
+        },
+        {
+          "id": "b",
+          "text": "Argentina"
+        },
+        {
+          "id": "c",
+          "text": "Brazil"
+        },
+        {
+          "id": "d",
+          "text": "Italy"
+        },
+        {
+          "id": "e",
+          "text": "France"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Uruguay hosted and won.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup"
+    },
+    {
+      "id": "soccer-4",
+      "categoryId": "athletes",
+      "subcategoryId": "soccer",
+      "difficulty": "medium",
+      "question": "Which Brazilian forward was named FIFA World Player of the Year six times?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Marta"
+        },
+        {
+          "id": "b",
+          "text": "Formiga"
+        },
+        {
+          "id": "c",
+          "text": "Cristiane"
+        },
+        {
+          "id": "d",
+          "text": "Sissi"
+        },
+        {
+          "id": "e",
+          "text": "Debinha"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Marta won six times.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Marta_(footballer)"
+    },
+    {
+      "id": "soccer-5",
+      "categoryId": "athletes",
+      "subcategoryId": "soccer",
+      "difficulty": "medium",
+      "question": "Which Argentine scored the \"Hand of God\" goal in 1986?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Diego Maradona"
+        },
+        {
+          "id": "b",
+          "text": "Jorge Valdano"
+        },
+        {
+          "id": "c",
+          "text": "Jorge Burruchaga"
+        },
+        {
+          "id": "d",
+          "text": "Daniel Passarella"
+        },
+        {
+          "id": "e",
+          "text": "Mario Kempes"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Maradona scored against England.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Argentina_v_England_(1986_FIFA_World_Cup)"
+    },
+    {
+      "id": "soccer-6",
+      "categoryId": "athletes",
+      "subcategoryId": "soccer",
+      "difficulty": "medium",
+      "question": "Which Portuguese forward began his senior career at Sporting CP before joining Manchester United in 2003?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Cristiano Ronaldo"
+        },
+        {
+          "id": "b",
+          "text": "Luís Figo"
+        },
+        {
+          "id": "c",
+          "text": "Nani"
+        },
+        {
+          "id": "d",
+          "text": "Rui Costa"
+        },
+        {
+          "id": "e",
+          "text": "João Félix"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Ronaldo moved in 2003.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
+    },
+    {
+      "id": "basketball-1",
+      "categoryId": "athletes",
+      "subcategoryId": "basketball",
+      "difficulty": "medium",
+      "question": "Which Chicago Bulls guard won six NBA titles in the 1990s and six Finals MVPs?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Michael Jordan"
+        },
+        {
+          "id": "b",
+          "text": "Scottie Pippen"
+        },
+        {
+          "id": "c",
+          "text": "Kobe Bryant"
+        },
+        {
+          "id": "d",
+          "text": "Magic Johnson"
+        },
+        {
+          "id": "e",
+          "text": "Dennis Rodman"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Jordan was Finals MVP all six times.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Michael_Jordan"
+    },
+    {
+      "id": "basketball-2",
+      "categoryId": "athletes",
+      "subcategoryId": "basketball",
+      "difficulty": "medium",
+      "question": "Which Los Angeles Lakers star wore both number 8 and 24?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Kobe Bryant"
+        },
+        {
+          "id": "b",
+          "text": "Shaquille O'Neal"
+        },
+        {
+          "id": "c",
+          "text": "Pau Gasol"
+        },
+        {
+          "id": "d",
+          "text": "Jerry West"
+        },
+        {
+          "id": "e",
+          "text": "LeBron James"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Bryant's both numbers were retired.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Kobe_Bryant"
+    },
+    {
+      "id": "basketball-3",
+      "categoryId": "athletes",
+      "subcategoryId": "basketball",
+      "difficulty": "medium",
+      "question": "Which Milwaukee Bucks forward is nicknamed the \"Greek Freak\"?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Giannis Antetokounmpo"
+        },
+        {
+          "id": "b",
+          "text": "Nikola Jokić"
+        },
+        {
+          "id": "c",
+          "text": "Luka Dončić"
+        },
+        {
+          "id": "d",
+          "text": "Joel Embiid"
+        },
+        {
+          "id": "e",
+          "text": "Khris Middleton"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Antetokounmpo's nickname.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Giannis_Antetokounmpo"
+    },
+    {
+      "id": "basketball-4",
+      "categoryId": "athletes",
+      "subcategoryId": "basketball",
+      "difficulty": "medium",
+      "question": "Which center scored 100 points in an NBA game in 1962?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Wilt Chamberlain"
+        },
+        {
+          "id": "b",
+          "text": "Bill Russell"
+        },
+        {
+          "id": "c",
+          "text": "Kareem Abdul-Jabbar"
+        },
+        {
+          "id": "d",
+          "text": "Elgin Baylor"
+        },
+        {
+          "id": "e",
+          "text": "Oscar Robertson"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Chamberlain scored 100 against New York.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Wilt_Chamberlain's_100-point_game"
+    },
+    {
+      "id": "basketball-5",
+      "categoryId": "athletes",
+      "subcategoryId": "basketball",
+      "difficulty": "medium",
+      "question": "Which Golden State guard is known for transforming the game with three-point shooting?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Stephen Curry"
+        },
+        {
+          "id": "b",
+          "text": "Klay Thompson"
+        },
+        {
+          "id": "c",
+          "text": "Damian Lillard"
+        },
+        {
+          "id": "d",
+          "text": "Ray Allen"
+        },
+        {
+          "id": "e",
+          "text": "Steve Nash"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Curry plays for the Warriors.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Stephen_Curry"
+    },
+    {
+      "id": "basketball-6",
+      "categoryId": "athletes",
+      "subcategoryId": "basketball",
+      "difficulty": "medium",
+      "question": "Which WNBA star guard from Iowa was the first overall pick in 2024?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Caitlin Clark"
+        },
+        {
+          "id": "b",
+          "text": "Angel Reese"
+        },
+        {
+          "id": "c",
+          "text": "Paige Bueckers"
+        },
+        {
+          "id": "d",
+          "text": "Aliyah Boston"
+        },
+        {
+          "id": "e",
+          "text": "Cameron Brink"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Clark was drafted by the Indiana Fever.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Caitlin_Clark"
+    },
+    {
+      "id": "other-team-1",
+      "categoryId": "athletes",
+      "subcategoryId": "other-team",
+      "difficulty": "medium",
+      "question": "Which quarterback won seven Super Bowls, six with New England and one with Tampa Bay?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Tom Brady"
+        },
+        {
+          "id": "b",
+          "text": "Joe Montana"
+        },
+        {
+          "id": "c",
+          "text": "Peyton Manning"
+        },
+        {
+          "id": "d",
+          "text": "Patrick Mahomes"
+        },
+        {
+          "id": "e",
+          "text": "John Elway"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Brady won seven.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Tom_Brady"
+    },
+    {
+      "id": "other-team-2",
+      "categoryId": "athletes",
+      "subcategoryId": "other-team",
+      "difficulty": "medium",
+      "question": "Which hockey player is nicknamed \"The Great One\"?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Wayne Gretzky"
+        },
+        {
+          "id": "b",
+          "text": "Mario Lemieux"
+        },
+        {
+          "id": "c",
+          "text": "Gordie Howe"
+        },
+        {
+          "id": "d",
+          "text": "Bobby Orr"
+        },
+        {
+          "id": "e",
+          "text": "Sidney Crosby"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Gretzky's nickname.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Wayne_Gretzky"
+    },
+    {
+      "id": "other-team-3",
+      "categoryId": "athletes",
+      "subcategoryId": "other-team",
+      "difficulty": "medium",
+      "question": "Which Yankee and Red Sox slugger was nicknamed \"The Bambino\"?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Babe Ruth"
+        },
+        {
+          "id": "b",
+          "text": "Lou Gehrig"
+        },
+        {
+          "id": "c",
+          "text": "Ted Williams"
+        },
+        {
+          "id": "d",
+          "text": "Joe DiMaggio"
+        },
+        {
+          "id": "e",
+          "text": "Ty Cobb"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Ruth was the Bambino.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Babe_Ruth"
+    },
+    {
+      "id": "other-team-4",
+      "categoryId": "athletes",
+      "subcategoryId": "other-team",
+      "difficulty": "medium",
+      "question": "Who broke Major League Baseball's color barrier with the Brooklyn Dodgers in 1947?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Jackie Robinson"
+        },
+        {
+          "id": "b",
+          "text": "Satchel Paige"
+        },
+        {
+          "id": "c",
+          "text": "Larry Doby"
+        },
+        {
+          "id": "d",
+          "text": "Roy Campanella"
+        },
+        {
+          "id": "e",
+          "text": "Willie Mays"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Robinson debuted in 1947.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Jackie_Robinson"
+    },
+    {
+      "id": "other-team-5",
+      "categoryId": "athletes",
+      "subcategoryId": "other-team",
+      "difficulty": "medium",
+      "question": "Which Japanese player both pitches and hits and joined the Dodgers in 2024?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Shohei Ohtani"
+        },
+        {
+          "id": "b",
+          "text": "Ichiro Suzuki"
+        },
+        {
+          "id": "c",
+          "text": "Yoshinobu Yamamoto"
+        },
+        {
+          "id": "d",
+          "text": "Hideki Matsui"
+        },
+        {
+          "id": "e",
+          "text": "Yu Darvish"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Ohtani is a two-way player.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Shohei_Ohtani"
+    },
+    {
+      "id": "other-team-6",
+      "categoryId": "athletes",
+      "subcategoryId": "other-team",
+      "difficulty": "medium",
+      "question": "Which Pittsburgh Penguins captain scored the golden goal for Canada at the 2010 Olympics?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Sidney Crosby"
+        },
+        {
+          "id": "b",
+          "text": "Jarome Iginla"
+        },
+        {
+          "id": "c",
+          "text": "Jonathan Toews"
+        },
+        {
+          "id": "d",
+          "text": "Ryan Getzlaf"
+        },
+        {
+          "id": "e",
+          "text": "Evgeni Malkin"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Crosby scored in overtime.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sidney_Crosby"
+    },
+    {
+      "id": "nicknames-1",
+      "categoryId": "athletes",
+      "subcategoryId": "nicknames",
+      "difficulty": "hard",
+      "question": "Which English football club is nicknamed \"The Hatters\"?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Luton Town"
+        },
+        {
+          "id": "b",
+          "text": "Stockport County"
+        },
+        {
+          "id": "c",
+          "text": "Walsall"
+        },
+        {
+          "id": "d",
+          "text": "Kettering Town"
+        },
+        {
+          "id": "e",
+          "text": "Reading"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Luton's hat trade.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Luton_Town_F.C."
+    },
+    {
+      "id": "nicknames-2",
+      "categoryId": "athletes",
+      "subcategoryId": "nicknames",
+      "difficulty": "hard",
+      "question": "Which Italian club is nicknamed \"La Viola\" for its purple shirts?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Fiorentina"
+        },
+        {
+          "id": "b",
+          "text": "Lazio"
+        },
+        {
+          "id": "c",
+          "text": "Sampdoria"
+        },
+        {
+          "id": "d",
+          "text": "Torino"
+        },
+        {
+          "id": "e",
+          "text": "Parma"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Fiorentina wears purple.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/ACF_Fiorentina"
+    },
+    {
+      "id": "nicknames-3",
+      "categoryId": "athletes",
+      "subcategoryId": "nicknames",
+      "difficulty": "hard",
+      "question": "Which German club is nicknamed \"Die Fohlen\", the Foals?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Borussia Mönchengladbach"
+        },
+        {
+          "id": "b",
+          "text": "Borussia Dortmund"
+        },
+        {
+          "id": "c",
+          "text": "Schalke 04"
+        },
+        {
+          "id": "d",
+          "text": "Werder Bremen"
+        },
+        {
+          "id": "e",
+          "text": "VfB Stuttgart"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Gladbach's young sides.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Borussia_M%C3%B6nchengladbach"
+    },
+    {
+      "id": "nicknames-4",
+      "categoryId": "athletes",
+      "subcategoryId": "nicknames",
+      "difficulty": "hard",
+      "question": "The NHL's Canadiens are nicknamed \"the Habs\". In which city do they play?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Montreal"
+        },
+        {
+          "id": "b",
+          "text": "Toronto"
+        },
+        {
+          "id": "c",
+          "text": "Ottawa"
+        },
+        {
+          "id": "d",
+          "text": "Quebec City"
+        },
+        {
+          "id": "e",
+          "text": "Winnipeg"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Habs from Habitants.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Montreal_Canadiens"
+    },
+    {
+      "id": "nicknames-5",
+      "categoryId": "athletes",
+      "subcategoryId": "nicknames",
+      "difficulty": "hard",
+      "question": "The NBA's Utah Jazz took their name from which city, where the team began?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "New Orleans"
+        },
+        {
+          "id": "b",
+          "text": "Memphis"
+        },
+        {
+          "id": "c",
+          "text": "St. Louis"
+        },
+        {
+          "id": "d",
+          "text": "Chicago"
+        },
+        {
+          "id": "e",
+          "text": "Kansas City"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Founded in New Orleans in 1974.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Utah_Jazz"
+    },
+    {
+      "id": "nicknames-6",
+      "categoryId": "athletes",
+      "subcategoryId": "nicknames",
+      "difficulty": "hard",
+      "question": "Which English club is nicknamed \"The Cherries\"?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "AFC Bournemouth"
+        },
+        {
+          "id": "b",
+          "text": "Brentford"
+        },
+        {
+          "id": "c",
+          "text": "Barnsley"
+        },
+        {
+          "id": "d",
+          "text": "Exeter City"
+        },
+        {
+          "id": "e",
+          "text": "Wrexham"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Bournemouth.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/AFC_Bournemouth"
+    },
+    {
+      "id": "motor-cycling-1",
+      "categoryId": "athletes",
+      "subcategoryId": "motor-cycling",
+      "difficulty": "hard",
+      "question": "Who is the only driver to have won the Triple Crown of Monaco Grand Prix, Indianapolis 500 and Le Mans?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Graham Hill"
+        },
+        {
+          "id": "b",
+          "text": "Jim Clark"
+        },
+        {
+          "id": "c",
+          "text": "Fernando Alonso"
+        },
+        {
+          "id": "d",
+          "text": "Mario Andretti"
+        },
+        {
+          "id": "e",
+          "text": "Juan Pablo Montoya"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Hill completed it in 1972.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Triple_Crown_of_Motorsport"
+    },
+    {
+      "id": "motor-cycling-2",
+      "categoryId": "athletes",
+      "subcategoryId": "motor-cycling",
+      "difficulty": "hard",
+      "question": "Which was the venue of the first World Championship Formula One Grand Prix in 1950?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Silverstone"
+        },
+        {
+          "id": "b",
+          "text": "Monaco"
+        },
+        {
+          "id": "c",
+          "text": "Monza"
+        },
+        {
+          "id": "d",
+          "text": "Reims"
+        },
+        {
+          "id": "e",
+          "text": "Spa-Francorchamps"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The 1950 British Grand Prix.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/1950_British_Grand_Prix"
+    },
+    {
+      "id": "motor-cycling-3",
+      "categoryId": "athletes",
+      "subcategoryId": "motor-cycling",
+      "difficulty": "hard",
+      "question": "Which cycling classic over cobbles is nicknamed \"The Hell of the North\"?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Paris–Roubaix"
+        },
+        {
+          "id": "b",
+          "text": "Tour of Flanders"
+        },
+        {
+          "id": "c",
+          "text": "Liège–Bastogne–Liège"
+        },
+        {
+          "id": "d",
+          "text": "Milan–San Remo"
+        },
+        {
+          "id": "e",
+          "text": "Amstel Gold Race"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Paris–Roubaix.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Paris%E2%80%93Roubaix"
+    },
+    {
+      "id": "motor-cycling-4",
+      "categoryId": "athletes",
+      "subcategoryId": "motor-cycling",
+      "difficulty": "hard",
+      "question": "Who was the first woman to score points in a Formula One World Championship race?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Lella Lombardi"
+        },
+        {
+          "id": "b",
+          "text": "Maria Teresa de Filippis"
+        },
+        {
+          "id": "c",
+          "text": "Divina Galica"
+        },
+        {
+          "id": "d",
+          "text": "Giovanna Amati"
+        },
+        {
+          "id": "e",
+          "text": "Desiré Wilson"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Lombardi, Spain 1975.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Lella_Lombardi"
+    },
+    {
+      "id": "motor-cycling-5",
+      "categoryId": "athletes",
+      "subcategoryId": "motor-cycling",
+      "difficulty": "hard",
+      "question": "Which jersey in the Tour de France goes to the best climber?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Polka dot"
+        },
+        {
+          "id": "b",
+          "text": "Green"
+        },
+        {
+          "id": "c",
+          "text": "White"
+        },
+        {
+          "id": "d",
+          "text": "Yellow"
+        },
+        {
+          "id": "e",
+          "text": "Red"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "King of the Mountains.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mountains_classification_in_the_Tour_de_France"
+    },
+    {
+      "id": "motor-cycling-6",
+      "categoryId": "athletes",
+      "subcategoryId": "motor-cycling",
+      "difficulty": "hard",
+      "question": "Which driver is the only one to have won world titles on both two wheels and four?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "John Surtees"
+        },
+        {
+          "id": "b",
+          "text": "Mike Hailwood"
+        },
+        {
+          "id": "c",
+          "text": "Giacomo Agostini"
+        },
+        {
+          "id": "d",
+          "text": "Johnny Cecotto"
+        },
+        {
+          "id": "e",
+          "text": "Damon Hill"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Surtees.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/John_Surtees"
+    },
+    {
+      "id": "firsts-1",
+      "categoryId": "athletes",
+      "subcategoryId": "firsts",
+      "difficulty": "hard",
+      "question": "Who was the first person to run a mile in under four minutes, in 1954?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Roger Bannister"
+        },
+        {
+          "id": "b",
+          "text": "John Landy"
+        },
+        {
+          "id": "c",
+          "text": "Chris Chataway"
+        },
+        {
+          "id": "d",
+          "text": "Sebastian Coe"
+        },
+        {
+          "id": "e",
+          "text": "Herb Elliott"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Bannister ran 3:59.4.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Roger_Bannister"
+    },
+    {
+      "id": "firsts-2",
+      "categoryId": "athletes",
+      "subcategoryId": "firsts",
+      "difficulty": "hard",
+      "question": "Who became the first woman to swim across the English Channel, in 1926?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Gertrude Ederle"
+        },
+        {
+          "id": "b",
+          "text": "Florence Chadwick"
+        },
+        {
+          "id": "c",
+          "text": "Lynne Cox"
+        },
+        {
+          "id": "d",
+          "text": "Annette Kellermann"
+        },
+        {
+          "id": "e",
+          "text": "Mercedes Gleitze"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Ederle swam it in 1926.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Gertrude_Ederle"
+    },
+    {
+      "id": "firsts-3",
+      "categoryId": "athletes",
+      "subcategoryId": "firsts",
+      "difficulty": "hard",
+      "question": "Who was the first woman to officially run the Boston Marathon with a number, in 1967?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Kathrine Switzer"
+        },
+        {
+          "id": "b",
+          "text": "Bobbi Gibb"
+        },
+        {
+          "id": "c",
+          "text": "Joan Benoit"
+        },
+        {
+          "id": "d",
+          "text": "Grete Waitz"
+        },
+        {
+          "id": "e",
+          "text": "Sara Mae Berman"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Switzer registered as K. V. Switzer.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Kathrine_Switzer"
+    },
+    {
+      "id": "firsts-4",
+      "categoryId": "athletes",
+      "subcategoryId": "firsts",
+      "difficulty": "hard",
+      "question": "Who was the first woman to win the Indy Japan 300 and thus a top-level American open-wheel race, in 2008?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Danica Patrick"
+        },
+        {
+          "id": "b",
+          "text": "Janet Guthrie"
+        },
+        {
+          "id": "c",
+          "text": "Sarah Fisher"
+        },
+        {
+          "id": "d",
+          "text": "Lyn St. James"
+        },
+        {
+          "id": "e",
+          "text": "Simona de Silvestro"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Patrick won at Motegi.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Danica_Patrick"
+    },
+    {
+      "id": "firsts-5",
+      "categoryId": "athletes",
+      "subcategoryId": "firsts",
+      "difficulty": "hard",
+      "question": "Who in 1975 became the first woman to reach the summit of Everest?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Junko Tabei"
+        },
+        {
+          "id": "b",
+          "text": "Wanda Rutkiewicz"
+        },
+        {
+          "id": "c",
+          "text": "Phanthog"
+        },
+        {
+          "id": "d",
+          "text": "Lydia Bradey"
+        },
+        {
+          "id": "e",
+          "text": "Arlene Blum"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Tabei summited on 16 May 1975.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Junko_Tabei"
+    },
+    {
+      "id": "firsts-6",
+      "categoryId": "athletes",
+      "subcategoryId": "firsts",
+      "difficulty": "hard",
+      "question": "Who was the first Black man to win the Wimbledon singles title, in 1975?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Arthur Ashe"
+        },
+        {
+          "id": "b",
+          "text": "Yannick Noah"
+        },
+        {
+          "id": "c",
+          "text": "Althea Gibson"
+        },
+        {
+          "id": "d",
+          "text": "MaliVai Washington"
+        },
+        {
+          "id": "e",
+          "text": "James Blake"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Ashe won Wimbledon 1975.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Arthur_Ashe"
+    },
+    {
+      "id": "ball-points-1",
+      "categoryId": "rules",
+      "subcategoryId": "ball-points",
+      "difficulty": "easy",
+      "question": "How many points is a shot from beyond the arc worth in the NBA?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "1"
+        },
+        {
+          "id": "c",
+          "text": "2"
+        },
+        {
+          "id": "d",
+          "text": "4"
+        },
+        {
+          "id": "e",
+          "text": "5"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The three-point line.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Three-point_field_goal"
+    },
+    {
+      "id": "ball-points-2",
+      "categoryId": "rules",
+      "subcategoryId": "ball-points",
+      "difficulty": "easy",
+      "question": "How many points is a touchdown worth in American football, before the try?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "6"
+        },
+        {
+          "id": "b",
+          "text": "3"
+        },
+        {
+          "id": "c",
+          "text": "7"
+        },
+        {
+          "id": "d",
+          "text": "5"
+        },
+        {
+          "id": "e",
+          "text": "2"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A touchdown is six points.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Touchdown"
+    },
+    {
+      "id": "ball-points-3",
+      "categoryId": "rules",
+      "subcategoryId": "ball-points",
+      "difficulty": "easy",
+      "question": "How many points is a try worth in rugby union?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "5"
+        },
+        {
+          "id": "b",
+          "text": "3"
+        },
+        {
+          "id": "c",
+          "text": "4"
+        },
+        {
+          "id": "d",
+          "text": "6"
+        },
+        {
+          "id": "e",
+          "text": "7"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Tries are five points in union.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Try_(rugby)"
+    },
+    {
+      "id": "ball-points-4",
+      "categoryId": "rules",
+      "subcategoryId": "ball-points",
+      "difficulty": "easy",
+      "question": "How many points is a free throw worth in basketball?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "1"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "3"
+        },
+        {
+          "id": "d",
+          "text": "4"
+        },
+        {
+          "id": "e",
+          "text": "0"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A free throw is one point.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Free_throw"
+    },
+    {
+      "id": "ball-points-5",
+      "categoryId": "rules",
+      "subcategoryId": "ball-points",
+      "difficulty": "easy",
+      "question": "How many points is a safety worth in American football?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "1"
+        },
+        {
+          "id": "c",
+          "text": "3"
+        },
+        {
+          "id": "d",
+          "text": "6"
+        },
+        {
+          "id": "e",
+          "text": "4"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A safety scores two.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Safety_(gridiron_football_score)"
+    },
+    {
+      "id": "ball-points-6",
+      "categoryId": "rules",
+      "subcategoryId": "ball-points",
+      "difficulty": "easy",
+      "question": "How many runs does a batter score for hitting a cricket ball over the boundary without bouncing?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "6"
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "5"
+        },
+        {
+          "id": "d",
+          "text": "2"
+        },
+        {
+          "id": "e",
+          "text": "8"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A six clears the boundary.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Boundary_(cricket)"
+    },
+    {
+      "id": "racket-scoring-1",
+      "categoryId": "rules",
+      "subcategoryId": "racket-scoring",
+      "difficulty": "easy",
+      "question": "In tennis, what is the score called when both players have 40?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Deuce"
+        },
+        {
+          "id": "b",
+          "text": "Love"
+        },
+        {
+          "id": "c",
+          "text": "Advantage"
+        },
+        {
+          "id": "d",
+          "text": "Game"
+        },
+        {
+          "id": "e",
+          "text": "Break"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "40-40 is deuce.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Tennis_scoring_system"
+    },
+    {
+      "id": "racket-scoring-2",
+      "categoryId": "rules",
+      "subcategoryId": "racket-scoring",
+      "difficulty": "easy",
+      "question": "In tennis, what word means zero?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Love"
+        },
+        {
+          "id": "b",
+          "text": "Nil"
+        },
+        {
+          "id": "c",
+          "text": "Deuce"
+        },
+        {
+          "id": "d",
+          "text": "Ace"
+        },
+        {
+          "id": "e",
+          "text": "Duck"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Love is zero.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Tennis_scoring_system"
+    },
+    {
+      "id": "racket-scoring-3",
+      "categoryId": "rules",
+      "subcategoryId": "racket-scoring",
+      "difficulty": "easy",
+      "question": "How many points win a game in modern table tennis, with a two-point lead?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "11"
+        },
+        {
+          "id": "b",
+          "text": "15"
+        },
+        {
+          "id": "c",
+          "text": "21"
+        },
+        {
+          "id": "d",
+          "text": "9"
+        },
+        {
+          "id": "e",
+          "text": "25"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Games go to 11 since 2001.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Table_tennis"
+    },
+    {
+      "id": "racket-scoring-4",
+      "categoryId": "rules",
+      "subcategoryId": "racket-scoring",
+      "difficulty": "easy",
+      "question": "How many points win a game in BWF badminton, with a two-point lead up to a cap of 30?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "21"
+        },
+        {
+          "id": "b",
+          "text": "11"
+        },
+        {
+          "id": "c",
+          "text": "15"
+        },
+        {
+          "id": "d",
+          "text": "25"
+        },
+        {
+          "id": "e",
+          "text": "18"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Rally scoring to 21.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Badminton"
+    },
+    {
+      "id": "racket-scoring-5",
+      "categoryId": "rules",
+      "subcategoryId": "racket-scoring",
+      "difficulty": "easy",
+      "question": "In tennis, how many games must a player win, by two, to take a standard set?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "6"
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "8"
+        },
+        {
+          "id": "d",
+          "text": "5"
+        },
+        {
+          "id": "e",
+          "text": "10"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A set is first to six.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Tennis_scoring_system"
+    },
+    {
+      "id": "racket-scoring-6",
+      "categoryId": "rules",
+      "subcategoryId": "racket-scoring",
+      "difficulty": "easy",
+      "question": "In professional squash (PSA), to how many points is a game usually played?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "11"
+        },
+        {
+          "id": "b",
+          "text": "9"
+        },
+        {
+          "id": "c",
+          "text": "15"
+        },
+        {
+          "id": "d",
+          "text": "21"
+        },
+        {
+          "id": "e",
+          "text": "25"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Games are to 11, point-a-rally.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Squash_(sport)"
+    },
+    {
+      "id": "team-sizes-1",
+      "categoryId": "rules",
+      "subcategoryId": "team-sizes",
+      "difficulty": "easy",
+      "question": "How many players does a football (soccer) team field at once, including the goalkeeper?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "11"
+        },
+        {
+          "id": "b",
+          "text": "10"
+        },
+        {
+          "id": "c",
+          "text": "9"
+        },
+        {
+          "id": "d",
+          "text": "12"
+        },
+        {
+          "id": "e",
+          "text": "13"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Eleven a side.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Association_football"
+    },
+    {
+      "id": "team-sizes-2",
+      "categoryId": "rules",
+      "subcategoryId": "team-sizes",
+      "difficulty": "easy",
+      "question": "How many players per team are on a basketball court?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "5"
+        },
+        {
+          "id": "b",
+          "text": "6"
+        },
+        {
+          "id": "c",
+          "text": "7"
+        },
+        {
+          "id": "d",
+          "text": "4"
+        },
+        {
+          "id": "e",
+          "text": "8"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Five a side.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Basketball"
+    },
+    {
+      "id": "team-sizes-3",
+      "categoryId": "rules",
+      "subcategoryId": "team-sizes",
+      "difficulty": "easy",
+      "question": "How many players per team are on an indoor volleyball court?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "6"
+        },
+        {
+          "id": "b",
+          "text": "5"
+        },
+        {
+          "id": "c",
+          "text": "7"
+        },
+        {
+          "id": "d",
+          "text": "4"
+        },
+        {
+          "id": "e",
+          "text": "9"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Six a side.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Volleyball"
+    },
+    {
+      "id": "team-sizes-4",
+      "categoryId": "rules",
+      "subcategoryId": "team-sizes",
+      "difficulty": "easy",
+      "question": "How many players does a netball team have on court?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "7"
+        },
+        {
+          "id": "b",
+          "text": "5"
+        },
+        {
+          "id": "c",
+          "text": "6"
+        },
+        {
+          "id": "d",
+          "text": "9"
+        },
+        {
+          "id": "e",
+          "text": "11"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Seven a side.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Netball"
+    },
+    {
+      "id": "team-sizes-5",
+      "categoryId": "rules",
+      "subcategoryId": "team-sizes",
+      "difficulty": "easy",
+      "question": "How many players does a rugby union team field at once?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "15"
+        },
+        {
+          "id": "b",
+          "text": "13"
+        },
+        {
+          "id": "c",
+          "text": "11"
+        },
+        {
+          "id": "d",
+          "text": "18"
+        },
+        {
+          "id": "e",
+          "text": "9"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Fifteen a side.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Rugby_union"
+    },
+    {
+      "id": "team-sizes-6",
+      "categoryId": "rules",
+      "subcategoryId": "team-sizes",
+      "difficulty": "easy",
+      "question": "How many players per team are in the water in a water polo match, including the goalkeeper?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "7"
+        },
+        {
+          "id": "b",
+          "text": "6"
+        },
+        {
+          "id": "c",
+          "text": "8"
+        },
+        {
+          "id": "d",
+          "text": "5"
+        },
+        {
+          "id": "e",
+          "text": "11"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Seven, including the goalkeeper.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Water_polo"
+    },
+    {
+      "id": "fouls-1",
+      "categoryId": "rules",
+      "subcategoryId": "fouls",
+      "difficulty": "medium",
+      "question": "In football (soccer), what card sends a player off?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Red"
+        },
+        {
+          "id": "b",
+          "text": "Yellow"
+        },
+        {
+          "id": "c",
+          "text": "Green"
+        },
+        {
+          "id": "d",
+          "text": "Blue"
+        },
+        {
+          "id": "e",
+          "text": "White"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A red card dismisses.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Penalty_card"
+    },
+    {
+      "id": "fouls-2",
+      "categoryId": "rules",
+      "subcategoryId": "fouls",
+      "difficulty": "medium",
+      "question": "In basketball, how many personal fouls disqualify a player in the NBA?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "6"
+        },
+        {
+          "id": "b",
+          "text": "5"
+        },
+        {
+          "id": "c",
+          "text": "4"
+        },
+        {
+          "id": "d",
+          "text": "7"
+        },
+        {
+          "id": "e",
+          "text": "3"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Six fouls in the NBA.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Personal_foul_(basketball)"
+    },
+    {
+      "id": "fouls-3",
+      "categoryId": "rules",
+      "subcategoryId": "fouls",
+      "difficulty": "medium",
+      "question": "In basketball under FIBA rules, how many fouls disqualify a player?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "5"
+        },
+        {
+          "id": "b",
+          "text": "6"
+        },
+        {
+          "id": "c",
+          "text": "4"
+        },
+        {
+          "id": "d",
+          "text": "7"
+        },
+        {
+          "id": "e",
+          "text": "3"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Five fouls under FIBA.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Personal_foul_(basketball)"
+    },
+    {
+      "id": "fouls-4",
+      "categoryId": "rules",
+      "subcategoryId": "fouls",
+      "difficulty": "medium",
+      "question": "In ice hockey, how long does a minor penalty last?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "2 minutes"
+        },
+        {
+          "id": "b",
+          "text": "1 minute"
+        },
+        {
+          "id": "c",
+          "text": "5 minutes"
+        },
+        {
+          "id": "d",
+          "text": "10 minutes"
+        },
+        {
+          "id": "e",
+          "text": "3 minutes"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A minor is two minutes.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Penalty_(ice_hockey)"
+    },
+    {
+      "id": "fouls-5",
+      "categoryId": "rules",
+      "subcategoryId": "fouls",
+      "difficulty": "medium",
+      "question": "What is the name of the free kick from 11 metres in football (soccer)?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Penalty kick"
+        },
+        {
+          "id": "b",
+          "text": "Corner kick"
+        },
+        {
+          "id": "c",
+          "text": "Goal kick"
+        },
+        {
+          "id": "d",
+          "text": "Indirect kick"
+        },
+        {
+          "id": "e",
+          "text": "Throw-in"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Taken from the penalty spot.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Penalty_kick_(association_football)"
+    },
+    {
+      "id": "fouls-6",
+      "categoryId": "rules",
+      "subcategoryId": "fouls",
+      "difficulty": "medium",
+      "question": "In basketball, what is the violation of taking too many steps without dribbling?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Travelling"
+        },
+        {
+          "id": "b",
+          "text": "Double dribble"
+        },
+        {
+          "id": "c",
+          "text": "Carrying"
+        },
+        {
+          "id": "d",
+          "text": "Goaltending"
+        },
+        {
+          "id": "e",
+          "text": "Three seconds"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Travelling.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Traveling_(basketball)"
+    },
+    {
+      "id": "judged-1",
+      "categoryId": "rules",
+      "subcategoryId": "judged",
+      "difficulty": "medium",
+      "question": "Which sport's scores combine difficulty (D) and execution (E) under the FIG Code of Points?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Gymnastics"
+        },
+        {
+          "id": "b",
+          "text": "Figure skating"
+        },
+        {
+          "id": "c",
+          "text": "Diving"
+        },
+        {
+          "id": "d",
+          "text": "Surfing"
+        },
+        {
+          "id": "e",
+          "text": "Dressage"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "FIG governs gymnastics.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Code_of_Points_(artistic_gymnastics)"
+    },
+    {
+      "id": "judged-2",
+      "categoryId": "rules",
+      "subcategoryId": "judged",
+      "difficulty": "medium",
+      "question": "In diving, what multiplies the judges' awards to give the dive score?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Degree of difficulty"
+        },
+        {
+          "id": "b",
+          "text": "Height of platform"
+        },
+        {
+          "id": "c",
+          "text": "Number of judges"
+        },
+        {
+          "id": "d",
+          "text": "Splash rating"
+        },
+        {
+          "id": "e",
+          "text": "Diver's age"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The total is multiplied by the DD.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Diving_(sport)"
+    },
+    {
+      "id": "judged-3",
+      "categoryId": "rules",
+      "subcategoryId": "judged",
+      "difficulty": "medium",
+      "question": "Which figure skating jump is the only one of the six standard jumps with a forward take-off?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Axel"
+        },
+        {
+          "id": "b",
+          "text": "Lutz"
+        },
+        {
+          "id": "c",
+          "text": "Flip"
+        },
+        {
+          "id": "d",
+          "text": "Loop"
+        },
+        {
+          "id": "e",
+          "text": "Salchow"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Axel takes off forward.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Axel_jump"
+    },
+    {
+      "id": "judged-4",
+      "categoryId": "rules",
+      "subcategoryId": "judged",
+      "difficulty": "medium",
+      "question": "In figure skating's judging system, what does \"GOE\" stand for?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Grade of execution"
+        },
+        {
+          "id": "b",
+          "text": "Goal of element"
+        },
+        {
+          "id": "c",
+          "text": "Gross overall evaluation"
+        },
+        {
+          "id": "d",
+          "text": "Grade of entry"
+        },
+        {
+          "id": "e",
+          "text": "Group of elements"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "GOE adjusts element values.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/ISU_Judging_System"
+    },
+    {
+      "id": "judged-5",
+      "categoryId": "rules",
+      "subcategoryId": "judged",
+      "difficulty": "medium",
+      "question": "In equestrian dressage, how are horses and riders assessed?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Judges mark set movements"
+        },
+        {
+          "id": "b",
+          "text": "By the fastest time"
+        },
+        {
+          "id": "c",
+          "text": "By fences cleared"
+        },
+        {
+          "id": "d",
+          "text": "By distance covered"
+        },
+        {
+          "id": "e",
+          "text": "By a penalty count of rails"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Judges score movements.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Dressage"
+    },
+    {
+      "id": "judged-6",
+      "categoryId": "rules",
+      "subcategoryId": "judged",
+      "difficulty": "medium",
+      "question": "In ski jumping, besides distance, what do judges award points for?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Style"
+        },
+        {
+          "id": "b",
+          "text": "Speed at take-off"
+        },
+        {
+          "id": "c",
+          "text": "Weight"
+        },
+        {
+          "id": "d",
+          "text": "Height of the hill"
+        },
+        {
+          "id": "e",
+          "text": "Ski length"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Style points are added.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ski_jumping"
+    },
+    {
+      "id": "timed-1",
+      "categoryId": "rules",
+      "subcategoryId": "timed",
+      "difficulty": "medium",
+      "question": "In which unit are sprint times usually given, to the hundredth?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Seconds"
+        },
+        {
+          "id": "b",
+          "text": "Minutes only"
+        },
+        {
+          "id": "c",
+          "text": "Frames"
+        },
+        {
+          "id": "d",
+          "text": "Heartbeats"
+        },
+        {
+          "id": "e",
+          "text": "Strides"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Sprints are timed in seconds.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/100_metres"
+    },
+    {
+      "id": "timed-2",
+      "categoryId": "rules",
+      "subcategoryId": "timed",
+      "difficulty": "medium",
+      "question": "In the long jump, from where is the distance measured?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The take-off line"
+        },
+        {
+          "id": "b",
+          "text": "The runway start"
+        },
+        {
+          "id": "c",
+          "text": "The athlete's starting block"
+        },
+        {
+          "id": "d",
+          "text": "The sand pit's far edge"
+        },
+        {
+          "id": "e",
+          "text": "The middle of the runway"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Measured from the foul line to the nearest mark.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Long_jump"
+    },
+    {
+      "id": "timed-3",
+      "categoryId": "rules",
+      "subcategoryId": "timed",
+      "difficulty": "medium",
+      "question": "Above what tailwind, in metres per second, does a sprint time not count for records?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "2.0"
+        },
+        {
+          "id": "b",
+          "text": "1.0"
+        },
+        {
+          "id": "c",
+          "text": "3.0"
+        },
+        {
+          "id": "d",
+          "text": "4.0"
+        },
+        {
+          "id": "e",
+          "text": "0.5"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The limit is 2.0 m/s.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Wind_assistance"
+    },
+    {
+      "id": "timed-4",
+      "categoryId": "rules",
+      "subcategoryId": "timed",
+      "difficulty": "medium",
+      "question": "How many laps of a standard outdoor athletics track make 10,000 metres?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "25"
+        },
+        {
+          "id": "b",
+          "text": "20"
+        },
+        {
+          "id": "c",
+          "text": "10"
+        },
+        {
+          "id": "d",
+          "text": "50"
+        },
+        {
+          "id": "e",
+          "text": "24"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A lap is 400 m.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/10,000_metres"
+    },
+    {
+      "id": "timed-5",
+      "categoryId": "rules",
+      "subcategoryId": "timed",
+      "difficulty": "medium",
+      "question": "How long is an Olympic-size swimming pool?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "50 m"
+        },
+        {
+          "id": "b",
+          "text": "25 m"
+        },
+        {
+          "id": "c",
+          "text": "100 m"
+        },
+        {
+          "id": "d",
+          "text": "33 m"
+        },
+        {
+          "id": "e",
+          "text": "40 m"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Fifty metres.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool"
+    },
+    {
+      "id": "timed-6",
+      "categoryId": "rules",
+      "subcategoryId": "timed",
+      "difficulty": "medium",
+      "question": "How many minutes is one period of an ice hockey game?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "20"
+        },
+        {
+          "id": "b",
+          "text": "15"
+        },
+        {
+          "id": "c",
+          "text": "12"
+        },
+        {
+          "id": "d",
+          "text": "30"
+        },
+        {
+          "id": "e",
+          "text": "10"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Three periods of twenty minutes.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ice_hockey"
+    },
+    {
+      "id": "golf-bowling-1",
+      "categoryId": "rules",
+      "subcategoryId": "golf-bowling",
+      "difficulty": "hard",
+      "question": "What is the term for four strokes under par on one hole?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Condor"
+        },
+        {
+          "id": "b",
+          "text": "Albatross"
+        },
+        {
+          "id": "c",
+          "text": "Ostrich"
+        },
+        {
+          "id": "d",
+          "text": "Phoenix"
+        },
+        {
+          "id": "e",
+          "text": "Buzzard"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A condor.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Condor_(golf)"
+    },
+    {
+      "id": "golf-bowling-2",
+      "categoryId": "rules",
+      "subcategoryId": "golf-bowling",
+      "difficulty": "hard",
+      "question": "In golf, what is a score of two over par on a hole called?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Double bogey"
+        },
+        {
+          "id": "b",
+          "text": "Triple bogey"
+        },
+        {
+          "id": "c",
+          "text": "Buzzard"
+        },
+        {
+          "id": "d",
+          "text": "Snowman"
+        },
+        {
+          "id": "e",
+          "text": "Double eagle"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Two over par is a double bogey.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Par_(score)"
+    },
+    {
+      "id": "golf-bowling-3",
+      "categoryId": "rules",
+      "subcategoryId": "golf-bowling",
+      "difficulty": "hard",
+      "question": "Which golf format awards points per hole against a fixed score, with higher totals winning?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Stableford"
+        },
+        {
+          "id": "b",
+          "text": "Match play"
+        },
+        {
+          "id": "c",
+          "text": "Skins"
+        },
+        {
+          "id": "d",
+          "text": "Foursomes"
+        },
+        {
+          "id": "e",
+          "text": "Scramble"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Stableford.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Stableford"
+    },
+    {
+      "id": "golf-bowling-4",
+      "categoryId": "rules",
+      "subcategoryId": "golf-bowling",
+      "difficulty": "hard",
+      "question": "In ten-pin bowling, a split leaving the 7 and 10 pins is known by what?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "7–10 split"
+        },
+        {
+          "id": "b",
+          "text": "Washout"
+        },
+        {
+          "id": "c",
+          "text": "Greek church"
+        },
+        {
+          "id": "d",
+          "text": "Big four"
+        },
+        {
+          "id": "e",
+          "text": "Cincinnati"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The 7-10.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Split_(bowling)"
+    },
+    {
+      "id": "golf-bowling-5",
+      "categoryId": "rules",
+      "subcategoryId": "golf-bowling",
+      "difficulty": "hard",
+      "question": "In a ten-pin game, how many bonus balls follow a strike in the tenth frame?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "1"
+        },
+        {
+          "id": "c",
+          "text": "3"
+        },
+        {
+          "id": "d",
+          "text": "0"
+        },
+        {
+          "id": "e",
+          "text": "4"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Two extra balls.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ten-pin_bowling"
+    },
+    {
+      "id": "golf-bowling-6",
+      "categoryId": "rules",
+      "subcategoryId": "golf-bowling",
+      "difficulty": "hard",
+      "question": "In match-play golf, what is it called when a player is ahead by as many holes as remain?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Dormie"
+        },
+        {
+          "id": "b",
+          "text": "All square"
+        },
+        {
+          "id": "c",
+          "text": "Concession"
+        },
+        {
+          "id": "d",
+          "text": "Halved"
+        },
+        {
+          "id": "e",
+          "text": "Gimme"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Dormie.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Match_play"
+    },
+    {
+      "id": "cricket-baseball-1",
+      "categoryId": "rules",
+      "subcategoryId": "cricket-baseball",
+      "difficulty": "hard",
+      "question": "In cricket, what is a ball that spins the opposite way from a leg-spinner's usual delivery?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Googly"
+        },
+        {
+          "id": "b",
+          "text": "Doosra"
+        },
+        {
+          "id": "c",
+          "text": "Yorker"
+        },
+        {
+          "id": "d",
+          "text": "Bouncer"
+        },
+        {
+          "id": "e",
+          "text": "Flipper"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The googly or wrong'un.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Googly"
+    },
+    {
+      "id": "cricket-baseball-2",
+      "categoryId": "rules",
+      "subcategoryId": "cricket-baseball",
+      "difficulty": "hard",
+      "question": "What is the off-spinner's ball that turns the other way called?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Doosra"
+        },
+        {
+          "id": "b",
+          "text": "Googly"
+        },
+        {
+          "id": "c",
+          "text": "Carrom ball only"
+        },
+        {
+          "id": "d",
+          "text": "Zooter"
+        },
+        {
+          "id": "e",
+          "text": "Arm ball"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The doosra.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Doosra"
+    },
+    {
+      "id": "cricket-baseball-3",
+      "categoryId": "rules",
+      "subcategoryId": "cricket-baseball",
+      "difficulty": "hard",
+      "question": "In baseball, what is the \"Mendoza Line\"?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A batting average of about .200"
+        },
+        {
+          "id": "b",
+          "text": "A home run distance"
+        },
+        {
+          "id": "c",
+          "text": "A pitch count of 100"
+        },
+        {
+          "id": "d",
+          "text": "The foul pole line"
+        },
+        {
+          "id": "e",
+          "text": "A salary threshold"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A .200 average.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mendoza_Line"
+    },
+    {
+      "id": "cricket-baseball-4",
+      "categoryId": "rules",
+      "subcategoryId": "cricket-baseball",
+      "difficulty": "hard",
+      "question": "In baseball scorekeeping, which number stands for the shortstop?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "6"
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "5"
+        },
+        {
+          "id": "d",
+          "text": "3"
+        },
+        {
+          "id": "e",
+          "text": "7"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Shortstop is 6.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Baseball_positions"
+    },
+    {
+      "id": "cricket-baseball-5",
+      "categoryId": "rules",
+      "subcategoryId": "cricket-baseball",
+      "difficulty": "hard",
+      "question": "In cricket, how is a batter out if, without attempting a run, they leave the crease and the wicket-keeper breaks the wicket?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Stumped"
+        },
+        {
+          "id": "b",
+          "text": "Run out"
+        },
+        {
+          "id": "c",
+          "text": "Bowled"
+        },
+        {
+          "id": "d",
+          "text": "Hit wicket"
+        },
+        {
+          "id": "e",
+          "text": "Caught behind"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Stumped.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Stumped"
+    },
+    {
+      "id": "cricket-baseball-6",
+      "categoryId": "rules",
+      "subcategoryId": "cricket-baseball",
+      "difficulty": "hard",
+      "question": "In baseball, what is a ground ball double play recorded shortstop to second to first?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "6-4-3"
+        },
+        {
+          "id": "b",
+          "text": "4-6-3"
+        },
+        {
+          "id": "c",
+          "text": "5-4-3"
+        },
+        {
+          "id": "d",
+          "text": "6-3-4"
+        },
+        {
+          "id": "e",
+          "text": "1-6-3"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "6-4-3.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Double_play"
+    },
+    {
+      "id": "calls-1",
+      "categoryId": "rules",
+      "subcategoryId": "calls",
+      "difficulty": "hard",
+      "question": "In football (soccer), an attacker is nearer the goal line than both the ball and the second-last defender when a teammate passes to them, and they join play. What is the call?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Offside"
+        },
+        {
+          "id": "b",
+          "text": "Goal kick"
+        },
+        {
+          "id": "c",
+          "text": "Foul throw"
+        },
+        {
+          "id": "d",
+          "text": "Handball"
+        },
+        {
+          "id": "e",
+          "text": "Advantage"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The offside law.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Offside_(association_football)"
+    },
+    {
+      "id": "calls-2",
+      "categoryId": "rules",
+      "subcategoryId": "calls",
+      "difficulty": "hard",
+      "question": "In basketball, a player dribbles, stops and holds the ball, then starts dribbling again. What is the call?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Double dribble"
+        },
+        {
+          "id": "b",
+          "text": "Travelling"
+        },
+        {
+          "id": "c",
+          "text": "Carrying"
+        },
+        {
+          "id": "d",
+          "text": "Goaltending"
+        },
+        {
+          "id": "e",
+          "text": "Backcourt violation"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A second dribble is illegal.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Double_dribble"
+    },
+    {
+      "id": "calls-3",
+      "categoryId": "rules",
+      "subcategoryId": "calls",
+      "difficulty": "hard",
+      "question": "In volleyball, one player strikes the ball twice in a row (not after a block). What fault is it?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Double contact"
+        },
+        {
+          "id": "b",
+          "text": "Lift"
+        },
+        {
+          "id": "c",
+          "text": "Net foul"
+        },
+        {
+          "id": "d",
+          "text": "Rotation fault"
+        },
+        {
+          "id": "e",
+          "text": "Foot fault"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Double hit fault.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Volleyball"
+    },
+    {
+      "id": "calls-4",
+      "categoryId": "rules",
+      "subcategoryId": "calls",
+      "difficulty": "hard",
+      "question": "In basketball, a defender touches a shot on its downward flight above the rim. What is the call?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Goaltending"
+        },
+        {
+          "id": "b",
+          "text": "Travelling"
+        },
+        {
+          "id": "c",
+          "text": "Blocking"
+        },
+        {
+          "id": "d",
+          "text": "Charging"
+        },
+        {
+          "id": "e",
+          "text": "Lane violation"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Goaltending.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Goaltending"
+    },
+    {
+      "id": "calls-5",
+      "categoryId": "rules",
+      "subcategoryId": "calls",
+      "difficulty": "hard",
+      "question": "In baseball, with first and second occupied and fewer than two outs, a batter pops a fair fly that an infielder can catch with ordinary effort. What rule applies?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Infield fly rule"
+        },
+        {
+          "id": "b",
+          "text": "Balk"
+        },
+        {
+          "id": "c",
+          "text": "Ground rule double"
+        },
+        {
+          "id": "d",
+          "text": "Interference"
+        },
+        {
+          "id": "e",
+          "text": "Dropped third strike"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The infield fly rule needs first and second occupied.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Infield_fly_rule"
+    },
+    {
+      "id": "calls-6",
+      "categoryId": "rules",
+      "subcategoryId": "calls",
+      "difficulty": "hard",
+      "question": "In cricket, the ball hits the batter's leg in front of the stumps when it would have gone on to hit them. What may the umpire give?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Leg before wicket"
+        },
+        {
+          "id": "b",
+          "text": "Bowled"
+        },
+        {
+          "id": "c",
+          "text": "Stumped"
+        },
+        {
+          "id": "d",
+          "text": "Run out"
+        },
+        {
+          "id": "e",
+          "text": "Hit wicket"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "LBW.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Leg_before_wicket"
+    },
+    {
+      "id": "balls-1",
+      "categoryId": "gear",
+      "subcategoryId": "balls",
+      "difficulty": "easy",
+      "question": "What shape is the ball used in American football?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Prolate spheroid (pointed oval)"
+        },
+        {
+          "id": "b",
+          "text": "Sphere"
+        },
+        {
+          "id": "c",
+          "text": "Cube"
+        },
+        {
+          "id": "d",
+          "text": "Disc"
+        },
+        {
+          "id": "e",
+          "text": "Cylinder"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "It is a pointed oval.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ball_(gridiron_football)"
+    },
+    {
+      "id": "balls-2",
+      "categoryId": "gear",
+      "subcategoryId": "balls",
+      "difficulty": "easy",
+      "question": "What object is struck in ice hockey?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A puck"
+        },
+        {
+          "id": "b",
+          "text": "A ball"
+        },
+        {
+          "id": "c",
+          "text": "A shuttlecock"
+        },
+        {
+          "id": "d",
+          "text": "A stone"
+        },
+        {
+          "id": "e",
+          "text": "A disc golf disc"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A rubber puck.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hockey_puck"
+    },
+    {
+      "id": "balls-3",
+      "categoryId": "gear",
+      "subcategoryId": "balls",
+      "difficulty": "easy",
+      "question": "What is the flying object in badminton, often made with feathers?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Shuttlecock"
+        },
+        {
+          "id": "b",
+          "text": "Puck"
+        },
+        {
+          "id": "c",
+          "text": "Pétanque"
+        },
+        {
+          "id": "d",
+          "text": "Birdball"
+        },
+        {
+          "id": "e",
+          "text": "Quoit"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The shuttlecock.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Shuttlecock"
+    },
+    {
+      "id": "balls-4",
+      "categoryId": "gear",
+      "subcategoryId": "balls",
+      "difficulty": "easy",
+      "question": "What colour is the standard tennis ball in professional play?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Optic yellow"
+        },
+        {
+          "id": "b",
+          "text": "White"
+        },
+        {
+          "id": "c",
+          "text": "Orange"
+        },
+        {
+          "id": "d",
+          "text": "Pink"
+        },
+        {
+          "id": "e",
+          "text": "Red"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Yellow since 1972.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Tennis_ball"
+    },
+    {
+      "id": "balls-5",
+      "categoryId": "gear",
+      "subcategoryId": "balls",
+      "difficulty": "easy",
+      "question": "What is a cricket ball's core traditionally made of?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Cork"
+        },
+        {
+          "id": "b",
+          "text": "Rubber"
+        },
+        {
+          "id": "c",
+          "text": "Plastic"
+        },
+        {
+          "id": "d",
+          "text": "Wood"
+        },
+        {
+          "id": "e",
+          "text": "Lead"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Cork wound with string.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Cricket_ball"
+    },
+    {
+      "id": "balls-6",
+      "categoryId": "gear",
+      "subcategoryId": "balls",
+      "difficulty": "easy",
+      "question": "What material are regulation ice hockey pucks made of?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Vulcanized rubber"
+        },
+        {
+          "id": "b",
+          "text": "Hard plastic"
+        },
+        {
+          "id": "c",
+          "text": "Cork"
+        },
+        {
+          "id": "d",
+          "text": "Wood"
+        },
+        {
+          "id": "e",
+          "text": "Metal"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Vulcanized rubber.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hockey_puck"
+    },
+    {
+      "id": "protective-1",
+      "categoryId": "gear",
+      "subcategoryId": "protective",
+      "difficulty": "easy",
+      "question": "What do boxers wear in the mouth to protect their teeth?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Mouthguard"
+        },
+        {
+          "id": "b",
+          "text": "Chinstrap"
+        },
+        {
+          "id": "c",
+          "text": "Gum shield band"
+        },
+        {
+          "id": "d",
+          "text": "Muzzle"
+        },
+        {
+          "id": "e",
+          "text": "Nose plug"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A mouthguard.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mouthguard"
+    },
+    {
+      "id": "protective-2",
+      "categoryId": "gear",
+      "subcategoryId": "protective",
+      "difficulty": "easy",
+      "question": "What do cyclists wear to protect their heads?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Helmet"
+        },
+        {
+          "id": "b",
+          "text": "Visor"
+        },
+        {
+          "id": "c",
+          "text": "Balaclava"
+        },
+        {
+          "id": "d",
+          "text": "Beret"
+        },
+        {
+          "id": "e",
+          "text": "Headband"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Helmets.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bicycle_helmet"
+    },
+    {
+      "id": "protective-3",
+      "categoryId": "gear",
+      "subcategoryId": "protective",
+      "difficulty": "easy",
+      "question": "What pads do cricket batters wear on their legs?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Leg pads"
+        },
+        {
+          "id": "b",
+          "text": "Shin socks"
+        },
+        {
+          "id": "c",
+          "text": "Knee braces"
+        },
+        {
+          "id": "d",
+          "text": "Greaves of steel"
+        },
+        {
+          "id": "e",
+          "text": "Chaps"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Batting pads.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Cricket_clothing_and_equipment"
+    },
+    {
+      "id": "protective-4",
+      "categoryId": "gear",
+      "subcategoryId": "protective",
+      "difficulty": "easy",
+      "question": "What protective mask does a baseball catcher wear behind the plate?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Catcher's mask"
+        },
+        {
+          "id": "b",
+          "text": "Visor"
+        },
+        {
+          "id": "c",
+          "text": "Goggles"
+        },
+        {
+          "id": "d",
+          "text": "Fencing mask"
+        },
+        {
+          "id": "e",
+          "text": "Hockey visor"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Part of the catcher's gear.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Catcher"
+    },
+    {
+      "id": "protective-5",
+      "categoryId": "gear",
+      "subcategoryId": "protective",
+      "difficulty": "easy",
+      "question": "What does a fencer wear on the face?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Mesh mask"
+        },
+        {
+          "id": "b",
+          "text": "Full visor"
+        },
+        {
+          "id": "c",
+          "text": "Goggles"
+        },
+        {
+          "id": "d",
+          "text": "Open cage"
+        },
+        {
+          "id": "e",
+          "text": "Nothing"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A wire mesh mask.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Fencing"
+    },
+    {
+      "id": "protective-6",
+      "categoryId": "gear",
+      "subcategoryId": "protective",
+      "difficulty": "easy",
+      "question": "What long protective garment does a fencer wear under the jacket on the weapon side?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Plastron"
+        },
+        {
+          "id": "b",
+          "text": "Lamé"
+        },
+        {
+          "id": "c",
+          "text": "Breeches"
+        },
+        {
+          "id": "d",
+          "text": "Gorget"
+        },
+        {
+          "id": "e",
+          "text": "Sash"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The plastron is an underarm protector.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Fencing"
+    },
+    {
+      "id": "footwear-1",
+      "categoryId": "gear",
+      "subcategoryId": "footwear",
+      "difficulty": "easy",
+      "question": "What footwear do track sprinters wear?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Spikes"
+        },
+        {
+          "id": "b",
+          "text": "Cleats"
+        },
+        {
+          "id": "c",
+          "text": "Skates"
+        },
+        {
+          "id": "d",
+          "text": "Clogs"
+        },
+        {
+          "id": "e",
+          "text": "Flip-flops"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Sprint spikes.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Track_spikes"
+    },
+    {
+      "id": "footwear-2",
+      "categoryId": "gear",
+      "subcategoryId": "footwear",
+      "difficulty": "easy",
+      "question": "What footwear is used in ice hockey?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Skates"
+        },
+        {
+          "id": "b",
+          "text": "Cleats"
+        },
+        {
+          "id": "c",
+          "text": "Spikes"
+        },
+        {
+          "id": "d",
+          "text": "Boots with crampons"
+        },
+        {
+          "id": "e",
+          "text": "Sandals"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Hockey skates.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ice_skate"
+    },
+    {
+      "id": "footwear-3",
+      "categoryId": "gear",
+      "subcategoryId": "footwear",
+      "difficulty": "easy",
+      "question": "What are the studded boots used in football (soccer) called in American English?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Cleats"
+        },
+        {
+          "id": "b",
+          "text": "Spikes"
+        },
+        {
+          "id": "c",
+          "text": "Loafers"
+        },
+        {
+          "id": "d",
+          "text": "Waders"
+        },
+        {
+          "id": "e",
+          "text": "Mules"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Cleats.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Cleat_(shoe)"
+    },
+    {
+      "id": "footwear-4",
+      "categoryId": "gear",
+      "subcategoryId": "footwear",
+      "difficulty": "easy",
+      "question": "In cycling, what kind of shoes clip to the pedals?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Clipless (cleated) shoes"
+        },
+        {
+          "id": "b",
+          "text": "Sneakers"
+        },
+        {
+          "id": "c",
+          "text": "Sandals"
+        },
+        {
+          "id": "d",
+          "text": "Wellingtons"
+        },
+        {
+          "id": "e",
+          "text": "Moccasins"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Clipless pedals use cleats.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Cycling_shoe"
+    },
+    {
+      "id": "footwear-5",
+      "categoryId": "gear",
+      "subcategoryId": "footwear",
+      "difficulty": "easy",
+      "question": "What soft, thin footwear do rock climbers wear for grip?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Climbing shoes"
+        },
+        {
+          "id": "b",
+          "text": "Hiking boots"
+        },
+        {
+          "id": "c",
+          "text": "Crampons"
+        },
+        {
+          "id": "d",
+          "text": "Running spikes"
+        },
+        {
+          "id": "e",
+          "text": "Deck shoes"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Sticky rubber shoes.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Climbing_shoe"
+    },
+    {
+      "id": "footwear-6",
+      "categoryId": "gear",
+      "subcategoryId": "footwear",
+      "difficulty": "easy",
+      "question": "What metal frames do ice climbers attach to their boots?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Crampons"
+        },
+        {
+          "id": "b",
+          "text": "Cleats"
+        },
+        {
+          "id": "c",
+          "text": "Snowshoes"
+        },
+        {
+          "id": "d",
+          "text": "Skins"
+        },
+        {
+          "id": "e",
+          "text": "Spurs"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Crampons.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Crampons"
+    },
+    {
+      "id": "snow-ice-1",
+      "categoryId": "gear",
+      "subcategoryId": "snow-ice",
+      "difficulty": "medium",
+      "question": "What do skiers hold in each hand?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ski poles"
+        },
+        {
+          "id": "b",
+          "text": "Oars"
+        },
+        {
+          "id": "c",
+          "text": "Paddles"
+        },
+        {
+          "id": "d",
+          "text": "Mallets"
+        },
+        {
+          "id": "e",
+          "text": "Batons"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Ski poles.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ski_pole"
+    },
+    {
+      "id": "snow-ice-2",
+      "categoryId": "gear",
+      "subcategoryId": "snow-ice",
+      "difficulty": "medium",
+      "question": "What is the flat frame strapped to boots to walk on deep snow?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Snowshoe"
+        },
+        {
+          "id": "b",
+          "text": "Ski"
+        },
+        {
+          "id": "c",
+          "text": "Skate"
+        },
+        {
+          "id": "d",
+          "text": "Sled"
+        },
+        {
+          "id": "e",
+          "text": "Crampon"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Snowshoes spread weight.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Snowshoe"
+    },
+    {
+      "id": "snow-ice-3",
+      "categoryId": "gear",
+      "subcategoryId": "snow-ice",
+      "difficulty": "medium",
+      "question": "What board do riders stand on sideways on snow?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Snowboard"
+        },
+        {
+          "id": "b",
+          "text": "Skeleton"
+        },
+        {
+          "id": "c",
+          "text": "Luge"
+        },
+        {
+          "id": "d",
+          "text": "Toboggan"
+        },
+        {
+          "id": "e",
+          "text": "Monoski"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A snowboard.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Snowboard"
+    },
+    {
+      "id": "snow-ice-4",
+      "categoryId": "gear",
+      "subcategoryId": "snow-ice",
+      "difficulty": "medium",
+      "question": "In curling, what is the implement used to sweep the ice called?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Curling broom"
+        },
+        {
+          "id": "b",
+          "text": "Rake"
+        },
+        {
+          "id": "c",
+          "text": "Stick"
+        },
+        {
+          "id": "d",
+          "text": "Squeegee"
+        },
+        {
+          "id": "e",
+          "text": "Paddle"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The broom or brush.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Curling"
+    },
+    {
+      "id": "snow-ice-5",
+      "categoryId": "gear",
+      "subcategoryId": "snow-ice",
+      "difficulty": "medium",
+      "question": "What is the sled with a steering mechanism and two or four riders?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Bobsleigh"
+        },
+        {
+          "id": "b",
+          "text": "Luge"
+        },
+        {
+          "id": "c",
+          "text": "Skeleton"
+        },
+        {
+          "id": "d",
+          "text": "Toboggan"
+        },
+        {
+          "id": "e",
+          "text": "Dog sled"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Bobsleighs hold two or four.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bobsleigh"
+    },
+    {
+      "id": "snow-ice-6",
+      "categoryId": "gear",
+      "subcategoryId": "snow-ice",
+      "difficulty": "medium",
+      "question": "What piece of ski equipment holds the boot to the ski and releases in a fall?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Binding"
+        },
+        {
+          "id": "b",
+          "text": "Brake"
+        },
+        {
+          "id": "c",
+          "text": "Edge"
+        },
+        {
+          "id": "d",
+          "text": "Camber"
+        },
+        {
+          "id": "e",
+          "text": "Skin"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Release bindings.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ski_binding"
+    },
+    {
+      "id": "water-gear-1",
+      "categoryId": "gear",
+      "subcategoryId": "water-gear",
+      "difficulty": "medium",
+      "question": "What do swimmers wear to protect their eyes and see underwater?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Goggles"
+        },
+        {
+          "id": "b",
+          "text": "Visor"
+        },
+        {
+          "id": "c",
+          "text": "Spectacles"
+        },
+        {
+          "id": "d",
+          "text": "Monocle"
+        },
+        {
+          "id": "e",
+          "text": "Mask only"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Swim goggles.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Goggles"
+    },
+    {
+      "id": "water-gear-2",
+      "categoryId": "gear",
+      "subcategoryId": "water-gear",
+      "difficulty": "medium",
+      "question": "What breathing tube lets a swimmer breathe with the face in the water?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Snorkel"
+        },
+        {
+          "id": "b",
+          "text": "Regulator"
+        },
+        {
+          "id": "c",
+          "text": "Straw"
+        },
+        {
+          "id": "d",
+          "text": "Periscope"
+        },
+        {
+          "id": "e",
+          "text": "Valve"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A snorkel.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Snorkel_(swimming)"
+    },
+    {
+      "id": "water-gear-3",
+      "categoryId": "gear",
+      "subcategoryId": "water-gear",
+      "difficulty": "medium",
+      "question": "What long blade is used to propel a canoe?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Paddle"
+        },
+        {
+          "id": "b",
+          "text": "Oar with oarlock"
+        },
+        {
+          "id": "c",
+          "text": "Pole"
+        },
+        {
+          "id": "d",
+          "text": "Sail"
+        },
+        {
+          "id": "e",
+          "text": "Rudder"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Canoes are paddled.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Paddle"
+    },
+    {
+      "id": "water-gear-4",
+      "categoryId": "gear",
+      "subcategoryId": "water-gear",
+      "difficulty": "medium",
+      "question": "What is the cord that ties a surfer to the board called?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Leash"
+        },
+        {
+          "id": "b",
+          "text": "Skeg"
+        },
+        {
+          "id": "c",
+          "text": "Line"
+        },
+        {
+          "id": "d",
+          "text": "Sheet"
+        },
+        {
+          "id": "e",
+          "text": "Halyard"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The leg rope or leash.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Surfboard_leash"
+    },
+    {
+      "id": "water-gear-5",
+      "categoryId": "gear",
+      "subcategoryId": "water-gear",
+      "difficulty": "medium",
+      "question": "What do scuba divers breathe through, which reduces tank pressure to a breathable level?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Regulator"
+        },
+        {
+          "id": "b",
+          "text": "Snorkel"
+        },
+        {
+          "id": "c",
+          "text": "Buoyancy compensator"
+        },
+        {
+          "id": "d",
+          "text": "Weight belt"
+        },
+        {
+          "id": "e",
+          "text": "Compressor"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The diving regulator.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Diving_regulator"
+    },
+    {
+      "id": "water-gear-6",
+      "categoryId": "gear",
+      "subcategoryId": "water-gear",
+      "difficulty": "medium",
+      "question": "In rowing, what is the metal frame that holds the oarlock out from the boat?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Rigger"
+        },
+        {
+          "id": "b",
+          "text": "Thwart"
+        },
+        {
+          "id": "c",
+          "text": "Keel"
+        },
+        {
+          "id": "d",
+          "text": "Gunwale"
+        },
+        {
+          "id": "e",
+          "text": "Stretcher"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Riggers carry the oarlocks.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Rigger_(rowing)"
+    },
+    {
+      "id": "clubs-bats-1",
+      "categoryId": "gear",
+      "subcategoryId": "clubs-bats",
+      "difficulty": "medium",
+      "question": "What does a golfer use to strike the ball?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Club"
+        },
+        {
+          "id": "b",
+          "text": "Racket"
+        },
+        {
+          "id": "c",
+          "text": "Bat"
+        },
+        {
+          "id": "d",
+          "text": "Mallet"
+        },
+        {
+          "id": "e",
+          "text": "Cue"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Golf clubs.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Golf_club"
+    },
+    {
+      "id": "clubs-bats-2",
+      "categoryId": "gear",
+      "subcategoryId": "clubs-bats",
+      "difficulty": "medium",
+      "question": "What does a snooker player strike the ball with?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Cue"
+        },
+        {
+          "id": "b",
+          "text": "Club"
+        },
+        {
+          "id": "c",
+          "text": "Stick bat"
+        },
+        {
+          "id": "d",
+          "text": "Mallet"
+        },
+        {
+          "id": "e",
+          "text": "Paddle"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A cue.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Cue_stick"
+    },
+    {
+      "id": "clubs-bats-3",
+      "categoryId": "gear",
+      "subcategoryId": "clubs-bats",
+      "difficulty": "medium",
+      "question": "Which golf club is used on the green?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Putter"
+        },
+        {
+          "id": "b",
+          "text": "Driver"
+        },
+        {
+          "id": "c",
+          "text": "Wedge"
+        },
+        {
+          "id": "d",
+          "text": "Iron"
+        },
+        {
+          "id": "e",
+          "text": "Wood"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The putter.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Putter"
+    },
+    {
+      "id": "clubs-bats-4",
+      "categoryId": "gear",
+      "subcategoryId": "clubs-bats",
+      "difficulty": "medium",
+      "question": "What is the maximum number of clubs a golfer may carry in a round?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "14"
+        },
+        {
+          "id": "b",
+          "text": "12"
+        },
+        {
+          "id": "c",
+          "text": "10"
+        },
+        {
+          "id": "d",
+          "text": "16"
+        },
+        {
+          "id": "e",
+          "text": "18"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The 14-club limit.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Golf_club"
+    },
+    {
+      "id": "clubs-bats-5",
+      "categoryId": "gear",
+      "subcategoryId": "clubs-bats",
+      "difficulty": "medium",
+      "question": "What wood is traditionally used for English cricket bats?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Willow"
+        },
+        {
+          "id": "b",
+          "text": "Ash"
+        },
+        {
+          "id": "c",
+          "text": "Maple"
+        },
+        {
+          "id": "d",
+          "text": "Oak"
+        },
+        {
+          "id": "e",
+          "text": "Hickory"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "English willow.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Cricket_bat"
+    },
+    {
+      "id": "clubs-bats-6",
+      "categoryId": "gear",
+      "subcategoryId": "clubs-bats",
+      "difficulty": "medium",
+      "question": "Which of these woods has been the traditional choice for baseball bats alongside maple?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ash"
+        },
+        {
+          "id": "b",
+          "text": "Willow"
+        },
+        {
+          "id": "c",
+          "text": "Balsa"
+        },
+        {
+          "id": "d",
+          "text": "Teak"
+        },
+        {
+          "id": "e",
+          "text": "Pine"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Ash was long the standard.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Baseball_bat"
+    },
+    {
+      "id": "climb-cycle-1",
+      "categoryId": "gear",
+      "subcategoryId": "climb-cycle",
+      "difficulty": "hard",
+      "question": "What D-shaped metal link with a gate do climbers clip ropes into?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Carabiner"
+        },
+        {
+          "id": "b",
+          "text": "Piton"
+        },
+        {
+          "id": "c",
+          "text": "Ferrule"
+        },
+        {
+          "id": "d",
+          "text": "Shackle"
+        },
+        {
+          "id": "e",
+          "text": "Cleat"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A carabiner.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Carabiner"
+    },
+    {
+      "id": "climb-cycle-2",
+      "categoryId": "gear",
+      "subcategoryId": "climb-cycle",
+      "difficulty": "hard",
+      "question": "What waist-and-leg strap system attaches a climber to the rope?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Harness"
+        },
+        {
+          "id": "b",
+          "text": "Sling belt"
+        },
+        {
+          "id": "c",
+          "text": "Saddle"
+        },
+        {
+          "id": "d",
+          "text": "Girdle"
+        },
+        {
+          "id": "e",
+          "text": "Bandolier"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A climbing harness.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Climbing_harness"
+    },
+    {
+      "id": "climb-cycle-3",
+      "categoryId": "gear",
+      "subcategoryId": "climb-cycle",
+      "difficulty": "hard",
+      "question": "What powder do climbers use to keep hands dry?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Chalk (magnesium carbonate)"
+        },
+        {
+          "id": "b",
+          "text": "Talc"
+        },
+        {
+          "id": "c",
+          "text": "Flour"
+        },
+        {
+          "id": "d",
+          "text": "Lime"
+        },
+        {
+          "id": "e",
+          "text": "Resin"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Magnesium carbonate.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Climbing_chalk"
+    },
+    {
+      "id": "climb-cycle-4",
+      "categoryId": "gear",
+      "subcategoryId": "climb-cycle",
+      "difficulty": "hard",
+      "question": "What bicycle part moves the chain between sprockets?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Derailleur"
+        },
+        {
+          "id": "b",
+          "text": "Crankset"
+        },
+        {
+          "id": "c",
+          "text": "Headset"
+        },
+        {
+          "id": "d",
+          "text": "Freehub"
+        },
+        {
+          "id": "e",
+          "text": "Bottom bracket"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The derailleur.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Derailleur"
+    },
+    {
+      "id": "climb-cycle-5",
+      "categoryId": "gear",
+      "subcategoryId": "climb-cycle",
+      "difficulty": "hard",
+      "question": "What metal spike is hammered into rock cracks as an anchor?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Piton"
+        },
+        {
+          "id": "b",
+          "text": "Nut"
+        },
+        {
+          "id": "c",
+          "text": "Cam"
+        },
+        {
+          "id": "d",
+          "text": "Bolt hanger"
+        },
+        {
+          "id": "e",
+          "text": "Quickdraw"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A piton.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Piton"
+    },
+    {
+      "id": "climb-cycle-6",
+      "categoryId": "gear",
+      "subcategoryId": "climb-cycle",
+      "difficulty": "hard",
+      "question": "What camming device with spring-loaded lobes is placed in cracks?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Friend (spring-loaded camming device)"
+        },
+        {
+          "id": "b",
+          "text": "Hex"
+        },
+        {
+          "id": "c",
+          "text": "Piton"
+        },
+        {
+          "id": "d",
+          "text": "Sling"
+        },
+        {
+          "id": "e",
+          "text": "Belay plate"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The first commercial cam was the Friend.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Spring-loaded_camming_device"
+    },
+    {
+      "id": "riding-archery-1",
+      "categoryId": "gear",
+      "subcategoryId": "riding-archery",
+      "difficulty": "hard",
+      "question": "What is the centre part of a bow, between the limbs, called?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Riser"
+        },
+        {
+          "id": "b",
+          "text": "Nock"
+        },
+        {
+          "id": "c",
+          "text": "Serving"
+        },
+        {
+          "id": "d",
+          "text": "Tiller"
+        },
+        {
+          "id": "e",
+          "text": "Grip string"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The riser.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Recurve_bow"
+    },
+    {
+      "id": "riding-archery-2",
+      "categoryId": "gear",
+      "subcategoryId": "riding-archery",
+      "difficulty": "hard",
+      "question": "What small finger guard do many Olympic recurve archers use?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Finger tab"
+        },
+        {
+          "id": "b",
+          "text": "Bracer"
+        },
+        {
+          "id": "c",
+          "text": "Quiver"
+        },
+        {
+          "id": "d",
+          "text": "Sight ring"
+        },
+        {
+          "id": "e",
+          "text": "Thumb ring"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A tab protects the fingers.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Finger_tab"
+    },
+    {
+      "id": "riding-archery-3",
+      "categoryId": "gear",
+      "subcategoryId": "riding-archery",
+      "difficulty": "hard",
+      "question": "What is the forearm guard worn by archers called?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Bracer"
+        },
+        {
+          "id": "b",
+          "text": "Gauntlet"
+        },
+        {
+          "id": "c",
+          "text": "Tab"
+        },
+        {
+          "id": "d",
+          "text": "Vambrace only"
+        },
+        {
+          "id": "e",
+          "text": "Chaps"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A bracer.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bracer"
+    },
+    {
+      "id": "riding-archery-4",
+      "categoryId": "gear",
+      "subcategoryId": "riding-archery",
+      "difficulty": "hard",
+      "question": "Which part of a horse's bridle goes into its mouth?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Bit"
+        },
+        {
+          "id": "b",
+          "text": "Noseband"
+        },
+        {
+          "id": "c",
+          "text": "Browband"
+        },
+        {
+          "id": "d",
+          "text": "Headpiece"
+        },
+        {
+          "id": "e",
+          "text": "Throatlatch"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The bit.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bit_(horse)"
+    },
+    {
+      "id": "riding-archery-5",
+      "categoryId": "gear",
+      "subcategoryId": "riding-archery",
+      "difficulty": "hard",
+      "question": "What strap arrangement stops a horse raising its head too high?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Martingale"
+        },
+        {
+          "id": "b",
+          "text": "Crupper"
+        },
+        {
+          "id": "c",
+          "text": "Girth"
+        },
+        {
+          "id": "d",
+          "text": "Surcingle"
+        },
+        {
+          "id": "e",
+          "text": "Breastplate"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A martingale.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Martingale_(tack)"
+    },
+    {
+      "id": "riding-archery-6",
+      "categoryId": "gear",
+      "subcategoryId": "riding-archery",
+      "difficulty": "hard",
+      "question": "What is the raised front of a Western saddle that a lariat can be wrapped on?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Horn"
+        },
+        {
+          "id": "b",
+          "text": "Cantle"
+        },
+        {
+          "id": "c",
+          "text": "Pommel pad"
+        },
+        {
+          "id": "d",
+          "text": "Skirt"
+        },
+        {
+          "id": "e",
+          "text": "Fender"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The horn.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Western_saddle"
+    },
+    {
+      "id": "materials-1",
+      "categoryId": "gear",
+      "subcategoryId": "materials",
+      "difficulty": "hard",
+      "question": "What is the diameter of a regulation basketball hoop?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "18 inches"
+        },
+        {
+          "id": "b",
+          "text": "16 inches"
+        },
+        {
+          "id": "c",
+          "text": "20 inches"
+        },
+        {
+          "id": "d",
+          "text": "15 inches"
+        },
+        {
+          "id": "e",
+          "text": "24 inches"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The rim is 18 inches.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Backboard_(basketball)"
+    },
+    {
+      "id": "materials-2",
+      "categoryId": "gear",
+      "subcategoryId": "materials",
+      "difficulty": "hard",
+      "question": "How high is the rim of a basketball hoop above the floor?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "10 feet"
+        },
+        {
+          "id": "b",
+          "text": "9 feet"
+        },
+        {
+          "id": "c",
+          "text": "11 feet"
+        },
+        {
+          "id": "d",
+          "text": "8 feet"
+        },
+        {
+          "id": "e",
+          "text": "12 feet"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Ten feet.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Basketball_court"
+    },
+    {
+      "id": "materials-3",
+      "categoryId": "gear",
+      "subcategoryId": "materials",
+      "difficulty": "hard",
+      "question": "What is the width of a football (soccer) goal between the posts?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "7.32 m"
+        },
+        {
+          "id": "b",
+          "text": "6 m"
+        },
+        {
+          "id": "c",
+          "text": "8 m"
+        },
+        {
+          "id": "d",
+          "text": "5.5 m"
+        },
+        {
+          "id": "e",
+          "text": "9.15 m"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "8 yards.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Goal_(sport)"
+    },
+    {
+      "id": "materials-4",
+      "categoryId": "gear",
+      "subcategoryId": "materials",
+      "difficulty": "hard",
+      "question": "What is the minimum diameter of a golf ball under the rules?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "42.67 mm"
+        },
+        {
+          "id": "b",
+          "text": "38 mm"
+        },
+        {
+          "id": "c",
+          "text": "50 mm"
+        },
+        {
+          "id": "d",
+          "text": "35 mm"
+        },
+        {
+          "id": "e",
+          "text": "45.5 mm"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "1.680 inches.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Golf_ball"
+    },
+    {
+      "id": "materials-5",
+      "categoryId": "gear",
+      "subcategoryId": "materials",
+      "difficulty": "hard",
+      "question": "What is the diameter of an ice hockey puck in the NHL?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "3 inches"
+        },
+        {
+          "id": "b",
+          "text": "2 inches"
+        },
+        {
+          "id": "c",
+          "text": "4 inches"
+        },
+        {
+          "id": "d",
+          "text": "5 inches"
+        },
+        {
+          "id": "e",
+          "text": "2.5 inches"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "3 inches across, 1 inch thick.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hockey_puck"
+    },
+    {
+      "id": "materials-6",
+      "categoryId": "gear",
+      "subcategoryId": "materials",
+      "difficulty": "hard",
+      "question": "What is the diameter of a standard table tennis ball since 2000?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "40 mm"
+        },
+        {
+          "id": "b",
+          "text": "38 mm"
+        },
+        {
+          "id": "c",
+          "text": "44 mm"
+        },
+        {
+          "id": "d",
+          "text": "50 mm"
+        },
+        {
+          "id": "e",
+          "text": "36 mm"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Changed from 38 to 40 mm.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Table_tennis"
+    }
+  ]
+}

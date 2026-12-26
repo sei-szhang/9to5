@@ -100,9 +100,9 @@ Decision records:
 | [Traditional office proposals](world-designs/story/traditional-office-proposals.md) | Draft: six offices, to narrow to two |
 | [Challenge worlds](world-designs/challenge/challenge-worlds.md) | What all Challenge worlds share |
 | [Video Game 1](world-designs/challenge/video-game-trivia.md)               | The design of the first Challenge world |
-| [Sports 1](world-designs/challenge/sports-1.md) | Draft design of a sports trivia Challenge |
-| [Cinema 1](world-designs/challenge/cinema-1.md) | Draft design of a movie trivia Challenge |
-| [Culinary 1](world-designs/challenge/culinary-1.md) | Draft design of a food and drink trivia Challenge |
+| [Sports 1](world-designs/challenge/sports-1.md) | The design of a sports trivia Challenge |
+| [Cinema 1](world-designs/challenge/cinema-1.md) | The design of a movie trivia Challenge |
+| [Culinary 1](world-designs/challenge/culinary-1.md) | The design of a food and drink trivia Challenge |
 | [Writing a Challenge world](world-designs/challenge-brief.md) | The brief Create from AI adds for a Challenge |
 
 ## Briefs for other AIs (`prompts/`)

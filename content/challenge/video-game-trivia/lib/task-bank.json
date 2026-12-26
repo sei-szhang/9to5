@@ -7,7 +7,55 @@
     {
       "id": "arcade-hall",
       "name": "The Arcade",
-      "description": "Answer both players in The Arcade.",
+      "description": "Answer all three players in The Arcade.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-back-room"
+        ]
+      }
+    },
+    {
+      "id": "quest-hall",
+      "name": "The Tavern",
+      "description": "Answer all three players in The Tavern.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-board"
+        ]
+      }
+    },
+    {
+      "id": "action-hall",
+      "name": "The Level Select",
+      "description": "Answer all three players in The Level Select.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-training"
+        ]
+      }
+    },
+    {
+      "id": "studio-hall",
+      "name": "The Puzzle Workshop",
+      "description": "Answer all three players in The Puzzle Workshop.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-lab"
+        ]
+      }
+    },
+    {
+      "id": "arcade-middle",
+      "name": "The Back Room",
+      "description": "Answer all three players in The Back Room.",
       "reward": {
         "ep": 0,
         "pp": 0,
@@ -17,9 +65,9 @@
       }
     },
     {
-      "id": "quest-hall",
-      "name": "The Tavern",
-      "description": "Answer both players in The Tavern.",
+      "id": "quest-middle",
+      "name": "The Quest Board",
+      "description": "Answer all three players in The Quest Board.",
       "reward": {
         "ep": 0,
         "pp": 0,
@@ -29,9 +77,9 @@
       }
     },
     {
-      "id": "action-hall",
-      "name": "The Level Select",
-      "description": "Answer both players in The Level Select.",
+      "id": "action-middle",
+      "name": "The Training Grounds",
+      "description": "Answer all three players in The Training Grounds.",
       "reward": {
         "ep": 0,
         "pp": 0,
@@ -41,9 +89,9 @@
       }
     },
     {
-      "id": "studio-hall",
-      "name": "The Puzzle Workshop",
-      "description": "Answer both players in The Puzzle Workshop.",
+      "id": "studio-middle",
+      "name": "The Playtest Lab",
+      "description": "Answer all three players in The Playtest Lab.",
       "reward": {
         "ep": 0,
         "pp": 0,
@@ -114,7 +162,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "arcade-hall"
     },
     {
       "id": "arcade-boss",
@@ -138,7 +187,12 @@
       "requires": [
         "arcade-classics-quiz",
         "early-consoles-quiz",
-        "handhelds-quiz"
+        "handhelds-quiz",
+        "home-computers-quiz",
+        "sixteen-bit-quiz",
+        "controllers-quiz",
+        "golden-age-quiz",
+        "arcade-sports-quiz"
       ]
     },
     {
@@ -201,7 +255,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "quest-hall"
     },
     {
       "id": "quest-boss",
@@ -225,7 +280,12 @@
       "requires": [
         "rpg-quiz",
         "online-quiz",
-        "adventure-quiz"
+        "adventure-quiz",
+        "jrpg-quiz",
+        "western-rpg-quiz",
+        "point-click-quiz",
+        "monsters-quiz",
+        "open-worlds-quiz"
       ]
     },
     {
@@ -288,7 +348,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "action-hall"
     },
     {
       "id": "action-boss",
@@ -312,7 +373,12 @@
       "requires": [
         "platformers-quiz",
         "action-quiz",
-        "shooters-quiz"
+        "shooters-quiz",
+        "fighting-quiz",
+        "racing-quiz",
+        "horror-quiz",
+        "sports-games-quiz",
+        "stealth-quiz"
       ]
     },
     {
@@ -375,7 +441,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "studio-hall"
     },
     {
       "id": "studio-boss",
@@ -399,8 +466,425 @@
       "requires": [
         "indie-quiz",
         "puzzle-quiz",
-        "simulation-quiz"
+        "simulation-quiz",
+        "strategy-quiz",
+        "rhythm-quiz",
+        "mobile-quiz",
+        "sandbox-quiz",
+        "story-quiz"
       ]
+    },
+    {
+      "id": "home-computers-quiz",
+      "title": "Home computers",
+      "description": "One question on home computers.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "arcade",
+          "subcategoryId": "home-computers",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "arcade-middle"
+    },
+    {
+      "id": "sixteen-bit-quiz",
+      "title": "16-bit consoles",
+      "description": "One question on 16-bit consoles.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "arcade",
+          "subcategoryId": "sixteen-bit",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "arcade-middle"
+    },
+    {
+      "id": "controllers-quiz",
+      "title": "Controllers and add-ons",
+      "description": "One question on controllers and add-ons.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "arcade",
+          "subcategoryId": "controllers",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "arcade-middle"
+    },
+    {
+      "id": "golden-age-quiz",
+      "title": "Golden age hits",
+      "description": "One question on golden age hits.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "arcade",
+          "subcategoryId": "golden-age",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "arcade-sports-quiz",
+      "title": "Arcade racing and sports",
+      "description": "One question on arcade racing and sports.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "arcade",
+          "subcategoryId": "arcade-sports",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "jrpg-quiz",
+      "title": "Japanese role-playing",
+      "description": "One question on Japanese role-playing.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "quest",
+          "subcategoryId": "jrpg",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "quest-middle"
+    },
+    {
+      "id": "western-rpg-quiz",
+      "title": "Western role-playing",
+      "description": "One question on Western role-playing.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "quest",
+          "subcategoryId": "western-rpg",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "quest-middle"
+    },
+    {
+      "id": "point-click-quiz",
+      "title": "Point-and-click adventures",
+      "description": "One question on point-and-click adventures.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "quest",
+          "subcategoryId": "point-click",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "quest-middle"
+    },
+    {
+      "id": "monsters-quiz",
+      "title": "Monsters and companions",
+      "description": "One question on monsters and companions.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "quest",
+          "subcategoryId": "monsters",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "open-worlds-quiz",
+      "title": "Open worlds",
+      "description": "One question on open worlds.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "quest",
+          "subcategoryId": "open-worlds",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "fighting-quiz",
+      "title": "Fighting games",
+      "description": "One question on fighting games.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "action",
+          "subcategoryId": "fighting",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "action-middle"
+    },
+    {
+      "id": "racing-quiz",
+      "title": "Racing games",
+      "description": "One question on racing games.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "action",
+          "subcategoryId": "racing",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "action-middle"
+    },
+    {
+      "id": "horror-quiz",
+      "title": "Survival horror",
+      "description": "One question on survival horror.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "action",
+          "subcategoryId": "horror",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "action-middle"
+    },
+    {
+      "id": "sports-games-quiz",
+      "title": "Sports games",
+      "description": "One question on sports games.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "action",
+          "subcategoryId": "sports-games",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "stealth-quiz",
+      "title": "Stealth games",
+      "description": "One question on stealth games.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "action",
+          "subcategoryId": "stealth",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "strategy-quiz",
+      "title": "Strategy games",
+      "description": "One question on strategy games.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "studio",
+          "subcategoryId": "strategy",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "studio-middle"
+    },
+    {
+      "id": "rhythm-quiz",
+      "title": "Rhythm and music games",
+      "description": "One question on rhythm and music games.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "studio",
+          "subcategoryId": "rhythm",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "studio-middle"
+    },
+    {
+      "id": "mobile-quiz",
+      "title": "Mobile hits",
+      "description": "One question on mobile hits.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "studio",
+          "subcategoryId": "mobile",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "studio-middle"
+    },
+    {
+      "id": "sandbox-quiz",
+      "title": "Building and survival",
+      "description": "One question on building and survival.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "studio",
+          "subcategoryId": "sandbox",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "story-quiz",
+      "title": "Story games",
+      "description": "One question on story games.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "studio",
+          "subcategoryId": "story",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
     }
   ]
 }

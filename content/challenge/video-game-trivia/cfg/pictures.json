@@ -196,6 +196,54 @@
       "bottomM": 1.7,
       "widthM": 2.4,
       "heightM": 0.75
+    },
+    {
+      "id": "back-room-art",
+      "imageId": "art-arcade",
+      "floorId": "f1-hall",
+      "spaceId": "f1-back-room",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 3.5,
+      "bottomM": 1.0,
+      "widthM": 1.75,
+      "heightM": 1.4
+    },
+    {
+      "id": "board-art",
+      "imageId": "art-quest",
+      "floorId": "f1-hall",
+      "spaceId": "f1-board",
+      "on": "wall",
+      "side": "north",
+      "offsetM": 3.5,
+      "bottomM": 1.0,
+      "widthM": 1.75,
+      "heightM": 1.4
+    },
+    {
+      "id": "training-art",
+      "imageId": "art-action",
+      "floorId": "f1-hall",
+      "spaceId": "f1-training",
+      "on": "wall",
+      "side": "east",
+      "offsetM": 3.5,
+      "bottomM": 1.0,
+      "widthM": 1.75,
+      "heightM": 1.4
+    },
+    {
+      "id": "lab-art",
+      "imageId": "art-studio",
+      "floorId": "f1-hall",
+      "spaceId": "f1-lab",
+      "on": "wall",
+      "side": "south",
+      "offsetM": 3.5,
+      "bottomM": 1.0,
+      "widthM": 1.75,
+      "heightM": 1.4
     }
   ]
 }

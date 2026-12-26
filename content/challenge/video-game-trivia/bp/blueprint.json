@@ -9,7 +9,7 @@
     "scale": {
       "method": "dimension",
       "estimated": false,
-      "notes": "Synthetic 36 m by 36 m \"+\": a start room with a path of two rooms on each side."
+      "notes": "Synthetic 50 m by 50 m \"+\": a start room with a path of three rooms on each side."
     },
     "wallHeightM": 3,
     "floorToFloorM": 3.6
@@ -28,55 +28,55 @@
           "thicknessM": 0.25,
           "points": [
             [
-              14,
+              21,
               0
             ],
             [
-              22,
+              29,
               0
             ],
             [
-              22,
-              14
+              29,
+              21
             ],
             [
-              36,
-              14
+              50,
+              21
             ],
             [
-              36,
-              22
+              50,
+              29
             ],
             [
-              22,
-              22
+              29,
+              29
             ],
             [
-              22,
-              36
+              29,
+              50
             ],
             [
-              14,
-              36
+              21,
+              50
             ],
             [
-              14,
-              22
-            ],
-            [
-              0,
-              22
+              21,
+              29
             ],
             [
               0,
-              14
+              29
             ],
             [
-              14,
-              14
+              0,
+              21
             ],
             [
-              14,
+              21,
+              21
+            ],
+            [
+              21,
               0
             ]
           ]
@@ -86,12 +86,12 @@
           "kind": "interior",
           "points": [
             [
-              14,
-              14
+              21,
+              21
             ],
             [
-              22,
-              14
+              29,
+              21
             ]
           ]
         },
@@ -100,11 +100,25 @@
           "kind": "interior",
           "points": [
             [
-              14,
+              21,
+              14
+            ],
+            [
+              29,
+              14
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-arcade-far",
+          "kind": "interior",
+          "points": [
+            [
+              21,
               7
             ],
             [
-              22,
+              29,
               7
             ]
           ]
@@ -114,12 +128,12 @@
           "kind": "interior",
           "points": [
             [
-              22,
-              14
+              29,
+              21
             ],
             [
-              22,
-              22
+              29,
+              29
             ]
           ]
         },
@@ -128,12 +142,26 @@
           "kind": "interior",
           "points": [
             [
-              29,
-              14
+              36,
+              21
             ],
             [
-              29,
-              22
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-quest-far",
+          "kind": "interior",
+          "points": [
+            [
+              43,
+              21
+            ],
+            [
+              43,
+              29
             ]
           ]
         },
@@ -142,12 +170,12 @@
           "kind": "interior",
           "points": [
             [
-              22,
-              22
+              29,
+              29
             ],
             [
-              14,
-              22
+              21,
+              29
             ]
           ]
         },
@@ -156,12 +184,26 @@
           "kind": "interior",
           "points": [
             [
-              22,
-              29
+              29,
+              36
             ],
             [
-              14,
-              29
+              21,
+              36
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-action-far",
+          "kind": "interior",
+          "points": [
+            [
+              29,
+              43
+            ],
+            [
+              21,
+              43
             ]
           ]
         },
@@ -170,12 +212,12 @@
           "kind": "interior",
           "points": [
             [
-              14,
-              22
+              21,
+              29
             ],
             [
-              14,
-              14
+              21,
+              21
             ]
           ]
         },
@@ -184,12 +226,26 @@
           "kind": "interior",
           "points": [
             [
+              14,
+              29
+            ],
+            [
+              14,
+              21
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-studio-far",
+          "kind": "interior",
+          "points": [
+            [
               7,
-              22
+              29
             ],
             [
               7,
-              14
+              21
             ]
           ]
         }
@@ -202,20 +258,20 @@
           "type": "office",
           "polygon": [
             [
-              14,
-              14
+              21,
+              21
             ],
             [
-              22,
-              14
+              29,
+              21
             ],
             [
-              22,
-              22
+              29,
+              29
             ],
             [
-              14,
-              22
+              21,
+              29
             ]
           ]
         },
@@ -226,19 +282,43 @@
           "type": "office",
           "polygon": [
             [
-              14,
-              7
-            ],
-            [
-              22,
-              7
-            ],
-            [
-              22,
+              21,
               14
             ],
             [
-              14,
+              29,
+              14
+            ],
+            [
+              29,
+              21
+            ],
+            [
+              21,
+              21
+            ]
+          ]
+        },
+        {
+          "id": "f1-back-room",
+          "kind": "room",
+          "label": "The Back Room",
+          "type": "office",
+          "polygon": [
+            [
+              21,
+              7
+            ],
+            [
+              29,
+              7
+            ],
+            [
+              29,
+              14
+            ],
+            [
+              21,
               14
             ]
           ]
@@ -250,19 +330,19 @@
           "type": "office",
           "polygon": [
             [
-              14,
+              21,
               0
             ],
             [
-              22,
+              29,
               0
             ],
             [
-              22,
+              29,
               7
             ],
             [
-              14,
+              21,
               7
             ]
           ]
@@ -274,20 +354,44 @@
           "type": "office",
           "polygon": [
             [
-              22,
-              14
+              29,
+              21
+            ],
+            [
+              36,
+              21
+            ],
+            [
+              36,
+              29
             ],
             [
               29,
-              14
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-board",
+          "kind": "room",
+          "label": "The Quest Board",
+          "type": "office",
+          "polygon": [
+            [
+              36,
+              21
             ],
             [
-              29,
-              22
+              43,
+              21
             ],
             [
-              22,
-              22
+              43,
+              29
+            ],
+            [
+              36,
+              29
             ]
           ]
         },
@@ -298,20 +402,20 @@
           "type": "office",
           "polygon": [
             [
-              29,
-              14
+              43,
+              21
             ],
             [
-              36,
-              14
+              50,
+              21
             ],
             [
-              36,
-              22
+              50,
+              29
             ],
             [
-              29,
-              22
+              43,
+              29
             ]
           ]
         },
@@ -322,20 +426,44 @@
           "type": "office",
           "polygon": [
             [
-              14,
-              22
-            ],
-            [
-              22,
-              22
-            ],
-            [
-              22,
+              21,
               29
             ],
             [
-              14,
+              29,
               29
+            ],
+            [
+              29,
+              36
+            ],
+            [
+              21,
+              36
+            ]
+          ]
+        },
+        {
+          "id": "f1-training",
+          "kind": "room",
+          "label": "The Training Grounds",
+          "type": "office",
+          "polygon": [
+            [
+              21,
+              36
+            ],
+            [
+              29,
+              36
+            ],
+            [
+              29,
+              43
+            ],
+            [
+              21,
+              43
             ]
           ]
         },
@@ -346,20 +474,20 @@
           "type": "office",
           "polygon": [
             [
-              14,
-              29
+              21,
+              43
             ],
             [
-              22,
-              29
+              29,
+              43
             ],
             [
-              22,
-              36
+              29,
+              50
             ],
             [
-              14,
-              36
+              21,
+              50
             ]
           ]
         },
@@ -370,20 +498,44 @@
           "type": "office",
           "polygon": [
             [
-              7,
-              14
+              14,
+              21
+            ],
+            [
+              21,
+              21
+            ],
+            [
+              21,
+              29
             ],
             [
               14,
-              14
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-lab",
+          "kind": "room",
+          "label": "The Playtest Lab",
+          "type": "office",
+          "polygon": [
+            [
+              7,
+              21
             ],
             [
               14,
-              22
+              21
+            ],
+            [
+              14,
+              29
             ],
             [
               7,
-              22
+              29
             ]
           ]
         },
@@ -395,19 +547,19 @@
           "polygon": [
             [
               0,
-              14
+              21
             ],
             [
               7,
-              14
+              21
             ],
             [
               7,
-              22
+              29
             ],
             [
               0,
-              22
+              29
             ]
           ]
         }
@@ -417,8 +569,8 @@
           "id": "f1-door-arcade",
           "kind": "door",
           "at": [
-            18,
-            14
+            25,
+            21
           ],
           "width": 1.2,
           "connects": [
@@ -427,15 +579,28 @@
           ]
         },
         {
-          "id": "f1-door-vault",
+          "id": "f1-door-back-room",
           "kind": "door",
           "at": [
-            18,
-            7
+            25,
+            14
           ],
           "width": 1.2,
           "connects": [
             "f1-arcade",
+            "f1-back-room"
+          ]
+        },
+        {
+          "id": "f1-door-vault",
+          "kind": "door",
+          "at": [
+            25,
+            7
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-back-room",
             "f1-vault"
           ]
         },
@@ -443,8 +608,8 @@
           "id": "f1-door-tavern",
           "kind": "door",
           "at": [
-            22,
-            18
+            29,
+            25
           ],
           "width": 1.2,
           "connects": [
@@ -453,15 +618,28 @@
           ]
         },
         {
-          "id": "f1-door-keep",
+          "id": "f1-door-board",
           "kind": "door",
           "at": [
-            29,
-            18
+            36,
+            25
           ],
           "width": 1.2,
           "connects": [
             "f1-tavern",
+            "f1-board"
+          ]
+        },
+        {
+          "id": "f1-door-keep",
+          "kind": "door",
+          "at": [
+            43,
+            25
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-board",
             "f1-keep"
           ]
         },
@@ -469,8 +647,8 @@
           "id": "f1-door-level-select",
           "kind": "door",
           "at": [
-            18,
-            22
+            25,
+            29
           ],
           "width": 1.2,
           "connects": [
@@ -479,15 +657,28 @@
           ]
         },
         {
-          "id": "f1-door-arena",
+          "id": "f1-door-training",
           "kind": "door",
           "at": [
-            18,
-            29
+            25,
+            36
           ],
           "width": 1.2,
           "connects": [
             "f1-level-select",
+            "f1-training"
+          ]
+        },
+        {
+          "id": "f1-door-arena",
+          "kind": "door",
+          "at": [
+            25,
+            43
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-training",
             "f1-arena"
           ]
         },
@@ -495,8 +686,8 @@
           "id": "f1-door-workshop",
           "kind": "door",
           "at": [
-            14,
-            18
+            21,
+            25
           ],
           "width": 1.2,
           "connects": [
@@ -505,15 +696,28 @@
           ]
         },
         {
-          "id": "f1-door-studio",
+          "id": "f1-door-lab",
           "kind": "door",
           "at": [
-            7,
-            18
+            14,
+            25
           ],
           "width": 1.2,
           "connects": [
             "f1-workshop",
+            "f1-lab"
+          ]
+        },
+        {
+          "id": "f1-door-studio",
+          "kind": "door",
+          "at": [
+            7,
+            25
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-lab",
             "f1-studio"
           ]
         }
@@ -528,8 +732,8 @@
     {
       "floor": "f1-hall",
       "at": [
-        18,
-        18
+        25,
+        25
       ],
       "name": "The Crossroads"
     }

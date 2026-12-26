@@ -57,6 +57,30 @@
       "label": "The Indie Studio",
       "floorColor": "#4E7A70",
       "wallColor": "#DDEFEA"
+    },
+    {
+      "id": "back-room",
+      "label": "The Back Room",
+      "floorColor": "#312B52",
+      "wallColor": "#D1C8F0"
+    },
+    {
+      "id": "board",
+      "label": "The Quest Board",
+      "floorColor": "#70503A",
+      "wallColor": "#EADBC4"
+    },
+    {
+      "id": "training",
+      "label": "The Training Grounds",
+      "floorColor": "#7D7A45",
+      "wallColor": "#E6EACB"
+    },
+    {
+      "id": "lab",
+      "label": "The Playtest Lab",
+      "floorColor": "#8A8D6B",
+      "wallColor": "#E0EEE8"
     }
   ]
 }

@@ -123,11 +123,11 @@
           "id": "quiet",
           "text": "“Leave slices on the desks, with a kind note.”",
           "reward": {
-            "reputation": 3,
+            "reputation": 5,
             "percent": 90
           },
           "penalty": {
-            "reputation": -1,
+            "reputation": -2,
             "percent": 10
           }
         },
@@ -135,11 +135,11 @@
           "id": "party",
           "text": "“Early party. Right now. With music.”",
           "reward": {
-            "reputation": 7,
+            "reputation": 11,
             "percent": 45
           },
           "penalty": {
-            "reputation": -5,
+            "reputation": -8,
             "percent": 55
           }
         },
@@ -147,11 +147,11 @@
           "id": "cake",
           "text": "“Penguin cake at three, and everyone may ask one question.”",
           "reward": {
-            "reputation": 4,
+            "reputation": 6,
             "percent": 70
           },
           "penalty": {
-            "reputation": -2,
+            "reputation": -3,
             "percent": 30
           }
         }
@@ -162,11 +162,11 @@
         "pictureId": "find-sitting",
         "text": "“Fall down seven times, get up eight, then sit and have tea. It is on the wall upstairs.”",
         "reward": {
-          "reputation": 8,
+          "reputation": 12,
           "percent": 95
         },
         "penalty": {
-          "reputation": -1,
+          "reputation": -2,
           "percent": 5
         }
       },
@@ -230,11 +230,11 @@
           "id": "split",
           "text": "“Cut it in three. Badly. Nobody will complain.”",
           "reward": {
-            "reputation": 4,
+            "reputation": 6,
             "percent": 70
           },
           "penalty": {
-            "reputation": -2,
+            "reputation": -3,
             "percent": 30
           }
         },
@@ -242,11 +242,11 @@
           "id": "give",
           "text": "“Give it to whoever cleaned the kitchen.”",
           "reward": {
-            "reputation": 3,
+            "reputation": 5,
             "percent": 90
           },
           "penalty": {
-            "reputation": -1,
+            "reputation": -2,
             "percent": 10
           }
         },
@@ -254,11 +254,11 @@
           "id": "mine",
           "text": "“Mine. I carried those tins.”",
           "reward": {
-            "reputation": 7,
+            "reputation": 11,
             "percent": 45
           },
           "penalty": {
-            "reputation": -5,
+            "reputation": -8,
             "percent": 55
           }
         }
@@ -418,11 +418,11 @@
           "id": "hand",
           "text": "“Give it a hand up, and then ask.”",
           "reward": {
-            "reputation": 3,
+            "reputation": 6,
             "percent": 90
           },
           "penalty": {
-            "reputation": -1,
+            "reputation": -2,
             "percent": 10
           }
         },
@@ -430,11 +430,11 @@
           "id": "push",
           "text": "“Push it again, to see if it was an accident.”",
           "reward": {
-            "reputation": 7,
+            "reputation": 14,
             "percent": 45
           },
           "penalty": {
-            "reputation": -5,
+            "reputation": -10,
             "percent": 55
           }
         },
@@ -442,11 +442,11 @@
           "id": "feet",
           "text": "“Look at its feet first.”",
           "reward": {
-            "reputation": 4,
+            "reputation": 8,
             "percent": 70
           },
           "penalty": {
-            "reputation": -2,
+            "reputation": -4,
             "percent": 30
           }
         }
@@ -457,11 +457,11 @@
         "pictureId": "museum-drawing",
         "text": "“Look for the red arrow. You drew the answer in 1962.”",
         "reward": {
-          "reputation": 8,
+          "reputation": 16,
           "percent": 95
         },
         "penalty": {
-          "reputation": -1,
+          "reputation": -2,
           "percent": 5
         }
       },
@@ -652,11 +652,11 @@
           "id": "sew",
           "text": "“We sew a button into every boot. Tonight, all hands.”",
           "reward": {
-            "reputation": 6,
+            "reputation": 12,
             "percent": 75
           },
           "penalty": {
-            "reputation": -2,
+            "reputation": -4,
             "percent": 25
           }
         },
@@ -664,11 +664,11 @@
           "id": "box",
           "text": "“We let him fall, and put a button in each box so children can fix him.”",
           "reward": {
-            "reputation": 5,
+            "reputation": 10,
             "percent": 80
           },
           "penalty": {
-            "reputation": -2,
+            "reputation": -4,
             "percent": 20
           }
         },
@@ -676,11 +676,11 @@
           "id": "letter",
           "text": "“We give the first hundred away, with a letter that explains the mistake.”",
           "reward": {
-            "reputation": 4,
+            "reputation": 8,
             "percent": 90
           },
           "penalty": {
-            "reputation": -1,
+            "reputation": -2,
             "percent": 10
           }
         }
@@ -699,11 +699,11 @@
           "id": "mine",
           "text": "“Then I will be the one who finds out.”",
           "reward": {
-            "reputation": 6,
+            "reputation": 12,
             "percent": 45
           },
           "penalty": {
-            "reputation": -4,
+            "reputation": -8,
             "percent": 55
           }
         },
@@ -711,11 +711,11 @@
           "id": "look",
           "text": "“Maybe. Let us look before anyone says.”",
           "reward": {
-            "reputation": 5,
+            "reputation": 10,
             "percent": 65
           },
           "penalty": {
-            "reputation": -3,
+            "reputation": -6,
             "percent": 35
           }
         },
@@ -723,11 +723,11 @@
           "id": "quiet",
           "text": "“I say Ada kept the button safe. Start there.”",
           "reward": {
-            "reputation": 3,
+            "reputation": 6,
             "percent": 90
           },
           "penalty": {
-            "reputation": -1,
+            "reputation": -2,
             "percent": 10
           }
         }
@@ -840,11 +840,11 @@
           "id": "sorry",
           "text": "“That we are sorry, and that we will fetch it today.”",
           "reward": {
-            "reputation": 6,
+            "reputation": 9,
             "percent": 45
           },
           "penalty": {
-            "reputation": -4,
+            "reputation": -6,
             "percent": 55
           }
         },
@@ -852,11 +852,11 @@
           "id": "listen",
           "text": "“Let him finish. Then tell him what we know.”",
           "reward": {
-            "reputation": 5,
+            "reputation": 8,
             "percent": 65
           },
           "penalty": {
-            "reputation": -3,
+            "reputation": -5,
             "percent": 35
           }
         },
@@ -864,11 +864,11 @@
           "id": "call",
           "text": "“That someone will call him back by five.”",
           "reward": {
-            "reputation": 3,
+            "reputation": 5,
             "percent": 90
           },
           "penalty": {
-            "reputation": -1,
+            "reputation": -2,
             "percent": 10
           }
         }
@@ -1075,11 +1075,11 @@
           "id": "ada",
           "text": "“Ask me after Ada has seen him.”",
           "reward": {
-            "reputation": 3,
+            "reputation": 6,
             "percent": 90
           },
           "penalty": {
-            "reputation": -1,
+            "reputation": -2,
             "percent": 10
           }
         },
@@ -1087,11 +1087,11 @@
           "id": "again",
           "text": "“Like I would do it sooner.”",
           "reward": {
-            "reputation": 6,
+            "reputation": 12,
             "percent": 45
           },
           "penalty": {
-            "reputation": -4,
+            "reputation": -8,
             "percent": 55
           }
         },
@@ -1099,11 +1099,11 @@
           "id": "long",
           "text": "“Long. Worth it.”",
           "reward": {
-            "reputation": 5,
+            "reputation": 10,
             "percent": 65
           },
           "penalty": {
-            "reputation": -3,
+            "reputation": -6,
             "percent": 35
           }
         }
@@ -1114,11 +1114,11 @@
         "pictureId": "museum-drawing",
         "text": "“Like your 1962 drawing: one red arrow, pointing at what matters.”",
         "reward": {
-          "reputation": 8,
+          "reputation": 16,
           "percent": 95
         },
         "penalty": {
-          "reputation": -1,
+          "reputation": -2,
           "percent": 5
         }
       }
@@ -1179,11 +1179,11 @@
           "id": "batch",
           "text": "“The new batch, today, shop by shop from the list.”",
           "reward": {
-            "reputation": 5,
+            "reputation": 10,
             "percent": 70
           },
           "penalty": {
-            "reputation": -3,
+            "reputation": -6,
             "percent": 30
           }
         },
@@ -1191,11 +1191,11 @@
           "id": "test",
           "text": "“Test a hundred more first, then decide.”",
           "reward": {
-            "reputation": 4,
+            "reputation": 8,
             "percent": 45
           },
           "penalty": {
-            "reputation": -4,
+            "reputation": -8,
             "percent": 55
           }
         },
@@ -1203,11 +1203,11 @@
           "id": "all",
           "text": "“Every one of them. Nobody should have to guess.”",
           "reward": {
-            "reputation": 6,
+            "reputation": 12,
             "percent": 85
           },
           "penalty": {
-            "reputation": -2,
+            "reputation": -4,
             "percent": 15
           }
         }
@@ -1218,11 +1218,11 @@
         "pictureId": "find-accounts",
         "text": "“All of them. The 1962 bill shows how few old buttons there ever were.”",
         "reward": {
-          "reputation": 8,
+          "reputation": 16,
           "percent": 95
         },
         "penalty": {
-          "reputation": -1,
+          "reputation": -2,
           "percent": 5
         }
       }

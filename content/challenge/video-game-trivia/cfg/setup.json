@@ -11,8 +11,8 @@
       "floorId": "f1-hall",
       "spaceId": "f1-arcade",
       "at": [
-        15.8,
-        10.8
+        22.8,
+        17.8
       ],
       "ambientPoolId": "pip-ambient",
       "days": [
@@ -35,8 +35,8 @@
       "floorId": "f1-hall",
       "spaceId": "f1-arcade",
       "at": [
-        20.2,
-        10.8
+        27.2,
+        17.8
       ],
       "ambientPoolId": "rowan-ambient",
       "days": [
@@ -57,10 +57,10 @@
       "id": "dex-npc",
       "personId": "dex",
       "floorId": "f1-hall",
-      "spaceId": "f1-vault",
+      "spaceId": "f1-arcade",
       "at": [
-        15.8,
-        4.6
+        25,
+        15.8
       ],
       "ambientPoolId": "dex-ambient",
       "days": [
@@ -83,7 +83,7 @@
       "floorId": "f1-hall",
       "spaceId": "f1-vault",
       "at": [
-        18,
+        25,
         2.7
       ],
       "ambientPoolId": "max-ambient",
@@ -107,8 +107,8 @@
       "floorId": "f1-hall",
       "spaceId": "f1-tavern",
       "at": [
-        25.2,
-        15.8
+        32.2,
+        22.8
       ],
       "ambientPoolId": "bram-ambient",
       "days": [
@@ -131,8 +131,8 @@
       "floorId": "f1-hall",
       "spaceId": "f1-tavern",
       "at": [
-        25.2,
-        20.2
+        32.2,
+        27.2
       ],
       "ambientPoolId": "nia-ambient",
       "days": [
@@ -153,10 +153,10 @@
       "id": "isla-npc",
       "personId": "isla",
       "floorId": "f1-hall",
-      "spaceId": "f1-keep",
+      "spaceId": "f1-tavern",
       "at": [
-        31.4,
-        15.8
+        34.2,
+        25
       ],
       "ambientPoolId": "isla-ambient",
       "days": [
@@ -179,8 +179,8 @@
       "floorId": "f1-hall",
       "spaceId": "f1-keep",
       "at": [
-        33.3,
-        18
+        47.3,
+        25
       ],
       "ambientPoolId": "sol-ambient",
       "days": [
@@ -203,8 +203,8 @@
       "floorId": "f1-hall",
       "spaceId": "f1-level-select",
       "at": [
-        20.2,
-        25.2
+        27.2,
+        32.2
       ],
       "ambientPoolId": "juno-ambient",
       "days": [
@@ -227,8 +227,8 @@
       "floorId": "f1-hall",
       "spaceId": "f1-level-select",
       "at": [
-        15.8,
-        25.2
+        22.8,
+        32.2
       ],
       "ambientPoolId": "ash-ambient",
       "days": [
@@ -249,10 +249,10 @@
       "id": "cole-npc",
       "personId": "cole",
       "floorId": "f1-hall",
-      "spaceId": "f1-arena",
+      "spaceId": "f1-level-select",
       "at": [
-        20.2,
-        31.4
+        25,
+        34.2
       ],
       "ambientPoolId": "cole-ambient",
       "days": [
@@ -275,8 +275,8 @@
       "floorId": "f1-hall",
       "spaceId": "f1-arena",
       "at": [
-        18,
-        33.3
+        25,
+        47.3
       ],
       "ambientPoolId": "vera-ambient",
       "days": [
@@ -299,8 +299,8 @@
       "floorId": "f1-hall",
       "spaceId": "f1-workshop",
       "at": [
-        10.8,
-        20.2
+        17.8,
+        27.2
       ],
       "ambientPoolId": "mina-ambient",
       "days": [
@@ -323,8 +323,8 @@
       "floorId": "f1-hall",
       "spaceId": "f1-workshop",
       "at": [
-        10.8,
-        15.8
+        17.8,
+        22.8
       ],
       "ambientPoolId": "theo-ambient",
       "days": [
@@ -345,10 +345,10 @@
       "id": "lena-npc",
       "personId": "lena",
       "floorId": "f1-hall",
-      "spaceId": "f1-studio",
+      "spaceId": "f1-workshop",
       "at": [
-        4.6,
-        20.2
+        15.8,
+        25
       ],
       "ambientPoolId": "lena-ambient",
       "days": [
@@ -372,7 +372,7 @@
       "spaceId": "f1-studio",
       "at": [
         2.7,
-        18
+        25
       ],
       "ambientPoolId": "orion-ambient",
       "days": [
@@ -381,6 +381,486 @@
           "offer": {
             "type": "task",
             "taskId": "studio-boss",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gil-npc",
+      "personId": "gil",
+      "floorId": "f1-hall",
+      "spaceId": "f1-back-room",
+      "at": [
+        22.8,
+        10.8
+      ],
+      "ambientPoolId": "gil-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "home-computers-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hazel-npc",
+      "personId": "hazel",
+      "floorId": "f1-hall",
+      "spaceId": "f1-back-room",
+      "at": [
+        27.2,
+        10.8
+      ],
+      "ambientPoolId": "hazel-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "sixteen-bit-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "omar-npc",
+      "personId": "omar",
+      "floorId": "f1-hall",
+      "spaceId": "f1-back-room",
+      "at": [
+        25,
+        9.2
+      ],
+      "ambientPoolId": "omar-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "controllers-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "penny-npc",
+      "personId": "penny",
+      "floorId": "f1-hall",
+      "spaceId": "f1-vault",
+      "at": [
+        22.8,
+        4.6
+      ],
+      "ambientPoolId": "penny-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "golden-age-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rico-npc",
+      "personId": "rico",
+      "floorId": "f1-hall",
+      "spaceId": "f1-vault",
+      "at": [
+        27.2,
+        4.6
+      ],
+      "ambientPoolId": "rico-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "arcade-sports-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "yuki-npc",
+      "personId": "yuki",
+      "floorId": "f1-hall",
+      "spaceId": "f1-board",
+      "at": [
+        39.2,
+        22.8
+      ],
+      "ambientPoolId": "yuki-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "jrpg-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "garth-npc",
+      "personId": "garth",
+      "floorId": "f1-hall",
+      "spaceId": "f1-board",
+      "at": [
+        39.2,
+        27.2
+      ],
+      "ambientPoolId": "garth-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "western-rpg-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wren-npc",
+      "personId": "wren",
+      "floorId": "f1-hall",
+      "spaceId": "f1-board",
+      "at": [
+        40.8,
+        25
+      ],
+      "ambientPoolId": "wren-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "point-click-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tamsin-npc",
+      "personId": "tamsin",
+      "floorId": "f1-hall",
+      "spaceId": "f1-keep",
+      "at": [
+        45.4,
+        22.8
+      ],
+      "ambientPoolId": "tamsin-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "monsters-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "kofi-npc",
+      "personId": "kofi",
+      "floorId": "f1-hall",
+      "spaceId": "f1-keep",
+      "at": [
+        45.4,
+        27.2
+      ],
+      "ambientPoolId": "kofi-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "open-worlds-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dana-npc",
+      "personId": "dana",
+      "floorId": "f1-hall",
+      "spaceId": "f1-training",
+      "at": [
+        27.2,
+        39.2
+      ],
+      "ambientPoolId": "dana-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "fighting-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "enzo-npc",
+      "personId": "enzo",
+      "floorId": "f1-hall",
+      "spaceId": "f1-training",
+      "at": [
+        22.8,
+        39.2
+      ],
+      "ambientPoolId": "enzo-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "racing-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "morgan-npc",
+      "personId": "morgan",
+      "floorId": "f1-hall",
+      "spaceId": "f1-training",
+      "at": [
+        25,
+        40.8
+      ],
+      "ambientPoolId": "morgan-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "horror-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "priya-npc",
+      "personId": "priya",
+      "floorId": "f1-hall",
+      "spaceId": "f1-arena",
+      "at": [
+        27.2,
+        45.4
+      ],
+      "ambientPoolId": "priya-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "sports-games-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "silas-npc",
+      "personId": "silas",
+      "floorId": "f1-hall",
+      "spaceId": "f1-arena",
+      "at": [
+        22.8,
+        45.4
+      ],
+      "ambientPoolId": "silas-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "stealth-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ingrid-npc",
+      "personId": "ingrid",
+      "floorId": "f1-hall",
+      "spaceId": "f1-lab",
+      "at": [
+        10.8,
+        27.2
+      ],
+      "ambientPoolId": "ingrid-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "strategy-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "jojo-npc",
+      "personId": "jojo",
+      "floorId": "f1-hall",
+      "spaceId": "f1-lab",
+      "at": [
+        10.8,
+        22.8
+      ],
+      "ambientPoolId": "jojo-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "rhythm-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "amir-npc",
+      "personId": "amir",
+      "floorId": "f1-hall",
+      "spaceId": "f1-lab",
+      "at": [
+        9.2,
+        25
+      ],
+      "ambientPoolId": "amir-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "mobile-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "bea-npc",
+      "personId": "bea",
+      "floorId": "f1-hall",
+      "spaceId": "f1-studio",
+      "at": [
+        4.6,
+        27.2
+      ],
+      "ambientPoolId": "bea-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "sandbox-quiz",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cyrus-npc",
+      "personId": "cyrus",
+      "floorId": "f1-hall",
+      "spaceId": "f1-studio",
+      "at": [
+        4.6,
+        22.8
+      ],
+      "ambientPoolId": "cyrus-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "story-quiz",
             "deadline": {
               "day": "mon",
               "at": "17:00"

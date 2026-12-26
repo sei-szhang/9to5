@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadPackage, triviaPool, type World } from "../../src/workweek";
+import { Playtest } from "../helpers/playtest";
 
 const ROOT = "content/challenge/";
 const ids = readdirSync(ROOT).filter((n) => existsSync(`${ROOT}${n}/${n}.world`));
@@ -44,5 +45,26 @@ describe.each(ids)("challenge world %s (SCR-1630)", (id) => {
       if (a.type !== "trivia" || a.selection.mode !== "draw") continue;
       expect(triviaPool(world.files, t).length, t.id).toBeGreaterThanOrEqual(4 * a.selection.count);
     }
+  });
+
+  it("can be walked and answered to every trophy", () => {
+    const g = new Playtest(world);
+    g.run.advance(0, 9 * 60);
+    const npcs = g.scene.spots.filter((n) => g.run.view(n.id));
+    // Whatever is on offer, until nothing new opens: doors and masters open along the way.
+    for (let open = true; open;) {
+      open = false;
+      for (const npc of npcs) {
+        if (!g.run.view(npc.id)?.offer || !g.walkToNpc(npc.id)) continue;
+        const offer = g.talkTo(npc.id)?.offer;
+        const attempt = offer && g.accept(offer.id);
+        if (!attempt) continue;
+        g.answerTrivia(attempt.id);
+        open = true;
+      }
+    }
+    const paths = world.scenario?.challenge?.paths ?? [];
+    expect(g.tasks("completed")).toHaveLength(world.files.taskBank.tasks.length);
+    expect(paths.filter((p) => !g.run.trophyReady(p.trophy))).toEqual([]);
   });
 });

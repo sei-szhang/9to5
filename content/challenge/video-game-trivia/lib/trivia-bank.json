@@ -23,6 +23,26 @@
         {
           "id": "arcade-makers",
           "label": "Arcade makers"
+        },
+        {
+          "id": "golden-age",
+          "label": "Golden age hits"
+        },
+        {
+          "id": "home-computers",
+          "label": "Home computers"
+        },
+        {
+          "id": "sixteen-bit",
+          "label": "16-bit consoles"
+        },
+        {
+          "id": "controllers",
+          "label": "Controllers and add-ons"
+        },
+        {
+          "id": "arcade-sports",
+          "label": "Arcade racing and sports"
         }
       ]
     },
@@ -45,6 +65,26 @@
         {
           "id": "quest-makers",
           "label": "Quest makers"
+        },
+        {
+          "id": "jrpg",
+          "label": "Japanese role-playing"
+        },
+        {
+          "id": "western-rpg",
+          "label": "Western role-playing"
+        },
+        {
+          "id": "point-click",
+          "label": "Point-and-click adventures"
+        },
+        {
+          "id": "monsters",
+          "label": "Monsters and companions"
+        },
+        {
+          "id": "open-worlds",
+          "label": "Open worlds"
         }
       ]
     },
@@ -67,6 +107,26 @@
         {
           "id": "action-makers",
           "label": "Action makers"
+        },
+        {
+          "id": "fighting",
+          "label": "Fighting games"
+        },
+        {
+          "id": "racing",
+          "label": "Racing games"
+        },
+        {
+          "id": "horror",
+          "label": "Survival horror"
+        },
+        {
+          "id": "sports-games",
+          "label": "Sports games"
+        },
+        {
+          "id": "stealth",
+          "label": "Stealth games"
         }
       ]
     },
@@ -89,6 +149,26 @@
         {
           "id": "studio-makers",
           "label": "Studio makers"
+        },
+        {
+          "id": "strategy",
+          "label": "Strategy games"
+        },
+        {
+          "id": "rhythm",
+          "label": "Rhythm and music games"
+        },
+        {
+          "id": "mobile",
+          "label": "Mobile hits"
+        },
+        {
+          "id": "sandbox",
+          "label": "Building and survival"
+        },
+        {
+          "id": "story",
+          "label": "Story games"
         }
       ]
     }
@@ -2790,6 +2870,3106 @@
       "correctChoiceId": "a",
       "explanation": "Fez was designed by Phil Fish at Polytron.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Fez_(video_game)"
+    },
+    {
+      "id": "golden-age-1",
+      "categoryId": "arcade",
+      "subcategoryId": "golden-age",
+      "question": "In the arcade game Galaga (1981), what can an enemy boss use to capture your fighter?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A tractor beam"
+        },
+        {
+          "id": "b",
+          "text": "A net"
+        },
+        {
+          "id": "c",
+          "text": "A magnet claw"
+        },
+        {
+          "id": "d",
+          "text": "A grappling hook"
+        },
+        {
+          "id": "e",
+          "text": "A freeze ray"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "A Boss Galaga can capture the fighter with a tractor beam.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Galaga"
+    },
+    {
+      "id": "golden-age-2",
+      "categoryId": "arcade",
+      "subcategoryId": "golden-age",
+      "question": "In Centipede (1981), what does the player mainly control the shooter with?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A trackball"
+        },
+        {
+          "id": "b",
+          "text": "A steering wheel"
+        },
+        {
+          "id": "c",
+          "text": "A light gun"
+        },
+        {
+          "id": "d",
+          "text": "A foot pedal"
+        },
+        {
+          "id": "e",
+          "text": "A twisting paddle"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Centipede's arcade cabinet uses a trackball.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Centipede_(video_game)"
+    },
+    {
+      "id": "golden-age-3",
+      "categoryId": "arcade",
+      "subcategoryId": "golden-age",
+      "question": "In Q*bert, what happens to the cubes as the hero hops on them?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Their tops change color"
+        },
+        {
+          "id": "b",
+          "text": "They fall away"
+        },
+        {
+          "id": "c",
+          "text": "They spin around"
+        },
+        {
+          "id": "d",
+          "text": "They turn into coins"
+        },
+        {
+          "id": "e",
+          "text": "They grow taller"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Each hop changes the color of a cube's top.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Q*bert"
+    },
+    {
+      "id": "golden-age-4",
+      "categoryId": "arcade",
+      "subcategoryId": "golden-age",
+      "question": "In Dig Dug, how does the hero defeat enemies besides dropping rocks on them?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "By pumping them full of air"
+        },
+        {
+          "id": "b",
+          "text": "By spraying them with water"
+        },
+        {
+          "id": "c",
+          "text": "By trapping them in nets"
+        },
+        {
+          "id": "d",
+          "text": "By throwing dynamite"
+        },
+        {
+          "id": "e",
+          "text": "By freezing them"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Dig Dug inflates enemies with an air pump.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Dig_Dug"
+    },
+    {
+      "id": "golden-age-5",
+      "categoryId": "arcade",
+      "subcategoryId": "golden-age",
+      "question": "Which arcade game has you defend six cities from incoming warheads?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Missile Command"
+        },
+        {
+          "id": "b",
+          "text": "Asteroids"
+        },
+        {
+          "id": "c",
+          "text": "Tempest"
+        },
+        {
+          "id": "d",
+          "text": "Scramble"
+        },
+        {
+          "id": "e",
+          "text": "Berzerk"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "In Missile Command the player defends six cities.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Missile_Command"
+    },
+    {
+      "id": "home-computers-1",
+      "categoryId": "arcade",
+      "subcategoryId": "home-computers",
+      "question": "Which company made the ZX Spectrum home computer?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Sinclair Research"
+        },
+        {
+          "id": "b",
+          "text": "Oric"
+        },
+        {
+          "id": "c",
+          "text": "Acorn Computers"
+        },
+        {
+          "id": "d",
+          "text": "Commodore"
+        },
+        {
+          "id": "e",
+          "text": "Dragon Data"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Sinclair Research released the ZX Spectrum in 1982.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/ZX_Spectrum"
+    },
+    {
+      "id": "home-computers-2",
+      "categoryId": "arcade",
+      "subcategoryId": "home-computers",
+      "question": "How much memory, in kilobytes, gives the Commodore 64 its name?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "64"
+        },
+        {
+          "id": "b",
+          "text": "16"
+        },
+        {
+          "id": "c",
+          "text": "32"
+        },
+        {
+          "id": "d",
+          "text": "128"
+        },
+        {
+          "id": "e",
+          "text": "256"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Commodore 64 has 64 KB of RAM.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Commodore_64"
+    },
+    {
+      "id": "home-computers-3",
+      "categoryId": "arcade",
+      "subcategoryId": "home-computers",
+      "question": "Which company released the Amiga 1000 in 1985?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Commodore"
+        },
+        {
+          "id": "b",
+          "text": "Atari"
+        },
+        {
+          "id": "c",
+          "text": "Apple"
+        },
+        {
+          "id": "d",
+          "text": "Sinclair"
+        },
+        {
+          "id": "e",
+          "text": "IBM"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Commodore released the Amiga 1000 in 1985.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Amiga_1000"
+    },
+    {
+      "id": "home-computers-4",
+      "categoryId": "arcade",
+      "subcategoryId": "home-computers",
+      "question": "Which British company built the BBC Micro?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Acorn Computers"
+        },
+        {
+          "id": "b",
+          "text": "Sinclair Research"
+        },
+        {
+          "id": "c",
+          "text": "Amstrad"
+        },
+        {
+          "id": "d",
+          "text": "Oric"
+        },
+        {
+          "id": "e",
+          "text": "Dragon Data"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Acorn designed and built the BBC Micro.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/BBC_Micro"
+    },
+    {
+      "id": "home-computers-5",
+      "categoryId": "arcade",
+      "subcategoryId": "home-computers",
+      "question": "What is the name of the home computer standard announced by Microsoft Japan and ASCII in 1983?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "MSX"
+        },
+        {
+          "id": "b",
+          "text": "CP/M"
+        },
+        {
+          "id": "c",
+          "text": "DOS/V"
+        },
+        {
+          "id": "d",
+          "text": "PC-98"
+        },
+        {
+          "id": "e",
+          "text": "FM Towns"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "MSX was announced in 1983.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/MSX"
+    },
+    {
+      "id": "sixteen-bit-1",
+      "categoryId": "arcade",
+      "subcategoryId": "sixteen-bit",
+      "question": "Which 16-bit console did Nintendo release in Japan in 1990 as the Super Famicom?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Super Nintendo Entertainment System"
+        },
+        {
+          "id": "b",
+          "text": "Nintendo 64"
+        },
+        {
+          "id": "c",
+          "text": "Game Boy"
+        },
+        {
+          "id": "d",
+          "text": "Virtual Boy"
+        },
+        {
+          "id": "e",
+          "text": "GameCube"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Super Famicom is the Japanese Super NES.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Super_Nintendo_Entertainment_System"
+    },
+    {
+      "id": "sixteen-bit-2",
+      "categoryId": "arcade",
+      "subcategoryId": "sixteen-bit",
+      "question": "Which company made the PC Engine, sold in North America as the TurboGrafx-16, together with Hudson Soft?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "NEC"
+        },
+        {
+          "id": "b",
+          "text": "Sharp"
+        },
+        {
+          "id": "c",
+          "text": "Fujitsu"
+        },
+        {
+          "id": "d",
+          "text": "Panasonic"
+        },
+        {
+          "id": "e",
+          "text": "Toshiba"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The PC Engine was made by Hudson Soft and NEC.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/TurboGrafx-16"
+    },
+    {
+      "id": "sixteen-bit-3",
+      "categoryId": "arcade",
+      "subcategoryId": "sixteen-bit",
+      "question": "Which company made the Neo Geo arcade and home system?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "SNK"
+        },
+        {
+          "id": "b",
+          "text": "Capcom"
+        },
+        {
+          "id": "c",
+          "text": "Konami"
+        },
+        {
+          "id": "d",
+          "text": "Irem"
+        },
+        {
+          "id": "e",
+          "text": "Jaleco"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "SNK released the Neo Geo in 1990.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Neo_Geo"
+    },
+    {
+      "id": "sixteen-bit-4",
+      "categoryId": "arcade",
+      "subcategoryId": "sixteen-bit",
+      "question": "What was the name of Sega's CD-ROM add-on for the Genesis?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Sega CD"
+        },
+        {
+          "id": "b",
+          "text": "Sega 32X"
+        },
+        {
+          "id": "c",
+          "text": "Sega Saturn"
+        },
+        {
+          "id": "d",
+          "text": "Power Base Converter"
+        },
+        {
+          "id": "e",
+          "text": "Sega Channel"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Sega CD (Mega-CD) plays games from discs.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sega_CD"
+    },
+    {
+      "id": "sixteen-bit-5",
+      "categoryId": "arcade",
+      "subcategoryId": "sixteen-bit",
+      "question": "Which chip let the Super NES game Star Fox draw its 3D shapes?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Super FX"
+        },
+        {
+          "id": "b",
+          "text": "Mode 7"
+        },
+        {
+          "id": "c",
+          "text": "Blast processing"
+        },
+        {
+          "id": "d",
+          "text": "DSP Turbo"
+        },
+        {
+          "id": "e",
+          "text": "Emotion Engine"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Star Fox uses the Super FX chip.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Super_FX"
+    },
+    {
+      "id": "controllers-1",
+      "categoryId": "arcade",
+      "subcategoryId": "controllers",
+      "question": "What was the name of the light gun sold for the Nintendo Entertainment System?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Zapper"
+        },
+        {
+          "id": "b",
+          "text": "Super Scope"
+        },
+        {
+          "id": "c",
+          "text": "Menacer"
+        },
+        {
+          "id": "d",
+          "text": "GunCon"
+        },
+        {
+          "id": "e",
+          "text": "Justifier"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The NES Zapper is used in games such as Duck Hunt.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/NES_Zapper"
+    },
+    {
+      "id": "controllers-2",
+      "categoryId": "arcade",
+      "subcategoryId": "controllers",
+      "question": "Which robot accessory did Nintendo sell alongside the NES?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "R.O.B."
+        },
+        {
+          "id": "b",
+          "text": "B.U.D."
+        },
+        {
+          "id": "c",
+          "text": "R.U.D.I."
+        },
+        {
+          "id": "d",
+          "text": "A.S.T.R.O."
+        },
+        {
+          "id": "e",
+          "text": "T.I.M."
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "R.O.B. is the Robotic Operating Buddy.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/R.O.B."
+    },
+    {
+      "id": "controllers-3",
+      "categoryId": "arcade",
+      "subcategoryId": "controllers",
+      "question": "What is the name of the mat controller Nintendo and Bandai used for running games on the NES?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Power Pad"
+        },
+        {
+          "id": "b",
+          "text": "Power Glove"
+        },
+        {
+          "id": "c",
+          "text": "Balance Board"
+        },
+        {
+          "id": "d",
+          "text": "Dance Mat Pro"
+        },
+        {
+          "id": "e",
+          "text": "Step Master"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Power Pad was also sold as Family Trainer.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Power_Pad"
+    },
+    {
+      "id": "controllers-4",
+      "categoryId": "arcade",
+      "subcategoryId": "controllers",
+      "question": "Which NES accessory, worn on the hand, was released by Mattel in 1989?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Power Glove"
+        },
+        {
+          "id": "b",
+          "text": "Zapper"
+        },
+        {
+          "id": "c",
+          "text": "U-Force"
+        },
+        {
+          "id": "d",
+          "text": "Roll & Rocker"
+        },
+        {
+          "id": "e",
+          "text": "Speedboard"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Mattel released the Power Glove in 1989.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Power_Glove"
+    },
+    {
+      "id": "controllers-5",
+      "categoryId": "arcade",
+      "subcategoryId": "controllers",
+      "question": "Which console's controller introduced the analog stick in its center prong?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Nintendo 64"
+        },
+        {
+          "id": "b",
+          "text": "Sega Saturn"
+        },
+        {
+          "id": "c",
+          "text": "PlayStation"
+        },
+        {
+          "id": "d",
+          "text": "Atari Jaguar"
+        },
+        {
+          "id": "e",
+          "text": "3DO"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Nintendo 64 controller has an analog stick on its middle prong.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Nintendo_64_controller"
+    },
+    {
+      "id": "arcade-sports-1",
+      "categoryId": "arcade",
+      "subcategoryId": "arcade-sports",
+      "question": "In which Sega driving game of 1986 do you race a Ferrari convertible?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Out Run"
+        },
+        {
+          "id": "b",
+          "text": "Hang-On"
+        },
+        {
+          "id": "c",
+          "text": "Pole Position"
+        },
+        {
+          "id": "d",
+          "text": "Rad Racer"
+        },
+        {
+          "id": "e",
+          "text": "Turbo"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Out Run features a Ferrari Testarossa.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Out_Run"
+    },
+    {
+      "id": "arcade-sports-2",
+      "categoryId": "arcade",
+      "subcategoryId": "arcade-sports",
+      "question": "Which company developed the arcade racing game Pole Position (1982)?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Namco"
+        },
+        {
+          "id": "b",
+          "text": "Sega"
+        },
+        {
+          "id": "c",
+          "text": "Atari"
+        },
+        {
+          "id": "d",
+          "text": "Konami"
+        },
+        {
+          "id": "e",
+          "text": "Taito"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Namco developed it; Atari published it in the US.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Pole_Position"
+    },
+    {
+      "id": "arcade-sports-3",
+      "categoryId": "arcade",
+      "subcategoryId": "arcade-sports",
+      "question": "Which 1993 Midway arcade basketball game is known for two-on-two play and huge dunks?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "NBA Jam"
+        },
+        {
+          "id": "b",
+          "text": "Arch Rivals"
+        },
+        {
+          "id": "c",
+          "text": "Double Dribble"
+        },
+        {
+          "id": "d",
+          "text": "Run and Gun"
+        },
+        {
+          "id": "e",
+          "text": "Hoop Land"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "NBA Jam was released by Midway in 1993.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/NBA_Jam_(1993_video_game)"
+    },
+    {
+      "id": "arcade-sports-4",
+      "categoryId": "arcade",
+      "subcategoryId": "arcade-sports",
+      "question": "In the arcade game Paperboy, what does the player deliver?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Newspapers"
+        },
+        {
+          "id": "b",
+          "text": "Pizzas"
+        },
+        {
+          "id": "c",
+          "text": "Milk"
+        },
+        {
+          "id": "d",
+          "text": "Letters"
+        },
+        {
+          "id": "e",
+          "text": "Flowers"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The player delivers newspapers from a bicycle.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Paperboy_(video_game)"
+    },
+    {
+      "id": "arcade-sports-5",
+      "categoryId": "arcade",
+      "subcategoryId": "arcade-sports",
+      "question": "Which Konami arcade game of 1983 has you mash buttons through athletics events?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Track & Field"
+        },
+        {
+          "id": "b",
+          "text": "Summer Games"
+        },
+        {
+          "id": "c",
+          "text": "Decathlon"
+        },
+        {
+          "id": "d",
+          "text": "Hyper Olympic Skiing"
+        },
+        {
+          "id": "e",
+          "text": "California Games"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Track & Field was released by Konami in 1983.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Track_%26_Field_(video_game)"
+    },
+    {
+      "id": "jrpg-1",
+      "categoryId": "quest",
+      "subcategoryId": "jrpg",
+      "question": "What is the name of the large yellow birds often ridden in the Final Fantasy series?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Chocobos"
+        },
+        {
+          "id": "b",
+          "text": "Moogles"
+        },
+        {
+          "id": "c",
+          "text": "Cactuars"
+        },
+        {
+          "id": "d",
+          "text": "Tonberries"
+        },
+        {
+          "id": "e",
+          "text": "Wyverns"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Chocobos are a recurring mount.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Chocobo"
+    },
+    {
+      "id": "jrpg-2",
+      "categoryId": "quest",
+      "subcategoryId": "jrpg",
+      "question": "Which teardrop-shaped monster is the mascot of Dragon Quest?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Slime"
+        },
+        {
+          "id": "b",
+          "text": "Drakee"
+        },
+        {
+          "id": "c",
+          "text": "Golem"
+        },
+        {
+          "id": "d",
+          "text": "Mimic"
+        },
+        {
+          "id": "e",
+          "text": "Imp"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Slime is the series mascot.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Slime_(Dragon_Quest)"
+    },
+    {
+      "id": "jrpg-3",
+      "categoryId": "quest",
+      "subcategoryId": "jrpg",
+      "question": "In Chrono Trigger, what is the name of the silent hero?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Crono"
+        },
+        {
+          "id": "b",
+          "text": "Serge"
+        },
+        {
+          "id": "c",
+          "text": "Fei"
+        },
+        {
+          "id": "d",
+          "text": "Randi"
+        },
+        {
+          "id": "e",
+          "text": "Ryu"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The protagonist is Crono.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Chrono_Trigger"
+    },
+    {
+      "id": "jrpg-4",
+      "categoryId": "quest",
+      "subcategoryId": "jrpg",
+      "question": "Which company developed EarthBound together with Ape?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "HAL Laboratory"
+        },
+        {
+          "id": "b",
+          "text": "Game Freak"
+        },
+        {
+          "id": "c",
+          "text": "Camelot"
+        },
+        {
+          "id": "d",
+          "text": "Level-5"
+        },
+        {
+          "id": "e",
+          "text": "Intelligent Systems"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "EarthBound was developed by Ape and HAL Laboratory.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/EarthBound"
+    },
+    {
+      "id": "jrpg-5",
+      "categoryId": "quest",
+      "subcategoryId": "jrpg",
+      "question": "In Kingdom Hearts, what weapon does Sora carry?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The Keyblade"
+        },
+        {
+          "id": "b",
+          "text": "The Buster Sword"
+        },
+        {
+          "id": "c",
+          "text": "The Gunblade"
+        },
+        {
+          "id": "d",
+          "text": "The Master Sword"
+        },
+        {
+          "id": "e",
+          "text": "The Soul Edge"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Sora wields the Keyblade.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Kingdom_Hearts_(video_game)"
+    },
+    {
+      "id": "western-rpg-1",
+      "categoryId": "quest",
+      "subcategoryId": "western-rpg",
+      "question": "Which studio developed Baldur's Gate (1998)?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "BioWare"
+        },
+        {
+          "id": "b",
+          "text": "Black Isle Studios"
+        },
+        {
+          "id": "c",
+          "text": "Obsidian Entertainment"
+        },
+        {
+          "id": "d",
+          "text": "Bethesda"
+        },
+        {
+          "id": "e",
+          "text": "Larian Studios"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "BioWare developed it and Interplay published it.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Baldur%27s_Gate_(video_game)"
+    },
+    {
+      "id": "western-rpg-2",
+      "categoryId": "quest",
+      "subcategoryId": "western-rpg",
+      "question": "Which studio developed Baldur's Gate 3?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Larian Studios"
+        },
+        {
+          "id": "b",
+          "text": "BioWare"
+        },
+        {
+          "id": "c",
+          "text": "CD Projekt Red"
+        },
+        {
+          "id": "d",
+          "text": "Obsidian Entertainment"
+        },
+        {
+          "id": "e",
+          "text": "inXile"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Larian developed Baldur's Gate 3.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Baldur%27s_Gate_3"
+    },
+    {
+      "id": "western-rpg-3",
+      "categoryId": "quest",
+      "subcategoryId": "western-rpg",
+      "question": "In Mass Effect, what is the surname of the commander you play?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Shepard"
+        },
+        {
+          "id": "b",
+          "text": "Ryder"
+        },
+        {
+          "id": "c",
+          "text": "Anderson"
+        },
+        {
+          "id": "d",
+          "text": "Vakarian"
+        },
+        {
+          "id": "e",
+          "text": "Alenko"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The player is Commander Shepard.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mass_Effect_(video_game)"
+    },
+    {
+      "id": "western-rpg-4",
+      "categoryId": "quest",
+      "subcategoryId": "western-rpg",
+      "question": "Fallout (1997) begins with the hero leaving an underground shelter. What is it called?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A Vault"
+        },
+        {
+          "id": "b",
+          "text": "A Bunker"
+        },
+        {
+          "id": "c",
+          "text": "A Silo"
+        },
+        {
+          "id": "d",
+          "text": "An Ark"
+        },
+        {
+          "id": "e",
+          "text": "A Hive"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The player leaves Vault 13.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Fallout_(video_game)"
+    },
+    {
+      "id": "western-rpg-5",
+      "categoryId": "quest",
+      "subcategoryId": "western-rpg",
+      "question": "Which studio, called Condor before Blizzard bought it, developed Diablo?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Blizzard North"
+        },
+        {
+          "id": "b",
+          "text": "Black Isle Studios"
+        },
+        {
+          "id": "c",
+          "text": "Runic Games"
+        },
+        {
+          "id": "d",
+          "text": "Iron Lore"
+        },
+        {
+          "id": "e",
+          "text": "Westwood Studios"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Diablo was developed by Blizzard North, formerly Condor.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Diablo_(video_game)"
+    },
+    {
+      "id": "point-click-1",
+      "categoryId": "quest",
+      "subcategoryId": "point-click",
+      "question": "Which company made the Monkey Island and Day of the Tentacle adventures in the early 1990s?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "LucasArts"
+        },
+        {
+          "id": "b",
+          "text": "Sierra On-Line"
+        },
+        {
+          "id": "c",
+          "text": "Revolution Software"
+        },
+        {
+          "id": "d",
+          "text": "Westwood"
+        },
+        {
+          "id": "e",
+          "text": "Infocom"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Both are LucasArts (Lucasfilm Games) adventures.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Day_of_the_Tentacle"
+    },
+    {
+      "id": "point-click-2",
+      "categoryId": "quest",
+      "subcategoryId": "point-click",
+      "question": "Who created the King's Quest series?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Roberta Williams"
+        },
+        {
+          "id": "b",
+          "text": "Jane Jensen"
+        },
+        {
+          "id": "c",
+          "text": "Ron Gilbert"
+        },
+        {
+          "id": "d",
+          "text": "Tim Schafer"
+        },
+        {
+          "id": "e",
+          "text": "Al Lowe"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Roberta Williams created King's Quest for Sierra.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Quest"
+    },
+    {
+      "id": "point-click-3",
+      "categoryId": "quest",
+      "subcategoryId": "point-click",
+      "question": "Which studio made the adventure Broken Sword (1996)?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Revolution Software"
+        },
+        {
+          "id": "b",
+          "text": "Sierra On-Line"
+        },
+        {
+          "id": "c",
+          "text": "Delphine"
+        },
+        {
+          "id": "d",
+          "text": "Adventure Soft"
+        },
+        {
+          "id": "e",
+          "text": "Cryo"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Revolution Software developed Broken Sword.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Broken_Sword:_The_Shadow_of_the_Templars"
+    },
+    {
+      "id": "point-click-4",
+      "categoryId": "quest",
+      "subcategoryId": "point-click",
+      "question": "In the Sam & Max games, what kind of animal is Sam?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A dog"
+        },
+        {
+          "id": "b",
+          "text": "A rabbit"
+        },
+        {
+          "id": "c",
+          "text": "A cat"
+        },
+        {
+          "id": "d",
+          "text": "A bear"
+        },
+        {
+          "id": "e",
+          "text": "A raccoon"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Sam is an anthropomorphic dog; Max is a rabbit-like creature.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sam_%26_Max"
+    },
+    {
+      "id": "point-click-5",
+      "categoryId": "quest",
+      "subcategoryId": "point-click",
+      "question": "In the text adventure Zork, what creature is likely to eat you in the dark?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A grue"
+        },
+        {
+          "id": "b",
+          "text": "A troll"
+        },
+        {
+          "id": "c",
+          "text": "A wumpus"
+        },
+        {
+          "id": "d",
+          "text": "A balrog"
+        },
+        {
+          "id": "e",
+          "text": "A gelatinous cube"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "In Zork you are likely to be eaten by a grue.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Grue_(monster)"
+    },
+    {
+      "id": "monsters-1",
+      "categoryId": "quest",
+      "subcategoryId": "monsters",
+      "question": "Which electric mouse Pokémon is the series mascot?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Pikachu"
+        },
+        {
+          "id": "b",
+          "text": "Raichu"
+        },
+        {
+          "id": "c",
+          "text": "Pichu"
+        },
+        {
+          "id": "d",
+          "text": "Eevee"
+        },
+        {
+          "id": "e",
+          "text": "Jolteon"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Pikachu is the franchise mascot.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Pikachu"
+    },
+    {
+      "id": "monsters-2",
+      "categoryId": "quest",
+      "subcategoryId": "monsters",
+      "question": "Which company develops the main Pokémon games?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Game Freak"
+        },
+        {
+          "id": "b",
+          "text": "HAL Laboratory"
+        },
+        {
+          "id": "c",
+          "text": "Creatures Inc."
+        },
+        {
+          "id": "d",
+          "text": "Intelligent Systems"
+        },
+        {
+          "id": "e",
+          "text": "Level-5"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Game Freak develops the core series.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Game_Freak"
+    },
+    {
+      "id": "monsters-3",
+      "categoryId": "quest",
+      "subcategoryId": "monsters",
+      "question": "In Monster Hunter, what are the cat-like companions called?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Palicoes"
+        },
+        {
+          "id": "b",
+          "text": "Moogles"
+        },
+        {
+          "id": "c",
+          "text": "Palutes"
+        },
+        {
+          "id": "d",
+          "text": "Mabari"
+        },
+        {
+          "id": "e",
+          "text": "Carbuncles"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Felyne companions are called Palicoes.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Monster_Hunter"
+    },
+    {
+      "id": "monsters-4",
+      "categoryId": "quest",
+      "subcategoryId": "monsters",
+      "question": "In The Legend of Zelda: Ocarina of Time, what is the name of Link's fairy?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Navi"
+        },
+        {
+          "id": "b",
+          "text": "Tatl"
+        },
+        {
+          "id": "c",
+          "text": "Midna"
+        },
+        {
+          "id": "d",
+          "text": "Fi"
+        },
+        {
+          "id": "e",
+          "text": "Ezlo"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Navi is Link's fairy companion.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Navi_(The_Legend_of_Zelda)"
+    },
+    {
+      "id": "monsters-5",
+      "categoryId": "quest",
+      "subcategoryId": "monsters",
+      "question": "What is the name of the dog who can join you in Fallout 4?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Dogmeat"
+        },
+        {
+          "id": "b",
+          "text": "Rex"
+        },
+        {
+          "id": "c",
+          "text": "Barkeep"
+        },
+        {
+          "id": "d",
+          "text": "Buddy"
+        },
+        {
+          "id": "e",
+          "text": "Laika"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Dogmeat is the dog companion of the Fallout games.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Dogmeat_(Fallout)"
+    },
+    {
+      "id": "open-worlds-1",
+      "categoryId": "quest",
+      "subcategoryId": "open-worlds",
+      "question": "What is the name of the kingdom that Link explores in Breath of the Wild?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Hyrule"
+        },
+        {
+          "id": "b",
+          "text": "Termina"
+        },
+        {
+          "id": "c",
+          "text": "Holodrum"
+        },
+        {
+          "id": "d",
+          "text": "Labrynna"
+        },
+        {
+          "id": "e",
+          "text": "Koholint"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Breath of the Wild is set in Hyrule.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Breath_of_the_Wild"
+    },
+    {
+      "id": "open-worlds-2",
+      "categoryId": "quest",
+      "subcategoryId": "open-worlds",
+      "question": "In which fictional state is Grand Theft Auto V set?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "San Andreas"
+        },
+        {
+          "id": "b",
+          "text": "Vice State"
+        },
+        {
+          "id": "c",
+          "text": "Liberty State"
+        },
+        {
+          "id": "d",
+          "text": "New Austin"
+        },
+        {
+          "id": "e",
+          "text": "Alderney"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "It is set in the state of San Andreas.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_V"
+    },
+    {
+      "id": "open-worlds-3",
+      "categoryId": "quest",
+      "subcategoryId": "open-worlds",
+      "question": "Who is the player character of Red Dead Redemption (2010)?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "John Marston"
+        },
+        {
+          "id": "b",
+          "text": "Arthur Morgan"
+        },
+        {
+          "id": "c",
+          "text": "Dutch van der Linde"
+        },
+        {
+          "id": "d",
+          "text": "Jack Kirby"
+        },
+        {
+          "id": "e",
+          "text": "Bill Williamson"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "John Marston is the protagonist.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Red_Dead_Redemption"
+    },
+    {
+      "id": "open-worlds-4",
+      "categoryId": "quest",
+      "subcategoryId": "open-worlds",
+      "question": "Which studio developed Horizon Zero Dawn?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Guerrilla Games"
+        },
+        {
+          "id": "b",
+          "text": "Insomniac Games"
+        },
+        {
+          "id": "c",
+          "text": "Santa Monica Studio"
+        },
+        {
+          "id": "d",
+          "text": "Sucker Punch"
+        },
+        {
+          "id": "e",
+          "text": "Naughty Dog"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Guerrilla Games developed it.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Horizon_Zero_Dawn"
+    },
+    {
+      "id": "open-worlds-5",
+      "categoryId": "quest",
+      "subcategoryId": "open-worlds",
+      "question": "Which studio developed Elden Ring?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "FromSoftware"
+        },
+        {
+          "id": "b",
+          "text": "Capcom"
+        },
+        {
+          "id": "c",
+          "text": "PlatinumGames"
+        },
+        {
+          "id": "d",
+          "text": "Square Enix"
+        },
+        {
+          "id": "e",
+          "text": "Team Ninja"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "FromSoftware developed Elden Ring.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Elden_Ring"
+    },
+    {
+      "id": "fighting-1",
+      "categoryId": "action",
+      "subcategoryId": "fighting",
+      "question": "Which Street Fighter II character is known for the Hadoken alongside Ken?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ryu"
+        },
+        {
+          "id": "b",
+          "text": "Guile"
+        },
+        {
+          "id": "c",
+          "text": "Blanka"
+        },
+        {
+          "id": "d",
+          "text": "Dhalsim"
+        },
+        {
+          "id": "e",
+          "text": "Zangief"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Ryu and Ken share the Hadoken.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ryu_(Street_Fighter)"
+    },
+    {
+      "id": "fighting-2",
+      "categoryId": "action",
+      "subcategoryId": "fighting",
+      "question": "What are the gory finishing moves in Mortal Kombat called?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Fatalities"
+        },
+        {
+          "id": "b",
+          "text": "Knockouts"
+        },
+        {
+          "id": "c",
+          "text": "Finishers"
+        },
+        {
+          "id": "d",
+          "text": "Annihilations"
+        },
+        {
+          "id": "e",
+          "text": "Finales"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The finishing moves are called Fatalities.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Fatality_(Mortal_Kombat)"
+    },
+    {
+      "id": "fighting-3",
+      "categoryId": "action",
+      "subcategoryId": "fighting",
+      "question": "Which company created the Tekken series?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Namco"
+        },
+        {
+          "id": "b",
+          "text": "Capcom"
+        },
+        {
+          "id": "c",
+          "text": "Sega"
+        },
+        {
+          "id": "d",
+          "text": "SNK"
+        },
+        {
+          "id": "e",
+          "text": "Konami"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Tekken was created by Namco.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Tekken"
+    },
+    {
+      "id": "fighting-4",
+      "categoryId": "action",
+      "subcategoryId": "fighting",
+      "question": "Which Sega series, begun in 1993, was an early 3D fighting game?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Virtua Fighter"
+        },
+        {
+          "id": "b",
+          "text": "Soulcalibur"
+        },
+        {
+          "id": "c",
+          "text": "Dead or Alive"
+        },
+        {
+          "id": "d",
+          "text": "Bloody Roar"
+        },
+        {
+          "id": "e",
+          "text": "Power Stone"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Virtua Fighter was released in 1993.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Virtua_Fighter_(video_game)"
+    },
+    {
+      "id": "fighting-5",
+      "categoryId": "action",
+      "subcategoryId": "fighting",
+      "question": "Who created the Super Smash Bros. series?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Masahiro Sakurai"
+        },
+        {
+          "id": "b",
+          "text": "Shigeru Miyamoto"
+        },
+        {
+          "id": "c",
+          "text": "Satoru Iwata"
+        },
+        {
+          "id": "d",
+          "text": "Yoshiaki Koizumi"
+        },
+        {
+          "id": "e",
+          "text": "Eiji Aonuma"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Masahiro Sakurai created the series.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Super_Smash_Bros."
+    },
+    {
+      "id": "racing-1",
+      "categoryId": "action",
+      "subcategoryId": "racing",
+      "question": "Which item in Mario Kart is famous for seeking out the player in first place?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Spiny (blue) shell"
+        },
+        {
+          "id": "b",
+          "text": "Green shell"
+        },
+        {
+          "id": "c",
+          "text": "Banana peel"
+        },
+        {
+          "id": "d",
+          "text": "Bob-omb"
+        },
+        {
+          "id": "e",
+          "text": "Super star"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Spiny Shell targets the leader.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Blue_shell"
+    },
+    {
+      "id": "racing-2",
+      "categoryId": "action",
+      "subcategoryId": "racing",
+      "question": "Which studio developed Gran Turismo?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Polyphony Digital"
+        },
+        {
+          "id": "b",
+          "text": "Turn 10"
+        },
+        {
+          "id": "c",
+          "text": "Codemasters"
+        },
+        {
+          "id": "d",
+          "text": "Criterion"
+        },
+        {
+          "id": "e",
+          "text": "Slightly Mad Studios"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Polyphony Digital develops Gran Turismo.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Gran_Turismo_(series)"
+    },
+    {
+      "id": "racing-3",
+      "categoryId": "action",
+      "subcategoryId": "racing",
+      "question": "Which studio created the Burnout series?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Criterion Games"
+        },
+        {
+          "id": "b",
+          "text": "Bizarre Creations"
+        },
+        {
+          "id": "c",
+          "text": "Playground Games"
+        },
+        {
+          "id": "d",
+          "text": "Evolution Studios"
+        },
+        {
+          "id": "e",
+          "text": "Black Box"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Criterion developed Burnout.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Burnout_(series)"
+    },
+    {
+      "id": "racing-4",
+      "categoryId": "action",
+      "subcategoryId": "racing",
+      "question": "Which futuristic racing series did Nintendo launch with the Super NES, starring Captain Falcon?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "F-Zero"
+        },
+        {
+          "id": "b",
+          "text": "Wipeout"
+        },
+        {
+          "id": "c",
+          "text": "Extreme-G"
+        },
+        {
+          "id": "d",
+          "text": "Star Fox"
+        },
+        {
+          "id": "e",
+          "text": "Wave Race"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "F-Zero launched in 1990.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/F-Zero"
+    },
+    {
+      "id": "racing-5",
+      "categoryId": "action",
+      "subcategoryId": "racing",
+      "question": "Which studio develops the Forza Horizon games?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Playground Games"
+        },
+        {
+          "id": "b",
+          "text": "Turn 10 Studios"
+        },
+        {
+          "id": "c",
+          "text": "Codemasters"
+        },
+        {
+          "id": "d",
+          "text": "Criterion"
+        },
+        {
+          "id": "e",
+          "text": "Ghost Games"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Playground Games develops Forza Horizon.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Forza_Horizon"
+    },
+    {
+      "id": "horror-1",
+      "categoryId": "action",
+      "subcategoryId": "horror",
+      "question": "Which company created the Resident Evil series?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Capcom"
+        },
+        {
+          "id": "b",
+          "text": "Konami"
+        },
+        {
+          "id": "c",
+          "text": "Sega"
+        },
+        {
+          "id": "d",
+          "text": "Namco"
+        },
+        {
+          "id": "e",
+          "text": "Tecmo"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Capcom created Resident Evil.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Resident_Evil"
+    },
+    {
+      "id": "horror-2",
+      "categoryId": "action",
+      "subcategoryId": "horror",
+      "question": "What is the name of the foggy town in Konami's horror series?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Silent Hill"
+        },
+        {
+          "id": "b",
+          "text": "Raccoon City"
+        },
+        {
+          "id": "c",
+          "text": "Derceto"
+        },
+        {
+          "id": "d",
+          "text": "Fatal Falls"
+        },
+        {
+          "id": "e",
+          "text": "Ravenholm"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The series is named after the town of Silent Hill.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Silent_Hill"
+    },
+    {
+      "id": "horror-3",
+      "categoryId": "action",
+      "subcategoryId": "horror",
+      "question": "In Five Nights at Freddy's, what job does the player do?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Night security guard"
+        },
+        {
+          "id": "b",
+          "text": "Pizza chef"
+        },
+        {
+          "id": "c",
+          "text": "Animatronic repairer"
+        },
+        {
+          "id": "d",
+          "text": "Cleaner"
+        },
+        {
+          "id": "e",
+          "text": "Delivery driver"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The player is a night guard at a pizzeria.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Five_Nights_at_Freddy%27s_(video_game)"
+    },
+    {
+      "id": "horror-4",
+      "categoryId": "action",
+      "subcategoryId": "horror",
+      "question": "Which 1992 game set in the Derceto mansion is an early 3D survival horror?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Alone in the Dark"
+        },
+        {
+          "id": "b",
+          "text": "Clock Tower"
+        },
+        {
+          "id": "c",
+          "text": "Sweet Home"
+        },
+        {
+          "id": "d",
+          "text": "Phantasmagoria"
+        },
+        {
+          "id": "e",
+          "text": "The 7th Guest"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Alone in the Dark was released in 1992.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Alone_in_the_Dark_(1992_video_game)"
+    },
+    {
+      "id": "horror-5",
+      "categoryId": "action",
+      "subcategoryId": "horror",
+      "question": "What is the name of the engineer hero of Dead Space?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Isaac Clarke"
+        },
+        {
+          "id": "b",
+          "text": "Gordon Freeman"
+        },
+        {
+          "id": "c",
+          "text": "Jacob Taylor"
+        },
+        {
+          "id": "d",
+          "text": "Leon Kennedy"
+        },
+        {
+          "id": "e",
+          "text": "Alan Wake"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Dead Space follows Isaac Clarke.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Dead_Space_(2008_video_game)"
+    },
+    {
+      "id": "sports-games-1",
+      "categoryId": "action",
+      "subcategoryId": "sports-games",
+      "question": "In Rocket League, what do players use to hit the ball?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Rocket-powered cars"
+        },
+        {
+          "id": "b",
+          "text": "Hockey sticks"
+        },
+        {
+          "id": "c",
+          "text": "Hoverboards"
+        },
+        {
+          "id": "d",
+          "text": "Giant paddles"
+        },
+        {
+          "id": "e",
+          "text": "Robot arms"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Rocket League is soccer with rocket-powered cars.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Rocket_League"
+    },
+    {
+      "id": "sports-games-2",
+      "categoryId": "action",
+      "subcategoryId": "sports-games",
+      "question": "Which skateboarder's name is on the series that began with Pro Skater in 1999?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Tony Hawk"
+        },
+        {
+          "id": "b",
+          "text": "Bam Margera"
+        },
+        {
+          "id": "c",
+          "text": "Rodney Mullen"
+        },
+        {
+          "id": "d",
+          "text": "Bob Burnquist"
+        },
+        {
+          "id": "e",
+          "text": "Eric Koston"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The series is Tony Hawk's.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Tony_Hawk%27s_Pro_Skater"
+    },
+    {
+      "id": "sports-games-3",
+      "categoryId": "action",
+      "subcategoryId": "sports-games",
+      "question": "Which sport is played in the Madden NFL series?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "American football"
+        },
+        {
+          "id": "b",
+          "text": "Ice hockey"
+        },
+        {
+          "id": "c",
+          "text": "Basketball"
+        },
+        {
+          "id": "d",
+          "text": "Baseball"
+        },
+        {
+          "id": "e",
+          "text": "Rugby"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Madden NFL is an American football series.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Madden_NFL"
+    },
+    {
+      "id": "sports-games-4",
+      "categoryId": "action",
+      "subcategoryId": "sports-games",
+      "question": "Which Wii game, bundled with many consoles, includes tennis, bowling and boxing?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Wii Sports"
+        },
+        {
+          "id": "b",
+          "text": "Wii Play"
+        },
+        {
+          "id": "c",
+          "text": "Wii Fit"
+        },
+        {
+          "id": "d",
+          "text": "Wii Party"
+        },
+        {
+          "id": "e",
+          "text": "Mario Sports Mix"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Wii Sports includes five sports.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Wii_Sports"
+    },
+    {
+      "id": "sports-games-5",
+      "categoryId": "action",
+      "subcategoryId": "sports-games",
+      "question": "Which boxer's name was in the title of the first NES release of Punch-Out!!?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Mike Tyson"
+        },
+        {
+          "id": "b",
+          "text": "Muhammad Ali"
+        },
+        {
+          "id": "c",
+          "text": "Evander Holyfield"
+        },
+        {
+          "id": "d",
+          "text": "George Foreman"
+        },
+        {
+          "id": "e",
+          "text": "Sugar Ray Leonard"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "It was released as Mike Tyson's Punch-Out!!",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Punch-Out!!_(NES)"
+    },
+    {
+      "id": "stealth-1",
+      "categoryId": "action",
+      "subcategoryId": "stealth",
+      "question": "Which studio created the Hitman series?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "IO Interactive"
+        },
+        {
+          "id": "b",
+          "text": "Crystal Dynamics"
+        },
+        {
+          "id": "c",
+          "text": "Eidos Montreal"
+        },
+        {
+          "id": "d",
+          "text": "Arkane"
+        },
+        {
+          "id": "e",
+          "text": "Klei"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "IO Interactive created Hitman.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hitman_(franchise)"
+    },
+    {
+      "id": "stealth-2",
+      "categoryId": "action",
+      "subcategoryId": "stealth",
+      "question": "What is the name of the agent in the Splinter Cell games?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Sam Fisher"
+        },
+        {
+          "id": "b",
+          "text": "Sam Gideon"
+        },
+        {
+          "id": "c",
+          "text": "Jack Mitchell"
+        },
+        {
+          "id": "d",
+          "text": "Agent 47"
+        },
+        {
+          "id": "e",
+          "text": "Garrett"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Splinter Cell follows Sam Fisher.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Tom_Clancy%27s_Splinter_Cell"
+    },
+    {
+      "id": "stealth-3",
+      "categoryId": "action",
+      "subcategoryId": "stealth",
+      "question": "Who is the master thief hero of the original Thief games?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Garrett"
+        },
+        {
+          "id": "b",
+          "text": "Corvo"
+        },
+        {
+          "id": "c",
+          "text": "Ezio"
+        },
+        {
+          "id": "d",
+          "text": "Arno"
+        },
+        {
+          "id": "e",
+          "text": "Sly"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The protagonist is Garrett.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Thief:_The_Dark_Project"
+    },
+    {
+      "id": "stealth-4",
+      "categoryId": "action",
+      "subcategoryId": "stealth",
+      "question": "Who is the hero of Assassin's Creed II, set in Renaissance Italy?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ezio Auditore"
+        },
+        {
+          "id": "b",
+          "text": "Altaïr"
+        },
+        {
+          "id": "c",
+          "text": "Connor"
+        },
+        {
+          "id": "d",
+          "text": "Edward Kenway"
+        },
+        {
+          "id": "e",
+          "text": "Bayek"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Assassin's Creed II follows Ezio.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Assassin%27s_Creed_II"
+    },
+    {
+      "id": "stealth-5",
+      "categoryId": "action",
+      "subcategoryId": "stealth",
+      "question": "What kind of animal is the thief Sly Cooper?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A raccoon"
+        },
+        {
+          "id": "b",
+          "text": "A fox"
+        },
+        {
+          "id": "c",
+          "text": "A cat"
+        },
+        {
+          "id": "d",
+          "text": "A ferret"
+        },
+        {
+          "id": "e",
+          "text": "A wolf"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Sly Cooper is a raccoon.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sly_Cooper"
+    },
+    {
+      "id": "strategy-1",
+      "categoryId": "studio",
+      "subcategoryId": "strategy",
+      "question": "Who is the designer whose name appears in the title of the Civilization series?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Sid Meier"
+        },
+        {
+          "id": "b",
+          "text": "Will Wright"
+        },
+        {
+          "id": "c",
+          "text": "Bruce Shelley"
+        },
+        {
+          "id": "d",
+          "text": "Peter Molyneux"
+        },
+        {
+          "id": "e",
+          "text": "Brian Reynolds"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The series is Sid Meier's Civilization.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Civilization_(series)"
+    },
+    {
+      "id": "strategy-2",
+      "categoryId": "studio",
+      "subcategoryId": "strategy",
+      "question": "Which company developed StarCraft?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Blizzard Entertainment"
+        },
+        {
+          "id": "b",
+          "text": "Westwood Studios"
+        },
+        {
+          "id": "c",
+          "text": "Ensemble Studios"
+        },
+        {
+          "id": "d",
+          "text": "Relic"
+        },
+        {
+          "id": "e",
+          "text": "Cavedog"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Blizzard developed StarCraft.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/StarCraft_(video_game)"
+    },
+    {
+      "id": "strategy-3",
+      "categoryId": "studio",
+      "subcategoryId": "strategy",
+      "question": "Which studio developed the first Age of Empires?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ensemble Studios"
+        },
+        {
+          "id": "b",
+          "text": "Blizzard"
+        },
+        {
+          "id": "c",
+          "text": "Westwood"
+        },
+        {
+          "id": "d",
+          "text": "Stainless Steel"
+        },
+        {
+          "id": "e",
+          "text": "Big Huge Games"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Ensemble Studios developed it.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Age_of_Empires_(video_game)"
+    },
+    {
+      "id": "strategy-4",
+      "categoryId": "studio",
+      "subcategoryId": "strategy",
+      "question": "In XCOM: Enemy Unknown, who is the player defending Earth against?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Aliens"
+        },
+        {
+          "id": "b",
+          "text": "Zombies"
+        },
+        {
+          "id": "c",
+          "text": "Robots"
+        },
+        {
+          "id": "d",
+          "text": "Vampires"
+        },
+        {
+          "id": "e",
+          "text": "Pirates"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "XCOM fights an alien invasion.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/XCOM:_Enemy_Unknown"
+    },
+    {
+      "id": "strategy-5",
+      "categoryId": "studio",
+      "subcategoryId": "strategy",
+      "question": "Which studio created the Command & Conquer series?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Westwood Studios"
+        },
+        {
+          "id": "b",
+          "text": "Blizzard"
+        },
+        {
+          "id": "c",
+          "text": "Relic"
+        },
+        {
+          "id": "d",
+          "text": "Petroglyph"
+        },
+        {
+          "id": "e",
+          "text": "Bullfrog"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Westwood Studios created Command & Conquer.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Command_%26_Conquer"
+    },
+    {
+      "id": "rhythm-1",
+      "categoryId": "studio",
+      "subcategoryId": "rhythm",
+      "question": "Which peripheral-based series has players strum a plastic guitar, first released in 2005?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Guitar Hero"
+        },
+        {
+          "id": "b",
+          "text": "Rock Band"
+        },
+        {
+          "id": "c",
+          "text": "DJ Hero"
+        },
+        {
+          "id": "d",
+          "text": "Frets on Fire"
+        },
+        {
+          "id": "e",
+          "text": "Amplitude"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Guitar Hero came out in 2005.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Guitar_Hero_(video_game)"
+    },
+    {
+      "id": "rhythm-2",
+      "categoryId": "studio",
+      "subcategoryId": "rhythm",
+      "question": "Which Konami arcade series has players step on arrows in time with music?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Dance Dance Revolution"
+        },
+        {
+          "id": "b",
+          "text": "Pump It Up"
+        },
+        {
+          "id": "c",
+          "text": "Just Dance"
+        },
+        {
+          "id": "d",
+          "text": "Dance Central"
+        },
+        {
+          "id": "e",
+          "text": "Para Para Paradise"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Konami makes Dance Dance Revolution.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Dance_Dance_Revolution"
+    },
+    {
+      "id": "rhythm-3",
+      "categoryId": "studio",
+      "subcategoryId": "rhythm",
+      "question": "In which game do you slice blocks with two sabers in virtual reality, to music?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Beat Saber"
+        },
+        {
+          "id": "b",
+          "text": "Audica"
+        },
+        {
+          "id": "c",
+          "text": "Synth Riders"
+        },
+        {
+          "id": "d",
+          "text": "Thumper"
+        },
+        {
+          "id": "e",
+          "text": "BoxVR"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Beat Saber is a VR rhythm game.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Beat_Saber"
+    },
+    {
+      "id": "rhythm-4",
+      "categoryId": "studio",
+      "subcategoryId": "rhythm",
+      "question": "What is the name of the rapping puppy in a 1996 PlayStation rhythm game?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "PaRappa"
+        },
+        {
+          "id": "b",
+          "text": "Um Jammer"
+        },
+        {
+          "id": "c",
+          "text": "Vib Ribbon"
+        },
+        {
+          "id": "d",
+          "text": "Gitaroo"
+        },
+        {
+          "id": "e",
+          "text": "Ulala"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "PaRappa the Rapper was released in 1996.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/PaRappa_the_Rapper"
+    },
+    {
+      "id": "rhythm-5",
+      "categoryId": "studio",
+      "subcategoryId": "rhythm",
+      "question": "Which company publishes Just Dance?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ubisoft"
+        },
+        {
+          "id": "b",
+          "text": "Konami"
+        },
+        {
+          "id": "c",
+          "text": "Harmonix"
+        },
+        {
+          "id": "d",
+          "text": "Electronic Arts"
+        },
+        {
+          "id": "e",
+          "text": "Sega"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Ubisoft publishes Just Dance.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Just_Dance_(video_game_series)"
+    },
+    {
+      "id": "mobile-1",
+      "categoryId": "studio",
+      "subcategoryId": "mobile",
+      "question": "Which Finnish company made Angry Birds?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Rovio"
+        },
+        {
+          "id": "b",
+          "text": "Supercell"
+        },
+        {
+          "id": "c",
+          "text": "Remedy"
+        },
+        {
+          "id": "d",
+          "text": "Housemarque"
+        },
+        {
+          "id": "e",
+          "text": "Next Games"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Rovio made Angry Birds.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Angry_Birds"
+    },
+    {
+      "id": "mobile-2",
+      "categoryId": "studio",
+      "subcategoryId": "mobile",
+      "question": "Which company made Candy Crush Saga?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "King"
+        },
+        {
+          "id": "b",
+          "text": "Zynga"
+        },
+        {
+          "id": "c",
+          "text": "PopCap"
+        },
+        {
+          "id": "d",
+          "text": "Supercell"
+        },
+        {
+          "id": "e",
+          "text": "Playrix"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "King released Candy Crush Saga.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Candy_Crush_Saga"
+    },
+    {
+      "id": "mobile-3",
+      "categoryId": "studio",
+      "subcategoryId": "mobile",
+      "question": "Which company developed Clash of Clans?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Supercell"
+        },
+        {
+          "id": "b",
+          "text": "Rovio"
+        },
+        {
+          "id": "c",
+          "text": "King"
+        },
+        {
+          "id": "d",
+          "text": "Gameloft"
+        },
+        {
+          "id": "e",
+          "text": "Niantic"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Supercell developed it.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Clash_of_Clans"
+    },
+    {
+      "id": "mobile-4",
+      "categoryId": "studio",
+      "subcategoryId": "mobile",
+      "question": "Which company developed Pokémon Go?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Niantic"
+        },
+        {
+          "id": "b",
+          "text": "Game Freak"
+        },
+        {
+          "id": "c",
+          "text": "DeNA"
+        },
+        {
+          "id": "d",
+          "text": "Supercell"
+        },
+        {
+          "id": "e",
+          "text": "GREE"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Niantic developed Pokémon Go.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Go"
+    },
+    {
+      "id": "mobile-5",
+      "categoryId": "studio",
+      "subcategoryId": "mobile",
+      "question": "Who created Flappy Bird?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Dong Nguyen"
+        },
+        {
+          "id": "b",
+          "text": "Markus Persson"
+        },
+        {
+          "id": "c",
+          "text": "Kim Swift"
+        },
+        {
+          "id": "d",
+          "text": "Rami Ismail"
+        },
+        {
+          "id": "e",
+          "text": "Asher Vollmer"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Dong Nguyen created Flappy Bird.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Flappy_Bird"
+    },
+    {
+      "id": "sandbox-1",
+      "categoryId": "studio",
+      "subcategoryId": "sandbox",
+      "question": "Which green creature in Minecraft hisses and explodes?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Creeper"
+        },
+        {
+          "id": "b",
+          "text": "Enderman"
+        },
+        {
+          "id": "c",
+          "text": "Ghast"
+        },
+        {
+          "id": "d",
+          "text": "Zombie"
+        },
+        {
+          "id": "e",
+          "text": "Slime"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Creeper explodes near players.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Creeper_(Minecraft)"
+    },
+    {
+      "id": "sandbox-2",
+      "categoryId": "studio",
+      "subcategoryId": "sandbox",
+      "question": "In Terraria, what view is the world seen from?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "From the side, in 2D"
+        },
+        {
+          "id": "b",
+          "text": "From above"
+        },
+        {
+          "id": "c",
+          "text": "First person"
+        },
+        {
+          "id": "d",
+          "text": "Isometric"
+        },
+        {
+          "id": "e",
+          "text": "From behind the hero"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Terraria is a side-scrolling sandbox.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Terraria"
+    },
+    {
+      "id": "sandbox-3",
+      "categoryId": "studio",
+      "subcategoryId": "sandbox",
+      "question": "Which studio developed the space exploration game No Man's Sky?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Hello Games"
+        },
+        {
+          "id": "b",
+          "text": "Frontier Developments"
+        },
+        {
+          "id": "c",
+          "text": "Mojang"
+        },
+        {
+          "id": "d",
+          "text": "Re-Logic"
+        },
+        {
+          "id": "e",
+          "text": "Klei"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Hello Games developed it.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/No_Man%27s_Sky"
+    },
+    {
+      "id": "sandbox-4",
+      "categoryId": "studio",
+      "subcategoryId": "sandbox",
+      "question": "Which studio made the survival game Don't Starve?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Klei Entertainment"
+        },
+        {
+          "id": "b",
+          "text": "Re-Logic"
+        },
+        {
+          "id": "c",
+          "text": "Facepunch"
+        },
+        {
+          "id": "d",
+          "text": "Hello Games"
+        },
+        {
+          "id": "e",
+          "text": "Unknown Worlds"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Klei developed Don't Starve.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Don%27t_Starve"
+    },
+    {
+      "id": "sandbox-5",
+      "categoryId": "studio",
+      "subcategoryId": "sandbox",
+      "question": "In Subnautica, where does most of the survival take place?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Under the ocean"
+        },
+        {
+          "id": "b",
+          "text": "In a desert"
+        },
+        {
+          "id": "c",
+          "text": "On a space station"
+        },
+        {
+          "id": "d",
+          "text": "In a jungle canopy"
+        },
+        {
+          "id": "e",
+          "text": "In a frozen city"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Subnautica is set in an ocean world.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Subnautica"
+    },
+    {
+      "id": "story-1",
+      "categoryId": "studio",
+      "subcategoryId": "story",
+      "question": "Which studio made Firewatch?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Campo Santo"
+        },
+        {
+          "id": "b",
+          "text": "Fullbright"
+        },
+        {
+          "id": "c",
+          "text": "Night School"
+        },
+        {
+          "id": "d",
+          "text": "Dontnod"
+        },
+        {
+          "id": "e",
+          "text": "Giant Sparrow"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Campo Santo developed Firewatch.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Firewatch"
+    },
+    {
+      "id": "story-2",
+      "categoryId": "studio",
+      "subcategoryId": "story",
+      "question": "Which studio made Gone Home?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Fullbright"
+        },
+        {
+          "id": "b",
+          "text": "Campo Santo"
+        },
+        {
+          "id": "c",
+          "text": "The Chinese Room"
+        },
+        {
+          "id": "d",
+          "text": "Giant Sparrow"
+        },
+        {
+          "id": "e",
+          "text": "Galactic Cafe"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Fullbright Company developed Gone Home.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Gone_Home"
+    },
+    {
+      "id": "story-3",
+      "categoryId": "studio",
+      "subcategoryId": "story",
+      "question": "Which game puts you in the shoes of an office worker named Stanley, with a narrator?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The Stanley Parable"
+        },
+        {
+          "id": "b",
+          "text": "Dear Esther"
+        },
+        {
+          "id": "c",
+          "text": "The Beginner's Guide"
+        },
+        {
+          "id": "d",
+          "text": "Paradise Killer"
+        },
+        {
+          "id": "e",
+          "text": "Observation"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The protagonist is Stanley.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Stanley_Parable"
+    },
+    {
+      "id": "story-4",
+      "categoryId": "studio",
+      "subcategoryId": "story",
+      "question": "Which studio made What Remains of Edith Finch?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Giant Sparrow"
+        },
+        {
+          "id": "b",
+          "text": "Thatgamecompany"
+        },
+        {
+          "id": "c",
+          "text": "Annapurna Studio"
+        },
+        {
+          "id": "d",
+          "text": "Fullbright"
+        },
+        {
+          "id": "e",
+          "text": "Tequila Works"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Giant Sparrow developed it.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/What_Remains_of_Edith_Finch"
+    },
+    {
+      "id": "story-5",
+      "categoryId": "studio",
+      "subcategoryId": "story",
+      "question": "Which studio developed Life Is Strange?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Don't Nod"
+        },
+        {
+          "id": "b",
+          "text": "Telltale Games"
+        },
+        {
+          "id": "c",
+          "text": "Quantic Dream"
+        },
+        {
+          "id": "d",
+          "text": "Deck Nine"
+        },
+        {
+          "id": "e",
+          "text": "Supermassive Games"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Dontnod Entertainment developed it.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Life_Is_Strange"
     }
   ]
 }

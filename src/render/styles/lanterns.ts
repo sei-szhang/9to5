@@ -3,6 +3,7 @@
  * it. They are bright materials, not lights, so a floor with hundreds of doors costs three draws.
  */
 import * as THREE from "three";
+import { calmer } from "./effects";
 import type { DynamicDoor } from "../../world";
 
 /** Height of a flame above the floor, and how far it sits from the door and the wall (m). */
@@ -64,7 +65,7 @@ export function lanternGroup(
   };
   // Brighter than white, so the bloom picks the flames out.
   const flame = new THREE.MeshBasicMaterial({ color: new THREE.Color(6, 3.2, 1) });
-  place(new THREE.SphereGeometry(0.085, 8, 8), flame, HEIGHT_M);
+  const flames = place(new THREE.SphereGeometry(0.085, 8, 8), flame, HEIGHT_M);
   const iron = new THREE.MeshBasicMaterial({ color: "#1a120c" });
   place(new THREE.CylinderGeometry(0.11, 0.06, 0.12, 8), iron, HEIGHT_M - 0.13);
   const pool = new THREE.MeshBasicMaterial({
@@ -74,5 +75,13 @@ export function lanternGroup(
     blending: THREE.AdditiveBlending,
   });
   place(new THREE.PlaneGeometry(1.7, 1.7).rotateX(-Math.PI / 2), pool, 0.014);
+  // The flames gutter and the pools of light with them, unless less motion was asked for.
+  if (!calmer())
+    flames.onBeforeRender = () => {
+      const t = performance.now() / 1000;
+      const k = 0.85 + 0.09 * Math.sin(t * 11) + 0.06 * Math.sin(t * 27);
+      flame.color.setRGB(6, 3.2, 1).multiplyScalar(k);
+      pool.opacity = k;
+    };
   return group;
 }

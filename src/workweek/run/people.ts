@@ -1,0 +1,350 @@
+import {
+  WEEKDAYS,
+  type DialogueLine,
+  type DialoguePrompt,
+  type NpcPlacement,
+  type WorldFiles,
+} from "../types";
+import { onDay, type PersonLookInput } from "../../core";
+import { deadlineMinute } from "../time";
+import { greetingPoolsFor, personalityLook, workPromptsFor } from "../personality";
+import { boostedProbability, reputationHelpBoost } from "../help";
+import { RunClock } from "./clock";
+import {
+  type BadgeKind,
+  type NpcView,
+  type Offer,
+  type ReputationGate,
+  type TalkReply,
+  type TaskAttempt,
+} from "./types";
+import { DAY_END, sample } from "./shared";
+
+/** What of `lines` can be said on `day`: the lines of that day, else those of every day (SCR-1061). */
+function linesToday(lines: readonly DialogueLine[], day: number): readonly DialogueLine[] {
+  const today = lines.filter((l) => l.days && onDay(l.days, day));
+  return today.length > 0 ? today : lines.filter((l) => !l.days);
+}
+
+/** Coworkers: what they offer, say and ask. */
+export abstract class RunPeople extends RunClock {
+  /** Implemented in the items layer. */
+  abstract carried(): TaskAttempt[];
+
+  protected personKeyOf(npcId: string): string[] {
+    return this.files.setup.personBindings.filter((b) => b.npcId === npcId).map((b) => b.key);
+  }
+
+  protected gateOpen(g: { min?: number; max?: number } | undefined): boolean {
+    return (
+      (g?.min === undefined || this.reputation >= g.min) &&
+      (g?.max === undefined || this.reputation <= g.max)
+    );
+  }
+
+  protected slot(c: NpcPlacement): { day: number; key: string } {
+    const { day } = this.today();
+    return { day, key: `${c.id}/${String(day)}` };
+  }
+
+  /** The NPC's task offer for today (created once), if any. */
+  private npcOffer(c: NpcPlacement): Offer | undefined {
+    const { day, key } = this.slot(c);
+    const entry = c.days[day % WEEKDAYS.length]?.offer;
+    if (entry?.type !== "task") return undefined;
+    const existing = this.offers.get(key);
+    if (existing) return existing;
+    const task = this.tasks.get(entry.taskId);
+    if (
+      !task ||
+      !this.gateOpen(entry.reputation) ||
+      deadlineMinute(this.graced(entry.deadline)) <= this.now
+    )
+      return undefined;
+    // A chained task is not offered before the tasks it requires are finished (SCR-240).
+    if (this.missingRequirements(task).length > 0) return undefined;
+    const offer: Offer = {
+      id: key,
+      task,
+      deadline: this.graced(entry.deadline),
+      source: "npc",
+      npcId: c.id,
+      origin: this.files.peopleBank.people.find((p) => p.id === c.personId)?.name ?? "",
+      status: "open",
+    };
+    this.offers.set(key, offer);
+    return offer;
+  }
+
+  /** Today's work conversation prompt, frozen once offered; undefined when none is left. */
+  protected conversation(c: NpcPlacement): { prompt: DialoguePrompt; ep: number } | undefined {
+    const { day, key } = this.slot(c);
+    const entry = c.days[day % WEEKDAYS.length]?.offer;
+    if (entry?.type !== "conversation" || this.talked.has(key) || !this.gateOpen(entry.reputation))
+      return undefined;
+    const all = this.files.dialogueBank.prompts;
+    if (entry.promptId !== undefined) {
+      const named = all.find((p) => p.id === entry.promptId && !this.retired.has(p.id));
+      return named && { prompt: this.withInsight(named), ep: entry.ep };
+    }
+    const frozen = this.prompts.get(key);
+    if (frozen !== undefined && !this.retired.has(frozen)) {
+      const p = all.find((x) => x.id === frozen);
+      if (p) return { prompt: this.withInsight(p), ep: entry.ep };
+    }
+    // Meeting questions are not work talk, so they do not count as a person's own.
+    const mine = workPromptsFor(
+      all.filter((p) => !this.meetingPromptIds.has(p.id)),
+      this.personOf(c).person,
+    );
+    const open = mine.filter((p) => !this.retired.has(p.id) && !this.pinnedPrompts.has(p.id));
+    const pick = sample(open, 1, this.rng(`prompt:${key}:${frozen ?? ""}`))[0];
+    if (!pick) return undefined;
+    this.prompts.set(key, pick.id);
+    return { prompt: this.withInsight(pick), ep: entry.ep };
+  }
+
+  /** The availability badge: task offer, work conversation, or ambient chat. */
+  badge(npcId: string): BadgeKind {
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
+    if (!c) return "ambient";
+    const offer = this.npcOffer(c);
+    if (offer?.status === "open" && this.canAccept(offer.id)) return "task";
+    if (this.npcMeeting(c)) return "meeting";
+    if (this.today().minute < DAY_END && this.conversation(c)) return "conversation";
+    return "ambient";
+  }
+
+  /** The work talk the panel offers beside a meeting invitation or on its own. */
+  private openConversation(c: NpcPlacement, badge: BadgeKind) {
+    return this.today().minute < DAY_END && badge !== "task" ? this.conversation(c) : undefined;
+  }
+
+  /** Everything the NPC panel shows (the ambient line comes from {@link nextAmbient}). */
+  view(npcId: string): NpcView | undefined {
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
+    if (!c) return undefined;
+    const { person, personality } = this.personOf(c);
+    const badge = this.badge(npcId);
+    const conv = this.openConversation(c, badge);
+    const meeting = this.npcMeeting(c);
+    const offer = this.npcOffer(c);
+    const keys = new Set(this.personKeyOf(npcId));
+    const talkTasks = this.activeAttempts().filter((a) => {
+      const act = a.offer.task.activity;
+      return act.type === "talk" && keys.has(act.personKey);
+    });
+    const offerOpen = offer?.status === "open" && this.canAccept(offer.id);
+    const { gate, closed } = this.shownGate(c, offerOpen || conv !== undefined);
+    return {
+      placement: c,
+      ...this.identity(c, person),
+      personality,
+      badge,
+      prompt: conv?.prompt,
+      promptOdds: conv ? this.oddsOf(c, conv.prompt) : {},
+      promptHelped: conv ? this.promptBoost.has(this.slot(c).key) : false,
+      gateHint: this.gateHint(closed),
+      gate,
+      conversationEp: conv?.ep,
+      offer: offerOpen ? offer : undefined,
+      meetingOffer: meeting ? this.meetingEntry(meeting.id) : undefined,
+      talkTasks,
+      turnInTasks: this.carried().filter((a) => {
+        const act = a.offer.task.activity;
+        return act.type === "fetch" && keys.has(act.recipientKey);
+      }),
+    };
+  }
+
+  /** Who the NPC dialog is about: the portrait header's facts. */
+  private identity(
+    c: NpcPlacement,
+    person: WorldFiles["peopleBank"]["people"][number] | undefined,
+  ): { name: string; title: string; look: PersonLookInput | undefined } {
+    return { name: person?.name ?? c.id, title: person?.title ?? "", look: person?.person };
+  }
+
+  /** Reward chance (percent) of each choice today, with the help boost if help was used. */
+  private oddsOf(c: NpcPlacement, prompt: DialoguePrompt): Record<string, number> {
+    const boost = this.promptBoost.get(this.slot(c).key) ?? 0;
+    const odds: Record<string, number> = {};
+    for (const ch of prompt.choices) {
+      odds[ch.id] = Math.round(boostedProbability(ch.reward.percent / 100, boost) * 100);
+    }
+    return odds;
+  }
+
+  /** Today's and the coming days' Reputation requirements with this NPC, in day order. */
+  private gates(c: NpcPlacement): ReputationGate[] {
+    const first = this.today().day % WEEKDAYS.length;
+    const names = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+    return c.days.slice(first).flatMap((d, i) => {
+      const entry = d.offer;
+      const g = entry?.reputation;
+      if (!entry || !g) return [];
+      return [
+        {
+          min: g.min,
+          max: g.max,
+          day: i === 0 ? "Today" : (names[first + i] ?? d.day),
+          what: entry.type === "task" ? ("task offer" as const) : ("work talk" as const),
+          met: this.gateOpen(g),
+        },
+      ];
+    });
+  }
+
+  /**
+   * The requirement the dialog draws: today's, while it is closed or what it gates is on the
+   * table, else the next closed one (which the hint names).
+   */
+  private shownGate(
+    c: NpcPlacement,
+    onTable: boolean,
+  ): { gate: ReputationGate | undefined; closed: ReputationGate | undefined } {
+    const gates = this.gates(c);
+    const today = gates.find((g) => g.day === "Today");
+    const closed = gates.find((g) => !g.met);
+    return { gate: today && (!today.met || onTable) ? today : closed, closed };
+  }
+
+  /**
+   * "More from this person at another Reputation": names the day of the next closed entry, so a
+   * requirement for a later day is not mistaken for today's (SCR-080, SCR-302).
+   */
+  private gateHint(g: ReputationGate | undefined): string | undefined {
+    if (!g) return undefined;
+    const need =
+      g.min !== undefined && this.reputation < g.min
+        ? `a Reputation of ${String(g.min)} or more`
+        : `a Reputation of ${String(g.max)} or less`;
+    return `${g.day}'s ${g.what} from here needs ${need}. Yours is ${String(Math.round(this.reputation))}.`;
+  }
+
+  /**
+   * Reputation-question help (SCR-080): raises the chance of every positive outcome of today's
+   * prompt by a random 5 to 25 points. Starts the cooldown. Once per prompt.
+   * Returns the boost, or undefined when nothing happened.
+   */
+  helpPrompt(npcId: string): number | undefined {
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
+    if (!c || this.today().minute >= DAY_END || !this.help.ready) return undefined;
+    if (!this.conversation(c)) return undefined;
+    const { key } = this.slot(c);
+    if (this.promptBoost.has(key)) return undefined;
+    const boost = reputationHelpBoost(this.rng(`help:${key}:${String(this.helpUses)}`));
+    this.promptBoost.set(key, boost);
+    this.spendHelp();
+    this.changed();
+    return boost;
+  }
+
+  protected personOf(c: NpcPlacement): {
+    person: WorldFiles["peopleBank"]["people"][number] | undefined;
+    personality: { label: string; color: string };
+  } {
+    const person = this.files.peopleBank.people.find((p) => p.id === c.personId);
+    const p = this.files.peopleBank.personalities.find((x) => x.id === person?.personalityId);
+    return { person, personality: personalityLook(p) };
+  }
+
+  /** The NPC's next ambient line, from a stream of its own (it changes no other draw). */
+  nextAmbient(npcId: string): DialogueLine | undefined {
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
+    return c ? this.ambientLine(c) : undefined;
+  }
+
+  /**
+   * The NPC's greeting for today, drawn from their own pools or their personality's on a stream of the run seed and the
+   * day (no LLM, SCR-170); undefined when they do not greet or have no greeting pool.
+   */
+  greetingLine(npcId: string): DialogueLine | undefined {
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
+    if (!c?.greets) return undefined;
+    const { person } = this.personOf(c);
+    const pools = greetingPoolsFor(this.files.dialogueBank, person);
+    const { day } = this.today();
+    const lines = linesToday(
+      pools.flatMap((p) => p.lines),
+      day,
+    );
+    return sample(lines, 1, this.rng(`greet:${c.id}:${String(day)}`))[0];
+  }
+
+  private ambientLine(c: NpcPlacement): DialogueLine | undefined {
+    const pool = this.files.dialogueBank.linePools.find((p) => p.id === c.ambientPoolId);
+    const n = this.ambientCount.get(c.id) ?? 0;
+    this.ambientCount.set(c.id, n + 1);
+    return this.lineOf(pool?.lines, `ambient:${c.id}:${String(n)}`);
+  }
+
+  /** One of a pool's lines for today, drawn on the stream `event`. */
+  private lineOf(lines: readonly DialogueLine[] = [], event: string): DialogueLine | undefined {
+    return sample(linesToday(lines, this.today().day), 1, this.rng(event))[0];
+  }
+
+  /**
+   * Answers today's work conversation: rolls the choice's reward or penalty, applies it
+   * (clamped), retires the
+   * prompt for the run, earns the conversation's EP and returns a follow-up line.
+   */
+  answerPrompt(npcId: string, choiceId: string): TalkReply | undefined {
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
+    if (!c || this.talkingIsOver()) return undefined;
+    const conv = this.conversation(c);
+    const choice = conv?.prompt.choices.find((x) => x.id === choiceId);
+    if (!conv || !choice) return undefined;
+    const { key } = this.slot(c);
+    // Roll the reward chance (raised by help) on a stream of the run seed: reward, else penalty.
+    const percent = this.oddsOf(c, conv.prompt)[choice.id] ?? choice.reward.percent;
+    const won = this.rng(`roll:${key}:${choice.id}`).next() * 100 < percent;
+    const raw = won ? choice.reward.reputation : choice.penalty.reputation;
+    const delta = this.softened(raw);
+    this.talked.add(key);
+    this.retired.add(conv.prompt.id);
+    this.choices.set(conv.prompt.id, choice.id);
+    const before = this.reputation;
+    this.changeReputation(raw);
+    // A finished conversation earns its own EP and no PP (gameplay-design "Rewards").
+    this.earnings.push({ day: this.today().day, ep: conv.ep, pp: 0, source: `talk:${key}` });
+    const pool = this.files.dialogueBank.linePools.find((p) => p.id === conv.prompt.followUpPoolId);
+    const line = this.lineOf(pool?.lines, `follow:${key}`);
+    const who = this.files.peopleBank.people.find((p) => p.id === c.personId)?.name ?? c.id;
+    for (const fn of this.talkListeners)
+      fn({ npcId: c.id, name: who, ep: conv.ep, reputation: this.reputation - before });
+    const ids = choice.reward.unlock ?? [];
+    const unlocked = won ? this.access.unlock(ids, "talk") : undefined;
+    this.changed();
+    this.announce(unlocked);
+    const access = this.access.resultText(ids, won);
+    return { line, delta, won, percent, ...(access ? { access } : {}) };
+  }
+
+  /** No work talk is answered after 17:00, or once the run is lost (SCR-1450). */
+  private talkingIsOver(): boolean {
+    return this.lost || this.today().minute >= DAY_END;
+  }
+
+  /** Confirms a talk task's objective with its NPC (separate from the daily slot). */
+  confirmTalk(attemptId: string): boolean {
+    const a = this.attempts.get(attemptId);
+    if (!this.canProgress(a) || a.offer.task.activity.type !== "talk") return false;
+    this.finish(a, 1, "done");
+    return true;
+  }
+
+  // --- People the player has seen (SCR-670) ---
+
+  /** Notes NPCs the player shares a room with; their personality type is then known. */
+  see(npcIds: Iterable<string>): void {
+    let added = false;
+    for (const id of npcIds) {
+      const c = this.files.setup.npcPlacements.find((x) => x.id === id);
+      if (!c || this.seen.has(c.personId)) continue;
+      this.seen.add(c.personId);
+      added = true;
+    }
+    if (added) this.changed();
+  }
+}

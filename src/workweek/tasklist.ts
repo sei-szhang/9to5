@@ -1,6 +1,6 @@
 import { gameLabel } from "./minigames";
 import { deadlineMinute } from "./time";
-import type { EpicTask, EpicView, TaskAttempt } from "./run";
+import type { EpicTask, EpicView, TaskAttempt } from "./run/types";
 import type { Difficulty, TaskActivity, TaskDefinition } from "./types";
 
 /** Status filter of the task list. */

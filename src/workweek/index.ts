@@ -39,13 +39,12 @@ export { type Ending } from "./endings";
 export { glbProblem, MAX_GLB_BYTES, glbVariants } from "./glb";
 export * from "./images";
 export * from "./audio";
+export { basePp } from "./run/tasks";
+export { WorkWeekRun } from "./run";
+export { DISCOVERY_EP } from "./run/exploration";
 export {
-  basePp,
-  WorkWeekRun,
-  DISCOVERY_EP,
   type CollectibleSlot,
   type Discovered,
-  isPractice,
   type ObjectOffer,
   type BadgeKind,
   type EpicTask,
@@ -61,7 +60,8 @@ export {
   type ReputationGate,
   type MeetingDone,
   type TaskAttempt,
-} from "./run";
+} from "./run/types";
+export { isPractice } from "./run/help";
 export * from "./tasklist";
 export * from "./meetings";
 export * from "./help";

@@ -5,6 +5,47 @@ tables at the end of each version list every commit, oldest first. Behavior deta
 in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 [decisions-log.md](decisions-log.md) (D).
 
+## 2.3 (2026-12-26)
+
+The spec, the manual, the Help! pages and every game picture brought up to date with feedback
+batches 1 to 8.
+
+### Changes since 2.2
+
+- A switched-off button says why when pressed; UI scale runs from 60 to 140 %; meetings cannot be
+  deleted (`e971b5d`; SCR-1730 to 1734).
+- Blueprint version 3 with floor and room labels, one question bank, one Access, Schedule and Sounds
+  file per world, and no authored faces (`90191e4`; SCR-1740, SCR-1741).
+- One hint button, 4 hour cooldowns, five new perks and tester chat codes (`aab9453`; SCR-1750,
+  SCR-1751).
+- One result screen for every minigame (`3efe9ad`; SCR-1760).
+- Rooms are discovered by entering, People is now the Directory, the map zooms (`94610b6`;
+  SCR-1770).
+- Only trivia and minigames can be abandoned; Reputation is a bonus on the week's EP and PP; Exit,
+  a mail popup and other popups (`ffa675e`; SCR-1780 to 1783).
+- World Editor: saved-only views, held Discard changes, searchable Help (`0c6bddb`; SCR-1790).
+- Video Game 1 has three rooms a path (`6cdb2b4`; SCR-1800, SCR-1801).
+
+### Commits after 2.2
+
+| Commit | Date | PR | Change | Log entries |
+|---|---|---|---|---|
+| 6092854 | 2026-12-23 | #355 | Docs: sync with main and fold the log entries | |
+| 525af8b | 2026-12-25 | #356 | Docs: one feedback tracker as the source of truth | |
+| fa372c4 | 2026-12-25 | #357 | Draft designs for three trivia worlds | |
+| 9597d91 | 2026-12-25 | #359 | Video Game Trivia gets its own design file | |
+| 9b6cb5f | 2026-12-25 | #360 | Fix the lost Esc; skip smoke tests for docs-only changes | D-1760 |
+| 73969f2 | 2026-12-25 | #358 | Draft designs for themed worlds and office proposals | |
+| 3ffe7e7 | 2026-12-26 | #361 | Remove unused code and split the largest files | D-1770 |
+| e971b5d | 2026-12-26 | #362 | Batch 1 bugs | SCR-1730 to 1734 |
+| 90191e4 | 2026-12-26 | #363 | Blueprint and world file formats | SCR-1740, SCR-1741 |
+| aab9453 | 2026-12-26 | #364 | Hints and perks | SCR-1750, SCR-1751, D-1800 |
+| 3efe9ad | 2026-12-26 | #365 | Minigames | SCR-1760, D-1810 |
+| 94610b6 | 2026-12-26 | #366 | Map and Directory | SCR-1770, D-1820 |
+| ffa675e | 2026-12-26 | #367 | Game UI | SCR-1780 to 1783 |
+| 0c6bddb | 2026-12-26 | #368 | World Editor feedback | SCR-1790, D-1840 |
+| 6cdb2b4 | 2026-12-26 | #369 | Video Game 1 rooms, Topple swings | SCR-1800, SCR-1801 |
+
 ## 2.2 (2026-12-24)
 
 The player manual is now a short guide in the style of a video game manual, with the pages for world

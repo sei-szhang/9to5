@@ -726,3 +726,57 @@ Where the design left something open, or did not say:
   scenarios give 30, 20 and 12 seconds a question, and are named Steady, Quick and Lightning.
 - Why: the human asked for misses to count over the whole scenario and for difficulty to be only the
   time. "Sudden death" no longer fitted a scenario that differs in time alone.
+
+## D-1760: CI skips the browser tests when only documents change
+
+- So that a documents change cannot send a failure email over the game, a pull request or push that
+  changes documents alone no longer runs the browser smoke tests. The build, the other checks and the
+  required "Lint, test, build" check still run.
+- "Documents" are the files under `docs/` and the Markdown files at the root, except the ones built
+  into the game (`tools/docs-only.mjs`; a test fails when the game imports one that is not listed).
+- A change that cannot be compared with its base runs the browser tests.
+
+## D-1770: The largest files are split by feature and unused code is removed
+
+- So that a change to one feature needs less of the code read, the week rules, the play session,
+  the play screen, the world viewer, the content checks and the renderer are each a folder of
+  files by feature. The [module map](../architecture/modules.md) says which file owns what.
+- `WorkWeekRun`, `GameSession` and `ThreeRenderer` keep their public members. Each is now a chain
+  of classes, one per file, so that no caller or test had to change how it uses them.
+- Removed: the info popup for clicked objects (nothing had opened it since issue #2), helpers that
+  only their own tests used, unused styles, unused test fakes and the `pngjs` dependency. The game
+  plays as before.
+
+## D-1800: readings of the hint and perk feedback
+
+- Room Hop's icon is now 🌀, since Hold the Door takes the door.
+- Future Sight's binoculars are drawn (there is no binoculars emoji).
+- Mastermind shows the normal result view until the common result screen exists.
+- "Met" for Walk there and the Networker teleport is having seen the person (their type is known).
+- A teleport to a person is refused when a lock is between the start and their room.
+- Worlds that set the old 2 hour cooldown were moved to 4; 1 and 5 hour settings are unchanged.
+
+## D-1810: Readings used for feedback batch 4
+
+- "Clear area" on the result screen: the board is removed and the result takes its place, after
+  about a second in which the last move can be seen.
+- A social answer sounds right when it gained more social capital than it lost.
+- A Coffee Run that spills on the last obstacle scores 0.95, so it never counts as solved.
+- A quiz task no longer plays the task-finished cue on top of its last answer's sound, and a social
+  question no longer plays the points cue.
+
+## D-1820: how batch 5 feedback was read
+
+- Met means talked with. A personality type is still revealed by sharing a room.
+- The new-floor reward is added to the reward for discovering a whole floor, not in place of it.
+- Insider's Map names every room on the map; the rooms stay gray until discovered.
+- The minimap is unchanged.
+- The player's own computer shows on the map even before its room is discovered.
+- The one new color of the play buttons is the style guide's green for start and play.
+
+## D-1840: the sound list names only files that are there
+
+"Make the sound list" wrote clips without files, which a world may no longer hold. It became "Add
+found sounds to the list": the AI prompts are built from the full list without saving it, and the
+button adds the clips whose files are in `lib/audio/`. The web build's songs, downloaded when
+needed, count as there when a built-in world is loaded.

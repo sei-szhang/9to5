@@ -91,6 +91,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
     points: [
       "EP carries over between runs, even for wrong answers.",
       "PP is your score for this run. A poor result can cost you.",
+      "Pass the week and your Reputation is added to EP and PP.",
       "Your best PP and furthest day are kept for each scenario.",
     ],
     diagram: "points",

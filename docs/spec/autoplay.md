@@ -59,10 +59,11 @@ state every time, so acting on your own, or a roll going the other way, needs no
 
 ## Auto play
 
-Its button is on the task list; the first start of a run asks to confirm. `src/game/autopilot.ts` walks to the step, turns to it and does it. It passes every dialog except the end of the
+Its button (a robot) is on the task list; the first start of a run asks to confirm. `src/game/autopilot.ts` walks to the step, turns to it and does it. It passes every dialog except the end of the
 day, which the player closes. Moving or clicking stops it, as with auto walk, and it resumes from
 the task menu. While it runs, the character has a thought now and then. Nothing of a run
-that used it is recorded, neither EP nor PP; PP still counts inside the run, for the objectives.
+that used it is recorded, neither EP nor PP (PP still counts inside the run, for the objectives),
+and it has no collectibles until restarted.
 
 ## Hints
 

@@ -3337,3 +3337,198 @@ and a room without a label gets no sign. The test worlds had signs, but small, w
 - A sign, a map label and a room line say a name once: a name equal to the label, or holding the
   room number, is not repeated.
 - The world best practices and the blueprint rules in Create from AI ask for a label on every room.
+
+## SCR-1730: every part of a door moves with it
+
+- Date / milestone: 2026-12-26, batch 1 bugs
+- Status: implemented-pending-spec
+- Spec sections affected: doc 07 (doors)
+- Change: a door's leaf, knobs and glass are placed from one open amount per frame. Before, each part advanced the swing again, so knobs floated off moving doors or stayed in empty doorways, and window doors stopped short of shut.
+- Reason: human feedback.
+- Impact on other modules / phases: none.
+
+## SCR-1731: a switched-off button says why when pressed
+
+- Date / milestone: 2026-12-26, batch 1 bugs
+- Status: implemented-pending-spec
+- Spec sections affected: doc 06, doc 09 (buttons), manual
+- Change: a button or tab that cannot be used now stays pressable and answers with a small popup that gives the reason. This replaces the reason written under a grayed desktop app. Busy buttons, finished minigame pieces and form fields are unchanged.
+- Reason: human feedback.
+- Impact on other modules / phases: new `off()` and `watchOff()` in `ui`.
+
+## SCR-1732: camera reset, calendar cleanup
+
+- Date / milestone: 2026-12-26, batch 1 bugs
+- Status: implemented-pending-spec
+- Spec sections affected: doc 05 (meetings), doc 07 (camera), manual
+- Change: Reset camera also resets the zoom, leaving first person resets the camera, and the button is off while the camera is locked. Meetings can no longer be deleted. The calendar has no invitation banner, a meeting's tasks line is a number, and times read as 12-hour ones.
+- Reason: human feedback.
+- Impact on other modules / phases: `rsvp` loses `removed`.
+
+## SCR-1733: phone layout and UI scale
+
+- Date / milestone: 2026-12-26, batch 1 bugs
+- Status: implemented-pending-spec
+- Spec sections affected: doc 06, doc 09 (UI scale, phone layout)
+- Change: UI scale offers Auto and 60 to 140 in tens (Auto's large size is 110). The day's end buttons stay in view while the results scroll. A double tap no longer zooms the page; pinching still does. On phones the chat window sits just above Menu, and a sideways phone centers the clock. Touch screens put the menu music player in the page. The World Inspector's title is sized like the others.
+- Reason: human feedback.
+- Impact on other modules / phases: a saved size that is no longer offered falls back to the default.
+
+## SCR-1734: smaller batch 1 fixes
+
+- Date / milestone: 2026-12-26, batch 1 bugs
+- Status: implemented-pending-spec
+- Spec sections affected: doc 05 (notices, saves, AI chat), doc 06 (main menu)
+- Change: completion messages show + before EP and PP. Restarting a run drops its daily saves. The main menu's QR code is the link to GitHub, with no address beside it. The AI Chat prompt says what EP and PP are. The Topple & Co. and trivia descriptions fit every scenario. A test checks that every listed audio clip of a shipped world has its file.
+- Reason: human feedback.
+- Impact on other modules / phases: none.
+
+## SCR-1740: blueprint version 3, labels and descriptions
+
+- Date / milestone: 2026-12-26, batch 2 world and blueprint formats
+- Status: implemented
+- Spec sections affected: doc 04, blueprint-spec
+- Change: floors and spaces have a `label` (required) and an optional `description` in place of `name`. Wall signs show the label large and the description small, corridors have no sign, and the elevator, stairs and map show the floor's label and description. Labels and names are in title case. A building may set the colors of its signs (`signColors`). `tools/upgrade-world.mjs` converts a version 2 blueprint or world once.
+- Reason: human feedback.
+- Impact on other modules / phases: every blueprint must be converted.
+
+## SCR-1741: one question bank, shared Access, Schedule and Sounds, simple names
+
+- Date / milestone: 2026-12-26, batch 2 world and blueprint formats
+- Status: implemented
+- Spec sections affected: doc 04, doc 05
+- Change: every world JSON file has a `simplename` for its tab. A question bank replaces the social question bank and takes the work talk prompts from the dialogue bank. Access, Schedule and Sounds have one file per world, with a scenario's differences under `scenarios`. NPCs no longer set a face, and a person no longer sets social capital ranges; both follow Reputation and the personality type. Dependencies buttons show what an element uses and what uses it. A test checks every shipped JSON file against its schema.
+- Reason: human feedback.
+- Impact on other modules / phases: worlds made for the old formats must be converted.
+
+## SCR-1750: one hint button, 4 hour cooldowns and new perks
+
+- Date / milestone: 2026-12-26, feedback batch 3.
+- Status: implemented.
+- Spec sections affected: 05 §2 (perks), §5 (hints), §14; 04 (`helpCooldownHours`); autoplay.
+- Change: the base hint and teleport cooldown is 4 game hours. Five perks are replaced under their
+  old ids (Errand Runner, Future Sight, Mastermind, Social Butterfly; Networker gains a teleport),
+  Thick Skin moves to tier 2, and others are retuned as in 05 §2. Every help control is one
+  lightbulb hint button. The character sheet drops the help status and shows Speed.
+- Reason: human feedback.
+- Impact on other modules / phases: no data format change. The maximum EP of a pool is 50 lower.
+
+## SCR-1751: tester codes in chat
+
+- Date / milestone: 2026-12-26, feedback batch 3.
+- Status: implemented.
+- Spec sections affected: 05 §5.
+- Change: `/epm`, `/win`, `/unl` and `/auto` typed in chat.
+- Reason: testers need max EP and a won scenario quickly (GitHub #352).
+- Impact on other modules / phases: runs with `/epm`, `/win` or `/unl` set no best PP.
+
+## SCR-1760: One minigame result screen and batch 4 minigame changes
+
+- Date / milestone: 2026-12-26, feedback batch 4
+- Status: implemented
+- Spec sections affected: doc 05 §7
+- Change: Every minigame and Sudoku ends on one result screen (performance, PP multiplier,
+  rewards), also in the World Editor's preview, which now plays the game's sounds. Coffee Run ends
+  at the first spill and scores the time survived. Cable Connect hands itself in and has a quarter
+  less time. Calendar Tetris has no Submit, is dragged by the block's middle and numbers no block.
+  Spot the Typo submits only with every mark used. Stapler Timing shows hearts and staples. Inbox
+  Sort shows a still mail card. The 4×4 Sudoku keypad is 3 × 2. Trivia and social answers sound
+  right or wrong. Games in a meeting no longer put the time bar over a control.
+- Reason: human feedback.
+- Impact on other modules / phases: none on file formats.
+
+## SCR-1770: map fog, the Directory, discovery EP and the Play table
+
+- Date / milestone: 2026-12-26, feedback batch 5.
+- Status: implemented.
+- Spec sections affected: 05 §2, §8, §12; 06 §3, §4, §6; 07 §8.
+- Change: a room is discovered once entered. The full map and its search show only discovered
+  rooms by name; a new floor pays 5 EP. People is now the Directory (R) and lists the people talked
+  with, the first talk paying 1 EP. The game map and Blueprint View have a zoom slider and a reset
+  button. The Play table has a simple and a detailed view with Play last and green.
+- Reason: human feedback.
+- Impact on other modules / phases: no data format change. Day snapshots also keep who was met. A
+  week can earn more EP; the pool's limit (the price of the offered perks) is unchanged.
+
+## SCR-1780: Only trivia and minigames can be abandoned; four task statuses
+
+- Date / milestone: 2026-12-26, feedback round, game UI
+- Status: implemented
+- Spec sections affected: 05 §4, §8
+- Change: talk and fetch tasks have no Abandon. A task's status reads Open, Done, Abandoned or
+  Declined; an expired task reads Abandoned. Epic headings fold. The faces' five steps run up to the
+  most Reputation the run can reach.
+- Reason: human's feedback.
+- Impact: auto play and saves are unchanged.
+
+## SCR-1781: Reputation is a bonus on the week's EP and PP
+
+- Date / milestone: 2026-12-26, feedback round, game UI
+- Status: implemented
+- Spec sections affected: 05 §9
+- Change: a passed week adds the final Reputation to EP and to PP before the ending's multiplier
+  (bonus objective EP included). The scorecard shows the Reputation and ending bonuses. A Challenge
+  has neither. Perk prices are unchanged. The day's scorecard has no Social capital section; Stats
+  has a row for each axis's daily change.
+- Reason: human's feedback.
+
+## SCR-1782: Exit, mail popup, calendar by day, and other popups
+
+- Date / milestone: 2026-12-26, feedback round, game UI
+- Status: implemented
+- Spec sections affected: 05 §1, §3, §4, §11, §13, §15
+- Change: the Menu ends with Exit (X), which always asks; Settings has no Quit. The mail icon opens
+  a popup with the unread count and Teleport to computer. The calendar's days are columns with the
+  details at the right. The stairs or elevator popup is titled by its kind. A teleport plays an
+  effect. The day's results have a sound each. The menu music player sits at the bottom center.
+- Reason: human's feedback.
+
+## SCR-1783: Auto play and hint buttons, and what auto play turns off
+
+- Date / milestone: 2026-12-26, feedback round, game UI
+- Status: implemented
+- Spec sections affected: 05 §13
+- Change: the two buttons sit at the right of the "<weekday> objectives" line; auto play is a robot
+  button and confirms in a popup. A run that used it shows a robot by EP and PP, "Auto play used" on
+  its save slots, and has no collectibles until restarted. A ready hint adds one Updates line.
+- Reason: human's feedback.
+
+## SCR-1790: World Editor feedback (batch 7)
+
+- Date / milestone: 2026-12-26
+- Status: implemented-pending-spec (spec docs updated in the same PR)
+- Spec sections affected: docs/spec/06 §4 and §5, docs/spec/04 (music and sound), world-map.md,
+  audio bank schema
+- Change: View, Test, Play and Create from AI are off while anything is unsaved; Discard changes is
+  held. The room test button reads "Play from (room id)" and is green like Play, and leaving a run
+  started from the editor returns to the Blueprint Test tab. Refresh shows only for a folder on
+  disk, at the top right. The Assets tab is named Objects and its GLB view is Preview. The editor
+  no longer adds model, picture or sound files. A listed sound whose file is missing is an error.
+  The editor's Help has searchable sections. The minigame preview has one level dropdown. The
+  computer's AI Chat answers more vaguely and in the world's voice.
+- Reason: human feedback.
+- Impact on other modules / phases: a world that lists a sound without its file no longer saves or
+  loads. Create from AI for sounds now ends with "Add found sounds to the list".
+
+## SCR-1800: Video Game 1 has three rooms of three NPCs on each path
+
+- Date / milestone: 2026-12-26
+- Status: implemented-pending-spec (world design doc updated in the same PR)
+- Spec sections affected: none; docs/world-designs/challenge/
+- Change: the first Challenge world is renamed from "Video Game Trivia Challenge" to "Video Game 1"
+  (folder and ids unchanged, so PP records and unlocks stay). Each path grows from two rooms to
+  three, with three NPCs in each and a locked door between them, so a run holds 36 questions. The
+  miss limit stays at three.
+- Reason: human feedback.
+- Impact on other modules / phases: none in code. Later Challenge worlds copy this shape.
+
+## SCR-1801: Bigger Reputation swings for Winifred and Bea
+
+- Date / milestone: 2026-12-26
+- Status: implemented-pending-spec (world design doc updated in the same PR)
+- Spec sections affected: none; docs/world-designs/themed/topple-and-co.md
+- Change: in Topple & Co., both episodes, Winifred's work talk rewards and penalties are doubled and
+  Bea's are one and a half times what they were. Chances are unchanged.
+- Reason: human feedback.
+- Impact on other modules / phases: in Ep. 2, losing bold answers with both can now take Reputation
+  below the minimum of 17.

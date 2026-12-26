@@ -158,9 +158,8 @@ Auto drops to 30 while frames keep coming late.
 ## 10. Rendering styles
 
 The **Style** setting (Settings > Display) chooses how the world and the play screen are drawn:
-**Lifelike** (the default), **Comic**, **Pixel**, **Storybook**, **Sketch**, **Noir**, **Papercraft**,
-**Cyber** or **Toybox** (the first look; it goes once
-Lifelike has been checked on a phone). Switching while playing redraws the floor; the run, clock and position stay. World and
+**Lifelike** (the default), **Comic**, **Pixel**, **Storybook**, **Sketch**, **Noir**, **Papercraft**
+or **Cyber**. Switching while playing redraws the floor; the run, clock and position stay. World and
 scenario files know nothing about styles. A style changes looks only: same floor plan, collision,
 speeds, timers, words and meanings (lock and connector colors), and world colors keep their hue.
 
@@ -185,3 +184,8 @@ vignette; meaning colors (lock frames, connectors, labels, marks) are drawn unsh
 Papercraft: grainy card with cut edges and soft drop shadows, people as flat cut-outs facing the
 camera. Cyber: night surfaces with neon seams, runners with glowing visors, bloom on Medium and High.
 On Low, Comic, Sketch, Noir, Papercraft, Storybook and Cyber drop their drawing pass.
+
+Every style's interface has a light and a dark palette (following the device), one typeface and one
+panel border width, so changing style never moves or resizes anything; the chat window wears it too.
+World labels keep the style's own face, sized to the same width. Floors stay quieter and darker than
+what stands on them.

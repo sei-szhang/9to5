@@ -12,7 +12,6 @@ import {
   PIXEL_SKIN,
   SKETCH_SKIN,
   STORYBOOK_SKIN,
-  TOYBOX_SKIN,
   type Skin,
 } from "./skin";
 
@@ -25,7 +24,6 @@ const SKINS: Readonly<Record<StyleId, Skin>> = {
   noir: NOIR_SKIN,
   papercraft: PAPERCRAFT_SKIN,
   cyber: CYBER_SKIN,
-  toybox: TOYBOX_SKIN,
 };
 
 let current: StyleId = "lifelike";

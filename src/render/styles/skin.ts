@@ -50,26 +50,6 @@ export interface Skin {
     "arrow" | "ring" | "wedge" | "blocks" | "rune" | "scribble" | "spot" | "fold" | "hex";
 }
 
-/** The bright, rounded-box look the game started with. */
-export const TOYBOX_SKIN: Skin = {
-  font: "system-ui, sans-serif",
-  textScale: 1,
-  badge: {
-    kind: { ambient: "#3D4652", conversation: "#2E6B57", task: "#8A5A14", meeting: "#5E35B1" },
-    ink: "#ffffff",
-    plate: "rgba(20, 24, 30, 0.78)",
-    plateInk: "#ffffff",
-    radius: 10,
-    plateRadius: 8,
-  },
-  speech: { fill: "#ffffff", ink: "#1b1f27", radius: 12 },
-  sign: { board: "#2b2f36", text: "#ffffff", radius: 0 },
-  connector: { fill: "#14213D", ink: "#FFFFFF", square: false },
-  mark: { quest: "#FFC21C", computer: "#4FD8FF", rim: "#14213D" },
-  knob: { color: "#d9b95c", lever: false },
-  marker: "arrow",
-};
-
 /** The default: restrained plates, brushed metal, plain lettering. */
 export const LIFELIKE_SKIN: Skin = {
   font: '"9to5 Inter", system-ui, sans-serif',
@@ -119,7 +99,7 @@ export const COMIC_SKIN: Skin = {
 /** A 16-bit console: navy boxes, square corners, a bitmap face. */
 export const PIXEL_SKIN: Skin = {
   font: '"9to5 Pixel", monospace',
-  textScale: 0.62,
+  textScale: 0.52,
   badge: {
     kind: { ambient: "#20243a", conversation: "#1f5c46", task: "#7a4a0c", meeting: "#4a2a8c" },
     ink: "#ffe25a",
@@ -140,7 +120,7 @@ export const PIXEL_SKIN: Skin = {
 /** A fantasy tale: parchment, brown ink, brass and gem light. */
 export const STORYBOOK_SKIN: Skin = {
   font: '"9to5 Cinzel", serif',
-  textScale: 0.95,
+  textScale: 0.86,
   badge: {
     kind: { ambient: "#efddb0", conversation: "#bfe0b0", task: "#f2cf7a", meeting: "#d7c2f0" },
     ink: "#3a2410",
@@ -161,7 +141,7 @@ export const STORYBOOK_SKIN: Skin = {
 /** A pencil drawing on ruled paper, marked up in red and blue. */
 export const SKETCH_SKIN: Skin = {
   font: '"9to5 Hand", cursive',
-  textScale: 1.15,
+  textScale: 1.35,
   badge: {
     kind: { ambient: "#fffef8", conversation: "#dff0d8", task: "#ffe3c2", meeting: "#e4dcf7" },
     ink: "#1d3f9e",
@@ -182,7 +162,7 @@ export const SKETCH_SKIN: Skin = {
 /** A detective film: black, bone white and one red. */
 export const NOIR_SKIN: Skin = {
   font: '"9to5 Typewriter", serif',
-  textScale: 0.95,
+  textScale: 0.96,
   badge: {
     kind: { ambient: "#0b0b0b", conversation: "#0b0b0b", task: "#0b0b0b", meeting: "#0b0b0b" },
     ink: "#eeeeee",
@@ -203,7 +183,7 @@ export const NOIR_SKIN: Skin = {
 /** Cut and folded card stock. */
 export const PAPERCRAFT_SKIN: Skin = {
   font: '"9to5 Round", system-ui, sans-serif',
-  textScale: 1,
+  textScale: 1.08,
   badge: {
     kind: { ambient: "#ffd6a5", conversation: "#9fe0b8", task: "#ffb59a", meeting: "#cdbdf2" },
     ink: "#4a3426",
@@ -223,7 +203,7 @@ export const PAPERCRAFT_SKIN: Skin = {
 /** A neon night: dark glass, light seams, hexagons. */
 export const CYBER_SKIN: Skin = {
   font: '"9to5 Orbit", sans-serif',
-  textScale: 0.85,
+  textScale: 0.87,
   badge: {
     kind: { ambient: "#1a0a33", conversation: "#0d2a24", task: "#2e0a3a", meeting: "#0a2240" },
     ink: "#ffffff",

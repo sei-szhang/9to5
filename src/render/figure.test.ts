@@ -2,30 +2,23 @@ import { describe, expect, it } from "vitest";
 import * as THREE from "three";
 import { BOTTOMS, FACES, lookParams, MOODS, resolveLook, TOPS } from "../core";
 import { Character } from "./character";
-import { buildFigure } from "./figure";
-
-const meshes = (root: THREE.Object3D): THREE.Mesh[] => {
-  const out: THREE.Mesh[] = [];
-  root.traverse((o) => {
-    if (o instanceof THREE.Mesh) out.push(o as THREE.Mesh);
-  });
-  return out;
-};
+import { buildLifelikeFigure } from "./styles/lifelike-figure";
 
 describe("figure", () => {
-  it("builds every clothing kind and face as six meshes, about 1.75 m tall", () => {
+  it("builds every clothing kind and face, a little under 2 m tall", () => {
     for (const top of TOPS)
       for (const bottom of BOTTOMS)
         for (const face of FACES)
           for (const hair of [true, false]) {
-            const figure = buildFigure(lookParams(resolveLook({ top, bottom, face, hair })));
+            const look = lookParams(resolveLook({ top, bottom, face, hair }));
+            const figure = buildLifelikeFigure(look);
             const group = new THREE.Group().add(...figure.parts);
             group.updateMatrixWorld(true);
             const size = new THREE.Box3().setFromObject(group);
-            expect(meshes(group)).toHaveLength(6);
+            expect(figure.limbs).toHaveLength(4);
             expect(size.min.y).toBeCloseTo(0, 1);
             expect(size.max.y).toBeGreaterThan(1.7);
-            expect(size.max.y).toBeLessThan(1.82);
+            expect(size.max.y).toBeLessThan(2);
           }
   });
 
@@ -41,14 +34,14 @@ describe("figure", () => {
 });
 
 describe("the player's face (SCR-1470)", () => {
-  it("redraws the head for each mood and keeps six meshes", () => {
-    const figure = buildFigure(lookParams(resolveLook({})), "neutral");
+  it("redraws the head for each mood", () => {
+    const figure = buildLifelikeFigure(lookParams(resolveLook({})), "neutral");
     const head = figure.parts[1] as THREE.Mesh;
-    const counts = MOODS.map((mood) => {
+    const seen = MOODS.map((mood) => {
       figure.setMood(mood);
       expect(figure.parts).toHaveLength(6);
-      return head.geometry.getAttribute("position").count;
+      return Array.from(head.geometry.getAttribute("position").array).join(",");
     });
-    expect(new Set(counts).size).toBe(MOODS.length);
+    expect(new Set(seen).size).toBe(MOODS.length);
   });
 });

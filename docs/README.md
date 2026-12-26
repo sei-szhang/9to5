@@ -45,6 +45,8 @@ Read in this order.
 screen, how they are built and what they leave out.
 [Interaction panel](architecture/interaction-panel.md): how talking to people and using objects
 looks, and what was decided.
+[Visual editors](architecture/visual-editors.md): proposal for editing world files visually; not
+built.
 
 Decision records:
 

@@ -21,7 +21,6 @@ export const STYLE_IDS = [
   "noir",
   "papercraft",
   "cyber",
-  "toybox",
 ] as const;
 /** A rendering style. */
 export type StyleId = (typeof STYLE_IDS)[number];
@@ -110,7 +109,7 @@ export const settingsSchema = z.object({
     .object({
       quality: z.enum(GRAPHICS_QUALITIES).default("medium"),
       /** How the world and the play screen are drawn. World files know nothing about it. */
-      style: z.enum(STYLE_IDS).default("lifelike"),
+      style: z.enum(STYLE_IDS).default("lifelike").catch("lifelike"),
       lowWalls: z.boolean().default(false),
       minimap: z.boolean().default(true),
       /** Camera turn speed multiplier for drags. */

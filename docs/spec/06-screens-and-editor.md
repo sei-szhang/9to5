@@ -27,7 +27,7 @@ shorter one, a phone or a touch screen the player sits in the page.
 Edits are a draft until **Save settings**; **Discard changes** and a confirmed **Restore defaults**
 (open tab). The running game shows the draft's display settings at once; closing the dialog without
 saving goes back to the saved ones. Tabs, in order: **Saves** and **Controls** (in a run),
-**Display** (quality with a line describing each preset, style Lifelike, Comic, Pixel or Toybox, low walls, camera turn speed,
+**Display** (quality with a line describing each preset, style one of eight with Lifelike, the default, in color, low walls, camera turn speed,
 frame rate limit Off, 60, 30 or Auto, performance stats), **UI** (in a run only: the master UI scale and one per area of the screen), **Audio** (mute and volumes), **LLM API** (endpoint, key masked, model dropdown from
 **Get models** or typed, timeout, enable, Test connection), **Game** (game speed slider with
 five steps from Very slow to Very fast, default Normal; also usable in a run), **Log** (in a run; level filter, Copy, Export) and

@@ -1,0 +1,692 @@
+/*
+ * The interface of each rendering style, on the play screen and its windows only: the attribute is
+ * set while a game is on screen, so the main menu and editor keep their own look. Each style has a
+ * light and a dark palette and follows the device. Every style uses one typeface and one panel
+ * border width, so changing style never moves or resizes anything.
+ */
+:root:root[data-style="lifelike"] {
+  --font-body: "9to5 Inter", system-ui, sans-serif;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --panel-line: rgb(128 134 146 / 35%);
+  --panel-radius: 16px;
+  --panel-shadow: 0 4px 14px rgb(0 0 0 / 30%);
+  --color-paper: #15171c;
+  --color-surface: #1c1f25;
+  --color-surface-sunken: #262a32;
+  --color-line: #3d424c;
+  --color-line-strong: #555c69;
+  --color-ink: #f2f4f7;
+  --color-ink-muted: #aab1bd;
+  --color-accent: #8fb8ff;
+  --color-accent-ink: #15171c;
+  --color-accent-soft: #262f42;
+  --color-button-ink: #f2f4f7;
+  --color-control: #262a32;
+  --color-control-line: #555c69;
+  --color-heading: #f2f4f7;
+  --color-ok: #6cc68f;
+  --color-ok-soft: #1b2d22;
+  --color-warn: #e3b55b;
+  --color-warn-soft: #33290f;
+  --color-danger: #ff7a8c;
+  --color-danger-soft: #3a1a20;
+  --panel-bg: rgb(18 20 26 / 72%);
+  --chat-bg: rgb(18 20 26 / 82%);
+  --chat-you: #ffe08a;
+  --chat-npc: #bfe6ff;
+  --chat-system: #ff9fb0;
+  --chat-note: #8ecbff;
+  --chat-update: #a8f0ac;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:root[data-style="lifelike"] {
+    --color-paper: #f4f5f7;
+    --color-surface: #ffffff;
+    --color-surface-sunken: #e9ebef;
+    --color-line: #cfd4dc;
+    --color-line-strong: #9aa2b0;
+    --color-ink: #171a20;
+    --color-ink-muted: #525a68;
+    --color-accent: #2456b8;
+    --color-accent-ink: #ffffff;
+    --color-accent-soft: #dbe7fb;
+    --color-button-ink: #171a20;
+    --color-control: #eef1f6;
+    --color-control-line: #9aa2b0;
+    --color-heading: #171a20;
+    --color-ok: #2e7d4f;
+    --color-ok-soft: #e3f2e8;
+    --color-warn: #8a5a00;
+    --color-warn-soft: #fdf0d5;
+    --color-danger: #b3132b;
+    --color-danger-soft: #fde4e8;
+    --panel-bg: rgb(255 255 255 / 84%);
+    --chat-bg: rgb(255 255 255 / 90%);
+    --chat-you: #7a4d00;
+    --chat-npc: #0b4a75;
+    --chat-system: #a3162f;
+    --chat-note: #0b5cad;
+    --chat-update: #1d6b2a;
+    color-scheme: light;
+  }
+}
+
+:root:root[data-style="comic"] {
+  --font-body: "9to5 Inter", system-ui, sans-serif;
+  --radius-sm: 14px;
+  --radius-md: 14px;
+  --panel-line: var(--color-line);
+  --panel-radius: 6px 16px 8px 14px;
+  --panel-shadow: 3px 3px 0 var(--color-line);
+  --color-paper: #fffdf2;
+  --color-surface: #fffdf2;
+  --color-surface-sunken: #ffef9c;
+  --color-line: #111111;
+  --color-line-strong: #111111;
+  --color-ink: #111111;
+  --color-ink-muted: #333333;
+  --color-accent: #b3132b;
+  --color-accent-ink: #fffdf2;
+  --color-accent-soft: #ffef9c;
+  --color-button-ink: #111111;
+  --color-control: #ffef9c;
+  --color-control-line: #111111;
+  --color-heading: #111111;
+  --color-ok: #2e7d4f;
+  --color-ok-soft: #e3f2e8;
+  --color-warn: #8a5a00;
+  --color-warn-soft: #fdf0d5;
+  --color-danger: #b3132b;
+  --color-danger-soft: #fde4e8;
+  --panel-bg: #fffdf2;
+  --chat-bg: #fffdf2;
+  --chat-you: #7a4d00;
+  --chat-npc: #0b4a75;
+  --chat-system: #a3162f;
+  --chat-note: #0b5cad;
+  --chat-update: #1d6b2a;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:root[data-style="comic"] {
+    --color-paper: #1a1a22;
+    --color-surface: #23232e;
+    --color-surface-sunken: #33334a;
+    --color-line: #f5f5f0;
+    --color-line-strong: #f5f5f0;
+    --color-ink: #ffffff;
+    --color-ink-muted: #cfcfe0;
+    --color-accent: #ffd93b;
+    --color-accent-ink: #111111;
+    --color-accent-soft: #33334a;
+    --color-button-ink: #ffffff;
+    --color-control: #33334a;
+    --color-control-line: #f5f5f0;
+    --color-heading: #ffffff;
+    --color-ok: #6cc68f;
+    --color-ok-soft: #1b2d22;
+    --color-warn: #e3b55b;
+    --color-warn-soft: #33290f;
+    --color-danger: #ff7a8c;
+    --color-danger-soft: #3a1a20;
+    --panel-bg: #23232e;
+    --chat-bg: #23232e;
+    --chat-you: #ffe08a;
+    --chat-npc: #bfe6ff;
+    --chat-system: #ff9fb0;
+    --chat-note: #8ecbff;
+    --chat-update: #a8f0ac;
+    color-scheme: dark;
+  }
+}
+
+:root:root[data-style="pixel"] {
+  --font-body: "9to5 Inter", system-ui, sans-serif;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --panel-line: var(--color-line);
+  --panel-radius: 0;
+  --panel-shadow: 0 0 0 3px var(--color-surface-sunken);
+  --color-paper: #2b3252;
+  --color-surface: #2b3252;
+  --color-surface-sunken: #1d2240;
+  --color-line: #f4f4f4;
+  --color-line-strong: #f4f4f4;
+  --color-ink: #ffffff;
+  --color-ink-muted: #b9c0e0;
+  --color-accent: #ffe25a;
+  --color-accent-ink: #14162a;
+  --color-accent-soft: #1d2240;
+  --color-button-ink: #ffffff;
+  --color-control: #1d2240;
+  --color-control-line: #f4f4f4;
+  --color-heading: #ffffff;
+  --color-ok: #6cc68f;
+  --color-ok-soft: #1b2d22;
+  --color-warn: #e3b55b;
+  --color-warn-soft: #33290f;
+  --color-danger: #ff7a8c;
+  --color-danger-soft: #3a1a20;
+  --panel-bg: #2b3252;
+  --chat-bg: #2b3252;
+  --chat-you: #ffe08a;
+  --chat-npc: #bfe6ff;
+  --chat-system: #ff9fb0;
+  --chat-note: #8ecbff;
+  --chat-update: #a8f0ac;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:root[data-style="pixel"] {
+    --color-paper: #e8e4d8;
+    --color-surface: #f4f1e6;
+    --color-surface-sunken: #d9d4c2;
+    --color-line: #2b3252;
+    --color-line-strong: #2b3252;
+    --color-ink: #14162a;
+    --color-ink-muted: #444a6a;
+    --color-accent: #a3202a;
+    --color-accent-ink: #ffffff;
+    --color-accent-soft: #ffe9a0;
+    --color-button-ink: #14162a;
+    --color-control: #ded9c6;
+    --color-control-line: #2b3252;
+    --color-heading: #14162a;
+    --color-ok: #2e7d4f;
+    --color-ok-soft: #e3f2e8;
+    --color-warn: #8a5a00;
+    --color-warn-soft: #fdf0d5;
+    --color-danger: #b3132b;
+    --color-danger-soft: #fde4e8;
+    --panel-bg: #f4f1e6;
+    --chat-bg: #f4f1e6;
+    --chat-you: #7a4d00;
+    --chat-npc: #0b4a75;
+    --chat-system: #a3162f;
+    --chat-note: #0b5cad;
+    --chat-update: #1d6b2a;
+    color-scheme: light;
+  }
+}
+
+:root:root[data-style="storybook"] {
+  --font-body: "9to5 Inter", system-ui, sans-serif;
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --panel-line: #8a6a2a;
+  --panel-radius: 3px;
+  --panel-shadow: 0 0 0 3px #3a2410;
+  --color-paper: #e9d3a0;
+  --color-surface: #efddb0;
+  --color-surface-sunken: #d9c08a;
+  --color-line: #6b4a1f;
+  --color-line-strong: #6b4a1f;
+  --color-ink: #3a2410;
+  --color-ink-muted: #5c3f17;
+  --color-accent: #7a2f2f;
+  --color-accent-ink: #f6e8c4;
+  --color-accent-soft: #d9c08a;
+  --color-button-ink: #3a2410;
+  --color-control: #d9c08a;
+  --color-control-line: #6b4a1f;
+  --color-heading: #3a2410;
+  --color-ok: #2e7d4f;
+  --color-ok-soft: #e3f2e8;
+  --color-warn: #8a5a00;
+  --color-warn-soft: #fdf0d5;
+  --color-danger: #b3132b;
+  --color-danger-soft: #fde4e8;
+  --panel-bg: radial-gradient(ellipse at center, #f6e8c4 40%, #cfae70);
+  --chat-bg: #efddb0;
+  --chat-you: #7a4d00;
+  --chat-npc: #0b4a75;
+  --chat-system: #a3162f;
+  --chat-note: #0b5cad;
+  --chat-update: #1d6b2a;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:root[data-style="storybook"] {
+    --color-paper: #24170d;
+    --color-surface: #2e1f12;
+    --color-surface-sunken: #3b2a18;
+    --color-line: #c9a14a;
+    --color-line-strong: #c9a14a;
+    --color-ink: #f6e8c4;
+    --color-ink-muted: #d8bd85;
+    --color-accent: #f2cf7a;
+    --color-accent-ink: #2a1406;
+    --color-accent-soft: #4a3418;
+    --color-button-ink: #f6e8c4;
+    --color-control: #3b2a18;
+    --color-control-line: #c9a14a;
+    --color-heading: #f6e8c4;
+    --color-ok: #6cc68f;
+    --color-ok-soft: #1b2d22;
+    --color-warn: #e3b55b;
+    --color-warn-soft: #33290f;
+    --color-danger: #ff7a8c;
+    --color-danger-soft: #3a1a20;
+    --panel-bg: radial-gradient(ellipse at center, #3b2a18 40%, #24170d);
+    --chat-bg: #2e1f12;
+    --chat-you: #ffe08a;
+    --chat-npc: #bfe6ff;
+    --chat-system: #ff9fb0;
+    --chat-note: #8ecbff;
+    --chat-update: #a8f0ac;
+    color-scheme: dark;
+  }
+}
+
+:root:root[data-style="sketch"] {
+  --font-body: "9to5 Inter", system-ui, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 6px;
+  --panel-line: var(--color-line);
+  --panel-radius: 255px 14px 225px 14px / 14px 225px 14px 255px;
+  --panel-shadow: 2px 2px 0 rgb(0 0 0 / 30%);
+  --color-paper: #fbf8ee;
+  --color-surface: #fffef8;
+  --color-surface-sunken: #f1ecdc;
+  --color-line: #2a2a33;
+  --color-line-strong: #2a2a33;
+  --color-ink: #222222;
+  --color-ink-muted: #555560;
+  --color-accent: #1d3f9e;
+  --color-accent-ink: #fffef8;
+  --color-accent-soft: #e8e3d2;
+  --color-button-ink: #222222;
+  --color-control: #f1ecdc;
+  --color-control-line: #2a2a33;
+  --color-heading: #222222;
+  --color-ok: #2e7d4f;
+  --color-ok-soft: #e3f2e8;
+  --color-warn: #8a5a00;
+  --color-warn-soft: #fdf0d5;
+  --color-danger: #b3132b;
+  --color-danger-soft: #fde4e8;
+  --panel-bg: repeating-linear-gradient(#fffef8 0 23px, #cfe0ee 23px 24px);
+  --chat-bg: #fffef8;
+  --chat-you: #7a4d00;
+  --chat-npc: #0b4a75;
+  --chat-system: #a3162f;
+  --chat-note: #0b5cad;
+  --chat-update: #1d6b2a;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:root[data-style="sketch"] {
+    --color-paper: #1f2a2a;
+    --color-surface: #25302f;
+    --color-surface-sunken: #2e3b39;
+    --color-line: #e8e6da;
+    --color-line-strong: #e8e6da;
+    --color-ink: #f2efe2;
+    --color-ink-muted: #bcc2b8;
+    --color-accent: #9fc0ff;
+    --color-accent-ink: #14202a;
+    --color-accent-soft: #34423f;
+    --color-button-ink: #f2efe2;
+    --color-control: #2e3b39;
+    --color-control-line: #e8e6da;
+    --color-heading: #f2efe2;
+    --color-ok: #6cc68f;
+    --color-ok-soft: #1b2d22;
+    --color-warn: #e3b55b;
+    --color-warn-soft: #33290f;
+    --color-danger: #ff7a8c;
+    --color-danger-soft: #3a1a20;
+    --panel-bg: repeating-linear-gradient(#25302f 0 23px, #3d4f55 23px 24px);
+    --chat-bg: #25302f;
+    --chat-you: #ffe08a;
+    --chat-npc: #bfe6ff;
+    --chat-system: #ff9fb0;
+    --chat-note: #8ecbff;
+    --chat-update: #a8f0ac;
+    color-scheme: dark;
+  }
+}
+
+:root:root[data-style="noir"] {
+  --font-body: "9to5 Inter", system-ui, sans-serif;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --panel-line: var(--color-line);
+  --panel-radius: 0;
+  --panel-shadow: 3px 3px 0 rgb(0 0 0 / 60%);
+  --color-paper: #0e0e0e;
+  --color-surface: #141414;
+  --color-surface-sunken: #222222;
+  --color-line: #d8d2c2;
+  --color-line-strong: #d8d2c2;
+  --color-ink: #ece6d6;
+  --color-ink-muted: #a8a294;
+  --color-accent: #ff3b47;
+  --color-accent-ink: #14060a;
+  --color-accent-soft: #222222;
+  --color-button-ink: #ece6d6;
+  --color-control: #222222;
+  --color-control-line: #d8d2c2;
+  --color-heading: #ece6d6;
+  --color-ok: #6cc68f;
+  --color-ok-soft: #1b2d22;
+  --color-warn: #e3b55b;
+  --color-warn-soft: #33290f;
+  --color-danger: #ff7a8c;
+  --color-danger-soft: #3a1a20;
+  --panel-bg: #141414;
+  --chat-bg: #141414;
+  --chat-you: #ffe08a;
+  --chat-npc: #bfe6ff;
+  --chat-system: #ff9fb0;
+  --chat-note: #8ecbff;
+  --chat-update: #a8f0ac;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:root[data-style="noir"] {
+    --color-paper: #ece6d6;
+    --color-surface: #f6f1e3;
+    --color-surface-sunken: #ded7c4;
+    --color-line: #141414;
+    --color-line-strong: #141414;
+    --color-ink: #141414;
+    --color-ink-muted: #4d4842;
+    --color-accent: #a30d17;
+    --color-accent-ink: #ffffff;
+    --color-accent-soft: #ded7c4;
+    --color-button-ink: #141414;
+    --color-control: #e4ddca;
+    --color-control-line: #141414;
+    --color-heading: #141414;
+    --color-ok: #2e7d4f;
+    --color-ok-soft: #e3f2e8;
+    --color-warn: #8a5a00;
+    --color-warn-soft: #fdf0d5;
+    --color-danger: #b3132b;
+    --color-danger-soft: #fde4e8;
+    --panel-bg: #f6f1e3;
+    --chat-bg: #f6f1e3;
+    --chat-you: #7a4d00;
+    --chat-npc: #0b4a75;
+    --chat-system: #a3162f;
+    --chat-note: #0b5cad;
+    --chat-update: #1d6b2a;
+    color-scheme: light;
+  }
+}
+
+:root:root[data-style="papercraft"] {
+  --font-body: "9to5 Inter", system-ui, sans-serif;
+  --radius-sm: 12px;
+  --radius-md: 12px;
+  --panel-line: var(--color-surface);
+  --panel-radius: 6px 18px;
+  --panel-shadow: -2px 2px 0 #8fc7b5, 0 4px 8px rgb(0 0 0 / 25%);
+  --color-paper: #fbf2e3;
+  --color-surface: #fffaf0;
+  --color-surface-sunken: #f3e2c6;
+  --color-line: #c9a577;
+  --color-line-strong: #c9a577;
+  --color-ink: #4a3426;
+  --color-ink-muted: #6e5442;
+  --color-accent: #a8462f;
+  --color-accent-ink: #fffaf0;
+  --color-accent-soft: #f3e2c6;
+  --color-button-ink: #4a3426;
+  --color-control: #f3e2c6;
+  --color-control-line: #c9a577;
+  --color-heading: #4a3426;
+  --color-ok: #2e7d4f;
+  --color-ok-soft: #e3f2e8;
+  --color-warn: #8a5a00;
+  --color-warn-soft: #fdf0d5;
+  --color-danger: #b3132b;
+  --color-danger-soft: #fde4e8;
+  --panel-bg: #fffaf0;
+  --chat-bg: #fffaf0;
+  --chat-you: #7a4d00;
+  --chat-npc: #0b4a75;
+  --chat-system: #a3162f;
+  --chat-note: #0b5cad;
+  --chat-update: #1d6b2a;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:root[data-style="papercraft"] {
+    --color-paper: #2b211b;
+    --color-surface: #362a22;
+    --color-surface-sunken: #43352a;
+    --color-line: #9a7a54;
+    --color-line-strong: #9a7a54;
+    --color-ink: #fbeedb;
+    --color-ink-muted: #cdb595;
+    --color-accent: #ff8a65;
+    --color-accent-ink: #2b211b;
+    --color-accent-soft: #4a3a2c;
+    --color-button-ink: #fbeedb;
+    --color-control: #43352a;
+    --color-control-line: #9a7a54;
+    --color-heading: #fbeedb;
+    --color-ok: #6cc68f;
+    --color-ok-soft: #1b2d22;
+    --color-warn: #e3b55b;
+    --color-warn-soft: #33290f;
+    --color-danger: #ff7a8c;
+    --color-danger-soft: #3a1a20;
+    --panel-bg: #362a22;
+    --chat-bg: #362a22;
+    --chat-you: #ffe08a;
+    --chat-npc: #bfe6ff;
+    --chat-system: #ff9fb0;
+    --chat-note: #8ecbff;
+    --chat-update: #a8f0ac;
+    color-scheme: dark;
+  }
+}
+
+:root:root[data-style="cyber"] {
+  --font-body: "9to5 Inter", system-ui, sans-serif;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --panel-line: var(--color-line);
+  --panel-radius: 2px;
+  --panel-shadow: 0 0 8px rgb(255 63 208 / 35%);
+  --color-paper: #12082a;
+  --color-surface: #160a30;
+  --color-surface-sunken: #26124a;
+  --color-line: #6b3fb8;
+  --color-line-strong: #6b3fb8;
+  --color-ink: #f4ecff;
+  --color-ink-muted: #b9a4e6;
+  --color-accent: #ff3fd0;
+  --color-accent-ink: #14062a;
+  --color-accent-soft: #26124a;
+  --color-button-ink: #f4ecff;
+  --color-control: #26124a;
+  --color-control-line: #6b3fb8;
+  --color-heading: #f4ecff;
+  --color-ok: #6cc68f;
+  --color-ok-soft: #1b2d22;
+  --color-warn: #e3b55b;
+  --color-warn-soft: #33290f;
+  --color-danger: #ff7a8c;
+  --color-danger-soft: #3a1a20;
+  --panel-bg: linear-gradient(135deg, rgb(38 14 72 / 92%), rgb(10 6 30 / 92%));
+  --chat-bg: #160a30;
+  --chat-you: #ffe08a;
+  --chat-npc: #bfe6ff;
+  --chat-system: #ff9fb0;
+  --chat-note: #8ecbff;
+  --chat-update: #a8f0ac;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:root[data-style="cyber"] {
+    --color-paper: #f2ecff;
+    --color-surface: #ffffff;
+    --color-surface-sunken: #e6dcfb;
+    --color-line: #7b4dff;
+    --color-line-strong: #7b4dff;
+    --color-ink: #1b0d38;
+    --color-ink-muted: #4d3d7a;
+    --color-accent: #a00f7e;
+    --color-accent-ink: #ffffff;
+    --color-accent-soft: #efdcff;
+    --color-button-ink: #1b0d38;
+    --color-control: #ece4fd;
+    --color-control-line: #7b4dff;
+    --color-heading: #1b0d38;
+    --color-ok: #2e7d4f;
+    --color-ok-soft: #e3f2e8;
+    --color-warn: #8a5a00;
+    --color-warn-soft: #fdf0d5;
+    --color-danger: #b3132b;
+    --color-danger-soft: #fde4e8;
+    --panel-bg: linear-gradient(135deg, #ffffff, #ece4fd);
+    --chat-bg: #ffffff;
+    --chat-you: #7a4d00;
+    --chat-npc: #0b4a75;
+    --chat-system: #a3162f;
+    --chat-note: #0b5cad;
+    --chat-update: #1d6b2a;
+    color-scheme: light;
+  }
+}
+
+:root[data-style] :is(.play, [role="dialog"]) {
+  font-family: var(--font-body);
+}
+
+:root[data-style]
+  :is(
+    .characterhud__stats,
+    .characterhud__character,
+    .tracker,
+    .play__minimap-frame,
+    .play__clock
+  ) {
+  background: var(--panel-bg);
+  border: 2px solid var(--panel-line);
+  border-radius: var(--panel-radius);
+  box-shadow: var(--panel-shadow);
+  color: var(--color-ink);
+}
+
+:root[data-style] :is(.characterhud__stats, .tracker, .play__clock) * {
+  color: var(--color-ink);
+  text-shadow: none;
+}
+
+:root[data-style] :is(.play__floor, .play__room) {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  text-shadow: none;
+}
+
+:root[data-style] .chatwin {
+  background: var(--chat-bg);
+  border: 2px solid var(--panel-line);
+  color: var(--color-ink);
+}
+
+:root[data-style] .chatwin__bar {
+  border-bottom-color: var(--color-line);
+}
+
+:root[data-style] :is(.chatwin__tab, .chatwin__pin, .chatwin__close, .chatwin__time) {
+  color: var(--color-ink-muted);
+}
+
+:root[data-style] .chatwin__tab.is-on {
+  color: var(--color-ink);
+}
+
+:root[data-style] .chatwin__input input {
+  background: var(--color-surface-sunken);
+  border-top-color: var(--color-line);
+  color: var(--color-ink);
+}
+
+:root[data-style] .chat__line--you {
+  color: var(--chat-you);
+}
+
+:root[data-style] .chat__line--npc {
+  color: var(--chat-npc);
+}
+
+:root[data-style] .chat__line--system {
+  color: var(--chat-system);
+}
+
+:root[data-style]
+  :is(
+    .chat__line--notifications,
+    .chatwin__tab--notifications,
+    .chatwin__tab--notifications.is-on
+  ) {
+  color: var(--chat-note);
+}
+
+:root[data-style] :is(.chat__line--updates, .chatwin__tab--updates, .chatwin__tab--updates.is-on) {
+  color: var(--chat-update);
+}
+
+:root[data-style="lifelike"]
+  :is(
+    .characterhud__stats,
+    .characterhud__character,
+    .tracker,
+    .play__minimap-frame,
+    .play__clock
+  ) {
+  backdrop-filter: blur(16px);
+}
+
+:root[data-style="lifelike"] .play__minimap {
+  filter: grayscale(0.7) brightness(0.95);
+}
+
+:root[data-style="comic"] .play__minimap {
+  filter: saturate(1.7) contrast(1.25);
+}
+
+:root[data-style="pixel"] .play__minimap {
+  image-rendering: pixelated;
+  filter: saturate(1.4) contrast(1.2);
+}
+
+:root[data-style="storybook"] .play__minimap {
+  filter: sepia(0.85) contrast(1.1);
+}
+
+:root[data-style="sketch"] .play__minimap {
+  filter: grayscale(0.8) contrast(1.4) sepia(0.2);
+}
+
+:root[data-style="noir"] .play__minimap {
+  filter: grayscale(1) contrast(1.5);
+}
+
+:root[data-style="papercraft"] .play__minimap {
+  filter: saturate(0.8) sepia(0.25);
+}
+
+:root[data-style="noir"] .play__clock-fill {
+  background: #e0121f;
+}
+
+:root[data-style="cyber"] .play__clock-fill {
+  background: linear-gradient(90deg, #27e8ff, #ff3fd0);
+}

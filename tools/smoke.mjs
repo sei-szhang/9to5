@@ -86,7 +86,7 @@ try {
 
   await begin("play lobby");
   await page.locator('a[href="#/play"]').first().click();
-  // The list starts on Themed; the worlds used here are test ones.
+  // The list starts on Story; the worlds used here are test ones.
   await page.getByRole("button", { name: "Test", exact: true }).click();
   await page.getByText("Full World Test").first().waitFor({ timeout: TIMEOUT });
   await shot("2-play-lobby");

@@ -8,11 +8,11 @@
 
 ## The idea
 
-A themed world is about a week in an office. A **Challenge** world is for a player who wants the test
+A story world is about a week in an office. A **Challenge** world is for a player who wants the test
 without the office: no real workplace, little story, and nothing to help you. You get through it or
 you do not, in one short sitting.
 
-| Themed world                           | Challenge world                         |
+| Story world                            | Challenge world                         |
 | -------------------------------------- | --------------------------------------- |
 | A workplace and a story                | Paths of rooms                          |
 | A five-day week                        | One sitting                             |

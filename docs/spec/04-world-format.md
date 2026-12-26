@@ -31,11 +31,11 @@ The `.world` package sits above the sections and lists their files. The folder n
 ```
 content/
   test/<name>/     shipped worlds that try and test features (read-only in the app)
-  themed/<name>/  shipped worlds made to be played (read-only in the app)
+  story/<name>/  shipped worlds made to be played (read-only in the app)
   user/<name>/     your own worlds (git-ignored)
 ```
 
-`content/` holds only those four folders, one for each list filter (Test, Themed, Challenge, User), and each holds nothing but world folders (and a README). Shipped worlds have the id `preset/<name>` in any of the shipped folders, so links and progress survive a move between them. A world
+`content/` holds only those four folders, one for each list filter (Test, Story, Challenge, User), and each holds nothing but world folders (and a README). Shipped worlds have the id `preset/<name>` in any of the shipped folders, so links and progress survive a move between them. A world
 folder looks like this:
 
 ```

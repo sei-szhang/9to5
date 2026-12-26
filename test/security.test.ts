@@ -79,7 +79,7 @@ describe("World files from other people (SCR-1360)", () => {
   });
 
   it("accepts every shipped model", () => {
-    for (const list of ["content/test", "content/themed", "src/game/props"]) {
+    for (const list of ["content/test", "content/story", "src/game/props"]) {
       for (const name of readdirSync(list, { recursive: true, encoding: "utf8" })) {
         if (name.endsWith(".glb"))
           expect(glbProblem(new Uint8Array(readFileSync(`${list}/${name}`))), name).toBeUndefined();

@@ -58,7 +58,7 @@ worlds and contributions, not license terms.
 | ID | Requirement |
 |---|---|
 | FR-PLY-01 | A table of worlds: name and description, source, location (local file or browser cache), floors, **Blueprint** (present or missing), **Manifest** and **Library** (have/possible elements), Play, Completion (%, [05 §2](05-gameplay.md)), EP bank, settings (reset scores). On narrow screens each row is a card. |
-| FR-PLY-02 | Filters **All**, **Test**, **Themed** (default), **Challenge**, **User**. The folder decides: `content/test/`, `content/themed/`, `content/challenge/` or the player's own `content/user/`. |
+| FR-PLY-02 | Filters **All**, **Test**, **Story** (default), **Challenge**, **User**. The folder decides: `content/test/`, `content/story/`, `content/challenge/` or the player's own `content/user/`. |
 | FR-PLY-03 | **New** marks a world never played; **Updated** marks one whose `modified` is later than the last play. |
 | FR-PLY-04 | **Play** opens a start popup with a character picker and a scenario picker, each with a random choice only where there is more than one to pick from (title, start room, record, difficulty, then background, goal and role, starting values of the pair and each day's objectives as bars). **Random play** picks a random world with scenarios from the filtered list and opens its popup on "Random scenario" (or the only open scenario). A `?scenario=` link starts directly. A blueprint-only world starts directly and is walkable. |
 | FR-PLY-05 | **Connect content/user folder** (File System Access) or browser storage, with a status line saying which is used. **Refresh** and **Change folder**. |
@@ -112,7 +112,7 @@ worlds and contributions, not license terms.
 | FR-SCN-04 | **Create from AI** on every element and on the whole world: a downloadable spec zip and copyable instructions. |
 | FR-SCN-05 | Saving refuses a world with any broken reference. |
 | FR-SCN-06 | The bundled **Full World Test** samples every property and enum value of every schema; a test enforces it. |
-| FR-SCN-07 | Built-in worlds have the id `preset/<name>` in `content/test/`, `content/themed/` or `content/challenge/`; a name is used in only one of them. |
+| FR-SCN-07 | Built-in worlds have the id `preset/<name>` in `content/test/`, `content/story/` or `content/challenge/`; a name is used in only one of them. |
 
 ### 4.7 LLM (LLM)
 

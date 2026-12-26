@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { validateBlueprintText } from "../../src/plan";
 
 /** Preset blueprints must be spotless: no errors and no warnings (round 3b, 17). */
-const PRESETS = ["content/test", "content/themed"].flatMap((list) =>
+const PRESETS = ["content/test", "content/story"].flatMap((list) =>
   readdirSync(list, { withFileTypes: true })
     .filter((e) => e.isDirectory())
     .map((e) => ({ name: e.name, dir: `${list}/${e.name}` })),

@@ -5,7 +5,7 @@ import { PLAYERS } from "../../tools/difficulty/players";
 import { playWeek } from "../../tools/difficulty/week";
 import { toppleAndCo } from "../helpers/topple-and-co";
 
-const DIR = "content/themed/topple-and-co/";
+const DIR = "content/story/topple-and-co/";
 
 function sequel(): World {
   const load = loadPackage(

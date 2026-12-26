@@ -55,7 +55,7 @@ Each picker has a Random choice; Random play opens with both on Random. The butt
 ([05 §2](05-gameplay.md)) as a bold percent. In the start popup, a played scenario shows its best
 PP and its percent, never the max; the info button (hover or tap) lists the furthest day, the date,
 the character and the perks, leaving out what an older save lacks. **EP** has its own column, a bold number.
-**Source** is Test, Themed, Challenge or User. While the list shows a user world, a **Storage** column says
+**Source** is Test, Story, Challenge or User. While the list shows a user world, a **Storage** column says
 **Local file** or **Browser cache**. There is no text above the table. A row has no Edit button. The filter is shared with the World Inspector and is kept
 while the page is open, so moving between the two, or back from a world, keeps it. **Perks** has a **Customize**
 button for a world with perks (else "–"). It opens the perk screen. The top line reads
@@ -100,7 +100,7 @@ scenario: "World Tester" shows under "You".
 ## 5. World Editor
 
 - The top bar's back button returns to the list. Under the world's name the header says whether it
-  is a Test, Themed, Challenge or User world.
+  is a Test, Story, Challenge or User world.
 - Header: **Play** (green, off while anything is unsaved; leaving that run returns to the editor's
   Blueprint **Test** tab), **Export zip** (built-in worlds are read-only) and **Help**: searchable
   sections beside the one shown, with the world map diagram and, under "Working with files", the

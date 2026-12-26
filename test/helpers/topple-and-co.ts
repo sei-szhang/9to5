@@ -8,7 +8,7 @@ import {
 } from "../../src/workweek";
 import { Playtest } from "./playtest";
 
-const DIR = "content/themed/topple-and-co/";
+const DIR = "content/story/topple-and-co/";
 const cached = new Map<string, World>();
 
 /** Answers an NPC's next social question with the answer that lands as told. */

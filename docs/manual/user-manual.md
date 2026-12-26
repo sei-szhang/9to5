@@ -26,7 +26,7 @@ A **world** is an office with its people and work. A **scenario** is how the wee
 job, story and difficulty. A **character** is who you are. Any character goes with any scenario, and
 some suit a scenario better than others.
 
-- The buttons above the list show **Themed** worlds (stories), **Challenge** worlds (pure tests of
+- The buttons above the list show **Story** worlds, **Challenge** worlds (pure tests of
   skill), **Test** worlds (one feature each) or your own (**User**).
 - **Days** says how long the week is. **Completion** is how much of the world's PP you have earned; **EP** is what you have banked.
 - A scenario with a 🔒 opens once you have finished an earlier one without auto play.

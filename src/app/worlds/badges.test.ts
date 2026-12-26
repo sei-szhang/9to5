@@ -8,7 +8,7 @@ const row = (
   id: string,
   source: WorldSummary["source"],
   modified?: string,
-  shelf: "test" | "themed" | "challenge" = "test",
+  shelf: "test" | "story" | "challenge" = "test",
 ): WorldSummary =>
   ({
     id,
@@ -52,25 +52,25 @@ describe("New and Updated badges", () => {
 describe("source filters and Random play", () => {
   const rows = [
     row("preset/a", "preset"),
-    row("preset/b", "preset", undefined, "themed"),
+    row("preset/b", "preset", undefined, "story"),
     row("preset/c", "preset", undefined, "challenge"),
-    row("user/c", "user", undefined, "themed"),
+    row("user/c", "user", undefined, "story"),
     row("user/d", "user"),
   ];
   const ids = (f: Parameters<typeof filterRows>[1]): string[] =>
     filterRows(rows, f).map((r) => r.id);
-  it("splits built-in worlds into test and themed; everything else is yours", () => {
+  it("splits built-in worlds into test and story; everything else is yours", () => {
     expect(ids("all")).toHaveLength(5);
     expect(ids("test")).toEqual(["preset/a"]);
-    expect(ids("themed")).toEqual(["preset/b"]);
+    expect(ids("story")).toEqual(["preset/b"]);
     expect(ids("challenge")).toEqual(["preset/c"]);
     expect(ids("user")).toEqual(["user/c", "user/d"]);
-    expect(DEFAULT_FILTER).toBe("themed");
+    expect(DEFAULT_FILTER).toBe("story");
   });
   it("Random play draws only from the filtered rows", () => {
     for (const roll of [0, 0.5, 0.99]) {
       expect(pickRandomPlay(filterRows(rows, "user"), () => roll)?.row.id).not.toMatch(/^preset/);
-      expect(pickRandomPlay(filterRows(rows, "themed"), () => roll)?.row.id).toBe("preset/b");
+      expect(pickRandomPlay(filterRows(rows, "story"), () => roll)?.row.id).toBe("preset/b");
     }
     expect(pickRandomPlay([])).toBeUndefined();
   });

@@ -82,7 +82,7 @@ These have come out of playing it. A change that breaks one needs a good reason.
 - **Breadth has run ahead of depth.** There are many systems (experience, productivity points,
   Reputation, social capital, perks, epics, collectibles) and little content that uses them. A new
   player has a lot to take in.
-- **The first themed world has a lot of idle time.** In [simulated
+- **The first story world has a lot of idle time.** In [simulated
   play](../engineering/simulated-playtesting.md), an average player spends about two thirds of the
   week with nothing required of them.
 - **Few outside eyes.** It needs people who have never seen it to play it without help.

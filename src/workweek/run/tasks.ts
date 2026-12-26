@@ -230,6 +230,11 @@ export abstract class RunTasks extends RunObjects {
     this.announce(epic.unlocked);
   }
 
+  /** What the latest finish of an attempt paid, if it paid anything. */
+  paidFor(attemptId: string): { readonly ep: number; readonly pp: number } | undefined {
+    return this.earnings.findLast((e) => e.source === attemptId);
+  }
+
   /** A Challenge pays for each right answer, or a solved game. */
   private rightPp(a: TaskAttempt): number {
     const each = this.challenge?.ppPerRight ?? 0;

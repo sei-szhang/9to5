@@ -25,13 +25,17 @@ export function runSounds(run: WorkWeekRun, play: (cue: SoundCue) => void): () =
       if (status === "starting") play("meeting-start");
     }),
     run.onCompleted((a) => {
-      play(completionCue(a));
+      // A quiz has said how it went at each answer.
+      if (!a.trivia) play(completionCue(a));
     }),
     run.onMeetingAnswer((change) => {
       if (change > 0) play("points");
     }),
     run.onTalkDone(points),
-    run.onSocialAward(points),
+    // A social question has its own right or wrong sound.
+    run.onSocialAward((award) => {
+      if (award.source !== "test") points();
+    }),
     run.onMeetingDone(points),
     run.onEpicCompleted(points),
   ];

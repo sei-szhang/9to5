@@ -19,5 +19,6 @@ export { builtinBytes, BUILTIN_URLS, UI_SOUNDS } from "./sound/builtin";
 export { fetchSong, isSongUrl, songSize, songSource } from "./sound/songs";
 export { soundPlan } from "./sound/plan";
 export { type Volumes } from "./sound/player";
+export { PreviewVolumes } from "./sound/context";
 export * from "./ObjectiveBar";
 export { PerkTree } from "./PerkTree";

@@ -11,7 +11,10 @@ const same = (a: readonly Cell[], b: readonly Cell[]): boolean =>
 const CABLE_COLORS = ["#c62828", "#1565c0", "#2e7d32", "#6a1b9a", "#e65100", "#00838f"];
 const PORT_NAMES = ["A", "B", "C", "D", "E", "F"];
 
-/** Join the pairs of ports with cables that do not cross: drag, or tap cell by cell. */
+/**
+ * Join the pairs of ports with cables that do not cross: drag, or tap cell by cell. The board is
+ * handed in when the last pair joins.
+ */
 export function CableConnect(props: GameProps<"cable-connect">): JSX.Element {
   const { pairs } = props.level;
   const [s, set] = useSaved(props, () => ({
@@ -52,6 +55,8 @@ export function CableConnect(props: GameProps<"cable-connect">): JSX.Element {
     else if (JSON.stringify(next.paths) !== JSON.stringify(before))
       play("tick", 1 + Math.min(path.length, 12) * 0.04);
     update(next.paths, next.pair);
+    // The last pair joined hands the board in.
+    if (done(next.paths) === pairs.length) submit();
   };
   const joined = pairs.map((pair, i) => isCable(s.paths[i] ?? [], pair, props.level));
   // Help lays every cable of the solution but the last.
@@ -63,13 +68,8 @@ export function CableConnect(props: GameProps<"cable-connect">): JSX.Element {
     props.done(latest.current.paths);
   };
   useTimeUp(props.timeUp, props.over || s.sent, submit);
-  const count = joined.filter(Boolean).length;
   return (
     <>
-      <p class="mg__count" aria-live="polite">
-        Joined {count} of {pairs.length}
-        {count === pairs.length && !s.sent && !props.over ? " · ready to submit" : ""}
-      </p>
       <CableBoard
         pairs={pairs}
         size={cableSize(props.level)}
@@ -82,16 +82,6 @@ export function CableConnect(props: GameProps<"cable-connect">): JSX.Element {
           return path[path.length - 1];
         }}
       />
-      {s.sent || props.over ? null : (
-        <button
-          type="button"
-          class={`computer__button ui-button--go mg__big mg__submit${count === pairs.length ? " is-ready" : ""}`}
-          disabled={count === 0}
-          onClick={submit}
-        >
-          Submit
-        </button>
-      )}
     </>
   );
 }

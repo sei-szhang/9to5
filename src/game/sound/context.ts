@@ -1,6 +1,7 @@
 import { createContext } from "preact";
 import { useContext } from "preact/hooks";
 import type { UiSound } from "./builtin";
+import type { Volumes } from "./player";
 
 /** Plays one of the interface's sounds; `rate` above 1 sounds it higher (SCR-1120). */
 export type PlaySound = (sound: UiSound, rate?: number) => void;
@@ -12,3 +13,11 @@ export const GameSound = createContext<PlaySound>(() => undefined);
 export function useGameSound(): PlaySound {
   return useContext(GameSound);
 }
+
+/** Settings' volumes, for a game previewed outside a run; full where the page gives none. */
+export const PreviewVolumes = createContext<Volumes>({
+  muted: false,
+  music: 1,
+  effects: 1,
+  voices: 1,
+});

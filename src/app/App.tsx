@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from "preact/hooks";
 import type { JSX } from "preact";
-import { useUiScaleStyle } from "../game";
+import { PreviewVolumes, useUiScaleStyle } from "../game";
 import { ModalHost, StatusArea, watchOff } from "../ui";
 import { WorldStorage } from "./worlds";
 import { AboutScreen } from "./about/AboutScreen";
@@ -107,7 +107,12 @@ function renderScreen(
         <PlayRoute key={param} services={services} buildingId={param} />
       );
     case "plans":
-      return <PlanViewerScreen key={param ?? ""} services={services} buildingId={param} />;
+      return (
+        // The editor's game previews sound as the game does, at Settings' volumes.
+        <PreviewVolumes.Provider value={services.settings.shown.value.audio}>
+          <PlanViewerScreen key={param ?? ""} services={services} buildingId={param} />
+        </PreviewVolumes.Provider>
+      );
     case "manual":
       return <ManualScreen chapter={param} />;
     case "settings":

@@ -170,7 +170,7 @@ export function CopierJam(props: GameProps<"copier-jam">): JSX.Element {
   );
 }
 
-/** Mark the typos in a memo, then submit. */
+/** Mark as many words as the memo has typos, then submit. */
 export function SpotTheTypo(props: GameProps<"spot-the-typo">): JSX.Element {
   const { level } = props;
   const [s, set] = useSaved(props, () => ({ marks: [] as number[], sent: false }));
@@ -207,11 +207,11 @@ export function SpotTheTypo(props: GameProps<"spot-the-typo">): JSX.Element {
   };
   return (
     <>
-      <p class="mg__count">
-        {shown
-          ? `Found ${String(s.marks.filter((i) => typos.includes(i)).length)} of ${String(typos.length)}`
-          : `Marked ${String(s.marks.length)} of ${String(typos.length)}${s.marks.length === typos.length ? " · tap one again to unmark it" : ""}`}
-      </p>
+      {shown ? (
+        <p class="mg__count">
+          Found {s.marks.filter((i) => typos.includes(i)).length} of {typos.length}
+        </p>
+      ) : null}
       <p class="mg__memo">
         {memoWords(level.memo).map((w, i) => (
           <button
@@ -231,10 +231,10 @@ export function SpotTheTypo(props: GameProps<"spot-the-typo">): JSX.Element {
         <button
           type="button"
           class="computer__button ui-button--go mg__big mg__submit"
-          disabled={s.marks.length === 0}
+          disabled={s.marks.length < typos.length}
           onClick={submit}
         >
-          Submit
+          Submit {s.marks.length}/{typos.length}
         </button>
       )}
     </>

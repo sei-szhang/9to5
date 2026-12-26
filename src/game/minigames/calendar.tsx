@@ -16,10 +16,11 @@ const BLOCK_COLORS = [
 ];
 /** Pixels a pointer travels before a press becomes a drag. */
 const DRAG_START = 6;
-/** Half the width of the label that follows a dragged meeting. */
-const GHOST_HALF = 70;
 
 type Level = Levels["calendar-tetris"];
+
+/** Pixels between the cells of the day, as minigames.css sets them. */
+const DAY_GAP = 3;
 
 /** A meeting's shape as small squares. */
 function Shape(props: { readonly level: Level; readonly block: number }): JSX.Element {
@@ -50,6 +51,8 @@ interface Drag {
   /** Where the pointer is, in the game's own pixels. */
   readonly x: number;
   readonly y: number;
+  /** The side of a cell of the day, which the dragged meeting is drawn in. */
+  readonly size: number;
   /** Where the block would start; undefined off the grid. */
   readonly over: Cell | undefined;
 }
@@ -62,6 +65,15 @@ const coveredBy = (
   placed.find((p) =>
     level.blocks[p.block]?.cells.some(([r, c]) => p.row + r === row && p.column + c === column),
   )?.block;
+
+/** The cell of the block nearest its middle: where a dragged block is held. */
+const middleCell = (level: Level, block: number): Cell => {
+  const cells = level.blocks[block]?.cells ?? [];
+  const mean = (axis: 0 | 1): number => cells.reduce((s, c) => s + c[axis], 0) / cells.length;
+  const [row, column] = [mean(0), mean(1)];
+  const far = ([r, c]: Cell): number => (r - row) ** 2 + (c - column) ** 2;
+  return [...cells].sort((a, b) => far(a) - far(b))[0] ?? [0, 0];
+};
 
 /** The block's first cell: top row, leftmost. */
 const firstCell = (level: Level, block: number): Cell =>
@@ -97,7 +109,8 @@ function useBlockDrag(drop: (drag: Drag) => void): {
     start: (e, block, grab, fromGrid) => {
       dragged.current = false;
       const { clientX: startX, clientY: startY } = e;
-      update({ block, grab, fromGrid, startX, startY, moved: false, x: 0, y: 0, over: undefined });
+      const at = { x: 0, y: 0, size: 0, over: undefined };
+      update({ block, grab, fromGrid, startX, startY, moved: false, ...at });
     },
     swallowClick: () => {
       const was = dragged.current;
@@ -121,12 +134,9 @@ function useBlockDrag(drop: (drag: Drag) => void): {
         update({
           ...d,
           moved,
-          // The label stays inside the game near its edges.
-          x: Math.max(
-            GHOST_HALF,
-            Math.min(box.clientWidth - GHOST_HALF, (e.clientX - rect.left) * scale),
-          ),
+          x: (e.clientX - rect.left) * scale,
           y: (e.clientY - rect.top) * scale,
+          size: box.querySelector<HTMLElement>("[data-cell]")?.offsetWidth ?? 0,
           over: cell ? [cell[0] - d.grab[0], cell[1] - d.grab[1]] : undefined,
         });
       },
@@ -188,7 +198,7 @@ function DayGrid(props: {
               props.onTap(cell);
             }}
           >
-            {block === undefined ? (busy ? "✕" : "") : block + 1}
+            {block === undefined && busy ? "✕" : ""}
           </button>
         );
       })}
@@ -205,7 +215,6 @@ function BlockList(props: {
   readonly over: boolean;
   readonly onPress: (e: PointerEvent, block: number) => void;
   readonly onPick: (block: number) => void;
-  readonly onSubmit: () => void;
 }): JSX.Element {
   return (
     <div class="mg__blocks">
@@ -224,18 +233,9 @@ function BlockList(props: {
           }}
         >
           <Shape level={props.level} block={i} />
-          {i + 1}. {b.label}
+          {b.label}
         </button>
       ))}
-      {props.over ? null : (
-        <button
-          type="button"
-          class="computer__button ui-button--go mg__big mg__submit"
-          onClick={props.onSubmit}
-        >
-          Submit
-        </button>
-      )}
     </div>
   );
 }
@@ -285,8 +285,7 @@ function useBlockMoves(
   };
   const press = (e: PointerEvent, cell: Cell): void => {
     const block = coveredBy(level, s.placed, cell);
-    const p = s.placed.find((q) => q.block === block);
-    if (p && !over) start(e, p.block, [cell[0] - p.row, cell[1] - p.column], true);
+    if (block !== undefined && !over) start(e, block, middleCell(level, block), true);
   };
   return { without, at, drag, start, swallowClick, handlers, tap, press };
 }
@@ -347,21 +346,25 @@ export function CalendarTetris(props: GameProps<"calendar-tetris">): JSX.Element
         dragged={drag?.block}
         over={over}
         onPress={(e, i) => {
-          start(e, i, firstCell(level, i), false);
+          start(e, i, middleCell(level, i), false);
         }}
         onPick={(pick) => {
           if (swallowClick()) return;
           play("tap");
           set({ ...s, pick });
         }}
-        onSubmit={() => {
-          props.done(s.placed);
-        }}
       />
       {drag ? (
-        <div class="mg__drag" style={{ left: `${String(drag.x)}px`, top: `${String(drag.y)}px` }}>
+        <div
+          class="mg__drag"
+          style={{
+            "--mg-cell": `${String(drag.size)}px`,
+            // The cell held sits under the pointer.
+            left: `${String(drag.x - drag.grab[1] * (drag.size + DAY_GAP) - drag.size / 2)}px`,
+            top: `${String(drag.y - drag.grab[0] * (drag.size + DAY_GAP) - drag.size / 2)}px`,
+          }}
+        >
           <Shape level={level} block={drag.block} />
-          {level.blocks[drag.block]?.label}
         </div>
       ) : null}
     </div>

@@ -1,3 +1,4 @@
+import type { FpsCap } from "../../core";
 import { type FloorChoice } from "../../sim";
 import { type Mood, type Vec2 } from "../../core";
 import { type QualityPreset } from "../../render";
@@ -73,6 +74,8 @@ export interface SessionOptions {
   readonly cameraRotationSpeed?: number;
   /** Show the performance overlay (settings; no hotkey). */
   readonly perfStats?: boolean;
+  /** Most frames drawn a second (settings). */
+  readonly fpsCap?: FpsCap;
   readonly seed: number;
   /**
    * Where to start: a room (`{ floorId, roomId }`, the blueprint Test button), "random" for a

@@ -1,4 +1,4 @@
-import { type FloorModel, type PropKind } from "../../world";
+import { type FloorModel } from "../../world";
 import * as THREE from "three";
 import { WallMesh, boxBatch, planGeometry } from "../meshes";
 import { PALETTE } from "../palette";
@@ -10,6 +10,7 @@ import { ConnectorLabels } from "../connector-labels";
 import { UseMarks } from "../use-marks";
 import { CollectibleSprites } from "../collectibles";
 import { propGeometry } from "../props";
+import { propTiles } from "../prop-tiles";
 import { RendererDoors } from "./doors";
 import { ceilingPlane, floorWindows, groundPlane, shade } from "./scenery";
 
@@ -172,10 +173,8 @@ export abstract class RendererFloor extends RendererDoors {
   }
 
   private addProps(group: THREE.Group, props: FloorModel["geometry"]["props"]): void {
-    const byKind = new Map<PropKind, (typeof props)[number][]>();
-    for (const p of props) byKind.set(p.kind, [...(byKind.get(p.kind) ?? []), p]);
     const q = new THREE.Quaternion();
-    for (const [kind, list] of byKind) {
+    for (const { kind, list } of propTiles(props)) {
       const mesh = new THREE.InstancedMesh(
         propGeometry(kind),
         new THREE.MeshLambertMaterial({ vertexColors: true }),
@@ -193,6 +192,8 @@ export abstract class RendererFloor extends RendererDoors {
         mesh.setMatrixAt(i, mat);
       });
       mesh.userData.matrices = matrices;
+      // Fixed now, over every instance: hiding a room later must not shrink what gets culled.
+      mesh.computeBoundingSphere();
       this.propRooms.push({ mesh, rooms: list.map((p) => p.roomId) });
       mesh.castShadow = true;
       mesh.name = `props:${kind}`;

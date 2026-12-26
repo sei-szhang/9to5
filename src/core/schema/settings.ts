@@ -7,6 +7,10 @@ export const SETTINGS_SCHEMA_VERSION = 1;
 
 /** Graphics quality presets (doc 07 §6). */
 export const GRAPHICS_QUALITIES = ["low", "medium", "high"] as const;
+/** Frame rate caps: frames a second, none, or 30 while the frame rate is unsteady. */
+export const FPS_CAPS = ["off", "60", "30", "auto"] as const;
+/** A frame rate limit setting. */
+export type FpsCap = (typeof FPS_CAPS)[number];
 
 /** Play-screen UI scale choices: automatic, or a fixed percentage (SCR-250). */
 export const UI_SCALES = [
@@ -90,6 +94,8 @@ export const settingsSchema = z.object({
       minimap: z.boolean().default(true),
       /** Camera turn speed multiplier for drags. */
       cameraRotationSpeed: z.number().min(0.25).max(3).default(1),
+      /** The most frames drawn a second while playing; `auto` drops to 30 when unsteady. */
+      fpsCap: z.enum(FPS_CAPS).default("off"),
       /** Performance overlay while playing (replaces the F3 hotkey). */
       perfStats: z.boolean().default(false),
     })

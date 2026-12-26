@@ -8,4 +8,4 @@ Each world has a design in `docs/world-designs/`, written before its files.
 
 | Folder | World | Design |
 | --- | --- | --- |
-| `topple-and-co/` | Topple & Co.: a first week at a toy company, for new players | `docs/world-designs/topple-and-co.md` |
+| `topple-and-co/` | Topple & Co.: a first week at a toy company, for new players | `docs/world-designs/themed/topple-and-co.md` |

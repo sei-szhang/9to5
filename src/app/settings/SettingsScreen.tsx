@@ -349,7 +349,7 @@ function StyleAndRate({ draft, update }: SectionProps): JSX.Element {
           wrap
           value={draft.graphics.style}
           options={[
-            { value: "lifelike", label: "Lifelike" },
+            { value: "lifelike", label: "Lifelike", marked: true },
             { value: "comic", label: "Comic" },
             { value: "pixel", label: "Pixel" },
             { value: "storybook", label: "Storybook" },
@@ -357,7 +357,6 @@ function StyleAndRate({ draft, update }: SectionProps): JSX.Element {
             { value: "noir", label: "Noir" },
             { value: "papercraft", label: "Papercraft" },
             { value: "cyber", label: "Cyber" },
-            { value: "toybox", label: "Toybox" },
           ]}
           onChange={(v) => {
             update((s) => (s.graphics.style = v));

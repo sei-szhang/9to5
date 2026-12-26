@@ -88,7 +88,7 @@ function songsBesideThePage(): Plugin {
       if (query !== "inline" || !/\.(mp3|ogg|wav|m4a)$/i.test(file)) return undefined;
       const bytes = readFileSync(file);
       if (bytes.length <= SONG_BYTES) return undefined;
-      const world = /\/content\/(?:test|themed)\/([^/]+)\//.exec(file)?.[1];
+      const world = /\/content\/(?:test|story)\/([^/]+)\//.exec(file)?.[1];
       const name = `audio/${world ? `${world}-` : ""}${basename(file)}`;
       if ((taken.get(name) ?? file) !== file) this.error(`Two songs would be named ${name}.`);
       taken.set(name, file);

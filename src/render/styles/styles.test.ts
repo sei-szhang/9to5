@@ -50,14 +50,10 @@ describe("rendering styles", () => {
     expect(glass.material).toBeInstanceOf(THREE.MeshLambertMaterial);
   });
 
-  it("keeps the simple materials on Low and in Toybox", () => {
+  it("keeps the simple materials on Low", () => {
     const low = lambert();
     dressSurfaces(low, "low");
     expect(low.material).toBeInstanceOf(THREE.MeshLambertMaterial);
-    setStyleId("toybox");
-    const toybox = lambert();
-    dressSurfaces(toybox, "high");
-    expect(toybox.material).toBeInstanceOf(THREE.MeshLambertMaterial);
   });
 
   it("builds a Lifelike person who walks and changes expression like any other", () => {
@@ -160,8 +156,8 @@ describe("rendering styles", () => {
     expect(floor.material).not.toBe(lifelike);
     expect((floor.material as THREE.Material).customProgramCacheKey()).toContain("noir:floor:");
     expect((floor.material as THREE.Material).customProgramCacheKey()).not.toContain("matte");
-    setStyleId("toybox");
-    dressSurfaces(floor, "medium");
+    setStyleId("lifelike");
+    dressSurfaces(floor, "low");
     expect(floor.material).toBe(plain);
   });
 

@@ -64,7 +64,7 @@ describe("presets", () => {
       }
     };
     walk("content/test");
-    walk("content/themed");
+    walk("content/story");
     expect(files.size).toBeGreaterThan(10);
     expect(checkVersions(files)).toEqual([]);
   });

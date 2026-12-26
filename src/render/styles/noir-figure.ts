@@ -80,7 +80,12 @@ export function buildNoirFigure(look: LookParams, mood?: Mood): Figure {
   const coat = COATS[lookHash(look) % COATS.length] ?? "#cfc8b8";
   return rigged(
     {
-      material: new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }),
+      material: new THREE.MeshLambertMaterial({
+        vertexColors: true,
+        side: THREE.DoubleSide,
+        // A rim of light of their own, so people stand out from the dark floor.
+        emissive: "#262626",
+      }),
       torso: buildTorso(coat),
       head: (next) => buildHead(look, next),
       arm: () => buildArm(look, coat),

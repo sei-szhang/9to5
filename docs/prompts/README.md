@@ -12,7 +12,7 @@ tests read stay next to the code that uses them; this page is the one list of al
 | [Blueprint spec](../blueprint-spec/README.md) and [authoring handoff](../blueprint-spec/authoring-handoff.md) | Turning floor plans into a building file                             | Create from AI on the Blueprint tab packs the schema and example                                                              |
 | [Sound file prompts](../../src/app/worlds/sound-list.ts)                                                      | Making the music, effects and greetings of a world with any audio AI | Audio element, **Create from AI**: one prompt per file, with technical requirements                                           |
 
-[World designs](../world-designs/README.md) are the approved design of each themed world.
+[World designs](../world-designs/README.md) are the approved design of each story world.
 They are written for the human first; the best practices page is what the next AI gets.
 
 ## Music briefs

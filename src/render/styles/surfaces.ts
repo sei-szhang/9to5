@@ -116,8 +116,8 @@ const STORYBOOK: Pattern = {
 /** Pale pencil wash, with ruled floor squares. */
 const SKETCH: Pattern = {
   floor: `
-    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.93,.9,.82), .72);
-    diffuseColor.rgb *= 1.0 - 0.18*max(seam(vW.x/0.6,0.015), seam(vW.z/0.6,0.015));`,
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.42,.36,.27), .55);
+    diffuseColor.rgb *= 1.0 - 0.05*max(seam(vW.x/0.6,0.01), seam(vW.z/0.6,0.01));`,
   wall: `diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.95,.93,.86), .66);`,
 };
 
@@ -130,8 +130,8 @@ const DRAIN = `
 /** A checkered floor and striped walls with a dark base, all in gray. */
 const NOIR: Pattern = {
   floor: `${DRAIN}
-    vec2 g = floor(vW.xz/0.45);
-    diffuseColor.rgb *= mod(g.x+g.y,2.0) < 1.0 ? 1.15 : 0.55;`,
+    vec2 g = floor(vW.xz/0.6);
+    diffuseColor.rgb *= mod(g.x+g.y,2.0) < 1.0 ? 0.36 : 0.3;`,
   wall: `${DRAIN}
     if (abs(vN.y) < 0.5) {
       float u = abs(vN.x) > 0.5 ? vW.z : vW.x;
@@ -161,20 +161,20 @@ const PAPERCRAFT: Pattern = {
 const CYBER: Pattern = {
   floor: `
     vec2 q = vW.xz/2.0;
-    vec3 c = diffuseColor.rgb*0.9 + vec3(.006,.004,.018);
+    vec3 c = diffuseColor.rgb*1.6 + vec3(.03,.025,.065);
     c *= 0.85 + 0.3*h21(floor(q));
     c *= 1.0 - 0.35*max(seam(q.x,0.006), seam(q.y,0.006));
     diffuseColor.rgb = c + vec3(.008,.004,.02)*vn(vW.xz*0.7);`,
   wall: `
     float u = abs(vN.x) > 0.5 ? vW.z : vW.x;
     float h = mod(vW.y, 4.0);
-    vec3 c = diffuseColor.rgb*(abs(vN.x) > 0.5 ? 0.7 : 1.0) + vec3(.008,.005,.022);
+    vec3 c = diffuseColor.rgb*(abs(vN.x) > 0.5 ? 1.2 : 1.7) + vec3(.03,.02,.07);
     if (abs(vN.y) < 0.5) {
       c *= 0.6 + 0.4*smoothstep(0.0, 2.6, h);
       c *= 1.0 - 0.5*seam(u/1.5, 0.008);
-      if (h > 0.04 && h < 0.085) c = vec3(2.4,0.12,1.5);
-      c += vec3(.12,.005,.075)*smoothstep(0.55, 0.0, h);
-    } else c = h > 2.5 ? vec3(0.04,0.8,1.15) : (h > 0.9 ? vec3(0.015,0.32,0.5) : c);
+      if (h > 0.04 && h < 0.085) c = vec3(0.8,0.05,0.5);
+      c += vec3(.04,.002,.025)*smoothstep(0.55, 0.0, h);
+    } else c = h > 2.5 ? vec3(0.02,0.3,0.45) : (h > 0.9 ? vec3(0.01,0.16,0.26) : c);
     diffuseColor.rgb = c;`,
 };
 

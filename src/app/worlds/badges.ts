@@ -6,13 +6,13 @@ import type { WorldSummary } from "./analyze";
  */
 
 /**
- * The quick filters (SCR-510): every world, the built-in test worlds, the built-in themed
+ * The quick filters (SCR-510): every world, the built-in test worlds, the built-in story
  * ones made to be played, the challenge ones (SCR-1531), or your own (on disk or in this browser).
  */
-export type SourceFilter = "all" | "test" | "themed" | "challenge" | "user";
+export type SourceFilter = "all" | "test" | "story" | "challenge" | "user";
 
 /** New players see only the worlds made for them. */
-export const DEFAULT_FILTER: SourceFilter = "themed";
+export const DEFAULT_FILTER: SourceFilter = "story";
 
 /**
  * The filter picked last, shared by the Play lobby and the World Inspector so that moving
@@ -24,7 +24,7 @@ export const worldFilter = signal<SourceFilter>(DEFAULT_FILTER);
 export const SOURCE_FILTERS: readonly { readonly id: SourceFilter; readonly label: string }[] = [
   { id: "all", label: "All" },
   { id: "test", label: "Test" },
-  { id: "themed", label: "Themed" },
+  { id: "story", label: "Story" },
   { id: "challenge", label: "Challenge" },
   { id: "user", label: "User" },
 ];
@@ -45,8 +45,8 @@ export function filterRows(
 export const EMPTY_TEXT: Readonly<Record<SourceFilter, string>> = {
   all: "No worlds yet.",
   test: "No test worlds.",
-  themed:
-    "No themed worlds yet: the first one is on the way. Meanwhile, Test shows small " +
+  story:
+    "No story worlds yet: the first one is on the way. Meanwhile, Test shows small " +
     "worlds that try out the game's features, and All shows everything.",
   challenge: "No challenge worlds yet: the first one is on the way.",
   user: "You have no worlds of your own yet. Create one, or copy a built-in one, in the World Inspector.",

@@ -8,7 +8,7 @@ The in-game [user manual](user-manual.md) is for players. The formats are in
 
 It lists every world and whether its parts are there.
 
-- **All**, **Test**, **Themed**, **Challenge** and **User** filter the list, which starts on **Themed**. **Blueprint**, **Manifest** and **Library** show
+- **All**, **Test**, **Story**, **Challenge** and **User** filter the list, which starts on **Story**. **Blueprint**, **Manifest** and **Library** show
   how many parts each world has.
 - **Inspect** opens a world in the World Editor.
 - **Create world** makes a new one with a small building.

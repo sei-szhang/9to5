@@ -1,11 +1,11 @@
 # Topple & Co.: world design
 
-- **Status:** Ep. 1 approved by the human on 2026-12-22 and built as `content/themed/topple-and-co/`.
+- **Status:** Ep. 1 approved by the human on 2026-12-22 and built as `content/story/topple-and-co/`.
   [Ep. 2](#ep-2-return-to-sender) was approved on 2026-12-23 and is built.
 - **Author shown in the game:** Claude.
 - **For:** new players. Difficulty Easy.
 
-Topple & Co. is the first themed world: five days at a small toy company, ending in the launch
+Topple & Co. is the first story world: five days at a small toy company, ending in the launch
 of a penguin who can’t stay on his feet. It introduces every main part of the game step by step.
 
 ## The idea
@@ -567,7 +567,7 @@ recall is pinned on you.
 | Thursday  | Three of six: 60 PP, Reputation 34, Vibe 10, Skill -10, Power 28, Rules 8 | the card for Ada |
 | Friday    | The party plan, Ada’s penguin, both steps on stage and 55 PP              | Reputation 50    |
 
-**Measured** on 2026-12-24 with `npm run difficulty -- content/themed/topple-and-co --seeds 8`
+**Measured** on 2026-12-24 with `npm run difficulty -- content/story/topple-and-co --seeds 8`
 (32 weeks per player, over every character, without perks):
 
 | Player   | Passed the week first time | Aimed for |

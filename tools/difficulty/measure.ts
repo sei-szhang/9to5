@@ -144,7 +144,7 @@ export function main(argv: readonly string[]): void {
       patch: { type: "string" },
     },
   });
-  const dir = resolve(positionals[0] ?? "content/themed/topple-and-co");
+  const dir = resolve(positionals[0] ?? "content/story/topple-and-co");
   const seeds = Number(values.seeds);
   const patch = values.patch === undefined ? {} : (json(values.patch) as object);
   const players = PLAYERS.filter((p) => values.players.split(",").includes(p.id));

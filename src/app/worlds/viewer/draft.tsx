@@ -20,7 +20,7 @@ export type Draft = ReturnType<typeof useDraft>;
 /** Where a world comes from, in the words of the list's filters. */
 export function kindOf(row: WorldSummary): string {
   if (row.source === "user") return "User world";
-  return `${{ test: "Test", themed: "Themed", challenge: "Challenge" }[row.shelf]} world`;
+  return `${{ test: "Test", story: "Story", challenge: "Challenge" }[row.shelf]} world`;
 }
 
 /** What a visual editor uses to change and save several files together (issue #152). */

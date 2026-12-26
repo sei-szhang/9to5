@@ -44,6 +44,14 @@ describe("Settings schema (doc 03 §5)", () => {
     });
   });
 
+  it("turns a style that no longer exists into the default, keeping the other settings", () => {
+    const result = parseSettings({ graphics: { quality: "low", style: "toybox" } });
+    expect(result.ok && result.value.graphics).toMatchObject({
+      quality: "low",
+      style: "lifelike",
+    });
+  });
+
   it("FR-BLD-03 fills missing nested fields from defaults", () => {
     const result = parseSettings({ graphics: { quality: "low" } });
     expect(result.ok && result.value.graphics).toEqual({

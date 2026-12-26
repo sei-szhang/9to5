@@ -52,7 +52,7 @@ Measured on 2026-12-22 at commit `af7e044`.
   architecture, data formats, a [UI style guide](../spec/09-ui-style-guide.md) and
   [decision records](../architecture/adr/).
 - Large or cross-cutting changes wait for the human to approve a design.
-- Each themed world has an [approved design](../world-designs/README.md) before it is built.
+- Each story world has an [approved design](../world-designs/README.md) before it is built.
 - The spec was later rewritten from the finished code, so that it is meant to be enough to build the
   app again. That has not been tried.
 
@@ -90,7 +90,7 @@ cost less than searching a long chat history; that saving has not been measured.
 | --- | --- |
 | Unit tests, with coverage thresholds | Wrong rules, geometry and validation |
 | [Scripted play](playtest-harness.md), no rendering | Broken flows, including a full Monday to Friday |
-| An automated player for the themed world | A week that can't be finished, or a path that gets stuck |
+| An automated player for the story world | A week that can't be finished, or a path that gets stuck |
 | World coverage | A bundled world that no longer loads; a schema field with no example |
 | Drift tests | Schemas, AI prompts and documents that no longer match the code |
 | Browser smoke test, desktop and phone | Console errors and broken screens in the real built file |
@@ -191,14 +191,14 @@ flowchart TB
 
 ## Designing together in a living document
 
-The first themed world was designed before any of it was built:
+The first story world was designed before any of it was built:
 
 1. The AI wrote the design as a shared, living document: story, days, goals and open questions.
 2. The human commented on the text itself. The AI answered every comment, updated the design and said
    where it would push back.
 3. The AI kept the design up to date as new game mechanics were merged.
 4. Missing mechanics were added to the game as general features, so the approved
-   [world](../world-designs/themed/topple-and-co.md) itself is data files, pictures and models.
+   [world](../world-designs/story/topple-and-co.md) itself is data files, pictures and models.
 
 A comment that changes a design costs far less than a rework of finished content.
 

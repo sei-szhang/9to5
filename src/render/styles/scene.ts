@@ -2,7 +2,6 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import type { StyleId } from "../../core";
-import { PALETTE } from "../palette";
 import type { QualityPreset } from "../renderer/types";
 import { styleId } from "./current";
 import { styledMaterial, type SurfaceKind, type SurfaceLook } from "./surfaces";
@@ -15,7 +14,7 @@ export interface SceneLights {
   readonly sun: THREE.DirectionalLight;
 }
 
-/** The sky of each style that is not Toybox or a plain dark gray. */
+/** The sky of each style whose sky is not a plain dark gray. */
 const SKIES: Partial<Record<StyleId, string>> = {
   storybook: "#05030c",
   sketch: "#e9e3d2",
@@ -26,14 +25,12 @@ const SKIES: Partial<Record<StyleId, string>> = {
 
 /** What shows where nothing is drawn (third person). */
 export function backgroundColor(): string {
-  if (styleId() === "toybox") return PALETTE.background;
   return SKIES[styleId()] ?? "#14181d";
 }
 
 /** The style's own surfaces, or undefined for the plain ones. */
 function surfaceLook(quality: QualityPreset): SurfaceLook | undefined {
   const id = styleId();
-  if (id === "toybox") return undefined;
   // Low keeps the plain surfaces where the patterns are detail only; elsewhere they are the look.
   if (quality === "low" && (id === "lifelike" || id === "storybook")) return undefined;
   if (id !== "lifelike") return id;
@@ -90,9 +87,9 @@ const LIGHTS: Readonly<Record<SurfaceLook, Lighting>> = {
     exposure: 1.15,
   },
   sketch: { fill: 2, sun: 1.4 },
-  noir: { fill: 0.8, sun: 2.8, sunColor: "#fff6e6" },
+  noir: { fill: 1.2, sun: 2.8, sunColor: "#fff6e6" },
   papercraft: { fill: 1.6, sun: 1.6, ground: "#b59a7a", sunColor: "#fff0d6" },
-  cyber: { fill: 1.5, sun: 1.7, sky: "#8fdcff", ground: "#8a2a9a", sunColor: "#ff9ae0" },
+  cyber: { fill: 2.2, sun: 1.5, sky: "#cfeaff", ground: "#8a5aaa", sunColor: "#ffd0f0" },
 };
 
 /** Sets the lights, reflections and tone mapping of the style in force. */

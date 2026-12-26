@@ -1,6 +1,6 @@
 /**
- * The Lifelike figure: adult proportions, about seven heads tall. Same moving parts as the
- * Toybox one (torso, head, two arms and two legs), so it walks and breathes the same way.
+ * The Lifelike figure: adult proportions, about seven heads tall. Its moving parts are a torso, a
+ * head, two arms and two legs.
  */
 import * as THREE from "three";
 import type { LookParams, Mood } from "../../core";

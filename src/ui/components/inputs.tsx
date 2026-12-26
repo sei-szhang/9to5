@@ -196,6 +196,8 @@ export function Switch(props: SwitchProps): JSX.Element {
 export interface SegmentOption<T extends string> {
   readonly value: T;
   readonly label: string;
+  /** Drawn in color also when not chosen, as the default of its kind. */
+  readonly marked?: boolean;
 }
 
 /** Props for {@link Segmented}. */
@@ -218,7 +220,7 @@ export function Segmented<T extends string>(props: SegmentedProps<T>): JSX.Eleme
       aria-label={props.legend}
     >
       {props.options.map((option) => (
-        <label key={option.value}>
+        <label key={option.value} class={option.marked ? "is-marked" : undefined}>
           <input
             type="radio"
             name={props.name}

@@ -5,8 +5,8 @@ import { GlowPass } from "./glow";
 import { InkPass, type FramePass } from "./ink";
 
 /**
- * Pixel is its pass, so it keeps it on Low; the other styles drop theirs there. Lifelike and
- * Toybox draw straight to the screen.
+ * Pixel is its pass, so it keeps it on Low; the other styles drop theirs there. Lifelike draws
+ * straight to the screen.
  */
 export function stylePass(
   renderer: THREE.WebGLRenderer,

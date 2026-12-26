@@ -27,7 +27,7 @@ shorter one, a phone or a touch screen the player sits in the page.
 Edits are a draft until **Save settings**; **Discard changes** and a confirmed **Restore defaults**
 (open tab). The running game shows the draft's display settings at once; closing the dialog without
 saving goes back to the saved ones. Tabs, in order: **Saves** and **Controls** (in a run),
-**Display** (in a run only: quality with a line describing each preset, style Lifelike, Comic, Pixel or Toybox, low walls, camera turn speed,
+**Display** (in a run only: quality with a line describing each preset, style one of eight with Lifelike, the default, in color, low walls, camera turn speed,
 frame rate limit Off, 60, 30 or Auto, performance stats), **UI** (in a run only: the master UI scale and one per area of the screen), **Audio** (mute and volumes), **LLM API** (endpoint, key masked, model dropdown from
 **Get models** or typed, timeout, enable, Test connection), **Game** (in a run only: game speed slider with
 five steps from Very slow to Very fast, default Normal), **Log** (in a run; level filter, Copy, Export) and
@@ -55,7 +55,7 @@ Each picker has a Random choice; Random play opens with both on Random. The butt
 ([05 §2](05-gameplay.md)) as a bold percent. In the start popup, a played scenario shows its best
 PP and its percent, never the max; the info button (hover or tap) lists the furthest day, the date,
 the character and the perks, leaving out what an older save lacks. **EP** has its own column, a bold number.
-**Source** is Test, Themed, Challenge or User. While the list shows a user world, a **Storage** column says
+**Source** is Test, Story, Challenge or User. While the list shows a user world, a **Storage** column says
 **Local file** or **Browser cache**. There is no text above the table. A row has no Edit button. The filter is shared with the World Inspector and is kept
 while the page is open, so moving between the two, or back from a world, keeps it. **Perks** has a **Customize**
 button for a world with perks (else "–"). It opens the perk screen. The top line reads
@@ -100,7 +100,7 @@ scenario: "World Tester" shows under "You".
 ## 5. World Editor
 
 - The top bar's back button returns to the list. Under the world's name the header says whether it
-  is a Test, Themed, Challenge or User world.
+  is a Test, Story, Challenge or User world.
 - Header: **Play** (green, off while anything is unsaved; leaving that run returns to the editor's
   Blueprint **Test** tab), **Export zip** (built-in worlds are read-only) and **Help**: searchable
   sections beside the one shown, with the world map diagram and, under "Working with files", the

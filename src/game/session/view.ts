@@ -43,7 +43,7 @@ export abstract class SessionView extends SessionInput {
    */
   resetCamera(): void {
     if (this.fp) this.fp.reset();
-    else this.renderer.resetYaw();
+    else this.renderer.resetView();
   }
 
   /** True while the first-person view is on (SCR-049). */

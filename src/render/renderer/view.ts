@@ -72,9 +72,10 @@ export abstract class RendererView extends RendererFloor {
     this.camera.near = view ? FIRST_PERSON_NEAR_M : THIRD_PERSON_NEAR_M;
     this.camera.updateProjectionMatrix();
     if (!view && was) {
-      // Back in third person: start behind where the player was looking, no spring from afar.
-      this.yawRad = lockedYaw(was.yaw);
-      this.targetYaw = this.yawRad;
+      // Back in third person: the camera starts over, with no spring from afar.
+      this.resetView();
+      this.yawRad = this.targetYaw;
+      this.distance = this.targetDistance;
       this.follow.ready = false;
     }
   }
@@ -85,8 +86,10 @@ export abstract class RendererView extends RendererFloor {
     this.targetYaw = this.yawRad;
   }
 
-  resetYaw(): void {
+  /** Back to the default angle and zoom (SCR-1732). */
+  resetView(): void {
     this.targetYaw = this.defaultYaw;
+    this.targetDistance = CAMERA_CONFIG.distance;
   }
 
   setCameraLock(locked: boolean): void {

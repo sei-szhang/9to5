@@ -9,7 +9,7 @@ import {
   type WorkWeekRun,
 } from "../workweek";
 import { useRun } from "./ww-hooks";
-import { CloseButton, HoldButton, off } from "../ui";
+import { CloseButton, off } from "../ui";
 
 /** The calendar's time span: 09:00 to 17:00. */
 const DAY_FROM = 9 * 60;
@@ -168,9 +168,7 @@ function MeetingFacts(props: { readonly entry: CalendarEntry }): JSX.Element {
         <dt>Room</dt>
         <dd>{entry.room ?? m.spaceId}</dd>
         <dt>Tasks</dt>
-        <dd>
-          {entry.taskCount} meeting {entry.taskCount === 1 ? "task" : "tasks"}
-        </dd>
+        <dd>{entry.taskCount}</dd>
         <dt>Rewards</dt>
         <dd>{rewardText(entry)}</dd>
         {entry.state.rsvp === "accepted" ? (
@@ -250,7 +248,7 @@ export function InviteCard(props: {
 }
 
 /**
- * A calendar meeting's details (see {@link MeetingFacts}), Delete and, while it is starting, the
+ * A calendar meeting's details (see {@link MeetingFacts}) and, while it is starting, the
  * one-time teleport to the room's door.
  */
 export function MeetingCard(props: {
@@ -278,14 +276,6 @@ export function MeetingCard(props: {
             {entry.state.teleported ? "Teleport used" : "Teleport to the door"}
           </button>
         ) : null}
-        <HoldButton
-          class="computer__button ww-cal__delete"
-          onHold={() => {
-            run.removeMeeting(m.id);
-          }}
-        >
-          Delete
-        </HoldButton>
       </div>
       {error ? <p class="ww-offer__status">{error}</p> : null}
     </div>
@@ -395,13 +385,6 @@ export function CalendarPanel(props: {
       <div class="computer__screen computer__screen--task ww-panel ww-cal">
         <CalendarBar view={view} setView={setView} onClose={props.onClose} />
         <div class="ww-panel__body">
-          {run.invitations().map((e) => (
-            <p key={e.meeting.id} class="ww-cal__invite">
-              <strong aria-hidden="true">! </strong>
-              Invitation in your Inbox: {e.meeting.title} ({DAY_NAMES[e.meeting.day]}{" "}
-              {e.meeting.start})
-            </p>
-          ))}
           {view === "day" ? (
             <DayTabs day={day} today={today} days={run.dayCount} setDay={setDay} />
           ) : null}

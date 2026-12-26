@@ -1,4 +1,4 @@
-import { dayName, deadlineMinute, minutesOf, weekMinute } from "../time";
+import { dayName, deadlineMinute, formatClock, minutesOf, weekMinute } from "../time";
 import { WEEKDAYS, type DayTime, type ScheduledEmail } from "../types";
 import { DEFAULT_JOIN_MINUTES } from "../meetings";
 import { RunPerks } from "./perks";
@@ -69,7 +69,7 @@ export abstract class RunClock extends RunPerks {
         at: clockText(m.invitationAt % 1440),
         sender: "Calendar",
         subject: `Meeting invitation: ${m.title}`,
-        body: `You are invited to ${m.title} on ${day}, ${m.start} to ${m.end}, in room ${this.roomLabel(m.floorId, m.spaceId) ?? m.spaceId}. Accept to put it on your calendar.`,
+        body: `You are invited to ${m.title} on ${day}, ${formatClock(minutesOf(m.start))} to ${formatClock(minutesOf(m.end))}, in room ${this.roomLabel(m.floorId, m.spaceId) ?? m.spaceId}. Accept to put it on your calendar.`,
         offerIds: [],
         meetingId: m.id,
         read: false,

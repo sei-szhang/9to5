@@ -37,7 +37,7 @@ export function IntroPopup(props: {
         {props.objectives ? (
           <section class="intro__section">
             <ObjectiveList report={props.objectives} view="asked" />
-            <p>Miss them and the run ends at 17:00.</p>
+            <p>Miss them and the run ends at 5:00 PM.</p>
           </section>
         ) : null}
         {props.lives === undefined ? (

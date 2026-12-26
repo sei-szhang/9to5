@@ -116,7 +116,7 @@ export interface RenderHandle {
   /** Turns the camera around the player by a right-button drag of `dxPx` pixels (SCR-019). */
   rotateByDrag(dxPx: number): void;
   /** Eases the camera back to the default yaw (doc 07 §5). */
-  resetYaw(): void;
+  resetView(): void;
   /** Locks the camera behind the player: its yaw follows the player's facing (no drag turns it). */
   setCameraLock(locked: boolean): void;
   /**

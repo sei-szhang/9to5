@@ -1452,9 +1452,6 @@ ol.help__points {
   color: #fff;
   text-align: center;
 }
-.ww-cal__invite {
-  margin: 0;
-}
 
 /* The portrait's small hop when the player's face changes (SCR-1470). */
 .characterhud__face {

@@ -51,7 +51,9 @@
  */
 .app:has(.play) {
   --popup-top: calc(var(--space-4) + 4.25rem * var(--ui-tl, 1) + var(--space-2));
-  --popup-bottom: calc(var(--space-4) + 2.75rem * var(--ui-bc, 1) + var(--space-2));
+  --popup-base: calc(var(--space-4) + 2.75rem * var(--ui-bc, 1) + var(--space-2));
+  /* The interaction panel stands on the clock bar, and windows end above it (SCR-1880). */
+  --popup-bottom: calc(var(--popup-base) + var(--dock-h, 0px));
 }
 .play .play__dialog {
   box-sizing: border-box;
@@ -135,7 +137,8 @@
 
   .app:has(.play) {
     --popup-top: calc(2 * var(--space-2) + max(3.25rem * var(--ui-tl, 1), 50px));
-    --popup-bottom: calc(2 * var(--space-2) + 1.75rem * var(--ui-bc, 1));
+    --popup-base: calc(2 * var(--space-2) + 1.75rem * var(--ui-bc, 1));
+    --popup-bottom: calc(var(--popup-base) + var(--dock-h, 0px));
   }
 
   /* Tap targets of at least 24 px on screen, with little room around the text (SCR-1090). */

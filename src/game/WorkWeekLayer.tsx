@@ -31,7 +31,9 @@ import {
 } from "../workweek";
 import { socialSummary } from "./chat";
 import type { HudState } from "./session/types";
-import { NpcPanel, CollectiblePanel, PicturePanel, TaskPanel } from "./WorkWeekPanels";
+import { TaskPanel } from "./WorkWeekPanels";
+import { NpcDock } from "./dock/NpcDock";
+import { CollectibleDock, PictureDock } from "./dock/ThingDocks";
 import { ObjectPanel } from "./ObjectPanel";
 import { TrophyPanel } from "./TrophyPanel";
 import { MinigameLooks, minigameLooks } from "./minigames/looks";
@@ -48,7 +50,13 @@ import { CloseButton } from "../ui";
 /** An open Work Week panel. */
 export type WorkWeekModal =
   | { readonly t: "npc"; readonly id: string }
-  | { readonly t: "task"; readonly id: string; readonly atPlace?: boolean }
+  | {
+      readonly t: "task";
+      readonly id: string;
+      readonly atPlace?: boolean;
+      /** The NPC it was started from, whose panel stays under it (SCR-1880). */
+      readonly from?: string;
+    }
   | { readonly t: "tasks" }
   | { readonly t: "people" }
   | { readonly t: "picture"; readonly id: string }
@@ -286,7 +294,9 @@ export function WorkWeekLayer(props: {
                 run={run}
                 attemptId={modal.id}
                 atPlace={modal.atPlace === true}
-                onClose={close}
+                onClose={() => {
+                  setModal(modal.from === undefined ? undefined : { t: "npc", id: modal.from });
+                }}
               />
             ) : null}
             <ThingPanels
@@ -342,6 +352,7 @@ function useBelowMinimum(
   const reading =
     modal?.t === "npc" ||
     modal?.t === "meeting" ||
+    (modal?.t === "task" && modal.from !== undefined) ||
     (run.challenge !== undefined && (modal?.t === "task" || modal?.t === "tasks"));
   useEffect(() => {
     if (run.over && !reading && !dayOver) end();
@@ -358,10 +369,10 @@ function ThingPanels(props: {
 }): JSX.Element | null {
   const { run, modal, onClose } = props;
   if (modal?.t === "picture")
-    return <PicturePanel run={run} pictureId={modal.id} images={props.images} onClose={onClose} />;
+    return <PictureDock run={run} pictureId={modal.id} images={props.images} onClose={onClose} />;
   if (modal?.t === "collectible")
     return (
-      <CollectiblePanel
+      <CollectibleDock
         run={run}
         id={modal.id}
         first={modal.first}
@@ -383,23 +394,25 @@ function ThingPanels(props: {
   );
 }
 
-/** The NPC dialog; its "Start now" swaps to the task's window (SCR-641). */
+/** The NPC's panel; a task started from it opens above, with the panel kept under it. */
 function NpcDialog(props: {
   readonly run: WorkWeekRun;
   readonly modal: WorkWeekModal | undefined;
   readonly setModal: (m: WorkWeekModal | undefined) => void;
 }): JSX.Element | null {
   const { run, modal, setModal } = props;
-  if (modal?.t !== "npc") return null;
+  const npcId = modal?.t === "npc" ? modal.id : modal?.t === "task" ? modal.from : undefined;
+  if (npcId === undefined) return null;
   return (
-    <NpcPanel
+    <NpcDock
+      key={npcId}
       run={run}
-      npcId={modal.id}
+      npcId={npcId}
       onClose={() => {
         setModal(undefined);
       }}
       onStart={(id) => {
-        setModal({ t: "task", id });
+        setModal({ t: "task", id, from: npcId });
       }}
     />
   );

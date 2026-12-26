@@ -283,7 +283,9 @@ try {
     .click();
 
   await talkTo(page, "devon-at-office");
-  const dialog = page.locator(".computer__screen--person");
+  const dialog = page.getByTestId("dock");
+  // Let the line finish appearing and the notices leave.
+  await page.waitForTimeout(8000);
   await shot(page, "npc", { of: dialog, width: 700 });
   await esc(page);
   await page.context().close();
@@ -315,10 +317,12 @@ try {
   await page.waitForTimeout(2500);
   const near = await page.evaluate(() => globalThis.__nineToFiveE2E.pickup("obj-copier-jam"));
   await page.mouse.click(near.screen[0], near.screen[1]);
-  const play = page.getByRole("button", { name: /^Play \(/ });
+  const play = page.getByTestId("object-play");
   await play.waitFor();
+  // Let the line finish appearing and the notices leave.
+  await page.waitForTimeout(8000);
   await shot(page, "object", {
-    of: page.locator(".computer__screen").last(),
+    of: page.getByTestId("dock"),
     width: 600,
   });
   await page.context().close();

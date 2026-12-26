@@ -148,7 +148,7 @@ const ATTENDANCE_TEXT = {
 } as const;
 
 /** Name, status, day and time, room, tasks, rewards and, once on the calendar, how it went. */
-function MeetingFacts(props: { readonly entry: CalendarEntry }): JSX.Element {
+export function MeetingFacts(props: { readonly entry: CalendarEntry }): JSX.Element {
   const { entry } = props;
   const m = entry.meeting;
   const s = minutesOf(m.start);

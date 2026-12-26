@@ -275,6 +275,7 @@ export function PlayRoute(props: {
       progress={state.progress}
       dayLengthMinutes={DAY_MINUTES}
       speed={GAME_SPEED_FACTORS[settings.game.speed]}
+      textSpeed={settings.game.textSpeed}
       chat={chatPort(
         services.llm,
         isLlmConfigured(settings),

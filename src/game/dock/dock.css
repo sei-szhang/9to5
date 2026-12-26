@@ -1,0 +1,301 @@
+/* The interaction panel (SCR-1880), above the time bar. --popup-base is the bar's top. */
+.dock__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 29;
+  background: linear-gradient(transparent 55%, rgb(0 0 0 / 0.3));
+}
+.dock {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--popup-base) / var(--ui-scale, 1));
+  z-index: 32;
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr) 16rem;
+  gap: var(--space-2);
+  align-items: stretch;
+  box-sizing: border-box;
+  width: min(56rem, calc(100vw / var(--ui-scale, 1) - 1rem));
+  transform: translateX(-50%);
+  zoom: var(--ui-scale, 1);
+}
+.dock__card {
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.35);
+}
+.dock__who {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+  text-align: center;
+}
+.dock__picture {
+  display: grid;
+  place-items: center;
+  width: 5.75rem;
+  height: 5.75rem;
+  overflow: hidden;
+  font-size: 3rem;
+}
+.dock__picture > * {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.dock__name {
+  font-size: var(--text-sm);
+  line-height: 1.15;
+}
+.dock__talk {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 9rem;
+  padding: var(--space-2) var(--space-4);
+}
+.dock__role {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+/* About three lines; a longer text scrolls. */
+.play .dock__line {
+  position: relative;
+  max-height: 4.3em;
+  margin: 0;
+  overflow-y: auto;
+  font-size: var(--text-lg);
+  line-height: 1.4;
+  cursor: default;
+}
+.dock__word.is-waiting {
+  opacity: 0;
+}
+.dock__more {
+  max-height: 9rem;
+  overflow-y: auto;
+  font-size: var(--text-sm);
+}
+.dock__more > * {
+  margin: var(--space-1) 0 0;
+}
+.dock__more:empty,
+.dock__role:empty,
+.dock__floats:empty {
+  display: none;
+}
+.dock__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+.dock__chips span {
+  padding: 1px var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: 99px;
+}
+.dock__menu {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-1);
+  max-height: 16rem;
+  padding: var(--space-2);
+  overflow-y: auto;
+}
+.play .dock__option {
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: 2.1rem;
+  padding: 2px var(--space-2);
+  border: 1px solid var(--color-control-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-control);
+  color: var(--color-button-ink);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.play .dock__option:hover:not([aria-disabled="true"]) {
+  border-color: var(--color-accent);
+}
+.play .dock__option[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: default;
+}
+.play .dock__option--leave {
+  border-color: transparent;
+  background: transparent;
+  font-weight: 400;
+}
+.dock__label {
+  flex: 1;
+}
+.dock__tag {
+  font-size: var(--text-sm);
+  font-style: normal;
+  font-weight: 400;
+  opacity: 0.8;
+}
+.dock__pips {
+  display: flex;
+  gap: 4px;
+}
+
+/* What an answer gained rises from the picture and fades. */
+.dock__floats {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  display: flex;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.dock__float {
+  padding: 2px var(--space-2);
+  border-radius: 99px;
+  background: #fff;
+  color: #15171c;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.4);
+  animation: dock-rise 4s ease-out forwards;
+}
+.dock__float.is-none {
+  display: none;
+}
+@keyframes dock-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  10%,
+  75% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+
+/* The strip, under an open window. */
+.dock--strip {
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+}
+.dock--strip .dock__who {
+  padding: 2px;
+}
+.dock--strip .dock__picture {
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.75rem;
+}
+.dock--strip :is(.dock__name, .dock__role, .dock__more, .dock__pips, .dock__floats) {
+  display: none;
+}
+.dock--strip .dock__talk {
+  min-height: 0;
+  padding: 2px var(--space-3);
+}
+.play .dock--strip .dock__line {
+  max-height: 2.8em;
+  font-size: var(--text-md);
+}
+.dock--strip .dock__menu {
+  padding: var(--space-1);
+}
+
+/* The panel takes the place of what stood in its corner, and windows end above it. */
+.app:has(.dock) .play :is(.chatwin, .tracker, .play__joystick, .play__hint) {
+  display: none;
+}
+.app:has(.dock) .play .computer {
+  background: transparent;
+}
+/* Notices stack above the panel, not over its choices. */
+.app:has(.play):has(.dock) .ui-toasts {
+  bottom: calc(var(--popup-bottom) / var(--ui-scale, 1));
+  max-height: calc((100dvh - var(--popup-top) - var(--popup-bottom)) / var(--ui-scale, 1));
+}
+
+/* A question stands right on the strip, only as tall as it needs, without the picture again. */
+.app:has(.dock) .play .computer:not(:has(.ww-panel--full)) {
+  align-items: end;
+}
+.app:has(.dock) .play .computer .ww-panel:not(.ww-panel--full) {
+  height: auto;
+}
+.app:has(.dock) .play .ww-question__who {
+  display: none;
+}
+
+/* An upright phone: the choices stand under the speech, two by two. */
+@media (max-width: 40rem) and (orientation: portrait) {
+  .dock {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+  }
+  .dock__picture {
+    width: 4.25rem;
+    height: 4.25rem;
+  }
+  .dock__menu {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+    max-height: 13rem;
+  }
+  .play .dock__option {
+    min-height: 2.75rem;
+  }
+  .dock--strip {
+    grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+  }
+  .dock--strip .dock__picture {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  .dock--strip .dock__menu {
+    display: flex;
+    grid-column: auto;
+  }
+}
+
+/* A sideways phone has little height: a thinner panel, and no strip under a full game window. */
+@media (max-height: 30rem) {
+  .dock__picture {
+    width: 3.75rem;
+    height: 3.75rem;
+  }
+  .dock__talk {
+    min-height: 6rem;
+  }
+  .dock__more {
+    max-height: 3.5rem;
+  }
+  .dock__menu {
+    max-height: 9.5rem;
+    justify-content: flex-start;
+  }
+  .app:has(.play .ww-panel--full) .dock {
+    display: none;
+  }
+}

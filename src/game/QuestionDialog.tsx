@@ -19,6 +19,7 @@ import { onQuestion, type Question } from "./ask";
 import { BelowMinimumLine } from "./BelowMinimumLine";
 import { Character } from "./Character";
 import { overlayEsc, useCloseLock } from "./close-lock";
+import { useStage } from "./dock/stage";
 import { HintButton } from "./HintButton";
 import { useTicker } from "./minigames/shared";
 import { SocialStrip, stopAt } from "./SocialStrip";
@@ -75,6 +76,7 @@ function Frame(props: {
   close.current = props.onClose;
   useCloseLock(true);
   useModalKeys(() => undefined);
+  const inStrip = useStage(props.onAbandon);
   useLayoutEffect(() => {
     const esc = (): void => close.current?.();
     overlayEsc.current = esc;
@@ -96,7 +98,7 @@ function Frame(props: {
         <div class="computer__bar">
           <span>{props.title}</span>
           <span class="computer__bar-actions">
-            {props.onAbandon ? (
+            {props.onAbandon && !inStrip ? (
               <HoldButton class="computer__button ui-button--danger" onHold={props.onAbandon}>
                 Abandon
               </HoldButton>

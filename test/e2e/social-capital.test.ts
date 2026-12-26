@@ -35,7 +35,7 @@ function chatFor(g: Playtest, send: (m: readonly { content: string }[]) => Promi
 }
 
 describe("Social capital (round-3 item 37)", () => {
-  it("Test social interaction answers three questions offline, then stops", () => {
+  it("Get to know answers three questions offline, then stops", () => {
     const g = new Playtest(demoWorld());
     expect(g.walkToNpc(DEVON)).toBe(true);
     expect(g.talkTo(DEVON)).toBeDefined();

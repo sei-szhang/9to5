@@ -238,11 +238,22 @@ an expired one reads Abandoned (the offer in the Inbox says Expired).
   It only lists accepted tasks, under today's objectives. Tasks and meetings start in the Inbox
   or with an NPC, never here.
 
+**The interaction panel.** Clicking a person, a named object with games, a picture or a
+collectible opens a panel at the bottom center, right above the time bar: the portrait or the
+object's picture on the left, what is said in the middle, the choices on the right (on an upright
+phone, under the two). The world stays in view and the clock is stopped. Number keys **1**–**9**
+take a choice, **Space** shows the whole line, **Esc** or the last button (**Goodbye**, **Step
+away** or **Continue**) leaves. The line appears one word at a time at the `game.textSpeed`
+setting; a long one scrolls inside the panel. A quiz, question or game started from the panel opens
+in a window above it, and the panel shrinks to a strip with the picture, the line and
+**Abandon**; closing that window brings the panel back. On a screen 30rem high or lower a
+full-height game hides the strip and keeps **Abandon** in its own window.
+
 **Timed questions.** A quiz question, a work talk, a social question and a meeting's reputation
 question each sit behind a **Start** button, wherever they are offered, and open in a window of their
-own on top of that one; closing it goes back to where the player was (the NPC's dialog, the
+own on top of that one; closing it goes back to where the player was (the person's panel, the
 task list, the meeting, the task window). Before a work talk that can change Reputation, the NPC's
-dialog and the window say "Your reputation is on the line!"; one that cannot shows its EP instead. A quiz is asked one question at a time. While a question is
+panel and the window say "Your reputation is on the line!"; one that cannot shows its EP instead. A quiz is asked one question at a time. While a question is
 unanswered a time bar runs and the window cannot be closed: Esc and the window hotkeys do nothing,
 and the only way out is **Abandon** (a hold button). The time is the question's `seconds` (5–120),
 else 10 s plus 0.4 s a word of question and answers, held within 15–60 s. When it ends, one of the
@@ -350,8 +361,8 @@ With `"minigameLogo": true` the desktop picture (`desktopImageId`, the company l
 behind every board.
 
 **Objects with games** (`objectTasks` in the setup, doc 04). A named object in a room offers one
-minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N EP)** and
-**Practice**.
+minigame. Using it opens the panel (§4) with its picture, one of its lines, **Play** (tagged
+with its EP) and **Practice**.
 
 - **Play** is today's rewarded game: one per object per day, at the day's difficulty. A finished
   game pays its EP (in full, like a task) and never PP or social capital. Closing before its clock
@@ -365,7 +376,7 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
 ## 8. NPCs
 
 - An NPC is a person from the people bank at an authored placement. Over their head: name and
-  title, and a quest mark (§10). Clicking (within 1.8 m) opens their dialog with a portrait header.
+  title, and a quest mark (§10). Clicking (within 1.8 m) opens the panel (§4) with their portrait.
 - **Personality type:** the person's personality, shown with its label and color. A type stands for
   one social capital, a pair or none (neutral): it shows those bars' colors (grey for none) and its
   ranges apply to everyone of the type who gives none of their own (doc 04). They decide how much an
@@ -384,8 +395,8 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
   the player has looked at the picture it names; what they have seen is kept in save points. One seeded roll applies one. The conversation pays its
   EP, shows a follow-up line and may unlock (§6). Each answer shows the stakes as one bar split by
   chance: gain at the left ("▲"), loss at the right ("▼", striped part).
-- **Starting from the dialog:** while a quiz or minigame task this NPC gave is active, their
-  dialog lists it with **Start now**, which opens the game, or asks the quiz right there. A placed task says where to go instead. A repeatable minigame offered there says **Play** and opens at once.
+- **Starting from the panel:** while a quiz or minigame task this NPC gave is active, their
+  panel lists it with **Start now**, which opens the game, or asks the quiz right there. A placed task says where to go instead. A repeatable minigame offered there says **Play** and opens at once.
 - **Chat:** Enter, type, Enter. A person's `manner`, or their personality's label, sets how they
   speak. The nearest NPC within a 35° half-angle, 4 m cone in the same
   room answers through the LLM in one or two sentences, seeing only the last six lines; a thought
@@ -404,8 +415,8 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
 - **Social capital:** four axes with their own colors: skill (clueless–capable), vibe
   (cold–friendly), power (deferential–dominant), rules (rebel–corporate). One
   award moves each by −10…+10. There are two sources, counted apart.
-  - **Test social interaction**, with or without an LLM: at most 3 per NPC per run, shown as
-    gold circles after "Social interactions:" in the NPC's dialog. It asks a three-answer timed question (§4), and the button goes once
+  - **Get to know**, with or without an LLM: at most 3 per NPC per run, shown as
+    gold circles under the NPC's portrait. It asks a three-answer timed question (§4), and the button goes once
     the last is used. Under each answer a strip in the four colors shows its chance of landing on
     each. The colors of the NPC's type together get 70 % from a good answer, 46 % from an okay one
     and 19 % from a poor one (the answer's `result`; by chance on the run seed when the answers
@@ -419,11 +430,10 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
     repeats (word overlap ≥ 0.6) are not scored. An all-positive score has its smallest axis set to
     0; each axis is then held within the range for the NPC's type, which the scorer is told: -6..+10
     on a single color, -4..+7 on both of a pair, -2..+4 on all four for a neutral type, and -1..+1
-    elsewhere; all of it counts. A score that cannot be read, a repeat and a score of nothing are each said in the chat. An all-zero score leaves today's chat open. Once today's chat has counted, one blue circle shows beside any gold ones until the next day, over the head and in the dialog. The chat bonus is a secret the player finds: no text in the game, Help! included, tells of it.
-  - The NPC's dialog shows "Gains": a bar per social capital with everything gained or lost
-    with that NPC added up, from the middle to the right or left, the number beside it; a full
-    half stands for 20, or for the largest total if that is more. Only the results are shown, never
-    the range they came from. The character sheet has one row per NPC, all their awards added
+    elsewhere; all of it counts. A score that cannot be read, a repeat and a score of nothing are each said in the chat. An all-zero score leaves today's chat open. Once today's chat has counted, one blue circle shows beside any gold ones until the next day, over the head and in the panel. The chat bonus is a secret the player finds: no text in the game, Help! included, tells of it.
+  - After an award, what was gained or lost with that NPC floats up from the panel for a few
+    seconds, one chip per social capital; the portrait smiles or frowns with the change. Only the
+    results are shown, never the range they came from. The character sheet has one row per NPC, all their awards added
     up with a Total column, the most recently talked to first. Neither shows anything before the
     first award.
   - The Directory has quick filters: All, Skill, Vibe, Power and Rules. A filter lists the
@@ -469,7 +479,10 @@ picture), none when nothing. "?" wins. The start computer always shows **"@"**.
 Every reward, Reputation change, social capital award, unlock, finished meeting and discovery
 is a notification. The chat window has tabs **Chat**, **Events** (notifications and updates
 together, each keeping its color), **Notifications** (needs attention: mail, invitations, meetings
-starting) and **Updates** (what happened), each line stamped with game time.
+starting) and **Updates** (what happened), each line stamped with game time. Beside its close
+button is a pin, off by default: an unpinned window fades out after 6 seconds without new lines,
+pointer or typing, and comes back with a new line or when opened. It does not fade while the
+pointer or the keyboard is in it.
 
 The player thinks a line in a bubble when Reputation or a social capital reaches or passes a mark,
 and after closing a minigame midway. The lines come from the characters file

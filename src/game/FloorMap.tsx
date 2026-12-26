@@ -24,7 +24,7 @@ import {
 import { mapInfo, mapPoiAt, type MapInfo, type MapPoi } from "./map-info";
 import { MapPopup } from "./MapPopup";
 import { localPoint, useMapView, type MapViewing } from "./map-view";
-import { roomTitle } from "./object-info";
+import { roomTitle } from "./room-title";
 import type { GameSession } from "./session";
 
 /** Props for {@link FloorMap}. */

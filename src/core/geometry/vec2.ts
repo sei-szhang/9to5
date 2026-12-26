@@ -44,32 +44,9 @@ export function distance(a: Vec2, b: Vec2): number {
   return Math.hypot(a[0] - b[0], a[1] - b[1]);
 }
 
-/** Linear interpolation from `a` (t = 0) to `b` (t = 1). */
-export function lerp(a: Vec2, b: Vec2, t: number): Vec2 {
-  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-}
-
-/** Unit vector in the direction of `a`; the zero vector stays zero. */
-export function normalize(a: Vec2): Vec2 {
-  const len = length(a);
-  return len === 0 ? [0, 0] : [a[0] / len, a[1] / len];
-}
-
 /** Vector rotated by `angleRad` (positive = from +x toward +y). */
 export function rotate(a: Vec2, angleRad: number): Vec2 {
   const c = Math.cos(angleRad);
   const s = Math.sin(angleRad);
   return [a[0] * c - a[1] * s, a[0] * s + a[1] * c];
-}
-
-/** True when both coordinates differ by at most `epsilon`. */
-export function nearlyEqual(a: Vec2, b: Vec2, epsilon = 1e-9): boolean {
-  return Math.abs(a[0] - b[0]) <= epsilon && Math.abs(a[1] - b[1]) <= epsilon;
-}
-
-/** True when the point lies inside the rectangle (edges included). */
-export function rectContains(rect: Rect, p: Vec2): boolean {
-  return (
-    p[0] >= rect.x && p[0] <= rect.x + rect.width && p[1] >= rect.y && p[1] <= rect.y + rect.height
-  );
 }

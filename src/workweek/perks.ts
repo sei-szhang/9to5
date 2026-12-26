@@ -164,9 +164,6 @@ export type PerkId = keyof typeof PERKS;
 /** Every perk id, in catalog order. */
 export const PERK_IDS = Object.keys(PERKS) as readonly PerkId[];
 
-/** True for a perk the game knows. */
-export const isPerkId = (id: string): id is PerkId => Object.hasOwn(PERKS, id);
-
 /** `9to5-perks`: whether a scenario has perks, and which. */
 export interface PerksConfig {
   readonly format: "9to5-perks";

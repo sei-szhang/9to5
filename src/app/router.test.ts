@@ -1,25 +1,18 @@
 import { describe, expect, it } from "vitest";
-import {
-  hrefFor,
-  parseLocation,
-  parseRoute,
-  playHref,
-  playStartOf,
-  playScenarioOf,
-} from "./router";
+import { hrefFor, parseLocation, playHref, playStartOf, playScenarioOf } from "./router";
 
 describe("router (FR-APP-01)", () => {
   it("parses known routes and defaults to the menu", () => {
-    expect(parseRoute("#/settings")).toBe("settings");
-    expect(parseRoute("#about")).toBe("about");
-    expect(parseRoute("#/diagnostics?run=sp1")).toBe("diagnostics");
-    expect(parseRoute("")).toBe("menu");
-    expect(parseRoute("#/nowhere")).toBe("menu");
+    expect(parseLocation("#/settings").route).toBe("settings");
+    expect(parseLocation("#about").route).toBe("about");
+    expect(parseLocation("#/diagnostics?run=sp1").route).toBe("diagnostics");
+    expect(parseLocation("").route).toBe("menu");
+    expect(parseLocation("#/nowhere").route).toBe("menu");
   });
 
   it("builds hashes that parse back to the same route", () => {
     for (const route of ["menu", "play", "plans", "settings", "about", "diagnostics"] as const) {
-      expect(parseRoute(hrefFor(route))).toBe(route);
+      expect(parseLocation(hrefFor(route)).route).toBe(route);
     }
   });
 });

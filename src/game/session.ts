@@ -1,5 +1,4 @@
 import { nextLeg, type RouteLeg } from "./floor-map";
-import { type ObjectAction, type ObjectInfo } from "./object-info";
 import {
   CellFlag,
   EventBus,
@@ -366,8 +365,6 @@ export interface SessionOptions {
   readonly onManual?: () => void;
   /** A click on the minimap opens the full-floor map (human feedback). */
   readonly onOpenMap?: () => void;
-  /** Opens (or, with undefined, closes) the info menu of a clicked object (SCR-020). */
-  readonly onObjectMenu?: (menu: ObjectMenu | undefined) => void;
   /**
    * The workday `day` (0-based) reached 17:00 (human feedback 26). With this set, the session holds
    * at 17:00 until {@link GameSession.nextDay} or {@link GameSession.restartAt}; without it the
@@ -382,13 +379,6 @@ export interface SessionOptions {
   readonly playerMood?: () => Mood;
   /** A world with no scenario is only a building: nothing in it is unknown (SCR-1685). */
   readonly everythingKnown?: boolean;
-}
-
-/** An open object info menu and the screen point (client pixels) it was opened at. */
-export interface ObjectMenu {
-  readonly info: ObjectInfo;
-  readonly x: number;
-  readonly y: number;
 }
 
 /** Where the player is, for the full-floor map (issue #23). */
@@ -1319,7 +1309,6 @@ export class GameSession {
       return {
         label: "Use the computer",
         run: () => {
-          this.options.onObjectMenu?.(undefined);
           this.turnTo(computer);
           this.options.onComputer?.();
         },
@@ -1817,23 +1806,6 @@ export class GameSession {
     }
   }
 
-  /** Runs a menu entry: "use" walks to the connector and uses it, "go" walks there. */
-  runObjectAction(info: ObjectInfo, action: ObjectAction["id"]): void {
-    this.options.onManual?.();
-    this.options.onObjectMenu?.(undefined);
-    this.route = undefined;
-    if (action === "use" && info.connectorId !== undefined) {
-      this.queue.push({
-        t: "MoveTo",
-        tick: this.sim.tick,
-        target: info.position,
-        interact: info.connectorId,
-      });
-    } else {
-      this.moveTo(info.position, false);
-    }
-  }
-
   /**
    * A click walks there (a click on a connector badge also uses it); a click on the computer
    * within reach opens it. Returns true when the computer opened.
@@ -1846,7 +1818,6 @@ export class GameSession {
     this.options.onManual?.();
     const computer = this.computer;
     if (computer && picked.objectPoint && this.nearStation(picked.objectPoint, STATION_CLICK_M)) {
-      this.options.onObjectMenu?.(undefined);
       // Only within reach (issue #2 feedback); from afar a click walks toward the desk.
       if (this.nearStation(this.sim.playerTransform().pos, STATION_USE_M)) {
         this.turnTo(computer);
@@ -1864,7 +1835,6 @@ export class GameSession {
     if (pickup) return this.clickPickup(pickup);
     // No info pop-up on click any more (issue #2 feedback 8): a click on an object walks there,
     // and a click on a stair or elevator badge also uses it.
-    this.options.onObjectMenu?.(undefined);
     this.route = undefined;
     this.moveTo(hit, picked.objectPoint !== undefined);
     return false;
@@ -1872,7 +1842,6 @@ export class GameSession {
 
   /** A click on a pickup uses it within reach and walks up to it otherwise (SCR-190). */
   private clickPickup(pickup: Spot): boolean {
-    this.options.onObjectMenu?.(undefined);
     this.route = undefined;
     if (this.pickupNear(this.sim.playerTransform().pos, SPOT_USE_M) === pickup) {
       this.turnTo(pickup);
@@ -1888,7 +1857,6 @@ export class GameSession {
    * few seconds either way, turned toward the player (SCR-110).
    */
   private clickSpot(spot: Spot): boolean {
-    this.options.onObjectMenu?.(undefined);
     this.route = undefined;
     this.options.scene?.walkers.pause(spot.id, this.sim.playerTransform().pos);
     if (this.withinTalk(spot)) {

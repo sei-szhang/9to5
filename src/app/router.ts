@@ -20,11 +20,6 @@ const ROUTES: readonly Route[] = [
   "diagnostics",
 ];
 
-/** Parses a location hash such as `#/settings`; unknown hashes go to the menu. */
-export function parseRoute(hash: string): Route {
-  return parseLocation(hash).route;
-}
-
 /** Parses a location hash into route and parameter (`#/play/preset-floor-1`). */
 export function parseLocation(hash: string): RouteState {
   const [name = "", rawParam] = hash.replace(/^#\/?/, "").split("?")[0]?.split("/") ?? [];

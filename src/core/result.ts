@@ -22,8 +22,3 @@ export function err<E>(error: E): Result<never, E> {
 export function domainError(code: string, message: string): DomainError {
   return { code, message };
 }
-
-/** Returns the value of a successful result or the fallback. */
-export function unwrapOr<T, E>(result: Result<T, E>, fallback: T): T {
-  return result.ok ? result.value : fallback;
-}

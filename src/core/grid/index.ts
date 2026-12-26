@@ -1,3 +1,2 @@
-/** Grids, cell flags and the distance transform. */
+/** Grids and cell flags. */
 export * from "./grid";
-export * from "./distance-transform";

@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import {
   boundingRect,
   closestPointOnSegment,
-  composeTransforms,
   distanceToSegment,
   isCounterClockwise,
   isSimplePolygon,
@@ -16,23 +15,8 @@ import {
   reversePolygon,
   segmentsIntersect,
   signedArea,
-  similarityFromPairs,
 } from "./index";
-import {
-  add,
-  cross,
-  distance,
-  dot,
-  length,
-  lerp,
-  nearlyEqual,
-  normalize,
-  rectContains,
-  rotate,
-  scale,
-  sub,
-  type Vec2,
-} from "./vec2";
+import { add, cross, distance, dot, length, rotate, scale, sub, type Vec2 } from "./vec2";
 
 const SQUARE: Vec2[] = [
   [0, 0],
@@ -52,12 +36,7 @@ describe("vec2", () => {
     expect(cross([1, 0], [0, 1])).toBe(1);
     expect(length([3, 4])).toBe(5);
     expect(distance([0, 0], [3, 4])).toBe(5);
-    expect(lerp([0, 0], [10, 20], 0.25)).toEqual([2.5, 5]);
-    expect(normalize([0, 5])).toEqual([0, 1]);
-    expect(normalize([0, 0])).toEqual([0, 0]);
-    expect(nearlyEqual(rotate([1, 0], Math.PI / 2), [0, 1])).toBe(true);
-    expect(rectContains({ x: 0, y: 0, width: 2, height: 2 }, [2, 1])).toBe(true);
-    expect(rectContains({ x: 0, y: 0, width: 2, height: 2 }, [3, 1])).toBe(false);
+    expect(rotate([1, 0], Math.PI / 2)[1]).toBeCloseTo(1, 9);
   });
 
   it("rotation preserves length (property)", () => {
@@ -186,30 +165,5 @@ describe("similarity transforms (doc 03 §1)", () => {
         expect(back[1]).toBeCloseTo(p[1], 6);
       }),
     );
-  });
-
-  it("composes transforms", () => {
-    const second = { metersPerPixel: 2, rotationRad: -0.1, translateM: [5, 5] as Vec2 };
-    const composed = composeTransforms(t, second);
-    const p: Vec2 = [120, 45];
-    const expected = pixelToPlan(second, pixelToPlan(t, p));
-    const got = pixelToPlan(composed, p);
-    expect(got[0]).toBeCloseTo(expected[0], 9);
-    expect(got[1]).toBeCloseTo(expected[1], 9);
-  });
-
-  it("FR-EDT-06 solves a two-point alignment exactly", () => {
-    const a1: Vec2 = [10, 20];
-    const a2: Vec2 = [110, 20];
-    const b1 = pixelToPlan(t, a1);
-    const b2 = pixelToPlan(t, a2);
-    const solved = similarityFromPairs(a1, a2, b1, b2);
-    expect(solved?.metersPerPixel).toBeCloseTo(t.metersPerPixel, 9);
-    expect(solved?.rotationRad).toBeCloseTo(t.rotationRad, 9);
-    const probe = pixelToPlan(solved!, [55, 80]);
-    const truth = pixelToPlan(t, [55, 80]);
-    expect(probe[0]).toBeCloseTo(truth[0], 9);
-    expect(probe[1]).toBeCloseTo(truth[1], 9);
-    expect(similarityFromPairs(a1, a1, b1, b2)).toBeUndefined();
   });
 });

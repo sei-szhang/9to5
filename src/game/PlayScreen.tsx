@@ -9,7 +9,6 @@ import type { FloorChoice } from "../sim";
 import { Button, Tabs, type TabSpec, CloseButton } from "../ui";
 import "./play.css";
 import { FloorMap } from "./FloorMap";
-import type { ObjectAction } from "./object-info";
 import { aiContext, officeContext, type AiContext, type AiLine } from "./ai-chat";
 import { closeLocked } from "./close-lock";
 import { ComputerScreen, type ChatPort } from "./ComputerScreen";
@@ -18,7 +17,6 @@ import {
   GameSession,
   type DebugInfo,
   type HudState,
-  type ObjectMenu,
   type SessionOptions,
   type SessionSound,
   prepareSession,
@@ -207,9 +205,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
             spec={props.spec}
             session={session.current}
             bigMap={o.bigMap}
-            menu={o.menu}
             setBigMap={o.setBigMap}
-            setMenu={o.setMenu}
           />
         )}
         <PlayChat
@@ -322,12 +318,11 @@ function usePlayInput(
   sound: SoundPlayer | undefined,
 ): readonly StartMenuEntry[] {
   useMenuSounds(sound, menuDialog(o, ww));
-  const { paused, setPaused, setChatOpen, menu, setMenu } = o;
+  const { paused, setPaused, setChatOpen } = o;
   const { bigMap, setBigMap } = o;
   usePlayKeys(
     session,
     {
-      menu: menu !== undefined,
       bigMap,
       // A meeting dialog cannot be closed either.
       dayEnd: recap.dayEnd !== undefined || isMeetingModal(ww.modal),
@@ -336,7 +331,6 @@ function usePlayInput(
       other: ww.computer || ww.modal !== undefined,
     },
     {
-      setMenu,
       setPaused,
       setBigMap,
       setSheetOpen: o.setSheetOpen,
@@ -350,7 +344,7 @@ function usePlayInput(
     ww,
     newMeeting,
     extra: props.menuEntries,
-    set: { setMenu, setBigMap, setChatOpen, setPaused, setSheetOpen: o.setSheetOpen },
+    set: { setBigMap, setChatOpen, setPaused, setSheetOpen: o.setSheetOpen },
     blocked:
       paused ||
       o.popupOpen ||
@@ -372,11 +366,10 @@ function startState(
   return { ...o, popupShown: startPopupReady(drawn, o.briefDay, hud?.clock, hud?.fade) };
 }
 
-/** Which dialogs are open: Settings, Log, chat input, object menu and full-floor map. */
+/** Which dialogs are open: Settings, Log, chat input and full-floor map. */
 function useOverlayState(intro: boolean) {
   const [paused, setPaused] = useState(false);
   const [chatOpen, setChatOpen] = useState(0);
-  const [menu, setMenu] = useState<ObjectMenu | undefined>(undefined);
   const [bigMap, setBigMap] = useState(false);
   const [startOpen, setStartOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -387,12 +380,10 @@ function useOverlayState(intro: boolean) {
   /** The objective and task tracker is on screen (SCR-1030). */
   const [shown, setShown] = useState(true);
   const openMap = (): void => {
-    setMenu(undefined);
     setBigMap(true);
   };
-  /** Closes Settings, the object menu and the big map (a resumed save starts clean). */
+  /** Closes Settings and the big map (a resumed save starts clean). */
   const closeAll = (): void => {
-    setMenu(undefined);
     setBigMap(false);
     setPaused(false);
     setSheetOpen(false);
@@ -417,8 +408,6 @@ function useOverlayState(intro: boolean) {
     setPaused,
     chatOpen,
     setChatOpen,
-    menu,
-    setMenu,
     bigMap,
     setBigMap,
     startOpen,
@@ -476,7 +465,6 @@ function useAssistedSession(
   useGameSession(props, refs.canvas, refs.minimap, session, {
     ...o,
     ...set,
-    setMenu: o.setMenu,
     setComputer: ww.setComputer,
     openMap: o.openMap,
     recap,
@@ -578,7 +566,6 @@ interface StartEntryDeps {
   readonly extra: readonly StartMenuEntry[] | undefined;
   readonly blocked: boolean;
   readonly set: {
-    readonly setMenu: (m: ObjectMenu | undefined) => void;
     readonly setBigMap: (update: (m: boolean) => boolean) => void;
     readonly setChatOpen: (update: (n: number) => number) => void;
     readonly setPaused: (on: boolean) => void;
@@ -596,7 +583,6 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
       key: "M",
       code: codeOf("map"),
       run: () => {
-        set.setMenu(undefined);
         set.setBigMap((m) => !m);
       },
     },
@@ -836,7 +822,7 @@ function PlayChat(props: {
   readonly ww: PlayWorkWeek;
   /** Counts each NPC LLM reply; no chat while its scorecard is up. */
   readonly recap: Recap;
-  /** The Settings dialog, a map, the Log, the object menu or a floor choice is open. */
+  /** The Settings dialog, a map, the Log or a floor choice is open. */
   readonly blocked: boolean;
   /** Counts up each time the start menu's Chat line is chosen. */
   readonly openSignal: number;
@@ -962,7 +948,6 @@ function PickerAndStats(props: {
 
 /** Which overlays are open, for the play keys. */
 interface OpenOverlays {
-  readonly menu: boolean;
   readonly bigMap: boolean;
   /** The character sheet. */
   readonly sheet: boolean;
@@ -976,7 +961,6 @@ interface OpenOverlays {
 
 /** Setters the play keys use. */
 interface PlayKeySetters {
-  readonly setMenu: (menu: ObjectMenu | undefined) => void;
   readonly setPaused: (update: (p: boolean) => boolean) => void;
   readonly setBigMap: (update: (m: boolean) => boolean) => void;
   readonly setSheetOpen: (open: boolean) => void;
@@ -985,9 +969,8 @@ interface PlayKeySetters {
 }
 
 /**
- * Esc closes the active dialog: the full-floor map, the Settings dialog, the object
- * menu, or the floor picker; with none open it opens (or closes) the start menu (D-103). Tab toggles the full-floor map
- * (issue #23). M and L come from the start menu's entries.
+ * Esc closes the active dialog: the full-floor map, the Settings dialog or the floor picker; with
+ * none open it opens (or closes) the start menu (D-103). Tab toggles the full-floor map (issue #23). M and L come from the start menu's entries.
  */
 function usePlayKeys(
   session: { current: GameSession | undefined },
@@ -1004,13 +987,11 @@ function usePlayKeys(
         if (current.current.bigMap) set.setBigMap(() => false);
         else if (current.current.sheet) set.setSheetOpen(false);
         else if (current.current.paused) set.setPaused(() => false);
-        else if (current.current.menu) set.setMenu(undefined);
         else if (session.current?.sim.choice) session.current.chooseFloor(undefined);
         else if (!current.current.other) set.toggleStart();
       } else if (isKey(e, "mapAlt")) {
         e.preventDefault();
         if (e.repeat) return;
-        set.setMenu(undefined);
         set.setBigMap((m) => !m);
       }
     };
@@ -1070,7 +1051,6 @@ interface SessionSetters {
   /** A start popup is up, so the session begins paused. */
   readonly popupOpen: boolean;
   readonly setHud: (hud: HudState) => void;
-  readonly setMenu: (menu: ObjectMenu | undefined) => void;
   readonly setComputer: (open: boolean) => void;
   readonly setLoading: (loading: Loading | undefined) => void;
   readonly openMap: () => void;
@@ -1292,7 +1272,6 @@ function useGameSession(
           onFloorDiscovered: (name) => {
             props.onNotify?.("info", `New floor map discovered: ${name}.`);
           },
-          onObjectMenu: set.setMenu,
           onComputer: () => {
             set.setComputer(true);
           },
@@ -1507,37 +1486,21 @@ function IconButton(props: {
   );
 }
 
-/** The full-floor map and the object info menu, while not paused. */
+/** The full-floor map, while not paused. */
 function Popups(props: {
   readonly spec: BuildingSpec;
   readonly session: GameSession | undefined;
   readonly bigMap: boolean;
-  readonly menu: ObjectMenu | undefined;
   readonly setBigMap: (open: boolean) => void;
-  readonly setMenu: (menu: ObjectMenu | undefined) => void;
 }): JSX.Element | null {
-  const { session, menu } = props;
-  if (!session) return null;
-  if (props.bigMap) {
-    return (
-      <FloorMap
-        spec={props.spec}
-        session={session}
-        onClose={() => {
-          props.setBigMap(false);
-        }}
-      />
-    );
-  }
-  if (!menu) return null;
+  const { session } = props;
+  if (!session || !props.bigMap) return null;
   return (
-    <ObjectMenuPopup
-      menu={menu}
-      onAction={(action) => {
-        session.runObjectAction(menu.info, action);
-      }}
+    <FloorMap
+      spec={props.spec}
+      session={session}
       onClose={() => {
-        props.setMenu(undefined);
+        props.setBigMap(false);
       }}
     />
   );
@@ -1571,54 +1534,6 @@ function Hud(props: {
         </div>
       ) : null}
     </>
-  );
-}
-
-/** Info menu of a clicked object (SCR-020): what it is, where, its state, then actions. */
-function ObjectMenuPopup(props: {
-  readonly menu: ObjectMenu;
-  readonly onAction: (action: ObjectAction["id"]) => void;
-  readonly onClose: () => void;
-}): JSX.Element {
-  const { info, x, y } = props.menu;
-  // Keep the 240 px wide menu inside the window, between the HUD and the clock (SCR-960).
-  const left = Math.max(8, Math.min(x + 12, window.innerWidth - 248));
-  const top = y + 12;
-  return (
-    <div
-      class="play__menu"
-      role="dialog"
-      aria-label={info.title}
-      style={{
-        // Divided by the zoom a phone puts on the menu, so it opens where the click was.
-        left: `calc(${String(left)}px / var(--menu-zoom, 1))`,
-        top: `calc(clamp(var(--popup-top, 8px), ${String(top)}px, 100dvh - var(--popup-bottom, 8px) - 220px) / var(--menu-zoom, 1))`,
-      }}
-    >
-      <div class="dialog-head">
-        <h2 class="play__menu-title">{info.title}</h2>
-        <CloseButton onClose={props.onClose} />
-      </div>
-      <ul class="play__menu-lines">
-        {info.lines.map((line) => (
-          <li key={line}>{line}</li>
-        ))}
-      </ul>
-      <div class="play__menu-actions">
-        {info.actions.map((a, i) => (
-          <Button
-            key={a.id}
-            variant={i === 0 ? "primary" : "secondary"}
-            autoFocus={i === 0}
-            onClick={() => {
-              props.onAction(a.id);
-            }}
-          >
-            {a.label}
-          </Button>
-        ))}
-      </div>
-    </div>
   );
 }
 
@@ -2114,9 +2029,9 @@ function keysBusy(p: {
   return p.computer || p.popupOpen || p.recap.dayEnd !== undefined || p.hud?.choice !== undefined;
 }
 
-/** A dialog, a map, the object menu or a floor choice is up: the chat takes no input. */
+/** A dialog, a map or a floor choice is up: the chat takes no input. */
 function chatBlocked(o: ReturnType<typeof useOverlayState>, hud: HudState | undefined): boolean {
-  return o.paused || o.popupOpen || o.bigMap || o.menu !== undefined || hud?.choice !== undefined;
+  return o.paused || o.popupOpen || o.bigMap || hud?.choice !== undefined;
 }
 
 /** Puts the player just outside the meeting room's door. */

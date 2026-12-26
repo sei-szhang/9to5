@@ -50,23 +50,17 @@ const UNLOCK_NEEDS: Partial<Record<TaskAttempt["offer"]["task"]["activity"]["typ
   minigame: " (only when solved)",
 };
 
-/** An offer's facts as short tags, for the interaction panel. */
-export function offerTags(run: WorkWeekRun, offer: Offer): string[] {
+/** What an offer pays, in one line, for the interaction panel. */
+export function offerRewards(run: WorkWeekRun, offer: Offer): string {
   const t = offer.task;
   const unlocks = run.access.rewardNames(t.reward.unlock);
-  const place = run.placeText(t);
-  const epic = run.files.taskBank.epics?.find((e) => e.id === t.epicId);
   return [
-    t.difficulty,
     `${String(t.reward.ep)} EP`,
     `PP ${String(t.reward.ppMin)} to ${String(t.reward.ppMax)}`,
-    `Due ${formatDeadline(offer.deadline)}`,
-    ...(place ? [`Where: ${place}`] : []),
-    ...(epic ? [`Part of ${epic.name}`] : []),
     ...(unlocks.length > 0
       ? [`Unlocks ${unlocks.join(", ")}${UNLOCK_NEEDS[t.activity.type] ?? ""}`]
       : []),
-  ];
+  ].join(" · ");
 }
 
 /** Title, objective, difficulty, exact EP, PP range and deadline, with Accept (WW1.1-02). */

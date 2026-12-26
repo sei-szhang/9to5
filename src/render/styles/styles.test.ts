@@ -164,4 +164,16 @@ describe("rendering styles", () => {
     dressSurfaces(floor, "medium");
     expect(floor.material).toBe(plain);
   });
+
+  it("trims door leaves in each style", () => {
+    const keys = (["lifelike", "noir", "cyber"] as const).map((id) => {
+      setStyleId(id);
+      const leaf = lambert();
+      leaf.name = "boxes:door-leaf";
+      dressSurfaces(leaf, "medium");
+      return (leaf.material as THREE.Material).customProgramCacheKey();
+    });
+    for (const key of keys) expect(key).toContain(":door:");
+    expect(new Set(keys).size).toBe(3);
+  });
 });

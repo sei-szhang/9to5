@@ -3,9 +3,10 @@
  * the shader from the plan position, over the colors the world chose.
  */
 import * as THREE from "three";
+import { DOOR_HEADER, DOOR_TRIM } from "./doors";
 
 /** Which surface pattern a material gets. */
-export type SurfaceKind = "floor" | "wall" | "object";
+export type SurfaceKind = "floor" | "wall" | "door" | "object";
 
 /** How a material takes light and what is drawn on it. */
 export type SurfaceLook =
@@ -18,7 +19,7 @@ float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
 float seam(float x, float w){ float f=fract(x); return 1.0 - step(w, min(f,1.0-f)); }
 `;
 
-type Pattern = Readonly<Record<Exclude<SurfaceKind, "object">, string>> & {
+type Pattern = Readonly<Record<"floor" | "wall", string>> & {
   /** Applied to everything else, where a style changes it too. */
   readonly object?: string;
 };
@@ -221,7 +222,7 @@ function toned(color: THREE.Color, look: SurfaceLook, kind: SurfaceKind): THREE.
   if (look === "pixel") return out.setHSL(h, Math.min(1, s * 1.2), l);
   if (look === "papercraft") return out.setHSL(h, s * 0.8, Math.min(0.88, l * 1.2 + 0.06));
   if (look !== "cyber") return out;
-  const flat = kind !== "object";
+  const flat = kind === "floor" || kind === "wall";
   // Grays turn violet; white instance-colored things keep a mid tone for their own color.
   const hue = s < 0.15 ? 0.68 : h;
   return flat ? out.setHSL(hue, 0.55, 0.006 + l * 0.025) : out.setHSL(hue, 0.85, 0.08 + l * 0.28);
@@ -230,10 +231,17 @@ function toned(color: THREE.Color, look: SurfaceLook, kind: SurfaceKind): THREE.
 /** Vertex-colored surfaces keep their colors; Cyber lays its violet night over them. */
 function tint(color: THREE.Color, look: SurfaceLook, kind: SurfaceKind): THREE.Color {
   if (look !== "cyber") return color;
-  return kind === "object" ? new THREE.Color(0.3, 0.27, 0.55) : new THREE.Color(0.045, 0.035, 0.11);
+  return kind === "floor" || kind === "wall"
+    ? new THREE.Color(0.045, 0.035, 0.11)
+    : new THREE.Color(0.3, 0.27, 0.55);
 }
 
-const ROUGHNESS: Readonly<Record<SurfaceKind, number>> = { floor: 0.55, wall: 0.85, object: 0.7 };
+const ROUGHNESS: Readonly<Record<SurfaceKind, number>> = {
+  floor: 0.55,
+  wall: 0.85,
+  door: 0.6,
+  object: 0.7,
+};
 
 type Styled = THREE.MeshLambertMaterial | THREE.MeshStandardMaterial | THREE.MeshToonMaterial;
 
@@ -251,11 +259,34 @@ function materialFor(
   if (look === "comic" || look === "pixel")
     return new THREE.MeshToonMaterial({ ...base, gradientMap: ramp(look) });
   // Cyber's floors and walls make their own light.
-  if (look === "cyber" && kind !== "object") {
+  if (look === "cyber" && (kind === "floor" || kind === "wall")) {
     const { emissive: _glow, emissiveIntensity: _strength, ...plain } = base;
     return new THREE.MeshBasicMaterial(plain);
   }
   return new THREE.MeshLambertMaterial({ ...base, flatShading: look === "papercraft" });
+}
+
+/** Gives a door leaf's shader its trim, and in Noir drains its color like everything else. */
+function trimDoor(shader: THREE.WebGLProgramParametersWithUniforms, look: SurfaceLook): void {
+  shader.vertexShader = shader.vertexShader
+    .replace(
+      "#include <common>",
+      "#include <common>\nvarying vec3 vP; varying vec3 vFace; varying vec2 vS;",
+    )
+    .replace(
+      "#include <fog_vertex>",
+      `#include <fog_vertex>
+      vP = position; vFace = normal; vS = vec2(1.0);
+      #ifdef USE_INSTANCING
+        vS = vec2(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz));
+      #endif`,
+    );
+  shader.fragmentShader = shader.fragmentShader
+    .replace("#include <common>", `#include <common>\n${DOOR_HEADER}`)
+    .replace(
+      "#include <alphamap_fragment>",
+      `#include <alphamap_fragment>\n{ ${PATTERNS[look].object ?? ""} }\n{ ${DOOR_TRIM[look]} }`,
+    );
 }
 
 /** The style's material standing in for `source`, a Lambert material of the floor. */
@@ -278,6 +309,10 @@ export function styledMaterial(
   const key = source.customProgramCacheKey();
   material.onBeforeCompile = (shader, renderer) => {
     before(shader, renderer);
+    if (kind === "door") {
+      trimDoor(shader, look);
+      return;
+    }
     const pattern = PATTERNS[look][kind];
     if (pattern === undefined) return;
     shader.vertexShader = shader.vertexShader

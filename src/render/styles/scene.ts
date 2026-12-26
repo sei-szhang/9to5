@@ -119,6 +119,7 @@ const origins = new WeakMap<THREE.Material, THREE.Material>();
 
 function surfaceOf(mesh: THREE.Mesh, material: THREE.Material): SurfaceKind {
   if (material.customProgramCacheKey().startsWith("wall")) return "wall";
+  if (mesh.name === "boxes:door-leaf") return "door";
   return mesh.userData.surface === "floor" ? "floor" : "object";
 }
 

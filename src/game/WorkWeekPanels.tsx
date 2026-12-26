@@ -18,7 +18,7 @@ import {
 } from "../workweek";
 import { Character } from "./Character";
 import { Clock, TimeUp } from "./minigames/Clock";
-import { GameResult, GaveUp, Minigame } from "./minigames/Minigame";
+import { Minigame, useEndScreen } from "./minigames/Minigame";
 import { DifficultyContext } from "./minigames/shared";
 import { askQuestion } from "./ask";
 import { useCloseLocked } from "./close-lock";
@@ -457,6 +457,12 @@ function SocialPanel(props: { readonly run: WorkWeekRun; readonly npcId: string 
   );
 }
 
+/** Where a task stands; a finished game says it on its own result screen. */
+function AttemptStatusLine({ attempt: a }: { readonly attempt: TaskAttempt }): JSX.Element | null {
+  const own = (a.game ?? a.sudoku) && a.status === "completed";
+  return a.gaveUp === true || own ? null : <p class="ww-tasks__meta">{attemptStatus(a)}</p>;
+}
+
 /** A quiz or Sudoku task (WW1.1-04). Closing keeps it active; Abandon ends it. */
 export function TaskPanel(props: {
   readonly run: WorkWeekRun;
@@ -491,7 +497,7 @@ export function TaskPanel(props: {
       full={goTo === undefined && (!!a.sudoku || !!a.game)}
       theme="task"
     >
-      {a.gaveUp === true ? null : <p class="ww-tasks__meta">{attemptStatus(a)}</p>}
+      <AttemptStatusLine attempt={a} />
       {goTo !== undefined ? (
         <p class="ww-place" role="status">
           This task is done {goTo}. Go there and use it (marked "?").
@@ -634,13 +640,6 @@ export function SudokuGrid(props: {
   );
 }
 
-/** How a finished Sudoku went; nothing while it is being played. */
-function SudokuEnd({ attempt }: { readonly attempt: TaskAttempt }): JSX.Element | null {
-  if (attempt.gaveUp === true) return <GaveUp />;
-  if (attempt.status === "active" || attempt.quality === undefined) return null;
-  return <GameResult quality={attempt.quality} score={attempt.score} />;
-}
-
 /** The grid of a Sudoku attempt, with the hint button and the number pad. */
 export function Sudoku({
   run,
@@ -657,8 +656,10 @@ export function Sudoku({
   const putRef = useDigitKeys();
   const backing = useBacking();
   const play = useGameSound();
-  if (!s) return <></>;
+  const ended = useEndScreen(run, attempt);
   const active = attempt.status === "active";
+  if (!s) return <></>;
+  if (ended) return ended;
   const n = board.length;
   const put = (v: number): void => {
     if (!sel || !active) return;
@@ -694,8 +695,7 @@ export function Sudoku({
     </div>
   );
   return (
-    <div class={`ww-sudoku-wrap${backing.class}`} style={backing.style}>
-      <SudokuEnd attempt={attempt} />
+    <div class={`ww-sudoku-wrap${backing.class}`} style={backing.style} inert={!active}>
       <HintButton
         solves
         run={run}
@@ -768,7 +768,7 @@ export function SudokuPad(props: {
 }): JSX.Element {
   const { active } = props;
   return (
-    <div class="ww-sudoku__pad">
+    <div class={`ww-sudoku__pad${props.size === 4 ? " is-small" : ""}`}>
       {Array.from({ length: props.size }, (_, i) => i + 1).map((n) => (
         <button
           key={n}

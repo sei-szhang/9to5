@@ -24,16 +24,15 @@ import { useGameKeys, useHelpUseless, useSaved, useTicker, type GameProps } from
 
 const percent = (share: number): string => `${String(Math.round(share * 1000) / 10)}%`;
 
-/** The email on its way to the end of the belt; swipe it left or right to file it. */
-function Belt(props: {
+/** The email to file, on its card; swipe it left or right. */
+function MailCard(props: {
   readonly subject: string;
-  readonly share: number;
   readonly onSwipe: (urgent: boolean) => void;
 }): JSX.Element {
   const down = useRef<number | undefined>(undefined);
   return (
     <div
-      class="mg__belt"
+      class="mg__mail"
       onPointerDown={(e) => {
         down.current = e.clientX;
         e.currentTarget.setPointerCapture(e.pointerId);
@@ -43,9 +42,8 @@ function Belt(props: {
         if (Math.abs(dx) > 40) props.onSwipe(dx < 0);
       }}
     >
-      <div class="mg__email" style={{ left: percent(props.share * 0.4) }}>
-        {props.subject}
-      </div>
+      <span aria-hidden="true">✉️ New mail</span>
+      <strong>{props.subject}</strong>
     </div>
   );
 }
@@ -106,7 +104,7 @@ function FileButtons(props: { readonly onFile: (urgent: boolean) => void }): JSX
   );
 }
 
-/** Emails slide toward the end of the belt; file each as Urgent (left) or Later (right). */
+/** Emails come one at a time; file each as Urgent (left) or Later (right) before its time ends. */
 export function InboxSort(props: GameProps<"inbox-sort">): JSX.Element {
   const { level } = props;
   const [s, set] = useSaved(props, () => ({
@@ -162,10 +160,9 @@ export function InboxSort(props: GameProps<"inbox-sort">): JSX.Element {
         Email {Math.min(s.answers.length + 1, level.emails.length)} of {level.emails.length}
       </p>
       <Filed emails={level.emails} answers={s.answers} />
-      <Belt
+      <MailCard
         key={`email-${String(s.answers.length)}`}
         subject={email?.subject ?? "Inbox empty"}
-        share={s.t / level.secondsPerEmail}
         onSwipe={(urgent) => {
           if (running) file(urgent);
         }}
@@ -198,6 +195,7 @@ function LevelBar(props: {
 /** Start, then the stapler itself. */
 function StaplerButton(props: {
   readonly started: boolean;
+  readonly over: boolean;
   readonly onStart: () => void;
   readonly onPress: () => void;
 }): JSX.Element {
@@ -207,10 +205,27 @@ function StaplerButton(props: {
     <button
       type="button"
       class="computer__button ui-button--control mg__big"
+      disabled={props.over}
       onPointerDown={props.onPress}
     >
       Staple!
     </button>
+  );
+}
+
+/** The hits still needed, as red hearts, and the staples left, as black triangles. */
+function Supplies(props: { readonly hits: number; readonly presses: number }): JSX.Element {
+  const hits = Math.max(0, props.hits);
+  const presses = Math.max(0, props.presses);
+  return (
+    <p
+      class="mg__count mg__supplies"
+      role="img"
+      aria-label={`Hits left ${String(hits)}, staples left ${String(presses)}`}
+    >
+      <span class="mg__hearts">{"♥".repeat(hits)}</span>
+      <span class="mg__spikes">{"▲".repeat(presses)}</span>
+    </p>
   );
 }
 
@@ -249,9 +264,7 @@ export function StaplerTiming(props: GameProps<"stapler-timing">): JSX.Element {
   const stapled = presses[presses.length - 1]?.hit;
   return (
     <>
-      <p class="mg__count">
-        Hits {hits} of {goal.hits} · presses left {goal.presses - s.times.length}
-      </p>
+      <Supplies hits={goal.hits - hits} presses={goal.presses - s.times.length} />
       <div class="mg__staple">
         <div class="mg__bar">
           <div
@@ -282,6 +295,7 @@ export function StaplerTiming(props: GameProps<"stapler-timing">): JSX.Element {
       </p>
       <StaplerButton
         started={s.started}
+        over={props.over}
         onPress={press}
         onStart={() => {
           set({ ...s, started: true });
@@ -548,9 +562,10 @@ export function CoffeeRun(props: GameProps<"coffee-run">): JSX.Element {
     const lanes = [...s.lanes];
     for (const o of coffeeObstacles(level, false))
       if (o.at > s.t && o.at <= t) lanes[o.index] = s.lane;
-    if (obstacles.some((o) => o.at > s.t && o.at <= t && o.lanes.includes(s.lane))) play("splash");
+    const spilled = obstacles.some((o) => o.at > s.t && o.at <= t && o.lanes.includes(s.lane));
+    if (spilled) play("splash");
     set({ ...s, t, lanes });
-    if (t >= level.seconds) props.done(lanes);
+    if (spilled || t >= level.seconds) props.done(lanes);
   });
   const steer = (by: number): void => {
     if (props.over) return;
@@ -564,7 +579,6 @@ export function CoffeeRun(props: GameProps<"coffee-run">): JSX.Element {
   const spills = obstacles.filter((o) => o.lanes.includes(s.lanes[o.index] ?? -1)).length;
   return (
     <>
-      <p class="mg__count">Spills {spills}</p>
       <Hall
         obstacles={obstacles}
         t={s.t}

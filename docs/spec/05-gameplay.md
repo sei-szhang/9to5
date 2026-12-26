@@ -260,9 +260,14 @@ with the reason and, if known, when it opens. Walking NPCs ignore locks.
 
 Each under 30 seconds, playable by touch, mouse and keyboard, opened in the computer window with a
 one-line instruction. Every step shows what happened (a mark, a flash or a short movement;
-reduced-motion settings cut the movement), and a game that ends while its window is open keeps its
-board up under the result. A partly right result earns PP in proportion and counts as done, not
-solved. Timed games wait while the hint confirm is open, and show the time left in one shared timer
+reduced-motion settings cut the movement). A partly right result earns PP in proportion and counts
+as done, not solved.
+
+**Result screen.** Every game, Sudoku included, ends on the same screen: how it went (Solved,
+Partly done, Not solved), **Performance** (the quality), **PP multiplier** (the score; left out
+where the play pays no PP and in a Challenge) and **Rewards**. A game that ends while its window is
+open keeps its board up for about a second, taking no input, and the result screen then takes its
+place. A game opened after it ended, and one solved by Mastermind, shows the screen at once. Timed games wait while the hint confirm is open, and show the time left in one shared timer
 bar at the bottom of the game, the seconds written inside it. Meeting Memory deals nothing until
 **Start**, on every level.
 
@@ -280,21 +285,21 @@ own) gets 30. Every level must be winnable (schema
 | `gameType` | Play | Quality | Hint |
 |---|---|---|---|
 | `sudoku-4x4` (also `sudoku-6x6`) | Fill the grid; not checked until Submit, then locked. 4×4 has 2×2 boxes | solved or not | fills cells |
-| `inbox-sort` | File each email (6–12) Urgent or Later before it reaches the end of the belt | share right | files the next 6 |
-| `cable-connect` | 5×5 to 7×7 grid, join 3–6 color pairs without crossing (drawn as cables), around blocked cells, then **Submit** | share of cables | lays all but one |
-| `stapler-timing` | Press while the sweeping marker is in the green zone; a level sets hits and presses, and may make the zone move or shrink and the marker change speed. An arrow under the bar marks where each press landed | hits / hits needed | zone ×2.5 (max 80 %) |
+| `inbox-sort` | File each email (6–12), shown on a still mail card, Urgent or Later before its time ends | share right | files the next 6 |
+| `cable-connect` | 5×5 to 7×7 grid, join 3–6 color pairs without crossing (drawn as cables), around blocked cells; joining the last pair hands the board in, and there is no Submit | share of cables | lays all but one |
+| `stapler-timing` | Press while the sweeping marker is in the green zone; a level sets hits and presses, and may make the zone move or shrink and the marker change speed. An arrow under the bar marks where each press landed. Hits still needed show as red hearts, staples left as black triangles | hits / hits needed | zone ×2.5 (max 80 %) |
 | `spreadsheet-sum` | Each round, pick the two or three cells that add to the target (exactly one choice) | share of rounds | greys wrong cells |
 | `meeting-memory` | Flip two cards, match 3–8 pairs of faces within the time: those the level names (`people`), else NPCs drawn by chance; a face-up card shows the first name. A level may show every card first, or swap two face-down cards after some misses | pairs found / pairs | shows all for 2 s |
-| `copier-jam` | 3×3 sliding puzzle, 1–8 with the gap last; sheets slide, and those that can move are outlined | solved or not | all but last two moves |
-| `coffee-run` | Three lanes; dodge 4–30 obstacles carrying coffee, some two lanes wide | 1 − hits / obstacles | one obstacle left |
-| `spot-the-typo` | Mark the 2–5 typos in a memo, then **Submit**; a tap on a marked word unmarks it | typos found | highlights all but one |
-| `calendar-tetris` | Drag every meeting block into the day grid (or pick it and tap where it starts); a placed one can be dragged or tapped back | all placed or not | places all but one |
+| `copier-jam` | 3×3 sliding puzzle, 1–8 with the gap last; sheets slide, and those that can move have a thick bright outline | solved or not | all but last two moves |
+| `coffee-run` | Three lanes; dodge 4–30 obstacles carrying coffee, some two lanes wide. The first spill ends the walk | 1 without a spill, else the share of the walk survived (at most 0.95) | one obstacle left |
+| `spot-the-typo` | Mark the 2–5 typos in a memo, then **Submit**, which works once as many words are marked as there are typos; a tap on a marked word unmarks it | typos found | highlights all but one |
+| `calendar-tetris` | Drag every meeting block into the day grid (or pick it and tap where it starts); a dragged block is held by its middle, a placed one can be dragged or tapped back, and the last one placed ends the game | all placed or not | places all but one |
 
 **Score.** PP scales with a score: the quality above, times a speed factor, times a care factor.
 Speed: 1 while at most half the time limit is used, then falling evenly to 0.5 at its end (not for
 Inbox Sort, Stapler Timing and Coffee Run, whose pace is fixed). Care: Stapler Timing loses 10 %
 for each press that misses. Quality alone decides solved, partly done or failed, and what a result
-unlocks. The result shows the score.
+unlocks. Cable Connect levels give a quarter less time than the others at the same step.
 
 **Window.** Where the screen has room (at least 960 × 544 CSS px), the game window leaves the
 corners free: the player, the minimap, the clock and the side controls stay visible behind a light
@@ -302,8 +307,12 @@ dimming. A window wider than tall, on a desktop or a phone held sideways, puts t
 in a column beside the board. The time bar stays at the bottom when a window has to scroll.
 
 **Start.** Every game first shows one **Start** button naming the level's difficulty; no seconds or
-counts. A game that can be handed in unfinished has **Submit** (Copier Jam and Calendar Tetris
-included). **Play again** sits centered at the foot of the window.
+counts. Copier Jam and Spot the Typo have **Submit**; Cable Connect and Calendar Tetris end by
+themselves or when the time runs out. A 4×4 Sudoku's keypad has 1 to 4 in two rows over **Erase**
+and **Submit**. **Play again** sits centered at the foot of the window.
+
+**In a meeting** the meeting's lines, the task count, title and description give way while a
+game runs and while its result shows, and the time bar never lies over a control.
 
 **Leaving.** Before **Start** the window can be closed. Once a game's clock runs it cannot: it is
 finished or abandoned. **Abandon** (a hold button) ends it for good; abandoning a replay keeps what

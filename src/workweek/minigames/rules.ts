@@ -398,6 +398,20 @@ export function coffeeObstacles(level: Levels["coffee-run"], helped: boolean): O
   return helped ? all.slice(-1) : all;
 }
 
+/** The most a walk that ends in a spill scores: the last obstacle arrives as the walk ends. */
+const SPILL_MOST = 0.95;
+
+/** The obstacle that spilled the cup, if any: the first one met in the cup's lane. */
+export function coffeeSpill(
+  level: Levels["coffee-run"],
+  lanes: Answers["coffee-run"],
+  helped: boolean,
+): Obstacle | undefined {
+  return coffeeObstacles(level, helped).find((o) =>
+    o.lanes.includes(lanes[o.index] ?? o.lanes[0] ?? 0),
+  );
+}
+
 /** Seconds a player needs to move one lane over. */
 export const LANE_SECONDS = 0.25;
 
@@ -494,7 +508,7 @@ export const GAMES: { readonly [T in MinigameType]: GameRules<T> } = {
   },
   "cable-connect": {
     label: "Cable Connect",
-    instruction: "Join each pair of same-colored ports without crossing, then press Submit.",
+    instruction: "Join each pair of same-colored ports without crossing.",
     helpEffect: "Lays all the cables but one.",
     check: (l) => {
       const ends = l.pairs.flat();
@@ -567,7 +581,7 @@ export const GAMES: { readonly [T in MinigameType]: GameRules<T> } = {
   },
   "coffee-run": {
     label: "Coffee Run",
-    instruction: "Carry the coffee down the hallway and dodge what is in the way.",
+    instruction: "Carry the coffee down the hallway: one spill ends the walk.",
     helpEffect: "Clears all but one obstacle.",
     check: (l) => {
       const wide = l.obstacles.some((o) => typeof o !== "number" && new Set(o).size !== 2);
@@ -575,11 +589,10 @@ export const GAMES: { readonly [T in MinigameType]: GameRules<T> } = {
       return solveCoffee(l) ? undefined : "The obstacles come too fast to be dodged.";
     },
     solve: (l) => solveCoffee(l) ?? [],
+    // The first spill ends the walk: the score is the share of it survived.
     score: (l, a, helped) => {
-      const hit = coffeeObstacles(l, helped).filter((o) =>
-        o.lanes.includes(a[o.index] ?? o.lanes[0] ?? 0),
-      );
-      return 1 - hit.length / l.obstacles.length;
+      const spill = coffeeSpill(l, a, helped);
+      return spill ? Math.min(SPILL_MOST, spill.at / l.seconds) : 1;
     },
   },
   "spot-the-typo": {

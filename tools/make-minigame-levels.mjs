@@ -795,7 +795,8 @@ const BANKS = {
   "cable-connect": levels("cable-connect", (i, rng) => {
     const [size, pairs, walls, detour, seconds] = cable[i];
     return {
-      seconds: time.cable(pairs * size + walls, seconds),
+      // A quarter less time than the other games at the same step.
+      seconds: time.cable(pairs * size + walls, Math.round(seconds * 0.75)),
       ...fresh(used, () => cables(size, pairs, walls, detour, rng)),
     };
   }),

@@ -184,8 +184,8 @@ function MeetingStep(props: {
       {a.trivia && a.status !== "active" ? <p class="ww-line">{attemptStatus(a)}.</p> : null}
       {a.sudoku ? <Sudoku run={run} attempt={a} /> : null}
       {a.game ? <Minigame run={run} attempt={a} /> : null}
-      {a.outcome === "solved" ? <p class="ww-line">Solved.</p> : null}
-      {a.outcome === "failed" ? <p class="ww-line">Not solved.</p> : null}
+      {a.trivia && a.outcome === "solved" ? <p class="ww-line">Solved.</p> : null}
+      {a.trivia && a.outcome === "failed" ? <p class="ww-line">Not solved.</p> : null}
       <UnlockLine run={run} attempt={a} />
     </div>
   );
@@ -212,7 +212,7 @@ export function MeetingDialog(props: {
   return (
     <div class="computer" role="dialog" aria-modal="true" aria-label={v.meeting.title}>
       <div
-        class={`computer__screen computer__screen--task ww-panel${step.kind === "task" && (step.attempt.sudoku ?? step.attempt.game) ? " ww-panel--full" : ""}`}
+        class={`computer__screen computer__screen--task ww-panel ww-meeting${step.kind === "task" && (step.attempt.sudoku ?? step.attempt.game) ? " ww-panel--full" : ""}`}
       >
         <div class="computer__bar">
           <span>{v.meeting.title}</span>

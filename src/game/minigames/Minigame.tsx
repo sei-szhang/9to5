@@ -6,6 +6,7 @@ import { useRun } from "../ww-hooks";
 import { HintButton } from "../HintButton";
 import { bonusSeconds } from "../perks-in-play";
 import { Board } from "./Board";
+import { GameResult, useResultDue } from "./Result";
 import { DifficultyContext, HelpUseless } from "./shared";
 import { GameWords, useBacking } from "./looks";
 
@@ -18,30 +19,45 @@ export function GaveUp(): JSX.Element {
   );
 }
 
-/** How a try went and what it scored, in a banner. */
-export function GameResult({
-  quality,
-  score = quality,
+/** The result screen of a finished attempt in a run. */
+function AttemptResult({
+  run,
+  attempt,
 }: {
-  readonly quality: number;
-  /** The share of the PP earned (SCR-810). */
-  readonly score?: number | undefined;
-}): JSX.Element {
+  readonly run: WorkWeekRun;
+  readonly attempt: TaskAttempt;
+}): JSX.Element | null {
+  if (attempt.quality === undefined) return null;
   return (
-    <p
-      class={`mg__result ${quality === 1 ? "is-win" : quality === 0 ? "is-lose" : "is-part"}`}
-      data-testid="minigame-result"
-      role="status"
-    >
-      {quality === 1 ? "Solved!" : quality === 0 ? "Not solved." : "Partly done."}
-      {quality === 0 ? "" : ` Score ${String(Math.round(score * 100))}%.`}
-    </p>
+    <GameResult
+      quality={attempt.quality}
+      // A Challenge pays for right answers, whatever the speed.
+      score={run.challenge ? undefined : attempt.score}
+      paid={run.paidFor(attempt.id) ?? { ep: 0, pp: 0 }}
+    />
   );
 }
 
 /**
- * A minigame attempt: what to do, Help, the game itself and, at the end, how it went. A game that
- * ends while its window is open leaves its board up under the result.
+ * What takes the board's place once a try has ended (a minigame's or a Sudoku's): the result
+ * screen, or that it was given up; undefined while the board shows.
+ */
+export function useEndScreen(run: WorkWeekRun, attempt: TaskAttempt): JSX.Element | undefined {
+  const active = attempt.status === "active";
+  const played = useRef(false);
+  if (active) played.current = true;
+  // Mastermind goes straight to the result, not to a board it did not play.
+  const due = useResultDue(
+    active,
+    played.current && attempt.status === "completed" && !attempt.solvedByHint,
+  );
+  if (attempt.gaveUp === true) return <GaveUp />;
+  return due ? <AttemptResult run={run} attempt={attempt} /> : undefined;
+}
+
+/**
+ * A minigame attempt: what to do, Help and the game itself, then the result screen in their
+ * place.
  */
 export function Minigame({
   run,
@@ -54,7 +70,6 @@ export function Minigame({
   const [asking, setAsking] = useState(false);
   const [useless, setUseless] = useState(false);
   const backing = useBacking();
-  const played = useRef(false);
   // Closing the window in the middle of a game is tiring (SCR-854).
   useEffect(
     () => () => {
@@ -62,22 +77,19 @@ export function Minigame({
     },
     [run, attempt],
   );
+  const active = attempt.status === "active";
+  const ended = useEndScreen(run, attempt);
   const g = attempt.game;
   if (!g) return null;
   const rules = rulesOf(g.gameType);
-  const active = attempt.status === "active";
-  if (active) played.current = true;
-  const q = attempt.quality;
-  if (attempt.gaveUp === true) return <GaveUp />;
-  // Mastermind goes straight to the result, not to a board it did not play.
-  if (!active && (attempt.solvedByHint || !(played.current && attempt.status === "completed")))
-    return q === undefined ? null : <GameResult quality={q} score={attempt.score} />;
+  if (ended) return ended;
   return (
     <DifficultyContext.Provider value={attempt.offer.task.difficulty}>
       <div
         class={`mg${active ? "" : " is-over"}${backing.class}`}
         style={backing.style}
         data-game={g.gameType}
+        inert={!active}
       >
         {active ? (
           <div class="mg__head">
@@ -94,9 +106,7 @@ export function Minigame({
               }}
             />
           </div>
-        ) : q === undefined ? null : (
-          <GameResult quality={q} score={attempt.score} />
-        )}
+        ) : null}
         <GameWords gameType={g.gameType} />
         <HelpUseless.Provider value={setUseless}>
           <Board

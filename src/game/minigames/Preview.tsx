@@ -2,7 +2,7 @@ import "../play.css";
 import "../workweek.css";
 import "./minigames.css";
 import type { JSX } from "preact";
-import { useState } from "preact/hooks";
+import { useContext, useEffect, useMemo, useState } from "preact/hooks";
 import { Rng } from "../../core";
 import {
   GAME_SECONDS,
@@ -24,7 +24,35 @@ import { SudokuGrid, SudokuPad, useDigitKeys } from "../WorkWeekPanels";
 import { Bulb } from "../HintButton";
 import { Board } from "./Board";
 import { Clock, TimeUp } from "./Clock";
-import { GameResult } from "./Minigame";
+import { GameResult, useResultDue } from "./Result";
+import { GameSound, PreviewVolumes, type PlaySound } from "../sound/context";
+import { attachPlayer } from "../sound/hooks";
+import { soundPlan } from "../sound/plan";
+import { SoundPlayer } from "../sound/player";
+
+/** The game's sounds, as in a run: the preview has no Play screen to give them (SCR-1760). */
+function usePreviewSound(): { play: PlaySound; end: (won: boolean) => void } {
+  const volumes = useContext(PreviewVolumes);
+  const player = useMemo(() => new SoundPlayer(soundPlan(undefined, new Map()), volumes), []);
+  useEffect(() => {
+    player.setVolumes(volumes);
+  }, [player, volumes.muted, volumes.effects]);
+  useEffect(() => {
+    const off = attachPlayer(player);
+    return () => {
+      off();
+      player.dispose();
+    };
+  }, [player]);
+  return {
+    play: (sound, rate) => {
+      player.ui(sound, rate);
+    },
+    end: (won) => {
+      player.cue(won ? "minigame-win" : "minigame-miss");
+    },
+  };
+}
 
 /**
  * One puzzle of a bank, played outside a run for the World Editor (SCR-651): the game's own
@@ -40,12 +68,17 @@ export function PuzzlePreview(props: {
   const [helped, setHelped] = useState(false);
   const [result, setResult] = useState<{ quality: number; score: number }>();
   const quality = result?.quality;
+  const sounds = usePreviewSound();
+  const resultDue = useResultDue(quality === undefined, true);
   const restart = (): void => {
     setRound((n) => n + 1);
     setHelped(false);
     setResult(undefined);
   };
   const done = (q: number, score: number): void => {
+    // Only the first end of a try counts, and sounds.
+    if (result) return;
+    sounds.end(q > 0);
     setResult({ quality: q, score });
   };
   const shared = { helped, done, over: quality !== undefined };
@@ -66,20 +99,23 @@ export function PuzzlePreview(props: {
           Restart
         </button>
       </div>
-      {result ? <GameResult quality={result.quality} score={result.score} /> : null}
-      {/* The key is given by name: Restart has to mount a fresh board. */}
-      {game ? (
-        <Game
-          key={round}
-          {...shared}
-          gameType={game}
-          level={props.level}
-          seed={round}
-          people={props.people}
-        />
-      ) : (
-        <SudokuTry key={round} {...shared} level={props.level as SudokuPuzzle} />
-      )}
+      <GameSound.Provider value={sounds.play}>
+        {result && resultDue ? (
+          <GameResult quality={result.quality} score={result.score} />
+        ) : game ? (
+          // The key is given by name: Restart has to mount a fresh board.
+          <Game
+            key={round}
+            {...shared}
+            gameType={game}
+            level={props.level}
+            seed={round}
+            people={props.people}
+          />
+        ) : (
+          <SudokuTry key={round} {...shared} level={props.level as SudokuPuzzle} />
+        )}
+      </GameSound.Provider>
     </div>
   );
 }
@@ -102,7 +138,7 @@ function Game(
   const rules = rulesOf(props.gameType);
   const level = props.level as Levels[MinigameType];
   return (
-    <div class="mg">
+    <div class={`mg${props.over ? " is-over" : ""}`} inert={props.over}>
       <Board
         gameType={props.gameType}
         people={props.people}
@@ -141,7 +177,7 @@ function SudokuTry(props: Try & { readonly level: SudokuPuzzle }): JSX.Element {
     props.done(quality, gameScore(quality, used));
   };
   const view = (used: number): JSX.Element => (
-    <div class="ww-sudoku">
+    <div class="ww-sudoku" inert={props.over}>
       <SudokuGrid
         board={board}
         givens={givens}

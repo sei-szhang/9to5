@@ -8,7 +8,7 @@
     {
       "id": "cable-connect-easy-01",
       "difficulty": "easy",
-      "seconds": 30,
+      "seconds": 23,
       "pairs": [
         [
           [0, 3],
@@ -27,7 +27,7 @@
     {
       "id": "cable-connect-easy-02",
       "difficulty": "easy",
-      "seconds": 29,
+      "seconds": 22,
       "pairs": [
         [
           [1, 1],
@@ -46,7 +46,7 @@
     {
       "id": "cable-connect-easy-03",
       "difficulty": "easy",
-      "seconds": 28,
+      "seconds": 21,
       "pairs": [
         [
           [2, 2],
@@ -65,7 +65,7 @@
     {
       "id": "cable-connect-easy-04",
       "difficulty": "easy",
-      "seconds": 26,
+      "seconds": 20,
       "pairs": [
         [
           [4, 0],
@@ -84,7 +84,7 @@
     {
       "id": "cable-connect-easy-05",
       "difficulty": "easy",
-      "seconds": 27,
+      "seconds": 20,
       "pairs": [
         [
           [0, 2],
@@ -104,7 +104,7 @@
     {
       "id": "cable-connect-easy-06",
       "difficulty": "easy",
-      "seconds": 25,
+      "seconds": 19,
       "pairs": [
         [
           [2, 1],
@@ -124,7 +124,7 @@
     {
       "id": "cable-connect-easy-07",
       "difficulty": "easy",
-      "seconds": 26,
+      "seconds": 20,
       "pairs": [
         [
           [4, 2],
@@ -147,7 +147,7 @@
     {
       "id": "cable-connect-easy-08",
       "difficulty": "easy",
-      "seconds": 24,
+      "seconds": 18,
       "pairs": [
         [
           [3, 0],
@@ -170,7 +170,7 @@
     {
       "id": "cable-connect-easy-09",
       "difficulty": "easy",
-      "seconds": 25,
+      "seconds": 19,
       "pairs": [
         [
           [0, 4],
@@ -194,7 +194,7 @@
     {
       "id": "cable-connect-easy-10",
       "difficulty": "easy",
-      "seconds": 23,
+      "seconds": 17,
       "pairs": [
         [
           [3, 4],
@@ -218,7 +218,7 @@
     {
       "id": "cable-connect-medium-01",
       "difficulty": "medium",
-      "seconds": 25,
+      "seconds": 18,
       "pairs": [
         [
           [0, 1],
@@ -241,7 +241,7 @@
     {
       "id": "cable-connect-medium-02",
       "difficulty": "medium",
-      "seconds": 25,
+      "seconds": 18,
       "pairs": [
         [
           [1, 3],
@@ -265,7 +265,7 @@
     {
       "id": "cable-connect-medium-03",
       "difficulty": "medium",
-      "seconds": 25,
+      "seconds": 18,
       "pairs": [
         [
           [0, 0],
@@ -292,7 +292,7 @@
     {
       "id": "cable-connect-medium-04",
       "difficulty": "medium",
-      "seconds": 27,
+      "seconds": 19,
       "size": 6,
       "pairs": [
         [
@@ -316,7 +316,7 @@
     {
       "id": "cable-connect-medium-05",
       "difficulty": "medium",
-      "seconds": 27,
+      "seconds": 19,
       "size": 6,
       "pairs": [
         [
@@ -341,7 +341,7 @@
     {
       "id": "cable-connect-medium-06",
       "difficulty": "medium",
-      "seconds": 26,
+      "seconds": 19,
       "size": 6,
       "pairs": [
         [
@@ -369,7 +369,7 @@
     {
       "id": "cable-connect-medium-07",
       "difficulty": "medium",
-      "seconds": 26,
+      "seconds": 19,
       "size": 6,
       "pairs": [
         [
@@ -398,7 +398,7 @@
     {
       "id": "cable-connect-medium-08",
       "difficulty": "medium",
-      "seconds": 25,
+      "seconds": 18,
       "size": 6,
       "pairs": [
         [
@@ -427,7 +427,7 @@
     {
       "id": "cable-connect-medium-09",
       "difficulty": "medium",
-      "seconds": 25,
+      "seconds": 18,
       "size": 6,
       "pairs": [
         [
@@ -457,7 +457,7 @@
     {
       "id": "cable-connect-medium-10",
       "difficulty": "medium",
-      "seconds": 24,
+      "seconds": 17,
       "size": 6,
       "pairs": [
         [
@@ -487,7 +487,7 @@
     {
       "id": "cable-connect-hard-01",
       "difficulty": "hard",
-      "seconds": 25,
+      "seconds": 18,
       "size": 6,
       "pairs": [
         [
@@ -515,7 +515,7 @@
     {
       "id": "cable-connect-hard-02",
       "difficulty": "hard",
-      "seconds": 25,
+      "seconds": 18,
       "size": 6,
       "pairs": [
         [
@@ -544,7 +544,7 @@
     {
       "id": "cable-connect-hard-03",
       "difficulty": "hard",
-      "seconds": 24,
+      "seconds": 18,
       "size": 6,
       "pairs": [
         [
@@ -576,7 +576,7 @@
     {
       "id": "cable-connect-hard-04",
       "difficulty": "hard",
-      "seconds": 23,
+      "seconds": 17,
       "size": 6,
       "pairs": [
         [
@@ -608,7 +608,7 @@
     {
       "id": "cable-connect-hard-05",
       "difficulty": "hard",
-      "seconds": 23,
+      "seconds": 17,
       "size": 6,
       "pairs": [
         [
@@ -641,7 +641,7 @@
     {
       "id": "cable-connect-hard-06",
       "difficulty": "hard",
-      "seconds": 26,
+      "seconds": 19,
       "size": 7,
       "pairs": [
         [
@@ -674,7 +674,7 @@
     {
       "id": "cable-connect-hard-07",
       "difficulty": "hard",
-      "seconds": 25,
+      "seconds": 19,
       "size": 7,
       "pairs": [
         [
@@ -708,7 +708,7 @@
     {
       "id": "cable-connect-hard-08",
       "difficulty": "hard",
-      "seconds": 24,
+      "seconds": 18,
       "size": 7,
       "pairs": [
         [
@@ -743,7 +743,7 @@
     {
       "id": "cable-connect-hard-09",
       "difficulty": "hard",
-      "seconds": 25,
+      "seconds": 19,
       "size": 7,
       "pairs": [
         [
@@ -780,7 +780,7 @@
     {
       "id": "cable-connect-hard-10",
       "difficulty": "hard",
-      "seconds": 24,
+      "seconds": 18,
       "size": 7,
       "pairs": [
         [

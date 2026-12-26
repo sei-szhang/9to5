@@ -124,20 +124,21 @@ fetch something, answer questions or play a minigame.
 ![A minigame in its window](screenshots/minigame.webp)
 
 Press **Start**. Faster is worth more PP, and when time runs out what you have is handed in. Once
-started, a game cannot be closed, only abandoned.
+started, a game cannot be closed, only abandoned. The end screen shows how you did, your PP
+multiplier and what you earned.
 
-| Game            | How to play                                          |
-| --------------- | ---------------------------------------------------- |
-| Sudoku          | Fill the grid, then submit.                          |
-| Inbox Sort      | Swipe, tap or use ← → : Urgent or Later.             |
-| Cable Connect   | Join each pair of ports without crossing.            |
-| Stapler Timing  | Press **Staple!** or Space in the green zone.        |
-| Spreadsheet Sum | Pick the cells that add up to the target.            |
-| Meeting Memory  | Flip cards to match pairs.                           |
-| Copier Jam      | Slide the sheets into order.                         |
-| Spot the Typo   | Mark every typo, then submit.                        |
-| Coffee Run      | Change lane with ◀ ▶ or ← → and dodge what is ahead. |
-| Calendar Tetris | Fit every meeting into the day.                      |
+| Game            | How to play                                   |
+| --------------- | --------------------------------------------- |
+| Sudoku          | Fill the grid, then submit.                   |
+| Inbox Sort      | Swipe, tap or use ← → : Urgent or Later.      |
+| Cable Connect   | Join each pair of ports without crossing.     |
+| Stapler Timing  | Press **Staple!** or Space in the green zone. |
+| Spreadsheet Sum | Pick the cells that add up to the target.     |
+| Meeting Memory  | Flip cards to match pairs.                    |
+| Copier Jam      | Slide the sheets into order.                  |
+| Spot the Typo   | Mark every typo, then submit.                 |
+| Coffee Run      | ◀ ▶ or ← → to change lane. One spill ends it. |
+| Calendar Tetris | Fit every meeting into the day.               |
 
 ## Talking to people
 

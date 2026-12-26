@@ -58,6 +58,23 @@ describe("minigames (SCR-500)", () => {
     expect(g.playGame(a?.id ?? "", false)).not.toBe("solved");
   });
 
+  it("ends a Coffee Run at the first spill, scored by the time survived (SCR-1760)", () => {
+    const level = { id: "c", difficulty: "easy", seconds: 20, obstacles: [0, 1, 2, 0] } as const;
+    const { score } = rulesOf("coffee-run");
+    expect(score(level, [1, 2, 0, 1], false)).toBe(1);
+    expect(score(level, [1, 1], false)).toBe(0.5);
+    // A spill on the last obstacle is not a solved walk.
+    expect(score(level, [1, 2, 0, 0], false)).toBe(0.95);
+  });
+
+  it("keeps what a finished game paid for its result screen (SCR-1760)", () => {
+    const g = onFriday();
+    const a = g.accept("offer-copier-jam");
+    expect(g.run.paidFor(a?.id ?? "")).toBeUndefined();
+    g.playGame(a?.id ?? "");
+    expect(g.run.paidFor(a?.id ?? "")?.ep).toBe(a?.offer.task.reward.ep);
+  });
+
   it("help marks the game once and starts the shared cooldown", () => {
     const g = onFriday();
     const a = g.accept("offer-stapler-timing");

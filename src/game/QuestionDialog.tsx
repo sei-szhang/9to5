@@ -18,6 +18,7 @@ import { Character } from "./Character";
 import { overlayEsc, useCloseLock } from "./close-lock";
 import { HintButton } from "./HintButton";
 import { useTicker } from "./minigames/shared";
+import { useGameSound } from "./sound/context";
 import { TimerBar } from "./minigames/TimerBar";
 import { InsightHint, NoticedNote, OddsBar, talkStakes } from "./prompt-parts";
 import { useModalKeys, useRun } from "./ww-hooks";
@@ -329,6 +330,14 @@ function TalkQuestion({ run, id, onClose }: ViewProps): JSX.Element | null {
   );
 }
 
+/** One sound for a right answer and one for a wrong one. */
+function useAnswerSound(): (right: boolean) => void {
+  const play = useGameSound();
+  return (right) => {
+    play(right ? "good" : "bad");
+  };
+}
+
 /** A social question: the answer picked rolls the social capital. */
 function SocialQuestionView({ run, id, onClose }: ViewProps): JSX.Element | null {
   useRun(run);
@@ -338,13 +347,16 @@ function SocialQuestionView({ run, id, onClose }: ViewProps): JSX.Element | null
     n: run.socialCount(id),
   }));
   const [picked, setPicked] = useState<string>();
+  const answerSound = useAnswerSound();
   const question = start.asked?.question;
   if (!question) return null;
   const pick = (answerId: string): void => {
-    run.testSocial(
+    const award = run.testSocial(
       id,
       question.answers.findIndex((a) => a.id === answerId),
     );
+    // Right when the answer gained more than it lost.
+    if (award) answerSound(Object.values(award.scores).reduce((sum, v) => sum + v, 0) > 0);
     setPicked(answerId);
   };
   const reply = picked === undefined ? undefined : run.socialReply(id);
@@ -417,6 +429,16 @@ function quizChoices(
 const quizSeconds = (run: WorkWeekRun, q: TriviaQuestion): number =>
   run.challenge?.seconds ?? questionSeconds({ ...q, answers: q.choices.map((c) => c.text) });
 
+/** Records a quiz answer, with the sound of right or wrong; a refused one closes the window. */
+function useQuizAnswer(run: WorkWeekRun, id: string, onClose: () => void) {
+  const answerSound = useAnswerSound();
+  return (questionId: string, choiceId: string): void => {
+    const right = run.answer(id, questionId, choiceId);
+    if (right === undefined) onClose();
+    else answerSound(right);
+  };
+}
+
 /** A quiz task, one question at a time, each against its own clock. */
 function TriviaQuestionView({ run, id, onClose }: ViewProps): JSX.Element | null {
   useRun(run);
@@ -424,15 +446,13 @@ function TriviaQuestionView({ run, id, onClose }: ViewProps): JSX.Element | null
   const open = (): string | undefined =>
     a?.trivia?.questions.find((q) => a.trivia?.answers[q.id] === undefined)?.id;
   const [current, setCurrent] = useState(open);
+  const answerQuiz = useQuizAnswer(run, id, onClose);
   const trivia = a?.trivia;
   const q = trivia?.questions.find((x) => x.id === current);
   if (!a || !trivia || !q) return null;
   const given = trivia.answers[q.id];
   const active = a.status === "active";
   const out = trivia.eliminated[q.id] ?? [];
-  const pick = (choiceId: string): void => {
-    if (run.answer(id, q.id, choiceId) === undefined) onClose();
-  };
   return (
     <Frame
       title={a.offer.task.title}
@@ -464,10 +484,12 @@ function TriviaQuestionView({ run, id, onClose }: ViewProps): JSX.Element | null
           question={q.question}
           seconds={quizSeconds(run, q)}
           answered={given !== undefined}
-          onPick={pick}
+          onPick={(choiceId) => {
+            answerQuiz(q.id, choiceId);
+          }}
           onTimeUp={() => {
             const ids = q.choices.map((c) => c.id).filter((c) => !out.includes(c));
-            pick(run.timeoutChoice(`trivia:${id}:${q.id}`, ids) ?? "");
+            answerQuiz(q.id, run.timeoutChoice(`trivia:${id}:${q.id}`, ids) ?? "");
           }}
           choices={quizChoices(q, given, out)}
           lateText={run.challenge ? "Time ran out." : undefined}

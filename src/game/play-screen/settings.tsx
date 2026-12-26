@@ -139,7 +139,7 @@ export function PickerAndStats(props: {
 function useApplyGraphics(g: PlayGraphics, session: { current: GameSession | undefined }): void {
   useEffect(() => {
     session.current?.applyGraphics(g);
-  }, [g.quality, g.lowWalls, g.cameraRotationSpeed, g.perfStats]);
+  }, [g.quality, g.lowWalls, g.cameraRotationSpeed, g.perfStats, g.fpsCap]);
 }
 
 /**

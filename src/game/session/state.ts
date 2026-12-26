@@ -1,4 +1,5 @@
 import { EventBus, eyeHeightM, type BuildingSpec, type CoreEvents, type Vec2 } from "../../core";
+import { FrameCap } from "./frame-cap";
 import { type RouteLeg } from "../floor-map";
 import { CommandQueue, FixedStepLoop, createSimulation, type Simulation } from "../../sim";
 import type { FloorModelCache } from "../../world";
@@ -65,6 +66,7 @@ export abstract class SessionState {
   protected loadedFloor = "";
   protected minimapT: MinimapTransform | undefined;
   protected frameHandle = 0;
+  protected readonly frameCap = new FrameCap();
   protected paused = false;
   protected debug = false;
   protected lastHud = 0;
@@ -93,6 +95,7 @@ export abstract class SessionState {
     this.spawn = spawn;
     this.rotationSpeed = options.cameraRotationSpeed ?? 1;
     this.debug = options.perfStats ?? false;
+    this.frameCap.set(options.fpsCap ?? "off");
     this.station = placed.station;
     this.models = prepared.models;
     this.floorLoadMs = prepared.loadMs;

@@ -20,6 +20,7 @@ describe("Settings schema (doc 03 §5)", () => {
         minimap: true,
         cameraRotationSpeed: 1,
         perfStats: false,
+        fpsCap: "off",
       },
       game: { speed: "normal" },
       audio: {
@@ -50,6 +51,7 @@ describe("Settings schema (doc 03 §5)", () => {
       minimap: true,
       cameraRotationSpeed: 1,
       perfStats: false,
+      fpsCap: "off",
     });
   });
 

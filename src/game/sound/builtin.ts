@@ -30,6 +30,8 @@ export const UI_SOUNDS = [
   "good",
   "bad",
   "splash",
+  "day-pass",
+  "day-fail",
 ] as const;
 /** One of them. */
 export type UiSound = (typeof UI_SOUNDS)[number];

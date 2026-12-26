@@ -87,7 +87,7 @@ function saver({ settings }: AppServices) {
   };
 }
 
-/** The menus' small music player, bottom right: the track, who made it, and its keys. */
+/** The menus' small music player, bottom center: the track, who made it, and its keys. */
 export function MiniPlayer(props: {
   readonly services: AppServices;
   /** A run has no menu music, so no player. */

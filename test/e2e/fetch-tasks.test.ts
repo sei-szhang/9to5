@@ -32,7 +32,7 @@ function acceptParcel(g: Playtest): string {
   return attempt?.id ?? "";
 }
 
-/** Fetch tasks (SCR-190, issue #94): accept, pick up, carry, turn in; drop on abandon or expiry. */
+/** Fetch tasks (SCR-190, issue #94): accept, pick up, carry, turn in; drop on expiry; no abandoning (SCR-1780). */
 describe("Fetch tasks", () => {
   const s = world();
 
@@ -101,19 +101,15 @@ describe("Fetch tasks", () => {
     );
   });
 
-  it("abandoning while carrying drops the item and a new pickup is needed", () => {
+  it("cannot be abandoned, so the item stays in hand", () => {
     const g = new Playtest(s);
     const id = acceptParcel(g);
     g.walkToPickup(PICKUP);
     g.pickUp(PICKUP);
-    expect(g.run.carried()).toHaveLength(1);
+    expect(g.run.canAbandon(id)).toBe(false);
     g.run.abandon(id);
-    expect(g.run.carried()).toEqual([]);
-    expect(g.tasks("abandoned").map((a) => a.id)).toEqual([id]);
-    expect(g.run.inventory.map((e) => e.action)).toEqual(["picked-up", "dropped"]);
-    expect(g.walkToNpc("mira-at-office")).toBe(true);
-    expect(g.run.turnIn("mira-at-office")).toEqual([]);
-    expect(g.run.ep - g.run.discoveryEp).toBe(0);
+    expect(g.tasks("active").map((a) => a.id)).toEqual([id]);
+    expect(g.run.carried().map((a) => a.id)).toEqual([id]);
   });
 
   it("an expired task drops the item", () => {
@@ -133,7 +129,7 @@ describe("Fetch tasks", () => {
     g.walkToPickup(PICKUP);
     g.pickUp(PICKUP);
     const snap = g.run.snapshot();
-    g.run.abandon(id);
+    g.skipTo(0, 17 * 60);
     expect(g.run.carried()).toEqual([]);
     g.run.restore(snap);
     expect(g.run.carried().map((a) => a.id)).toEqual([id]);

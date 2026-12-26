@@ -190,6 +190,11 @@ with how and when each opens; the points per day; the ending.
 - **Do not take points away in an easy world.** Let `ppMin` be 0, so that trying is always worth
   it.
 - **Pay extras well, but less than the main tasks.**
+- **Be careful with objectives that need a quiz or a minigame.** One wrong answer, one unsolved
+  game or one Abandon can leave the day impossible to pass. Give such a day a choice of goals, or
+  a second way to the points.
+- **Know why Abandon is no way out of a Challenge.** It counts every question left as a miss.
+  Otherwise a player could leave a hard quiz and draw another, and the path would test nothing.
 
 ## Characters and scenarios
 

@@ -368,6 +368,26 @@ const SOUNDS = {
     ]),
     0.35,
   ],
+  // The day's results (SCR-1782): a rising fanfare for a day passed, a sagging line for one not.
+  "day-pass": [
+    tune(1.6, [
+      [0, up(0), 0.45, 0.16],
+      [0.14, up(4), 0.45, 0.16],
+      [0.28, up(7), 0.45, 0.16],
+      [0.46, up(12), 0.55, 0.3],
+      [0.46, up(7), 0.3, 0.3],
+    ]),
+    0.45,
+  ],
+  "day-fail": [
+    tune(1.7, [
+      [0, up(-2), 0.5, 0.2],
+      [0.26, up(-3), 0.5, 0.2],
+      [0.52, up(-4), 0.5, 0.2],
+      [0.8, up(-11), 0.6, 0.42],
+    ]),
+    0.45,
+  ],
   "meeting-start": [
     tune(1.35, [
       [0, up(9), 0.5, 0.14],

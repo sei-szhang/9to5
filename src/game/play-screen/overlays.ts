@@ -41,7 +41,7 @@ export function usePlayInput(
       dayEnd: recap.dayEnd !== undefined || isMeetingModal(ww.modal),
       sheet: o.sheetOpen,
       paused,
-      other: ww.computer || ww.modal !== undefined,
+      other: o.exitOpen || ww.computer || ww.modal !== undefined,
     },
     {
       setPaused,
@@ -57,9 +57,16 @@ export function usePlayInput(
     ww,
     newMeeting,
     extra: props.menuEntries,
-    set: { setBigMap, setChatOpen, setPaused, setSheetOpen: o.setSheetOpen },
+    set: {
+      setBigMap,
+      setChatOpen,
+      setPaused,
+      setSheetOpen: o.setSheetOpen,
+      setExitOpen: o.setExitOpen,
+    },
     blocked:
       paused ||
+      o.exitOpen ||
       o.popupOpen ||
       recap.dayEnd !== undefined ||
       hud?.choice !== undefined ||
@@ -87,6 +94,8 @@ export function useOverlayState(intro: boolean) {
   const [bigMap, setBigMap] = useState(false);
   const [startOpen, setStartOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
+  /** The Menu's Exit is asking (SCR-1782). */
+  const [exitOpen, setExitOpen] = useState(false);
   /** The start-of-run popup (item 7): open at the start of a run. */
   const [introOpen, setIntroOpen] = useState(intro);
   /** The day whose objectives popup is up (SCR-531). */
@@ -101,6 +110,7 @@ export function useOverlayState(intro: boolean) {
     setBigMap(false);
     setPaused(false);
     setSheetOpen(false);
+    setExitOpen(false);
   };
   const popupOpen = introOpen || briefDay !== undefined;
   // The Menu left open behind a popup would take the popup's Esc.
@@ -117,6 +127,8 @@ export function useOverlayState(intro: boolean) {
     setBriefDay,
     sheetOpen,
     setSheetOpen,
+    exitOpen,
+    setExitOpen,
     closeAll,
     paused,
     setPaused,
@@ -142,6 +154,21 @@ interface StartEntryDeps {
     readonly setChatOpen: (update: (n: number) => number) => void;
     readonly setPaused: (on: boolean) => void;
     readonly setSheetOpen: (update: (o: boolean) => boolean) => void;
+    readonly setExitOpen: (on: boolean) => void;
+  };
+}
+
+/** The Menu's last line: it asks before going back to the menus (SCR-1782). */
+function exitEntry(d: StartEntryDeps): StartMenuEntry {
+  return {
+    id: "exit",
+    label: "Exit",
+    key: "X",
+    code: codeOf("exit"),
+    run: () => {
+      d.ww.setModal(undefined);
+      d.set.setExitOpen(true);
+    },
   };
 }
 
@@ -214,6 +241,7 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
       },
     },
     ...(d.extra ?? []),
+    exitEntry(d),
   ];
   useEntryHotkeys(entries, d.blocked);
   return entries;

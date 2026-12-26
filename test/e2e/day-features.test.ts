@@ -119,14 +119,16 @@ describe("ending multipliers and scenario unlocks (SCR-1510, SCR-1511)", () => {
     return g;
   }
 
-  it("multiplies the week's EP and PP once, and marks the scenario beaten", async () => {
+  it("adds Reputation, then multiplies the week's EP and PP once, and marks the scenario beaten", async () => {
     const storage = new MemoryStorage();
     const g = await bank(storage);
     const ep = g.run.earnings.reduce((sum, e) => sum + e.ep, 0);
     expect(ep).toBeGreaterThan(0);
+    const rep = Math.round(g.run.reputation);
+    expect(rep).toBeGreaterThan(0);
     const first = await loadProgress(storage, "endings");
-    expect(first.ep).toBe(ep * 2);
-    expect(first.best.alice?.pp).toBe(Math.round(g.run.pp * 1.5));
+    expect(first.ep).toBe((ep + rep) * 2);
+    expect(first.best.alice?.pp).toBe(Math.round((g.run.pp + rep) * 1.5));
     expect(first.beaten).toEqual(["alice"]);
     expect(isUnlocked(first, "alice")).toBe(true);
 

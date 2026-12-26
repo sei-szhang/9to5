@@ -49,11 +49,11 @@ describe("quest marks", () => {
     expect(mark(g, MIRA)).not.toBe("?");
   });
 
-  it("an abandoned task takes its mark with it", () => {
+  it("an expired task takes its mark with it", () => {
     const g = new Playtest(s, { seed: 7 });
     g.walkToNpc(DEVON);
-    const a = g.accept(g.talkTo(DEVON)?.offer?.id ?? "");
-    g.run.abandon(a?.id ?? "");
+    g.accept(g.talkTo(DEVON)?.offer?.id ?? "");
+    g.skipTo(0, 17 * 60);
     expect(itemMarks(g.run).has(PICKUP)).toBe(false);
   });
 

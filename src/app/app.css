@@ -315,7 +315,7 @@ a.ui-button {
   }
 }
 
-/* The menus' music player, small, bottom right (SCR-821, SCR-910). Pages keep room under
+/* The menus' music player, small, bottom center (SCR-821, SCR-910, SCR-1782). Pages keep room under
    themselves so it never covers their last line. */
 .app:has(.mini-player) .app-main {
   padding-bottom: 6rem;
@@ -328,7 +328,8 @@ a.ui-button {
 }
 .mini-player {
   position: fixed;
-  right: var(--space-4, 1rem);
+  left: 50%;
+  transform: translateX(-50%);
   bottom: calc(2rem + var(--space-3, 0.75rem));
   display: grid;
   gap: 0.25rem;

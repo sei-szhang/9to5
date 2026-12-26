@@ -17,6 +17,7 @@ import {
   useAssistedSession,
   useEventfulProps,
   useGreeting,
+  useHintNews,
   usePickupNews,
   useViewRefs,
 } from "./play-screen/use-session";
@@ -41,6 +42,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   const [loading, setLoading] = useState<Loading | undefined>(FIRST_LOADING);
   const sounds = useSounds(props.world, ww.run, props.volumes);
   usePickupNews(ww.run, sounds.player, props.onNotice);
+  useHintNews(ww.run, events, hud);
   const recap = useRecap(ww, session, o, events, props.progress);
   const greet = useGreeting(ww.run, sounds.player);
   const start = startState(o, !loading, hud);
@@ -58,7 +60,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
         {loading ? <LoadingScreen name={props.title ?? props.spec.name} loading={loading} /> : null}
         <Corner hud={hud} minimap={minimap} session={session} />
         <Hud hud={hud} autoPlaying={assist.active} session={session} />
-        <PlayerHud hud={hud} world={props.world} ww={ww} o={o} />
+        <PlayerHud hud={hud} world={props.world} ww={ww} o={o} session={session} />
         {o.paused ? null : (
           <Popups
             spec={props.spec}
@@ -93,6 +95,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
           sound={sounds.player}
         />
         <div class="play__fade" style={{ opacity: hud?.fade ?? 1 }} aria-hidden="true" />
+        {hud?.warp ? <div key={hud.warp} class="play__warp" aria-hidden="true" /> : null}
         <PickerAndStats hud={hud} paused={o.paused} session={session} />
         <AssistBanner assist={assist} />
         <StartMenu entries={entries} open={o.startOpen} onOpenChange={o.setStartOpen} />

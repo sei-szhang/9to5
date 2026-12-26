@@ -285,10 +285,17 @@ export abstract class RunTasks extends RunObjects {
     return solved ? "solved" : "failed";
   }
 
+  /** Only quizzes and minigames can be given up, so no other task can lock a run (SCR-1780). */
+  canAbandon(attemptId: string): boolean {
+    const a = this.attemptOf(attemptId);
+    const type = a?.offer.task.activity.type;
+    return a?.status === "active" && (type === "trivia" || type === "minigame");
+  }
+
   /** Explicitly abandons an attempt: no reward. */
   abandon(attemptId: string): void {
     const a = this.attemptOf(attemptId);
-    if (a?.status !== "active") return;
+    if (!a || !this.canAbandon(attemptId)) return;
     if (this.challenge && a.offer.source !== "object") {
       this.giveUp(a);
       return;

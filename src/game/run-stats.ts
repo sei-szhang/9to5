@@ -1,4 +1,4 @@
-import type { WorkWeekRun } from "../workweek";
+import { SOCIAL_AXES, SOCIAL_AXIS_INFO, type WorkWeekRun } from "../workweek";
 
 /** Days in the run: Monday to Friday (docs/spec/05-gameplay.md). */
 export const RUN_DAYS = 5;
@@ -181,10 +181,43 @@ export function scorecardRows(
     row("ai", "AI messages", (d) => stats.of(d).aiMessages),
   );
   if (run) {
+    for (const axis of SOCIAL_AXES)
+      rows.push(row(axis, SOCIAL_AXIS_INFO[axis].label, (d) => run.socialOnDay(d)[axis]));
     // Reputation is a level, not a count: the total column shows the latest value.
     const values = days.map((d) => (played(d) ? stats.of(d).reputation : undefined));
     const latest = [...values].reverse().find((v) => v !== undefined);
     rows.push({ id: "reputation", label: "Reputation (end of day)", values, total: latest });
   }
   return rows;
+}
+
+/**
+ * The rows a passed week adds under the days: the Reputation bonus, the ending bonus and the final
+ * EP and PP. Only the total column is filled (SCR-1781).
+ */
+export function bonusRows(
+  days: number,
+  t: {
+    readonly reputation: number;
+    readonly endingEp: number;
+    readonly endingPp: number;
+    readonly ep: number;
+    readonly pp: number;
+  },
+): ScoreRow[] {
+  const values = Array.from({ length: days }, () => undefined);
+  const row = (id: string, label: string, total: number, highlight = false): ScoreRow => ({
+    id,
+    label,
+    values,
+    total,
+    highlight,
+  });
+  return [
+    row("bonus-reputation", "Reputation bonus (EP and PP)", t.reputation),
+    row("bonus-ending-ep", "Ending bonus EP", t.endingEp),
+    row("bonus-ending-pp", "Ending bonus PP", t.endingPp),
+    row("final-ep", "Final EP", t.ep, true),
+    row("final-pp", "Final PP", t.pp, true),
+  ];
 }

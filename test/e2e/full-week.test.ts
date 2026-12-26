@@ -172,7 +172,8 @@ describe("Full World Test, Monday to Friday as Alice (#101)", () => {
     // High score and EP bank are up to date.
     await progress.settled();
     const stored = await loadProgress(storage, ID);
-    expect(stored.ep).toBe(10 + g.run.ep);
+    // The passed week adds Reputation to the EP and PP (SCR-1781).
+    expect(stored.ep).toBe(10 + g.run.ep + Math.round(g.run.reputation));
     expect(stored.best.alice?.day).toBe(5);
     expect(stored.best.alice?.pp).toBeGreaterThanOrEqual(g.run.pp);
     expect(warnings).toEqual([]);

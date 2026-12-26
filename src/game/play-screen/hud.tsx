@@ -365,6 +365,7 @@ export function PlayerHud(props: {
   readonly world: World | undefined;
   readonly ww: PlayWorkWeek;
   readonly o: ReturnType<typeof useOverlayState>;
+  readonly session: { current: GameSession | undefined };
 }): JSX.Element | null {
   const { run, setModal } = props.ww;
   if (!props.hud) return null;
@@ -379,6 +380,9 @@ export function PlayerHud(props: {
         below={run ? <TrackerToggle {...props.o.tracker} /> : null}
         onComputer={() => {
           props.ww.setComputer(true);
+        }}
+        onTeleport={() => {
+          props.session.current?.teleportToComputer();
         }}
       />
       {run && props.o.tracker.shown ? (

@@ -130,6 +130,9 @@ export abstract class RunState {
   private readonly thoughtListeners = new Set<(text: string) => void>();
   private thoughtCount = 0;
 
+  /** The Reputation the run began with. */
+  protected readonly startReputation: number;
+
   constructor(
     readonly files: WorldFiles,
     readonly seed: number,
@@ -156,6 +159,7 @@ export abstract class RunState {
         files.rules.reputation.max,
         this.reputation + FIRST_IMPRESSION_BONUS,
       );
+    this.startReputation = this.reputation;
     this.social = { ...this.social, ...scenarioRules.start?.social } as Record<SocialAxis, number>;
     this.tasks = new Map(files.taskBank.tasks.map((t) => [t.id, t]));
     this.access = new AccessState(

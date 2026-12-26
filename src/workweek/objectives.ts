@@ -270,7 +270,10 @@ function goalStatus(g: Goal, state: ObjectiveState, day: number, carried: number
     case "pp": {
       const target = Math.max(0, g.min - carried);
       const pp = state.ppOn(day);
-      return { ...number(pp, counting("PP", pp, target)), text: `Earn ${String(target)} PP` };
+      return {
+        ...number(pp, counting("PP gain needed", pp, target)),
+        text: `Earn ${String(target)} PP`,
+      };
     }
     case "reputation":
       return number(state.reputation, onReputation("Reputation", state.reputation, g.min, state));

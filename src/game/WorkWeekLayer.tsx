@@ -699,6 +699,7 @@ function useBadges(
       ([id, b]) => `${id}:${b.kind}:${String(b.social ?? 0)}:${String(b.chat)}:${b.mark ?? ""}`,
     ),
     ...[...marks].map(([id, m]) => `${id}:${m}`),
+    String(run.gainsOff),
     ...run.collections().flatMap((s) => s.slots.filter((x) => x.here).map((x) => x.item.id)),
   ].join("|");
   useEffect(() => {

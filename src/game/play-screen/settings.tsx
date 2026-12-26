@@ -10,7 +10,8 @@ import { useUiScaleStyle } from "../ui-scale";
 import { useNoticePlacement } from "../notices";
 import { type FloorChoice } from "../../sim";
 import { Button, CloseButton, Tabs, type TabSpec } from "../../ui";
-import { QuitButton, SavesList, type RunSave } from "../Scorecard";
+import { SavesList, type RunSave } from "../Scorecard";
+import { ExitDialog } from "../ExitDialog";
 import { LogPanel, type LogPort } from "../LogWindow";
 import { type PlayGraphics, type PlayScreenProps, type PlayWorkWeek, type Recap } from "./types";
 import { Briefing, RecapCard } from "./recap";
@@ -64,10 +65,30 @@ export function Dialogs(p: {
       />
       <StartWait active={p.overlays.popupOpen && !p.overlays.popupShown} />
       <RecapCard recap={p.recap} run={p.ww.run} session={p.session} onQuit={p.props.onQuit} />
+      <ExitAsk overlays={p.overlays} run={p.ww.run} onExit={p.props.onQuit} />
       {p.paused ? (
         <SettingsFor props={p.props} setPaused={p.setPaused} recap={p.recap} run={p.ww.run} />
       ) : null}
     </>
+  );
+}
+
+/** The Menu's Exit, while it asks. */
+function ExitAsk(p: {
+  readonly overlays: StartState;
+  readonly run: PlayWorkWeek["run"];
+  readonly onExit: () => void;
+}): JSX.Element | null {
+  if (!p.overlays.exitOpen) return null;
+  return (
+    <ExitDialog
+      ep={p.run?.ep ?? 0}
+      pp={p.run?.pp ?? 0}
+      onExit={p.onExit}
+      onStay={() => {
+        p.overlays.setExitOpen(false);
+      }}
+    />
   );
 }
 
@@ -84,12 +105,9 @@ function SettingsFor(p: {
       renderSettings={p.props.renderSettings}
       saves={p.recap.saves.list}
       onLoad={p.recap.resume}
-      ep={p.run?.ep ?? 0}
-      pp={p.run?.pp ?? 0}
       onClose={() => {
         p.setPaused(false);
       }}
-      onQuit={p.props.onQuit}
       log={p.props.log}
     />
   );
@@ -148,7 +166,7 @@ function FloorPicker({
   readonly choice: FloorChoice;
   readonly onPick: (floorId: string | undefined) => void;
 }): JSX.Element {
-  const title = choice.kind === "elevator" ? "Which floor?" : `${choice.name}: up or down?`;
+  const title = choice.kind === "elevator" ? "Elevator" : "Stairs";
   return (
     <div class="play__dialog" role="dialog" aria-modal="true" aria-label={title}>
       <div class="dialog-head">
@@ -203,6 +221,7 @@ export const CONTROLS: readonly (readonly [string, string])[] = [
   ["R", "Directory"],
   ["H", "Me"],
   ["G", "Settings"],
+  ["X", "Exit"],
   ["Enter", "Chat"],
   ["Esc", "Menu"],
 ];
@@ -215,12 +234,8 @@ function SettingsDialog(props: {
   readonly name: string;
   readonly renderSettings: PlayScreenProps["renderSettings"];
   readonly saves: readonly RunSave[];
-  /** The run's EP and PP, for the quit confirmation. */
-  readonly ep: number;
-  readonly pp: number;
   readonly onLoad: (save: RunSave | undefined) => void;
   readonly onClose: () => void;
-  readonly onQuit: () => void;
   readonly log: LogPort | undefined;
 }): JSX.Element {
   const [tab, setTab] = useState("saves");
@@ -267,9 +282,6 @@ function SettingsDialog(props: {
           ) : (
             <Tabs label="Settings" tabs={extra} selected={tab} onSelect={setTab} />
           )}
-        </div>
-        <div class="play__pause-actions">
-          <QuitButton ep={props.ep} pp={props.pp} onQuit={props.onQuit} />
         </div>
       </div>
     </div>

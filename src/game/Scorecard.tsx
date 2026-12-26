@@ -1,9 +1,8 @@
 import type { JSX } from "preact";
-import { SocialBars } from "./SocialBars";
-import { useMemo, useState } from "preact/hooks";
+import { useEffect, useMemo, useState } from "preact/hooks";
 import type { ComponentChildren } from "preact";
 import { Button } from "../ui";
-import type { DayReport, WorkWeekRun, Ending } from "../workweek";
+import type { DayReport, WorkWeekRun } from "../workweek";
 import { ObjectiveList } from "./Objectives";
 import type { DiscoveryState } from "./discovery";
 import {
@@ -13,11 +12,22 @@ import {
   type EpBanking,
   type RunLogs,
   type RunSave,
+  weekTotals,
+  type WeekTotals,
 } from "./day-end";
 export type { RunSave } from "./day-end";
 import { InteractionLog } from "./InteractionLog";
+import { useGameSound } from "./sound/context";
+import { RobotIcon } from "./RobotIcon";
 import { interactionCount } from "./interactions";
-import { isLastDay, RUN_DAYS, RunStats, scorecardRows, type ScoreRow } from "./run-stats";
+import {
+  bonusRows,
+  isLastDay,
+  RUN_DAYS,
+  RunStats,
+  scorecardRows,
+  type ScoreRow,
+} from "./run-stats";
 
 const DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri"] as const;
 const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] as const;
@@ -82,7 +92,7 @@ export function applySave(save: RunSave, run: WorkWeekRun | undefined, stats: Ru
 
 /**
  * The end-of-day scorecard (human feedback 26): the day with Success or Failure, then its
- * objectives; Stats, Social capital and Encounters fold away (SCR-1451). The day is saved on its
+ * objectives; Stats and Encounters fold away (SCR-1451). The day is saved on its
  * own (round-3b 12): each day but the last offers the next one, the last offers a new run, and "End run"
  * goes back to the menu with the EP and PP banked so far. A run below its minimum Reputation can
  * only play the day or the run again (SCR-1450). The run is not saved (SCR-310).
@@ -100,10 +110,10 @@ export function Scorecard(props: {
   readonly onEndRun: () => void;
 }): JSX.Element {
   const { day, run } = props;
-  const rows = scorecardRows(props.stats, day, run);
   const objectives = run?.dayReport(day);
   const lost = run?.belowMinimum === true;
   const failed = lost || objectives?.passed === false;
+  const rows = allRows(props.stats, day, run, failed);
   const result = failed ? "Failure" : "Success";
   const title = `End of ${weekdayName(day)}`;
   const log = props.stats.interactionLog();
@@ -115,6 +125,7 @@ export function Scorecard(props: {
         aria-modal="true"
         aria-label={`${title}: ${result}`}
       >
+        <DaySound passed={!failed} />
         <h2 class="scorecard__title">
           {title}
           <span class={`scorecard__result scorecard__result--${failed ? "fail" : "ok"}`}>
@@ -133,11 +144,6 @@ export function Scorecard(props: {
         <Fold title="Stats">
           <ScoreTable day={day} rows={rows} days={run?.dayCount ?? RUN_DAYS} />
         </Fold>
-        {run ? (
-          <Fold title="Social capital">
-            <SocialBars values={run.social} change={run.socialOnDay(day)} variant="full" />
-          </Fold>
-        ) : null}
         <Fold title="Encounters" count={interactionCount(log)}>
           <InteractionLog log={log} bare />
         </Fold>
@@ -145,6 +151,27 @@ export function Scorecard(props: {
       </div>
     </div>
   );
+}
+
+/** The score table's rows; a passed last day adds its bonuses (SCR-1781). */
+function allRows(
+  stats: RunStats,
+  day: number,
+  run: WorkWeekRun | undefined,
+  failed: boolean,
+): ScoreRow[] {
+  const rows = scorecardRows(stats, day, run);
+  if (failed || !run || run.gainsOff || run.challenge || !isLastDay(day, run.dayCount)) return rows;
+  return [...rows, ...bonusRows(run.dayCount, weekTotals(run))];
+}
+
+/** The sound a day's results come up with (SCR-1782). A component, so the card itself has no hooks. */
+export function DaySound({ passed }: { readonly passed: boolean }): null {
+  const play = useGameSound();
+  useEffect(() => {
+    play(passed ? "day-pass" : "day-fail");
+  }, []);
+  return null;
 }
 
 /** The line under the title: why a day failed, or what happens now. */
@@ -226,33 +253,32 @@ function Fold(props: {
 
 /** How the week ends, after a passed last day (SCR-572). */
 function EndingText(props: { readonly run: WorkWeekRun | undefined }): JSX.Element | null {
-  const ending = props.run?.ending();
-  if (!ending) return null;
+  if (!props.run) return null;
+  const ending = props.run.ending();
   return (
     <section class="scorecard__ending" aria-label="Ending">
-      <h3>{ending.title}</h3>
-      {ending.text === undefined ? null : <p>{ending.text}</p>}
-      {ending.lines.map((l, i) => (
+      {ending ? <h3>{ending.title}</h3> : null}
+      {ending?.text === undefined ? null : <p>{ending.text}</p>}
+      {ending?.lines.map((l, i) => (
         <p key={i}>{l}</p>
       ))}
-      {props.run?.autoplayed && !props.run.cheats.has("auto") ? null : (
-        <Multipliers ending={ending} pp={props.run?.pp ?? 0} />
-      )}
+      {props.run.gainsOff ? null : <Bonuses totals={weekTotals(props.run)} />}
     </section>
   );
 }
 
-/** What the ending multiplies, when it does (SCR-1510). */
-function Multipliers(props: { readonly ending: Ending; readonly pp: number }): JSX.Element | null {
-  const { epMultiplier: ep, ppMultiplier } = props.ending;
-  if (ep === 1 && ppMultiplier === 1) return null;
-  const week = Math.round(props.pp * ppMultiplier);
+/** What the end of the week adds to EP and PP (SCR-1510, SCR-1781). */
+function Bonuses({ totals }: { readonly totals: WeekTotals }): JSX.Element {
+  const { epMultiplier: ep, ppMultiplier: pp, reputation } = totals;
   return (
     <p class="scorecard__multipliers">
-      <strong>
-        This ending: EP ×{String(ep)}, PP ×{String(ppMultiplier)}.
-      </strong>
-      {ppMultiplier === 1 ? null : ` Your week's PP counts as ${String(week)}.`}
+      <strong>Reputation bonus: +{String(reputation)} EP and PP.</strong>
+      {ep === 1 && pp === 1 ? null : (
+        <strong>
+          {" "}
+          Ending bonus: EP ×{String(ep)}, PP ×{String(pp)}.
+        </strong>
+      )}
     </p>
   );
 }
@@ -285,55 +311,6 @@ function withUnit(v: number, unit: string | undefined): string {
   return unit ? `${String(v)} ${unit}` : String(v);
 }
 
-/** True when quitting mid-run would drop EP or PP (those are banked at each day end). */
-export function quitNeedsConfirm(
-  run: { readonly ep: number; readonly pp: number } | undefined,
-): boolean {
-  return run !== undefined && (run.ep > 0 || run.pp > 0);
-}
-
-/** "Quit to menu", which asks first while the run has EP or PP (round-3b 12). */
-export function QuitButton(props: {
-  readonly ep: number;
-  readonly pp: number;
-  readonly onQuit: () => void;
-}): JSX.Element {
-  const [asking, setAsking] = useState(false);
-  const risky = quitNeedsConfirm(props);
-  if (!asking || !risky) {
-    return (
-      <Button
-        variant="secondary"
-        onClick={() => {
-          if (risky) setAsking(true);
-          else props.onQuit();
-        }}
-      >
-        Quit to menu
-      </Button>
-    );
-  }
-  return (
-    <div class="play__quit" role="alertdialog" aria-label="Quit to the menu?">
-      <p>
-        You have {String(props.ep)} EP and {String(props.pp)} PP in this run. This run is not saved.
-        EP and PP are banked when a day ends, so quitting now drops what you earned since.
-      </p>
-      <Button variant="danger" onClick={props.onQuit} autoFocus>
-        Quit anyway
-      </Button>
-      <Button
-        variant="ghost"
-        onClick={() => {
-          setAsking(false);
-        }}
-      >
-        Stay
-      </Button>
-    </div>
-  );
-}
-
 /** The Game tab's saves: resume at the start of the run or at the morning after a saved day. */
 export function SavesList(props: {
   readonly saves: readonly RunSave[];
@@ -363,6 +340,12 @@ export function SavesList(props: {
               }}
             >
               {weekdayName(s.day)} 9:00 AM (after {weekdayName(s.day - 1)})
+              {s.run?.autoplayed === true ? (
+                <span class="scorecard__auto">
+                  {" "}
+                  <RobotIcon /> Auto play used
+                </span>
+              ) : null}
             </Button>
           </li>
         ))}
@@ -412,7 +395,7 @@ function ScoreTable(props: {
 }
 
 function AutoPlayNote({ run }: { readonly run: WorkWeekRun | undefined }): JSX.Element | null {
-  return run?.autoplayed && !run.cheats.has("auto") ? (
+  return run?.gainsOff ? (
     <p class="scorecard__banked" role="status">
       Auto play was used: EP and PP from this run are not recorded.
     </p>

@@ -40,7 +40,6 @@ export function ObjectiveList(props: {
   return (
     <div class="objectives">
       <Group title={needText(report.need, report.goals.length)} goals={report.goals} view={view} />
-      {report.carried > 0 ? <p class="muted">{report.carried} PP carried over</p> : null}
       <Group title="Limits" goals={report.limits} view={view} />
       <Group title="Bonus" goals={report.bonus} view={view} />
     </div>

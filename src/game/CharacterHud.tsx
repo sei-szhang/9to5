@@ -4,6 +4,7 @@ import type { WorkWeekRun } from "../workweek";
 import { Character } from "./Character";
 import type { PlayerCard } from "./CharacterSheet";
 import { MailIcon } from "./MailIcon";
+import { RobotIcon } from "./RobotIcon";
 import { playerMood } from "./mood";
 import { SocialBars } from "./SocialBars";
 import { StatBar } from "./StatBar";
@@ -21,6 +22,8 @@ export function CharacterHud(props: {
   readonly below?: ComponentChildren;
   /** Opens the computer from the mail icon; used only with the Remote Work perk. */
   readonly onComputer: () => void;
+  /** Back to Work from the mail icon's popup (SCR-1782). */
+  readonly onTeleport: () => void;
 }): JSX.Element {
   const { run, player } = props;
   const [, tick] = useState(0);
@@ -45,6 +48,7 @@ export function CharacterHud(props: {
         <div class="characterhud__side">
           <MailIcon
             unread={run.unread()}
+            teleport={{ why: teleportBlocked(run), go: props.onTeleport }}
             onOpen={run.hasPerk("remote-work") ? props.onComputer : undefined}
           />
           {props.below}
@@ -68,6 +72,9 @@ export function CharacterHud(props: {
         <div class="characterhud__stats">
           <div class="characterhud__main">
             <p class="characterhud__pts">
+              {run.gainsOff ? (
+                <RobotIcon label="Auto play used: EP and PP are not recorded" />
+              ) : null}
               <span>
                 EP <strong data-testid="hud-ep">{String(run.ep)}</strong>
               </span>
@@ -88,4 +95,12 @@ export function CharacterHud(props: {
       ) : null}
     </div>
   );
+}
+
+/** Why Back to Work cannot be used now; undefined when it can. */
+function teleportBlocked(run: WorkWeekRun): string | undefined {
+  if (!run.hasPerk("back-to-work"))
+    return run.perkLock("back-to-work") ?? "Needs the perk Back to Work.";
+  const wait = Math.ceil(run.teleportWait("back-to-work"));
+  return wait > 0 ? `Teleport is ready in ${String(wait)} min.` : undefined;
 }

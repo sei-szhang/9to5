@@ -35,12 +35,12 @@ export function rewardText(e: CalendarEntry): string {
   return `${String(r.ep)} EP, ${String(r.ppMin)} to ${String(r.ppMax)} PP`;
 }
 
-/** The left edge (percent of the day) of a time of day in minutes, clamped to the calendar. */
+/** How far down (percent of the day) of a time of day in minutes, clamped to the calendar. */
 function pct(minute: number): number {
   return ((Math.min(Math.max(minute, DAY_FROM), DAY_TO) - DAY_FROM) / SPAN) * 100;
 }
 
-/** The row each meeting is drawn in, so that overlapping meetings stay readable (SCR-291). */
+/** The lane each meeting is drawn in, so that overlapping meetings stay readable (SCR-291). */
 function lanes(entries: readonly CalendarEntry[]): number[] {
   const ends: number[] = [];
   return entries.map((e) => {
@@ -74,12 +74,12 @@ export function meetingsAt(entries: readonly CalendarEntry[], pick: Pick): Calen
 /** The time of day under the pointer on a meeting block; its start when used by keyboard. */
 function clickedMinute(e: MouseEvent, start: number, end: number): number {
   const box = (e.currentTarget as HTMLElement).getBoundingClientRect();
-  if (e.detail === 0 || box.width <= 0) return start;
-  const at = start + ((e.clientX - box.left) / box.width) * (end - start);
+  if (e.detail === 0 || box.height <= 0) return start;
+  const at = start + ((e.clientY - box.top) / box.height) * (end - start);
   return Math.min(Math.max(at, start), end - 1);
 }
 
-/** One day as a horizontal 9-to-5 strip: meeting blocks and, today, a line at the current time. */
+/** One day as a 9-to-5 column: meeting blocks and, today, a line at the current time. */
 function DayStrip(props: {
   readonly entries: readonly CalendarEntry[];
   readonly nowMinute: number | undefined;
@@ -89,9 +89,9 @@ function DayStrip(props: {
   const rows = lanes(props.entries);
   const count = Math.max(1, ...rows.map((r) => r + 1));
   return (
-    <div class="ww-cal__strip" style={{ "--ww-cal-lanes": count }}>
+    <div class="ww-cal__strip">
       {HOURS.map((h) => (
-        <span key={h} class="ww-cal__hour" style={{ left: `${String(pct(h * 60))}%` }} />
+        <span key={h} class="ww-cal__hour" style={{ top: `${String(pct(h * 60))}%` }} />
       ))}
       {props.entries.map((e, i) => {
         const s = minutesOf(e.meeting.start);
@@ -102,11 +102,10 @@ function DayStrip(props: {
             type="button"
             class={`ww-cal__block is-${e.status}${props.selected.has(e.meeting.id) ? " is-selected" : ""}`}
             style={{
-              left: `${String(pct(s))}%`,
-              width: `${String(pct(end) - pct(s))}%`,
-              top: `calc(${String(((rows[i] ?? 0) / count) * 100)}% + 2px)`,
-              height: `calc(${String(100 / count)}% - 4px)`,
-              bottom: "auto",
+              top: `${String(pct(s))}%`,
+              height: `${String(pct(end) - pct(s))}%`,
+              left: `calc(${String(((rows[i] ?? 0) / count) * 100)}% + 1px)`,
+              width: `calc(${String(100 / count)}% - 2px)`,
             }}
             title={`${e.meeting.title}, ${formatClock(s)}–${formatClock(end)}`}
             onClick={(event) => {
@@ -120,7 +119,7 @@ function DayStrip(props: {
       {props.nowMinute !== undefined && props.nowMinute >= DAY_FROM && props.nowMinute <= DAY_TO ? (
         <span
           class="ww-cal__now"
-          style={{ left: `${String(pct(props.nowMinute))}%` }}
+          style={{ top: `${String(pct(props.nowMinute))}%` }}
           aria-label={`Now, ${formatClock(props.nowMinute)}`}
         />
       ) : null}
@@ -128,12 +127,12 @@ function DayStrip(props: {
   );
 }
 
-/** The hour labels above the strips. */
+/** The hour labels beside the columns. */
 function HourScale(): JSX.Element {
   return (
     <div class="ww-cal__scale" aria-hidden="true">
       {HOURS.map((h) => (
-        <span key={h} style={{ left: `${String(pct(h * 60))}%` }}>
+        <span key={h} style={{ top: `${String(pct(h * 60))}%` }}>
           {String(((h + 11) % 12) + 1)}
         </span>
       ))}
@@ -339,6 +338,37 @@ function DayTabs(props: {
   );
 }
 
+/** The days as columns under their names, the hours down the side (SCR-1782). */
+function Week(props: {
+  readonly days: readonly number[];
+  readonly entries: readonly CalendarEntry[];
+  readonly today: number;
+  readonly nowMinute: number;
+  readonly selected: ReadonlySet<string>;
+  readonly onSelect: (pick: Pick) => void;
+}): JSX.Element {
+  return (
+    <div class="ww-cal__grid" style={{ "--ww-cal-days": props.days.length }}>
+      <span />
+      {props.days.map((d) => (
+        <span key={d} class={`ww-cal__label${d === props.today ? " is-today" : ""}`}>
+          {DAY_NAMES[d]?.slice(0, 3)}
+        </span>
+      ))}
+      <HourScale />
+      {props.days.map((d) => (
+        <DayStrip
+          key={d}
+          entries={props.entries.filter((e) => e.meeting.day === d)}
+          nowMinute={d === props.today ? props.nowMinute : undefined}
+          selected={props.selected}
+          onSelect={props.onSelect}
+        />
+      ))}
+    </div>
+  );
+}
+
 /** The picked time (at first the focused or next meeting) and the meetings under it. */
 function useSelection(
   shown: readonly CalendarEntry[],
@@ -355,9 +385,9 @@ function useSelection(
 }
 
 /**
- * The Calendar (round 3 item 27, #103): a Day view (one 9-to-5 strip with a line at the current
- * time) and a Week view (Monday to Friday) of the accepted meetings, and the details of every
- * meeting under the picked time. Opens with C, from the Menu or from a notification's Details.
+ * The Calendar (round 3 item 27, #103): a Day view (one 9-to-5 column with a line at the current
+ * time) and a Week view (Monday to Friday, side by side) of the accepted meetings, with the details
+ * of every meeting under the picked time beside them. Opens with C, from the Menu or from a notification's Details.
  */
 export function CalendarPanel(props: {
   readonly run: WorkWeekRun;
@@ -388,33 +418,28 @@ export function CalendarPanel(props: {
           {view === "day" ? (
             <DayTabs day={day} today={today} days={run.dayCount} setDay={setDay} />
           ) : null}
-          <div class="ww-cal__grid">
-            <span />
-            <HourScale />
-            {(view === "day" ? [day] : [0, 1, 2, 3, 4].slice(0, run.dayCount)).map((d) => (
-              <div key={d} class="ww-cal__row">
-                <span class={`ww-cal__label${d === today ? " is-today" : ""}`}>
-                  {DAY_NAMES[d]?.slice(0, 3)}
-                </span>
-                <DayStrip
-                  entries={all.filter((e) => e.meeting.day === d)}
-                  nowMinute={d === today ? nowMinute : undefined}
-                  selected={selectedIds}
-                  onSelect={setPicked}
-                />
-              </div>
-            ))}
+          <div class="ww-cal__split">
+            <Week
+              days={view === "day" ? [day] : [0, 1, 2, 3, 4].slice(0, run.dayCount)}
+              entries={all}
+              today={today}
+              nowMinute={nowMinute}
+              selected={selectedIds}
+              onSelect={setPicked}
+            />
+            <div class="ww-cal__details">
+              {shown.length === 0 ? (
+                <p class="computer__note">
+                  {view === "day"
+                    ? "No meetings on your calendar for this day."
+                    : "No meetings on your calendar yet. Accept invitations in your Inbox or from NPCs."}
+                </p>
+              ) : null}
+              {selected.map((e) => (
+                <MeetingCard key={e.meeting.id} run={run} entry={e} onTeleport={props.onTeleport} />
+              ))}
+            </div>
           </div>
-          {shown.length === 0 ? (
-            <p class="computer__note">
-              {view === "day"
-                ? "No meetings on your calendar for this day."
-                : "No meetings on your calendar yet. Accept invitations in your Inbox or from NPCs."}
-            </p>
-          ) : null}
-          {selected.map((e) => (
-            <MeetingCard key={e.meeting.id} run={run} entry={e} onTeleport={props.onTeleport} />
-          ))}
         </div>
       </div>
     </div>

@@ -54,7 +54,7 @@ describe("scenario popup cards (SCR-540)", () => {
     const [day] = card?.days() ?? [];
     expect(day).toMatchObject({ day: "Tuesday", pick: "Meet 1 of these" });
     expect(day?.goals.map((g) => g.meter)).toMatchObject([
-      { label: "PP", value: 0, target: 10 },
+      { label: "PP gain needed", value: 0, target: 10 },
       { label: "Reputation", value: 20, target: 30 },
     ]);
     expect(day?.limits[0]?.meter).toMatchObject({ label: "Hints used", target: 0, atMost: true });

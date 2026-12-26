@@ -10,6 +10,26 @@
 .ww-assist .ww-bulb {
   margin: 0;
 }
+/* At the right of the day's objectives heading (SCR-1783). */
+.ww-objectives__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.ww-objectives__head .ww-assist {
+  flex: 1;
+  justify-content: flex-end;
+}
+.ww-assist__auto[aria-pressed="true"] {
+  border-color: var(--color-focus);
+  background: color-mix(in srgb, var(--color-focus) 30%, transparent);
+}
+.roboticon {
+  flex: none;
+  vertical-align: middle;
+}
 
 /* What auto play is doing, or the hint: centered over the clock bar (SCR-1221). */
 .play__assist {

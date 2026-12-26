@@ -2,6 +2,7 @@ import type { JSX } from "preact";
 import { AssistBar, type TaskHint } from "./AssistBar";
 import { HintPopup, useTaskHint } from "./TaskHint";
 import { ObjectiveList } from "./Objectives";
+import { weekdayName } from "./Scorecard";
 import { useEffect, useState } from "preact/hooks";
 import { InviteCard } from "./Calendar";
 import {
@@ -248,19 +249,10 @@ function MailInvite(props: {
   ) : null;
 }
 
-/** "Active", "Solved", "Submitted, not solved", "Abandoned", "Expired" or "Done". */
+/** A task's status: Open, Done or Abandoned, which also covers one that ran out (SCR-1780). */
 export function attemptStatus(a: TaskAttempt): string {
-  if (a.status === "active") return "Active";
-  if (a.status === "abandoned") return "Abandoned";
-  if (a.status === "expired") return "Expired";
-  const score = a.score === undefined ? "" : ` · score ${String(Math.round(a.score * 100))}%`;
-  if (a.outcome === "solved") return `Solved${score}`;
-  if (a.outcome === "failed") return "Submitted, not solved";
-  if (a.trivia) {
-    const right = a.trivia.questions.filter((q) => a.trivia?.answers[q.id] === q.correctChoiceId);
-    return `Answered (${String(right.length)} of ${String(a.trivia.questions.length)} right)`;
-  }
-  return `Done${score}`;
+  if (a.status === "active") return "Open";
+  return a.status === "completed" ? "Done" : "Abandoned";
 }
 
 /** The name of the NPC a person binding points at (else the key itself). */
@@ -294,7 +286,7 @@ function objective(a: TaskAttempt, run: WorkWeekRun): string {
 
 const STATUS_OPTIONS: readonly [StatusFilter, string][] = [
   ["open", "Open"],
-  ["completed", "Completed"],
+  ["completed", "Done"],
   ["abandoned", "Abandoned"],
   ["all", "All"],
 ];
@@ -318,30 +310,30 @@ const COLUMNS: readonly [TaskSort, string][] = [
   ["due", "Due"],
 ];
 
-/** Where the player stands on today's objectives (SCR-531). */
-function TodaysObjectives(props: { readonly run: WorkWeekRun }): JSX.Element | null {
-  const report = props.run.dayReport(Math.floor(props.run.now / 1440));
-  if (!report) return null;
-  return (
-    <section class="ww-objectives" aria-label="Today's objectives">
-      <h3 class="ww-cal__heading">Today's objectives</h3>
-      <ObjectiveList report={report} view="progress" />
-      <hr class="ww-objectives__rule" />
-    </section>
-  );
-}
-
-/** Above the task table: auto play, Hint and the day's objectives. */
+/**
+ * Above the task table: the day's objectives, with auto play and Hint at the right of their
+ * heading (SCR-1783).
+ */
 function TaskListTop(props: {
   readonly run: WorkWeekRun;
   readonly onHint: (hint: TaskHint) => void;
 }): JSX.Element {
   const { run } = props;
+  const day = Math.floor(run.now / 1440);
+  const report = run.dayReport(day);
   return (
-    <>
-      <AssistBar run={run} onHint={props.onHint} />
-      <TodaysObjectives run={run} />
-    </>
+    <section class="ww-objectives" aria-label="Today's objectives">
+      <div class="ww-objectives__head">
+        {report ? <h3 class="ww-cal__heading">{weekdayName(day)} objectives</h3> : null}
+        <AssistBar run={run} onHint={props.onHint} />
+      </div>
+      {report ? (
+        <>
+          <ObjectiveList report={report} view="progress" />
+          <hr class="ww-objectives__rule" />
+        </>
+      ) : null}
+    </section>
   );
 }
 
@@ -358,6 +350,7 @@ export function TasksList(props: {
   const [filters, setFilters] = useState<TaskFilters>({ ...NO_FILTERS, status: "open" });
   const [sort, setSort] = useState<{ key: TaskSort; dir: SortDir }>({ key: "due", dir: "asc" });
   const all = [...run.attempts.values()];
+  const folds = useFolds(run);
   const hint = useTaskHint(() => {
     setFilters({ ...NO_FILTERS, status: "open" });
   });
@@ -393,6 +386,7 @@ export function TasksList(props: {
           onSort={choose}
           onOpen={props.onOpen}
           hinted={hint.ids}
+          folds={folds}
         />
       ) : null}
     </div>
@@ -407,8 +401,9 @@ function TaskTable(props: {
   readonly onSort: (key: TaskSort) => void;
   readonly onOpen: (attemptId: string) => void;
   readonly hinted: ReadonlySet<string>;
+  readonly folds: Folds;
 }): JSX.Element {
-  const { run, sort, hinted } = props;
+  const { run, sort, hinted, folds } = props;
   return (
     <table class="ww-table">
       <thead>
@@ -443,23 +438,87 @@ function TaskTable(props: {
             <TaskRow run={run} attempt={g.attempt} onOpen={props.onOpen} hinted={hinted} />
           </tbody>
         ) : (
-          <tbody key={g.view.epic.id} class="ww-epic" data-epic={g.view.epic.id}>
-            <EpicHeader run={run} view={g.view} />
-            {g.attempts.map((a) => (
-              <TaskRow key={a.id} run={run} attempt={a} onOpen={props.onOpen} hinted={hinted} />
-            ))}
-            {g.upcoming.map((t) => (
-              <UpcomingRow key={t.task.id} item={t} hinted={hinted.has(t.task.id)} />
-            ))}
-          </tbody>
+          <EpicRows
+            key={g.view.epic.id}
+            run={run}
+            group={g}
+            onOpen={props.onOpen}
+            hinted={hinted}
+            folds={folds}
+          />
         ),
       )}
     </table>
   );
 }
 
+/** The epics folded shut in each run, kept while the run lasts. */
+const folded = new WeakMap<WorkWeekRun, Set<string>>();
+
+/** Which epics are folded shut, and the way to fold one (SCR-1780). */
+interface Folds {
+  readonly has: (epicId: string) => boolean;
+  readonly toggle: (epicId: string) => void;
+}
+
+function useFolds(run: WorkWeekRun): Folds {
+  const [, redraw] = useState(0);
+  const set = folded.get(run) ?? new Set<string>();
+  folded.set(run, set);
+  return {
+    has: (id) => set.has(id),
+    toggle: (id) => {
+      if (!set.delete(id)) set.add(id);
+      redraw((n) => n + 1);
+    },
+  };
+}
+
+/** An epic's heading and, unless folded shut, its tasks. A hint about one of them opens it. */
+function EpicRows(props: {
+  readonly run: WorkWeekRun;
+  readonly group: Extract<ReturnType<typeof groupTasks>[number], { kind: "epic" }>;
+  readonly onOpen: (attemptId: string) => void;
+  readonly hinted: ReadonlySet<string>;
+  readonly folds: Folds;
+}): JSX.Element {
+  const { run, group: g, hinted, folds } = props;
+  const id = g.view.epic.id;
+  const about =
+    g.attempts.some((a) => a.status === "active" && hinted.has(a.id)) ||
+    g.upcoming.some((t) => hinted.has(t.task.id));
+  const open = about || !folds.has(id);
+  return (
+    <tbody class="ww-epic" data-epic={id}>
+      <EpicHeader
+        run={run}
+        view={g.view}
+        open={open}
+        onToggle={() => {
+          folds.toggle(id);
+        }}
+      />
+      {open
+        ? g.attempts.map((a) => (
+            <TaskRow key={a.id} run={run} attempt={a} onOpen={props.onOpen} hinted={hinted} />
+          ))
+        : null}
+      {open
+        ? g.upcoming.map((t) => (
+            <UpcomingRow key={t.task.id} item={t} hinted={hinted.has(t.task.id)} />
+          ))
+        : null}
+    </tbody>
+  );
+}
+
 /** The epic's heading row: name, description, progress and what finishing it pays. */
-function EpicHeader(props: { readonly run: WorkWeekRun; readonly view: EpicView }): JSX.Element {
+function EpicHeader(props: {
+  readonly run: WorkWeekRun;
+  readonly view: EpicView;
+  readonly open: boolean;
+  readonly onToggle: () => void;
+}): JSX.Element {
   const { epic, tasks, done, stillLocked } = props.view;
   const reward = epic.reward;
   const unlocks = props.run.access.rewardNames(reward?.unlock);
@@ -468,7 +527,15 @@ function EpicHeader(props: { readonly run: WorkWeekRun; readonly view: EpicView 
     <tr class="ww-epic__head">
       <th scope="rowgroup" colSpan={COLUMNS.length}>
         <div class="ww-table__task">
-          <strong>{epic.name}</strong>
+          <button
+            type="button"
+            class="ww-epic__fold"
+            aria-expanded={props.open}
+            onClick={props.onToggle}
+          >
+            <span aria-hidden="true">{props.open ? "▾ " : "▸ "}</span>
+            <strong>{epic.name}</strong>
+          </button>
           <span class="ww-epic__progress">
             {done} of {tasks.length} done
           </span>
@@ -515,7 +582,7 @@ function UpcomingRow(props: { readonly item: EpicTask; readonly hinted: boolean 
       </td>
       <td class="ww-table__num">{t.reward.ep}</td>
       <td class="ww-table__num">{t.reward.ppMax}</td>
-      <td>{state === "locked" ? "Locked" : "Open"}</td>
+      <td>Open</td>
       <td />
     </tr>
   );

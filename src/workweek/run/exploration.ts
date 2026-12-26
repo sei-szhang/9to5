@@ -105,7 +105,9 @@ export abstract class RunExploration extends RunReputation {
   /** Picks up collectible `id`; undefined for none such or one already picked up in this run. */
   takeCollectible(id: string): CollectibleFind | undefined {
     const item = collectiblesOf(this.files.collectibles).find((c) => c.id === id);
-    if (!item || this.collected(id)) return undefined;
+    // Nothing is found once auto play has been on (SCR-1783).
+    if (!item || this.collected(id) || (this.autoplayed && !this.cheats.has("auto")))
+      return undefined;
     const first = !this.record.has(id);
     this.picked.add(id);
     this.record.add(id);

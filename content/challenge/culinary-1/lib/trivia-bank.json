@@ -339,7 +339,7 @@
       "categoryId": "dish",
       "subcategoryId": "breakfast-street",
       "difficulty": "easy",
-      "question": "Which British breakfast porridge is made from oats?",
+      "question": "Which hot breakfast of oats simmered in water or milk is particularly associated with Scotland?",
       "choices": [
         {
           "id": "a",
@@ -347,15 +347,15 @@
         },
         {
           "id": "b",
-          "text": "Congee"
-        },
-        {
-          "id": "c",
           "text": "Muesli"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "Granola"
+        },
+        {
+          "id": "d",
+          "text": "Congee"
         },
         {
           "id": "e",
@@ -1331,31 +1331,31 @@
       "categoryId": "dish",
       "subcategoryId": "africa-mideast",
       "difficulty": "hard",
-      "question": "Which Ethiopian sourdough flatbread is made from teff?",
+      "question": "What is the starter used to ferment the batter for Ethiopian injera called?",
       "choices": [
         {
           "id": "a",
-          "text": "Injera"
+          "text": "Ersho"
         },
         {
           "id": "b",
-          "text": "Pita"
+          "text": "Gesho"
         },
         {
           "id": "c",
-          "text": "Lavash"
+          "text": "Berbere"
         },
         {
           "id": "d",
-          "text": "Chapati"
+          "text": "Mitad"
         },
         {
           "id": "e",
-          "text": "Msemen"
+          "text": "Niter kibbeh"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Injera.",
+      "explanation": "Ersho starts the ferment.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Injera"
     },
     {
@@ -1363,64 +1363,64 @@
       "categoryId": "dish",
       "subcategoryId": "africa-mideast",
       "difficulty": "hard",
-      "question": "Which Moroccan stew takes its name from the conical earthenware pot it cooks in?",
+      "question": "In Senegal, which dish of broken rice, fish and vegetables has UNESCO recognised as cultural heritage?",
       "choices": [
         {
           "id": "a",
-          "text": "Tagine"
+          "text": "Thieboudienne"
         },
         {
           "id": "b",
-          "text": "Couscous"
+          "text": "Waakye"
         },
         {
           "id": "c",
-          "text": "Harira"
+          "text": "Yassa"
         },
         {
           "id": "d",
-          "text": "Bastilla"
+          "text": "Mafé"
         },
         {
           "id": "e",
-          "text": "Tabbouleh"
+          "text": "Fufu"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Tagine.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Tajine"
+      "explanation": "Thieboudienne.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Jollof_rice"
     },
     {
       "id": "africa-mideast-3",
       "categoryId": "dish",
       "subcategoryId": "africa-mideast",
       "difficulty": "hard",
-      "question": "Which Middle Eastern dip is made of chickpeas and tahini?",
+      "question": "Which Egyptian dish is made from the leaves of the jute plant Corchorus olitorius?",
       "choices": [
         {
           "id": "a",
-          "text": "Hummus"
+          "text": "Molokhia"
         },
         {
           "id": "b",
-          "text": "Baba ghanoush"
+          "text": "Ful medames"
         },
         {
           "id": "c",
-          "text": "Muhammara"
+          "text": "Koshary"
         },
         {
           "id": "d",
-          "text": "Labneh"
+          "text": "Fattah"
         },
         {
           "id": "e",
-          "text": "Tzatziki"
+          "text": "Mujaddara"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Hummus.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Hummus"
+      "explanation": "Molokhia uses jute leaves.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mulukhiyah"
     },
     {
       "id": "africa-mideast-4",
@@ -1439,7 +1439,7 @@
         },
         {
           "id": "c",
-          "text": "Molokhia"
+          "text": "Hawawshi"
         },
         {
           "id": "d",
@@ -1479,7 +1479,7 @@
         },
         {
           "id": "e",
-          "text": "Thieboudienne"
+          "text": "Fufu"
         }
       ],
       "correctChoiceId": "a",
@@ -1587,32 +1587,32 @@
       "categoryId": "dish",
       "subcategoryId": "diner",
       "difficulty": "hard",
-      "question": "Which Wisconsin-born snack is fresh cheese that squeaks, often battered and fried?",
+      "question": "Which New Jersey diner dish is fries under brown gravy and melted mozzarella?",
       "choices": [
         {
           "id": "a",
-          "text": "Cheese curds"
+          "text": "Disco fries"
         },
         {
           "id": "b",
-          "text": "String cheese"
+          "text": "Poutine"
         },
         {
           "id": "c",
-          "text": "Queso fresco"
+          "text": "Chili fries"
         },
         {
           "id": "d",
-          "text": "Halloumi fries"
+          "text": "Horseshoe"
         },
         {
           "id": "e",
-          "text": "Mozzarella sticks"
+          "text": "Slinger"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Cheese curds.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Cheese_curd"
+      "explanation": "Disco fries use mozzarella, not curds.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Poutine"
     },
     {
       "id": "diner-4",
@@ -1747,32 +1747,32 @@
       "categoryId": "dish",
       "subcategoryId": "method-master",
       "difficulty": "hard",
-      "question": "Cubes of bread are soaked in custard, baked, and served as dessert with sauce. What is it?",
+      "question": "Potato slices are fried, cooled, then fried again hotter until they swell into hollow pillows. What are they?",
       "choices": [
         {
           "id": "a",
-          "text": "Bread pudding"
+          "text": "Pommes soufflées"
         },
         {
           "id": "b",
-          "text": "Strata"
+          "text": "Pommes dauphine"
         },
         {
           "id": "c",
-          "text": "French toast"
+          "text": "Pommes duchesse"
         },
         {
           "id": "d",
-          "text": "Clafoutis"
+          "text": "Pommes Anna"
         },
         {
           "id": "e",
-          "text": "Summer pudding"
+          "text": "Gaufrettes"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Bread pudding.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Bread_pudding"
+      "explanation": "Pommes soufflées puff on the second fry.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Pommes_souffl%C3%A9es"
     },
     {
       "id": "method-master-3",
@@ -1811,31 +1811,31 @@
       "categoryId": "dish",
       "subcategoryId": "method-master",
       "difficulty": "hard",
-      "question": "A duck or pheasant is pressed so its juices make the sauce at table. Which Rouen-associated dish?",
+      "question": "A duck carcass is crushed in a press and its juices make the sauce. This speciality belongs to which French city?",
       "choices": [
         {
           "id": "a",
-          "text": "Pressed duck"
+          "text": "Rouen"
         },
         {
           "id": "b",
-          "text": "Duck confit"
+          "text": "Lyon"
         },
         {
           "id": "c",
-          "text": "Peking duck"
+          "text": "Dijon"
         },
         {
           "id": "d",
-          "text": "Magret"
+          "text": "Bordeaux"
         },
         {
           "id": "e",
-          "text": "Duck à l'orange"
+          "text": "Toulouse"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Canard à la presse.",
+      "explanation": "Pressed duck is a Rouen speciality.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Pressed_duck"
     },
     {
@@ -1875,15 +1875,15 @@
       "categoryId": "dish",
       "subcategoryId": "method-master",
       "difficulty": "hard",
-      "question": "A pastry dome is baked over ice cream covered in meringue, then briefly browned. What is it?",
+      "question": "Ice cream on sponge is covered in meringue and briefly browned. By which French name is this dessert also known?",
       "choices": [
         {
           "id": "a",
-          "text": "Baked Alaska"
+          "text": "Omelette norvégienne"
         },
         {
           "id": "b",
-          "text": "Omelette soufflé"
+          "text": "Omelette soufflée"
         },
         {
           "id": "c",
@@ -1895,11 +1895,11 @@
         },
         {
           "id": "e",
-          "text": "Pavlova"
+          "text": "Île flottante"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Baked Alaska.",
+      "explanation": "Baked Alaska, or omelette norvégienne.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Baked_Alaska"
     },
     {
@@ -2015,7 +2015,7 @@
         },
         {
           "id": "c",
-          "text": "Currant bush"
+          "text": "Fig"
         },
         {
           "id": "d",
@@ -2163,11 +2163,11 @@
       "categoryId": "ingredients",
       "subcategoryId": "herbs-spices",
       "difficulty": "easy",
-      "question": "Which leafy herb is called coriander in Britain?",
+      "question": "Cilantro is a North American name for the leaves of which plant?",
       "choices": [
         {
           "id": "a",
-          "text": "Cilantro (coriander)"
+          "text": "Coriander"
         },
         {
           "id": "b",
@@ -2291,11 +2291,11 @@
       "categoryId": "ingredients",
       "subcategoryId": "dairy-eggs",
       "difficulty": "easy",
-      "question": "Which Italian cheese is traditionally made from water buffalo milk?",
+      "question": "Which fresh Italian cheese from Campania is traditionally made from water buffalo milk?",
       "choices": [
         {
           "id": "a",
-          "text": "Mozzarella di bufala"
+          "text": "Mozzarella"
         },
         {
           "id": "b",
@@ -2355,7 +2355,7 @@
       "categoryId": "ingredients",
       "subcategoryId": "dairy-eggs",
       "difficulty": "easy",
-      "question": "Which part of an egg is mostly protein and water?",
+      "question": "Which part of an egg is about 90% water, with nearly all the rest protein?",
       "choices": [
         {
           "id": "a",
@@ -2483,7 +2483,7 @@
       "categoryId": "ingredients",
       "subcategoryId": "grains-beans",
       "difficulty": "medium",
-      "question": "Which grain is used to make traditional Italian polenta?",
+      "question": "Which grain is now the usual one for Italian polenta?",
       "choices": [
         {
           "id": "a",
@@ -2507,7 +2507,7 @@
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Polenta is maize.",
+      "explanation": "Maize is now usual; older polentas used other grains.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Polenta"
     },
     {
@@ -2515,7 +2515,7 @@
       "categoryId": "ingredients",
       "subcategoryId": "grains-beans",
       "difficulty": "medium",
-      "question": "Which short-grain rice is commonly used for risotto?",
+      "question": "Which Italian medium-grain rice, high in amylopectin, is often used for risotto?",
       "choices": [
         {
           "id": "a",
@@ -2531,7 +2531,7 @@
         },
         {
           "id": "d",
-          "text": "Bomba only"
+          "text": "Bomba"
         },
         {
           "id": "e",
@@ -2643,7 +2643,7 @@
       "categoryId": "ingredients",
       "subcategoryId": "grains-beans",
       "difficulty": "medium",
-      "question": "Which grain-like seed, from the Andes, is a complete protein?",
+      "question": "Which Andean pseudocereal in the amaranth family is botanically related to spinach?",
       "choices": [
         {
           "id": "a",
@@ -2663,7 +2663,7 @@
         },
         {
           "id": "e",
-          "text": "Amaranth flour only"
+          "text": "Buckwheat"
         }
       ],
       "correctChoiceId": "a",
@@ -2707,7 +2707,7 @@
       "categoryId": "ingredients",
       "subcategoryId": "meat-cuts",
       "difficulty": "medium",
-      "question": "Which cut of pork comes from the upper shoulder and is popular for pulled pork?",
+      "question": "Which wedge-shaped cut of pork shoulder sits above the picnic cut?",
       "choices": [
         {
           "id": "a",
@@ -2771,31 +2771,31 @@
       "categoryId": "ingredients",
       "subcategoryId": "meat-cuts",
       "difficulty": "medium",
-      "question": "Which cut from the pig's cheek or jaw is cured to make guanciale?",
+      "question": "Which Italian cured meat is made from pork jowl or cheek?",
       "choices": [
         {
           "id": "a",
-          "text": "Jowl"
+          "text": "Guanciale"
         },
         {
           "id": "b",
-          "text": "Belly"
+          "text": "Pancetta"
         },
         {
           "id": "c",
-          "text": "Loin"
+          "text": "Lardo"
         },
         {
           "id": "d",
-          "text": "Hock"
+          "text": "Coppa"
         },
         {
           "id": "e",
-          "text": "Picnic"
+          "text": "Prosciutto"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Guanciale is cured jowl.",
+      "explanation": "Guanciale.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Guanciale"
     },
     {
@@ -2867,31 +2867,31 @@
       "categoryId": "ingredients",
       "subcategoryId": "fish-shellfish",
       "difficulty": "medium",
-      "question": "Which shellfish produce pearls and are eaten raw on the half shell?",
+      "question": "Besides pearl oysters, which freshwater shellfish yield commercially valuable pearls?",
       "choices": [
         {
           "id": "a",
-          "text": "Oysters"
-        },
-        {
-          "id": "b",
           "text": "Mussels"
         },
         {
+          "id": "b",
+          "text": "Crayfish"
+        },
+        {
           "id": "c",
-          "text": "Clams"
+          "text": "Shrimp"
         },
         {
           "id": "d",
-          "text": "Scallops"
+          "text": "Crabs"
         },
         {
           "id": "e",
-          "text": "Cockles"
+          "text": "Barnacles"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Oysters.",
+      "explanation": "Freshwater mussels.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Oyster"
     },
     {
@@ -2995,31 +2995,31 @@
       "categoryId": "ingredients",
       "subcategoryId": "fish-shellfish",
       "difficulty": "medium",
-      "question": "Which crustacean is prized for its claws and turns red when cooked?",
+      "question": "Which pigment colours a cooked lobster shell orange once heat breaks down the protein that masks it?",
       "choices": [
         {
           "id": "a",
-          "text": "Lobster"
+          "text": "Astaxanthin"
         },
         {
           "id": "b",
-          "text": "Shrimp"
+          "text": "Beta-carotene"
         },
         {
           "id": "c",
-          "text": "Krill"
+          "text": "Haemocyanin"
         },
         {
           "id": "d",
-          "text": "Barnacle"
+          "text": "Chitin"
         },
         {
           "id": "e",
-          "text": "Crayfish only"
+          "text": "Chlorophyll"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Lobsters.",
+      "explanation": "Astaxanthin.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Lobster"
     },
     {
@@ -3059,11 +3059,11 @@
       "categoryId": "ingredients",
       "subcategoryId": "oils-sauces",
       "difficulty": "hard",
-      "question": "Which Roman fermented fish sauce was a staple of ancient cooking?",
+      "question": "What were the solids left over from making Roman garum called?",
       "choices": [
         {
           "id": "a",
-          "text": "Garum"
+          "text": "Allec"
         },
         {
           "id": "b",
@@ -3083,7 +3083,7 @@
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Garum.",
+      "explanation": "Allec.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Garum"
     },
     {
@@ -3155,31 +3155,31 @@
       "categoryId": "ingredients",
       "subcategoryId": "oils-sauces",
       "difficulty": "hard",
-      "question": "Which Mexican sauce family is thickened with chilies and often chocolate?",
+      "question": "Which type of mole is made mostly from ground squash seeds?",
       "choices": [
         {
           "id": "a",
-          "text": "Mole"
+          "text": "Pipián"
         },
         {
           "id": "b",
-          "text": "Salsa verde"
+          "text": "Poblano"
         },
         {
           "id": "c",
-          "text": "Adobo"
+          "text": "Negro"
         },
         {
           "id": "d",
-          "text": "Recado"
+          "text": "Coloradito"
         },
         {
           "id": "e",
-          "text": "Pipián only"
+          "text": "Amarillo"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Mole.",
+      "explanation": "Pipián is a mole of squash seeds.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Mole_(sauce)"
     },
     {
@@ -3347,11 +3347,11 @@
       "categoryId": "ingredients",
       "subcategoryId": "baking",
       "difficulty": "hard",
-      "question": "What is almond paste with sugar, used to cover cakes, called?",
+      "question": "What is the cheaper marzipan-like paste made with apricot or peach kernels instead of almonds?",
       "choices": [
         {
           "id": "a",
-          "text": "Marzipan"
+          "text": "Persipan"
         },
         {
           "id": "b",
@@ -3371,7 +3371,7 @@
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Marzipan.",
+      "explanation": "Persipan.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Marzipan"
     },
     {
@@ -3539,31 +3539,31 @@
       "categoryId": "ingredients",
       "subcategoryId": "origin-master",
       "difficulty": "hard",
-      "question": "Which animal gives traditional gelatin its source material?",
+      "question": "Which protein, taken from animal skin and bones, is partly hydrolysed to make gelatin?",
       "choices": [
         {
           "id": "a",
-          "text": "Collagen from animal skin and bones"
+          "text": "Collagen"
         },
         {
           "id": "b",
-          "text": "Seaweed"
+          "text": "Keratin"
         },
         {
           "id": "c",
-          "text": "Milk protein"
+          "text": "Casein"
         },
         {
           "id": "d",
-          "text": "Egg whites"
+          "text": "Elastin"
         },
         {
           "id": "e",
-          "text": "Fruit pectin"
+          "text": "Albumin"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Gelatin is from collagen.",
+      "explanation": "Collagen.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Gelatin"
     },
     {
@@ -3571,27 +3571,27 @@
       "categoryId": "ingredients",
       "subcategoryId": "origin-master",
       "difficulty": "hard",
-      "question": "Black, white and green peppercorns come from which plant?",
+      "question": "Black, white and green peppercorns all come from which plant species?",
       "choices": [
         {
           "id": "a",
-          "text": "The same vine, Piper nigrum"
+          "text": "Piper nigrum"
         },
         {
           "id": "b",
-          "text": "Three different shrubs"
+          "text": "Schinus molle"
         },
         {
           "id": "c",
-          "text": "The chili plant"
+          "text": "Capsicum annuum"
         },
         {
           "id": "d",
-          "text": "A pine tree"
+          "text": "Zanthoxylum piperitum"
         },
         {
           "id": "e",
-          "text": "The mustard plant"
+          "text": "Pimenta dioica"
         }
       ],
       "correctChoiceId": "a",
@@ -3603,31 +3603,31 @@
       "categoryId": "ingredients",
       "subcategoryId": "origin-master",
       "difficulty": "hard",
-      "question": "Wasabi is made from what part of the plant?",
+      "question": "Wasabi belongs to which plant family?",
       "choices": [
         {
           "id": "a",
-          "text": "Stem (rhizome)"
+          "text": "Brassicaceae"
         },
         {
           "id": "b",
-          "text": "Seeds"
+          "text": "Apiaceae"
         },
         {
           "id": "c",
-          "text": "Flowers"
+          "text": "Zingiberaceae"
         },
         {
           "id": "d",
-          "text": "Leaves"
+          "text": "Araceae"
         },
         {
           "id": "e",
-          "text": "Bark"
+          "text": "Amaryllidaceae"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "The rhizome is grated.",
+      "explanation": "The mustard family.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Wasabi"
     },
     {
@@ -3820,7 +3820,7 @@
       ],
       "correctChoiceId": "a",
       "explanation": "Butterflying.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Butterfly_cut"
+      "sourceUrl": "https://en.wikipedia.org/wiki/Butterflying"
     },
     {
       "id": "pan-1",
@@ -4051,7 +4051,7 @@
       "categoryId": "technique",
       "subcategoryId": "water-steam",
       "difficulty": "easy",
-      "question": "What is cooking in liquid just below boiling, with small bubbles, often for delicate foods?",
+      "question": "What is cooking food gently in liquid at about 70–80 °C, below boiling, called?",
       "choices": [
         {
           "id": "a",
@@ -4236,18 +4236,18 @@
       ],
       "correctChoiceId": "a",
       "explanation": "Basting.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Basting"
+      "sourceUrl": "https://en.wikipedia.org/wiki/Basting_(cooking)"
     },
     {
       "id": "roasting-baking-2",
       "categoryId": "technique",
       "subcategoryId": "roasting-baking",
       "difficulty": "medium",
-      "question": "What is letting meat sit after cooking so juices redistribute called?",
+      "question": "What is it called when food keeps cooking from its own stored heat after it leaves the oven?",
       "choices": [
         {
           "id": "a",
-          "text": "Resting"
+          "text": "Carry-over cooking"
         },
         {
           "id": "b",
@@ -4255,19 +4255,19 @@
         },
         {
           "id": "c",
-          "text": "Curing"
+          "text": "Basting"
         },
         {
           "id": "d",
-          "text": "Marinating"
+          "text": "Curing"
         },
         {
           "id": "e",
-          "text": "Aging"
+          "text": "Marinating"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Resting.",
+      "explanation": "Carry-over cooking.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Carry-over_cooking"
     },
     {
@@ -4327,7 +4327,7 @@
         },
         {
           "id": "e",
-          "text": "Docking only"
+          "text": "Docking"
         }
       ],
       "correctChoiceId": "a",
@@ -4403,7 +4403,7 @@
       "categoryId": "technique",
       "subcategoryId": "grill-smoke",
       "difficulty": "medium",
-      "question": "What is flavouring food by exposing it to smoke from burning wood?",
+      "question": "Hickory, oak and apple wood are popular fuels for which way of flavouring and preserving food?",
       "choices": [
         {
           "id": "a",
@@ -4415,15 +4415,15 @@
         },
         {
           "id": "c",
-          "text": "Grilling"
+          "text": "Brining"
         },
         {
           "id": "d",
-          "text": "Charring"
+          "text": "Pickling"
         },
         {
           "id": "e",
-          "text": "Rendering"
+          "text": "Confit"
         }
       ],
       "correctChoiceId": "a",
@@ -4479,7 +4479,7 @@
         },
         {
           "id": "c",
-          "text": "Churrasco only"
+          "text": "Churrasco"
         },
         {
           "id": "d",
@@ -4511,7 +4511,7 @@
         },
         {
           "id": "c",
-          "text": "Braaivleis only"
+          "text": "Churrasco"
         },
         {
           "id": "d",
@@ -4531,32 +4531,32 @@
       "categoryId": "technique",
       "subcategoryId": "grill-smoke",
       "difficulty": "medium",
-      "question": "What is the chemical browning of amino acids and sugars called?",
+      "question": "Which spice is known in Jamaica as pimento?",
       "choices": [
         {
           "id": "a",
-          "text": "Maillard reaction"
+          "text": "Allspice"
         },
         {
           "id": "b",
-          "text": "Caramelization"
+          "text": "Clove"
         },
         {
           "id": "c",
-          "text": "Oxidation"
+          "text": "Paprika"
         },
         {
           "id": "d",
-          "text": "Fermentation"
+          "text": "Annatto"
         },
         {
           "id": "e",
-          "text": "Gelatinization"
+          "text": "Cumin"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Maillard.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Maillard_reaction"
+      "explanation": "Allspice.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Jerk_(cooking)"
     },
     {
       "id": "grill-smoke-6",
@@ -4595,7 +4595,7 @@
       "categoryId": "technique",
       "subcategoryId": "sauces",
       "difficulty": "medium",
-      "question": "What is the mixture of equal parts fat and flour used to thicken sauces?",
+      "question": "Which thickener is typically made from equal parts fat and flour by weight?",
       "choices": [
         {
           "id": "a",
@@ -4716,7 +4716,7 @@
       ],
       "correctChoiceId": "a",
       "explanation": "A slurry.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Slurry"
+      "sourceUrl": "https://en.wikibooks.org/wiki/Cookbook:Cornstarch_Slurry"
     },
     {
       "id": "sauces-5",
@@ -4780,7 +4780,7 @@
       ],
       "correctChoiceId": "a",
       "explanation": "Mounting with butter.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Beurre_blanc"
+      "sourceUrl": "https://app.ckbk.com/reference/glor42769c00s001e028/monter-au-beurre"
     },
     {
       "id": "doughs-batters-1",
@@ -4812,7 +4812,7 @@
       ],
       "correctChoiceId": "a",
       "explanation": "Autolyse.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Autolysis_(baking)"
+      "sourceUrl": "https://kingarthurbaking.com/blog/2017/09/29/autolyse-sourdough"
     },
     {
       "id": "doughs-batters-2",
@@ -4883,19 +4883,19 @@
       "categoryId": "technique",
       "subcategoryId": "doughs-batters",
       "difficulty": "hard",
-      "question": "What is folding butter into dough to make layers called?",
+      "question": "In puff pastry, what is the base dough called before the butter block is folded in?",
       "choices": [
         {
           "id": "a",
-          "text": "Lamination"
+          "text": "Détrempe"
         },
         {
           "id": "b",
-          "text": "Creaming"
+          "text": "Beurrage"
         },
         {
           "id": "c",
-          "text": "Sabler"
+          "text": "Tourage"
         },
         {
           "id": "d",
@@ -4903,12 +4903,12 @@
         },
         {
           "id": "e",
-          "text": "Detrempe"
+          "text": "Biga"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Lamination.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Laminated_dough"
+      "explanation": "The détrempe.",
+      "sourceUrl": "https://leiths.com/howto/how-to-make-puff-pastry/"
     },
     {
       "id": "doughs-batters-5",
@@ -4940,7 +4940,7 @@
       ],
       "correctChoiceId": "a",
       "explanation": "Italian meringue.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Meringue"
+      "sourceUrl": "https://www.tastingtable.com/1447666/french-swiss-italian-meringue-difference"
     },
     {
       "id": "doughs-batters-6",
@@ -4972,7 +4972,7 @@
       ],
       "correctChoiceId": "a",
       "explanation": "Génoise.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/G%C3%A9noise"
+      "sourceUrl": "https://en.wikipedia.org/wiki/Genoise"
     },
     {
       "id": "preserving-1",
@@ -5075,27 +5075,27 @@
       "categoryId": "technique",
       "subcategoryId": "preserving",
       "difficulty": "hard",
-      "question": "Which bacteria turn alcohol into vinegar?",
+      "question": "Which genus of bacteria turns ethanol into vinegar and can even oxidise it on to carbon dioxide?",
       "choices": [
         {
           "id": "a",
-          "text": "Acetic acid bacteria"
+          "text": "Acetobacter"
         },
         {
           "id": "b",
-          "text": "Lactic acid bacteria"
+          "text": "Lactobacillus"
         },
         {
           "id": "c",
-          "text": "Yeasts"
+          "text": "Saccharomyces"
         },
         {
           "id": "d",
-          "text": "Koji mould"
+          "text": "Clostridium"
         },
         {
           "id": "e",
-          "text": "Propionibacteria"
+          "text": "Leuconostoc"
         }
       ],
       "correctChoiceId": "a",
@@ -5139,31 +5139,31 @@
       "categoryId": "technique",
       "subcategoryId": "preserving",
       "difficulty": "hard",
-      "question": "Which heating process, named for a French scientist, kills many microbes in milk and wine?",
+      "question": "Louis Pasteur's 1864 heating experiments aimed to stop which drink turning sour?",
       "choices": [
         {
           "id": "a",
-          "text": "Pasteurization"
+          "text": "Wine"
         },
         {
           "id": "b",
-          "text": "Appertization"
+          "text": "Milk"
         },
         {
           "id": "c",
-          "text": "Sterilisation by irradiation"
+          "text": "Cider"
         },
         {
           "id": "d",
-          "text": "Blanching"
+          "text": "Mead"
         },
         {
           "id": "e",
-          "text": "Tempering"
+          "text": "Vinegar"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Pasteur.",
+      "explanation": "Young wine.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Pasteurization"
     },
     {
@@ -5171,63 +5171,63 @@
       "categoryId": "technique",
       "subcategoryId": "science",
       "difficulty": "hard",
-      "question": "Why does bread crust brown in the oven?",
+      "question": "What is it called when gelatinised starch cools and firms into a more crystalline gel?",
       "choices": [
         {
           "id": "a",
-          "text": "The Maillard reaction and caramelization"
+          "text": "Retrogradation"
         },
         {
           "id": "b",
-          "text": "Oxidation of iron"
+          "text": "Gelatinization"
         },
         {
           "id": "c",
-          "text": "Yeast turning black"
+          "text": "Syneresis"
         },
         {
           "id": "d",
-          "text": "Water freezing"
+          "text": "Caramelization"
         },
         {
           "id": "e",
-          "text": "Salt melting"
+          "text": "Denaturation"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Browning reactions.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Maillard_reaction"
+      "explanation": "Retrogradation.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Starch_gelatinization"
     },
     {
       "id": "science-2",
       "categoryId": "technique",
       "subcategoryId": "science",
       "difficulty": "hard",
-      "question": "What makes egg whites turn solid when heated?",
+      "question": "What is the most abundant protein in egg white?",
       "choices": [
         {
           "id": "a",
-          "text": "Protein denaturation and coagulation"
+          "text": "Ovalbumin"
         },
         {
           "id": "b",
-          "text": "Starch gelatinization"
+          "text": "Ovotransferrin"
         },
         {
           "id": "c",
-          "text": "Sugar caramelization"
+          "text": "Casein"
         },
         {
           "id": "d",
-          "text": "Fat melting"
+          "text": "Myosin"
         },
         {
           "id": "e",
-          "text": "Fermentation"
+          "text": "Gluten"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Proteins denature.",
+      "explanation": "Ovalbumin.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Egg_white"
     },
     {
@@ -5235,7 +5235,7 @@
       "categoryId": "technique",
       "subcategoryId": "science",
       "difficulty": "hard",
-      "question": "What in egg yolk lets mayonnaise hold oil and water together?",
+      "question": "Which emulsifier was first isolated from egg yolk, in 1845?",
       "choices": [
         {
           "id": "a",
@@ -5243,7 +5243,7 @@
         },
         {
           "id": "b",
-          "text": "Cholesterol alone"
+          "text": "Cholesterol"
         },
         {
           "id": "c",
@@ -5267,27 +5267,27 @@
       "categoryId": "technique",
       "subcategoryId": "science",
       "difficulty": "hard",
-      "question": "Why do cut apples turn brown?",
+      "question": "Which enzyme starts the browning of a cut apple?",
       "choices": [
         {
           "id": "a",
-          "text": "Enzymatic browning by polyphenol oxidase"
+          "text": "Polyphenol oxidase"
         },
         {
           "id": "b",
-          "text": "The Maillard reaction"
+          "text": "Amylase"
         },
         {
           "id": "c",
-          "text": "Caramelization"
+          "text": "Lipase"
         },
         {
           "id": "d",
-          "text": "Mold growth"
+          "text": "Pectinase"
         },
         {
           "id": "e",
-          "text": "Sugar crystallizing"
+          "text": "Protease"
         }
       ],
       "correctChoiceId": "a",
@@ -5331,7 +5331,7 @@
       "categoryId": "technique",
       "subcategoryId": "science",
       "difficulty": "hard",
-      "question": "Why does salting cucumber draw out water?",
+      "question": "Which process draws water out of potato slices left in very salty water?",
       "choices": [
         {
           "id": "a",
@@ -5388,7 +5388,7 @@
       ],
       "correctChoiceId": "a",
       "explanation": "A mocktail.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Non-alcoholic_drink"
+      "sourceUrl": "https://www.merriam-webster.com/dictionary/mocktail"
     },
     {
       "id": "mocktails-2",
@@ -5427,7 +5427,7 @@
       "categoryId": "drinks",
       "subcategoryId": "mocktails",
       "difficulty": "easy",
-      "question": "Which drink is half iced tea and half lemonade?",
+      "question": "Which drink mixing iced tea and lemonade is named after a golfer?",
       "choices": [
         {
           "id": "a",
@@ -5491,31 +5491,31 @@
       "categoryId": "drinks",
       "subcategoryId": "mocktails",
       "difficulty": "easy",
-      "question": "What is the alcohol-free Mojito often called?",
+      "question": "What blended name is given to a mojito made without alcohol?",
       "choices": [
         {
           "id": "a",
-          "text": "Virgin Mojito"
+          "text": "Nojito"
         },
         {
           "id": "b",
-          "text": "Virgin Daiquiri"
+          "text": "Mocktito"
         },
         {
           "id": "c",
-          "text": "Cuba Libre"
+          "text": "Freejito"
         },
         {
           "id": "d",
-          "text": "Caipirinha"
+          "text": "Zeroito"
         },
         {
           "id": "e",
-          "text": "Paloma"
+          "text": "Softjito"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "A virgin mojito.",
+      "explanation": "Nojito.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Mojito"
     },
     {
@@ -5772,7 +5772,7 @@
       ],
       "correctChoiceId": "a",
       "explanation": "A jigger.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Jigger"
+      "sourceUrl": "https://www.diageobaracademy.com/en-zz/home/bartender-skills-and-techniques/jigger"
     },
     {
       "id": "tools-2",
@@ -5907,11 +5907,11 @@
       "categoryId": "drinks",
       "subcategoryId": "tools",
       "difficulty": "easy",
-      "question": "Which tool removes a strip of citrus peel for a twist?",
+      "question": "Which kitchen tool can take a strip of citrus peel for a twist?",
       "choices": [
         {
           "id": "a",
-          "text": "Channel knife or peeler"
+          "text": "Peeler"
         },
         {
           "id": "b",
@@ -5931,7 +5931,7 @@
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "A channel knife or peeler.",
+      "explanation": "A peeler.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Twist_(cocktail_garnish)"
     },
     {
@@ -5943,7 +5943,7 @@
       "choices": [
         {
           "id": "a",
-          "text": "Martini made with spirits only"
+          "text": "Martini"
         },
         {
           "id": "b",
@@ -5959,7 +5959,7 @@
         },
         {
           "id": "e",
-          "text": "Gimlet with juice"
+          "text": "Gimlet"
         }
       ],
       "correctChoiceId": "a",
@@ -5996,7 +5996,7 @@
       ],
       "correctChoiceId": "a",
       "explanation": "Layering.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Layered_drink"
+      "sourceUrl": "https://www.diffordsguide.com/encyclopedia/320/cocktails/how-to-layer-a-cocktail"
     },
     {
       "id": "mixing-3",
@@ -6028,7 +6028,7 @@
       ],
       "correctChoiceId": "a",
       "explanation": "Building.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Mixed_drink"
+      "sourceUrl": "https://www.absolutdrinks.com/en/learn/how-to-build-a-cocktail"
     },
     {
       "id": "mixing-4",
@@ -6055,7 +6055,7 @@
         },
         {
           "id": "e",
-          "text": "Pousse-café only"
+          "text": "Grasshopper"
         }
       ],
       "correctChoiceId": "a",
@@ -6092,7 +6092,7 @@
       ],
       "correctChoiceId": "a",
       "explanation": "The dry shake.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Sour_(cocktail)"
+      "sourceUrl": "https://punchdrink.com/articles/how-to-make-egg-white-cocktail-reverse-dry-shake-flip/"
     },
     {
       "id": "mixing-6",
@@ -6124,7 +6124,7 @@
       ],
       "correctChoiceId": "a",
       "explanation": "Caipirinha.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Caipirinha"
+      "sourceUrl": "https://iba-world.com/caipirinha/"
     },
     {
       "id": "tropical-1",
@@ -6195,7 +6195,7 @@
       "categoryId": "drinks",
       "subcategoryId": "tropical",
       "difficulty": "medium",
-      "question": "Which blue drink takes its colour from blue curaçao?",
+      "question": "Which cocktail did bartender Harry Yee create to show off blue curaçao?",
       "choices": [
         {
           "id": "a",
@@ -6203,19 +6203,19 @@
         },
         {
           "id": "b",
-          "text": "Mai tai"
+          "text": "Blue Lagoon"
         },
         {
           "id": "c",
-          "text": "Margarita"
+          "text": "Mai tai"
         },
         {
           "id": "d",
-          "text": "Mojito"
+          "text": "Zombie"
         },
         {
           "id": "e",
-          "text": "Paloma"
+          "text": "Painkiller"
         }
       ],
       "correctChoiceId": "a",
@@ -6227,7 +6227,7 @@
       "categoryId": "drinks",
       "subcategoryId": "tropical",
       "difficulty": "medium",
-      "question": "Which New Orleans cocktail is served in a tall curvy glass named for a storm?",
+      "question": "Which New Orleans cocktail shares its name with the tall, curvy glass it is served in?",
       "choices": [
         {
           "id": "a",
@@ -6259,7 +6259,7 @@
       "categoryId": "drinks",
       "subcategoryId": "tropical",
       "difficulty": "medium",
-      "question": "Which Singapore drink was created at the Raffles Hotel?",
+      "question": "Which cocktail is credited to bartender Ngiam Tong Boon at the Raffles Hotel?",
       "choices": [
         {
           "id": "a",
@@ -6515,27 +6515,27 @@
       "categoryId": "drinks",
       "subcategoryId": "countries",
       "difficulty": "hard",
-      "question": "Which South American infusion is sipped from a gourd through a metal straw called a bombilla?",
+      "question": "Which plant species' leaves are steeped to make maté?",
       "choices": [
         {
           "id": "a",
-          "text": "Mate"
+          "text": "Ilex paraguariensis"
         },
         {
           "id": "b",
-          "text": "Guayusa tea"
+          "text": "Ilex guayusa"
         },
         {
           "id": "c",
-          "text": "Coca tea"
+          "text": "Camellia sinensis"
         },
         {
           "id": "d",
-          "text": "Horchata"
+          "text": "Erythroxylum coca"
         },
         {
           "id": "e",
-          "text": "Chicha"
+          "text": "Ilex vomitoria"
         }
       ],
       "correctChoiceId": "a",
@@ -6631,7 +6631,7 @@
         },
         {
           "id": "e",
-          "text": "Mead of Poland"
+          "text": "Berz"
         }
       ],
       "correctChoiceId": "a",
@@ -6643,31 +6643,31 @@
       "categoryId": "drinks",
       "subcategoryId": "countries",
       "difficulty": "hard",
-      "question": "Which Chinese spirit, often made from sorghum, is among the most consumed in the world?",
+      "question": "What is the fermentation starter for China's baijiu called?",
       "choices": [
         {
           "id": "a",
-          "text": "Baijiu"
+          "text": "Qu"
         },
         {
           "id": "b",
-          "text": "Huangjiu"
+          "text": "Koji"
         },
         {
           "id": "c",
-          "text": "Shaoxing"
+          "text": "Nuruk"
         },
         {
           "id": "d",
-          "text": "Soju"
+          "text": "Ragi"
         },
         {
           "id": "e",
-          "text": "Awamori"
+          "text": "Poolish"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Baijiu.",
+      "explanation": "Qu.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Baijiu"
     },
     {
@@ -6707,32 +6707,32 @@
       "categoryId": "drinks",
       "subcategoryId": "production",
       "difficulty": "hard",
-      "question": "What process separates alcohol from a fermented liquid by boiling and condensing?",
+      "question": "What is rum made from fresh cane juice called on French-speaking islands?",
       "choices": [
         {
           "id": "a",
-          "text": "Distillation"
+          "text": "Rhum agricole"
         },
         {
           "id": "b",
-          "text": "Filtration"
+          "text": "Cachaça"
         },
         {
           "id": "c",
-          "text": "Pasteurization"
+          "text": "Aguardiente"
         },
         {
           "id": "d",
-          "text": "Fermentation"
+          "text": "Arrack"
         },
         {
           "id": "e",
-          "text": "Maceration"
+          "text": "Grogue"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Distillation.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Distillation"
+      "explanation": "Rhum agricole.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Rum"
     },
     {
       "id": "production-2",
@@ -6771,31 +6771,31 @@
       "categoryId": "drinks",
       "subcategoryId": "production",
       "difficulty": "hard",
-      "question": "From which plant is mezcal made?",
+      "question": "What is the agave heart used to make mezcal called?",
       "choices": [
         {
           "id": "a",
-          "text": "Agave"
+          "text": "Piña"
         },
         {
           "id": "b",
-          "text": "Cactus pear"
+          "text": "Quiote"
         },
         {
           "id": "c",
-          "text": "Yucca"
+          "text": "Penca"
         },
         {
           "id": "d",
-          "text": "Sugarcane"
+          "text": "Aguamiel"
         },
         {
           "id": "e",
-          "text": "Corn"
+          "text": "Bagazo"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Agave.",
+      "explanation": "The piña.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Mezcal"
     },
     {
@@ -6803,63 +6803,63 @@
       "categoryId": "drinks",
       "subcategoryId": "production",
       "difficulty": "hard",
-      "question": "What is rum distilled from?",
+      "question": "Which Mexican state produces about 90% of the country’s mezcal?",
       "choices": [
         {
           "id": "a",
-          "text": "Sugarcane molasses or juice"
+          "text": "Oaxaca"
         },
         {
           "id": "b",
-          "text": "Potatoes"
+          "text": "Jalisco"
         },
         {
           "id": "c",
-          "text": "Barley"
+          "text": "Durango"
         },
         {
           "id": "d",
-          "text": "Agave"
+          "text": "Puebla"
         },
         {
           "id": "e",
-          "text": "Grapes"
+          "text": "Guerrero"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Sugarcane.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Rum"
+      "explanation": "Oaxaca.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mezcal"
     },
     {
       "id": "production-5",
       "categoryId": "drinks",
       "subcategoryId": "production",
       "difficulty": "hard",
-      "question": "What grain or ingredient must make up at least 51% of the mash of bourbon?",
+      "question": "In what kind of container must bourbon be aged?",
       "choices": [
         {
           "id": "a",
-          "text": "Corn"
+          "text": "New charred oak"
         },
         {
           "id": "b",
-          "text": "Rye"
+          "text": "Used sherry casks"
         },
         {
           "id": "c",
-          "text": "Wheat"
+          "text": "Stainless steel"
         },
         {
           "id": "d",
-          "text": "Barley"
+          "text": "Used wine barrels"
         },
         {
           "id": "e",
-          "text": "Rice"
+          "text": "Toasted maple"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Bourbon is at least 51% corn.",
+      "explanation": "Bourbon needs new charred oak.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Bourbon_whiskey"
     },
     {
@@ -6924,71 +6924,71 @@
       ],
       "correctChoiceId": "a",
       "explanation": "French 75.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/French_75_(cocktail)"
+      "sourceUrl": "https://www.diffordsguide.com/cocktails/recipe/790/french-75-cocktail"
     },
     {
       "id": "recipe-master-2",
       "categoryId": "drinks",
       "subcategoryId": "recipe-master",
       "difficulty": "hard",
-      "question": "White rum, fresh mint, lime juice, sugar and soda water: which classic?",
+      "question": "Swap the rye in a Manhattan for Scotch and you have which classic?",
       "choices": [
         {
           "id": "a",
-          "text": "Mojito"
+          "text": "Rob Roy"
         },
         {
           "id": "b",
-          "text": "Daiquiri"
+          "text": "Rusty Nail"
         },
         {
           "id": "c",
-          "text": "Caipirinha"
+          "text": "Godfather"
         },
         {
           "id": "d",
-          "text": "Mint julep"
+          "text": "Bobby Burns"
         },
         {
           "id": "e",
-          "text": "Cuba libre"
+          "text": "Blood and Sand"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Mojito.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Mojito"
+      "explanation": "Rob Roy.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Manhattan_(cocktail)"
     },
     {
       "id": "recipe-master-3",
       "categoryId": "drinks",
       "subcategoryId": "recipe-master",
       "difficulty": "hard",
-      "question": "Bourbon, sugar, fresh mint and crushed ice: which classic?",
+      "question": "Gin, maraschino liqueur, lemon juice and a spoon of crème de violette: which classic?",
       "choices": [
         {
           "id": "a",
-          "text": "Mint julep"
+          "text": "Aviation"
         },
         {
           "id": "b",
-          "text": "Old fashioned"
+          "text": "Last Word"
         },
         {
           "id": "c",
-          "text": "Whiskey smash sling"
+          "text": "Bijou"
         },
         {
           "id": "d",
-          "text": "Mojito"
+          "text": "Corpse Reviver"
         },
         {
           "id": "e",
-          "text": "Smash"
+          "text": "Bee’s Knees"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Mint julep.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Mint_julep"
+      "explanation": "Aviation.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Aviation_(cocktail)"
     },
     {
       "id": "recipe-master-4",
@@ -7067,7 +7067,7 @@
         },
         {
           "id": "b",
-          "text": "Aviation"
+          "text": "Naked and Famous"
         },
         {
           "id": "c",

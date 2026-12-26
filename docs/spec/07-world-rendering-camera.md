@@ -158,8 +158,8 @@ Auto drops to 30 while frames keep coming late.
 ## 10. Rendering styles
 
 The **Style** setting (Settings > Display) chooses how the world and the play screen are drawn:
-**Lifelike** (the default) or **Toybox** (the first look; it goes once Lifelike has been checked on
-a phone). Switching while playing redraws the floor; the run, clock and position stay. World and
+**Lifelike** (the default), **Comic**, **Pixel** or **Toybox** (the first look; it goes once
+Lifelike has been checked on a phone). Switching while playing redraws the floor; the run, clock and position stay. World and
 scenario files know nothing about styles. A style changes looks only: same floor plan, collision,
 speeds, timers, words and meanings (lock and connector colors), and world colors keep their hue.
 
@@ -168,3 +168,8 @@ lights and figure. Lifelike: adult proportions, planks, carpet, tiles and plaste
 shader, warm light and the Inter font built into the file. High adds gloss, reflections and soft
 shadows; Low keeps plain surfaces. The play screen wears the style's interface skin; the main
 menu and editor keep their own.
+
+Comic: cel shading in three steps, inked outlines (not on Low), halftone floors, chunky heroes.
+Pixel: the picture is drawn 300 lines high, dithered and enlarged without smoothing, people are
+sprites that face the camera, and there are no shadows. In both, labels and marks are drawn
+afterwards at full size.

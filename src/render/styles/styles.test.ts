@@ -3,6 +3,8 @@ import { afterEach, describe, expect, it } from "vitest";
 import { lookParams, resolveLook, STYLE_IDS } from "../../core";
 import { setStyleId, skin } from "./current";
 import { buildLifelikeFigure } from "./lifelike-figure";
+import { buildComicFigure } from "./comic-figure";
+import { pixelPerson } from "./pixel-figure";
 import { dressSurfaces } from "./scene";
 
 const lambert = (options: THREE.MeshLambertMaterialParameters = {}): THREE.Mesh =>
@@ -60,5 +62,23 @@ describe("rendering styles", () => {
     const height = new THREE.Box3().setFromObject(new THREE.Group().add(...figure.parts)).max.y;
     expect(height).toBeGreaterThan(1.7);
     expect(height).toBeLessThan(2);
+  });
+
+  it("gives the Comic person limbs and changes its expression", () => {
+    const figure = buildComicFigure(lookParams(resolveLook(undefined)), "neutral");
+    expect(figure.limbs).toHaveLength(4);
+    const head = figure.parts[1] as THREE.Mesh;
+    const before = head.geometry;
+    figure.setMood("sad");
+    expect(head.geometry).not.toBe(before);
+  });
+
+  it("paints the Pixel person inside its sprite, with a mouth for each mood", () => {
+    const look = lookParams(resolveLook(undefined));
+    const sad = pixelPerson(look, "very-sad");
+    expect(sad).not.toEqual(pixelPerson(look, "very-happy"));
+    for (const [x, y, w, h] of sad) {
+      expect(x >= 0 && y >= 0 && x + w <= 20 && y + h <= 28).toBe(true);
+    }
   });
 });

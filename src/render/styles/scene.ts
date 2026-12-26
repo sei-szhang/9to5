@@ -4,7 +4,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import { PALETTE } from "../palette";
 import type { QualityPreset } from "../renderer/types";
 import { styleId } from "./current";
-import { lifelikeMaterial, type SurfaceKind } from "./lifelike-surfaces";
+import { styledMaterial, type SurfaceKind, type SurfaceLook } from "./surfaces";
 
 /** What a style changes about the scene as a whole. */
 export interface SceneLights {
@@ -16,13 +16,22 @@ export interface SceneLights {
 
 /** What shows where nothing is drawn (third person). */
 export function backgroundColor(): string {
-  return styleId() === "lifelike" ? "#14181d" : PALETTE.background;
+  return styleId() === "toybox" ? PALETTE.background : "#14181d";
 }
 
-/** Low keeps the plain surfaces; Medium draws the patterns; High adds gloss and reflections. */
-const patterned = (quality: QualityPreset): boolean =>
-  styleId() === "lifelike" && quality !== "low";
-const glossy = (quality: QualityPreset): boolean => patterned(quality) && quality === "high";
+/** The style's own surfaces, or undefined for the plain ones. */
+function surfaceLook(quality: QualityPreset): SurfaceLook | undefined {
+  const id = styleId();
+  if (id === "comic" || id === "pixel") return id;
+  // Lifelike: Low keeps the plain surfaces; Medium draws the patterns; High adds gloss.
+  if (id !== "lifelike" || quality === "low") return undefined;
+  return quality === "high" ? "shine" : "matte";
+}
+
+/** Whether the style casts shadows at all; the preset decides the rest. */
+export function styleShadows(): boolean {
+  return styleId() !== "pixel";
+}
 
 let environment: { renderer: THREE.WebGLRenderer; map: THREE.Texture } | undefined;
 
@@ -38,21 +47,30 @@ function environmentFor(renderer: THREE.WebGLRenderer): THREE.Texture {
   return environment.map;
 }
 
+/** Sky and ground fill, then sun, for the styles that do not use the plain lights. */
+const LIGHTS: Partial<Record<SurfaceLook, readonly [number, number]>> = {
+  // Reflections give some of the fill light on High.
+  shine: [0.75, 2.6],
+  matte: [1.15, 2.6],
+  comic: [1.5, 1.9],
+  pixel: [1.5, 1.7],
+};
+
 /** Sets the lights, reflections and tone mapping of the style in force. */
 export function lightScene(at: SceneLights, quality: QualityPreset): void {
-  const full = patterned(quality);
-  const lifelike = styleId() === "lifelike";
-  at.renderer.toneMapping = full ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
+  const look = surfaceLook(quality);
+  const warm = look === "matte" || look === "shine";
+  const [fill, sun] = (look && LIGHTS[look]) ?? [1.6, 1.4];
+  at.renderer.toneMapping = warm ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
   at.renderer.shadowMap.type = THREE.PCFShadowMap;
-  at.sun.shadow.radius = lifelike ? 5 : 1;
-  at.scene.environment = glossy(quality) ? environmentFor(at.renderer) : null;
+  at.sun.shadow.radius = styleId() === "lifelike" ? 5 : 1;
+  at.scene.environment = look === "shine" ? environmentFor(at.renderer) : null;
   at.scene.environmentIntensity = 0.3;
-  at.hemi.color.set(full ? "#dfeaff" : "#ffffff");
-  at.hemi.groundColor.set(full ? "#6b5a48" : "#8a8f98");
-  // Reflections give some of the fill light on High.
-  at.hemi.intensity = glossy(quality) ? 0.75 : full ? 1.15 : 1.6;
-  at.sun.color.set(full ? "#ffe4bf" : "#ffffff");
-  at.sun.intensity = full ? 2.6 : 1.4;
+  at.hemi.color.set(warm ? "#dfeaff" : "#ffffff");
+  at.hemi.groundColor.set(warm ? "#6b5a48" : "#8a8f98");
+  at.hemi.intensity = fill;
+  at.sun.color.set(warm ? "#ffe4bf" : "#ffffff");
+  at.sun.intensity = sun;
 }
 
 const made = new WeakMap<THREE.Material, THREE.Material>();
@@ -67,7 +85,8 @@ function surfaceOf(mesh: THREE.Mesh, material: THREE.Material): SurfaceKind {
  * (glass, faded walls) stay as they are: the code that fades them swaps materials itself.
  */
 export function dressSurfaces(root: THREE.Object3D, quality: QualityPreset): void {
-  if (!patterned(quality)) return;
+  const look = surfaceLook(quality);
+  if (!look) return;
   root.traverse((o) => {
     if (!(o instanceof THREE.Mesh)) return;
     const mesh = o as THREE.Mesh;
@@ -75,7 +94,7 @@ export function dressSurfaces(root: THREE.Object3D, quality: QualityPreset): voi
     if (!(source instanceof THREE.MeshLambertMaterial) || source.transparent) return;
     let material = made.get(source);
     if (!material) {
-      material = lifelikeMaterial(source, surfaceOf(mesh, source), glossy(quality));
+      material = styledMaterial(source, surfaceOf(mesh, source), look);
       made.set(source, material);
     }
     mesh.material = material;

@@ -44,6 +44,13 @@ function dotsWidth(count: number): number {
   return n <= 0 ? 0 : n * 2 * DOT_R + (n - 1) * DOT_GAP;
 }
 
+/** Edges the path just filled with a heavy line. */
+function stroke(g: CanvasRenderingContext2D, color: string): void {
+  g.lineWidth = 3;
+  g.strokeStyle = color;
+  g.stroke();
+}
+
 const W = 300;
 const H = 84;
 
@@ -114,7 +121,8 @@ export function drawBadge(
   const g = canvas.getContext("2d");
   if (!g) return canvas;
   const { font, badge: look } = skin();
-  g.font = `600 22px ${font}`;
+  const size = (px: number): string => `${String(Math.round(px * skin().textScale))}px`;
+  g.font = `600 ${size(22)} ${font}`;
   g.textBaseline = "middle";
   if (badge) {
     const text = badge.label;
@@ -126,19 +134,21 @@ export function drawBadge(
     g.fillStyle = look.kind[badge.kind];
     roundRect(g, x, 2, w, 38, look.radius);
     g.fill();
+    if (look.outline) stroke(g, look.outline);
     drawIcon(g, badge.kind, x + 12, 6);
     g.fillStyle = look.ink;
     g.fillText(text, x + 50, 22);
     if (dots > 0) drawDots(g, dots, x + w + GROUP_GAP, 21);
     if (badge.chat) drawDot(g, x + w + dotsAt + GROUP_GAP, 21, CHAT_FILL);
   }
-  g.font = `500 17px ${font}`;
+  g.font = `500 ${size(17)} ${font}`;
   const line = title ? `${name} · ${title}` : name;
   const lw = Math.min(W, g.measureText(line).width + 40);
   const lx = (W - lw) / 2;
   g.fillStyle = look.plate;
   roundRect(g, lx, 46, lw, 34, look.plateRadius);
   g.fill();
+  if (look.outline) stroke(g, look.outline);
   g.fillStyle = personality.color;
   g.fillRect(lx + 10, 55, 16, 16);
   if (personality.color2) {

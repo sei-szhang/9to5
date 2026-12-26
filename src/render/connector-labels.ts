@@ -41,7 +41,7 @@ function labelTexture(kind: ConnectorZone["kind"], state: ConnectorState): THREE
     ctx.textBaseline = "middle";
     ctx.font = `700 76px ${font}`;
     ctx.fillText(kind === "stairs" ? "⇅" : "▲▼", 128, 84);
-    ctx.font = `700 44px ${font}`;
+    ctx.font = `700 ${String(Math.round(44 * skin().textScale))}px ${font}`;
     ctx.fillText(TEXT[kind], 128, 160, 190);
   }
   const tex = new THREE.CanvasTexture(canvas);

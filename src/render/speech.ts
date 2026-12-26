@@ -12,7 +12,8 @@ const MIN_W = 48;
 const WRAP_W = W - 48;
 /** The empty thought bubble's width. */
 const DOTS_W = 140;
-const speechFont = (): string => `600 20px ${skin().font}`;
+const speechFont = (): string =>
+  `600 ${String(Math.round(20 * skin().textScale))}px ${skin().font}`;
 
 /** Splits `text` into lines no wider than `maxWidth` using `measure`. */
 export function wrapLines(

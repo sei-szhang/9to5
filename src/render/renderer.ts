@@ -1,6 +1,7 @@
 import { setStyleId, styleId } from "./styles/current";
 import { fontsReady, loadStyleFonts } from "./styles/fonts";
-import { backgroundColor, lightScene } from "./styles/scene";
+import { backgroundColor, lightScene, styleShadows } from "./styles/scene";
+import { InkPass } from "./styles/ink";
 import { seesFigure } from "./sight";
 import {
   cutWallHeight,
@@ -124,9 +125,6 @@ export class ThreeRenderer extends RendererView implements RenderHandle {
     // Each preset has its own materials in some styles, so a change redraws the floor.
     const rematerial = this.quality !== q;
     this.quality = q;
-    const high = q === "high";
-    this.renderer.shadowMap.enabled = high;
-    this.sun.castShadow = high;
     this.light();
     this.resize(this.size.width, this.size.height, window.devicePixelRatio || 1);
     if (rematerial) this.redraw();
@@ -144,15 +142,24 @@ export class ThreeRenderer extends RendererView implements RenderHandle {
 
   /** Canvas text drawn before the style's fonts are in is drawn again once they are. */
   awaitFonts(): void {
-    if (styleId() !== "lifelike" || fontsReady()) return;
+    if (styleId() === "toybox" || fontsReady()) return;
     void loadStyleFonts().then(() => {
       if (!this.disposed && fontsReady()) this.redraw();
     });
   }
 
+  /** Shadows, lights and the drawing pass of the style and quality in force. */
   private light(): void {
     const { renderer, scene, hemi, sun } = this;
+    const shadows = this.quality === "high" && styleShadows();
+    renderer.shadowMap.enabled = shadows;
+    sun.castShadow = shadows;
     lightScene({ renderer, scene, hemi, sun }, this.quality);
+    const id = styleId();
+    this.ink?.dispose();
+    // Comic on Low keeps cel shading without outlines; Pixel looks the same everywhere.
+    const inked = id === "pixel" || (id === "comic" && this.quality !== "low");
+    this.ink = inked ? new InkPass(renderer, id === "pixel") : undefined;
   }
 
   /** Builds the floor on screen again, with everything the game has told us about it. */
@@ -185,6 +192,7 @@ export class ThreeRenderer extends RendererView implements RenderHandle {
 
   override dispose(): void {
     this.disposed = true;
+    this.ink?.dispose();
     super.dispose();
     setStyleId("lifelike");
   }

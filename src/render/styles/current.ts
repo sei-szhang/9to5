@@ -3,7 +3,14 @@
  * from many places, so the choice is module state the renderer sets.
  */
 import type { StyleId } from "../../core";
-import { LIFELIKE_SKIN, TOYBOX_SKIN, type Skin } from "./skin";
+import { COMIC_SKIN, LIFELIKE_SKIN, PIXEL_SKIN, TOYBOX_SKIN, type Skin } from "./skin";
+
+const SKINS: Readonly<Record<StyleId, Skin>> = {
+  lifelike: LIFELIKE_SKIN,
+  comic: COMIC_SKIN,
+  pixel: PIXEL_SKIN,
+  toybox: TOYBOX_SKIN,
+};
 
 let current: StyleId = "lifelike";
 
@@ -19,5 +26,5 @@ export function styleId(): StyleId {
 
 /** How the style in force draws the details. */
 export function skin(): Skin {
-  return current === "lifelike" ? LIFELIKE_SKIN : TOYBOX_SKIN;
+  return SKINS[current];
 }

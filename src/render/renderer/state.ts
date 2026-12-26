@@ -1,3 +1,4 @@
+import { backgroundColor, dressSurfaces } from "../styles/scene";
 import * as THREE from "three";
 import type { hingedLeaves } from "../../world";
 import { type DynamicDoor, type WindowPlacement } from "../../world";
@@ -66,6 +67,7 @@ export abstract class RendererState {
   protected readonly scene = new THREE.Scene();
   protected readonly camera: THREE.PerspectiveCamera;
   protected readonly sun: THREE.DirectionalLight;
+  protected readonly hemi = new THREE.HemisphereLight();
   protected player = new Character({ clothingColor: "#3a4a5c" }, PALETTE.accent);
   protected playerBubble: THREE.Sprite | undefined;
   protected placedWindows: readonly WindowPlacement[] = [];
@@ -132,12 +134,12 @@ export abstract class RendererState {
       powerPreference: "high-performance",
     });
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-    this.renderer.setClearColor(PALETTE.background);
+    this.renderer.setClearColor(backgroundColor());
     this.camera = new THREE.PerspectiveCamera(CAMERA_CONFIG.fovDeg, 1, THIRD_PERSON_NEAR_M, 200);
-    this.scene.add(new THREE.HemisphereLight("#ffffff", "#8a8f98", 1.6));
-    this.sun = new THREE.DirectionalLight("#ffffff", 1.4);
+    this.sun = new THREE.DirectionalLight();
     this.sun.shadow.mapSize.set(2048, 2048);
     this.scene.add(
+      this.hemi,
       this.sun,
       this.sun.target,
       this.floorGroup,
@@ -152,6 +154,9 @@ export abstract class RendererState {
     markerRim.visible = true;
     this.marker.add(markerRim);
     this.scene.add(this.highlightRing, this.marker, this.pathDots.mesh, this.outdoors);
+    this.furnish.onShown = () => {
+      dressSurfaces(this.furnish.group, this.quality);
+    };
     this.setQuality(options.quality);
   }
 

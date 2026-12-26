@@ -1,3 +1,6 @@
+import { setStyleId, styleId } from "./styles/current";
+import { fontsReady, loadStyleFonts } from "./styles/fonts";
+import { backgroundColor, lightScene } from "./styles/scene";
 import { seesFigure } from "./sight";
 import {
   cutWallHeight,
@@ -8,7 +11,7 @@ import {
 } from "./picking";
 import * as THREE from "three";
 import { rayPlaneY } from "./camera-math";
-import { type Mood, type Vec2 } from "../core";
+import { type Mood, type StyleId, type Vec2 } from "../core";
 import { CUTAWAY_CONFIG } from "./cutaway";
 import { concealed, type SceneDecor } from "./furnishings";
 import { Character } from "./character";
@@ -26,7 +29,11 @@ const DOOR_PART_REACH_M = 2;
 
 /** Creates the Three.js renderer bound to a canvas (doc 07 §8). */
 export function createRenderer(canvas: HTMLCanvasElement, options: RenderOptions): RenderHandle {
-  return new ThreeRenderer(canvas, options);
+  // Before the renderer: its player figure is built with it.
+  setStyleId(options.style ?? "lifelike");
+  const renderer = new ThreeRenderer(canvas, options);
+  renderer.awaitFonts();
+  return renderer;
 }
 
 /**  */
@@ -109,12 +116,77 @@ export class ThreeRenderer extends RendererView implements RenderHandle {
     return y <= cutWallHeight(piece.height, this.cuts[i] ?? 0, ratio) + 1e-3;
   }
 
+  private playerLook: SceneDecor["playerLook"];
+  private playerSpeech: string | undefined;
+  private disposed = false;
+
   setQuality(q: QualityPreset): void {
+    // Each preset has its own materials in some styles, so a change redraws the floor.
+    const rematerial = this.quality !== q;
     this.quality = q;
     const high = q === "high";
     this.renderer.shadowMap.enabled = high;
     this.sun.castShadow = high;
+    this.light();
     this.resize(this.size.width, this.size.height, window.devicePixelRatio || 1);
+    if (rematerial) this.redraw();
+  }
+
+  setStyle(style: StyleId): void {
+    if (style === styleId()) return;
+    setStyleId(style);
+    this.light();
+    this.renderer.setClearColor(this.firstPerson ? PALETTE.sky : backgroundColor());
+    this.newPlayer();
+    this.redraw();
+    this.awaitFonts();
+  }
+
+  /** Canvas text drawn before the style's fonts are in is drawn again once they are. */
+  awaitFonts(): void {
+    if (styleId() !== "lifelike" || fontsReady()) return;
+    void loadStyleFonts().then(() => {
+      if (!this.disposed && fontsReady()) this.redraw();
+    });
+  }
+
+  private light(): void {
+    const { renderer, scene, hemi, sun } = this;
+    lightScene({ renderer, scene, hemi, sun }, this.quality);
+  }
+
+  /** Builds the floor on screen again, with everything the game has told us about it. */
+  private redraw(): void {
+    const model = this.model;
+    if (!model) return;
+    const follow = { ...this.follow };
+    this.furnish.restyle();
+    this.loadFloor(model);
+    this.follow = follow;
+    if (this.frameStates) this.doorFrames?.set(this.frameStates);
+    if (this.connectorStates) this.connectorLabels?.setStates(this.connectorStates);
+    this.showWalls();
+    this.setHiddenRooms(this.hiddenRooms);
+    this.setSpeech("player", this.playerSpeech);
+  }
+
+  /** Swaps the player's figure for a new one of the current look and style. */
+  private newPlayer(): void {
+    const old = this.player;
+    this.player = new Character(this.playerLook, PALETTE.accent, this.playerMood);
+    this.player.root.visible = old.root.visible;
+    this.player.root.position.copy(old.root.position);
+    this.player.root.rotation.copy(old.root.rotation);
+    this.scene.remove(old.root);
+    old.dispose();
+    this.scene.add(this.player.root);
+    this.paintPlayer();
+  }
+
+  override dispose(): void {
+    this.disposed = true;
+    super.dispose();
+    setStyleId("lifelike");
   }
 
   setLowWalls(on: boolean): void {
@@ -158,13 +230,8 @@ export class ThreeRenderer extends RendererView implements RenderHandle {
     void this.furnish.setDecor(decor);
     if (decor.playerLook) {
       // The player's look comes with the scenario: swap the figure for one that matches.
-      const old = this.player;
-      this.player = new Character(decor.playerLook, PALETTE.accent, this.playerMood);
-      this.player.root.visible = old.root.visible;
-      this.scene.remove(old.root);
-      old.dispose();
-      this.scene.add(this.player.root);
-      this.paintPlayer();
+      this.playerLook = decor.playerLook;
+      this.newPlayer();
     }
   }
 
@@ -207,6 +274,7 @@ export class ThreeRenderer extends RendererView implements RenderHandle {
       this.furnish.setSpeech(who, text);
       return;
     }
+    this.playerSpeech = text;
     if (this.playerBubble) {
       this.scene.remove(this.playerBubble);
       this.playerBubble.material.map?.dispose();

@@ -222,6 +222,8 @@ export class FurnishingLayer {
   /** Text of each NPC's speech bubble (chat), kept across floor changes. */
   private speech = new Map<string, string>();
   private readonly markMaterials = new MarkMaterials(false);
+  /** Called each time the furnishings and people have been made anew. */
+  onShown: (() => void) | undefined;
   private badges = new Map<string, NpcBadge | undefined>();
   private hidden: ReadonlySet<string> = new Set();
   private views: RoomViews = new Map();
@@ -281,6 +283,13 @@ export class FurnishingLayer {
     // Walkers are all made, hidden while elsewhere, so they can arrive from another floor.
     for (const c of decor.npcs) if (c.walker || c.floorId === floorId) this.addPerson(c);
     this.setHidden(this.hidden);
+    this.onShown?.();
+  }
+
+  /** Forgets the pictures drawn in the style before; `show` draws them again. */
+  restyle(): void {
+    this.clear();
+    this.markMaterials.dispose();
   }
 
   private addPerson(c: NpcVisual): void {

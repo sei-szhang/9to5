@@ -1,4 +1,4 @@
-import type { FpsCap } from "../../core";
+import type { FpsCap, StyleId } from "../../core";
 import { type QualityPreset } from "../../render";
 import { type UiSettings } from "../ui-scale";
 import { type BuildingSpec } from "../../core";
@@ -25,6 +25,7 @@ export interface PlayGraphics {
   readonly cameraRotationSpeed: number;
   readonly perfStats: boolean;
   readonly fpsCap: FpsCap;
+  readonly style: StyleId;
   /** Size of the HUD and windows (SCR-250). */
   readonly ui: UiSettings;
 }

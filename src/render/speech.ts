@@ -1,3 +1,4 @@
+import { skin } from "./styles/current";
 import { THOUGHT_BUBBLE, THOUGHT_PREFIX } from "../core";
 
 const W = 320;
@@ -11,7 +12,7 @@ const MIN_W = 48;
 const WRAP_W = W - 48;
 /** The empty thought bubble's width. */
 const DOTS_W = 140;
-const FONT = "600 20px system-ui, sans-serif";
+const speechFont = (): string => `600 20px ${skin().font}`;
 
 /** Splits `text` into lines no wider than `maxWidth` using `measure`. */
 export function wrapLines(
@@ -71,7 +72,8 @@ export function drawSpeech(text: string, accent: string): HTMLCanvasElement {
   if (text === THOUGHT_BUBBLE) return drawThought(accent);
   const thought = text.startsWith(THOUGHT_PREFIX);
   const words = thought ? text.slice(THOUGHT_PREFIX.length) : text;
-  const font = thought ? `italic ${FONT}` : FONT;
+  const font = thought ? `italic ${speechFont()}` : speechFont();
+  const look = skin().speech;
   const probe = document.createElement("canvas").getContext("2d");
   if (probe) probe.font = font;
   // Without a canvas to measure with, assume the widest box.
@@ -85,11 +87,11 @@ export function drawSpeech(text: string, accent: string): HTMLCanvasElement {
   canvas.height = boxH + (thought ? 30 : 16);
   const g = canvas.getContext("2d");
   if (!g) return canvas;
-  g.fillStyle = "#ffffff";
+  g.fillStyle = look.fill;
   g.strokeStyle = accent;
   g.lineWidth = 4;
   g.beginPath();
-  g.roundRect(2, 2, width - 4, boxH - 2, thought ? Math.min(36, boxH / 2) : 12);
+  g.roundRect(2, 2, width - 4, boxH - 2, thought ? Math.min(36, boxH / 2) : look.radius);
   g.fill();
   g.stroke();
   if (thought) {
@@ -110,7 +112,7 @@ export function drawSpeech(text: string, accent: string): HTMLCanvasElement {
     g.lineTo(mid + 10, boxH - 2);
     g.fill();
   }
-  g.fillStyle = "#1b1f27";
+  g.fillStyle = look.ink;
   g.font = font;
   g.textBaseline = "middle";
   g.textAlign = "center";

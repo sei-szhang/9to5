@@ -337,6 +337,29 @@ const QUALITY_HINTS: Readonly<Record<Settings["graphics"]["quality"], string>> =
   high: "Sharpest on high-resolution screens, with shadows. Slowest.",
 };
 
+/** The rendering style and the frame rate limit. */
+function StyleAndRate({ draft, update }: SectionProps): JSX.Element {
+  return (
+    <>
+      <div class="ui-field">
+        <span class="ui-field__label">Style</span>
+        <Segmented
+          name="style"
+          legend="Style"
+          value={draft.graphics.style}
+          options={[
+            { value: "lifelike", label: "Lifelike" },
+            { value: "toybox", label: "Toybox" },
+          ]}
+          onChange={(v) => {
+            update((s) => (s.graphics.style = v));
+          }}
+        />
+      </div>
+    </>
+  );
+}
+
 function GraphicsSection({ draft, update }: SectionProps): JSX.Element {
   return (
     <Section title="Display">
@@ -376,6 +399,7 @@ function GraphicsSection({ draft, update }: SectionProps): JSX.Element {
           }}
         />
       </div>
+      <StyleAndRate draft={draft} update={update} />
       <Switch
         id="low-walls"
         label="Low walls: show every wall at knee height"

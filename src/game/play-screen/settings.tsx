@@ -139,7 +139,17 @@ export function PickerAndStats(props: {
 function useApplyGraphics(g: PlayGraphics, session: { current: GameSession | undefined }): void {
   useEffect(() => {
     session.current?.applyGraphics(g);
-  }, [g.quality, g.lowWalls, g.cameraRotationSpeed, g.perfStats, g.fpsCap]);
+  }, [g.quality, g.lowWalls, g.cameraRotationSpeed, g.perfStats, g.fpsCap, g.style]);
+}
+
+/** The play screen and its windows wear the style; the main menu and editor never do. */
+function useInterfaceStyle(style: PlayGraphics["style"]): void {
+  useEffect(() => {
+    document.documentElement.dataset.style = style;
+    return () => {
+      delete document.documentElement.dataset.style;
+    };
+  }, [style]);
 }
 
 /**
@@ -151,6 +161,7 @@ export function useApplySettings(
   session: { current: GameSession | undefined },
 ): Record<string, number> {
   useApplyGraphics(props.graphics, session);
+  useInterfaceStyle(props.graphics.style);
   useEffect(() => {
     session.current?.setSpeed(props.speed ?? 1);
   }, [props.speed]);

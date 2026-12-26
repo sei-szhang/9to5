@@ -1,3 +1,4 @@
+import { skin } from "./styles/current";
 /** What an NPC offers now (docs/spec/05-gameplay.md, "NPCs"). */
 export interface NpcBadge {
   readonly kind: "ambient" | "conversation" | "task" | "meeting";
@@ -96,14 +97,6 @@ function drawIcon(g: CanvasRenderingContext2D, kind: NpcBadge["kind"], x: number
   }
 }
 
-/** Fill color of each badge kind (distinct from personality colors, which use the swatch). */
-const KIND_FILL: Readonly<Record<NpcBadge["kind"], string>> = {
-  ambient: "#3D4652",
-  conversation: "#2E6B57",
-  task: "#8A5A14",
-  meeting: "#5E35B1",
-};
-
 /**
  * The label over an NPC: the availability badge (icon and text) on top, then a personality
  * color swatch with the name and title (the swatch color stays the personality cue). Social
@@ -120,7 +113,8 @@ export function drawBadge(
   canvas.height = H;
   const g = canvas.getContext("2d");
   if (!g) return canvas;
-  g.font = "600 22px system-ui, sans-serif";
+  const { font, badge: look } = skin();
+  g.font = `600 22px ${font}`;
   g.textBaseline = "middle";
   if (badge) {
     const text = badge.label;
@@ -129,21 +123,21 @@ export function drawBadge(
     const dotsAt = dots > 0 ? GROUP_GAP + dotsWidth(dots) : 0;
     const chatAt = badge.chat ? GROUP_GAP + 2 * DOT_R : 0;
     const x = (W - w - dotsAt - chatAt) / 2;
-    g.fillStyle = KIND_FILL[badge.kind];
-    roundRect(g, x, 2, w, 38, 10);
+    g.fillStyle = look.kind[badge.kind];
+    roundRect(g, x, 2, w, 38, look.radius);
     g.fill();
     drawIcon(g, badge.kind, x + 12, 6);
-    g.fillStyle = "#ffffff";
+    g.fillStyle = look.ink;
     g.fillText(text, x + 50, 22);
     if (dots > 0) drawDots(g, dots, x + w + GROUP_GAP, 21);
     if (badge.chat) drawDot(g, x + w + dotsAt + GROUP_GAP, 21, CHAT_FILL);
   }
-  g.font = "500 17px system-ui, sans-serif";
+  g.font = `500 17px ${font}`;
   const line = title ? `${name} · ${title}` : name;
   const lw = Math.min(W, g.measureText(line).width + 40);
   const lx = (W - lw) / 2;
-  g.fillStyle = "rgba(20, 24, 30, 0.78)";
-  roundRect(g, lx, 46, lw, 34, 8);
+  g.fillStyle = look.plate;
+  roundRect(g, lx, 46, lw, 34, look.plateRadius);
   g.fill();
   g.fillStyle = personality.color;
   g.fillRect(lx + 10, 55, 16, 16);
@@ -151,7 +145,7 @@ export function drawBadge(
     g.fillStyle = personality.color2;
     g.fillRect(lx + 18, 55, 8, 16);
   }
-  g.fillStyle = "#ffffff";
+  g.fillStyle = look.plateInk;
   g.fillText(line, lx + 32, 64);
   return canvas;
 }

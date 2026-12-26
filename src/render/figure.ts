@@ -50,7 +50,7 @@ interface Placing {
 }
 
 /** Colored pieces that become one mesh. */
-class Pieces {
+export class Pieces {
   private readonly list: THREE.BufferGeometry[] = [];
 
   add(source: THREE.BufferGeometry, color: string, placing: Placing = {}): void {
@@ -84,14 +84,21 @@ class Pieces {
   }
 }
 
-const box = (x: number, y: number, z: number): THREE.BufferGeometry =>
+/** Primitive shapes for a figure's pieces. */
+export const box = (x: number, y: number, z: number): THREE.BufferGeometry =>
   new THREE.BoxGeometry(x, y, z);
-const ball = (r: number, detail = 1): THREE.BufferGeometry =>
+/** A faceted ball. */
+export const ball = (r: number, detail = 1): THREE.BufferGeometry =>
   new THREE.IcosahedronGeometry(r, detail);
-const tube = (top: number, bottom: number, height: number, sides = 10): THREE.BufferGeometry =>
-  new THREE.CylinderGeometry(top, bottom, height, sides);
+/** A tapered cylinder. */
+export const tube = (
+  top: number,
+  bottom: number,
+  height: number,
+  sides = 10,
+): THREE.BufferGeometry => new THREE.CylinderGeometry(top, bottom, height, sides);
 /** A darker (below 1) or lighter shade of a color. */
-const shade = (color: string, k: number): string =>
+export const shade = (color: string, k: number): string =>
   `#${new THREE.Color(color).multiplyScalar(k).getHexString()}`;
 
 /** A limb that swings from its pivot. */

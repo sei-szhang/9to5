@@ -114,6 +114,7 @@ export abstract class SessionState {
     this.renderer = createRenderer(options.canvas, {
       quality: options.quality,
       lowWalls: options.lowWalls,
+      ...(options.style ? { style: options.style } : {}),
     });
     if (options.scene) this.renderer.setDecor(options.scene.decor);
     this.renderer.setUsables(usables(this.station, this.models, options.scene));

@@ -16,6 +16,7 @@ describe("Settings schema (doc 03 §5)", () => {
       },
       graphics: {
         quality: "medium",
+        style: "lifelike",
         lowWalls: false,
         minimap: true,
         cameraRotationSpeed: 1,
@@ -47,6 +48,7 @@ describe("Settings schema (doc 03 §5)", () => {
     const result = parseSettings({ graphics: { quality: "low" } });
     expect(result.ok && result.value.graphics).toEqual({
       quality: "low",
+      style: "lifelike",
       lowWalls: false,
       minimap: true,
       cameraRotationSpeed: 1,

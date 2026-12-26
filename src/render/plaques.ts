@@ -1,3 +1,4 @@
+import { skin } from "./styles/current";
 import * as THREE from "three";
 import { PLAQUE_SIZE_M, type GeometryDescription } from "../world";
 
@@ -11,7 +12,6 @@ export interface SignColors {
   readonly text: string;
 }
 
-const PLAIN: SignColors = { board: "#2b2f36", text: "#ffffff" };
 /** Width of the frame around a sign with colors of its own, on the canvas. */
 const FRAME = 6;
 
@@ -54,9 +54,14 @@ function plaqueTexture(
   canvas.height = CANVAS.height;
   const ctx = canvas.getContext("2d");
   if (ctx) {
-    const { board, text: ink } = colors ?? PLAIN;
+    const look = skin().sign;
+    const { board, text: ink } = colors ?? look;
     ctx.fillStyle = board;
-    ctx.fillRect(0, 0, CANVAS.width, CANVAS.height);
+    if (look.radius > 0) {
+      ctx.beginPath();
+      ctx.roundRect(0, 0, CANVAS.width, CANVAS.height, look.radius);
+      ctx.fill();
+    } else ctx.fillRect(0, 0, CANVAS.width, CANVAS.height);
     if (colors) {
       // A frame in the lettering's color sets the sign off from a wall of its own color.
       ctx.strokeStyle = ink;
@@ -67,7 +72,7 @@ function plaqueTexture(
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     const width = CANVAS.width - 2 * MARGIN;
-    const font = (size: number) => `600 ${String(size)}px sans-serif`;
+    const font = (size: number) => `600 ${String(size)}px ${skin().font}`;
     const measure: Measure = (t, size) => {
       ctx.font = font(size);
       return ctx.measureText(t).width;
@@ -99,7 +104,11 @@ export function plaqueMeshes(
   return plaques.map((p) => {
     const mesh = new THREE.Mesh(
       geometry,
-      new THREE.MeshBasicMaterial({ map: plaqueTexture(p.text, p.subtext, colors) }),
+      new THREE.MeshBasicMaterial({
+        map: plaqueTexture(p.text, p.subtext, colors),
+        // Rounded corners show the wall behind.
+        transparent: skin().sign.radius > 0,
+      }),
     );
     mesh.position.set(p.position[0], p.position[1] + elevation, p.position[2]);
     mesh.rotation.y = p.rotationY;

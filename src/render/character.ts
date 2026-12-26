@@ -1,3 +1,6 @@
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { skin, styleId } from "./styles/current";
+import { buildLifelikeFigure } from "./styles/lifelike-figure";
 import * as THREE from "three";
 import { lookParams, resolveLook, type Mood, type PersonLookInput } from "../core";
 import { buildFigure, type Figure } from "./figure";
@@ -79,6 +82,53 @@ function facingArrow(color: string): THREE.Mesh {
 }
 
 /**
+ * An unseen column around a person, so a tap between their legs or beside a slim figure is still
+ * a tap on them, whatever the style draws.
+ */
+function tapTarget(): THREE.Mesh {
+  const mesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.22, 0.22, 1.7, 8).translate(0, 0.85, 0),
+    new THREE.MeshBasicMaterial({ visible: false }),
+  );
+  mesh.name = "tap-target";
+  return mesh;
+}
+
+/**
+ * A thin ring with a brighter arc ahead. A coworker's is faint; the player's is solid, with a
+ * point ahead, so their facing reads from the default camera.
+ */
+function ringMarker(color: string, player: boolean): THREE.Mesh {
+  const ring = new THREE.RingGeometry(0.4, player ? 0.44 : 0.425, 48);
+  const arc = new THREE.RingGeometry(0.47, 0.53, 16, 1, -0.45, 0.9);
+  const parts: THREE.BufferGeometry[] = [ring, arc];
+  if (player) {
+    const tip = new THREE.Shape([
+      new THREE.Vector2(0.72, 0),
+      new THREE.Vector2(0.57, 0.11),
+      new THREE.Vector2(0.57, -0.11),
+    ]);
+    parts.push(new THREE.ShapeGeometry(tip));
+  }
+  const geometry = mergeGeometries(parts);
+  for (const part of parts) part.dispose();
+  const mesh = new THREE.Mesh(
+    geometry,
+    new THREE.MeshBasicMaterial({
+      color,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: player ? 0.95 : 0.6,
+      depthWrite: false,
+    }),
+  );
+  mesh.name = "facing-arrow";
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.position.y = 0.02;
+  return mesh;
+}
+
+/**
  * A person on the floor (doc 07 §3): about 1.75 m tall, faces local +x, arms and legs pivot at
  * shoulders and hips, an accent arrow outline underneath.
  */
@@ -93,13 +143,16 @@ export class Character {
   constructor(look: PersonLookInput | undefined, accentColor: string, mood?: Mood) {
     const params = lookParams(resolveLook(look));
     this.body.scale.set(params.scaleXZ, params.scaleY, params.scaleXZ);
-    this.figure = buildFigure(params, mood);
+    this.figure = (styleId() === "lifelike" ? buildLifelikeFigure : buildFigure)(params, mood);
     this.body.add(...this.figure.parts);
+    this.body.add(tapTarget());
     this.root.add(this.body);
     this.root.traverse((o) => {
       o.castShadow = true;
     });
-    this.root.add(facingArrow(accentColor));
+    this.root.add(
+      skin().ringMarker ? ringMarker(accentColor, mood !== undefined) : facingArrow(accentColor),
+    );
   }
 
   setMood(mood: Mood): void {
@@ -111,7 +164,7 @@ export class Character {
    * on a grey floor (SCR-977).
    */
   setAccent(color: string): void {
-    if (!this.root.getObjectByName("arrow-rim")) this.root.add(arrowRim());
+    if (!skin().ringMarker && !this.root.getObjectByName("arrow-rim")) this.root.add(arrowRim());
     const arrow = this.root.getObjectByName("facing-arrow") as THREE.Mesh | undefined;
     (arrow?.material as THREE.MeshBasicMaterial | undefined)?.color.set(color);
   }

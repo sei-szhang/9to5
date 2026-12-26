@@ -1,4 +1,4 @@
-import { type Mood, type Vec2 } from "../../core";
+import { type Mood, type StyleId, type Vec2 } from "../../core";
 import { type CharacterPose } from "../character";
 import { type FloorModel } from "../../world";
 import { type PickResult } from "../picking";
@@ -17,6 +17,8 @@ export type QualityPreset = "low" | "medium" | "high";
 export interface RenderOptions {
   readonly quality: QualityPreset;
   readonly lowWalls: boolean;
+  /** Default: the Lifelike style. */
+  readonly style?: StyleId;
 }
 
 /** An entity as the renderer sees it (built from sim snapshots by the game). */
@@ -69,6 +71,8 @@ export interface RenderHandle {
   update(frame: FrameInput): void;
   pick(screenX: number, screenY: number): PickResult;
   setQuality(q: QualityPreset): void;
+  /** Redraws everything in another style; the floor, camera and game state stay. */
+  setStyle(style: StyleId): void;
   setLowWalls(on: boolean): void;
   /** Which usable doors of the loaded floor are open; doors swing or slide to match (SCR-031). */
   setOpenDoors(open: ReadonlySet<string>): void;

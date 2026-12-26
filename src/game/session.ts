@@ -1,4 +1,4 @@
-import { type FpsCap, type Vec2 } from "../core";
+import { type FpsCap, type StyleId, type Vec2 } from "../core";
 import { type QualityPreset } from "../render";
 import { SessionLoop } from "./session/loop";
 
@@ -134,7 +134,9 @@ export class GameSession extends SessionLoop {
     readonly cameraRotationSpeed: number;
     readonly perfStats: boolean;
     readonly fpsCap: FpsCap;
+    readonly style: StyleId;
   }): void {
+    this.renderer.setStyle(g.style);
     this.renderer.setQuality(g.quality);
     this.renderer.setLowWalls(g.lowWalls);
     this.rotationSpeed = g.cameraRotationSpeed;

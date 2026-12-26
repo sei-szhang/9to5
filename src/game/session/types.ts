@@ -1,4 +1,4 @@
-import type { FpsCap } from "../../core";
+import type { FpsCap, StyleId } from "../../core";
 import { type FloorChoice } from "../../sim";
 import { type Mood, type Vec2 } from "../../core";
 import { type QualityPreset } from "../../render";
@@ -76,6 +76,8 @@ export interface SessionOptions {
   readonly perfStats?: boolean;
   /** Most frames drawn a second (settings). */
   readonly fpsCap?: FpsCap;
+  /** Rendering style (settings). */
+  readonly style?: StyleId;
   readonly seed: number;
   /**
    * Where to start: a room (`{ floorId, roomId }`, the blueprint Test button), "random" for a

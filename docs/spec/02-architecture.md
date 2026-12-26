@@ -98,6 +98,6 @@ hot-reload server (it ignores `content/user/`). Workers are classic scripts from
 | Configuration | Typed constants per module (`SIM_CONFIG`, `WORLD_CONFIG`, `CAMERA_CONFIG`, app config). No magic numbers. |
 | Errors | `Result<T, DomainError>` for expected failures; exceptions only for bugs. |
 | Logging | Ring buffer with levels, shown and exported from About and from Settings → Log. LLM calls at debug level. No per-frame logging. |
-| CSP | `default-src 'none'`; inline and blob scripts and styles; `img-src` and `media-src` data and blob; `connect-src` also `http:`/`https:` for the player's LLM endpoint. |
+| CSP | `default-src 'none'`; inline and blob scripts and styles; `img-src` and `media-src` data and blob; `font-src` data (the styles' fonts); `connect-src` also `http:`/`https:` for the player's LLM endpoint. |
 | Models | Every GLB goes through one loader that reads only the file's own data (`data:` and `blob:`), never the network (SCR-1360). |
 | Web version | `vite build --mode web` (GitHub Pages only): sound files over 200 KB are in `audio/` beside the page, with names that stay the same between publishes, and are downloaded when wanted; `media-src` adds `'self'`. The single file is unchanged (SCR-1280). |

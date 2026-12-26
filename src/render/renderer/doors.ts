@@ -12,7 +12,8 @@ import { CUTAWAY_CONFIG } from "../cutaway";
 import { type SurfaceFinishes } from "../furnishings";
 import { PALETTE } from "../palette";
 import { boxMatrix, unitBox } from "../meshes";
-import { DOOR_KNOB_COLOR, knobGeometry } from "../door-knobs";
+import { knobGeometry } from "../door-knobs";
+import { skin } from "../styles/current";
 import { WINDOW_COLORS } from "../windows";
 import { RendererState, type DoorBatch } from "./state";
 import { stepDoors } from "./door-steps";
@@ -25,11 +26,17 @@ export abstract class RendererDoors extends RendererState {
   /** Implemented in the main layer. */
   protected abstract fullWalls(): boolean;
 
+  /** Kept to apply again when the floor is redrawn. */
+  protected frameStates: ReadonlyMap<string, DoorFrameState> | undefined;
+  protected connectorStates: ReadonlyMap<string, ConnectorState> | undefined;
+
   setDoorFrames(frames: ReadonlyMap<string, DoorFrameState>): void {
+    this.frameStates = frames;
     this.doorFrames?.set(frames);
   }
 
   setConnectorStates(states: ReadonlyMap<string, ConnectorState>): void {
+    this.connectorStates = states;
     this.connectorLabels?.setStates(states);
   }
 
@@ -104,7 +111,7 @@ export abstract class RendererDoors extends RendererState {
     make(
       "door-knob",
       doors,
-      new THREE.MeshLambertMaterial({ color: DOOR_KNOB_COLOR }),
+      new THREE.MeshLambertMaterial({ color: skin().knob.color }),
       (d, o) => doorKnobs(d.door, config, o),
       knobGeometry(config.doorLeafThicknessM),
     );

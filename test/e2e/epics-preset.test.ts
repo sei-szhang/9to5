@@ -48,7 +48,7 @@ describe("Test: Epics", () => {
     parcel(g);
     signIn(g);
     expect(g.notifications.map((n) => n.text)).toContain(
-      "Epic complete: First day setup. Epic reward: 5 EP, 10 PP.",
+      "Epic complete: First day setup. Epic reward: +5 EP, +10 PP.",
     );
     expect(g.run.epics()[0]?.done).toBe(3);
   });

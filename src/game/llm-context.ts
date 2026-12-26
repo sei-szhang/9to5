@@ -120,7 +120,9 @@ export function stateBlock(s: GameStateContext): string {
 
 const ASSISTANT_RULES =
   "You are the AI assistant on the player's office computer. Answer briefly, in plain text, " +
-  "using only the state given; do not invent tasks or numbers.";
+  "using only the state given; do not invent tasks or numbers. EP: points every submitted task " +
+  "pays; they carry over between runs and buy perks. PP: this run's score for how well tasks " +
+  "were done. Call them EP and PP; never spell the letters out.";
 
 /** The AI Chat prompt: base block, rich game state, guardrails, the last few lines. */
 export function assistantMessages(

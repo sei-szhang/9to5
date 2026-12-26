@@ -5,7 +5,10 @@ export interface DoorSwing {
 }
 
 /** Moves every door one step toward its target; returns how far open each moved door now is. */
-export function stepDoors(doors: ReadonlyMap<string, DoorSwing>, step: number): Map<string, number> {
+export function stepDoors(
+  doors: ReadonlyMap<string, DoorSwing>,
+  step: number,
+): Map<string, number> {
   const moved = new Map<string, number>();
   for (const [id, s] of doors) {
     if (s.now === s.target) continue;

@@ -218,11 +218,6 @@ a.ui-button {
 .lobby__github {
   display: grid;
   justify-items: center;
-  gap: var(--space-1);
-  color: var(--color-ink-muted);
-  font-size: var(--text-xs);
-  text-align: center;
-  overflow-wrap: anywhere;
 }
 .lobby__qr {
   width: 6.5rem;
@@ -275,9 +270,6 @@ a.ui-button {
   .lobby .lobby__qr {
     width: 4.5rem;
     height: 4.5rem;
-  }
-  .lobby .lobby__github {
-    max-width: 8rem;
   }
   /* One set of text sizes, closer together: small text stays readable at the phone's zoom and
      headings are not oversized (SCR-961). */

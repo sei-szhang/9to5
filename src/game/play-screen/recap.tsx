@@ -52,6 +52,7 @@ export function useRecap(
     },
     resume: (save) => {
       const target = save ?? saves.start;
+      if (!save) saves.clear();
       applySave(target, ww.run, stats);
       logs.put(target.logs);
       session.current?.restoreWorld(target);

@@ -40,9 +40,9 @@ export function storageContract(name: string, make: () => StoragePort): void {
       expect(await s.getImage("missing")).toBeUndefined();
       expect(await s.getSettings()).toEqual(defaultSettings());
       const settings = defaultSettings();
-      settings.ui.scale = "115";
+      settings.ui.scale = "110";
       await s.saveSettings(settings);
-      expect((await s.getSettings()).ui.scale).toBe("115");
+      expect((await s.getSettings()).ui.scale).toBe("110");
     });
   });
 }

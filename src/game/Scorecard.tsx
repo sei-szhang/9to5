@@ -34,6 +34,8 @@ export interface RunSaves {
   readonly save: (endedDay: number) => RunSave;
   /** The state at Monday 9:00, before anything happened. */
   readonly start: RunSave;
+  /** Forgets every saved morning: the run is starting over. */
+  readonly clear: () => void;
 }
 
 /** Keeps the run's saves (in memory only) and its starting state. */
@@ -64,7 +66,11 @@ export function useRunSaves(
     );
     return next;
   };
-  return { list, save, start };
+  // A new run keeps none of the old run's mornings (SCR-1734).
+  const clear = (): void => {
+    setList([]);
+  };
+  return { list, save, start, clear };
 }
 
 /** Puts the run and the counters back to a save. */

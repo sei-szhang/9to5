@@ -121,25 +121,22 @@ export function MainMenu(): JSX.Element {
   );
 }
 
-/** Link to the GitHub page with its QR code, drawn locally. */
+/** The QR code of the GitHub page, drawn locally; a click opens the page. */
 function GithubLink(): JSX.Element {
   const modules = qrModules(GITHUB_URL);
   const size = modules.length + 8;
   return (
-    <div class="lobby__github">
+    <a class="lobby__github" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
       <svg
         class="lobby__qr"
         viewBox={`0 0 ${String(size)} ${String(size)}`}
         role="img"
-        aria-label={`QR code for ${GITHUB_URL}`}
+        aria-label="Project page on GitHub"
         shape-rendering="crispEdges"
       >
         <rect width={size} height={size} fill="#fff" />
         <path d={qrPath(modules)} fill="#000" />
       </svg>
-      <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
-        {GITHUB_URL.replace("https://", "")}
-      </a>
-    </div>
+    </a>
   );
 }

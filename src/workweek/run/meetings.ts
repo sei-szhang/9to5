@@ -162,15 +162,6 @@ export abstract class RunMeetings extends RunTasks {
     }
   }
 
-  /** Deletes a meeting from the calendar for good; not while the player is in it. */
-  removeMeeting(id: string): boolean {
-    const st = this.meetingStates.get(id);
-    if (st?.rsvp !== "accepted" || st.attendance === "joined") return false;
-    st.rsvp = "removed";
-    this.changed();
-    return true;
-  }
-
   /** The meeting an NPC offers today, while it can still be accepted. */
   protected npcMeeting(c: NpcPlacement): Meeting | undefined {
     const { day } = this.today();

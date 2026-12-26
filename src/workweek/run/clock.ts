@@ -43,7 +43,7 @@ export abstract class RunClock extends RunPerks {
         if (e.meetingCandidateId !== undefined && !this.meeting(e.meetingCandidateId)) continue;
         // Already answered through an NPC: the invitation has nothing left to offer.
         const rsvp = this.meetingStates.get(e.meetingCandidateId ?? "")?.rsvp;
-        const answered = rsvp === "accepted" || rsvp === "removed";
+        const answered = rsvp === "accepted";
         if (answered && (e.offers ?? []).length === 0) continue;
         const msg = this.message(e, i);
         if (answered) delete msg.meetingId;

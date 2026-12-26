@@ -114,7 +114,7 @@ describe("Meetings in the run (#102, #103, SCR-140)", () => {
     expect(run.calendar(MON)[0]?.state.teleported).toBe(true);
   });
 
-  it("accepts while starting but not after, and a deleted meeting stays gone", () => {
+  it("accepts while starting but not after", () => {
     const late = new WorkWeekRun(files(), PLANNING_SEED);
     late.advance(WED, 14 * 60 + 15);
     expect(late.respondToInvitation("wed-planning", true)).toBe(false);
@@ -123,10 +123,6 @@ describe("Meetings in the run (#102, #103, SCR-140)", () => {
     const run = new WorkWeekRun(files(), PLANNING_SEED);
     run.advance(WED, 14 * 60 + 14);
     expect(run.respondToInvitation("wed-planning", true)).toBe(true);
-    expect(run.removeMeeting("wed-planning")).toBe(true);
-    expect(run.calendar()).toEqual([]);
-    expect(run.canAcceptMeeting("wed-planning")).toBe(false);
-    expect(run.canJoin("wed-planning")).toBe(false);
   });
 
   it("keeps answers and teleports in a morning checkpoint", () => {

@@ -78,7 +78,7 @@ describe("Topple & Co.'s objectives", () => {
 
 describe("Topple & Co.'s social questions", () => {
   const files = toppleAndCo().files;
-  const questions = files.socialQuestionBank?.questions ?? [];
+  const questions = files.questionBank.social;
 
   it("are three per NPC, each with one good, one okay and one poor answer and a reply", () => {
     for (const { id } of files.peopleBank.people)

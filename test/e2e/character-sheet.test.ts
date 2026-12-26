@@ -63,7 +63,7 @@ describe("Character sheet data (round-3 item 22, 30)", () => {
     const s = demoWorld("alice");
     const f = s.plan.floors[0];
     const sp = f?.spaces[0];
-    expect(placeName(s, f?.id ?? "", sp?.id)).toContain(f?.name ?? "?");
+    expect(placeName(s, f?.id ?? "", sp?.id)).toContain(f?.label ?? "?");
     expect(placeName(undefined, "x", "y")).toBe("");
     expect(barFraction(50, 0, 100)).toBe(0.5);
     expect(barFraction(-100, -100, 100)).toBe(0);

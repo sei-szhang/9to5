@@ -169,7 +169,7 @@ export class Playtest {
     this.models = new FloorModelCache(world.office.spec);
     const labels = new Map<string, string>();
     for (const f of world.plan.floors)
-      for (const sp of f.spaces) labels.set(`${f.id}/${sp.id}`, sp.label ?? sp.name);
+      for (const sp of f.spaces) labels.set(`${f.id}/${sp.id}`, sp.label);
     this.run = new WorkWeekRun(
       world.files,
       seed,

@@ -1,6 +1,7 @@
 {
   "format": "9to5-puzzle-bank",
   "version": 1,
+  "simplename": "Stapler Timing",
   "id": "shared-stapler-timing",
   "gameType": "stapler-timing",
   "puzzles": [

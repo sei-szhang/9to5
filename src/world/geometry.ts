@@ -101,23 +101,9 @@ export interface DynamicDoor {
 /** Size of a room sign (m). */
 export const PLAQUE_SIZE_M = { width: 0.64, height: 0.36 } as const;
 
-/**
- * What a room's name adds to its label: "West office 101" labeled "101" is "West office", and a
- * name that only repeats the label is nothing (SCR-1691).
- */
-export function otherName(label: string | undefined, name: string | undefined): string | undefined {
-  if (name === undefined || label === undefined) return name;
-  const words = (s: string) => s.trim().toLowerCase().split(/\s+/);
-  const drop = words(label);
-  const all = name.trim().split(/\s+/);
-  const at = words(name).findIndex((_, i, w) => drop.every((d, k) => w[i + k] === d));
-  if (at >= 0) all.splice(at, drop.length);
-  return all.join(" ") || undefined;
-}
-
-/** A room in one line: "101 · West office", or just "Kitchen" (SCR-1691). */
+/** A room in one line: "101 · West Office", or just "Kitchen". */
 export function roomLine(label: string | undefined, name: string | undefined): string {
-  return [label, otherName(label, name)].filter(Boolean).join(" · ");
+  return [label, name].filter(Boolean).join(" · ");
 }
 
 /** Plain-data description of a floor's static geometry (doc 07 §2). No Three.js types. */
@@ -843,7 +829,7 @@ function doorPlaque(
       const half = host.thickness / 2;
       return {
         text: room.label ?? "",
-        subtext: otherName(room.label, room.name),
+        subtext: room.name,
         position: [
           door.center[0] + door.dir[0] * t + out_[0] * (half + 0.02),
           1.55,
@@ -865,7 +851,8 @@ function plaques(
   walls: readonly WallPiece[],
 ): GeometryDescription["plaques"] {
   return floor.rooms.flatMap((room) => {
-    if (!room.label) return [];
+    // A corridor has no sign.
+    if (!room.label || room.type === "corridor") return [];
     const polygon = polygonToPlan(floor, room.polygon);
     const centroid = polygonCentroid(polygon);
     const byDoor = doors
@@ -931,7 +918,7 @@ function alcovePlaque(
   if (!best) return undefined;
   return {
     text: room.label ?? "",
-    subtext: otherName(room.label, room.name),
+    subtext: room.name,
     position: [
       best.pos[0] + best.normal[0] * (best.half + 0.02),
       1.55,

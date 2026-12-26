@@ -1,25 +1,26 @@
 {
   "format": "9to5-blueprint",
-  "version": 2,
+  "version": 3,
+  "simplename": "Blueprint",
   "building": {
     "id": "fb-video-game-trivia",
-    "name": "Trivia hall",
+    "name": "Trivia Hall",
     "units": "m",
     "scale": {
       "method": "dimension",
       "estimated": false,
       "notes": "Synthetic 36 m by 36 m \"+\": a start room with a path of two rooms on each side."
     },
-    "wallHeightM": 3.0,
+    "wallHeightM": 3,
     "floorToFloorM": 3.6
   },
   "floors": [
     {
       "id": "f1-hall",
-      "name": "Trivia hall",
+      "label": "Trivia Hall",
       "level": 1,
       "elevationM": 0,
-      "wallHeightM": 3.0,
+      "wallHeightM": 3,
       "walls": [
         {
           "id": "f1-outer",
@@ -197,8 +198,7 @@
         {
           "id": "f1-crossroads",
           "kind": "room",
-          "name": "The Crossroads",
-          "label": "Start",
+          "label": "The Crossroads",
           "type": "office",
           "polygon": [
             [
@@ -222,8 +222,7 @@
         {
           "id": "f1-arcade",
           "kind": "room",
-          "name": "The Arcade",
-          "label": "Arcade",
+          "label": "The Arcade",
           "type": "office",
           "polygon": [
             [
@@ -247,8 +246,7 @@
         {
           "id": "f1-vault",
           "kind": "room",
-          "name": "The High Score Vault",
-          "label": "Vault",
+          "label": "The High Score Vault",
           "type": "office",
           "polygon": [
             [
@@ -272,8 +270,7 @@
         {
           "id": "f1-tavern",
           "kind": "room",
-          "name": "The Tavern",
-          "label": "Tavern",
+          "label": "The Tavern",
           "type": "office",
           "polygon": [
             [
@@ -297,8 +294,7 @@
         {
           "id": "f1-keep",
           "kind": "room",
-          "name": "The Dragon's Keep",
-          "label": "Keep",
+          "label": "The Dragon's Keep",
           "type": "office",
           "polygon": [
             [
@@ -322,8 +318,7 @@
         {
           "id": "f1-level-select",
           "kind": "room",
-          "name": "The Level Select",
-          "label": "Levels",
+          "label": "The Level Select",
           "type": "office",
           "polygon": [
             [
@@ -347,8 +342,7 @@
         {
           "id": "f1-arena",
           "kind": "room",
-          "name": "The Boss Arena",
-          "label": "Arena",
+          "label": "The Boss Arena",
           "type": "office",
           "polygon": [
             [
@@ -372,8 +366,7 @@
         {
           "id": "f1-workshop",
           "kind": "room",
-          "name": "The Puzzle Workshop",
-          "label": "Puzzles",
+          "label": "The Puzzle Workshop",
           "type": "office",
           "polygon": [
             [
@@ -397,8 +390,7 @@
         {
           "id": "f1-studio",
           "kind": "room",
-          "name": "The Indie Studio",
-          "label": "Indie",
+          "label": "The Indie Studio",
           "type": "office",
           "polygon": [
             [

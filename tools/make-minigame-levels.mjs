@@ -875,11 +875,27 @@ const BANKS = {
   }),
 };
 
+/** The tab name of each bank. */
+const SIMPLE_NAMES = {
+  "sudoku-4x4": "Sudoku 4×4",
+  "sudoku-6x6": "Sudoku 6×6",
+  "inbox-sort": "Inbox Sort",
+  "cable-connect": "Cable Connect",
+  "stapler-timing": "Stapler Timing",
+  "spreadsheet-sum": "Spreadsheet Sum",
+  "meeting-memory": "Meeting Memory",
+  "copier-jam": "Copier Jam",
+  "coffee-run": "Coffee Run",
+  "spot-the-typo": "Spot the Typo",
+  "calendar-tetris": "Calendar Tetris",
+};
+
 const style = await resolveConfig(new URL("x.json", OUT).pathname);
 for (const [gameType, puzzles] of Object.entries(BANKS)) {
   const bank = {
     format: "9to5-puzzle-bank",
     version: 1,
+    simplename: SIMPLE_NAMES[gameType],
     id: `shared-${gameType}`,
     gameType,
     puzzles,

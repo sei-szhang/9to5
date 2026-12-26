@@ -1,6 +1,7 @@
 {
   "format": "9to5-people-bank",
   "version": 1,
+  "simplename": "People",
   "id": "fst-npcs",
   "personalities": [
     {
@@ -45,8 +46,7 @@
         "skinColor": "#8d5524",
         "clothingColor": "#2F7D6D",
         "hair": true,
-        "hairColor": "#1b1b1b",
-        "face": "happy"
+        "hairColor": "#1b1b1b"
       }
     },
     {
@@ -61,8 +61,7 @@
         "skinColor": "#6b4226",
         "clothingColor": "#C9A227",
         "hair": true,
-        "hairColor": "#1b1b1b",
-        "face": "neutral"
+        "hairColor": "#1b1b1b"
       }
     }
   ]

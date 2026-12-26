@@ -59,8 +59,8 @@ const newRun = (files = FILES): WorkWeekRun =>
 describe("access state of a run (SCR-201, SCR-202)", () => {
   it("says what is locked, until when, and whether a task can open it", () => {
     const { access } = newRun();
-    expect(access.message(EAST)).toBe("East office 102 is locked until Mon 9:20 AM.");
-    expect(access.message(STORAGE)).toBe("Supply storage 108 is locked. A task can unlock it.");
+    expect(access.message(EAST)).toBe("102 · East Office is locked until Mon 9:20 AM.");
+    expect(access.message(STORAGE)).toBe("108 · Supply Storage is locked. A task can unlock it.");
     expect(access.message("f2-floor")).toBe("Floor 2 is locked. A task can unlock it.");
     expect(access.message("f3-floor")).toBe("Floor 3 is locked until Tue 9:00 AM.");
     expect(access.message("f1-door-conference")).toBeUndefined();
@@ -76,7 +76,7 @@ describe("access state of a run (SCR-201, SCR-202)", () => {
     run.advance(0, 560);
     expect(run.access.isLocked(EAST)).toBe(false);
     run.advance(0, 700);
-    expect(seen).toEqual([{ ids: [EAST], names: ["East office 102"], by: "time" }]);
+    expect(seen).toEqual([{ ids: [EAST], names: ["102 · East Office"], by: "time" }]);
     run.advance(1, 540);
     expect(run.access.isLocked(EAST)).toBe(false);
     expect(run.access.isLocked("f3-floor")).toBe(false);
@@ -121,7 +121,7 @@ describe("access state of a run (SCR-201, SCR-202)", () => {
       expect(run.access.isLocked("f1-door-copy")).toBe(choice !== 1);
       return reply;
     };
-    expect(talk(1)).toMatchObject({ won: true, access: "Unlocks the door to Copy room 110." });
+    expect(talk(1)).toMatchObject({ won: true, access: "Unlocks the door to 110 · Copy Room." });
     expect(talk(2)?.access).toBeUndefined();
   });
 
@@ -129,13 +129,13 @@ describe("access state of a run (SCR-201, SCR-202)", () => {
     const { access } = newRun();
     const ids = [STORAGE, "f2-floor", "f1-door-mail"];
     expect(access.resultText(ids, true)).toBe(
-      "Unlocks the door to Supply storage 108 and Floor 2.",
+      "Unlocks the door to 108 · Supply Storage and Floor 2.",
     );
     expect(access.resultText(ids, false)).toBe(
-      "The door to Supply storage 108 and Floor 2 stay locked.",
+      "The door to 108 · Supply Storage and Floor 2 stay locked.",
     );
     access.unlock(["f2-floor"]);
-    expect(access.resultText(ids, false)).toBe("The door to Supply storage 108 stays locked.");
+    expect(access.resultText(ids, false)).toBe("The door to 108 · Supply Storage stays locked.");
     expect(access.resultText(["f1-door-mail"], true)).toBeUndefined();
   });
 
@@ -278,7 +278,7 @@ describe("softlock check (SCR-203, SCR-332)", () => {
     const kitchen = check(rewarding(withAccess([locked("f1-door-kitchen")]), "", [])).join("\n");
     expect(kitchen).toMatch(/The pickup of task "deliver-notebook" cannot be reached/);
     expect(kitchen).toMatch(/sam-in-kitchen: The NPC cannot be reached/);
-    expect(kitchen).toMatch(/the lock on Break room 105 \(f1-door-kitchen\) never opens/);
+    expect(kitchen).toMatch(/the lock on 105 · Break Room \(f1-door-kitchen\) never opens/);
   });
 
   it("finds an unlock task whose NPC is behind the same lock", () => {
@@ -296,9 +296,9 @@ describe("softlock check (SCR-203, SCR-332)", () => {
     const files = withAccess([locked("f1-door-team-room")]);
     const prompts = (unlock: string): WorldFiles => ({
       ...rewarding(files, "", []),
-      dialogueBank: {
-        ...files.dialogueBank,
-        prompts: files.dialogueBank.prompts.map((p) => ({
+      questionBank: {
+        ...files.questionBank,
+        reputation: files.questionBank.reputation.map((p) => ({
           ...p,
           choices: p.choices.map((c) => ({ ...c, reward: { ...c.reward, unlock: [unlock] } })),
         })),
@@ -306,7 +306,7 @@ describe("softlock check (SCR-203, SCR-332)", () => {
     });
     expect(check(prompts("f1-door-copy")).length).toBeGreaterThan(0);
     expect(check(prompts("f1-door-team-room"))).toEqual([]);
-    expect(check(prompts("f1-door-gone")).join("\n")).toMatch(/lib\/dialogue-bank.json/);
+    expect(check(prompts("f1-door-gone")).join("\n")).toMatch(/lib\/question-bank.json/);
   });
 
   it("finds two locks that each wait for the other", () => {

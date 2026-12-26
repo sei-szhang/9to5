@@ -1,6 +1,7 @@
 {
   "format": "9to5-world",
   "version": 3,
+  "simplename": "Package",
   "name": "Test: Access",
   "description": "Locked doors and floors around your desk (west office, Alice only). The door of the east office next door unlocks by itself at 9:20 on Monday; the conference room door stands open. Answer the quiz in your Inbox right to unlock floor 2, finish Devon's parcel errand to unlock the supply storage, and pick the second answer in Sam's work talk to unlock the copy room. Floor 3 opens on Tuesday at 9:00. Theo walks through the locked doors: only you are held back. Same building as the Full World Test.",
   "author": "9to5 project",
@@ -21,7 +22,8 @@
         "gameType": "sudoku-4x4",
         "file": "lib/sudoku-puzzles-bank.json"
       }
-    ]
+    ],
+    "questionBank": "lib/question-bank.json"
   },
   "scenarios": "cfg/scenarios.json",
   "characters": "cfg/characters.json"

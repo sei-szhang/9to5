@@ -1,6 +1,7 @@
 {
   "format": "9to5-puzzle-bank",
   "version": 1,
+  "simplename": "Cable Connect",
   "id": "shared-cable-connect",
   "gameType": "cable-connect",
   "puzzles": [

@@ -20,14 +20,14 @@ describe("Test: Locked doors and Test: Locked floors", () => {
     expect(g.walkToRoom(F1, "f1-office-east")).toBe(false);
     expect(g.roomId()).toBe("f1-corridor");
     expect(g.minute).toBeLessThan(9 * 60 + 20);
-    expect(g.notices).toEqual(["East office 102 is locked until Mon 9:20 AM."]);
+    expect(g.notices).toEqual(["102 · East Office is locked until Mon 9:20 AM."]);
     expect(g.state().openDoors).not.toContain(EAST);
     // Pushing on does not repeat the message or open the door.
     g.walkToRoom(F1, "f1-office-east");
     expect(g.notices).toHaveLength(1);
 
     g.skipTo(0, 9 * 60 + 20);
-    expect(g.notifications.map((n) => n.text)).toContain("Now unlocked: East office 102.");
+    expect(g.notifications.map((n) => n.text)).toContain("Now unlocked: 102 · East Office.");
     expect(g.walkToRoom(F1, "f1-office-east")).toBe(true);
     expect(g.roomId()).toBe("f1-office-east");
   });
@@ -82,13 +82,13 @@ describe("Test: Locked doors and Test: Locked floors", () => {
   it("unlocks the copy room with the right answer in Sam's work talk", () => {
     const g = game();
     expect(g.walkToRoom(F1, "f1-copy")).toBe(false);
-    expect(g.notices).toEqual(["Copy room 110 is locked. A talk can unlock it."]);
+    expect(g.notices).toEqual(["110 · Copy Room is locked. A talk can unlock it."]);
     expect(g.walkToNpc("sam-in-kitchen")).toBe(true);
     const prompt = g.talkTo("sam-in-kitchen")?.prompt;
     const reply = g.run.answerPrompt("sam-in-kitchen", prompt?.choices[1]?.id ?? "");
-    expect(reply?.access).toBe("Unlocks the door to Copy room 110.");
+    expect(reply?.access).toBe("Unlocks the door to 110 · Copy Room.");
     expect(g.notifications.map((n) => n.text)).toContain(
-      "Talk reward: you unlocked Copy room 110.",
+      "Talk reward: you unlocked 110 · Copy Room.",
     );
     expect(g.walkToRoom(F1, "f1-copy")).toBe(true);
   });
@@ -112,12 +112,12 @@ describe("Test: Locked doors and Test: Locked floors", () => {
     const team = "f1-door-team-room";
     expect(g.walkToRoom(F1, "f1-team-room")).toBe(false);
     expect(g.notices).toEqual([
-      "Team office 103 is locked. Accept “Bring the parcel to Mira” first.",
+      "103 · Team Office is locked. Accept “Bring the parcel to Mira” first.",
     ]);
     expect(g.walkToNpc("devon-at-office")).toBe(true);
     g.accept(g.talkTo("devon-at-office")?.offer?.id ?? "");
     expect(g.run.access.isLocked(team)).toBe(false);
-    expect(g.notifications.map((n) => n.text)).toContain("Now unlocked: Team office 103.");
+    expect(g.notifications.map((n) => n.text)).toContain("Now unlocked: 103 · Team Office.");
     expect(g.walkToRoom(F1, "f1-team-room")).toBe(true);
   });
 
@@ -148,11 +148,11 @@ describe("Test: Locked doors and Test: Locked floors", () => {
     expect(g.lockMarkers(F1)).toEqual([]);
     g.walkToRoom(F1, "f1-office-east");
     expect(g.lockMarkers(F1).map((m) => [m.kind, m.label])).toEqual([
-      ["locked", "East office 102 is locked until Mon 9:20 AM."],
+      ["locked", "102 · East Office is locked until Mon 9:20 AM."],
     ]);
     g.skipTo(0, 9 * 60 + 20);
     expect(g.lockMarkers(F1).map((m) => [m.kind, m.label])).toEqual([
-      ["unlocked", "East office 102 is unlocked."],
+      ["unlocked", "102 · East Office is unlocked."],
     ]);
     expect(new Discovery(g.discovery.toJSON()).hasEncountered(EAST)).toBe(true);
   });

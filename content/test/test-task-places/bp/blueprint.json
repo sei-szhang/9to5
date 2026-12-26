@@ -1,9 +1,10 @@
 {
   "format": "9to5-blueprint",
-  "version": 2,
+  "version": 3,
+  "simplename": "Blueprint",
   "building": {
     "id": "fb-full-world-test",
-    "name": "Full World Test office",
+    "name": "Full World Test Office",
     "units": "m",
     "scale": {
       "method": "dimension",
@@ -16,7 +17,7 @@
   "floors": [
     {
       "id": "f1-floor",
-      "name": "Floor 1",
+      "label": "Floor 1",
       "level": 1,
       "walls": [
         {
@@ -220,8 +221,8 @@
         {
           "id": "f1-office-west",
           "kind": "room",
-          "name": "West office 101",
           "label": "101",
+          "description": "West Office",
           "type": "office",
           "polygon": [
             [
@@ -245,8 +246,8 @@
         {
           "id": "f1-office-east",
           "kind": "room",
-          "name": "East office 102",
           "label": "102",
+          "description": "East Office",
           "type": "office",
           "polygon": [
             [
@@ -270,8 +271,8 @@
         {
           "id": "f1-team-room",
           "kind": "room",
-          "name": "Team office 103",
           "label": "103",
+          "description": "Team Office",
           "type": "office",
           "polygon": [
             [
@@ -295,8 +296,8 @@
         {
           "id": "f1-conference",
           "kind": "room",
-          "name": "Small conference room 104",
           "label": "104",
+          "description": "Small Conference Room",
           "type": "conference",
           "polygon": [
             [
@@ -320,8 +321,8 @@
         {
           "id": "f1-kitchen",
           "kind": "room",
-          "name": "Break room 105",
           "label": "105",
+          "description": "Break Room",
           "type": "kitchen",
           "polygon": [
             [
@@ -345,8 +346,8 @@
         {
           "id": "f1-restroom",
           "kind": "room",
-          "name": "Restroom 106",
           "label": "106",
+          "description": "Restroom",
           "type": "restroom",
           "polygon": [
             [
@@ -370,7 +371,7 @@
         {
           "id": "f1-corridor",
           "kind": "corridor",
-          "name": "Main corridor",
+          "label": "Main Corridor",
           "polygon": [
             [
               0,
@@ -393,8 +394,8 @@
         {
           "id": "f1-stairwell",
           "kind": "room",
-          "name": "Stairwell 107",
           "label": "107",
+          "description": "Stairwell",
           "type": "stair",
           "polygon": [
             [
@@ -419,7 +420,7 @@
         {
           "id": "f1-lift",
           "kind": "room",
-          "name": "Elevator",
+          "label": "Elevator",
           "type": "elevator",
           "polygon": [
             [
@@ -444,7 +445,7 @@
         {
           "id": "f1-lobby",
           "kind": "lobby",
-          "name": "Lobby",
+          "label": "Lobby",
           "type": "lobby",
           "polygon": [
             [
@@ -468,8 +469,8 @@
         {
           "id": "f1-storage",
           "kind": "room",
-          "name": "Supply storage 108",
           "label": "108",
+          "description": "Supply Storage",
           "type": "storage",
           "polygon": [
             [
@@ -494,8 +495,8 @@
         {
           "id": "f1-mail",
           "kind": "room",
-          "name": "Mail room 109",
           "label": "109",
+          "description": "Mail Room",
           "type": "mail",
           "polygon": [
             [
@@ -519,8 +520,8 @@
         {
           "id": "f1-copy",
           "kind": "room",
-          "name": "Copy room 110",
           "label": "110",
+          "description": "Copy Room",
           "type": "copy",
           "polygon": [
             [

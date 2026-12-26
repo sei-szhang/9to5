@@ -6,7 +6,7 @@ This package defines the blueprint contract. Use the schema, synthetic example, 
 
 | File | Purpose |
 | --- | --- |
-| `9to5-blueprint.v2.schema.json` | JSON Schema (v2) for import and authoring. |
+| `9to5-blueprint.v3.schema.json` | JSON Schema (v2) for import and authoring. |
 | `schema-example.json` | Minimal synthetic schema example. It uses every kind and type value of the schema at least once: stairs in a stairwell, an elevator car with an elevator door, an exterior door, an opening, a void and aligned cross-floor stops. |
 | `authoring-handoff.md` | Instructions and implementation requirements (this file). |
 
@@ -25,12 +25,12 @@ The instructions an authoring assistant gets are the ones 9to5 copies from **Cre
 
 ### Schema and semantic validation
 
-The revised JSON Schema requires a nonblank space name, floor-prefixed IDs and references, a positive connection width, distinct entries in each connection’s endpoint list, at least one start, and at least two connector stops. It keeps the existing object fields. There is no new per-door access field.
+The revised JSON Schema requires a `simplename`, a nonblank `label` on every floor and space, floor-prefixed IDs and references, a positive connection width, distinct entries in each connection’s endpoint list, at least one start, and at least two connector stops. It keeps the existing object fields. There is no new per-door access field.
 
 Implement checks that compare values across objects in the importer or existing blueprint validator. JSON Schema alone does not enforce these relationships:
 
 - Check global ID uniqueness, floor ownership prefixes, floor references, and same-floor space references. Accept the literal `outside` only as a connection endpoint. Reject a connection whose two endpoints are both exterior.
-- Normalize space names for case and whitespace when checking uniqueness per floor. Check that each room number from a numbered label appears in the visible name as an identifier, so `341` does not match `3410`. Accept letter suffixes and grouped labels.
+- A space has a `label` (its number, else what it is called) and may add a `description` that does not repeat it. Both are in title case. Normalize case and whitespace when checking that no two spaces of a floor share both.
 - Validate polygon geometry, overlap, positive dimensions, and start and stop placement. Require connector stops on distinct floors with at most one stop per floor. Check matching coordinates where the source specifies a stacked same-position feature.
 - Validate that a door is centered on its supporting wall and touches exactly its declared spaces, or its indoor space and the exterior boundary. A wall-free opening should meet the intended shared boundary without requiring a wall. Reuse the existing geometric tolerance and report the relevant floor, connection, and space IDs when a third space is detected.
 - Check topological reachability with every door open. Locks belong to the world's Access file and are checked with the world.

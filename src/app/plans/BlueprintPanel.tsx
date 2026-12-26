@@ -148,7 +148,7 @@ function Report(props: ViewProps & { check: PlanCheck; plan: Blueprint }): JSX.E
             </button>
             <span class="muted" aria-live="polite">
               {flashed
-                ? `${flashed.id} · ${flashed.name}${check.playable ? ": click it again to test from there." : ""}`
+                ? `${flashed.id} · ${flashed.label}${check.playable ? ": click it again to test from there." : ""}`
                 : "Drag to move, scroll or pinch to zoom, click a room."}
             </span>
           </div>
@@ -182,7 +182,7 @@ function FloorBar(props: {
         >
           {plan.floors.map((f) => (
             <option key={f.id} value={f.id}>
-              {f.name}
+              {f.label}
             </option>
           ))}
         </select>

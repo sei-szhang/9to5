@@ -5,7 +5,7 @@ import { compileBlueprint, validateBlueprintText } from "../../src/plan";
 import { FloorModelCache } from "../../src/world";
 
 const SCHEMA = JSON.parse(
-  readFileSync("docs/blueprint-spec/9to5-blueprint.v2.schema.json", "utf8"),
+  readFileSync("docs/blueprint-spec/9to5-blueprint.v3.schema.json", "utf8"),
 ) as unknown;
 const TEXT = readFileSync("docs/blueprint-spec/schema-example.json", "utf8");
 const EXAMPLE = JSON.parse(TEXT) as unknown;

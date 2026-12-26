@@ -125,7 +125,7 @@ export function FileTabs(
           const unsaved = (assets?.unsaved.size ?? 0) > 0;
           const previewer = previewersOf(FURNISHING_BANK);
           if (n === ASSETS_TAB) return { id: n, label: "Assets", dirty: unsaved, previewer };
-          const tab = { ...fileTab(n, "Assets"), previewer };
+          const tab = { ...fileTab(n, props.labels.get(n) ?? "Assets"), previewer };
           return { ...tab, dirty: tab.dirty || unsaved };
         })}
       />

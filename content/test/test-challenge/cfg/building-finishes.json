@@ -1,6 +1,7 @@
 {
   "format": "9to5-building-finishes",
   "version": 1,
+  "simplename": "Finishes",
   "id": "fst-finishes-layout",
   "buildingId": "fb-full-world-test",
   "defaultPresetId": "office-neutral",

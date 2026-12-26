@@ -1,6 +1,7 @@
 {
   "format": "9to5-blueprint",
-  "version": 2,
+  "version": 3,
+  "simplename": "Blueprint",
   "building": {
     "id": "fb-topple-and-co",
     "name": "Topple & Co.",
@@ -10,16 +11,17 @@
       "estimated": false,
       "notes": "A made-up toy company, 26 m by 19 m. Each floor is a loop corridor with outer rooms around it and inner rooms in the middle."
     },
-    "wallHeightM": 3.0,
+    "wallHeightM": 3,
     "floorToFloorM": 3.6
   },
   "floors": [
     {
       "id": "f1-floor",
-      "name": "Floor 1: welcome and making",
+      "label": "Floor 1",
+      "description": "Welcome and Making",
       "level": 1,
-      "elevationM": 0.0,
-      "wallHeightM": 3.0,
+      "elevationM": 0,
+      "wallHeightM": 3,
       "walls": [
         {
           "id": "f1-exterior",
@@ -219,8 +221,7 @@
         {
           "id": "f1-desk",
           "kind": "room",
-          "name": "Your office",
-          "label": "Your office",
+          "label": "Your Office",
           "type": "office",
           "polygon": [
             [
@@ -244,7 +245,6 @@
         {
           "id": "f1-kitchen",
           "kind": "room",
-          "name": "Kitchen",
           "label": "Kitchen",
           "type": "kitchen",
           "polygon": [
@@ -269,7 +269,7 @@
         {
           "id": "f1-lobby",
           "kind": "lobby",
-          "name": "Lobby",
+          "label": "Lobby",
           "type": "lobby",
           "polygon": [
             [
@@ -293,8 +293,7 @@
         {
           "id": "f1-loading",
           "kind": "room",
-          "name": "Loading bay",
-          "label": "Loading bay",
+          "label": "Loading Bay",
           "type": "mail",
           "polygon": [
             [
@@ -318,7 +317,6 @@
         {
           "id": "f1-restroom",
           "kind": "room",
-          "name": "Restroom",
           "label": "Restroom",
           "type": "restroom",
           "polygon": [
@@ -343,7 +341,6 @@
         {
           "id": "f1-workshop",
           "kind": "room",
-          "name": "Workshop",
           "label": "Workshop",
           "type": "open-work",
           "polygon": [
@@ -368,7 +365,6 @@
         {
           "id": "f1-stockroom",
           "kind": "room",
-          "name": "Stockroom",
           "label": "Stockroom",
           "type": "storage",
           "polygon": [
@@ -393,8 +389,7 @@
         {
           "id": "f1-mail",
           "kind": "room",
-          "name": "Mail room",
-          "label": "Mail room",
+          "label": "Mail Room",
           "type": "mail",
           "polygon": [
             [
@@ -418,7 +413,6 @@
         {
           "id": "f1-accounts",
           "kind": "room",
-          "name": "Accounts",
           "label": "Accounts",
           "type": "office",
           "polygon": [
@@ -427,11 +421,11 @@
               7
             ],
             [
-              19.0,
+              19,
               7
             ],
             [
-              19.0,
+              19,
               12
             ],
             [
@@ -443,7 +437,7 @@
         {
           "id": "f1-stairwell",
           "kind": "room",
-          "name": "Stairs",
+          "label": "Stairs",
           "type": "stair",
           "polygon": [
             [
@@ -467,7 +461,7 @@
         {
           "id": "f1-lift",
           "kind": "room",
-          "name": "Elevator",
+          "label": "Elevator",
           "type": "elevator",
           "polygon": [
             [
@@ -491,7 +485,7 @@
         {
           "id": "f1-corridor-north",
           "kind": "corridor",
-          "name": "Front corridor",
+          "label": "Front Corridor",
           "type": "corridor",
           "polygon": [
             [
@@ -531,7 +525,7 @@
         {
           "id": "f1-corridor-south",
           "kind": "corridor",
-          "name": "Back corridor",
+          "label": "Back Corridor",
           "type": "corridor",
           "polygon": [
             [
@@ -678,7 +672,7 @@
           "id": "f1-door-accounts",
           "kind": "door",
           "at": [
-            19.0,
+            19,
             8.5
           ],
           "width": 1.1,
@@ -814,10 +808,11 @@
     },
     {
       "id": "f2-floor",
-      "name": "Floor 2: ideas and testing",
+      "label": "Floor 2",
+      "description": "Ideas and Testing",
       "level": 2,
       "elevationM": 3.6,
-      "wallHeightM": 3.0,
+      "wallHeightM": 3,
       "walls": [
         {
           "id": "f2-exterior",
@@ -1003,7 +998,6 @@
         {
           "id": "f2-studio",
           "kind": "room",
-          "name": "Studio",
           "label": "Studio",
           "type": "open-work",
           "polygon": [
@@ -1028,8 +1022,7 @@
         {
           "id": "f2-print",
           "kind": "room",
-          "name": "Print room",
-          "label": "Print room",
+          "label": "Print Room",
           "type": "copy",
           "polygon": [
             [
@@ -1053,8 +1046,7 @@
         {
           "id": "f2-sales",
           "kind": "room",
-          "name": "Sales office",
-          "label": "Sales office",
+          "label": "Sales Office",
           "type": "office",
           "polygon": [
             [
@@ -1078,7 +1070,6 @@
         {
           "id": "f2-toybox",
           "kind": "room",
-          "name": "Toy Box",
           "label": "Toy Box",
           "type": "conference",
           "polygon": [
@@ -1103,8 +1094,7 @@
         {
           "id": "f2-care",
           "kind": "room",
-          "name": "Customer care",
-          "label": "Customer care",
+          "label": "Customer Care",
           "type": "office",
           "polygon": [
             [
@@ -1128,7 +1118,6 @@
         {
           "id": "f2-playroom",
           "kind": "room",
-          "name": "Playroom",
           "label": "Playroom",
           "type": "open-work",
           "polygon": [
@@ -1153,8 +1142,7 @@
         {
           "id": "f2-nook",
           "kind": "room",
-          "name": "Reading nook",
-          "label": "Reading nook",
+          "label": "Reading Nook",
           "type": "break",
           "polygon": [
             [
@@ -1178,8 +1166,7 @@
         {
           "id": "f2-packaging",
           "kind": "room",
-          "name": "Packaging lab",
-          "label": "Packaging lab",
+          "label": "Packaging Lab",
           "type": "it",
           "polygon": [
             [
@@ -1187,11 +1174,11 @@
               7
             ],
             [
-              19.0,
+              19,
               7
             ],
             [
-              19.0,
+              19,
               12
             ],
             [
@@ -1203,7 +1190,7 @@
         {
           "id": "f2-stairwell",
           "kind": "room",
-          "name": "Stairs",
+          "label": "Stairs",
           "type": "stair",
           "polygon": [
             [
@@ -1227,7 +1214,7 @@
         {
           "id": "f2-lift",
           "kind": "room",
-          "name": "Elevator",
+          "label": "Elevator",
           "type": "elevator",
           "polygon": [
             [
@@ -1251,7 +1238,7 @@
         {
           "id": "f2-corridor-north",
           "kind": "corridor",
-          "name": "Front corridor",
+          "label": "Front Corridor",
           "type": "corridor",
           "polygon": [
             [
@@ -1291,7 +1278,7 @@
         {
           "id": "f2-corridor-south",
           "kind": "corridor",
-          "name": "Back corridor",
+          "label": "Back Corridor",
           "type": "corridor",
           "polygon": [
             [
@@ -1530,10 +1517,11 @@
     },
     {
       "id": "f3-floor",
-      "name": "Floor 3: the top",
+      "label": "Floor 3",
+      "description": "The Top",
       "level": 3,
       "elevationM": 7.2,
-      "wallHeightM": 3.0,
+      "wallHeightM": 3,
       "walls": [
         {
           "id": "f3-exterior",
@@ -1705,7 +1693,6 @@
         {
           "id": "f3-museum",
           "kind": "room",
-          "name": "Museum",
           "label": "Museum",
           "type": "open-work",
           "polygon": [
@@ -1730,8 +1717,7 @@
         {
           "id": "f3-winifred",
           "kind": "room",
-          "name": "Winifred’s office",
-          "label": "Winifred’s office",
+          "label": "Winifred’s Office",
           "type": "conference",
           "polygon": [
             [
@@ -1755,8 +1741,7 @@
         {
           "id": "f3-library",
           "kind": "room",
-          "name": "Toy library",
-          "label": "Toy library",
+          "label": "Toy Library",
           "type": "break",
           "polygon": [
             [
@@ -1780,8 +1765,7 @@
         {
           "id": "f3-sitting",
           "kind": "room",
-          "name": "Sitting room",
-          "label": "Sitting room",
+          "label": "Sitting Room",
           "type": "break",
           "polygon": [
             [
@@ -1805,7 +1789,6 @@
         {
           "id": "f3-showroom",
           "kind": "room",
-          "name": "Showroom",
           "label": "Showroom",
           "type": "conference",
           "polygon": [
@@ -1830,7 +1813,6 @@
         {
           "id": "f3-terrace",
           "kind": "room",
-          "name": "Terrace",
           "label": "Terrace",
           "type": "open-work",
           "polygon": [
@@ -1855,7 +1837,6 @@
         {
           "id": "f3-archive",
           "kind": "room",
-          "name": "Archive",
           "label": "Archive",
           "type": "storage",
           "polygon": [
@@ -1864,11 +1845,11 @@
               7
             ],
             [
-              19.0,
+              19,
               7
             ],
             [
-              19.0,
+              19,
               12
             ],
             [
@@ -1880,7 +1861,7 @@
         {
           "id": "f3-stairwell",
           "kind": "room",
-          "name": "Stairs",
+          "label": "Stairs",
           "type": "stair",
           "polygon": [
             [
@@ -1904,7 +1885,7 @@
         {
           "id": "f3-lift",
           "kind": "room",
-          "name": "Elevator",
+          "label": "Elevator",
           "type": "elevator",
           "polygon": [
             [
@@ -1928,7 +1909,7 @@
         {
           "id": "f3-corridor-north",
           "kind": "corridor",
-          "name": "Front corridor",
+          "label": "Front Corridor",
           "type": "corridor",
           "polygon": [
             [
@@ -1968,7 +1949,7 @@
         {
           "id": "f3-corridor-south",
           "kind": "corridor",
-          "name": "Back corridor",
+          "label": "Back Corridor",
           "type": "corridor",
           "polygon": [
             [

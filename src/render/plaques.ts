@@ -5,6 +5,16 @@ const CANVAS = { width: 256, height: 144 } as const;
 /** Room around the text on the sign's canvas. */
 const MARGIN = 14;
 
+/** The sign and its lettering, `#RRGGBB`. */
+export interface SignColors {
+  readonly board: string;
+  readonly text: string;
+}
+
+const PLAIN: SignColors = { board: "#2b2f36", text: "#ffffff" };
+/** Width of the frame around a sign with colors of its own, on the canvas. */
+const FRAME = 6;
+
 type Measure = (text: string, size: number) => number;
 
 /**
@@ -33,16 +43,27 @@ export function fitText(
   }
 }
 
-/** Draws a room sign (label, and what the name adds to it) to a canvas texture. */
-function plaqueTexture(text: string, subtext: string | undefined): THREE.CanvasTexture {
+/** Draws a room sign (label, and its description under it) to a canvas texture. */
+function plaqueTexture(
+  text: string,
+  subtext: string | undefined,
+  colors: SignColors | undefined,
+): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
   canvas.width = CANVAS.width;
   canvas.height = CANVAS.height;
   const ctx = canvas.getContext("2d");
   if (ctx) {
-    ctx.fillStyle = "#2b2f36";
+    const { board, text: ink } = colors ?? PLAIN;
+    ctx.fillStyle = board;
     ctx.fillRect(0, 0, CANVAS.width, CANVAS.height);
-    ctx.fillStyle = "#ffffff";
+    if (colors) {
+      // A frame in the lettering's color sets the sign off from a wall of its own color.
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = FRAME;
+      ctx.strokeRect(FRAME / 2, FRAME / 2, CANVAS.width - FRAME, CANVAS.height - FRAME);
+    }
+    ctx.fillStyle = ink;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     const width = CANVAS.width - 2 * MARGIN;
@@ -72,12 +93,13 @@ function plaqueTexture(text: string, subtext: string | undefined): THREE.CanvasT
 export function plaqueMeshes(
   plaques: GeometryDescription["plaques"],
   elevation: number,
+  colors?: SignColors,
 ): THREE.Mesh[] {
   const geometry = new THREE.PlaneGeometry(PLAQUE_SIZE_M.width, PLAQUE_SIZE_M.height);
   return plaques.map((p) => {
     const mesh = new THREE.Mesh(
       geometry,
-      new THREE.MeshBasicMaterial({ map: plaqueTexture(p.text, p.subtext) }),
+      new THREE.MeshBasicMaterial({ map: plaqueTexture(p.text, p.subtext, colors) }),
     );
     mesh.position.set(p.position[0], p.position[1] + elevation, p.position[2]);
     mesh.rotation.y = p.rotationY;

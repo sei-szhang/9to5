@@ -1,6 +1,7 @@
 {
   "format": "9to5-audio-bank",
   "version": 1,
+  "simplename": "Audio",
   "id": "fst-audio-bank",
   "clips": [
     {

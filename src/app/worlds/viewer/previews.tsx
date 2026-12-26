@@ -135,31 +135,50 @@ export function EditPane(
   );
 }
 
-/** "Dependencies:" and a button that opens the Edit tab of each file the current one uses. */
+/**
+ * "Dependencies:" with a button for each file the current one uses, and "Used by:" with one for
+ * each file that uses it. Each opens that file's Edit tab.
+ */
 function GoTo(props: {
   readonly links: readonly Link[];
   /** The section of the current element: a button that leaves it is marked. */
   readonly from: Section;
   readonly onGo: (name: string) => void;
 }): JSX.Element | null {
-  if (props.links.length === 0) return null;
+  const group = (title: string, arrow: string, links: readonly Link[]): JSX.Element | null =>
+    links.length === 0 ? null : (
+      <span class="scn-actions" role="group" aria-label={title}>
+        <span class="muted">
+          {title} <span aria-hidden="true">{arrow}</span>
+        </span>
+        {links.map((l) => (
+          <button
+            key={l.name}
+            type="button"
+            class={`ui-button ui-button--small scn-dep scn-section--${l.section}`}
+            title={`Open ${l.label} (${TOP_LABEL[l.section]}${l.section === props.from ? "" : ", another section"})`}
+            onClick={() => {
+              props.onGo(l.name);
+            }}
+          >
+            {l.label}
+            {l.section === props.from ? null : <span aria-hidden="true"> ↗</span>}
+          </button>
+        ))}
+      </span>
+    );
   return (
-    <span class="scn-actions" role="group" aria-label="Dependencies">
-      <span class="muted">Dependencies:</span>
-      {props.links.map((l) => (
-        <button
-          key={l.name}
-          type="button"
-          class={`ui-button ui-button--small scn-dep scn-section--${l.section}`}
-          title={`Open ${l.name} (${TOP_LABEL[l.section]}${l.section === props.from ? "" : ", another section"})`}
-          onClick={() => {
-            props.onGo(l.name);
-          }}
-        >
-          {l.label}
-          {l.section === props.from ? null : <span aria-hidden="true"> ↗</span>}
-        </button>
-      ))}
-    </span>
+    <>
+      {group(
+        "Dependencies",
+        "→",
+        props.links.filter((l) => !l.back),
+      )}
+      {group(
+        "Used by",
+        "←",
+        props.links.filter((l) => l.back),
+      )}
+    </>
   );
 }

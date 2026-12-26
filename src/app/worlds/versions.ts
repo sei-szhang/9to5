@@ -1,4 +1,4 @@
-import floorSchemaText from "../../../docs/blueprint-spec/9to5-blueprint.v2.schema.json?raw";
+import floorSchemaText from "../../../docs/blueprint-spec/9to5-blueprint.v3.schema.json?raw";
 import { latestVersion, PACKAGE_FORMAT, PACKAGE_VERSION } from "../../workweek";
 import { infoOf, peekFormat } from "./formats";
 
@@ -16,7 +16,7 @@ const UPGRADE_HINTS: Readonly<Record<string, string>> = {
   "9to5-scenarios":
     'Version 3 keeps the characters in their own file: open Characters in the Manifest and press "Move the characters to their own file". ',
   "9to5-blueprint":
-    'Version 2 has no secure rooms: remove every "restricted" field and set "version" to 2. An Access file (9to5-access) now says which doors and floors are locked. ',
+    'Version 3 gives every floor and space a "label" and an optional "description" in place of "name", and the file a "simplename": set "version" to 3. ',
 };
 
 const FIX = "Fix it by hand, or give it to an AI with the zip from its Create from AI tab.";

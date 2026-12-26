@@ -44,7 +44,7 @@ content/user/my-office/
   bp/blueprint.json        the blueprint (the building), in bp/ next to cfg/ and lib/
   lib/                     the Library: banks shared by every scenario
     furnishing-bank.json  people-bank.json  dialogue-bank.json  task-bank.json
-    social-question-bank.json
+    question-bank.json
     schedule-bank.json  trivia-bank.json  decoration-bank.json  image-bank.json
     audio-bank.json  audio/*.mp3|ogg|wav|m4a
     <game>-puzzles-bank.json   own minigame levels, only where the built-in ones will not do
@@ -62,6 +62,12 @@ The `.world` file is named after its folder (`my-office/my-office.world`) and wo
 by its path relative to the folder, so the names inside `lib/` and `cfg/` are up to you. A folder
 with only a `.world` and a blueprint is playable (walk the building, no gameplay).
 
+## Names every file carries
+
+Every JSON file of a world, the `.world` and the blueprint included, has a `simplename`: the short
+name its tab and its **Dependencies** buttons show ("People", "Sudoku 4×4"). Files of an older
+format version still load without one.
+
 ## The `.world` file
 
 JSON, format `9to5-world`, version 3. Code: `src/workweek/package.ts` (zod schema); the JSON Schema
@@ -72,6 +78,7 @@ it; a test fails when they differ).
 | ------------- | -------- | ------------------------------------------------------------------------- |
 | `format`      | yes      | `"9to5-world"`                                                          |
 | `version`     | yes      | `3`                                                                        |
+| `simplename`  | yes      | The tab name (`"Package"`)                                                 |
 | `name`        | yes      | Title shown in the lists                                                   |
 | `description` | no       | One or two sentences                                                       |
 | `author`      | no       | Person, team or tool that made it                                          |
@@ -87,7 +94,7 @@ it; a test fails when they differ).
 Paths are relative to the folder, lower-case, `/` between folders, ending in `.json`, never `..`.
 
 **`library`**: `furnishingBank`, `peopleBank`, `dialogueBank`, `triviaBank`, `taskBank`,
-`scheduleBank` (required), `decorationBank` (optional, used by building finishes), `socialQuestionBank` (optional, the questions of the offline social test; without it one built-in question is used) and
+`scheduleBank` (required), `decorationBank` (optional, used by building finishes), `questionBank` (required: work talk and the questions of the offline social test) and
 `imageBank` (optional, pictures) and
 `puzzleBanks` (a list of `{ "gameType": "sudoku-4x4", "file": "lib/..." }`, one bank per game).
 
@@ -394,7 +401,8 @@ look: doc 07 §6.
 
 Door leaves take the default wood color unless `defaultDoorColor` or an entry of `doorColors`
 (`connectionId`, `color` as `#RRGGBB`) names another. Openings and elevator doors have no leaf to
-paint. A blueprint connection of kind `window-door` is a single door with a window in it: it opens,
+paint. `signColors` (`board` and `text`, each `#RRGGBB`) recolors the building's wall signs, so they
+read on dark walls. A blueprint connection of kind `window-door` is a single door with a window in it: it opens,
 locks and is named by Access like any door, and a little of the room behind it shows through the
 window while the door is shut or locked.
 
@@ -456,7 +464,7 @@ An NPC placement may add `"greets": true`. Once per game day that NPC says hello
 Scenarios of one world share their config files. An entry that differs between them names the
 scenarios that use it (`scenarios`, a list of scenario ids):
 
-- line pools and work prompts of the dialogue bank, and social questions;
+- line pools of the dialogue bank, and the questions of the question bank;
 - a day of an NPC in the setup (`npcPlacements[].days[]`), a day of an object task, and a
   `minigameText` entry;
 - a picture of the picture layout;
@@ -466,17 +474,21 @@ An entry without `scenarios` is used by every scenario. A scenario plays the fil
 entries that do not name it, so every id its files point to must be left in. Entries that share an id
 or a weekday must be for different scenarios. Order matters as before, among the entries the scenario
 keeps. A meeting's question needs no `scenarios`: only a schedule with that meeting asks it. An
-unknown scenario id is an error. A file that differs almost everywhere can still be a file of its
-own, named by the scenario's `config`.
+unknown scenario id is an error.
+
+**Access, Schedule and Sounds** have one file per world. What one scenario has of its own goes
+under `scenarios` in that file, by scenario id, and each field named there replaces the file's own
+for that scenario: `doors` and `floors` (access), `days` (schedule), `mood`, `music`, `effects` and
+`greetings` (sounds). Every scenario that uses one of these elements names the same file.
 
 ### Social questions
 
 An NPC asks their own questions when they have any, else their type's, else the ones that name
 nobody. Give each at least three, since an NPC asks three per run.
 
-An answer with a `result` rolls from that range of the NPC, on every axis: `good` the first of
-the three, `okay` the second, `poor` the third. So the ranges of a type or person go from best to
-worst, and a poor one may be negative. A type without `socialCapital` then takes these defaults:
+An answer with a `result` rolls from that range of the NPC's type, on every axis: `good` the first of
+the three, `okay` the second, `poor` the third. So the ranges of a type go from best to
+worst, and a poor one may be negative. A type without `socialCapital` takes these defaults:
 
 | Type | good | okay | poor |
 | --- | --- | --- | --- |
@@ -520,7 +532,7 @@ Greetings, work talks and the AI chat manner follow the personality unless the p
 
 - A conversation offer in the setup may name its `promptId`, for a talk that belongs to one day (a goodbye on Friday, a question that opens a door). It must be one this NPC could ask, may be named only once, and is never drawn for another day. Without it a prompt is drawn from the rest.
 - `manner` on a person (people bank, up to 240 characters) replaces the personality label in chat prompts.
-- A greeting pool or work prompt in the dialogue bank names exactly one of `personalityId` and `personId`. A person who has greeting pools of their own uses only those; the same goes for work prompts. Meeting questions do not count.
+- A greeting pool in the dialogue bank, or a work prompt in the question bank, names exactly one of `personalityId` and `personId`. A person who has greeting pools of their own uses only those; the same goes for work prompts. Meeting questions do not count.
 
 ## Rules across files
 
@@ -543,9 +555,9 @@ is `scenariosMeta` in `src/workweek/package.ts`.
 | decoration-bank.json | Reusable floor and wall color presets, with at least one color per preset | Loaded through the optional building finishes file |
 | building-finishes.json | Optional building-wide default preset, room preset overrides and procedural window opt-in | Blueprint building/floor/space IDs and the optional decoration bank |
 | access.json | Optional. Per door: `open`/`closed` and `locked`/`unlocked` at the start; per floor: accessible or not; an optional weekday and time when it unlocks; per door also `unlocksOnAccept`, a task whose acceptance unlocks it. A task's `reward.unlock` (fully right result) or a dialogue choice's `reward.unlock` (when it pays off) can open them too | Blueprint connection and floor IDs |
-| social-question-bank.json | Optional. Questions for the offline social test, each with exactly three answers (`id`, `text`); an answer may say how it lands (`result`: `good`, `okay` or `poor`, all three or none) and what the NPC says back (`reply`); a question may belong to one person (`personId`) or one type (`personalityId`). See "Social questions"; fewer than three questions repeat | Person or personality IDs |
-| people-bank.json | Fictional people, personality types (see "Personality types"), optional `manner` for AI chat, optional looks (`person`: height, size, skin, clothing and hair colors, hair, face) and optional social capital ranges (`socialCapital`: for each of skill, vibe, power, rules, exactly three `{min, max}` ranges of whole numbers -10..10; without an LLM "Test social interaction" asks a question from social-question-bank.json and the chosen answer rolls from one of the three ranges, see "Social questions"; the LLM scorer reads them as leanings) | Personality IDs |
-| dialogue-bank.json | Ambient, follow-up and greeting pools, work prompts, signed Reputation choices, optional `insight` | Personality or person IDs, follow-up pool IDs, and picture IDs |
+| question-bank.json | `reputation`: work talk prompts, signed Reputation choices and optional `insight`. `social`: questions for the offline social test, each with exactly three answers (`id`, `text`); an answer may say how it lands (`result`: `good`, `okay` or `poor`, all three or none) and what the NPC says back (`reply`). A question may belong to one person (`personId`) or one type (`personalityId`). See "Social questions"; fewer than three social questions repeat | Person or personality IDs, picture IDs |
+| people-bank.json | Fictional people, personality types (see "Personality types"), optional `manner` for AI chat, optional looks (`person`: height, size, skin, clothing and hair colors, hair). A personality type may carry social capital ranges (`socialCapital`: for each of skill, vibe, power, rules, exactly three `{min, max}` ranges of whole numbers -10..10; without an LLM "Test social interaction" asks a question from the question bank and the chosen answer rolls from one of the three ranges, see "Social questions"; the LLM scorer reads them as leanings). A person has no ranges of their own | Personality IDs |
+| dialogue-bank.json | Ambient, follow-up and greeting pools | Personality or person IDs and follow-up pool IDs |
 | trivia-bank.json | Category/subcategory taxonomy, five-choice questions, answer IDs and explanations; a trivia question, a work prompt and a social question may each set `seconds`, its time to answer (doc 05 §4) | Local taxonomy and optional source URLs |
 | sudoku-puzzles-bank.json | Sudoku levels with givens and completed grids | Puzzle-bank envelope plus the Sudoku schema |
 | task-bank.json | Reusable task activities, difficulty, EP, PP range and trivia/puzzle selection rules | Logical setup aliases, question/puzzle IDs and pools |
@@ -572,7 +584,7 @@ such as the company's logo.
 
 ### References and coordinates
 
-- Packaged files are loaded as data. IDs for new content use lowercase kebab case. Blueprint IDs are opaque and case-sensitive. Duplicate display labels are allowed.
+- Packaged files are loaded as data. IDs for new content use lowercase kebab case. Blueprint IDs are opaque and case-sensitive. Every floor and space has a `label` and may have a `description`; no two spaces of a floor share both. A wall sign shows the label large and the description small (corridors have none), and lists show "101 · West Office".
 - A concrete space reference uses the setup building ID, floor ID and space ID. The same floor ID scopes entrance connection references. Layout and setup building IDs must equal the selected plan building ID. Preserve IDs during compile and rendering, including original IDs where runtime IDs differ. 
 - Blueprint coordinates use meters, x right and y down. Convert placement centers and explicit approaches with the same plan-to-world transform used by the associated space. [Furnishing placement](#furnishing-placement) defines the room-relative option and asset alignment.
 - The furnishing layout places every object explicitly, including plants. The separate appearance file applies color presets to surfaces.

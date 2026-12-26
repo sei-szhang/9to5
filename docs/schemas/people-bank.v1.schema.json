@@ -2,12 +2,21 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "9to5 people-bank version 1",
   "type": "object",
+  "x-uses": [
+    "9to5-audio-bank"
+  ],
   "properties": {
     "format": {
       "const": "9to5-people-bank"
     },
     "version": {
       "const": 1
+    },
+    "simplename": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "The element's short name: what its tab is called in the World Editor."
     },
     "id": {
       "type": "string",
@@ -43,7 +52,7 @@
           },
           "socialCapital": {
             "type": "object",
-            "description": "Preset ranges for everyone of this type. A person's own ranges win, axis by axis. Without it, a type with capital or capitals takes default ranges.",
+            "description": "Preset ranges for everyone of this type. Without it, a type with capital or capitals takes default ranges.",
             "properties": {
               "skill": {
                 "$ref": "#/$defs/socialRanges"
@@ -139,43 +148,40 @@
                 "type": "string",
                 "pattern": "^#[0-9a-fA-F]{6}$"
               },
-              "face": {
+              "top": {
                 "enum": [
-                  "sad",
-                  "neutral",
-                  "happy"
+                  "t-shirt",
+                  "long-shirt",
+                  "suit",
+                  "hoodie",
+                  "sleeveless",
+                  "dress"
                 ]
               },
-              "top": {"enum": ["t-shirt", "long-shirt", "suit", "hoodie", "sleeveless", "dress"]},
-              "bottom": {"enum": ["pants", "shorts", "skirt", "long-skirt"]},
-              "bottomColor": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
+              "bottom": {
+                "enum": [
+                  "pants",
+                  "shorts",
+                  "skirt",
+                  "long-skirt"
+                ]
+              },
+              "bottomColor": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
               "gender": {
-                "enum": ["female", "male", "neutral"],
+                "enum": [
+                  "female",
+                  "male",
+                  "neutral"
+                ],
                 "description": "Which greeting voices are theirs; \"neutral\" when left out, which allows all."
               },
               "voice": {
                 "type": "string",
                 "minLength": 1,
                 "description": "Greeting voice: \"random\" (any of the gender's voices each time, also when left out) or a voice clip id, built in or of the audio bank. Built-in female: game-hello-soft-f, -flat-f, -surprise-f, -energy-f. Male: game-hello-rough-m, -cheery-m, -vibrant-m, -profound-m. A neutral person may have any of them."
-              }
-            },
-            "additionalProperties": false
-          },
-          "socialCapital": {
-            "type": "object",
-            "description": "Social capital preset ranges. Without an LLM, 'Test social interaction' rolls each award from them; with an LLM they tell the scorer how this person leans. A missing axis uses -1..1.",
-            "properties": {
-              "skill": {
-                "$ref": "#/$defs/socialRanges"
-              },
-              "vibe": {
-                "$ref": "#/$defs/socialRanges"
-              },
-              "power": {
-                "$ref": "#/$defs/socialRanges"
-              },
-              "rules": {
-                "$ref": "#/$defs/socialRanges"
               }
             },
             "additionalProperties": false
@@ -200,6 +206,7 @@
   "required": [
     "format",
     "version",
+    "simplename",
     "id",
     "personalities",
     "people"

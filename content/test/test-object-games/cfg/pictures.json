@@ -1,6 +1,7 @@
 {
   "format": "9to5-picture-layout",
   "version": 1,
+  "simplename": "Pictures",
   "id": "test-object-games-pictures",
   "buildingId": "fb-full-world-test",
   "desktopImageId": "company-logo",

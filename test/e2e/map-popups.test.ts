@@ -64,7 +64,7 @@ describe("map info popups", () => {
   it("shows a locked door's state once the player has met it", () => {
     const g = new Playtest(testWorld("test-locked-doors"), { dayLengthMinutes: 60 });
     const door = g.models.get(F1).doors.find((d) => d.id === "f1-door-office-east")!;
-    const locked = "East office 102 is locked until Mon 9:20 AM.";
+    const locked = "102 · East Office is locked until Mon 9:20 AM.";
     expect(tap(g, F1, door.position)!.lines).not.toContain(locked);
     g.walkToRoom(F1, "f1-office-east");
     const info = tap(g, F1, door.position)!;

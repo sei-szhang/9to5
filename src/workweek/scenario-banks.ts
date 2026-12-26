@@ -20,7 +20,7 @@ export function forScenario(
 ): WorldFiles {
   if (!scenario) return files;
   const keep = usedBy(scenario.id);
-  const { dialogueBank, socialQuestionBank, setup, pictures, endings } = files;
+  const { dialogueBank, questionBank, setup, pictures, endings } = files;
   const ownDays = <T extends { readonly days: readonly Scoped[] }>(x: T): T => ({
     ...x,
     days: x.days.filter(keep),
@@ -30,11 +30,11 @@ export function forScenario(
     dialogueBank: {
       ...dialogueBank,
       linePools: dialogueBank.linePools.filter(keep),
-      prompts: dialogueBank.prompts.filter(keep),
     },
-    socialQuestionBank: socialQuestionBank && {
-      ...socialQuestionBank,
-      questions: socialQuestionBank.questions.filter(keep),
+    questionBank: {
+      ...questionBank,
+      reputation: questionBank.reputation.filter(keep),
+      social: questionBank.social.filter(keep),
     },
     setup: {
       ...setup,
@@ -55,13 +55,13 @@ export function forScenario(
 type Named = readonly [file: string | undefined, id: string, entry: Scoped];
 
 function namedEntries(files: WorldFiles): Named[] {
-  const { setup, pictures, endings, dialogueBank, socialQuestionBank } = files;
+  const { setup, pictures, endings, dialogueBank, questionBank } = files;
   const paths = setup.files;
   const of = (file: string | undefined, list: readonly (Scoped & { readonly id: string })[]) =>
     list.map((e): Named => [file, e.id, e]);
   return [
-    ...of(paths.dialogueBank, [...dialogueBank.linePools, ...dialogueBank.prompts]),
-    ...of(paths.socialQuestionBank, socialQuestionBank?.questions ?? []),
+    ...of(paths.dialogueBank, dialogueBank.linePools),
+    ...of(paths.questionBank, [...questionBank.reputation, ...questionBank.social]),
     ...of(paths.pictures, pictures?.pictures ?? []),
     ...of(paths.endings, [...(endings?.headlines ?? []), ...(endings?.lines ?? [])]),
     ...setup.npcPlacements.flatMap((c) => c.days.map((d): Named => [paths.setup, c.id, d])),
@@ -69,8 +69,18 @@ function namedEntries(files: WorldFiles): Named[] {
       t.days.map((d): Named => [paths.setup, t.placementId, d]),
     ),
     ...(setup.minigameText ?? []).map((t): Named => [paths.setup, t.gameType, t]),
+    ...ownParts(paths.access, files.access),
+    ...ownParts(paths.playerSchedule, files.playerSchedule),
   ];
 }
+
+/** The scenario ids an element holds parts for. */
+const ownParts = (file: string | undefined, doc: object | undefined): Named[] =>
+  Object.keys((doc as { scenarios?: object } | undefined)?.scenarios ?? {}).map((name): Named => [
+    file,
+    name,
+    { scenarios: [name] },
+  ]);
 
 /** Entries that name a scenario the world does not have. */
 export function checkScenarioNames(

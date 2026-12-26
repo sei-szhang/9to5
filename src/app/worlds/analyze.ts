@@ -71,7 +71,7 @@ export const ELEMENTS: readonly {
   {
     id: "dialogue",
     label: "Dialogue",
-    formats: ["9to5-dialogue-bank", "9to5-social-question-bank"],
+    formats: ["9to5-dialogue-bank", "9to5-question-bank"],
   },
   { id: "tasks", label: "Tasks", formats: ["9to5-task-bank"] },
   {
@@ -184,7 +184,7 @@ type LibKey =
   | "audioBank"
   | "peopleBank"
   | "dialogueBank"
-  | "socialQuestionBank"
+  | "questionBank"
   | "triviaBank"
   | "taskBank"
   | "scheduleBank"
@@ -212,7 +212,7 @@ const ELEMENT_FILES: Readonly<
     ["finishes", "pictures"],
   ],
   people: [["peopleBank"], []],
-  dialogue: [["dialogueBank", "socialQuestionBank"], []],
+  dialogue: [["dialogueBank", "questionBank"], []],
   tasks: [["taskBank"], []],
   schedule: [["scheduleBank"], ["playerSchedule"]],
   rules: [[], ["rules", "access", "endings", "collectibles", "perks"]],
@@ -247,7 +247,7 @@ const LIB_KEY: Readonly<Record<string, LibKey>> = {
   "9to5-audio-bank": "audioBank",
   "9to5-people-bank": "peopleBank",
   "9to5-dialogue-bank": "dialogueBank",
-  "9to5-social-question-bank": "socialQuestionBank",
+  "9to5-question-bank": "questionBank",
   "9to5-task-bank": "taskBank",
   "9to5-schedule-bank": "scheduleBank",
   "9to5-trivia-bank": "triviaBank",
@@ -443,7 +443,7 @@ const BANK_FORMATS: ReadonlySet<string> = new Set([
   "9to5-decoration-bank",
   "9to5-people-bank",
   "9to5-dialogue-bank",
-  "9to5-social-question-bank",
+  "9to5-question-bank",
   "9to5-task-bank",
   "9to5-schedule-bank",
   "9to5-trivia-bank",

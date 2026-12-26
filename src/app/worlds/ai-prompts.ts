@@ -18,8 +18,8 @@ export const RULES: Readonly<Partial<Record<string, readonly string[]>>> = {
     'Walls run unbroken across doors. A door\'s "at" is on a wall and an "opening" is on the edge two spaces share. Each connects exactly the two spaces it touches, or one space and "outside" through an exterior wall.',
     "Spaces do not overlap each other or a void.",
     "Ids are unique. Each floor and everything on it starts with that floor's f<number>- prefix, stairs and elevators with the first floor they serve, the building with fb-.",
-    'A space "name" is unique on its floor and includes the room number in its "label".',
-    'Give each room a "label" (its number, else its name): the sign beside its door.',
+    'Floors and spaces have a "label" (room number, else name) and may add a "description" that does not repeat it.',
+    'Title case them and the building\'s "name"; no floor has two spaces alike.',
     'An "elevator-door" joins the car (the space holding the elevator stop) to a space on the same floor.',
     'A stairs stop is inside a space of "type" "stair". The game draws the steps.',
     "Every space is reachable from a start with all doors open. Locks do not go in the blueprint; the Access element of the Manifest has them.",
@@ -28,7 +28,9 @@ export const RULES: Readonly<Partial<Record<string, readonly string[]>>> = {
     "Use only model files the current bank already names; do not invent asset paths.",
   ],
   "9to5-people-bank": ['In every range "min" is not above "max".'],
-  "9to5-dialogue-bank": ['In each answer the reward and penalty "percent" add up to 100.'],
+  "9to5-question-bank": [
+    'In each "reputation" answer the reward and penalty "percent" add up to 100.',
+  ],
   "9to5-task-bank": [
     'A pool has at least as many items as the task draws. "requires" makes no circle and is never used on a meeting task; a required task is offered before the one that waits for it.',
     // The levels are built into the game (SCR-760), so an AI spends nothing on them.

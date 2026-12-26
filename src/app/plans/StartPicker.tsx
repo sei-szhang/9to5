@@ -22,9 +22,9 @@ export function StartPicker(props: {
   const rows = props.plan.floors.flatMap((f) =>
     f.spaces.map((s) => ({
       floorId: f.id,
-      floorName: f.name,
+      floorName: f.label,
       s,
-      text: [f.id, f.name, s.id, s.kind, s.label, s.name, s.type].join(" ").toLowerCase(),
+      text: [f.id, f.label, s.id, s.kind, s.label, s.description, s.type].join(" ").toLowerCase(),
     })),
   );
   const words = filter.toLowerCase().split(/\s+/).filter(Boolean);
@@ -69,8 +69,8 @@ export function StartPicker(props: {
                   <td>{r.floorName}</td>
                   <td>{r.s.id}</td>
                   <td>{r.s.kind}</td>
-                  <td>{r.s.label ?? ""}</td>
-                  <td>{r.s.name}</td>
+                  <td>{r.s.label}</td>
+                  <td>{r.s.description}</td>
                 </tr>
               );
             })}

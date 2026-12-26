@@ -1,6 +1,7 @@
 {
   "format": "9to5-puzzle-bank",
   "version": 1,
+  "simplename": "Meeting Memory",
   "id": "shared-meeting-memory",
   "gameType": "meeting-memory",
   "puzzles": [

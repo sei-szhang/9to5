@@ -5,7 +5,8 @@
  */
 const TEMPLATE = `{
   "format": "9to5-blueprint",
-  "version": 2,
+  "version": 3,
+  "simplename": "Blueprint",
   "building": {
     "id": "fb-new-world",
     "name": "__NAME__",
@@ -19,7 +20,7 @@ const TEMPLATE = `{
   "floors": [
     {
       "id": "f1-floor",
-      "name": "Floor 1",
+      "label": "Floor 1",
       "level": 1,
       "walls": [
         {
@@ -67,7 +68,7 @@ const TEMPLATE = `{
         {
           "id": "f1-lobby",
           "kind": "lobby",
-          "name": "Lobby",
+          "label": "Lobby",
           "type": "lobby",
           "polygon": [
             [
@@ -91,7 +92,7 @@ const TEMPLATE = `{
         {
           "id": "f1-office",
           "kind": "room",
-          "name": "Office",
+          "label": "Office",
           "type": "office",
           "polygon": [
             [

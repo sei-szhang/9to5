@@ -7,8 +7,10 @@
     "9to5-blueprint",
     "9to5-people-bank",
     "9to5-dialogue-bank",
+    "9to5-question-bank",
     "9to5-task-bank",
-    "9to5-furnishing-layout"
+    "9to5-furnishing-layout",
+    "9to5-player-schedule-setup"
   ],
   "properties": {
     "format": {
@@ -16,6 +18,12 @@
     },
     "version": {
       "const": 3
+    },
+    "simplename": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "The element's short name: what its tab is called in the World Editor."
     },
     "id": {
       "type": "string",
@@ -656,6 +664,7 @@
   "required": [
     "format",
     "version",
+    "simplename",
     "id",
     "buildingId",
     "npcPlacements",

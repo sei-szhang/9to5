@@ -281,12 +281,6 @@ export interface SocialQuestion {
   readonly seconds?: number;
 }
 
-/** `9to5-social-question-bank` (SCR-160). */
-export interface SocialQuestionBank {
-  readonly format: "9to5-social-question-bank";
-  readonly questions: readonly SocialQuestion[];
-}
-
 /** Used when a world has no social question bank. */
 export const DEFAULT_SOCIAL_QUESTION: SocialQuestion = {
   id: "default",

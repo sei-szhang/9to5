@@ -26,15 +26,6 @@ describe("Validate JSON against the schema", () => {
     expect(checked).toBeGreaterThan(20);
   });
 
-  it("says nothing about a character file that still names a face (SCR-1470)", () => {
-    const doc = {
-      format: "9to5-characters",
-      version: 2,
-      characters: [{ id: "a", firstName: "Ada", person: { face: "sad" } }],
-    };
-    expect(validateFile("characters.json", JSON.stringify(doc)).problems).toEqual([]);
-  });
-
   it("says where a problem is and how to fix it", () => {
     const bank = preset("lib/task-bank.json") as { tasks: Record<string, unknown>[] };
     const task = bank.tasks[0]!;
@@ -51,7 +42,7 @@ describe("Validate JSON against the schema", () => {
   it("explains an old version and a file of the wrong kind", () => {
     const plan = { ...preset("bp/blueprint.json"), version: 1 };
     const old = problems(plan, "9to5-blueprint");
-    expect(old).toContain('set "version" to 2');
+    expect(old).toContain('set "version" to 3');
     expect(old).not.toContain("version (line");
     expect(problems({ ...plan, format: "9to5-floorplan" }, "9to5-blueprint")).toContain(
       "now called the blueprint",

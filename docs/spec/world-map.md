@@ -40,7 +40,7 @@ flowchart TD
     people[People]:::library
     trivia[Trivia]:::library
     puzzles[Minigames]:::library
-    social[Social]:::library
+    questions[Questions]:::library
   end
   blueprint[Blueprint]:::blueprint
   scenarios --> characters
@@ -59,7 +59,7 @@ flowchart TD
   sounds --> blueprint
   scenarios --> endings
   endings --> tasks
-  endings --> dialogue
+  endings --> questions
   endings --> collectibles
   scenarios --> collectibles
   scenarios --> perks
@@ -69,8 +69,10 @@ flowchart TD
   scenarios --> tasks
   npcs --> people
   npcs --> dialogue
+  npcs --> questions
   npcs --> tasks
   npcs --> layout
+  npcs --> schedule
   npcs --> blueprint
   layout --> assets
   layout --> blueprint
@@ -82,10 +84,14 @@ flowchart TD
   access --> blueprint
   access --> tasks
   dialogue --> people
-  dialogue --> blueprint
-  dialogue --> pictures
+  questions --> blueprint
+  questions --> people
+  questions --> dialogue
+  questions --> pictures
+  people --> audio
+  characters --> audio
   events --> tasks
-  events --> dialogue
+  events --> questions
   tasks --> trivia
   tasks --> puzzles
   tasks -.-> npcs
@@ -97,14 +103,13 @@ flowchart TD
 ```
 
 The dotted arrow is for talk and fetch tasks, which name people, rooms and objects by keys that
-**NPCs** sets. **Social** has no arrows: it only supplies the questions for the social test
-used without an AI.
+**NPCs** sets.
 
 **NPCs**, **Schedule**, **Endings** and **Scenarios** name tasks, so their **Dependencies**
 buttons also open the **Trivia** and **Minigames** that those tasks play.
 
 **Scenarios** (a Manifest element) picks the Manifest elements and a start room. In the editor, the **Dependencies** buttons next
-to **Validate JSON** open whatever the current element uses, in tab order. **↗** marks a button that
+to **Validate JSON** open whatever the current element uses, and whatever uses it, in tab order. **↗** marks a button that
 goes to another section.
 
 ## Blueprint and package
@@ -141,8 +146,8 @@ goes to another section.
 | Images | `lib/image-bank.json`, `lib/images/*` (optional) | Pictures for walls and floors: SVG text or files (**Preview** sub-tab) |
 | Audio | `lib/audio-bank.json`, `lib/audio/*` (optional) | Music, sound effects and voices (**Preview** and **Create from AI** sub-tabs) |
 | People | `lib/people-bank.json` | NPCs: name, title, personality and looks |
-| Dialogue | `lib/dialogue-bank.json` | What NPCs say, and work-talk answers and what they unlock |
-| Social | `lib/social-question-bank.json` (optional) | Questions for "Test social interaction" without AI |
+| Dialogue | `lib/dialogue-bank.json` | What NPCs say: greetings and small talk |
+| Questions | `lib/question-bank.json` | Work talk (answers change Reputation and can unlock things) and social questions |
 | Events | `lib/schedule-bank.json` | Email texts and meeting templates |
 | Tasks | `lib/task-bank.json` | Tasks and epics: type, difficulty, rewards, timing, unlocks, which tasks come first and where one is played |
 | Trivia | `lib/trivia-bank.json` | Multiple-choice questions |

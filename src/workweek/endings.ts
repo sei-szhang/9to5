@@ -106,7 +106,7 @@ export function checkEndings(files: WorldFiles): WorldProblem[] {
     tasks: new Set(files.taskBank.tasks.map((t) => t.id)),
     epics: new Set((files.taskBank.epics ?? []).map((e) => e.id)),
     sets: new Set((files.collectibles?.sets ?? []).map((s) => s.id)),
-    prompts: new Map(files.dialogueBank.prompts.map((p) => [p.id, p])),
+    prompts: new Map(files.questionBank.reputation.map((p) => [p.id, p])),
   };
   const seen = new Set<string>();
   for (const part of [...config.headlines, ...config.lines]) {

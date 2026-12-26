@@ -86,7 +86,7 @@ export abstract class RunSocial extends RunState {
     const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
     const person = this.files.peopleBank.people.find((p) => p.id === c?.personId);
     const type = this.files.peopleBank.personalities.find((x) => x.id === person?.personalityId);
-    return { person, preset: socialPreset(person, type, byResult) };
+    return { person, preset: socialPreset(type, byResult) };
   }
 
   /**
@@ -102,10 +102,7 @@ export abstract class RunSocial extends RunState {
    * with them is scored in (SCR-873).
    */
   socialSpan(npcId: string): Record<SocialAxis, SocialRange> {
-    const pool = socialQuestionsFor(
-      this.files.socialQuestionBank?.questions ?? [],
-      this.socialOf(npcId).person,
-    );
+    const pool = socialQuestionsFor(this.files.questionBank.social, this.socialOf(npcId).person);
     const kinds = new Set(pool.map(hasResults));
     if (kinds.size === 0) kinds.add(false);
     return spanOf([...kinds].map((byResult) => this.socialRanges(npcId, byResult)));
@@ -114,7 +111,7 @@ export abstract class RunSocial extends RunState {
   /** What the NPC said to the player's latest answer, if the bank gives that answer a reply. */
   socialReply(npcId: string): string | undefined {
     const last = this.socialAwards.findLast((a) => a.npcId === npcId && a.question)?.question;
-    return this.files.socialQuestionBank?.questions
+    return this.files.questionBank.social
       .find((q) => q.id === last?.id)
       ?.answers.find((a) => a.id === last?.answerId)?.reply;
   }
@@ -182,10 +179,7 @@ export abstract class RunSocial extends RunState {
     const n = this.socialCount(npcId);
     if (n >= this.socialCap) return undefined;
     return askSocialQuestion(
-      socialQuestionsFor(
-        this.files.socialQuestionBank?.questions ?? [],
-        this.socialOf(npcId).person,
-      ),
+      socialQuestionsFor(this.files.questionBank.social, this.socialOf(npcId).person),
       n,
       this.rng(`socialq:${npcId}`),
       this.rng(`socialmap:${npcId}:${String(n)}`),

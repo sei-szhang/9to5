@@ -1,6 +1,7 @@
 {
   "format": "9to5-people-bank",
   "version": 1,
+  "simplename": "People",
   "id": "fst-npcs",
   "personalities": [
     {
@@ -87,8 +88,7 @@
         "skinColor": "#c68642",
         "clothingColor": "#C46A39",
         "hair": true,
-        "hairColor": "#000000",
-        "face": "happy"
+        "hairColor": "#000000"
       }
     },
     {
@@ -105,8 +105,7 @@
         "skinColor": "#f1c9a5",
         "clothingColor": "#4C78B8",
         "hair": true,
-        "hairColor": "#d9b45a",
-        "face": "neutral"
+        "hairColor": "#d9b45a"
       }
     },
     {
@@ -121,8 +120,7 @@
         "skinColor": "#8d5524",
         "clothingColor": "#5B8C5A",
         "hair": true,
-        "hairColor": "#6b3e26",
-        "face": "happy"
+        "hairColor": "#6b3e26"
       }
     },
     {
@@ -139,8 +137,7 @@
         "skinColor": "#e0ac69",
         "clothingColor": "#8C5B9E",
         "hair": false,
-        "hairColor": "#2b1b12",
-        "face": "sad"
+        "hairColor": "#2b1b12"
       }
     },
     {
@@ -157,8 +154,7 @@
         "skinColor": "#c68642",
         "clothingColor": "#B84C5F",
         "hair": true,
-        "hairColor": "#000000",
-        "face": "happy"
+        "hairColor": "#000000"
       }
     },
     {
@@ -175,8 +171,7 @@
         "skinColor": "#f1c9a5",
         "clothingColor": "#3F8F8A",
         "hair": true,
-        "hairColor": "#d9b45a",
-        "face": "neutral"
+        "hairColor": "#d9b45a"
       }
     },
     {
@@ -193,8 +188,7 @@
         "skinColor": "#8d5524",
         "clothingColor": "#A67C2E",
         "hair": true,
-        "hairColor": "#6b3e26",
-        "face": "happy"
+        "hairColor": "#6b3e26"
       }
     },
     {
@@ -211,8 +205,7 @@
         "skinColor": "#e0ac69",
         "clothingColor": "#6B6FB5",
         "hair": true,
-        "hairColor": "#2b1b12",
-        "face": "sad"
+        "hairColor": "#2b1b12"
       }
     },
     {
@@ -227,8 +220,7 @@
         "skinColor": "#c68642",
         "clothingColor": "#C2577A",
         "hair": false,
-        "hairColor": "#000000",
-        "face": "happy"
+        "hairColor": "#000000"
       }
     },
     {
@@ -245,8 +237,7 @@
         "skinColor": "#f1c9a5",
         "clothingColor": "#557A95",
         "hair": true,
-        "hairColor": "#d9b45a",
-        "face": "neutral"
+        "hairColor": "#d9b45a"
       }
     }
   ]

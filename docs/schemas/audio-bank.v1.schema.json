@@ -9,6 +9,12 @@
     "version": {
       "const": 1
     },
+    "simplename": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "The element's short name: what its tab is called in the World Editor."
+    },
     "id": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
@@ -66,6 +72,7 @@
   "required": [
     "format",
     "version",
+    "simplename",
     "id",
     "clips"
   ],

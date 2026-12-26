@@ -245,7 +245,6 @@ function checkFloor(floor: PlanFloor, out: Out): void {
       );
   const labels = new Map<string, string>();
   for (const s of floor.spaces) {
-    if (s.label === undefined) continue;
     const other = labels.get(s.label);
     if (other)
       out.push(

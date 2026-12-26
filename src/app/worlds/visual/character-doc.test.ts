@@ -33,8 +33,6 @@ describe("the visual character editor's edits (SCR-700)", () => {
 
   it("sets looks and leaves neutral adjustments out", () => {
     expect(withLook(first, "top", "suit").person).toEqual({ top: "suit" });
-    const old = { ...doc, characters: [{ ...first, person: { top: "suit", face: "sad" } }] };
-    expect(parseCharactersDoc(toText(old))?.characters[0]?.person).toEqual({ top: "suit" });
     const strong = withAdjust(withAdjust(first, "reputation", 5), "vibe", -3);
     expect(strong.adjust).toEqual({ reputation: 5, social: { vibe: -3 } });
     expect(withAdjust(strong, "vibe", 0).adjust).toEqual({ reputation: 5 });

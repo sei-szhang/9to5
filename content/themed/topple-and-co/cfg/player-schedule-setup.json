@@ -1,6 +1,7 @@
 {
   "format": "9to5-player-schedule-setup",
   "version": 1,
+  "simplename": "Schedule",
   "id": "topple-and-co-schedule",
   "days": [
     {
@@ -381,5 +382,334 @@
         }
       ]
     }
-  ]
+  ],
+  "scenarios": {
+    "return-to-sender": {
+      "days": [
+        {
+          "day": "mon",
+          "emails": [
+            {
+              "id": "mail-mon-letter",
+              "emailId": "r-letter",
+              "at": "09:00",
+              "offers": [
+                {
+                  "id": "mon-r-read-letter",
+                  "taskId": "r-read-letter",
+                  "deadline": {
+                    "day": "mon",
+                    "at": "17:00"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mail-mon-winifred-why",
+              "emailId": "r-winifred-why",
+              "at": "09:00"
+            },
+            {
+              "id": "mail-mon-returns",
+              "emailId": "r-returns",
+              "at": "10:30",
+              "offers": [
+                {
+                  "id": "mon-r-returns-mail",
+                  "taskId": "r-returns-mail",
+                  "deadline": {
+                    "day": "mon",
+                    "at": "17:00"
+                  }
+                }
+              ]
+            }
+          ],
+          "meetingsToSelect": 0,
+          "meetingCandidates": []
+        },
+        {
+          "day": "tue",
+          "emails": [
+            {
+              "id": "mail-tue-tests",
+              "emailId": "r-tests",
+              "at": "09:00",
+              "offers": [
+                {
+                  "id": "tue-r-pull-results",
+                  "taskId": "r-pull-results",
+                  "deadline": {
+                    "day": "tue",
+                    "at": "17:00"
+                  }
+                },
+                {
+                  "id": "tue-r-whose-stitch",
+                  "taskId": "r-whose-stitch",
+                  "deadline": {
+                    "day": "tue",
+                    "at": "17:00"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mail-tue-times-tue",
+              "emailId": "r-times-tue",
+              "at": "09:00",
+              "offers": [
+                {
+                  "id": "tue-r-times-tue",
+                  "taskId": "r-times-tue",
+                  "deadline": {
+                    "day": "tue",
+                    "at": "17:00"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mail-tue-ask-paths",
+              "emailId": "r-ask-paths",
+              "at": "11:30",
+              "offers": [
+                {
+                  "id": "tue-r-mend-1",
+                  "taskId": "r-mend-1",
+                  "deadline": {
+                    "day": "wed",
+                    "at": "17:00"
+                  }
+                },
+                {
+                  "id": "tue-r-draw-1",
+                  "taskId": "r-draw-1",
+                  "deadline": {
+                    "day": "wed",
+                    "at": "17:00"
+                  }
+                },
+                {
+                  "id": "tue-r-win-1",
+                  "taskId": "r-win-1",
+                  "deadline": {
+                    "day": "wed",
+                    "at": "17:00"
+                  }
+                }
+              ]
+            }
+          ],
+          "meetingsToSelect": 0,
+          "meetingCandidates": []
+        },
+        {
+          "day": "wed",
+          "emails": [
+            {
+              "id": "mail-wed-ledger",
+              "emailId": "r-ledger",
+              "at": "09:00"
+            },
+            {
+              "id": "mail-wed-marcus-owns",
+              "emailId": "r-marcus-owns",
+              "at": "09:00",
+              "offers": [
+                {
+                  "id": "wed-r-order-form",
+                  "taskId": "r-order-form",
+                  "deadline": {
+                    "day": "wed",
+                    "at": "17:00"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mail-wed-invite-recall",
+              "emailId": "r-invite-recall",
+              "at": "09:00",
+              "meetingCandidateId": "wed-recall"
+            },
+            {
+              "id": "mail-wed-times-wed",
+              "emailId": "r-times-wed",
+              "at": "09:00",
+              "offers": [
+                {
+                  "id": "wed-r-times-wed",
+                  "taskId": "r-times-wed",
+                  "deadline": {
+                    "day": "wed",
+                    "at": "17:00"
+                  }
+                }
+              ]
+            }
+          ],
+          "meetingsToSelect": 1,
+          "meetingCandidates": [
+            {
+              "id": "wed-recall",
+              "meetingId": "r-recall",
+              "start": "14:00",
+              "end": "14:30",
+              "roomKey": "winifreds-office"
+            }
+          ]
+        },
+        {
+          "day": "thu",
+          "emails": [
+            {
+              "id": "mail-thu-labels",
+              "emailId": "r-labels",
+              "at": "09:00",
+              "offers": [
+                {
+                  "id": "thu-r-return-labels",
+                  "taskId": "r-return-labels",
+                  "deadline": {
+                    "day": "thu",
+                    "at": "17:00"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mail-thu-invite-relaunch",
+              "emailId": "r-invite-relaunch",
+              "at": "09:00",
+              "meetingCandidateId": "thu-relaunch"
+            },
+            {
+              "id": "mail-thu-path-ends",
+              "emailId": "r-path-ends",
+              "at": "09:00",
+              "offers": [
+                {
+                  "id": "thu-r-mend-3",
+                  "taskId": "r-mend-3",
+                  "deadline": {
+                    "day": "fri",
+                    "at": "17:00"
+                  }
+                },
+                {
+                  "id": "thu-r-draw-3",
+                  "taskId": "r-draw-3",
+                  "deadline": {
+                    "day": "fri",
+                    "at": "17:00"
+                  }
+                },
+                {
+                  "id": "thu-r-win-3",
+                  "taskId": "r-win-3",
+                  "deadline": {
+                    "day": "fri",
+                    "at": "17:00"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mail-thu-times-thu",
+              "emailId": "r-times-thu",
+              "at": "09:00",
+              "offers": [
+                {
+                  "id": "thu-r-times-thu",
+                  "taskId": "r-times-thu",
+                  "deadline": {
+                    "day": "thu",
+                    "at": "17:00"
+                  }
+                }
+              ]
+            }
+          ],
+          "meetingsToSelect": 1,
+          "meetingCandidates": [
+            {
+              "id": "thu-relaunch",
+              "meetingId": "r-relaunch",
+              "start": "15:00",
+              "end": "15:30",
+              "roomKey": "toybox"
+            }
+          ]
+        },
+        {
+          "day": "fri",
+          "emails": [
+            {
+              "id": "mail-fri-mending-day",
+              "emailId": "r-mending-day",
+              "at": "09:00",
+              "offers": [
+                {
+                  "id": "fri-r-party-plan",
+                  "taskId": "r-party-plan",
+                  "deadline": {
+                    "day": "fri",
+                    "at": "17:00"
+                  }
+                },
+                {
+                  "id": "fri-r-carry-ada",
+                  "taskId": "r-carry-ada",
+                  "deadline": {
+                    "day": "fri",
+                    "at": "17:00"
+                  }
+                },
+                {
+                  "id": "fri-r-the-cake",
+                  "taskId": "r-the-cake",
+                  "deadline": {
+                    "day": "fri",
+                    "at": "17:00"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "mail-fri-invite-mending",
+              "emailId": "r-invite-mending",
+              "at": "09:00",
+              "meetingCandidateId": "fri-mending"
+            },
+            {
+              "id": "mail-fri-times-fri",
+              "emailId": "r-times-fri",
+              "at": "09:00",
+              "offers": [
+                {
+                  "id": "fri-r-times-fri",
+                  "taskId": "r-times-fri",
+                  "deadline": {
+                    "day": "fri",
+                    "at": "17:00"
+                  }
+                }
+              ]
+            }
+          ],
+          "meetingsToSelect": 1,
+          "meetingCandidates": [
+            {
+              "id": "fri-mending",
+              "meetingId": "r-mending",
+              "start": "14:00",
+              "end": "15:00",
+              "roomKey": "showroom"
+            }
+          ]
+        }
+      ]
+    }
+  }
 }

@@ -1,6 +1,7 @@
 {
   "format": "9to5-gameplay-rules",
   "version": 1,
+  "simplename": "Rules",
   "id": "fst-rules",
   "clock": {
     "dayStart": "09:00",

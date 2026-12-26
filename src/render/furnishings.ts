@@ -1,5 +1,6 @@
 import type { FloorModel } from "../world";
 import type { PictureVisual } from "./pictures";
+import type { SignColors } from "./plaques";
 import * as THREE from "three";
 import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { offlineGltfLoader } from "./gltf";
@@ -70,6 +71,8 @@ export interface SurfaceFinishes {
   /** Door leaf colors by door id, and the color of every other door (SCR-975). */
   readonly doors?: ReadonlyMap<string, string>;
   readonly defaultDoor?: string | undefined;
+  /** Colors of the wall signs, one set for the building. */
+  readonly signs?: SignColors | undefined;
   /** Windows to draw on the floor (SCR-180); none when unset. */
   readonly windows?: WindowConfig;
 }

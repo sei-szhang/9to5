@@ -4,7 +4,7 @@
   "type": "object",
   "x-uses": [
     "9to5-task-bank",
-    "9to5-dialogue-bank",
+    "9to5-question-bank",
     "9to5-collectibles"
   ],
   "properties": {
@@ -13,6 +13,12 @@
     },
     "version": {
       "const": 1
+    },
+    "simplename": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "The element's short name: what its tab is called in the World Editor."
     },
     "id": {
       "type": "string",
@@ -112,6 +118,7 @@
   "required": [
     "format",
     "version",
+    "simplename",
     "id",
     "headlines",
     "lines"

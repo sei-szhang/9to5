@@ -104,16 +104,15 @@ export function typeRanges(
   return Object.fromEntries(axes.map((a) => [a, ranges]));
 }
 
-/** The person's preset ranges per axis: their own where given, else their personality's. */
+/** The preset ranges per axis of everyone of a personality. */
 export function socialPreset(
-  person: Person | undefined,
   personality: Personality | undefined,
   byResult = false,
 ): Partial<SocialRanges> {
   const out: Partial<Record<SocialAxis, SocialRanges[SocialAxis]>> = {};
   const type = typeRanges(personality, byResult);
   for (const a of SOCIAL_AXES) {
-    const rs = person?.socialCapital?.[a] ?? type?.[a];
+    const rs = type?.[a];
     if (rs) out[a] = rs;
   }
   return out;

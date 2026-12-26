@@ -1,6 +1,7 @@
 {
   "format": "9to5-player-schedule-setup",
   "version": 1,
+  "simplename": "Schedule",
   "id": "test-fetch-tasks-schedule",
   "days": [
     {

@@ -1,4 +1,5 @@
 import type { Blueprint } from "../plan";
+import { roomLine } from "../world";
 import { deadlineMinute, formatDeadline } from "./time";
 import type { AccessConfig, DayTime, WorldFiles } from "./types";
 
@@ -61,13 +62,13 @@ export type AccessStatus = "locked" | "unlocked";
 export function accessNames(plan: Blueprint): Map<string, string> {
   const out = new Map<string, string>();
   for (const f of plan.floors) {
-    out.set(f.id, f.name);
+    out.set(f.id, f.label);
     for (const c of f.connections) {
       const ends = c.connects.flatMap((id) => f.spaces.find((s) => s.id === id) ?? []);
       const rooms = ends.filter((s) => s.kind === "room");
       // Between two rooms the second one is meant: connections are written from the way in.
       const named = rooms[rooms.length - 1] ?? ends[ends.length - 1];
-      out.set(c.id, named?.name ?? "This door");
+      out.set(c.id, named ? roomLine(named.label, named.description) : "This door");
     }
   }
   return out;
@@ -86,7 +87,7 @@ export class AccessState {
     private readonly config: AccessConfig | undefined,
     bank: Pick<WorldFiles["taskBank"], "tasks" | "epics">,
     private readonly names: ReadonlyMap<string, string> = new Map(),
-    prompts: WorldFiles["dialogueBank"]["prompts"] = [],
+    prompts: WorldFiles["questionBank"]["reputation"] = [],
     private readonly offers: ReadonlyMap<string, FirstOffer> = new Map(),
   ) {
     for (const d of config?.doors ?? [])

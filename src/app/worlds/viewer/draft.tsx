@@ -1,5 +1,5 @@
 import { layoutFiles, type WorldSummary } from "../analyze";
-import { PUZZLE_BANK, byGame, dependenciesOf, peekFormat, tabLabels } from "../formats";
+import { FORMATS, PUZZLE_BANK, byGame, dependenciesOf, peekFormat, tabLabels } from "../formats";
 import { type JSX } from "preact";
 import { type WorldFolder, withSongs } from "../bundled";
 import { useEffect, useMemo, useState } from "preact/hooks";
@@ -41,15 +41,25 @@ export interface Picked {
   readonly library?: string;
 }
 
-/** The world's files that `name` uses, in tab order, for its "Dependencies" buttons. */
+/**
+ * The world's files that `name` uses and then the ones that use it, each in tab order, for its
+ * "Dependencies" and "Used by" buttons.
+ */
 export function linksOf(d: Draft, name: string): readonly Link[] {
+  const format = d.formatOfName(name) ?? "";
+  const uses = dependenciesOf(format);
+  const users = FORMATS.map((f) => f.format).filter((f) => dependenciesOf(f).includes(format));
+  return [...linksTo(d, uses), ...linksTo(d, users).map((l) => ({ ...l, back: true }))];
+}
+
+/** The world's files of the formats `wanted`, in tab order. */
+function linksTo(d: Draft, wanted: readonly string[]): Link[] {
   const formatOfFile = d.formatOfName;
-  const uses = dependenciesOf(formatOfFile(name) ?? "");
   // In the order of the tabs: the sections, then each section's sub-tabs.
   return SECTIONS.flatMap((section) => {
     const { files, games } = tabOrder(d.groups[section], formatOfFile, (n) => d.texts.get(n));
     const links = files
-      .filter((n) => uses.includes(formatOfFile(n) ?? ""))
+      .filter((n) => wanted.includes(formatOfFile(n) ?? ""))
       .map((n) => ({
         name: n,
         section,
@@ -57,7 +67,7 @@ export function linksOf(d: Draft, name: string): readonly Link[] {
       }));
     // The banks of the games are one element, so one button, where their one tab is.
     const first = games[0];
-    if (first !== undefined && uses.includes(PUZZLE_BANK))
+    if (first !== undefined && wanted.includes(PUZZLE_BANK))
       links.push({ name: first, section, label: "Minigames" });
     return links;
   });

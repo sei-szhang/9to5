@@ -1,6 +1,7 @@
 {
   "format": "9to5-furnishing-layout",
   "version": 2,
+  "simplename": "Furnishings",
   "id": "topple-and-co-layout",
   "buildingId": "fb-topple-and-co",
   "placements": [

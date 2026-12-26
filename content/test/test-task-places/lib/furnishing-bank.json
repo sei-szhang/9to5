@@ -1,6 +1,7 @@
 {
   "format": "9to5-furnishing-bank",
   "version": 2,
+  "simplename": "Assets",
   "id": "fst-furnishings",
   "definitions": [
     {

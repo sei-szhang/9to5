@@ -174,7 +174,7 @@ describe("a missed unlock (SCR-330)", () => {
       return run;
     };
     const missed = play(false);
-    expect(missed.epics()[0]).toMatchObject({ done: 1, stillLocked: ["Supply storage 108"] });
+    expect(missed.epics()[0]).toMatchObject({ done: 1, stillLocked: ["108 · Supply Storage"] });
     expect(missed.canAccept("mon-parcel")).toBe(true);
     expect(play(true).epics()[0]).toMatchObject({ done: 1, stillLocked: [] });
   });

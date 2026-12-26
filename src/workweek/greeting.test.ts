@@ -81,7 +81,6 @@ describe("greetings say the first name (SCR-852)", () => {
       {
         format: "9to5-dialogue-bank",
         linePools: [pool("greeting", "Hello.", "Hi, Juno."), pool("ambient", "Hm.")],
-        prompts: [],
       },
       "Juno",
     );

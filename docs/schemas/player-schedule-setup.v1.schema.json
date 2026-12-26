@@ -2,13 +2,23 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "9to5 player-schedule-setup version 1",
   "type": "object",
-  "x-uses": ["9to5-schedule-bank", "9to5-task-bank", "9to5-setup"],
+  "x-uses": [
+    "9to5-schedule-bank",
+    "9to5-task-bank",
+    "9to5-setup"
+  ],
   "properties": {
     "format": {
       "const": "9to5-player-schedule-setup"
     },
     "version": {
       "const": 1
+    },
+    "simplename": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "The element's short name: what its tab is called in the World Editor."
     },
     "id": {
       "type": "string",
@@ -162,11 +172,174 @@
       },
       "minItems": 1,
       "maxItems": 5
+    },
+    "scenarios": {
+      "type": "object",
+      "description": "What one scenario has of its own, by scenario id: each field named here replaces the file's own for that scenario.",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "day": {
+                  "enum": [
+                    "mon",
+                    "tue",
+                    "wed",
+                    "thu",
+                    "fri"
+                  ]
+                },
+                "emails": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                      },
+                      "emailId": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                      },
+                      "at": {
+                        "type": "string",
+                        "pattern": "^(?:0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$"
+                      },
+                      "offers": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                            },
+                            "taskId": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                            },
+                            "deadline": {
+                              "type": "object",
+                              "properties": {
+                                "day": {
+                                  "enum": [
+                                    "mon",
+                                    "tue",
+                                    "wed",
+                                    "thu",
+                                    "fri"
+                                  ]
+                                },
+                                "at": {
+                                  "type": "string",
+                                  "pattern": "^(?:0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$"
+                                }
+                              },
+                              "required": [
+                                "day",
+                                "at"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "taskId",
+                            "deadline"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "minItems": 1
+                      },
+                      "meetingCandidateId": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "emailId",
+                      "at"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 0
+                },
+                "meetingsToSelect": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "meetingCandidates": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                      },
+                      "meetingId": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                      },
+                      "start": {
+                        "type": "string",
+                        "pattern": "^(?:0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$"
+                      },
+                      "end": {
+                        "type": "string",
+                        "pattern": "^(?:0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$"
+                      },
+                      "roomKey": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                      },
+                      "appearsAt": {
+                        "description": "Only for a meeting that no email and no NPC offers: the time on its day when the game sends its Inbox invitation (from 09:00, before start). Left out, it is sent at 09:00.",
+                        "type": "string",
+                        "pattern": "^(?:0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "meetingId",
+                      "start",
+                      "end",
+                      "roomKey"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 0
+                }
+              },
+              "required": [
+                "day",
+                "emails",
+                "meetingsToSelect",
+                "meetingCandidates"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 5
+          }
+        },
+        "additionalProperties": false
+      }
     }
   },
   "required": [
     "format",
     "version",
+    "simplename",
     "id",
     "days"
   ],

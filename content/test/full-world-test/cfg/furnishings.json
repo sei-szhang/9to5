@@ -1,6 +1,7 @@
 {
   "format": "9to5-furnishing-layout",
   "version": 2,
+  "simplename": "Furnishings",
   "id": "fst-layout",
   "buildingId": "fb-full-world-test",
   "placements": [

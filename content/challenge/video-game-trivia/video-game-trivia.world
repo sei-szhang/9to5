@@ -1,6 +1,7 @@
 {
   "format": "9to5-world",
   "version": 3,
+  "simplename": "Package",
   "name": "Video Game Trivia Challenge",
   "description": "Four halls of video game questions around one crossroads. Every miss counts.",
   "author": "9to5 project",
@@ -17,7 +18,8 @@
     "dialogueBank": "lib/dialogue-bank.json",
     "triviaBank": "lib/trivia-bank.json",
     "taskBank": "lib/task-bank.json",
-    "scheduleBank": "lib/schedule-bank.json"
+    "scheduleBank": "lib/schedule-bank.json",
+    "questionBank": "lib/question-bank.json"
   },
   "scenarios": "cfg/scenarios.json",
   "characters": "cfg/characters.json"

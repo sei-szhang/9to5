@@ -26,6 +26,8 @@ export interface Link {
   readonly name: string;
   readonly label: string;
   readonly section: Section;
+  /** True for an element that uses the current one, rather than one the current one uses. */
+  readonly back?: boolean;
 }
 
 /** The GLB view of the Library's Assets tab: models, with the ones added and not saved yet (SCR-102). */

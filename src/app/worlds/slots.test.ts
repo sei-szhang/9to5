@@ -61,6 +61,7 @@ describe("files added in empty editor tabs (SCR-471)", () => {
     const solo = {
       format: "9to5-world",
       version: 3,
+      simplename: "Package",
       name: "Full World Test",
       blueprint: "bp/blueprint.json",
     };

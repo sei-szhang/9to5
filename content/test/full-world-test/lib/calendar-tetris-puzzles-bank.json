@@ -1,6 +1,7 @@
 {
   "format": "9to5-puzzle-bank",
   "version": 1,
+  "simplename": "Calendar Tetris",
   "id": "fst-calendar-tetris",
   "gameType": "calendar-tetris",
   "puzzles": [

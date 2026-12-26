@@ -147,7 +147,7 @@ export abstract class RunState {
       files.access,
       files.taskBank,
       names,
-      files.dialogueBank.prompts,
+      files.questionBank.reputation,
       firstOffers(files),
     );
     this.access.advance(this.now);

@@ -1,22 +1,24 @@
 {
   "format": "9to5-blueprint",
-  "version": 2,
+  "version": 3,
+  "simplename": "Blueprint",
   "building": {
     "id": "fb-full-world-test",
-    "name": "Full World Test office",
+    "name": "Full World Test Office",
     "units": "m",
     "scale": {
       "method": "dimension",
       "estimated": false,
       "notes": "Synthetic 36 m by 14 m test building, three floors (the top floor covers the north part only)."
     },
-    "wallHeightM": 3.0,
+    "wallHeightM": 3,
     "floorToFloorM": 3.6
   },
   "floors": [
     {
       "id": "f1-floor",
-      "name": "Floor 1",
+      "label": "Floor 1",
+      "description": "Welcome and Desks",
       "level": 1,
       "walls": [
         {
@@ -220,8 +222,8 @@
         {
           "id": "f1-office-west",
           "kind": "room",
-          "name": "West office 101",
           "label": "101",
+          "description": "West Office",
           "type": "office",
           "polygon": [
             [
@@ -245,8 +247,8 @@
         {
           "id": "f1-office-east",
           "kind": "room",
-          "name": "East office 102",
           "label": "102",
+          "description": "East Office",
           "type": "office",
           "polygon": [
             [
@@ -270,8 +272,8 @@
         {
           "id": "f1-team-room",
           "kind": "room",
-          "name": "Team office 103",
           "label": "103",
+          "description": "Team Office",
           "type": "office",
           "polygon": [
             [
@@ -295,8 +297,8 @@
         {
           "id": "f1-conference",
           "kind": "room",
-          "name": "Small conference room 104",
           "label": "104",
+          "description": "Small Conference Room",
           "type": "conference",
           "polygon": [
             [
@@ -320,8 +322,8 @@
         {
           "id": "f1-kitchen",
           "kind": "room",
-          "name": "Break room 105",
           "label": "105",
+          "description": "Break Room",
           "type": "kitchen",
           "polygon": [
             [
@@ -345,8 +347,8 @@
         {
           "id": "f1-restroom",
           "kind": "room",
-          "name": "Restroom 106",
           "label": "106",
+          "description": "Restroom",
           "type": "restroom",
           "polygon": [
             [
@@ -370,7 +372,7 @@
         {
           "id": "f1-corridor",
           "kind": "corridor",
-          "name": "Main corridor",
+          "label": "Main Corridor",
           "polygon": [
             [
               0,
@@ -393,8 +395,8 @@
         {
           "id": "f1-stairwell",
           "kind": "room",
-          "name": "Stairwell 107",
           "label": "107",
+          "description": "Stairwell",
           "type": "stair",
           "polygon": [
             [
@@ -419,7 +421,7 @@
         {
           "id": "f1-lift",
           "kind": "room",
-          "name": "Elevator",
+          "label": "Elevator",
           "type": "elevator",
           "polygon": [
             [
@@ -444,7 +446,7 @@
         {
           "id": "f1-lobby",
           "kind": "lobby",
-          "name": "Lobby",
+          "label": "Lobby",
           "type": "lobby",
           "polygon": [
             [
@@ -468,8 +470,8 @@
         {
           "id": "f1-storage",
           "kind": "room",
-          "name": "Supply storage 108",
           "label": "108",
+          "description": "Supply Storage",
           "type": "storage",
           "polygon": [
             [
@@ -494,8 +496,8 @@
         {
           "id": "f1-mail",
           "kind": "room",
-          "name": "Mail room 109",
           "label": "109",
+          "description": "Mail Room",
           "type": "mail",
           "polygon": [
             [
@@ -519,8 +521,8 @@
         {
           "id": "f1-copy",
           "kind": "room",
-          "name": "Copy room 110",
           "label": "110",
+          "description": "Copy Room",
           "type": "copy",
           "polygon": [
             [
@@ -751,11 +753,11 @@
             ],
             [
               35.6,
-              1.0
+              1
             ],
             [
               33,
-              1.0
+              1
             ]
           ],
           "note": "A fixed counter that blocks walking."
@@ -959,14 +961,14 @@
         }
       ],
       "elevationM": 0,
-      "wallHeightM": 3.0
+      "wallHeightM": 3
     },
     {
       "id": "f2-floor",
-      "name": "Floor 2",
+      "label": "Floor 2",
       "level": 2,
       "elevationM": 3.6,
-      "wallHeightM": 3.0,
+      "wallHeightM": 3,
       "walls": [
         {
           "id": "f2-exterior",
@@ -1154,8 +1156,8 @@
         {
           "id": "f2-hoteling",
           "kind": "room",
-          "name": "Hoteling room 201",
           "label": "201",
+          "description": "Hoteling Room",
           "type": "hoteling",
           "polygon": [
             [
@@ -1179,8 +1181,8 @@
         {
           "id": "f2-conference",
           "kind": "room",
-          "name": "Large conference room 202",
           "label": "202",
+          "description": "Large Conference Room",
           "type": "conference",
           "polygon": [
             [
@@ -1204,8 +1206,8 @@
         {
           "id": "f2-break",
           "kind": "room",
-          "name": "Break room 203",
           "label": "203",
+          "description": "Break Room",
           "type": "break",
           "polygon": [
             [
@@ -1229,7 +1231,7 @@
         {
           "id": "f2-stairwell",
           "kind": "room",
-          "name": "Stairwell",
+          "label": "Stairwell",
           "type": "stair",
           "polygon": [
             [
@@ -1253,7 +1255,7 @@
         {
           "id": "f2-lift",
           "kind": "room",
-          "name": "Elevator",
+          "label": "Elevator",
           "type": "elevator",
           "polygon": [
             [
@@ -1277,8 +1279,8 @@
         {
           "id": "f2-it",
           "kind": "room",
-          "name": "IT room 204",
           "label": "204",
+          "description": "IT Room",
           "type": "it",
           "polygon": [
             [
@@ -1302,7 +1304,7 @@
         {
           "id": "f2-corridor",
           "kind": "corridor",
-          "name": "Main corridor",
+          "label": "Main Corridor",
           "type": "corridor",
           "polygon": [
             [
@@ -1326,8 +1328,8 @@
         {
           "id": "f2-open-work",
           "kind": "open",
-          "name": "Open work area 205",
           "label": "205",
+          "description": "Open Work Area",
           "type": "open-work",
           "polygon": [
             [
@@ -1352,8 +1354,8 @@
         {
           "id": "f2-unknown",
           "kind": "room",
-          "name": "Unlabeled room 206",
           "label": "206",
+          "description": "Unlabeled Room",
           "type": "unknown",
           "polygon": [
             [
@@ -1378,8 +1380,8 @@
         {
           "id": "f2-utility",
           "kind": "room",
-          "name": "Utility room 207",
           "label": "207",
+          "description": "Utility Room",
           "type": "utility",
           "polygon": [
             [
@@ -1664,10 +1666,10 @@
     },
     {
       "id": "f3-floor",
-      "name": "Floor 3",
+      "label": "Floor 3",
       "level": 3,
       "elevationM": 7.2,
-      "wallHeightM": 3.0,
+      "wallHeightM": 3,
       "walls": [
         {
           "id": "f3-exterior",
@@ -1771,8 +1773,8 @@
         {
           "id": "f3-lounge",
           "kind": "room",
-          "name": "Lounge 301",
           "label": "301",
+          "description": "Lounge",
           "type": "break",
           "polygon": [
             [
@@ -1796,8 +1798,8 @@
         {
           "id": "f3-library",
           "kind": "room",
-          "name": "Library 302",
           "label": "302",
+          "description": "Library",
           "type": "storage",
           "polygon": [
             [
@@ -1821,7 +1823,7 @@
         {
           "id": "f3-stairwell",
           "kind": "room",
-          "name": "Stairwell",
+          "label": "Stairwell",
           "type": "stair",
           "polygon": [
             [
@@ -1845,7 +1847,7 @@
         {
           "id": "f3-lift",
           "kind": "room",
-          "name": "Elevator",
+          "label": "Elevator",
           "type": "elevator",
           "polygon": [
             [
@@ -1869,8 +1871,8 @@
         {
           "id": "f3-office",
           "kind": "room",
-          "name": "Corner office 303",
           "label": "303",
+          "description": "Corner Office",
           "type": "office",
           "polygon": [
             [
@@ -1894,7 +1896,7 @@
         {
           "id": "f3-corridor",
           "kind": "corridor",
-          "name": "Top corridor",
+          "label": "Top Corridor",
           "type": "corridor",
           "polygon": [
             [

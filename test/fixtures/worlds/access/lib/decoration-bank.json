@@ -1,6 +1,7 @@
 {
   "format": "9to5-decoration-bank",
   "version": 2,
+  "simplename": "Decor",
   "id": "fst-finishes",
   "presets": [
     {

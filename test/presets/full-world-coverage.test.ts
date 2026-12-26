@@ -69,6 +69,8 @@ const EXEMPT: Readonly<Record<string, string>> = {
       "A Challenge changes the whole scenario; Test: Challenge samples it (SCR-1630).",
     ]),
   ),
+  "player-schedule-setup/scenarios":
+    "A scenario's own day list would repeat the whole week; Topple & Co. samples it.",
   "building-finishes/decorationBank":
     "Superseded by library.decorationBank in the .world (the loader ignores it).",
 };
@@ -78,7 +80,7 @@ function schemaOf(doc: Json): { name: string; schema: Json } {
   if (format === "blueprint") {
     return {
       name: "blueprint",
-      schema: JSON.parse(read("docs/blueprint-spec/9to5-blueprint.v2.schema.json")) as Json,
+      schema: JSON.parse(read("docs/blueprint-spec/9to5-blueprint.v3.schema.json")) as Json,
     };
   }
   if (format === "world") {
@@ -225,6 +227,8 @@ function coverage(): { missing: string[]; offered: Set<string> } {
     const used = new Set([...cov.used].map(asGoal));
     for (const k of cov.offered) {
       offered.add(k);
+      // A scenario override holds the file's own shapes, which are sampled above.
+      if (k.includes("/scenarios/*/")) continue;
       if (!used.has(asGoal(k)) && !(k in EXEMPT)) missing.push(k);
     }
   }

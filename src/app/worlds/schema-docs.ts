@@ -1,5 +1,5 @@
 import { moduleSchemaName } from "../../workweek";
-import floorSchemaText from "../../../docs/blueprint-spec/9to5-blueprint.v2.schema.json?raw";
+import floorSchemaText from "../../../docs/blueprint-spec/9to5-blueprint.v3.schema.json?raw";
 import { bundledSchemas } from "../../workweek";
 import { currentVersion } from "./versions";
 
@@ -13,7 +13,7 @@ export interface SchemaDoc {
 /** The schema of a format, at its current version unless told; undefined for an unknown format. */
 export function schemaDoc(format: string, version = currentVersion(format)): SchemaDoc | undefined {
   if (format === "9to5-blueprint")
-    return { name: "9to5-blueprint.v2.schema.json", text: floorSchemaText };
+    return { name: "9to5-blueprint.v3.schema.json", text: floorSchemaText };
   const found = bundledSchemas().find((s) => s.format === format && s.version === version);
   if (!found) return undefined;
   return {

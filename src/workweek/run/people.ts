@@ -82,7 +82,7 @@ export abstract class RunPeople extends RunClock {
     const entry = c.days[day % WEEKDAYS.length]?.offer;
     if (entry?.type !== "conversation" || this.talked.has(key) || !this.gateOpen(entry.reputation))
       return undefined;
-    const all = this.files.dialogueBank.prompts;
+    const all = this.files.questionBank.reputation;
     if (entry.promptId !== undefined) {
       const named = all.find((p) => p.id === entry.promptId && !this.retired.has(p.id));
       return named && { prompt: this.withInsight(named), ep: entry.ep };

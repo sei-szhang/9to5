@@ -92,7 +92,10 @@ describe("Checks of day-bound content", () => {
           ...p,
           lines: p.lines.map((l) => ({ ...l, days: ["mon"] as const })),
         })),
-        prompts: f.dialogueBank.prompts.map((p) =>
+      },
+      questionBank: {
+        ...f.questionBank,
+        reputation: f.questionBank.reputation.map((p) =>
           p.insight ? { ...p, insight: { ...p.insight, pictureId: "logo-lobby" } } : p,
         ),
       },

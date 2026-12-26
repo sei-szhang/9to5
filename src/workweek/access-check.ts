@@ -213,14 +213,14 @@ function talksOf(files: WorldFiles): TalkOffer[] {
   for (const c of files.setup.npcPlacements) {
     const person = files.peopleBank.people.find((p) => p.id === c.personId);
     const drawn = workPromptsFor(
-      files.dialogueBank.prompts.filter((p) => !meetingPrompts.has(p.id)),
+      files.questionBank.reputation.filter((p) => !meetingPrompts.has(p.id)),
       person,
     ).filter((p) => !pinned.has(p.id));
     for (const d of c.days) {
       if (d.offer?.type !== "conversation") continue;
       const named = d.offer.promptId;
       const unlock = unlocks(
-        named === undefined ? drawn : files.dialogueBank.prompts.filter((p) => p.id === named),
+        named === undefined ? drawn : files.questionBank.reputation.filter((p) => p.id === named),
       );
       const at: Need = {
         file: files.setup.files.setup,
@@ -235,7 +235,7 @@ function talksOf(files: WorldFiles): TalkOffer[] {
   for (const { need, candidate } of meetingsOf(files)) {
     const meeting = files.scheduleBank.meetings.find((m) => m.id === candidate.meetingId);
     const unlock = unlocks(
-      files.dialogueBank.prompts.filter((p) => meeting?.promptIds?.includes(p.id) === true),
+      files.questionBank.reputation.filter((p) => meeting?.promptIds?.includes(p.id) === true),
     );
     out.push({ from: need.by - files.rules.meeting.joinCutoffMinutes, at: need, unlock });
   }
@@ -586,15 +586,15 @@ function unlockTimeProblem(locked: boolean, at: DayTime | undefined): string | u
 
 /** Rewards of tasks, epics and answers may only unlock doors and floors of the blueprint. */
 function checkUnlockRewards(files: WorldFiles, known: (id: string) => boolean): WorldProblem[] {
-  const { taskBank, dialogueBank } = files.setup.files;
+  const { taskBank, questionBank = "" } = files.setup.files;
   const rewards = [
     ...[...files.taskBank.tasks, ...(files.taskBank.epics ?? [])].map((t) => ({
       file: taskBank,
       id: t.id,
       unlock: t.reward?.unlock ?? [],
     })),
-    ...files.dialogueBank.prompts.flatMap((p) =>
-      p.choices.map((c) => ({ file: dialogueBank, id: p.id, unlock: c.reward.unlock ?? [] })),
+    ...files.questionBank.reputation.flatMap((p) =>
+      p.choices.map((c) => ({ file: questionBank, id: p.id, unlock: c.reward.unlock ?? [] })),
     ),
   ];
   return rewards.flatMap((r) =>

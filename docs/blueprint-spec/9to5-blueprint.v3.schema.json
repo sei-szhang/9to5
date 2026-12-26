@@ -8,7 +8,12 @@
     },
     "version": {
       "type": "number",
-      "const": 2
+      "const": 3
+    },
+    "simplename": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
     },
     "building": {
       "type": "object",
@@ -81,10 +86,17 @@
             "maxLength": 200,
             "pattern": "^(?:fb|f[0-9]+)-\\S+$"
           },
-          "name": {
+          "label": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 80
+            "maxLength": 80,
+            "pattern": "\\S"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "pattern": "\\S"
           },
           "level": {
             "type": "integer",
@@ -189,9 +201,11 @@
                 },
                 "label": {
                   "type": "string",
-                  "maxLength": 40
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "pattern": "\\S"
                 },
-                "name": {
+                "description": {
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 120,
@@ -228,7 +242,7 @@
                 "id",
                 "kind",
                 "polygon",
-                "name"
+                "label"
               ],
               "additionalProperties": false
             }
@@ -480,7 +494,7 @@
         },
         "required": [
           "id",
-          "name",
+          "label",
           "level",
           "walls",
           "spaces",
@@ -612,6 +626,7 @@
   "required": [
     "format",
     "version",
+    "simplename",
     "building",
     "floors",
     "starts"

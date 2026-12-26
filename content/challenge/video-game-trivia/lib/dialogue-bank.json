@@ -1,6 +1,7 @@
 {
   "format": "9to5-dialogue-bank",
   "version": 1,
+  "simplename": "Dialogue",
   "id": "video-game-trivia-dialogue",
   "linePools": [
     {
@@ -187,52 +188,6 @@
         {
           "id": "line-1",
           "text": "Good to know."
-        }
-      ]
-    }
-  ],
-  "prompts": [
-    {
-      "id": "quiet",
-      "personalityId": "regular",
-      "question": "Ready for the next room?",
-      "followUpPoolId": "follow-up",
-      "choices": [
-        {
-          "id": "yes",
-          "text": "Yes.",
-          "reward": {
-            "reputation": 1,
-            "percent": 100
-          },
-          "penalty": {
-            "reputation": -1,
-            "percent": 0
-          }
-        },
-        {
-          "id": "soon",
-          "text": "Almost.",
-          "reward": {
-            "reputation": 1,
-            "percent": 100
-          },
-          "penalty": {
-            "reputation": -1,
-            "percent": 0
-          }
-        },
-        {
-          "id": "no",
-          "text": "Not yet.",
-          "reward": {
-            "reputation": 1,
-            "percent": 100
-          },
-          "penalty": {
-            "reputation": -1,
-            "percent": 0
-          }
         }
       ]
     }

@@ -1,6 +1,7 @@
 {
   "format": "9to5-access",
   "version": 1,
+  "simplename": "Access",
   "id": "test-task-chains-access",
   "buildingId": "fb-full-world-test",
   "doors": [

@@ -1,6 +1,7 @@
 {
   "format": "9to5-puzzle-bank",
   "version": 1,
+  "simplename": "Sudoku 4×4",
   "id": "shared-sudoku-4x4",
   "gameType": "sudoku-4x4",
   "puzzles": [

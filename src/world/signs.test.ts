@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { WORLD_CONFIG } from "./config";
-import { doorKnobs, hingedLeaves, otherName, roomLine, type PlanDoor } from "./geometry";
+import { doorKnobs, hingedLeaves, roomLine, type PlanDoor } from "./geometry";
 
 const door = (over: Partial<PlanDoor>): PlanDoor => ({
   id: "d",
@@ -41,13 +41,9 @@ describe("door knobs (SCR-1690)", () => {
   });
 });
 
-describe("room signs (SCR-1691)", () => {
-  it("say a name once", () => {
-    expect(otherName("Kitchen", "Kitchen")).toBeUndefined();
-    expect(otherName("101", "West office 101")).toBe("West office");
-    expect(otherName("10", "Room 101")).toBe("Room 101");
-    expect(otherName(undefined, "Lobby")).toBe("Lobby");
-    expect(roomLine("101", "West office 101")).toBe("101 · West office");
-    expect(roomLine("Kitchen", "Kitchen")).toBe("Kitchen");
+describe("room lines", () => {
+  it("put the description after the label", () => {
+    expect(roomLine("101", "West Office")).toBe("101 · West Office");
+    expect(roomLine("Kitchen", undefined)).toBe("Kitchen");
   });
 });

@@ -87,27 +87,27 @@ export const FORMATS: readonly FormatInfo[] = [
     label: "Dialogue",
     group: "library",
     depends: [],
-    about: "what NPCs say",
+    about: "what NPCs say: greetings, small talk and follow-ups",
   },
   {
-    format: "9to5-social-question-bank",
-    label: "Social",
+    format: "9to5-question-bank",
+    label: "Questions",
     group: "library",
-    depends: [],
-    about: "the questions of the social test used without an AI",
+    depends: ["9to5-dialogue-bank", "9to5-people-bank"],
+    about: "the questions NPCs ask: work talks and the social test",
   },
   {
     format: "9to5-task-bank",
     label: "Tasks",
     group: "library",
-    depends: ["9to5-dialogue-bank", "9to5-trivia-bank"],
+    depends: ["9to5-question-bank", "9to5-trivia-bank"],
     about: "the tasks the player can be offered, with rewards and timing",
   },
   {
     format: "9to5-schedule-bank",
     label: "Events",
     group: "library",
-    depends: ["9to5-task-bank", "9to5-dialogue-bank"],
+    depends: ["9to5-task-bank", "9to5-question-bank"],
     about: "the emails and meetings of the week",
   },
   {
@@ -132,6 +132,7 @@ export const FORMATS: readonly FormatInfo[] = [
       FLOOR,
       "9to5-people-bank",
       "9to5-dialogue-bank",
+      "9to5-question-bank",
       "9to5-task-bank",
       "9to5-furnishing-layout",
     ],
@@ -204,7 +205,7 @@ export const FORMATS: readonly FormatInfo[] = [
     format: "9to5-endings",
     label: "Endings",
     group: "manifest",
-    depends: ["9to5-task-bank", "9to5-dialogue-bank", "9to5-schedule-bank", "9to5-collectibles"],
+    depends: ["9to5-task-bank", "9to5-question-bank", "9to5-schedule-bank", "9to5-collectibles"],
     about: "how a finished week ends",
   },
   {
@@ -313,9 +314,19 @@ export function byGame(
   return [...names].sort((a, b) => rank(a) - rank(b));
 }
 
+/** The `simplename` a file gives its own tab, when it can be read. */
+export function peekSimplename(text: string | undefined): string | undefined {
+  try {
+    const name = (JSON.parse(text ?? "null") as { simplename?: unknown } | null)?.simplename;
+    return typeof name === "string" && name.trim() ? name.trim() : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /**
- * Short tab names for files: a puzzle bank's game, else the format's label, or the file's base name
- * when the format is unknown. Two files of one name (two layouts) keep their base names after it.
+ * Short tab names for files: each file's `simplename`. A file that cannot be read falls back to its
+ * game or format, then its base name. Two files of one name keep their base names after it.
  */
 export function tabLabels(
   names: readonly string[],
@@ -324,6 +335,8 @@ export function tabLabels(
 ): Map<string, string> {
   const base = (n: string): string => (n.split("/").pop() ?? n).replace(/\.(json|world)$/, "");
   const label = (n: string): string => {
+    const own = peekSimplename(textOf(n));
+    if (own !== undefined) return own;
     const f = formatOfFile(n);
     const game = f === PUZZLE_BANK ? peekGame(textOf(n)) : undefined;
     if (game !== undefined) return gameLabel(game);

@@ -16,6 +16,7 @@ import {
   type WorldScenario,
   type SocialAxis,
 } from "../../workweek";
+import { roomLine } from "../../world";
 
 /** What the scenario popup shows about one scenario (SCR-540). */
 export interface ScenarioCard {
@@ -26,7 +27,7 @@ export interface ScenarioCard {
   readonly requires: string | undefined;
   /** The character chosen when the popup opens on this scenario. */
   readonly characterId: string | undefined;
-  /** "Floor 1, West office": where the run starts; undefined when the scenario names no room. */
+  /** "Floor 1, 101 · West office": where the run starts; undefined when the scenario names no room. */
   readonly startsIn: string | undefined;
   readonly role: string | undefined;
   readonly background: string | undefined;
@@ -175,15 +176,17 @@ function roomName(
 ): string {
   interface Named {
     readonly id?: unknown;
-    readonly name?: unknown;
+    readonly label?: unknown;
+    readonly description?: unknown;
     readonly spaces?: readonly Named[];
   }
   const floors = (blueprint as { floors?: readonly Named[] } | undefined)?.floors;
   const floor = floors?.find((f) => f.id === room.floorId);
   const space = floor?.spaces?.find((s) => s.id === room.spaceId);
   const nameOf = (item: Named | undefined, id: string): string =>
-    typeof item?.name === "string" ? item.name : id;
-  return `${nameOf(floor, room.floorId)}, ${nameOf(space, room.spaceId)}`;
+    typeof item?.label === "string" ? item.label : id;
+  const description = typeof space?.description === "string" ? space.description : undefined;
+  return `${nameOf(floor, room.floorId)}, ${roomLine(nameOf(space, room.spaceId), description)}`;
 }
 
 /** One card per scenario, in file order. `read` gives a world file by its path. */

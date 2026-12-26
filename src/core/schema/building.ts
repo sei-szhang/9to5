@@ -106,7 +106,8 @@ export const doorSchema = z.strictObject({
 export const roomSchema = z.strictObject({
   ...elementMeta,
   polygon: polygonSchema,
-  label: z.string().max(40).optional(),
+  label: z.string().max(80).optional(),
+  /** What the sign adds under the label (a blueprint's room `description`). */
   name: z.string().max(120).optional(),
   type: z.enum(ROOM_TYPES),
   bookable: z.boolean(),
@@ -164,6 +165,8 @@ export const scaleEstimateSchema = z.strictObject({
 export const floorSchema = z.strictObject({
   id: idSchema,
   name: z.string().min(1).max(80),
+  /** A few words about the floor, shown at the top of its map. */
+  description: z.string().max(120).optional(),
   level: z.number().int(),
   elevationM: finite,
   wallHeightM: positive,

@@ -6,7 +6,7 @@ Derived, never-persisted models of a `BuildingSpec` (doc 07 §1, doc 03 §8, ADR
 - **Public API** (`index.ts`): `buildFloorModel` → `FloorModel` (nav grid with `CellFlag`s,
   room index, clearance, exact `CollisionGeometry`, `rooms`, `pois`, `doors` (`DoorInfo`, SCR-020), `connectors` zones with
   arrival points, `geometry` for the renderer); `FloorModelCache`; `Navigator` (A* with
-  smoothing); queries (`roomAt`, `roomsWhere`, `poisWhere`, `nearestPoi`, `pathDistance`);
+  smoothing); queries (`roomAt`, `roomsWhere`, `nearestPoi`, `pathDistance`);
   `chooseSpawn`; `triangulate`; `WORLD_CONFIG`.
 - **Imports**: `core` only. DOM-free.
 - **Owns**: no stored format. `GeometryDescription` (walls split at doors, boxes, props,

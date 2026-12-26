@@ -38,18 +38,6 @@
   cursor: crosshair;
 }
 /* Top left: EP and PP. */
-.play__stats {
-  position: absolute;
-  top: var(--space-4);
-  left: var(--space-4);
-  display: grid;
-  gap: var(--space-2);
-  justify-items: start;
-  pointer-events: none;
-}
-.play__stats:empty {
-  display: none;
-}
 .play__icons {
   align-self: flex-end;
   display: flex;
@@ -1386,10 +1374,6 @@ ol.help__points {
 }
 .inventory h3 {
   margin: 0 0 var(--space-1);
-}
-.inventory__carried {
-  margin: 0;
-  padding-left: var(--space-4);
 }
 .inventory__scroll {
   max-height: 16rem;

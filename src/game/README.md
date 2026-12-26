@@ -4,8 +4,7 @@ Play mode (doc 08 §8): composes `sim`, `render`, input, minimap and HUD. Area: 
 rendering** (Play screen and HUD); input and interaction rules touch **Simulation**.
 
 - **Public API** (`index.ts`): `PlayScreen` (Preact), `GameSession` (owns the sim, the fixed
-  step loop, the renderer and input), `HudState`, input helpers (`applyKey`, `directionFor`), object info menus (`objectAt`, `ObjectInfo`,
-  SCR-020: a click on an object opens a menu of facts and actions; add new actions there),
+  step loop, the renderer and input), `HudState`, input helpers (`applyKey`, `directionFor`), room titles (`roomTitle`),
   full-floor map (`FloorMap.tsx`, pure helpers in `floor-map.ts`: `fitPlan`, `mapLabels`,
   `searchRooms`, `nextLeg`; SCR-022).
 - **Work Week** (SCR-033): `workweek-scene.ts` turns a loaded `World` into a `SessionScene`

@@ -21,18 +21,6 @@
   border-radius: 50%;
   background: #e5362b;
 }
-.ww-toast {
-  position: absolute;
-  top: var(--space-4);
-  left: 50%;
-  transform: translateX(-50%);
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-md);
-  background: #1f4e79;
-  color: #fff;
-  font-weight: 600;
-  box-shadow: 0 6px 20px rgb(0 0 0 / 0.35);
-}
 .ww-panel {
   height: min(560px, 86%);
 }
@@ -176,13 +164,6 @@
   margin: 0;
   padding: 0;
   list-style: none;
-}
-.ww-tasks__item {
-  display: grid;
-  gap: 2px;
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-md);
-  background: var(--color-surface-sunken);
 }
 .ww-person {
   display: flex;
@@ -422,16 +403,6 @@
   border-radius: var(--radius-md);
   font-size: var(--text-sm);
   font-weight: 700;
-}
-.ww-tasks__head,
-.ww-tasks__foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-3);
-}
-.ww-tasks__foot > .ww-tasks__meta {
-  flex: 1;
 }
 
 /* Chat window: Chat, Notifications and Updates tabs over a scrolling history, the input at the bottom; sits just

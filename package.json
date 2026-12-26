@@ -39,6 +39,7 @@
   },
   "dependencies": {
     "@fontsource/bangers": "^5.3.1",
+    "@fontsource/cinzel": "^5.3.1",
     "@fontsource/comic-neue": "^5.3.1",
     "@fontsource/inter": "^5.3.2",
     "@fontsource/press-start-2p": "^5.3.1",

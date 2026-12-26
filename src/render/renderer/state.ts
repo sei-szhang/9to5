@@ -1,5 +1,5 @@
 import { backgroundColor, dressSurfaces } from "../styles/scene";
-import type { InkPass } from "../styles/ink";
+import type { FramePass } from "../styles/ink";
 import * as THREE from "three";
 import type { hingedLeaves } from "../../world";
 import { type DynamicDoor, type WindowPlacement } from "../../world";
@@ -82,8 +82,8 @@ export abstract class RendererState {
   protected playerColor: string = PALETTE.accent;
   protected playerMood: Mood = "neutral";
   protected doorFrames: DoorFrames | undefined;
-  /** The outline pass of the styles that have one. */
-  protected ink: InkPass | undefined;
+  /** The drawing pass of the styles that have one: outlines or glow. */
+  protected ink: FramePass | undefined;
   protected floorGroup = new THREE.Group();
   protected readonly furnish = new FurnishingLayer();
   protected walls: WallMesh | undefined;

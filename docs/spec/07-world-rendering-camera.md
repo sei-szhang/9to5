@@ -158,7 +158,7 @@ Auto drops to 30 while frames keep coming late.
 ## 10. Rendering styles
 
 The **Style** setting (Settings > Display) chooses how the world and the play screen are drawn:
-**Lifelike** (the default), **Comic**, **Pixel** or **Toybox** (the first look; it goes once
+**Lifelike** (the default), **Comic**, **Pixel**, **Storybook** or **Toybox** (the first look; it goes once
 Lifelike has been checked on a phone). Switching while playing redraws the floor; the run, clock and position stay. World and
 scenario files know nothing about styles. A style changes looks only: same floor plan, collision,
 speeds, timers, words and meanings (lock and connector colors), and world colors keep their hue.
@@ -173,3 +173,7 @@ Comic: cel shading in three steps, inked outlines (not on Low), halftone floors,
 Pixel: the picture is drawn 300 lines high, dithered and enlarged without smoothing, people are
 sprites that face the camera, and there are no shadows. In both, labels and marks are drawn
 afterwards at full size.
+
+Storybook: a fantasy retelling with planks and flagstones, stone and timbered walls, robed guild
+folk, rune circles, parchment and the Cinzel font. A lantern with a pool of light hangs on each side
+of every door (bright materials, not lights); flames glow on Medium and High.

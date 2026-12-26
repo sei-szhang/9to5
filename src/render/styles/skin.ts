@@ -46,7 +46,7 @@ export interface Skin {
   };
   readonly knob: { readonly color: string; readonly lever: boolean };
   /** What lies under a person: an arrow outline, a thin ring, a wedge or square blocks. */
-  readonly marker: "arrow" | "ring" | "wedge" | "blocks";
+  readonly marker: "arrow" | "ring" | "wedge" | "blocks" | "rune";
 }
 
 /** The bright, rounded-box look the game started with. */
@@ -134,4 +134,25 @@ export const PIXEL_SKIN: Skin = {
   mark: { quest: "#ffe25a", computer: "#6fe3ff", rim: "#20243a" },
   knob: { color: "#e8b04b", lever: false },
   marker: "blocks",
+};
+
+/** A fantasy tale: parchment, brown ink, brass and gem light. */
+export const STORYBOOK_SKIN: Skin = {
+  font: '"9to5 Cinzel", serif',
+  textScale: 0.95,
+  badge: {
+    kind: { ambient: "#efddb0", conversation: "#bfe0b0", task: "#f2cf7a", meeting: "#d7c2f0" },
+    ink: "#3a2410",
+    plate: "#e9d3a0",
+    plateInk: "#3a2410",
+    radius: 16,
+    plateRadius: 4,
+    outline: "#4a2c18",
+  },
+  speech: { fill: "#f6e8c4", ink: "#3a2410", radius: 14 },
+  sign: { board: "#5a3a1c", text: "#f6e8c4", radius: 8 },
+  connector: { fill: "#3a2410", ink: "#f2cf7a", square: false },
+  mark: { quest: "#7a4a12", computer: "#14546e", rim: "#2a1406", plate: "#ffcf4d" },
+  knob: { color: "#c9a14a", lever: false },
+  marker: "rune",
 };

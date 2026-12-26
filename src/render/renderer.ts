@@ -2,6 +2,7 @@ import { setStyleId, styleId } from "./styles/current";
 import { fontsReady, loadStyleFonts } from "./styles/fonts";
 import { backgroundColor, lightScene, styleShadows } from "./styles/scene";
 import { InkPass } from "./styles/ink";
+import { GlowPass } from "./styles/glow";
 import { seesFigure } from "./sight";
 import {
   cutWallHeight,
@@ -159,7 +160,12 @@ export class ThreeRenderer extends RendererView implements RenderHandle {
     this.ink?.dispose();
     // Comic on Low keeps cel shading without outlines; Pixel looks the same everywhere.
     const inked = id === "pixel" || (id === "comic" && this.quality !== "low");
-    this.ink = inked ? new InkPass(renderer, id === "pixel") : undefined;
+    const glows = id === "storybook" && this.quality !== "low";
+    this.ink = inked
+      ? new InkPass(renderer, id === "pixel")
+      : glows
+        ? new GlowPass(renderer)
+        : undefined;
   }
 
   /** Builds the floor on screen again, with everything the game has told us about it. */

@@ -22,13 +22,14 @@ describe("figure", () => {
           }
   });
 
-  it("keeps the torso at hip height while idle and lifts it while walking", () => {
+  it("keeps the torso at hip height and lifts the body while walking", () => {
     const character = new Character(undefined, "#2f80ed");
     const torso = character.root.getObjectByName("torso")!;
     character.update(0, 0, 0, 0, { state: "idle", phase: 0 }, 0.1);
     const rest = torso.position.y;
     character.update(0, 0, 0, 0, { state: "walk", phase: 0 }, 0.1);
-    expect(torso.position.y).toBeCloseTo(rest + 0.03, 5);
+    expect(torso.position.y).toBeCloseTo(rest, 5);
+    expect(torso.parent?.position.y).toBeCloseTo(0.018, 5);
     character.dispose();
   });
 });

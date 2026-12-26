@@ -2,6 +2,7 @@ import { setStyleId, styleId } from "./styles/current";
 import { fontsReady, loadStyleFonts } from "./styles/fonts";
 import { backgroundColor, lightScene, styleShadows } from "./styles/scene";
 import { stylePass } from "./styles/pass";
+import { styleEffects } from "./styles/effects";
 import { seesFigure } from "./sight";
 import {
   cutWallHeight,
@@ -159,6 +160,14 @@ export class ThreeRenderer extends RendererView implements RenderHandle {
     this.ink?.dispose();
     // Comic on Low keeps cel shading without outlines; Pixel looks the same everywhere.
     this.ink = stylePass(renderer, id, this.quality === "low");
+    this.newEffects();
+  }
+
+  private newEffects(): void {
+    if (this.effects) this.scene.remove(this.effects.root);
+    this.effects?.dispose();
+    this.effects = this.quality === "low" ? undefined : styleEffects(styleId());
+    if (this.effects) this.scene.add(this.effects.root);
   }
 
   /** Builds the floor on screen again, with everything the game has told us about it. */
@@ -192,6 +201,7 @@ export class ThreeRenderer extends RendererView implements RenderHandle {
   override dispose(): void {
     this.disposed = true;
     this.ink?.dispose();
+    this.effects?.dispose();
     super.dispose();
     setStyleId("lifelike");
   }

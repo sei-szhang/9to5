@@ -1,4 +1,4 @@
-import { type Vec2 } from "../core";
+import { type FpsCap, type Vec2 } from "../core";
 import { type QualityPreset } from "../render";
 import { SessionLoop } from "./session/loop";
 
@@ -11,7 +11,9 @@ export class GameSession extends SessionLoop {
   start(): void {
     const frame = (now: number): void => {
       this.frameHandle = requestAnimationFrame(frame);
+      if (!this.frameCap.due(now)) return;
       this.frame(now);
+      this.frameCap.drawn(now, this.renderer.stats().frameMs);
     };
     this.frameHandle = requestAnimationFrame(frame);
     this.exposeE2E();
@@ -131,11 +133,13 @@ export class GameSession extends SessionLoop {
     readonly lowWalls: boolean;
     readonly cameraRotationSpeed: number;
     readonly perfStats: boolean;
+    readonly fpsCap: FpsCap;
   }): void {
     this.renderer.setQuality(g.quality);
     this.renderer.setLowWalls(g.lowWalls);
     this.rotationSpeed = g.cameraRotationSpeed;
     this.debug = g.perfStats;
+    this.frameCap.set(g.fpsCap);
   }
 
   /** Stops the loop and frees GPU resources. */

@@ -150,3 +150,7 @@ connector at a time; input cancels). A compact legend under the map names the sy
 Quality: **low** 75 % resolution, no shadows; **medium** pixel ratio up to 1.5; **high** up to 2 with
 one shadow map. Antialiasing always on. Instanced walls, merged static geometry, floor models and
 geometry cached. A stats overlay is a setting.
+
+A kind of built-in prop with more than 48 copies is one instanced mesh per 16 m floor tile, so tiles
+out of view are not drawn. A frame rate limit setting (Off, 60, 30, Auto) skips screen refreshes;
+Auto drops to 30 while frames keep coming late.

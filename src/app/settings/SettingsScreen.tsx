@@ -359,6 +359,23 @@ function GraphicsSection({ draft, update }: SectionProps): JSX.Element {
         />
         <span class="muted">{QUALITY_HINTS[draft.graphics.quality]}</span>
       </div>
+      <div class="ui-field">
+        <span class="ui-field__label">Frame rate limit</span>
+        <Segmented
+          name="fps-cap"
+          legend="Frame rate limit"
+          value={draft.graphics.fpsCap}
+          options={[
+            { value: "off", label: "Off" },
+            { value: "60", label: "60" },
+            { value: "30", label: "30" },
+            { value: "auto", label: "Auto" },
+          ]}
+          onChange={(v) => {
+            update((s) => (s.graphics.fpsCap = v));
+          }}
+        />
+      </div>
       <Switch
         id="low-walls"
         label="Low walls: show every wall at knee height"

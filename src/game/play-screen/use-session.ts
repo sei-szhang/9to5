@@ -402,6 +402,7 @@ function useGameSession(
           lowWalls: props.graphics.lowWalls,
           cameraRotationSpeed: props.graphics.cameraRotationSpeed,
           perfStats: props.graphics.perfStats,
+          fpsCap: props.graphics.fpsCap,
           seed: props.seed,
           start: props.start,
           scene: props.scene,

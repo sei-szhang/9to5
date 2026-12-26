@@ -255,7 +255,7 @@ export abstract class RunMeetings extends RunTasks {
 
   private meetingPrompt(m: Meeting, step: number): DialoguePrompt | undefined {
     const id = m.promptIds[step - m.taskIds.length];
-    const prompt = this.files.dialogueBank.prompts.find((p) => p.id === id);
+    const prompt = this.files.questionBank.reputation.find((p) => p.id === id);
     return prompt && this.withInsight(prompt);
   }
 

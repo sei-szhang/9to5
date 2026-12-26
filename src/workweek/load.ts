@@ -28,12 +28,32 @@ const OPTIONAL_SLOTS: typeof SLOTS = [
   ["collectibles", "9to5-collectibles"],
   ["perks", "9to5-perks"],
   ["decorationBank", "9to5-decoration-bank"],
-  ["socialQuestionBank", "9to5-social-question-bank"],
+  ["questionBank", "9to5-question-bank"],
   ["imageBank", "9to5-image-bank"],
   ["pictures", "9to5-picture-layout"],
   ["audioBank", "9to5-audio-bank"],
   ["sounds", "9to5-sound-layout"],
 ];
+
+/** The elements in which a scenario may have parts of its own. */
+const SHARED_SLOTS = ["access", "playerSchedule", "sounds"] as const;
+
+/**
+ * A shared element as one scenario plays it: each field its `scenarios` entry names takes the place
+ * of the file's own. `scenarios` stays, so that unknown ids can be reported.
+ */
+export function forOwnScenario<T>(doc: T, scenarioId: string | undefined): T {
+  const own = (doc as { scenarios?: Record<string, object> } | undefined)?.scenarios;
+  const mine = scenarioId === undefined ? undefined : own?.[scenarioId];
+  return mine ? { ...doc, ...mine } : doc;
+}
+
+/** The questions NPCs ask, as the bank holds them; none when the world names no bank. */
+function questionsOf(doc: unknown): WorldFiles["questionBank"] {
+  const bank = doc as Partial<WorldFiles["questionBank"]> | undefined;
+  const empty = { format: "9to5-question-bank", reputation: [], social: [] } as const;
+  return { ...empty, ...bank };
+}
 
 /** Result of {@link loadWorldFiles}: the files when every schema check passed. */
 export interface LoadedFiles {
@@ -92,6 +112,7 @@ export function loadWorldFiles(reader: FileReader, list: LoadList): LoadedFiles 
     const file = paths[slot];
     if (file !== undefined) docs[slot] = read(reader, file, format, problems);
   }
+  for (const slot of SHARED_SLOTS) docs[slot] = forOwnScenario(docs[slot], list.scenarioId);
   const blueprint = reader(paths.blueprint);
   if (blueprint === undefined) {
     problems.push({ file: paths.blueprint, id: undefined, message: "The file is missing." });
@@ -101,6 +122,7 @@ export function loadWorldFiles(reader: FileReader, list: LoadList): LoadedFiles 
   return {
     files: {
       ...(docs as Omit<WorldFiles, "setup" | "puzzleBanks">),
+      questionBank: questionsOf(docs.questionBank),
       setup,
       puzzleBanks: puzzleBanks as unknown as WorldFiles["puzzleBanks"],
       ...(list.days !== undefined ? { days: list.days } : {}),

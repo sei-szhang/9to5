@@ -1,13 +1,13 @@
 # Blueprint spec
 
 A **blueprint** is the JSON file 9to5 builds a playable building from (`9to5-blueprint`
-v2). Any AI that can read floor plans can write one; 9to5 checks it, lists problems,
+v3). Any AI that can read floor plans can write one; 9to5 checks it, lists problems,
 and plays it. Real plans and specs derived from them stay local: only synthetic fixtures go into
 this repo.
 
 | File                                                                       | What                                                                                                                                                                                                  |
 | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`9to5-blueprint.v2.schema.json`](9to5-blueprint.v2.schema.json)           | JSON Schema (generated from `src/plan/schema.ts`; `UPDATE_SCHEMA=1 npx vitest run --project unit test/plan` regenerates it, CI checks it is current)                                                  |
+| [`9to5-blueprint.v3.schema.json`](9to5-blueprint.v3.schema.json)           | JSON Schema (generated from `src/plan/schema.ts`; `UPDATE_SCHEMA=1 npx vitest run --project unit test/plan` regenerates it, CI checks it is current)                                                  |
 | [`schema-example.json`](schema-example.json)                               | Schema example: a minimal valid plan that uses every kind and type value of the schema at least once (two floors, a stairwell with stairs, an elevator car, a void; also the acceptance test fixture) |
 | [`authoring-handoff.md`](authoring-handoff.md)                             | Contract: authoring rules for the AI and the cross-object checks 9to5 enforces (prefixed IDs, names)                                                                                                  |
 | [`../04-world-format.md`](../spec/04-world-format.md)                      | Where a blueprint goes: one folder per world with a `.world` package file                                                                                                                             |
@@ -22,8 +22,9 @@ this repo.
 
 ## Format in short
 
-IDs start with `fb-` or `f<n>-` (the owning floor's prefix); every space has a name unique on
-its floor. Locks are not in the blueprint: a world's Access file has them. Meters, one frame for all floors (origin at the top-left building corner, x right, y down).
+IDs start with `fb-` or `f<n>-` (the owning floor's prefix); every floor and space has a `label` (a room number, else what it
+is called) and may have a `description`; no two spaces of a floor share both. The file has a
+`simplename`. Locks are not in the blueprint: a world's Access file has them. Meters, one frame for all floors (origin at the top-left building corner, x right, y down).
 Per floor: `walls` (polylines), `spaces` (every walkable area: room, corridor, lobby, open),
 `connections` (door, double-door, window-door, elevator-door, opening; `at`, `width`, the two spaces it `connects` or
 `outside`), `obstacles`, `voids`, `pois`. Building-wide: `scale` (method, estimated),

@@ -1,6 +1,7 @@
 {
   "format": "9to5-characters",
   "version": 2,
+  "simplename": "Characters",
   "characters": [
     {
       "id": "alice",

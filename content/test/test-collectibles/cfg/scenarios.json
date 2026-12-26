@@ -1,6 +1,7 @@
 {
   "format": "9to5-scenarios",
   "version": 3,
+  "simplename": "Scenarios",
   "id": "test-collectibles-scenarios",
   "scenarios": [
     {

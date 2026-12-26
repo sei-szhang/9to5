@@ -1,6 +1,7 @@
 {
   "format": "9to5-puzzle-bank",
   "version": 1,
+  "simplename": "Spreadsheet Sum",
   "id": "shared-spreadsheet-sum",
   "gameType": "spreadsheet-sum",
   "puzzles": [

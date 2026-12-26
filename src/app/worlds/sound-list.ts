@@ -63,8 +63,8 @@ function infoOf(files: Files): Info {
     story: story.replaceAll("{player}", "the player").slice(0, MAX_STORY),
     floors: list(plan?.floors).map((f) => ({
       id: str(f.id),
-      name: str(f.name) || str(f.id),
-      rooms: [...new Set(list(f.spaces).map((s) => str(s.name)))]
+      name: str(f.label) || str(f.id),
+      rooms: [...new Set(list(f.spaces).map((s) => str(s.description) || str(s.label)))]
         .filter(Boolean)
         .slice(0, MAX_ROOMS),
     })),
@@ -199,6 +199,7 @@ export function withSoundList(files: Files): Map<string, string> {
   const layout = {
     format: LAYOUT,
     version: 1,
+    simplename: "Sounds",
     id: "sounds",
     buildingId: info.buildingId,
     ...found?.doc,
@@ -210,7 +211,14 @@ export function withSoundList(files: Files): Map<string, string> {
   return new Map([
     [
       bank?.path ?? BANK_PATH,
-      pretty({ format: BANK, version: 1, id: "audio-bank", ...bank?.doc, clips }),
+      pretty({
+        format: BANK,
+        version: 1,
+        simplename: "Audio",
+        id: "audio-bank",
+        ...bank?.doc,
+        clips,
+      }),
     ],
     [found?.path ?? LAYOUT_PATH, pretty(layout)],
   ]);

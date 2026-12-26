@@ -92,7 +92,7 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
     <AppWindow title="Map" label="Building map" class="app-window--map" onClose={props.onClose}>
       <div class="play__map">
         <MapHeader
-          building={spec.name}
+          building={spec.floors.find((f) => f.id === floorId)?.description ?? spec.name}
           floors={floorTabs(spec, session)}
           floorId={floorId}
           query={query}

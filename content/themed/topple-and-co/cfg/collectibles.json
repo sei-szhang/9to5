@@ -1,6 +1,7 @@
 {
   "format": "9to5-collectibles",
   "version": 1,
+  "simplename": "Collectibles",
   "id": "topple-and-co-collectibles",
   "sets": [
     {

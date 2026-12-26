@@ -1,6 +1,7 @@
 {
   "format": "9to5-access",
   "version": 1,
+  "simplename": "Access",
   "id": "video-game-trivia-access",
   "buildingId": "fb-video-game-trivia",
   "doors": [

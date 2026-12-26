@@ -1,5 +1,6 @@
 import type { JSX, SVGAttributes } from "preact";
 import type { Blueprint, PlanFloor } from "../../plan";
+import { roomLine } from "../../world";
 
 type P = readonly [number, number];
 const pts = (points: readonly P[]): string => points.map((p) => `${p[0]},${p[1]}`).join(" ");
@@ -37,7 +38,7 @@ function Spaces({
           class={`fp-space fp-space--${s.kind}${highlight.has(s.id) ? " fp-hl" : ""}`}
           points={pts(s.polygon)}
         >
-          <title>{`${s.id}${s.label ? ` · ${s.label}` : ""}${s.name ? ` · ${s.name}` : ""}`}</title>
+          <title>{[s.id, roomLine(s.label, s.description)].join(" · ")}</title>
         </polygon>
       ))}
       {[...floor.obstacles, ...floor.voids].map((o) => (
@@ -60,7 +61,7 @@ function Labels({ floor }: { floor: PlanFloor }): JSX.Element {
         const [x, y] = centroid(s.polygon);
         return (
           <text key={s.id} x={x} y={y}>
-            {s.label ?? s.id}
+            {s.label}
           </text>
         );
       })}
@@ -135,7 +136,7 @@ export function FloorSvg(props: FloorSvgProps): JSX.Element {
       class="fp-svg"
       viewBox={props.viewBox}
       role="img"
-      aria-label={`Plan of ${floor.name}`}
+      aria-label={`Plan of ${floor.label}`}
     >
       <Spaces floor={floor} highlight={highlight} />
       <g>

@@ -1,6 +1,7 @@
 {
   "format": "9to5-people-bank",
   "version": 1,
+  "simplename": "People",
   "id": "video-game-trivia-people",
   "personalities": [
     {

@@ -24,7 +24,7 @@ describe("the world map page (SCR-100)", () => {
       "/trivia-bank.json",
       "/access.json",
       "/endings.json",
-      "/social-question-bank.json",
+      "/question-bank.json",
       "/audio-bank.json",
       "/sounds.json",
       "/sudoku-puzzles-bank.json",

@@ -1,6 +1,7 @@
 {
   "format": "9to5-puzzle-bank",
   "version": 1,
+  "simplename": "Inbox Sort",
   "id": "topple-and-co-inbox-sort",
   "gameType": "inbox-sort",
   "puzzles": [

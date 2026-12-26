@@ -9,6 +9,12 @@
     "version": {
       "const": 1
     },
+    "simplename": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "The element's short name: what its tab is called in the World Editor."
+    },
     "id": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
@@ -105,9 +111,28 @@
                             "happy"
                           ]
                         },
-                        "top": {"enum": ["t-shirt", "long-shirt", "suit", "hoodie", "sleeveless", "dress"]},
-                        "bottom": {"enum": ["pants", "shorts", "skirt", "long-skirt"]},
-                        "bottomColor": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}
+                        "top": {
+                          "enum": [
+                            "t-shirt",
+                            "long-shirt",
+                            "suit",
+                            "hoodie",
+                            "sleeveless",
+                            "dress"
+                          ]
+                        },
+                        "bottom": {
+                          "enum": [
+                            "pants",
+                            "shorts",
+                            "skirt",
+                            "long-skirt"
+                          ]
+                        },
+                        "bottomColor": {
+                          "type": "string",
+                          "pattern": "^#[0-9a-fA-F]{6}$"
+                        }
                       },
                       "additionalProperties": false
                     }
@@ -154,6 +179,7 @@
   "required": [
     "format",
     "version",
+    "simplename",
     "id",
     "gameType",
     "puzzles"

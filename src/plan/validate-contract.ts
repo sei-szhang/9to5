@@ -79,21 +79,12 @@ function checkPrefixes(plan: Blueprint, out: Out): void {
 }
 
 const normalizeName = (name: string): string => name.trim().replace(/\s+/g, " ").toLowerCase();
-const escapeRe = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-
-/** Room numbers in a label: the tokens with a digit (`X-742`, `341A`; grouped `341/342`). */
-export function roomNumbers(label: string): string[] {
-  return label.split(/[\s,;/&+]+|\band\b/i).filter((t) => /\d/.test(t));
-}
-
-/** True when `token` appears in `name` as a whole identifier (`341` does not match `3410`). */
-export const nameHasNumber = (name: string, token: string): boolean =>
-  new RegExp(`(?<![A-Za-z0-9])${escapeRe(token)}(?![A-Za-z0-9])`, "i").test(name);
 
 function checkNames(floor: PlanFloor, out: Out): void {
   const names = new Map<string, string>();
   for (const s of floor.spaces) {
-    const key = normalizeName(s.name);
+    const words = [s.label, s.description ?? ""].join("\n");
+    const key = normalizeName(words);
     const other = names.get(key);
     if (other !== undefined)
       out.push(
@@ -102,23 +93,11 @@ function checkNames(floor: PlanFloor, out: Out): void {
           "duplicate-name",
           floor.id,
           [s.id, other],
-          `Name "${s.name}" is used by ${other} and ${s.id} on this floor.`,
-          "Make each space name unique on its floor (for corridors, name the location).",
+          `${s.id} and ${other} have the same label and description ("${s.label}").`,
+          "Tell them apart on this floor (for corridors, name the location).",
         ),
       );
     names.set(key, s.id);
-    const missing = roomNumbers(s.label ?? "").filter((t) => !nameHasNumber(s.name, t));
-    if (missing.length > 0)
-      out.push(
-        problem(
-          "warning",
-          "name-missing-room-number",
-          floor.id,
-          [s.id],
-          `Name "${s.name}" does not show room number ${missing.join(", ")} from its label.`,
-          `Put the room number in the name, for example "${s.name} ${missing.join("/")}".`,
-        ),
-      );
   }
 }
 

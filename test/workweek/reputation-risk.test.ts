@@ -44,7 +44,7 @@ describe("Risky reputation answers (SCR-080)", () => {
   it("applies exactly the reward or the penalty of the choice, clamped to the rules", () => {
     for (const choice of ["bold", "steady", "safe"]) {
       const { run, reply } = answerOn(3, choice);
-      const c = run.files.dialogueBank.prompts
+      const c = run.files.questionBank.reputation
         .flatMap((p) => p.choices)
         .find((x) => x.id === choice);
       expect(reply?.delta).toBe(reply?.won ? c?.reward.reputation : c?.penalty.reputation);
@@ -88,7 +88,7 @@ describe("Risky reputation answers (SCR-080)", () => {
   });
 
   it("the bank offers three choices each, with a mix of high and low risk", () => {
-    const prompts = files().dialogueBank.prompts;
+    const prompts = files().questionBank.reputation;
     for (const p of prompts) {
       expect(p.choices).toHaveLength(3);
       const rewards = p.choices.map((c) => c.reward.reputation);

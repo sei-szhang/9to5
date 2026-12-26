@@ -1,6 +1,7 @@
 {
   "format": "9to5-picture-layout",
   "version": 1,
+  "simplename": "Pictures",
   "id": "topple-and-co-pictures",
   "buildingId": "fb-topple-and-co",
   "desktopImageId": "logo-mark",

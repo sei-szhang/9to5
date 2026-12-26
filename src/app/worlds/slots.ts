@@ -21,7 +21,7 @@ export const SLOTS: Readonly<Record<string, Slot>> = {
   "9to5-audio-bank": bank("audioBank", "audio-bank"),
   "9to5-people-bank": bank("peopleBank", "people-bank"),
   "9to5-dialogue-bank": bank("dialogueBank", "dialogue-bank"),
-  "9to5-social-question-bank": bank("socialQuestionBank", "social-question-bank"),
+  "9to5-question-bank": bank("questionBank", "question-bank"),
   "9to5-task-bank": bank("taskBank", "task-bank"),
   "9to5-schedule-bank": bank("scheduleBank", "schedule-bank"),
   "9to5-trivia-bank": bank("triviaBank", "trivia-bank"),

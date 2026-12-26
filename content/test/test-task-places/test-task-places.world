@@ -1,6 +1,7 @@
 {
   "format": "9to5-world",
   "version": 3,
+  "simplename": "Package",
   "name": "Test: Tasks at a place",
   "description": "Tasks done at the copier, the shelf and a desk.",
   "author": "9to5 project",
@@ -22,7 +23,8 @@
         "gameType": "copier-jam",
         "file": "lib/copier-jam-puzzles-bank.json"
       }
-    ]
+    ],
+    "questionBank": "lib/question-bank.json"
   },
   "scenarios": "cfg/scenarios.json",
   "characters": "cfg/characters.json"

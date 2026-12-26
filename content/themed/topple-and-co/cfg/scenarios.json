@@ -1,6 +1,7 @@
 {
   "format": "9to5-scenarios",
   "version": 3,
+  "simplename": "Scenarios",
   "id": "topple-and-co-scenarios",
   "scenarios": [
     {
@@ -429,13 +430,13 @@
       "config": {
         "setup": "cfg/setup.json",
         "furnishingLayout": "cfg/furnishings.json",
-        "playerSchedule": "cfg/player-schedule-setup-return.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
         "rules": "cfg/gameplay-rules.json",
         "finishes": "cfg/building-finishes.json",
-        "access": "cfg/access-return.json",
+        "access": "cfg/access.json",
         "pictures": "cfg/pictures.json",
         "endings": "cfg/endings.json",
-        "sounds": "cfg/sounds-return.json",
+        "sounds": "cfg/sounds.json",
         "collectibles": "cfg/collectibles.json",
         "perks": "cfg/perks.json"
       }

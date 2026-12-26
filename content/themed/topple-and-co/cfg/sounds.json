@@ -1,10 +1,19 @@
 {
   "format": "9to5-sound-layout",
   "version": 1,
+  "simplename": "Sounds",
   "id": "topple-and-co-sounds",
   "buildingId": "fb-topple-and-co",
   "mood": "Playful, warm and a little wobbly, like a small toy that tips over and carries on.",
   "music": {
     "default": "wind-up-waltz"
+  },
+  "scenarios": {
+    "return-to-sender": {
+      "mood": "Busy and hopeful: a company putting something right.",
+      "music": {
+        "default": "fridays-final-penguin"
+      }
+    }
   }
 }

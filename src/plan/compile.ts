@@ -192,8 +192,10 @@ function toRoom(s: PlanSpace): RoomSpec {
     ...META,
     id: s.id,
     polygon: ccw(s.polygon),
-    ...(s.label !== undefined ? { label: s.label, labelSource: "user" as const } : {}),
-    name: s.name,
+    label: s.label,
+    labelSource: "user" as const,
+    // The spec's `name` is what a room's sign adds under its label.
+    ...(s.description !== undefined ? { name: s.description } : {}),
     type: s.type ?? KIND_TYPE[s.kind],
     bookable: false,
   };
@@ -294,7 +296,8 @@ function toFloor(plan: Blueprint, floor: PlanFloor, elevationM: number): FloorSp
   const stairs = stairParts(plan, floor);
   return {
     id: floor.id,
-    name: floor.name,
+    name: floor.label,
+    ...(floor.description !== undefined ? { description: floor.description } : {}),
     level: floor.level,
     elevationM,
     wallHeightM: floor.wallHeightM ?? plan.building.wallHeightM ?? BUILDING_DEFAULTS.wallHeightM,

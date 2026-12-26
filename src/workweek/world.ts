@@ -41,6 +41,8 @@ export interface Finishes {
   /** Door leaf colors by door id (SCR-975). */
   readonly doors: ReadonlyMap<string, string>;
   readonly defaultDoor: string | undefined;
+  /** Colors of the wall signs; the renderer's own when undefined. */
+  readonly signs: { readonly board: string; readonly text: string } | undefined;
   /** Procedural and manual windows (SCR-180). */
   readonly windows: WindowConfig;
 }
@@ -87,9 +89,10 @@ export interface WorldLoad {
   readonly problems: readonly WorldProblem[];
 }
 
-/** Door leaf colors (SCR-975). */
-function doorPaint(fin: WorldFiles["finishes"]): Pick<Finishes, "doors" | "defaultDoor"> {
+/** Door leaf colors (SCR-975) and the colors of the wall signs. */
+function doorPaint(fin: WorldFiles["finishes"]): Pick<Finishes, "doors" | "defaultDoor" | "signs"> {
   return {
+    signs: fin?.signColors,
     doors: new Map((fin?.doorColors ?? []).map((d) => [d.connectionId, d.color])),
     defaultDoor: fin?.defaultDoorColor,
   };

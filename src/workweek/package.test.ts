@@ -60,7 +60,13 @@ describe("the .world package (SCR-050)", () => {
     expect(
       readPackage(
         "a.world",
-        { format: "9to5-world", version: 3, name: "A", blueprint: "a.json" },
+        {
+          format: "9to5-world",
+          version: 3,
+          simplename: "Package",
+          name: "A",
+          blueprint: "a.json",
+        },
         read,
       ).problems,
     ).toEqual([]);

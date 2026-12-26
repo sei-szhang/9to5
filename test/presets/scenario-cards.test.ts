@@ -12,7 +12,7 @@ describe("scenario popup cards (SCR-540)", () => {
     expect(cards.map((c) => c.characterId)).toEqual(["alice", "bob"]);
     expect(cards[0]).toMatchObject({
       title: "Ep. 1: The Analyst",
-      startsIn: "Floor 1, West office 101",
+      startsIn: "Floor 1, 101 · West Office",
       difficulty: "Easy",
     });
     expect(cards[0]?.start().reputation).toMatchObject({ min: 0, max: 100 });

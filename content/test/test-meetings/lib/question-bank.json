@@ -1,0 +1,53 @@
+{
+  "format": "9to5-question-bank",
+  "version": 1,
+  "simplename": "Questions",
+  "id": "fst-question",
+  "reputation": [
+    {
+      "id": "meeting-priorities",
+      "personalityId": "driver",
+      "question": "The team has room for one more item. What do you suggest we commit to?",
+      "choices": [
+        {
+          "id": "bold",
+          "text": "Take the large item and split it as we go.",
+          "reward": {
+            "reputation": 8,
+            "percent": 40
+          },
+          "penalty": {
+            "reputation": -7,
+            "percent": 60
+          }
+        },
+        {
+          "id": "steady",
+          "text": "Take the medium item we have already discussed.",
+          "reward": {
+            "reputation": 5,
+            "percent": 65
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 35
+          }
+        },
+        {
+          "id": "safe",
+          "text": "Keep the space free for surprises.",
+          "reward": {
+            "reputation": 2,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        }
+      ],
+      "followUpPoolId": "driver-follow-up"
+    }
+  ],
+  "social": []
+}

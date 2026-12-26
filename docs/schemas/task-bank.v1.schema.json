@@ -2,13 +2,25 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "9to5 task-bank version 1",
   "type": "object",
-  "x-uses": ["9to5-blueprint", "9to5-trivia-bank", "9to5-puzzle-bank", "9to5-setup", "9to5-image-bank"],
+  "x-uses": [
+    "9to5-blueprint",
+    "9to5-trivia-bank",
+    "9to5-puzzle-bank",
+    "9to5-setup",
+    "9to5-image-bank"
+  ],
   "properties": {
     "format": {
       "const": "9to5-task-bank"
     },
     "version": {
       "const": 1
+    },
+    "simplename": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "The element's short name: what its tab is called in the World Editor."
     },
     "id": {
       "type": "string",
@@ -289,19 +301,19 @@
                     ]
                   },
                   "seconds": {
-                  "type": "integer",
-                  "minimum": 5,
-                  "maximum": 30,
-                  "description": "A shorter time limit than the level's own."
-                },
-                "repeatable": {
+                    "type": "integer",
+                    "minimum": 5,
+                    "maximum": 30,
+                    "description": "A shorter time limit than the level's own."
+                  },
+                  "repeatable": {
                     "type": "boolean",
                     "description": "A finished attempt can be played again until its deadline; each play pays and counts again."
                   },
-                "retryAfterAbandon": {
-                  "type": "boolean",
-                  "description": "An abandoned attempt is taken back and the task is offered again with a new puzzle. Not for a task taken in a meeting."
-                },
+                  "retryAfterAbandon": {
+                    "type": "boolean",
+                    "description": "An abandoned attempt is taken back and the task is offered again with a new puzzle. Not for a task taken in a meeting."
+                  },
                   "placeKey": {
                     "type": "string",
                     "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
@@ -380,6 +392,7 @@
   "required": [
     "format",
     "version",
+    "simplename",
     "id",
     "tasks"
   ],

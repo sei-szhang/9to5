@@ -275,30 +275,30 @@ describe("Social question pool (SCR-160)", () => {
 
   it("checks the bank schema: exactly three answers", () => {
     const bank = JSON.parse(
-      readFileSync("content/test/full-world-test/lib/social-question-bank.json", "utf8"),
-    ) as { questions: { answers: unknown[] }[] };
-    expect(checkDocument("sq.json", bank, "9to5-social-question-bank")).toEqual([]);
+      readFileSync("content/test/full-world-test/lib/question-bank.json", "utf8"),
+    ) as { social: { answers: unknown[] }[] };
+    expect(checkDocument("q.json", bank, "9to5-question-bank")).toEqual([]);
     const bad = structuredClone(bank);
-    bad.questions[0]?.answers.pop();
-    expect(checkDocument("sq.json", bad, "9to5-social-question-bank").length).toBeGreaterThan(0);
+    bad.social[0]?.answers.pop();
+    expect(checkDocument("q.json", bad, "9to5-question-bank").length).toBeGreaterThan(0);
   });
 });
 
 describe("People bank social capital schema", () => {
   const bank = JSON.parse(
     readFileSync("content/test/full-world-test/lib/people-bank.json", "utf8"),
-  ) as { people: { socialCapital?: Record<string, { min: number; max: number }[]> }[] };
+  ) as { personalities: { socialCapital?: Record<string, { min: number; max: number }[]> }[] };
 
   it("accepts the Full World Test and rejects bad ranges", () => {
     expect(checkDocument("people.json", bank, "9to5-people-bank")).toEqual([]);
     const bad = structuredClone(bank);
-    const at = bank.people.findIndex((p) => p.socialCapital);
-    const sc = bad.people[at]?.socialCapital;
+    const at = bank.personalities.findIndex((p) => p.socialCapital?.skill);
+    const sc = bad.personalities[at]?.socialCapital;
     if (!sc?.skill) throw new Error("fixture has no skill ranges");
     sc.skill[0] = { min: -11, max: 1 };
     expect(checkDocument("people.json", bad, "9to5-people-bank").length).toBeGreaterThan(0);
     const two = structuredClone(bank);
-    two.people[at]?.socialCapital?.skill?.pop();
+    two.personalities[at]?.socialCapital?.skill?.pop();
     expect(checkDocument("people.json", two, "9to5-people-bank").length).toBeGreaterThan(0);
   });
 });

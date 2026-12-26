@@ -1,6 +1,7 @@
 {
   "format": "9to5-schedule-bank",
   "version": 1,
+  "simplename": "Events",
   "id": "video-game-trivia-schedule-bank",
   "emails": [],
   "meetings": []

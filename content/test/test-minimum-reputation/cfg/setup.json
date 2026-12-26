@@ -1,6 +1,7 @@
 {
   "format": "9to5-setup",
   "version": 3,
+  "simplename": "NPCs",
   "id": "test-minimum-reputation-setup",
   "buildingId": "fb-full-world-test",
   "npcPlacements": [

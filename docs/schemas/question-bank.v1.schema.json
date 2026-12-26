@@ -1,0 +1,326 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "9to5 question-bank version 1",
+  "type": "object",
+  "x-uses": [
+    "9to5-blueprint",
+    "9to5-people-bank",
+    "9to5-dialogue-bank",
+    "9to5-picture-layout"
+  ],
+  "properties": {
+    "format": {
+      "const": "9to5-question-bank"
+    },
+    "version": {
+      "const": 1
+    },
+    "simplename": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "The element's short name: what its tab is called in the World Editor."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "reputation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "personalityId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 240
+                },
+                "reward": {
+                  "type": "object",
+                  "properties": {
+                    "reputation": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "percent": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "unlock": {
+                      "type": "array",
+                      "description": "Blueprint door (connection) and floor ids this answer unlocks for the rest of the run when its reward is rolled (see 9to5-access). Use percent 100 to make it certain.",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "reputation",
+                    "percent"
+                  ],
+                  "additionalProperties": false
+                },
+                "penalty": {
+                  "type": "object",
+                  "properties": {
+                    "reputation": {
+                      "type": "integer",
+                      "minimum": -100,
+                      "maximum": -1
+                    },
+                    "percent": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [
+                    "reputation",
+                    "percent"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "id",
+                "text",
+                "reward",
+                "penalty"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "followUpPoolId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "personId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "description": "One person in the people bank, instead of a personality. Exactly one of personalityId and personId."
+          },
+          "insight": {
+            "description": "A fourth, better answer for a player who has looked at a picture with a popup. Others are told that there is something to find out.",
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+              },
+              "pictureId": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+                "description": "The picture (9to5-picture-layout) that gives the answer away."
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              },
+              "reward": {
+                "type": "object",
+                "properties": {
+                  "reputation": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "percent": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                },
+                "required": [
+                  "reputation",
+                  "percent"
+                ],
+                "additionalProperties": false
+              },
+              "penalty": {
+                "type": "object",
+                "properties": {
+                  "reputation": {
+                    "type": "integer",
+                    "minimum": -100,
+                    "maximum": -1
+                  },
+                  "percent": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                },
+                "required": [
+                  "reputation",
+                  "percent"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "pictureId",
+              "text",
+              "reward",
+              "penalty"
+            ],
+            "additionalProperties": false
+          },
+          "seconds": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 120
+          },
+          "scenarios": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+            },
+            "minItems": 1,
+            "uniqueItems": true,
+            "description": "The ids of the scenarios that use this entry. Left out, every scenario of the world does. A world whose scenarios tell different weeks names them here, so that nobody talks about another week."
+          }
+        },
+        "required": [
+          "id",
+          "question",
+          "choices",
+          "followUpPoolId"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Work talks: a question an NPC asks, whose answers change Reputation."
+    },
+    "social": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "personId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "description": "Asked only by this person. A person with questions of their own asks only those."
+          },
+          "personalityId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "description": "Asked by everyone of this personality type who has no questions of their own. Without personId and personalityId: asked by anyone who has neither."
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "answers": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "result": {
+                  "enum": [
+                    "good",
+                    "okay",
+                    "poor"
+                  ],
+                  "description": "How the answer lands with this NPC: it rolls from the first, second or third of their social capital ranges. Give it to all three answers or to none; without it the ranges are mapped by chance."
+                },
+                "reply": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "description": "What the NPC says back."
+                }
+              },
+              "required": [
+                "id",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "seconds": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 120
+          },
+          "scenarios": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+            },
+            "minItems": 1,
+            "uniqueItems": true,
+            "description": "The ids of the scenarios that use this entry. Left out, every scenario of the world does. A world whose scenarios tell different weeks names them here, so that nobody talks about another week."
+          }
+        },
+        "required": [
+          "id",
+          "question",
+          "answers"
+        ],
+        "additionalProperties": false,
+        "not": {
+          "required": [
+            "personId",
+            "personalityId"
+          ]
+        }
+      },
+      "description": "The questions of the social test used without an AI, which changes social capital."
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "simplename",
+    "id"
+  ],
+  "additionalProperties": false
+}

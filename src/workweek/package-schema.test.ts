@@ -4,6 +4,7 @@ import { z } from "zod";
 import {
   CHARACTERS_FORMAT,
   CHARACTERS_VERSION,
+  charactersMeta,
   charactersSchema,
   PACKAGE_VERSION,
   packageSchema,
@@ -38,13 +39,15 @@ describe("the .world, scenarios and characters JSON Schemas", () => {
     if (process.env.UPDATE_SCHEMAS === "1") {
       writeFileSync(PACKAGE_FILE, generated(packageSchema));
       writeFileSync(SCENARIOS_FILE, generated(scenariosSchema.meta(scenariosMeta)));
-      writeFileSync(CHARACTERS_FILE, generated(charactersSchema));
+      writeFileSync(CHARACTERS_FILE, generated(charactersSchema.meta(charactersMeta)));
     }
     expect(readFileSync(PACKAGE_FILE, "utf8")).toBe(generated(packageSchema));
     expect(readFileSync(SCENARIOS_FILE, "utf8")).toBe(
       generated(scenariosSchema.meta(scenariosMeta)),
     );
-    expect(readFileSync(CHARACTERS_FILE, "utf8")).toBe(generated(charactersSchema));
+    expect(readFileSync(CHARACTERS_FILE, "utf8")).toBe(
+      generated(charactersSchema.meta(charactersMeta)),
+    );
   });
 
   it("are named for their versions", () => {

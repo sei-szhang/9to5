@@ -1,6 +1,7 @@
 {
   "format": "9to5-trivia-bank",
   "version": 1,
+  "simplename": "Trivia",
   "id": "test-challenge-trivia",
   "categories": [
     {

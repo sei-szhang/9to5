@@ -6,7 +6,6 @@ import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import {
   BOTTOMS,
-  FACES,
   HEIGHTS,
   resolveLook,
   SIZES,
@@ -102,8 +101,6 @@ function ClothesFields(props: {
 /** The looks of one person, a character or an NPC. */
 export function LooksFields(props: {
   readonly person: PersonLookInput | undefined;
-  /** An NPC picks a face; a character's follows Reputation (SCR-1470). */
-  readonly ownFace?: boolean;
   readonly disabled: boolean;
   readonly set: (key: string, value: unknown) => void;
 }): JSX.Element {
@@ -158,17 +155,6 @@ export function LooksFields(props: {
           set("hairColor", v);
         }}
       />
-      {props.ownFace ? (
-        <ChoiceField
-          label="Face"
-          options={FACES}
-          value={look.face}
-          disabled={disabled}
-          onChange={(v) => {
-            set("face", v);
-          }}
-        />
-      ) : null}
     </>
   );
 }

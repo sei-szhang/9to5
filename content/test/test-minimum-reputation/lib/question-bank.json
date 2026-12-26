@@ -1,0 +1,185 @@
+{
+  "format": "9to5-question-bank",
+  "version": 1,
+  "simplename": "Questions",
+  "id": "fst-question",
+  "reputation": [
+    {
+      "id": "release-choice",
+      "personalityId": "driver",
+      "question": "We can share a small change today or wait for a coordinated update. What would you propose?",
+      "choices": [
+        {
+          "id": "bold",
+          "text": "Ship the small change today and tell everyone the limits.",
+          "reward": {
+            "reputation": 9,
+            "percent": 40
+          },
+          "penalty": {
+            "reputation": -8,
+            "percent": 60
+          }
+        },
+        {
+          "id": "steady",
+          "text": "Share it with the team first and release after their check.",
+          "reward": {
+            "reputation": 5,
+            "percent": 60
+          },
+          "penalty": {
+            "reputation": -4,
+            "percent": 40
+          }
+        },
+        {
+          "id": "safe",
+          "text": "Wait and bundle it with the coordinated update.",
+          "reward": {
+            "reputation": 2,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        }
+      ],
+      "followUpPoolId": "driver-follow-up"
+    },
+    {
+      "id": "sample-choice",
+      "personalityId": "auditor",
+      "question": "Two small samples point in different directions. How would you move forward?",
+      "choices": [
+        {
+          "id": "bold",
+          "text": "Back one direction now and say so openly.",
+          "reward": {
+            "reputation": 8,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -7,
+            "percent": 55
+          }
+        },
+        {
+          "id": "steady",
+          "text": "Pick a reversible next step while we gather more data.",
+          "reward": {
+            "reputation": 5,
+            "percent": 60
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 40
+          }
+        },
+        {
+          "id": "safe",
+          "text": "Gather a larger sample before recommending a direction.",
+          "reward": {
+            "reputation": 2,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        }
+      ],
+      "followUpPoolId": "auditor-follow-up"
+    },
+    {
+      "id": "kitchen-rota",
+      "personalityId": "regular",
+      "question": "The kitchen rota is empty again. What do we do?",
+      "choices": [
+        {
+          "id": "fill",
+          "text": "Put my name down for this week.",
+          "reward": {
+            "reputation": 5,
+            "percent": 75
+          },
+          "penalty": {
+            "reputation": -2,
+            "percent": 25
+          }
+        },
+        {
+          "id": "ask",
+          "text": "Ask around at lunch.",
+          "reward": {
+            "reputation": 3,
+            "percent": 85
+          },
+          "penalty": {
+            "reputation": -2,
+            "percent": 15
+          }
+        },
+        {
+          "id": "ignore",
+          "text": "Someone else will sort it.",
+          "reward": {
+            "reputation": 8,
+            "percent": 30
+          },
+          "penalty": {
+            "reputation": -6,
+            "percent": 70
+          }
+        }
+      ],
+      "followUpPoolId": "auditor-follow-up"
+    },
+    {
+      "id": "birthday-cake",
+      "personalityId": "regular",
+      "question": "It is a colleague's birthday. Cake at three?",
+      "choices": [
+        {
+          "id": "join",
+          "text": "Yes, I will gather the team.",
+          "reward": {
+            "reputation": 5,
+            "percent": 75
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 25
+          }
+        },
+        {
+          "id": "card",
+          "text": "A card is enough this time.",
+          "reward": {
+            "reputation": 3,
+            "percent": 80
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 20
+          }
+        },
+        {
+          "id": "work",
+          "text": "We have too much to do.",
+          "reward": {
+            "reputation": 7,
+            "percent": 35
+          },
+          "penalty": {
+            "reputation": -6,
+            "percent": 65
+          }
+        }
+      ],
+      "followUpPoolId": "auditor-follow-up"
+    }
+  ],
+  "social": []
+}

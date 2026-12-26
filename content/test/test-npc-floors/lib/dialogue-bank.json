@@ -1,6 +1,7 @@
 {
   "format": "9to5-dialogue-bank",
   "version": 1,
+  "simplename": "Dialogue",
   "id": "fst-dialogue",
   "linePools": [
     {
@@ -47,52 +48,6 @@
           "text": "I’ll make a note of the tradeoff."
         }
       ]
-    }
-  ],
-  "prompts": [
-    {
-      "id": "kitchen-rota",
-      "personalityId": "regular",
-      "question": "The kitchen rota is empty again. What do we do?",
-      "choices": [
-        {
-          "id": "fill",
-          "text": "Put my name down for this week.",
-          "reward": {
-            "reputation": 5,
-            "percent": 75
-          },
-          "penalty": {
-            "reputation": -2,
-            "percent": 25
-          }
-        },
-        {
-          "id": "ask",
-          "text": "Ask around at lunch.",
-          "reward": {
-            "reputation": 3,
-            "percent": 85
-          },
-          "penalty": {
-            "reputation": -2,
-            "percent": 15
-          }
-        },
-        {
-          "id": "ignore",
-          "text": "Someone else will sort it.",
-          "reward": {
-            "reputation": 8,
-            "percent": 30
-          },
-          "penalty": {
-            "reputation": -6,
-            "percent": 70
-          }
-        }
-      ],
-      "followUpPoolId": "auditor-follow-up"
     }
   ]
 }

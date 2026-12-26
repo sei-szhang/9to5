@@ -152,7 +152,6 @@ function PersonForm(props: {
         }}
       />
       <LooksFields
-        ownFace
         person={person.person}
         disabled={disabled}
         set={(key, value) => {

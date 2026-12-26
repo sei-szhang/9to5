@@ -1,14 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import {
-  compileBlueprint,
-  nameHasNumber,
-  roomNumbers,
-  validateBlueprint,
-  type Blueprint,
-} from "../../src/plan";
+import { compileBlueprint, validateBlueprint, type Blueprint } from "../../src/plan";
 
-/** Blueprint v2 contract (docs/blueprint-spec/authoring-handoff.md). */
+/** Blueprint v3 contract (docs/blueprint-spec/authoring-handoff.md). */
 const TEXT = readFileSync("docs/blueprint-spec/schema-example.json", "utf8");
 const load = (): Blueprint => JSON.parse(TEXT) as Blueprint;
 const OPTS = { now: "2026-12-18T00:00:00.000Z", appVersion: "test" };
@@ -82,35 +76,28 @@ describe("contract checks", () => {
 
   it("rejects unprefixed IDs, blank names and a connection with two outside ends in the schema", () => {
     const plan = load() as unknown as {
-      floors: { spaces: { id: string; name: string }[]; connections: { connects: string[] }[] }[];
+      floors: { spaces: { id: string; label: string }[]; connections: { connects: string[] }[] }[];
     };
     plan.floors[0]!.spaces[0]!.id = "office";
-    plan.floors[0]!.spaces[1]!.name = "   ";
+    plan.floors[0]!.spaces[1]!.label = "   ";
     plan.floors[0]!.connections[0]!.connects = ["outside", "outside"];
     const paths = validateBlueprint(plan).problems.map((p) => p.ids[0]);
     expect(paths).toEqual(
       expect.arrayContaining([
         "floors.0.spaces.0.id",
-        "floors.0.spaces.1.name",
+        "floors.0.spaces.1.label",
         "floors.0.connections.0.connects",
       ]),
     );
   });
 
-  it("flags duplicate names on a floor, ignoring case and spacing", () => {
+  it("flags two spaces of a floor with one label and description, ignoring case and spacing", () => {
     const plan = load();
-    plan.floors[0]!.spaces[2]!.name = "  LOBBY ";
+    plan.floors[0]!.spaces[2]!.label = "  LOBBY ";
+    delete plan.floors[0]!.spaces[2]!.description;
     expect(codes(plan)).toContain("duplicate-name f1-restroom,f1-lobby");
-  });
-
-  it("checks room numbers in names as whole identifiers", () => {
-    expect(roomNumbers("341/342")).toEqual(["341", "342"]);
-    expect(roomNumbers("X-742")).toEqual(["X-742"]);
-    expect(nameHasNumber("Lab 3410", "341")).toBe(false);
-    expect(nameHasNumber("Lab 341A", "341A")).toBe(true);
-    const plan = load();
-    plan.floors[0]!.spaces[1]!.name = "Office 1010";
-    expect(codes(plan)).toContain("name-missing-room-number f1-office");
+    plan.floors[0]!.spaces[2]!.description = "Annex";
+    expect(codes(plan)).not.toContain("duplicate-name f1-restroom,f1-lobby");
   });
 
   it("finds overlapping spaces and walkable spaces inside a void", () => {
@@ -124,7 +111,7 @@ describe("contract checks", () => {
     plan.floors[1]!.spaces.push({
       id: "f2-balcony",
       kind: "open",
-      name: "Balcony",
+      label: "Balcony",
       polygon: [
         [19, 8],
         [22, 8],

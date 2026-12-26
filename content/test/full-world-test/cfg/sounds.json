@@ -1,6 +1,7 @@
 {
   "format": "9to5-sound-layout",
   "version": 1,
+  "simplename": "Sounds",
   "id": "fst-sounds",
   "buildingId": "fb-full-world-test",
   "mood": "Friendly and unhurried.",
@@ -96,5 +97,10 @@
         "clipId": "game-hello-energy-f"
       }
     ]
+  },
+  "scenarios": {
+    "bob": {
+      "mood": "Friendly and unhurried, a little busier."
+    }
   }
 }

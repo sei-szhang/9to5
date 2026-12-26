@@ -109,7 +109,7 @@ export interface MapLabel {
   readonly roomId: string;
   /** Plan point the label is centered on. */
   readonly at: Vec2;
-  /** Room number or label (bold line); undefined when the room only has a name. */
+  /** The room's label (bold line). */
   readonly label: string | undefined;
   readonly name: string | undefined;
   /** Room width in plan meters, to decide whether the name fits. */
@@ -240,11 +240,11 @@ export function drawMapLabels(
     const q = toMinimap(t, l.at);
     const roomPx = l.widthM * t.scale - 4;
     ctx.font = `600 ${String(size - 1)}px sans-serif`;
-    // A room without a number always shows its name; otherwise only if the name fits.
+    // The description is left out of a room too narrow for it.
     const fits = (name: string) => l.label === undefined || ctx.measureText(name).width <= roomPx;
     const lines: [string, string][] = [];
     if (l.label !== undefined) lines.push([l.label, `700 ${String(size)}px sans-serif`]);
-    if (l.name !== undefined && l.name !== l.label && fits(l.name)) {
+    if (l.name !== undefined && fits(l.name)) {
       lines.push([l.name, `500 ${String(size - 2)}px sans-serif`]);
     }
     lines.forEach(([text, font], i) => {

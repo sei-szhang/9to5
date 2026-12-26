@@ -1,6 +1,7 @@
 {
   "format": "9to5-world",
   "version": 3,
+  "simplename": "Package",
   "name": "Blueprint Schema",
   "description": "Every kind and type a floor plan can use, on two floors. Nothing but the building.",
   "author": "9to5 project",

@@ -40,17 +40,7 @@ export function parseCharactersDoc(text: string | undefined): CharactersDoc | un
   if (!doc || !Array.isArray(doc.characters) || !doc.characters.every(isObject)) return undefined;
   // A version 1 file is shown, and written by the first edit, as version 2.
   const current = (upgradeCharacters(doc) ?? doc) as CharactersDoc;
-  return { ...current, characters: current.characters.map(withoutFace) };
-}
-
-/** A character without the retired `face` (SCR-1470): an edit drops it from the file. */
-function withoutFace<T extends object>(character: T): T {
-  const person = (character as { person?: unknown }).person;
-  if (!isObject(person) || !("face" in person)) return character;
-  return {
-    ...character,
-    person: Object.fromEntries(Object.entries(person).filter(([key]) => key !== "face")),
-  };
+  return current;
 }
 
 /** A document as file text. */
@@ -63,6 +53,7 @@ export function newCharactersDoc(): CharactersDoc {
   return {
     format: CHARACTERS_FORMAT,
     version: CHARACTERS_VERSION,
+    simplename: "Characters",
     characters: [{ id: "new-character", firstName: "New", lastName: "Character", person: {} }],
   };
 }

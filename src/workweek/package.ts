@@ -1,6 +1,6 @@
 import { upgradeAxisNames } from "./axis-names";
 import { z } from "zod";
-import { BOTTOMS, FACES, GENDERS, HEIGHTS, SIZES, TOPS } from "../core";
+import { BOTTOMS, GENDERS, HEIGHTS, SIZES, TOPS } from "../core";
 import { objectiveDays, startValues, carryOver, DIFFICULTIES } from "./objective-schema";
 import type { StartValues } from "./objective-schema";
 import { SOCIAL_AXES, SOCIAL_MAX, SOCIAL_MIN } from "./social";
@@ -36,6 +36,11 @@ const DATE = /^\d{4}-\d{2}-\d{2}(T[\d:.]+(Z|[+-]\d{2}:\d{2})?)?$/;
 const path = z.string().regex(PATH, "must be a path such as lib/people-bank.json (no ../)");
 const text = z.string();
 const date = z.string().regex(DATE, "must be a date such as 2026-12-21");
+const simplename = z
+  .string()
+  .min(1)
+  .max(40)
+  .describe("The element's short name: what its tab is called in the World Editor.");
 
 const library = z.strictObject({
   furnishingBank: path,
@@ -44,7 +49,8 @@ const library = z.strictObject({
   imageBank: path.optional(),
   /** Music and sound clips (`9to5-audio-bank`, SCR-820). */
   audioBank: path.optional(),
-  socialQuestionBank: path.optional(),
+  /** The questions NPCs ask: work talks and the social test (`9to5-question-bank`). */
+  questionBank: path.optional(),
   peopleBank: path,
   dialogueBank: path,
   triviaBank: path,
@@ -64,7 +70,6 @@ export const personLookSchema = z.strictObject({
   clothingColor: color.optional(),
   hair: z.boolean().optional(),
   hairColor: color.optional(),
-  face: z.enum(FACES).optional(),
   /** Clothes on the upper body, colored `clothingColor` (SCR-850); a long shirt when left out. */
   top: z.enum(TOPS).optional(),
   /** Clothes on the lower body; pants when left out. A dress covers them. */
@@ -82,18 +87,6 @@ export const personLookSchema = z.strictObject({
     )
     .optional(),
 });
-
-/**
- * A character's looks: a person's without `face`, which follows Reputation (SCR-1470). Files that
- * still name one load, and it is dropped.
- */
-export const characterLookSchema = z.preprocess(
-  (look) => {
-    if (typeof look !== "object" || look === null || Array.isArray(look)) return look;
-    return Object.fromEntries(Object.entries(look).filter(([key]) => key !== "face"));
-  },
-  personLookSchema.omit({ face: true }),
-);
 
 /** The range of a scenario's `helpCooldownHours` (SCR-130). */
 export const HELP_COOLDOWN_HOURS = { min: 1, max: 8, default: 2 } as const;
@@ -138,7 +131,7 @@ const thoughts = z.strictObject({
 /** Everything about a character but its name. */
 const characterBody = {
   /** Looks: height, size, skin, clothing, hair and hair color (SCR-052). */
-  person: characterLookSchema.default({}),
+  person: personLookSchema.default({}),
   adjust: adjustments
     .describe(
       "Strengths and weaknesses, added to a scenario's starting values. Keep them small: never enough to meet a Monday goal before the day begins or to start below a Reputation floor.",
@@ -307,6 +300,7 @@ const characterList = z.array(character).min(1).describe(CHARACTERS_TEXT);
 export const charactersSchema = z.strictObject({
   format: z.literal(CHARACTERS_FORMAT),
   version: z.literal(CHARACTERS_VERSION),
+  simplename,
   id: z.string().regex(ID, "must be lower-case words with dashes").optional(),
   characters: characterList,
   thoughts: thoughts
@@ -320,6 +314,7 @@ export const charactersSchema = z.strictObject({
 const charactersV1Schema = z.strictObject({
   ...charactersSchema.shape,
   version: z.literal(1),
+  simplename: simplename.optional(),
   characters: characterListV1,
 });
 
@@ -329,6 +324,7 @@ export function upgradeCharacters(doc: unknown): z.infer<typeof charactersSchema
   if (!old.success) return undefined;
   return {
     ...old.data,
+    simplename: old.data.simplename ?? "Characters",
     version: CHARACTERS_VERSION,
     characters: old.data.characters.map(fromNamed),
   };
@@ -338,9 +334,13 @@ export function upgradeCharacters(doc: unknown): z.infer<typeof charactersSchema
 export const scenariosSchema = z.strictObject({
   format: z.literal(SCENARIOS_FORMAT),
   version: z.literal(SCENARIOS_VERSION),
+  simplename,
   id: z.string().regex(ID, "must be lower-case words with dashes").optional(),
   scenarios: z.array(scenario).min(1),
 });
+
+/** A character's greeting voice comes from the sounds of the audio bank. */
+export const charactersMeta = { "x-uses": ["9to5-audio-bank"] };
 
 /** The elements the scenarios file names, written into its schema (SCR-841). */
 export const scenariosMeta = {
@@ -367,6 +367,7 @@ export const scenariosMeta = {
 const scenariosV2Schema = z.strictObject({
   ...scenariosSchema.shape,
   version: z.literal(2),
+  simplename: simplename.optional(),
   characters: characterListV1,
 });
 
@@ -376,12 +377,13 @@ const scenarioV1 = scenario.omit({ title: true, startRoom: true, character: true
     name: z.string().min(1).max(60),
     title: z.string().max(80).default(""),
     startRoom: startRoom.optional(),
-    person: characterLookSchema.default({}),
+    person: personLookSchema.default({}),
   }),
 });
 const scenariosV1Schema = z.strictObject({
   ...scenariosSchema.shape,
   version: z.literal(1),
+  simplename: simplename.optional(),
   scenarios: z.array(scenarioV1).min(1),
 });
 
@@ -423,9 +425,10 @@ export function splitCharacters(
     characters: {
       format: CHARACTERS_FORMAT,
       version: CHARACTERS_VERSION,
+      simplename: "Characters",
       characters: named.data.map(fromNamed),
     },
-    scenarios: { ...rest, version: SCENARIOS_VERSION },
+    scenarios: { simplename: "Scenarios", ...rest, version: SCENARIOS_VERSION },
   };
 }
 
@@ -433,6 +436,7 @@ export function splitCharacters(
 export const packageSchema = z.strictObject({
   format: z.literal(PACKAGE_FORMAT),
   version: z.literal(PACKAGE_VERSION),
+  simplename,
   name: z.string().trim().min(1),
   description: text.optional(),
   author: text.optional(),
@@ -628,6 +632,7 @@ function readCast(
           message: `Unknown character "${v.character}".`,
         });
   problems.push(...requiresProblems(scenariosFile, r.scenarios));
+  problems.push(...sharedProblems(scenariosFile, r.scenarios));
   problems.push(...challengePerkProblems(scenariosFile, r.scenarios));
   return { characters, thoughts: forAll, scenarios: r.scenarios, problems };
 }
@@ -644,6 +649,23 @@ function challengePerkProblems(
   return scenarios
     .filter((v) => v.challenge !== undefined && v.config.perks !== undefined)
     .map((v) => ({ file, id: v.id, message: "A Challenge has no perks." }));
+}
+
+/** The elements a world has one of: a scenario's own parts go inside the file. */
+const SHARED_ELEMENTS = ["access", "playerSchedule", "sounds"] as const;
+
+function sharedProblems(
+  file: string,
+  scenarios: readonly { readonly config: WorldScenario["config"] }[],
+): WorldProblem[] {
+  return SHARED_ELEMENTS.flatMap((key) => {
+    const [first, ...others] = new Set(scenarios.flatMap((v) => v.config[key] ?? []));
+    return others.map((other) => ({
+      file,
+      id: undefined,
+      message: `A world has one ${key} file: every scenario names "${first ?? ""}", not "${other}". Put what differs under "scenarios" in that file.`,
+    }));
+  });
 }
 
 /** A scenario may require only one listed before it, so the first is never locked (SCR-1511). */
@@ -793,6 +815,8 @@ export function packageFiles(pkg: WorldPackage): string[] {
 /** The file paths one scenario loads with, for {@link loadWorldFiles}. */
 export interface LoadList {
   readonly paths: WorldPaths;
+  /** The scenario loaded, for the parts of the shared elements that are its own. */
+  readonly scenarioId?: string | undefined;
   /** The package's `days`. */
   readonly days?: number | undefined;
   readonly puzzleBanks: readonly { readonly gameType: string; readonly file: string }[];
@@ -824,9 +848,14 @@ export function loadListOf(pkg: WorldPackage, v: WorldScenario): LoadList | unde
     ...(v.config.collectibles !== undefined ? { collectibles: v.config.collectibles } : {}),
     ...(v.config.perks !== undefined ? { perks: v.config.perks } : {}),
     ...(lib.decorationBank !== undefined ? { decorationBank: lib.decorationBank } : {}),
-    ...(lib.socialQuestionBank !== undefined ? { socialQuestionBank: lib.socialQuestionBank } : {}),
+    ...(lib.questionBank !== undefined ? { questionBank: lib.questionBank } : {}),
   };
-  return { paths, puzzleBanks: lib.puzzleBanks, ...(pkg.days ? { days: pkg.days } : {}) };
+  return {
+    paths,
+    scenarioId: v.id,
+    puzzleBanks: lib.puzzleBanks,
+    ...(pkg.days ? { days: pkg.days } : {}),
+  };
 }
 
 /** The folder part of a path (`lib/furnishing-bank.json` → `lib/`; top level → ""). */

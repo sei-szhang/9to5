@@ -107,11 +107,10 @@ describe("Personality types", () => {
     expect(new Set(met).size).toBe(11);
   });
 
-  it("are all in the Full World Test, where a person's own ranges still win", () => {
+  it("are all in the Full World Test", () => {
     const { peopleBank } = preset("full-world-test").files;
     expect(peopleBank.personalities).toHaveLength(11);
     expect(new Set(peopleBank.people.map((p) => p.personalityId)).size).toBe(11);
-    expect(peopleBank.people.find((p) => p.id === "lena")?.socialCapital).toBeDefined();
   });
 
   it("still load from before capitals, with their own color", () => {

@@ -90,7 +90,7 @@ export abstract class RendererFloor extends RendererDoors {
     this.furnish.setHidden(this.hiddenRooms, this.views);
     this.addRoomOverlays(group, g.slabs);
     this.addProps(group, g.props);
-    for (const p of plaqueMeshes(g.plaques, this.elevation)) group.add(p);
+    for (const p of plaqueMeshes(g.plaques, this.elevation, finishes?.signs)) group.add(p);
     this.floorGroup = group;
     this.scene.add(group);
     this.furnish.show(model.floorId, this.elevation);

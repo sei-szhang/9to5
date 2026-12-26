@@ -1,6 +1,7 @@
 {
   "format": "9to5-world",
   "version": 3,
+  "simplename": "Package",
   "name": "Topple & Co.",
   "description": "Five days at a small toy company built around a penguin who can’t stay on his feet. A gentle first world: it shows every part of the game, one day at a time.",
   "author": "Claude",
@@ -14,7 +15,7 @@
     "imageBank": "lib/image-bank.json",
     "peopleBank": "lib/people-bank.json",
     "dialogueBank": "lib/dialogue-bank.json",
-    "socialQuestionBank": "lib/social-question-bank.json",
+    "questionBank": "lib/question-bank.json",
     "triviaBank": "lib/trivia-bank.json",
     "taskBank": "lib/task-bank.json",
     "scheduleBank": "lib/schedule-bank.json",

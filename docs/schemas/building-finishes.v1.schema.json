@@ -2,13 +2,22 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "9to5 building-finishes version 1",
   "type": "object",
-  "x-uses": ["9to5-blueprint", "9to5-decoration-bank"],
+  "x-uses": [
+    "9to5-blueprint",
+    "9to5-decoration-bank"
+  ],
   "properties": {
     "format": {
       "const": "9to5-building-finishes"
     },
     "version": {
       "const": 1
+    },
+    "simplename": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "The element's short name: what its tab is called in the World Editor."
     },
     "id": {
       "type": "string",
@@ -52,7 +61,10 @@
             "pattern": "^#[0-9A-Fa-f]{6}$"
           }
         },
-        "required": ["connectionId", "color"],
+        "required": [
+          "connectionId",
+          "color"
+        ],
         "additionalProperties": false
       }
     },
@@ -160,11 +172,33 @@
           }
         ]
       }
+    },
+    "signColors": {
+      "type": "object",
+      "description": "Colors of the wall signs beside doors, one set for the building. Left out, white on dark grey.",
+      "properties": {
+        "board": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "The sign itself."
+        },
+        "text": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "The label and description, and the frame around the sign."
+        }
+      },
+      "required": [
+        "board",
+        "text"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [
     "format",
     "version",
+    "simplename",
     "id",
     "buildingId",
     "roomOverrides"

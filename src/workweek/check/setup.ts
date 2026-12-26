@@ -100,7 +100,7 @@ function checkNamedPrompt(
 ): void {
   const id = `${c.id}/${day}`;
   const file = f.setup.files.setup;
-  const prompt = f.dialogueBank.prompts.find((p) => p.id === promptId);
+  const prompt = f.questionBank.reputation.find((p) => p.id === promptId);
   if (!prompt) {
     out.push({ file, id, message: `Unknown work talk prompt "${promptId}".` });
     return;

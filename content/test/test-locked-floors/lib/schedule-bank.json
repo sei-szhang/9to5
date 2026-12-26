@@ -1,6 +1,7 @@
 {
   "format": "9to5-schedule-bank",
   "version": 1,
+  "simplename": "Events",
   "id": "test-locked-floors-schedule-bank",
   "emails": [
     {

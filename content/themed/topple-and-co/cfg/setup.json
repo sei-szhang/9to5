@@ -1,6 +1,7 @@
 {
   "format": "9to5-setup",
   "version": 3,
+  "simplename": "NPCs",
   "id": "topple-and-co-setup",
   "buildingId": "fb-topple-and-co",
   "npcPlacements": [

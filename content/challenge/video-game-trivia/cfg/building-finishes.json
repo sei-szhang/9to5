@@ -1,6 +1,7 @@
 {
   "format": "9to5-building-finishes",
   "version": 1,
+  "simplename": "Finishes",
   "id": "video-game-trivia-finishes-layout",
   "buildingId": "fb-video-game-trivia",
   "defaultPresetId": "hall-gray",

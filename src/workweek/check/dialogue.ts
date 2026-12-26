@@ -12,9 +12,9 @@ import { duplicates, type Out } from "./shared";
 
 /** Problems of social questions. */
 export function checkSocialQuestions(f: WorldFiles, out: Out): void {
-  const file = f.setup.files.socialQuestionBank;
-  const qs = f.socialQuestionBank?.questions;
-  if (file === undefined || !qs) return;
+  const file = f.setup.files.questionBank;
+  const qs = f.questionBank.social;
+  if (file === undefined) return;
   duplicates(
     file,
     qs.map((q) => q.id),
@@ -73,7 +73,7 @@ export function checkPeopleAndDialogue(f: WorldFiles, out: Out): void {
         message: "Give capital or capitals, not both.",
       });
     }
-  for (const p of [...f.peopleBank.personalities, ...f.peopleBank.people])
+  for (const p of f.peopleBank.personalities)
     for (const [axis, ranges] of Object.entries(p.socialCapital ?? {}))
       ranges.forEach((r, i) => {
         if (r.min > r.max)
@@ -95,14 +95,18 @@ function checkDialogue(f: WorldFiles, personalities: ReadonlySet<string>, out: O
     "line pool",
     out,
   );
+  const questions = f.setup.files.questionBank ?? "";
   duplicates(
-    file,
-    f.dialogueBank.prompts.map((p) => p.id),
+    questions,
+    f.questionBank.reputation.map((p) => p.id),
     "prompt",
     out,
   );
   const people = new Set(f.peopleBank.people.map((p) => p.id));
-  const checkOwner = (p: { id: string; personalityId?: string; personId?: string }): void => {
+  const checkOwner = (
+    file: string,
+    p: { id: string; personalityId?: string; personId?: string },
+  ): void => {
     if ((p.personalityId === undefined) === (p.personId === undefined))
       out.push({ file, id: p.id, message: "Give exactly one of personalityId and personId." });
     else if (p.personalityId !== undefined && !personalities.has(p.personalityId))
@@ -111,7 +115,7 @@ function checkDialogue(f: WorldFiles, personalities: ReadonlySet<string>, out: O
       out.push({ file, id: p.id, message: `Unknown person "${p.personId}".` });
   };
   for (const p of pools) {
-    checkOwner(p);
+    checkOwner(file, p);
     duplicates(
       file,
       p.lines.map((l) => `${p.id}/${l.id}`),
@@ -123,28 +127,32 @@ function checkDialogue(f: WorldFiles, personalities: ReadonlySet<string>, out: O
   }
   const followUps = new Set(pools.filter((p) => p.use === "follow-up").map((p) => p.id));
   const readable = new Set(f.pictures?.pictures.filter((p) => p.popup).map((p) => p.id));
-  for (const p of f.dialogueBank.prompts) {
-    checkOwner(p);
+  for (const p of f.questionBank.reputation) {
+    checkOwner(questions, p);
     if (!followUps.has(p.followUpPoolId)) {
-      out.push({ file, id: p.id, message: `Unknown follow-up pool "${p.followUpPoolId}".` });
+      out.push({
+        file: questions,
+        id: p.id,
+        message: `Unknown follow-up pool "${p.followUpPoolId}".`,
+      });
     }
     const answers = [...p.choices, ...(p.insight ? [p.insight] : [])];
     duplicates(
-      file,
+      questions,
       answers.map((c) => `${p.id}/${c.id}`),
       "choice",
       out,
     );
     if (p.insight && !readable.has(p.insight.pictureId))
       out.push({
-        file,
+        file: questions,
         id: p.id,
         message: `The insight's picture "${p.insight.pictureId}" is not a picture with a popup.`,
       });
     for (const c of answers) {
       if (c.reward.percent + c.penalty.percent !== 100) {
         out.push({
-          file,
+          file: questions,
           id: `${p.id}/${c.id}`,
           message: "The reward and penalty chances must add up to 100%.",
         });

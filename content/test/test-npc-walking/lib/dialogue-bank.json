@@ -1,6 +1,7 @@
 {
   "format": "9to5-dialogue-bank",
   "version": 1,
+  "simplename": "Dialogue",
   "id": "fst-dialogue",
   "linePools": [
     {
@@ -47,52 +48,6 @@
           "text": "Thanks for walking me through your reasoning."
         }
       ]
-    }
-  ],
-  "prompts": [
-    {
-      "id": "release-choice",
-      "personalityId": "driver",
-      "question": "We can share a small change today or wait for a coordinated update. What would you propose?",
-      "choices": [
-        {
-          "id": "bold",
-          "text": "Ship the small change today and tell everyone the limits.",
-          "reward": {
-            "reputation": 9,
-            "percent": 40
-          },
-          "penalty": {
-            "reputation": -8,
-            "percent": 60
-          }
-        },
-        {
-          "id": "steady",
-          "text": "Share it with the team first and release after their check.",
-          "reward": {
-            "reputation": 5,
-            "percent": 60
-          },
-          "penalty": {
-            "reputation": -4,
-            "percent": 40
-          }
-        },
-        {
-          "id": "safe",
-          "text": "Wait and bundle it with the coordinated update.",
-          "reward": {
-            "reputation": 2,
-            "percent": 90
-          },
-          "penalty": {
-            "reputation": -1,
-            "percent": 10
-          }
-        }
-      ],
-      "followUpPoolId": "driver-follow-up"
     }
   ]
 }

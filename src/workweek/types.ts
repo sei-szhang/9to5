@@ -8,7 +8,7 @@ import type { PictureSpec } from "../world";
 import type { Levels, MinigameType } from "./minigames/types";
 import type { PersonLookInput } from "../core";
 import type { ManualWindow } from "../world";
-import type { SocialAxis, SocialQuestionBank, SocialRanges } from "./social";
+import type { SocialAxis, SocialQuestion, SocialRanges } from "./social";
 
 /** A workday. */
 export type Weekday = "mon" | "tue" | "wed" | "thu" | "fri";
@@ -127,7 +127,7 @@ export interface WorldPaths {
   readonly pictures?: string;
   readonly audioBank?: string;
   readonly sounds?: string;
-  readonly socialQuestionBank?: string;
+  readonly questionBank?: string;
   readonly endings?: string;
   readonly collectibles?: string;
   readonly perks?: string;
@@ -291,6 +291,8 @@ export interface BuildingFinishes {
   readonly decorationBank?: string;
   readonly defaultPresetId?: string;
   readonly proceduralWindows?: boolean;
+  /** Wall sign colors; white on dark grey when left out. */
+  readonly signColors?: { readonly board: string; readonly text: string };
   /** Color of every door leaf without one of its own (SCR-975). */
   readonly defaultDoorColor?: string;
   /** Door leaves with their own color, by blueprint connection id. */
@@ -423,7 +425,7 @@ export interface PeopleBank {
     readonly capital?: SocialAxis | undefined;
     /** Instead of `capital`: two for a pair type, none for a neutral one (SCR-750). */
     readonly capitals?: readonly SocialAxis[] | undefined;
-    /** Preset ranges for everyone of this type; a person's own axis wins. */
+    /** Social capital preset ranges for everyone of this type (SCR-090). */
     readonly socialCapital?: Partial<SocialRanges> | undefined;
   }[];
   readonly people: readonly {
@@ -435,11 +437,6 @@ export interface PeopleBank {
     readonly person?: PersonLookInput | undefined;
     /** How they speak in AI chat; without it, the personality's label (SCR-670). */
     readonly manner?: string | undefined;
-    /**
-     * Social capital preset ranges (SCR-090): three ranges per axis for the rolls of "Test social
-     * interaction" without an LLM, and the range of an AI chat.
-     */
-    readonly socialCapital?: Partial<SocialRanges> | undefined;
   }[];
 }
 
@@ -504,7 +501,15 @@ export interface DialogueBank {
     readonly scenarios?: readonly string[];
     readonly lines: readonly DialogueLine[];
   }[];
-  readonly prompts: readonly DialoguePrompt[];
+}
+
+/** `9to5-question-bank`: every question NPCs ask, but trivia. */
+export interface QuestionBank {
+  readonly format: "9to5-question-bank";
+  /** Work talks, which change Reputation. */
+  readonly reputation: readonly DialoguePrompt[];
+  /** The social test without an AI, which changes social capital. */
+  readonly social: readonly SocialQuestion[];
 }
 
 /** A five-choice question. */
@@ -739,7 +744,7 @@ export interface WorldFiles {
   readonly audioBank: AudioBank | undefined;
   readonly sounds: SoundLayout | undefined;
   /** Questions for "Test social interaction" without an LLM (SCR-160); a built-in one if absent. */
-  readonly socialQuestionBank: SocialQuestionBank | undefined;
+  readonly questionBank: QuestionBank;
 }
 
 /** A problem found while loading a world, naming the file and the affected ID. */

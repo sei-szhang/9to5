@@ -46,12 +46,14 @@ describe("Topple & Co., Ep. 2: Return to Sender (SCR-1520)", () => {
           .flatMap((p) => p.lines.map((l) => l.text)),
       );
     expect([...said(own)].filter((line) => said(first).has(line))).toEqual([]);
-    expect(own.prompts.some((p) => p.id === "nell-visitors")).toBe(false);
-    expect(first.prompts.some((p) => p.id.startsWith("r-nell"))).toBe(false);
+    expect(world.files.questionBank.reputation.some((p) => p.id === "nell-visitors")).toBe(false);
+    expect(toppleAndCo().files.questionBank.reputation.some((p) => p.id.startsWith("r-nell"))).toBe(
+      false,
+    );
   });
 
   it("asks every NPC three social questions", () => {
-    const questions = world.files.socialQuestionBank?.questions ?? [];
+    const questions = world.files.questionBank.social;
     for (const { id } of world.files.peopleBank.people)
       expect(
         questions.filter((q) => q.personId === id),

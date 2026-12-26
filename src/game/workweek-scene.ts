@@ -491,7 +491,7 @@ export function meetingRoomMarkers(world: World): MapMarker[] {
     const space = world.plan.floors
       .find((f) => f.id === r.floorId)
       ?.spaces.find((sp) => sp.id === r.spaceId);
-    const name = space?.label ?? space?.name;
+    const name = space?.label;
     return [
       {
         id: `meeting:${r.key}`,

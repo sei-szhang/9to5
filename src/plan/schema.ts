@@ -4,7 +4,7 @@ import { finite, idSchema, POI_KINDS, ROOM_TYPES } from "../core";
 /** `format` value of a structured blueprint (SCR-028). */
 export const BLUEPRINT_FORMAT = "9to5-blueprint";
 /** Current `version` of the floor-plan format. */
-export const BLUEPRINT_VERSION = 2;
+export const BLUEPRINT_VERSION = 3;
 
 const positive = finite.refine((v) => v > 0, { error: "must be > 0" });
 /** `[x, y]` in meters, building frame: origin at a building corner, x right, y down. */
@@ -24,12 +24,17 @@ const wall = z.strictObject({
   note,
 });
 
+/** What a room or floor is called: one label, and optionally a few words about it. */
+const words = {
+  label: z.string().min(1).max(80).regex(/\S/),
+  description: z.string().min(1).max(120).regex(/\S/).optional(),
+};
+
 const space = z.strictObject({
   id: planId,
   kind: z.enum(["room", "corridor", "lobby", "open"]),
   polygon,
-  label: z.string().max(40).optional(),
-  name: z.string().min(1).max(120).regex(/\S/),
+  ...words,
   type: z.enum(ROOM_TYPES).optional(),
   note,
 });
@@ -70,7 +75,7 @@ const poi = z.strictObject({
 
 const floor = z.strictObject({
   id: planId,
-  name: z.string().min(1).max(80),
+  ...words,
   level: z.number().int(),
   elevationM: finite.optional(),
   wallHeightM: positive.optional(),
@@ -99,10 +104,12 @@ const start = z.strictObject({
   name: z.string().max(80).optional(),
 });
 
-/** Schema of a `9to5-blueprint` v2 file. Strict: unknown fields are problems, not ignored. */
+/** Schema of a `9to5-blueprint` v3 file. Strict: unknown fields are problems, not ignored. */
 export const blueprintSchema = z.strictObject({
   format: z.literal(BLUEPRINT_FORMAT),
   version: z.literal(BLUEPRINT_VERSION),
+  /** What the World Editor calls this file's tab. */
+  simplename: z.string().min(1).max(40),
   building: z.strictObject({
     id: planId.optional(),
     name: z.string().min(1).max(120),

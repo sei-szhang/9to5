@@ -1,6 +1,7 @@
 {
   "format": "9to5-world",
   "version": 3,
+  "simplename": "Package",
   "name": "Test: Epics",
   "description": "Task chains and epics at your desk (west office, Alice only). Devon's sign-in quiz opens a parcel errand from your Inbox, which unlocks the supply storage next door to the lobby, where Sam waits with the stock count. Finishing all three completes the epic \"First day setup\" and unlocks floor 2. Same building as the Full World Test.",
   "author": "9to5 project",
@@ -21,7 +22,8 @@
         "gameType": "sudoku-4x4",
         "file": "lib/sudoku-puzzles-bank.json"
       }
-    ]
+    ],
+    "questionBank": "lib/question-bank.json"
   },
   "scenarios": "cfg/scenarios.json",
   "characters": "cfg/characters.json"

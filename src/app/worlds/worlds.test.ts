@@ -12,6 +12,7 @@ const plan = (): unknown => JSON.parse(readFileSync(`${DEMO}bp/blueprint.json`, 
 const soloPackage = (name: string, blueprint = "office.json"): unknown => ({
   format: "9to5-world",
   version: 3,
+  simplename: "Package",
   name,
   blueprint,
 });

@@ -1,6 +1,7 @@
 {
   "format": "9to5-task-bank",
   "version": 1,
+  "simplename": "Tasks",
   "id": "test-meetings-tasks",
   "tasks": [
     {

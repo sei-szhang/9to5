@@ -140,7 +140,7 @@ export function checkTasks(f: WorldFiles, out: Out): void {
   );
   checkChains(f, out);
   const byId = new Map(f.taskBank.tasks.map((t) => [t.id, t]));
-  const prompts = new Set(f.dialogueBank.prompts.map((p) => p.id));
+  const prompts = new Set(f.questionBank.reputation.map((p) => p.id));
   for (const m of f.scheduleBank.meetings) {
     for (const id of m.taskIds) {
       const type = byId.get(id)?.activity.type;

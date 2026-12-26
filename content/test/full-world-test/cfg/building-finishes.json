@@ -1,10 +1,15 @@
 {
   "format": "9to5-building-finishes",
   "version": 1,
+  "simplename": "Finishes",
   "id": "fst-finishes-layout",
   "buildingId": "fb-full-world-test",
   "defaultPresetId": "office-neutral",
   "proceduralWindows": true,
+  "signColors": {
+    "board": "#1F2A37",
+    "text": "#F4F1E8"
+  },
   "windows": [
     {
       "id": "win-west-office-north",

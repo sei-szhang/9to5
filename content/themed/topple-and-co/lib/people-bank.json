@@ -1,6 +1,7 @@
 {
   "format": "9to5-people-bank",
   "version": 1,
+  "simplename": "People",
   "id": "topple-and-co-people",
   "personalities": [
     {
@@ -214,7 +215,6 @@
         "clothingColor": "#C8452F",
         "hair": true,
         "hairColor": "#D9D5CE",
-        "face": "happy",
         "gender": "female",
         "voice": "game-hello-energy-f"
       },
@@ -235,7 +235,6 @@
         "clothingColor": "#E07A5F",
         "hair": true,
         "hairColor": "#3a2418",
-        "face": "happy",
         "gender": "neutral",
         "voice": "game-hello-soft-f"
       },
@@ -256,7 +255,6 @@
         "clothingColor": "#6E7F8D",
         "hair": true,
         "hairColor": "#B8B2A7",
-        "face": "neutral",
         "gender": "male",
         "voice": "game-hello-rough-m"
       },
@@ -277,7 +275,6 @@
         "clothingColor": "#2F5D50",
         "hair": false,
         "hairColor": "#000000",
-        "face": "happy",
         "gender": "male",
         "voice": "game-hello-profound-m"
       },
@@ -298,7 +295,6 @@
         "clothingColor": "#F29A66",
         "hair": true,
         "hairColor": "#231815",
-        "face": "happy",
         "gender": "neutral",
         "voice": "game-hello-energy-f"
       },
@@ -319,7 +315,6 @@
         "clothingColor": "#2F4B7C",
         "hair": true,
         "hairColor": "#1b1b1b",
-        "face": "happy",
         "gender": "male",
         "voice": "game-hello-vibrant-m"
       },
@@ -340,7 +335,6 @@
         "clothingColor": "#5B4B8A",
         "hair": true,
         "hairColor": "#8C4A2F",
-        "face": "neutral",
         "gender": "neutral",
         "voice": "game-hello-flat-f"
       },
@@ -361,7 +355,6 @@
         "clothingColor": "#EEF2F2",
         "hair": true,
         "hairColor": "#17120f",
-        "face": "neutral",
         "gender": "neutral",
         "voice": "game-hello-surprise-f"
       },
@@ -382,7 +375,6 @@
         "clothingColor": "#2F6B4F",
         "hair": true,
         "hairColor": "#F3F1EC",
-        "face": "happy",
         "gender": "female",
         "voice": "game-hello-soft-f"
       },
@@ -403,7 +395,6 @@
         "clothingColor": "#8A6B4A",
         "hair": true,
         "hairColor": "#4b3621",
-        "face": "neutral",
         "gender": "male",
         "voice": "game-hello-cheery-m"
       },
@@ -424,7 +415,6 @@
         "clothingColor": "#D9762B",
         "hair": true,
         "hairColor": "#2a1a10",
-        "face": "happy",
         "gender": "neutral",
         "voice": "game-hello-cheery-m"
       },
@@ -445,7 +435,6 @@
         "clothingColor": "#E58CA0",
         "hair": true,
         "hairColor": "#120c08",
-        "face": "happy",
         "gender": "neutral",
         "voice": "game-hello-soft-f"
       },

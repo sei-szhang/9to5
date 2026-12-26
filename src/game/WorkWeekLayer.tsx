@@ -177,7 +177,7 @@ export function useWorkWeekRun(world: World | undefined, seed: number): WorkWeek
 export function roomLabels(world: World): Map<string, string> {
   const out = new Map<string, string>();
   for (const f of world.plan.floors)
-    for (const sp of f.spaces) out.set(`${f.id}/${sp.id}`, sp.label ?? sp.name);
+    for (const sp of f.spaces) out.set(`${f.id}/${sp.id}`, sp.label);
   return out;
 }
 

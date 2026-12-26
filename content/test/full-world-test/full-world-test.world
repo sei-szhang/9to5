@@ -1,6 +1,7 @@
 {
   "format": "9to5-world",
   "version": 3,
+  "simplename": "Package",
   "name": "Full World Test",
   "description": "Everything at once: two floors, NPCs, tasks, mail, a quiz and a Sudoku over five days.",
   "author": "9to5 project",
@@ -16,7 +17,7 @@
     "audioBank": "lib/audio-bank.json",
     "peopleBank": "lib/people-bank.json",
     "dialogueBank": "lib/dialogue-bank.json",
-    "socialQuestionBank": "lib/social-question-bank.json",
+    "questionBank": "lib/question-bank.json",
     "triviaBank": "lib/trivia-bank.json",
     "taskBank": "lib/task-bank.json",
     "scheduleBank": "lib/schedule-bank.json",

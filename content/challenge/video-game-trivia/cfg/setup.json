@@ -1,6 +1,7 @@
 {
   "format": "9to5-setup",
   "version": 3,
+  "simplename": "NPCs",
   "id": "video-game-trivia-setup",
   "buildingId": "fb-video-game-trivia",
   "npcPlacements": [

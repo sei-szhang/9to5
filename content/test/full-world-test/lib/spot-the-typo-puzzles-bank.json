@@ -1,6 +1,7 @@
 {
   "format": "9to5-puzzle-bank",
   "version": 1,
+  "simplename": "Spot the Typo",
   "id": "fst-spot-the-typo",
   "gameType": "spot-the-typo",
   "puzzles": [

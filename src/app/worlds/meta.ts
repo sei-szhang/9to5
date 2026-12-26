@@ -69,6 +69,7 @@ export function newMeta(name: string, today: string): Record<string, unknown> {
   return {
     format: META_FORMAT,
     version: PACKAGE_VERSION,
+    simplename: "Package",
     name,
     description: "",
     author: "",

@@ -168,7 +168,8 @@ describe("which rooms hide their contents (SCR-890)", () => {
   const enclosed = (type: string, wallTo: number, door?: string): Record<string, boolean> => {
     const { plan, problems } = validateBlueprint({
       format: "9to5-blueprint",
-      version: 2,
+      version: 3,
+      simplename: "Blueprint",
       building: {
         id: "fb-b",
         name: "B",
@@ -180,7 +181,7 @@ describe("which rooms hide their contents (SCR-890)", () => {
       floors: [
         {
           id: "f1-f",
-          name: "F",
+          label: "F",
           level: 1,
           elevationM: 0,
           wallHeightM: 3,
@@ -203,12 +204,12 @@ describe("which rooms hide their contents (SCR-890)", () => {
           spaces: [
             {
               id: "f1-hall",
-              name: "Hall",
+              label: "Hall",
               kind: "corridor",
               type: "corridor",
               polygon: box(0, 0, 12, 3),
             },
-            { id: "f1-work", name: "Work", kind: "room", type, polygon: box(0, 3, 12, 9) },
+            { id: "f1-work", label: "Work", kind: "room", type, polygon: box(0, 3, 12, 9) },
           ],
           connections: door
             ? [

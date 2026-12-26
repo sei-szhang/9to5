@@ -158,7 +158,8 @@ Auto drops to 30 while frames keep coming late.
 ## 10. Rendering styles
 
 The **Style** setting (Settings > Display) chooses how the world and the play screen are drawn:
-**Lifelike** (the default), **Comic**, **Pixel**, **Storybook** or **Toybox** (the first look; it goes once
+**Lifelike** (the default), **Comic**, **Pixel**, **Storybook**, **Sketch**, **Noir**, **Papercraft**,
+**Cyber** or **Toybox** (the first look; it goes once
 Lifelike has been checked on a phone). Switching while playing redraws the floor; the run, clock and position stay. World and
 scenario files know nothing about styles. A style changes looks only: same floor plan, collision,
 speeds, timers, words and meanings (lock and connector colors), and world colors keep their hue.
@@ -177,3 +178,10 @@ afterwards at full size.
 Storybook: a fantasy retelling with planks and flagstones, stone and timbered walls, robed guild
 folk, rune circles, parchment and the Cinzel font. A lantern with a pool of light hangs on each side
 of every door (bright materials, not lights); flames glow on Medium and High.
+
+Sketch: pale surfaces, a second shaky pencil line and hatched shade, doodle people, ruled-paper
+interface. Noir: surfaces drain to gray in their shaders (true reds stay), hard contrast and a
+vignette; meaning colors (lock frames, connectors, labels, marks) are drawn unshaded and keep theirs.
+Papercraft: grainy card with cut edges and soft drop shadows, people as flat cut-outs facing the
+camera. Cyber: night surfaces with neon seams, runners with glowing visors, bloom on Medium and High.
+On Low, Comic, Sketch, Noir, Papercraft, Storybook and Cyber drop their drawing pass.

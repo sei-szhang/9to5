@@ -12,7 +12,17 @@ export const FPS_CAPS = ["off", "60", "30", "auto"] as const;
 /** A frame rate limit setting. */
 export type FpsCap = (typeof FPS_CAPS)[number];
 /** The rendering styles the game can draw. */
-export const STYLE_IDS = ["lifelike", "comic", "pixel", "storybook", "toybox"] as const;
+export const STYLE_IDS = [
+  "lifelike",
+  "comic",
+  "pixel",
+  "storybook",
+  "sketch",
+  "noir",
+  "papercraft",
+  "cyber",
+  "toybox",
+] as const;
 /** A rendering style. */
 export type StyleId = (typeof STYLE_IDS)[number];
 

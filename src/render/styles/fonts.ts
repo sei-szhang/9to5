@@ -7,8 +7,19 @@ import pixel from "@fontsource/press-start-2p/files/press-start-2p-latin-400-nor
 
 import cinzel from "@fontsource/cinzel/files/cinzel-latin-700-normal.woff2?inline";
 
+import hand from "@fontsource/patrick-hand/files/patrick-hand-latin-400-normal.woff2?inline";
+import typewriter from "@fontsource/special-elite/files/special-elite-latin-400-normal.woff2?inline";
+import round from "@fontsource/fredoka/files/fredoka-latin-600-normal.woff2?inline";
+import orbit from "@fontsource/orbitron/files/orbitron-latin-700-normal.woff2?inline";
+import tech from "@fontsource/rajdhani/files/rajdhani-latin-600-normal.woff2?inline";
+
 const FACES = [
   { family: "9to5 Inter", weight: "400", source: inter400 },
+  { family: "9to5 Hand", weight: "400", source: hand },
+  { family: "9to5 Typewriter", weight: "400", source: typewriter },
+  { family: "9to5 Round", weight: "600", source: round },
+  { family: "9to5 Orbit", weight: "700", source: orbit },
+  { family: "9to5 Tech", weight: "600", source: tech },
   { family: "9to5 Cinzel", weight: "700", source: cinzel },
   { family: "9to5 Inter", weight: "600", source: inter600 },
   { family: "9to5 Bangers", weight: "400", source: bangers },

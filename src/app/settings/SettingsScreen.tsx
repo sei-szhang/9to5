@@ -346,12 +346,17 @@ function StyleAndRate({ draft, update }: SectionProps): JSX.Element {
         <Segmented
           name="style"
           legend="Style"
+          wrap
           value={draft.graphics.style}
           options={[
             { value: "lifelike", label: "Lifelike" },
             { value: "comic", label: "Comic" },
             { value: "pixel", label: "Pixel" },
             { value: "storybook", label: "Storybook" },
+            { value: "sketch", label: "Sketch" },
+            { value: "noir", label: "Noir" },
+            { value: "papercraft", label: "Papercraft" },
+            { value: "cyber", label: "Cyber" },
             { value: "toybox", label: "Toybox" },
           ]}
           onChange={(v) => {

@@ -205,12 +205,18 @@ export interface SegmentedProps<T extends string> {
   readonly value: T;
   readonly options: readonly SegmentOption<T>[];
   readonly onChange: (value: T) => void;
+  /** Lets many options run onto further lines, each in its own box. */
+  readonly wrap?: boolean;
 }
 
 /** Radio group rendered as a segmented control. */
 export function Segmented<T extends string>(props: SegmentedProps<T>): JSX.Element {
   return (
-    <div class="ui-segmented" role="radiogroup" aria-label={props.legend}>
+    <div
+      class={props.wrap ? "ui-segmented ui-segmented--wrap" : "ui-segmented"}
+      role="radiogroup"
+      aria-label={props.legend}
+    >
       {props.options.map((option) => (
         <label key={option.value}>
           <input

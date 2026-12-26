@@ -53,7 +53,7 @@ interface Placing {
 export class Pieces {
   private readonly list: THREE.BufferGeometry[] = [];
 
-  add(source: THREE.BufferGeometry, color: string, placing: Placing = {}): void {
+  add(source: THREE.BufferGeometry, color: THREE.ColorRepresentation, placing: Placing = {}): void {
     const geometry = source.index ? source.toNonIndexed() : source;
     if (geometry !== source) source.dispose();
     geometry.applyMatrix4(

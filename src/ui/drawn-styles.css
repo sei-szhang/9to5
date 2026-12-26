@@ -1,0 +1,174 @@
+/* The Sketch, Noir, Papercraft and Cyber skins of the play screen and its windows. */
+:root:root[data-style="sketch"] {
+  --font-body: "9to5 Hand", cursive;
+  --radius-sm: 6px;
+  --radius-md: 6px;
+  --color-paper: #fbf8ee;
+  --color-surface: #fffef8;
+  --color-surface-sunken: #f1ecdc;
+  --color-line: #2a2a33;
+  --color-line-strong: #2a2a33;
+  --color-ink: #222222;
+  --color-ink-muted: #555560;
+  --color-accent: #1d3f9e;
+  --color-accent-ink: #fffef8;
+  --color-accent-soft: #f1ecdc;
+  --color-button-ink: #222222;
+  --color-control: #f1ecdc;
+  --color-control-line: #2a2a33;
+  --color-heading: #222222;
+  color-scheme: light;
+}
+
+:root:root[data-style="noir"] {
+  --font-body: "9to5 Typewriter", serif;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --color-paper: #0e0e0e;
+  --color-surface: #141414;
+  --color-surface-sunken: #222222;
+  --color-line: #d8d2c2;
+  --color-line-strong: #d8d2c2;
+  --color-ink: #ece6d6;
+  --color-ink-muted: #a8a294;
+  --color-accent: #e0121f;
+  --color-accent-ink: #ffffff;
+  --color-accent-soft: #222222;
+  --color-button-ink: #ece6d6;
+  --color-control: #222222;
+  --color-control-line: #d8d2c2;
+  --color-heading: #ece6d6;
+  color-scheme: dark;
+}
+
+:root:root[data-style="papercraft"] {
+  --font-body: "9to5 Round", system-ui, sans-serif;
+  --radius-sm: 12px;
+  --radius-md: 12px;
+  --color-paper: #fbf2e3;
+  --color-surface: #fffaf0;
+  --color-surface-sunken: #f3e2c6;
+  --color-line: #c9a577;
+  --color-line-strong: #c9a577;
+  --color-ink: #4a3426;
+  --color-ink-muted: #7a604c;
+  --color-accent: #b8533a;
+  --color-accent-ink: #fffaf0;
+  --color-accent-soft: #f3e2c6;
+  --color-button-ink: #4a3426;
+  --color-control: #f3e2c6;
+  --color-control-line: #c9a577;
+  --color-heading: #4a3426;
+  color-scheme: light;
+}
+
+:root:root[data-style="cyber"] {
+  --font-body: "9to5 Tech", sans-serif;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --color-paper: #12082a;
+  --color-surface: #160a30;
+  --color-surface-sunken: #26124a;
+  --color-line: #6b3fb8;
+  --color-line-strong: #6b3fb8;
+  --color-ink: #f4ecff;
+  --color-ink-muted: #b9a4e6;
+  --color-accent: #ff3fd0;
+  --color-accent-ink: #14062a;
+  --color-accent-soft: #26124a;
+  --color-button-ink: #f4ecff;
+  --color-control: #26124a;
+  --color-control-line: #6b3fb8;
+  --color-heading: #f4ecff;
+  color-scheme: dark;
+}
+
+:root:is(
+    [data-style="sketch"],
+    [data-style="noir"],
+    [data-style="papercraft"],
+    [data-style="cyber"]
+  )
+  :is(.play, [role="dialog"]) {
+  font-family: var(--font-body);
+}
+
+:root[data-style="cyber"] :is(h1, h2, h3, .play__floor, .play__room) {
+  font-family: "9to5 Orbit", sans-serif;
+}
+
+:root[data-style="sketch"] :is(.characterhud__stats, .tracker, .play__minimap-frame, .play__clock) {
+  background: repeating-linear-gradient(#fffef8 0 23px, #cfe0ee 23px 24px);
+  border: 2.5px solid #2a2a33;
+  border-radius: 255px 14px 225px 14px / 14px 225px 14px 255px;
+  box-shadow: 3px 4px 0 #2a2a3355;
+  color: #222;
+}
+
+:root[data-style="noir"] :is(.characterhud__stats, .tracker, .play__minimap-frame, .play__clock) {
+  background: #0e0e0e;
+  border: 1px solid #ece6d6;
+  border-radius: 0;
+  box-shadow:
+    0 0 0 5px #ece6d655,
+    10px 12px 0 #000a;
+  color: #ece6d6;
+}
+
+:root[data-style="papercraft"]
+  :is(.characterhud__stats, .tracker, .play__minimap-frame, .play__clock) {
+  background: #fffaf0;
+  border: 0;
+  border-radius: 6px 22px;
+  box-shadow:
+    -5px 5px 0 #8fc7b5,
+    -9px 9px 0 #f2a98c,
+    -9px 13px 14px #0004;
+  color: #4a3426;
+}
+
+:root[data-style="cyber"] :is(.characterhud__stats, .tracker, .play__minimap-frame, .play__clock) {
+  background: linear-gradient(135deg, rgb(38 14 72 / 90%), rgb(10 6 30 / 90%));
+  border: 2px solid;
+  border-image: linear-gradient(120deg, #ff3fd0, #7b4dff 50%, #27e8ff) 1;
+  box-shadow:
+    0 0 18px #ff3fd055,
+    0 0 30px #27e8ff33;
+  color: #f4ecff;
+}
+
+:root:is(
+    [data-style="sketch"],
+    [data-style="noir"],
+    [data-style="papercraft"],
+    [data-style="cyber"]
+  )
+  :is(.characterhud__stats, .tracker, .play__clock)
+  * {
+  color: inherit;
+  text-shadow: none;
+}
+
+:root[data-style="sketch"] :is(.play__minimap, .characterhud__face) {
+  filter: grayscale(0.8) contrast(1.4) sepia(0.2);
+}
+
+:root[data-style="noir"] :is(.play__minimap, .characterhud__face) {
+  filter: grayscale(1) contrast(1.5);
+}
+
+:root[data-style="papercraft"] :is(.play__minimap, .characterhud__face) {
+  filter: saturate(0.8) sepia(0.25);
+}
+
+:root[data-style="cyber"] .characterhud__face {
+  filter: saturate(1.5) hue-rotate(-12deg) drop-shadow(0 0 6px #27e8ff);
+}
+
+:root[data-style="noir"] .play__clock-fill {
+  background: #e0121f;
+}
+
+:root[data-style="cyber"] .play__clock-fill {
+  background: linear-gradient(90deg, #27e8ff, #ff3fd0);
+}

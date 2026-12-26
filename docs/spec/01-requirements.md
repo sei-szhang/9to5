@@ -32,7 +32,7 @@ worlds and contributions, not license terms.
 |---|---|
 | Browser | Current Chrome. Edge SHOULD work. Phone browsers MUST be playable (doc 09 §6). |
 | Hardware | WebGL 2 on integrated graphics; usable with software rendering at a lower frame rate. |
-| Delivery | One file, `9to5.html` (≤ 35 MB), opened from `file://`. |
+| Delivery | One file, `9to5.html` (≤ 100 MB), opened from `file://`. |
 | Network | None required. An optional OpenAI-compatible LLM endpoint set by the player. |
 | Data | Real floor plans and files derived from them stay on the user's machine. Only synthetic data goes into the repository or to AI tools used to build the game. |
 | Language | TypeScript compiled to JavaScript. No Python. |

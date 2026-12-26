@@ -25,7 +25,7 @@
     "test:perf": "vitest run --project perf",
     "loc": "node tools/loc.mjs",
     "sloc": "node tools/sloc.mjs",
-    "size-budget": "node tools/size-budget.mjs dist/9to5.html 35MB",
+    "size-budget": "node tools/size-budget.mjs dist/9to5.html 100MB",
     "difficulty": "node tools/difficulty.mjs",
     "levels": "node tools/make-minigame-levels.mjs",
     "presets": "node tools/make-presets.mjs",

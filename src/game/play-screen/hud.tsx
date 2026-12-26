@@ -1,3 +1,5 @@
+import { type DebugInfo } from "../session/types";
+import { useTeleportAsk } from "../TeleportConfirm";
 import { type JSX } from "preact";
 import { type HudState } from "../session/types";
 import { type GameSession } from "../session";
@@ -116,7 +118,25 @@ export function Corner(props: {
         floor={props.hud?.floorName}
         room={props.hud?.roomLabel}
       />
+      {props.hud?.debug ? <DebugOverlay info={props.hud.debug} /> : null}
     </div>
+  );
+}
+
+/** Performance stats, under the minimap, moving up when it is hidden (SCR-1912). */
+function DebugOverlay({ info }: { readonly info: DebugInfo }): JSX.Element {
+  return (
+    <pre class="play__debug" aria-label="Performance overlay">
+      {[
+        `fps    ${info.fps.toFixed(0)}`,
+        `frame  ${info.frameMs.toFixed(1)} ms`,
+        `tick   ${info.tickMs.toFixed(2)} ms`,
+        `floor  ${info.floorLoadMs === undefined ? "–" : `${info.floorLoadMs.toFixed(0)} ms load`}`,
+        `draws  ${String(info.drawCalls)}`,
+        `tris   ${String(info.triangles)}`,
+        `cell   ${info.cellFlags}`,
+      ].join("\n")}
+    </pre>
   );
 }
 
@@ -207,9 +227,10 @@ export function Popups(props: {
   readonly session: GameSession | undefined;
   readonly bigMap: boolean;
   readonly setBigMap: (open: boolean) => void;
+  readonly paused: boolean;
 }): JSX.Element | null {
   const { session } = props;
-  if (!session || !props.bigMap) return null;
+  if (!session || !props.bigMap || props.paused) return null;
   return (
     <FloorMap
       spec={props.spec}
@@ -368,6 +389,7 @@ export function PlayerHud(props: {
   readonly session: { current: GameSession | undefined };
 }): JSX.Element | null {
   const { run, setModal } = props.ww;
+  const askTeleport = useTeleportAsk();
   if (!props.hud) return null;
   return (
     <>
@@ -381,8 +403,16 @@ export function PlayerHud(props: {
         onComputer={() => {
           props.ww.setComputer(true);
         }}
+        teleportWhy={() => {
+          const t = props.session.current?.computerTeleport();
+          return t ? t.why : "Needs the perk Back to Work or Room Hop.";
+        }}
         onTeleport={() => {
-          props.session.current?.teleportToComputer();
+          const perk = props.session.current?.computerTeleport()?.perk;
+          if (!perk) return;
+          askTeleport(perk, () => {
+            props.session.current?.teleportToComputer();
+          });
         }}
       />
       {run && props.o.tracker.shown ? (

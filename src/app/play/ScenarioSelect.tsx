@@ -1,6 +1,6 @@
 import type { JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
-import { Character, ObjectiveBar, SocialBars, StatBar } from "../../game";
+import { Character, ObjectiveBar, PerkIcon, SocialBars, StatBar } from "../../game";
 import { PERK_TIERS, type OfferedPerk } from "../../workweek";
 import { isUnlocked, randomScenario, type BestScore, type WorldProgress } from "../worlds";
 import {
@@ -203,7 +203,7 @@ function Equipped(props: {
               setOpen(shown === perk ? undefined : perk.id);
             }}
           >
-            {perk.icon}
+            <PerkIcon icon={perk.icon} />
           </button>
         ) : (
           <span

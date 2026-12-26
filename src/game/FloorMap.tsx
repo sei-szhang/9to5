@@ -24,6 +24,7 @@ import {
 } from "./floor-map";
 import { mapInfo, mapPoiAt, type MapInfo, type MapPoi, type MapSources } from "./map-info";
 import { MapPopup } from "./MapPopup";
+import { useTeleportAsk } from "./TeleportConfirm";
 import { localPoint, useMapView, type MapViewing } from "./map-view";
 import { roomTitle } from "./room-title";
 import type { GameSession } from "./session";
@@ -277,6 +278,7 @@ function Popup(props: {
   readonly onClose: () => void;
 }): JSX.Element | null {
   const { info } = props;
+  const askTeleport = useTeleportAsk();
   if (!info) return null;
   return (
     <MapPopup
@@ -284,8 +286,12 @@ function Popup(props: {
       info={info}
       anchor={() => anchorOf(props.transform.current, info.position)}
       onCommand={(c) => {
-        props.session.runMapCommand(c);
-        props.onWalk();
+        const run = (): void => {
+          props.session.runMapCommand(c);
+          props.onWalk();
+        };
+        if (c.teleport) askTeleport(c.teleport, run);
+        else run();
       }}
       onClose={props.onClose}
     />
@@ -407,7 +413,7 @@ function FloorSwitcher(props: {
     >
       {props.floors.map((f) => (
         <option key={f.id} value={f.id}>
-          {`${f.name}${f.goal ? " ?" : ""}`}
+          {f.name}
         </option>
       ))}
     </select>

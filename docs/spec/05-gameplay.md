@@ -160,7 +160,10 @@ perks off, a run has all of the listed perks or none, as the world says; none is
 Default prices are 25, 50 and 100 EP for tiers 1 to 3. A replaced perk keeps its id, so world files still name it. An owned perk whose price has dropped since it was enabled gives back the difference.
 
 **Teleports** are used from the map: the room with the starting computer (or its symbol) for Back to
-work, another room for Room Hop, stairs or an elevator for Express Pass. Each recharges for 4 game
+work or, on that floor, Room Hop (either one is enough; a ready one is used, Back to Work first),
+another room for Room Hop, stairs or an elevator for Express Pass. Every teleport by a perk, also
+from the mail icon and the Directory, asks first and says how long the recharge is, with Quick
+Recharge counted. Each recharges for 4 game
 hours, shown on its **Teleport** button, and is ready again each morning. The legend marks what
 teleports. A teleport plays a short effect over the screen (none with reduced motion). A world with perks shows the Teleport and Walk there buttons without the perk
 too, disabled, with "Unlocks with perk: [perk name]"; perks that only change text or behavior add no
@@ -198,7 +201,7 @@ press (an offer to take or play, an unanswered invitation) has a **"!"** beside 
 
 A mail icon (a computer with Remote Work) sits left of the player's character, over the button that
 hides the tracker, with a dot while mail is unread. It opens a small popup with the unread count and
-**Teleport to computer** (the Back to Work perk, grayed with the reason without it). Mail is read at
+**Teleport to computer** (the Back to Work perk, or Room Hop on the computer's floor; grayed with the reason without them). Mail is read at
 the start computer; with Remote Work the icon opens the computer directly.
 
 ## 4. Tasks

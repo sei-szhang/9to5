@@ -1,3 +1,4 @@
+import { dismissPopover } from "../ui";
 import { closeLocked, overlayEsc } from "./close-lock";
 import { isKey } from "./keybindings";
 import { createContext } from "preact";
@@ -36,6 +37,7 @@ export function useModalKeys(onClose: () => void): void {
       if (hold && (e.key === "Enter" || e.key === " ")) return;
       e.stopImmediatePropagation();
       if (!isKey(e, "cancel")) return;
+      if (dismissPopover()) return;
       if (overlayEsc.current) overlayEsc.current();
       else if (!closeLocked()) close.current();
     };

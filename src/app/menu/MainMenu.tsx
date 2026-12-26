@@ -74,7 +74,7 @@ const DESTINATIONS: readonly Destination[] = [
   {
     route: "settings",
     name: "Settings",
-    description: "LLM API, display and sound.",
+    description: "LLM API and sound.",
     location: "Facilities",
     glyph: GLYPHS.settings,
   },

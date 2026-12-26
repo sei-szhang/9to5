@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import type { LlmMessage } from "../core";
 import { askAssistant, type AiContext, type AiLine } from "./ai-chat";
 import { HOW_AM_I_DOING, stampOf } from "./llm-context";
-import { CloseButton, logoUrl as gameLogo, off } from "../ui";
+import { CloseButton, dismissPopover, logoUrl as gameLogo, off } from "../ui";
 
 export type { AiContext, AiLine };
 
@@ -81,7 +81,7 @@ export function ComputerScreen(props: {
     // Capture every key while the computer is open, so typing never moves the player.
     const onKey = (e: KeyboardEvent): void => {
       e.stopImmediatePropagation();
-      if (isKey(e, "cancel")) onEsc.current();
+      if (isKey(e, "cancel") && !dismissPopover()) onEsc.current();
     };
     window.addEventListener("keydown", onKey, { capture: true });
     return () => {

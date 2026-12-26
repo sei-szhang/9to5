@@ -1,3 +1,4 @@
+import { useTeleportAsk, type TeleportAsk } from "../TeleportConfirm";
 import { type GameSession } from "../session";
 import {
   WorkWeekLayer,
@@ -138,10 +139,12 @@ function teleport(
 
 /** The Directory's source, with walking and teleporting to a person (SCR-1750). */
 function directoryFor(props: {
+  readonly askTeleport: TeleportAsk;
   readonly ww: PlayWorkWeek;
   readonly session: { current: GameSession | undefined };
   readonly screen: PlayScreenProps;
 }): PeopleSource {
+  const { askTeleport } = props;
   const leave = (): void => {
     props.ww.setComputer(false);
     props.ww.setModal(undefined);
@@ -153,8 +156,10 @@ function directoryFor(props: {
       props.session.current?.walkToNpc(id);
     },
     teleportTo: (id) => {
-      leave();
-      props.session.current?.teleportToNpc(id);
+      askTeleport("networker", () => {
+        leave();
+        props.session.current?.teleportToNpc(id);
+      });
     },
     canReach: (id) => {
       const { world, scene } = props.screen;
@@ -187,7 +192,8 @@ export function DayAndComputer(props: {
   readonly hintMark: string | undefined;
 }): JSX.Element {
   const { run, setModal } = props.ww;
-  const directory = directoryFor(props);
+  const askTeleport = useTeleportAsk();
+  const directory = directoryFor({ ...props, askTeleport });
   const notify = props.screen.onNotify;
   // "Details" on a notification is used later: read the latest screen then.
   const latest = useRef(props);

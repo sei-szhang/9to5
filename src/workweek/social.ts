@@ -4,10 +4,10 @@ import type { Rng } from "../core";
  * Social capital (round-3 item 37, SCR-090): four axes the player builds up in a run by talking
  * to NPCs. Each runs from -100 to +100 and starts at 0. An award moves every axis by up to
  * {@link SOCIAL_DELTA_MAX} points. There are two sources. "Test social interaction" (SCR-160):
- * the NPC asks a question from the social question bank and the chosen answer rolls from one
- * of their three preset ranges per axis, at most {@link SOCIAL_AWARD_CAP} times per run. With an
- * LLM connected, one scored chat per NPC per day counts as well (SCR-671), within the span of
- * that NPC's other ranges (SCR-873). Pure: no DOM.
+ * the NPC asks a question from the social question bank; each answer shows its odds of landing on
+ * each color, one color is rolled and only it gains (SCR-1830), at most {@link SOCIAL_AWARD_CAP}
+ * times per run. With an LLM connected, one scored chat per NPC per day counts as well (SCR-671),
+ * within the span of that NPC's type (SCR-873). Pure: no DOM.
  */
 
 export const SOCIAL_AXES = ["skill", "vibe", "power", "rules"] as const;
@@ -23,9 +23,6 @@ export interface SocialRange {
   readonly max: number;
 }
 
-/** Three ranges per axis: award 1 rolls from the first, award 2 the second, award 3 the third. */
-export type SocialRanges = Readonly<Record<SocialAxis, readonly SocialRange[]>>;
-
 /** Lowest total of an axis. */
 export const SOCIAL_MIN = -100;
 /** Highest total of an axis. */
@@ -34,7 +31,7 @@ export const SOCIAL_MAX = 100;
 export const SOCIAL_DELTA_MAX = 10;
 /** "Test social interaction" awards an NPC gives per run (per run, not per day). */
 export const SOCIAL_AWARD_CAP = 3;
-/** Range used for an NPC the people bank gives no preset ranges. */
+/** What an AI chat may move an axis the NPC's type does not stand for. */
 export const DEFAULT_SOCIAL_RANGE: SocialRange = { min: -1, max: 1 };
 
 /** How each axis is shown: name, the poles and its color (SCR-870). */
@@ -89,46 +86,6 @@ function clampInt(v: number, lo: number, hi: number): number {
 export function addScores(total: SocialScores, delta: SocialScores): Record<SocialAxis, number> {
   const out = zeroScores();
   for (const a of SOCIAL_AXES) out[a] = clampInt(total[a] + delta[a], SOCIAL_MIN, SOCIAL_MAX);
-  return out;
-}
-
-/** The person's ranges, three per axis; missing ones take {@link DEFAULT_SOCIAL_RANGE}. */
-export function presetRanges(preset: Partial<SocialRanges> | undefined): SocialRanges {
-  const out = {} as Record<SocialAxis, SocialRange[]>;
-  for (const a of SOCIAL_AXES) {
-    const given = preset?.[a] ?? [];
-    out[a] = Array.from({ length: SOCIAL_AWARD_CAP }, (_, i) => given[i] ?? DEFAULT_SOCIAL_RANGE);
-  }
-  return out;
-}
-
-/** The ranges award number `index` (0-based) rolls from, one per axis. */
-export function rangesFor(ranges: SocialRanges, index: number): Record<SocialAxis, SocialRange> {
-  const i = Math.max(0, Math.min(SOCIAL_AWARD_CAP - 1, index));
-  const out = {} as Record<SocialAxis, SocialRange>;
-  for (const a of SOCIAL_AXES) out[a] = ranges[a][i] ?? DEFAULT_SOCIAL_RANGE;
-  return out;
-}
-
-/** One whole delta per axis, uniformly from each range (ends included, clamped to the largest delta). */
-export function rollScores(
-  ranges: Readonly<Record<SocialAxis, SocialRange>>,
-  rng: Rng,
-): SocialScores {
-  const out = zeroScores();
-  for (const a of SOCIAL_AXES) {
-    const lo = clampInt(
-      Math.min(ranges[a].min, ranges[a].max),
-      -SOCIAL_DELTA_MAX,
-      SOCIAL_DELTA_MAX,
-    );
-    const hi = clampInt(
-      Math.max(ranges[a].min, ranges[a].max),
-      -SOCIAL_DELTA_MAX,
-      SOCIAL_DELTA_MAX,
-    );
-    out[a] = rng.int(lo, hi);
-  }
   return out;
 }
 
@@ -228,31 +185,18 @@ export interface SocialAward {
   /** "llm": scored chat message; "test": rolled by "Test social interaction". */
   readonly source: "llm" | "test";
   readonly scores: SocialScores;
-  /** The ranges it rolled from, or for a chat the span it was scored within. */
+  /** For a chat, the span it was scored within. */
   readonly ranges?: Readonly<Record<SocialAxis, SocialRange>>;
   /** For a test roll, the question asked and the answer chosen (SCR-160). */
   readonly question?: { readonly id: string; readonly answerId: string };
+  /** For a test roll, the chosen answer's odds and the color it landed on (SCR-1830). */
+  readonly odds?: SocialOdds;
+  readonly landed?: SocialAxis;
   /** For an LLM award, the player's message it scored. */
   readonly text?: string;
 }
 
-/**
- * The lowest to the highest each axis can get from any of `sets` of ranges, 0 always included (a
- * message that shows nothing on an axis scores 0): the range of an AI chat (SCR-873).
- */
-export function spanOf(sets: readonly SocialRanges[]): Record<SocialAxis, SocialRange> {
-  const out = {} as Record<SocialAxis, SocialRange>;
-  for (const a of SOCIAL_AXES) {
-    const rs = sets.flatMap((s) => s[a]);
-    out[a] = {
-      min: clampInt(Math.min(0, ...rs.map((r) => r.min)), -SOCIAL_DELTA_MAX, 0),
-      max: clampInt(Math.max(0, ...rs.map((r) => r.max)), 0, SOCIAL_DELTA_MAX),
-    };
-  }
-  return out;
-}
-
-/** How well an answer lands, in the order of the three preset ranges it rolls from (SCR-800). */
+/** How well an answer lands (SCR-800). */
 export const SOCIAL_RESULTS = ["good", "okay", "poor"] as const;
 /** One of {@link SOCIAL_RESULTS}. */
 export type SocialResult = (typeof SOCIAL_RESULTS)[number];
@@ -261,7 +205,7 @@ export type SocialResult = (typeof SOCIAL_RESULTS)[number];
 export interface SocialAnswer {
   readonly id: string;
   readonly text: string;
-  /** How it lands: rolls from the first, second or third preset range. Without it, by chance. */
+  /** How it lands: how likely the NPC's color is. Without it, by chance. */
   readonly result?: SocialResult;
   /** What the NPC says back. */
   readonly reply?: string;
@@ -292,16 +236,11 @@ export const DEFAULT_SOCIAL_QUESTION: SocialQuestion = {
   ],
 };
 
-/** A question as asked: its three answers in order, each tied to one of the preset ranges. */
+/** A question as asked: its three answers in order, each with how it lands. */
 export interface AskedSocialQuestion {
   readonly question: SocialQuestion;
-  /** `rangeOf[i]` = which of the three preset ranges (0-based) answer `i` rolls from. */
-  readonly rangeOf: readonly number[];
-}
-
-/** True when the question's answers say how they land. */
-export function hasResults(q: SocialQuestion): boolean {
-  return q.answers.some((a) => a.result !== undefined);
+  /** `landsAs[i]` = how answer `i` lands. */
+  readonly landsAs: readonly SocialResult[];
 }
 
 /** Fisher-Yates with `rng`: a new array. */
@@ -315,9 +254,9 @@ function shuffled<T>(items: readonly T[], rng: Rng): T[] {
 }
 
 /**
- * The question for award number `index` (0-based) of one NPC, and which preset range each of
- * its answers rolls from: the one its `result` names, else a random mapping on the run seed. `order` and `mapping` are streams of
- * that NPC and run. Questions come from `pool` in a seeded shuffle, so an NPC's three
+ * The question for award number `index` (0-based) of one NPC, and how each of its answers lands:
+ * as its `result` says, else by a random mapping on the run seed. `order` and `mapping` are
+ * streams of that NPC and run. Questions come from `pool` in a seeded shuffle, so an NPC's three
  * questions differ while the pool has three or more; a smaller pool repeats (index wraps).
  */
 export function askSocialQuestion(
@@ -328,11 +267,9 @@ export function askSocialQuestion(
 ): AskedSocialQuestion {
   const sequence = shuffled(pool.length > 0 ? pool : [DEFAULT_SOCIAL_QUESTION], order);
   const question = sequence[Math.max(0, index) % sequence.length] ?? DEFAULT_SOCIAL_QUESTION;
-  const chance = shuffled([0, 1, 2], mapping);
-  const rangeOf = question.answers.map((a, i) =>
-    a.result ? SOCIAL_RESULTS.indexOf(a.result) : (chance[i] ?? 0),
-  );
-  return { question, rangeOf };
+  const chance = shuffled(SOCIAL_RESULTS, mapping);
+  const landsAs = question.answers.map((a, i) => a.result ?? chance[i] ?? "okay");
+  return { question, landsAs };
 }
 
 /** All awards added up per NPC, the most recently awarded first (SCR-791). */
@@ -384,4 +321,77 @@ export function nextLead(
   if (lead.top !== undefined && after[lead.top] === max) return { top: lead.top, reached };
   const [top] = SOCIAL_AXES.filter((a) => after[a] === max).sort((a, b) => reached[a] - reached[b]);
   return { top, reached };
+}
+
+/** The chance in percent that an answer lands on each color; the four add up to 100. */
+export type SocialOdds = Readonly<Record<SocialAxis, number>>;
+
+/** The percent an answer gives the NPC's own color or colors together (SCR-1830). */
+export const MAIN_SHARE: Readonly<Record<SocialResult, number>> = { good: 70, okay: 46, poor: 19 };
+/** How far the NPC's share moves from one question to another, either way. */
+export const ODDS_JITTER = 5;
+/** How many points a hint moves to the NPC's color. */
+export const HINT_SHIFT = 15;
+/** What the color landed on gains. */
+export const SOCIAL_GAIN = { min: 3, max: 8 } as const;
+
+/** `total` points over `axes`, as evenly as whole numbers go. */
+function spread(out: Record<SocialAxis, number>, axes: readonly SocialAxis[], total: number): void {
+  const each = Math.floor(total / axes.length);
+  const over = total - each * axes.length;
+  axes.forEach((a, i) => (out[a] += each + (i < over ? 1 : 0)));
+}
+
+/** A person of no color, or of all four, has nothing to lean to. */
+const leans = (colors: readonly SocialAxis[]): boolean =>
+  colors.length > 0 && colors.length < SOCIAL_AXES.length;
+
+/** An answer's odds for someone who stands for `colors`, the NPC's share moved by `jitter`. */
+export function socialOdds(
+  colors: readonly SocialAxis[],
+  result: SocialResult,
+  jitter: number,
+): SocialOdds {
+  const out = zeroScores();
+  if (!leans(colors)) {
+    spread(out, SOCIAL_AXES, 100);
+    return out;
+  }
+  const main = MAIN_SHARE[result] + jitter;
+  spread(out, colors, main);
+  spread(
+    out,
+    SOCIAL_AXES.filter((a) => !colors.includes(a)),
+    100 - main,
+  );
+  return out;
+}
+
+/** The odds after a hint: points move from the other colors to the NPC's. */
+export function hintedOdds(odds: SocialOdds, colors: readonly SocialAxis[]): SocialOdds {
+  if (!leans(colors)) return odds;
+  const others = SOCIAL_AXES.filter((a) => !colors.includes(a));
+  const out = { ...odds };
+  let moved = 0;
+  for (let i = 0; moved < HINT_SHIFT && others.some((a) => out[a] > 0); i += 1) {
+    const a = others[i % others.length] ?? "skill";
+    if (out[a] === 0) continue;
+    out[a] -= 1;
+    out[colors[moved % colors.length] ?? "skill"] += 1;
+    moved += 1;
+  }
+  return out;
+}
+
+/** Rolls the color an answer lands on; only that axis gains. */
+export function rollSocial(
+  odds: SocialOdds,
+  rng: Rng,
+): { readonly landed: SocialAxis; readonly scores: SocialScores } {
+  let left = rng.int(1, 100);
+  const landed = SOCIAL_AXES.find((a) => (left -= odds[a]) <= 0) ?? "rules";
+  return {
+    landed,
+    scores: { ...zeroScores(), [landed]: rng.int(SOCIAL_GAIN.min, SOCIAL_GAIN.max) },
+  };
 }

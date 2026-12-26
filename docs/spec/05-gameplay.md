@@ -389,13 +389,20 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
   award moves each by −10…+10. There are two sources, counted apart.
   - **Test social interaction**, with or without an LLM: at most 3 per NPC per run, shown as
     gold circles after "Social interactions:" in the NPC's dialog. It asks a three-answer timed question (§4), and the button goes once
-    the last is used; the chosen answer rolls
-    from the NPC's good, okay or poor range, as its `result` says (by chance on the run seed
-    when the answers name none), and the NPC's reply to it shows.
+    the last is used. Under each answer a strip in the four colors shows its chance of landing on
+    each. The colors of the NPC's type together get 70 % from a good answer, 46 % from an okay one
+    and 19 % from a poor one (the answer's `result`; by chance on the run seed when the answers
+    name none), moved by up to 5 points per answer; the other colors share the rest. A neutral
+    type has 25 % each. A hint, before answering, moves 15 points to the NPC's colors on all three
+    (off for a neutral type). On a pick, a slider bounces along that strip, slows and stops within
+    1.8 s (at once with reduced motion). Only the color it stops on gains, 3 to 8; then the gain
+    and the NPC's reply show, and the award counts.
   - **AI chat**, with an LLM: one scored chat per NPC per day. A second call scores the
     player's last message as that NPC would and must return exactly four integers in JSON;
     repeats (word overlap ≥ 0.6) are not scored. An all-positive score has its smallest axis set to
-    0; each axis is then held within the lowest to the highest range of that NPC's questions, 0 included (-1..1 where they have none), which the scorer is told; all of it counts. A score that cannot be read, a repeat and a score of nothing are each said in the chat. An all-zero score leaves today's chat open. Once today's chat has counted, one blue circle shows beside any gold ones until the next day, over the head and in the dialog. The chat bonus is a secret the player finds: no text in the game, Help! included, tells of it.
+    0; each axis is then held within the range for the NPC's type, which the scorer is told: -6..+10
+    on a single color, -4..+7 on both of a pair, -2..+4 on all four for a neutral type, and -1..+1
+    elsewhere; all of it counts. A score that cannot be read, a repeat and a score of nothing are each said in the chat. An all-zero score leaves today's chat open. Once today's chat has counted, one blue circle shows beside any gold ones until the next day, over the head and in the dialog. The chat bonus is a secret the player finds: no text in the game, Help! included, tells of it.
   - The NPC's dialog shows "Gains": a bar per social capital with everything gained or lost
     with that NPC added up, from the middle to the right or left, the number beside it; a full
     half stands for 20, or for the largest total if that is more. Only the results are shown, never

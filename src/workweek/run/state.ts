@@ -88,6 +88,8 @@ export abstract class RunState {
   protected readonly talked = new Set<string>();
   /** Social questions given up, by NPC. */
   protected readonly socialSkips = new Map<string, number>();
+  /** Social questions a hint was used on, as `npc:number`. */
+  protected readonly socialHints = new Set<string>();
   /** Misses of a Challenge run so far (SCR-1630). */
   misses = 0;
   /** True once a Challenge's trophy was taken. */

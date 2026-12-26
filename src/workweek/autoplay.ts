@@ -10,7 +10,7 @@ import { findLevel, rulesOf } from "./minigames";
 import type { TaskAttempt } from "./run/types";
 import type { WorkWeekRun } from "./run";
 import type { RoomRef } from "./access-check";
-import { SOCIAL_AXES, SOCIAL_AXIS_INFO, rangesFor, type SocialAxis } from "./social";
+import { SOCIAL_AXES, SOCIAL_AXIS_INFO, SOCIAL_GAIN, type SocialAxis } from "./social";
 import {
   WEEKDAYS,
   type NpcPlacement,
@@ -128,17 +128,16 @@ function roomOfPlacement(run: WorkWeekRun, placementId: string): RoomRef | undef
 /** The answer to an NPC's social question that helps the goals most, when one helps at all. */
 function socialAnswer(run: WorkWeekRun, npcId: string, needs: Aims["social"]): number | undefined {
   if (Object.keys(needs).length === 0) return undefined;
-  const asked = run.socialQuestion(npcId);
-  if (!asked) return undefined;
-  // Which range an answer without a stated result rolls from is a roll of its own: not peeked at.
-  const stated = asked.question.answers.findIndex((a) => a.result === "good");
-  const index = Math.max(0, stated);
-  const ranges = rangesFor(run.socialRanges(npcId, stated >= 0), stated >= 0 ? 0 : 1);
-  const gain = SOCIAL_AXES.reduce((sum, a) => {
-    const need = needs[a];
-    return need === undefined ? sum : sum + Math.min(need, (ranges[a].min + ranges[a].max) / 2);
-  }, 0);
-  return gain > 0 ? index : undefined;
+  // The odds are on the screen, so auto play reads them too.
+  const mean = (SOCIAL_GAIN.min + SOCIAL_GAIN.max) / 2;
+  const gains = (run.socialAnswerOdds(npcId) ?? []).map((odds) =>
+    SOCIAL_AXES.reduce((sum, a) => {
+      const need = needs[a];
+      return need === undefined ? sum : sum + (odds[a] / 100) * Math.min(need, mean);
+    }, 0),
+  );
+  const best = Math.max(0, ...gains);
+  return best > 0 ? gains.indexOf(best) : undefined;
 }
 
 /**

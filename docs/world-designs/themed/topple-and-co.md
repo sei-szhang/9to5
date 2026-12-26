@@ -64,13 +64,13 @@ Finishing the day’s main tasks opens the next place early, even if some answer
 
 You must pass each day’s objective to reach the next day. Each day introduces one new kind of goal.
 
-| Day       | To pass the day                                                                            | Bonus                       |
-| --------- | ------------------------------------------------------------------------------------------ | --------------------------- |
-| Monday    | Earn 10 PP                                                                                 | 25 PP pays 3 EP             |
-| Tuesday   | Complete the chain “Where toys come from”: the keys and the test bench                     | 25 PP pays 3 EP             |
-| Wednesday | One of two: earn 15 PP, or reach Reputation 48                                             | Placemat puzzle pays 3 EP   |
-| Thursday  | Two of six: earn 20 PP, reach Reputation 50, reach Vibe 25, Skill 10, Power 20 or Rules 20 | The surprise card pays 4 EP |
-| Friday    | Finish the launch, up to the children’s questions                                          | Reputation 60 pays 5 EP     |
+| Day       | To pass the day                                                                           | Bonus                       |
+| --------- | ----------------------------------------------------------------------------------------- | --------------------------- |
+| Monday    | Earn 10 PP                                                                                | 25 PP pays 3 EP             |
+| Tuesday   | Complete the chain “Where toys come from”: the keys and the test bench                    | 25 PP pays 3 EP             |
+| Wednesday | One of two: earn 15 PP, or reach Reputation 48                                            | Placemat puzzle pays 3 EP   |
+| Thursday  | Two of six: earn 20 PP, reach Reputation 50, reach Vibe 15, Skill 5, Power 10 or Rules 10 | The surprise card pays 4 EP |
+| Friday    | Finish the launch, up to the children’s questions                                         | Reputation 60 pays 5 EP     |
 
 - **Gentle by design.** Monday passes with just the talk and the delivery. Tuesday and Friday pass even with wrong answers, as long as the tasks are finished.
 - **A warning in time.** If you are behind, a notice comes at 2:00 PM, or at 12:30 PM on Friday, before the launch.
@@ -241,14 +241,14 @@ Each person keeps their own voice, looks, clothes and work talks, so two Hosts s
 
 The personality type and the player's answer decide it. Each person asks a few questions of their own per week. One answer suits them, one is okay and one falls flat, and they reply to each. What suits a Host, such as a kind word, can annoy an Expert who wants a number. So it pays to read, and to think about who is asking.
 
-The numbers are the points for a good, an okay and a poor answer. The fourth capital hardly moves.
+Each answer shows its odds of landing on each color, and only the color it lands on gains, 3 to 8. The person's color gets 70 % from a good answer, 46 % from an okay one and 19 % from a poor one; the other three colors share the rest.
 
-| Type       | Main capital                       | Second capital                   | Third capital                     | People             |
-| ---------- | ---------------------------------- | -------------------------------- | --------------------------------- | ------------------ |
-| **Host**   | Vibe +7 to +10, +2 to +5, -8 to -4 | Rules +2 to +4, 0 to +2, -2 to 0 | Power -1 to 0, -2 to -1, -3 to -1 | Nell, Bea, Rosa    |
-| **Expert** | Skill, the same                    | Power, the same                  | Vibe, the same                    | Otto, Hana, Felix  |
-| **Driver** | Power, the same                    | Skill, the same                  | Rules, the same                   | Ines, Marcus, Sol  |
-| **Keeper** | Rules, the same                    | Vibe, the same                   | Skill, the same                   | Gus, Dot, Winifred |
+| Type       | Color | People             |
+| ---------- | ----- | ------------------ |
+| **Host**   | Vibe  | Nell, Bea, Rosa    |
+| **Expert** | Skill | Otto, Hana, Felix  |
+| **Driver** | Power | Ines, Marcus, Sol  |
+| **Keeper** | Rules | Gus, Dot, Winifred |
 
 - **Color.** Each type has the color of its capital’s bar on the character sheet.
 - **Finding out.** The People directory lists everyone from the start, with the type shown as “Not met yet”. It fills in the first time you see the person in the same room.
@@ -319,7 +319,7 @@ _Floor 2, studio side._
 
 _Floor 2, testing side, then floor 3 for the first time._
 
-**Objective:** two of these six: 20 PP, Reputation 50, Vibe 25, Skill 10, Power 20, Rules 20.
+**Objective:** two of these six: 20 PP, Reputation 50, Vibe 15, Skill 5, Power 10, Rules 10.
 
 1. **Main: Unjam the copier** (Copier Jam). Hana’s test forms are stuck inside.
 2. **Main: Count the wobbles** (Spreadsheet Sum). Hana’s test shows that Wobbert is too light at the bottom.
@@ -559,13 +559,13 @@ recall is pinned on you.
 
 **Built** with these daily goals:
 
-| Day       | To pass the day                                                          | Bonus            |
-| --------- | ------------------------------------------------------------------------ | ---------------- |
-| Monday    | 48 PP                                                                    | 70 PP            |
-| Tuesday   | Finish “Whose stitch?” and earn 62 PP                                    | 75 PP            |
-| Wednesday | 48 PP and Reputation 28                                                  | the ledger       |
-| Thursday  | Three of six: 60 PP, Reputation 34, Vibe 20, Skill 0, Power 35, Rules 15 | the card for Ada |
-| Friday    | The party plan, Ada’s penguin, both steps on stage and 55 PP             | Reputation 50    |
+| Day       | To pass the day                                                           | Bonus            |
+| --------- | ------------------------------------------------------------------------- | ---------------- |
+| Monday    | 48 PP                                                                     | 70 PP            |
+| Tuesday   | Finish “Whose stitch?” and earn 62 PP                                     | 75 PP            |
+| Wednesday | 48 PP and Reputation 28                                                   | the ledger       |
+| Thursday  | Three of six: 60 PP, Reputation 34, Vibe 10, Skill -10, Power 28, Rules 8 | the card for Ada |
+| Friday    | The party plan, Ada’s penguin, both steps on stage and 55 PP              | Reputation 50    |
 
 **Measured** on 2026-12-24 with `npm run difficulty -- content/themed/topple-and-co --seeds 8`
 (32 weeks per player, over every character, without perks):

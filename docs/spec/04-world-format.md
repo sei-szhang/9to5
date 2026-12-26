@@ -486,17 +486,8 @@ for that scenario: `doors` and `floors` (access), `days` (schedule), `mood`, `mu
 An NPC asks their own questions when they have any, else their type's, else the ones that name
 nobody. Give each at least three, since an NPC asks three per run.
 
-An answer with a `result` rolls from that range of the NPC's type, on every axis: `good` the first of
-the three, `okay` the second, `poor` the third. So the ranges of a type go from best to
-worst, and a poor one may be negative. A type without `socialCapital` takes these defaults:
-
-| Type | good | okay | poor |
-| --- | --- | --- | --- |
-| single capital | +7..+10 | +2..+4 | -6..-3 |
-| pair, on both | +5..+7 | +1..+3 | -4..-2 |
-| neutral, on all four | +2..+4 | 0..+1 | -2..-1 |
-
-Without results the three ranges are mapped to the answers at random on the run seed.
+An answer's `result` sets its odds of landing on the colors of the NPC's type ([05](05-gameplay.md)).
+Without results, good, okay and poor are given to the answers at random on the run seed.
 
 ### Personality types
 
@@ -510,7 +501,7 @@ read.
 - `capitals`: a list instead, two for a pair (in any order) or none for a neutral type; or
 - `color` only: a type that stands for no capital and changes nothing by itself.
 
-With `capital` or `capitals` the type is shown in those bars' colors (a pair in both, a neutral one in grey) and `color` is not used. It may carry `socialCapital` ranges, in the same shape as a person's; they apply to every person of the type, and a person's own ranges replace them axis by axis. Without `socialCapital` the type takes default ranges, the same for all three awards: +6..+9 on a single capital, +4..+6 on both of a pair, +1..+3 on all four for a neutral type. An axis with no range uses -1..1.
+With `capital` or `capitals` the type is shown in those bars' colors (a pair in both, a neutral one in grey) and `color` is not used.
 
 The test worlds use these types (a convention, not a rule of the format):
 
@@ -556,7 +547,7 @@ is `scenariosMeta` in `src/workweek/package.ts`.
 | building-finishes.json | Optional building-wide default preset, room preset overrides and procedural window opt-in | Blueprint building/floor/space IDs and the optional decoration bank |
 | access.json | Optional. Per door: `open`/`closed` and `locked`/`unlocked` at the start; per floor: accessible or not; an optional weekday and time when it unlocks; per door also `unlocksOnAccept`, a task whose acceptance unlocks it. A task's `reward.unlock` (fully right result) or a dialogue choice's `reward.unlock` (when it pays off) can open them too | Blueprint connection and floor IDs |
 | question-bank.json | `reputation`: work talk prompts, signed Reputation choices and optional `insight`. `social`: questions for the offline social test, each with exactly three answers (`id`, `text`); an answer may say how it lands (`result`: `good`, `okay` or `poor`, all three or none) and what the NPC says back (`reply`). A question may belong to one person (`personId`) or one type (`personalityId`). See "Social questions"; fewer than three social questions repeat | Person or personality IDs, picture IDs |
-| people-bank.json | Fictional people, personality types (see "Personality types"), optional `manner` for AI chat, optional looks (`person`: height, size, skin, clothing and hair colors, hair). A personality type may carry social capital ranges (`socialCapital`: for each of skill, vibe, power, rules, exactly three `{min, max}` ranges of whole numbers -10..10; without an LLM "Test social interaction" asks a question from the question bank and the chosen answer rolls from one of the three ranges, see "Social questions"; the LLM scorer reads them as leanings). A person has no ranges of their own | Personality IDs |
+| people-bank.json | Fictional people, personality types (see "Personality types"), optional `manner` for AI chat, optional looks (`person`: height, size, skin, clothing and hair colors, hair).  | Personality IDs |
 | dialogue-bank.json | Ambient, follow-up and greeting pools | Personality or person IDs and follow-up pool IDs |
 | trivia-bank.json | Category/subcategory taxonomy, five-choice questions, answer IDs and explanations; a trivia question, a work prompt and a social question may each set `seconds`, its time to answer (doc 05 §4) | Local taxonomy and optional source URLs |
 | sudoku-puzzles-bank.json | Sudoku levels with givens and completed grids | Puzzle-bank envelope plus the Sudoku schema |

@@ -50,25 +50,6 @@
             ],
             "description": "The one social capital this type stands for; short for capitals with one entry. Its bar color is the type's color."
           },
-          "socialCapital": {
-            "type": "object",
-            "description": "Preset ranges for everyone of this type. Without it, a type with capital or capitals takes default ranges.",
-            "properties": {
-              "skill": {
-                "$ref": "#/$defs/socialRanges"
-              },
-              "vibe": {
-                "$ref": "#/$defs/socialRanges"
-              },
-              "power": {
-                "$ref": "#/$defs/socialRanges"
-              },
-              "rules": {
-                "$ref": "#/$defs/socialRanges"
-              }
-            },
-            "additionalProperties": false
-          },
           "capitals": {
             "type": "array",
             "items": {
@@ -211,36 +192,5 @@
     "personalities",
     "people"
   ],
-  "additionalProperties": false,
-  "$defs": {
-    "socialRange": {
-      "type": "object",
-      "properties": {
-        "min": {
-          "type": "integer",
-          "minimum": -10,
-          "maximum": 10
-        },
-        "max": {
-          "type": "integer",
-          "minimum": -10,
-          "maximum": 10
-        }
-      },
-      "required": [
-        "min",
-        "max"
-      ],
-      "additionalProperties": false
-    },
-    "socialRanges": {
-      "type": "array",
-      "description": "Three ranges: the first, second and third award roll from them in turn. Each end is a whole number from -10 to 10, min <= max.",
-      "items": {
-        "$ref": "#/$defs/socialRange"
-      },
-      "minItems": 3,
-      "maxItems": 3
-    }
-  }
+  "additionalProperties": false
 }

@@ -1,29 +1,23 @@
 import { type ScenarioRules } from "../objectives";
 import { type NpcPlacement, type WorldFiles } from "../types";
+import { chatSpan, colorsOf, socialQuestionsFor, type PersonalityLook } from "../personality";
 import {
-  socialPreset,
-  socialQuestionsFor,
-  type Person,
-  type PersonalityLook,
-} from "../personality";
-import {
+  ODDS_JITTER,
   SOCIAL_AWARD_CAP,
   SOCIAL_AXES,
   addScores,
   askSocialQuestion,
   boundScores,
   dampenHalo,
-  hasResults,
+  hintedOdds,
   nextLead,
-  presetRanges,
-  rangesFor,
-  rollScores,
-  spanOf,
+  rollSocial,
+  socialOdds,
   type AskedSocialQuestion,
   type SocialAward,
   type SocialAxis,
+  type SocialOdds,
   type SocialRange,
-  type SocialRanges,
   type SocialScores,
   zeroScores,
 } from "../social";
@@ -82,34 +76,45 @@ export abstract class RunSocial extends RunState {
     return !this.challenge && !this.chatScoredToday(npcId);
   }
 
-  /** The person and personality behind an NPC, for their social capital ranges. */
-  private socialOf(
-    npcId: string,
-    byResult = false,
-  ): { person: Person | undefined; preset: Partial<SocialRanges> } {
+  /** The person behind an NPC and their personality type. */
+  private socialOf(npcId: string) {
     const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
     const person = this.files.peopleBank.people.find((p) => p.id === c?.personId);
     const type = this.files.peopleBank.personalities.find((x) => x.id === person?.personalityId);
-    return { person, preset: socialPreset(type, byResult) };
+    return { person, type };
   }
 
-  /**
-   * The NPC's three preset ranges per axis (defaults where the people bank gives none).
-   * `byResult`: for a question whose answers say how they land, good, okay and poor.
-   */
-  socialRanges(npcId: string, byResult = false): SocialRanges {
-    return presetRanges(this.socialOf(npcId, byResult).preset);
+  /** The colors the NPC's type stands for. */
+  socialColors(npcId: string): readonly SocialAxis[] {
+    return colorsOf(this.socialOf(npcId).type);
   }
 
-  /**
-   * Per axis, the lowest to the highest the NPC's questions can give: the range an AI chat
-   * with them is scored in (SCR-873).
-   */
+  /** Per axis, how far an AI chat with the NPC may move it (SCR-873). */
   socialSpan(npcId: string): Record<SocialAxis, SocialRange> {
-    const pool = socialQuestionsFor(this.files.questionBank.social, this.socialOf(npcId).person);
-    const kinds = new Set(pool.map(hasResults));
-    if (kinds.size === 0) kinds.add(false);
-    return spanOf([...kinds].map((byResult) => this.socialRanges(npcId, byResult)));
+    return chatSpan(this.socialOf(npcId).type);
+  }
+
+  /** The key of the question the NPC asks now, for what was done to it. */
+  protected socialKey(npcId: string): string {
+    return `${npcId}:${String(this.socialCount(npcId))}`;
+  }
+
+  /** Whether a hint was used on the question the NPC asks now. */
+  socialHinted(npcId: string): boolean {
+    return this.socialHints.has(this.socialKey(npcId));
+  }
+
+  /** Each answer's chance of landing on each color, for the question asked now (SCR-1830). */
+  socialAnswerOdds(npcId: string): readonly SocialOdds[] | undefined {
+    const asked = this.socialQuestion(npcId);
+    if (!asked) return undefined;
+    const colors = this.socialColors(npcId);
+    const key = this.socialKey(npcId);
+    return asked.landsAs.map((result, i) => {
+      const jitter = this.rng(`socialodds:${key}:${String(i)}`).int(-ODDS_JITTER, ODDS_JITTER);
+      const odds = socialOdds(colors, result, jitter);
+      return this.socialHinted(npcId) ? hintedOdds(odds, colors) : odds;
+    });
   }
 
   /** What the NPC said to the player's latest answer, if the bank gives that answer a reply. */
@@ -149,37 +154,39 @@ export abstract class RunSocial extends RunState {
   }
 
   /**
-   * "Test social interaction" (no LLM): answer `answerIndex` (0..2) of {@link socialQuestion}
-   * rolls the award from the preset range that answer is mapped to, with a stream seeded by the
-   * run seed; applies it and returns it. Undefined once the NPC has awarded three times.
+   * What answer `answerIndex` (0..2) of {@link socialQuestion} comes to, on a stream seeded by the
+   * run seed, without applying it: the dialog shows the roll before it counts.
    */
-  testSocial(npcId: string, answerIndex: number): SocialAward | undefined {
+  rollSocialAnswer(npcId: string, answerIndex: number): SocialAward | undefined {
     const asked = this.socialQuestion(npcId);
-    if (!asked) return undefined;
-    const answer = asked.question.answers[answerIndex];
-    if (!answer) return undefined;
-    const n = this.socialCount(npcId);
-    const ranges = rangesFor(
-      this.socialRanges(npcId, hasResults(asked.question)),
-      asked.rangeOf[answerIndex] ?? 0,
-    );
-    const scores = rollScores(ranges, this.rng(`social:${npcId}:${String(n)}`));
+    const answer = asked?.question.answers[answerIndex];
+    const odds = this.socialAnswerOdds(npcId)?.[answerIndex];
+    if (!asked || !answer || !odds) return undefined;
     const { day } = this.today();
-    return this.recordSocial({
+    return {
       npcId,
       day,
       minute: this.now,
       source: "test",
-      scores,
-      ranges,
+      ...rollSocial(odds, this.rng(`social:${this.socialKey(npcId)}`)),
+      odds,
       question: { id: asked.question.id, answerId: answer.id },
-    });
+    };
+  }
+
+  /**
+   * "Test social interaction" (no LLM): rolls the answer, applies it and returns it. Undefined once
+   * the NPC has awarded three times.
+   */
+  testSocial(npcId: string, answerIndex: number): SocialAward | undefined {
+    const award = this.rollSocialAnswer(npcId, answerIndex);
+    return award && this.recordSocial(award);
   }
 
   /**
    * The question "Test social interaction" asks next (SCR-160): drawn from the world's social
    * question bank on the run seed: the NPC's own questions, else their type's, else the ones
-   * for anyone (SCR-800). An answer rolls from the range its result names, else from one by chance.
+   * for anyone (SCR-800). An answer lands as its result says, else as chance has it.
    * Undefined for an unknown NPC or once they have awarded three times.
    */
   socialQuestion(npcId: string): AskedSocialQuestion | undefined {

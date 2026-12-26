@@ -78,26 +78,30 @@ describe("Personality types", () => {
 
   it("gain most in their capitals: big for one, medium for two, small in all for neutral", () => {
     const g = new Playtest(preset("test-social-capital"));
-    // A scored chat spans what their questions can give (SCR-873).
-    expect(g.run.socialSpan("devon-at-office").power).toEqual({ min: 0, max: 9 });
+    // A scored chat spans what the type allows (SCR-873).
+    expect(g.run.socialSpan("devon-at-office").power).toEqual({ min: -6, max: 10 });
     expect(g.run.socialSpan("mira-at-office").skill.max).toBeGreaterThanOrEqual(6);
     expect(g.run.socialSpan("sam-in-kitchen").vibe.min).toBeLessThanOrEqual(0);
-    const offline = g.run.testSocial("mira-at-office", 0)?.scores;
-    expect(offline?.skill).toBeGreaterThanOrEqual(4);
-    expect(Math.abs(offline?.vibe ?? 9)).toBeLessThanOrEqual(1);
+    // An answer leans to the person's colors, and only one color gains (SCR-1830).
+    const colors = g.run.socialColors("mira-at-office");
+    const odds = g.run.socialAnswerOdds("mira-at-office") ?? [];
+    expect(odds).toHaveLength(3);
+    for (const o of odds) expect(colors.reduce((n, a) => n + o[a], 0)).toBeGreaterThan(0);
+    const offline = g.run.testSocial("mira-at-office", 0);
+    expect(Object.values(offline?.scores ?? {}).filter((v) => v > 0)).toHaveLength(1);
     // The same keen AI score counts for more in a type's capitals than elsewhere.
     const keen = { skill: 10, vibe: 10, power: -10, rules: 10 };
     expect(g.run.awardSocial("devon-at-office", keen, "a")?.scores).toEqual({
       skill: 1,
       vibe: 1,
-      power: 0,
+      power: -6,
       rules: 1,
     });
     expect(g.run.awardSocial("mira-at-office", keen, "b")?.scores).toEqual({
-      skill: 6,
+      skill: 7,
       vibe: 1,
       power: -1,
-      rules: 6,
+      rules: 7,
     });
   });
 

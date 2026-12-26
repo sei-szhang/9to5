@@ -152,8 +152,9 @@ delivery.
 
 - **Work talk:** pick one of three answers. The bar on each shows your chance to gain (**▲**) or
   lose (**▼**) Reputation.
-- **Social interaction:** press **Test social interaction** and answer. Your answer moves your
-  **social capital**: **Skill**, **Vibe**, **Power** and **Rules**. Think about who is asking.
+- **Social interaction:** press **Test social interaction** and answer. Each answer shows its
+  chance of landing on each **social capital** color: **Skill**, **Vibe**, **Power** and **Rules**.
+  The color the slider stops on goes up. Think about who is asking.
 - **Types:** each person's colors show which capital they can move most. One color moves you a lot,
   two move you less each.
 - **Chat:** press **Enter** and type to whoever is in front of you. Replies need a language model.

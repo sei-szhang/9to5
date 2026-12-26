@@ -239,12 +239,13 @@ function mergeQuestions(io, world) {
   world.library = replaceKeys(library, ["socialQuestionBank"], { questionBank: path });
 }
 
-/** NPCs have no face or social ranges of their own any more. */
+/** NPCs have no face or social ranges of their own any more, and types none either (SCR-1830). */
 function trimPeople(doc) {
   for (const p of doc.people ?? []) {
     delete p.socialCapital;
     delete p.person?.face;
   }
+  for (const t of doc.personalities ?? []) delete t.socialCapital;
   for (const c of doc.characters ?? []) delete c.person?.face;
   return doc;
 }

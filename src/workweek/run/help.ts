@@ -132,6 +132,21 @@ export abstract class RunHelp extends RunPeople {
     this.changed();
   }
 
+  /** Whether a hint would move any answer's odds on the NPC's question. */
+  canHelpSocial(npcId: string): boolean {
+    const n = this.socialColors(npcId).length;
+    return n > 0 && n < 4 && !this.socialHinted(npcId) && this.socialQuestion(npcId) !== undefined;
+  }
+
+  /** Social hint: every answer leans further to the NPC's color (SCR-1830). Starts the cooldown. */
+  helpSocial(npcId: string): boolean {
+    if (!this.canHelpSocial(npcId) || !this.help.ready) return false;
+    this.socialHints.add(this.socialKey(npcId));
+    this.spendHelp();
+    this.changed();
+    return true;
+  }
+
   /** Gives up the social question an NPC asked: it counts as asked and scores nothing. */
   abandonSocial(npcId: string): void {
     if (!this.socialQuestion(npcId)) return;

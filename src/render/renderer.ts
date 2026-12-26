@@ -142,7 +142,7 @@ export class ThreeRenderer extends RendererView implements RenderHandle {
 
   /** Canvas text drawn before the style's fonts are in is drawn again once they are. */
   awaitFonts(): void {
-    if (styleId() === "toybox" || fontsReady()) return;
+    if (fontsReady()) return;
     void loadStyleFonts().then(() => {
       if (!this.disposed && fontsReady()) this.redraw();
     });

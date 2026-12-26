@@ -1,9 +1,6 @@
 /** Public API of `ui`: design-system components, theme and UI stores (doc 02 §3). */
 import "./theme.css";
-import "./lifelike.css";
-import "./comic-pixel.css";
-import "./storybook.css";
-import "./drawn-styles.css";
+import "./styles.css";
 
 export { Button } from "./components/Button";
 export { HoldButton } from "./components/HoldButton";

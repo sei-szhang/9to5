@@ -504,6 +504,12 @@ kbd,
   border-radius: var(--radius-sm);
 }
 
+.ui-segmented .is-marked input:not(:checked) + span {
+  background: var(--color-warn-soft);
+  border-color: var(--color-warn);
+  color: var(--color-ink);
+}
+
 /* ---------- Status pill ---------- */
 .ui-pill {
   display: inline-flex;

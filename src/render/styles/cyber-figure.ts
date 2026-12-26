@@ -20,7 +20,7 @@ const LIT_MARK = 1;
 /** A neon color pushed past white. */
 function neonColor(look: LookParams): THREE.Color {
   const hex = NEONS[lookHash(look) % NEONS.length] ?? "#27e8ff";
-  return new THREE.Color(hex).multiplyScalar(2.2);
+  return new THREE.Color(hex).multiplyScalar(1.25);
 }
 
 /** Lambert for the clothes; pieces brighter than white shine by themselves. */

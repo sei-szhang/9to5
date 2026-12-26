@@ -119,22 +119,22 @@
             {
               "kind": "social",
               "axis": "vibe",
-              "min": 25
+              "min": 15
             },
             {
               "kind": "social",
               "axis": "skill",
-              "min": 10
+              "min": 5
             },
             {
               "kind": "social",
               "axis": "power",
-              "min": 20
+              "min": 10
             },
             {
               "kind": "social",
               "axis": "rules",
-              "min": 20
+              "min": 10
             }
           ],
           "pick": 2,
@@ -342,22 +342,22 @@
             {
               "kind": "social",
               "axis": "vibe",
-              "min": 20
+              "min": 10
             },
             {
               "kind": "social",
               "axis": "skill",
-              "min": 0
+              "min": -10
             },
             {
               "kind": "social",
               "axis": "power",
-              "min": 35
+              "min": 28
             },
             {
               "kind": "social",
               "axis": "rules",
-              "min": 15
+              "min": 8
             }
           ],
           "pick": 3,

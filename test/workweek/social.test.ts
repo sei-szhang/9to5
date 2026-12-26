@@ -9,18 +9,15 @@ import {
   DEFAULT_SOCIAL_QUESTION,
   checkDocument,
   dampenHalo,
-  DEFAULT_SOCIAL_RANGE,
-  SOCIAL_DELTA_MAX,
   isRepeat,
-  spanOf,
   parseScores,
-  presetRanges,
-  rangesFor,
-  rollScores,
   socialQuestionsFor,
-  typeRanges,
   SOCIAL_AWARD_CAP,
   SOCIAL_AXES,
+  chatSpan,
+  hintedOdds,
+  rollSocial,
+  socialOdds,
   WorkWeekRun,
   zeroScores,
 } from "../../src/workweek";
@@ -75,55 +72,76 @@ describe("Social capital model (SCR-090)", () => {
     });
   });
 
-  it("fills missing preset ranges with the default and rolls inside each range", () => {
-    const r = presetRanges({ vibe: [{ min: 1, max: 3 }] });
-    expect(r.skill).toEqual([DEFAULT_SOCIAL_RANGE, DEFAULT_SOCIAL_RANGE, DEFAULT_SOCIAL_RANGE]);
-    expect(r.vibe[0]).toEqual({ min: 1, max: 3 });
-    expect(r.vibe[1]).toEqual(DEFAULT_SOCIAL_RANGE);
+  it("gives the person's color more of a good answer's odds than a poor one's", () => {
+    const sum = (o: Record<string, number>) => Object.values(o).reduce((a, b) => a + b, 0);
+    expect(socialOdds(["vibe"], "good", 0)).toEqual({ skill: 10, vibe: 70, power: 10, rules: 10 });
+    expect(socialOdds(["vibe"], "okay", 0)).toEqual({ skill: 18, vibe: 46, power: 18, rules: 18 });
+    expect(socialOdds(["vibe"], "poor", 0)).toEqual({ skill: 27, vibe: 19, power: 27, rules: 27 });
+    // A pair shares the person's part; no color leans nowhere.
+    const pair = socialOdds(["skill", "vibe"], "good", 0);
+    expect(pair).toEqual({ skill: 35, vibe: 35, power: 15, rules: 15 });
+    const even = { skill: 25, vibe: 25, power: 25, rules: 25 };
+    expect(socialOdds([], "good", 3)).toEqual(even);
+    expect(hintedOdds(even, [])).toBe(even);
+    for (const jitter of [-5, 0, 5])
+      for (const result of ["good", "okay", "poor"] as const)
+        for (const colors of [["vibe"], ["skill", "rules"]] as const) {
+          const odds = socialOdds(colors, result, jitter);
+          const hinted = hintedOdds(odds, colors);
+          expect(sum(odds)).toBe(100);
+          expect(sum(hinted)).toBe(100);
+          expect(colors.reduce((n, a) => n + hinted[a] - odds[a], 0)).toBe(15);
+          expect(Math.min(...Object.values(hinted))).toBeGreaterThanOrEqual(0);
+        }
+  });
+
+  it("lands on one color as often as its odds say, and only that one gains", () => {
     const rng = new Rng(1);
-    for (let i = 0; i < 50; i += 1) {
-      const s = rollScores(rangesFor(r, 0), rng);
-      expect(s.vibe).toBeGreaterThanOrEqual(1);
-      expect(s.vibe).toBeLessThanOrEqual(3);
-      expect(Math.abs(s.skill)).toBeLessThanOrEqual(1);
+    const odds = socialOdds(["power"], "good", 0);
+    let own = 0;
+    for (let i = 0; i < 2000; i += 1) {
+      const { landed, scores } = rollSocial(odds, rng);
+      own += landed === "power" ? 1 : 0;
+      expect(scores[landed]).toBeGreaterThanOrEqual(3);
+      expect(scores[landed]).toBeLessThanOrEqual(8);
+      for (const a of SOCIAL_AXES) if (a !== landed) expect(scores[a]).toBe(0);
     }
-    const span = spanOf([
-      presetRanges({
-        vibe: [
-          { min: 7, max: 10 },
-          { min: 2, max: 4 },
-          { min: -6, max: -3 },
-        ],
-      }),
-    ]);
+    expect(own / 2000).toBeGreaterThan(0.65);
+    expect(own / 2000).toBeLessThan(0.75);
+  });
+
+  it("lets an AI chat move the person's color furthest", () => {
+    const span = chatSpan({ id: "h", label: "Host", capital: "vibe" });
     expect(span.vibe).toEqual({ min: -6, max: 10 });
     expect(span.skill).toEqual({ min: -1, max: 1 });
-    expect(spanOf([presetRanges({ power: [{ min: 6, max: 9 }] })]).power).toEqual({
-      min: -1,
-      max: 9,
+    expect(chatSpan(undefined).vibe).toEqual({ min: -1, max: 1 });
+    expect(chatSpan({ id: "r", label: "Regular", capitals: [] }).rules).toEqual({
+      min: -2,
+      max: 4,
     });
   });
 });
 
 describe("Social capital in a run", () => {
-  it("asks seeded questions; each answer rolls from the range it is mapped to, then stops", () => {
+  it("asks seeded questions; each answer rolls a color by its odds, then stops", () => {
     const run = new WorkWeekRun(files(), 7);
-    const ranges = run.socialRanges(DEVON);
     const awards = [0, 1, 2].map((i) => {
       const asked = run.socialQuestion(DEVON);
-      expect(asked?.rangeOf.slice().sort()).toEqual([0, 1, 2]);
+      expect(asked?.landsAs.slice().sort()).toEqual(["good", "okay", "poor"]);
+      const odds = run.socialAnswerOdds(DEVON)?.[i];
+      // What the dialog shows before it counts is what counts.
+      const rolled = run.rollSocialAnswer(DEVON, i);
       const a = run.testSocial(DEVON, i);
+      expect(a).toEqual(rolled);
       expect(a?.source).toBe("test");
       expect(a?.question).toEqual({
         id: asked?.question.id,
         answerId: asked?.question.answers[i]?.id,
       });
-      expect(a?.ranges).toEqual(rangesFor(ranges, asked?.rangeOf[i] ?? -1));
-      for (const axis of SOCIAL_AXES) {
-        const r = rangesFor(ranges, asked?.rangeOf[i] ?? 0)[axis];
-        expect(a?.scores[axis]).toBeGreaterThanOrEqual(r.min);
-        expect(a?.scores[axis]).toBeLessThanOrEqual(r.max);
-      }
+      expect(a?.odds).toEqual(odds);
+      for (const axis of SOCIAL_AXES)
+        if (axis === a?.landed) expect(a.scores[axis]).toBeGreaterThanOrEqual(3);
+        else expect(a?.scores[axis]).toBe(0);
       return a;
     });
     expect(run.socialCount(DEVON)).toBe(SOCIAL_AWARD_CAP);
@@ -142,11 +160,11 @@ describe("Social capital in a run", () => {
     expect(run.socialCount("mira-at-office")).toBe(0);
   });
 
-  it("maps the three ranges to the answers differently for other seeds", () => {
+  it("maps good, okay and poor to the answers differently for other seeds", () => {
     const seen = new Set<string>();
     for (let seed = 1; seed <= 30; seed += 1) {
       const asked = new WorkWeekRun(files(), seed).socialQuestion(DEVON);
-      seen.add(String(asked?.rangeOf));
+      seen.add(String(asked?.landsAs));
     }
     expect(seen.size).toBeGreaterThan(3);
   });
@@ -229,14 +247,12 @@ describe("Social question pool (SCR-160)", () => {
     expect(askSocialQuestion([], 0, new Rng(1), new Rng(1)).question).toBe(DEFAULT_SOCIAL_QUESTION);
   });
 
-  it("lets an answer say which range it rolls from (SCR-800)", () => {
+  it("lets an answer say how it lands (SCR-800)", () => {
     const base = q("q1");
     const results = ["poor", "good", "okay"] as const;
     const named = { ...base, answers: base.answers.map((a, i) => ({ ...a, result: results[i]! })) };
     for (let seed = 1; seed < 9; seed += 1)
-      expect(askSocialQuestion([named], 0, new Rng(seed), new Rng(seed)).rangeOf).toEqual([
-        2, 0, 1,
-      ]);
+      expect(askSocialQuestion([named], 0, new Rng(seed), new Rng(seed)).landsAs).toEqual(results);
   });
 
   it("asks a person's own questions, else their type's, else the ones for anyone", () => {
@@ -252,25 +268,29 @@ describe("Social question pool (SCR-160)", () => {
     expect(ids("cat", "expert")).toEqual(["any"]);
   });
 
-  it("gives default ranges for good, okay and poor answers, and shows the reply", () => {
+  it("shows the reply, and a hint leans the odds to the person's color", () => {
     const run = new WorkWeekRun(files(), 7);
     const mira = "mira-at-office";
     const asked = run.socialQuestion(mira)!.question;
     expect(asked.personId).toBe("mira");
+    const colors = run.socialColors(mira);
+    const own = (o: Record<string, number>) => colors.reduce((n, a) => n + o[a]!, 0);
+    const before = run.socialAnswerOdds(mira)!;
+    expect(run.helpSocial(mira)).toBe(true);
+    expect(run.helpSocial(mira)).toBe(false);
+    run.socialAnswerOdds(mira)!.forEach((o, i) => {
+      expect(own(o)).toBe(own(before[i]!) + 15);
+    });
     const poor = asked.answers.find((x) => x.result === "poor");
-    const a = run.testSocial(mira, asked.answers.indexOf(poor!));
+    run.testSocial(mira, asked.answers.indexOf(poor!));
     expect(run.socialReply(mira)).toBe(poor?.reply);
     expect(run.socialReply(DEVON)).toBeUndefined();
-    expect(a?.ranges).toEqual(rangesFor(run.socialRanges(mira, true), 2));
-    expect(a?.scores.skill).toBeLessThan(0);
-    const pair = typeRanges({ id: "p", label: "P", capitals: ["vibe", "skill"] }, true);
-    expect(pair?.vibe?.map((r) => Math.sign(r.max))).toEqual([1, 1, -1]);
   });
 
-  it("maps answers to a permutation of the three ranges, seeded", () => {
+  it("maps answers to a permutation of good, okay and poor, seeded", () => {
     const a = askSocialQuestion([q("q1")], 0, new Rng(1), new Rng(9));
-    expect(a.rangeOf.slice().sort()).toEqual([0, 1, 2]);
-    expect(askSocialQuestion([q("q1")], 0, new Rng(1), new Rng(9)).rangeOf).toEqual(a.rangeOf);
+    expect(a.landsAs.slice().sort()).toEqual(["good", "okay", "poor"]);
+    expect(askSocialQuestion([q("q1")], 0, new Rng(1), new Rng(9)).landsAs).toEqual(a.landsAs);
   });
 
   it("checks the bank schema: exactly three answers", () => {
@@ -281,39 +301,6 @@ describe("Social question pool (SCR-160)", () => {
     const bad = structuredClone(bank);
     bad.social[0]?.answers.pop();
     expect(checkDocument("q.json", bad, "9to5-question-bank").length).toBeGreaterThan(0);
-  });
-});
-
-describe("People bank social capital schema", () => {
-  const bank = JSON.parse(
-    readFileSync("content/test/full-world-test/lib/people-bank.json", "utf8"),
-  ) as { personalities: { socialCapital?: Record<string, { min: number; max: number }[]> }[] };
-
-  it("accepts the Full World Test and rejects bad ranges", () => {
-    expect(checkDocument("people.json", bank, "9to5-people-bank")).toEqual([]);
-    const bad = structuredClone(bank);
-    const at = bank.personalities.findIndex((p) => p.socialCapital?.skill);
-    const sc = bad.personalities[at]?.socialCapital;
-    if (!sc?.skill) throw new Error("fixture has no skill ranges");
-    sc.skill[0] = { min: -11, max: 1 };
-    expect(checkDocument("people.json", bad, "9to5-people-bank").length).toBeGreaterThan(0);
-    const two = structuredClone(bank);
-    two.personalities[at]?.socialCapital?.skill?.pop();
-    expect(checkDocument("people.json", two, "9to5-people-bank").length).toBeGreaterThan(0);
-  });
-});
-
-describe("the award limit (SCR-533)", () => {
-  it("is the same in the people bank schema as in the code", () => {
-    const schema = JSON.parse(readFileSync("docs/schemas/people-bank.v1.schema.json", "utf8")) as {
-      $defs: { socialRange: { properties: Record<string, object> } };
-    };
-    for (const end of ["min", "max"]) {
-      expect(schema.$defs.socialRange.properties[end]).toMatchObject({
-        minimum: -SOCIAL_DELTA_MAX,
-        maximum: SOCIAL_DELTA_MAX,
-      });
-    }
   });
 });
 

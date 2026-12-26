@@ -7,23 +7,7 @@
     {
       "id": "driver",
       "label": "Driver",
-      "capital": "power",
-      "socialCapital": {
-        "power": [
-          {
-            "min": 6,
-            "max": 9
-          },
-          {
-            "min": 6,
-            "max": 9
-          },
-          {
-            "min": 6,
-            "max": 9
-          }
-        ]
-      }
+      "capital": "power"
     },
     {
       "id": "auditor",
@@ -36,23 +20,7 @@
     {
       "id": "host",
       "label": "Host",
-      "capital": "vibe",
-      "socialCapital": {
-        "vibe": [
-          {
-            "min": 6,
-            "max": 9
-          },
-          {
-            "min": 6,
-            "max": 9
-          },
-          {
-            "min": 6,
-            "max": 9
-          }
-        ]
-      }
+      "capital": "vibe"
     },
     {
       "id": "diplomat",
@@ -65,23 +33,7 @@
     {
       "id": "keeper",
       "label": "Keeper",
-      "capital": "rules",
-      "socialCapital": {
-        "rules": [
-          {
-            "min": 6,
-            "max": 9
-          },
-          {
-            "min": 6,
-            "max": 9
-          },
-          {
-            "min": 6,
-            "max": 9
-          }
-        ]
-      }
+      "capital": "rules"
     },
     {
       "id": "champion",
@@ -118,23 +70,7 @@
     {
       "id": "expert",
       "label": "Expert",
-      "capital": "skill",
-      "socialCapital": {
-        "skill": [
-          {
-            "min": 6,
-            "max": 9
-          },
-          {
-            "min": 6,
-            "max": 9
-          },
-          {
-            "min": 6,
-            "max": 9
-          }
-        ]
-      }
+      "capital": "skill"
     },
     {
       "id": "regular",

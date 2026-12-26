@@ -73,16 +73,6 @@ export function checkPeopleAndDialogue(f: WorldFiles, out: Out): void {
         message: "Give capital or capitals, not both.",
       });
     }
-  for (const p of f.peopleBank.personalities)
-    for (const [axis, ranges] of Object.entries(p.socialCapital ?? {}))
-      ranges.forEach((r, i) => {
-        if (r.min > r.max)
-          out.push({
-            file: f.setup.files.peopleBank,
-            id: p.id,
-            message: `Social capital range ${String(i + 1)} of ${axis} has min ${String(r.min)} above max ${String(r.max)}.`,
-          });
-      });
   checkDialogue(f, personalities, out);
 }
 

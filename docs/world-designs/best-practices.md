@@ -111,16 +111,15 @@ with how and when each opens; the points per day; the ending.
 
 - **For new players, use only the four single types:** Expert, Host, Driver and Keeper. Add pairs and
   Regular when the player has to plan who to talk to.
-- **Make the difference easy to notice.** A single type gives a large gain in its own capital, a pair
-  gives a medium gain in both, and Regular gives a small gain in all four. Set `capital`
-  or `capitals` and leave out `socialCapital` to get these gains. Add ranges only for someone special, from the best to the worst
-  answer.
+- **Make the difference easy to notice.** Each answer shows its odds of landing on each color, and
+  only the color it lands on gains, 3 to 8. A single type leans to its color, a pair to both, and a
+  Regular to none. Set `capital` or `capitals`.
 - **Make social questions worth reading.** Give each NPC at least three questions of their own,
   with a good, an okay and a poor answer (`result`) and a short `reply` to each. The good one fits what
   this person cares about: a Host wants kindness, an Expert facts, a Driver a decision, a Keeper the
   proper way. The poor one should be right for somebody else, not silly. Mix the order of the answers.
-- **Keep the results far apart.** A good answer gains a lot, an okay one a little, and a poor one costs
-  something. If every answer pays about the same, players stop reading and press the first button.
+- **Mark every answer's `result`.** It sets the odds of the person's color: good 70 %, okay 46 %,
+  poor 19 %. Set social goals low: a good answer gives that color about 4 points on average.
 - **Let the player meet every type early,** before an objective asks for social capital.
 - **Write "you" to the player.** Use `{player}` for the name. Never use a fixed name, a pronoun or a
   remark about looks, because the player picks the character.

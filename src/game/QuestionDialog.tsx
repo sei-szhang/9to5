@@ -6,8 +6,11 @@
 import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import {
+  SOCIAL_AXIS_INFO,
+  SOCIAL_GAIN,
   questionSeconds,
   type DialoguePrompt,
+  type SocialOdds,
   type TriviaQuestion,
   type WorkWeekRun,
 } from "../workweek";
@@ -18,6 +21,7 @@ import { Character } from "./Character";
 import { overlayEsc, useCloseLock } from "./close-lock";
 import { HintButton } from "./HintButton";
 import { useTicker } from "./minigames/shared";
+import { SocialStrip, stopAt } from "./SocialStrip";
 import { useGameSound } from "./sound/context";
 import { TimerBar } from "./minigames/TimerBar";
 import { InsightHint, NoticedNote, OddsBar, talkStakes } from "./prompt-parts";
@@ -338,7 +342,72 @@ function useAnswerSound(): (right: boolean) => void {
   };
 }
 
-/** A social question: the answer picked rolls the social capital. */
+/** The answer picked and its roll, which counts once the slider has stopped on it. */
+interface Rolled {
+  readonly answerId: string;
+  readonly index: number;
+  readonly stop: number | undefined;
+}
+
+/**
+ * Rolls a social answer, and applies it when the slider stops (or the window goes first), so no
+ * bar or notice gives the color away while it moves.
+ */
+function useSocialRoll(run: WorkWeekRun, id: string) {
+  const [rolled, setRolled] = useState<Rolled>();
+  const [done, setDone] = useState(false);
+  const owed = useRef<number | undefined>(undefined);
+  const answerSound = useAnswerSound();
+  const commit = (): void => {
+    const index = owed.current;
+    owed.current = undefined;
+    if (index === undefined) return;
+    const colors = run.socialColors(id);
+    const award = run.testSocial(id, index);
+    // Right when it landed on one of the person's colors.
+    if (award?.landed) answerSound(colors.length === 0 || colors.includes(award.landed));
+    setDone(true);
+  };
+  useEffect(() => commit, []);
+  const roll = (answerId: string, index: number): void => {
+    const award = run.rollSocialAnswer(id, index);
+    owed.current = index;
+    // Where inside the color it stops follows the gain, so no other draw is needed.
+    const stop =
+      award?.odds && award.landed
+        ? stopAt(award.odds, award.landed, spotOf(award.scores[award.landed]))
+        : undefined;
+    setRolled({ answerId, index, stop });
+    if (stop === undefined) commit();
+  };
+  return { rolled, done, roll, commit };
+}
+
+/** A gain as a spot from 0 to 1 within its color. */
+const spotOf = (gain: number): number =>
+  (gain - SOCIAL_GAIN.min) / (SOCIAL_GAIN.max - SOCIAL_GAIN.min);
+
+/** What the roll gave, and what the person says back. */
+function SocialResultLines({ run, id }: { readonly run: WorkWeekRun; readonly id: string }) {
+  const award = run.socialAwards.findLast((a) => a.npcId === id && a.landed);
+  const reply = run.socialReply(id);
+  return (
+    <>
+      {award?.landed === undefined ? null : (
+        <p class="ww-line" role="status" data-testid="social-result">
+          {signed(award.scores[award.landed])} {SOCIAL_AXIS_INFO[award.landed].label}
+        </p>
+      )}
+      {reply === undefined ? null : (
+        <p class="ww-social__reply" data-testid="social-reply">
+          “{reply}”
+        </p>
+      )}
+    </>
+  );
+}
+
+/** A social question: each answer shows its odds, and the one picked rolls a color. */
 function SocialQuestionView({ run, id, onClose }: ViewProps): JSX.Element | null {
   useRun(run);
   const [start] = useState(() => ({
@@ -346,33 +415,30 @@ function SocialQuestionView({ run, id, onClose }: ViewProps): JSX.Element | null
     asked: run.socialQuestion(id),
     n: run.socialCount(id),
   }));
-  const [picked, setPicked] = useState<string>();
-  const answerSound = useAnswerSound();
+  const { rolled, done, roll, commit } = useSocialRoll(run, id);
+  const odds = useRef<readonly SocialOdds[]>([]);
+  if (!rolled) odds.current = run.socialAnswerOdds(id) ?? [];
   const question = start.asked?.question;
   if (!question) return null;
   const pick = (answerId: string): void => {
-    const award = run.testSocial(
-      id,
+    roll(
+      answerId,
       question.answers.findIndex((a) => a.id === answerId),
     );
-    // Right when the answer gained more than it lost.
-    if (award) answerSound(Object.values(award.scores).reduce((sum, v) => sum + v, 0) > 0);
-    setPicked(answerId);
   };
-  const reply = picked === undefined ? undefined : run.socialReply(id);
   return (
     <Frame
       title="Social interaction"
       label={`Social interaction: ${start.name}`}
       theme="person"
-      onClose={picked === undefined ? undefined : onClose}
+      onClose={done ? onClose : undefined}
       onAbandon={
-        picked === undefined
-          ? () => {
+        rolled
+          ? undefined
+          : () => {
               run.abandonSocial(id);
               onClose();
             }
-          : undefined
       }
     >
       <WithWho run={run} id={id} />
@@ -380,25 +446,36 @@ function SocialQuestionView({ run, id, onClose }: ViewProps): JSX.Element | null
         <Asked
           question={question.question}
           seconds={questionSeconds({ ...question, answers: question.answers.map((a) => a.text) })}
-          answered={picked !== undefined}
+          answered={rolled !== undefined}
           onPick={pick}
           onTimeUp={() => {
             const ids = question.answers.map((a) => a.id);
             pick(run.timeoutChoice(`social:${id}:${String(start.n)}`, ids) ?? "");
           }}
-          choices={question.answers.map((a, i) => ({
-            id: a.id,
-            text: a.text,
-            testId: `social-answer-${String(i)}`,
-            mark: a.id === picked ? "is-chosen" : "",
-          }))}
+          choices={question.answers.map((a, i) => {
+            const own = odds.current[i];
+            const chosen = rolled?.answerId === a.id;
+            return {
+              id: a.id,
+              text: a.text,
+              testId: `social-answer-${String(i)}`,
+              mark: chosen ? "is-chosen" : "",
+              extra: own ? (
+                <SocialStrip odds={own} stop={chosen ? rolled.stop : undefined} onStop={commit} />
+              ) : null,
+            };
+          })}
         >
-          {reply === undefined ? null : (
-            <p class="ww-social__reply" data-testid="social-reply">
-              “{reply}”
-            </p>
+          {done ? <SocialResultLines run={run} id={id} /> : null}
+          {done ? <Continue onClick={onClose} /> : null}
+          {rolled ? null : (
+            <HintButton
+              run={run}
+              active={run.canHelpSocial(id)}
+              effect="Leans every answer to their color."
+              onConfirm={() => run.helpSocial(id)}
+            />
           )}
-          {picked === undefined ? null : <Continue onClick={onClose} />}
         </Asked>
       </div>
     </Frame>

@@ -1,10 +1,11 @@
 import {
+  DEFAULT_SOCIAL_RANGE,
   SOCIAL_AXES,
   SOCIAL_AXIS_INFO,
   type CapitalLead,
   type SocialAxis,
   type SocialQuestion,
-  type SocialRanges,
+  type SocialRange,
 } from "./social";
 import type { NpcPlacement, DialogueBank, DialoguePrompt, PeopleBank } from "./types";
 
@@ -60,62 +61,26 @@ export function swatchBackground(look: PersonalityLook): string {
   return look.color2 ? `linear-gradient(90deg, ${look.color} 50%, ${look.color2} 50%)` : look.color;
 }
 
-/** Default range per capital of a single type, a pair type and (on all four) a neutral type. */
-export const TYPE_RANGES = {
-  single: { min: 6, max: 9 },
-  pair: { min: 4, max: 6 },
-  neutral: { min: 1, max: 3 },
+/** What an AI chat may move each color of a single type, a pair type and a neutral one (SCR-873). */
+export const CHAT_SPANS = {
+  single: { min: -6, max: 10 },
+  pair: { min: -4, max: 7 },
+  neutral: { min: -2, max: 4 },
 } as const;
 
-/** The same for questions whose answers name a result: the good, okay and poor range (SCR-800). */
-export const RESULT_RANGES = {
-  single: [
-    { min: 7, max: 10 },
-    { min: 2, max: 4 },
-    { min: -6, max: -3 },
-  ],
-  pair: [
-    { min: 5, max: 7 },
-    { min: 1, max: 3 },
-    { min: -4, max: -2 },
-  ],
-  neutral: [
-    { min: 2, max: 4 },
-    { min: 0, max: 1 },
-    { min: -2, max: -1 },
-  ],
-} as const;
-
-/**
- * A type's ranges: the ones it carries, else the defaults for its capitals. `byResult` takes the
- * defaults for a question whose answers name a result.
- */
-export function typeRanges(
-  p: Personality | undefined,
-  byResult = false,
-): Partial<SocialRanges> | undefined {
-  if (p?.socialCapital) return p.socialCapital;
-  const capitals = capitalsOf(p);
-  if (!capitals) return undefined;
-  const kind = capitals.length === 0 ? "neutral" : capitals.length === 1 ? "single" : "pair";
-  const range = TYPE_RANGES[kind];
-  const ranges = byResult ? RESULT_RANGES[kind] : [range, range, range];
-  const axes = capitals.length === 0 ? SOCIAL_AXES : capitals;
-  return Object.fromEntries(axes.map((a) => [a, ranges]));
+/** The colors a type stands for; none for a neutral or unknown type. */
+export function colorsOf(p: Personality | undefined): readonly SocialAxis[] {
+  return capitalsOf(p) ?? [];
 }
 
-/** The preset ranges per axis of everyone of a personality. */
-export function socialPreset(
-  personality: Personality | undefined,
-  byResult = false,
-): Partial<SocialRanges> {
-  const out: Partial<Record<SocialAxis, SocialRanges[SocialAxis]>> = {};
-  const type = typeRanges(personality, byResult);
-  for (const a of SOCIAL_AXES) {
-    const rs = type?.[a];
-    if (rs) out[a] = rs;
-  }
-  return out;
+/** Per axis, how far an AI chat with someone of this type may move it. */
+export function chatSpan(p: Personality | undefined): Record<SocialAxis, SocialRange> {
+  const capitals = capitalsOf(p);
+  const kind = capitals?.length === 0 ? "neutral" : capitals?.length === 1 ? "single" : "pair";
+  const own = capitals?.length === 0 ? SOCIAL_AXES : (capitals ?? []);
+  return Object.fromEntries(
+    SOCIAL_AXES.map((a) => [a, own.includes(a) ? CHAT_SPANS[kind] : DEFAULT_SOCIAL_RANGE]),
+  ) as Record<SocialAxis, SocialRange>;
 }
 
 /** The person's own entries when there are any, else the ones of their personality. */

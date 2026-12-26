@@ -8,7 +8,7 @@ import type { PictureSpec } from "../world";
 import type { Levels, MinigameType } from "./minigames/types";
 import type { PersonLookInput } from "../core";
 import type { ManualWindow } from "../world";
-import type { SocialAxis, SocialQuestion, SocialRanges } from "./social";
+import type { SocialAxis, SocialQuestion } from "./social";
 
 /** A workday. */
 export type Weekday = "mon" | "tue" | "wed" | "thu" | "fri";
@@ -425,8 +425,6 @@ export interface PeopleBank {
     readonly capital?: SocialAxis | undefined;
     /** Instead of `capital`: two for a pair type, none for a neutral one (SCR-750). */
     readonly capitals?: readonly SocialAxis[] | undefined;
-    /** Social capital preset ranges for everyone of this type (SCR-090). */
-    readonly socialCapital?: Partial<SocialRanges> | undefined;
   }[];
   readonly people: readonly {
     readonly id: string;

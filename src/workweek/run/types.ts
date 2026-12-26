@@ -319,6 +319,7 @@ export interface RunSnapshot {
   readonly promptBoost: Map<string, number>;
   readonly talked: Set<string>;
   readonly socialSkips: Map<string, number>;
+  readonly socialHints: Set<string>;
   readonly ambientCount: Map<string, number>;
   readonly objectGames?: Map<string, TaskAttempt>;
   readonly earnings: Earning[];

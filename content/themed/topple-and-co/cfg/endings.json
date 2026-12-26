@@ -307,7 +307,7 @@
         {
           "kind": "social",
           "axis": "skill",
-          "min": 50
+          "min": 25
         }
       ]
     },
@@ -318,7 +318,7 @@
         {
           "kind": "social",
           "axis": "vibe",
-          "min": 50
+          "min": 25
         }
       ]
     },
@@ -329,7 +329,7 @@
         {
           "kind": "social",
           "axis": "power",
-          "min": 50
+          "min": 25
         }
       ]
     },
@@ -340,7 +340,7 @@
         {
           "kind": "social",
           "axis": "rules",
-          "min": 50
+          "min": 25
         }
       ]
     },

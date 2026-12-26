@@ -80,7 +80,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
     points: [
       "Work talk: each bar shows the chance to gain (▲) or lose (▼) Reputation.",
       "Questions are timed: no answer picks one at random. Abandon is the only way out.",
-      "Test social interaction: a type gains most in the colors it shows.",
+      "Test social interaction: each answer shows its odds for each color.",
     ],
     diagram: "talk",
   },

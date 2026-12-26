@@ -7,198 +7,22 @@
     {
       "id": "host",
       "label": "Host",
-      "capital": "vibe",
-      "socialCapital": {
-        "vibe": [
-          {
-            "min": 7,
-            "max": 10
-          },
-          {
-            "min": 2,
-            "max": 5
-          },
-          {
-            "min": -8,
-            "max": -4
-          }
-        ],
-        "rules": [
-          {
-            "min": 2,
-            "max": 4
-          },
-          {
-            "min": 0,
-            "max": 2
-          },
-          {
-            "min": -2,
-            "max": 0
-          }
-        ],
-        "power": [
-          {
-            "min": -1,
-            "max": 0
-          },
-          {
-            "min": -2,
-            "max": -1
-          },
-          {
-            "min": -3,
-            "max": -1
-          }
-        ]
-      }
+      "capital": "vibe"
     },
     {
       "id": "expert",
       "label": "Expert",
-      "capital": "skill",
-      "socialCapital": {
-        "skill": [
-          {
-            "min": 7,
-            "max": 10
-          },
-          {
-            "min": 2,
-            "max": 5
-          },
-          {
-            "min": -8,
-            "max": -4
-          }
-        ],
-        "power": [
-          {
-            "min": 2,
-            "max": 4
-          },
-          {
-            "min": 0,
-            "max": 2
-          },
-          {
-            "min": -2,
-            "max": 0
-          }
-        ],
-        "vibe": [
-          {
-            "min": -1,
-            "max": 0
-          },
-          {
-            "min": -2,
-            "max": -1
-          },
-          {
-            "min": -3,
-            "max": -1
-          }
-        ]
-      }
+      "capital": "skill"
     },
     {
       "id": "driver",
       "label": "Driver",
-      "capital": "power",
-      "socialCapital": {
-        "power": [
-          {
-            "min": 7,
-            "max": 10
-          },
-          {
-            "min": 2,
-            "max": 5
-          },
-          {
-            "min": -8,
-            "max": -4
-          }
-        ],
-        "skill": [
-          {
-            "min": 2,
-            "max": 4
-          },
-          {
-            "min": 0,
-            "max": 2
-          },
-          {
-            "min": -2,
-            "max": 0
-          }
-        ],
-        "rules": [
-          {
-            "min": -1,
-            "max": 0
-          },
-          {
-            "min": -2,
-            "max": -1
-          },
-          {
-            "min": -3,
-            "max": -1
-          }
-        ]
-      }
+      "capital": "power"
     },
     {
       "id": "keeper",
       "label": "Keeper",
-      "capital": "rules",
-      "socialCapital": {
-        "rules": [
-          {
-            "min": 7,
-            "max": 10
-          },
-          {
-            "min": 2,
-            "max": 5
-          },
-          {
-            "min": -8,
-            "max": -4
-          }
-        ],
-        "vibe": [
-          {
-            "min": 2,
-            "max": 4
-          },
-          {
-            "min": 0,
-            "max": 2
-          },
-          {
-            "min": -2,
-            "max": 0
-          }
-        ],
-        "skill": [
-          {
-            "min": -1,
-            "max": 0
-          },
-          {
-            "min": -2,
-            "max": -1
-          },
-          {
-            "min": -3,
-            "max": -1
-          }
-        ]
-      }
+      "capital": "rules"
     }
   ],
   "people": [

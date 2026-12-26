@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- The Nine to Five logo (doc 09 §8). Change it here, then run `npm run icons`. -->
+  <rect width="64" height="64" rx="14" fill="#6E44A6"/>
+  <circle cx="32" cy="32" r="22" fill="#FFFFFF"/>
+  <path d="M32 32V17M32 32l11 7.5" fill="none" stroke="#6E44A6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

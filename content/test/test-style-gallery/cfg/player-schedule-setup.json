@@ -1,0 +1,14 @@
+{
+  "format": "9to5-player-schedule-setup",
+  "version": 1,
+  "simplename": "Schedule",
+  "id": "style-gallery-schedule",
+  "days": [
+    {
+      "day": "mon",
+      "emails": [],
+      "meetingsToSelect": 0,
+      "meetingCandidates": []
+    }
+  ]
+}

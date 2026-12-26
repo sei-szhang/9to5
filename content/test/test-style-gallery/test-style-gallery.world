@@ -1,0 +1,26 @@
+{
+  "format": "9to5-world",
+  "version": 3,
+  "simplename": "Package",
+  "name": "Test: Style gallery",
+  "description": "One of everything to look at: rooms, objects, people and pictures.",
+  "author": "9to5 project",
+  "source": "Written for 9to5 (synthetic; its own blueprint).",
+  "created": "2026-12-26",
+  "modified": "2026-12-26T12:00:00.000Z",
+  "days": 1,
+  "blueprint": "bp/blueprint.json",
+  "library": {
+    "furnishingBank": "lib/furnishing-bank.json",
+    "decorationBank": "lib/decoration-bank.json",
+    "peopleBank": "lib/people-bank.json",
+    "dialogueBank": "lib/dialogue-bank.json",
+    "triviaBank": "lib/trivia-bank.json",
+    "taskBank": "lib/task-bank.json",
+    "scheduleBank": "lib/schedule-bank.json",
+    "imageBank": "lib/image-bank.json",
+    "questionBank": "lib/question-bank.json"
+  },
+  "scenarios": "cfg/scenarios.json",
+  "characters": "cfg/characters.json"
+}

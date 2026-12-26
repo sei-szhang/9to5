@@ -1,0 +1,11 @@
+{
+  "format": "9to5-sound-layout",
+  "version": 1,
+  "simplename": "Sounds",
+  "id": "style-gallery-sounds",
+  "buildingId": "fb-style-gallery",
+  "music": {
+    "default": "game-desk-bell-routine",
+    "floors": []
+  }
+}

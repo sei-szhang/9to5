@@ -1,0 +1,19 @@
+{
+  "format": "9to5-endings",
+  "version": 1,
+  "simplename": "Endings",
+  "id": "style-gallery",
+  "headlines": [
+    {
+      "id": "default",
+      "title": "Looking good",
+      "text": "You had a look around."
+    }
+  ],
+  "lines": [
+    {
+      "id": "bye",
+      "text": "See you tomorrow."
+    }
+  ]
+}

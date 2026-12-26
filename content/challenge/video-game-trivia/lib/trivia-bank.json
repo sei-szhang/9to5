@@ -3038,7 +3038,7 @@
         },
         {
           "id": "b",
-          "text": "Amstrad"
+          "text": "Oric"
         },
         {
           "id": "c",
@@ -3135,7 +3135,7 @@
         },
         {
           "id": "c",
-          "text": "Amstrad"
+          "text": "Oric"
         },
         {
           "id": "d",
@@ -3495,7 +3495,7 @@
       "id": "arcade-sports-1",
       "categoryId": "arcade",
       "subcategoryId": "arcade-sports",
-      "question": "In which Sega driving game of 1986 do you drive a red Ferrari with a passenger beside you?",
+      "question": "In which Sega driving game of 1986 do you race a Ferrari convertible?",
       "choices": [
         {
           "id": "a",
@@ -3681,7 +3681,7 @@
       "id": "jrpg-2",
       "categoryId": "quest",
       "subcategoryId": "jrpg",
-      "question": "Which teardrop-shaped blue monster is the mascot of Dragon Quest?",
+      "question": "Which teardrop-shaped monster is the mascot of Dragon Quest?",
       "choices": [
         {
           "id": "a",

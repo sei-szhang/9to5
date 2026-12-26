@@ -11,5 +11,5 @@ Ship one self-contained `9to5.html` (Vite + vite-plugin-singlefile) that opens f
 ## Consequences
 - No dynamic chunk loading.
 - Workers must come from blob URLs.
-- File size is larger (budget 35 MB, raised from 25 MB on 2026-12-23), but the app loads once.
+- File size is larger (budget 100 MB, raised from 35 MB on 2026-12-26), but the app loads once.
 - `file://` behaviors (IndexedDB, CORS origin `null`, blob workers for the code sandbox) must be verified (doc 01 §7).

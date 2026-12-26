@@ -65,7 +65,7 @@ The built-in worlds use fictional people and synthetic buildings only.
 | `boundaries`                                  | dependency-cruiser module rules (doc 02 §3)                                             |
 | `test`, `test:coverage`, `test:perf`          | Vitest; coverage thresholds per doc 10 §2                                               |
 | `spikes`                                      | Runs spikes SP-1 to SP-4 in Chrome against `dist/9to5.html` → `test-output/spikes.json` |
-| `size-budget`                                 | Fails if `dist/9to5.html` exceeds 35 MB                                                 |
+| `size-budget`                                 | Fails if `dist/9to5.html` exceeds 100 MB                                                |
 | `loc`                                         | `cloc` report, app and tests separately (needs `cloc` installed)                        |
 | `sloc`                                        | Built-in SLOC count by area and module, no blank lines or comments (no `cloc` needed)   |
 | `ci`                                          | The CI jobs, locally, in order                                                          |

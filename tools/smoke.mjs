@@ -540,13 +540,28 @@ try {
     if (again === 1) await page.getByRole("button", { name: /^Menu/ }).click();
     await page.keyboard.press("KeyG");
     await settings.getByRole("tab", { name: "Saves" }).click();
+    // Esc closes the briefing the moment it is on screen, also when the Menu was open before the
+    // reload. The page presses it itself: a press sent from here comes some frames later.
+    await page.evaluate(() => {
+      const { document, KeyboardEvent, MutationObserver } = globalThis;
+      globalThis.escPressed = false;
+      const watch = new MutationObserver(() => {
+        const up = [...document.querySelectorAll('[role="dialog"] button')].some((b) =>
+          b.textContent.startsWith("Start the day"),
+        );
+        if (!up) return;
+        watch.disconnect();
+        const esc = { key: "Escape", code: "Escape", bubbles: true, cancelable: true };
+        document.body.dispatchEvent(new KeyboardEvent("keydown", esc));
+        globalThis.escPressed = true;
+      });
+      watch.observe(document.body, { childList: true, subtree: true });
+    });
     await settings.getByRole("button", { name: /Start of the run/ }).click();
     // The morning's briefing opens once the office is drawn again (SCR-1500), so wait for it.
-    const startDay = page.getByRole("button", { name: /^Start the day/ });
-    await startDay.waitFor({ timeout: TIMEOUT });
-    // Esc closes the briefing at once, also when the Menu was open before the reload.
-    await page.keyboard.press("Escape");
+    await page.waitForFunction(() => globalThis.escPressed, undefined, { timeout: TIMEOUT });
     // The briefing takes every key until it is gone.
+    const startDay = page.getByRole("button", { name: /^Start the day/ });
     await startDay.waitFor({ state: "detached", timeout: TIMEOUT });
     await page.keyboard.press("KeyM");
     const startRoom = map.getByText(/^1 \/ \d+$/);

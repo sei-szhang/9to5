@@ -1,20 +1,21 @@
 # World designs
 
-One design per themed world, and one for the Challenge class of worlds, written and approved before
+One design per world, and one for what all Challenge worlds share, written and approved before
 the world is built. A design says
 what the player does, meets and learns; the files in `content/themed/<name>/` carry it out.
 
-| Design                                                                 | World folder                    | Status                             |
-| ---------------------------------------------------------------------- | ------------------------------- | ---------------------------------- |
-| [Topple & Co.](themed/topple-and-co.md)                                | `content/themed/topple-and-co/` | Ep. 1 and Ep. 2 approved and built |
-| [Night Shift at Tern Relay](themed/night-shift.md)                     | `content/themed/night-shift/`   | Draft for review                   |
-| [Opening Night](themed/opening-night.md)                               | `content/themed/opening-night/` | Draft for review                   |
-| [Storm Lodge](themed/storm-lodge.md)                                   | `content/themed/storm-lodge/`   | Draft for review                   |
-| [Traditional office proposals](themed/traditional-office-proposals.md) | two of six, to be chosen        | Draft for review                   |
-| [Challenge worlds](challenge/challenge-worlds.md)                      | `content/challenge/<name>/`     | Built                              |
-| [Sports 1](challenge/sports-1.md)                                      | `content/challenge/sports-1/`   | Draft for review                   |
-| [Cinema 1](challenge/cinema-1.md)                                      | `content/challenge/cinema-1/`   | Draft for review                   |
-| [Culinary 1](challenge/culinary-1.md)                                  | `content/challenge/culinary-1/` | Draft for review                   |
+| Design                                                                 | World folder                           | Status                             |
+| ---------------------------------------------------------------------- | -------------------------------------- | ---------------------------------- |
+| [Topple & Co.](themed/topple-and-co.md)                                | `content/themed/topple-and-co/`        | Ep. 1 and Ep. 2 approved and built |
+| [Night Shift at Tern Relay](themed/night-shift.md)                     | `content/themed/night-shift/`          | Draft for review                   |
+| [Opening Night](themed/opening-night.md)                               | `content/themed/opening-night/`        | Draft for review                   |
+| [Storm Lodge](themed/storm-lodge.md)                                   | `content/themed/storm-lodge/`          | Draft for review                   |
+| [Traditional office proposals](themed/traditional-office-proposals.md) | two of six, to be chosen               | Draft for review                   |
+| [Challenge worlds](challenge/challenge-worlds.md)                      | `content/challenge/<name>/`            | Built                              |
+| [Video Game Trivia Challenge](challenge/video-game-trivia.md)          | `content/challenge/video-game-trivia/` | Built                              |
+| [Sports 1](challenge/sports-1.md)                                      | `content/challenge/sports-1/`          | Draft for review                   |
+| [Cinema 1](challenge/cinema-1.md)                                      | `content/challenge/cinema-1/`          | Draft for review                   |
+| [Culinary 1](challenge/culinary-1.md)                                  | `content/challenge/culinary-1/`        | Draft for review                   |
 
 ## How a world gets made
 

@@ -56,6 +56,7 @@ import {
   talkNotice,
   meetingAnswerNotice,
   socialAwardNotice,
+  discoveryNotice,
   meetingDoneNotice,
   unlockNotice,
   npcBadges,
@@ -201,6 +202,12 @@ export class Playtest {
     this.run.onSocialAward((a) => {
       const text = socialAwardNotice(this.run, a);
       if (text) this.notify("reward", text);
+    });
+    this.run.onMet(({ name, ep }) => {
+      this.notify("reward", `Met ${name}: +${String(ep)} EP.`);
+    });
+    this.run.onDiscovered((d) => {
+      this.notify("reward", discoveryNotice(d));
     });
     this.run.onTalkDone((t) => {
       this.notify("reward", talkNotice(t));
@@ -387,10 +394,7 @@ export class Playtest {
   /** Exploration and doors, as the session's `syncDoors` does it. */
   private syncWorld(): void {
     const model = this.sim.model;
-    if (this.discovery.visitFloor(model.floorId) && model.floorId !== this.scene.spawn.floorId) {
-      const floor = this.world.office.spec.floors.find((f) => f.id === model.floorId);
-      this.notify("info", `New floor map discovered: ${floor?.name ?? model.floorId}.`);
-    }
+    this.discovery.visitFloor(model.floorId);
     const open = this.sim.doors.metOn(model.floorId);
     this.discovery.discover(model.floorId, shownRooms(model, open, this.sim.currentRoom()?.id));
     encounterAccess(this.discovery, this.run.access, this.sim);
@@ -628,6 +632,7 @@ export class Playtest {
     this.scene.walkers.pause(id, this.position());
     const c = this.scene.decor.npcs.find((x) => x.id === id);
     this.stats.talkedTo(id);
+    this.run.meet(id);
     if (c) recordInteraction(this.stats, this.world, c, this.day * 1440 + this.minute);
     return this.run.view(id);
   }

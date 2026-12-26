@@ -49,10 +49,15 @@ describe("Test: Collectibles and discovery (SCR-1070 to 1076)", () => {
   });
 
   it("names the room in the notice of a new one", () => {
-    expect(discoveryNotice({ kind: "room", floorId: "f1", ep: 1, room: "Kitchen" })).toBe(
-      "Found Kitchen: +1 EP.",
+    expect(discoveryNotice({ kind: "room", floorId: "f1", ep: 1, name: "Kitchen" })).toBe(
+      "Discovered Kitchen: +1 EP.",
     );
-    expect(discoveryNotice({ kind: "floor", floorId: "f1", ep: 3 })).toBe("Floor explored: +3 EP.");
+    expect(discoveryNotice({ kind: "floor", floorId: "f2", ep: 5, name: "Floor 2" })).toBe(
+      "Discovered Floor 2: +5 EP.",
+    );
+    expect(discoveryNotice({ kind: "all", floorId: "f1", ep: 5, name: "Floor 1" })).toBe(
+      "All of Floor 1 discovered: +5 EP.",
+    );
   });
 
   it("pays a little for each new room and a bonus for the whole floor, once", () => {
@@ -66,7 +71,7 @@ describe("Test: Collectibles and discovery (SCR-1070 to 1076)", () => {
     for (const room of start?.left ?? []) g.walkToRoom(floor, room);
     const done = g.run.exploredOn(floor);
     expect(done?.left).toEqual([]);
-    const paid = ((done?.total ?? 1) - 1) * DISCOVERY_EP.room + DISCOVERY_EP.floor;
+    const paid = ((done?.total ?? 1) - 1) * DISCOVERY_EP.room + DISCOVERY_EP.all;
     expect(g.run.discoveryEp).toBe(paid);
     const snapshot = g.run.snapshot();
     g.walkToRoom(floor, "f1-kitchen");

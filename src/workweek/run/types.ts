@@ -330,6 +330,8 @@ export interface RunSnapshot {
   readonly socialAwards?: SocialAward[];
   /** Person ids the player has seen (SCR-670); absent in older saves. */
   readonly seen?: Set<string>;
+  /** Person ids the player has talked with (SCR-1770); absent in older saves. */
+  readonly met?: Set<string>;
   /** Meeting answers, teleports and attendance, and the meetings already announced (SCR-140). */
   readonly meetingStates?: Map<string, MeetingState>;
   /** The answer picked for each reputation question (SCR-572). */
@@ -387,11 +389,12 @@ export interface NpcView {
 
 /** A room, or a whole floor, the player has just explored. */
 export interface Discovered {
-  readonly kind: "room" | "floor";
+  /** A room entered, a floor reached, or every room of a floor entered. */
+  readonly kind: "room" | "floor" | "all";
   readonly floorId: string;
   readonly ep: number;
-  /** The room's number or name; none for a whole floor or an unlabeled room. */
-  readonly room?: string | undefined;
+  /** The room's number or name for a room, else the floor's label; none when unlabeled. */
+  readonly name?: string | undefined;
 }
 
 /** One place of a collectible set as the inventory shows it. */

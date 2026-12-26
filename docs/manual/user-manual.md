@@ -49,7 +49,7 @@ run is over. Finish a path and take its trophy to win.
 3. **Tracker**: today's objectives and your tasks. Click it for the task list.
 4. **Minimap**: click it for the full map. The camera buttons are above it.
 5. **Chat window**: what was said, what needs you and what happened.
-6. **Menu**: the map, tasks, calendar, people, you, chat and settings.
+6. **Menu**: the map, tasks, calendar, directory, you, chat and settings.
 7. **Clock**: the day and the time.
 
 Stand next to something you can use and a button above the clock names it. Every window closes with
@@ -65,8 +65,8 @@ when you head through it, and a room stays hidden until then.
 ## Maps
 
 Press **M**. Click or tap a room, person or door to see what it is, then **Go here** to walk there.
-Search finds rooms, and **?** marks your task goals. A floor shows its rooms once you have been
-there. On a phone, pinch and drag the map.
+Search finds rooms you have discovered, and **?** marks your task goals. A room you have not been
+in is gray, with no name. Drag to move the map, and use the slider or pinch to zoom.
 
 ![The full map with the popup of the stairs: Go to floor, or Go here](screenshots/map.webp)
 

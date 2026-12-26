@@ -91,8 +91,6 @@ export interface SessionOptions {
   readonly access?: AccessState | undefined;
   /** The run's perks (SCR-1300). */
   readonly perks?: SessionPerks | undefined;
-  /** The player is on a floor for the first time, so its map is now shown (SCR-350). */
-  readonly onFloorDiscovered?: (floorName: string) => void;
   /** The player changed floor, or did something that makes a sound (SCR-820). */
   readonly onSound?: (sound: SessionSound) => void;
   /** An NPC who greets says hello to the player (once a day each, SCR-170). */

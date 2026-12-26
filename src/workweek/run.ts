@@ -35,6 +35,7 @@ export class WorkWeekRun extends RunEpics {
       capitalLead: this.capitalLead,
       socialAwards: this.socialAwards,
       seen: this.seen,
+      met: this.met,
       meetingStates: this.meetingStates,
       choices: this.choices,
       lowReputation: this.lowReputation,
@@ -83,7 +84,7 @@ export class WorkWeekRun extends RunEpics {
     this.social = s.social ?? zeroScores();
     this.capitalLead = s.capitalLead ?? NO_LEAD;
     this.socialAwards.splice(0, this.socialAwards.length, ...(s.socialAwards ?? []));
-    reset(this.seen, s.seen ?? new Set<string>());
+    this.restorePeople(s);
     refill(this.meetingStates, s.meetingStates ?? new Map<string, MeetingState>());
     refill(this.choices, s.choices ?? new Map<string, string>());
     refill(this.lowReputation, s.lowReputation ?? new Map<number, number>());
@@ -111,6 +112,17 @@ export class WorkWeekRun extends RunEpics {
     this.teleportReady.clear();
     for (const [id, at] of s.teleportReady ?? []) this.teleportReady.set(id, at);
     this.lost = s.lost ?? false;
+  }
+
+  /** Puts back who the player has seen and met. */
+  private restorePeople(s: RunSnapshot): void {
+    for (const [into, from] of [
+      [this.seen, s.seen],
+      [this.met, s.met],
+    ] as const) {
+      into.clear();
+      for (const id of from ?? []) into.add(id);
+    }
   }
 
   /** Puts back the rooms entered and collectibles picked up; the player's room is found again. */

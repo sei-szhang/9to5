@@ -119,15 +119,16 @@ view cone and symbols; the floor is named at the top inside its frame and a dark
 the room. When a task goal waits on another
 floor, a corner badge shows "?" with ▲ (above) and/or ▼ (below). Click opens the full map.
 
-**Full map** (M or Tab): one floor, a floor dropdown however many floors there are (it says
-"(unknown)" for a floor not yet visited or announced and "(locked)" for one locked and met),
-room search over all floors, live player and cone. Pinch and drag zoom and move it, up to 6 times
-the whole floor. On a phone it opens zoomed (at most 2.2 times) around the player when the whole
-floor would fill much less than the frame, and a button switches between "Whole floor" and
-"Zoom in".
-A floor not yet visited shows only its silhouette (the rooms filled in one color: no walls, labels
-or symbols) and its task goals; nothing on it can be picked. A floor with a task goal has a "?" after
-its name in the dropdown.
+**Full map** (M or Tab): one floor, a floor dropdown however many floors there are, live player
+and cone, and a search over the discovered rooms of all floors. A room is **discovered** once the
+player has been in it (doc 05 §12). The map has two room colors: discovered rooms are light, the
+others gray with no name and no symbol except locks, task goals and Treasure Sense stars (the
+player's own computer always shows). Names are bold. Insider's Map also names the undiscovered
+rooms, which stay gray. Drag moves the map; a slider, a pinch or the mouse wheel zooms it up to 6
+times the whole floor, and **↺** shows the whole floor again. On a phone it opens zoomed (at most
+2.2 times) around the player when the whole floor would fill much less than the frame.
+A floor not yet visited is a gray silhouette with "Undiscovered" in the middle and its task goals;
+nothing on it can be picked. A floor with a task goal has a "?" after its name in the dropdown.
 
 **Task goals** (yellow disc with "?", legend "Task goal") mark exactly what has a "?" overhead
 ([05-gameplay.md](05-gameplay.md) §10): a talk or delivery target (followed as they walk), an item
@@ -135,11 +136,12 @@ still to be fetched, the object a placed task is played at, the delivery room, o
 meeting that can be joined now. They show whether or not the room is explored or the floor locked,
 and replace the thing's usual symbol. On a visited floor their popups work and say "Task goal".
 
-Symbols (only in explored rooms unless stated): orange
-start computer, NPCs, teal diamond usable item, purple calendar meeting room (always), pictures
+Symbols (only in discovered rooms unless stated; the minimap also shows those seen through an open
+door): orange
+start computer, NPCs, teal diamond usable item, purple calendar meeting room, pictures
 with text, red padlock for a locked door the player came near (green once open). Clicking a room,
-door, stair, elevator, person or item opens a popup with what and where it is, who is in an explored
-room, any lock state met, and **Go here** / **Go to <floor>** (walking there across floors, one
+door, stair, elevator, person or item opens a popup with what and where it is, who is in a discovered
+room (an undiscovered one is titled "Undiscovered"), any lock state met, and **Go here** / **Go to <floor>** (walking there across floors, one
 connector at a time; input cancels). A compact legend under the map names the symbols.
 
 ## 9. Performance

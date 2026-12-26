@@ -336,18 +336,6 @@
   /* Drags and pinches move the map, not the page. */
   touch-action: none;
 }
-.play__map-zoom {
-  position: absolute;
-  top: var(--space-2);
-  right: var(--space-2);
-  padding: var(--space-1) var(--space-2);
-  border: 1px solid var(--color-accent);
-  border-radius: var(--radius-md);
-  background: var(--color-accent-soft);
-  color: var(--color-button-ink);
-  font: 600 var(--text-xs) / 1.4 var(--font-sign);
-  cursor: pointer;
-}
 /* Info popup of a point of interest (SCR-230); placed beside the point by MapPopup. */
 .play__map-popup {
   position: absolute;
@@ -412,28 +400,12 @@
 .play__map-none {
   padding: var(--space-2) var(--space-3);
 }
-.play__map-access,
 .play__floor-locked {
   margin: 0;
   font-size: var(--text-sm);
 }
-.play__map-access[data-status="unlocked"] strong {
-  color: var(--color-ok);
-}
-.play__map-access[data-status="unknown"] strong {
-  color: var(--color-warn);
-}
-.play__map-access[data-status="locked"] strong {
-  color: var(--color-danger);
-}
 .play__map-canvas--unvisited {
   cursor: default;
-}
-.play__map-results button:disabled {
-  cursor: default;
-  opacity: 0.55;
-  background: none;
-  color: inherit;
 }
 /* A timed question lies over the window it was asked from. */
 .computer.ww-question {

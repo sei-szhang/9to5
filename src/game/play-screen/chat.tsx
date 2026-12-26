@@ -56,7 +56,7 @@ export function PlayChat(props: {
       }
       onAiMessage={recap.countAi}
       onInteraction={(id) => {
-        logInteraction(props.props, recap, id);
+        logInteraction(props.props, recap, ww.run, id);
       }}
       onAddress={(id) => {
         props.session.current?.pauseNpc(id);

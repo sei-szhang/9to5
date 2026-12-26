@@ -54,7 +54,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
     title: "Controls",
     lead: "Click or tap to walk and to use things.",
     points: [
-      "Keys: Esc Menu, M map, T tasks, C calendar, P people, H me, G settings.",
+      "Keys: Esc Menu, M map, T tasks, C calendar, R directory, H me, G settings.",
       "WASD moves, right-drag turns, wheel zooms. Eye button: first person.",
       "On the map, click a room or person to go there.",
       "Overhead: ! new, ? finishes a task, i to read, @ your computer.",
@@ -123,7 +123,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
     title: "Exploring",
     lead: "Look around: it pays.",
     points: [
-      "Each new room pays EP. The map shows how much of a floor is left.",
+      "New rooms, floors and people pay EP. The map counts your rooms.",
       "Sparkling things are collectibles: see Me, then Collectibles.",
       "Some objects offer a minigame: EP once a day, then practice.",
     ],

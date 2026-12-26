@@ -36,7 +36,7 @@ Open `dist/9to5.html` by double-clicking it. `npm run serve` serves `dist/` on
 
 Main menu → **Play**, pick a world (**Topple & Co.** is the place to start), a character and a scenario,
 and click the computer in front of you. Controls: WASD or arrows, click to walk and use things, M map,
-T tasks, C calendar, P people, H me, Enter chat, G settings, Esc menu.
+T tasks, C calendar, R directory, H me, Enter chat, G settings, Esc menu.
 Worlds are folders in `content/test/` and `content/themed/` (built in) and `content/user/` (yours, git-ignored); see
 `content/README.md`.
 

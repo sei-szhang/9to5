@@ -57,7 +57,7 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
 - Explored rooms, open doors and the like reset as follows: doors close each morning; explored maps
   and unlocked locks last for the run.
 - A world with no scenario is only a building, with no run: every floor and room is known from the
-  start. The maps, stairs and elevator show nothing as unknown. Tasks, Calendar and People are off.
+  start. The maps, stairs and elevator show nothing as unknown. Tasks, Calendar and the Directory are off.
 
 ### Challenge scenarios
 
@@ -124,7 +124,7 @@ perks off, a run has all of the listed perks or none, as the world says; none is
 | Knowledge | Insider's Map | 1 | Every floor's map and every lock's condition known from the start; rooms still pay EP only when entered |
 | Knowledge | Process of Elimination | 1 | Two wrong quiz answers start grayed out; a hint then grays all the other wrong ones |
 | Knowledge | Future Sight (`early-word`) | 2 | The task list always reads *The future says: "…"*, the next step a hint would give; its hint button is off ("You can see the future already.") |
-| Knowledge | Treasure Sense | 2 | The map stars rooms with a collectible not yet found, also unexplored rooms of floors on the map |
+| Knowledge | Treasure Sense | 2 | The map stars rooms with a collectible not yet found, also undiscovered rooms of floors on the map |
 | Knowledge | Hold the Door | 2 | A door that opened stays open for the whole run |
 | Knowledge | Remote Work | 3 | The mail icon becomes a computer button that opens the computer from anywhere (not during a dialog that covers the screen). The clock holds while it is open, as at the desk. Auto play still walks to the desk |
 | Focus | Grace Period | 1 | Task offers are due at the end of their day |
@@ -134,9 +134,9 @@ perks off, a run has all of the listed perks or none, as the world says; none is
 | Focus | Mastermind (`better-hints`) | 3 | A hint on a quiz, Sudoku or minigame finishes it with a perfect score and shows the result |
 | People | First Impression | 1 | Starting Reputation +20 |
 | People | Social Butterfly (`projecting-voice`) | 1 | Social capital never drops: a loss counts as 0 |
-| People | People Greeter | 1 | **Walk there** in the People directory walks to an NPC the player has met |
+| People | People Greeter | 1 | The Directory lists everyone; **Walk there** walks to an NPC the player has met |
 | People | Thick Skin | 2 | Reputation losses are halved, rounded up |
-| People | Networker | 3 | **Teleport** in the People directory jumps to an NPC the player has met, unless a lock is in the way; four scored social questions per NPC instead of three |
+| People | Networker | 3 | **Teleport** in the Directory jumps to an NPC the player has met, unless a lock is in the way; four scored social questions per NPC instead of three |
 
 Default prices are 25, 50 and 100 EP for tiers 1 to 3. A replaced perk keeps its id, so world files still name it. An owned perk whose price has dropped since it was enabled gives back the difference.
 
@@ -166,7 +166,7 @@ windows as apps, then another line and **Leave Work** alone:
   out and says "No LLM API". It gets only the day and time, the player, the place, active tasks and
   deadlines, EP, PP, Reputation, time left and the last five events, has a "How am I doing?" button,
   stamps each line with in-game time and cannot change the game.
-- **Map**, **Tasks**, **Calendar**, **People** and **Me**: the same windows as the Menu's, with the
+- **Map**, **Tasks**, **Calendar**, **Directory** and **Me**: the same windows as the Menu's, with the
   same names. The clock stays stopped.
 
 × and Esc leave an app for the desktop, and the desktop for the game; no app has a Back button. "Go
@@ -346,8 +346,11 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
 - **Personality type:** the person's personality, shown with its label and color. A type stands for
   one social capital, a pair or none (neutral): it shows those bars' colors (grey for none) and its
   ranges apply to everyone of the type who gives none of their own (doc 04). They decide how much an
-  offline question or an AI chat can gain. The People directory lists everyone and shows "Not met yet" until
-  the player has been in the same room as that person (kept for the run, and in day save points).
+  offline question or an AI chat can gain. The type is unknown ("Not met yet") until the player
+  has been in the same room as that person (kept for the run, and in day save points).
+- **Directory** (R): the people the player has **met**, that is talked with (their dialog opened or
+  a chat answered), each with their picture. The first talk with a person pays 1 EP ("Met {name}:
+  +1 EP."). With People Greeter it lists everyone.
 - Each weekday a placement may offer one of: a work talk, a task offer or a meeting invitation,
   optionally gated by a Reputation minimum or maximum. A gated entry shows a bar with the accepted
   range, "YOU" and "REQ" marks and the day. Otherwise an ambient line.
@@ -393,7 +396,7 @@ minigame. Using it opens a dialog with its picture, one of its lines, **Play (+N
     the range they came from. The character sheet has one row per NPC, all their awards added
     up with a Total column, the most recently talked to first. Neither shows anything before the
     first award.
-  - The People directory has quick filters: All, Skill, Vibe, Power and Rules. A filter lists the
+  - The Directory has quick filters: All, Skill, Vibe, Power and Rules. A filter lists the
     people whose type stands for that capital; neutral types and people not met yet are left out.
 
 ## 9. Daily objectives, leaving work, endings
@@ -429,7 +432,7 @@ talk), **"?"** a goal is done here (talk or delivery target, item to fetch, dest
 joinable meeting room, placed task), a blue **"i"** something to read that gives no task (an unread
 picture), none when nothing. "?" wins. The start computer always shows **"@"**.
 
-Every reward, Reputation change, social capital award, unlock, finished meeting and new floor map
+Every reward, Reputation change, social capital award, unlock, finished meeting and discovery
 is a notification. The chat window has tabs **Chat**, **Events** (notifications and updates
 together, each keeping its color), **Notifications** (needs attention: mail, invitations, meetings
 starting) and **Updates** (what happened), each line stamped with game time.
@@ -470,11 +473,12 @@ its picture and flavor text ("Found before" when not picked up in this run). The
 Collectibles column counts found of total. Resetting a world's collectibles (Settings > Data, for browser
 progress) clears the record.
 
-**Discovery.** Entering a room for the first time in a run pays 1 EP and entering the last room of a
-floor 5 EP more; the start room pays nothing. EP counts as other EP does: a repeated day banks only
-what is above its best. The full map shows a bar per floor and shades the rooms still to visit. The
-rooms counted are those the player can ever reach: a room with no door, or behind a lock that never
-opens, does not count. Nothing needs configuring.
+**Discovery.** A room is discovered once the player has been in it. Discovering a room pays 1 EP,
+reaching a new floor 5 EP ("Discovered {floor label}: +5 EP.") and the last room of a floor 5 EP
+more; the start room and its floor pay nothing. EP counts as other EP does: a repeated day banks
+only what is above its best. The full map says "Discovered: N / M" per floor. The rooms counted are
+those the player can ever reach: a room with no door, or behind a lock that never opens, does not
+count. Nothing needs configuring.
 
 ## 13. Auto play and hints
 

@@ -17,6 +17,7 @@ describe("Rooms that change (SCR-1062)", () => {
       Object.values(NOTE).filter((id) => itemMarks(g.run).has(id) && g.run.picture(id));
     const note = g.scene.readables.find((r) => r.id === NOTE.mon)!;
     g.discovery.discover(note.floorId, [note.roomId]);
+    g.run.enterRoom(note.floorId, note.roomId);
     const mapped = () =>
       g
         .mapSources(note.floorId)

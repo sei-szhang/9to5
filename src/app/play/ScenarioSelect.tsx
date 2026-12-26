@@ -94,7 +94,7 @@ export function ScenarioSelect(props: {
       <div class="scenarios__actions">
         <button
           type="button"
-          class="ui-button ui-button--primary"
+          class="ui-button ui-button--go"
           {...off(locked && "Finish the scenario before it to unlock this one.")}
           onClick={start}
         >

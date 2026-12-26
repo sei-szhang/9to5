@@ -187,7 +187,7 @@ export async function smokeMobile(browser, url, out, errors, timeout) {
       await computer.waitFor({ state: "detached", timeout });
       await open("KeyT", "Tasks");
       await open("KeyC", "Calendar");
-      await open("KeyP", "People");
+      await open("KeyR", "Directory");
       await open("KeyH", "Character sheet", "sheet");
       await page.getByRole("button", { name: "Menu", exact: true }).click();
       await page.getByRole("menuitem", { name: /^Chat/ }).click();
@@ -222,9 +222,8 @@ export async function smokeMobile(browser, url, out, errors, timeout) {
       const map = page.getByRole("dialog", { name: "Building map" });
       await map.waitFor({ timeout });
       // A phone's map opens around the player; the stairs may be off to a side (SCR-1590).
-      // It says so only once its canvas has a size, so wait, then let the whole floor be drawn.
-      await map.getByRole("button", { name: "Whole floor" }).tap({ timeout });
-      await map.getByRole("button", { name: "Zoom in" }).waitFor({ timeout });
+      // It is on only once its canvas has a size, so wait, then let the whole floor be drawn.
+      await map.locator(".ui-map-zoom__reset:not([aria-disabled])").tap({ timeout });
       await page.evaluate(
         () =>
           new Promise((done) => {

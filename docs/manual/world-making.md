@@ -80,7 +80,7 @@ The **Blueprint** tab has two more tabs once its JSON can be read.
 
 - **View** draws one floor. Pick it in the **Floor** list, which shows the floor's room and door
   counts beside it. Problems are listed to the side; click one to zoom to it.
-- Drag to move the map, and scroll or pinch to zoom. **Whole floor** puts it back.
+- Drag to move the map, and scroll or pinch to zoom. The slider zooms too, and **↺** puts it back.
 - Click a room and it flashes. Click it again to go to **Test** with that room picked.
 - **Test** lists every room. Filter it, pick one and press **Test in Play** to start there. It needs a
   building with no errors. Save first, or you are asked whether to leave your changes.

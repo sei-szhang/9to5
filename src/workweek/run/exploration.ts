@@ -14,8 +14,11 @@ import {
   type TaskAttempt,
 } from "./types";
 
-/** EP for the first time a room is entered, and for having entered every room of a floor (SCR-1075). */
-export const DISCOVERY_EP = { room: 1, floor: 5 } as const;
+/**
+ * EP for the first time a room is entered, a floor is reached and every room of a floor has been
+ * entered (SCR-1075, SCR-1770).
+ */
+export const DISCOVERY_EP = { room: 1, floor: 5, all: 5 } as const;
 
 /** Rooms explored and collectibles found. */
 export abstract class RunExploration extends RunReputation {
@@ -35,16 +38,22 @@ export abstract class RunExploration extends RunReputation {
   /** Implemented in the items layer. */
   protected abstract drop(a: TaskAttempt): void;
 
-  /** Pays the first visit of a room and of a floor's last room. The start room pays nothing. */
+  /**
+   * Pays the first visit of a room, of a floor and of a floor's last room. The start room and its
+   * floor pay nothing.
+   */
   protected explore(floorId: string, spaceId: string): void {
     const key = `${floorId}/${spaceId}`;
     if (this.entered.has(key)) return;
     const first = this.entered.size === 0;
+    const newFloor = !first && ![...this.entered].some((k) => k.startsWith(`${floorId}/`));
     this.entered.add(key);
+    const floorName = this.placeNames.get(floorId);
+    if (newFloor) this.payDiscovery("floor", floorId, `floor:${floorId}`, floorName);
     if (!first) this.payDiscovery("room", floorId, `room:${key}`, this.roomLabel(floorId, spaceId));
     const all = this.exploredOn(floorId);
     if (all?.left.length === 0 && this.rooms.get(floorId)?.includes(spaceId))
-      this.payDiscovery("floor", floorId, `floor:${floorId}`);
+      this.payDiscovery("all", floorId, `all:${floorId}`, floorName);
     this.changed();
   }
 
@@ -52,11 +61,11 @@ export abstract class RunExploration extends RunReputation {
     kind: Discovered["kind"],
     floorId: string,
     source: string,
-    room?: string,
+    name?: string,
   ): void {
     const ep = DISCOVERY_EP[kind];
     this.earnings.push({ day: this.today().day, ep, pp: 0, source });
-    for (const fn of this.discoveredListeners) fn({ kind, floorId, ep, room });
+    for (const fn of this.discoveredListeners) fn({ kind, floorId, ep, name });
   }
 
   // --- Collectibles (SCR-1070) ---

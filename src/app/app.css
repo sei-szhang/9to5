@@ -209,6 +209,10 @@ a.ui-button {
   display: grid;
   gap: var(--space-4);
 }
+/* The whole width, so Random play ends up at the far right. */
+.play-lobby > .scn-actions {
+  max-width: none;
+}
 
 .form-actions[hidden] {
   display: none;

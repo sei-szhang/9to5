@@ -102,7 +102,7 @@ function NewWorld(props: {
           Create world
         </button>
         <a class="ui-button" href={hrefFor("play")}>
-          Open to Play
+          Switch to Play
         </a>
         <WorldHelpButton modals={services.modals} />
       </WorldToolbar>

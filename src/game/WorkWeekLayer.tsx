@@ -121,9 +121,13 @@ export function socialAwardNotice(run: WorkWeekRun, award: SocialAward): string 
   return socialNotice(run.view(award.npcId)?.name ?? award.npcId, award);
 }
 
-/** The text of the notification for exploring a room or a whole floor. */
+/** The text of the notification for discovering a room, a floor or all of a floor. */
 export function discoveryNotice(d: Discovered): string {
-  const what = d.kind === "floor" ? "Floor explored" : `Found ${d.room ?? "a room"}`;
+  const what = {
+    room: `Discovered ${d.name ?? "a room"}`,
+    floor: `Discovered ${d.name ?? "a floor"}`,
+    all: `All of ${d.name ?? "the floor"} discovered`,
+  }[d.kind];
   return `${what}: +${String(d.ep)} EP.`;
 }
 
@@ -230,7 +234,7 @@ export function workWeekApps(
  */
 export function WorkWeekLayer(props: {
   readonly run: WorkWeekRun;
-  /** For the People directory. */
+  /** For the Directory. */
   readonly directory: PeopleSource;
   readonly hud: HudState | undefined;
   /** Sends the NPC labels, and the quest marks of items and goal rooms, to the 3D view. */
@@ -411,7 +415,7 @@ function TopPanels(props: Parameters<typeof ListPanels>[0]): JSX.Element {
   );
 }
 
-/** The task list and the People directory. */
+/** The task list and the Directory. */
 function ListPanels(props: {
   readonly run: WorkWeekRun;
   readonly modal: WorkWeekModal | undefined;
@@ -470,7 +474,7 @@ function MeetingDialogs(props: {
 }
 
 /**
- * T opens the task list, C the calendar and P the People directory; each closes any open Work Week
+ * T opens the task list, C the calendar and R the Directory; each closes any open Work Week
  * panel (typing in a field is exempt).
  */
 function isTasksKey(e: KeyboardEvent): boolean {
@@ -628,6 +632,9 @@ function useNotifications(
       run.onSocialAward((a) => {
         const text = socialAwardNotice(run, a);
         if (text) send.current("reward", text);
+      }),
+      run.onMet(({ name, ep }) => {
+        send.current("reward", `Met ${name}: +${String(ep)} EP.`);
       }),
       run.onDiscovered((d) => {
         send.current("reward", discoveryNotice(d));

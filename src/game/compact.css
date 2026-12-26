@@ -386,8 +386,7 @@
   .play__map-head .dialog-head__sub {
     display: none;
   }
-  .play__map .ui-legend,
-  .play__map-access {
+  .play__map .ui-legend {
     font-size: var(--text-xs);
   }
   .play__map-body {
@@ -461,7 +460,7 @@
     grid-column: 1;
     grid-row: 1 / -1;
   }
-  .play .play__map > :is(.play__map-head, .play__map-access, .play__map-explored, .ui-legend) {
+  .play .play__map > :is(.play__map-head, .play__map-explored, .ui-legend) {
     grid-column: 2;
     align-self: start;
   }

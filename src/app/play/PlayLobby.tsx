@@ -1,9 +1,10 @@
+import { signal } from "@preact/signals";
 import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { StoragePort } from "../../core";
 import type { Volumes } from "../../game";
 import { epCap, offeredPerks, type PerksConfig } from "../../workweek";
-import { InfoTip, type ModalStore } from "../../ui";
+import { InfoTip, Segmented, type ModalStore } from "../../ui";
 import { hrefFor, playHref } from "../router";
 import { characterVoices } from "./hear-character";
 import { openPerkHelp } from "./PerkHelp";
@@ -31,6 +32,36 @@ import {
   useWorlds,
   type WorldSummary,
 } from "../worlds";
+
+/** Which columns the lobby's table shows; kept while the page is open (SCR-1770). */
+const lobbyDetail = signal<"simple" | "detailed">("simple");
+
+/** Which worlds the table lists, and how much it shows of each. */
+function Filters(props: { readonly onFilter: () => void }): JSX.Element {
+  return (
+    <div class="play-lobby__filters">
+      <SourceFilterButtons
+        filter={worldFilter.value}
+        onChange={(f) => {
+          worldFilter.value = f;
+          props.onFilter();
+        }}
+      />
+      <Segmented
+        name="lobby-columns"
+        legend="Table columns"
+        value={lobbyDetail.value}
+        options={[
+          { value: "simple", label: "Simple" },
+          { value: "detailed", label: "Detailed" },
+        ]}
+        onChange={(v: "simple" | "detailed") => {
+          lobbyDetail.value = v;
+        }}
+      />
+    </div>
+  );
+}
 
 /**
  * Play lobby: a table of the worlds under `content/` (test, themed and user) and the ones
@@ -63,9 +94,12 @@ export function PlayLobby({
   return (
     <div class="screen play-lobby">
       <WorldToolbar onNote={setNote} onChanged={bump}>
+        <a class="ui-button" href={hrefFor("plans")}>
+          Switch to World Inspector
+        </a>
         <button
           type="button"
-          class="ui-button ui-button--primary"
+          class="ui-button ui-button--go scn-actions__end"
           onClick={() => {
             const pick = pickRandomPlay(rows);
             if (!pick) {
@@ -77,19 +111,14 @@ export function PlayLobby({
         >
           Random play
         </button>
-        <a class="ui-button" href={hrefFor("plans")}>
-          Open the World Inspector
-        </a>
       </WorldToolbar>
       {note ? (
         <p class="muted" aria-live="polite">
           {note}
         </p>
       ) : null}
-      <SourceFilterButtons
-        filter={filter}
-        onChange={(f) => {
-          worldFilter.value = f;
+      <Filters
+        onFilter={() => {
           setNote("");
         }}
       />
@@ -99,6 +128,7 @@ export function PlayLobby({
         <WorldTable
           rows={rows}
           lobby={cells}
+          detailed={lobbyDetail.value === "detailed"}
           found={new Map([...records].map(([id, p]) => [id, p.found]))}
           badge={(row) => (
             <BadgeIcon
@@ -262,8 +292,8 @@ function perksPopup(props: {
 }
 
 /**
- * A row's Play cell (Play button; a world with scenarios asks which first), PP Record cell (best
- * PP), EP cell (the bank) and Settings cell (round-3 15 and 23, SCR-320). Deleting
+ * A row's PP Record cell (best PP), EP cell (the bank), Perks cell and Play cell (Play button; a
+ * world with scenarios asks which first) (round-3 15 and 23, SCR-320). Deleting
  * and editing belong to the World Inspector.
  */
 function RowCells(props: {
@@ -293,13 +323,6 @@ function RowCells(props: {
   const { perks, cap, openPerks } = perksPopup({ row, storage, modals, onSaved: setProgress });
   return (
     <>
-      <td data-label="Play">
-        <span class="scn-play">
-          <a class="ui-button ui-button--primary" href={playHref(row.id)} onClick={play}>
-            Play
-          </a>
-        </span>
-      </td>
       <td class="scn-record scn-num" data-label="PP Record">
         {scenarios.length > 0 ? <PpRecord scenarios={scenarios} progress={progress} /> : "–"}
       </td>
@@ -319,6 +342,13 @@ function RowCells(props: {
         ) : (
           "–"
         )}
+      </td>
+      <td class="scn-table__play" data-label="Play">
+        <span class="scn-play">
+          <a class="ui-button ui-button--go" href={playHref(row.id)} onClick={play}>
+            Play
+          </a>
+        </span>
       </td>
     </>
   );

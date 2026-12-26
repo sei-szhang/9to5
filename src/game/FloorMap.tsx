@@ -8,20 +8,21 @@ import {
   toMinimap,
   type MinimapTransform,
 } from "../render";
-import { MapLegend, type MapSymbol, off } from "../ui";
+import { MapLegend, type MapSymbol, MapZoom } from "../ui";
 import { mapLegend } from "./perks-in-play";
 import { AppWindow } from "./AppWindow";
 import { roomAt, type FloorModel, type RoomInfo } from "../world";
-import { CountBar } from "./CountBar";
 import { drawMarkers } from "./discovery";
 import {
   drawFloorSilhouette,
   drawMapLabels,
   drawRoomOutlines,
+  MAP_FILL,
+  MAP_MAX_ZOOM,
   searchRooms,
   type RoomHit,
 } from "./floor-map";
-import { mapInfo, mapPoiAt, type MapInfo, type MapPoi } from "./map-info";
+import { mapInfo, mapPoiAt, type MapInfo, type MapPoi, type MapSources } from "./map-info";
 import { MapPopup } from "./MapPopup";
 import { localPoint, useMapView, type MapViewing } from "./map-view";
 import { roomTitle } from "./room-title";
@@ -62,10 +63,7 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
   const symbolRef = useRef<string | undefined>(undefined);
   const [hover, setHover] = useState<string>();
   const model = session.floorModel(floorId);
-  const hits = useMemo(
-    () => searchRooms(spec, (id) => session.floorModel(id), query),
-    [spec, query],
-  );
+  const hits = useRoomSearch(spec, session, query);
   const picking = usePicking(session, floorId);
   const { picked } = picking;
   symbolRef.current =
@@ -102,8 +100,7 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
             if (q.trim()) viewing.showAll();
           }}
           onEnter={() => {
-            const first = hits.find((h) => session.floorDiscovered(h.floorId));
-            if (first) go(first);
+            if (hits[0]) go(hits[0]);
           }}
         />
         <div class="play__map-body">
@@ -120,7 +117,6 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
           {query.trim() ? (
             <SearchResults
               hits={hits}
-              discovered={(id) => session.floorDiscovered(id)}
               onShow={(hit) => {
                 setFloorId(hit.floorId);
                 setHover(hit.room.id);
@@ -129,11 +125,26 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
             />
           ) : null}
         </div>
-        <FloorStatusNote session={session} floorId={floorId} />
-        <Explored session={session} floorId={floorId} />
+        <Discovered session={session} floorId={floorId} />
         <MapLegend {...mapLegend(MAP_SYMBOLS, session.perks)} />
       </div>
     </AppWindow>
+  );
+}
+
+/** The rooms that match the search, of those the player has discovered (SCR-1770). */
+function useRoomSearch(spec: BuildingSpec, session: GameSession, query: string): RoomHit[] {
+  return useMemo(
+    () =>
+      searchRooms(
+        spec,
+        (id) => session.floorModel(id),
+        query,
+        12,
+        (floor, roomId) =>
+          session.floorDiscovered(floor) && session.mapSources(floor).named(roomId),
+      ),
+    [spec, query],
   );
 }
 
@@ -159,7 +170,7 @@ function MapFrame(props: {
           ref={canvas}
           class="play__map-canvas play__map-canvas--unvisited"
           role="img"
-          aria-label={`Outline of ${model.name}, not visited yet.`}
+          aria-label={`${model.name}: undiscovered.`}
         />
       </div>
     );
@@ -184,17 +195,20 @@ function MapFrame(props: {
           picking.pointer.current = e.pointerType;
           viewing.gestures.onPointerDown(e);
         }}
+        onWheel={viewing.onWheel}
         onClick={(e) => {
           if (viewing.dragged()) return;
           const p = planAt(e);
           if (p) picking.pickAtPoint(p, transform.current);
         }}
       />
-      {viewing.canToggle ? (
-        <button type="button" class="play__map-zoom" onClick={viewing.toggle}>
-          {viewing.zoomed ? "Whole floor" : "Zoom in"}
-        </button>
-      ) : null}
+      <MapZoom
+        zoom={viewing.zoom}
+        max={MAP_MAX_ZOOM}
+        onZoom={viewing.zoomTo}
+        onReset={viewing.showAll}
+        atReset={viewing.zoom <= 1.01 && "Already showing the whole floor."}
+      />
       <Popup
         session={props.session}
         info={info?.poi.floorId === model.floorId ? info : undefined}
@@ -206,8 +220,8 @@ function MapFrame(props: {
   );
 }
 
-/** How much of the floor has been visited; the rooms still to visit are shaded (SCR-1076). */
-function Explored(props: {
+/** How many of the floor's rooms are discovered (SCR-1770). */
+function Discovered(props: {
   readonly session: GameSession;
   readonly floorId: string;
 }): JSX.Element | null {
@@ -215,41 +229,17 @@ function Explored(props: {
   if (!seen) return null;
   return (
     <div class="play__map-explored" data-testid="explored">
-      <CountBar label="Explored" value={seen.seen} total={seen.total} />
+      Discovered: {seen.seen} / {seen.total}
     </div>
   );
 }
 
-const STATUS_TONE = { unlocked: "ok", unknown: "warn", locked: "danger" } as const;
-const STATUS_TEXT = { unlocked: "Unlocked", unknown: "Unknown", locked: "Locked" } as const;
-/** An option cannot show the buttons' colored dot, so it says the status; unlocked is normal. */
-const STATUS_SUFFIX = { ok: "", warn: " (unknown)", danger: " (locked)" } as const;
-
-/** The floors to switch between, bottom floor first, each with the color of its status (SCR-351). */
+/** The floors to switch between, bottom floor first; "?" marks one with a task goal. */
 function floorTabs(spec: BuildingSpec, session: GameSession) {
   const goals = new Set(session.taskGoals().map((g) => g.floorId));
   return [...spec.floors]
     .sort((a, b) => a.level - b.level)
-    .map((f) => ({
-      id: f.id,
-      name: f.name,
-      tone: STATUS_TONE[session.floorStatus(f.id)],
-      goal: goals.has(f.id),
-    }));
-}
-
-/** The shown floor's status in words, with why it is locked or that it is open now. */
-function FloorStatusNote(props: {
-  readonly session: GameSession;
-  readonly floorId: string;
-}): JSX.Element {
-  const status = props.session.floorStatus(props.floorId);
-  const access = props.session.floorAccess(props.floorId);
-  return (
-    <p class="play__map-access" data-status={status}>
-      <strong>Floor status: {STATUS_TEXT[status]}.</strong> {access?.text}
-    </p>
-  );
+    .map((f) => ({ id: f.id, name: f.name, goal: goals.has(f.id) }));
 }
 
 /** The picked point of interest, its popup content, and how the pointer that picks it is read. */
@@ -363,23 +353,6 @@ function useTestHook(
   }, []);
 }
 
-/** A grey wash over the rooms the player has not been in. */
-function shadeRooms(
-  ctx: CanvasRenderingContext2D,
-  model: FloorModel,
-  roomIds: readonly string[],
-  t: MinimapTransform,
-): void {
-  ctx.fillStyle = "rgba(90, 90, 110, 0.28)";
-  for (const room of model.rooms) {
-    if (!roomIds.includes(room.id)) continue;
-    ctx.beginPath();
-    for (const p of room.polygon) ctx.lineTo(...toMinimap(t, p));
-    ctx.closePath();
-    ctx.fill();
-  }
-}
-
 /** Walks to a room (its interior point). */
 function walkTo(session: GameSession, target: RoomHit): void {
   const point = target.room.interiorPoint ?? target.room.polygon[0];
@@ -434,7 +407,7 @@ function FloorSwitcher(props: {
     >
       {props.floors.map((f) => (
         <option key={f.id} value={f.id}>
-          {`${f.name}${STATUS_SUFFIX[f.tone]}${f.goal ? " ?" : ""}`}
+          {`${f.name}${f.goal ? " ?" : ""}`}
         </option>
       ))}
     </select>
@@ -443,8 +416,6 @@ function FloorSwitcher(props: {
 
 function SearchResults(props: {
   readonly hits: readonly RoomHit[];
-  /** Rooms of a floor the player has not been on are listed but cannot be picked (SCR-350). */
-  readonly discovered: (floorId: string) => boolean;
   readonly onShow: (hit: RoomHit) => void;
   readonly onGo: (hit: RoomHit) => void;
 }): JSX.Element {
@@ -455,7 +426,6 @@ function SearchResults(props: {
         <li key={`${hit.floorId}/${hit.room.id}`}>
           <button
             type="button"
-            {...off(!props.discovered(hit.floorId) && "Not discovered yet.")}
             onMouseEnter={() => {
               props.onShow(hit);
             }}
@@ -467,10 +437,7 @@ function SearchResults(props: {
             }}
           >
             <span>{roomTitle(hit.room)}</span>
-            <span class="play__map-floor">
-              {hit.floorName}
-              {props.discovered(hit.floorId) ? "" : " (undiscovered)"}
-            </span>
+            <span class="play__map-floor">{hit.floorName}</span>
           </button>
         </li>
       ))}
@@ -487,6 +454,30 @@ function highlighted(
   const ids = new Set(hits.filter((h) => h.floorId === model.floorId).map((h) => h.room.id));
   for (const id of extra) if (id !== undefined) ids.add(id);
   return model.rooms.filter((r) => ids.has(r.id));
+}
+
+/** What the map knows of the floor, and a key that changes when a room is discovered. */
+function discoveredRooms(session: GameSession, model: FloorModel) {
+  const sources = session.mapSources(model.floorId);
+  const key = model.rooms
+    .map((r) => (sources.known(r.id) ? "k" : sources.named(r.id) ? "n" : "-"))
+    .join("");
+  return { sources, key };
+}
+
+/** The floor's rooms and names; only its shape while the floor itself is undiscovered. */
+function drawBase(
+  ctx: CanvasRenderingContext2D,
+  model: FloorModel,
+  t: MinimapTransform,
+  sources: MapSources | undefined,
+): void {
+  if (!sources) {
+    drawFloorSilhouette(ctx, model, t);
+    return;
+  }
+  drawMinimapBase(ctx, model, t, { known: sources.known, fill: MAP_FILL });
+  drawMapLabels(ctx, model, t, sources.named);
 }
 
 /**
@@ -513,6 +504,8 @@ function useMapCanvas(
     const ctx = el?.getContext("2d");
     if (!el || !ctx) return undefined;
     let base: HTMLCanvasElement | undefined;
+    // Which rooms are discovered and named; the base layer is drawn again when it changes.
+    let known = "";
     let frame = 0;
     let drawn = 0;
     const layout = (): void => {
@@ -530,16 +523,14 @@ function useMapCanvas(
       const b = base.getContext("2d");
       if (!b) return;
       b.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (!shown) {
-        drawFloorSilhouette(b, model, t);
-        return;
-      }
-      drawMinimapBase(b, model, t);
-      drawMapLabels(b, model, t);
+      const { sources, key } = discoveredRooms(session, model);
+      known = key;
+      drawBase(b, model, t, shown ? sources : undefined);
     };
     const draw = (): void => {
       frame = requestAnimationFrame(draw);
-      if (drawn !== view.current.version.current) layout();
+      const { sources, key } = discoveredRooms(session, model);
+      if (drawn !== view.current.version.current || (shown && key !== known)) layout();
       const t = transform.current;
       if (!base || !t) return;
       const dpr = window.devicePixelRatio || 1;
@@ -547,9 +538,8 @@ function useMapCanvas(
       ctx.clearRect(0, 0, el.width, el.height);
       ctx.drawImage(base, 0, 0);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (shown) shadeRooms(ctx, model, session.exploredOn(model.floorId)?.left ?? [], t);
       if (shown) drawRoomOutlines(ctx, outline.current, t);
-      const markers = session.discoveredMarkers(model.floorId);
+      const { markers } = sources;
       drawMarkers(
         ctx,
         shown ? markers : markers.filter((m) => m.goal === true),

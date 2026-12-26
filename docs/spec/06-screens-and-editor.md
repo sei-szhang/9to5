@@ -46,6 +46,9 @@ Starting Reputation and all four social capitals are drawn as the bars of the ch
 Daily objectives have one tab per day, the first day open, as bars from the character's start.
 The character sheet and the windows of a run are in doc 05.
 
+The table is **Simple** (world, Collectibles, PP Record, EP, Perks, Play) or **Detailed** (source,
+storage, floors, days and the world's parts as well); it opens Simple. **Play** is the last column,
+and it, **Random play** (at the far right above the table) and **Start as** are green.
 Each picker has a Random choice; Random play opens with both on Random. The button reads **Start as
 <character>**. The **PP Record** column shows the best PP of
 any scenario as a bold number; its info button (hover or tap) lists that scenario's furthest day, the
@@ -67,18 +70,18 @@ Disabled perks are grayed out; an equipped one has a green border. The character
 shows the same tree and widens the sheet to the popup's width, so a tier's perks share a line. The start popup has no tree: at
 the top right, beside the characters (which scroll sideways when there are many), it shows the three
 equipped perks, one place per tier, empty places dashed; pointing at or pressing one tells what it
-does. Progress is wiped only in Settings > Data. In a run, perks add **Teleport** buttons to the map's popups, **Walk there** to the People directory, a
+does. Progress is wiped only in Settings > Data. In a run, perks add **Teleport** buttons to the map's popups, **Walk there** to the Directory, a
 Collectible star to the map and its legend, and a second color to a minigame's time bar (doc 05 §2).
 
 ## 4. World Inspector
 
-The same table without Play's columns, with **Config Size (Lines)** (all JSON files, as the editor
+The same table, always detailed and without Play's columns, with **Config Size (Lines)** (all JSON files, as the editor
 shows them) and **File Size (KB)** (every file in the folder, whatever its kind), and the Blueprint column
 shows the building's name (✓ when it gives none). Each row has
 **Inspect**, **Copy** and, for user worlds, **Delete** (a hold button, doc 09). **Copy** makes a user
 world with all the files and a name no other has ("Office (copy)", "Office (copy 2)"), and
 switches the filter to User. Above the table: **Create world** (a `.world` and a small valid
-blueprint), **Refresh**, **Open to Play** (the Play lobby, on the same filter) and **Help** (the
+blueprint), **Refresh**, **Switch to Play** (the Play lobby, on the same filter) and **Help** (the
 same popup as the editor's). There is no text above them. There is no import: a folder put into `content/user/` is listed. Both
 screens show where worlds are saved, with the connect, reconnect or change folder button, at the
 right of the page header. An empty list says so and points to Test.
@@ -140,7 +143,7 @@ scenario: "World Tester" shows under "You".
   - **View**: a floor dropdown with that floor's counts (rooms, other areas, doors, openings,
     stairways, elevators), the floor map, and the problem list with Copy and Download. A legend
     under the map names its dots and shapes (door, opening, stairs or elevator, start, column).
-    Drag moves the map, the mouse wheel or a pinch zooms it, **Whole floor** or another floor resets
+    Drag moves the map; a slider, the mouse wheel or a pinch zooms it; **↺** or another floor resets
     it. A click on a room makes it flash; a second click on it opens **Test** filtered to that room
     (only with no errors).
   - **Test**: the filterable list of rooms and **Test in Play** from the picked one.

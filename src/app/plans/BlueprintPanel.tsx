@@ -25,8 +25,9 @@ import {
   placeIndex,
   type Box,
   type ElementPlace,
+  zoomBox,
 } from "./plan-geometry";
-import { MapLegend, type MapSymbol, off } from "../../ui";
+import { MapLegend, type MapSymbol, MapZoom, off } from "../../ui";
 import "./plans.css";
 
 /** What the legend under the floor drawing explains (FloorSvg's shapes). */
@@ -121,7 +122,7 @@ function Report(props: ViewProps & { check: PlanCheck; plan: Blueprint }): JSX.E
               show(id);
             }}
           />
-          <FloorViewport
+          <ZoomedFloor
             plan={plan}
             floor={floor}
             home={viewFor(places, selected, floor)}
@@ -130,22 +131,14 @@ function Report(props: ViewProps & { check: PlanCheck; plan: Blueprint }): JSX.E
             highlight={new Set(selected?.ids ?? [])}
             flash={room}
             onClick={click}
+            reset={box !== undefined || selected !== undefined}
+            onReset={() => {
+              setBox(undefined);
+              setSelected(undefined);
+            }}
           />
           <MapLegend symbols={PLAN_SYMBOLS} />
           <div class="fp-actions">
-            <button
-              type="button"
-              class="ui-button ui-button--small"
-              {...off(
-                box === undefined && selected === undefined && "Already showing the whole floor.",
-              )}
-              onClick={() => {
-                setBox(undefined);
-                setSelected(undefined);
-              }}
-            >
-              Whole floor
-            </button>
             <span class="muted" aria-live="polite">
               {flashed
                 ? `${flashed.id} · ${flashed.label}${check.playable ? ": click it again to test from there." : ""}`
@@ -159,6 +152,36 @@ function Report(props: ViewProps & { check: PlanCheck; plan: Blueprint }): JSX.E
         </div>
       </div>
     </section>
+  );
+}
+
+/** The closest the slider zooms, as a multiple of the whole floor. */
+const MAX_ZOOM = 8;
+
+/** The floor drawing with its zoom slider and reset button (SCR-1770). */
+function ZoomedFloor(
+  props: Parameters<typeof FloorViewport>[0] & {
+    readonly reset: boolean;
+    readonly onReset: () => void;
+  },
+): JSX.Element {
+  const whole = boxOf(floorPoints(props.floor), 1);
+  const box = props.box ?? props.home;
+  const zoomTo = (zoom: number): void => {
+    const middle: [number, number] = [box.x + box.w / 2, box.y + box.h / 2];
+    props.onBox(zoomBox(box, middle, whole.w / zoom / box.w, 0, whole.w * 2));
+  };
+  return (
+    <div class="fp-zoomed">
+      <FloorViewport {...props} />
+      <MapZoom
+        zoom={whole.w / box.w}
+        max={MAX_ZOOM}
+        onZoom={zoomTo}
+        onReset={props.onReset}
+        atReset={!props.reset && "Already showing the whole floor."}
+      />
+    </div>
   );
 }
 

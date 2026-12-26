@@ -1,0 +1,38 @@
+{
+  "format": "9to5-dialogue-bank",
+  "version": 1,
+  "simplename": "Dialogue",
+  "id": "fst-dialogue",
+  "linePools": [
+    {
+      "id": "office-ambient",
+      "personalityId": "driver",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Morning. I’m clearing my queue."
+        },
+        {
+          "id": "line-2",
+          "text": "The break room has fresh supplies."
+        }
+      ]
+    },
+    {
+      "id": "driver-follow-up",
+      "personalityId": "driver",
+      "use": "follow-up",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Fair. I’ll bring that option to the team."
+        },
+        {
+          "id": "line-2",
+          "text": "Thanks for walking me through your reasoning."
+        }
+      ]
+    }
+  ]
+}

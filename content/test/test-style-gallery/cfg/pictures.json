@@ -1,0 +1,96 @@
+{
+  "format": "9to5-picture-layout",
+  "version": 1,
+  "simplename": "Pictures",
+  "id": "style-gallery-pictures",
+  "buildingId": "fb-style-gallery",
+  "desktopImageId": "company-logo",
+  "pictures": [
+    {
+      "id": "logo",
+      "imageId": "company-logo",
+      "floorId": "f1-floor",
+      "spaceId": "f1-showroom",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 1.2,
+      "widthM": 1.6,
+      "heightM": 1.1
+    },
+    {
+      "id": "poster",
+      "imageId": "quiet-poster",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office",
+      "on": "wall",
+      "side": "east",
+      "offsetM": 2.5,
+      "widthM": 1.4,
+      "heightM": 1.0,
+      "popup": {
+        "title": "Quiet hours",
+        "text": "Focus time runs from 2 to 4 PM."
+      }
+    },
+    {
+      "id": "board",
+      "imageId": "week-board",
+      "floorId": "f1-floor",
+      "spaceId": "f1-conference",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 2.5,
+      "widthM": 2,
+      "heightM": 1.2
+    },
+    {
+      "id": "photo",
+      "imageId": "team-photo",
+      "floorId": "f1-floor",
+      "spaceId": "f1-kitchen",
+      "on": "wall",
+      "side": "west",
+      "offsetM": 2.5,
+      "widthM": 1.4,
+      "heightM": 1.0
+    },
+    {
+      "id": "chart",
+      "imageId": "sales-chart",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office",
+      "on": "wall",
+      "side": "north",
+      "offsetM": 0.9,
+      "widthM": 1.2,
+      "heightM": 0.9
+    },
+    {
+      "id": "rug",
+      "imageId": "round-rug",
+      "floorId": "f1-floor",
+      "spaceId": "f1-showroom",
+      "on": "floor",
+      "atPct": [
+        46,
+        50
+      ],
+      "widthM": 2.4,
+      "heightM": 2.4
+    },
+    {
+      "id": "arrow",
+      "imageId": "floor-arrow",
+      "floorId": "f1-floor",
+      "spaceId": "f1-showroom",
+      "on": "floor",
+      "at": [
+        20,
+        8.5
+      ],
+      "yawDeg": 0,
+      "widthM": 1.6,
+      "heightM": 0.8
+    }
+  ]
+}

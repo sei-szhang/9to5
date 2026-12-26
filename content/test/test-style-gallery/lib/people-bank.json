@@ -1,0 +1,134 @@
+{
+  "format": "9to5-people-bank",
+  "version": 1,
+  "simplename": "People",
+  "id": "style-gallery-people",
+  "personalities": [
+    {
+      "id": "driver",
+      "label": "Driver",
+      "capital": "power"
+    }
+  ],
+  "people": [
+    {
+      "id": "devon",
+      "name": "Devon Hale",
+      "title": "Model",
+      "personalityId": "driver",
+      "person": {
+        "top": "t-shirt",
+        "bottom": "pants",
+        "bottomColor": "#5A6473",
+        "height": "tall",
+        "size": "large",
+        "skinColor": "#c68642",
+        "clothingColor": "#C46A39",
+        "hair": true,
+        "hairColor": "#2b1b12"
+      }
+    },
+    {
+      "id": "mira",
+      "name": "Mira Chen",
+      "title": "Model",
+      "personalityId": "driver",
+      "person": {
+        "top": "suit",
+        "bottom": "skirt",
+        "bottomColor": "#5A6473",
+        "height": "medium",
+        "size": "small",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#2E5E8B",
+        "hair": true,
+        "hairColor": "#111111"
+      }
+    },
+    {
+      "id": "omar",
+      "name": "Omar Reyes",
+      "title": "Model",
+      "personalityId": "driver",
+      "person": {
+        "top": "hoodie",
+        "bottom": "shorts",
+        "bottomColor": "#5A6473",
+        "height": "short",
+        "size": "medium",
+        "skinColor": "#8d5524",
+        "clothingColor": "#3D8C5A",
+        "hair": false,
+        "hairColor": "#000000"
+      }
+    },
+    {
+      "id": "lena",
+      "name": "Lena Vogt",
+      "title": "Model",
+      "personalityId": "driver",
+      "person": {
+        "top": "dress",
+        "bottom": "pants",
+        "bottomColor": "#5A6473",
+        "height": "tall",
+        "size": "small",
+        "skinColor": "#ffdbac",
+        "clothingColor": "#8E44AD",
+        "hair": true,
+        "hairColor": "#d9a441"
+      }
+    },
+    {
+      "id": "kofi",
+      "name": "Kofi Mensah",
+      "title": "Model",
+      "personalityId": "driver",
+      "person": {
+        "top": "long-shirt",
+        "bottom": "long-skirt",
+        "bottomColor": "#5A6473",
+        "height": "medium",
+        "size": "large",
+        "skinColor": "#5b3a24",
+        "clothingColor": "#B8860B",
+        "hair": true,
+        "hairColor": "#1c1c1c"
+      }
+    },
+    {
+      "id": "ines",
+      "name": "Ines Duarte",
+      "title": "Model",
+      "personalityId": "driver",
+      "person": {
+        "top": "sleeveless",
+        "bottom": "shorts",
+        "bottomColor": "#5A6473",
+        "height": "short",
+        "size": "medium",
+        "skinColor": "#e0ac69",
+        "clothingColor": "#C2403A",
+        "hair": true,
+        "hairColor": "#7b3f20"
+      }
+    },
+    {
+      "id": "pavel",
+      "name": "Pavel Orlov",
+      "title": "Model",
+      "personalityId": "driver",
+      "person": {
+        "top": "long-shirt",
+        "bottom": "pants",
+        "bottomColor": "#5A6473",
+        "height": "medium",
+        "size": "medium",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#4A4F5A",
+        "hair": false,
+        "hairColor": "#9a9a9a"
+      }
+    }
+  ]
+}

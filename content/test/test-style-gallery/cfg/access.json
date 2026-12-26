@@ -1,0 +1,24 @@
+{
+  "format": "9to5-access",
+  "version": 1,
+  "simplename": "Access",
+  "id": "style-gallery-access",
+  "buildingId": "fb-style-gallery",
+  "doors": [
+    {
+      "connectionId": "f1-door-storage",
+      "state": "closed",
+      "access": "locked",
+      "unlocksAt": {
+        "day": "mon",
+        "at": "16:59"
+      }
+    }
+  ],
+  "floors": [
+    {
+      "floorId": "f2-floor",
+      "accessible": true
+    }
+  ]
+}

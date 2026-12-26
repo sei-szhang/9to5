@@ -1,0 +1,125 @@
+{
+  "format": "9to5-building-finishes",
+  "version": 1,
+  "simplename": "Finishes",
+  "id": "style-gallery-finishes",
+  "buildingId": "fb-style-gallery",
+  "defaultPresetId": "neutral",
+  "proceduralWindows": true,
+  "signColors": {
+    "board": "#1F2A37",
+    "text": "#F4F1E8"
+  },
+  "windows": [
+    {
+      "id": "win-office",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office",
+      "side": "north",
+      "offsetM": 3,
+      "widthM": 2.4,
+      "heightM": 1.2,
+      "sillM": 0.8
+    },
+    {
+      "id": "win-conference",
+      "floorId": "f1-floor",
+      "spaceId": "f1-conference",
+      "side": "north"
+    },
+    {
+      "id": "win-hall",
+      "floorId": "f1-floor",
+      "spaceId": "f1-showroom",
+      "side": "west"
+    },
+    {
+      "id": "win-lounge-n",
+      "floorId": "f2-floor",
+      "spaceId": "f2-lounge",
+      "side": "north",
+      "offsetM": 6
+    },
+    {
+      "id": "win-lounge-e",
+      "floorId": "f2-floor",
+      "spaceId": "f2-lounge",
+      "side": "east"
+    }
+  ],
+  "defaultDoorColor": "#8D6E63",
+  "doorColors": [
+    {
+      "connectionId": "f1-door-office",
+      "color": "#3E6FA8"
+    },
+    {
+      "connectionId": "f1-door-restroom",
+      "color": "#C0503A"
+    },
+    {
+      "connectionId": "f1-door-it",
+      "color": "#4E7D4A"
+    },
+    {
+      "connectionId": "f1-door-storage",
+      "color": "#D9A21B"
+    },
+    {
+      "connectionId": "f1-door-copy",
+      "color": "#7A3B5A"
+    }
+  ],
+  "roomOverrides": [
+    {
+      "floorId": "f1-floor",
+      "spaceId": "f1-office",
+      "presetId": "office"
+    },
+    {
+      "floorId": "f1-floor",
+      "spaceId": "f1-conference",
+      "presetId": "conference"
+    },
+    {
+      "floorId": "f1-floor",
+      "spaceId": "f1-kitchen",
+      "presetId": "kitchen"
+    },
+    {
+      "floorId": "f1-floor",
+      "spaceId": "f1-restroom",
+      "presetId": "restroom"
+    },
+    {
+      "floorId": "f1-floor",
+      "spaceId": "f1-showroom",
+      "presetId": "lobby"
+    },
+    {
+      "floorId": "f1-floor",
+      "spaceId": "f1-storage",
+      "presetId": "storage"
+    },
+    {
+      "floorId": "f1-floor",
+      "spaceId": "f1-mail",
+      "presetId": "mail"
+    },
+    {
+      "floorId": "f1-floor",
+      "spaceId": "f1-it",
+      "presetId": "server"
+    },
+    {
+      "floorId": "f1-floor",
+      "spaceId": "f1-copy",
+      "presetId": "copy"
+    },
+    {
+      "floorId": "f2-floor",
+      "spaceId": "f2-lounge",
+      "presetId": "lounge"
+    }
+  ]
+}

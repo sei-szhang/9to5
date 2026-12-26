@@ -1,0 +1,228 @@
+import { restoreWorld, talkReachM, treasureMarkers, useTeleportCommand } from "../perks-in-play";
+import { type MapMarker } from "../discovery";
+import {
+  goalMarkers,
+  mapMarkers,
+  mapSources,
+  type MapCommand,
+  type MapSources,
+  type SessionPerks,
+} from "../map-info";
+import { SPOT_USE_M, type Spot } from "../workweek-scene";
+import { floorStatus, knownFloorAccess, type FloorStatus } from "../access-map";
+import { onDay, type Vec2 } from "../../core";
+import { roomAt } from "../../world";
+import { SessionDay } from "./day";
+import { type SessionOptions } from "./types";
+
+/** A jump longer than this within one frame is a teleport, not walking (meters). */
+const MAX_STEP_M = 2;
+
+/** Discovery, the maps and what is near the player. */
+export abstract class SessionMap extends SessionDay {
+  /** Adds the distance walked since the last frame and the room entered (scorecard). */
+  protected countWalk(): void {
+    const stats = this.options.stats;
+    if (!stats) return;
+    const t = this.sim.playerTransform();
+    const from = this.walkedFrom;
+    // A floor change or a respawn moves the player without walking.
+    if (from?.floorId === t.floorId) {
+      const d = Math.hypot(t.pos[0] - from.pos[0], t.pos[1] - from.pos[1]);
+      if (d < MAX_STEP_M) stats.walk(d);
+    }
+    this.walkedFrom = { floorId: t.floorId, pos: [t.pos[0], t.pos[1]] };
+    this.countRoom();
+  }
+
+  protected countRoom(): void {
+    const room = this.sim.currentRoom()?.id;
+    if (room === undefined) return;
+    const key = `${this.sim.model.floorId}/${room}`;
+    if (key === this.countedRoom) return;
+    this.countedRoom = key;
+    this.options.stats?.enteredRoom(key);
+  }
+
+  /** The doors Hold the Door has open for good, for a day save. */
+  keptDoors(): readonly string[] {
+    return this.sim.doors.kept();
+  }
+
+  /** Puts the explored rooms, locks and doors back to a save, before {@link restartAt}. */
+  restoreWorld(save: Parameters<typeof restoreWorld>[1]): void {
+    const { access, perks } = this.options;
+    const office = { sim: this.sim, spec: this.spec, discovery: this.discovery, access };
+    restoreWorld(office, save, this.spawn.floorId, perks);
+    // Look again, also when the player stands where they stood: the save forgot those rooms.
+    this.doorKey = "";
+    this.lockKey = "";
+    this.lastRoom = undefined;
+    this.countedRoom = "";
+  }
+
+  /** Map symbols of explored rooms on `floorId`, and of the locks the player knows there. */
+  discoveredMarkers(floorId: string): readonly MapMarker[] {
+    const markers = this.options.scene?.markers ?? [];
+    const model = this.models.get(floorId);
+    const goals = this.taskGoals();
+    return mapMarkers(this.discovery, this.options.access, markers, model, this.day, goals);
+  }
+
+  /** Where the goals of active tasks and meetings are now, on every floor (SCR-1040). */
+  taskGoals(): readonly MapMarker[] {
+    const scene = this.options.scene;
+    return scene ? goalMarkers(this.goals, scene.markers, scene.goalRooms) : [];
+  }
+
+  /** What the map's info popups read about `floorId` (SCR-230). */
+  mapSources(floorId: string): MapSources {
+    const scene = this.options.scene;
+    return mapSources({
+      spec: this.spec,
+      model: (id) => this.models.get(id),
+      floorId,
+      playerFloorId: this.sim.model.floorId,
+      discovery: this.discovery,
+      access: this.options.access,
+      markers: [
+        ...(scene?.markers ?? []),
+        ...treasureMarkers(this.options.perks, this.lyingCollectibles()),
+      ],
+      perks: this.options.perks,
+      day: this.day,
+      goals: this.taskGoals(),
+      person: (id) => scene?.decor.npcs.find((c) => c.id === id),
+    });
+  }
+
+  /** The run's perks. */
+  get perks(): SessionPerks | undefined {
+    return this.options.perks;
+  }
+
+  /** Walks to an NPC wherever they are, and talks on arrival (People Greeter). */
+  walkToNpc(id: string): void {
+    const spot = this.options.scene?.spots.find((s) => s.id === id);
+    if (!spot) return;
+    this.options.onManual?.();
+    if (spot.floorId === this.sim.model.floorId) this.clickSpot(spot);
+    else this.walkUpTo(spot);
+  }
+
+  /** Runs a map popup's command: walks there, by the named stairs or elevator if it is here. */
+  runMapCommand(c: MapCommand): void {
+    this.options.onManual?.();
+    if (c.teleport) {
+      const spot = useTeleportCommand(
+        { ...c, teleport: c.teleport },
+        {
+          perks: this.options.perks,
+          models: this.models,
+          radius: this.sim.config.playerRadius,
+          start: this.spawn,
+          facing: this.playerFacing(),
+        },
+      );
+      if (spot) this.teleportTo(spot);
+      return;
+    }
+    const here = this.sim.model.floorId;
+    const zone = this.sim.model.connectors.find((z) => z.connectorId === c.via);
+    if (zone && c.floorId !== here && !this.floorAccess(c.floorId)?.locked) {
+      const leg = { connectorId: zone.connectorId, position: zone.position, floorId: c.floorId };
+      this.followLeg(c.floorId, c.target, leg);
+      return;
+    }
+    const thing = this.thingAt(c.floorId, c.target);
+    if (thing) {
+      this.walkUpTo(thing);
+      return;
+    }
+    const target =
+      c.floorId !== here || this.sim.nav.canStand(c.target)
+        ? c.target
+        : (this.sim.nav.nearestStandable(c.target, SPOT_USE_M) ?? c.target);
+    this.goTo(c.floorId, target);
+  }
+
+  /** Whether a floor is locked, once the player knows (SCR-204); undefined for other floors. */
+  floorAccess(floorId: string): ReturnType<typeof knownFloorAccess> {
+    return knownFloorAccess(this.discovery, this.options.access, floorId);
+  }
+
+  /** Unlocked, unknown or locked, as far as the player knows (SCR-351). */
+  floorStatus(floorId: string): FloorStatus {
+    return floorStatus(this.discovery, this.options.access, floorId);
+  }
+
+  /** True once the player has been on the floor: its map can be shown (SCR-350). */
+  floorDiscovered(floorId: string): boolean {
+    return floorId === this.sim.model.floorId || this.discovery.visitedFloor(floorId);
+  }
+
+  /** The nearest pickup within `radius` of `p` on the current floor. */
+  protected pickupNear(p: Vec2, radius: number): Spot | undefined {
+    let best: { spot: Spot; d: number } | undefined;
+    const { pickups = [], readables = [] } = this.options.scene ?? {};
+    const hidden = this.lyingCollectibles();
+    for (const spot of [...pickups, ...readables, ...hidden]) {
+      if (spot.floorId !== this.sim.model.floorId || !onDay(spot.days, this.day)) continue;
+      // A picture is looked at from its own room, not through the wall behind it.
+      const ownRoom = readables.includes(spot) || hidden.some((h) => h === spot);
+      if (ownRoom && roomAt(this.sim.model, p)?.id !== spot.roomId) continue;
+      const d = Math.hypot(p[0] - spot.position[0], p[1] - spot.position[1]);
+      if (d <= radius && (!best || d < best.d)) best = { spot, d };
+    }
+    return best?.spot;
+  }
+
+  /** The collectibles still lying where they were put. */
+  protected lyingCollectibles(): readonly Spot[] {
+    const collected = this.options.collected;
+    return (this.options.scene?.collectibles ?? []).filter((c) => !collected?.(c.id));
+  }
+
+  /** How much of a floor has been explored, for the map. */
+  exploredOn(floorId: string): ReturnType<NonNullable<SessionOptions["explored"]>> {
+    return this.options.explored?.(floorId);
+  }
+
+  /** Takes picked up collectibles out of the office (and puts them back after a restore). */
+  syncCollected(): void {
+    const all = this.options.scene?.collectibles ?? [];
+    const collected = this.options.collected;
+    this.renderer.setCollected(new Set(all.filter((c) => collected?.(c.id)).map((c) => c.id)));
+  }
+
+  /** Tells the run when the player steps into another room (SCR-190). */
+  protected checkRoom(): void {
+    const onEnter = this.options.onEnterRoom;
+    if (!onEnter) return;
+    const room = this.sim.currentRoom()?.id;
+    const key = room === undefined ? undefined : `${this.sim.model.floorId}/${room}`;
+    if (key === this.lastRoom) return;
+    this.lastRoom = key;
+    if (room !== undefined) onEnter(this.sim.model.floorId, room);
+  }
+
+  /** Whether a click on an NPC talks from where the player stands. */
+  protected withinTalk(spot: Spot): boolean {
+    const p = this.sim.playerTransform().pos;
+    const reach = talkReachM(this.options.perks, SPOT_USE_M);
+    if (reach === SPOT_USE_M) return this.spotNear(p, reach) === spot;
+    const d = Math.hypot(p[0] - spot.position[0], p[1] - spot.position[1]);
+    return spot.floorId === this.sim.model.floorId && d <= reach;
+  }
+
+  /** The nearest spot (NPC) within `radius` of `p` on the current floor. */
+  protected spotNear(p: Vec2, radius: number): Spot | undefined {
+    let best: { spot: Spot; d: number } | undefined;
+    for (const spot of this.options.scene?.spots ?? []) {
+      if (spot.floorId !== this.sim.model.floorId) continue;
+      const d = Math.hypot(p[0] - spot.position[0], p[1] - spot.position[1]);
+      if (d <= radius && (!best || d < best.d)) best = { spot, d };
+    }
+    return best?.spot;
+  }
+}

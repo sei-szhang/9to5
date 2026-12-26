@@ -30,7 +30,7 @@ import {
   type Discovered,
 } from "../workweek";
 import { socialSummary } from "./chat";
-import type { HudState } from "./session";
+import type { HudState } from "./session/types";
 import { NpcPanel, CollectiblePanel, PicturePanel, TaskPanel } from "./WorkWeekPanels";
 import { ObjectPanel } from "./ObjectPanel";
 import { TrophyPanel } from "./TrophyPanel";

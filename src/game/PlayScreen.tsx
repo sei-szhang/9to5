@@ -13,14 +13,14 @@ import { aiContext, officeContext, type AiContext, type AiLine } from "./ai-chat
 import { closeLocked } from "./close-lock";
 import { ComputerScreen, type ChatPort } from "./ComputerScreen";
 import { menuApps } from "./menu-apps";
+import { GameSession } from "./session";
 import {
-  GameSession,
   type DebugInfo,
   type HudState,
   type SessionOptions,
   type SessionSound,
-  prepareSession,
-} from "./session";
+} from "./session/types";
+import { prepareSession } from "./session/prepare";
 import type { SessionScene } from "./workweek-scene";
 import { leadColor, minutesOf, type Meeting, type World, type WorkWeekRun } from "../workweek";
 import {

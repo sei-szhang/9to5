@@ -4,7 +4,7 @@ import type { BuildingSpec } from "../core";
 import { buildFloorModel, FloorModelCache, withBuildingPois } from "../world";
 import { presetPath } from "../../tools/make-presets.mjs";
 import { loadPackage } from "../workweek";
-import { prepareSession } from "./session";
+import { prepareSession } from "./session/prepare";
 import { placeStation } from "./computer";
 
 const preset = (id: string): BuildingSpec =>

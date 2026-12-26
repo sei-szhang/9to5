@@ -267,6 +267,11 @@ answers still open is picked at random, and the window says so. Abandoning a qui
 work talk is over for the day with no EP and no Reputation change; a social question counts toward
 the NPC's limit and scores nothing; a meeting goes on to its next step.
 
+**Kept items.** A world may put things to take and keep on its objects (`keptItems`, doc 04). Using
+the object takes the item, once a run; it needs no task, carries a "!" until taken, and stays
+through the days. The Inventory lists it under **Carrying now** beside task items, with no limit on
+either, and its log says when and where it was picked up. Holding one unlocks nothing yet.
+
 ## 5. Hints
 
 Every task panel has one hint button, a round lightbulb (data and code call it `help`), with a

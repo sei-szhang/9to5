@@ -76,6 +76,7 @@ export class WorkWeekRun extends RunEpics {
       inventory: this.inventory,
       entered: this.entered,
       picked: this.picked,
+      kept: this.kept,
       aiMessages: this.aiMessages,
       autoplayed: this.autoplayed,
       social: this.social,
@@ -114,6 +115,7 @@ export class WorkWeekRun extends RunEpics {
     this.earnings.splice(0, this.earnings.length, ...s.earnings);
     this.inventory.splice(0, this.inventory.length, ...(s.inventory ?? []));
     this.restoreExploration(s);
+    reset(this.kept, s.kept ?? new Set<string>());
     refill(this.offers, s.offers);
     refill(this.attempts, s.attempts);
     refill(this.objectGames, s.objectGames ?? new Map<string, TaskAttempt>());

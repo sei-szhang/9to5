@@ -320,9 +320,10 @@ export function usePickupNews(
   const tell = useRef(notify);
   tell.current = notify;
   useEffect(() => {
-    return run?.onPickedUp((got) => {
+    return run?.onPickedUp((got, kept) => {
       player?.ui("pickup");
-      const what = got.map((a) => run.itemLabel(a) ?? "item").join(", ");
+      const labels = [...got.map((a) => run.itemLabel(a) ?? "item"), ...kept.map((k) => k.label)];
+      const what = labels.join(", ");
       tell.current(`You picked up: ${what}.`);
     });
   }, [run, player]);
@@ -335,6 +336,13 @@ function collect(ww: PlayWorkWeek, player: SoundPlayer | undefined, id: string):
   player?.ui(find.first ? "collect-new" : "collect-again");
   ww.setModal({ t: "collectible", id, first: find.first });
   return true;
+}
+
+/** Whether using an object put nothing in the player's hands. */
+function tookNothing(
+  used: { readonly got: readonly unknown[]; readonly kept: readonly unknown[] } | undefined,
+): boolean {
+  return !used?.got.length && !used?.kept.length;
 }
 
 /**
@@ -365,7 +373,7 @@ function fetchHandlers(
       // A task played at this object opens here (SCR-570).
       if (used?.task) ww.setModal({ t: "task", id: used.task.id, atPlace: true });
       else if (run?.objectTask(id)) ww.setModal({ t: "object", id });
-      else if (!used?.got.length) notify("There is nothing here for your tasks.");
+      else if (tookNothing(used)) notify("There is nothing here for your tasks.");
     },
     enterRoom: (floorId, roomId) => {
       run?.enterRoom(floorId, roomId);

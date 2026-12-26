@@ -174,6 +174,26 @@ function checkWalk(
       });
 }
 
+/** Kept items (SCR-1913): unique ids, an object binding to lie at, a picture of the bank. */
+function checkKeptItems(f: WorldFiles, out: Out): void {
+  const file = f.setup.files.setup;
+  const items = f.setup.keptItems ?? [];
+  const keys = new Set(f.setup.objectBindings.map((b) => b.key));
+  const images = new Set((f.imageBank?.images ?? []).map((i) => i.id));
+  duplicates(
+    file,
+    items.map((i) => i.id),
+    "kept item id",
+    out,
+  );
+  for (const i of items) {
+    if (!keys.has(i.key))
+      out.push({ file, id: i.id, message: `Unknown object binding "${i.key}".` });
+    if (i.imageId !== undefined && !images.has(i.imageId))
+      out.push({ file, id: i.id, message: `Unknown image "${i.imageId}".` });
+  }
+}
+
 function checkBindings(f: WorldFiles, plan: PlanIndex, placements: Set<string>, out: Out): void {
   const s = f.setup;
   const file = f.setup.files.setup;
@@ -201,4 +221,5 @@ function checkBindings(f: WorldFiles, plan: PlanIndex, placements: Set<string>, 
     if (!placements.has(o.placementId)) {
       out.push({ file, id: o.key, message: `Unknown placement "${o.placementId}".` });
     }
+  checkKeptItems(f, out);
 }

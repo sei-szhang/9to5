@@ -320,6 +320,10 @@ box; the middle when both are left out). It must lie in its room where the playe
 enough to pick it up (doc 05 §12). A `fetch` activity may name `itemImageId`, the inventory picture
 of its item.
 
+The setup's optional `keptItems` are things the player takes and keeps with no task, such as a key
+or a badge: each has an `id`, a `key` (an `objectBindings` key: where it is taken), a `label` and
+optionally an `imageId` of the image bank and the `scenarios` it is in.
+
 The setup's optional `minigameText` gives games the world's own words: entries of `gameType`,
 `title` (up to 40 characters) and `line` (up to 100). `"minigameLogo": true` shows the picture
 layout's `desktopImageId` behind the games too.

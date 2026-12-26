@@ -2,6 +2,7 @@
 export * from "./types";
 export { bundledSchemas, checkDocument, latestVersion } from "./schemas";
 export { loadWorldFiles } from "./load";
+export { maxPp, scenarioMaxPp } from "./max-pp";
 export * from "./package";
 export * from "./thoughts";
 export * from "./perks";

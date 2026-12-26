@@ -139,12 +139,6 @@
   align-items: center;
   gap: var(--space-2);
 }
-.scn-record__value {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  white-space: nowrap;
-}
 .scn-table__num,
 .scn-table td[data-label="Storage"],
 .scn-table td.scn-table__el {

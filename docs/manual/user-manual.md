@@ -28,7 +28,7 @@ some suit a scenario better than others.
 
 - The buttons above the list show **Themed** worlds (stories), **Challenge** worlds (pure tests of
   skill), **Test** worlds (one feature each) or your own (**User**).
-- **Days** says how long the week is. **PP Record** and **EP** are what you have earned there.
+- **Days** says how long the week is. **Completion** is how much of the world's PP you have earned; **EP** is what you have banked.
 - A scenario with a 🔒 opens once you have finished an earlier one without auto play.
 
 ![The start popup: characters in a row, scenarios at the left, details at the right](screenshots/start-popup.webp)

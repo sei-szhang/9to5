@@ -10,7 +10,8 @@ import {
   type ScenarioCard,
 } from "./scenario-cards";
 import "./scenario-select.css";
-import { off } from "../../ui";
+import { InfoTip, off } from "../../ui";
+import { scenarioCompletion } from "./completion";
 
 /** The picker's choice for "Random scenario". */
 export const RANDOM = "$random";
@@ -24,6 +25,8 @@ export function ScenarioSelect(props: {
   readonly cards: readonly ScenarioCard[];
   readonly characters: readonly CharacterCard[];
   readonly progress: WorldProgress;
+  /** The max PP of each scenario, for its Completion. */
+  readonly maxPp?: ReadonlyMap<string, number>;
   /** The choice the popup opens with: a scenario id or {@link RANDOM}. */
   readonly initial: string;
   readonly onStart: (scenarioId: string, characterId: string) => void;
@@ -84,7 +87,7 @@ export function ScenarioSelect(props: {
             )}
             start={startFor(card, character, characters)}
             character={character}
-            best={progress.best[card.id]}
+            {...recordOf(props, card.id)}
             needs={locked ? cards.find((c) => c.id === card.requires)?.title : undefined}
           />
         ) : (
@@ -104,6 +107,12 @@ export function ScenarioSelect(props: {
     </div>
   );
 }
+
+/** A scenario's best so far and its max PP. */
+const recordOf = (props: Parameters<typeof ScenarioSelect>[0], id: string) => ({
+  best: props.progress.best[id],
+  max: props.maxPp?.get(id),
+});
 
 /** What is picked: as the popup opens, chance where there is a choice, else the only one. */
 function usePick(
@@ -261,10 +270,38 @@ function Characters(props: {
   );
 }
 
-/** "Best 40 PP, furthest day 3", and the perks it was scored with. */
-function bestText({ pp, day, perks }: BestScore): string {
-  const text = `Best ${String(pp)} PP, furthest day ${String(day)}`;
-  return perks ? `${text}, with ${perks.join(", ")}` : text;
+const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] as const;
+
+/** An ISO time as the date it was where the player is; undefined when it is not a time. */
+function dateOf(iso: string): string | undefined {
+  const at = new Date(iso);
+  return Number.isNaN(at.getTime()) ? undefined : at.toLocaleDateString("en-CA");
+}
+
+/** The best PP and the scenario's Completion, with how it was reached behind an info button. */
+function Best(props: {
+  readonly best: BestScore | undefined;
+  readonly max: number | undefined;
+}): JSX.Element {
+  const { best } = props;
+  const done = scenarioCompletion(best, props.max);
+  const share = done === undefined ? "" : ` · ${String(done)}%`;
+  if (!best) return <p class="muted">Not played yet{share}</p>;
+  // What an older save did not keep is left out.
+  const lines = [
+    ["Furthest day", WEEKDAYS[Math.min(best.day, WEEKDAYS.length) - 1]],
+    ["Achieved", dateOf(best.at)],
+    ["Character", best.character],
+    ["Perks", best.perks?.join(", ")],
+  ].flatMap(([label, value]) => (value ? [`${String(label)}: ${value}`] : []));
+  return (
+    <p class="scenarios__best" data-testid="scenario-best">
+      <strong>
+        {best.pp} PP{share}
+      </strong>
+      <InfoTip label="About your best PP" lines={lines} />
+    </p>
+  );
 }
 
 function Detail(props: {
@@ -273,6 +310,7 @@ function Detail(props: {
   readonly start: StartValues | undefined;
   readonly character: CharacterCard | undefined;
   readonly best: BestScore | undefined;
+  readonly max: number | undefined;
   /** The title of the scenario still to be beaten, when this one is locked (SCR-1511). */
   readonly needs: string | undefined;
 }): JSX.Element {
@@ -292,7 +330,7 @@ function Detail(props: {
           </p>
         ) : null}
         {card.startsIn ? <p class="muted">Starts in {card.startsIn}</p> : null}
-        <p class="muted">{best ? bestText(best) : "Not played yet"}</p>
+        <Best best={best} max={props.max} />
       </header>
       <Block heading="Background" text={card.background} />
       <Block heading="Your goal" text={card.goal} />

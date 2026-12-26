@@ -47,13 +47,14 @@ Starting Reputation and all four social capitals are drawn as the bars of the ch
 Daily objectives have one tab per day, the first day open, as bars from the character's start.
 The character sheet and the windows of a run are in doc 05.
 
-The table is **Simple** (world, Collectibles, PP Record, EP, Perks, Play) or **Detailed** (source,
+The table is **Simple** (world, Collectibles, Completion, EP, Perks, Play) or **Detailed** (source,
 storage, floors, days and the world's parts as well); it opens Simple. **Play** is the last column,
 and it, **Random play** (at the far right above the table) and **Start as** are green.
 Each picker has a Random choice; Random play opens with both on Random. The button reads **Start as
-<character>**. The **PP Record** column shows the best PP of
-any scenario as a bold number; its info button (hover or tap) lists that scenario's furthest day, the
-date, the character and the scenario, leaving out what an older save lacks. **EP** has its own column, a bold number.
+<character>**. The **Completion** column is the world's share of its max PP
+([05 §2](05-gameplay.md)) as a bold percent. In the start popup, a played scenario shows its best
+PP and its percent, never the max; the info button (hover or tap) lists the furthest day, the date,
+the character and the perks, leaving out what an older save lacks. **EP** has its own column, a bold number.
 **Source** is Test, Themed, Challenge or User. While the list shows a user world, a **Storage** column says
 **Local file** or **Browser cache**. There is no text above the table. A row has no Edit button. The filter is shared with the World Inspector and is kept
 while the page is open, so moving between the two, or back from a world, keeps it. **Perks** has a **Customize**

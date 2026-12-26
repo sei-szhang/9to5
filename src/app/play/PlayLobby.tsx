@@ -4,8 +4,9 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import type { StoragePort } from "../../core";
 import type { Volumes } from "../../game";
 import { epCap, offeredPerks, type PerksConfig } from "../../workweek";
-import { InfoTip, Segmented, type ModalStore } from "../../ui";
+import { Segmented, type ModalStore } from "../../ui";
 import { hrefFor, playHref } from "../router";
+import { maxPpOf, worldCompletion } from "./completion";
 import { characterVoices } from "./hear-character";
 import { openPerkHelp } from "./PerkHelp";
 import { PerkShop, perksConfigOf } from "./PerkShop";
@@ -189,6 +190,7 @@ function useScenarioPopup(
               cards={cards}
               characters={characters}
               progress={progress}
+              maxPp={maxPpOf(row.id)}
               initial={initial ?? cards[0]?.id ?? RANDOM}
               onHear={voices.hear}
               onStart={(id, character) => {
@@ -291,7 +293,7 @@ function perksPopup(props: {
 }
 
 /**
- * A row's PP Record cell (best PP), EP cell (the bank), Perks cell and Play cell (Play button; a
+ * A row's Completion cell, EP cell (the bank), Perks cell and Play cell (Play button; a
  * world with scenarios asks which first) (round-3 15 and 23, SCR-320). Deleting
  * and editing belong to the World Inspector.
  */
@@ -320,10 +322,11 @@ function RowCells(props: {
     props.onPlay(row);
   };
   const { perks, cap, openPerks } = perksPopup({ row, storage, modals, onSaved: setProgress });
+  const done = worldCompletion(maxPpOf(row.id), progress);
   return (
     <>
-      <td class="scn-record scn-num" data-label="PP Record">
-        {scenarios.length > 0 ? <PpRecord scenarios={scenarios} progress={progress} /> : "–"}
+      <td class="scn-num" data-label="Completion">
+        <strong>{done === undefined ? "–" : `${String(done)}%`}</strong>
       </td>
       <td class="scn-ep scn-num" data-label="EP">
         {scenarios.length > 0 ? String(capEp(progress, cap).ep) : "–"}
@@ -350,41 +353,5 @@ function RowCells(props: {
         </span>
       </td>
     </>
-  );
-}
-
-const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] as const;
-
-/** An ISO time as the date it was where the player is; undefined when it is not a time. */
-function dateOf(iso: string): string | undefined {
-  const at = new Date(iso);
-  return Number.isNaN(at.getTime()) ? undefined : at.toLocaleDateString("en-CA");
-}
-
-/** The best PP of any scenario, with how it was reached behind an info button (SCR-1420). */
-function PpRecord(props: {
-  readonly scenarios: WorldSummary["scenarios"];
-  readonly progress: WorldProgress;
-}): JSX.Element {
-  const top = props.scenarios
-    .flatMap((v) => {
-      const score = props.progress.best[v.id];
-      return score ? [{ scenario: v, score }] : [];
-    })
-    .sort((a, b) => b.score.pp - a.score.pp)[0];
-  if (!top) return <>–</>;
-  const { score, scenario } = top;
-  // What an older save did not keep is left out.
-  const lines = [
-    ["Furthest day", WEEKDAYS[Math.min(score.day, WEEKDAYS.length) - 1]],
-    ["Achieved", dateOf(score.at)],
-    ["Character", score.character],
-    ["Scenario", scenario.name],
-  ].flatMap(([label, value]) => (value ? [`${String(label)}: ${value}`] : []));
-  return (
-    <span class="scn-record__value">
-      <strong>{score.pp}</strong>
-      <InfoTip label="About this PP record" lines={lines} />
-    </span>
   );
 }

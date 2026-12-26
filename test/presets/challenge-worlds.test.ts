@@ -1,8 +1,8 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { scenarioCompletion } from "../../src/app/play/completion";
+import { maxPpOf, scenarioCompletion } from "../../src/app/play/completion";
 import { weekTotals } from "../../src/game/day-end";
-import { loadPackage, maxPp, triviaPool, type World } from "../../src/workweek";
+import { loadPackage, triviaPool, type World } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
 
 const ROOT = "content/challenge/";
@@ -69,7 +69,7 @@ describe.each(ids)("challenge world %s (SCR-1630)", (id) => {
     expect(g.tasks("completed")).toHaveLength(world.files.taskBank.tasks.length);
     expect(paths.filter((p) => !g.run.trophyReady(p.trophy))).toEqual([]);
     // Every right answer is 1 PP and nothing else adds to it, so a perfect run is exactly the max.
-    const max = maxPp(world.files, world.scenario!);
+    const max = maxPpOf(`preset/${id}`).get(world.scenario!.id)!;
     expect(max).toBe(36);
     expect(weekTotals(g.run).pp).toBe(max);
     const best = (pp: number) => ({ pp, at: "2026-12-26T00:00:00Z", day: 1 });

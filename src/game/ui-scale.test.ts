@@ -13,7 +13,7 @@ describe("UI scale (SCR-250)", () => {
 
   it("follows the window when automatic and the setting when fixed", () => {
     expect(resolveUiScale("auto", 1280, 800)).toBe(1);
-    expect(resolveUiScale("auto", 2560, 1440)).toBe(1.15);
+    expect(resolveUiScale("auto", 2560, 1440)).toBe(1.1);
     expect(resolveUiScale("130", 1280, 800)).toBe(1.3);
     expect(resolveUiScale("80", 2560, 1440)).toBe(0.8);
   });

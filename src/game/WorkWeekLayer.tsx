@@ -86,7 +86,7 @@ export function rewardNotice(a: TaskAttempt, challengePp?: number): string {
     return `${title}: +${String(reward.ep)} EP${pp}.`;
   }
   const pp = basePp(reward, a.score ?? a.quality ?? 0);
-  const earned = `${String(reward.ep)} EP, ${String(pp)} PP`;
+  const earned = `+${String(reward.ep)} EP, ${signed(pp)} PP`;
   if (a.outcome === "failed") return `${title}: submitted, not solved. Earned ${earned}.`;
   return `Task complete: ${title}. Rewards: ${earned}.`;
 }
@@ -94,7 +94,7 @@ export function rewardNotice(a: TaskAttempt, challengePp?: number): string {
 /** The text of the notification for a finished work talk (it earned EP, no PP). */
 export function talkNotice(t: TalkDone): string {
   const rep = t.reputation === 0 ? "" : `, Reputation ${signed(t.reputation)}`;
-  return `Work talk done with ${t.name}. Rewards: ${String(t.ep)} EP${rep}.`;
+  return `Work talk done with ${t.name}. Rewards: +${String(t.ep)} EP${rep}.`;
 }
 
 /** The text of the notification when a meeting question moves Reputation. */
@@ -106,7 +106,7 @@ export function meetingAnswerNotice(change: number): string {
 export function meetingDoneNotice(d: MeetingDone): string {
   const head = d.attended ? "Meeting complete" : "Meeting left early";
   const moved = d.reputation === 0 ? "" : `, Reputation ${signed(d.reputation)}`;
-  const earned = `${String(d.ep)} EP, ${String(d.pp)} PP${moved}`;
+  const earned = `+${String(d.ep)} EP, ${signed(d.pp)} PP${moved}`;
   return `${head}: ${d.meeting.title}. Rewards: ${earned}.`;
 }
 
@@ -144,7 +144,7 @@ export function epicNotice(e: EpicDefinition): string {
   // An epic may only open a door: then there is no reward to name.
   const reward =
     e.reward && (e.reward.ep > 0 || e.reward.pp > 0)
-      ? ` Epic reward: ${String(e.reward.ep)} EP, ${String(e.reward.pp)} PP.`
+      ? ` Epic reward: +${String(e.reward.ep)} EP, ${signed(e.reward.pp)} PP.`
       : "";
   return `Epic complete: ${e.name}.${reward}`;
 }

@@ -45,6 +45,8 @@ export interface MapCommand {
   readonly title?: string;
   /** The destination floor is known to be locked (SCR-204), or a teleport cannot be used. */
   readonly disabled: boolean;
+  /** Why it is disabled. */
+  readonly why?: string | undefined;
 }
 
 /** The content of a popup. */
@@ -205,6 +207,7 @@ function teleportCommand(
     teleport: perk,
     ...(lock === undefined ? {} : { title: lock }),
     disabled: !has || wait > 0,
+    why: lock ?? (wait > 0 ? `Teleport is ready in ${String(wait)} min.` : undefined),
   };
 }
 
@@ -283,13 +286,15 @@ function command(
   via?: string,
 ): MapCommand {
   const away = floorId !== s.playerFloorId;
+  const access = away ? s.floorAccess(floorId) : undefined;
   return {
     id: label === undefined ? "go" : `floor:${floorId}`,
     label: label ?? (away ? `Go to ${floorName(s, floorId)}` : "Go here"),
     floorId,
     target,
     ...(via === undefined ? {} : { via }),
-    disabled: away && s.floorAccess(floorId)?.locked === true,
+    disabled: access?.locked === true,
+    why: access?.locked === true ? access.text : undefined,
   };
 }
 

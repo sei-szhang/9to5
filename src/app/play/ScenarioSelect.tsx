@@ -10,6 +10,7 @@ import {
   type ScenarioCard,
 } from "./scenario-cards";
 import "./scenario-select.css";
+import { off } from "../../ui";
 
 /** The picker's choice for "Random scenario". */
 export const RANDOM = "$random";
@@ -94,7 +95,7 @@ export function ScenarioSelect(props: {
         <button
           type="button"
           class="ui-button ui-button--primary"
-          disabled={locked}
+          {...off(locked && "Finish the scenario before it to unlock this one.")}
           onClick={start}
         >
           {locked ? "Locked" : startText(character)}

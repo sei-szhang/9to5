@@ -81,10 +81,10 @@ function autoScale(short: number): number {
 }
 
 /** The percentage "auto" means on a screen of this size. */
-export function autoUiScale(width: number, height: number): "90" | "100" | "115" {
+export function autoUiScale(width: number, height: number): "90" | "100" | "110" {
   const short = Math.min(width, height);
   if (short < 360) return "90";
-  return short >= 1300 ? "115" : "100";
+  return short >= 1300 ? "110" : "100";
 }
 
 /** {@link uiScaleStyle} for the current window, updated when it is resized or rotated. */

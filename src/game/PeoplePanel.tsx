@@ -67,10 +67,10 @@ function WalkThere(props: {
   const lock = props.run.perkLock("people-greeter");
   if (!walkTo || (!props.run.hasPerk("people-greeter") && lock === undefined)) return null;
   return (
-    <span title={lock}>
+    <span>
       <Button
         variant="secondary"
-        disabled={lock !== undefined}
+        why={lock}
         onClick={() => {
           props.onClose();
           walkTo(props.id);

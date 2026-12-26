@@ -15,6 +15,7 @@ import { boxMatrix, unitBox } from "../meshes";
 import { DOOR_KNOB_COLOR, knobGeometry } from "../door-knobs";
 import { WINDOW_COLORS } from "../windows";
 import { RendererState, type DoorBatch } from "./state";
+import { stepDoors } from "./door-steps";
 
 /** Seconds a door takes to swing or slide fully open or shut. */
 const DOOR_ANIMATE_S = 0.35;
@@ -133,14 +134,13 @@ export abstract class RendererDoors extends RendererState {
   }
 
   protected animateDoors(dt: number): void {
-    const step = dt > 0 ? dt / DOOR_ANIMATE_S : 1;
+    // Each door moves once a frame, then every part of it (leaf, knobs, glass) follows.
+    const moved = stepDoors(this.doorOpen, dt > 0 ? dt / DOOR_ANIMATE_S : 1);
+    if (moved.size === 0) return;
     for (const batch of this.doorBatches)
       batch.doors.forEach((d, i) => {
-        const s = this.doorOpen.get(d.door.id);
-        if (!s || s.now === s.target) return;
-        s.now =
-          s.target > s.now ? Math.min(s.target, s.now + step) : Math.max(s.target, s.now - step);
-        this.placeDoor(batch, i, s.now);
+        const open = moved.get(d.door.id);
+        if (open !== undefined) this.placeDoor(batch, i, open);
       });
   }
 }

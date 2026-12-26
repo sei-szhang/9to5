@@ -7,7 +7,7 @@ describe("restoreTab (Restore defaults)", () => {
     const s = defaultSettings();
     s.llm.endpoint = "http://example.test";
     s.graphics.quality = "low";
-    s.ui.scale = "115";
+    s.ui.scale = "110";
     s.game.speed = "fast";
     return s;
   };
@@ -24,7 +24,7 @@ describe("restoreTab (Restore defaults)", () => {
 
     const gfx = restoreTab(changed(), "graphics");
     expect(gfx.graphics).toEqual(defaultSettings().graphics);
-    expect(gfx.ui.scale).toBe("115");
+    expect(gfx.ui.scale).toBe("110");
     expect(restoreTab(changed(), "ui").ui).toEqual(defaultSettings().ui);
   });
 

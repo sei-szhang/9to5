@@ -167,7 +167,7 @@ function FloorPicker({
             <Button
               key={o.floorId}
               variant="primary"
-              disabled={o.floorId === choice.currentFloorId || o.locked !== undefined}
+              why={o.floorId === choice.currentFloorId ? "You are on this floor." : o.locked}
               onClick={() => {
                 onPick(o.floorId);
               }}

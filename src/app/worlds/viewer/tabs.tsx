@@ -1,6 +1,7 @@
 import { type JSX } from "preact";
 import { type Previewer } from "../previewers";
 import { type Section } from "./types";
+import { off } from "../../../ui";
 
 /** The Setup and Library switch in the header. */
 export function ScopeButtons(props: {
@@ -14,7 +15,7 @@ export function ScopeButtons(props: {
       <button
         type="button"
         class="ui-button ui-button--primary"
-        disabled={props.dirty === 0}
+        {...off(props.dirty === 0 && "No changes to save.")}
         onClick={props.onSave}
       >
         Save
@@ -22,7 +23,7 @@ export function ScopeButtons(props: {
       <button
         type="button"
         class="ui-button"
-        disabled={props.dirty === 0}
+        {...off(props.dirty === 0 && "No changes to discard.")}
         onClick={props.onDiscard}
       >
         Discard changes
@@ -74,8 +75,8 @@ export function Tabs<T extends string>(props: {
           type="button"
           role="tab"
           aria-selected={props.active === t.id}
-          disabled={t.disabled === true}
           title={t.hint ?? previewHint(t.previewer)}
+          {...off(t.disabled === true && (t.hint ?? "Not available now."))}
           class={`fp-tab${props.active === t.id ? " fp-tab--active" : ""}${t.missing ? " fp-tab--missing" : ""}${t.section ? ` scn-section--${t.section}` : ""}`}
           onClick={() => {
             props.onPick(t.id);

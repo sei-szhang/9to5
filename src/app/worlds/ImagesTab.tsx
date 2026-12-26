@@ -9,7 +9,7 @@ import {
   type ImageDef,
   type PictureEntry,
 } from "../../workweek";
-import { ZoomImage } from "../../ui";
+import { ZoomImage, off } from "../../ui";
 import { assetPathFor } from "./AssetsTab";
 
 const BANK_PATH = "lib/image-bank.json";
@@ -93,7 +93,7 @@ export function ImageBankPreview(props: {
         <button
           type="button"
           class="ui-button"
-          disabled={props.readOnly}
+          {...off(props.readOnly && "This world cannot be changed. Copy it first.")}
           onClick={() => {
             input.current?.click();
           }}

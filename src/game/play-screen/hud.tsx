@@ -10,8 +10,10 @@ import { CharacterHud } from "../CharacterHud";
 import { Tracker } from "../Tracker";
 import { type Loading, type PlayScreenProps, type PlayWorkWeek } from "./types";
 import { type useOverlayState } from "./overlays";
+import { off } from "../../ui";
 
 const MINIMAP_PX = 200;
+const LOADING = "The world is still loading.";
 
 /** Simple loading screen with a progress bar while a building is prepared (human feedback 10). */
 export function LoadingScreen(props: {
@@ -36,6 +38,16 @@ export function LoadingScreen(props: {
   );
 }
 
+/** Why each camera button is off, when it is. */
+function cameraButtons(ready: boolean, firstPerson: boolean, locked: boolean) {
+  const loading = !ready && LOADING;
+  return {
+    view: loading,
+    reset: loading || (locked && !firstPerson && "Unlock the camera to reset it."),
+    lock: loading || (firstPerson && "Not in first-person view."),
+  };
+}
+
 /** The corner block: the view buttons at the very top, then the minimap with its labels. */
 export function Corner(props: {
   readonly hud: HudState | undefined;
@@ -46,6 +58,7 @@ export function Corner(props: {
   const [firstPerson, setFirstPerson] = useState(false);
   const [locked, setLocked] = useState(false);
   const ready = props.hud !== undefined;
+  const why = cameraButtons(ready, firstPerson, locked);
   const onReset = (): void => {
     props.session.current?.resetCamera();
   };
@@ -65,20 +78,20 @@ export function Corner(props: {
         <IconButton
           label={firstPerson ? "Third-person view" : "First-person view"}
           pressed={firstPerson}
-          disabled={!ready}
+          why={why.view}
           onClick={onFirstPerson}
           path="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"
         />
         <IconButton
           label="Reset camera"
-          disabled={!ready}
+          why={why.reset}
           onClick={onReset}
           path="M4 12a8 8 0 1 1 3 6.2M4 19v-5h5"
         />
         <IconButton
           label={locked ? "Unlock camera" : "Lock camera behind the player"}
           pressed={locked}
-          disabled={!ready || firstPerson}
+          why={why.lock}
           onClick={() => {
             onLock(!locked);
           }}
@@ -161,7 +174,8 @@ function IconButton(props: {
   readonly path: string;
   readonly onClick: () => void;
   readonly pressed?: boolean;
-  readonly disabled?: boolean;
+  /** Why the button is off. */
+  readonly why?: string | false | undefined;
 }): JSX.Element {
   return (
     <button
@@ -170,7 +184,7 @@ function IconButton(props: {
       title={props.label}
       aria-label={props.label}
       aria-pressed={props.pressed}
-      disabled={props.disabled}
+      {...off(props.why)}
       onClick={props.onClick}
     >
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">

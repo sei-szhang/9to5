@@ -26,7 +26,7 @@ import {
   type Box,
   type ElementPlace,
 } from "./plan-geometry";
-import { MapLegend, type MapSymbol } from "../../ui";
+import { MapLegend, type MapSymbol, off } from "../../ui";
 import "./plans.css";
 
 /** What the legend under the floor drawing explains (FloorSvg's shapes). */
@@ -136,7 +136,9 @@ function Report(props: ViewProps & { check: PlanCheck; plan: Blueprint }): JSX.E
             <button
               type="button"
               class="ui-button ui-button--small"
-              disabled={box === undefined && selected === undefined}
+              {...off(
+                box === undefined && selected === undefined && "Already showing the whole floor.",
+              )}
               onClick={() => {
                 setBox(undefined);
                 setSelected(undefined);
@@ -283,7 +285,7 @@ export function BlueprintTest(props: {
       <button
         type="button"
         class="ui-button ui-button--primary"
-        disabled={!start}
+        {...off(!start && "Pick a start room first.")}
         onClick={() => {
           void test();
         }}

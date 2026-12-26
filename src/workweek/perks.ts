@@ -110,7 +110,7 @@ export const PERKS = {
     1,
     "⏳",
     "Grace Period",
-    "Task deadlines move 2 game hours later, but never past 17:00.",
+    "Task deadlines move 2 game hours later, but never past 5:00 PM.",
   ),
   "two-in-the-tank": perk("focus", 1, "🔋", "Two in the Tank", "Hold two Help charges."),
   "extra-seconds": perk(

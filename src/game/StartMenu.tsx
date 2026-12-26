@@ -1,6 +1,7 @@
 import { isKey } from "./keybindings";
 import type { JSX } from "preact";
 import { useEffect, useRef } from "preact/hooks";
+import { off } from "../ui";
 
 /**
  * One line of the in-game start menu (the Menu button, bottom left). Other windows plug in by
@@ -83,7 +84,7 @@ export function StartMenu(props: {
                 type="button"
                 role="menuitem"
                 class="play__start-item"
-                disabled={x.enabled === false}
+                {...off(x.enabled === false && "Not available in this world.")}
                 onClick={() => {
                   setOpen(false);
                   x.run();

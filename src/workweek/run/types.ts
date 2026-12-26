@@ -52,7 +52,7 @@ export interface MeetingState {
    * Answer to the invitation: none yet, accepted, declined, or deleted from the calendar. Only
    * accepted meetings are on the calendar (SCR-290).
    */
-  rsvp: "none" | "accepted" | "declined" | "removed";
+  rsvp: "none" | "accepted" | "declined";
   /** Week minute the meeting was accepted, and who it was accepted from. */
   acceptedAt?: number;
   acceptedFrom?: string;

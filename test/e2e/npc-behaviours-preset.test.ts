@@ -80,7 +80,7 @@ describe("Test: Reputation, Mira's gated task", () => {
   it("notifies the Reputation change with the work talk's EP", () => {
     const g = lower(1);
     expect(g?.notifications.map((n) => n.text)).toContainEqual(
-      expect.stringMatching(/^Work talk done with .*Rewards: 3 EP, Reputation -\d+\.$/),
+      expect.stringMatching(/^Work talk done with .*Rewards: \+3 EP, Reputation -\d+\.$/),
     );
   });
 });

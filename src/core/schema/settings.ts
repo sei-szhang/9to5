@@ -9,7 +9,18 @@ export const SETTINGS_SCHEMA_VERSION = 1;
 export const GRAPHICS_QUALITIES = ["low", "medium", "high"] as const;
 
 /** Play-screen UI scale choices: automatic, or a fixed percentage (SCR-250). */
-export const UI_SCALES = ["auto", "80", "90", "100", "115", "130"] as const;
+export const UI_SCALES = [
+  "auto",
+  "60",
+  "70",
+  "80",
+  "90",
+  "100",
+  "110",
+  "120",
+  "130",
+  "140",
+] as const;
 
 /**
  * Parts of the Play screen with a UI scale of their own (SCR-1462). "auto" follows the master
@@ -25,7 +36,8 @@ export const UI_AREAS = [
 /** One of {@link UI_AREAS}. */
 export type UiArea = (typeof UI_AREAS)[number];
 
-const areaScale = z.enum(UI_SCALES).default("auto");
+// A size no longer offered falls back, rather than losing every other setting.
+const areaScale = z.enum(UI_SCALES).default("auto").catch("auto");
 
 /**
  * How fast a run plays (SCR-1110): the clock and everything that moves in the office run at this
@@ -108,7 +120,7 @@ export const settingsSchema = z.object({
   ui: z
     .object({
       /** The master scale (SCR-250). */
-      scale: z.enum(UI_SCALES).default("100"),
+      scale: z.enum(UI_SCALES).default("100").catch("100"),
       areas: z
         .object({
           topLeft: areaScale,

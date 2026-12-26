@@ -218,11 +218,6 @@ a.ui-button {
 .lobby__github {
   display: grid;
   justify-items: center;
-  gap: var(--space-1);
-  color: var(--color-ink-muted);
-  font-size: var(--text-xs);
-  text-align: center;
-  overflow-wrap: anywhere;
 }
 .lobby__qr {
   width: 6.5rem;
@@ -239,7 +234,7 @@ a.ui-button {
 /* Phones: the screens outside Play, their dialogs and notices follow the UI scale (SCR-861). The
    Play screen scales its own parts (game/compact.css). */
 @media (max-width: 40rem), (max-height: 30rem) {
-  .app--scaled > .app-header,
+  .app > .app-header,
   .app--scaled .app-main > :is(.screen, .lobby),
   .app--scaled .ui-status-area,
   .app--scaled .ui-modal {
@@ -276,12 +271,10 @@ a.ui-button {
     width: 4.5rem;
     height: 4.5rem;
   }
-  .lobby .lobby__github {
-    max-width: 8rem;
-  }
   /* One set of text sizes, closer together: small text stays readable at the phone's zoom and
      headings are not oversized (SCR-961). */
-  .app--scaled {
+  .app--scaled,
+  .app > .app-header {
     --text-xs: 0.85rem;
     --text-sm: 0.95rem;
     --text-lg: 1.15rem;
@@ -390,8 +383,9 @@ a.ui-button {
   width: 1.1rem;
   height: 1.1rem;
 }
-/* On a narrow screen the player sits under the page instead of over the GitHub link. */
-@media (max-width: 40rem), (max-height: 30rem) {
+/* On a narrow screen the player sits under the page instead of over the GitHub link, and on any
+   touch screen, where a scrolling status bar would cover a floating one (SCR-1733). */
+@media (max-width: 40rem), (max-height: 30rem), (hover: none) and (pointer: coarse) {
   .mini-player {
     position: static;
     align-self: flex-end;

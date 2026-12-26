@@ -543,10 +543,17 @@ function FormActions(props: {
 }): JSX.Element {
   return (
     <div class="form-actions" hidden={props.hidden}>
-      <Button type="submit" variant="primary" busy={props.saving} disabled={!props.saveable}>
+      <Button
+        type="submit"
+        variant="primary"
+        busy={props.saving}
+        why={
+          !props.saveable && (props.dirty ? "Fix the marked fields first." : "No changes to save.")
+        }
+      >
         Save settings
       </Button>
-      <Button disabled={!props.dirty} onClick={props.onDiscard}>
+      <Button why={!props.dirty && "No changes to discard."} onClick={props.onDiscard}>
         Discard changes
       </Button>
       <Button onClick={props.onRestore}>Restore defaults</Button>
@@ -599,7 +606,7 @@ function DataSection({ services }: { readonly services: AppServices }): JSX.Elem
       <div class="button-row">
         <HoldButton
           class="ui-button ui-button--danger"
-          disabled={all.length === 0}
+          why={all.length === 0 && "Nothing is stored."}
           onHold={() => void reset(all)}
         >
           Reset everything
@@ -628,7 +635,7 @@ function DataTable(props: {
             <td>
               <HoldButton
                 class="ui-button ui-button--secondary"
-                disabled={e.count === 0}
+                why={e.count === 0 && "Nothing is stored."}
                 onHold={() => {
                   props.onReset(e.id);
                 }}

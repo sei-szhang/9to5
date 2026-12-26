@@ -71,7 +71,7 @@ export function ObjectivesPopup(props: {
         <h2>{props.title}</h2>
         <p class="intro__day">{props.day}</p>
         <ObjectiveList report={props.report} view="asked" />
-        <p class="intro__hint">Miss them and the run ends at 17:00.</p>
+        <p class="intro__hint">Miss them and the run ends at 5:00 PM.</p>
         <div class="play__pause-actions">
           <Button variant="primary" onClick={props.onClose}>
             Start the day <kbd>Esc</kbd>

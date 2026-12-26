@@ -2,6 +2,7 @@ import type { JSX } from "preact";
 import { useRef, useState } from "preact/hooks";
 import { dirOf, glbProblem, glbVariants } from "../../workweek";
 import { GlbPreview } from "./GlbPreview";
+import { off } from "../../ui";
 
 const DEFAULT_DIR = "lib/assets/";
 
@@ -54,7 +55,7 @@ function AddGlb(props: {
       <button
         type="button"
         class="ui-button"
-        disabled={props.disabled}
+        {...off(props.disabled && "This world cannot be changed. Copy it first.")}
         onClick={() => {
           input.current?.click();
         }}

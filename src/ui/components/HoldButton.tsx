@@ -1,5 +1,6 @@
 import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
+import { off } from "../why";
 
 /** How long a {@link HoldButton} has to be held. */
 export const HOLD_MS = 1000;
@@ -70,18 +71,24 @@ export function HoldButton(props: {
   readonly onHold: () => void;
   readonly class?: string;
   readonly disabled?: boolean;
+  /** Why the button is off: it shows grayed, and says so when pressed. */
+  readonly why?: string | false | undefined;
   readonly "aria-label"?: string;
   readonly children: ComponentChildren;
 }): JSX.Element {
-  const { progress, early, start, release } = useHold(props.onHold, props.disabled === true);
+  const { progress, early, start, release } = useHold(
+    props.onHold,
+    Boolean(props.why) || props.disabled === true,
+  );
   return (
     <button
       type="button"
       class={`ui-hold ${props.class ?? "ui-button"}`}
-      disabled={props.disabled}
+      disabled={!props.why && props.disabled}
       aria-label={props["aria-label"]}
       aria-description="Hold for 1 second"
       title="Hold for 1 second"
+      {...off(props.why)}
       data-holding={progress > 0 ? "true" : undefined}
       onPointerDown={(e) => {
         if (e.button === 0) start();
@@ -100,7 +107,8 @@ export function HoldButton(props: {
         if (out) release();
       }}
       onKeyDown={(e) => {
-        if (!isHoldKey(e.key)) return;
+        // An off button lets the key become a click, which shows why.
+        if (!isHoldKey(e.key) || props.why) return;
         e.preventDefault();
         e.stopPropagation();
         if (!e.repeat) start();

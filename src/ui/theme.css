@@ -1,4 +1,9 @@
 /* 9to5 design tokens (NFR-UX-01). Light/dark follow the OS setting. No web fonts (NFR-OFFL-01). */
+/* A double tap never zooms the page (SCR-1733); pinching still does. */
+html {
+  touch-action: manipulation;
+}
+
 :root {
   color-scheme: light dark;
 

@@ -73,7 +73,7 @@
   max-width: 100%;
 }
 /* A day popup that has to scroll keeps its button in view. */
-.play .play__dialog.intro .play__pause-actions {
+.play .play__dialog:is(.intro, .scorecard) .play__pause-actions {
   position: sticky;
   bottom: calc(-1 * var(--dialog-pad, 0px));
   margin-bottom: calc(-1 * var(--dialog-pad, 0px));
@@ -272,7 +272,8 @@
   }
   .chatwin {
     left: var(--space-2);
-    bottom: 6rem;
+    /* Just above the Menu button (SCR-1733). */
+    bottom: calc(var(--space-2) + 1.75rem + var(--space-1));
     width: min(26rem, calc(100% - 2 * var(--space-2)));
     height: min(12rem, 35%);
   }
@@ -439,6 +440,13 @@
   }
   .play .ww-table td:nth-of-type(4)::before {
     content: "PP ";
+  }
+}
+
+/* A sideways phone: the clock bar, and what stands over it, is in the middle (SCR-1733). */
+@media (max-height: 30rem) and (orientation: landscape) {
+  .play {
+    --clock-left: max(5.5rem * var(--ui-bl, 1) / var(--ui-bc, 1), calc(50% - 7rem));
   }
 }
 

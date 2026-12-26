@@ -1,0 +1,59 @@
+{
+  "format": "9to5-collectibles",
+  "version": 1,
+  "simplename": "Collectibles",
+  "id": "style-gallery-collectibles",
+  "sets": [
+    {
+      "id": "old-toy",
+      "name": "The broken toy",
+      "items": [
+        {
+          "id": "brass-gear",
+          "name": "Brass gear",
+          "hint": "On display.",
+          "flavor": "It still smells faintly of toast.",
+          "imageId": "toy-gear",
+          "floorId": "f1-floor",
+          "spaceId": "f1-office",
+          "atPct": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "windup-key",
+          "name": "Wind-up key",
+          "hint": "On display.",
+          "flavor": "Someone wound it one turn too far.",
+          "imageId": "toy-key",
+          "floorId": "f1-floor",
+          "spaceId": "f1-kitchen",
+          "atPct": [
+            20,
+            80
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lost-things",
+      "name": "Lost property",
+      "items": [
+        {
+          "id": "lost-mug",
+          "name": "Lost mug",
+          "hint": "On display.",
+          "flavor": "Says WORLD'S OKAYEST BOSS.",
+          "imageId": "toy-mug",
+          "floorId": "f1-floor",
+          "spaceId": "f1-mail",
+          "atPct": [
+            50,
+            50
+          ]
+        }
+      ]
+    }
+  ]
+}

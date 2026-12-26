@@ -1,0 +1,28 @@
+{
+  "format": "9to5-task-bank",
+  "version": 1,
+  "simplename": "Tasks",
+  "id": "style-gallery-tasks",
+  "tasks": [
+    {
+      "id": "look-around",
+      "title": "Look around",
+      "description": "Answer one question.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "fixed",
+          "questionIds": [
+            "sprint-goal-purpose"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "format": "9to5-decoration-bank",
+  "version": 2,
+  "simplename": "Decor",
+  "id": "style-gallery-decor",
+  "presets": [
+    {
+      "id": "neutral",
+      "label": "Neutral",
+      "floorColor": "#8C8C8C",
+      "wallColor": "#FFFFFF"
+    },
+    {
+      "id": "office",
+      "label": "Office",
+      "floorColor": "#9C7B5B",
+      "wallColor": "#F1E3D0"
+    },
+    {
+      "id": "conference",
+      "label": "Conference",
+      "floorColor": "#4F6275",
+      "wallColor": "#DCE8F4"
+    },
+    {
+      "id": "kitchen",
+      "label": "Kitchen",
+      "floorColor": "#C9B27C",
+      "wallColor": "#FBF1E2"
+    },
+    {
+      "id": "restroom",
+      "label": "Restroom",
+      "floorColor": "#7FA8A4",
+      "wallColor": "#E8F3F1"
+    },
+    {
+      "id": "lobby",
+      "label": "Lobby",
+      "floorColor": "#B9AE9C",
+      "wallColor": "#EFEAE0"
+    },
+    {
+      "id": "storage",
+      "label": "Storage",
+      "floorColor": "#6B5E52",
+      "wallColor": "#D9CFC2"
+    },
+    {
+      "id": "mail",
+      "label": "Mail",
+      "floorColor": "#8A6E8F",
+      "wallColor": "#EFE4F1"
+    },
+    {
+      "id": "server",
+      "label": "Server",
+      "floorColor": "#3E444B",
+      "wallColor": "#AEB7C2"
+    },
+    {
+      "id": "copy",
+      "label": "Copy",
+      "floorColor": "#5F8560",
+      "wallColor": "#E4F0DC"
+    },
+    {
+      "id": "lounge",
+      "label": "Lounge",
+      "floorColor": "#A65D4E",
+      "wallColor": "#F6DDD3"
+    }
+  ]
+}

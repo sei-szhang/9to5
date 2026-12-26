@@ -1,0 +1,310 @@
+{
+  "format": "9to5-setup",
+  "version": 3,
+  "simplename": "NPCs",
+  "id": "style-gallery-setup",
+  "buildingId": "fb-style-gallery",
+  "npcPlacements": [
+    {
+      "id": "devon-here",
+      "personId": "devon",
+      "floorId": "f1-floor",
+      "spaceId": "f1-showroom",
+      "at": [
+        8,
+        6.5
+      ],
+      "ambientPoolId": "office-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "conversation",
+            "ep": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "mira-here",
+      "personId": "mira",
+      "floorId": "f1-floor",
+      "spaceId": "f1-showroom",
+      "at": [
+        9.5,
+        6.5
+      ],
+      "ambientPoolId": "office-ambient",
+      "days": [
+        {
+          "day": "mon"
+        }
+      ]
+    },
+    {
+      "id": "omar-here",
+      "personId": "omar",
+      "floorId": "f1-floor",
+      "spaceId": "f1-showroom",
+      "at": [
+        13,
+        6.5
+      ],
+      "ambientPoolId": "office-ambient",
+      "days": [
+        {
+          "day": "mon"
+        }
+      ]
+    },
+    {
+      "id": "lena-here",
+      "personId": "lena",
+      "floorId": "f1-floor",
+      "spaceId": "f1-showroom",
+      "at": [
+        14.5,
+        6.5
+      ],
+      "ambientPoolId": "office-ambient",
+      "days": [
+        {
+          "day": "mon"
+        }
+      ]
+    },
+    {
+      "id": "kofi-here",
+      "personId": "kofi",
+      "floorId": "f1-floor",
+      "spaceId": "f1-showroom",
+      "at": [
+        16,
+        6.5
+      ],
+      "ambientPoolId": "office-ambient",
+      "days": [
+        {
+          "day": "mon"
+        }
+      ]
+    },
+    {
+      "id": "ines-here",
+      "personId": "ines",
+      "floorId": "f1-floor",
+      "spaceId": "f1-showroom",
+      "at": [
+        17.5,
+        6.5
+      ],
+      "ambientPoolId": "office-ambient",
+      "days": [
+        {
+          "day": "mon"
+        }
+      ]
+    },
+    {
+      "id": "pavel-here",
+      "personId": "pavel",
+      "floorId": "f2-floor",
+      "spaceId": "f2-lounge",
+      "at": [
+        12,
+        6
+      ],
+      "ambientPoolId": "office-ambient",
+      "days": [
+        {
+          "day": "mon"
+        }
+      ]
+    }
+  ],
+  "roomBindings": [],
+  "personBindings": [],
+  "objectBindings": [],
+  "objectTasks": [
+    {
+      "placementId": "obj-copier-jam",
+      "name": "Jammed copier",
+      "lines": [
+        "On display."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "copier-jam"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 1
+        }
+      ]
+    },
+    {
+      "placementId": "obj-sudoku",
+      "name": "Sudoku board",
+      "lines": [
+        "On display."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 1
+        }
+      ]
+    },
+    {
+      "placementId": "obj-inbox-sort",
+      "name": "Mail trays",
+      "lines": [
+        "On display."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "inbox-sort"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 1
+        }
+      ]
+    },
+    {
+      "placementId": "obj-cable-connect",
+      "name": "Server rack",
+      "lines": [
+        "On display."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "cable-connect"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 1
+        }
+      ]
+    },
+    {
+      "placementId": "obj-stapler-timing",
+      "name": "Giant stapler",
+      "lines": [
+        "On display."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 1
+        }
+      ]
+    },
+    {
+      "placementId": "obj-spreadsheet-sum",
+      "name": "Calculator stand",
+      "lines": [
+        "On display."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "spreadsheet-sum"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 1
+        }
+      ]
+    },
+    {
+      "placementId": "obj-meeting-memory",
+      "name": "Photo board",
+      "lines": [
+        "On display."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "meeting-memory"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 1
+        }
+      ]
+    },
+    {
+      "placementId": "obj-coffee-run",
+      "name": "Coffee station",
+      "lines": [
+        "On display."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "coffee-run"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 1
+        }
+      ]
+    },
+    {
+      "placementId": "obj-spot-the-typo",
+      "name": "Typewriter",
+      "lines": [
+        "On display."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "spot-the-typo"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 1
+        }
+      ]
+    },
+    {
+      "placementId": "obj-calendar-tetris",
+      "name": "Wall planner",
+      "lines": [
+        "On display."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "calendar-tetris"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 1
+        }
+      ]
+    }
+  ]
+}

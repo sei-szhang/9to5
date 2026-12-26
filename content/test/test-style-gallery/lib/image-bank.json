@@ -1,0 +1,58 @@
+{
+  "format": "9to5-image-bank",
+  "version": 1,
+  "simplename": "Images",
+  "id": "fst-images",
+  "images": [
+    {
+      "id": "company-logo",
+      "label": "Company logo",
+      "file": "images/company-logo.svg"
+    },
+    {
+      "id": "sales-chart",
+      "label": "Sales chart (PNG)",
+      "file": "images/sales-chart.png"
+    },
+    {
+      "id": "quiet-poster",
+      "label": "Quiet hours poster",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 140'><rect width='200' height='140' fill='#F4EBD9'/><text x='100' y='40' font-family='sans-serif' font-size='22' font-weight='700' text-anchor='middle' fill='#C46A39'>QUIET HOURS</text><path d='M40 100h120M40 116h80' stroke='#2F3E46' stroke-width='8'/><circle cx='100' cy='68' r='16' fill='#4E8F5A'/></svg>"
+    },
+    {
+      "id": "week-board",
+      "label": "Planning whiteboard",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'><rect width='200' height='120' fill='#FFFFFF' stroke='#8D99AE' stroke-width='8'/><path d='M20 90L60 62L100 72L140 38L180 24' stroke='#C0392B' stroke-width='5' fill='none'/><text x='24' y='30' font-family='sans-serif' font-size='18' fill='#14213D'>Week 1 plan</text></svg>"
+    },
+    {
+      "id": "team-photo",
+      "label": "Team offsite photo",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 140'><rect width='200' height='140' fill='#9CCBE8'/><path d='M0 140L60 60L100 110L140 50L200 140Z' fill='#3D6B4F'/><circle cx='160' cy='32' r='16' fill='#FFF3B0'/></svg>"
+    },
+    {
+      "id": "round-rug",
+      "label": "Round rug",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><circle cx='100' cy='100' r='98' fill='#C46A39'/><circle cx='100' cy='100' r='70' fill='#F4EBD9'/><circle cx='100' cy='100' r='40' fill='#14213D'/></svg>"
+    },
+    {
+      "id": "floor-arrow",
+      "label": "Painted arrow",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'><path d='M10 30h130V5l55 45-55 45V70H10Z' fill='#FFC21C' stroke='#14213D' stroke-width='6'/></svg>"
+    },
+    {
+      "id": "toy-gear",
+      "label": "Brass gear",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='17' fill='#E0A526' stroke='#8A5A00' stroke-width='9' stroke-dasharray='8 5'/><circle cx='32' cy='32' r='7' fill='#8A5A00'/></svg>"
+    },
+    {
+      "id": "toy-key",
+      "label": "Wind-up key",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='20' cy='32' r='12' fill='none' stroke='#C46A39' stroke-width='8'/><path d='M32 32h26M48 32v12M57 32v9' stroke='#C46A39' stroke-width='7' fill='none'/></svg>"
+    },
+    {
+      "id": "toy-mug",
+      "label": "Lost mug",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M14 18h28v26a10 10 0 0 1-10 10h-8a10 10 0 0 1-10-10z' fill='#3D7EAA'/><path d='M42 24h5a9 9 0 0 1 0 18h-5' fill='none' stroke='#3D7EAA' stroke-width='6'/></svg>"
+    }
+  ]
+}

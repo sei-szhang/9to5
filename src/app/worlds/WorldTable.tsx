@@ -26,13 +26,13 @@ const COUNTED: readonly { readonly id: CountGroup; readonly label: string }[] = 
 /**
  * Table of worlds (human feedback 13, 14): Blueprint, Manifest and Library (SCR-320, SCR-470).
  * The World Inspector ends a row in the two sizes and one actions cell; with `lobby` (the Play
- * lobby) it ends in PP Record, EP, Perks and Play cells, and shows the world's parts only when
+ * lobby) it ends in Completion, EP, Perks and Play cells, and shows the world's parts only when
  * `detailed`.
  */
 export function WorldTable(props: {
   readonly rows: readonly WorldSummary[];
   readonly actions?: (row: WorldSummary) => JSX.Element | null;
-  /** Renders a row's last four cells: PP Record, EP, Perks and Play. */
+  /** Renders a row's last four cells: Completion, EP, Perks and Play. */
   readonly lobby?: (row: WorldSummary) => JSX.Element;
   /** The lobby's extra columns: source, storage, floors, days and the world's parts. */
   readonly detailed?: boolean;
@@ -169,7 +169,7 @@ function LastHeads(props: { readonly lobby: boolean }): JSX.Element {
     return (
       <>
         <th scope="col" class="scn-num">
-          PP Record
+          Completion
         </th>
         <th scope="col" class="scn-num">
           EP

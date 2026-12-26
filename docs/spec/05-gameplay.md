@@ -107,6 +107,23 @@ added. The results show earned, already banked and added. EP is spent on [perks]
 perks are on, the pool (spent and unspent together) holds at most the price of every offered perk;
 EP past that counts in the run but is not banked, and the day's results say the pool is full.
 
+### Completion
+
+**Completion** shows how much of the PP there is has been earned. A scenario's **max** is every PP
+its tasks and epics can pay, plus the scenario's starting Reputation, times the highest PP
+multiplier of its endings. Every offer counts (email, person and meeting; of the meetings a day
+draws from, those that pay the most). A Challenge pays by the right answer and adds neither
+Reputation nor a multiplier: its max is one per question (or solved game) of all its tasks. Perks
+and the character's adjustments do not change the max.
+
+A scenario's percent is its best PP over its max, rounded down and never above 100; the best PP
+itself is kept and shown as earned. A world's percent is the best PP of all its scenarios, each
+capped at its max, over the sum of their max, so a surplus in one does not cover another and an
+unplayed or locked scenario counts as 0. The max is never shown.
+
+**Why it works this way.** A best PP alone does not say whether there is more to find. Reputation
+gained above the start is slack, so 100 % does not ask for every last point.
+
 ### Perks
 
 A scenario's Perks element (doc 04) turns perks on and lists them. A perk is enabled with banked EP

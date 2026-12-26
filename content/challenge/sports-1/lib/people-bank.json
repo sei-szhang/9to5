@@ -1,0 +1,554 @@
+{
+  "format": "9to5-people-bank",
+  "version": 1,
+  "simplename": "People",
+  "id": "sports-1-people",
+  "personalities": [
+    {
+      "id": "regular",
+      "label": "Regular",
+      "capitals": []
+    }
+  ],
+  "people": [
+    {
+      "id": "tess",
+      "name": "Tess Marlow",
+      "title": "Warm-up coach",
+      "personalityId": "regular",
+      "person": {
+        "top": "hoodie",
+        "height": "short",
+        "size": "medium",
+        "skinColor": "#8d5524",
+        "clothingColor": "#C46A39",
+        "hair": true,
+        "hairColor": "#2b1b12"
+      }
+    },
+    {
+      "id": "bo",
+      "name": "Bo Ferris",
+      "title": "Court regular",
+      "personalityId": "regular",
+      "person": {
+        "top": "t-shirt",
+        "height": "tall",
+        "size": "medium",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#4C78B8",
+        "hair": true,
+        "hairColor": "#6b3e26"
+      }
+    },
+    {
+      "id": "ines",
+      "name": "Ines Calder",
+      "title": "Pool lifeguard",
+      "personalityId": "regular",
+      "person": {
+        "top": "hoodie",
+        "height": "medium",
+        "size": "small",
+        "skinColor": "#c68642",
+        "clothingColor": "#4F7F4A",
+        "hair": true,
+        "hairColor": "#2b1b12"
+      }
+    },
+    {
+      "id": "duke",
+      "name": "Duke Winslow",
+      "title": "Snow reporter",
+      "personalityId": "regular",
+      "person": {
+        "top": "hoodie",
+        "height": "short",
+        "size": "medium",
+        "skinColor": "#c68642",
+        "clothingColor": "#7A4FA3",
+        "hair": true,
+        "hairColor": "#6b3e26"
+      }
+    },
+    {
+      "id": "hana",
+      "name": "Hana Reyes",
+      "title": "Gym keeper",
+      "personalityId": "regular",
+      "person": {
+        "top": "t-shirt",
+        "height": "medium",
+        "size": "large",
+        "skinColor": "#8d5524",
+        "clothingColor": "#B83B3B",
+        "hair": true,
+        "hairColor": "#1a1a1a"
+      }
+    },
+    {
+      "id": "otto",
+      "name": "Otto Brand",
+      "title": "Range marshal",
+      "personalityId": "regular",
+      "person": {
+        "top": "long-shirt",
+        "height": "tall",
+        "size": "small",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#2F6F8F",
+        "hair": true,
+        "hairColor": "#d9b36c"
+      }
+    },
+    {
+      "id": "lu",
+      "name": "Lu Mbeki",
+      "title": "World traveller",
+      "personalityId": "regular",
+      "person": {
+        "top": "hoodie",
+        "height": "medium",
+        "size": "medium",
+        "skinColor": "#e0ac69",
+        "clothingColor": "#8A6D2F",
+        "hair": true,
+        "hairColor": "#2b1b12"
+      }
+    },
+    {
+      "id": "gwen",
+      "name": "Gwen Ashby",
+      "title": "Track timer",
+      "personalityId": "regular",
+      "person": {
+        "top": "t-shirt",
+        "height": "tall",
+        "size": "large",
+        "skinColor": "#5c3a21",
+        "clothingColor": "#5C6470",
+        "hair": true,
+        "hairColor": "#a0522d"
+      }
+    },
+    {
+      "id": "ezra",
+      "name": "Ezra Holt",
+      "title": "Master of the arena",
+      "personalityId": "regular",
+      "person": {
+        "top": "suit",
+        "height": "tall",
+        "size": "large",
+        "skinColor": "#c68642",
+        "clothingColor": "#C46A39",
+        "hair": false
+      }
+    },
+    {
+      "id": "priya",
+      "name": "Priya Nandal",
+      "title": "Medal counter",
+      "personalityId": "regular",
+      "person": {
+        "top": "long-shirt",
+        "height": "medium",
+        "size": "large",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#7A4FA3",
+        "hair": true,
+        "hairColor": "#a0522d"
+      }
+    },
+    {
+      "id": "sven",
+      "name": "Sven Okoro",
+      "title": "Winter fan",
+      "personalityId": "regular",
+      "person": {
+        "top": "hoodie",
+        "height": "short",
+        "size": "small",
+        "skinColor": "#c68642",
+        "clothingColor": "#B83B3B",
+        "hair": true,
+        "hairColor": "#1a1a1a"
+      }
+    },
+    {
+      "id": "carla",
+      "name": "Carla Finch",
+      "title": "Club secretary",
+      "personalityId": "regular",
+      "person": {
+        "top": "long-shirt",
+        "height": "medium",
+        "size": "medium",
+        "skinColor": "#f1c27d",
+        "clothingColor": "#2F6F8F",
+        "hair": true,
+        "hairColor": "#8b2f1c"
+      }
+    },
+    {
+      "id": "mateo",
+      "name": "Mateo Grant",
+      "title": "Bench captain",
+      "personalityId": "regular",
+      "person": {
+        "top": "long-shirt",
+        "height": "short",
+        "size": "small",
+        "skinColor": "#f1c27d",
+        "clothingColor": "#8A6D2F",
+        "hair": true,
+        "hairColor": "#8b2f1c"
+      }
+    },
+    {
+      "id": "dee",
+      "name": "Dee Lawson",
+      "title": "Hoops historian",
+      "personalityId": "regular",
+      "person": {
+        "top": "hoodie",
+        "height": "tall",
+        "size": "medium",
+        "skinColor": "#c68642",
+        "clothingColor": "#5C6470",
+        "hair": true,
+        "hairColor": "#8a8a8a"
+      }
+    },
+    {
+      "id": "ravi",
+      "name": "Ravi Stone",
+      "title": "Scorebook keeper",
+      "personalityId": "regular",
+      "person": {
+        "top": "t-shirt",
+        "height": "short",
+        "size": "large",
+        "skinColor": "#8d5524",
+        "clothingColor": "#C46A39",
+        "hair": false,
+        "hairColor": "#6b3e26"
+      }
+    },
+    {
+      "id": "molly",
+      "name": "Molly Quaid",
+      "title": "Scarf collector",
+      "personalityId": "regular",
+      "person": {
+        "top": "long-shirt",
+        "height": "medium",
+        "size": "small",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#4C78B8",
+        "hair": true,
+        "hairColor": "#1a1a1a"
+      }
+    },
+    {
+      "id": "ken",
+      "name": "Ken Arbor",
+      "title": "Pit crew",
+      "personalityId": "regular",
+      "person": {
+        "top": "hoodie",
+        "height": "short",
+        "size": "medium",
+        "skinColor": "#e0ac69",
+        "clothingColor": "#4F7F4A",
+        "hair": true,
+        "hairColor": "#d9b36c"
+      }
+    },
+    {
+      "id": "nadia",
+      "name": "Nadia Ferrant",
+      "title": "Master of the hall",
+      "personalityId": "regular",
+      "person": {
+        "top": "suit",
+        "height": "tall",
+        "size": "medium",
+        "skinColor": "#f1c27d",
+        "clothingColor": "#7A4FA3",
+        "hair": true,
+        "hairColor": "#cccccc"
+      }
+    },
+    {
+      "id": "alec",
+      "name": "Alec Munro",
+      "title": "Rulebook reader",
+      "personalityId": "regular",
+      "person": {
+        "top": "long-shirt",
+        "height": "medium",
+        "size": "small",
+        "skinColor": "#f1c27d",
+        "clothingColor": "#8A6D2F",
+        "hair": true,
+        "hairColor": "#d9b45a"
+      }
+    },
+    {
+      "id": "june",
+      "name": "June Sato",
+      "title": "Line judge",
+      "personalityId": "regular",
+      "person": {
+        "top": "t-shirt",
+        "height": "medium",
+        "size": "medium",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#5C6470",
+        "hair": true,
+        "hairColor": "#111111"
+      }
+    },
+    {
+      "id": "pavel",
+      "name": "Pavel Orr",
+      "title": "Pitch measurer",
+      "personalityId": "regular",
+      "person": {
+        "top": "t-shirt",
+        "height": "tall",
+        "size": "large",
+        "skinColor": "#8d5524",
+        "clothingColor": "#C46A39",
+        "hair": true,
+        "hairColor": "#111111"
+      }
+    },
+    {
+      "id": "rosa",
+      "name": "Rosa Ilunga",
+      "title": "Assistant referee",
+      "personalityId": "regular",
+      "person": {
+        "top": "t-shirt",
+        "height": "medium",
+        "size": "large",
+        "skinColor": "#5c3a21",
+        "clothingColor": "#4C78B8",
+        "hair": true,
+        "hairColor": "#2b1b12"
+      }
+    },
+    {
+      "id": "felix",
+      "name": "Felix Dunne",
+      "title": "Scorecard judge",
+      "personalityId": "regular",
+      "person": {
+        "top": "long-shirt",
+        "height": "tall",
+        "size": "small",
+        "skinColor": "#f1c27d",
+        "clothingColor": "#4F7F4A",
+        "hair": true,
+        "hairColor": "#a0522d"
+      }
+    },
+    {
+      "id": "amara",
+      "name": "Amara Cole",
+      "title": "Stopwatch keeper",
+      "personalityId": "regular",
+      "person": {
+        "top": "hoodie",
+        "height": "medium",
+        "size": "medium",
+        "skinColor": "#c68642",
+        "clothingColor": "#7A4FA3",
+        "hair": true,
+        "hairColor": "#8b2f1c"
+      }
+    },
+    {
+      "id": "hugo",
+      "name": "Hugo Lind",
+      "title": "Clubhouse marker",
+      "personalityId": "regular",
+      "person": {
+        "top": "t-shirt",
+        "height": "tall",
+        "size": "large",
+        "skinColor": "#8d5524",
+        "clothingColor": "#B83B3B",
+        "hair": true,
+        "hairColor": "#8a8a8a"
+      }
+    },
+    {
+      "id": "bea",
+      "name": "Bea Winters",
+      "title": "Statistician",
+      "personalityId": "regular",
+      "person": {
+        "top": "long-shirt",
+        "height": "short",
+        "size": "small",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#2F6F8F",
+        "hair": true,
+        "hairColor": "#6b3e26"
+      }
+    },
+    {
+      "id": "cyrus",
+      "name": "Cyrus Vance",
+      "title": "Master of the booth",
+      "personalityId": "regular",
+      "person": {
+        "top": "dress",
+        "height": "tall",
+        "size": "medium",
+        "skinColor": "#8d5524",
+        "clothingColor": "#8A6D2F",
+        "hair": true,
+        "hairColor": "#3b2a1a"
+      }
+    },
+    {
+      "id": "ollie",
+      "name": "Ollie Parks",
+      "title": "Ball boy",
+      "personalityId": "regular",
+      "person": {
+        "top": "dress",
+        "height": "short",
+        "size": "small",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#4C78B8",
+        "hair": true,
+        "hairColor": "#1a1a1a"
+      }
+    },
+    {
+      "id": "wen",
+      "name": "Wen Liu",
+      "title": "Kit fitter",
+      "personalityId": "regular",
+      "person": {
+        "top": "long-shirt",
+        "height": "medium",
+        "size": "medium",
+        "skinColor": "#c68642",
+        "clothingColor": "#4F7F4A",
+        "hair": true,
+        "hairColor": "#6b3e26"
+      }
+    },
+    {
+      "id": "ida",
+      "name": "Ida Romero",
+      "title": "Shoe rack keeper",
+      "personalityId": "regular",
+      "person": {
+        "top": "suit",
+        "height": "tall",
+        "size": "medium",
+        "skinColor": "#e0ac69",
+        "clothingColor": "#7A4FA3",
+        "hair": true,
+        "hairColor": "#3b2a1a"
+      }
+    },
+    {
+      "id": "jonah",
+      "name": "Jonah Frey",
+      "title": "Ski tuner",
+      "personalityId": "regular",
+      "person": {
+        "top": "hoodie",
+        "height": "tall",
+        "size": "medium",
+        "skinColor": "#e0ac69",
+        "clothingColor": "#B83B3B",
+        "hair": true,
+        "hairColor": "#1a1a1a"
+      }
+    },
+    {
+      "id": "sadie",
+      "name": "Sadie Kwan",
+      "title": "Boat shed hand",
+      "personalityId": "regular",
+      "person": {
+        "top": "t-shirt",
+        "height": "short",
+        "size": "large",
+        "skinColor": "#5c3a21",
+        "clothingColor": "#2F6F8F",
+        "hair": false,
+        "hairColor": "#d9b36c"
+      }
+    },
+    {
+      "id": "marco",
+      "name": "Marco Bell",
+      "title": "Grip wrapper",
+      "personalityId": "regular",
+      "person": {
+        "top": "long-shirt",
+        "height": "medium",
+        "size": "small",
+        "skinColor": "#f1c27d",
+        "clothingColor": "#8A6D2F",
+        "hair": true,
+        "hairColor": "#2b1b12"
+      }
+    },
+    {
+      "id": "tova",
+      "name": "Tova Berg",
+      "title": "Rope checker",
+      "personalityId": "regular",
+      "person": {
+        "top": "hoodie",
+        "height": "short",
+        "size": "medium",
+        "skinColor": "#c68642",
+        "clothingColor": "#5C6470",
+        "hair": true,
+        "hairColor": "#a0522d"
+      }
+    },
+    {
+      "id": "elias",
+      "name": "Elias Ford",
+      "title": "Stable hand",
+      "personalityId": "regular",
+      "person": {
+        "top": "t-shirt",
+        "height": "medium",
+        "size": "large",
+        "skinColor": "#8d5524",
+        "clothingColor": "#C46A39",
+        "hair": true,
+        "hairColor": "#8b2f1c"
+      }
+    },
+    {
+      "id": "greta",
+      "name": "Greta Sand",
+      "title": "Master of the workshop",
+      "personalityId": "regular",
+      "person": {
+        "top": "suit",
+        "height": "tall",
+        "size": "large",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#4C78B8",
+        "hair": true,
+        "hairColor": "#cccccc"
+      }
+    }
+  ]
+}

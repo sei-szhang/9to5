@@ -1,0 +1,37 @@
+{
+  "format": "9to5-characters",
+  "version": 2,
+  "simplename": "Characters",
+  "characters": [
+    {
+      "id": "alex",
+      "firstName": "Alex",
+      "person": {
+        "top": "hoodie",
+        "bottom": "pants",
+        "bottomColor": "#2b2f36",
+        "height": "medium",
+        "size": "medium",
+        "skinColor": "#f1c27d",
+        "clothingColor": "#7A4FA3",
+        "hair": true,
+        "hairColor": "#3b2a1a"
+      }
+    },
+    {
+      "id": "noor",
+      "firstName": "Noor",
+      "person": {
+        "top": "t-shirt",
+        "bottom": "shorts",
+        "bottomColor": "#7a6a55",
+        "height": "short",
+        "size": "small",
+        "skinColor": "#8d5524",
+        "clothingColor": "#2F6F8F",
+        "hair": true,
+        "hairColor": "#111111"
+      }
+    }
+  ]
+}

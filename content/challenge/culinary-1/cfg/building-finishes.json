@@ -1,0 +1,71 @@
+{
+  "format": "9to5-building-finishes",
+  "version": 1,
+  "simplename": "Finishes",
+  "id": "culinary-1-finishes-layout",
+  "buildingId": "fb-culinary-1",
+  "defaultPresetId": "hall-gray",
+  "proceduralWindows": false,
+  "roomOverrides": [
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-tasting-counter",
+      "presetId": "tasting-counter"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-chefs-table",
+      "presetId": "chefs-table"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-pantry",
+      "presetId": "pantry"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-cold-store",
+      "presetId": "cold-store"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-prep-station",
+      "presetId": "prep-station"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-pastry-lab",
+      "presetId": "pastry-lab"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-juice-bar",
+      "presetId": "juice-bar"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-top-shelf",
+      "presetId": "top-shelf"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-dining-room",
+      "presetId": "dining-room"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-market-stall",
+      "presetId": "market-stall"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-hot-line",
+      "presetId": "hot-line"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-shaker-room",
+      "presetId": "shaker-room"
+    }
+  ]
+}

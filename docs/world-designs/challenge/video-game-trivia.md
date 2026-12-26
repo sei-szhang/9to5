@@ -1,13 +1,13 @@
 # Video Game 1: design
 
-- **Status:** built (SCR-1630, four paths SCR-1670, collectibles SCR-1672, three rooms a path SCR-1800).
+- **Status:** built (SCR-1630, four paths SCR-1670, collectibles SCR-1672, three rooms a path SCR-1800, SCR-1930).
 - **Class:** Challenge. It plays as [Challenge worlds](challenge-worlds.md) describes.
 - **Folder:** `content/challenge/video-game-trivia/`
 
 ## Lives and time
 
-Three misses are allowed and the fourth ends the run. Steady gives 30 seconds a question, Quick 20,
-Lightning 12.
+**Three Lives** ends on the third miss, **Sudden Death** on the first. Each question gives 30 seconds.
+Each NPC has six questions, easy in a path's first room, medium in its second and hard in its third.
 
 ## Paths
 

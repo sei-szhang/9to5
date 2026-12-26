@@ -5,14 +5,14 @@
   "id": "video-game-trivia-scenarios",
   "scenarios": [
     {
-      "id": "steady",
-      "title": "Steady",
-      "difficulty": "easy",
+      "id": "three-lives",
+      "title": "Three Lives",
+      "difficulty": "medium",
       "startRoom": {
         "floorId": "f1-hall",
         "spaceId": "f1-crossroads"
       },
-      "minReputation": 20,
+      "minReputation": 30,
       "challenge": {
         "missCost": 10,
         "seconds": 30,
@@ -43,7 +43,7 @@
       "intro": {
         "background": "Four halls of video game trivia, one through each door. Each ends in a master's boss question and a trophy.",
         "role": "You are {player}, the challenger.",
-        "goal": "Take a trophy to win; every right answer is 1 PP. 30 seconds a question, and the fourth miss ends the run."
+        "goal": "Take a trophy to win; every right answer is 1 PP. 30 seconds a question, and the third miss ends the run."
       },
       "config": {
         "setup": "cfg/setup.json",
@@ -58,71 +58,17 @@
       }
     },
     {
-      "id": "quick",
-      "title": "Quick",
-      "difficulty": "medium",
-      "startRoom": {
-        "floorId": "f1-hall",
-        "spaceId": "f1-crossroads"
-      },
-      "minReputation": 20,
-      "challenge": {
-        "missCost": 10,
-        "seconds": 20,
-        "ppPerRight": 1,
-        "paths": [
-          {
-            "finalTask": "arcade-boss",
-            "trophy": "arcade-trophy",
-            "collectible": "golden-joystick"
-          },
-          {
-            "finalTask": "quest-boss",
-            "trophy": "quest-trophy",
-            "collectible": "dragon-egg"
-          },
-          {
-            "finalTask": "action-boss",
-            "trophy": "action-trophy",
-            "collectible": "rocket-boot"
-          },
-          {
-            "finalTask": "studio-boss",
-            "trophy": "studio-trophy",
-            "collectible": "golden-piece"
-          }
-        ]
-      },
-      "intro": {
-        "background": "Four halls of video game trivia, one through each door. Each ends in a master's boss question and a trophy.",
-        "role": "You are {player}, the challenger.",
-        "goal": "Take a trophy to win; every right answer is 1 PP. 20 seconds a question, and the fourth miss ends the run."
-      },
-      "config": {
-        "setup": "cfg/setup.json",
-        "furnishingLayout": "cfg/furnishings.json",
-        "playerSchedule": "cfg/player-schedule-setup.json",
-        "rules": "cfg/gameplay-rules.json",
-        "finishes": "cfg/building-finishes.json",
-        "access": "cfg/access.json",
-        "pictures": "cfg/pictures.json",
-        "sounds": "cfg/sounds.json",
-        "collectibles": "cfg/collectibles.json"
-      },
-      "requires": "steady"
-    },
-    {
-      "id": "lightning",
-      "title": "Lightning",
+      "id": "sudden-death",
+      "title": "Sudden Death",
       "difficulty": "hard",
       "startRoom": {
         "floorId": "f1-hall",
         "spaceId": "f1-crossroads"
       },
-      "minReputation": 20,
+      "minReputation": 50,
       "challenge": {
         "missCost": 10,
-        "seconds": 12,
+        "seconds": 30,
         "ppPerRight": 1,
         "paths": [
           {
@@ -150,7 +96,7 @@
       "intro": {
         "background": "Four halls of video game trivia, one through each door. Each ends in a master's boss question and a trophy.",
         "role": "You are {player}, the challenger.",
-        "goal": "Take a trophy to win; every right answer is 1 PP. 12 seconds a question, and the fourth miss ends the run."
+        "goal": "Take a trophy to win; every right answer is 1 PP. 30 seconds a question, and one miss ends the run."
       },
       "config": {
         "setup": "cfg/setup.json",
@@ -163,7 +109,7 @@
         "sounds": "cfg/sounds.json",
         "collectibles": "cfg/collectibles.json"
       },
-      "requires": "quick"
+      "requires": "three-lives"
     }
   ]
 }

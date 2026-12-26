@@ -1,0 +1,742 @@
+{
+  "format": "9to5-blueprint",
+  "version": 3,
+  "simplename": "Blueprint",
+  "building": {
+    "id": "fb-culinary-1",
+    "name": "Trivia Hall",
+    "units": "m",
+    "scale": {
+      "method": "dimension",
+      "estimated": false,
+      "notes": "Synthetic 50 m by 50 m \"+\": a start room with a path of three rooms on each side."
+    },
+    "wallHeightM": 3,
+    "floorToFloorM": 3.6
+  },
+  "floors": [
+    {
+      "id": "f1-hall",
+      "label": "Trivia Hall",
+      "level": 1,
+      "elevationM": 0,
+      "wallHeightM": 3,
+      "walls": [
+        {
+          "id": "f1-outer",
+          "kind": "exterior",
+          "thicknessM": 0.25,
+          "points": [
+            [
+              21,
+              0
+            ],
+            [
+              29,
+              0
+            ],
+            [
+              29,
+              21
+            ],
+            [
+              50,
+              21
+            ],
+            [
+              50,
+              29
+            ],
+            [
+              29,
+              29
+            ],
+            [
+              29,
+              50
+            ],
+            [
+              21,
+              50
+            ],
+            [
+              21,
+              29
+            ],
+            [
+              0,
+              29
+            ],
+            [
+              0,
+              21
+            ],
+            [
+              21,
+              21
+            ],
+            [
+              21,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-arcade-entry",
+          "kind": "interior",
+          "points": [
+            [
+              21,
+              21
+            ],
+            [
+              29,
+              21
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-arcade-mid",
+          "kind": "interior",
+          "points": [
+            [
+              21,
+              14
+            ],
+            [
+              29,
+              14
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-arcade-far",
+          "kind": "interior",
+          "points": [
+            [
+              21,
+              7
+            ],
+            [
+              29,
+              7
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-quest-entry",
+          "kind": "interior",
+          "points": [
+            [
+              29,
+              21
+            ],
+            [
+              29,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-quest-mid",
+          "kind": "interior",
+          "points": [
+            [
+              36,
+              21
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-quest-far",
+          "kind": "interior",
+          "points": [
+            [
+              43,
+              21
+            ],
+            [
+              43,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-action-entry",
+          "kind": "interior",
+          "points": [
+            [
+              29,
+              29
+            ],
+            [
+              21,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-action-mid",
+          "kind": "interior",
+          "points": [
+            [
+              29,
+              36
+            ],
+            [
+              21,
+              36
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-action-far",
+          "kind": "interior",
+          "points": [
+            [
+              29,
+              43
+            ],
+            [
+              21,
+              43
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-studio-entry",
+          "kind": "interior",
+          "points": [
+            [
+              21,
+              29
+            ],
+            [
+              21,
+              21
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-studio-mid",
+          "kind": "interior",
+          "points": [
+            [
+              14,
+              29
+            ],
+            [
+              14,
+              21
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-studio-far",
+          "kind": "interior",
+          "points": [
+            [
+              7,
+              29
+            ],
+            [
+              7,
+              21
+            ]
+          ]
+        }
+      ],
+      "spaces": [
+        {
+          "id": "f1-crossroads",
+          "kind": "room",
+          "label": "The Crossroads",
+          "type": "office",
+          "polygon": [
+            [
+              21,
+              21
+            ],
+            [
+              29,
+              21
+            ],
+            [
+              29,
+              29
+            ],
+            [
+              21,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-tasting-counter",
+          "kind": "room",
+          "label": "The Tasting Counter",
+          "type": "office",
+          "polygon": [
+            [
+              21,
+              14
+            ],
+            [
+              29,
+              14
+            ],
+            [
+              29,
+              21
+            ],
+            [
+              21,
+              21
+            ]
+          ]
+        },
+        {
+          "id": "f1-dining-room",
+          "kind": "room",
+          "label": "The Dining Room",
+          "type": "office",
+          "polygon": [
+            [
+              21,
+              7
+            ],
+            [
+              29,
+              7
+            ],
+            [
+              29,
+              14
+            ],
+            [
+              21,
+              14
+            ]
+          ]
+        },
+        {
+          "id": "f1-chefs-table",
+          "kind": "room",
+          "label": "The Chef's Table",
+          "type": "office",
+          "polygon": [
+            [
+              21,
+              0
+            ],
+            [
+              29,
+              0
+            ],
+            [
+              29,
+              7
+            ],
+            [
+              21,
+              7
+            ]
+          ]
+        },
+        {
+          "id": "f1-pantry",
+          "kind": "room",
+          "label": "The Pantry",
+          "type": "office",
+          "polygon": [
+            [
+              29,
+              21
+            ],
+            [
+              36,
+              21
+            ],
+            [
+              36,
+              29
+            ],
+            [
+              29,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-market-stall",
+          "kind": "room",
+          "label": "The Market Stall",
+          "type": "office",
+          "polygon": [
+            [
+              36,
+              21
+            ],
+            [
+              43,
+              21
+            ],
+            [
+              43,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-cold-store",
+          "kind": "room",
+          "label": "The Cold Store",
+          "type": "office",
+          "polygon": [
+            [
+              43,
+              21
+            ],
+            [
+              50,
+              21
+            ],
+            [
+              50,
+              29
+            ],
+            [
+              43,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-prep-station",
+          "kind": "room",
+          "label": "The Prep Station",
+          "type": "office",
+          "polygon": [
+            [
+              21,
+              29
+            ],
+            [
+              29,
+              29
+            ],
+            [
+              29,
+              36
+            ],
+            [
+              21,
+              36
+            ]
+          ]
+        },
+        {
+          "id": "f1-hot-line",
+          "kind": "room",
+          "label": "The Hot Line",
+          "type": "office",
+          "polygon": [
+            [
+              21,
+              36
+            ],
+            [
+              29,
+              36
+            ],
+            [
+              29,
+              43
+            ],
+            [
+              21,
+              43
+            ]
+          ]
+        },
+        {
+          "id": "f1-pastry-lab",
+          "kind": "room",
+          "label": "The Pastry Lab",
+          "type": "office",
+          "polygon": [
+            [
+              21,
+              43
+            ],
+            [
+              29,
+              43
+            ],
+            [
+              29,
+              50
+            ],
+            [
+              21,
+              50
+            ]
+          ]
+        },
+        {
+          "id": "f1-juice-bar",
+          "kind": "room",
+          "label": "The Juice Bar",
+          "type": "office",
+          "polygon": [
+            [
+              14,
+              21
+            ],
+            [
+              21,
+              21
+            ],
+            [
+              21,
+              29
+            ],
+            [
+              14,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-shaker-room",
+          "kind": "room",
+          "label": "The Shaker Room",
+          "type": "office",
+          "polygon": [
+            [
+              7,
+              21
+            ],
+            [
+              14,
+              21
+            ],
+            [
+              14,
+              29
+            ],
+            [
+              7,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-top-shelf",
+          "kind": "room",
+          "label": "The Top Shelf",
+          "type": "office",
+          "polygon": [
+            [
+              0,
+              21
+            ],
+            [
+              7,
+              21
+            ],
+            [
+              7,
+              29
+            ],
+            [
+              0,
+              29
+            ]
+          ]
+        }
+      ],
+      "connections": [
+        {
+          "id": "f1-door-tasting-counter",
+          "kind": "door",
+          "at": [
+            25,
+            21
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-crossroads",
+            "f1-tasting-counter"
+          ]
+        },
+        {
+          "id": "f1-door-dining-room",
+          "kind": "door",
+          "at": [
+            25,
+            14
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-tasting-counter",
+            "f1-dining-room"
+          ]
+        },
+        {
+          "id": "f1-door-chefs-table",
+          "kind": "door",
+          "at": [
+            25,
+            7
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-dining-room",
+            "f1-chefs-table"
+          ]
+        },
+        {
+          "id": "f1-door-pantry",
+          "kind": "door",
+          "at": [
+            29,
+            25
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-crossroads",
+            "f1-pantry"
+          ]
+        },
+        {
+          "id": "f1-door-market-stall",
+          "kind": "door",
+          "at": [
+            36,
+            25
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-pantry",
+            "f1-market-stall"
+          ]
+        },
+        {
+          "id": "f1-door-cold-store",
+          "kind": "door",
+          "at": [
+            43,
+            25
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-market-stall",
+            "f1-cold-store"
+          ]
+        },
+        {
+          "id": "f1-door-prep-station",
+          "kind": "door",
+          "at": [
+            25,
+            29
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-crossroads",
+            "f1-prep-station"
+          ]
+        },
+        {
+          "id": "f1-door-hot-line",
+          "kind": "door",
+          "at": [
+            25,
+            36
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-prep-station",
+            "f1-hot-line"
+          ]
+        },
+        {
+          "id": "f1-door-pastry-lab",
+          "kind": "door",
+          "at": [
+            25,
+            43
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-hot-line",
+            "f1-pastry-lab"
+          ]
+        },
+        {
+          "id": "f1-door-juice-bar",
+          "kind": "door",
+          "at": [
+            21,
+            25
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-crossroads",
+            "f1-juice-bar"
+          ]
+        },
+        {
+          "id": "f1-door-shaker-room",
+          "kind": "door",
+          "at": [
+            14,
+            25
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-juice-bar",
+            "f1-shaker-room"
+          ]
+        },
+        {
+          "id": "f1-door-top-shelf",
+          "kind": "door",
+          "at": [
+            7,
+            25
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-shaker-room",
+            "f1-top-shelf"
+          ]
+        }
+      ],
+      "obstacles": [],
+      "voids": [],
+      "pois": []
+    }
+  ],
+  "connectors": [],
+  "starts": [
+    {
+      "floor": "f1-hall",
+      "at": [
+        25,
+        25
+      ],
+      "name": "The Crossroads"
+    }
+  ],
+  "uncertain": []
+}

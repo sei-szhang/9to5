@@ -106,7 +106,7 @@
       "id": "arcade-classics-quiz",
       "title": "Arcade classics",
       "description": "One question on arcade classics.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -127,7 +127,7 @@
       "id": "early-consoles-quiz",
       "title": "Early consoles",
       "description": "One question on early consoles.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -148,7 +148,7 @@
       "id": "handhelds-quiz",
       "title": "Handhelds",
       "description": "One question on handhelds.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -169,7 +169,7 @@
       "id": "arcade-boss",
       "title": "Boss: Arcade and retro",
       "description": "The boss question of arcade and retro.",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -199,7 +199,7 @@
       "id": "rpg-quiz",
       "title": "Role-playing games",
       "description": "One question on role-playing games.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -220,7 +220,7 @@
       "id": "online-quiz",
       "title": "Online worlds",
       "description": "One question on online worlds.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -241,7 +241,7 @@
       "id": "adventure-quiz",
       "title": "Adventure games",
       "description": "One question on adventure games.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -262,7 +262,7 @@
       "id": "quest-boss",
       "title": "Boss: Role-playing and adventure",
       "description": "The boss question of role-playing and adventure.",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -292,7 +292,7 @@
       "id": "platformers-quiz",
       "title": "Platformers",
       "description": "One question on platformers.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -313,7 +313,7 @@
       "id": "action-quiz",
       "title": "Action games",
       "description": "One question on action games.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -334,7 +334,7 @@
       "id": "shooters-quiz",
       "title": "Shooters",
       "description": "One question on shooters.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -355,7 +355,7 @@
       "id": "action-boss",
       "title": "Boss: Action and shooters",
       "description": "The boss question of action and shooters.",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -385,7 +385,7 @@
       "id": "indie-quiz",
       "title": "Indie games",
       "description": "One question on indie games.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -406,7 +406,7 @@
       "id": "puzzle-quiz",
       "title": "Puzzle games",
       "description": "One question on puzzle games.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -427,7 +427,7 @@
       "id": "simulation-quiz",
       "title": "Simulations",
       "description": "One question on simulations.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -448,7 +448,7 @@
       "id": "studio-boss",
       "title": "Boss: Indie, puzzle and simulation",
       "description": "The boss question of indie, puzzle and simulation.",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -541,7 +541,7 @@
       "id": "golden-age-quiz",
       "title": "Golden age hits",
       "description": "One question on golden age hits.",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -561,7 +561,7 @@
       "id": "arcade-sports-quiz",
       "title": "Arcade racing and sports",
       "description": "One question on arcade racing and sports.",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -644,7 +644,7 @@
       "id": "monsters-quiz",
       "title": "Monsters and companions",
       "description": "One question on monsters and companions.",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -664,7 +664,7 @@
       "id": "open-worlds-quiz",
       "title": "Open worlds",
       "description": "One question on open worlds.",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -747,7 +747,7 @@
       "id": "sports-games-quiz",
       "title": "Sports games",
       "description": "One question on sports games.",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -767,7 +767,7 @@
       "id": "stealth-quiz",
       "title": "Stealth games",
       "description": "One question on stealth games.",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -850,7 +850,7 @@
       "id": "sandbox-quiz",
       "title": "Building and survival",
       "description": "One question on building and survival.",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -870,7 +870,7 @@
       "id": "story-quiz",
       "title": "Story games",
       "description": "One question on story games.",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "activity": {
         "type": "trivia",
         "selection": {

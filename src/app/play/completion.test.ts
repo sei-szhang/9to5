@@ -37,6 +37,7 @@ describe("Completion", () => {
     ]);
     for (const max of maxPpOf("preset/topple-and-co").values()) expect(max).toBeGreaterThan(500);
     // A Challenge pays by the right answer only: one question from each of its 36 people.
-    expect([...maxPpOf("preset/video-game-trivia").values()]).toEqual([36, 36, 36]);
+    for (const id of ["video-game-trivia", "sports-1", "cinema-1", "culinary-1"])
+      expect([...maxPpOf(`preset/${id}`).values()], id).toEqual([36, 36]);
   });
 });

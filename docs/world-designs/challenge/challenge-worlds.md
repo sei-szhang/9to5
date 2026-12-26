@@ -40,8 +40,9 @@ out, and a lucky pick would spoil the test.
 
 ### Time
 
-The scenarios differ only in the seconds each question gives, never in how hard the questions are:
-difficulty is a matter of who is asked. Each scenario opens the next.
+Every question gives 30 seconds. A world has two scenarios that differ only in lives: **Three Lives**
+ends on the third miss and **Sudden Death** on the first. Three Lives opens Sudden Death. How hard a
+question is depends on where it is asked, not on the scenario.
 
 ### Collectibles
 
@@ -57,8 +58,8 @@ paths still have PP to earn. A run that ends on a miss keeps its PP but does not
 
 ## Questions
 
-- **A pool much bigger than one run,** at least four times as many for each quiz NPC and master.
-  Each attempt draws new ones, including **Try again**, and no question comes twice in a run.
+- **A pool much bigger than one run:** six for each quiz NPC and master, and as many in every
+  trivia world (216). Each attempt draws new ones, including **Try again**, and no question comes twice in a run.
 - **Answers in a new order** each time, so that position is not a clue.
 - **Real people.** A question may ask about public facts about public figures, such as who
   designed a game. Nothing private, and no real person ever appears as a character in the world.
@@ -78,24 +79,20 @@ AI gets trivia wrong, and a wrong answer key costs a player a life. No question 
 6. A build check fails on a question in `content/challenge/` without a source. A player who finds a
    mistake reports it in an issue.
 
-## Proposed: longer trivia paths
+## The shape of a trivia path
 
-[Video Game 1](video-game-trivia.md) is built to this shape. [Sports 1](sports-1.md),
-[Cinema 1](cinema-1.md) and [Culinary 1](culinary-1.md) are drafts for review, not built. Everything not listed here stays as above.
+[Video Game 1](video-game-trivia.md), [Sports 1](sports-1.md), [Cinema 1](cinema-1.md) and
+[Culinary 1](culinary-1.md) share it.
 
 - A path is **three rooms of three NPCs**, with a locked door between one room and the next. Rooms
   one and two hold quiz NPCs only. Room three holds two quiz NPCs and the master, and the trophy.
 - A door opens when the room before it is done, right or wrong. The master still waits for every
   other question of the path.
-- Each NPC has a subject of their own, and a pool of at least four times what they draw.
-- The four paths are the four subjects of the world. All four worlds can share one building shape,
-  each with its own room labels, floor colors, decor and people.
+- Each NPC has a subject of their own.
+- The four paths are the four subjects of the world. The worlds share one building shape, each with
+  its own room labels, floor colors, decor, people and keepsakes.
 - A room has one label, in title case. The world's description says what the world is about and
-  nothing that belongs to a scenario, such as the number of misses.
-
-**To decide in review:** a run now holds far more questions than the first world did, and the same
-three misses would have to cover them. Keep three misses and play test it, or allow more. The draft
-keeps three.
+  nothing that belongs to a scenario, such as the lives.
 
 ## Beyond video games
 
@@ -116,7 +113,7 @@ write or check, and speed can raise the score.
 | A master who waits for the others     | The boss task `requires` the other tasks of the path, and its offer stays hidden until then |
 | Questions by subject                  | Trivia bank categories, and a task that draws from one                                      |
 | Lives                                 | The scenario's starting Reputation and `minReputation`                                      |
-| Harder scenarios that unlock          | A scenario's `requires`                                                                     |
+| A harder scenario that unlocks        | A scenario's `requires`                                                                     |
 | No perks                              | A scenario without a Perks element                                                          |
 
 ## How it is built

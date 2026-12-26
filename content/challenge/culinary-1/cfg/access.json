@@ -1,0 +1,70 @@
+{
+  "format": "9to5-access",
+  "version": 1,
+  "simplename": "Access",
+  "id": "culinary-1-access",
+  "buildingId": "fb-culinary-1",
+  "doors": [
+    {
+      "connectionId": "f1-door-tasting-counter",
+      "state": "open",
+      "access": "unlocked"
+    },
+    {
+      "connectionId": "f1-door-chefs-table",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-pantry",
+      "state": "open",
+      "access": "unlocked"
+    },
+    {
+      "connectionId": "f1-door-cold-store",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-prep-station",
+      "state": "open",
+      "access": "unlocked"
+    },
+    {
+      "connectionId": "f1-door-pastry-lab",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-juice-bar",
+      "state": "open",
+      "access": "unlocked"
+    },
+    {
+      "connectionId": "f1-door-top-shelf",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-dining-room",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-market-stall",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-hot-line",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-shaker-room",
+      "state": "closed",
+      "access": "locked"
+    }
+  ],
+  "floors": []
+}

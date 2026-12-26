@@ -1,0 +1,86 @@
+{
+  "format": "9to5-decoration-bank",
+  "version": 2,
+  "simplename": "Decor",
+  "id": "culinary-1-finishes",
+  "presets": [
+    {
+      "id": "hall-gray",
+      "label": "Hall gray",
+      "floorColor": "#8C8C8C",
+      "wallColor": "#F4F4F4"
+    },
+    {
+      "id": "tasting-counter",
+      "label": "The Tasting Counter",
+      "floorColor": "#B5652F",
+      "wallColor": "#FBE8D8"
+    },
+    {
+      "id": "chefs-table",
+      "label": "The Chef's Table",
+      "floorColor": "#4A3B2A",
+      "wallColor": "#E9DFD0"
+    },
+    {
+      "id": "pantry",
+      "label": "The Pantry",
+      "floorColor": "#8A6D2F",
+      "wallColor": "#F6EAC6"
+    },
+    {
+      "id": "cold-store",
+      "label": "The Cold Store",
+      "floorColor": "#3D7A8A",
+      "wallColor": "#D8EEF3"
+    },
+    {
+      "id": "prep-station",
+      "label": "The Prep Station",
+      "floorColor": "#5C6470",
+      "wallColor": "#E3E7ED"
+    },
+    {
+      "id": "pastry-lab",
+      "label": "The Pastry Lab",
+      "floorColor": "#7D4F7A",
+      "wallColor": "#F0DDEE"
+    },
+    {
+      "id": "juice-bar",
+      "label": "The Juice Bar",
+      "floorColor": "#2F8F77",
+      "wallColor": "#D9F2EC"
+    },
+    {
+      "id": "top-shelf",
+      "label": "The Top Shelf",
+      "floorColor": "#2E2E38",
+      "wallColor": "#D8D8E2"
+    },
+    {
+      "id": "dining-room",
+      "label": "The Dining Room",
+      "floorColor": "#7A2F3C",
+      "wallColor": "#F3DCE0"
+    },
+    {
+      "id": "market-stall",
+      "label": "The Market Stall",
+      "floorColor": "#3E7D3A",
+      "wallColor": "#E4F0D8"
+    },
+    {
+      "id": "hot-line",
+      "label": "The Hot Line",
+      "floorColor": "#8A4A3C",
+      "wallColor": "#F2D5CC"
+    },
+    {
+      "id": "shaker-room",
+      "label": "The Shaker Room",
+      "floorColor": "#3C5A7D",
+      "wallColor": "#DDE7F3"
+    }
+  ]
+}

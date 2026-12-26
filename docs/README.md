@@ -43,6 +43,8 @@ Read in this order.
 [Module map](architecture/modules.md): where the code of each module is.
 [Rendering styles](architecture/rendering-styles.md): the selectable looks of the world and play
 screen, how they are built and what they leave out.
+[Visual editors](architecture/visual-editors.md): proposal for editing world files visually; not
+built.
 
 Decision records:
 

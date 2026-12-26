@@ -59,7 +59,7 @@ is `test/e2e/full-world-test.test.ts`, and the whole week, Monday to Friday with
 After `npm run build`, it opens `dist/9to5.html` from `file://` in headless Chromium and visits
 the menu, the Play lobby, the Full World Test (waits for the 3D view and the 9to5 clock), an NPC click, the first-person
 view (eye button; S walks back, D turns) and the World Inspector. It saves a PNG of each to `test-output/smoke/` and fails on any page error or
-console error. CI runs it in the build job and uploads the screenshots as the `smoke-screenshots`
+console error. CI runs it in the build job (not when only documents changed, `tools/docs-only.mjs`) and uploads the screenshots as the `smoke-screenshots`
 artifact (kept 14 days). Locally, Playwright's Chromium is used, or set `CHROME_PATH`.
 To cover another screen, add a step with `page.goto`/clicks, a `waitFor` on something that only
 exists when it works, and a `shot("n-name")`.

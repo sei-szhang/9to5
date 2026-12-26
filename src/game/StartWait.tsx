@@ -1,4 +1,4 @@
-import { useEffect } from "preact/hooks";
+import { useLayoutEffect } from "preact/hooks";
 import type { JSX } from "preact";
 
 /**
@@ -6,7 +6,9 @@ import type { JSX } from "preact";
  * office is still loading or fading in.
  */
 export function StartWait({ active }: { readonly active: boolean }): JSX.Element | null {
-  useEffect(() => {
+  // A layout effect: the popup takes the keys as soon as it is on screen, so this one has to let go
+  // in the same commit. A plain effect cleans up a frame later, and an Esc before that was lost.
+  useLayoutEffect(() => {
     if (!active) return undefined;
     const swallow = (e: KeyboardEvent): void => {
       e.stopImmediatePropagation();

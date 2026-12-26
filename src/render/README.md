@@ -13,6 +13,7 @@ Three.js view of a `FloorModel` (doc 07 §2–§9, ADR-003, ADR-011). Area: **Wo
   NPC in view, SCR-630) and finishes (slab colors per room; each long wall face takes the
   room it looks into, `WallPiece.sides`). `setNpcBadges` changes the badges. All of them hide
   with their room (SCR-031).
+- **Files**: `renderer.ts` completes the class built up in `renderer/`.
 - **Imports**: `core`, `world`. No Preact; reads `sim` only through snapshots passed in by
   `game`.
 - **Tests**: `npx vitest run --project unit src/render` covers the pure parts (camera math,

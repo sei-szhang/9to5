@@ -14,6 +14,33 @@ things are and what to watch out for. Keep them up to date in the same PR as the
 | Simulation and week | [`sim`](../../src/sim/README.md), [`workweek`](../../src/workweek/README.md)                                                                                   | docs 04, 05, 08        |
 | Shell               | [`core`](../../src/core/README.md), [`ui`](../../src/ui/README.md), [`platform`](../../src/platform/README.md), [`app`](../../src/app/README.md), `tools/`, CI | docs 01, 02, 06        |
 
+## Which file owns a feature
+
+Read the file for the feature you are changing; you rarely need the others.
+
+| Feature                               | Week rules (`workweek/run/`)              | Play session (`game/session/`)       | Play screen (`game/play-screen/`) |
+| ------------------------------------- | ----------------------------------------- | ------------------------------------ | --------------------------------- |
+| State, events, save and restore       | `state.ts`, `../run.ts`                   | `state.ts`, `types.ts`, `prepare.ts` | `types.ts`, `use-session.ts`      |
+| Mail, clock, days                     | `clock.ts`                                | `day.ts`, `loop.ts`                  | `recap.tsx`                       |
+| Tasks, quizzes, object games          | `tasks.ts`, `objects.ts`                  |                                      | `computer.tsx`                    |
+| Epics, unlocks, day report            | `epics.ts`                                |                                      | `recap.tsx`                       |
+| Meetings and calendar                 | `meetings.ts`                             |                                      |                                   |
+| Coworkers, talking, social capital    | `people.ts`, `social.ts`, `reputation.ts` | `walkers.ts`                         | `chat.tsx`                        |
+| Items, places, collectibles, pictures | `items.ts`, `exploration.ts`              | `map.ts`, `use.ts`                   |                                   |
+| Perks, help, Challenge misses         | `perks.ts`, `help.ts`                     |                                      |                                   |
+| Walking, input, camera                |                                           | `travel.ts`, `input.ts`, `view.ts`   | `overlays.ts` (keys, start menu)  |
+| HUD and settings                      |                                           | `loop.ts`                            | `hud.tsx`, `settings.tsx`         |
+
+| Area                                                      | Files                                                                                                                                                               |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| World viewer and editor (`app/worlds/viewer/`)            | `draft.tsx` (edits, save, refresh, open tab), `header.tsx`, `tabs.tsx`, `files.tsx` (file tabs), `previews.tsx`, `floor-tab.tsx`, `world-file.tsx`, `export-zip.ts` |
+| Content checks (`workweek/check/`, run by `check.ts`)     | `setup.ts`, `dialogue.ts` (people, quizzes), `tasks.ts`, `schedule.ts`, `decor.ts` (furnishings, pictures, collectibles), `sound.ts`                                |
+| Renderer (`render/renderer/`, completed by `renderer.ts`) | `state.ts`, `floor.ts`, `doors.ts`, `view.ts` (camera, cutaway), `scenery.ts`                                                                                       |
+
+`WorkWeekRun`, `GameSession` and `ThreeRenderer` are each one object built as a chain of classes,
+one per file. A new member goes in the file of its feature and new fields go in `state.ts`. A file
+that calls something defined further up the chain declares it `abstract`.
+
 ## Dependency rules
 
 Doc 02 §3, enforced by `npm run boundaries` (`.dependency-cruiser.cjs`): import other modules only

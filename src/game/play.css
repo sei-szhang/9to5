@@ -292,12 +292,9 @@
   align-items: center;
   justify-content: flex-end;
 }
-/* The quit confirmation: its text on a line of its own above the row of buttons (SCR-311). */
 .play__debug {
-  position: absolute;
-  /* Bottom left, above the chat window (3.75rem + 14rem high). */
-  bottom: 18rem;
-  left: var(--space-4);
+  align-self: flex-end;
+  width: max-content;
   margin: 0;
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-sm);
@@ -1462,4 +1459,8 @@ ol.help__points {
   .characterhud__face--new svg {
     animation: none;
   }
+}
+/* The teleport confirmation lies over the map and the computer it was asked from (SCR-1911). */
+.play__scrim.play__scrim--teleport {
+  z-index: 32;
 }

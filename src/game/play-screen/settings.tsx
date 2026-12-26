@@ -4,7 +4,7 @@ import { CharacterSheet } from "../CharacterSheet";
 import { placeName } from "../interactions";
 import { IntroPopup } from "../IntroPopup";
 import { StartWait } from "../StartWait";
-import { type DebugInfo, type HudState } from "../session/types";
+import { type HudState } from "../session/types";
 import { useEffect, useState } from "preact/hooks";
 import { useUiScaleStyle } from "../ui-scale";
 import { useNoticePlacement } from "../notices";
@@ -113,26 +113,21 @@ function SettingsFor(p: {
   );
 }
 
-/** The floor picker (stairs/elevator) and the performance overlay. */
-export function PickerAndStats(props: {
+/** The floor picker (stairs/elevator). */
+export function Picker(props: {
   readonly hud: HudState | undefined;
   readonly paused: boolean;
   readonly session: { current: GameSession | undefined };
-}): JSX.Element {
+}): JSX.Element | null {
   const { hud } = props;
-  return (
-    <>
-      {hud?.choice && !props.paused ? (
-        <FloorPicker
-          choice={hud.choice}
-          onPick={(floorId) => {
-            props.session.current?.chooseFloor(floorId);
-          }}
-        />
-      ) : null}
-      {hud?.debug ? <DebugOverlay info={hud.debug} /> : null}
-    </>
-  );
+  return hud?.choice && !props.paused ? (
+    <FloorPicker
+      choice={hud.choice}
+      onPick={(floorId) => {
+        props.session.current?.chooseFloor(floorId);
+      }}
+    />
+  ) : null;
 }
 
 /** Applies saved display settings to the running session whenever they change. */
@@ -296,21 +291,5 @@ function SettingsDialog(props: {
         </div>
       </div>
     </div>
-  );
-}
-
-function DebugOverlay({ info }: { readonly info: DebugInfo }): JSX.Element {
-  return (
-    <pre class="play__debug" aria-label="Performance overlay">
-      {[
-        `fps    ${info.fps.toFixed(0)}`,
-        `frame  ${info.frameMs.toFixed(1)} ms`,
-        `tick   ${info.tickMs.toFixed(2)} ms`,
-        `floor  ${info.floorLoadMs === undefined ? "–" : `${info.floorLoadMs.toFixed(0)} ms load`}`,
-        `draws  ${String(info.drawCalls)}`,
-        `tris   ${String(info.triangles)}`,
-        `cell   ${info.cellFlags}`,
-      ].join("\n")}
-    </pre>
   );
 }

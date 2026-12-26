@@ -73,26 +73,26 @@ function sectionTabs({
     label: "UI",
     content: <UiSection services={services} draft={draft} update={update} />,
   };
+  const graphics = {
+    id: "graphics",
+    label: "Display",
+    content: <GraphicsSection draft={draft} update={update} />,
+  };
+  const game = {
+    id: "game",
+    label: "Game",
+    content: <GameSection draft={draft} update={update} />,
+  };
   return [
-    // The sizes are best judged over the game, so the main menu's Settings have no UI tab.
-    ...(inRun ? [ui] : []),
+    // These are best judged over the game, so the main menu's Settings leave them out.
+    ...(inRun ? [ui, graphics, game] : []),
     {
       id: "llm",
       label: "LLM API",
       flagged: error !== undefined,
       content: <LlmSection services={services} draft={draft} update={update} error={error} />,
     },
-    {
-      id: "graphics",
-      label: "Display",
-      content: <GraphicsSection draft={draft} update={update} />,
-    },
     { id: "audio", label: "Audio", content: <AudioSection draft={draft} update={update} /> },
-    {
-      id: "game",
-      label: "Game",
-      content: <GameSection draft={draft} update={update} />,
-    },
   ];
 }
 

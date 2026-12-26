@@ -1,3 +1,4 @@
+import { computerTeleport } from "./computer-teleport";
 import { distance, type BuildingSpec, type Vec2 } from "../core";
 import type { AccessState, PerkId, WorkWeekRun } from "../workweek";
 import {
@@ -239,6 +240,22 @@ function teleportCommand(
   };
 }
 
+/** The computer's Teleport button: Back to Work, or Room Hop on this floor (SCR-1910). */
+function computerCommand(s: MapSources, target: Vec2): MapCommand | undefined {
+  const t = s.perks && computerTeleport(s.perks, s.floorId === s.playerFloorId);
+  if (!t) return undefined;
+  return {
+    id: `teleport:${t.perk}`,
+    label: t.wait > 0 ? `Teleport (${String(t.wait)} min)` : "Teleport",
+    floorId: s.floorId,
+    target,
+    teleport: t.perk,
+    ...(t.lock === undefined ? {} : { title: t.lock }),
+    disabled: t.why !== undefined,
+    why: t.why,
+  };
+}
+
 /** The largest pick distance of a door, meters, so doors don't swallow taps on small rooms. */
 const DOOR_PICK_MAX_M = 1;
 
@@ -392,10 +409,10 @@ function roomInfo(
   };
 }
 
-/** Back to Work for the room with the player's computer, else Room Hop for this floor's rooms. */
+/** The computer's teleport for its room, else Room Hop for this floor's rooms. */
 function roomTeleports(s: MapSources, room: RoomInfo, position: Vec2): MapCommand[] {
   if (s.markers.some((m) => m.kind === "computer" && m.roomId === room.id))
-    return teleports(teleportCommand(s.perks, "back-to-work", s.floorId, position));
+    return teleports(computerCommand(s, position));
   if (s.floorId !== s.playerFloorId) return [];
   // With the perk, only rooms the player has been in.
   if (s.perks?.hasPerk("room-hop") === true && !s.perks.hasEntered(s.floorId, room.id)) return [];
@@ -474,9 +491,7 @@ function symbolInfo(s: MapSources, model: FloorModel, poi: MapPoi): MapInfo | un
     position: marker.position,
     commands: [
       command(s, s.floorId, marker.position),
-      ...(poi.kind === "computer"
-        ? teleports(teleportCommand(s.perks, "back-to-work", s.floorId, marker.position))
-        : []),
+      ...(poi.kind === "computer" ? teleports(computerCommand(s, marker.position)) : []),
     ],
   };
 }

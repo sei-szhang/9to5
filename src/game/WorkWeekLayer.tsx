@@ -45,7 +45,7 @@ import type { EventKind, NotifyAction } from "./events";
 import { JoinMeetingDialog, MeetingDialog } from "./MeetingDialog";
 import type { ChatSpot } from "./chat";
 import "./workweek.css";
-import { CloseButton } from "../ui";
+import { CloseButton, dismissPopover } from "../ui";
 
 /** An open Work Week panel. */
 export type WorkWeekModal =
@@ -516,6 +516,10 @@ function useTasksHotkey(
       // A meeting dialog cannot be closed or replaced by the task list or the calendar.
       if (s.blocked || isMeetingModal(s.modal) || closeLocked()) return;
       if (isKey(e, "cancel")) {
+        if (dismissPopover()) {
+          e.stopImmediatePropagation();
+          return;
+        }
         // A hint over the task list goes first (SCR-1563).
         if (overlayEsc.current) {
           e.stopImmediatePropagation();

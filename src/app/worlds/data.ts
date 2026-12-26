@@ -30,7 +30,7 @@ export const DATA_LABELS: Readonly<Record<DataCategory, { label: string; what: s
     label: "EP and PP progress",
     what: "EP banks, perks and best PP of browser-stored worlds",
   },
-  settings: { label: "Settings", what: "LLM API, display and game settings" },
+  settings: { label: "Settings", what: "LLM API, sound and saved data" },
   folder: { label: "Folder access", what: "The remembered content/user folder (the files stay)" },
 };
 

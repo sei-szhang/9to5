@@ -1,3 +1,5 @@
+import { type WorkWeekRun } from "../workweek";
+import { TeleportGate } from "./TeleportConfirm";
 import "./play.css";
 import "./compact.css";
 import "./assist.css";
@@ -24,7 +26,7 @@ import {
   useViewRefs,
 } from "./play-screen/use-session";
 import { startState, useOverlayState, usePlayInput } from "./play-screen/overlays";
-import { Dialogs, PickerAndStats, useApplySettings } from "./play-screen/settings";
+import { Dialogs, Picker, useApplySettings } from "./play-screen/settings";
 import { DayAndComputer, usePlayWorkWeek } from "./play-screen/computer";
 import { useRecap } from "./play-screen/recap";
 import { Corner, Hud, LoadingScreen, PlayerHud, Popups } from "./play-screen/hud";
@@ -56,61 +58,52 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   });
   const entries = usePlayInput(props, session, o, recap, ww, hud, sounds.player);
   return (
-    <PlayContexts assist={assist} player={sounds.player} of={props}>
-      <div class="play" style={uiStyle}>
-        <canvas ref={canvas} class="play__view" aria-label={`3D view of ${props.spec.name}`} />
-        {loading ? <LoadingScreen name={props.title ?? props.spec.name} loading={loading} /> : null}
-        <Corner hud={hud} minimap={minimap} session={session} />
-        <Hud hud={hud} autoPlaying={assist.active} session={session} />
-        <PlayerHud hud={hud} world={props.world} ww={ww} o={o} session={session} />
-        {o.paused ? null : (
-          <Popups
-            spec={props.spec}
-            session={session.current}
-            bigMap={o.bigMap}
-            setBigMap={o.setBigMap}
-          />
-        )}
-        <PlayChat
-          sound={sounds.player}
-          props={props}
-          session={session}
-          ww={ww}
-          recap={recap}
-          blocked={chatBlocked(o, hud)}
-          openSignal={o.chatOpen}
-          {...greet.sinks}
-          events={events}
-        />
-        <DayAndComputer
-          hud={hud}
-          computer={ww.computer}
-          chat={countedChat(props.chat, recap.countAi)}
-          ww={ww}
-          paused={o.paused || props.held === true}
-          popupOpen={o.popupOpen}
-          session={session}
-          recap={recap}
-          hintMark={assist.mark}
-          ai={() => aiContext(props.world, ww.run, events)}
-          screen={props}
-          sound={sounds.player}
-        />
-        <div class="play__fade" style={{ opacity: hud?.fade ?? 1 }} aria-hidden="true" />
-        {hud?.warp ? <div key={hud.warp} class="play__warp" aria-hidden="true" /> : null}
-        <PickerAndStats hud={hud} paused={o.paused} session={session} />
-        <AssistBanner assist={assist} />
-        <StartMenu entries={entries} open={o.startOpen} onOpenChange={o.setStartOpen} />
-        <Dialogs
-          props={props}
-          recap={recap}
-          ww={ww}
-          session={session}
-          paused={o.paused}
-          setPaused={o.setPaused}
-          overlays={start}
-        />
-      </div>
+    <PlayContexts assist={assist} player={sounds.player} of={props} run={ww.run} style={uiStyle}>
+      <canvas ref={canvas} class="play__view" aria-label={`3D view of ${props.spec.name}`} />
+      {loading ? <LoadingScreen name={props.title ?? props.spec.name} loading={loading} /> : null}
+      <Corner hud={hud} minimap={minimap} session={session} />
+      <Hud hud={hud} autoPlaying={assist.active} session={session} />
+      <PlayerHud hud={hud} world={props.world} ww={ww} o={o} session={session} />
+      <Popups spec={props.spec} session={session.current} {...o} />
+      <PlayChat
+        sound={sounds.player}
+        props={props}
+        session={session}
+        ww={ww}
+        recap={recap}
+        blocked={chatBlocked(o, hud)}
+        openSignal={o.chatOpen}
+        {...greet.sinks}
+        events={events}
+      />
+      <DayAndComputer
+        hud={hud}
+        computer={ww.computer}
+        chat={countedChat(props.chat, recap.countAi)}
+        ww={ww}
+        paused={o.paused || props.held === true}
+        popupOpen={o.popupOpen}
+        session={session}
+        recap={recap}
+        hintMark={assist.mark}
+        ai={() => aiContext(props.world, ww.run, events)}
+        screen={props}
+        sound={sounds.player}
+      />
+      <div class="play__fade" style={{ opacity: hud?.fade ?? 1 }} aria-hidden="true" />
+      {hud?.warp ? <div key={hud.warp} class="play__warp" aria-hidden="true" /> : null}
+      <Picker hud={hud} paused={o.paused} session={session} />
+      <AssistBanner assist={assist} />
+      <StartMenu entries={entries} open={o.startOpen} onOpenChange={o.setStartOpen} />
+      <Dialogs
+        props={props}
+        recap={recap}
+        ww={ww}
+        session={session}
+        paused={o.paused}
+        setPaused={o.setPaused}
+        overlays={start}
+      />
     </PlayContexts>
   );
 }
@@ -120,6 +113,8 @@ function PlayContexts(props: {
   readonly assist: ComponentProps<typeof AssistContext.Provider>["value"];
   readonly player: SoundPlayer | undefined;
   readonly of: PlayScreenProps;
+  readonly run: WorkWeekRun | undefined;
+  readonly style: Record<string, string | number>;
   readonly children: ComponentChildren;
 }): JSX.Element {
   const play: PlaySound = (sound, rate) => props.player?.ui(sound, rate);
@@ -128,7 +123,9 @@ function PlayContexts(props: {
       <GameSound.Provider value={play}>
         <TextSpeedContext.Provider value={props.of.textSpeed ?? "normal"}>
           <PortraitStyle.Provider value={props.of.graphics.style}>
-            {props.children}
+            <div class="play" style={props.style}>
+              <TeleportGate run={props.run}>{props.children}</TeleportGate>
+            </div>
           </PortraitStyle.Provider>
         </TextSpeedContext.Provider>
       </GameSound.Provider>

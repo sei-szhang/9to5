@@ -506,7 +506,9 @@
     {
       "id": "spare-key",
       "key": "spare-key-hook",
-      "label": "Spare key"
+      "label": "Spare key",
+      "imageId": "toy-key",
+      "scenarios": ["alice", "bob"]
     }
   ],
   "objectTasks": [

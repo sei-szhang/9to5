@@ -3,7 +3,7 @@
 - **Status:** draft for review. High level; nothing is built. It grows to the detail of
   [Topple & Co.](topple-and-co.md) after review.
 - **For:** players who like talking to people and being in the right place. Difficulty Medium.
-- **Folder, when built:** `content/themed/opening-night/`.
+- **Folder, when built:** `content/story/opening-night/`.
 
 ## The idea
 

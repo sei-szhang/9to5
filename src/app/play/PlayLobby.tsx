@@ -64,7 +64,7 @@ function Filters(props: { readonly onFilter: () => void }): JSX.Element {
 }
 
 /**
- * Play lobby: a table of the worlds under `content/` (test, themed and user) and the ones
+ * Play lobby: a table of the worlds under `content/` (test, story and user) and the ones
  * kept in this browser. Shipped ones are read-only (FR-APP-02, SCR-014, SCR-036, SCR-042).
  */
 export function PlayLobby({

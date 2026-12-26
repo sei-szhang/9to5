@@ -14,7 +14,7 @@ find out whether the week is fun: a person still has to play it.
 2. **Build the world**, then measure it. It needs the repository and Node, but no browser.
 
    ```sh
-   npm run difficulty -- content/themed/<name> --seeds 25
+   npm run difficulty -- content/story/<name> --seeds 25
    ```
 
 3. **Check that it can be won:** the perfect player passes every day, with every character.
@@ -24,7 +24,7 @@ find out whether the week is fun: a person still has to play it.
    scenario, so give each list in full.
 
    ```sh
-   npm run difficulty -- content/themed/<name> --patch try.json
+   npm run difficulty -- content/story/<name> --patch try.json
    ```
 
 6. **Record the result** in the world's design: the table, the seeds, the date and the commit.
@@ -147,7 +147,7 @@ npm run difficulty -- --seeds 25 --patch tools/difficulty/examples/topple-and-co
 
 That is hard: an average player retries a day or two. It also shows what the check is for. With one
 character, Milo, the perfect player misses Wednesday in about 1 week in 25, so that day's Reputation
-target needs settling when the scenario is built. The [design](../world-designs/themed/topple-and-co.md)
+target needs settling when the scenario is built. The [design](../world-designs/story/topple-and-co.md)
 records the targets and the choice.
 
 The numbers in this example were measured on 2026-12-23. They move when the game or the world

@@ -89,10 +89,10 @@ describe("focused test presets (round-3c)", () => {
     }
   });
 
-  it("lists content/test/ under Test and content/themed/ under Themed; User starts empty", () => {
+  it("lists content/test/ under Test and content/story/ under Story; User starts empty", () => {
     const rows = bundledFolders().map(summarizeFolder);
     expect(filterRows(rows, "user")).toHaveLength(0);
-    expect(filterRows(rows, "themed").map((r) => r.id)).toEqual(["preset/topple-and-co"]);
+    expect(filterRows(rows, "story").map((r) => r.id)).toEqual(["preset/topple-and-co"]);
     expect(filterRows(rows, "challenge").map((r) => r.id)).toEqual(["preset/video-game-trivia"]);
     expect(filterRows(rows, "test")).toHaveLength(rows.length - 2);
     expect(pickRandomPlay(filterRows(rows, "user"))).toBeUndefined();

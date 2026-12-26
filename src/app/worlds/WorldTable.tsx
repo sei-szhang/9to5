@@ -16,7 +16,7 @@ export function formatKB(bytes: number): string {
 }
 
 /** A built-in world made to be played is not labelled as a test. */
-const SHELF_LABEL = { test: SOURCE_LABEL.preset, themed: "Themed", challenge: "Challenge" };
+const SHELF_LABEL = { test: SOURCE_LABEL.preset, story: "Story", challenge: "Challenge" };
 
 const COUNTED: readonly { readonly id: CountGroup; readonly label: string }[] = [
   { id: "manifest", label: "Manifest" },

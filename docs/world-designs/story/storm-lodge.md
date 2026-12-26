@@ -3,7 +3,7 @@
 - **Status:** draft for review. High level; nothing is built. It grows to the detail of
   [Topple & Co.](topple-and-co.md) after review.
 - **For:** players who like choosing what matters most. Difficulty Medium to Hard.
-- **Folder, when built:** `content/themed/storm-lodge/`.
+- **Folder, when built:** `content/story/storm-lodge/`.
 
 ## The idea
 

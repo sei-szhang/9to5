@@ -158,7 +158,7 @@ export async function userDirOf(picked: DirEntry): Promise<DirEntry> {
   if (
     content &&
     ((await child(content, "test")) ||
-      (await child(content, "themed")) ||
+      (await child(content, "story")) ||
       (await child(content, "challenge")))
   ) {
     return (await child(content, "user")) ?? content.getDirectoryHandle("user", { create: true });

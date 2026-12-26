@@ -3,7 +3,7 @@
 - **Status:** draft for review. High level; nothing is built. It grows to the detail of
   [Topple & Co.](topple-and-co.md) after review.
 - **For:** players who have finished a first world. Difficulty Medium.
-- **Folder, when built:** `content/themed/night-shift/`.
+- **Folder, when built:** `content/story/night-shift/`.
 
 ## The idea
 

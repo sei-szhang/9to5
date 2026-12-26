@@ -91,13 +91,13 @@ Decision records:
 
 | Document | Covers |
 | --- | --- |
-| [About world designs](world-designs/README.md) | How a themed world gets designed and built |
+| [About world designs](world-designs/README.md) | How a story world gets designed and built |
 | [Best practices for world design](world-designs/best-practices.md) | What makes a world good to play |
-| [Topple & Co.](world-designs/themed/topple-and-co.md) | The design of the first themed world |
-| [Night Shift at Tern Relay](world-designs/themed/night-shift.md) | Draft: a space station's night watch |
-| [Opening Night](world-designs/themed/opening-night.md) | Draft: a theater's first week of a new play |
-| [Storm Lodge](world-designs/themed/storm-lodge.md) | Draft: a mountain rescue base in a storm |
-| [Traditional office proposals](world-designs/themed/traditional-office-proposals.md) | Draft: six offices, to narrow to two |
+| [Topple & Co.](world-designs/story/topple-and-co.md) | The design of the first story world |
+| [Night Shift at Tern Relay](world-designs/story/night-shift.md) | Draft: a space station's night watch |
+| [Opening Night](world-designs/story/opening-night.md) | Draft: a theater's first week of a new play |
+| [Storm Lodge](world-designs/story/storm-lodge.md) | Draft: a mountain rescue base in a storm |
+| [Traditional office proposals](world-designs/story/traditional-office-proposals.md) | Draft: six offices, to narrow to two |
 | [Challenge worlds](world-designs/challenge/challenge-worlds.md) | What all Challenge worlds share |
 | [Video Game 1](world-designs/challenge/video-game-trivia.md)               | The design of the first Challenge world |
 | [Sports 1](world-designs/challenge/sports-1.md) | Draft design of a sports trivia Challenge |

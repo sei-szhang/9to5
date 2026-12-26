@@ -145,19 +145,22 @@ multiplier and what you earned.
 
 ## Talking to people
 
-Click someone to talk. They may have a **work talk**, a task, a meeting invite or be waiting for a
-delivery.
+Click someone to talk. A panel opens above the time bar with their face, what they say and your
+choices. They may have a **work talk**, a task, a meeting invite or be waiting for a delivery.
+**Space** shows the whole line at once; number keys pick a choice. Set the pace with
+**Interaction text speed** in **Settings**.
 
-![A person's dialog](screenshots/npc.webp)
+![Talking to a person](screenshots/npc.webp)
 
 - **Work talk:** pick one of three answers. The bar on each shows your chance to gain (**▲**) or
   lose (**▼**) Reputation.
-- **Social interaction:** press **Test social interaction** and answer. Each answer shows its
+- **Get to know:** press it and answer. Each answer shows its
   chance of landing on each **social capital** color: **Skill**, **Vibe**, **Power** and **Rules**.
   The color the slider stops on goes up. Think about who is asking.
 - **Types:** each person's colors show which capital they can move most. One color moves you a lot,
   two move you less each.
 - **Chat:** press **Enter** and type to whoever is in front of you. Replies need a language model.
+  The chat window fades when quiet; press **📌** to keep it up.
 - The **Directory** (**R**) lists the people you have talked with and where they are.
 
 ## Meetings and calendar

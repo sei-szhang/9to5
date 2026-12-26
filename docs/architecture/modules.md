@@ -41,6 +41,11 @@ Read the file for the feature you are changing; you rarely need the others.
 one per file. A new member goes in the file of its feature and new fields go in `state.ts`. A file
 that calls something defined further up the chain declares it `abstract`.
 
+The interaction panel is `game/dock/` (`Dock.tsx` the frame, `NpcDock.tsx` people,
+`ThingDocks.tsx` pictures and finds, `Speech.tsx` the word-by-word line, `stage.ts` the windows
+above it); `game/ObjectPanel.tsx` puts an object's games in it. The chat window's pin and fade are
+`game/chat-idle.ts`.
+
 ## Dependency rules
 
 Doc 02 §3, enforced by `npm run boundaries` (`.dependency-cruiser.cjs`): import other modules only

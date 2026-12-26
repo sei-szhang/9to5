@@ -10,7 +10,11 @@ describe("settings options", () => {
 
   it("starts a player with the old day length setting at normal speed", () => {
     const loaded = parseSettings({ game: { dayLengthMinutes: 20, seed: 4 } });
-    expect(loaded.ok && loaded.value.game).toEqual({ speed: "normal", seed: 4 });
+    expect(loaded.ok && loaded.value.game).toEqual({
+      speed: "normal",
+      textSpeed: "normal",
+      seed: 4,
+    });
   });
 
   it("keeps the chosen model in the dropdown when the list does not have it", () => {

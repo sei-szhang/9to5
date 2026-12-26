@@ -3,6 +3,8 @@ import "./compact.css";
 import "./assist.css";
 import { type ComponentChildren, type ComponentProps, type JSX } from "preact";
 import { useState } from "preact/hooks";
+import type { TextSpeed } from "../core";
+import { TextSpeedContext } from "./dock/Speech";
 import { type HudState } from "./session/types";
 import { useSounds } from "./sound/hooks";
 import { aiContext } from "./ai-chat";
@@ -54,7 +56,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   });
   const entries = usePlayInput(props, session, o, recap, ww, hud, sounds.player);
   return (
-    <PlayContexts assist={assist} player={sounds.player}>
+    <PlayContexts assist={assist} player={sounds.player} textSpeed={props.textSpeed}>
       <div class="play" style={uiStyle}>
         <canvas ref={canvas} class="play__view" aria-label={`3D view of ${props.spec.name}`} />
         {loading ? <LoadingScreen name={props.title ?? props.spec.name} loading={loading} /> : null}
@@ -117,12 +119,17 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
 function PlayContexts(props: {
   readonly assist: ComponentProps<typeof AssistContext.Provider>["value"];
   readonly player: SoundPlayer | undefined;
+  readonly textSpeed: TextSpeed | undefined;
   readonly children: ComponentChildren;
 }): JSX.Element {
   const play: PlaySound = (sound, rate) => props.player?.ui(sound, rate);
   return (
     <AssistContext.Provider value={props.assist}>
-      <GameSound.Provider value={play}>{props.children}</GameSound.Provider>
+      <GameSound.Provider value={play}>
+        <TextSpeedContext.Provider value={props.textSpeed ?? "normal"}>
+          {props.children}
+        </TextSpeedContext.Provider>
+      </GameSound.Provider>
     </AssistContext.Provider>
   );
 }

@@ -73,6 +73,11 @@ export const GAME_SPEED_FACTORS: Readonly<Record<GameSpeed, number>> = {
   "very-fast": 1.4,
 };
 
+/** How fast a spoken line appears in the interaction panel, one word at a time (SCR-1881). */
+export const TEXT_SPEEDS = ["slow", "normal", "fast", "instant"] as const;
+/** One of {@link TEXT_SPEEDS}. */
+export type TextSpeed = (typeof TEXT_SPEEDS)[number];
+
 /** Endpoint is empty (not configured) or an http(s) URL. */
 const endpointSchema = z
   .string()
@@ -119,6 +124,7 @@ export const settingsSchema = z.object({
   game: z
     .object({
       speed: z.enum(GAME_SPEEDS).default("normal"),
+      textSpeed: z.enum(TEXT_SPEEDS).default("normal"),
       seed: z.number().int().nonnegative().optional(),
     })
     .prefault({}),

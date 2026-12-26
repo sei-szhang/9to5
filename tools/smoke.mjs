@@ -319,13 +319,13 @@ try {
     globalThis.__nineToFiveE2E.spotScreen("devon-at-office"),
   );
   await page.mouse.click(chest2[0], chest2[1]);
-  const close = page.getByRole("button", { name: "Close", exact: true });
+  const close = page.getByTestId("dock").getByRole("button", { name: /Goodbye/ });
   await close.waitFor({ timeout: TIMEOUT });
   await page.getByText("Delivery lead").first().waitFor({ timeout: TIMEOUT });
   await shot("3f-click-npc");
 
-  await begin("test social interaction");
-  // No LLM in the smoke test: "Test social interaction" asks a question three times (SCR-160).
+  await begin("get to know");
+  // No LLM in the smoke test: "Get to know" asks a question three times (SCR-160).
   const test = page.getByTestId("social-test");
   for (let i = 0; i < 3; i += 1) {
     await test.click();
@@ -338,7 +338,7 @@ try {
     .getByTestId("social-dots")
     .and(page.getByLabel("3 of 3"))
     .waitFor({ timeout: TIMEOUT });
-  if ((await test.count()) !== 0) throw new Error("Test social interaction still shown after 3");
+  if ((await test.count()) !== 0) throw new Error("Get to know still shown after 3");
   // A bar for each social capital with what the three answers added up to.
   const gains = await page.getByTestId("social-gains").locator("[data-axis]").count();
   if (gains !== 4) throw new Error(`expected 4 gain bars, saw ${String(gains)}`);

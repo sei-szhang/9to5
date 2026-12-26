@@ -1,5 +1,3 @@
-import { CountBar } from "./CountBar";
-import { InviteCard } from "./Calendar";
 import type { ComponentChildren, JSX } from "preact";
 import { useContext, useLayoutEffect, useRef, useState } from "preact/hooks";
 import {
@@ -8,35 +6,20 @@ import {
   isFilled,
   setCell,
   type Board,
-  type NpcView,
-  swatchBackground,
-  type DialogueLine,
-  type ReputationGate,
-  type Offer,
   type TaskAttempt,
   type WorkWeekRun,
 } from "../workweek";
-import { Character } from "./Character";
 import { Clock, TimeUp } from "./minigames/Clock";
 import { Minigame, useEndScreen } from "./minigames/Minigame";
-import { DifficultyContext } from "./minigames/shared";
 import { askQuestion } from "./ask";
+import { DifficultyContext } from "./minigames/shared";
 import { useCloseLocked } from "./close-lock";
+import { useStage } from "./dock/stage";
 import { useGameSound } from "./sound/context";
 import { GameWords, useBacking } from "./minigames/looks";
 import { HintButton } from "./HintButton";
-import { GainBars } from "./GainBars";
-import { BelowMinimumLine } from "./BelowMinimumLine";
-import { OfferCard, PausedContext, attemptStatus, useModalKeys, useRun } from "./WorkWeekUi";
-import { talkStakes } from "./prompt-parts";
-import { CloseButton, HoldButton, ZoomImage } from "../ui";
-
-const BADGE_TEXT = {
-  ambient: "Chat",
-  conversation: "Work talk",
-  task: "Task offer",
-  meeting: "Meeting invite",
-} as const;
+import { PausedContext, attemptStatus, useModalKeys, useRun } from "./WorkWeekUi";
+import { CloseButton, HoldButton } from "../ui";
 
 /** What a finished task did to the locks its reward names (SCR-331). */
 export function UnlockLine(props: {
@@ -61,399 +44,36 @@ export function Panel(props: {
   readonly onClose: () => void;
   readonly children: ComponentChildren;
   readonly actions?: JSX.Element | null;
+  /** Gives up what is under way; shown in the interaction panel's strip when one is open. */
+  readonly onAbandon?: (() => void) | undefined;
   /** Look of the window: a person talking, or a task. */
   readonly theme: "person" | "task";
   /** Fills the window (minigames). */
   readonly full?: boolean;
-  /** The dialog's accessible name, where the title alone does not say which. */
-  readonly label?: string;
-  /** Colors the title bar by the kind of talk. */
-  readonly kind?: NpcView["badge"];
 }): JSX.Element {
   useModalKeys(props.onClose);
   const locked = useCloseLocked();
+  const inStrip = useStage(props.onAbandon);
   return (
-    <div class="computer" role="dialog" aria-modal="true" aria-label={props.label ?? props.title}>
+    <div class="computer" role="dialog" aria-modal="true" aria-label={props.title}>
       <div
-        class={`computer__screen computer__screen--${props.theme} ww-panel${props.full ? " ww-panel--full" : ""}${props.kind ? ` ww-panel--${props.kind}` : ""}`}
+        class={`computer__screen computer__screen--${props.theme} ww-panel${props.full ? " ww-panel--full" : ""}`}
       >
         <div class="computer__bar">
           <span>{props.title}</span>
           <span class="computer__bar-actions">
             {props.actions}
+            {props.onAbandon && !inStrip ? (
+              <HoldButton class="computer__button ui-button--danger" onHold={props.onAbandon}>
+                Abandon
+              </HoldButton>
+            ) : null}
             {locked ? null : <CloseButton onClose={props.onClose} />}
           </span>
         </div>
         <div class="ww-panel__body">{props.children}</div>
       </div>
     </div>
-  );
-}
-
-/** A picture on a wall or floor, up close with its words (SCR-550). */
-export function PicturePanel(props: {
-  readonly run: WorkWeekRun;
-  readonly pictureId: string;
-  readonly images: ReadonlyMap<string, string> | undefined;
-  readonly onClose: () => void;
-}): JSX.Element | null {
-  const view = props.run.picture(props.pictureId);
-  if (!view) return null;
-  const url = props.images?.get(view.imageId);
-  return (
-    <Panel title={view.title} onClose={props.onClose} theme="task">
-      <div class="ww-picture" data-testid="picture-panel">
-        {url === undefined ? null : (
-          <ZoomImage imageClass="ww-picture__image" src={url} alt={view.title} />
-        )}
-        <p class="ww-picture__text">{view.text}</p>
-      </div>
-    </Panel>
-  );
-}
-
-/** A collectible just picked up (SCR-1071): a first-ever find stands out from a refind. */
-export function CollectiblePanel(props: {
-  readonly run: WorkWeekRun;
-  readonly id: string;
-  readonly first: boolean;
-  readonly images: ReadonlyMap<string, string> | undefined;
-  readonly onClose: () => void;
-}): JSX.Element | null {
-  const find = props.run.findOf(props.id, props.first);
-  if (!find) return null;
-  const url = props.images?.get(find.item.imageId);
-  return (
-    <Panel title={find.item.name} onClose={props.onClose} theme="task">
-      <div
-        class={`collect-find${find.first ? " collect-find--first" : ""}`}
-        data-testid="find-panel"
-      >
-        <p class="collect-find__tag">{find.first ? "✨ New find!" : "Found again"}</p>
-        {url === undefined ? null : <img class="collect-find__image" src={url} alt="" />}
-        <p class="collect-find__text">{find.item.flavor}</p>
-        <CountBar label={find.set} value={find.got} total={find.total} />
-      </div>
-    </Panel>
-  );
-}
-
-/** The NPC's portrait with name and title, as on the character sheet (SCR-303). */
-function PersonHeader({ view }: { readonly view: NpcView }): JSX.Element {
-  return (
-    <div class="ww-person" data-testid="person-header">
-      <Character look={view.look} size={64} label={`Portrait of ${view.name}`} />
-      <div class="ww-person__who">
-        <strong class="ww-person__name">{view.name}</strong>
-        <span>{view.title}</span>
-        <span class="ww-person__kind">
-          <span
-            class="ww-person__swatch"
-            style={{ background: swatchBackground(view.personality) }}
-          />
-          {view.personality.label}
-        </span>
-      </div>
-    </div>
-  );
-}
-
-/**
- * A Reputation requirement (SCR-302): the bar with the accepted side colored, a YOU tick above
- * it and a REQ tick below it for each limit.
- */
-function ReputationBar(props: {
-  readonly run: WorkWeekRun;
-  readonly gate: ReputationGate;
-}): JSX.Element {
-  const { gate, run } = props;
-  const { min: lo, max: hi } = run.files.rules.reputation;
-  const at = (v: number): number => Math.min(100, Math.max(0, ((v - lo) / (hi - lo)) * 100));
-  const you = Math.round(run.reputation);
-  const reqs = [
-    ...(gate.min !== undefined ? [{ v: gate.min, word: "or more" }] : []),
-    ...(gate.max !== undefined ? [{ v: gate.max, word: "or less" }] : []),
-  ];
-  const from = at(gate.min ?? lo);
-  const to = at(gate.max ?? hi);
-  // Shifting a label by its own share of the bar keeps it inside at both ends.
-  const place = (v: number): { left: string; transform: string } => ({
-    left: `${String(at(v))}%`,
-    transform: `translateX(-${String(at(v))}%)`,
-  });
-  return (
-    <div class="ww-repgate" data-testid="rep-gate" data-met={gate.met ? "yes" : "no"}>
-      <p class="ww-repgate__title">
-        <strong>
-          Reputation needed for {gate.day === "Today" ? "today's" : `${gate.day}'s`} {gate.what}
-        </strong>{" "}
-        <span class={gate.met ? "ww-repgate__met" : "ww-repgate__unmet"}>
-          {gate.met ? "✓ You qualify" : "✗ Not yet"}
-        </span>
-      </p>
-      <div class="ww-repgate__marks">
-        <span class="ww-repgate__label" style={place(you)} data-testid="rep-you">
-          YOU {you}
-        </span>
-      </div>
-      <div class="ww-repgate__track">
-        <span
-          class="ww-repgate__zone"
-          style={{ left: `${String(from)}%`, width: `${String(Math.max(0, to - from))}%` }}
-        />
-        {reqs.map((r) => (
-          <span key={r.word} class="ww-repgate__tick ww-repgate__tick--req" style={place(r.v)} />
-        ))}
-        <span class="ww-repgate__tick ww-repgate__tick--you" style={place(you)} />
-        <span
-          class="statbar__min"
-          title={`Minimum ${String(run.minReputation)}`}
-          style={{ left: `${String(at(run.minReputation))}%` }}
-        />
-      </div>
-      <div class="ww-repgate__marks">
-        {reqs.map((r) => (
-          <span key={r.word} class="ww-repgate__label" style={place(r.v)} data-testid="rep-req">
-            REQ {r.v} {r.word}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/**
- * Talking to an NPC (WW1.1-03, WW1.1-05): the availability badge with its text, the
- * personality label beside its color, an ambient line, today's work conversation or task offer,
- * and a separate Confirm for an active talk task.
- */
-export function NpcPanel(props: {
-  readonly run: WorkWeekRun;
-  readonly npcId: string;
-  readonly onClose: () => void;
-  /** Opens a task's window, from the "Start now" button. */
-  readonly onStart: (attemptId: string) => void;
-}): JSX.Element | null {
-  const { run, npcId } = props;
-  useRun(run);
-  const [ambient] = useState<DialogueLine | undefined>(() => run.nextAmbient(npcId));
-  const view = run.view(npcId);
-  if (!view) return null;
-  const title = run.challenge && view.badge === "task" ? "Quiz" : BADGE_TEXT[view.badge];
-  return (
-    <Panel
-      title={title}
-      label={`${title}: ${view.name}`}
-      kind={view.badge}
-      onClose={props.onClose}
-      theme="person"
-    >
-      <PersonHeader view={view} />
-      {ambient ? <p class="ww-line">“{ambient.text}”</p> : null}
-      <PersonTasks run={run} view={view} />
-      {run.chainHints(npcId).map((hint) => (
-        <p key={hint} class="ww-gatehint" data-testid="chain-hint">
-          {hint}
-        </p>
-      ))}
-      {view.prompt ? (
-        <div class="ww-offer">
-          <strong>Work talk</strong>{" "}
-          <span class="ww-tasks__meta">{talkStakes(view.prompt, view.conversationEp ?? 0)}</span>{" "}
-          <button
-            type="button"
-            class="computer__button ww-offer__accept"
-            data-testid="talk-start"
-            onClick={() => {
-              askQuestion({ kind: "talk", npcId });
-            }}
-          >
-            Start
-          </button>
-        </div>
-      ) : null}
-      <BelowMinimumLine run={run} action="Close this to see the day results." />
-      {view.gate ? <ReputationBar run={run} gate={view.gate} /> : null}
-      {view.gateHint ? (
-        <p class="ww-gatehint" data-testid="gate-hint">
-          {view.gateHint}
-        </p>
-      ) : null}
-      {view.offer && !run.challenge ? (
-        <OfferCard run={run} offer={view.offer} onPlay={props.onStart} />
-      ) : null}
-      {view.offer && run.challenge ? (
-        <ChallengeCard run={run} offer={view.offer} onStart={props.onStart} />
-      ) : null}
-      <StartableTasks run={run} npcId={npcId} onStart={props.onStart} />
-      {view.meetingOffer ? (
-        <InviteCard
-          run={run}
-          entry={view.meetingOffer}
-          onRespond={(accept) => run.respondToMeetingOffer(npcId, accept)}
-        />
-      ) : null}
-      {run.challenge ? null : <SocialPanel key={npcId} run={run} npcId={npcId} />}
-    </Panel>
-  );
-}
-
-/**
- * A Challenge's quiz NPC (SCR-1630): nothing to accept and no deadline, only Start. A quiz is
- * asked at once; a minigame opens its window.
- */
-function ChallengeCard(props: {
-  readonly run: WorkWeekRun;
-  readonly offer: Offer;
-  readonly onStart: (attemptId: string) => void;
-}): JSX.Element {
-  const { run, offer } = props;
-  return (
-    <div class="ww-offer" data-testid="challenge-offer">
-      <strong>{offer.task.title}</strong>{" "}
-      <button
-        type="button"
-        class="computer__button ww-offer__accept"
-        data-testid="challenge-start"
-        onClick={() => {
-          const a = run.accept(offer.id);
-          if (!a) return;
-          if (a.trivia) askQuestion({ kind: "trivia", attemptId: a.id });
-          else props.onStart(a.id);
-        }}
-      >
-        Start
-      </button>
-    </div>
-  );
-}
-
-/** Active tasks this NPC can finish (a talk, a delivery), and what finishing them unlocked. */
-function PersonTasks(props: { readonly run: WorkWeekRun; readonly view: NpcView }): JSX.Element {
-  const { run, view } = props;
-  const [finished, setFinished] = useState<readonly TaskAttempt[]>([]);
-  return (
-    <>
-      {view.talkTasks.map((a) => (
-        <div key={a.id} class="ww-offer">
-          <strong>{a.offer.task.title}</strong>
-          <p class="ww-offer__desc">{a.offer.task.description}</p>
-          <button
-            type="button"
-            class="computer__button ui-button--go"
-            onClick={() => {
-              if (run.confirmTalk(a.id)) setFinished([a]);
-            }}
-          >
-            Confirm the handoff
-          </button>
-        </div>
-      ))}
-      {view.turnInTasks.map((a) => (
-        <div key={a.id} class="ww-offer">
-          <strong>{a.offer.task.title}</strong>
-          <p class="ww-offer__desc">You are carrying: {run.itemLabel(a) ?? "the item"}.</p>
-          <button
-            type="button"
-            class="computer__button ui-button--go"
-            data-testid="turn-in"
-            onClick={() => {
-              setFinished(run.turnIn(view.placement.id));
-            }}
-          >
-            Hand over the {run.itemLabel(a) ?? "item"}
-          </button>
-        </div>
-      ))}
-      {finished.map((a) => (
-        <UnlockLine key={a.id} run={run} attempt={a} />
-      ))}
-    </>
-  );
-}
-
-/**
- * Tasks this NPC gave that can be played right here (SCR-641): a quiz or a minigame starts
- * from the dialog; one played at an object says where to go instead.
- */
-function StartableTasks(props: {
-  readonly run: WorkWeekRun;
-  readonly npcId: string;
-  readonly onStart: (attemptId: string) => void;
-}): JSX.Element {
-  const { run } = props;
-  return (
-    <>
-      {run.startableFrom(props.npcId).map((a) => {
-        const goTo = run.placeToGo(a);
-        return (
-          <div key={a.id} class="ww-offer" data-testid="accepted-task">
-            <strong>Accepted: {a.offer.task.title}</strong>
-            {goTo === undefined ? (
-              <button
-                type="button"
-                class="computer__button ww-offer__accept"
-                data-testid="start-task"
-                onClick={() => {
-                  if (a.trivia) askQuestion({ kind: "trivia", attemptId: a.id });
-                  else props.onStart(a.id);
-                }}
-              >
-                {run.underway(a.id) ? "Resume" : "Start now"}
-              </button>
-            ) : (
-              <p class="ww-place">This task is done {goTo}. Go there and use it (marked "?").</p>
-            )}
-          </div>
-        );
-      })}
-    </>
-  );
-}
-
-/**
- * Social interactions with this NPC (SCR-090): a dot for each test question (and one for
- * today's scored chat, SCR-1561), the "Test social interaction" button, which asks a question
- * from the social question bank (SCR-160), and what has been gained so far (SCR-1560).
- */
-function SocialPanel(props: { readonly run: WorkWeekRun; readonly npcId: string }): JSX.Element {
-  const { run, npcId } = props;
-  const count = run.socialCount(npcId);
-  const cap = run.socialCap;
-  const chatted = run.chatScoredToday(npcId);
-  const rolls = run.socialAwards.filter((a) => a.npcId === npcId);
-  return (
-    <section class="ww-social" aria-label="Social interactions" data-testid="social-panel">
-      <p class="ww-social__head">
-        <strong>Social interactions:</strong>{" "}
-        <span
-          class="ww-social__dots"
-          role="img"
-          aria-label={`${String(count)} of ${String(cap)}`}
-          data-testid="social-dots"
-        >
-          {Array.from({ length: cap }, (_, i) => (
-            <span key={i} class={`ww-social__dot${i < count ? " is-on" : ""}`} />
-          ))}
-          {chatted ? (
-            <span class="ww-social__dot ww-social__dot--chat is-on" data-testid="social-chat-dot" />
-          ) : null}
-        </span>
-      </p>
-      {count < cap ? (
-        <button
-          type="button"
-          class="computer__button ui-button--go"
-          data-testid="social-test"
-          onClick={() => {
-            askQuestion({ kind: "social", npcId });
-          }}
-        >
-          Test social interaction
-        </button>
-      ) : null}
-      <GainBars rolls={rolls} />
-    </section>
   );
 }
 
@@ -476,23 +96,18 @@ export function TaskPanel(props: {
   const a = run.attempts.get(props.attemptId);
   if (!a) return null;
   const goTo = props.atPlace === true ? undefined : run.placeToGo(a);
-  const abandon = run.canAbandon(a.id) ? (
-    <HoldButton
-      class="computer__button ui-button--danger"
-      onHold={() => {
+  const abandon = run.canAbandon(a.id)
+    ? (): void => {
         run.abandon(a.id);
         // Taken back (SCR-1551): there is no attempt left to show.
         if (!run.attempts.has(a.id)) props.onClose();
-      }}
-    >
-      Abandon
-    </HoldButton>
-  ) : null;
+      }
+    : undefined;
   return (
     <Panel
       title={a.offer.task.title}
       onClose={props.onClose}
-      actions={abandon}
+      onAbandon={abandon}
       full={goTo === undefined && (!!a.sudoku || !!a.game)}
       theme="task"
     >

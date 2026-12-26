@@ -1,0 +1,342 @@
+import type { JSX } from "preact";
+import { useEffect, useState } from "preact/hooks";
+import {
+  SOCIAL_AXES,
+  SOCIAL_AXIS_INFO,
+  awardTotals,
+  swatchBackground,
+  type DialogueLine,
+  type NpcView,
+  type SocialAward,
+  type TaskAttempt,
+  type WorkWeekRun,
+} from "../../workweek";
+import type { Mood } from "../../core";
+import { askQuestion } from "../ask";
+import { BelowMinimumLine } from "../BelowMinimumLine";
+import { MeetingFacts } from "../Calendar";
+import { Character } from "../Character";
+import { talkStakes } from "../prompt-parts";
+import { signed } from "../words";
+import { UnlockLine } from "../WorkWeekPanels";
+import { offerChoice, offerTags } from "../WorkWeekUi";
+import { useRun } from "../ww-hooks";
+import { Dock, type DockOption } from "./Dock";
+import { ReputationBar } from "./ReputationBar";
+
+interface NpcProps {
+  readonly run: WorkWeekRun;
+  readonly npcId: string;
+  readonly onClose: () => void;
+  /** Opens a task's window, from "Start now". */
+  readonly onStart: (attemptId: string) => void;
+}
+
+/** What the panel needs to know while it is open. */
+interface Talk extends NpcProps {
+  readonly view: NpcView;
+  readonly finished: readonly TaskAttempt[];
+  readonly finish: (done: readonly TaskAttempt[]) => void;
+}
+
+const kindOf = (t: Talk): string =>
+  t.run.challenge && t.view.badge === "task"
+    ? "Quiz"
+    : { ambient: "Chat", conversation: "Work talk", task: "Task offer", meeting: "Meeting invite" }[
+        t.view.badge
+      ];
+
+/** Handoffs and deliveries this NPC can finish. */
+function handoffs(t: Talk): DockOption[] {
+  const { run, view } = t;
+  return [
+    ...view.talkTasks.map((a) => ({
+      label: "Confirm the handoff",
+      tag: a.offer.task.title,
+      onPick: () => {
+        if (run.confirmTalk(a.id)) t.finish([a]);
+      },
+    })),
+    ...view.turnInTasks.map((a) => ({
+      label: `Hand over the ${run.itemLabel(a) ?? "item"}`,
+      testId: "turn-in",
+      onPick: () => {
+        t.finish(run.turnIn(view.placement.id));
+      },
+    })),
+  ];
+}
+
+/** Today's work talk. */
+function workTalk(t: Talk): DockOption[] {
+  const { view, npcId } = t;
+  if (!view.prompt) return [];
+  const stakes = talkStakes(view.prompt, view.conversationEp ?? 0);
+  return [
+    {
+      label: "Work talk",
+      tag: stakes.startsWith("Your reputation") ? "Reputation" : stakes,
+      testId: "talk-start",
+      onPick: () => {
+        askQuestion({ kind: "talk", npcId });
+      },
+    },
+  ];
+}
+
+/** Today's task offer: accept it, or in a Challenge, start it. */
+function offerOptions(t: Talk): DockOption[] {
+  const { run, view, onStart } = t;
+  const offer = view.offer;
+  if (!offer) return [];
+  if (run.challenge) {
+    return [
+      {
+        label: "Start",
+        tag: offer.task.title,
+        testId: "challenge-start",
+        onPick: () => {
+          const a = run.accept(offer.id);
+          if (!a) return;
+          if (a.trivia) askQuestion({ kind: "trivia", attemptId: a.id });
+          else onStart(a.id);
+        },
+      },
+    ];
+  }
+  const choice = offerChoice({ run, offer, onPlay: onStart });
+  return "status" in choice ? [] : [{ label: choice.label, onPick: choice.onPick }];
+}
+
+/** Accepted tasks that can be played right here (SCR-641). */
+function starts(t: Talk): DockOption[] {
+  const { run, npcId, onStart } = t;
+  return run
+    .startableFrom(npcId)
+    .filter((a) => run.placeToGo(a) === undefined)
+    .map((a) => ({
+      label: run.underway(a.id) ? "Resume" : "Start now",
+      tag: a.offer.task.title,
+      testId: "start-task",
+      onPick: () => {
+        if (a.trivia) askQuestion({ kind: "trivia", attemptId: a.id });
+        else onStart(a.id);
+      },
+    }));
+}
+
+/** A meeting this NPC invites the player to. */
+function invite(t: Talk): DockOption[] {
+  const { run, view, npcId } = t;
+  const entry = view.meetingOffer;
+  if (!entry || !run.canAcceptMeeting(entry.meeting.id)) return [];
+  return [true, false].map((accept) => ({
+    label: accept ? "Accept meeting" : "Decline meeting",
+    onPick: () => {
+      run.respondToMeetingOffer(npcId, accept);
+    },
+  }));
+}
+
+/** A social question, while this NPC still has one (SCR-160). */
+function getToKnow(t: Talk): DockOption[] {
+  const { run, npcId } = t;
+  const left = run.socialCap - run.socialCount(npcId);
+  if (run.challenge || left <= 0) return [];
+  return [
+    {
+      label: "Get to know",
+      tag: `${String(left)} left`,
+      testId: "social-test",
+      onPick: () => {
+        askQuestion({ kind: "social", npcId });
+      },
+    },
+  ];
+}
+
+/** A dot for each social question answered, and one for today's scored chat (SCR-1561). */
+function Pips({ run, npcId }: { readonly run: WorkWeekRun; readonly npcId: string }) {
+  if (run.challenge) return null;
+  const count = run.socialCount(npcId);
+  const cap = run.socialCap;
+  return (
+    <span class="dock__pips" data-testid="social-panel">
+      <span
+        class="ww-social__dots"
+        role="img"
+        aria-label={`${String(count)} of ${String(cap)}`}
+        data-testid="social-dots"
+      >
+        {Array.from({ length: cap }, (_, i) => (
+          <span key={i} class={`ww-social__dot${i < count ? " is-on" : ""}`} />
+        ))}
+        {run.chatScoredToday(npcId) ? (
+          <span class="ww-social__dot ww-social__dot--chat is-on" data-testid="social-chat-dot" />
+        ) : null}
+      </span>
+    </span>
+  );
+}
+
+/** How long a gain is on screen, as long as its animation. */
+const FLOAT_MS = 4000;
+
+/** What the last answer moved, rising from the picture. */
+function Gains({ award }: { readonly award: SocialAward | undefined }): JSX.Element | null {
+  // Once gone it stays gone: hidden by a window and shown again, it would rise a second time.
+  const [gone, setGone] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setGone(true);
+    }, FLOAT_MS);
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, []);
+  const scores = award ? awardTotals([award])[0]?.scores : undefined;
+  if (!scores) return null;
+  return (
+    <span data-testid="social-gains" hidden={gone}>
+      {SOCIAL_AXES.map((a) => (
+        <span key={a} class={`dock__float${scores[a] === 0 ? " is-none" : ""}`} data-axis={a}>
+          {signed(scores[a])} {SOCIAL_AXIS_INFO[a].label}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** The face they make at what has happened since the panel opened. */
+function moodSince(
+  run: WorkWeekRun,
+  npcId: string,
+  start: { readonly reputation: number; readonly awards: number },
+): Mood | undefined {
+  const fresh = run.socialAwards.filter((a) => a.npcId === npcId).slice(start.awards);
+  const social = fresh.reduce(
+    (sum, a) => sum + SOCIAL_AXES.reduce((s, x) => s + a.scores[x], 0),
+    0,
+  );
+  const change = run.reputation - start.reputation + social;
+  return change > 0 ? "happy" : change < 0 ? "sad" : undefined;
+}
+
+/** What is said: the offer's pitch, else the NPC's small talk. */
+function spoken(t: Talk, ambient: DialogueLine | undefined): string {
+  const offer = t.run.challenge ? undefined : t.view.offer;
+  if (offer) return `“${offer.task.description}”`;
+  return ambient ? `“${ambient.text}”` : "";
+}
+
+/** Under the line: the offer's facts, places to go, requirements and what was unlocked. */
+function Details({ t }: { readonly t: Talk }): JSX.Element {
+  const { run, view, npcId } = t;
+  const offer = view.offer;
+  const choice =
+    offer && !run.challenge ? offerChoice({ run, offer, onPlay: t.onStart }) : undefined;
+  return (
+    <>
+      {offer && !run.challenge ? (
+        <p class="dock__chips" data-testid="offer-tags">
+          <span>{offer.task.title}</span>
+          {offerTags(run, offer).map((tag) => (
+            <span key={tag}>{tag}</span>
+          ))}
+          {choice && "status" in choice ? <span>{choice.status}</span> : null}
+        </p>
+      ) : null}
+      {view.meetingOffer ? (
+        <div class="ww-cal__card" data-meeting={view.meetingOffer.meeting.id}>
+          <MeetingFacts entry={view.meetingOffer} />
+        </div>
+      ) : null}
+      {run.startableFrom(npcId).map((a) => {
+        const goTo = run.placeToGo(a);
+        return goTo === undefined ? null : (
+          <p key={a.id} class="ww-place" data-testid="accepted-task">
+            {a.offer.task.title}: this task is done {goTo}. Go there and use it (marked "?").
+          </p>
+        );
+      })}
+      {run.chainHints(npcId).map((hint) => (
+        <p key={hint} class="ww-gatehint" data-testid="chain-hint">
+          {hint}
+        </p>
+      ))}
+      <BelowMinimumLine run={run} action="Close this to see the day results." />
+      {view.gate ? <ReputationBar run={run} gate={view.gate} /> : null}
+      {view.gateHint && !view.gate ? (
+        <p class="ww-gatehint" data-testid="gate-hint">
+          {view.gateHint}
+        </p>
+      ) : null}
+      {t.finished.map((a) => (
+        <UnlockLine key={a.id} run={run} attempt={a} />
+      ))}
+    </>
+  );
+}
+
+/**
+ * Talking to an NPC (WW1.1-03, WW1.1-05) in the interaction panel (SCR-1880): what they say, and
+ * today's talk, task, delivery, meeting and social question as choices.
+ */
+export function NpcDock(props: NpcProps): JSX.Element | null {
+  const { run, npcId } = props;
+  useRun(run);
+  const [ambient] = useState<DialogueLine | undefined>(() => run.nextAmbient(npcId));
+  const [finished, finish] = useState<readonly TaskAttempt[]>([]);
+  const [start] = useState(() => ({
+    reputation: run.reputation,
+    awards: run.socialAwards.filter((a) => a.npcId === npcId).length,
+  }));
+  const view = run.view(npcId);
+  if (!view) return null;
+  const t: Talk = { ...props, view, finished, finish };
+  const awards = run.socialAwards.filter((a) => a.npcId === npcId);
+  const mood = moodSince(run, npcId, start);
+  return (
+    <Dock
+      label={`${kindOf(t)}: ${view.name}`}
+      onClose={props.onClose}
+      testId="person-header"
+      picture={
+        <Character
+          look={view.look}
+          {...(mood ? { mood } : {})}
+          size={92}
+          label={`Portrait of ${view.name}`}
+        />
+      }
+      name={view.name}
+      under={<Pips run={run} npcId={npcId} />}
+      role={
+        <>
+          <span
+            class="ww-person__swatch"
+            style={{ background: swatchBackground(view.personality) }}
+          />
+          <span>{view.title}</span>
+          <span>· {view.personality.label}</span>
+        </>
+      }
+      line={spoken(t, ambient)}
+      floats={
+        awards.length > start.awards ? (
+          <Gains key={awards.length} award={awards[awards.length - 1]} />
+        ) : null
+      }
+      options={[
+        ...handoffs(t),
+        ...offerOptions(t),
+        ...starts(t),
+        ...invite(t),
+        ...workTalk(t),
+        ...getToKnow(t),
+      ]}
+    >
+      <Details t={t} />
+    </Dock>
+  );
+}

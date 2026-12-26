@@ -577,6 +577,23 @@ function GameSection({ draft, update }: SectionProps): JSX.Element {
           }}
         />
       </Field>
+      <div class="ui-field">
+        <span class="ui-field__label">Interaction text speed</span>
+        <Segmented
+          name="text-speed"
+          legend="Interaction text speed"
+          value={draft.game.textSpeed}
+          options={[
+            { value: "slow", label: "Slow" },
+            { value: "normal", label: "Normal" },
+            { value: "fast", label: "Fast" },
+            { value: "instant", label: "Instant" },
+          ]}
+          onChange={(v) => {
+            update((s) => (s.game.textSpeed = v));
+          }}
+        />
+      </div>
     </Section>
   );
 }

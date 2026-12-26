@@ -50,6 +50,25 @@ const UNLOCK_NEEDS: Partial<Record<TaskAttempt["offer"]["task"]["activity"]["typ
   minigame: " (only when solved)",
 };
 
+/** An offer's facts as short tags, for the interaction panel. */
+export function offerTags(run: WorkWeekRun, offer: Offer): string[] {
+  const t = offer.task;
+  const unlocks = run.access.rewardNames(t.reward.unlock);
+  const place = run.placeText(t);
+  const epic = run.files.taskBank.epics?.find((e) => e.id === t.epicId);
+  return [
+    t.difficulty,
+    `${String(t.reward.ep)} EP`,
+    `PP ${String(t.reward.ppMin)} to ${String(t.reward.ppMax)}`,
+    `Due ${formatDeadline(offer.deadline)}`,
+    ...(place ? [`Where: ${place}`] : []),
+    ...(epic ? [`Part of ${epic.name}`] : []),
+    ...(unlocks.length > 0
+      ? [`Unlocks ${unlocks.join(", ")}${UNLOCK_NEEDS[t.activity.type] ?? ""}`]
+      : []),
+  ];
+}
+
 /** Title, objective, difficulty, exact EP, PP range and deadline, with Accept (WW1.1-02). */
 export function OfferCard(props: {
   readonly run: WorkWeekRun;
@@ -113,45 +132,62 @@ function offerStatus(run: WorkWeekRun, offer: Offer, can: boolean): string | und
   return waitingFor.length > 0 ? `Requires ${waitingFor.join(", ")}` : "Not available now";
 }
 
+/** What can be done with an offer now: a button to press, or why there is none. */
+export type OfferChoice =
+  | { readonly label: string; readonly again?: boolean; readonly onPick: () => void }
+  | { readonly status: string };
+
 /**
- * The foot of an offer: Accept, or why it cannot be taken. A repeatable minigame says Play, opens
- * its window at once and offers Play again when finished (SCR-650).
+ * Accept, or why it cannot be taken. A repeatable minigame says Play, opens its window at once
+ * and offers Play again when finished (SCR-650).
  */
-function OfferAction(props: Parameters<typeof OfferCard>[0]): JSX.Element {
+export function offerChoice(props: Parameters<typeof OfferCard>[0]): OfferChoice {
   const { run, offer, onPlay } = props;
   const t = offer.task;
   const quick = t.activity.type === "minigame" && t.activity.repeatable === true;
   const again = run.canReplay(offer.id);
   const playing = quick && run.attempts.get(offer.id)?.status === "active";
   if (onPlay && (again || playing)) {
-    return (
-      <button
-        type="button"
-        class={`computer__button ${again ? "ui-button--again" : "ui-button--go"}`}
-        onClick={() => {
-          if (again) run.replay(offer.id);
-          onPlay(offer.id);
-        }}
-      >
-        {again ? "Play again" : run.underway(offer.id) ? "Resume" : "Open"}
-      </button>
-    );
+    return {
+      label: again ? "Play again" : run.underway(offer.id) ? "Resume" : "Open",
+      again,
+      onPick: () => {
+        if (again) run.replay(offer.id);
+        onPlay(offer.id);
+      },
+    };
   }
   const can = run.canAccept(offer.id);
   const status = offerStatus(run, offer, can);
-  if (status) return <span class="ww-offer__status">{status}</span>;
+  if (status) return { status };
+  return {
+    label: quick && onPlay ? "Play" : "Accept",
+    onPick: () => {
+      const a = run.accept(offer.id);
+      if (!a) return;
+      props.onAccepted?.(a);
+      if (quick) onPlay?.(a.id);
+    },
+  };
+}
+
+/** The foot of an offer. */
+function OfferAction(props: Parameters<typeof OfferCard>[0]): JSX.Element {
+  const choice = offerChoice(props);
+  if ("status" in choice) return <span class="ww-offer__status">{choice.status}</span>;
   return (
     <button
       type="button"
-      class="computer__button ww-offer__accept"
-      onClick={() => {
-        const a = run.accept(offer.id);
-        if (!a) return;
-        props.onAccepted?.(a);
-        if (quick) onPlay?.(a.id);
-      }}
+      class={`computer__button ${
+        choice.label === "Accept" || choice.label === "Play"
+          ? "ww-offer__accept"
+          : choice.again
+            ? "ui-button--again"
+            : "ui-button--go"
+      }`}
+      onClick={choice.onPick}
     >
-      {quick && onPlay ? "Play" : "Accept"}
+      {choice.label}
     </button>
   );
 }

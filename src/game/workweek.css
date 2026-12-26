@@ -436,12 +436,31 @@
   display: flex;
 }
 .chatwin__tab,
+.chatwin__pin,
 .chatwin__close {
   padding: var(--space-1) var(--space-3);
   border: none;
   background: none;
   color: rgb(255 255 255 / 0.7);
   cursor: pointer;
+}
+.chatwin__pin {
+  flex: none;
+  margin-left: auto;
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+.chatwin__pin.is-on {
+  filter: none;
+  opacity: 1;
+}
+/* An unpinned window goes away when nothing happens in it, and takes no clicks while gone. */
+.chatwin {
+  transition: opacity 0.6s;
+}
+.chatwin--faded {
+  opacity: 0;
+  pointer-events: none;
 }
 .chatwin__tab.is-on {
   color: #fff;
@@ -733,38 +752,6 @@
   color: var(--color-focus);
 }
 /* Gains with an NPC: a bar per social capital, from the middle (SCR-1560). */
-.ww-gains {
-  display: grid;
-  gap: 4px;
-  margin-top: 0.5rem;
-  max-width: 24rem;
-}
-.ww-gains__row {
-  display: grid;
-  grid-template-columns: 3.5rem 1fr 2.5rem;
-  align-items: center;
-  gap: var(--space-2);
-}
-.ww-gains__track {
-  position: relative;
-  height: 8px;
-  background: var(--color-line);
-}
-.ww-gains__track::after {
-  content: "";
-  position: absolute;
-  inset: -2px auto -2px 50%;
-  width: 1px;
-  background: currentColor;
-}
-.ww-gains__fill {
-  position: absolute;
-  inset-block: 0;
-}
-.ww-gains__num {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
 .ww-social__reply {
   margin: 0 0 0.5rem;
   font-style: italic;

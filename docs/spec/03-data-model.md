@@ -60,6 +60,7 @@ Version 1, validated with Zod; unknown old keys are ignored and missing keys tak
 | `graphics.cameraRotationSpeed` | 1 | 0.25–3 |
 | `game.speed` | `normal` | very-slow, slow, normal, fast, very-fast |
 | `game.seed` | unset (random) | integer ≥ 0 |
+| `game.textSpeed` | `normal` | slow, normal, fast, instant |
 | `ui.scale` | `100` | auto, 80, 90, 100, 115, 130 |
 | `audio.muted` | false | |
 | `audio.music`, `effects`, `voices` | 0.5, 0.8, 0.8 | volume 0–1 |

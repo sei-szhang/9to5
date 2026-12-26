@@ -1,4 +1,4 @@
-import type { FpsCap, StyleId } from "../../core";
+import type { FpsCap, StyleId, TextSpeed } from "../../core";
 import { type QualityPreset } from "../../render";
 import { type UiSettings } from "../ui-scale";
 import { type BuildingSpec } from "../../core";
@@ -45,6 +45,8 @@ export interface PlayScreenProps {
   readonly dayLengthMinutes?: number | undefined;
   /** Game speed (SCR-1110): 1 is normal. */
   readonly speed?: number | undefined;
+  /** How fast spoken lines appear in the interaction panel (SCR-1881). */
+  readonly textSpeed?: TextSpeed | undefined;
   /** The LLM for the computer station's AI Chat app (issue #40). */
   readonly chat?: ChatPort | undefined;
   /** Work Week furnishings, NPCs and start computer (SCR-033). */

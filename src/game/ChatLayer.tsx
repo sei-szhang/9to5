@@ -17,6 +17,7 @@ import { eventTab, type EventLog, type EventTab, type GameEvent } from "./events
 import "./workweek.css";
 
 import { isCompactScreen } from "./ui-scale";
+import { useChatIdle } from "./chat-idle";
 /** What the chat needs from the Play screen. */
 export interface ChatLayerProps {
   readonly llm: ChatLlm | undefined;
@@ -142,10 +143,17 @@ export function ChatLayer(props: ChatLayerProps): JSX.Element | null {
     if (!props.busy) show();
   }, [props.openSignal]);
   useEnterKey(latest, show);
+  const win = useChatIdle(!open, [chat.log.length, props.events.entries.length, tab, focusTick]);
   if (!open) return null;
   return (
-    <section class="chatwin" aria-label="Chat window">
+    <section
+      class={`chatwin${win.faded ? " chatwin--faded" : ""}`}
+      aria-label="Chat window"
+      {...win.holds}
+    >
       <ChatBar
+        pinned={win.pinned}
+        onPin={win.togglePin}
         tab={tab}
         onTab={(t) => {
           setTab(t);
@@ -155,24 +163,43 @@ export function ChatLayer(props: ChatLayerProps): JSX.Element | null {
           setOpen(false);
         }}
       />
-      {tab === "chat" ? (
-        <>
-          <ChatLog entries={chat.log} />
-          <ChatInput
-            focusTick={focusTick}
-            onAim={(on) => latest.current.onAim?.(on)}
-            onSend={(text) => {
-              send(chat, latest.current, text);
-            }}
-            onClose={() => {
-              setOpen(false);
-            }}
-          />
-        </>
-      ) : (
-        <EventsList tab={tab} entries={props.events.entries} />
-      )}
+      <ChatPane
+        tab={tab}
+        chat={chat}
+        events={props.events}
+        focusTick={focusTick}
+        latest={latest}
+        onClose={() => {
+          setOpen(false);
+        }}
+      />
     </section>
+  );
+}
+
+/** The open tab: the chat and its input, or a list of what happened. */
+function ChatPane(props: {
+  readonly tab: Tab;
+  readonly chat: ChatController;
+  readonly events: EventLog;
+  readonly focusTick: number;
+  readonly latest: { current: ChatLayerProps };
+  readonly onClose: () => void;
+}): JSX.Element {
+  const { tab, chat, latest } = props;
+  if (tab !== "chat") return <EventsList tab={tab} entries={props.events.entries} />;
+  return (
+    <>
+      <ChatLog entries={chat.log} />
+      <ChatInput
+        focusTick={props.focusTick}
+        onAim={(on) => latest.current.onAim?.(on)}
+        onSend={(text) => {
+          send(chat, latest.current, text);
+        }}
+        onClose={props.onClose}
+      />
+    </>
   );
 }
 
@@ -182,8 +209,10 @@ function send(chat: ChatController, props: ChatLayerProps, text: string): void {
   void chat.say(text);
 }
 
-/** The tabs and the close button. */
+/** The tabs, the pin and the close button. */
 function ChatBar(props: {
+  readonly pinned: boolean;
+  readonly onPin: () => void;
   readonly tab: Tab;
   readonly onTab: (t: Tab) => void;
   readonly onClose: () => void;
@@ -206,6 +235,16 @@ function ChatBar(props: {
           </button>
         ))}
       </div>
+      <button
+        type="button"
+        class={`chatwin__pin${props.pinned ? " is-on" : ""}`}
+        aria-label="Pin chat window"
+        aria-pressed={props.pinned}
+        title={props.pinned ? "Unpin: fades when quiet" : "Pin: stays on screen"}
+        onClick={props.onPin}
+      >
+        📌
+      </button>
       <button
         type="button"
         class="chatwin__close"

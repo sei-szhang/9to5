@@ -109,19 +109,19 @@ Background `#e9e7e2`; the 3D view fills the window and everything floats 16 px f
 | Top right | 200 px column: 28 px icon buttons at the very top (first person, reset, lock, hide minimap), then the 200 px minimap with the floor name centered at the top inside its frame and the room name (`#cfc3e3` on dark) at the bottom; with the minimap hidden the room name stays under the buttons |
 | Under the player block | Tracker, 14 rem wide, dark and translucent: "Objectives" over the day's objectives as small bars, then "Tasks" over the open epics (★, bold) with their tasks (◇) indented under them, one line per name. Hidden by its button beside the minimap's; scrolls when long. On phones 9.5 rem |
 | Bottom left | **Menu** button; a start-menu list (240 px) with each entry's hotkey in a key cap; chat window above (≤ 416 × 224 px, dark 80 %) |
-| Bottom center | Clock pill (≤ 480 px, dark 85 %): day and time with seconds, bar with `#f2b84b` fill, percent. Accent button right above it naming what is usable here ("Use the computer"); a press does what a click on the object does |
+| Bottom center | Clock pill (≤ 480 px, dark 85 %): day and time with seconds, bar with `#f2b84b` fill, percent. Accent button right above it naming what is usable here ("Use the computer (F)"; in the middle of the screen on phones); a press does what a click on the object does, as do F and the **Interact** button in the top right row |
 | Bottom right | Toasts, stacked above the clock and never up to the minimap; the oldest drop out of view. Phones too |
 | Bottom left, touch screens | First-person joystick, just above Menu |
 
 **Menu music.** Outside a run the small player (doc 06 §1) sits at the bottom center, above the
 version bar. **Mail.** The mail icon opens a small popup with the unread count and **Teleport to
-computer**.
+computer** (the starting point's own word).
 
 **Popup bounds.** Every dialog, window, map and menu starts just below the character and stat box and
 ends above the clock bar at the latest. Its height follows its content up to that line, then it
 scrolls inside. A day popup that scrolls keeps its button in view.
 
-Stat bars are a thin gray track with a colored marker. Social capital colors: skill `#3B82C4`,
+Stat bars are a thin gray track with a colored marker; a Reputation bar at or below its minimum is in the danger color and flashes. Social capital colors: skill `#3B82C4`,
 vibe `#E07A3F`, power `#B5418A`, rules `#C7A008`. Chat line colors: you
 `#ffe08a`, NPC `#bfe6ff`, system `#ff9fb0` italic; Notifications blue, Updates green.
 
@@ -203,7 +203,7 @@ A white clock face with two hands on a rounded purple square.
 | | |
 |---|---|
 | Source | `src/ui/brand/logo.svg`, the only file to edit; `npm run icons` makes the rest |
-| Sizes made | `logo-32.png` (tab icon fallback), `logo-180.png` (phone home screen, filled to the edges), and the copy each test world shows as its company logo |
+| Sizes made | `logo-32.png` (tab icon fallback), `logo-180.png` (phone home screen, filled to the edges), and the copy each tutorial world shows as its company logo |
 | Colors | purple `#6e44a6` (the light accent), white `#ffffff`; the same in both themes |
 | Smallest size | 16 px |
 | Backgrounds | light or dark; keep it whole, in these colors, with space of a quarter of its width around it |

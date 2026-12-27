@@ -38,5 +38,5 @@ the line and **Abandon**.
 
 ## Not covered
 
-Meetings and the computer keep their own windows. The camera does not move and people do not turn
+Meetings and the starting point keep their own windows. The camera does not move and people do not turn
 for a talk.

@@ -5,16 +5,17 @@ folder per world:
 
 | Folder     | What it is                                                                                |
 | ---------- | ----------------------------------------------------------------------------------------- |
-| `test/`    | Worlds that ship with the game to teach and test features. Read-only in the app.         |
+| `tutorial/` | Worlds that ship with the game to teach and test features. Read-only in the app. |
 | `story/` | Worlds that ship with the game and are made to be played. Read-only in the app.        |
-| `challenge/` | Worlds made as a pure test of skill or knowledge, not set up like a real office. None yet. Read-only in the app. |
+| `challenge/` | Worlds made as a pure test of skill or knowledge, not set up like a real office. Read-only in the app. |
 | `user/`    | Your own worlds, one folder each (`content/user/my-office/`). Git ignores this folder. |
 
-Shipped worlds (`tutorial/`, `story/` and `challenge/`) use synthetic data only. Both have the id
+Shipped worlds (`tutorial/`, `story/` and `challenge/`) use synthetic data only. All have the id
 `preset/<name>`, so a world can move between them without breaking its link or progress, and a
 name may be used in only one of them.
 
-Bundled into `9to5.html` at build time (`tutorial/` and `story/`):
+All three are bundled into `9to5.html` at build time. `story/` lists its worlds in its own
+README, `challenge/` holds trivia worlds, and `tutorial/` holds:
 
 | Tutorial folder         | What it is                                                                        |
 | ----------------------- | --------------------------------------------------------------------------------- |

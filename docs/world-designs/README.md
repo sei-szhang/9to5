@@ -30,7 +30,7 @@ what the player does, meets and learns; the files in `content/story/<name>/` car
    day with its objective, what opens when, points, and the ending. The human reviews and approves it.
 2. **Game changes first.** Check the design against [the world format](../spec/04-world-format.md)
    and [the gameplay](../spec/05-gameplay.md). Anything missing is added to the game as a general feature,
-   with a sample in a test world.
+   with a sample in the Full World Test.
 3. **Build.** The world itself is only configuration: JSON files, models and pictures. No code.
 4. **Check.** Play the whole week with the [playtest harness](../engineering/playtest-harness.md) and in a browser.
    Measure how hard it is with [simulated play testing](../engineering/simulated-playtesting.md), and put

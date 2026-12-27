@@ -13,7 +13,7 @@ Use this to compare implementations produced by different AI models from the sam
 
 | Dimension              | Metric                                                                                                 | How to measure                                    | Weight                  |
 | ---------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------- | ----------------------- |
-| **Correctness: rules** | Full-week scripted play and the feature test worlds                                                    | Tests + manual run                                | 25 %                    |
+| **Correctness: rules** | Full-week scripted play and the tutorial worlds                                                        | Tests + manual run                                | 25 %                    |
 | **Correctness: world** | Schema example walk; collision property test                                                           | Tests + manual run                                | 10 %                    |
 | **UI fidelity**        | Side by side with `docs/spec/ui/`                                                                      | Review                                            | 5 %                     |
 | **Architecture**       | dependency-cruiser violations; spec module structure followed; ports used; ADRs written for deviations | CI job, review                                    | 15 %                    |

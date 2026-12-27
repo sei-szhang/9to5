@@ -22,7 +22,7 @@ of code, decisions logged, and open questions.
 | M2 Walk a building      | Blueprint schema, validator, compiler; world; simulation; rendering and camera; maps                                                                                                | The schema example can be walked on both floors   |
 | M3 Worlds               | Package and file schemas, loader and checks, furnishings, NPCs, lobby and scenarios, storage                                                                                        | A world loads and plays with people and furniture |
 | M4 Work week            | Clock, computer, mail, tasks, trivia and Sudoku, scorecard, scores                                                                                                                  | A full week plays in a scripted test              |
-| M5 Depth                | Reputation, chat and LLM, social capital, meetings, access, chains and epics, walking, objectives, endings, pictures, minigames, collectibles, objects with games, auto play, sound | Test worlds for each feature pass                 |
+| M5 Depth                | Reputation, chat and LLM, social capital, meetings, access, chains and epics, walking, objectives, endings, pictures, minigames, collectibles, objects with games, auto play, sound | Tutorial worlds for each feature pass             |
 | M6 Authoring and polish | World Inspector and Editor, Create from AI, manual, Help!, phone layout                                                                                                             | Doc 01 §6 acceptance                              |
 
 Where the spec is silent or ambiguous, choose the simplest option, log it in

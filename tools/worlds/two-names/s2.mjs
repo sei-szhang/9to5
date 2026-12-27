@@ -62,6 +62,28 @@ export const S2 = {
     },
   ],
   endings: {
+    farewells: {
+      "p-big-roof": [
+        "larkin",
+        "One roof! One! I keep drawing it on things that are not paper.",
+        "Children will run under that, {first}. You helped me keep it big when everyone wanted to trim it.",
+      ],
+      "p-courtyard": [
+        "odunsi",
+        "A small court, one tree, and somewhere to sit. I have written it down under good days.",
+        "You listened to the quiet scheme long enough to hear it. Thank you, {first}.",
+      ],
+      "p-merged": [
+        "pascal",
+        "Short version: two studios, one drawing, out of the door on time.",
+        "I thought the merge would cost us a day. It cost us some pride, which we had spare. Good week, {first}.",
+      ],
+      "p-as-it-came": [
+        "pascal",
+        "It is in the post. Two schemes and one staple. I did not choose the staple.",
+        "Next time we decide before the courier arrives. You will be in that meeting. I am booking it now.",
+      ],
+    },
     promptId: "decide-opinion",
     headlines: [
       [

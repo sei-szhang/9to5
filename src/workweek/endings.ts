@@ -1,3 +1,4 @@
+import type { PersonLookInput } from "../core";
 import type { SocialAxis } from "./social";
 import type {
   DialoguePrompt,
@@ -28,9 +29,22 @@ export interface Ending {
   readonly title: string;
   readonly text: string | undefined;
   readonly lines: readonly string[];
+  /** Who says goodbye before the results, and what (SCR-2220). */
+  readonly farewell: { readonly personId: string; readonly lines: readonly string[] } | undefined;
   /** What the week's EP and PP are multiplied by; 1 when the headline names none. */
   readonly epMultiplier: number;
   readonly ppMultiplier: number;
+}
+
+/** The goodbye chat of an ending: who speaks and what they say (SCR-2220). */
+export interface Farewell {
+  readonly name: string;
+  readonly title: string;
+  readonly look: PersonLookInput | undefined;
+  readonly personality: { readonly label: string; readonly color: string };
+  /** Where they work, for their voice; undefined when they are not in the building. */
+  readonly npcId: string | undefined;
+  readonly lines: readonly string[];
 }
 
 function holds(c: EndingCondition, f: EndingFacts): boolean {
@@ -65,6 +79,7 @@ export function endingOf(config: EndingsConfig, facts: EndingFacts): Ending | un
   return {
     title: headline.title,
     text: headline.text,
+    farewell: headline.farewell,
     epMultiplier: headline.epMultiplier ?? 1,
     ppMultiplier: headline.ppMultiplier ?? 1,
     lines: config.lines.filter((l) => all(l.when)).map((l) => l.text),
@@ -77,6 +92,7 @@ interface Names {
   readonly epics: ReadonlySet<string>;
   readonly sets: ReadonlySet<string>;
   readonly prompts: ReadonlyMap<string, DialoguePrompt>;
+  readonly people: ReadonlySet<string>;
 }
 
 /** What a condition names that the world does not have, as a message. */
@@ -93,6 +109,14 @@ function unknownName(c: EndingCondition, names: Names): string | undefined {
     : `Prompt "${c.promptId}" has no choice "${c.choiceId}".`;
 }
 
+/** Headlines whose goodbye is said by someone the people bank does not have. */
+function unknownSpeakers(config: EndingsConfig, people: ReadonlySet<string>): [string, string][] {
+  return config.headlines.flatMap((h): [string, string][] => {
+    const who = h.farewell?.personId;
+    return who === undefined || people.has(who) ? [] : [[h.id, `Unknown person "${who}".`]];
+  });
+}
+
 /** Problems of an endings file against the rest of the world. */
 export function checkEndings(files: WorldFiles): WorldProblem[] {
   const config = files.endings;
@@ -107,6 +131,7 @@ export function checkEndings(files: WorldFiles): WorldProblem[] {
     epics: new Set((files.taskBank.epics ?? []).map((e) => e.id)),
     sets: new Set((files.collectibles?.sets ?? []).map((s) => s.id)),
     prompts: new Map(files.questionBank.reputation.map((p) => [p.id, p])),
+    people: new Set(files.peopleBank.people.map((p) => p.id)),
   };
   const seen = new Set<string>();
   for (const part of [...config.headlines, ...config.lines]) {
@@ -117,6 +142,7 @@ export function checkEndings(files: WorldFiles): WorldProblem[] {
       if (problem) add(part.id, problem);
     }
   }
+  for (const [id, message] of unknownSpeakers(config, names.people)) add(id, message);
   const last = config.headlines.at(-1);
   if (last?.when && last.when.length > 0)
     add(last.id, "The last headline is the default: it has no conditions.");

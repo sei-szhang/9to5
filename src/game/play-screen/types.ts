@@ -6,7 +6,7 @@ import { type Volumes } from "../sound/player";
 import { type SessionOptions } from "../session/types";
 import { type ChatPort } from "../ComputerScreen";
 import { type SessionScene } from "../workweek-scene";
-import { type World } from "../../workweek";
+import { type Farewell, type World } from "../../workweek";
 import { type TabSpec } from "../../ui";
 import { type ComponentChildren } from "preact";
 import { type LogPort } from "../LogWindow";
@@ -117,6 +117,10 @@ export interface Recap {
   readonly banking: EpBanking | undefined;
   readonly onDayEnd: (day: number) => void;
   readonly setDayEnd: (day: number | undefined) => void;
+  /** The goodbye chat up before the scorecard (SCR-2220). */
+  readonly farewell: Farewell | undefined;
+  /** Closes the goodbye chat, so that the scorecard shows. */
+  readonly goodbye: () => void;
   /** Resumes a save, or the start of the run with undefined. */
   readonly resume: (save: RunSave | undefined) => void;
   /** Moves on from the scorecard of day `ended` to the next morning. */

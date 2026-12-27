@@ -205,7 +205,13 @@ export const FORMATS: readonly FormatInfo[] = [
     format: "9to5-endings",
     label: "Endings",
     group: "manifest",
-    depends: ["9to5-task-bank", "9to5-question-bank", "9to5-schedule-bank", "9to5-collectibles"],
+    depends: [
+      "9to5-task-bank",
+      "9to5-question-bank",
+      "9to5-schedule-bank",
+      "9to5-collectibles",
+      "9to5-people-bank",
+    ],
     about: "how a finished week ends",
   },
   {

@@ -63,6 +63,23 @@ export const S1 = {
     ],
   },
   endings: {
+    farewells: {
+      "a-height": [
+        "lark",
+        "Out through the loft hatch. On ropes. {first}, I have never been so frightened or so happy.",
+        "I asked for tiers and you did not tell me to be sensible. Next fair, we measure the door first.",
+      ],
+      "a-old": [
+        "mabel",
+        "Sit a moment. Old Crabbe could not talk. I have waited forty years for that.",
+        "You read the margin, pup. Most never do. Gran Oona would have given you the spoon to lick.",
+      ],
+      "a-good": [
+        "hettie",
+        "Every crumb gone by four, love. I saw a man lift the plate to check underneath.",
+        "Not the tallest, not the oldest, just eaten. Have you eaten? Take this home with you.",
+      ],
+    },
     promptId: "a-finish",
     headlines: [
       [

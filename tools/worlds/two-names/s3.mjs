@@ -95,6 +95,23 @@ export const S3 = {
     },
   ],
   endings: {
+    farewells: {
+      "y-one-office": [
+        "ren",
+        "I checked the new seating plan twice. It adds up. One office.",
+        "We are still late on one thing. But we are late together, and that is easier to fix. Thank you, {first}.",
+      ],
+      "y-neighbors": [
+        "juniper",
+        "A lunch on Fridays, a shared model shop and one door. I can feed people with that.",
+        "I was worried we would lose each other. Sit with us next time too, {first}. Anywhere.",
+      ],
+      "y-still-talking": [
+        "ambrose",
+        "Nobody decided anything. I have heard them say good morning to each other, though.",
+        "That is where the other two mergers started to go right. Or one of them did. Good night, {first}.",
+      ],
+    },
     promptId: "all-hands-year-opinion",
     headlines: [
       [

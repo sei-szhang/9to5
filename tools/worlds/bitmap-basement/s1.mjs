@@ -76,6 +76,28 @@ export const S1 = {
     ),
   ],
   endings: {
+    farewells: {
+      "g-complete": [
+        "vic",
+        "It ENDS, {first}. Level eight ends. I played it twice to be sure.",
+        "I wanted all of it in there. You were right to take it out. Don't quote me. Go sleep.",
+      ],
+      "g-strange": [
+        "nova",
+        "The secret level is in. I hid four notes in it that nobody asked for.",
+        "Somewhere a child will find it and not be believed. That is the best thing we ever made.",
+      ],
+      "g-everything": [
+        "hex",
+        "All levels. All music. All art. Bytes free: eleven.",
+        "This is the one joke for this week: I was never worried. Goodbye, {first}.",
+      ],
+      "g-late": [
+        "dot",
+        "Factory's got it, with a note saying sorry. I put a biscuit in too, couldn't hurt.",
+        "You all look dreadful. Eat this, and nobody types another thing tonight.",
+      ],
+    },
     promptId: "cut-list-opinion",
     headlines: [
       [

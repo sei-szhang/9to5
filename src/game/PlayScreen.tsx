@@ -49,7 +49,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   const sounds = useSounds(props.world, ww.run, props.volumes);
   usePickupNews(ww.run, sounds.player, props.onNotice);
   useHintNews(ww.run, events, hud);
-  const recap = useRecap(ww, session, o, events, props.progress);
+  const recap = useRecap(ww, session, o, events, props.progress, sounds.player);
   const greet = useGreeting(ww.run, sounds.player);
   const start = startState(o, !loading, hud);
   const assist = useAssistedSession(props, { canvas, minimap, session }, ww, start, recap, hud, {

@@ -13,6 +13,13 @@
    "text": "You cut the extras and shipped what works. Square Dragon ends exactly once.",
    "epMultiplier": 1.5,
    "ppMultiplier": 1.3,
+   "farewell": {
+    "personId": "vic",
+    "lines": [
+     "It ENDS, {first}. Level eight ends. I played it twice to be sure.",
+     "I wanted all of it in there. You were right to take it out. Don't quote me. Go sleep."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -30,6 +37,13 @@
    "text": "The secret level stayed in. The game ships odd, and children will argue about it for years.",
    "epMultiplier": 1.3,
    "ppMultiplier": 1.6,
+   "farewell": {
+    "personId": "nova",
+    "lines": [
+     "The secret level is in. I hid four notes in it that nobody asked for.",
+     "Somewhere a child will find it and not be believed. That is the best thing we ever made."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -47,6 +61,13 @@
    "text": "Nothing was cut. Hex counted every byte twice and it all fit, just.",
    "epMultiplier": 1.5,
    "ppMultiplier": 1.3,
+   "farewell": {
+    "personId": "hex",
+    "lines": [
+     "All levels. All music. All art. Bytes free: eleven.",
+     "This is the one joke for this week: I was never worried. Goodbye, {first}."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -63,7 +84,14 @@
    "title": "Ships Late",
    "text": "Nobody said what to cut. The cartridge reached the factory with an apology attached.",
    "epMultiplier": 1,
-   "ppMultiplier": 1
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "dot",
+    "lines": [
+     "Factory's got it, with a note saying sorry. I put a biscuit in too, couldn't hurt.",
+     "You all look dreadful. Eat this, and nobody types another thing tonight."
+    ]
+   }
   },
   {
    "id": "b-split",
@@ -74,6 +102,13 @@
    "text": "The bytes were split three ways. Nobody is thrilled and nobody has stopped talking to anybody.",
    "epMultiplier": 1.5,
    "ppMultiplier": 1.5,
+   "farewell": {
+    "personId": "parity",
+    "lines": [
+     "Result, in order. One: art got bytes. Two: music got bytes. Three: code got bytes.",
+     "Four: everyone is slightly annoyed and speaking to each other. I rate that a pass. Thank you, {first}."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -91,6 +126,13 @@
    "text": "You backed the art. The box is glorious and the tune is a little short.",
    "epMultiplier": 1.2,
    "ppMultiplier": 1.8,
+   "farewell": {
+    "personId": "lumen",
+    "lines": [
+     "Have you seen the box? Every square where it belongs. And that green.",
+     "I know the tune lost a few bars. You picked anyway. I will draw you into the manual, small."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -108,6 +150,13 @@
    "text": "You backed the music. People remember the tune long after the grass.",
    "epMultiplier": 1.2,
    "ppMultiplier": 1.8,
+   "farewell": {
+    "personId": "nova",
+    "lines": [
+     "Hear that? All three voices, and the bridge stayed in.",
+     "Lumen is being brave about the grass. You backed the tune, {first}. I will hum you out."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -124,7 +173,14 @@
    "title": "The Founder Decides",
    "text": "Nobody ruled, so Vic did, on the way to the lift that does not exist.",
    "epMultiplier": 1,
-   "ppMultiplier": 1
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "vic",
+    "lines": [
+     "Nobody ruled, so I ruled. In a corridor. Walking.",
+     "Founders should not get the last word that easily. Next time, take it off me. Night, {first}."
+    ]
+   }
   },
   {
    "id": "c-clean",
@@ -135,6 +191,13 @@
    "text": "It shipped after every fix. There are no known bugs, and Parity wrote that sentence very carefully.",
    "epMultiplier": 1.8,
    "ppMultiplier": 1.8,
+   "farewell": {
+    "personId": "parity",
+    "lines": [
+     "Steps to reproduce the freeze: none found. Known bugs: none.",
+     "I have rewritten that sentence nine times and I still believe it. That was your work, {first}."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -152,6 +215,13 @@
    "text": "It shipped with the ghost listed in the booklet. Players look for it on purpose.",
    "epMultiplier": 2,
    "ppMultiplier": 1.5,
+   "farewell": {
+    "personId": "tape",
+    "lines": [
+     "The ghost is in the booklet now. Page six. I drew it on the night shift.",
+     "I'm sort of glad it stays. Somebody to talk to at four in the morning. Get home safe."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -168,7 +238,14 @@
    "title": "Back in the Vault",
    "text": "The cartridge stays in the vault. Nobody says never.",
    "epMultiplier": 1,
-   "ppMultiplier": 1
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "hex",
+    "lines": [
+     "Cartridge in vault. Backups: three. Labels: correct.",
+     "Nobody said never. When we open it again, I would like you at the next desk, {first}."
+    ]
+   }
   }
  ],
  "lines": [

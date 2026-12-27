@@ -16,7 +16,14 @@
           "promptId": "release-choice",
           "choiceId": "bold"
         }
-      ]
+      ],
+      "farewell": {
+        "personId": "devon",
+        "lines": [
+          "So it went out today. The whole floor is saying it your way.",
+          "Thanks for the push, {first}."
+        ]
+      }
     },
     {
       "id": "planner",
@@ -30,7 +37,14 @@
           "promptId": "release-choice",
           "choiceId": "safe"
         }
-      ]
+      ],
+      "farewell": {
+        "personId": "devon",
+        "lines": [
+          "I waited, and nothing broke. I could get used to that.",
+          "See you around, {first}."
+        ]
+      }
     },
     {
       "id": "steady",
@@ -43,12 +57,26 @@
           "promptId": "release-choice",
           "choiceId": "steady"
         }
-      ]
+      ],
+      "farewell": {
+        "personId": "devon",
+        "lines": [
+          "The middle road. It got us both home on time.",
+          "Good talking it through, {first}."
+        ]
+      }
     },
     {
       "id": "default",
       "title": "A day done",
-      "text": "You got through the day without saying much."
+      "text": "You got through the day without saying much.",
+      "farewell": {
+        "personId": "devon",
+        "lines": [
+          "Quiet day? Those count too.",
+          "See you around, {first}."
+        ]
+      }
     }
   ],
   "lines": [

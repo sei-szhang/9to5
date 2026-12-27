@@ -44,7 +44,14 @@
       "scenarios": [
         "alice",
         "bob"
-      ]
+      ],
+      "farewell": {
+        "personId": "mira",
+        "lines": [
+          "Every single thing on the list. I checked twice, {first}.",
+          "Go home before someone writes a longer list."
+        ]
+      }
     },
     {
       "id": "lean-vibe",
@@ -60,7 +67,14 @@
           "kind": "pp",
           "min": 1000
         }
-      ]
+      ],
+      "farewell": {
+        "personId": "sam",
+        "lines": [
+          "People liked having you around this week.",
+          "Come by again, {first}."
+        ]
+      }
     },
     {
       "id": "lean-power",
@@ -76,7 +90,14 @@
           "kind": "pp",
           "min": 1000
         }
-      ]
+      ],
+      "farewell": {
+        "personId": "priya",
+        "lines": [
+          "You got things moving. I noticed.",
+          "Until next week, {player}."
+        ]
+      }
     },
     {
       "id": "lean-rules",
@@ -92,7 +113,14 @@
           "kind": "pp",
           "min": 1000
         }
-      ]
+      ],
+      "farewell": {
+        "personId": "theo",
+        "lines": [
+          "Every form in order. Thank you.",
+          "Have a good evening, {last}."
+        ]
+      }
     },
     {
       "id": "finder",
@@ -107,12 +135,26 @@
           "kind": "collection",
           "setId": "lost-things"
         }
-      ]
+      ],
+      "farewell": {
+        "personId": "lena",
+        "lines": [
+          "You found all of it, even the things I had given up on.",
+          "Goodbye, {first}."
+        ]
+      }
     },
     {
       "id": "default",
       "title": "A week at the office",
-      "text": "Five days, and the plants are still alive."
+      "text": "Five days, and the plants are still alive.",
+      "farewell": {
+        "personId": "devon",
+        "lines": [
+          "That is the week. The plants made it, and so did you.",
+          "See you, {first}."
+        ]
+      }
     }
   ],
   "lines": [

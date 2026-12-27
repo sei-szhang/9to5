@@ -122,6 +122,7 @@ flowchart TD
   endings --> tasks
   endings --> questions
   endings --> collectibles
+  endings --> people
   scenarios --> collectibles
   scenarios --> perks
   collectibles --> images

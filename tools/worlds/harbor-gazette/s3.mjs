@@ -77,6 +77,23 @@ export const S3 = {
     },
   ],
   endings: {
+    farewells: {
+      "c-readers": [
+        "osei",
+        "I have dated today and filed it first in the new trust's book.",
+        "A hundred years of boxes, and they stay where the readers can reach them. A good question, well answered, {first}.",
+      ],
+      "c-sale": [
+        "harlan",
+        "The archive stays, the press runs, the masthead keeps its name. All signed.",
+        "I keep a tally of debts, {first}. I have just put one down against myself, in your favor.",
+      ],
+      "c-sold": [
+        "osei",
+        "The boxes left this afternoon. I kept the index. It is only paper, but it is exact.",
+        "You could not be everywhere. Goodbye, {first}. I have written down that you tried.",
+      ],
+    },
     promptId: "c-vote-opinion",
     headlines: [
       [

@@ -13,6 +13,13 @@
    "text": "You printed the whole truth: Tobias Sell, who set every issue for thirty-one years, paid the debts that nearly closed the paper. The town reads it twice.",
    "epMultiplier": 1.5,
    "ppMultiplier": 1.8,
+   "farewell": {
+    "personId": "ida",
+    "lines": [
+     "Tobias Sell. Thirty-one years. Name spelled right.",
+     "Best thing this paper has printed since I got here. Don't let it go to your head, {first}. Go home."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -30,6 +37,13 @@
    "text": "You printed only what is proven and asked readers for the rest. Letters are still arriving.",
    "epMultiplier": 1.8,
    "ppMultiplier": 1.5,
+   "farewell": {
+    "personId": "mina",
+    "lines": [
+     "Sixteen letters so far. Two of them have a second source.",
+     "You printed what we could stand behind and said what we couldn't. I have no correction. Savor that."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -46,7 +60,14 @@
    "title": "Yesterday's News",
    "text": "The paper went out with a safe old story. It was not wrong. It was not much.",
    "epMultiplier": 1,
-   "ppMultiplier": 1
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "joe",
+    "lines": [
+     "Run started on time. Nothing in it anybody will mind. Or keep.",
+     "There's other editions, kid. Press'll be here. Wash that ink off."
+    ]
+   }
   },
   {
    "id": "b-proof",
@@ -57,6 +78,13 @@
    "text": "You printed every source, down to the plate number. The Tidewire wrote one line: all right then.",
    "epMultiplier": 2,
    "ppMultiplier": 2,
+   "farewell": {
+    "personId": "mina",
+    "lines": [
+     "The Tidewire wrote two words. All right. I have checked, and they did write them.",
+     "Every source, down to the plate number. I would work a hard week with you again, {first}."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -74,6 +102,13 @@
    "text": "You said the loan was dated a month early in your first story, and nothing else was wrong. Readers liked you for it.",
    "epMultiplier": 1.5,
    "ppMultiplier": 1.5,
+   "farewell": {
+    "personId": "lil",
+    "lines": [
+     "Sold out by ten, pet. They liked that you said you got a date wrong.",
+     "Folk trust a paper that owns up. I heard it from all my regulars. Off you pop."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -90,7 +125,14 @@
    "title": "They Had a Point",
    "text": "You did not answer in time. The blog had one thing right and said so for a week.",
    "epMultiplier": 1,
-   "ppMultiplier": 1
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "ida",
+    "lines": [
+     "They had one thing right. We were late saying so.",
+     "I've been late on worse. Learn it, file it, come back. Good night, reporter."
+    ]
+   }
   },
   {
    "id": "c-readers",
@@ -101,6 +143,13 @@
    "text": "The paper is a trust now. A third of those who read it and set it can say no, as the founder wrote.",
    "epMultiplier": 2,
    "ppMultiplier": 2,
+   "farewell": {
+    "personId": "osei",
+    "lines": [
+     "I have dated today and filed it first in the new trust's book.",
+     "A hundred years of boxes, and they stay where the readers can reach them. A good question, well answered, {first}."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -118,6 +167,13 @@
    "text": "The buyer signed terms: the archive stays, the press runs and the masthead keeps its name.",
    "epMultiplier": 1.8,
    "ppMultiplier": 1.5,
+   "farewell": {
+    "personId": "harlan",
+    "lines": [
+     "The archive stays, the press runs, the masthead keeps its name. All signed.",
+     "I keep a tally of debts, {first}. I have just put one down against myself, in your favor."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -134,7 +190,14 @@
    "title": "Sold",
    "text": "You missed the vote. The sale went through as written. The boxes are in a van.",
    "epMultiplier": 1,
-   "ppMultiplier": 1
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "osei",
+    "lines": [
+     "The boxes left this afternoon. I kept the index. It is only paper, but it is exact.",
+     "You could not be everywhere. Goodbye, {first}. I have written down that you tried."
+    ]
+   }
   }
  ],
  "lines": [

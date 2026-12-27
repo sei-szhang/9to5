@@ -104,6 +104,23 @@ export const S2 = {
     ]),
   ],
   endings: {
+    farewells: {
+      "l-happy": [
+        "bo",
+        "Cello, dress, tiny robot! Three for three! Count the team: all here, Shiny!",
+        "Heard the robot's kid squeal from the belt. You did that. Go on, clock off.",
+      ],
+      "l-wedding": [
+        "yarrow",
+        "I have flown from here since the first week, and never before with a cello at the vows.",
+        "The bride got her dress. The rest became a story. Gate two, dear. Mind how you go.",
+      ],
+      "l-transit": [
+        "bo",
+        "Cello's still out there, Shiny. Seeing the world. Lucky thing.",
+        "We'll get it. I've got its tag on my wall. You did your shift, now scram.",
+      ],
+    },
     promptId: "liability-opinion",
     headlines: [
       [

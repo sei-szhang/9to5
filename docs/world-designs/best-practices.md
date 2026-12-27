@@ -244,6 +244,8 @@ with how and when each opens; the points per day; the ending.
 - **Build it from what the player did:** a headline from the big choice, a line for each finished path,
   and one for a high Reputation.
 - **There is always a headline,** also for a player who skipped the choice.
+- **Someone says goodbye.** Give every headline a `farewell`: the person that ending touches most,
+  two or three short lines in their own voice, about what happened.
 - **Close with the theme** of the first day.
 
 ## Measure how hard it is

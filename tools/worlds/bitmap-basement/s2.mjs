@@ -76,6 +76,28 @@ export const S2 = {
     ),
   ],
   endings: {
+    farewells: {
+      "b-split": [
+        "parity",
+        "Result, in order. One: art got bytes. Two: music got bytes. Three: code got bytes.",
+        "Four: everyone is slightly annoyed and speaking to each other. I rate that a pass. Thank you, {first}.",
+      ],
+      "b-art": [
+        "lumen",
+        "Have you seen the box? Every square where it belongs. And that green.",
+        "I know the tune lost a few bars. You picked anyway. I will draw you into the manual, small.",
+      ],
+      "b-music": [
+        "nova",
+        "Hear that? All three voices, and the bridge stayed in.",
+        "Lumen is being brave about the grass. You backed the tune, {first}. I will hum you out.",
+      ],
+      "b-founder": [
+        "vic",
+        "Nobody ruled, so I ruled. In a corridor. Walking.",
+        "Founders should not get the last word that easily. Next time, take it off me. Night, {first}.",
+      ],
+    },
     promptId: "ruling-opinion",
     headlines: [
       [

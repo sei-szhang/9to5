@@ -13,6 +13,13 @@
    "text": "The plate reads Larkin Odunsi. Larkin's side framed a napkin of it. Odunsi's side filed the napkin.",
    "epMultiplier": 1,
    "ppMultiplier": 1.3,
+   "farewell": {
+    "personId": "larkin",
+    "lines": [
+     "{first}! Come and see the napkin. Framed! I have never had a napkin framed before.",
+     "I will be gracious about going first. I have been practicing all afternoon. Go home, you have earned it."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -30,6 +37,13 @@
    "text": "The plate reads Odunsi Larkin, approved in triplicate. Larkin says it sounds better with the big name last.",
    "epMultiplier": 1.3,
    "ppMultiplier": 1,
+   "farewell": {
+    "personId": "odunsi",
+    "lines": [
+     "The plate is ordered, {first}, and the order is filed in three places.",
+     "I did not expect to enjoy this week. Please do not write that down. I already have."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -47,6 +61,13 @@
    "text": "Neither name goes first. The plate reads Common Ground, and both partners say it was their idea.",
    "epMultiplier": 1.2,
    "ppMultiplier": 1.2,
+   "farewell": {
+    "personId": "juniper",
+    "lines": [
+     "Both partners are telling people it was their idea. I am going to let them.",
+     "I saved you the last of the soup. Nobody ate alone today, and that was partly you."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -63,7 +84,14 @@
    "title": "Two Names, for Now",
    "text": "The door still carries a paper sign with both names on it. It is holding up well.",
    "epMultiplier": 1,
-   "ppMultiplier": 1
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "ambrose",
+    "lines": [
+     "I have put fresh tape on the paper sign. I expect it to see out the month.",
+     "Two mergers, {first}, and the names are always last. You did fine. Take a pencil for the road."
+    ]
+   }
   },
   {
    "id": "p-big-roof",
@@ -74,6 +102,13 @@
    "text": "One great timber roof over the reading room. Children in Quillmere call it the upturned boat.",
    "epMultiplier": 1,
    "ppMultiplier": 1.3,
+   "farewell": {
+    "personId": "larkin",
+    "lines": [
+     "One roof! One! I keep drawing it on things that are not paper.",
+     "Children will run under that, {first}. You helped me keep it big when everyone wanted to trim it."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -91,6 +126,13 @@
    "text": "Rooms round a small court with one tree. The panel wrote that they wanted to sit down in it.",
    "epMultiplier": 1.3,
    "ppMultiplier": 1,
+   "farewell": {
+    "personId": "odunsi",
+    "lines": [
+     "A small court, one tree, and somewhere to sit. I have written it down under good days.",
+     "You listened to the quiet scheme long enough to hear it. Thank you, {first}."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -108,6 +150,13 @@
    "text": "A wide roof with a hole in it for the tree. It took both studios to draw it, and it shows.",
    "epMultiplier": 1.2,
    "ppMultiplier": 1.2,
+   "farewell": {
+    "personId": "pascal",
+    "lines": [
+     "Short version: two studios, one drawing, out of the door on time.",
+     "I thought the merge would cost us a day. It cost us some pride, which we had spare. Good week, {first}."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -124,7 +173,14 @@
    "title": "Sent As It Came",
    "text": "The entry went off with two schemes stapled together. The panel found it brave.",
    "epMultiplier": 1,
-   "ppMultiplier": 1
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "pascal",
+    "lines": [
+     "It is in the post. Two schemes and one staple. I did not choose the staple.",
+     "Next time we decide before the courier arrives. You will be in that meeting. I am booking it now."
+    ]
+   }
   },
   {
    "id": "y-one-office",
@@ -135,6 +191,13 @@
    "text": "The kitchens stay, the walls between the teams do not. One office, late on one project and on time for the next.",
    "epMultiplier": 1.5,
    "ppMultiplier": 1.5,
+   "farewell": {
+    "personId": "ren",
+    "lines": [
+     "I checked the new seating plan twice. It adds up. One office.",
+     "We are still late on one thing. But we are late together, and that is easier to fix. Thank you, {first}."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -152,6 +215,13 @@
    "text": "Two studios, one door, a shared model shop and a lunch on Fridays. It suits them better than anyone expected.",
    "epMultiplier": 1.8,
    "ppMultiplier": 1.2,
+   "farewell": {
+    "personId": "juniper",
+    "lines": [
+     "A lunch on Fridays, a shared model shop and one door. I can feed people with that.",
+     "I was worried we would lose each other. Sit with us next time too, {first}. Anywhere."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -168,7 +238,14 @@
    "title": "Still Talking",
    "text": "Nothing was decided. They are still talking, which last month they were not.",
    "epMultiplier": 1,
-   "ppMultiplier": 1
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "ambrose",
+    "lines": [
+     "Nobody decided anything. I have heard them say good morning to each other, though.",
+     "That is where the other two mergers started to go right. Or one of them did. Good night, {first}."
+    ]
+   }
   }
  ],
  "lines": [

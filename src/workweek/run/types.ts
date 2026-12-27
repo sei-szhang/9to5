@@ -360,6 +360,8 @@ export interface RunSnapshot {
 /** Leaving work early (SCR-571). */
 export interface GoHome {
   readonly ready: boolean;
+  /** The day ends by itself once ready (SCR-1972). */
+  readonly auto: boolean;
   /** What still has to be done first. */
   readonly waiting: readonly string[];
   /** What leaving now would miss. */

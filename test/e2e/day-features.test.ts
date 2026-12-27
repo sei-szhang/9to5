@@ -9,9 +9,9 @@ import { Playtest } from "../helpers/playtest";
 import { testWorld } from "../helpers/test-world";
 import { paying } from "../helpers/paying";
 
-const places = testWorld("test-task-places");
-const home = testWorld("test-going-home");
-const endings = testWorld("test-endings");
+const places = testWorld("tutorial-task-places");
+const home = testWorld("tutorial-going-home");
+const endings = testWorld("tutorial-endings");
 
 /** Accepts today's mail task, plays it where it is done and returns to the computer. */
 function doTask(g: Playtest, offerId: string, place: string): void {
@@ -43,7 +43,7 @@ function playWeek(choice: "bold" | "safe" | undefined): Playtest {
   return g;
 }
 
-describe("Test: Tasks at a place, Leaving work early and Endings (SCR-570 to 572)", () => {
+describe("Tutorial: Tasks at a place, Leaving work early and Endings (SCR-570 to 572)", () => {
   it("marks a task's place and says where it is", () => {
     const g = new Playtest(places);
     expect(itemMarks(g.run).has("west-copier")).toBe(false);
@@ -157,12 +157,12 @@ describe("a world's days (SCR-1585)", () => {
 
   it("refuses day lists and deadlines past the last day", () => {
     const read = (n: string): unknown =>
-      JSON.parse(readFileSync(`content/test/test-endings/${n}`, "utf8"));
+      JSON.parse(readFileSync(`content/tutorial/tutorial-endings/${n}`, "utf8"));
     const load = loadPackage(
-      (n) => (n === "test-endings.world" ? { ...(read(n) as object), days: 2 } : read(n)),
-      "test-endings.world",
+      (n) => (n === "tutorial-endings.world" ? { ...(read(n) as object), days: 2 } : read(n)),
+      "tutorial-endings.world",
       {
-        asset: (p) => new Uint8Array(readFileSync(`content/test/test-endings/${p}`)),
+        asset: (p) => new Uint8Array(readFileSync(`content/tutorial/tutorial-endings/${p}`)),
         now: "2000-01-01T00:00:00.000Z",
         appVersion: "test",
       },

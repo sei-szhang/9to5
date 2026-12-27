@@ -5,13 +5,13 @@ import { demoWorld } from "../helpers/demo-world";
 import { Playtest } from "../helpers/playtest";
 import { paying } from "../helpers/paying";
 
-const DIR = "content/test/test-fetch-tasks/";
+const DIR = "content/tutorial/tutorial-fetch-tasks/";
 const PICKUP = "west-parcel";
 
 function world(): World {
   const load = loadPackage(
     (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
-    "test-fetch-tasks.world",
+    "tutorial-fetch-tasks.world",
     {
       asset: (p) => new Uint8Array(readFileSync(DIR + p)),
       now: "2000-01-01T00:00:00.000Z",

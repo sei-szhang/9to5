@@ -10,7 +10,7 @@ import { paying } from "../helpers/paying";
 
 /** Objects that offer a minigame (SCR-1050): a small EP once a day, then practice. */
 describe("object games", () => {
-  const start = () => new Playtest(paying(testWorld("test-object-games")), { seed: 7 });
+  const start = () => new Playtest(paying(testWorld("tutorial-object-games")), { seed: 7 });
   const id = "obj-copier-jam";
 
   /** Walks to the object and solves or fails what is open. */
@@ -88,7 +88,7 @@ describe("object games", () => {
 
   it("carries the world's own words and logo for its games", () => {
     const g = start();
-    const looks = minigameLooks(g.run, testWorld("test-object-games").images);
+    const looks = minigameLooks(g.run, testWorld("tutorial-object-games").images);
     expect(looks.texts.map((t) => t.gameType)).toEqual(["copier-jam"]);
     expect(looks.logo).toMatch(/^data:image/);
   });

@@ -66,14 +66,14 @@ describe("Calendar and meetings (SCR-290, SCR-291)", () => {
   });
 });
 
-describe("Test: Meetings preset", () => {
+describe("Tutorial: Meetings preset", () => {
   it("has two overlapping meetings, one from mail and one from Devon, and shows the result", async () => {
     const { readFileSync } = await import("node:fs");
     const { loadPackage } = await import("../../src/workweek");
-    const dir = "content/test/test-meetings/";
+    const dir = "content/tutorial/tutorial-meetings/";
     const load = loadPackage(
       (n) => JSON.parse(readFileSync(dir + n, "utf8")) as unknown,
-      "test-meetings.world",
+      "tutorial-meetings.world",
       {
         asset: (p) => new Uint8Array(readFileSync(dir + p)),
         now: "2000-01-01T00:00:00.000Z",

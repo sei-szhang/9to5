@@ -1,0 +1,182 @@
+{
+  "format": "9to5-scenarios",
+  "version": 3,
+  "simplename": "Scenarios",
+  "id": "tutorial-objectives-scenarios",
+  "scenarios": [
+    {
+      "id": "nia",
+      "helpCooldownHours": 4,
+      "title": "New hire",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-office-west"
+      },
+      "character": "nia",
+      "intro": {
+        "role": "You are {player}, brand new and not yet trusted: your Reputation starts low.",
+        "goal": "Meet each day's objectives."
+      },
+      "objectives": [
+        {
+          "day": "mon",
+          "goals": [
+            {
+              "kind": "task",
+              "taskId": "meet-devon"
+            }
+          ],
+          "bonus": [
+            {
+              "kind": "pp",
+              "min": 8,
+              "ep": 3
+            }
+          ],
+          "checkIn": {
+            "at": "14:00"
+          },
+          "goHome": {}
+        },
+        {
+          "day": "tue",
+          "goals": [
+            {
+              "kind": "pp",
+              "min": 6
+            },
+            {
+              "kind": "reputation",
+              "min": 30
+            }
+          ],
+          "pick": 1,
+          "checkIn": {
+            "at": "14:00"
+          },
+          "goHome": {}
+        }
+      ],
+      "carryOver": {
+        "percent": 50,
+        "max": 4
+      },
+      "start": {
+        "reputation": 25
+      },
+      "difficulty": "easy",
+      "config": {
+        "access": "cfg/access.json",
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "sounds": "cfg/sounds.json"
+      }
+    },
+    {
+      "id": "vic",
+      "helpCooldownHours": 5,
+      "title": "Veteran",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-office-west"
+      },
+      "character": "vic",
+      "intro": {
+        "role": "You are {player}, a long-time favorite with a reputation to protect and a sharp tongue.",
+        "goal": "Meet each day's objectives."
+      },
+      "objectives": [
+        {
+          "day": "mon",
+          "goals": [
+            {
+              "kind": "reputation",
+              "min": 70
+            },
+            {
+              "kind": "social",
+              "axis": "skill",
+              "min": 40
+            },
+            {
+              "kind": "pp",
+              "min": 12
+            }
+          ],
+          "pick": 3,
+          "bonus": [
+            {
+              "kind": "task",
+              "taskId": "sudoku-break",
+              "ep": 3
+            }
+          ],
+          "limits": [
+            {
+              "kind": "reputation-floor",
+              "min": 65
+            },
+            {
+              "kind": "help",
+              "max": 0
+            }
+          ],
+          "checkIn": {
+            "at": "13:00"
+          },
+          "goHome": {}
+        },
+        {
+          "day": "tue",
+          "goals": [
+            {
+              "kind": "pp",
+              "min": 15
+            },
+            {
+              "kind": "social",
+              "axis": "power",
+              "min": 40
+            }
+          ],
+          "limits": [
+            {
+              "kind": "help",
+              "max": 1
+            }
+          ],
+          "checkIn": {
+            "at": "13:00"
+          },
+          "goHome": {}
+        }
+      ],
+      "carryOver": {
+        "percent": 50,
+        "max": 6
+      },
+      "start": {
+        "reputation": 75,
+        "social": {
+          "skill": 40,
+          "vibe": -20,
+          "power": 35,
+          "rules": 15
+        }
+      },
+      "difficulty": "hard",
+      "config": {
+        "access": "cfg/access.json",
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "sounds": "cfg/sounds.json"
+      }
+    }
+  ]
+}

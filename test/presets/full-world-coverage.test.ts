@@ -9,13 +9,13 @@ import { REPUTATION_MARKS, SOCIAL_MARKS } from "../../src/workweek";
  */
 const ROOT = new URL("../../", import.meta.url);
 const read = (path: string): string => readFileSync(new URL(path, ROOT), "utf8");
-const FOLDER = "content/test/full-world-test/";
+const FOLDER = "content/tutorial/full-world-test/";
 
 type Json = Record<string, unknown>;
 const isObject = (v: unknown): v is Json =>
   typeof v === "object" && v !== null && !Array.isArray(v);
 
-const OTHER_FLOOR_WALKS = "Walks to another floor are in Test: NPC behaviours (SCR-450).";
+const OTHER_FLOOR_WALKS = "Walks to another floor are in Tutorial: NPC behaviours (SCR-450).";
 const ONE_SCALE =
   "A building has one scale method; the schema tests in test/plan sample the others (cad in docs/blueprint-spec).";
 const DEFAULT_FIGURE =
@@ -66,7 +66,7 @@ const EXEMPT: Readonly<Record<string, string>> = {
       "/paths[]/collectible",
     ].map((k) => [
       `scenarios/scenarios[]/challenge${k}`,
-      "A Challenge changes the whole scenario; Test: Challenge samples it (SCR-1630).",
+      "A Challenge changes the whole scenario; Tutorial: Challenge samples it (SCR-1630).",
     ]),
   ),
   ...Object.fromEntries(
@@ -77,6 +77,8 @@ const EXEMPT: Readonly<Record<string, string>> = {
   ),
   "player-schedule-setup/scenarios":
     "A scenario's own day list would repeat the whole week; Topple & Co. samples it.",
+  "scenarios/scenarios[]/objectives[]/goHome/auto":
+    "A day that ends by itself would cut the week short; the tutorials sample it (SCR-1972).",
   "building-finishes/decorationBank":
     "Superseded by library.decorationBank in the .world (the loader ignores it).",
 };

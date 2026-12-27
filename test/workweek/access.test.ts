@@ -18,7 +18,7 @@ import {
 
 const DIR = "test/fixtures/worlds/access/";
 /** The fixture has no blueprint or GLBs of its own: they are the Full World Test's. */
-const SHARED = "content/test/full-world-test/";
+const SHARED = "content/tutorial/full-world-test/";
 const PACKAGE = "test-access.world";
 const readFile = (n: string): unknown =>
   JSON.parse(readFileSync((n.startsWith("bp/") ? SHARED : DIR) + n, "utf8"));

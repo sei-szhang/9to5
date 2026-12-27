@@ -5,7 +5,7 @@ import { Playtest } from "../helpers/playtest";
 import { testWorld } from "../helpers/test-world";
 import { paying } from "../helpers/paying";
 
-const world = testWorld("test-collectibles");
+const world = testWorld("tutorial-collectibles");
 
 /** Goes home on each of the world's days. */
 function finishWeek(g: Playtest): void {
@@ -16,7 +16,7 @@ function finishWeek(g: Playtest): void {
   }
 }
 
-describe("Test: Collectibles and discovery (SCR-1070 to 1076)", () => {
+describe("Tutorial: Collectibles and discovery (SCR-1070 to 1076)", () => {
   it("hides them without any overhead mark, and each leaves the office when picked up", () => {
     const g = new Playtest(world);
     expect([...itemMarks(g.run).keys()]).not.toContain("brass-gear");

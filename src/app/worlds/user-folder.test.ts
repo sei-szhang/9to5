@@ -58,7 +58,7 @@ describe("the content/user folder (SCR-050)", () => {
 
   it("uses content/user when the player picks the content folder or the repository", async () => {
     const repo = new FakeDir("9to5")
-      .put("content/test/x/x.world", "{}")
+      .put("content/tutorial/x/x.world", "{}")
       .put("content/user/a/a.world", "{}");
     expect((await userDirOf(repo)).name).toBe("user");
     const content = await repo.getDirectoryHandle("content");

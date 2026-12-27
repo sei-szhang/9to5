@@ -1,0 +1,15 @@
+{
+  "format": "9to5-schedule-bank",
+  "version": 1,
+  "simplename": "Events",
+  "id": "tutorial-locked-floors-schedule-bank",
+  "emails": [
+    {
+      "id": "welcome",
+      "sender": "Office coordinator",
+      "subject": "The floors are locked",
+      "body": "Mira Chen on floor 2 would like to meet you. One quiz question unlocks that floor. Floor 3 opens on its own at 9:30."
+    }
+  ],
+  "meetings": []
+}

@@ -521,7 +521,8 @@ export const world = {
   images: IMAGES,
   pictures,
   music: {
-    clip: "game-window-seat",
+    clip: "four-little-questions",
+    title: "Four Little Questions",
     mood: "Pizzicato strings, harpsichord and bassoon with a soft glockenspiel, light and curious, like a paper theater.",
   },
   scenarios: [S1, withMeetings(S2, LOAN_MEETINGS), withMeetings(S3, LABEL_MEETINGS)],

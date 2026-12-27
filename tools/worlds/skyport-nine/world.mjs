@@ -412,7 +412,8 @@ export const world = {
   images: IMAGES,
   pictures,
   music: {
-    clip: "game-arrival-at-desk-four",
+    clip: "departure-chime",
+    title: "Departure Chime",
     mood: "Bright synthwave with a calm pulse: warm pads, a plucked arpeggio, a soft kick and a chime like a departure call.",
   },
   scenarios: [S1, S2, S3],

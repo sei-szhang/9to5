@@ -252,6 +252,6 @@ rarely, when the day's social questions fall badly.
 
 ## Music brief
 
-The human will generate the music from the
-[music prompts](../../prompts/scenario-music.md#capeside-support): one for the world, or one per scenario. Until it arrives,
-use the built-in track “Coffee Before the Elevator”.
+The world plays its own song, “Heroic, Mostly”, made by Claude in code
+(`tools/make-world-music.mjs`). Tracks made from the
+[music prompts](../../prompts/scenario-music.md#capeside-support) can replace it.

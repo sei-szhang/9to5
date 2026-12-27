@@ -333,6 +333,12 @@
   margin: 0.5rem 0;
 }
 
+.scn-style {
+  display: inline-block;
+  margin-left: 0.5rem;
+  vertical-align: middle;
+  color: var(--color-ink-muted);
+}
 .scn-badge {
   display: inline-block;
   margin-left: 0.5rem;

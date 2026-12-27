@@ -1,6 +1,7 @@
 import { useEffect, useState } from "preact/hooks";
 import type { StoragePort } from "../../core";
 import type { WorldSummary } from "./analyze";
+import { easiestStoryFirst } from "./badges";
 import { bundledFolders, summarizeFolder, type WorldFolder } from "./bundled";
 import { browserFolders, loadBrowserFolders } from "./browser";
 import { moveSavedPlans } from "./saved-plans";
@@ -36,7 +37,7 @@ function rowOf(folder: WorldFolder, onDisk: ReadonlySet<string>): WorldSummary {
 /** The rows of every folder read so far. */
 function currentRows(): WorldSummary[] {
   const onDisk = new Set(userFolders().map((f) => f.id));
-  return allFolders().map((f) => rowOf(f, onDisk));
+  return easiestStoryFirst(allFolders().map((f) => rowOf(f, onDisk)));
 }
 
 /** Every world row: presets, then your own. */

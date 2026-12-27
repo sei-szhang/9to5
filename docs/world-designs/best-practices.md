@@ -12,7 +12,8 @@ Players remember the story, the people and the moments that surprised them. Spen
 there: who works here, what is going wrong this week, what the player finds out, and what the quizzes
 ask about it.
 
-Do not spend it on minigame puzzles. For a minigame task, choose the game and the difficulty that
+Do not spend it on minigame puzzles. An `extreme` task needs no puzzles either: it plays a
+hard level with less time. For a minigame task, choose the game and the difficulty that
 suit the moment. Write a level of your own only when its text is part of the story, such as a memo
 with a clue in it.
 
@@ -141,6 +142,9 @@ with how and when each opens; the points per day; the ending.
 
 ## Thoughts and music
 
+- **A story world uses the built-in music** (`game-…` clips) and ships no audio files of its own
+  (decisions log D-2031).
+
 - **Write thoughts in the world of the world.** In a toy company a bad day is a loose spring, not a
   bad day. Fill every mark, make lines stronger toward the ends, and give the marks players reach most
   (Reputation 40 and 60, capitals 10 and 25) more than one line.
@@ -239,6 +243,12 @@ the difficulty you aimed for, and put them in the world's design.
   it. Say so, do not guess the numbers, and ask the person to have it measured.
 - With the repository, run `npm run difficulty` and follow
   [simulated play testing](https://github.com/sei-szhang/9to5/blob/main/docs/engineering/simulated-playtesting.md).
+- **Curved walls** are runs of short straight pieces (there are no arcs; 12 to 32 to a circle).
+  Put each door on one piece at least 0.4 m longer than the door is wide. Windows need a straight
+  piece of 1.6 m or more. Pictures may cross pieces on a gentle curve.
+- **Less idle time comes from meetings and distance.** Tasks take no clock time. A meeting's length
+  does, as do long walks: hard and extreme days need meetings of 60 to 105 minutes, a large building
+  and goals that need most of the work (measured in decisions log D-2030).
 - **Perfect play passes every day with every character.** Judge difficulty by how often an average
   player passes the week. Free time alone does not say it.
 

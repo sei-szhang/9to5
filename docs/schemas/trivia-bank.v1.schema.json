@@ -87,7 +87,8 @@
             "enum": [
               "easy",
               "medium",
-              "hard"
+              "hard",
+              "extreme"
             ]
           },
           "question": {

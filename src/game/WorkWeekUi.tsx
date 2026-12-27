@@ -333,6 +333,7 @@ const DIFFICULTY_OPTIONS: readonly [DifficultyFilter, string][] = [
   ["easy", "Easy"],
   ["medium", "Medium"],
   ["hard", "Hard"],
+  ["extreme", "Extreme"],
 ];
 const COLUMNS: readonly [TaskSort, string][] = [
   ["task", "Task"],

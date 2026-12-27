@@ -19,7 +19,7 @@ export const WEEKDAYS: readonly Weekday[] = ["mon", "tue", "wed", "thu", "fri"];
 export const dayCount = (files: { readonly days?: number | undefined }): number =>
   files.days ?? WEEKDAYS.length;
 /** Authored difficulty of a task, question or puzzle. */
-export type Difficulty = "easy" | "medium" | "hard";
+export type Difficulty = "easy" | "medium" | "hard" | "extreme";
 /** A plan point or size pair, meters. */
 export type Pt = readonly [number, number];
 

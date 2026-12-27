@@ -99,17 +99,17 @@ exactly as the computer, so the rules are unchanged. Topple & Co. keeps its comp
    level's targets. Put the results in the world's file and mark it built.
 5. Add the lessons to [best practices](../best-practices.md#lessons-per-world).
 
-## Game changes needed
+## Game support
 
-- **An `extreme` level.** The format has `easy`, `medium` and `hard`. It needs a fourth rating with its
-  label and color. Minigame levels stop at `hard`, so extreme uses hard levels with shorter `seconds`
-  (5 to 30). Needed by Bitmap Basement, The Harbor Gazette and Skyport Nine.
-- **A difficulty tool that does optional work and uses perks.** Simulated play does neither today, so
-  it cannot show that 100 % is possible, or that hard and extreme need perks for it.
-- **Angled and curved walls** pass the blueprint check as many short straight walls (there are no
-  arcs), but no world has one yet. Walking and drawing them is untested. Needed by The Millwheel
-  Bakery, The Harbor Gazette and Skyport Nine.
-- **The hard and extreme idle ranges may be out of reach.** The lowest measured so far is 49 %. Tasks
-  take no clock time, so only walking, meetings and fewer waits fill the day. If large buildings and
-  many meetings are not enough, tasks would need to cost clock minutes, which is a new rule for the
-  human to decide.
+- **Extreme** is in the format. A task, question or game may be `extreme`. There are no extreme
+  minigame levels: an extreme task plays a hard one with 80 % of its time, so set no `seconds` for it.
+  Write extreme quiz questions yourself: hard ones do not stand in.
+- **The difficulty check** takes `--all` (optional work too) and `--perks a,b,c`, and reports idle share
+  and Completion ([simulated play testing](../../engineering/simulated-playtesting.md)).
+- **Hard and extreme idle ranges** are reached with meetings of 60 to 105 game minutes, a large
+  building and goals that need most of the work (decisions log D-2030). No new rule.
+- **Curved and angled walls** work as short straight pieces
+  ([best practices](../best-practices.md#the-building)).
+- **Music** is built-in (`game-…` clips); a world ships no audio files.
+- **A world's own starting point** is `startingPoint` in the `.world` (doc 04): its object, desktop,
+  mark and app names.

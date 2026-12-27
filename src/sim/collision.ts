@@ -55,6 +55,29 @@ function sidestep(
   return p;
 }
 
+/** How far to each side the wall's direction is sampled, and the push off it while sliding. */
+const PROBE_M = 0.01;
+const LIFT_M = 0.002;
+
+/**
+ * Where a step ends once what goes into the nearest wall is taken out of it, for walls at a slant,
+ * which stop both axes (curved walls, SCR-1992). Undefined when nothing is left.
+ */
+function alongWall(model: FloorModel, p: Vec2, step: Vec2, radius: number): Vec2 | undefined {
+  const at = (x: number, z: number): number => model.collision.distance([x, z], radius + 0.5);
+  const gx = at(p[0] + PROBE_M, p[1]) - at(p[0] - PROBE_M, p[1]);
+  const gz = at(p[0], p[1] + PROBE_M) - at(p[0], p[1] - PROBE_M);
+  const len = Math.hypot(gx, gz);
+  if (len < 1e-9) return undefined;
+  const n: Vec2 = [gx / len, gz / len];
+  const into = Math.min(0, step[0] * n[0] + step[1] * n[1]);
+  const x = step[0] - into * n[0];
+  const z = step[1] - into * n[1];
+  // Head on into a wall there is nothing to slide along.
+  if (into === 0 || Math.hypot(x, z) < 0.05 * Math.hypot(step[0], step[1])) return undefined;
+  return [p[0] + x + n[0] * LIFT_M, p[1] + z + n[1] * LIFT_M];
+}
+
 /** Result of a collision move: where the circle ended and which axes were stopped. */
 export interface MoveResult {
   readonly position: Vec2;
@@ -106,7 +129,12 @@ export function moveCircle(
       const len = Math.hypot(sx, sz);
       const k = Math.min(options.nudge, len) / (len || 1);
       const diag: Vec2 = [p[0] + sx * k, p[1] + sz * k];
-      if (fits(diag, current)) p = diag;
+      if (fits(diag, current)) {
+        p = diag;
+        continue;
+      }
+      const next = alongWall(model, p, [sx, sz], radius);
+      if (next && fits(next, current)) p = next;
       else break;
     } else if (!xOk || !zOk) {
       p = sidestep(model, p, xOk ? [0, sz] : [sx, 0], radius, options, fits);

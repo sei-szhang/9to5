@@ -10,7 +10,13 @@ import { dayCount, type TaskDefinition, type WorldFiles } from "./types";
  * highest ending's PP multiplier. A Challenge pays by the right answer and adds neither.
  * Reputation above the start is slack, so a run can pass this.
  */
-export function maxPp(files: WorldFiles, scenario: WorldScenario): number {
+export function maxPp(
+  files: WorldFiles,
+  scenario: {
+    readonly challenge?: { readonly ppPerRight: number } | undefined;
+    readonly start?: { readonly reputation?: number | undefined } | undefined;
+  },
+): number {
   const tasks = new Map(files.taskBank.tasks.map((t) => [t.id, t]));
   const offered = offeredTasks(files, tasks);
   if (scenario.challenge) {

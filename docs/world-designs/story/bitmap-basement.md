@@ -208,8 +208,6 @@ Measure with `npm run difficulty` and tune the goals above until they fit. The g
 | The Box Art War      | Hard    | 184                           | 228                  | 36 to 43 %           | 50 to 80 % / under 20 %               |
 | The Cursed Cartridge | Extreme | 216                           | 246                  | 22 to 29 %           | 25 to 50 % / near 0 %                 |
 
-**Needs first:** the `extreme` level in the format ([Story worlds](story-worlds.md#game-changes-needed)).
-
 ## Music brief
 
 The human will generate the theme. Until the track arrives, use the built-in track “Clock In”. Paste everything between the two lines into an AI that makes audio.

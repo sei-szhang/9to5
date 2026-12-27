@@ -79,7 +79,7 @@ describe.each(ids)("challenge world %s (SCR-1630)", (id) => {
 
   it("has 216 questions, six for each asker, harder the deeper the room", () => {
     expect(questions).toHaveLength(216);
-    const rank = { easy: 0, medium: 1, hard: 2 } as const;
+    const rank = { easy: 0, medium: 1, hard: 2, extreme: 3 } as const;
     for (const t of world.files.taskBank.tasks) {
       const pool = triviaPool(world.files, t);
       expect(pool, t.id).toHaveLength(6);

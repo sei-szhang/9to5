@@ -79,6 +79,8 @@ export interface PlanContext {
   readonly plan?: WeekPlan | undefined;
   /** Steps that were tried and did not work ({@link stepKey}). */
   readonly skip?: ReadonlySet<string> | undefined;
+  /** Takes up every task and meeting on offer, not only what the objectives need (SCR-1991). */
+  readonly all?: boolean | undefined;
 }
 
 /** What was worked out ahead for a whole week. */
@@ -495,7 +497,11 @@ export function nextStep(run: WorkWeekRun, ctx: PlanContext): PlanStep {
   const { minute } = today(run);
   if (minute >= DAY_END) return { kind: "day-over" };
   const aims = aimsOf(run);
-  const goals: Goals = { ...aims, stuck: stuck(run, ctx, aims) };
+  const goals: Goals = {
+    ...aims,
+    everything: ctx.all === true || aims.everything,
+    stuck: stuck(run, ctx, aims),
+  };
   const all = [
     ...gameSteps(run, ctx, goals),
     ...attemptSteps(run, ctx, goals),

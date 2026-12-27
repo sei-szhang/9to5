@@ -176,6 +176,38 @@
       "correctChoiceId": "a",
       "explanation": "The Sprint Review is about the product Increment and what comes next; the Retrospective is about the team's own process, people, tools and Definition of Done.",
       "sourceUrl": "https://scrumguides.org/scrum-guide.html#sprint-review"
+    },
+    {
+      "id": "review-backlog-owner",
+      "categoryId": "agile",
+      "subcategoryId": "sprint-planning",
+      "difficulty": "extreme",
+      "question": "Who is accountable for ordering the Product Backlog?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The Product Owner"
+        },
+        {
+          "id": "b",
+          "text": "The Scrum Master"
+        },
+        {
+          "id": "c",
+          "text": "The Developers"
+        },
+        {
+          "id": "d",
+          "text": "The stakeholders"
+        },
+        {
+          "id": "e",
+          "text": "The whole company"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "The Product Owner is accountable for Product Backlog management, ordering included.",
+      "sourceUrl": "https://scrumguides.org/scrum-guide.html#product-owner"
     }
   ]
 }

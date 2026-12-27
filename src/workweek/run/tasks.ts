@@ -7,6 +7,7 @@ import { pickEliminations } from "../help";
 import {
   GAME_SECONDS,
   capSeconds,
+  extremeSeconds,
   findLevel,
   gameScore,
   isMinigameType,
@@ -168,7 +169,12 @@ export abstract class RunTasks extends RunObjects {
     const id = a.selection.mode === "draw" ? sample(pool, 1, rng)[0] : pool[0];
     const found = id === undefined ? undefined : findLevel(this.files, a.gameType, id);
     if (!found) return {};
-    const level = capSeconds(a.gameType, found, a.seconds);
+    const asked =
+      a.selection.mode === "draw" && a.selection.difficulty === "extreme"
+        ? a.selection.difficulty
+        : task.difficulty;
+    const cap = extremeSeconds(a.gameType, found, asked, a.seconds);
+    const level = capSeconds(a.gameType, found, cap);
     if (isMinigameType(a.gameType)) {
       const seed = this.rng(`game:${attemptId}`).int(0, 1_000_000);
       return {

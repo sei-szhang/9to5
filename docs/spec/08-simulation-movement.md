@@ -23,7 +23,9 @@ Speeds are at normal game speed. The **Game speed** setting scales the simulatio
 so walking, pauses, doors and floor changes all move together.
 
 Collision pushes the circle out of the exact geometry, X then Y, with sub-steps of 5 cm, a corner
-nudge and a sidestep along wall ends. The circle never overlaps geometry by more than 2 cm and its
+nudge and a sidestep along wall ends. Where a wall at a slant stops both axes, the circle slides
+along it (SCR-1992), so walls may run at any angle, and a curve is a run of short straight pieces.
+The circle never overlaps geometry by more than 2 cm and its
 center never enters a blocked cell.
 
 ## 3. Pathfinding

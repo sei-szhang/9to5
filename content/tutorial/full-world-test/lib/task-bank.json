@@ -247,6 +247,27 @@
       }
     },
     {
+      "id": "review-extreme",
+      "title": "Backlog Ownership",
+      "description": "Answer one hard question from the Sprint Planning pool.",
+      "difficulty": "extreme",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "agile",
+          "subcategoryId": "sprint-planning",
+          "count": 1,
+          "difficulty": "extreme"
+        }
+      },
+      "reward": {
+        "ep": 6,
+        "ppMin": -2,
+        "ppMax": 14
+      }
+    },
+    {
       "id": "sudoku-medium",
       "title": "Sudoku, Medium",
       "description": "Play a medium level from the Sudoku bank.",
@@ -278,6 +299,26 @@
           "mode": "draw",
           "count": 1,
           "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 7,
+        "ppMin": -3,
+        "ppMax": 16
+      }
+    },
+    {
+      "id": "sudoku-extreme",
+      "title": "Sudoku Against the Clock",
+      "description": "Play a hard level from the Sudoku bank.",
+      "difficulty": "extreme",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "extreme"
         }
       },
       "reward": {

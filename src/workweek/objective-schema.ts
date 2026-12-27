@@ -7,7 +7,7 @@ import { SOCIAL_AXES, SOCIAL_MAX, SOCIAL_MIN } from "./social";
  */
 
 /** The authored difficulty ratings of a scenario. */
-export const DIFFICULTIES = ["easy", "medium", "hard"] as const;
+export const DIFFICULTIES = ["easy", "medium", "hard", "extreme"] as const;
 
 const DAYS = ["mon", "tue", "wed", "thu", "fri"] as const;
 const id = z.string().min(1);

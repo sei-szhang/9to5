@@ -215,8 +215,6 @@ Measure with `npm run difficulty` and tune the goals above until they fit. The g
 | Extra! Extra!  | Extreme | 188                           | 196                  | 22 to 29 %           | 25 to 50 % / near 0 %                 |
 | Final Edition  | Extreme | 198                           | 202                  | 22 to 29 %           | 25 to 50 % / near 0 %                 |
 
-**Needs first:** the `extreme` level in the format ([Story worlds](story-worlds.md#game-changes-needed)).
-
 ## Music brief
 
 The human will generate the theme. Until the track arrives, use the built-in track “The Door Ajar”. Paste everything between the two lines into an AI that makes audio.

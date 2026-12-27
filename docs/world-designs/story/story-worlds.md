@@ -21,7 +21,7 @@ its style as the default, and the player can still change it.
 | [Capeside Support](capeside.md)             | Comic      | M H H  | 5    | Built     |
 | [Bitmap Basement](bitmap-basement.md)       | Pixel      | H H X  | 4    | Built     |
 | [The Harbor Gazette](harbor-gazette.md)     | Noir       | H X X  | 5    | Not built |
-| [Skyport Nine](skyport-nine.md)             | Cyber      | X X X  | 5    | Not built |
+| [Skyport Nine](skyport-nine.md)             | Cyber      | X X X  | 5    | Built     |
 
 [Night Shift](night-shift.md), [Opening Night](opening-night.md) and [Storm Lodge](storm-lodge.md)
 need new mechanics. They are not part of this set and are not approved for building.
@@ -104,6 +104,7 @@ seven, and give it its own:
 | Two Names on the Door | leaning on one side  | both social scales      | free                |
 | Capeside Support      | one round floor      | Friday: Reputation      | free                |
 | Bitmap Basement       | eight-sided, tunnels | Thursday: machine game  | free                |
+| Skyport Nine          | angled, four floors  | Friday: a whole story   | free                |
 
 The kit's `chain`, `bonus`, `odds` and `tint` set these (`tools/worlds/kit.mjs`).
 

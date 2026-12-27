@@ -1,0 +1,553 @@
+{
+ "format": "9to5-endings",
+ "version": 1,
+ "simplename": "Endings",
+ "id": "skyport-nine-endings",
+ "headlines": [
+  {
+   "id": "f-home",
+   "scenarios": [
+    "festival-rush"
+   ],
+   "title": "Everyone Home",
+   "text": "You kept a pad free. When a late flight needed it, it was there, lit and waiting.",
+   "epMultiplier": 2,
+   "ppMultiplier": 2,
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "city-link-opinion",
+     "choiceId": "keep"
+    }
+   ]
+  },
+  {
+   "id": "f-full",
+   "scenarios": [
+    "festival-rush"
+   ],
+   "title": "Full Boards",
+   "text": "You sold every pad. The boards were full all night and the last flight landed on a prayer and Zip.",
+   "epMultiplier": 1.8,
+   "ppMultiplier": 2.2,
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "city-link-opinion",
+     "choiceId": "sell"
+    }
+   ]
+  },
+  {
+   "id": "f-delayed",
+   "scenarios": [
+    "festival-rush"
+   ],
+   "title": "Delayed",
+   "text": "The week ended with a polite announcement about patience.",
+   "epMultiplier": 1,
+   "ppMultiplier": 1
+  },
+  {
+   "id": "l-happy",
+   "scenarios": [
+    "lost-luggage"
+   ],
+   "title": "Three Happy Owners",
+   "text": "Cello, dress and robot, each in turn. The wedding had music and a very small ring bearer.",
+   "epMultiplier": 2.2,
+   "ppMultiplier": 2,
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "liability-opinion",
+     "choiceId": "turns"
+    }
+   ]
+  },
+  {
+   "id": "l-wedding",
+   "scenarios": [
+    "lost-luggage"
+   ],
+   "title": "The Wedding Waits for No One",
+   "text": "The dress went first. It was a lovely wedding. The cello arrived during the vows and joined in.",
+   "epMultiplier": 1.8,
+   "ppMultiplier": 1.8,
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "liability-opinion",
+     "choiceId": "dress"
+    }
+   ]
+  },
+  {
+   "id": "l-transit",
+   "scenarios": [
+    "lost-luggage"
+   ],
+   "title": "Still in Transit",
+   "text": "Somewhere over the harbor, a cello is having its own holiday.",
+   "epMultiplier": 1,
+   "ppMultiplier": 1
+  },
+  {
+   "id": "m-no-word",
+   "scenarios": [
+    "mayors-flight"
+   ],
+   "title": "Not a Word",
+   "text": "The mayor was gone before anybody knew which gate. The sister city cried. The reporters ate your snacks.",
+   "epMultiplier": 2.2,
+   "ppMultiplier": 2,
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "press-line-opinion",
+     "choiceId": "whole"
+    }
+   ]
+  },
+  {
+   "id": "m-little-wave",
+   "scenarios": [
+    "mayors-flight"
+   ],
+   "title": "A Little Wave",
+   "text": "You let them see one wave from the pier. It made the front of the second page, and everyone was pleased.",
+   "epMultiplier": 2,
+   "ppMultiplier": 2.2,
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "press-line-opinion",
+     "choiceId": "wave"
+    }
+   ]
+  },
+  {
+   "id": "m-front-page",
+   "scenarios": [
+    "mayors-flight"
+   ],
+   "title": "Front Page",
+   "text": "The headline was GATE REVEALED, above a photo of the wrong one.",
+   "epMultiplier": 1,
+   "ppMultiplier": 1
+  }
+ ],
+ "lines": [
+  {
+   "id": "line-regulars",
+   "scenarios": [
+    "festival-rush"
+   ],
+   "text": "Mrs. Yarrow got her seat, her cushion and, for once, no complaints.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "regulars"
+    }
+   ]
+  },
+  {
+   "id": "line-favors",
+   "scenarios": [
+    "festival-rush"
+   ],
+   "text": "Sable's ledger shows you even. Sable looks almost disappointed.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "favors"
+    }
+   ]
+  },
+  {
+   "id": "line-workshop",
+   "scenarios": [
+    "festival-rush"
+   ],
+   "text": "Pad four no longer hums. Gearhart says it now clears its throat.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "workshop"
+    }
+   ]
+  },
+  {
+   "id": "line-belt-team",
+   "scenarios": [
+    "festival-rush"
+   ],
+   "text": "The belt team has a flag, and on the flag is a very confident suitcase.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "belt-team"
+    }
+   ]
+  },
+  {
+   "id": "line-lounge-care",
+   "scenarios": [
+    "festival-rush"
+   ],
+   "text": "Nobody waited hungry all week. Lumi has written this down.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "lounge-care"
+    }
+   ]
+  },
+  {
+   "id": "line-audit",
+   "scenarios": [
+    "festival-rush"
+   ],
+   "text": "Tally's audit found one error, in the audit.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "audit"
+    }
+   ]
+  },
+  {
+   "id": "line-window-seats",
+   "scenarios": [
+    "festival-rush"
+   ],
+   "text": "Every child saw the fireworks from a window.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "window-seats"
+    }
+   ]
+  },
+  {
+   "id": "line-lamps",
+   "scenarios": [
+    "festival-rush"
+   ],
+   "text": "The signal lamps blink in the right order. Pilots have stopped waving back.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "lamps"
+    }
+   ]
+  },
+  {
+   "id": "line-pilots-log",
+   "scenarios": [
+    "festival-rush"
+   ],
+   "text": "Zip's log is complete, including the page about Pickle.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "pilots-log"
+    }
+   ]
+  },
+  {
+   "id": "festival-rush-high",
+   "scenarios": [
+    "festival-rush"
+   ],
+   "text": "Chief Ora has started saying your name before the flight numbers.",
+   "when": [
+    {
+     "kind": "reputation",
+     "min": 70
+    }
+   ]
+  },
+  {
+   "id": "festival-rush-last",
+   "scenarios": [
+    "festival-rush"
+   ],
+   "text": "The fireworks went up. Every passenger went home, eventually, by the right door."
+  },
+  {
+   "id": "line-lost-found",
+   "scenarios": [
+    "lost-luggage"
+   ],
+   "text": "The lost property shelves are labeled. Bo cried a little.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "lost-found"
+    }
+   ]
+  },
+  {
+   "id": "line-robot-friend",
+   "scenarios": [
+    "lost-luggage"
+   ],
+   "text": "The robot says hello now, and means it, as far as anyone can tell.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "robot-friend"
+    }
+   ]
+  },
+  {
+   "id": "line-cello",
+   "scenarios": [
+    "lost-luggage"
+   ],
+   "text": "Mrs. Yarrow turns out to have played, once, and well.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "cello"
+    }
+   ]
+  },
+  {
+   "id": "line-paper-trail",
+   "scenarios": [
+    "lost-luggage"
+   ],
+   "text": "Every claim is filed, dated and tied with string.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "paper-trail"
+    }
+   ]
+  },
+  {
+   "id": "line-favors-again",
+   "scenarios": [
+    "lost-luggage"
+   ],
+   "text": "Sable calls it even, twice, to be sure you heard.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "favors-again"
+    }
+   ]
+  },
+  {
+   "id": "line-night-belt",
+   "scenarios": [
+    "lost-luggage"
+   ],
+   "text": "The night belt is locked, tested and reported. It no longer runs by itself.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "night-belt"
+    }
+   ]
+  },
+  {
+   "id": "line-hat-box",
+   "scenarios": [
+    "lost-luggage"
+   ],
+   "text": "The hat found its wedding.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "hat-box"
+    }
+   ]
+  },
+  {
+   "id": "line-small-print",
+   "scenarios": [
+    "lost-luggage"
+   ],
+   "text": "Someone has finally read the rules. It was you.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "small-print"
+    }
+   ]
+  },
+  {
+   "id": "line-cold-chain",
+   "scenarios": [
+    "lost-luggage"
+   ],
+   "text": "The cake arrived upright, which counts.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "cold-chain"
+    }
+   ]
+  },
+  {
+   "id": "lost-luggage-high",
+   "scenarios": [
+    "lost-luggage"
+   ],
+   "text": "Bo calls you Chief now, and everyone else has copied.",
+   "when": [
+    {
+     "kind": "reputation",
+     "min": 70
+    }
+   ]
+  },
+  {
+   "id": "lost-luggage-last",
+   "scenarios": [
+    "lost-luggage"
+   ],
+   "text": "The claims book is closed, with three thank-you cards inside."
+  },
+  {
+   "id": "line-disguise",
+   "scenarios": [
+    "mayors-flight"
+   ],
+   "text": "Nobody looked twice at the grandmother in the second hat.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "disguise"
+    }
+   ]
+  },
+  {
+   "id": "line-the-press",
+   "scenarios": [
+    "mayors-flight"
+   ],
+   "text": "The reporters wrote a kind piece about your coffee.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "the-press"
+    }
+   ]
+  },
+  {
+   "id": "line-pad-four",
+   "scenarios": [
+    "mayors-flight"
+   ],
+   "text": "Pad four was silent for a full day. Gearhart framed the reading.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "pad-four"
+    }
+   ]
+  },
+  {
+   "id": "line-crew-rest",
+   "scenarios": [
+    "mayors-flight"
+   ],
+   "text": "The night crew slept, ate and woke on time, in that order.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "crew-rest"
+    }
+   ]
+  },
+  {
+   "id": "line-manifest-zero",
+   "scenarios": [
+    "mayors-flight"
+   ],
+   "text": "A flight with a manifest that says nobody, signed by everybody.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "manifest-zero"
+    }
+   ]
+  },
+  {
+   "id": "line-drivers-seat",
+   "scenarios": [
+    "mayors-flight"
+   ],
+   "text": "Zip flew gloves on and did not brag, for a whole hour.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "drivers-seat"
+    }
+   ]
+  },
+  {
+   "id": "line-red-carpet",
+   "scenarios": [
+    "mayors-flight"
+   ],
+   "text": "The carpet was red, long and entirely under one suitcase.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "red-carpet"
+    }
+   ]
+  },
+  {
+   "id": "line-school-visit",
+   "scenarios": [
+    "mayors-flight"
+   ],
+   "text": "The school waved at the right plane, by chance.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "school-visit"
+    }
+   ]
+  },
+  {
+   "id": "line-owed",
+   "scenarios": [
+    "mayors-flight"
+   ],
+   "text": "Sable says you are owed one, which nobody has ever heard before.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "owed"
+    }
+   ]
+  },
+  {
+   "id": "mayors-flight-high",
+   "scenarios": [
+    "mayors-flight"
+   ],
+   "text": "City hall has asked for you by name, in writing, with a stamp.",
+   "when": [
+    {
+     "kind": "reputation",
+     "min": 70
+    }
+   ]
+  },
+  {
+   "id": "mayors-flight-last",
+   "scenarios": [
+    "mayors-flight"
+   ],
+   "text": "Wheels up. The board said nothing, which was correct."
+  }
+ ]
+}

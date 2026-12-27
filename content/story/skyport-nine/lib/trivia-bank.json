@@ -1,0 +1,1012 @@
+{
+ "format": "9to5-trivia-bank",
+ "version": 1,
+ "simplename": "Trivia",
+ "id": "skyport-nine-trivia-bank",
+ "categories": [
+  {
+   "id": "skyport-nine",
+   "label": "Skyport Nine",
+   "subcategories": [
+    {
+     "id": "week",
+     "label": "This week"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "shift-brief-quiz-q1",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Which belt is the slow one?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Belt three"
+    },
+    {
+     "id": "b",
+     "text": "All of them"
+    },
+    {
+     "id": "c",
+     "text": "The roof belt"
+    },
+    {
+     "id": "d",
+     "text": "Belt two"
+    },
+    {
+     "id": "e",
+     "text": "Belt one"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Bo said belt two."
+  },
+  {
+   "id": "shift-brief-quiz-q2",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Whose pier is pier one?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Gearhart's"
+    },
+    {
+     "id": "b",
+     "text": "Zip's"
+    },
+    {
+     "id": "c",
+     "text": "Tally's"
+    },
+    {
+     "id": "d",
+     "text": "Vesper's"
+    },
+    {
+     "id": "e",
+     "text": "Bo's"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Ora said pier one is Zip's."
+  },
+  {
+   "id": "surge-plan-quiz-q1",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "When does Gate B close on Wednesday?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Nine"
+    },
+    {
+     "id": "b",
+     "text": "Noon"
+    },
+    {
+     "id": "c",
+     "text": "Three"
+    },
+    {
+     "id": "d",
+     "text": "Five"
+    },
+    {
+     "id": "e",
+     "text": "One"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Vesper said noon."
+  },
+  {
+   "id": "surge-plan-quiz-q2",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Which pad hums?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Pad one"
+    },
+    {
+     "id": "b",
+     "text": "Pad two"
+    },
+    {
+     "id": "c",
+     "text": "Pad three"
+    },
+    {
+     "id": "d",
+     "text": "None of them"
+    },
+    {
+     "id": "e",
+     "text": "Pad four"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Gearhart said pad four."
+  },
+  {
+   "id": "pilots-call-quiz-q1",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Which gate takes Gate B's passengers?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The lounge"
+    },
+    {
+     "id": "b",
+     "text": "Gate D"
+    },
+    {
+     "id": "c",
+     "text": "Pad four"
+    },
+    {
+     "id": "d",
+     "text": "Gate A"
+    },
+    {
+     "id": "e",
+     "text": "Gate C"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Ora said Gate C."
+  },
+  {
+   "id": "pilots-call-quiz-q2",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Which gate did the announcer invent?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Gate E"
+    },
+    {
+     "id": "b",
+     "text": "Gate Nine"
+    },
+    {
+     "id": "c",
+     "text": "Pier four"
+    },
+    {
+     "id": "d",
+     "text": "Gate D"
+    },
+    {
+     "id": "e",
+     "text": "Gate Zero"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "The announcer said Gate D."
+  },
+  {
+   "id": "city-link-quiz-q1",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What does city hall ask for?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "No fireworks"
+    },
+    {
+     "id": "b",
+     "text": "A new announcer"
+    },
+    {
+     "id": "c",
+     "text": "Cheaper tickets"
+    },
+    {
+     "id": "d",
+     "text": "Two extra gates"
+    },
+    {
+     "id": "e",
+     "text": "One pad kept free"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Tally said one pad kept free."
+  },
+  {
+   "id": "city-link-quiz-q2",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Who counts receipts if it isn't?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Bo"
+    },
+    {
+     "id": "b",
+     "text": "Sable"
+    },
+    {
+     "id": "c",
+     "text": "Lumi"
+    },
+    {
+     "id": "d",
+     "text": "City hall"
+    },
+    {
+     "id": "e",
+     "text": "The pilots"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Tally said city hall would count receipts."
+  },
+  {
+   "id": "stand-down-quiz-q1",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "When is the last wave?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Noon"
+    },
+    {
+     "id": "b",
+     "text": "Five"
+    },
+    {
+     "id": "c",
+     "text": "Four"
+    },
+    {
+     "id": "d",
+     "text": "Three"
+    },
+    {
+     "id": "e",
+     "text": "Two"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Ora said four."
+  },
+  {
+   "id": "stand-down-quiz-q2",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Who boards first?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Group three"
+    },
+    {
+     "id": "b",
+     "text": "Crews"
+    },
+    {
+     "id": "c",
+     "text": "Families"
+    },
+    {
+     "id": "d",
+     "text": "The school trip"
+    },
+    {
+     "id": "e",
+     "text": "Mrs. Yarrow"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Vesper said the school trip."
+  },
+  {
+   "id": "first-claims-quiz-q1",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Where does the cello tag point?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The lounge"
+    },
+    {
+     "id": "b",
+     "text": "Gate C"
+    },
+    {
+     "id": "c",
+     "text": "Gate B"
+    },
+    {
+     "id": "d",
+     "text": "Gate A"
+    },
+    {
+     "id": "e",
+     "text": "The roof"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Bo said Gate B."
+  },
+  {
+   "id": "first-claims-quiz-q2",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Who is in the lounge?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "City hall"
+    },
+    {
+     "id": "b",
+     "text": "The bride"
+    },
+    {
+     "id": "c",
+     "text": "A dog"
+    },
+    {
+     "id": "d",
+     "text": "The robot's child"
+    },
+    {
+     "id": "e",
+     "text": "The cellist"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Lumi said the robot's child."
+  },
+  {
+   "id": "l-rules-q1",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "How long does the rule book give a found item before it is claimed as lost?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Two days"
+    },
+    {
+     "id": "b",
+     "text": "One year"
+    },
+    {
+     "id": "c",
+     "text": "Thirty days"
+    },
+    {
+     "id": "d",
+     "text": "Twenty-one days"
+    },
+    {
+     "id": "e",
+     "text": "Seven days"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Section nine says twenty-one days."
+  },
+  {
+   "id": "l-rules-q2",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Which section covers instruments?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Section four"
+    },
+    {
+     "id": "b",
+     "text": "Section nine, part d"
+    },
+    {
+     "id": "c",
+     "text": "Section two"
+    },
+    {
+     "id": "d",
+     "text": "Appendix C"
+    },
+    {
+     "id": "e",
+     "text": "Section nine, part b"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Instruments are in section nine b."
+  },
+  {
+   "id": "claims-review-quiz-q1",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What did the sensor call the cello?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A kayak paddle"
+    },
+    {
+     "id": "b",
+     "text": "A coat rack"
+    },
+    {
+     "id": "c",
+     "text": "A canoe"
+    },
+    {
+     "id": "d",
+     "text": "A surfboard"
+    },
+    {
+     "id": "e",
+     "text": "A person"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Gearhart said canoe."
+  },
+  {
+   "id": "claims-review-quiz-q2",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Where did the dress bag go?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Records"
+    },
+    {
+     "id": "b",
+     "text": "The roof"
+    },
+    {
+     "id": "c",
+     "text": "The lounge"
+    },
+    {
+     "id": "d",
+     "text": "The cold store"
+    },
+    {
+     "id": "e",
+     "text": "Gate B"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Vesper said the cold store."
+  },
+  {
+   "id": "wedding-call-quiz-q1",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Where is the dress?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The hangar"
+    },
+    {
+     "id": "b",
+     "text": "Belt two"
+    },
+    {
+     "id": "c",
+     "text": "Gate A"
+    },
+    {
+     "id": "d",
+     "text": "Cold store, shelf three"
+    },
+    {
+     "id": "e",
+     "text": "Lost property"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Vesper said shelf three."
+  },
+  {
+   "id": "wedding-call-quiz-q2",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "When can Zip fly?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "At two"
+    },
+    {
+     "id": "b",
+     "text": "Before noon"
+    },
+    {
+     "id": "c",
+     "text": "Never"
+    },
+    {
+     "id": "d",
+     "text": "At six"
+    },
+    {
+     "id": "e",
+     "text": "After three"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Zip said after three."
+  },
+  {
+   "id": "liability-quiz-q1",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What does the insurer cover first?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Garments"
+    },
+    {
+     "id": "b",
+     "text": "Robots"
+    },
+    {
+     "id": "c",
+     "text": "Cake"
+    },
+    {
+     "id": "d",
+     "text": "Instruments"
+    },
+    {
+     "id": "e",
+     "text": "Hats"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Tally said instruments."
+  },
+  {
+   "id": "liability-quiz-q2",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "When is the wedding?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Nine"
+    },
+    {
+     "id": "b",
+     "text": "Four"
+    },
+    {
+     "id": "c",
+     "text": "Noon"
+    },
+    {
+     "id": "d",
+     "text": "Six"
+    },
+    {
+     "id": "e",
+     "text": "Two"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Lumi said two."
+  },
+  {
+   "id": "debrief-quiz-q1",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What is on one of the claims?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A stamp"
+    },
+    {
+     "id": "b",
+     "text": "Ink"
+    },
+    {
+     "id": "c",
+     "text": "Jam"
+    },
+    {
+     "id": "d",
+     "text": "Coffee"
+    },
+    {
+     "id": "e",
+     "text": "Cake"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Tally said jam."
+  },
+  {
+   "id": "debrief-quiz-q2",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Which belt is re-tagged?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The night belt"
+    },
+    {
+     "id": "b",
+     "text": "Belt two"
+    },
+    {
+     "id": "c",
+     "text": "The roof belt"
+    },
+    {
+     "id": "d",
+     "text": "Belt three"
+    },
+    {
+     "id": "e",
+     "text": "Belt one"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Bo said belt two."
+  },
+  {
+   "id": "sealed-brief-quiz-q1",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What do we call the flight?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The surprise"
+    },
+    {
+     "id": "b",
+     "text": "The parcel"
+    },
+    {
+     "id": "c",
+     "text": "Flight Nine"
+    },
+    {
+     "id": "d",
+     "text": "The delivery"
+    },
+    {
+     "id": "e",
+     "text": "The visit"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Vesper said the delivery."
+  },
+  {
+   "id": "sealed-brief-quiz-q2",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "When is the departure?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Thursday at two"
+    },
+    {
+     "id": "b",
+     "text": "Friday at two"
+    },
+    {
+     "id": "c",
+     "text": "Monday"
+    },
+    {
+     "id": "d",
+     "text": "Friday at noon"
+    },
+    {
+     "id": "e",
+     "text": "Friday at four"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Ora said two on Friday."
+  },
+  {
+   "id": "protocol-quiz-q1",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What will the boards show?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Gate A"
+    },
+    {
+     "id": "b",
+     "text": "Gate C"
+    },
+    {
+     "id": "c",
+     "text": "The deck"
+    },
+    {
+     "id": "d",
+     "text": "Gate B"
+    },
+    {
+     "id": "e",
+     "text": "Pier three"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Tally said Gate A."
+  },
+  {
+   "id": "protocol-quiz-q2",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "How may people walk to the deck?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "In pairs"
+    },
+    {
+     "id": "b",
+     "text": "Through Gate C"
+    },
+    {
+     "id": "c",
+     "text": "Only at night"
+    },
+    {
+     "id": "d",
+     "text": "Never in a group"
+    },
+    {
+     "id": "e",
+     "text": "With the mayor"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Vesper said no groups."
+  },
+  {
+   "id": "press-line-quiz-q1",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What did the announcer blurt?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Delivery departing Gate A"
+    },
+    {
+     "id": "b",
+     "text": "Gate D open"
+    },
+    {
+     "id": "c",
+     "text": "Flight cancelled"
+    },
+    {
+     "id": "d",
+     "text": "Mayor on the deck"
+    },
+    {
+     "id": "e",
+     "text": "Cake at noon"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "The announcer said delivery departing Gate A."
+  },
+  {
+   "id": "press-line-quiz-q2",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What did Lumi answer about?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The gate"
+    },
+    {
+     "id": "b",
+     "text": "The time"
+    },
+    {
+     "id": "c",
+     "text": "The weather"
+    },
+    {
+     "id": "d",
+     "text": "The cake"
+    },
+    {
+     "id": "e",
+     "text": "The mayor"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Lumi said she answered about the cake."
+  },
+  {
+   "id": "change-plan-quiz-q1",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What leaked it?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A phone call"
+    },
+    {
+     "id": "b",
+     "text": "A menu"
+    },
+    {
+     "id": "c",
+     "text": "A boarding stub"
+    },
+    {
+     "id": "d",
+     "text": "A bag tag with a crest"
+    },
+    {
+     "id": "e",
+     "text": "The announcer"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Tally said a bag tag with a crest."
+  },
+  {
+   "id": "change-plan-quiz-q2",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Which pad does Gearhart trust?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Gate A"
+    },
+    {
+     "id": "b",
+     "text": "Pad one"
+    },
+    {
+     "id": "c",
+     "text": "Pad four"
+    },
+    {
+     "id": "d",
+     "text": "Pad three"
+    },
+    {
+     "id": "e",
+     "text": "Pad two"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Gearhart said pad two."
+  },
+  {
+   "id": "wheels-up-quiz-q1",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Which pad does the delivery leave from?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Pad three"
+    },
+    {
+     "id": "b",
+     "text": "Pad four"
+    },
+    {
+     "id": "c",
+     "text": "Pad two"
+    },
+    {
+     "id": "d",
+     "text": "Pad one"
+    },
+    {
+     "id": "e",
+     "text": "Gate A"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Ora said pad two."
+  },
+  {
+   "id": "wheels-up-quiz-q2",
+   "categoryId": "skyport-nine",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "How is the passenger listed?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Not at all"
+    },
+    {
+     "id": "b",
+     "text": "As a delivery"
+    },
+    {
+     "id": "c",
+     "text": "As crew"
+    },
+    {
+     "id": "d",
+     "text": "As a tourist"
+    },
+    {
+     "id": "e",
+     "text": "As cargo"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Vesper said listed as a delivery."
+  }
+ ]
+}

@@ -1,0 +1,551 @@
+{
+ "format": "9to5-dialogue-bank",
+ "version": 1,
+ "simplename": "Dialogue",
+ "id": "skyport-nine-dialogue-bank",
+ "linePools": [
+  {
+   "id": "ora-greeting",
+   "personId": "ora",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Report, then breathe."
+    },
+    {
+     "id": "line-2",
+     "text": "You found the tower. Good start."
+    },
+    {
+     "id": "line-3",
+     "text": "What is late, and why is it not later?"
+    },
+    {
+     "id": "line-4",
+     "text": "Festival week. Nobody sits.",
+     "days": [
+      "mon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ora-ambient",
+   "personId": "ora",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "The board lies by two minutes. I allow it."
+    },
+    {
+     "id": "line-2",
+     "text": "I have never once run. I walk early."
+    },
+    {
+     "id": "line-3",
+     "text": "Every delay has a first minute."
+    }
+   ]
+  },
+  {
+   "id": "ora-follow-up",
+   "personId": "ora",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Noted. Carry on."
+    },
+    {
+     "id": "line-2",
+     "text": "That will do."
+    }
+   ]
+  },
+  {
+   "id": "zip-greeting",
+   "personId": "zip",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Go? Say go."
+    },
+    {
+     "id": "line-2",
+     "text": "Engines warm. Feet warmer."
+    },
+    {
+     "id": "line-3",
+     "text": "{first}! Am I cleared? Say yes."
+    },
+    {
+     "id": "line-4",
+     "text": "Peak day. I love peak day.",
+     "days": [
+      "thu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zip-ambient",
+   "personId": "zip",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "My taxi's called Pickle. Don't laugh."
+    },
+    {
+     "id": "line-2",
+     "text": "I once landed before the board knew I left."
+    },
+    {
+     "id": "line-3",
+     "text": "Waiting is just flying very badly."
+    }
+   ]
+  },
+  {
+   "id": "zip-follow-up",
+   "personId": "zip",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "On it. Off I go."
+    },
+    {
+     "id": "line-2",
+     "text": "Yep. Gone."
+    }
+   ]
+  },
+  {
+   "id": "lumi-greeting",
+   "personId": "lumi",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Sit a second. Have you eaten?"
+    },
+    {
+     "id": "line-2",
+     "text": "{first}, you look like a person who missed lunch."
+    },
+    {
+     "id": "line-3",
+     "text": "Welcome, welcome. Mind the small suitcase."
+    },
+    {
+     "id": "line-4",
+     "text": "Fireworks tonight. I made too much cake.",
+     "days": [
+      "fri"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lumi-ambient",
+   "personId": "lumi",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Everyone gets a warm cup on a delay. Rule of mine."
+    },
+    {
+     "id": "line-2",
+     "text": "Mrs. Yarrow's seat has a little dent. Leave it."
+    },
+    {
+     "id": "line-3",
+     "text": "A lounge is a kitchen that waits."
+    }
+   ]
+  },
+  {
+   "id": "lumi-follow-up",
+   "personId": "lumi",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Lovely. Take a biscuit."
+    },
+    {
+     "id": "line-2",
+     "text": "You're a dear."
+    }
+   ]
+  },
+  {
+   "id": "gearhart-greeting",
+   "personId": "gearhart",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Hmm. Mind the wrench."
+    },
+    {
+     "id": "line-2",
+     "text": "You're not a taxi. Good, I'm full."
+    },
+    {
+     "id": "line-3",
+     "text": "Listen. Hear that? Neither do I. Yet."
+    },
+    {
+     "id": "line-4",
+     "text": "Pad four hums today. I don't like it.",
+     "days": [
+      "tue",
+      "wed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gearhart-ambient",
+   "personId": "gearhart",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Forty newton meters. Not forty-one."
+    },
+    {
+     "id": "line-2",
+     "text": "A rotor tells you. You just have to be quiet."
+    },
+    {
+     "id": "line-3",
+     "text": "I name the bolts I drop."
+    }
+   ]
+  },
+  {
+   "id": "gearhart-follow-up",
+   "personId": "gearhart",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Good. Tight."
+    },
+    {
+     "id": "line-2",
+     "text": "Hm. Accepted."
+    }
+   ]
+  },
+  {
+   "id": "sable-greeting",
+   "personId": "sable",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Ah. Someone who needs something."
+    },
+    {
+     "id": "line-2",
+     "text": "{first}. You owe me nothing. Yet."
+    },
+    {
+     "id": "line-3",
+     "text": "Buy something or tell me a secret."
+    },
+    {
+     "id": "line-4",
+     "text": "Festival prices. Favors too.",
+     "days": [
+      "tue"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sable-ambient",
+   "personId": "sable",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "A favor is a coin that grows."
+    },
+    {
+     "id": "line-2",
+     "text": "I know which lift sticks. That's worth something."
+    },
+    {
+     "id": "line-3",
+     "text": "Never ask where the umbrellas come from."
+    }
+   ]
+  },
+  {
+   "id": "sable-follow-up",
+   "personId": "sable",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Consider it noted. In pencil."
+    },
+    {
+     "id": "line-2",
+     "text": "Fair trade."
+    }
+   ]
+  },
+  {
+   "id": "tally-greeting",
+   "personId": "tally",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Name, pass, purpose."
+    },
+    {
+     "id": "line-2",
+     "text": "{first}. Did you sign the visitor line?"
+    },
+    {
+     "id": "line-3",
+     "text": "Section four says hello."
+    },
+    {
+     "id": "line-4",
+     "text": "City hall calls Thursday. Tidy everything.",
+     "days": [
+      "wed",
+      "thu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tally-ambient",
+   "personId": "tally",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "A manifest that matches is a small poem."
+    },
+    {
+     "id": "line-2",
+     "text": "I file the dog's ticket under D. Obviously."
+    },
+    {
+     "id": "line-3",
+     "text": "Stamps have dates. Dates have meaning."
+    }
+   ]
+  },
+  {
+   "id": "tally-follow-up",
+   "personId": "tally",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Recorded."
+    },
+    {
+     "id": "line-2",
+     "text": "Compliant."
+    }
+   ]
+  },
+  {
+   "id": "bo-greeting",
+   "personId": "bo",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Heyyy, new legs! Grab a strap."
+    },
+    {
+     "id": "line-2",
+     "text": "{first}! Team's short one. That's you."
+    },
+    {
+     "id": "line-3",
+     "text": "If it beeps, it's mine. If it barks, it's yours."
+    },
+    {
+     "id": "line-4",
+     "text": "Belt two ate a scarf. Moment of silence.",
+     "days": [
+      "mon",
+      "tue"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bo-ambient",
+   "personId": "bo",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "We lift with the legs and complain with the mouth."
+    },
+    {
+     "id": "line-2",
+     "text": "Nobody goes home with a bag unclaimed."
+    },
+    {
+     "id": "line-3",
+     "text": "I counted the team. All here. Good day."
+    }
+   ]
+  },
+  {
+   "id": "bo-follow-up",
+   "personId": "bo",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Legend."
+    },
+    {
+     "id": "line-2",
+     "text": "That's my people."
+    }
+   ]
+  },
+  {
+   "id": "yarrow-greeting",
+   "personId": "yarrow",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "You're new. I'm not."
+    },
+    {
+     "id": "line-2",
+     "text": "Is that my seat? It had better not be."
+    },
+    {
+     "id": "line-3",
+     "text": "{first}, the taxis were smaller in my day."
+    },
+    {
+     "id": "line-4",
+     "text": "I've seen forty festivals. This one is loud.",
+     "days": [
+      "wed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yarrow-ambient",
+   "personId": "yarrow",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "I always sit where I can see the pads."
+    },
+    {
+     "id": "line-2",
+     "text": "Gate D had lovely lamps."
+    },
+    {
+     "id": "line-3",
+     "text": "I never check a bag. I check the weather."
+    }
+   ]
+  },
+  {
+   "id": "yarrow-follow-up",
+   "personId": "yarrow",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Hm. Good enough."
+    },
+    {
+     "id": "line-2",
+     "text": "You listen. Rare."
+    }
+   ]
+  },
+  {
+   "id": "vesper-greeting",
+   "personId": "vesper",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Boarding order, please."
+    },
+    {
+     "id": "line-2",
+     "text": "{first}. One at a time, and that means you."
+    },
+    {
+     "id": "line-3",
+     "text": "The gate is closed until it is open."
+    },
+    {
+     "id": "line-4",
+     "text": "Gate B closes at noon. Please tell Zip. Twice.",
+     "days": [
+      "wed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vesper-ambient",
+   "personId": "vesper",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Group one, then group two. Never group one and a half."
+    },
+    {
+     "id": "line-2",
+     "text": "A rope is a kindness."
+    },
+    {
+     "id": "line-3",
+     "text": "I have seen what happens without numbers."
+    }
+   ]
+  },
+  {
+   "id": "vesper-follow-up",
+   "personId": "vesper",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Thank you. Next."
+    },
+    {
+     "id": "line-2",
+     "text": "Quite right."
+    }
+   ]
+  }
+ ]
+}

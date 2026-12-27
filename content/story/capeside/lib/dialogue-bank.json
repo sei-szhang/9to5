@@ -1,0 +1,492 @@
+{
+ "format": "9to5-dialogue-bank",
+ "version": 1,
+ "simplename": "Dialogue",
+ "id": "capeside-dialogue-bank",
+ "linePools": [
+  {
+   "id": "meridian-greeting",
+   "personId": "meridian",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Brief me, {first}. From the left."
+    },
+    {
+     "id": "line-2",
+     "text": "Ah, support! Stand where I can see my reflection."
+    },
+    {
+     "id": "line-3",
+     "text": "No crisis is too small for a heroic stance."
+    },
+    {
+     "id": "line-4",
+     "text": "A parade week! I can feel it in my chin.",
+     "days": [
+      "mon",
+      "tue"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "meridian-ambient",
+   "personId": "meridian",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "I once saved a tram. I posed with it afterwards."
+    },
+    {
+     "id": "line-2",
+     "text": "A leader listens. Briefly. Then looks into the distance."
+    },
+    {
+     "id": "line-3",
+     "text": "The cape is aerodynamic. The cape is also a lot of laundry."
+    }
+   ]
+  },
+  {
+   "id": "meridian-follow-up",
+   "personId": "meridian",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Splendid. I shall look decisive."
+    },
+    {
+     "id": "line-2",
+     "text": "Noted, with a modest nod."
+    }
+   ]
+  },
+  {
+   "id": "fizz-greeting",
+   "personId": "fizz",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Careful, {first}. That one bites. Electrically."
+    },
+    {
+     "id": "line-2",
+     "text": "Ah, a volunteer. I mean a colleague."
+    },
+    {
+     "id": "line-3",
+     "text": "Have you read the manual? Nobody has. I wrote it."
+    },
+    {
+     "id": "line-4",
+     "text": "The sprayer and I are not speaking.",
+     "days": [
+      "wed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fizz-ambient",
+   "personId": "fizz",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "If it smokes, it is only thinking."
+    },
+    {
+     "id": "line-2",
+     "text": "Version four works. Versions one to three are now art."
+    },
+    {
+     "id": "line-3",
+     "text": "I label every wire. The labels are very interesting."
+    }
+   ]
+  },
+  {
+   "id": "fizz-follow-up",
+   "personId": "fizz",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Data! Delicious."
+    },
+    {
+     "id": "line-2",
+     "text": "Hmm. Recorded in ink."
+    }
+   ]
+  },
+  {
+   "id": "pip-greeting",
+   "personId": "pip",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! Watch me do the pose!"
+    },
+    {
+     "id": "line-2",
+     "text": "I polished the van. Twice. Nobody noticed."
+    },
+    {
+     "id": "line-3",
+     "text": "Ask me anything about buses. I drive none of them."
+    },
+    {
+     "id": "line-4",
+     "text": "Parade week! I have a new wave ready.",
+     "days": [
+      "mon",
+      "tue"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pip-ambient",
+   "personId": "pip",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "One day the mask will have my name on it."
+    },
+    {
+     "id": "line-2",
+     "text": "Sidekick is a job title. So is hero. Just saying."
+    },
+    {
+     "id": "line-3",
+     "text": "I know where every spare sock in the tower is."
+    }
+   ]
+  },
+  {
+   "id": "pip-follow-up",
+   "personId": "pip",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Yes! Sidekick approved."
+    },
+    {
+     "id": "line-2",
+     "text": "Okay, okay, writing it down."
+    }
+   ]
+  },
+  {
+   "id": "nan-greeting",
+   "personId": "nan",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Receipt first, {first}. Story second."
+    },
+    {
+     "id": "line-2",
+     "text": "Somebody broke a wall. Who is paying for it?"
+    },
+    {
+     "id": "line-3",
+     "text": "I have a column for everything, including you."
+    },
+    {
+     "id": "line-4",
+     "text": "Damage reports are due. They are always due.",
+     "days": [
+      "tue"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nan-ambient",
+   "personId": "nan",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "A heroic landing costs, on average, four hundred in paving."
+    },
+    {
+     "id": "line-2",
+     "text": "I depreciated the jet bike. It did not mind."
+    },
+    {
+     "id": "line-3",
+     "text": "The petty cash is very petty."
+    }
+   ]
+  },
+  {
+   "id": "nan-follow-up",
+   "personId": "nan",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Entered. In pen."
+    },
+    {
+     "id": "line-2",
+     "text": "That balances. Suspicious."
+    }
+   ]
+  },
+  {
+   "id": "gust-greeting",
+   "personId": "gust",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Done yet? No? Walk faster."
+    },
+    {
+     "id": "line-2",
+     "text": "{first}. Talk quick."
+    },
+    {
+     "id": "line-3",
+     "text": "I circled the block while you said hello."
+    },
+    {
+     "id": "line-4",
+     "text": "Friday. Parade. Do not be late. I will not be.",
+     "days": [
+      "mon",
+      "thu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gust-ambient",
+   "personId": "gust",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Waiting is the only villain I cannot outrun."
+    },
+    {
+     "id": "line-2",
+     "text": "I read the first line of every email. It is plenty."
+    },
+    {
+     "id": "line-3",
+     "text": "Stairs are for people who like stairs."
+    }
+   ]
+  },
+  {
+   "id": "gust-follow-up",
+   "personId": "gust",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Good. Next."
+    },
+    {
+     "id": "line-2",
+     "text": "Fine. Fast enough."
+    }
+   ]
+  },
+  {
+   "id": "marigold-greeting",
+   "personId": "marigold",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! There is cake. It is somebody's day."
+    },
+    {
+     "id": "line-2",
+     "text": "Hello, love. Who has upset you?"
+    },
+    {
+     "id": "line-3",
+     "text": "You look like you need the good biscuits."
+    },
+    {
+     "id": "line-4",
+     "text": "Phones are ringing. Isn't it lively!",
+     "days": [
+      "mon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marigold-ambient",
+   "personId": "marigold",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "I have nine hundred birthdays in one diary."
+    },
+    {
+     "id": "line-2",
+     "text": "Heroes are only people with louder laundry."
+    },
+    {
+     "id": "line-3",
+     "text": "Be nice to the post. The post remembers."
+    }
+   ]
+  },
+  {
+   "id": "marigold-follow-up",
+   "personId": "marigold",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Lovely. Take a biscuit."
+    },
+    {
+     "id": "line-2",
+     "text": "Aw. Noted with a heart."
+    }
+   ]
+  },
+  {
+   "id": "stone-greeting",
+   "personId": "stone",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Badge. Visible. Thank you."
+    },
+    {
+     "id": "line-2",
+     "text": "{first}. Signed in at nine. Correct."
+    },
+    {
+     "id": "line-3",
+     "text": "The vault is closed. It is also open to you, today."
+    },
+    {
+     "id": "line-4",
+     "text": "Parade routes are under review.",
+     "days": [
+      "mon",
+      "tue"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stone-ambient",
+   "personId": "stone",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "I have never lost a key. I have counted them hourly."
+    },
+    {
+     "id": "line-2",
+     "text": "Rules are only kindness, written down early."
+    },
+    {
+     "id": "line-3",
+     "text": "A door is a promise."
+    }
+   ]
+  },
+  {
+   "id": "stone-follow-up",
+   "personId": "stone",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Recorded."
+    },
+    {
+     "id": "line-2",
+     "text": "That is in order."
+    }
+   ]
+  },
+  {
+   "id": "mothwing-greeting",
+   "personId": "mothwing",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Sit a moment, {first}. My knees insist."
+    },
+    {
+     "id": "line-2",
+     "text": "In my day the printer was a man named Cecil."
+    },
+    {
+     "id": "line-3",
+     "text": "Ah, the help desk. We never had one. We needed one."
+    },
+    {
+     "id": "line-4",
+     "text": "Parades! I led one backwards once.",
+     "days": [
+      "wed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mothwing-ambient",
+   "personId": "mothwing",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "A moth finds the light. A good hero checks what it is first."
+    },
+    {
+     "id": "line-2",
+     "text": "Everyone argued then too. We just did it in smaller capes."
+    },
+    {
+     "id": "line-3",
+     "text": "I kept every ticket stub from every rescue."
+    }
+   ]
+  },
+  {
+   "id": "mothwing-follow-up",
+   "personId": "mothwing",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Quite so, dear."
+    },
+    {
+     "id": "line-2",
+     "text": "Hmm. Cecil would have agreed."
+    }
+   ]
+  }
+ ]
+}

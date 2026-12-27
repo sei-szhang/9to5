@@ -1,0 +1,423 @@
+{
+ "format": "9to5-endings",
+ "version": 1,
+ "simplename": "Endings",
+ "id": "capeside-endings",
+ "headlines": [
+  {
+   "id": "g-pip",
+   "scenarios": [
+    "gadget-monday"
+   ],
+   "title": "The Sidekick Leads",
+   "text": "Pip led the parade, waving the practised wave. Meridian walked behind and briefed nobody, happily.",
+   "epMultiplier": 1.2,
+   "ppMultiplier": 1.2,
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "g-lead",
+     "choiceId": "pip"
+    }
+   ]
+  },
+  {
+   "id": "g-meridian",
+   "scenarios": [
+    "gadget-monday"
+   ],
+   "title": "A Very Shiny Captain",
+   "text": "Captain Meridian led the parade and posed at every corner. The photographs are excellent.",
+   "epMultiplier": 1,
+   "ppMultiplier": 1.3,
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "g-lead",
+     "choiceId": "meridian"
+    }
+   ]
+  },
+  {
+   "id": "g-everyone",
+   "scenarios": [
+    "gadget-monday"
+   ],
+   "title": "Everyone Walks",
+   "text": "Nobody was picked to lead, so everyone walked together. It took up both lanes.",
+   "epMultiplier": 1,
+   "ppMultiplier": 1
+  },
+  {
+   "id": "s-decoy-won",
+   "scenarios": [
+    "secret-identities"
+   ],
+   "title": "Nobody Saw a Thing",
+   "text": "The Courant ran a large photo of a cardboard hero and a smaller one of a pigeon.",
+   "epMultiplier": 1.5,
+   "ppMultiplier": 1.2,
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "s-damage-opinion",
+     "choiceId": "decoy"
+    }
+   ]
+  },
+  {
+   "id": "s-profile",
+   "scenarios": [
+    "secret-identities"
+   ],
+   "title": "A Friendly Profile",
+   "text": "The Courant ran a warm piece about a tower that bakes on birthdays. No names, no masks.",
+   "epMultiplier": 1.2,
+   "ppMultiplier": 1.5,
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "s-damage-opinion",
+     "choiceId": "truth"
+    }
+   ]
+  },
+  {
+   "id": "s-frontpage",
+   "scenarios": [
+    "secret-identities"
+   ],
+   "title": "Front Page",
+   "text": "The story ran on the front page, with a lot of guessing and one very large arrow.",
+   "epMultiplier": 1,
+   "ppMultiplier": 1
+  },
+  {
+   "id": "v-one-of-us",
+   "scenarios": [
+    "villains-intern"
+   ],
+   "title": "One of Us",
+   "text": "Robin was voted onto the team, got a mug with their name on it and cried only a little.",
+   "epMultiplier": 1.5,
+   "ppMultiplier": 1.5,
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "v-hearing-opinion",
+     "choiceId": "for"
+    }
+   ]
+  },
+  {
+   "id": "v-probation",
+   "scenarios": [
+    "villains-intern"
+   ],
+   "title": "Probation, With Cake",
+   "text": "Robin is on probation for a month, which at Capeside means a cake every Friday.",
+   "epMultiplier": 1.3,
+   "ppMultiplier": 1.3,
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "v-hearing-opinion",
+     "choiceId": "time"
+    }
+   ]
+  },
+  {
+   "id": "v-lair",
+   "scenarios": [
+    "villains-intern"
+   ],
+   "title": "Back to the Lair",
+   "text": "Nobody spoke up in time. Robin went back to filing for a villain, who says they are very good at it.",
+   "epMultiplier": 1,
+   "ppMultiplier": 1
+  }
+ ],
+ "lines": [
+  {
+   "id": "line-g-exam",
+   "scenarios": [
+    "gadget-monday"
+   ],
+   "text": "Pip passed the Sidekick Exam. The certificate has been laminated twice.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "g-exam"
+    }
+   ]
+  },
+  {
+   "id": "line-g-invoice",
+   "scenarios": [
+    "gadget-monday"
+   ],
+   "text": "The wall is paid for. Nobody will say by whom, and Nan has a receipt anyway.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "g-invoice"
+    }
+   ]
+  },
+  {
+   "id": "line-g-glory",
+   "scenarios": [
+    "gadget-monday"
+   ],
+   "text": "Mothwing's first cape hangs in the lounge, newly stitched and faintly purple.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "g-glory"
+    }
+   ]
+  },
+  {
+   "id": "line-g-lamp",
+   "scenarios": [
+    "gadget-monday"
+   ],
+   "text": "The signal lamp lights on the first try. The Gust has timed it and has no notes.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "g-lamp"
+    }
+   ]
+  },
+  {
+   "id": "line-g-visitor",
+   "scenarios": [
+    "gadget-monday"
+   ],
+   "text": "The school went home with badges, a story and only one mild electric shock, from a balloon.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "g-visitor"
+    }
+   ]
+  },
+  {
+   "id": "gadget-monday-high",
+   "scenarios": [
+    "gadget-monday"
+   ],
+   "text": "Heroes now ask for you by name, and only sometimes by the wrong one.",
+   "when": [
+    {
+     "kind": "reputation",
+     "min": 70
+    }
+   ]
+  },
+  {
+   "id": "gadget-monday-last",
+   "scenarios": [
+    "gadget-monday"
+   ],
+   "text": "A parade went by the tower, and nothing caught fire that was not supposed to."
+  },
+  {
+   "id": "line-s-alibis",
+   "scenarios": [
+    "secret-identities"
+   ],
+   "text": "Every hero now has an alibi. Three of them involve pottery.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "s-alibis"
+    }
+   ]
+  },
+  {
+   "id": "line-s-decoy",
+   "scenarios": [
+    "secret-identities"
+   ],
+   "text": "The decoy is still waving from the balcony. It has its own fan mail.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "s-decoy"
+    }
+   ]
+  },
+  {
+   "id": "line-s-diary",
+   "scenarios": [
+    "secret-identities"
+   ],
+   "text": "Mothwing's diary is in the vault, where Mothwing can read it on Sundays.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "s-diary"
+    }
+   ]
+  },
+  {
+   "id": "line-s-paper",
+   "scenarios": [
+    "secret-identities"
+   ],
+   "text": "No invoice in the tower names a person. Several name a suspicious quantity of spandex.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "s-paper"
+    }
+   ]
+  },
+  {
+   "id": "line-s-lookout",
+   "scenarios": [
+    "secret-identities"
+   ],
+   "text": "Stone's log shows every visit, to the minute, and Stone is very content.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "s-lookout"
+    }
+   ]
+  },
+  {
+   "id": "line-s-shift",
+   "scenarios": [
+    "secret-identities"
+   ],
+   "text": "Pip got a whole day off and spent it at the tower.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "s-shift"
+    }
+   ]
+  },
+  {
+   "id": "secret-identities-high",
+   "scenarios": [
+    "secret-identities"
+   ],
+   "text": "Nobody in the tower says your name without lowering their voice, out of respect.",
+   "when": [
+    {
+     "kind": "reputation",
+     "min": 70
+    }
+   ]
+  },
+  {
+   "id": "secret-identities-last",
+   "scenarios": [
+    "secret-identities"
+   ],
+   "text": "The reporter's pass went in the drawer, and everyone took their masks off to eat."
+  },
+  {
+   "id": "line-v-fair",
+   "scenarios": [
+    "villains-intern"
+   ],
+   "text": "Robin's welcome cake was lemon. Stone had two slices and denied the second.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "v-fair"
+    }
+   ]
+  },
+  {
+   "id": "line-v-culprit",
+   "scenarios": [
+    "villains-intern"
+   ],
+   "text": "Dr. Fizz now switches off the self-tuning at night, and has put up a sign about it.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "v-culprit"
+    }
+   ]
+  },
+  {
+   "id": "line-v-rivals",
+   "scenarios": [
+    "villains-intern"
+   ],
+   "text": "Mothwing and Professor Gloom meet on Thursdays for chess. Both cheat.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "v-rivals"
+    }
+   ]
+  },
+  {
+   "id": "line-v-parts",
+   "scenarios": [
+    "villains-intern"
+   ],
+   "text": "Every spare part is counted, labelled and, for the first time, present.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "v-parts"
+    }
+   ]
+  },
+  {
+   "id": "line-v-trust",
+   "scenarios": [
+    "villains-intern"
+   ],
+   "text": "Pip and Robin now share the van. Pip drives. Robin reads the map and, crucially, the manual.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "v-trust"
+    }
+   ]
+  },
+  {
+   "id": "line-v-watch",
+   "scenarios": [
+    "villains-intern"
+   ],
+   "text": "The Gust sat still for a whole night to watch the lamp, and will not discuss it.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "v-watch"
+    }
+   ]
+  },
+  {
+   "id": "villains-intern-high",
+   "scenarios": [
+    "villains-intern"
+   ],
+   "text": "Robin says you are why they stayed, and means it.",
+   "when": [
+    {
+     "kind": "reputation",
+     "min": 70
+    }
+   ]
+  },
+  {
+   "id": "villains-intern-last",
+   "scenarios": [
+    "villains-intern"
+   ],
+   "text": "The gadgets are quiet. Somewhere, a toaster is thinking about it."
+  }
+ ]
+}

@@ -400,6 +400,22 @@ The first world with round walls and several floors (`tools/worlds/millwheel-bak
 - Auto play's other seeds can lose a day the measured perfect player wins: run the end to end test
   again after every change of a goal.
 
+### Capeside Support
+
+A tower of five floors with a lift, one of them round (`tools/worlds/capeside/geometry.mjs`).
+
+- A small building with a lift makes walks short, so tasks and walking fill little of the day. A
+  meeting every day is what brings idle time down, and its length is the dial: two and a half hours
+  for medium, three and a quarter for hard.
+- A late courier in such a tower must arrive later (16:46) and still be longer than the time left.
+  Measure the way by walking it in a test, not as a straight line, which ignores stairs and lift.
+- Perks only save a courier if the pickup's room has been visited and the way from it to the person
+  is short. Try pickup and person pairs in the playtest harness rather than guess.
+- A meeting in an open room with no door needs a door that leads into it.
+- Locks in a ring or maze are easy to get wrong: check that no Monday task needs a locked room.
+- With `pick`, a player can skip the points goal and pass on the others. Hard weeks need their other
+  goals high as well.
+
 ### Bitmap Basement
 
 - **More than one floor, or tunnels:** the kit draws one floor of rooms with doors. This world

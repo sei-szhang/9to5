@@ -15,7 +15,7 @@ its style as the default, and the player can still change it.
 | [The Millwheel Bakery](millwheel-bakery.md) | Storybook  | E E M  | 3    | Built     |
 | [The Little Museum](little-museum.md)       | Papercraft | E M M  | 5    | Built     |
 | [Two Names on the Door](two-names.md)       | Sketch     | M M H  | 5    | Built     |
-| [Capeside Support](capeside.md)             | Comic      | M H H  | 5    | Not built |
+| [Capeside Support](capeside.md)             | Comic      | M H H  | 5    | Built     |
 | [Bitmap Basement](bitmap-basement.md)       | Pixel      | H H X  | 4    | Built     |
 | [The Harbor Gazette](harbor-gazette.md)     | Noir       | H X X  | 5    | Not built |
 | [Skyport Nine](skyport-nine.md)             | Cyber      | X X X  | 5    | Not built |

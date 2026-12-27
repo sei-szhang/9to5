@@ -1,0 +1,219 @@
+{
+ "format": "9to5-building-finishes",
+ "version": 1,
+ "simplename": "Finishes",
+ "id": "capeside-building-finishes",
+ "buildingId": "fb-capeside",
+ "defaultPresetId": "bay",
+ "proceduralWindows": true,
+ "doorColors": [
+  {
+   "connectionId": "f1-door-tools",
+   "color": "#2456C5"
+  },
+  {
+   "connectionId": "f1-door-fuel",
+   "color": "#D7372F"
+  },
+  {
+   "connectionId": "f2-door-booth1",
+   "color": "#7B52AB"
+  },
+  {
+   "connectionId": "f2-door-booth2",
+   "color": "#4B5563"
+  },
+  {
+   "connectionId": "f2-door-booth3",
+   "color": "#2E9E5B"
+  },
+  {
+   "connectionId": "f2-door-post",
+   "color": "#E8862E"
+  },
+  {
+   "connectionId": "f3-door-testcell",
+   "color": "#D7372F"
+  },
+  {
+   "connectionId": "f3-door-vault",
+   "color": "#F5C518"
+  },
+  {
+   "connectionId": "f3-door-cooling",
+   "color": "#22A6C9"
+  },
+  {
+   "connectionId": "f4-door-costume",
+   "color": "#D7372F"
+  },
+  {
+   "connectionId": "f4-door-kitchen",
+   "color": "#2E9E5B"
+  },
+  {
+   "connectionId": "f4-door-memorial",
+   "color": "#6B5B95"
+  },
+  {
+   "connectionId": "f5-door-radio",
+   "color": "#2456C5"
+  },
+  {
+   "connectionId": "f5-door-loft",
+   "color": "#B98252"
+  }
+ ],
+ "roomOverrides": [
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-bay",
+   "presetId": "bay"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-lift1",
+   "presetId": "bay"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-stair1",
+   "presetId": "bay"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-tools",
+   "presetId": "bay"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-fuel",
+   "presetId": "bay"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-desk",
+   "presetId": "desk"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-lift2",
+   "presetId": "desk"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-stair2",
+   "presetId": "desk"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-booth1",
+   "presetId": "booth"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-booth2",
+   "presetId": "booth"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-booth3",
+   "presetId": "booth"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-post",
+   "presetId": "booth"
+  },
+  {
+   "floorId": "f3-floor",
+   "spaceId": "f3-lift3",
+   "presetId": "lab"
+  },
+  {
+   "floorId": "f3-floor",
+   "spaceId": "f3-stair3",
+   "presetId": "lab"
+  },
+  {
+   "floorId": "f3-floor",
+   "spaceId": "f3-lab",
+   "presetId": "lab"
+  },
+  {
+   "floorId": "f3-floor",
+   "spaceId": "f3-testcell",
+   "presetId": "scorch"
+  },
+  {
+   "floorId": "f3-floor",
+   "spaceId": "f3-parts",
+   "presetId": "scorch"
+  },
+  {
+   "floorId": "f3-floor",
+   "spaceId": "f3-vault",
+   "presetId": "vault"
+  },
+  {
+   "floorId": "f3-floor",
+   "spaceId": "f3-cooling",
+   "presetId": "cool"
+  },
+  {
+   "floorId": "f4-floor",
+   "spaceId": "f4-lounge",
+   "presetId": "lounge"
+  },
+  {
+   "floorId": "f4-floor",
+   "spaceId": "f4-stair4",
+   "presetId": "lounge"
+  },
+  {
+   "floorId": "f4-floor",
+   "spaceId": "f4-lift4",
+   "presetId": "lounge"
+  },
+  {
+   "floorId": "f4-floor",
+   "spaceId": "f4-costume",
+   "presetId": "costume"
+  },
+  {
+   "floorId": "f4-floor",
+   "spaceId": "f4-kitchen",
+   "presetId": "kitchen"
+  },
+  {
+   "floorId": "f4-floor",
+   "spaceId": "f4-memorial",
+   "presetId": "memorial"
+  },
+  {
+   "floorId": "f5-floor",
+   "spaceId": "f5-deck",
+   "presetId": "roof"
+  },
+  {
+   "floorId": "f5-floor",
+   "spaceId": "f5-lift5",
+   "presetId": "roof"
+  },
+  {
+   "floorId": "f5-floor",
+   "spaceId": "f5-stair5",
+   "presetId": "roof"
+  },
+  {
+   "floorId": "f5-floor",
+   "spaceId": "f5-radio",
+   "presetId": "hut"
+  },
+  {
+   "floorId": "f5-floor",
+   "spaceId": "f5-loft",
+   "presetId": "hut"
+  }
+ ]
+}

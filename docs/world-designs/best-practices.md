@@ -456,7 +456,7 @@ A tower of five floors with a lift, one of them round (`tools/worlds/capeside/ge
   stairs, not the straight line.
 - **A `games` bonus costs walking time**, because auto play goes to the objects. It dropped extreme
   weeks under their idle target. A Reputation bonus costs none.
-- **Ordering the main tasks (`chain`) moves idle time a lot.** `sign-off` pushed the extreme weeks
+- **Ordering the main tasks (a task chain) moves idle time a lot.** `sign-off` pushed the extreme weeks
   under target, so this world keeps free paths.
 
 ### Skyport Nine

@@ -48,7 +48,7 @@ worlds and contributions, not license terms.
 | FR-APP-02 | Hash routes that work from `file://`: menu `#/`, `#/play`, `#/play/<worldId>?scenario=<id>`, `#/plans` (Inspector), `#/plans/<id>` (Editor), `#/manual/<chapter>`, `#/settings`, `#/about`, `#/diagnostics`. |
 | FR-APP-03 | Errors and long tasks show in a status area and toasts. No blocking browser dialogs. Every popup closes with a × at its top right and with Esc (meetings are the exception, FR-MTG-04). |
 | FR-APP-04 | Leaving a screen with unsaved edits asks first. |
-| FR-APP-05 | About shows version, build hash and build time, browser capabilities, diagnostics and the log. |
+| FR-APP-05 | About shows version, build hash and build time, browser capabilities, diagnostics and the log, and opens scrolling credits. |
 | FR-APP-06 | The Manual shows `docs/manual/user-manual.md`, one chapter at a time, with contents, search and previous/next. |
 | FR-APP-07 | Music and sound effects, with mute and a volume per kind. Built-in tracks play outside a run, with a small player; a world may bring its own. |
 | FR-APP-08 | Leaving a run through the browser's back or by closing the tab asks first, where the browser allows it. |

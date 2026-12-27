@@ -41,6 +41,19 @@ export function filterRows(
   });
 }
 
+/**
+ * The built-in story worlds from the lowest total difficulty to the highest, in the places story
+ * worlds had; other rows stay where they are.
+ */
+export function easiestStoryFirst(rows: readonly WorldSummary[]): WorldSummary[] {
+  const story = (r: WorldSummary): boolean => r.source === "preset" && r.shelf === "story";
+  const ordered = rows
+    .filter(story)
+    .sort((a, b) => a.difficulty - b.difficulty || a.name.localeCompare(b.name));
+  let next = 0;
+  return rows.map((r) => (story(r) ? (ordered[next++] ?? r) : r));
+}
+
 /** What a list says when its filter lets nothing through. */
 export const EMPTY_TEXT: Readonly<Record<SourceFilter, string>> = {
   all: "No worlds yet.",

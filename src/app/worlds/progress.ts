@@ -1,3 +1,4 @@
+import { signal } from "@preact/signals";
 import type { StoragePort } from "../../core";
 import { tierOpen } from "../../workweek";
 import { userRoot, type DirEntry } from "./user-folder";
@@ -10,6 +11,9 @@ import { userRoot, type DirEntry } from "./user-folder";
  */
 
 export const PROGRESS_FILE = ".progress.json";
+
+/** Counts the saves, so that a list showing progress reads it again after a late one. */
+export const progressSaved = signal(0);
 
 /**
  * The best PP of a scenario and when it was reached (ISO date and time), with the furthest
@@ -50,6 +54,8 @@ export interface WorldProgress {
   readonly perks?: PerkRecord | undefined;
   /** When a run of the world last started (ISO time); absent when it was never played. */
   readonly lastPlayed?: string;
+  /** Scenario id → real time spent playing it, in milliseconds. */
+  readonly playedMs?: Readonly<Record<string, number>>;
 }
 
 /** Nothing earned. */
@@ -99,6 +105,35 @@ function parsePerks(raw: Partial<PerkRecord> | undefined): PerkRecord | undefine
   return { owned, equipped };
 }
 
+/** The played times of a progress file, leaving out anything that is not a time. */
+function playedOf(raw: unknown): { playedMs?: Record<string, number> } {
+  const kept = Object.entries((raw ?? {}) as Record<string, unknown>).filter(
+    (e): e is [string, number] => typeof e[1] === "number" && e[1] > 0,
+  );
+  return kept.length > 0 ? { playedMs: Object.fromEntries(kept) } : {};
+}
+
+/** `ms` more of real time spent playing a scenario. */
+export function addPlayed(p: WorldProgress, scenario: string, ms: number): WorldProgress {
+  if (!(ms > 0)) return p;
+  const before = p.playedMs?.[scenario] ?? 0;
+  return { ...p, playedMs: { ...p.playedMs, [scenario]: before + Math.round(ms) } };
+}
+
+/** The real time spent in a world, all scenarios together. */
+export function totalPlayedMs(p: WorldProgress): number {
+  return Object.values(p.playedMs ?? {}).reduce((sum, ms) => sum + ms, 0);
+}
+
+/** A played time as `5h39m`, `39m` under an hour, and a dash for none. */
+export function playedText(ms: number): string {
+  if (ms <= 0) return "–";
+  const minutes = Math.floor(ms / 60_000);
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return h > 0 ? `${String(h)}h${String(m).padStart(2, "0")}m` : `${String(m)}m`;
+}
+
 /** Reads progress text; anything unusable gives an empty progress. */
 export function parseProgress(text: string | undefined): WorldProgress {
   if (!text) return emptyProgress();
@@ -112,6 +147,7 @@ export function parseProgress(text: string | undefined): WorldProgress {
     const beaten = Array.isArray(d.beaten) ? d.beaten.filter((x) => typeof x === "string") : [];
     return {
       version: 1,
+      ...playedOf(d.playedMs),
       ...(perks ? { perks } : {}),
       ep: typeof d.ep === "number" && d.ep > 0 ? d.ep : 0,
       best,
@@ -438,9 +474,10 @@ export async function saveProgress(
       const out = await (await dir.getFileHandle(PROGRESS_FILE, { create: true })).createWritable();
       await out.write(text);
       await out.close();
-      return true;
+    } else {
+      await storage.putImage(key(id), new Blob([text], { type: "application/json" }));
     }
-    await storage.putImage(key(id), new Blob([text], { type: "application/json" }));
+    progressSaved.value = progressSaved.peek() + 1;
     return true;
   } catch {
     return false;

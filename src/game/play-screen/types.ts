@@ -80,6 +80,8 @@ export interface PlayProgress {
   readonly onFound: (id: string) => void;
   /** Fills the EP pool and returns its size; absent where the world sells no perks (/epm). */
   readonly fillEp?: (() => number) | undefined;
+  /** `ms` more of real time was spent in the run. */
+  readonly onPlayed?: ((ms: number) => void) | undefined;
   /** A day ended (its scorecard is up): records it and says what reached the EP bank. */
   readonly onDayEnd: (info: DayEndInfo) => Promise<EpBanking>;
 }

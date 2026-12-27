@@ -77,6 +77,26 @@ export function usePlayInput(
   });
 }
 
+/** A window is up over the game (the Menu's own list is not one). */
+export function windowOpen(
+  o: ReturnType<typeof useOverlayState>,
+  recap: Recap,
+  ww: PlayWorkWeek,
+  hud: HudState | undefined,
+): boolean {
+  return [
+    o.paused,
+    o.exitOpen,
+    o.popupOpen,
+    o.sheetOpen,
+    o.bigMap,
+    ww.computer,
+    ww.modal !== undefined,
+    recap.dayEnd !== undefined,
+    hud?.choice !== undefined,
+  ].includes(true);
+}
+
 /**
  * F uses what is in reach, with no window up (SCR-1959). A hotkey like the Menu's lines, but it is
  * none of them.
@@ -88,17 +108,6 @@ function useInteractKey(
   ww: PlayWorkWeek,
   hud: HudState | undefined,
 ): void {
-  const windows = [
-    o.paused,
-    o.exitOpen,
-    o.popupOpen,
-    o.sheetOpen,
-    o.bigMap,
-    ww.computer,
-    ww.modal !== undefined,
-    recap.dayEnd !== undefined,
-    hud?.choice !== undefined,
-  ];
   const entry = {
     id: "interact",
     label: "Interact",
@@ -108,7 +117,7 @@ function useInteractKey(
       session.current?.useNearby();
     },
   };
-  useEntryHotkeys([entry], windows.includes(true));
+  useEntryHotkeys([entry], windowOpen(o, recap, ww, hud));
 }
 
 /** The open dialogs, and whether a start popup may show yet (SCR-1500). */

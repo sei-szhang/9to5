@@ -1,6 +1,6 @@
 # The Little Museum: world design
 
-- **Status:** design approved by the human on 2026-12-27. **Built** 2026-12-27 (SCR-2040, D-2080).
+- **Status:** design approved by the human on 2026-12-27. **Built** 2026-12-27 (SCR-2040, SCR-2041, D-2080).
 - **World folder:** `content/story/little-museum/`. **Style:** `"style": "papercraft"`. **Days:** `"days": 5` (Monday to Friday).
 - **Difficulty:** Easy, Medium, Medium.
 - **Shared rules:** [Story worlds](story-worlds.md): points, objectives, targets, perks and how to build. They are not repeated here.
@@ -97,6 +97,17 @@ The town's one dinosaur arrived in eleven crates and no instructions.
 | **Thu: It stands**    | Hang the last rib (fetch, Fitch)<br>The name plaque (quiz, Dr. Amsel)<br>Light the hall (Cable Connect)         | Naming the dinosaur, 14:00, Great hall, Celeste invites | Cafe cake (fetch)<br>Fish facts (quiz, Gilly)<br>Write the thank you (Spot the Typo) [The Donor]<br>Mend the fern fossil (Mini Sudoku) [Small Repairs]                   |            | 13 PP; bonus 29 PP                         |
 | **Fri: Opening**      | Seat the director (talk)<br>The last bone (fetch, Bruno)<br>Tell the story (quiz, Dov)<br>Open the doors (talk) |                                                         | Guide the choir (talk, Gilly)<br>The sound in the sea room (quiz) [Night Rounds]<br>Deliver it (fetch) [The Donor]<br>Put it back (fetch) [Small Repairs]                |            | 8 PP, finish “Open the doors”; bonus 18 PP |
 
+**Errands.** Every day also posts three optional fetches by mail, on top of the table. On Monday,
+Wednesday and Friday the third one only arrives at 15:00, so doing everything means going back out.
+
+| Day | Errands (the one in bold arrives at 15:00)                           |
+| --- | -------------------------------------------------------------------- |
+| Mon | Tickets for the door, napkins for the dock, **coats for the office** |
+| Tue | Straw for the cafe, the visitors' book, blank labels to the cafe     |
+| Wed | The old night book, envelopes for Eira, **sawdust for the desk**     |
+| Thu | Tea for the director, bunting for the cafe, cups to the dock         |
+| Fri | Flowers from the van, the guest list, **programs for the door**      |
+
 **Paths** (each an epic of three steps; the marker in the table says which): Night Rounds, with Dov; The Donor, with Celeste; Small Repairs, with Bruno.
 
 **The choice and the endings.** On Thursday the town votes on the dinosaur's name.
@@ -119,7 +130,7 @@ Five museums are lending their treasures, each with its own delivery hour and it
 | **Mon: Forms**               | The loan mail (Inbox Sort)<br>Meet the first van (fetch)<br>Condition check (quiz, Bruno)<br>Silver to the case (fetch)                                   | Delivery Briefing, 13:30, Dinosaur hall, Dr. Amsel invites         | Tea at the dock (Coffee Run)<br>Which crate is which (Meeting Memory)<br>Collect the slips (fetch, Eira) [Chain of Custody]<br>Count the chairs (Spreadsheet Sum, Fitch) [The Cafe]                            | Loading dock | 28 PP; bonus 40 PP                                                           |
 | **Tue: Deliveries**          | Clock to the clock room (fetch, Eira)<br>Check the seals (Spot the Typo)<br>Fit the van times (Calendar Tetris, Dr. Amsel)<br>What may not get sun (quiz) | Lenders' Call, 13:30, Cafe, Gilly invites                          | Calm the lender (talk, Celeste)<br>Hear the complaint (talk) [The Jealous Lender]                                                                                                                              |              | 32 PP, one of Reputation 49 or rules 8; bonus 44 PP                          |
 | **Wed: A missing signature** | Trace the form (fetch)<br>Ask who signed (talk, Dov)<br>Loan rules (quiz, Eira)<br>Rehang case four (fetch, Fitch)                                        | The Missing Signature, 13:30, Office, Celeste invites              | Polish the mount (Stapler Timing)<br>Count the insurance (Spreadsheet Sum)<br>Put them in order (Mini Sudoku) [Chain of Custody]<br>Check the windows (talk) [Night Shift]<br>Carry the urn (fetch) [The Cafe] |              | 30 PP, one of Reputation 50 or rules 12; bonus 40 PP                         |
-| **Thu: Inspection**          | Walk the lender round (talk, Celeste)<br>The cracked frame (fetch, Bruno)<br>Answer the inspector (quiz)                                                  | Lenders' inspection, 11:00 to 13:00, Great hall, Dr. Amsel invites | Light levels (Cable Connect)<br>Gilly's list (Meeting Memory, Gilly)<br>Find the better spot (quiz) [The Jealous Lender]<br>Reset the alarm (Cable Connect) [Night Shift]                                      |              | 34 PP, one of Reputation 55 or rules 14; bonus 46 PP                         |
+| **Thu: Inspection**          | Walk the lender round (talk, Celeste)<br>The cracked frame (fetch, Bruno)<br>Answer the inspector (quiz)                                                  | Lenders' inspection, 11:00 to 13:00, Great hall, Dr. Amsel invites | Light levels (Cable Connect)<br>Gilly's list (Meeting Memory, Gilly)<br>Find the better spot (quiz) [The Jealous Lender]<br>Reset the alarm (Cable Connect) [Night Shift]                                      |              | 34 PP, one of Reputation 56 or rules 14; bonus 46 PP                         |
 | **Fri: Opening**             | Last case in (fetch, Fitch)<br>The catalogue proof (Spot the Typo, Dr. Amsel)<br>Lock and sign (talk)                                                     | Opening Briefing, 13:30, Great hall, Celeste invites               | Thank the drivers (fetch, Eira)<br>File them (fetch) [Chain of Custody]<br>Move the case (fetch) [The Jealous Lender]<br>Log it (Spot the Typo) [Night Shift]<br>Serve the lender (Coffee Run) [The Cafe]      |              | 28 PP, one of Reputation 58 or rules 16, finish “Lock and sign”; bonus 36 PP |
 
 Each sit-down on Monday, Tuesday, Wednesday and Friday lasts two hours. They are what keeps a medium
@@ -185,7 +196,7 @@ The goals in the day tables are the built ones, tuned with `npm run difficulty`.
 
 | Scenario                | Level  | PP in main tasks and meetings | PP in optional tasks | Idle, average player | Passes first time: average / careless |
 | ----------------------- | ------ | ----------------------------- | -------------------- | -------------------- | ------------------------------------- |
-| The Dinosaur Room       | Easy   | 122                           | 124                  | 65 % or more         | 95 % or more / 60 % or more           |
+| The Dinosaur Room       | Easy   | 122                           | 214                  | 65 % or more         | 95 % or more / 60 % or more           |
 | The Borrowed Collection | Medium | 186                           | 160                  | 50 to 57 %           | 80 to 95 % / 20 to 60 %               |
 | The Shuffled Labels     | Medium | 184                           | 146                  | 50 to 57 %           | 80 to 95 % / 20 to 60 %               |
 
@@ -195,15 +206,16 @@ Simulated play, 100 weeks per player, four characters, no perks, 2026-12-27.
 
 | Scenario                | Idle, average player | Passes first time: perfect / average / careless | Completion, average player: to pass / all work |
 | ----------------------- | -------------------- | ----------------------------------------------- | ---------------------------------------------- |
-| The Dinosaur Room       | 84 %                 | 100 / 100 / 100 %                               | 55 / 100 %                                     |
-| The Borrowed Collection | 51 %                 | 100 / 89 / 61 %                                 | 76 / 79 %                                      |
+| The Dinosaur Room       | 84 %                 | 100 / 100 / 100 %                               | 42 / 100 %                                     |
+| The Borrowed Collection | 51 %                 | 100 / 89 / 58 %                                 | 76 / 79 %                                      |
 | The Shuffled Labels     | 52 %                 | 100 / 93 / 56 %                                 | 68 / 78 %                                      |
 
-All work was measured with 16 weeks per player. Two targets are a little off:
+All work was measured with 16 weeks per player.
 
-- **Borrowed Collection, careless:** 61 % against 20 to 60 %, within the noise of 100 weeks.
-- **Dinosaur Room, “doing everything takes twice as long as passing”:** not met. Tasks take no game
-  time, so doing everything adds only walking: about 1.6 times the busy time outside the meeting.
+In “The Dinosaur Room”, doing everything now keeps an average player busy about twice as long as
+passing does (20 weeks: 766 against 378 game minutes of walking and meetings; idle 68 % against 84 %).
+Errands that are all in the morning mail added little (1.7 times), and two timed errands a day added
+far too much (3.3 times).
 
 ## Music brief
 

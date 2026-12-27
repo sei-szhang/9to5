@@ -5,23 +5,18 @@
   "id": "tutorial-personality-types-tasks",
   "tasks": [
     {
-      "id": "planning-check",
-      "title": "Planning Warm-Up",
-      "description": "Answer one question about Sprint Planning.",
+      "id": "say-hello",
+      "title": "Say Hello to Judy",
+      "description": "Find Judy and talk to them.",
       "difficulty": "easy",
       "activity": {
-        "type": "trivia",
-        "selection": {
-          "mode": "fixed",
-          "questionIds": [
-            "sprint-goal-purpose"
-          ]
-        }
+        "type": "talk",
+        "personKey": "hello-contact"
       },
       "reward": {
         "ep": 3,
         "ppMin": 0,
-        "ppMax": 6
+        "ppMax": 8
       }
     }
   ]

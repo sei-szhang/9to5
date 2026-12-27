@@ -3,16 +3,17 @@ import { describe, expect, it } from "vitest";
 import { loadPackage, type World } from "../../src/workweek";
 import { demoWorld } from "../helpers/demo-world";
 import { Playtest } from "../helpers/playtest";
+import { fixtureAsset } from "../helpers/test-world";
 
-const DIR = "content/tutorial/tutorial-fetch-tasks/";
+const DIR = "test/fixtures/worlds/fetch-tasks/";
 const PICKUP = "west-parcel";
 
 function world(): World {
   const load = loadPackage(
     (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
-    "tutorial-fetch-tasks.world",
+    "fetch-tasks.world",
     {
-      asset: (p) => new Uint8Array(readFileSync(DIR + p)),
+      asset: fixtureAsset("fetch-tasks"),
       now: "2000-01-01T00:00:00.000Z",
       appVersion: "test",
     },

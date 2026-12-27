@@ -7,15 +7,15 @@
     {
       "id": "alice",
       "helpCooldownHours": 4,
-      "title": "Analyst",
+      "title": "New hire",
       "startRoom": {
         "floorId": "f1-floor",
         "spaceId": "f1-office-west"
       },
       "character": "alice",
       "intro": {
-        "role": "You are {player}, an Analyst in the west office.",
-        "goal": "Take risks with Sam."
+        "role": "You are {player}.",
+        "goal": "Talk with Dan or Carol and raise your Reputation to 52."
       },
       "config": {
         "access": "cfg/access.json",
@@ -29,23 +29,15 @@
       "objectives": [
         {
           "day": "mon",
-          "limits": [
+          "goals": [
             {
-              "kind": "reputation-floor",
-              "min": 0
+              "kind": "reputation",
+              "min": 52
             }
           ],
-          "goHome": {}
-        },
-        {
-          "day": "tue",
-          "limits": [
-            {
-              "kind": "reputation-floor",
-              "min": 0
-            }
-          ],
-          "goHome": {}
+          "goHome": {
+            "auto": true
+          }
         }
       ]
     }

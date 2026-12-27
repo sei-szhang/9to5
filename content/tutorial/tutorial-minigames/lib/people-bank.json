@@ -5,16 +5,6 @@
   "id": "fst-npcs",
   "personalities": [
     {
-      "id": "expert",
-      "label": "Expert",
-      "capital": "skill"
-    },
-    {
-      "id": "host",
-      "label": "Host",
-      "capital": "vibe"
-    },
-    {
       "id": "driver",
       "label": "Driver",
       "capital": "power"
@@ -25,219 +15,46 @@
       "capital": "rules"
     },
     {
-      "id": "mentor",
-      "label": "Mentor",
-      "capitals": [
-        "skill",
-        "vibe"
-      ]
-    },
-    {
-      "id": "strategist",
-      "label": "Strategist",
-      "capitals": [
-        "skill",
-        "power"
-      ]
-    },
-    {
       "id": "auditor",
       "label": "Auditor",
       "capitals": [
         "skill",
         "rules"
       ]
-    },
-    {
-      "id": "champion",
-      "label": "Champion",
-      "capitals": [
-        "vibe",
-        "power"
-      ]
-    },
-    {
-      "id": "diplomat",
-      "label": "Diplomat",
-      "capitals": [
-        "vibe",
-        "rules"
-      ]
-    },
-    {
-      "id": "captain",
-      "label": "Captain",
-      "capitals": [
-        "power",
-        "rules"
-      ]
     }
   ],
   "people": [
     {
-      "id": "sam",
-      "name": "Sam Sudoku",
-      "title": "Sudoku",
-      "personalityId": "expert",
-      "person": {
-        "top": "hoodie",
-        "bottom": "long-skirt",
-        "bottomColor": "#1f4d3a",
-        "height": "tall",
-        "size": "medium",
-        "skinColor": "#c68642",
-        "clothingColor": "#C46A39",
-        "hair": true,
-        "hairColor": "#000000"
-      }
-    },
-    {
-      "id": "ivy",
-      "name": "Ivy Inbox",
-      "title": "Inbox Sort",
-      "personalityId": "host",
+      "id": "devon",
+      "name": "Bob",
+      "title": "Coworker",
+      "personalityId": "driver",
       "person": {
         "top": "sleeveless",
         "bottom": "skirt",
         "bottomColor": "#2b2f36",
-        "height": "short",
-        "size": "medium",
-        "skinColor": "#f1c9a5",
-        "clothingColor": "#4C78B8",
-        "hair": true,
-        "hairColor": "#d9b45a"
-      }
-    },
-    {
-      "id": "cal",
-      "name": "Cal Cables",
-      "title": "Cable Connect",
-      "personalityId": "driver",
-      "person": {
-        "top": "dress",
-        "height": "medium",
-        "size": "small",
-        "skinColor": "#8d5524",
-        "clothingColor": "#5B8C5A",
-        "hair": true,
-        "hairColor": "#6b3e26"
-      }
-    },
-    {
-      "id": "stan",
-      "name": "Stan Stapler",
-      "title": "Stapler Timing",
-      "personalityId": "keeper",
-      "person": {
-        "top": "t-shirt",
-        "bottom": "pants",
-        "bottomColor": "#7a6a55",
         "height": "tall",
-        "size": "small",
-        "skinColor": "#e0ac69",
-        "clothingColor": "#8C5B9E",
-        "hair": false,
+        "size": "large",
+        "skinColor": "#c68642",
+        "clothingColor": "#C46A39",
+        "hair": true,
         "hairColor": "#2b1b12"
       }
     },
     {
-      "id": "shay",
-      "name": "Shay Sheets",
-      "title": "Spreadsheet Sum",
-      "personalityId": "mentor",
-      "person": {
-        "top": "long-shirt",
-        "bottom": "pants",
-        "bottomColor": "#8a8f98",
-        "height": "short",
-        "size": "large",
-        "skinColor": "#c68642",
-        "clothingColor": "#B84C5F",
-        "hair": true,
-        "hairColor": "#000000"
-      }
-    },
-    {
-      "id": "mel",
-      "name": "Mel Memory",
-      "title": "Meeting Memory",
-      "personalityId": "strategist",
+      "id": "theo",
+      "name": "Erin",
+      "title": "Coworker",
+      "personalityId": "keeper",
       "person": {
         "top": "suit",
         "bottom": "pants",
         "bottomColor": "#5a2f2f",
-        "height": "medium",
-        "size": "large",
-        "skinColor": "#f1c9a5",
-        "clothingColor": "#3F8F8A",
-        "hair": true,
-        "hairColor": "#d9b45a"
-      }
-    },
-    {
-      "id": "kit",
-      "name": "Kit Copier",
-      "title": "Copier Jam",
-      "personalityId": "auditor",
-      "person": {
-        "top": "hoodie",
-        "bottom": "long-skirt",
-        "bottomColor": "#1f4d3a",
         "height": "tall",
         "size": "medium",
-        "skinColor": "#8d5524",
-        "clothingColor": "#A67C2E",
-        "hair": true,
-        "hairColor": "#6b3e26"
-      }
-    },
-    {
-      "id": "cody",
-      "name": "Cody Coffee",
-      "title": "Coffee Run",
-      "personalityId": "champion",
-      "person": {
-        "top": "sleeveless",
-        "bottom": "skirt",
-        "bottomColor": "#2b2f36",
-        "height": "short",
-        "size": "medium",
-        "skinColor": "#e0ac69",
-        "clothingColor": "#6B6FB5",
-        "hair": true,
-        "hairColor": "#2b1b12"
-      }
-    },
-    {
-      "id": "tess",
-      "name": "Tess Typo",
-      "title": "Spot the Typo",
-      "personalityId": "diplomat",
-      "person": {
-        "top": "dress",
-        "height": "medium",
-        "size": "small",
-        "skinColor": "#c68642",
-        "clothingColor": "#C2577A",
-        "hair": false,
-        "hairColor": "#000000"
-      }
-    },
-    {
-      "id": "cam",
-      "name": "Cam Calendar",
-      "title": "Calendar Tetris",
-      "personalityId": "captain",
-      "person": {
-        "top": "t-shirt",
-        "bottom": "pants",
-        "bottomColor": "#7a6a55",
-        "height": "tall",
-        "size": "small",
-        "skinColor": "#f1c9a5",
-        "clothingColor": "#557A95",
-        "hair": true,
-        "hairColor": "#d9b45a"
+        "skinColor": "#f1c27d",
+        "clothingColor": "#3B6EA5",
+        "hair": false
       }
     }
   ]

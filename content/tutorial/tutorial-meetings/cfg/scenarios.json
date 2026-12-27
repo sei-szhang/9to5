@@ -7,15 +7,15 @@
     {
       "id": "alice",
       "helpCooldownHours": 4,
-      "title": "Analyst",
+      "title": "New hire",
       "startRoom": {
         "floorId": "f1-floor",
         "spaceId": "f1-office-west"
       },
       "character": "alice",
       "intro": {
-        "role": "You are {player}, an Analyst in the west office.",
-        "goal": "Accept both meetings and attend."
+        "role": "You are {player}.",
+        "goal": "Accept the meeting invitation in your Inbox and attend."
       },
       "config": {
         "setup": "cfg/setup.json",
@@ -24,7 +24,21 @@
         "rules": "cfg/gameplay-rules.json",
         "finishes": "cfg/building-finishes.json",
         "sounds": "cfg/sounds.json"
-      }
+      },
+      "objectives": [
+        {
+          "day": "mon",
+          "goals": [
+            {
+              "kind": "task",
+              "taskId": "meeting-purpose"
+            }
+          ],
+          "goHome": {
+            "auto": true
+          }
+        }
+      ]
     }
   ]
 }

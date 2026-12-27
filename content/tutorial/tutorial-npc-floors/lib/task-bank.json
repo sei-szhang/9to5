@@ -5,9 +5,9 @@
   "id": "tutorial-npc-floors-tasks",
   "tasks": [
     {
-      "id": "planning-check",
-      "title": "Planning Warm-Up",
-      "description": "Answer one question about Sprint Planning.",
+      "id": "ask",
+      "title": "Answer Mike's Question",
+      "description": "Find Mike, take the question and answer it.",
       "difficulty": "easy",
       "activity": {
         "type": "trivia",
@@ -21,7 +21,7 @@
       "reward": {
         "ep": 3,
         "ppMin": 0,
-        "ppMax": 6
+        "ppMax": 8
       }
     }
   ]

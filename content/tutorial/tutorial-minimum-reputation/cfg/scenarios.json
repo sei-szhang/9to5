@@ -7,15 +7,15 @@
     {
       "id": "alice",
       "helpCooldownHours": 4,
-      "title": "Analyst",
+      "title": "New hire",
       "startRoom": {
         "floorId": "f1-floor",
         "spaceId": "f1-office-west"
       },
       "character": "alice",
       "intro": {
-        "role": "You are {player}, an Analyst on thin ice.",
-        "goal": "Talk to Sam and see what happens."
+        "role": "You are {player}.",
+        "goal": "Keep Reputation at 30 or more and answer the quiz from Carol. A bad talk with Dan can end the run."
       },
       "config": {
         "access": "cfg/access.json",
@@ -29,7 +29,21 @@
       "start": {
         "reputation": 33
       },
-      "minReputation": 30
+      "minReputation": 30,
+      "objectives": [
+        {
+          "day": "mon",
+          "goals": [
+            {
+              "kind": "task",
+              "taskId": "planning-check"
+            }
+          ],
+          "goHome": {
+            "auto": true
+          }
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,98 @@
+{
+  "format": "9to5-player-schedule-setup",
+  "version": 1,
+  "simplename": "Schedule",
+  "id": "tutorial-objectives-schedule",
+  "days": [
+    {
+      "day": "mon",
+      "emails": [
+        {
+          "id": "mon-welcome",
+          "emailId": "welcome",
+          "at": "09:00",
+          "offers": [
+            {
+              "id": "mon-talk",
+              "taskId": "meet-devon",
+              "deadline": {
+                "day": "mon",
+                "at": "17:00"
+              }
+            },
+            {
+              "id": "mon-trivia",
+              "taskId": "planning-check",
+              "deadline": {
+                "day": "mon",
+                "at": "14:30"
+              }
+            },
+            {
+              "id": "mon-puzzle",
+              "taskId": "sudoku-break",
+              "deadline": {
+                "day": "mon",
+                "at": "17:00"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mon-puzzle-mail",
+          "emailId": "puzzle-note",
+          "at": "11:30",
+          "offers": [
+            {
+              "id": "mon-puzzle-two",
+              "taskId": "sudoku-second",
+              "deadline": {
+                "day": "mon",
+                "at": "16:00"
+              }
+            }
+          ]
+        }
+      ],
+      "meetingsToSelect": 0,
+      "meetingCandidates": []
+    },
+    {
+      "day": "tue",
+      "emails": [
+        {
+          "id": "tue-puzzle-mail",
+          "emailId": "follow-up",
+          "at": "09:00",
+          "offers": [
+            {
+              "id": "tue-puzzle",
+              "taskId": "sudoku-random",
+              "deadline": {
+                "day": "tue",
+                "at": "17:00"
+              }
+            }
+          ]
+        },
+        {
+          "id": "tue-mid-mail",
+          "emailId": "midweek-note",
+          "at": "13:00",
+          "offers": [
+            {
+              "id": "tue-medium",
+              "taskId": "sudoku-medium",
+              "deadline": {
+                "day": "tue",
+                "at": "17:00"
+              }
+            }
+          ]
+        }
+      ],
+      "meetingsToSelect": 0,
+      "meetingCandidates": []
+    }
+  ]
+}

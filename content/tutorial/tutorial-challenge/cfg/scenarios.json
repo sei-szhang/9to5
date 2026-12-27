@@ -7,15 +7,15 @@
     {
       "id": "alice",
       "helpCooldownHours": 4,
-      "title": "Analyst",
+      "title": "New hire",
       "startRoom": {
         "floorId": "f1-floor",
         "spaceId": "f1-office-west"
       },
       "character": "alice",
       "intro": {
-        "role": "You are {player}, in the west office.",
-        "goal": "Beat Devon and Sam, then Mira, and take the trophy. The third miss ends it."
+        "role": "You are {player}.",
+        "goal": "Answer the quiz, play the game, then face the last question."
       },
       "config": {
         "setup": "cfg/setup.json",

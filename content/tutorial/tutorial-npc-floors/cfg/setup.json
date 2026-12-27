@@ -17,7 +17,15 @@
       "ambientPoolId": "review-ambient",
       "days": [
         {
-          "day": "mon"
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "ask",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
         }
       ],
       "walk": {

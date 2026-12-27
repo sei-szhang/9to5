@@ -4,12 +4,12 @@ import { builtinProp } from "../../src/game/props";
 import { minigameLooks } from "../../src/game/minigames/looks";
 import { rewardNotice } from "../../src/game/WorkWeekLayer";
 import { glbJson } from "../../src/workweek/glb";
-import { testWorld } from "../helpers/test-world";
+import { fixtureWorld } from "../helpers/test-world";
 import { Playtest } from "../helpers/playtest";
 
 /** Objects that offer a minigame (SCR-1050): a small EP once a day, then practice. */
 describe("object games", () => {
-  const start = () => new Playtest(testWorld("tutorial-object-games"), { seed: 7 });
+  const start = () => new Playtest(fixtureWorld("object-games"), { seed: 7 });
   const id = "obj-copier-jam";
 
   /** Walks to the object and solves or fails what is open. */
@@ -87,7 +87,7 @@ describe("object games", () => {
 
   it("carries the world's own words and logo for its games", () => {
     const g = start();
-    const looks = minigameLooks(g.run, testWorld("tutorial-object-games").images);
+    const looks = minigameLooks(g.run, fixtureWorld("object-games").images);
     expect(looks.texts.map((t) => t.gameType)).toEqual(["copier-jam"]);
     expect(looks.logo).toMatch(/^data:image/);
   });

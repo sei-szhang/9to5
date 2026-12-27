@@ -8,7 +8,7 @@
       "id": "meeting-invite",
       "sender": "Office coordinator",
       "subject": "Meeting invitation",
-      "body": "You are invited to a short meeting in conference room 104 this morning. Accept or decline below; it is on your calendar (C)."
+      "body": "Join a meeting in room 104 this morning. Accept below. Your Calendar (C) shows it."
     }
   ],
   "meetings": [
@@ -21,11 +21,11 @@
       ],
       "dialogue": [
         {
-          "speaker": "Devon",
+          "speaker": "Bob",
           "text": "Morning. Let's agree what today is for and who needs help."
         },
         {
-          "speaker": "Mira",
+          "speaker": "Carol",
           "text": "I have two quick questions before we start the work."
         }
       ],
@@ -42,7 +42,7 @@
       ],
       "dialogue": [
         {
-          "speaker": "Mira",
+          "speaker": "Carol",
           "text": "Short huddle: one puzzle to warm up, then the delivery plan."
         }
       ]

@@ -14,8 +14,8 @@
       },
       "character": "nia",
       "intro": {
-        "role": "You are {player}, brand new and not yet trusted: your Reputation starts low.",
-        "goal": "Compare the character sheets."
+        "role": "You are {player}.",
+        "goal": "Open your character sheet, then answer the question in your Inbox."
       },
       "start": {
         "reputation": 25
@@ -29,7 +29,21 @@
         "rules": "cfg/gameplay-rules.json",
         "finishes": "cfg/building-finishes.json",
         "sounds": "cfg/sounds.json"
-      }
+      },
+      "objectives": [
+        {
+          "day": "mon",
+          "goals": [
+            {
+              "kind": "task",
+              "taskId": "planning-check"
+            }
+          ],
+          "goHome": {
+            "auto": true
+          }
+        }
+      ]
     },
     {
       "id": "vic",
@@ -41,8 +55,8 @@
       },
       "character": "vic",
       "intro": {
-        "role": "You are {player}, a long-time favorite with a reputation to protect and a sharp tongue.",
-        "goal": "Compare the character sheets."
+        "role": "You are {player}.",
+        "goal": "Open your character sheet, then answer the question in your Inbox."
       },
       "start": {
         "reputation": 75,
@@ -62,7 +76,21 @@
         "rules": "cfg/gameplay-rules.json",
         "finishes": "cfg/building-finishes.json",
         "sounds": "cfg/sounds.json"
-      }
+      },
+      "objectives": [
+        {
+          "day": "mon",
+          "goals": [
+            {
+              "kind": "task",
+              "taskId": "planning-check"
+            }
+          ],
+          "goHome": {
+            "auto": true
+          }
+        }
+      ]
     }
   ]
 }

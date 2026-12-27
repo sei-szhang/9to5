@@ -6,11 +6,11 @@ import { leaveBlocked, workWeekApps } from "../../src/game/WorkWeekLayer";
 import { MemoryStorage } from "../../src/platform/storage-memory";
 import { itemMarks, loadPackage } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
-import { testWorld } from "../helpers/test-world";
+import { fixtureAsset, fixtureWorld } from "../helpers/test-world";
 
-const places = testWorld("tutorial-task-places");
-const home = testWorld("tutorial-going-home");
-const endings = testWorld("tutorial-endings");
+const places = fixtureWorld("task-places");
+const home = fixtureWorld("going-home");
+const endings = fixtureWorld("endings");
 
 /** Accepts today's mail task, plays it where it is done and returns to the computer. */
 function doTask(g: Playtest, offerId: string, place: string): void {
@@ -156,12 +156,12 @@ describe("a world's days (SCR-1585)", () => {
 
   it("refuses day lists and deadlines past the last day", () => {
     const read = (n: string): unknown =>
-      JSON.parse(readFileSync(`content/tutorial/tutorial-endings/${n}`, "utf8"));
+      JSON.parse(readFileSync(`test/fixtures/worlds/endings/${n}`, "utf8"));
     const load = loadPackage(
-      (n) => (n === "tutorial-endings.world" ? { ...(read(n) as object), days: 2 } : read(n)),
-      "tutorial-endings.world",
+      (n) => (n === "endings.world" ? { ...(read(n) as object), days: 2 } : read(n)),
+      "endings.world",
       {
-        asset: (p) => new Uint8Array(readFileSync(`content/tutorial/tutorial-endings/${p}`)),
+        asset: fixtureAsset("endings"),
         now: "2000-01-01T00:00:00.000Z",
         appVersion: "test",
       },

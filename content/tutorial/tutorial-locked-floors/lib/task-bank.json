@@ -7,7 +7,7 @@
     {
       "id": "planning-check",
       "title": "Badge Quiz",
-      "description": "Answer one question about Sprint Planning. Get it right and reception opens floor 2 for your badge.",
+      "description": "Answer one question to unlock floor 2.",
       "difficulty": "easy",
       "activity": {
         "type": "trivia",
@@ -30,7 +30,7 @@
     {
       "id": "meet-upstairs",
       "title": "Say Hello Upstairs",
-      "description": "Mira Chen sits on floor 2. Find them and introduce yourself.",
+      "description": "Talk to Carol on floor 2.",
       "difficulty": "easy",
       "activity": {
         "type": "talk",

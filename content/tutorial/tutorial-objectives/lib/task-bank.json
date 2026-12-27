@@ -17,8 +17,8 @@
   "tasks": [
     {
       "id": "meet-devon",
-      "title": "Check in with Devon",
-      "description": "Talk to Devon next to your desk and confirm receipt of the handoff.",
+      "title": "Check In with Bob",
+      "description": "Talk to Bob.",
       "difficulty": "easy",
       "activity": {
         "type": "talk",
@@ -32,8 +32,8 @@
     },
     {
       "id": "planning-check",
-      "title": "Planning Warm-Up",
-      "description": "Answer one question about Sprint Planning.",
+      "title": "Answer a Question",
+      "description": "Answer one question.",
       "difficulty": "easy",
       "activity": {
         "type": "trivia",
@@ -52,8 +52,8 @@
     },
     {
       "id": "sudoku-break",
-      "title": "Sudoku Break",
-      "description": "Solve a small Sudoku grid.",
+      "title": "Sudoku",
+      "description": "Solve a small grid.",
       "difficulty": "easy",
       "activity": {
         "type": "minigame",
@@ -71,71 +71,6 @@
         "ppMax": 8
       },
       "epicId": "puzzle-streak"
-    },
-    {
-      "id": "sudoku-random",
-      "title": "Sudoku Practice",
-      "description": "Play an eligible level from the Sudoku bank.",
-      "difficulty": "easy",
-      "activity": {
-        "type": "minigame",
-        "gameType": "sudoku-4x4",
-        "selection": {
-          "mode": "draw",
-          "count": 1,
-          "difficulty": "easy"
-        }
-      },
-      "reward": {
-        "ep": 3,
-        "ppMin": 0,
-        "ppMax": 8
-      }
-    },
-    {
-      "id": "sudoku-second",
-      "title": "Sudoku Follow-Up",
-      "description": "Solve a different small Sudoku grid.",
-      "difficulty": "easy",
-      "activity": {
-        "type": "minigame",
-        "gameType": "sudoku-4x4",
-        "selection": {
-          "mode": "fixed",
-          "puzzleIds": [
-            "sudoku-b"
-          ]
-        }
-      },
-      "reward": {
-        "ep": 3,
-        "ppMin": 0,
-        "ppMax": 8
-      },
-      "epicId": "puzzle-streak",
-      "requires": [
-        "sudoku-break"
-      ]
-    },
-    {
-      "id": "sudoku-medium",
-      "title": "Sudoku, Medium",
-      "description": "Play a medium level from the Sudoku bank.",
-      "difficulty": "medium",
-      "activity": {
-        "type": "minigame",
-        "gameType": "sudoku-4x4",
-        "selection": {
-          "mode": "draw",
-          "count": 1,
-          "difficulty": "medium"
-        }
-      },
-      "reward": {
-        "ep": 5,
-        "ppMin": 0,
-        "ppMax": 12
-      }
     }
   ]
 }

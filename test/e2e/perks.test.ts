@@ -29,11 +29,11 @@ import {
   toggleEquip,
 } from "../../src/app/worlds/progress";
 import { Playtest } from "../helpers/playtest";
-import { longer, testWorld } from "../helpers/test-world";
+import { fixtureWorld, longer } from "../helpers/test-world";
 
-const world = testWorld("tutorial-perks");
+const world = fixtureWorld("perks");
 const never = (): Promise<never> => new Promise(() => undefined);
-const collectibles = testWorld("tutorial-collectibles");
+const collectibles = fixtureWorld("collectibles");
 
 /** The test world played with `perks` equipped. */
 const withPerks = (...perks: PerkId[]): Playtest => playing(world, ...perks);
@@ -283,7 +283,7 @@ describe("Tutorial: Perks", () => {
   });
 
   it("takes the Express Pass to the stairs or elevator of a visited floor", () => {
-    const g = playing(testWorld("tutorial-locked-floors"), "express-pass");
+    const g = playing(fixtureWorld("locked-floors"), "express-pass");
     const zone = g.models.get(g.floorId()).connectors[0]!;
     expect(g.teleportBy(teleportButton(g, "link", zone.connectorId)!)).toBe(true);
     expect(g.distanceTo(zone.arrival)).toBeLessThan(4);

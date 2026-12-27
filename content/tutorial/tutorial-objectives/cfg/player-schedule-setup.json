@@ -37,58 +37,6 @@
               }
             }
           ]
-        },
-        {
-          "id": "mon-puzzle-mail",
-          "emailId": "puzzle-note",
-          "at": "11:30",
-          "offers": [
-            {
-              "id": "mon-puzzle-two",
-              "taskId": "sudoku-second",
-              "deadline": {
-                "day": "mon",
-                "at": "16:00"
-              }
-            }
-          ]
-        }
-      ],
-      "meetingsToSelect": 0,
-      "meetingCandidates": []
-    },
-    {
-      "day": "tue",
-      "emails": [
-        {
-          "id": "tue-puzzle-mail",
-          "emailId": "follow-up",
-          "at": "09:00",
-          "offers": [
-            {
-              "id": "tue-puzzle",
-              "taskId": "sudoku-random",
-              "deadline": {
-                "day": "tue",
-                "at": "17:00"
-              }
-            }
-          ]
-        },
-        {
-          "id": "tue-mid-mail",
-          "emailId": "midweek-note",
-          "at": "13:00",
-          "offers": [
-            {
-              "id": "tue-medium",
-              "taskId": "sudoku-medium",
-              "deadline": {
-                "day": "tue",
-                "at": "17:00"
-              }
-            }
-          ]
         }
       ],
       "meetingsToSelect": 0,

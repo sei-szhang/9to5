@@ -3,7 +3,7 @@ import { Autopilot } from "../../src/game/autopilot";
 import { reachability, stepKey } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
 import { toppleAndCo } from "../helpers/topple-and-co";
-import { testWorld } from "../helpers/test-world";
+import { fixtureWorld } from "../helpers/test-world";
 import { autoPlay } from "../helpers/autoplay";
 
 const ALL_DAYS = [true, true, true, true, true];
@@ -16,7 +16,7 @@ describe("auto play", () => {
     });
 
   it("turns to what it walked to before acting on it (SCR-1595)", () => {
-    const world = testWorld("tutorial-objectives", "nia");
+    const world = fixtureWorld("objectives", "nia");
     const g = new Playtest(world);
     const turned = new Set<string>();
     const acts: string[] = [];
@@ -54,12 +54,12 @@ describe("auto play", () => {
   });
 
   it("passes days that ask for points, a task or an epic in the test world", () => {
-    const r = autoPlay(testWorld("tutorial-objectives", "nia"));
+    const r = autoPlay(fixtureWorld("objectives", "nia"));
     expect(r.passed).toEqual(ALL_DAYS);
   });
 
   it("never plays the games of objects, which no objective asks for", () => {
-    const { g } = autoPlay(testWorld("tutorial-object-games"));
+    const { g } = autoPlay(fixtureWorld("object-games"));
     expect([...(g.run.snapshot().objectGames?.keys() ?? [])]).toEqual([]);
   });
 });

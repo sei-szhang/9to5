@@ -1,0 +1,102 @@
+{
+  "format": "9to5-player-schedule-setup",
+  "version": 1,
+  "simplename": "Schedule",
+  "id": "fst-schedule",
+  "days": [
+    {
+      "day": "mon",
+      "emails": [
+        {
+          "id": "games-mail",
+          "emailId": "games-note",
+          "at": "09:00",
+          "offers": [
+            {
+              "id": "offer-sudoku",
+              "taskId": "game-sudoku",
+              "deadline": {
+                "day": "mon",
+                "at": "17:00"
+              }
+            },
+            {
+              "id": "offer-inbox-sort",
+              "taskId": "game-inbox-sort",
+              "deadline": {
+                "day": "mon",
+                "at": "17:00"
+              }
+            },
+            {
+              "id": "offer-cable-connect",
+              "taskId": "game-cable-connect",
+              "deadline": {
+                "day": "mon",
+                "at": "17:00"
+              }
+            },
+            {
+              "id": "offer-stapler-timing",
+              "taskId": "game-stapler-timing",
+              "deadline": {
+                "day": "mon",
+                "at": "17:00"
+              }
+            },
+            {
+              "id": "offer-spreadsheet-sum",
+              "taskId": "game-spreadsheet-sum",
+              "deadline": {
+                "day": "mon",
+                "at": "17:00"
+              }
+            },
+            {
+              "id": "offer-meeting-memory",
+              "taskId": "game-meeting-memory",
+              "deadline": {
+                "day": "mon",
+                "at": "17:00"
+              }
+            },
+            {
+              "id": "offer-copier-jam",
+              "taskId": "game-copier-jam",
+              "deadline": {
+                "day": "mon",
+                "at": "17:00"
+              }
+            },
+            {
+              "id": "offer-coffee-run",
+              "taskId": "game-coffee-run",
+              "deadline": {
+                "day": "mon",
+                "at": "17:00"
+              }
+            },
+            {
+              "id": "offer-spot-the-typo",
+              "taskId": "game-spot-the-typo",
+              "deadline": {
+                "day": "mon",
+                "at": "17:00"
+              }
+            },
+            {
+              "id": "offer-calendar-tetris",
+              "taskId": "game-calendar-tetris",
+              "deadline": {
+                "day": "mon",
+                "at": "17:00"
+              }
+            }
+          ]
+        }
+      ],
+      "meetingsToSelect": 0,
+      "meetingCandidates": []
+    }
+  ]
+}

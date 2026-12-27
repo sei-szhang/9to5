@@ -26,8 +26,8 @@
   "people": [
     {
       "id": "devon",
-      "name": "Devon Hale",
-      "title": "Delivery lead",
+      "name": "Bob",
+      "title": "Coworker",
       "personalityId": "driver",
       "person": {
         "top": "long-shirt",
@@ -43,8 +43,8 @@
     },
     {
       "id": "mira",
-      "name": "Mira Chen",
-      "title": "Quality engineer",
+      "name": "Carol",
+      "title": "Coworker",
       "personalityId": "auditor",
       "person": {
         "top": "suit",
@@ -60,8 +60,8 @@
     },
     {
       "id": "sam",
-      "name": "Sam Ortiz",
-      "title": "Facilities coordinator",
+      "name": "Dan",
+      "title": "Coworker",
       "personalityId": "auditor",
       "person": {
         "top": "hoodie",
@@ -77,8 +77,8 @@
     },
     {
       "id": "theo",
-      "name": "Theo Brandt",
-      "title": "Mail clerk",
+      "name": "Erin",
+      "title": "Coworker",
       "personalityId": "keeper",
       "person": {
         "top": "dress",

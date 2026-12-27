@@ -5,9 +5,9 @@
   "id": "tutorial-npc-greetings-tasks",
   "tasks": [
     {
-      "id": "planning-check",
-      "title": "Planning Warm-Up",
-      "description": "Answer one question about Sprint Planning.",
+      "id": "ask",
+      "title": "Answer Erin's Question",
+      "description": "Find Erin, take the question and answer it.",
       "difficulty": "easy",
       "activity": {
         "type": "trivia",
@@ -21,7 +21,7 @@
       "reward": {
         "ep": 3,
         "ppMin": 0,
-        "ppMax": 6
+        "ppMax": 8
       }
     }
   ]

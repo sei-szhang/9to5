@@ -11,26 +11,11 @@
       "lines": [
         {
           "id": "line-1",
-          "text": "Morning. I’m clearing my queue."
+          "text": "Hello!"
         },
         {
           "id": "line-2",
-          "text": "The break room has fresh supplies."
-        }
-      ]
-    },
-    {
-      "id": "driver-follow-up",
-      "personalityId": "driver",
-      "use": "follow-up",
-      "lines": [
-        {
-          "id": "line-1",
-          "text": "Fair. I’ll bring that option to the team."
-        },
-        {
-          "id": "line-2",
-          "text": "Thanks for walking me through your reasoning."
+          "text": "Nice to see you."
         }
       ]
     },
@@ -41,26 +26,64 @@
       "lines": [
         {
           "id": "line-1",
-          "text": "I’m going over the notes."
+          "text": "Hello!"
         },
         {
           "id": "line-2",
-          "text": "I’ll be here if you need a second look."
+          "text": "Nice to see you."
         }
       ]
     },
     {
-      "id": "auditor-follow-up",
-      "personalityId": "auditor",
+      "id": "driver-follow-up",
+      "personalityId": "driver",
       "use": "follow-up",
       "lines": [
         {
           "id": "line-1",
-          "text": "That gives me something concrete to weigh."
+          "text": "Thanks!"
         },
         {
           "id": "line-2",
-          "text": "I’ll make a note of the tradeoff."
+          "text": "Good to know."
+        }
+      ]
+    },
+    {
+      "id": "driver-greeting",
+      "personalityId": "driver",
+      "use": "greeting",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Morning! Let’s get things decided today."
+        },
+        {
+          "id": "line-2",
+          "text": "Hey there. Keeping things moving, as usual."
+        },
+        {
+          "id": "line-3",
+          "text": "Good to see you. Shout if anything stalls."
+        }
+      ]
+    },
+    {
+      "id": "keeper-greeting",
+      "personalityId": "keeper",
+      "use": "greeting",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Good morning. The sign-in sheet is by the door."
+        },
+        {
+          "id": "line-2",
+          "text": "Hello. Same desk, same hour, as it should be."
+        },
+        {
+          "id": "line-3",
+          "text": "Morning. Tell me if anything is out of place."
         }
       ]
     }

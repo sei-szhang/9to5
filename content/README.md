@@ -19,7 +19,7 @@ Bundled into `9to5.html` at build time (`tutorial/` and `story/`):
 | Tutorial folder         | What it is                                                                        |
 | ----------------------- | --------------------------------------------------------------------------------- |
 | `full-world-test/`   | "Full World Test": the synthetic world with Blueprint, Library, Manifest, GLBs and two scenarios (Alice, Bob) |
-| `test-*/` | "Tutorial: …" worlds, each holding only what one feature needs, all of it reachable from the first morning |
+| `tutorial-*/` | "Tutorial: …" worlds, each teaching one mechanic in one day with one simple objective |
 
 The Play and World Inspector lists filter by All, Tutorial, Story, Challenge and User, and start on Story.
 The folder decides which one a world is under.

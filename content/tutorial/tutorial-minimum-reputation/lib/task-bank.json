@@ -6,8 +6,8 @@
   "tasks": [
     {
       "id": "planning-check",
-      "title": "Planning Warm-Up",
-      "description": "Answer one question about Sprint Planning.",
+      "title": "Answer a Question",
+      "description": "Answer one question.",
       "difficulty": "easy",
       "activity": {
         "type": "trivia",
@@ -22,23 +22,6 @@
         "ep": 3,
         "ppMin": 0,
         "ppMax": 6
-      }
-    },
-    {
-      "id": "deliver-notebook",
-      "title": "Deliver the Handoff Notebook",
-      "description": "Collect a notebook from the supply shelf in your office and take it to Mira.",
-      "difficulty": "easy",
-      "activity": {
-        "type": "fetch",
-        "pickupKey": "notebook-source",
-        "recipientKey": "quality-contact",
-        "itemLabel": "Handoff notebook"
-      },
-      "reward": {
-        "ep": 4,
-        "ppMin": 0,
-        "ppMax": 12
       }
     }
   ]

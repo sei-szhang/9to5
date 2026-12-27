@@ -183,6 +183,11 @@
     }
   ],
   "roomBindings": [],
-  "personBindings": [],
+  "personBindings": [
+    {
+      "key": "hello-contact",
+      "npcId": "colette-upstairs"
+    }
+  ],
   "objectBindings": []
 }

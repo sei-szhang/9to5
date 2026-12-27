@@ -3,6 +3,13 @@
   "version": 1,
   "simplename": "Events",
   "id": "tutorial-characters-schedule-bank",
-  "emails": [],
+  "emails": [
+    {
+      "id": "welcome",
+      "sender": "Office coordinator",
+      "subject": "One question",
+      "body": "Open your character sheet, then answer this."
+    }
+  ],
   "meetings": []
 }

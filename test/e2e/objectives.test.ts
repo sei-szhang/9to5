@@ -2,17 +2,17 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadPackage, type World } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
-import { longer } from "../helpers/test-world";
+import { fixtureAsset, longer } from "../helpers/test-world";
 
-const DIR = "content/tutorial/tutorial-objectives/";
+const DIR = "test/fixtures/worlds/objectives/";
 const [MON, TUE] = [0, 1];
 
 function load(scenarioId: string): World {
   const loaded = loadPackage(
     (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
-    "tutorial-objectives.world",
+    "objectives.world",
     {
-      asset: (p) => new Uint8Array(readFileSync(DIR + p)),
+      asset: fixtureAsset("objectives"),
       now: "2000-01-01T00:00:00.000Z",
       appVersion: "test",
       scenarioId,
@@ -118,10 +118,10 @@ describe("Tutorial: Objectives (SCR-531)", () => {
 
   it("leaves a world without objectives as it was", () => {
     const load = loadPackage(
-      (n) => JSON.parse(readFileSync(`content/tutorial/tutorial-epics/${n}`, "utf8")) as unknown,
-      "tutorial-epics.world",
+      (n) => JSON.parse(readFileSync(`test/fixtures/worlds/epics/${n}`, "utf8")) as unknown,
+      "epics.world",
       {
-        asset: (p) => new Uint8Array(readFileSync(`content/tutorial/tutorial-epics/${p}`)),
+        asset: fixtureAsset("epics"),
         now: "2000-01-01T00:00:00.000Z",
         appVersion: "test",
       },

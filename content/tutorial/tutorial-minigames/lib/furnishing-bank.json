@@ -130,6 +130,156 @@
         2.8,
         1.1
       ]
+    },
+    {
+      "id": "game-sudoku",
+      "label": "Sudoku board",
+      "kind": "furniture",
+      "sizeM": [
+        0.9,
+        0.45
+      ],
+      "solid": true,
+      "modelKey": "game-sudoku",
+      "interactionOffsetM": [
+        0,
+        0.8
+      ]
+    },
+    {
+      "id": "game-inbox-sort",
+      "label": "Mail trays",
+      "kind": "furniture",
+      "sizeM": [
+        0.9,
+        0.55
+      ],
+      "solid": true,
+      "modelKey": "game-inbox-sort",
+      "interactionOffsetM": [
+        0,
+        0.8
+      ]
+    },
+    {
+      "id": "game-cable-connect",
+      "label": "Server rack",
+      "kind": "furniture",
+      "sizeM": [
+        0.75,
+        0.48
+      ],
+      "solid": true,
+      "modelKey": "game-cable-connect",
+      "interactionOffsetM": [
+        0,
+        0.8
+      ]
+    },
+    {
+      "id": "game-stapler-timing",
+      "label": "Giant stapler",
+      "kind": "furniture",
+      "sizeM": [
+        0.68,
+        0.68
+      ],
+      "solid": true,
+      "modelKey": "game-stapler-timing",
+      "interactionOffsetM": [
+        0,
+        0.8
+      ]
+    },
+    {
+      "id": "game-spreadsheet-sum",
+      "label": "Calculator stand",
+      "kind": "furniture",
+      "sizeM": [
+        0.7,
+        0.55
+      ],
+      "solid": true,
+      "modelKey": "game-spreadsheet-sum",
+      "interactionOffsetM": [
+        0,
+        0.8
+      ]
+    },
+    {
+      "id": "game-meeting-memory",
+      "label": "Photo board",
+      "kind": "furniture",
+      "sizeM": [
+        0.9,
+        0.45
+      ],
+      "solid": true,
+      "modelKey": "game-meeting-memory",
+      "interactionOffsetM": [
+        0,
+        0.8
+      ]
+    },
+    {
+      "id": "game-copier-jam",
+      "label": "Jammed copier",
+      "kind": "furniture",
+      "sizeM": [
+        0.76,
+        0.8
+      ],
+      "solid": true,
+      "modelKey": "game-copier-jam",
+      "interactionOffsetM": [
+        0,
+        0.8
+      ]
+    },
+    {
+      "id": "game-coffee-run",
+      "label": "Coffee station",
+      "kind": "furniture",
+      "sizeM": [
+        0.8,
+        0.55
+      ],
+      "solid": true,
+      "modelKey": "game-coffee-run",
+      "interactionOffsetM": [
+        0,
+        0.8
+      ]
+    },
+    {
+      "id": "game-spot-the-typo",
+      "label": "Typewriter",
+      "kind": "furniture",
+      "sizeM": [
+        0.75,
+        0.55
+      ],
+      "solid": true,
+      "modelKey": "game-spot-the-typo",
+      "interactionOffsetM": [
+        0,
+        0.8
+      ]
+    },
+    {
+      "id": "game-calendar-tetris",
+      "label": "Wall planner",
+      "kind": "furniture",
+      "sizeM": [
+        0.9,
+        0.45
+      ],
+      "solid": true,
+      "modelKey": "game-calendar-tetris",
+      "interactionOffsetM": [
+        0,
+        0.8
+      ]
     }
   ]
 }

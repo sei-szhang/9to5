@@ -57,11 +57,7 @@
       "ambientPoolId": "review-ambient",
       "days": [
         {
-          "day": "mon",
-          "offer": {
-            "type": "conversation",
-            "ep": 2
-          }
+          "day": "mon"
         }
       ]
     },

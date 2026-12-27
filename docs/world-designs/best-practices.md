@@ -455,3 +455,6 @@ Four floors of angled rooms, one of them a ring, all three weeks extreme
   pairs and not others. Swap the pair, not the perks.
 - **Set social goals from the worst of 25 seeds, not a few.** With three or four sources of a
   capital, one seed in a hundred stays near zero. Read each day's lowest value before choosing.
+- The "sign-off" task path is too harsh for an extreme week: it halved idle time and pass rates.
+  Keep tasks free there, or retune every goal for it.
+- `tint` only colors models copied from Topple; a world with all its own models does not need it.

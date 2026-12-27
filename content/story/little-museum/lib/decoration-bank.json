@@ -1,0 +1,62 @@
+{
+ "format": "9to5-decoration-bank",
+ "version": 2,
+ "simplename": "Decor",
+ "id": "little-museum-decoration-bank",
+ "presets": [
+  {
+   "id": "paper",
+   "label": "Front desk: cream",
+   "floorColor": "#C9B48A",
+   "wallColor": "#F6EDD8"
+  },
+  {
+   "id": "cafe",
+   "label": "Cafe: rose paper",
+   "floorColor": "#B98252",
+   "wallColor": "#F2D9CE"
+  },
+  {
+   "id": "bone",
+   "label": "Dinosaur hall: moss",
+   "floorColor": "#8F7A55",
+   "wallColor": "#D9E2C8"
+  },
+  {
+   "id": "clock",
+   "label": "Clock room: walnut",
+   "floorColor": "#7A5638",
+   "wallColor": "#EBDDBE"
+  },
+  {
+   "id": "sea",
+   "label": "Sea gallery: blue card",
+   "floorColor": "#6E8C93",
+   "wallColor": "#CFE3E4"
+  },
+  {
+   "id": "hall",
+   "label": "Great hall: gold card",
+   "floorColor": "#A07C4C",
+   "wallColor": "#F3E3B8"
+  },
+  {
+   "id": "workshop",
+   "label": "Workshop: kraft",
+   "floorColor": "#9C8A6C",
+   "wallColor": "#E4D3B2"
+  },
+  {
+   "id": "office",
+   "label": "Office: grey blue",
+   "floorColor": "#8F6A48",
+   "wallColor": "#DCDFE8"
+  },
+  {
+   "id": "dock",
+   "label": "Loading dock: pine",
+   "floorColor": "#A39B8B",
+   "wallColor": "#E3E0D2"
+  }
+ ]
+}

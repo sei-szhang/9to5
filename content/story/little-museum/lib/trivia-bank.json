@@ -1,0 +1,2066 @@
+{
+ "format": "9to5-trivia-bank",
+ "version": 1,
+ "simplename": "Trivia",
+ "id": "little-museum-trivia-bank",
+ "categories": [
+  {
+   "id": "little-museum",
+   "label": "The Little Museum",
+   "subcategories": [
+    {
+     "id": "week",
+     "label": "This week"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "d-plaque-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "easy",
+   "question": "What does a plaque tell a visitor?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "What it is, how old and who gave it"
+    },
+    {
+     "id": "b",
+     "text": "How they should feel"
+    },
+    {
+     "id": "c",
+     "text": "What it cost"
+    },
+    {
+     "id": "d",
+     "text": "Who broke it"
+    },
+    {
+     "id": "e",
+     "text": "Where to buy one"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Dr. Amsel's note: what it is, how old, who gave it."
+  },
+  {
+   "id": "d-plaque-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "easy",
+   "question": "Which crate holds the skull?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Crate C"
+    },
+    {
+     "id": "b",
+     "text": "Crate A"
+    },
+    {
+     "id": "c",
+     "text": "Crate B"
+    },
+    {
+     "id": "d",
+     "text": "Crate K"
+    },
+    {
+     "id": "e",
+     "text": "Crate D"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Crate A holds the skull."
+  },
+  {
+   "id": "d-diary-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "easy",
+   "question": "Where was the dinosaur found?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The harbor"
+    },
+    {
+     "id": "b",
+     "text": "A farm cellar"
+    },
+    {
+     "id": "c",
+     "text": "The Larch Quarry"
+    },
+    {
+     "id": "d",
+     "text": "The old mill"
+    },
+    {
+     "id": "e",
+     "text": "The church yard"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Bruno's note: the Larch Quarry, 1931."
+  },
+  {
+   "id": "d-diary-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "easy",
+   "question": "Which bone did Miss Halloran find first?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A leg"
+    },
+    {
+     "id": "b",
+     "text": "A foot bone"
+    },
+    {
+     "id": "c",
+     "text": "The skull"
+    },
+    {
+     "id": "d",
+     "text": "A rib"
+    },
+    {
+     "id": "e",
+     "text": "A tail bone"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "A leg came first."
+  },
+  {
+   "id": "d-diary-q3",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "easy",
+   "question": "Where did Miss Halloran keep the sandwiches?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "In a tin"
+    },
+    {
+     "id": "b",
+     "text": "In a sock"
+    },
+    {
+     "id": "c",
+     "text": "In a hat"
+    },
+    {
+     "id": "d",
+     "text": "In the crate"
+    },
+    {
+     "id": "e",
+     "text": "In a boot"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "In a hat, to keep them dry."
+  },
+  {
+   "id": "d-whose-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "easy",
+   "question": "What animal is the odd bone from?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A horse"
+    },
+    {
+     "id": "b",
+     "text": "A sea turtle"
+    },
+    {
+     "id": "c",
+     "text": "Another dinosaur"
+    },
+    {
+     "id": "d",
+     "text": "A very large bird"
+    },
+    {
+     "id": "e",
+     "text": "A whale"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Miss Halloran packed a sea turtle's shell plate by mistake."
+  },
+  {
+   "id": "d-whose-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "easy",
+   "question": "What does the odd bone look like?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Flat, wide and ridged"
+    },
+    {
+     "id": "b",
+     "text": "Long and thin"
+    },
+    {
+     "id": "c",
+     "text": "Round as a ball"
+    },
+    {
+     "id": "d",
+     "text": "Smooth and hollow"
+    },
+    {
+     "id": "e",
+     "text": "Curved like a horn"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Dr. Amsel's note: flat, wide, ridged."
+  },
+  {
+   "id": "d-nameplaque-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "easy",
+   "question": "What goes on a plaque?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A poem"
+    },
+    {
+     "id": "b",
+     "text": "A joke"
+    },
+    {
+     "id": "c",
+     "text": "The price"
+    },
+    {
+     "id": "d",
+     "text": "Only the name"
+    },
+    {
+     "id": "e",
+     "text": "What it is, how old and who gave it"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "The museum's rule for plaques."
+  },
+  {
+   "id": "d-nameplaque-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "easy",
+   "question": "When was the dinosaur found?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "1974"
+    },
+    {
+     "id": "b",
+     "text": "1911"
+    },
+    {
+     "id": "c",
+     "text": "1958"
+    },
+    {
+     "id": "d",
+     "text": "1931"
+    },
+    {
+     "id": "e",
+     "text": "1890"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "In 1931, in the Larch Quarry."
+  },
+  {
+   "id": "d-fish-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "easy",
+   "question": "What can the gurnard do with its fins?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Sing"
+    },
+    {
+     "id": "b",
+     "text": "Walk"
+    },
+    {
+     "id": "c",
+     "text": "Fly"
+    },
+    {
+     "id": "d",
+     "text": "Dig a burrow"
+    },
+    {
+     "id": "e",
+     "text": "Whistle"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Gilly's notes: the gurnard walks on its fins."
+  },
+  {
+   "id": "d-fish-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "easy",
+   "question": "What is the sunfish fond of doing?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Flying fish style leaps"
+    },
+    {
+     "id": "b",
+     "text": "Hiding in caves"
+    },
+    {
+     "id": "c",
+     "text": "Jumping ashore"
+    },
+    {
+     "id": "d",
+     "text": "Sleeping in mud"
+    },
+    {
+     "id": "e",
+     "text": "Lying on its side at the top"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Gilly's notes on the sunfish."
+  },
+  {
+   "id": "naming-quiz-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "easy",
+   "question": "What name did the children choose?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Dot"
+    },
+    {
+     "id": "b",
+     "text": "Halloran"
+    },
+    {
+     "id": "c",
+     "text": "Bert"
+    },
+    {
+     "id": "d",
+     "text": "Professor Longneck"
+    },
+    {
+     "id": "e",
+     "text": "Larch"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Gilly said the children's name is Dot."
+  },
+  {
+   "id": "naming-quiz-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "easy",
+   "question": "Which name was Dov using?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Longneck"
+    },
+    {
+     "id": "b",
+     "text": "Bert"
+    },
+    {
+     "id": "c",
+     "text": "Halloran"
+    },
+    {
+     "id": "d",
+     "text": "Dot"
+    },
+    {
+     "id": "e",
+     "text": "Spot"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Dov had been calling it Bert."
+  },
+  {
+   "id": "d-story-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "easy",
+   "question": "How many crates did the dinosaur come in?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Four"
+    },
+    {
+     "id": "b",
+     "text": "Nine"
+    },
+    {
+     "id": "c",
+     "text": "Seven"
+    },
+    {
+     "id": "d",
+     "text": "Twenty"
+    },
+    {
+     "id": "e",
+     "text": "Eleven"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Eleven crates."
+  },
+  {
+   "id": "d-story-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "easy",
+   "question": "What did the odd bone turn out to be?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A stone"
+    },
+    {
+     "id": "b",
+     "text": "A claw"
+    },
+    {
+     "id": "c",
+     "text": "A second skull"
+    },
+    {
+     "id": "d",
+     "text": "A turtle's plate"
+    },
+    {
+     "id": "e",
+     "text": "A broken crate"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "A sea turtle's shell plate."
+  },
+  {
+   "id": "d-sound-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "easy",
+   "question": "Dov heard a tapping in the sea room. Where was the window that rattled, by Dov's note?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "At the cafe"
+    },
+    {
+     "id": "b",
+     "text": "Behind the whale jaw"
+    },
+    {
+     "id": "c",
+     "text": "In the workshop"
+    },
+    {
+     "id": "d",
+     "text": "In the office"
+    },
+    {
+     "id": "e",
+     "text": "In the clock room"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Dov's note: it rattles behind the whale jaw."
+  },
+  {
+   "id": "d-sound-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "easy",
+   "question": "What did Dov use to stop it?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A scone"
+    },
+    {
+     "id": "b",
+     "text": "Tape"
+    },
+    {
+     "id": "c",
+     "text": "A label"
+    },
+    {
+     "id": "d",
+     "text": "A folded ticket stub"
+    },
+    {
+     "id": "e",
+     "text": "A bone"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "A folded ticket stub, wedged in the frame."
+  },
+  {
+   "id": "b-check-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What must a condition report carry?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Two signatures"
+    },
+    {
+     "id": "b",
+     "text": "A photograph of the driver"
+    },
+    {
+     "id": "c",
+     "text": "A price tag"
+    },
+    {
+     "id": "d",
+     "text": "The driver's shoe size"
+    },
+    {
+     "id": "e",
+     "text": "A stamp from the mayor"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Eira's note: two signatures."
+  },
+  {
+   "id": "b-check-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Which lender's loan arrives at 13:00?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Ashby"
+    },
+    {
+     "id": "b",
+     "text": "Thorne"
+    },
+    {
+     "id": "c",
+     "text": "Pennock"
+    },
+    {
+     "id": "d",
+     "text": "Lindmere"
+    },
+    {
+     "id": "e",
+     "text": "Calloway"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Calloway, the portrait, 13:00."
+  },
+  {
+   "id": "b-check-q3",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "When is Thorne's drum due?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "15:00"
+    },
+    {
+     "id": "b",
+     "text": "14:00"
+    },
+    {
+     "id": "c",
+     "text": "9:30"
+    },
+    {
+     "id": "d",
+     "text": "13:00"
+    },
+    {
+     "id": "e",
+     "text": "11:00"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Thorne: 15:00."
+  },
+  {
+   "id": "b-delivery-quiz-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What did Eira say about signatures?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Signatures are optional"
+    },
+    {
+     "id": "b",
+     "text": "Drivers sign for us"
+    },
+    {
+     "id": "c",
+     "text": "One is plenty"
+    },
+    {
+     "id": "d",
+     "text": "No signature, no shelf"
+    },
+    {
+     "id": "e",
+     "text": "Sign later"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Eira: no signature, no shelf."
+  },
+  {
+   "id": "b-delivery-quiz-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What does every driver get?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A torch"
+    },
+    {
+     "id": "b",
+     "text": "A map"
+    },
+    {
+     "id": "c",
+     "text": "A scone"
+    },
+    {
+     "id": "d",
+     "text": "A badge"
+    },
+    {
+     "id": "e",
+     "text": "A poster"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Celeste promised scones."
+  },
+  {
+   "id": "b-sun-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Which loan must never sit in direct sun?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Ashby's silver"
+    },
+    {
+     "id": "b",
+     "text": "Lindmere's urn's lid"
+    },
+    {
+     "id": "c",
+     "text": "Lindmere's urn"
+    },
+    {
+     "id": "d",
+     "text": "Thorne's drum"
+    },
+    {
+     "id": "e",
+     "text": "Calloway's portrait"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Dr. Amsel: nothing from Calloway's sees direct sun."
+  },
+  {
+   "id": "b-sun-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What do you do if a seal is broken?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Glue the seal"
+    },
+    {
+     "id": "b",
+     "text": "Wait a week"
+    },
+    {
+     "id": "c",
+     "text": "Send it back at once"
+    },
+    {
+     "id": "d",
+     "text": "Call the lender before opening"
+    },
+    {
+     "id": "e",
+     "text": "Open it quietly"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Call the lender first."
+  },
+  {
+   "id": "b-sun-q3",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What color is a crate's seal?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Blue"
+    },
+    {
+     "id": "b",
+     "text": "Gold"
+    },
+    {
+     "id": "c",
+     "text": "Green"
+    },
+    {
+     "id": "d",
+     "text": "Red"
+    },
+    {
+     "id": "e",
+     "text": "Black"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Red wax."
+  },
+  {
+   "id": "b-call-quiz-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What did Pennock ask about?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The middle of the hall"
+    },
+    {
+     "id": "b",
+     "text": "Whether the clock was wound"
+    },
+    {
+     "id": "c",
+     "text": "Parking"
+    },
+    {
+     "id": "d",
+     "text": "Curtains"
+    },
+    {
+     "id": "e",
+     "text": "The scones"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Celeste said so."
+  },
+  {
+   "id": "b-call-quiz-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "How many turns did Dov give the clock?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Eight"
+    },
+    {
+     "id": "b",
+     "text": "Twenty"
+    },
+    {
+     "id": "c",
+     "text": "Two"
+    },
+    {
+     "id": "d",
+     "text": "None"
+    },
+    {
+     "id": "e",
+     "text": "One"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Eight turns."
+  },
+  {
+   "id": "b-rules-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What goes on for every loaned object?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A price tag"
+    },
+    {
+     "id": "b",
+     "text": "A blanket"
+    },
+    {
+     "id": "c",
+     "text": "Gloves"
+    },
+    {
+     "id": "d",
+     "text": "A spotlight"
+    },
+    {
+     "id": "e",
+     "text": "A ribbon"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Gloves on for every loan."
+  },
+  {
+   "id": "b-rules-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What is the case temperature?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "5 to 8 degrees"
+    },
+    {
+     "id": "b",
+     "text": "Any, if it is dry"
+    },
+    {
+     "id": "c",
+     "text": "25 to 30 degrees"
+    },
+    {
+     "id": "d",
+     "text": "18 to 20 degrees"
+    },
+    {
+     "id": "e",
+     "text": "Below freezing"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "18 to 20 degrees."
+  },
+  {
+   "id": "b-rules-q3",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What is written down with every move?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The visitor count"
+    },
+    {
+     "id": "b",
+     "text": "The weather"
+    },
+    {
+     "id": "c",
+     "text": "The price"
+    },
+    {
+     "id": "d",
+     "text": "The time"
+    },
+    {
+     "id": "e",
+     "text": "The cafe order"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Eira's rule four."
+  },
+  {
+   "id": "b-signature-quiz-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Whose form is unsigned?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Calloway's"
+    },
+    {
+     "id": "b",
+     "text": "Thorne's"
+    },
+    {
+     "id": "c",
+     "text": "Ashby's"
+    },
+    {
+     "id": "d",
+     "text": "Lindmere's"
+    },
+    {
+     "id": "e",
+     "text": "Pennock's"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Celeste: Lindmere's form."
+  },
+  {
+   "id": "b-signature-quiz-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What did Fitch have both hands on?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A cake"
+    },
+    {
+     "id": "b",
+     "text": "A ladder"
+    },
+    {
+     "id": "c",
+     "text": "A pen"
+    },
+    {
+     "id": "d",
+     "text": "The vase"
+    },
+    {
+     "id": "e",
+     "text": "The urn"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "A ladder."
+  },
+  {
+   "id": "b-inspect-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Where is the fire exit?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Through the cafe window"
+    },
+    {
+     "id": "b",
+     "text": "Behind the whale"
+    },
+    {
+     "id": "c",
+     "text": "Beside the front desk"
+    },
+    {
+     "id": "d",
+     "text": "In the workshop"
+    },
+    {
+     "id": "e",
+     "text": "Past the loading dock"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Beside the front desk."
+  },
+  {
+   "id": "b-inspect-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "How often are the cases checked?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Twice a year"
+    },
+    {
+     "id": "b",
+     "text": "Twice a day"
+    },
+    {
+     "id": "c",
+     "text": "Every hour"
+    },
+    {
+     "id": "d",
+     "text": "Once a year"
+    },
+    {
+     "id": "e",
+     "text": "Once a week"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Twice a day."
+  },
+  {
+   "id": "b-inspect-q3",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Who holds the case key this week?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The visitors"
+    },
+    {
+     "id": "b",
+     "text": "The night guard"
+    },
+    {
+     "id": "c",
+     "text": "The lender"
+    },
+    {
+     "id": "d",
+     "text": "The registrar"
+    },
+    {
+     "id": "e",
+     "text": "The cafe"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "The registrar, you."
+  },
+  {
+   "id": "b-spot-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Mr. Vickery wants a spot with two things. Which, by his note?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A clock and a mirror"
+    },
+    {
+     "id": "b",
+     "text": "A lamp and a chair"
+    },
+    {
+     "id": "c",
+     "text": "A plant and a rug"
+    },
+    {
+     "id": "d",
+     "text": "A bell and a bench"
+    },
+    {
+     "id": "e",
+     "text": "A window and a rope"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Vickery asked for a window and a rope."
+  },
+  {
+   "id": "b-spot-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Which spot has no window, by Celeste's note?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The front desk"
+    },
+    {
+     "id": "b",
+     "text": "The whale's side"
+    },
+    {
+     "id": "c",
+     "text": "The clock room's inner corner"
+    },
+    {
+     "id": "d",
+     "text": "The cafe"
+    },
+    {
+     "id": "e",
+     "text": "The great hall"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Celeste's note: the clock room corner has no window."
+  },
+  {
+   "id": "inspection-quiz-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Which object did Mr. Vickery praise?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The carriage clock"
+    },
+    {
+     "id": "b",
+     "text": "The silver ship"
+    },
+    {
+     "id": "c",
+     "text": "The drum"
+    },
+    {
+     "id": "d",
+     "text": "The tall clock"
+    },
+    {
+     "id": "e",
+     "text": "The mill lamp"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Ashby's silver ship."
+  },
+  {
+   "id": "inspection-quiz-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What is the mill lamp known for, by Gilly?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Lighting the first night shift"
+    },
+    {
+     "id": "b",
+     "text": "Being made of silver"
+    },
+    {
+     "id": "c",
+     "text": "Arriving at 15:00"
+    },
+    {
+     "id": "d",
+     "text": "Sailing round the world"
+    },
+    {
+     "id": "e",
+     "text": "Being the oldest drum"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "It lit the town's first night shift."
+  },
+  {
+   "id": "b-opening-quiz-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "When are the cases locked?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "At noon"
+    },
+    {
+     "id": "b",
+     "text": "At six"
+    },
+    {
+     "id": "c",
+     "text": "At five"
+    },
+    {
+     "id": "d",
+     "text": "Never"
+    },
+    {
+     "id": "e",
+     "text": "At four"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Dr. Amsel: four."
+  },
+  {
+   "id": "b-opening-quiz-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Who takes the night?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Fitch"
+    },
+    {
+     "id": "b",
+     "text": "Dov"
+    },
+    {
+     "id": "c",
+     "text": "Celeste"
+    },
+    {
+     "id": "d",
+     "text": "Bruno"
+    },
+    {
+     "id": "e",
+     "text": "Eira"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Dov said so."
+  },
+  {
+   "id": "s-whale-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What does the whale jaw's label say at the moment?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Portrait of a Gentleman"
+    },
+    {
+     "id": "b",
+     "text": "Mill Lamp"
+    },
+    {
+     "id": "c",
+     "text": "Tall Clock"
+    },
+    {
+     "id": "d",
+     "text": "Founder's Vase"
+    },
+    {
+     "id": "e",
+     "text": "Gurnard"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Eira's note: the jaw carries Portrait of a Gentleman."
+  },
+  {
+   "id": "s-whale-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Which label is on the clock?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Whale Jaw"
+    },
+    {
+     "id": "b",
+     "text": "Silver Ship"
+    },
+    {
+     "id": "c",
+     "text": "Gurnard"
+    },
+    {
+     "id": "d",
+     "text": "Silver Ship"
+    },
+    {
+     "id": "e",
+     "text": "Portrait"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "The clock carries Gurnard."
+  },
+  {
+   "id": "s-shuffle-quiz-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "How many labels are there?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Forty-one"
+    },
+    {
+     "id": "b",
+     "text": "Four"
+    },
+    {
+     "id": "c",
+     "text": "Fourteen"
+    },
+    {
+     "id": "d",
+     "text": "Forty"
+    },
+    {
+     "id": "e",
+     "text": "A hundred"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Eira counted forty-one."
+  },
+  {
+   "id": "s-shuffle-quiz-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "When does a label go back?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "After the cafe closes"
+    },
+    {
+     "id": "b",
+     "text": "On Friday"
+    },
+    {
+     "id": "c",
+     "text": "When two people agree"
+    },
+    {
+     "id": "d",
+     "text": "When Fitch says"
+    },
+    {
+     "id": "e",
+     "text": "At once"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Dr. Amsel's rule."
+  },
+  {
+   "id": "s-date-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "When was the museum founded?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "1958"
+    },
+    {
+     "id": "b",
+     "text": "1927"
+    },
+    {
+     "id": "c",
+     "text": "1802"
+    },
+    {
+     "id": "d",
+     "text": "1890"
+    },
+    {
+     "id": "e",
+     "text": "1911"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Founded by Penrose in 1911."
+  },
+  {
+   "id": "s-date-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What was made in 1802?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The vase"
+    },
+    {
+     "id": "b",
+     "text": "The gurnard"
+    },
+    {
+     "id": "c",
+     "text": "The tall clock"
+    },
+    {
+     "id": "d",
+     "text": "The silver cup"
+    },
+    {
+     "id": "e",
+     "text": "The portrait"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "The tall clock."
+  },
+  {
+   "id": "s-date-q3",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "When was the gurnard stuffed?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "1974"
+    },
+    {
+     "id": "b",
+     "text": "1890"
+    },
+    {
+     "id": "c",
+     "text": "1911"
+    },
+    {
+     "id": "d",
+     "text": "1927"
+    },
+    {
+     "id": "e",
+     "text": "1802"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "1927."
+  },
+  {
+   "id": "s-school-quiz-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Where does Gilly want the children to start?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "At the vase"
+    },
+    {
+     "id": "b",
+     "text": "In the dock"
+    },
+    {
+     "id": "c",
+     "text": "In the office"
+    },
+    {
+     "id": "d",
+     "text": "At the clock"
+    },
+    {
+     "id": "e",
+     "text": "At the gurnard"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "The gurnard is their size."
+  },
+  {
+   "id": "s-school-quiz-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What is not allowed in the galleries?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Snacks"
+    },
+    {
+     "id": "b",
+     "text": "Shoes"
+    },
+    {
+     "id": "c",
+     "text": "Drawing"
+    },
+    {
+     "id": "d",
+     "text": "Questions"
+    },
+    {
+     "id": "e",
+     "text": "Coats"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Celeste: no snacks."
+  },
+  {
+   "id": "s-photo-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What two letters are under the vase?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "N and A"
+    },
+    {
+     "id": "b",
+     "text": "H and M"
+    },
+    {
+     "id": "c",
+     "text": "B and R"
+    },
+    {
+     "id": "d",
+     "text": "A and P"
+    },
+    {
+     "id": "e",
+     "text": "P and N"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Dr. Amsel: N and A."
+  },
+  {
+   "id": "s-photo-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Who was Nan Ashdown?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The first director"
+    },
+    {
+     "id": "b",
+     "text": "The cafe owner"
+    },
+    {
+     "id": "c",
+     "text": "A donor's daughter"
+    },
+    {
+     "id": "d",
+     "text": "A night guard"
+    },
+    {
+     "id": "e",
+     "text": "The town potter"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Dov's note: the town potter in 1911."
+  },
+  {
+   "id": "s-letters-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "In the founder's letter, what did he ask Nan to make?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A clock"
+    },
+    {
+     "id": "b",
+     "text": "A copy of a court vase"
+    },
+    {
+     "id": "c",
+     "text": "A painted sign"
+    },
+    {
+     "id": "d",
+     "text": "A teapot"
+    },
+    {
+     "id": "e",
+     "text": "A bust of himself"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "The letter asks for a copy of a court vase."
+  },
+  {
+   "id": "s-letters-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What did he pay, by the letter?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A sack of flour"
+    },
+    {
+     "id": "b",
+     "text": "A hundred pounds"
+    },
+    {
+     "id": "c",
+     "text": "Three pounds"
+    },
+    {
+     "id": "d",
+     "text": "Nothing"
+    },
+    {
+     "id": "e",
+     "text": "Twelve shillings"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Three pounds."
+  },
+  {
+   "id": "s-ledger-quiz-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What does the ledger call the gift?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "One teapot"
+    },
+    {
+     "id": "b",
+     "text": "A court vase"
+    },
+    {
+     "id": "c",
+     "text": "A silver cup"
+    },
+    {
+     "id": "d",
+     "text": "A clock"
+    },
+    {
+     "id": "e",
+     "text": "One vase, blue"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Bruno read it out."
+  },
+  {
+   "id": "s-ledger-quiz-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What is missing from the entry, Eira says?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The year"
+    },
+    {
+     "id": "b",
+     "text": "The maker"
+    },
+    {
+     "id": "c",
+     "text": "The page"
+    },
+    {
+     "id": "d",
+     "text": "The giver"
+    },
+    {
+     "id": "e",
+     "text": "The date"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "No maker."
+  },
+  {
+   "id": "s-marks-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What is the true court mark?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A crane in a square"
+    },
+    {
+     "id": "b",
+     "text": "A leaf"
+    },
+    {
+     "id": "c",
+     "text": "A horseshoe"
+    },
+    {
+     "id": "d",
+     "text": "Two letters, N and A"
+    },
+    {
+     "id": "e",
+     "text": "A star"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Bruno: a crane in a square."
+  },
+  {
+   "id": "s-marks-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What did Bruno say about weight?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A court vase is hollow"
+    },
+    {
+     "id": "b",
+     "text": "They weigh the same"
+    },
+    {
+     "id": "c",
+     "text": "Weight tells nothing"
+    },
+    {
+     "id": "d",
+     "text": "A court vase weighs more"
+    },
+    {
+     "id": "e",
+     "text": "A court vase weighs less"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "A court vase weighs more."
+  },
+  {
+   "id": "s-checkstory-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "In Dov's story, what did the goose do?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Sat on the founder's hat"
+    },
+    {
+     "id": "b",
+     "text": "Ate the receipt"
+    },
+    {
+     "id": "c",
+     "text": "Swam in the fountain"
+    },
+    {
+     "id": "d",
+     "text": "Flew through the window"
+    },
+    {
+     "id": "e",
+     "text": "Chased the director"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Dov's note: the goose sat on the hat."
+  },
+  {
+   "id": "s-checkstory-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "When did Dov say it happened?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "1927"
+    },
+    {
+     "id": "b",
+     "text": "1913"
+    },
+    {
+     "id": "c",
+     "text": "1931"
+    },
+    {
+     "id": "d",
+     "text": "1958"
+    },
+    {
+     "id": "e",
+     "text": "1911"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Dov dates it 1913."
+  },
+  {
+   "id": "vase-quiz-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Who worried about the biggest donor?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Dov"
+    },
+    {
+     "id": "b",
+     "text": "Eira"
+    },
+    {
+     "id": "c",
+     "text": "Celeste"
+    },
+    {
+     "id": "d",
+     "text": "Gilly"
+    },
+    {
+     "id": "e",
+     "text": "Bruno"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Celeste raised the donor."
+  },
+  {
+   "id": "vase-quiz-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What did Dov say about Nan?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "She was never paid"
+    },
+    {
+     "id": "b",
+     "text": "She moved away"
+    },
+    {
+     "id": "c",
+     "text": "He never met her"
+    },
+    {
+     "id": "d",
+     "text": "She would have liked to be on a label"
+    },
+    {
+     "id": "e",
+     "text": "She hated vases"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Dov said so."
+  },
+  {
+   "id": "s-visitor-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "A visitor asks if the gurnard is real. What do you say?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Only on Sundays"
+    },
+    {
+     "id": "b",
+     "text": "Yes, real skin, stuffed in 1927"
+    },
+    {
+     "id": "c",
+     "text": "It is a toy"
+    },
+    {
+     "id": "d",
+     "text": "Nobody knows"
+    },
+    {
+     "id": "e",
+     "text": "No, it is wax"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Gilly's note: real skin, stuffed in 1927."
+  },
+  {
+   "id": "s-visitor-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Who made the vase?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Miss Halloran"
+    },
+    {
+     "id": "b",
+     "text": "Bruno"
+    },
+    {
+     "id": "c",
+     "text": "Augustus Penrose"
+    },
+    {
+     "id": "d",
+     "text": "The court potters"
+    },
+    {
+     "id": "e",
+     "text": "Nan Ashdown"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Nan Ashdown, the town potter."
+  },
+  {
+   "id": "s-rehearsal-quiz-q1",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Which exhibit comes last?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The clock"
+    },
+    {
+     "id": "b",
+     "text": "The whale"
+    },
+    {
+     "id": "c",
+     "text": "The skeleton"
+    },
+    {
+     "id": "d",
+     "text": "The gurnard"
+    },
+    {
+     "id": "e",
+     "text": "The vase"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Dr. Amsel: the vase last."
+  },
+  {
+   "id": "s-rehearsal-quiz-q2",
+   "categoryId": "little-museum",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What should the tour guide mind?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The crates"
+    },
+    {
+     "id": "b",
+     "text": "The cafe door"
+    },
+    {
+     "id": "c",
+     "text": "The whale's jaw"
+    },
+    {
+     "id": "d",
+     "text": "The third floorboard"
+    },
+    {
+     "id": "e",
+     "text": "The first stair"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Dov's warning."
+  }
+ ]
+}

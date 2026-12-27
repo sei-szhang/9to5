@@ -1,0 +1,920 @@
+{
+ "format": "9to5-schedule-bank",
+ "version": 1,
+ "simplename": "Events",
+ "id": "little-museum-schedule-bank",
+ "emails": [
+  {
+   "id": "mail-d-meet-dov",
+   "sender": "Dr. Amsel",
+   "subject": "Welcome, curator",
+   "body": "Before you lift anything, meet Dov at the front desk. Dov knows every story in the building and about half of them are true."
+  },
+  {
+   "id": "mail-d-skull",
+   "sender": "Eira",
+   "subject": "Crate A, signed for",
+   "body": "Crate A is in, at the loading dock, and I have signed it. Fitch wants the skull in the great hall. Do not stack anything on it."
+  },
+  {
+   "id": "mail-d-plaque",
+   "sender": "Dr. Amsel",
+   "subject": "A small test",
+   "body": "Read my note about the crates and the plaques, then answer. Only two questions."
+  },
+  {
+   "id": "dinosaur-room-mon-news-0",
+   "sender": "Dr. Amsel",
+   "subject": "The crates, and one rule",
+   "body": "Eleven crates. Crate A holds the skull, crate B the legs, the rest the ribs and tail. One rule: nothing goes on a shelf without a label, and a label is called a plaque here when a visitor reads it.\n\nA plaque says what a thing is, how old it is and who gave it. It does not say how to feel about it."
+  },
+  {
+   "id": "mail-d-clock",
+   "sender": "Dr. Amsel",
+   "subject": "The big clock",
+   "body": "It stopped at ten past four again. Dov knows how many turns. More than that and it sulks."
+  },
+  {
+   "id": "mail-d-pledge",
+   "sender": "Celeste",
+   "subject": "An old promise!",
+   "body": "Darling, I heard a card in the office bookcase promises money towards the dinosaur, from 1958. Bring it to me before someone tidies it."
+  },
+  {
+   "id": "dinosaur-room-tue-news-0",
+   "sender": "Bruno",
+   "subject": "The dig diary",
+   "body": "Miss Halloran found the animal in the Larch Quarry in 1931. She found a leg first. It rained for nine days. She kept her sandwiches in a hat to keep them dry. Read that again before anyone quizzes you."
+  },
+  {
+   "id": "mail-d-extra",
+   "sender": "Eira",
+   "subject": "One extra",
+   "body": "Crate B has one more bone than the list. I have written “extra”. Please take it to Bruno."
+  },
+  {
+   "id": "mail-d-notes",
+   "sender": "Dr. Amsel",
+   "subject": "The notes",
+   "body": "The original notes are in the cabinet by my desk. I have looked twice and you have young eyes."
+  },
+  {
+   "id": "mail-d-bookings",
+   "sender": "Celeste",
+   "subject": "How many children?",
+   "body": "The school bookings will not add up, and I have promised a number to the press. Can you?"
+  },
+  {
+   "id": "mail-d-walk",
+   "sender": "Dov",
+   "subject": "Night round",
+   "body": "If you're about, walk the galleries and tell me what you saw. Nothing is a fine answer."
+  },
+  {
+   "id": "mail-d-brush",
+   "sender": "Bruno",
+   "subject": "My brush",
+   "body": "Soft brush, top of the workshop shelf. I can't put the pot down. Thank you."
+  },
+  {
+   "id": "dinosaur-room-wed-news-0",
+   "sender": "Dr. Amsel",
+   "subject": "The odd bone",
+   "body": "There is one bone that fits nowhere: flat, wide, ridged. Miss Halloran's field notes say she found a sea turtle's shell plate in the same pit and packed it with the leg by mistake. A turtle, not a dinosaur. Label it so."
+  },
+  {
+   "id": "mail-d-light",
+   "sender": "Fitch",
+   "subject": "Lights",
+   "body": "Lighting cables in the hall are a mess. Sort them before the vote at two."
+  },
+  {
+   "id": "mail-d-cake",
+   "sender": "Celeste",
+   "subject": "Cake!",
+   "body": "The bakery sent one sample. Bring it from the counter before somebody else helps themselves."
+  },
+  {
+   "id": "mail-d-thanks",
+   "sender": "Celeste",
+   "subject": "The thank you",
+   "body": "I wrote to the donor's family. Would you read it over? I spell them by ear."
+  },
+  {
+   "id": "mail-d-fern",
+   "sender": "Bruno",
+   "subject": "Fern, in pieces",
+   "body": "The fern fossil came apart into squares. Every row, column and block once, and I'll glue."
+  },
+  {
+   "id": "dinosaur-room-thu-news-0",
+   "sender": "Celeste",
+   "subject": "Gilly's fish facts",
+   "body": "Gilly's fish notes: the gurnard walks on its fins. The sunfish likes to lie on its side at the top of the water. The whale jaw in our sea room is longer than Fitch is tall."
+  },
+  {
+   "id": "mail-naming",
+   "sender": "Celeste",
+   "subject": "Naming the dinosaur, 14:00, Great hall",
+   "body": "The town votes today. The children say Dot. The scholars say Professor Longneck. You get a vote too, so think."
+  },
+  {
+   "id": "mail-d-seat",
+   "sender": "Celeste",
+   "subject": "Seat the director",
+   "body": "Dr. Amsel is standing again. Please get them into the front chair before the choir."
+  },
+  {
+   "id": "mail-d-open",
+   "sender": "Dr. Amsel",
+   "subject": "Doors",
+   "body": "When the bones are up, tell Celeste the doors may open. You built it, you say so."
+  },
+  {
+   "id": "mail-d-sound",
+   "sender": "Dov",
+   "subject": "That tapping",
+   "body": "It's the window behind the whale jaw. Rattles. I wedged a folded ticket stub in the frame and it stopped."
+  },
+  {
+   "id": "mail-d-deliver",
+   "sender": "Celeste",
+   "subject": "Their gift",
+   "body": "The parcel for the family is on the front desk shelf. Bring it here and I'll hand it over."
+  },
+  {
+   "id": "mail-d-back",
+   "sender": "Bruno",
+   "subject": "Done and dry",
+   "body": "The old plaque is mended and in the workshop cabinet. Put it where the director can frown at it."
+  },
+  {
+   "id": "dinosaur-room-fri-news-0",
+   "sender": "Dov",
+   "subject": "The story of the dinosaur, short",
+   "body": "For the opening: it was found in the Larch Quarry in 1931, it came in eleven crates, and the odd bone was a turtle all along. Tell it in that order."
+  },
+  {
+   "id": "mail-b-mail",
+   "sender": "Eira",
+   "subject": "Loan mail",
+   "body": "Two dozen letters from five lenders. Sort what needs an answer today. Then come to the dock."
+  },
+  {
+   "id": "mail-b-van",
+   "sender": "Eira",
+   "subject": "Van one",
+   "body": "Ashby is early. The silver is in crate A. Bring it to me so I can sign."
+  },
+  {
+   "id": "mail-b-silver",
+   "sender": "Fitch",
+   "subject": "Case is ready",
+   "body": "Silver ship is checked and on the dock shelf. Case is ready. Walk it over, don't run."
+  },
+  {
+   "id": "mail-b-tea",
+   "sender": "Celeste",
+   "subject": "The drivers!",
+   "body": "Darling, the drivers must be fed. Tea and coffee at the dock, and remember who takes what."
+  },
+  {
+   "id": "mail-b-which",
+   "sender": "Eira",
+   "subject": "Mismatched tickets",
+   "body": "The tickets came off three crates. Match them up before the next van."
+  },
+  {
+   "id": "borrowed-collection-mon-news-0",
+   "sender": "Eira",
+   "subject": "Five vans, five hours",
+   "body": "Ashby: the silver, 9:30. Pennock: the tall clock, 11:00. Calloway: the portrait, 13:00. Lindmere: the urn, 14:00. Thorne: the drum, 15:00. Every loan gets a condition check before it is put away, and two signatures on the condition report."
+  },
+  {
+   "id": "mail-b-delivery",
+   "sender": "Dr. Amsel",
+   "subject": "Delivery Briefing, 13:30",
+   "body": "Five vans, five sets of forms. Under the skeleton at half past one."
+  },
+  {
+   "id": "mail-b-seals",
+   "sender": "Eira",
+   "subject": "Seals",
+   "body": "The seal numbers on the form have a mistake somewhere. Find it before I sign."
+  },
+  {
+   "id": "mail-b-sun",
+   "sender": "Dr. Amsel",
+   "subject": "A little test",
+   "body": "You have read my note. Prove it before I let you move a painting."
+  },
+  {
+   "id": "mail-b-complaint",
+   "sender": "Mr. Vickery",
+   "subject": "Our silver",
+   "body": "Ashby's silver is very fine and I do not see it in the middle. I expect to hear from your fundraiser."
+  },
+  {
+   "id": "borrowed-collection-tue-news-0",
+   "sender": "Dr. Amsel",
+   "subject": "Seals and light",
+   "body": "Every crate has a red wax seal. A broken seal means call the lender before you open it. And nothing lent from Calloway's sees direct sun: the portrait's colors fade."
+  },
+  {
+   "id": "mail-b-call",
+   "sender": "Gilly",
+   "subject": "Lenders' Call, 13:30",
+   "body": "The lenders want to hear how their things are. We take the call over tea, in the cafe."
+  },
+  {
+   "id": "mail-b-form",
+   "sender": "Eira",
+   "subject": "A missing signature",
+   "body": "Lindmere's form is in the office cabinet, unsigned, somehow. Bring it to me."
+  },
+  {
+   "id": "mail-b-mount",
+   "sender": "Bruno",
+   "subject": "The mount",
+   "body": "The silver mount needs seating: one clean press, not two."
+  },
+  {
+   "id": "mail-b-insure",
+   "sender": "Celeste",
+   "subject": "Insurance",
+   "body": "The insurer's total is odd. Find me the two that make it."
+  },
+  {
+   "id": "mail-b-order",
+   "sender": "Eira",
+   "subject": "Custody cards",
+   "body": "The custody cards are in a jumble. Each once per row, column and block."
+  },
+  {
+   "id": "mail-b-windows",
+   "sender": "Dov",
+   "subject": "Windows",
+   "body": "Would you walk the windows and tell me? I've got a knee."
+  },
+  {
+   "id": "mail-b-urn",
+   "sender": "Fitch",
+   "subject": "The urn",
+   "body": "The urn is in crate C. Celeste wants it in the cafe window for a photo. Gloves."
+  },
+  {
+   "id": "borrowed-collection-wed-news-0",
+   "sender": "Eira",
+   "subject": "The loan rules, again",
+   "body": "Loan rules. One: gloves on for every loan. Two: no flash photography. Three: the case stays at 18 to 20 degrees. Four: every move is written down with the time."
+  },
+  {
+   "id": "mail-b-signature",
+   "sender": "Celeste",
+   "subject": "The Missing Signature, 13:30",
+   "body": "A form is unsigned and Eira has gone very quiet. Office, half past one."
+  },
+  {
+   "id": "mail-b-inspect",
+   "sender": "The Inspector",
+   "subject": "Three questions",
+   "body": "Please answer my three questions before the meeting. Your director has the answers."
+  },
+  {
+   "id": "mail-b-levels",
+   "sender": "Fitch",
+   "subject": "Lamps",
+   "body": "Case lamps are too bright. Rewire before the inspection."
+  },
+  {
+   "id": "mail-b-spot",
+   "sender": "Celeste",
+   "subject": "A better spot",
+   "body": "Mr. Vickery will take second place if it has a window and a rope round it. Not the clock room's inner corner: no window there."
+  },
+  {
+   "id": "mail-b-alarm",
+   "sender": "Dov",
+   "subject": "The alarm",
+   "body": "Panel tripped itself. Join the wires up again before I make the round."
+  },
+  {
+   "id": "borrowed-collection-thu-news-0",
+   "sender": "Dr. Amsel",
+   "subject": "The inspector's points",
+   "body": "The lenders' inspector asks three things: where the fire exit is (beside the front desk), how often the cases are checked (twice a day), and who holds the key to the cases (the registrar, this week: you)."
+  },
+  {
+   "id": "mail-inspection",
+   "sender": "Dr. Amsel",
+   "subject": "Lenders' inspection, 11:00, Great hall",
+   "body": "The five lenders and the inspector. We must also choose what hangs in the center. Come with an opinion."
+  },
+  {
+   "id": "mail-b-sign",
+   "sender": "Eira",
+   "subject": "Last signature",
+   "body": "Every case locked, every form signed. Come and sign with me and we are done."
+  },
+  {
+   "id": "mail-b-file",
+   "sender": "Eira",
+   "subject": "Filing",
+   "body": "The signed forms are on the shelf by your desk. Bring them over for the folder."
+  },
+  {
+   "id": "mail-b-move",
+   "sender": "Celeste",
+   "subject": "Mr. Vickery's spot",
+   "body": "Take the small case from the sea gallery and bring it to me. He has a window in mind."
+  },
+  {
+   "id": "mail-b-log",
+   "sender": "Dov",
+   "subject": "The log",
+   "body": "I wrote the night log at four in the morning. Check my spelling."
+  },
+  {
+   "id": "mail-b-serve",
+   "sender": "Fitch",
+   "subject": "Cups",
+   "body": "One more round for the lenders. Get the order right this time."
+  },
+  {
+   "id": "mail-b-opening",
+   "sender": "Celeste",
+   "subject": "Opening Briefing, 13:30",
+   "body": "Tonight we open. One last walk through the hall with everyone."
+  },
+  {
+   "id": "mail-s-whale",
+   "sender": "Dr. Amsel",
+   "subject": "Begin with the whale",
+   "body": "Read Eira's note on the shuffle. Then tell me what is wrong with the whale."
+  },
+  {
+   "id": "mail-s-whaleback",
+   "sender": "Eira",
+   "subject": "Found: one label",
+   "body": "The whale jaw's own label is propping up the cake stand on the cafe counter. Take it back to Gilly."
+  },
+  {
+   "id": "mail-s-clocklabel",
+   "sender": "Dov",
+   "subject": "Clock label",
+   "body": "That label on the clock is Gilly's. Bring it to me from the clock room shelf and I'll pass it on."
+  },
+  {
+   "id": "mail-s-glitter",
+   "sender": "Celeste",
+   "subject": "Glitter",
+   "body": "Darling, the school craft session went everywhere. Borrow a broom from Fitch."
+  },
+  {
+   "id": "shuffled-labels-mon-news-0",
+   "sender": "Eira",
+   "subject": "Shuffled",
+   "body": "Every label has moved one case along or worse. The whale jaw carries “Portrait of a Gentleman”. The clock carries “Gurnard”. We fix them one room at a time."
+  },
+  {
+   "id": "mail-s-shuffle",
+   "sender": "Eira",
+   "subject": "Label Muster, 13:30",
+   "body": "Every label in one heap on one table. We sort out who takes which room."
+  },
+  {
+   "id": "mail-s-drawers",
+   "sender": "Eira",
+   "subject": "Drawers",
+   "body": "The small objects are in the wrong drawers. Match them."
+  },
+  {
+   "id": "shuffled-labels-tue-news-0",
+   "sender": "Bruno",
+   "subject": "Which date fits",
+   "body": "The dates: the tall clock was made in 1802. The silver cup is 1890. The museum was founded by Augustus Penrose in 1911. The gurnard was stuffed in 1927."
+  },
+  {
+   "id": "mail-s-school",
+   "sender": "Dov",
+   "subject": "School Visit Plan, 13:30",
+   "body": "Thirty children on Friday. Sit with us under the whale and plan it."
+  },
+  {
+   "id": "mail-s-photo",
+   "sender": "Dr. Amsel",
+   "subject": "The photograph",
+   "body": "Look at the old photograph in the great hall and read my note and Dov's. Then answer."
+  },
+  {
+   "id": "mail-s-receipt",
+   "sender": "Dov",
+   "subject": "Receipt book",
+   "body": "Office shelf, blue spine. Find the 1911 page and take it to the director."
+  },
+  {
+   "id": "mail-s-glaze",
+   "sender": "Bruno",
+   "subject": "Glaze chart",
+   "body": "The glaze chart is half empty. Once per row, column and block."
+  },
+  {
+   "id": "mail-s-letters",
+   "sender": "Dr. Amsel",
+   "subject": "A letter from 1911",
+   "body": "The founder wrote: “Dear Miss Ashdown, could you make me a copy of a court vase I saw in a book? I will pay three pounds and keep it very quiet.”"
+  },
+  {
+   "id": "mail-s-story",
+   "sender": "Dov",
+   "subject": "Story time",
+   "body": "Come by the desk. I've got one about Penrose and a goose."
+  },
+  {
+   "id": "mail-s-plinth",
+   "sender": "Fitch",
+   "subject": "Plinth",
+   "body": "Come and set the top. One press. Don't miss."
+  },
+  {
+   "id": "shuffled-labels-wed-news-0",
+   "sender": "Dr. Amsel",
+   "subject": "About 1911",
+   "body": "The vase was given by Mr. Penrose as a court piece from the 1700s. The founding year is 1911. Under the base there are two letters scratched in the glaze: N and A."
+  },
+  {
+   "id": "shuffled-labels-wed-news-1",
+   "sender": "Dov",
+   "subject": "The letters",
+   "body": "Nan Ashdown was the town potter in 1911. She signed everything N.A. Penrose's receipt book is in the office. That is all I know."
+  },
+  {
+   "id": "mail-s-ledger",
+   "sender": "Dr. Amsel",
+   "subject": "Ledger Reading, 13:30",
+   "body": "We read the old ledgers aloud until somebody finds 1911. Bring patience."
+  },
+  {
+   "id": "mail-s-proof",
+   "sender": "Dr. Amsel",
+   "subject": "The proof",
+   "body": "Lay the receipt, the letter and the marks in order for the meeting."
+  },
+  {
+   "id": "mail-s-show",
+   "sender": "Eira",
+   "subject": "Proof folder",
+   "body": "The folder is on the dock shelf. Bring it here and I'll number every page."
+  },
+  {
+   "id": "mail-s-notes",
+   "sender": "Gilly",
+   "subject": "Your notes",
+   "body": "Your tour notes are all over the place. Put first things first."
+  },
+  {
+   "id": "mail-s-fit",
+   "sender": "Fitch",
+   "subject": "The eye",
+   "body": "Eye is here. One gentle press, or the gurnard goes cross-eyed."
+  },
+  {
+   "id": "mail-s-checkstory",
+   "sender": "Dov",
+   "subject": "The goose, written down",
+   "body": "1913. The goose sat on Penrose's hat at the opening of the fish room. I'll swear to it."
+  },
+  {
+   "id": "shuffled-labels-thu-news-0",
+   "sender": "Bruno",
+   "subject": "The marks",
+   "body": "The court mark is a crane in a square. Our vase has no crane. It has N.A. A court vase weighs more than this one, too."
+  },
+  {
+   "id": "mail-vase",
+   "sender": "Dr. Amsel",
+   "subject": "The vase question, 14:15, Office",
+   "body": "The label must be printed today. Come and say what you think it should say."
+  },
+  {
+   "id": "mail-s-label",
+   "sender": "Dr. Amsel",
+   "subject": "The label",
+   "body": "One letter is wrong in the label I wrote. Find it."
+  },
+  {
+   "id": "mail-s-give",
+   "sender": "Celeste",
+   "subject": "The tour!",
+   "body": "Visitors at the door. Tell me when you're ready and I'll ring the little bell."
+  },
+  {
+   "id": "mail-s-bell",
+   "sender": "Dov",
+   "subject": "The bell",
+   "body": "Want me to ring it? Come and ask properly."
+  },
+  {
+   "id": "mail-s-carry",
+   "sender": "Fitch",
+   "subject": "The stand",
+   "body": "The stand is in the hall cabinet. I want it under the vase by ten."
+  },
+  {
+   "id": "mail-s-name",
+   "sender": "Gilly",
+   "subject": "A name!",
+   "body": "It's time. Come and help me name the gurnard."
+  },
+  {
+   "id": "mail-s-write",
+   "sender": "Dov",
+   "subject": "My stories",
+   "body": "Typed them up. Check the spelling, I did it with two fingers."
+  },
+  {
+   "id": "mail-s-return",
+   "sender": "Celeste",
+   "subject": "Their box",
+   "body": "The founder's family want their box back. It is packed in crate A. Would you bring it to me?"
+  },
+  {
+   "id": "shuffled-labels-fri-news-0",
+   "sender": "Gilly",
+   "subject": "For the last tour",
+   "body": "Visitors ask: is the gurnard real? Yes, real skin, stuffed in 1927. Is it friendly? Say yes."
+  },
+  {
+   "id": "mail-s-rehearsal",
+   "sender": "Celeste",
+   "subject": "Tour Rehearsal, 10:30",
+   "body": "A full run of Friday's tour before the doors. Bring your best voice."
+  }
+ ],
+ "meetings": [
+  {
+   "id": "naming",
+   "title": "Naming the Dinosaur",
+   "dialogue": [
+    {
+     "speaker": "Celeste",
+     "text": "Welcome, everyone, to the naming. Two names on the board."
+    },
+    {
+     "speaker": "Gilly",
+     "text": "The children's name is Dot. Dot has a spotted coat in every drawing."
+    },
+    {
+     "speaker": "Dr. Amsel",
+     "text": "The scholars' name is Professor Longneck. It is, strictly, a description."
+    },
+    {
+     "speaker": "Dov",
+     "text": "I've been calling it Bert."
+    },
+    {
+     "speaker": "Celeste",
+     "text": "Bert is not on the board. Hands up, please."
+    }
+   ],
+   "taskIds": [
+    "naming-quiz"
+   ],
+   "promptIds": [
+    "naming-opinion"
+   ],
+   "briefing": {
+    "naming-quiz": "Before the vote, show me you were listening.",
+    "naming-opinion": "Your vote, curator."
+   }
+  },
+  {
+   "id": "b-delivery",
+   "title": "Delivery Briefing",
+   "dialogue": [
+    {
+     "speaker": "Dr. Amsel",
+     "text": "Five lenders. One dock. We will not stack anything."
+    },
+    {
+     "speaker": "Fitch",
+     "text": "Cases are built. All but one, which is a chair."
+    },
+    {
+     "speaker": "Eira",
+     "text": "No signature, no shelf."
+    },
+    {
+     "speaker": "Celeste",
+     "text": "And every driver gets a scone."
+    }
+   ],
+   "taskIds": [
+    "b-delivery-quiz"
+   ],
+   "promptIds": [
+    "b-delivery-opinion"
+   ],
+   "briefing": {
+    "b-delivery-quiz": "First, what did you hear?",
+    "b-delivery-opinion": "And what do you think?"
+   }
+  },
+  {
+   "id": "b-call",
+   "title": "Lenders' Call",
+   "dialogue": [
+    {
+     "speaker": "Gilly",
+     "text": "Ashby asked twice about the middle of the hall."
+    },
+    {
+     "speaker": "Celeste",
+     "text": "Pennock only asked whether the clock had been wound."
+    },
+    {
+     "speaker": "Dov",
+     "text": "It has. Eight turns, gently."
+    },
+    {
+     "speaker": "Gilly",
+     "text": "Calloway says: curtains, please. No sun."
+    }
+   ],
+   "taskIds": [
+    "b-call-quiz"
+   ],
+   "promptIds": [
+    "b-call-opinion"
+   ],
+   "briefing": {
+    "b-call-quiz": "First, what did you hear?",
+    "b-call-opinion": "And what do you think?"
+   }
+  },
+  {
+   "id": "b-signature",
+   "title": "The Missing Signature",
+   "dialogue": [
+    {
+     "speaker": "Celeste",
+     "text": "It is Lindmere's form, and it is blank at the bottom."
+    },
+    {
+     "speaker": "Bruno",
+     "text": "The urn is here. It didn't walk in by itself."
+    },
+    {
+     "speaker": "Dr. Amsel",
+     "text": "Then somebody received it. We find who, politely."
+    },
+    {
+     "speaker": "Fitch",
+     "text": "Wasn't me. I had both hands on a ladder."
+    }
+   ],
+   "taskIds": [
+    "b-signature-quiz"
+   ],
+   "promptIds": [
+    "b-signature-opinion"
+   ],
+   "briefing": {
+    "b-signature-quiz": "First, what did you hear?",
+    "b-signature-opinion": "And what do you think?"
+   }
+  },
+  {
+   "id": "inspection",
+   "title": "Lenders' Inspection",
+   "dialogue": [
+    {
+     "speaker": "Dr. Amsel",
+     "text": "Five lenders, one inspector, one center of the hall."
+    },
+    {
+     "speaker": "Mr. Vickery",
+     "text": "Ashby's silver ship is the finest thing in the county."
+    },
+    {
+     "speaker": "The Inspector",
+     "text": "My note says it is checked twice a day. Good."
+    },
+    {
+     "speaker": "Gilly",
+     "text": "The mill lamp lit the town's first night shift. It is ours."
+    },
+    {
+     "speaker": "Dr. Amsel",
+     "text": "So: a lent treasure, or a local piece. Registrar?"
+    }
+   ],
+   "taskIds": [
+    "inspection-quiz"
+   ],
+   "promptIds": [
+    "inspection-opinion"
+   ],
+   "briefing": {
+    "inspection-quiz": "A quick check that you followed.",
+    "inspection-opinion": "The center of the hall: your say."
+   }
+  },
+  {
+   "id": "b-opening",
+   "title": "Opening Briefing",
+   "dialogue": [
+    {
+     "speaker": "Celeste",
+     "text": "Doors at six. Smiles from five."
+    },
+    {
+     "speaker": "Dr. Amsel",
+     "text": "Cases locked at four. The registrar holds the key."
+    },
+    {
+     "speaker": "Dov",
+     "text": "I'll take the night. Somebody has to."
+    },
+    {
+     "speaker": "Eira",
+     "text": "Every form is in the folder. All of them."
+    }
+   ],
+   "taskIds": [
+    "b-opening-quiz"
+   ],
+   "promptIds": [
+    "b-opening-opinion"
+   ],
+   "briefing": {
+    "b-opening-quiz": "First, what did you hear?",
+    "b-opening-opinion": "And what do you think?"
+   }
+  },
+  {
+   "id": "s-shuffle",
+   "title": "Label Muster",
+   "dialogue": [
+    {
+     "speaker": "Eira",
+     "text": "Forty-one labels. Forty objects. One is a mystery."
+    },
+    {
+     "speaker": "Gilly",
+     "text": "I'll take the sea room. Obviously."
+    },
+    {
+     "speaker": "Fitch",
+     "text": "Screws are out. Don't lose them."
+    },
+    {
+     "speaker": "Dr. Amsel",
+     "text": "A label goes back only when two of us agree."
+    }
+   ],
+   "taskIds": [
+    "s-shuffle-quiz"
+   ],
+   "promptIds": [
+    "s-shuffle-opinion"
+   ],
+   "briefing": {
+    "s-shuffle-quiz": "First, what did you hear?",
+    "s-shuffle-opinion": "And what do you think?"
+   }
+  },
+  {
+   "id": "s-school",
+   "title": "School Visit Plan",
+   "dialogue": [
+    {
+     "speaker": "Dov",
+     "text": "Thirty children, two teachers, one whale."
+    },
+    {
+     "speaker": "Gilly",
+     "text": "Start them on the gurnard. It's their size."
+    },
+    {
+     "speaker": "Celeste",
+     "text": "No snacks in the galleries. None."
+    },
+    {
+     "speaker": "Fitch",
+     "text": "And nobody sits on the plinths."
+    }
+   ],
+   "taskIds": [
+    "s-school-quiz"
+   ],
+   "promptIds": [
+    "s-school-opinion"
+   ],
+   "briefing": {
+    "s-school-quiz": "First, what did you hear?",
+    "s-school-opinion": "And what do you think?"
+   }
+  },
+  {
+   "id": "s-ledger",
+   "title": "Ledger Reading",
+   "dialogue": [
+    {
+     "speaker": "Dr. Amsel",
+     "text": "Page one. 1911. A gift of the founder."
+    },
+    {
+     "speaker": "Bruno",
+     "text": "Gift of what? It says 'one vase, blue'."
+    },
+    {
+     "speaker": "Eira",
+     "text": "No maker. A ledger with no maker is half a ledger."
+    },
+    {
+     "speaker": "Dov",
+     "text": "Old Penrose was thrifty. Very."
+    }
+   ],
+   "taskIds": [
+    "s-ledger-quiz"
+   ],
+   "promptIds": [
+    "s-ledger-opinion"
+   ],
+   "briefing": {
+    "s-ledger-quiz": "First, what did you hear?",
+    "s-ledger-opinion": "And what do you think?"
+   }
+  },
+  {
+   "id": "vase",
+   "title": "The Vase Question",
+   "dialogue": [
+    {
+     "speaker": "Dr. Amsel",
+     "text": "The vase. Donor's pride, visitors' favorite, and possibly made down the road."
+    },
+    {
+     "speaker": "Bruno",
+     "text": "Not possibly. N.A. under the foot."
+    },
+    {
+     "speaker": "Celeste",
+     "text": "Our biggest donor stands under it and cries. Think about that."
+    },
+    {
+     "speaker": "Dov",
+     "text": "Nan would have liked to be on a label."
+    },
+    {
+     "speaker": "Dr. Amsel",
+     "text": "Guide, you will say it to the public. What goes on it?"
+    }
+   ],
+   "taskIds": [
+    "vase-quiz"
+   ],
+   "promptIds": [
+    "vase-opinion"
+   ],
+   "briefing": {
+    "vase-quiz": "First, tell me what you heard.",
+    "vase-opinion": "Your answer, guide."
+   }
+  },
+  {
+   "id": "s-rehearsal",
+   "title": "Tour Rehearsal",
+   "dialogue": [
+    {
+     "speaker": "Celeste",
+     "text": "From the top. Smile first."
+    },
+    {
+     "speaker": "Gilly",
+     "text": "Fish, then whale, then fish again."
+    },
+    {
+     "speaker": "Dr. Amsel",
+     "text": "The vase last. Let them have time."
+    },
+    {
+     "speaker": "Dov",
+     "text": "And mind the third floorboard."
+    }
+   ],
+   "taskIds": [
+    "s-rehearsal-quiz"
+   ],
+   "promptIds": [
+    "s-rehearsal-opinion"
+   ],
+   "briefing": {
+    "s-rehearsal-quiz": "First, what did you hear?",
+    "s-rehearsal-opinion": "And what do you think?"
+   }
+  }
+ ]
+}

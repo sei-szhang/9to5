@@ -44,8 +44,9 @@ npm run difficulty -- content/story/<name> --all --perks brisk-walk,back-to-work
 - `--all` takes up every task and meeting on offer, so **Completion** says how close the week gets to
   the scenario's max PP (doc 05, Completion). Games at objects and collectibles pay no PP and are left
   out.
-- `--perks` equips perks, one per tier with every lower tier: one perk, two or three. Ids are those in
-  `src/workweek/perks.ts`; the world's `perks.json` must offer them.
+- `--perks` equips perks, at most one per tier. Ids are those in `src/workweek/perks.ts`; the world's
+  `perks.json` must offer them. The heading says what EP it takes to enable them, the earlier tiers of
+  their themes included (doc 05, Perks).
 
 The line under each player gives the idle share of the week, the weeks passed and the Completion, so
 it can be set against the ranges of the [story world designs](../world-designs/README.md).

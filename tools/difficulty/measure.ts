@@ -7,7 +7,6 @@ import {
   maxPp,
   dayCount as dayCountOf,
   offeredPerks,
-  PERK_TIERS,
   type PerkId,
   type World,
 } from "../../src/workweek";
@@ -66,7 +65,16 @@ function load(
   return perks.length > 0 ? withPerks(result.world, perks) : result.world;
 }
 
-/** The world as a run with these perks equipped plays it: one per tier, lower tiers first. */
+/** The EP it takes to enable these perks: each with the earlier tiers of its theme. */
+function epNeeded(world: World, ids: readonly string[]): number {
+  const offered = offeredPerks(world.files.perks);
+  const chosen = offered.filter((p) => ids.includes(p.id));
+  return offered
+    .filter((o) => chosen.some((c) => c.theme === o.theme && o.tier <= c.tier))
+    .reduce((sum, p) => sum + p.cost, 0);
+}
+
+/** The world as a run with these perks equipped plays it: at most one per tier. */
 function withPerks(world: World, ids: readonly string[]): World {
   const offered = offeredPerks(world.files.perks);
   const chosen = ids.map((id) => {
@@ -74,9 +82,8 @@ function withPerks(world: World, ids: readonly string[]): World {
     if (!perk) throw new Error(`The world does not offer the perk "${id}".`);
     return perk;
   });
-  const tiers = chosen.map((p) => p.tier).sort();
-  if (tiers.some((t, i) => t !== PERK_TIERS[i]))
-    throw new Error("Choose one perk per tier, with every lower tier: tier 1, then 2, then 3.");
+  if (new Set(chosen.map((p) => p.tier)).size !== chosen.length)
+    throw new Error("A run wears at most one perk per tier.");
   if (!world.scenario) throw new Error("The world has no scenario.");
   return { ...world, scenario: { ...world.scenario, perks: ids as readonly PerkId[] } };
 }
@@ -212,7 +219,9 @@ export function main(argv: readonly string[]): void {
     const maxes = new Map(loaded.map(([c, w]) => [c, w.scenario ? maxPp(w.files, w.scenario) : 0]));
     const dayCount = dayCountOf(loaded[0]?.[1].files ?? {});
     const setup = `${values.all ? "all work" : "objectives only"}; perks: ${perks.join(", ") || "none"}`;
-    console.log(`\n## ${scenario.id} (${setup}; game minutes, a day has 480)\n`);
+    const world = loaded[0]?.[1];
+    const ep = perks.length > 0 && world ? ` (${String(epNeeded(world, perks))} EP to enable)` : "";
+    console.log(`\n## ${scenario.id} (${setup}${ep}; game minutes, a day has 480)\n`);
     for (const player of players) {
       const weeks = new Map(
         loaded.map(([character, world]) => [

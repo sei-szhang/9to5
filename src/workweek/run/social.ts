@@ -9,7 +9,8 @@ import {
   askSocialQuestion,
   boundScores,
   dampenHalo,
-  hintedOdds,
+  drawStakes,
+  hintedStakes,
   nextLead,
   rollSocial,
   socialOdds,
@@ -104,6 +105,17 @@ export abstract class RunSocial extends RunState {
     return this.socialHints.has(this.socialKey(npcId));
   }
 
+  /**
+   * What each answer of the question asked now gains or loses on the color it lands on
+   * (SCR-1940), after a hint; with Social Butterfly a loss is 0.
+   */
+  socialAnswerStakes(npcId: string): readonly number[] | undefined {
+    if (!this.socialQuestion(npcId)) return undefined;
+    const drawn = drawStakes(this.rng(`socialstake:${this.socialKey(npcId)}`));
+    const stakes = this.socialHinted(npcId) ? hintedStakes(drawn) : drawn;
+    return this.hasPerk("projecting-voice") ? stakes.map((n) => Math.max(0, n)) : stakes;
+  }
+
   /** Each answer's chance of landing on each color, for the question asked now (SCR-1830). */
   socialAnswerOdds(npcId: string): readonly SocialOdds[] | undefined {
     const asked = this.socialQuestion(npcId);
@@ -112,8 +124,7 @@ export abstract class RunSocial extends RunState {
     const key = this.socialKey(npcId);
     return asked.landsAs.map((result, i) => {
       const jitter = this.rng(`socialodds:${key}:${String(i)}`).int(-ODDS_JITTER, ODDS_JITTER);
-      const odds = socialOdds(colors, result, jitter);
-      return this.socialHinted(npcId) ? hintedOdds(odds, colors) : odds;
+      return socialOdds(colors, result, jitter);
     });
   }
 
@@ -161,15 +172,17 @@ export abstract class RunSocial extends RunState {
     const asked = this.socialQuestion(npcId);
     const answer = asked?.question.answers[answerIndex];
     const odds = this.socialAnswerOdds(npcId)?.[answerIndex];
-    if (!asked || !answer || !odds) return undefined;
+    const stake = this.socialAnswerStakes(npcId)?.[answerIndex];
+    if (!asked || !answer || !odds || stake === undefined) return undefined;
     const { day } = this.today();
     return {
       npcId,
       day,
       minute: this.now,
       source: "test",
-      ...rollSocial(odds, this.rng(`social:${this.socialKey(npcId)}`)),
+      ...rollSocial(odds, stake, this.rng(`social:${this.socialKey(npcId)}`)),
       odds,
+      stake,
       question: { id: asked.question.id, answerId: answer.id },
     };
   }

@@ -31,7 +31,9 @@ export function runSounds(run: WorkWeekRun, play: (cue: SoundCue) => void): () =
     run.onMeetingAnswer((change) => {
       if (change > 0) play("points");
     }),
-    run.onTalkDone(points),
+    run.onTalkDone((t) => {
+      play(t.backfired ? "minigame-miss" : "points");
+    }),
     // A social question has its own right or wrong sound.
     run.onSocialAward((award) => {
       if (award.source !== "test") points();

@@ -56,7 +56,10 @@ export function App({ services, route, param, spikes }: AppProps): JSX.Element {
   const start = useWelcome(route);
   if (start) return <WelcomeScreen onStart={start} />;
   return (
-    <div class={route === "plans" && param !== undefined ? "app" : "app app--scaled"} style={uiStyle}>
+    <div
+      class={route === "plans" && param !== undefined ? "app" : "app app--scaled"}
+      style={uiStyle}
+    >
       {route === "menu" || fullscreen ? null : <Header route={route} param={param} />}
       <main class="app-main" id="main">
         {screen}

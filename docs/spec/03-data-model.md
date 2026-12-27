@@ -35,7 +35,8 @@ after compiling and reported as `build-*` problems.
 - Walls stay closed across doors; the game cuts each door out of its host wall.
 - An `elevator-door` becomes a double door whose `elevatorId` is the car's connector.
 - Each `stairs` stop inside a space becomes a `stair-treads` obstacle along the stairwell's longer
-  side (1.5 m landing at the stop, 0.3 m margin), plus a `stairs-up`/`stairs-down` POI if missing.
+  side (1.5 m landing at the stop, 0.3 m margin), trimmed where needed to lie inside a stairwell of
+  any shape, plus a `stairs-up`/`stairs-down` POI if missing.
 - A room with no door or opening within 0.6 m of its outline becomes a solid obstacle.
 - The first blueprint start is the spawn.
 
@@ -48,14 +49,15 @@ them all before the first frame.
 
 ## 4. Settings
 
-Version 1, validated with Zod; unknown old keys are ignored and missing keys take defaults.
+Version 2, validated with Zod; unknown old keys are ignored and missing keys take defaults. A
+version 1 store moves a `medium` graphics quality, the old default, to `high`.
 
 | Key | Default | Range |
 |---|---|---|
 | `llm.endpoint`, `model`, `apiKey` | empty | http(s) URL |
 | `llm.timeoutMs`, `llm.enabled` | app config; `true` | |
 | `llm.rememberKey` | `false` | Off: `apiKey` is not stored and lasts until the page closes. A key stored before the choice existed counts as remembered. |
-| `graphics.quality` | `medium` | low, medium, high |
+| `graphics.quality` | `high` | low, medium, high |
 | `graphics.lowWalls`, `minimap`, `perfStats` | false, true, false | |
 | `graphics.styleChoice` | unset (the world's style) | one of the eight styles |
 | `graphics.fpsCap` | off | off, 60, 30, auto |

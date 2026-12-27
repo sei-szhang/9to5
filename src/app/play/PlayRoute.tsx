@@ -1,3 +1,4 @@
+import { savePerf } from "./perf-store";
 import { stationWords } from "../../workweek";
 import { editorHashFor } from "../plans/test-return";
 import { DAY_MINUTES } from "./day-length";
@@ -301,6 +302,7 @@ export function PlayRoute(props: {
       renderSettings={settingsRenderer(services, state.style)}
       log={services.logger}
       held={asking}
+      onPerf={(record) => void savePerf(services.storage, record)}
       onQuit={() => {
         // Quit has asked already.
         navGuard.set(undefined);

@@ -416,6 +416,7 @@ function useGameSession(
           start: props.start,
           scene: props.scene,
           ...runHooks(set),
+          onPerf: props.onPerf,
           onSpot: set.openSpot,
           onManual: set.manual,
           ...greetingHooks(set),

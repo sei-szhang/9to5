@@ -1,3 +1,4 @@
+import type { PerfRecord } from "../session/perf-record";
 import type { FpsCap, StyleId, TextSpeed } from "../../core";
 import { type QualityPreset } from "../../render";
 import { type UiSettings } from "../ui-scale";
@@ -60,6 +61,8 @@ export interface PlayScreenProps {
   readonly renderSettings?: (extraTabs: readonly TabSpec[]) => ComponentChildren;
   /** The app log shown on the Settings dialog's Log tab; without it there is no Log tab. */
   readonly log?: LogPort | undefined;
+  /** Takes frame timings to keep for working on performance (SCR-2190). */
+  readonly onPerf?: ((record: PerfRecord) => void) | undefined;
   /** More lines for the start menu, after the built-in ones (Map, Tasks, Chat, Log, Settings). */
   readonly menuEntries?: readonly StartMenuEntry[] | undefined;
   /** Records scores between plays (round-3 15, 23, #98). */

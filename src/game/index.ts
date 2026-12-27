@@ -24,3 +24,5 @@ export { type Volumes } from "./sound/player";
 export { PreviewVolumes } from "./sound/context";
 export * from "./ObjectiveBar";
 export { PerkTree } from "./PerkTree";
+/** Frame timings kept for work on performance (SCR-2190). */
+export { mergePerf, parsePerf, type PerfRecord } from "./session/perf-record";

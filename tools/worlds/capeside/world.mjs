@@ -3,7 +3,7 @@
 //
 //   node tools/build-world.mjs capeside
 import { IMAGES } from "./art.mjs";
-import { blueprint, box, polar } from "./geometry.mjs";
+import { blueprint, box, polar, round } from "./geometry.mjs";
 import { withBriefings } from "./meetings.mjs";
 import * as models from "./models.mjs";
 import { CHARACTERS, PEOPLE, THOUGHTS } from "./people.mjs";
@@ -18,22 +18,33 @@ const mid = (a, b) => [
   Math.round(((a[1] + b[1]) / 2) * 100) / 100,
 ];
 
-/** The rectangular floors sit this far south, so that the round floor's lift stacks over theirs. */
+/**
+ * The rectangular floors are written for 16 by 12 m and grown by GROW, so the rooms have space to
+ * move in. They sit SOUTH meters down, so that the round floor's lift stacks over theirs.
+ */
+const GROW = 1.25;
 const SOUTH = 4;
-const down = ([x, y]) => [x, y + SOUTH];
+const down = ([x, y]) => [round(x * GROW), round(y * GROW + SOUTH)];
+/** A place `v` m into a room of `size` m before growing: a thing near a wall stays as near to it. */
+const grown = (v, size) => round(v < 1 ? v : v > size - 1 ? size * GROW - (size - v) : v * GROW);
 
 /** A rectangular room; a door is `[to, [x, y], width, kind]`. */
-const room = (level, id, label, type, rect, preset, door, extra = {}) => ({
-  level,
-  id,
-  label,
-  type,
-  rect: [rect[0], rect[1] + SOUTH, rect[2], rect[3]],
-  poly: box(rect[0], rect[1] + SOUTH, rect[2], rect[3]),
-  preset,
-  ...(door ? { door: { to: door[0], at: down(door[1]), width: door[2], kind: door[3] } } : {}),
-  ...extra,
-});
+const room = (level, id, label, type, [x, y, w, h], preset, door, extra = {}) => {
+  const rect = [...down([x, y]), round(w * GROW), round(h * GROW)];
+  return {
+    level,
+    id,
+    label,
+    type,
+    rect,
+    /** Width and depth before growing, which placements are written in. */
+    size: [w, h],
+    poly: box(...rect),
+    preset,
+    ...(door ? { door: { to: door[0], at: down(door[1]), width: door[2], kind: door[3] } } : {}),
+    ...extra,
+  };
+};
 
 /** The stair and the lift of a rectangular floor, both opening west onto its hub. */
 const shaft = (level, hub, preset) => [
@@ -47,10 +58,15 @@ const shaft = (level, hub, preset) => [
 ];
 
 // The round floor: a lounge inside a ring of rooms. Angles run clockwise from north.
-// Its center puts the lift, 4.75 m out at 75 degrees, where the other floors have theirs.
-const C = [8.91, 6.23];
-const INNER = 3.5;
-const OUTER = 6;
+const INNER = 4.75;
+const OUTER = 8;
+/** The lift is in the ring at this angle, mid-way between its walls. */
+const LIFT_DEG = 54;
+const LIFT_R = 6.3;
+/** The lift shaft of the rectangular floors, which the round floor is centered around. */
+const LIFT_AT = down([13.5, 1]);
+const toCenter = polar([0, 0], LIFT_R, LIFT_DEG);
+const C = [round(LIFT_AT[0] - toCenter[0]), round(LIFT_AT[1] - toCenter[1])];
 
 /** A slice of the ring. `inner` are its corners on the lounge, with the door's chord among them. */
 const slice = (id, label, type, inner, chord, preset, extra = {}, width = 1.1, kind) => {
@@ -78,11 +94,12 @@ const slice = (id, label, type, inner, chord, preset, extra = {}, width = 1.1, k
 };
 
 const RING = [
-  [30, 33, 57, 60],
-  [60, 62, 88, 90],
-  [90, 106, 122, 148, 164, 180],
+  // The stairs face due east, so their flight fits squarely between the two walls.
+  [79, 82, 98, 101],
+  [38, 44, 64, 79],
+  [101, 112, 122, 148, 164, 180],
   [180, 194, 207, 233, 246, 260],
-  [260, 275, 290, 312, 338, 355, 372, 390],
+  [260, 275, 290, 312, 338, 355, 372, 398],
 ];
 
 const lounge = {
@@ -91,7 +108,7 @@ const lounge = {
   label: "Hero Lounge",
   type: "break",
   rect: [...C, 0, 0],
-  poly: RING.flatMap((r) => r.slice(0, -1)).map((d) => polar(C, INNER, d)),
+  poly: [1, 0, 2, 3, 4].flatMap((i) => RING[i].slice(0, -1)).map((d) => polar(C, INNER, d)),
   preset: "lounge",
   entrance: "lift4",
 };
@@ -141,8 +158,8 @@ const rooms = [
 
   // 4. Hero lounge: round, with a ring of rooms inside its wall.
   lounge,
-  slice("stair4", "Stairs", "stair", RING[0], [33, 57], "lounge", {}, 0.9),
-  slice("lift4", "Lift", "elevator", RING[1], [62, 88], "lounge", {}, 1.1, "elevator-door"),
+  slice("stair4", "Stairs", "stair", RING[0], [82, 98], "lounge", {}, 0.9),
+  slice("lift4", "Lift", "elevator", RING[1], [44, 64], "lounge", {}, 1.1, "elevator-door"),
   slice("costume", "Costume Room", "storage", RING[2], [122, 148], "costume", {
     doorColor: "#D7372F",
   }),
@@ -259,7 +276,7 @@ const placements = [
   ["parts-row-a", "cupboard", "parts", [1.8, 2.2], 0],
   ["parts-row-b", "cupboard", "parts", [4.2, 3.9], 0],
   ["vault-safe", "vault-safe", "vault", [1.6, 4.55], 180],
-  ["vault-case", "case", "vault", [0.45, 3.2], 270],
+  ["vault-case", "case", "vault", [0.62, 3.2], 270],
   ["cool-shelf", "shelf", "cooling", [2.4, 7.6], 180],
   ["shrink-ray", "shrink-ray", "cooling", [3.5, 2], 90],
 
@@ -280,6 +297,24 @@ const placements = [
   ["radio-shelf", "shelf", "radio", [2.4, 0.35], 0],
   ["radio-desk", "desk", "radio", [3.6, 3.2], 180],
   ["loft-shelf", "pigeon-cage", "loft", [2.4, 3.5], 180],
+];
+
+/** Where a spot in a room, written before growing, is on the grown plan. */
+const grownSpot = (roomId, [x, y]) => {
+  const at = rooms.find((r) => r.id === roomId);
+  if (at.size) return [grown(x, at.size[0]), grown(y, at.size[1])];
+  // Round floor: what stood by a wall stays by it, the rest of the lounge spreads out.
+  const r = Math.hypot(x, y);
+  const to = r > 3.5 ? r + OUTER - 6 : r > 2.5 ? r + INNER - 3.5 : (r * INNER) / 3.5;
+  return [round((x * to) / r), round((y * to) / r)];
+};
+
+const placed = ([id, furnishing, roomId, at, ...rest]) => [
+  id,
+  furnishing,
+  roomId,
+  grownSpot(roomId, at),
+  ...rest,
 ];
 
 /** Places a fetch task takes things from, by the furnishing's id. */
@@ -303,7 +338,7 @@ const pickups = [
 /** A spot in a ring room as a share of its bounding box, which is how a collectible is placed. */
 const pct = (id, [r, deg]) => {
   const poly = rooms.find((x) => x.id === id).poly;
-  const [x, y] = polar(C, r, deg);
+  const [x, y] = polar(C, r + OUTER - 6, deg);
   const share = (v, list) =>
     Math.round(((v - Math.min(...list)) / (Math.max(...list) - Math.min(...list))) * 100);
   return [
@@ -396,7 +431,7 @@ const wall = (id, image, room, side, offsetM, popup, widthM = 1.5, heightM = 1.1
   image,
   room,
   side,
-  offsetM,
+  round(offsetM * GROW),
   widthM,
   heightM,
   popup ? { popup: { title: popup[0], text: popup[1] } } : {},
@@ -484,22 +519,22 @@ export const world = {
   },
   building: {
     id: "fb-capeside",
-    notes: "A made-up tower of five floors, 16 m by 12 m, on one stair and one lift.",
+    notes: "A made-up tower of five floors, 20 m by 15 m, on one stair and one lift.",
   },
   floor: { rooms },
   blueprint: blueprint({
     name: NAME,
     building: {
       id: "fb-capeside",
-      notes: "A made-up tower of five floors, 16 m by 12 m, on one stair and one lift.",
+      notes: "A made-up tower of five floors, 20 m by 15 m, on one stair and one lift.",
     },
     floors,
     rooms,
     // The round floor's stairs sit in the ring, a step from where they are elsewhere.
-    stairs: [[12.6, 7], [12.6, 7], [12.6, 7], polar(C, 4.75, 45), [12.6, 7]],
-    lift: Array.from({ length: 5 }, () => polar(C, 4.75, 75)),
-    start: [5.5, 8],
-    exit: { room: "bay", at: [0, 12], sign: [0.8, 12] },
+    stairs: [1, 2, 3, 4, 5].map((level) => (level === 4 ? polar(C, 5.4, 90) : down([12.6, 3]))),
+    lift: Array.from({ length: 5 }, () => LIFT_AT),
+    start: down([5.5, 4]),
+    exit: { room: "bay", at: down([0, 8]), sign: [0.8, down([0, 8])[1]] },
   }),
   startRoom: "desk",
   presets: [
@@ -518,7 +553,7 @@ export const world = {
     { id: "hut", label: "Huts: planks", floorColor: "#9C7048", wallColor: "#F2C9A0" },
   ],
   furnishings,
-  placements,
+  placements: placements.map(placed),
   pickups,
   personalities: [
     { id: "captain", label: "Captain", capitals: ["power", "rules"] },
@@ -530,7 +565,7 @@ export const world = {
     { id: "keeper", label: "Keeper", capital: "rules" },
     { id: "diplomat", label: "Diplomat", capitals: ["vibe", "rules"] },
   ],
-  people: PEOPLE,
+  people: PEOPLE.map((p) => ({ ...p, at: grownSpot(p.room, p.at) })),
   characters: CHARACTERS,
   thoughts: THOUGHTS,
   minigameText: [

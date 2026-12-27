@@ -110,7 +110,7 @@
      "id": "g-welcome",
      "meetingId": "g-welcome",
      "start": "14:00",
-     "end": "16:30",
+     "end": "16:15",
      "roomKey": "lounge"
     }
    ]
@@ -176,7 +176,7 @@
      "id": "g-keysbrief",
      "meetingId": "g-keysbrief",
      "start": "13:30",
-     "end": "16:00",
+     "end": "15:45",
      "roomKey": "desk"
     }
    ]
@@ -257,7 +257,7 @@
      "id": "g-parade",
      "meetingId": "g-parade",
      "start": "11:00",
-     "end": "13:30",
+     "end": "13:15",
      "roomKey": "lounge"
     }
    ]
@@ -353,7 +353,7 @@
      "id": "g-blackout",
      "meetingId": "g-blackout",
      "start": "11:00",
-     "end": "13:30",
+     "end": "13:15",
      "roomKey": "lounge"
     }
    ]
@@ -509,7 +509,7 @@
      "id": "g-gonogo",
      "meetingId": "g-gonogo",
      "start": "10:00",
-     "end": "12:30",
+     "end": "12:15",
      "roomKey": "desk"
     }
    ]
@@ -624,7 +624,7 @@
        "id": "s-records",
        "meetingId": "s-records",
        "start": "13:00",
-       "end": "15:55",
+       "end": "15:40",
        "roomKey": "desk"
       }
      ]
@@ -705,7 +705,7 @@
        "id": "s-cover",
        "meetingId": "s-cover",
        "start": "13:00",
-       "end": "15:55",
+       "end": "15:40",
        "roomKey": "lounge"
       }
      ]
@@ -816,7 +816,7 @@
        "id": "s-nearmiss",
        "meetingId": "s-nearmiss",
        "start": "11:00",
-       "end": "13:55",
+       "end": "13:40",
        "roomKey": "lounge"
       }
      ]
@@ -942,7 +942,7 @@
        "id": "s-damage",
        "meetingId": "s-damage",
        "start": "11:00",
-       "end": "13:55",
+       "end": "13:40",
        "roomKey": "desk"
       }
      ]
@@ -1128,7 +1128,7 @@
        "id": "s-sweep",
        "meetingId": "s-sweep",
        "start": "11:00",
-       "end": "13:55",
+       "end": "13:40",
        "roomKey": "desk"
       }
      ]

@@ -1,7 +1,7 @@
 // The tower's plan: a rectangular floor or a round one as straight walls, written out as a five
 // floor blueprint with one stair and one lift. Angles run clockwise from north, y down.
 
-const round = (n) => Math.round(n * 100) / 100;
+export const round = (n) => Math.round(n * 100) / 100;
 
 /** The point `r` meters from `[cx, cy]` at `deg`. */
 export const polar = ([cx, cy], r, deg) => {

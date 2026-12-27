@@ -14,6 +14,7 @@ export class GameSession extends SessionLoop {
       if (!this.frameCap.due(now)) return;
       this.frame(now);
       this.frameCap.drawn(now, this.renderer.stats().frameMs);
+      this.perf.drawn(now, this.perfKey);
     };
     this.frameHandle = requestAnimationFrame(frame);
     this.exposeE2E();
@@ -141,12 +142,14 @@ export class GameSession extends SessionLoop {
     this.renderer.setLowWalls(g.lowWalls);
     this.rotationSpeed = g.cameraRotationSpeed;
     this.debug = g.perfStats;
+    this.perfKey = `${g.style}/${g.quality}`;
     this.frameCap.set(g.fpsCap);
   }
 
   /** Stops the loop and frees GPU resources. */
   dispose(): void {
     cancelAnimationFrame(this.frameHandle);
+    this.perf.flush();
     delete (globalThis as Record<string, unknown>).__nineToFiveE2E;
     for (const c of this.cleanups) c();
     this.renderer.dispose();

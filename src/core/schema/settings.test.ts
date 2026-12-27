@@ -8,10 +8,20 @@ import {
 } from "./settings";
 
 describe("Settings schema (doc 03 §5)", () => {
+  it("moves a version 1 store off the old default quality (SCR-2190)", () => {
+    const quality = (stored: unknown): unknown => {
+      const r = parseSettings(stored);
+      return r.ok && r.value.graphics.quality;
+    };
+    expect(quality({ schemaVersion: 1, graphics: { quality: "medium" } })).toBe("high");
+    expect(quality({ schemaVersion: 1, graphics: { quality: "low" } })).toBe("low");
+    expect(quality({ schemaVersion: 2, graphics: { quality: "medium" } })).toBe("medium");
+  });
+
   it("FR-PLT-01 provides defaults for every field, including Phase 2 settings", () => {
     const settings = defaultSettings();
     expect(settings).toEqual({
-      schemaVersion: 1,
+      schemaVersion: 2,
       llm: {
         endpoint: "",
         model: "",
@@ -21,7 +31,7 @@ describe("Settings schema (doc 03 §5)", () => {
         enabled: true,
       },
       graphics: {
-        quality: "medium",
+        quality: "high",
         lowWalls: false,
         minimap: true,
         cameraRotationSpeed: 1,
@@ -88,7 +98,7 @@ describe("Settings schema (doc 03 §5)", () => {
   it("NFR-SEC-01 rejects wrong types and unknown enum values", () => {
     expect(parseSettings({ graphics: { quality: "ultra" } }).ok).toBe(false);
     expect(parseSettings({ llm: { timeoutMs: "soon" } }).ok).toBe(false);
-    expect(parseSettings({ schemaVersion: 2 }).ok).toBe(false);
+    expect(parseSettings({ schemaVersion: 3 }).ok).toBe(false);
   });
 
   it("accepts http and https endpoints and trims whitespace", () => {

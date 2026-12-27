@@ -47,7 +47,7 @@ export const spiralStair = () => {
   p.cylinder(DARK, 0, 0, 0, 0.09, 2.9, 10);
   for (let i = 0; i < 14; i += 1) {
     const a = (i * Math.PI) / 7;
-    const y = 0.16 + i * 0.19;
+    const y = 0.16 + i * 0.155;
     for (let k = 1; k <= 3; k += 1)
       p.box(OAK, Math.cos(a) * 0.2 * k, y, Math.sin(a) * 0.2 * k, 0.26, 0.05, 0.26);
     p.box(BRASS, Math.cos(a) * 0.68, y, Math.sin(a) * 0.68, 0.03, 0.8, 0.03);

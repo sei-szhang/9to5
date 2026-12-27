@@ -94,6 +94,12 @@ First person: eye at 1.6 m × the height scale, FOV 70°, ceilings at wall heigh
 height. Right-drag looks up to 60° up or down and turns the body; pitch eases level while moving
 (time constant 0.9 s). The own body is hidden. Windows show sky and ground.
 
+Each room's ceiling is a light shade of its walls with trim in its floor's color: beams over warm
+floors, a tile grid over cool ones, coffers over the rest. Lamps (panel, dome or pendant, one kind
+to a room) stand about 3.6 m apart, with at most one fan or vent. The choice follows the room's id,
+so a room always looks the same. Nothing hangs lower than 0.45 m under the ceiling. Noir grays it;
+Sketch, Storybook and Cyber shade it to their own light.
+
 In first person an NPC's labels (name, availability badge, social capital circles, quest mark,
 speech bubble) show only while a sight line from the eye reaches their head or body. Walls,
 lintels, shut doors and columns block it; open doors, windows and furniture do not. The whole set
@@ -151,12 +157,16 @@ connector at a time; input cancels). A compact legend under the map names the sy
 ## 9. Performance
 
 Quality: **low** 75 % resolution, no shadows; **medium** pixel ratio up to 1.5; **high** up to 2 with
-one shadow map. Antialiasing always on. Instanced walls, merged static geometry, floor models and
+one shadow map. High is the default. Antialiasing always on. Instanced walls, merged static geometry, floor models and
 geometry cached. A stats overlay is a setting.
 
 A kind of built-in prop with more than 48 copies is one instanced mesh per 16 m floor tile, so tiles
 out of view are not drawn. A frame rate limit setting (Off, 60, 30, Auto) skips screen refreshes;
 Auto drops to 30 while frames keep coming late.
+
+The game counts the frames it draws, per style and quality, by the time between them (up to 18, 34,
+50 ms, longer; gaps over 250 ms are pauses). The tally is kept in browser storage under
+`perf-record` for work on performance: it is not shown, never sent, and reset with the settings.
 
 ## 10. Rendering styles
 

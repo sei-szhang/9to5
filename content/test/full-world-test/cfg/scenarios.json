@@ -62,7 +62,19 @@
               "min": -10
             }
           ],
-          "pick": 1
+          "pick": 1,
+          "bonus": [
+            {
+              "kind": "collectibles",
+              "min": 1,
+              "ep": 1
+            },
+            {
+              "kind": "games",
+              "min": 1,
+              "ep": 1
+            }
+          ]
         }
       ],
       "carryOver": {

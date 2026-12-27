@@ -77,6 +77,8 @@ const EXEMPT: Readonly<Record<string, string>> = {
   ),
   "player-schedule-setup/scenarios":
     "A scenario's own day list would repeat the whole week; Topple & Co. samples it.",
+  "scenarios/scenarios[]/objectives[]/goHome/auto":
+    "A day that ends by itself would cut the week short; the tutorials sample it (SCR-1972).",
   "building-finishes/decorationBank":
     "Superseded by library.decorationBank in the .world (the loader ignores it).",
 };

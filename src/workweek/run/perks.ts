@@ -7,6 +7,7 @@ import {
   type ScenarioRules,
 } from "../objectives";
 import { minutesOf } from "../time";
+import { WEEKDAYS } from "../types";
 import { type PerkId } from "../perks";
 import { meetingStatus } from "../meetings";
 import { RunMeetings } from "./meetings";
@@ -36,6 +37,8 @@ export abstract class RunPerks extends RunMeetings {
         lowestReputation: (d) =>
           Math.min(this.lowReputation.get(d) ?? this.reputation, this.reputation),
         helpOn: (d) => this.helpByDay.get(d) ?? 0,
+        collected: this.picked.size,
+        gamesOn: (d) => this.gamesWon(d),
         reputationRange: this.files.rules.reputation,
         minimumReputation: this.minReputation,
       },
@@ -44,6 +47,14 @@ export abstract class RunPerks extends RunMeetings {
     if (report && this.cheats.has("win")) return { ...report, passed: true };
     // The day Reputation fell below the minimum is not passed, whatever its goals say (SCR-1450).
     return report && this.lost && day === this.today().day ? { ...report, passed: false } : report;
+  }
+
+  /** Games of objects finished on a 0-based weekday; practice does not count. */
+  private gamesWon(day: number): number {
+    const weekday = WEEKDAYS[day] ?? "fri";
+    return [...this.objectGames.values()].filter(
+      (a) => a.status === "completed" && a.outcome !== "failed" && a.id.startsWith("object:") && a.id.endsWith(`:${weekday}`),
+    ).length;
   }
 
   /**

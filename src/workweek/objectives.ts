@@ -80,6 +80,10 @@ export function goalText(g: Goal, names: GoalNames): string {
       return `Complete the epic "${names.epic(g.epicId) ?? g.epicId}"`;
     case "reputation":
       return `End the day with Reputation ${String(g.min)} or more`;
+    case "collectibles":
+      return g.min === 1 ? "Find a collectible" : `Find ${String(g.min)} collectibles`;
+    case "games":
+      return g.min === 1 ? "Win a game at an object" : `Win ${String(g.min)} games at objects`;
     case "social":
       return `End the day with ${SOCIAL_AXIS_INFO[g.axis].label} ${String(g.min)} or more`;
   }
@@ -198,6 +202,10 @@ export interface ObjectiveState {
   readonly epicTasks: (epicId: string) => readonly string[];
   /** The lowest Reputation of a day. */
   readonly lowestReputation: (day: number) => number;
+  /** Collectibles picked up in this run. */
+  readonly collected: number;
+  /** Games of objects finished on a 0-based weekday, practice aside. */
+  readonly gamesOn: (day: number) => number;
   /** How often Help was used on a day. */
   readonly helpOn: (day: number) => number;
   /** The scenario's minimum Reputation; 0 without it. */
@@ -274,6 +282,12 @@ function goalStatus(g: Goal, state: ObjectiveState, day: number, carried: number
         ...number(pp, counting("PP gain needed", pp, target)),
         text: `Earn ${String(target)} PP`,
       };
+    }
+    case "collectibles":
+      return number(state.collected, counting("Collectibles", state.collected, g.min));
+    case "games": {
+      const won = state.gamesOn(day);
+      return number(won, counting("Games won", won, g.min));
     }
     case "reputation":
       return number(state.reputation, onReputation("Reputation", state.reputation, g.min, state));

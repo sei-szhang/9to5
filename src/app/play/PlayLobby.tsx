@@ -1,8 +1,8 @@
 import { signal } from "@preact/signals";
 import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
-import type { StoragePort } from "../../core";
-import type { Volumes } from "../../game";
+import { styleInForce, type StoragePort, type StyleId } from "../../core";
+import { PortraitStyle, type Volumes } from "../../game";
 import { epCap, offeredPerks, type PerksConfig } from "../../workweek";
 import { Segmented, type ModalStore } from "../../ui";
 import { hrefFor, playHref } from "../router";
@@ -71,11 +71,14 @@ export function PlayLobby({
   storage,
   modals,
   volumes,
+  styleChoice,
 }: {
   readonly storage: StoragePort;
   readonly modals: ModalStore;
   /** Settings' volumes, for the character voices of character select. */
   readonly volumes: () => Volumes;
+  /** The style the player picked in Settings, when they have. */
+  readonly styleChoice: () => StyleId | undefined;
 }): JSX.Element {
   const [version, setVersion] = useState(0);
   const [note, setNote] = useState("");
@@ -83,7 +86,7 @@ export function PlayLobby({
   const all = useWorlds(storage, version);
   const rows = filterRows(all, filter);
   const records = useRecords(storage, all);
-  const chooseScenario = useScenarioPopup(storage, modals, volumes);
+  const chooseScenario = useScenarioPopup(storage, modals, volumes, styleChoice);
   const bump = (): void => {
     setVersion((v) => v + 1);
   };
@@ -150,6 +153,7 @@ function useScenarioPopup(
   storage: StoragePort,
   modals: ModalStore,
   volumes: () => Volumes,
+  styleChoice: () => StyleId | undefined,
 ): (row: WorldSummary, initial?: string) => void {
   const close = useRef<() => void>(undefined);
   const opening = useRef(false);
@@ -183,21 +187,23 @@ function useScenarioPopup(
             done(false);
           };
           return (
-            <ScenarioSelect
-              perksOf={(scenario) =>
-                offeredPerks(perksConfigOf(pkg, (name) => folder.files.get(name), scenario))
-              }
-              cards={cards}
-              characters={characters}
-              progress={progress}
-              maxPp={maxPpOf(row.id)}
-              initial={initial ?? cards[0]?.id ?? RANDOM}
-              onHear={voices.hear}
-              onStart={(id, character) => {
-                done(true);
-                location.hash = playHref(row.id, undefined, id, character);
-              }}
-            />
+            <PortraitStyle.Provider value={styleInForce(styleChoice(), pkg.style)}>
+              <ScenarioSelect
+                perksOf={(scenario) =>
+                  offeredPerks(perksConfigOf(pkg, (name) => folder.files.get(name), scenario))
+                }
+                cards={cards}
+                characters={characters}
+                progress={progress}
+                maxPp={maxPpOf(row.id)}
+                initial={initial ?? cards[0]?.id ?? RANDOM}
+                onHear={voices.hear}
+                onStart={(id, character) => {
+                  done(true);
+                  location.hash = playHref(row.id, undefined, id, character);
+                }}
+              />
+            </PortraitStyle.Provider>
           );
         },
       });

@@ -1,6 +1,6 @@
 import { upgradeAxisNames } from "./axis-names";
 import { z } from "zod";
-import { BOTTOMS, GENDERS, HEIGHTS, SIZES, TOPS } from "../core";
+import { BOTTOMS, GENDERS, HEIGHTS, SIZES, STYLE_IDS, TOPS } from "../core";
 import { objectiveDays, startValues, carryOver, DIFFICULTIES } from "./objective-schema";
 import type { StartValues } from "./objective-schema";
 import { SOCIAL_AXES, SOCIAL_MAX, SOCIAL_MIN } from "./social";
@@ -451,6 +451,12 @@ export const packageSchema = z.strictObject({
     .optional()
     .describe(
       "How many days this world is played, from Monday: 1 is Monday only, 5 (also when left out) is Monday to Friday. The last one ends the run. Every list of days in the Manifest holds exactly these days.",
+    ),
+  style: z
+    .enum(STYLE_IDS)
+    .optional()
+    .describe(
+      'The rendering style this world is drawn in unless the player picks another in Settings; "lifelike" when left out. It changes looks only.',
     ),
   blueprint: path,
   library: library.optional(),

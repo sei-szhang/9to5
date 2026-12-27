@@ -1,16 +1,16 @@
 # Rendering styles
 
 The **Style** setting (Settings > Display) chooses how the world and the play screen look. It can be
-changed in the middle of a run. This is the design as built (SCR-1840 to 1844, 1890 and 1891, 2026-12-26). The
+changed in the middle of a run. A world may name its own default. This is the design as built (SCR-1840 to 1844, 1890 and 1891, 2026-12-26). The
 behavior is specified in [07 §10](../spec/07-world-rendering-camera.md).
 
 ## Decisions
 
 | Question                | Decision (human, 2026-12-26)                                                  |
 | ----------------------- | ----------------------------------------------------------------------------- |
-| Default style           | Lifelike, which replaced the first look, Toybox (removed 2026-12-26)          |
-| Who picks the style     | The player, in Settings, at any time                                          |
-| What world files know   | Nothing: no style field, and Create from AI is not told about styles          |
+| Default style           | The world's `style`, else Lifelike (SCR-1950)                                 |
+| Who picks the style     | The player, in Settings, at any time; a pick wins over every world's          |
+| What world files know   | Only their default: the optional `style` field of the `.world`                |
 | Objects                 | One shared model per object, restyled by code. No per-style files in worlds   |
 | What a style may change | Looks only: never words, meanings, floor plan, speeds, timers or scores       |
 | World colors            | A style may soften, gray or darken them. It does not swap one hue for another |

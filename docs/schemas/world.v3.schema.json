@@ -43,6 +43,20 @@
       "minimum": 1,
       "maximum": 5
     },
+    "style": {
+      "description": "The rendering style this world is drawn in unless the player picks another in Settings; \"lifelike\" when left out. It changes looks only.",
+      "type": "string",
+      "enum": [
+        "lifelike",
+        "comic",
+        "pixel",
+        "storybook",
+        "sketch",
+        "noir",
+        "papercraft",
+        "cyber"
+      ]
+    },
     "blueprint": {
       "type": "string",
       "pattern": "^(?:[a-z0-9][a-z0-9_-]*\\/)*[a-z0-9][a-z0-9._-]*\\.json$"

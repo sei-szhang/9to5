@@ -67,6 +67,34 @@
         {
           "id": "r-times-fri",
           "label": "The Topple Times, returns, Friday"
+        },
+        {
+          "id": "s-plan",
+          "label": "The send-off: what she loves"
+        },
+        {
+          "id": "s-dates",
+          "label": "The send-off: dates"
+        },
+        {
+          "id": "s-huddle",
+          "label": "The send-off: the huddle"
+        },
+        {
+          "id": "s-saw",
+          "label": "The send-off: who saw what"
+        },
+        {
+          "id": "s-last",
+          "label": "The send-off: the last huddle"
+        },
+        {
+          "id": "s-story",
+          "label": "The send-off: her story"
+        },
+        {
+          "id": "s-sendoff",
+          "label": "The send-off"
         }
       ]
     }
@@ -1099,7 +1127,7 @@
       "id": "r-letter-what",
       "categoryId": "topple",
       "subcategoryId": "r-monday",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "question": "What did Ada say she had done with the button?",
       "choices": [
         {
@@ -1130,7 +1158,7 @@
       "id": "r-stitch-thread",
       "categoryId": "topple",
       "subcategoryId": "r-stitch",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "question": "What did the tested threads look like where they broke?",
       "choices": [
         {
@@ -1161,7 +1189,7 @@
       "id": "r-stitch-night",
       "categoryId": "topple",
       "subcategoryId": "r-stitch",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "question": "Where do Dot’s photos put the buttons on launch week?",
       "choices": [
         {
@@ -1192,7 +1220,7 @@
       "id": "r-recall-ledger",
       "categoryId": "topple",
       "subcategoryId": "r-recall",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "question": "What does the 1962 ledger say beside the buttons?",
       "choices": [
         {
@@ -1223,7 +1251,7 @@
       "id": "r-recall-cause",
       "categoryId": "topple",
       "subcategoryId": "r-recall",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "question": "Why did the buttons come out?",
       "choices": [
         {
@@ -1254,7 +1282,7 @@
       "id": "r-recall-order",
       "categoryId": "topple",
       "subcategoryId": "r-recall",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "question": "Who ordered the second batch of buttons?",
       "choices": [
         {
@@ -1285,7 +1313,7 @@
       "id": "r-kids-cause",
       "categoryId": "topple",
       "subcategoryId": "r-kids",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "question": "A child asks what was wrong with the first buttons of this batch. What is true?",
       "choices": [
         {
@@ -1316,7 +1344,7 @@
       "id": "r-kids-pocket",
       "categoryId": "topple",
       "subcategoryId": "r-kids",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "question": "What keeps the button in now?",
       "choices": [
         {
@@ -1347,7 +1375,7 @@
       "id": "r-kids-who",
       "categoryId": "topple",
       "subcategoryId": "r-kids",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "question": "Who wrote first?",
       "choices": [
         {
@@ -1378,7 +1406,7 @@
       "id": "r-kids-filed",
       "categoryId": "topple",
       "subcategoryId": "r-kids",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "question": "Who filed the very first buttons, and where?",
       "choices": [
         {
@@ -1409,7 +1437,7 @@
       "id": "r-t1",
       "categoryId": "topple",
       "subcategoryId": "r-times-tue",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "question": "Who sent the first letter about a loose button?",
       "choices": [
         {
@@ -1440,7 +1468,7 @@
       "id": "r-t2",
       "categoryId": "topple",
       "subcategoryId": "r-times-tue",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "question": "Who was Ada’s button taken to?",
       "choices": [
         {
@@ -1471,7 +1499,7 @@
       "id": "r-t3",
       "categoryId": "topple",
       "subcategoryId": "r-times-tue",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "question": "Where did the returned boxes pile up?",
       "choices": [
         {
@@ -1502,7 +1530,7 @@
       "id": "r-t4",
       "categoryId": "topple",
       "subcategoryId": "r-times-tue",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "question": "What did Winifred ask you to do?",
       "choices": [
         {
@@ -1533,7 +1561,7 @@
       "id": "r-w1",
       "categoryId": "topple",
       "subcategoryId": "r-times-wed",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "question": "What did Hana’s tester pull on?",
       "choices": [
         {
@@ -1564,7 +1592,7 @@
       "id": "r-w2",
       "categoryId": "topple",
       "subcategoryId": "r-times-wed",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "question": "Who thought it was their own stitch?",
       "choices": [
         {
@@ -1595,7 +1623,7 @@
       "id": "r-w3",
       "categoryId": "topple",
       "subcategoryId": "r-times-wed",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "question": "Whose photos showed the night of the sewing?",
       "choices": [
         {
@@ -1626,7 +1654,7 @@
       "id": "r-w4",
       "categoryId": "topple",
       "subcategoryId": "r-times-wed",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "question": "What did the test show about the thread?",
       "choices": [
         {
@@ -1657,7 +1685,7 @@
       "id": "r-h1",
       "categoryId": "topple",
       "subcategoryId": "r-times-thu",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "question": "What did Winifred do to each button in 1962?",
       "choices": [
         {
@@ -1688,7 +1716,7 @@
       "id": "r-h2",
       "categoryId": "topple",
       "subcategoryId": "r-times-thu",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "question": "Where is the first ledger?",
       "choices": [
         {
@@ -1719,7 +1747,7 @@
       "id": "r-h3",
       "categoryId": "topple",
       "subcategoryId": "r-times-thu",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "question": "Which batch cut the thread?",
       "choices": [
         {
@@ -1750,7 +1778,7 @@
       "id": "r-h4",
       "categoryId": "topple",
       "subcategoryId": "r-times-thu",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "question": "Who owned up to the order?",
       "choices": [
         {
@@ -1781,7 +1809,7 @@
       "id": "r-f1",
       "categoryId": "topple",
       "subcategoryId": "r-times-fri",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "question": "What keeps the button from getting out now?",
       "choices": [
         {
@@ -1812,7 +1840,7 @@
       "id": "r-f2",
       "categoryId": "topple",
       "subcategoryId": "r-times-fri",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "question": "Whose van route brings the penguins home?",
       "choices": [
         {
@@ -1843,7 +1871,7 @@
       "id": "r-f3",
       "categoryId": "topple",
       "subcategoryId": "r-times-fri",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "question": "What did Ada draw, before any of this?",
       "choices": [
         {
@@ -1874,7 +1902,7 @@
       "id": "r-f4",
       "categoryId": "topple",
       "subcategoryId": "r-times-fri",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "question": "What did Sol say he was on Monday?",
       "choices": [
         {
@@ -1900,6 +1928,440 @@
       ],
       "correctChoiceId": "b",
       "explanation": "Late, for once."
+    },
+    {
+      "id": "s-love-biscuit",
+      "categoryId": "topple",
+      "subcategoryId": "s-plan",
+      "difficulty": "easy",
+      "question": "Which biscuit does Winifred always take?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ginger"
+        },
+        {
+          "id": "b",
+          "text": "Shortbread"
+        },
+        {
+          "id": "c",
+          "text": "Chocolate"
+        },
+        {
+          "id": "d",
+          "text": "Oat"
+        },
+        {
+          "id": "e",
+          "text": "Jam"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Bea’s mail: ginger, and only ginger."
+    },
+    {
+      "id": "s-love-flower",
+      "categoryId": "topple",
+      "subcategoryId": "s-plan",
+      "difficulty": "easy",
+      "question": "Which flowers make her stop on the stairs?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Red tulips"
+        },
+        {
+          "id": "b",
+          "text": "Yellow roses"
+        },
+        {
+          "id": "c",
+          "text": "Daisies"
+        },
+        {
+          "id": "d",
+          "text": "Blue irises"
+        },
+        {
+          "id": "e",
+          "text": "Sunflowers"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "Bea’s mail: yellow roses, like the first box lid."
+    },
+    {
+      "id": "s-date-start",
+      "categoryId": "topple",
+      "subcategoryId": "s-dates",
+      "difficulty": "easy",
+      "question": "In which year did Winifred start the company?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "1955"
+        },
+        {
+          "id": "b",
+          "text": "1971"
+        },
+        {
+          "id": "c",
+          "text": "1962"
+        },
+        {
+          "id": "d",
+          "text": "1968"
+        },
+        {
+          "id": "e",
+          "text": "1980"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "The ledger starts in 1962."
+    },
+    {
+      "id": "s-date-penguin",
+      "categoryId": "topple",
+      "subcategoryId": "s-dates",
+      "difficulty": "easy",
+      "question": "Where was the first Wobbert made, according to Felix?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "In the workshop"
+        },
+        {
+          "id": "b",
+          "text": "On the bus"
+        },
+        {
+          "id": "c",
+          "text": "In the museum"
+        },
+        {
+          "id": "d",
+          "text": "At her kitchen table"
+        },
+        {
+          "id": "e",
+          "text": "At a toy fair"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "Felix’s mail: the first one was made at her kitchen table."
+    },
+    {
+      "id": "s-huddle-when",
+      "categoryId": "topple",
+      "subcategoryId": "s-huddle",
+      "difficulty": "easy",
+      "question": "When and where is the send-off?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Friday at three, on the terrace"
+        },
+        {
+          "id": "b",
+          "text": "Thursday at two, in the Toy Box"
+        },
+        {
+          "id": "c",
+          "text": "Friday at two, in the showroom"
+        },
+        {
+          "id": "d",
+          "text": "Friday at noon, in the kitchen"
+        },
+        {
+          "id": "e",
+          "text": "Monday at nine, in the lobby"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Bea said it at the start: Friday, three o’clock, terrace."
+    },
+    {
+      "id": "s-huddle-word",
+      "categoryId": "topple",
+      "subcategoryId": "s-huddle",
+      "difficulty": "easy",
+      "question": "What must nobody say in the hallway?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "“Cake”"
+        },
+        {
+          "id": "b",
+          "text": "“Retire”"
+        },
+        {
+          "id": "c",
+          "text": "“Terrace”"
+        },
+        {
+          "id": "d",
+          "text": "“Friday”"
+        },
+        {
+          "id": "e",
+          "text": "“Penguin”"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "Bea’s rule: never the word “retire” where she can hear."
+    },
+    {
+      "id": "s-saw-gus",
+      "categoryId": "topple",
+      "subcategoryId": "s-saw",
+      "difficulty": "easy",
+      "question": "Where did Gus see Winifred on Thursday morning?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "On the terrace"
+        },
+        {
+          "id": "b",
+          "text": "In the print room"
+        },
+        {
+          "id": "c",
+          "text": "Outside the stockroom"
+        },
+        {
+          "id": "d",
+          "text": "At reception"
+        },
+        {
+          "id": "e",
+          "text": "In the loading bay"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "Nell’s mail: Gus saw her outside the stockroom."
+    },
+    {
+      "id": "s-saw-hana",
+      "categoryId": "topple",
+      "subcategoryId": "s-saw",
+      "difficulty": "easy",
+      "question": "What did Winifred ask Hana about?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Chairs"
+        },
+        {
+          "id": "b",
+          "text": "The cake"
+        },
+        {
+          "id": "c",
+          "text": "The van"
+        },
+        {
+          "id": "d",
+          "text": "Balloons"
+        },
+        {
+          "id": "e",
+          "text": "The ledger"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "Nell’s mail: she asked Hana whether balloons are safe."
+    },
+    {
+      "id": "s-last-crate",
+      "categoryId": "topple",
+      "subcategoryId": "s-last",
+      "difficulty": "easy",
+      "question": "What is really in the crate marked “spare wings”?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Bunting"
+        },
+        {
+          "id": "b",
+          "text": "Spare wings"
+        },
+        {
+          "id": "c",
+          "text": "Cake tins"
+        },
+        {
+          "id": "d",
+          "text": "Party lights"
+        },
+        {
+          "id": "e",
+          "text": "Invitations"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "It is the bunting, disguised as stock."
+    },
+    {
+      "id": "s-last-buyer",
+      "categoryId": "topple",
+      "subcategoryId": "s-last",
+      "difficulty": "easy",
+      "question": "What is the cover story for Friday?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A fire drill"
+        },
+        {
+          "id": "b",
+          "text": "A buyer is visiting"
+        },
+        {
+          "id": "c",
+          "text": "A stock check of buttons"
+        },
+        {
+          "id": "d",
+          "text": "A photo for the paper"
+        },
+        {
+          "id": "e",
+          "text": "New chairs are coming"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "Marcus tells it: a buyer is coming on Friday."
+    },
+    {
+      "id": "s-story-who",
+      "categoryId": "topple",
+      "subcategoryId": "s-story",
+      "difficulty": "easy",
+      "question": "In her favorite story, who got up off the floor?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A tin bear"
+        },
+        {
+          "id": "b",
+          "text": "A wooden duck"
+        },
+        {
+          "id": "c",
+          "text": "The first Wobbert"
+        },
+        {
+          "id": "d",
+          "text": "Her own cat"
+        },
+        {
+          "id": "e",
+          "text": "A paper boat"
+        }
+      ],
+      "correctChoiceId": "c",
+      "explanation": "Rosa’s mail tells it: the first Wobbert."
+    },
+    {
+      "id": "s-story-day",
+      "categoryId": "topple",
+      "subcategoryId": "s-story",
+      "difficulty": "easy",
+      "question": "On which day of the week did it happen?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A Monday"
+        },
+        {
+          "id": "b",
+          "text": "A Sunday"
+        },
+        {
+          "id": "c",
+          "text": "A Wednesday"
+        },
+        {
+          "id": "d",
+          "text": "A Friday"
+        },
+        {
+          "id": "e",
+          "text": "A Saturday"
+        }
+      ],
+      "correctChoiceId": "d",
+      "explanation": "Rosa’s mail: it was a Friday, which is why she likes them."
+    },
+    {
+      "id": "s-sendoff-motto",
+      "categoryId": "topple",
+      "subcategoryId": "s-sendoff",
+      "difficulty": "easy",
+      "question": "What does the box say about Wobbert?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "“Falls down. Gets up.”"
+        },
+        {
+          "id": "b",
+          "text": "“Always standing”"
+        },
+        {
+          "id": "c",
+          "text": "“Wind me twice”"
+        },
+        {
+          "id": "d",
+          "text": "“Made to last”"
+        },
+        {
+          "id": "e",
+          "text": "“Mind the step”"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "It has been on the box since the launch."
+    },
+    {
+      "id": "s-sendoff-year",
+      "categoryId": "topple",
+      "subcategoryId": "s-sendoff",
+      "difficulty": "easy",
+      "question": "Since which year has Topple & Co. made toys?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "1952"
+        },
+        {
+          "id": "b",
+          "text": "1962"
+        },
+        {
+          "id": "c",
+          "text": "1972"
+        },
+        {
+          "id": "d",
+          "text": "1982"
+        },
+        {
+          "id": "e",
+          "text": "1992"
+        }
+      ],
+      "correctChoiceId": "b",
+      "explanation": "Since 1962, as the lobby photo shows."
     }
   ]
 }

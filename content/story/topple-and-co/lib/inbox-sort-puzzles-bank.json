@@ -85,8 +85,8 @@
     },
     {
       "id": "r-returns-mail",
-      "difficulty": "medium",
-      "secondsPerEmail": 3.0,
+      "difficulty": "easy",
+      "secondsPerEmail": 3.5,
       "emails": [
         {
           "subject": "His button is in my hand and the baby is near",
@@ -124,8 +124,8 @@
     },
     {
       "id": "r-shop-letters",
-      "difficulty": "medium",
-      "secondsPerEmail": 3.0,
+      "difficulty": "easy",
+      "secondsPerEmail": 3.5,
       "emails": [
         {
           "subject": "We pulled him from the window. What now?",
@@ -157,6 +157,84 @@
         },
         {
           "subject": "Where did you get your tins?",
+          "urgent": false
+        }
+      ]
+    },
+    {
+      "id": "s-replies",
+      "difficulty": "easy",
+      "secondsPerEmail": 3.5,
+      "emails": [
+        {
+          "subject": "Can I bring my mother? Reply today",
+          "urgent": true
+        },
+        {
+          "subject": "So lovely to hear from you all",
+          "urgent": false
+        },
+        {
+          "subject": "Which door? My train is Friday",
+          "urgent": true
+        },
+        {
+          "subject": "Has the canteen changed since 1990?",
+          "urgent": false
+        },
+        {
+          "subject": "I cannot eat nuts. Is the cake safe?",
+          "urgent": true
+        },
+        {
+          "subject": "A drawing of a penguin, from my son",
+          "urgent": false
+        },
+        {
+          "subject": "Do I need to keep this a secret?",
+          "urgent": true
+        },
+        {
+          "subject": "My old badge: would you like a photo?",
+          "urgent": false
+        }
+      ]
+    },
+    {
+      "id": "s-pages",
+      "difficulty": "easy",
+      "secondsPerEmail": 3.5,
+      "emails": [
+        {
+          "subject": "Printer needs page one today",
+          "urgent": true
+        },
+        {
+          "subject": "Page nine is very good",
+          "urgent": false
+        },
+        {
+          "subject": "Which photo goes on the cover?",
+          "urgent": true
+        },
+        {
+          "subject": "A recipe somebody found",
+          "urgent": false
+        },
+        {
+          "subject": "A name is spelled two ways. Which?",
+          "urgent": true
+        },
+        {
+          "subject": "Old menu, 1987",
+          "urgent": false
+        },
+        {
+          "subject": "The glue runs out at noon",
+          "urgent": true
+        },
+        {
+          "subject": "More pictures of the van",
           "urgent": false
         }
       ]

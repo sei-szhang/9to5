@@ -275,6 +275,9 @@ Write the lesson, not the world's facts: counts, names and lists go out of date 
 
 ### Topple & Co.
 
+- A person who walks a round cannot be sent to or delivered to. Let them offer a task instead.
+- Completion counts the ending with the most PP, so check 100 % with that ending: auto play does not
+  aim for it.
 - A new player who walked away from the computer without a task was lost. Their door now stays
   locked until they accept the task that sends them to their first NPC.
 

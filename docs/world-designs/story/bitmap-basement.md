@@ -230,6 +230,6 @@ The week is minigames against deadlines, many of them repeatable. There is littl
 
 ## Music brief
 
-The human will generate the music from the
-[music prompts](../../prompts/scenario-music.md#bitmap-basement): one for the world, or one per scenario. Until it arrives,
-use the built-in track “Clock In”.
+The world plays its own song, “One More Coin”, made by Claude in code
+(`tools/make-world-music.mjs`). Tracks made from the
+[music prompts](../../prompts/scenario-music.md#bitmap-basement) can replace it.

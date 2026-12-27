@@ -545,7 +545,8 @@ export const world = {
   images: IMAGES,
   pictures,
   music: {
-    clip: "game-before-the-first-cup",
+    clip: "six-turns-of-the-sail",
+    title: "Six Turns of the Sail",
     mood: "Accordion and recorder over plucked guitar, hand drum and a creaking mill in three-four time, cozy and bustling.",
   },
   scenarios: [S1, S2, S3],

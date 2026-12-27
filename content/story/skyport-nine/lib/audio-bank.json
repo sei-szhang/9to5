@@ -1,0 +1,16 @@
+{
+ "format": "9to5-audio-bank",
+ "version": 1,
+ "simplename": "Audio",
+ "id": "skyport-nine-audio-bank",
+ "clips": [
+  {
+   "id": "departure-chime",
+   "label": "Departure Chime",
+   "kind": "music",
+   "file": "audio/departure-chime.mp3",
+   "credit": "Claude",
+   "mood": "Bright synthwave with a calm pulse: warm pads, a plucked arpeggio, a soft kick and a chime like a departure call."
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "format": "9to5-audio-bank",
+ "version": 1,
+ "simplename": "Audio",
+ "id": "two-names-audio-bank",
+ "clips": [
+  {
+   "id": "strictly-speaking",
+   "label": "Strictly Speaking",
+   "kind": "music",
+   "file": "audio/strictly-speaking.mp3",
+   "credit": "Claude",
+   "mood": "A loose vibraphone line and a precise clavinet line that slowly agree, brushed drums and upright bass, relaxed and wry."
+  }
+ ]
+}

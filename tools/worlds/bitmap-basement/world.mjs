@@ -636,7 +636,8 @@ export const world = {
   images: IMAGES,
   pictures,
   music: {
-    clip: "game-clock-in",
+    clip: "one-more-coin",
+    title: "One More Coin",
     mood: "Friendly 8-bit chiptune, square-wave lead and triangle bass, a hopeful adventure tune that stays soft enough to think over.",
   },
   scenarios: [S1, S2, S3],

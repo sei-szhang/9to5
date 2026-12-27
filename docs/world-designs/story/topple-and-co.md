@@ -557,7 +557,7 @@ part of this design, is a world that opens only after a particular ending.
 
 ### Music
 
-“Friday’s Final Penguin”, by Gemini, plays in Ep. 2. “Wind-up Waltz” stays with Ep. 1.
+“Friday’s Final Penguin”, by Gemini, plays in Ep. 2. “Wind-up Waltz” stays with Ep. 1. “Tiptoe Toy Parade”, made by Claude in code, plays in Ep. 3.
 
 ### How hard it is
 
@@ -611,7 +611,7 @@ Winifred retires on Friday and must not find out. Gather memories and hide decor
 | One Stitch, Framed      | chose her first stitch | 1.1 / 1.1          |
 | She Knew All Along      | missed the meeting     | 1.0 / 1.0          |
 
-Music: “Wind-up Waltz”. Tasks use existing minigames and Topple’s rooms. Every floor and room is open
+Music: “Tiptoe Toy Parade”. Tasks use existing minigames and Topple’s rooms. Every floor and room is open
 from Monday except the terrace, which opens on Friday at 1:00 PM.
 
 ### As built

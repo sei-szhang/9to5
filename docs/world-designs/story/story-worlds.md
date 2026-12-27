@@ -145,6 +145,7 @@ exactly as the computer, so the rules are unchanged. Topple & Co. keeps its comp
   building and goals that need most of the work (decisions log D-2030). No new rule.
 - **Curved and angled walls** work as short straight pieces
   ([best practices](../best-practices.md#the-building)).
-- **Music** is built-in (`game-…` clips); a world ships no audio files.
+- **Music:** each world has its own song in `lib/audio/`, listed in its audio bank and made by
+  `tools/make-world-music.mjs`. A rebuild keeps the songs.
 - **A world's own starting point** is `startingPoint` in the `.world` (doc 04): its object, desktop,
   mark and app names.

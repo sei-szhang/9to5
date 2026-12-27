@@ -63,7 +63,8 @@
   "questionBank": "lib/question-bank.json",
   "triviaBank": "lib/trivia-bank.json",
   "taskBank": "lib/task-bank.json",
-  "scheduleBank": "lib/schedule-bank.json"
+  "scheduleBank": "lib/schedule-bank.json",
+  "audioBank": "lib/audio-bank.json"
  },
  "characters": "cfg/characters.json",
  "scenarios": "cfg/scenarios.json"

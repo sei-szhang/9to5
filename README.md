@@ -104,12 +104,12 @@ Start at [`docs/README.md`](docs/README.md).
 
 Assets made with AI, as they are credited in the app's About page.
 
-| AI                                                  | Made                                                                                                                            |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Claude (Anthropic)                                  | The code, worlds, 3D models and pictures, sound effects, and the music tracks Paper Trail and Window Seat                       |
-| ChatGPT (OpenAI)                                    | The music tracks Clock In, First Light, Coffee Before the Elevator and The Door Ajar, and a suite of synthetic test floor plans |
-| Gemini (Google)                                     | The music tracks Desk Bell Routine, Before the First Cup, Ink and Morning Light, Arrival at Desk Four and Wind-up Waltz         |
-| [ElevenLabs](https://elevenlabs.io) (elevenlabs.io) | The greeting voices. Not under the MIT license: see their [NOTICE](src/game/sound/builtin/elevenlabs/NOTICE.md)                 |
+| AI                                                  | Made                                                                                                                                                                                                                                                                             |
+| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Claude (Anthropic)                                  | The code, worlds, 3D models and pictures, sound effects, the music tracks Paper Trail and Window Seat, and the world songs Tiptoe Toy Parade, Six Turns of the Sail, Four Little Questions, Strictly Speaking, “Heroic, Mostly”, One More Coin, Late Edition and Departure Chime |
+| ChatGPT (OpenAI)                                    | The music tracks Clock In, First Light, Coffee Before the Elevator and The Door Ajar, and a suite of synthetic test floor plans                                                                                                                                                  |
+| Gemini (Google)                                     | The music tracks Desk Bell Routine, Before the First Cup, Ink and Morning Light, Arrival at Desk Four and Wind-up Waltz                                                                                                                                                          |
+| [ElevenLabs](https://elevenlabs.io) (elevenlabs.io) | The greeting voices. Not under the MIT license: see their [NOTICE](src/game/sound/builtin/elevenlabs/NOTICE.md)                                                                                                                                                                  |
 
 ## License and forking
 

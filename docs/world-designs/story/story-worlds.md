@@ -28,12 +28,14 @@ need new mechanics. They are not part of this set and are not approved for build
 E is easy, M medium, H hard and X extreme. Idle time is the share of the week in which an average
 player, without perks, has nothing required of them.
 
-| Level   | Idle, average player | Passes every day first time: average / careless | What else sets it                                                                |
-| ------- | -------------------- | ----------------------------------------------- | -------------------------------------------------------------------------------- |
-| Easy    | 65 % or more         | 95 % or more / 60 % or more                     | Help every 4 hours, no minimum Reputation, easy games                            |
-| Medium  | 50 to 57 %           | 80 to 95 % / 20 to 60 %                         | A choice between a Reputation and a social goal, medium games                    |
-| Hard    | 36 to 43 %           | 50 to 80 % / under 20 %                         | Help every 6 hours, a minimum Reputation, medium and hard games                  |
-| Extreme | 22 to 29 %           | 25 to 50 % / near 0 %                           | Help every 8 hours, minimum close to the start, no choice of goals, short timers |
+| Level   | Idle, average player | Passes every day first time: average / careless | What else sets it                                             |
+| ------- | -------------------- | ----------------------------------------------- | ------------------------------------------------------------- |
+| Easy    | 65 % or more         | 95 % or more / 60 % or more                     | No minimum Reputation, easy games                             |
+| Medium  | 50 to 57 %           | 80 to 95 % / 20 to 60 %                         | A choice between a Reputation and a social goal, medium games |
+| Hard    | 36 to 43 %           | 50 to 80 % / under 20 %                         | A minimum Reputation, medium and hard games                   |
+| Extreme | 22 to 29 %           | 25 to 50 % / near 0 %                           | Minimum close to the start, no choice of goals, short timers  |
+
+Hints are ready every 4 hours at every level, in every world; only perks change that.
 
 A perfect player passes every day at every level with no perks. Idle time alone does not measure
 difficulty: stricter Reputation or social goals make days fail without changing it, so tune both

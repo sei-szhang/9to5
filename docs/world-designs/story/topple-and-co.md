@@ -78,7 +78,7 @@ You must pass each day’s objective to reach the next day. Each day introduces 
 - **A warning in time.** If you are behind, a notice comes at 2:00 PM, or at 12:30 PM on Friday, before the launch.
 - **Head start.** A quarter of Wednesday’s extra PP, up to 5, comes off Thursday’s PP goal.
 - **If you miss it,** the results show each goal beside where you got to, and you can try the same day again.
-- **No limits for The New Hire.** Rules such as “no Help today” are kept for the harder scenario.
+- **No limits for The New Hire.** Rules such as “no hints today” are kept for the harder scenario.
 
 The objective is a floor, not the point of the day. It asks for about a quarter to a half of the day’s main PP, so there is room to explore.
 
@@ -278,7 +278,7 @@ The door of your desk room stays locked until you accept Nell’s hello at the c
 6. **Extra: Two minutes ahead** (fetch). Sol left a slip in the loading bay, and it goes to Felix.
 7. **Extra: Name that tool** (quiz). From Otto, only if you open the workshop on Monday. It rewards being quick.
 
-**New to the player:** the daily objective, the marks overhead (“!” new, “?” goal, blue “i” something to read, “@” your computer), Inbox, walking, the map, talking, carrying, quizzes, one minigame, EP and PP, Task Help Request.
+**New to the player:** the daily objective, the marks overhead (“!” new, “?” goal, blue “i” something to read, “@” your computer), Inbox, walking, the map, talking, carrying, quizzes, one minigame, EP and PP, hints.
 
 **Opens next:** the workshop.
 
@@ -422,7 +422,7 @@ No task can lose PP, so new players are never punished for trying.
 - **Extras and paths** share the rest. Each path is worth about the same.
 - **Work talks and bonus objectives** pay EP only.
 
-Task Help Request is ready every 2 hours.
+A hint is ready every 4 hours.
 
 **Reputation swings.** Winifred’s answers move Reputation twice as far as other people’s work talks,
 and Bea’s one and a half times as far, both ways.
@@ -553,7 +553,7 @@ part of this design, is a world that opens only after a particular ending.
 Easy since 2026-12-27. It was Hard before.
 
 - **Start:** Reputation 40, Power 20, Skill -20, plus each protagonist’s usual strengths.
-- **No minimum Reputation.** Help every 4 hours. No PP carries over.
+- **No minimum Reputation.** No PP carries over.
 
 | Day       | To pass the day                                                         | Bonus            |
 | --------- | ----------------------------------------------------------------------- | ---------------- |
@@ -579,7 +579,7 @@ all three, and each plays differently:
 Winifred retires on Friday and must not find out. Gather memories and hide decorations in plain sight.
 
 - **Role:** Party Planner. **Opens** after “Return to Sender” is passed (`requires`).
-- **Start:** Reputation 45, no minimum Reputation, Help every 4 hours.
+- **Start:** Reputation 45, no minimum Reputation.
 
 | Day                    | Main tasks                                                                                                                                                          | Meeting                                      | Optional                                                                                                                                                                                                                                                                             | Opens | To pass the day                                 |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----- | ----------------------------------------------- |
@@ -652,7 +652,7 @@ There is no bad ending. If you missed the decision meeting, Winifred decides for
 
 By Friday a player has met every main part of the game:
 
-- **Tasks:** talk, fetch, quiz and many of the minigames, task chains, deadlines, daily and bonus objectives, and Task Help Request.
+- **Tasks:** talk, fetch, quiz and many of the minigames, task chains, deadlines, daily and bonus objectives, and hints.
 - **People:** greetings, an NPC who walks between floors, work talks, Reputation, social capital, chat and the People directory.
 - **Building:** stairs, elevator, pictures to read, locked doors and floors, and every way to open them.
 - **Calendar:** invitations by mail and from NPCs, a clash of two meetings, and meetings with quizzes, minigames and opinion questions.

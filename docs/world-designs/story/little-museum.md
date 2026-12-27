@@ -87,7 +87,7 @@ The catalogue desk stands where the computer would, and works the same way ([Sto
 The town's one dinosaur arrived in eleven crates and no instructions.
 
 - **Role:** Junior curator. **Open** from the start.
-- **Start:** Reputation 45, minimum Reputation 0, Help every 4 hours.
+- **Start:** Reputation 45, minimum Reputation 0.
 
 | Day                   | Main tasks                                                                                                      | Meeting                                                 | Optional                                                                                                                                                                 | Opens      | To pass the day                            |
 | --------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | ------------------------------------------ |
@@ -112,7 +112,7 @@ The town's one dinosaur arrived in eleven crates and no instructions.
 Five museums are lending their treasures, each with its own delivery hour and its own forms.
 
 - **Role:** Registrar for the week. **Opens** after “The Dinosaur Room” is passed.
-- **Start:** Reputation 40, minimum Reputation 10, Help every 4 hours. Social goals use **rules** and **skill**.
+- **Start:** Reputation 40, minimum Reputation 10. Social goals use **rules** and **skill**.
 
 | Day                          | Main tasks                                                                                                                                                | Meeting                                                            | Optional                                                                                                                                                                                                       | Opens        | To pass the day                                                              |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | ---------------------------------------------------------------------------- |
@@ -140,7 +140,7 @@ week half busy in a small building (see [Measured](#measured)).
 Every label is on the wrong case, and one exhibit, the founder's vase, is not what it says it is.
 
 - **Role:** Gallery guide. **Opens** after “The Borrowed Collection” is passed.
-- **Start:** Reputation 40, minimum Reputation 10, Help every 4 hours. Social goals use **vibe** and **skill**.
+- **Start:** Reputation 40, minimum Reputation 10. Social goals use **vibe** and **skill**.
 
 | Day               | Main tasks                                                                                                                                         | Meeting                                                      | Optional                                                                                                                                                                                     | Opens       | To pass the day                                                             |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------- |

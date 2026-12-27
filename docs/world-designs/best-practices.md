@@ -215,8 +215,8 @@ with how and when each opens; the points per day; the ending.
 - **Harder means more to do or a higher bar.** Higher PP goals use up free time. Higher Reputation
   and social goals make days fail without using any, so free time alone does not say how hard a
   week is. Play it with players who make mistakes and count the days they pass.
-- **A scenario changes how the week plays:** starting values, objectives, limits, how often Help is
-  ready. One good scenario is better than three that feel the same.
+- **A scenario changes how the week plays:** starting values, objectives and limits. Hints are ready every
+  4 hours in every scenario. One good scenario is better than three that feel the same.
 
 ## Locks and paths
 

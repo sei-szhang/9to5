@@ -108,7 +108,7 @@ The order board stands where the computer would, and works the same way ([Story 
 The fair wants a cake taller than the door. Nobody has made one since 1978, and the note about it is stained.
 
 - **Role:** New apprentice. **Open** from the start.
-- **Start:** Reputation 45, minimum Reputation 0, Help every 4 hours.
+- **Start:** Reputation 45, minimum Reputation 0.
 
 | Day                         | Main tasks                                                                                                                          | Meeting | Optional                                                                                                                                                                                                                 | Opens                   | To pass the day                         |
 | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------- | --------------------------------------- |
@@ -131,7 +131,7 @@ The fair wants a cake taller than the door. Nobody has made one since 1978, and 
 The crock with the hundred-year-old sourdough starter is empty. Floury prints go everywhere, and not all of them are human.
 
 - **Role:** Night baker. **Opens** after “Fair Week” is passed.
-- **Start:** Reputation 45, minimum Reputation 0, Help every 4 hours.
+- **Start:** Reputation 45, minimum Reputation 0.
 
 | Day                     | Main tasks                                                                                                                                                  | Meeting | Optional                                                                                                                                                                                                         | Opens            | To pass the day                               |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- | --------------------------------------------- |
@@ -154,7 +154,7 @@ The crock with the hundred-year-old sourdough starter is empty. Floury prints go
 Three couples, three cakes, one good oven, and two of the couples are not speaking.
 
 - **Role:** Head baker for a week. **Opens** after “The Runaway Starter” is passed.
-- **Start:** Reputation 40, minimum Reputation 10, Help every 4 hours. Social goals use **vibe** and **rules**.
+- **Start:** Reputation 40, minimum Reputation 10. Social goals use **vibe** and **rules**.
 
 | Day                    | Main tasks                                                                                                                                                   | Meeting | Optional                                                                                                                                                                                                                       | Opens        | To pass the day                                                        |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------ | ---------------------------------------------------------------------- |

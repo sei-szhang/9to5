@@ -132,7 +132,7 @@ The dispatch pylon stands where the computer would, and works the same way ([Sto
 The festival brings three times the passengers, and every crew wants you at once.
 
 - **Role:** Dispatcher. **Open** from the start.
-- **Start:** Reputation 27, minimum Reputation 22, Help every 8 hours. Social goals use **power** and **rules**.
+- **Start:** Reputation 27, minimum Reputation 22. Social goals use **power** and **rules**.
 
 | Day                   | Main tasks                                                                                                                                       | Meeting                                           | Optional                                                                                                                                                                                                                                                                                                                                             | Opens | To pass the day                                                    |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | ------------------------------------------------------------------ |
@@ -157,7 +157,7 @@ The festival brings three times the passengers, and every crew wants you at once
 A cello, a wedding dress and a very small robot are each on the wrong flight.
 
 - **Role:** Baggage chief. **Opens** after “Festival Rush” is passed.
-- **Start:** Reputation 27, minimum Reputation 22, Help every 8 hours. Social goals use **skill** and **vibe**.
+- **Start:** Reputation 27, minimum Reputation 22. Social goals use **skill** and **vibe**.
 
 | Day               | Main tasks                                                                                                                                                       | Meeting                                         | Optional                                                                                                                                                                                                                                                                                                                                                                           | Opens | To pass the day                                                       |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | --------------------------------------------------------------------- |
@@ -182,7 +182,7 @@ A cello, a wedding dress and a very small robot are each on the wrong flight.
 A departure must stay a surprise, and reporters are working out which gate.
 
 - **Role:** Protocol officer. **Opens** after “Lost Luggage” is passed.
-- **Start:** Reputation 27, minimum Reputation 22, Help every 8 hours. Social goals use **rules** and **vibe**.
+- **Start:** Reputation 27, minimum Reputation 22. Social goals use **rules** and **vibe**.
 
 | Day                 | Main tasks                                                                                                                                           | Meeting                                              | Optional                                                                                                                                                                                                                                                                                                                                              | Opens | To pass the day                                                       |
 | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | --------------------------------------------------------------------- |

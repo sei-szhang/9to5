@@ -112,14 +112,7 @@ export function* planWeek(world: World, seed: number): Generator<undefined, Week
   const names = accessNames(world.plan);
   const reachable = reachability(world);
   const freshRun = (): WorkWeekRun =>
-    new WorkWeekRun(
-      world.files,
-      seed,
-      new Map(),
-      world.scenario?.helpCooldownHours,
-      names,
-      world.scenario,
-    );
+    new WorkWeekRun(world.files, seed, new Map(), names, world.scenario);
   let hold = new Map<string, number>();
   let best = yield* rehearse(freshRun(), hold, reachable);
   for (let day = 1; day < dayCount(world.files); day += 1) {

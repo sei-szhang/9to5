@@ -739,7 +739,6 @@ export function buildWorld(name, world) {
       ...(i > 0 ? { requires: scenarios[i - 1].id } : {}),
       character: world.characters[0].id,
       startRoom: spot.at(world.startRoom),
-      helpCooldownHours: s.helpCooldownHours,
       difficulty: s.difficulty,
       start: s.start,
       minReputation: s.minReputation,

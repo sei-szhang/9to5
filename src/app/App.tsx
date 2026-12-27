@@ -49,13 +49,17 @@ export function App({ services, route, param, spikes }: AppProps): JSX.Element {
   const screen = useMemo(() => renderScreen(route, param, services, spikes), [route, param]);
   // Play mode is fullscreen, with its own pause menu instead of the header.
   const fullscreen = route === "play" && param !== undefined;
-  // Phones show everything smaller, by the UI scale setting (SCR-861). The inspector and the
-  // editor keep their size: their maps and editors are for a desktop.
+  // Phones show everything smaller, by the UI scale setting (SCR-861). One world in the inspector
+  // keeps its size: its maps and editors are for a desktop. The list of worlds shrinks like Play's,
+  // so that the two tables stay level (SCR-1956).
   const uiStyle = useUiScaleStyle(services.settings.shown.value.ui);
   const start = useWelcome(route);
   if (start) return <WelcomeScreen onStart={start} />;
   return (
-    <div class={route === "plans" ? "app" : "app app--scaled"} style={uiStyle}>
+    <div
+      class={route === "plans" && param !== undefined ? "app" : "app app--scaled"}
+      style={uiStyle}
+    >
       {route === "menu" || fullscreen ? null : <Header route={route} param={param} />}
       <main class="app-main" id="main">
         {screen}

@@ -85,6 +85,25 @@ Footprint 40 × 22 m.
 | Typesetter's nook | 18, 12.5 | 6 × 6.5           | Passage | A locked type case   |
 | Roof door         | 24, 12.5 | 6 × 6.5           | Passage | A view of the harbor |
 
+## Starting point
+
+The copy desk stands where the computer would, and works the same way ([Story worlds](story-worlds.md#starting-points)).
+
+- **Object:** copy desk: a typewriter, a candlestick telephone and a spike full of copy under a desk lamp.
+- **Its desktop is called:** The Blotter.
+
+| Usual name | Name in this world |
+| ---------- | ------------------ |
+| Inbox      | The Wire           |
+| Help!      | Style Book         |
+| AI Chat    | The Tipster        |
+| Map        | Floor Plan         |
+| Tasks      | Assignments        |
+| Calendar   | Deadlines          |
+| Directory  | Contacts           |
+| Me         | Press Card         |
+| Leave Work | Put to Bed         |
+
 ## Things to find and play
 
 - **Collectibles, "Eight lead type blocks":** the letters F, O, U, N, D, E, R and one blank, each with where it was last used. One to a room, spread over every floor.

@@ -78,6 +78,14 @@ export function Corner(props: {
       {firstPerson && ready && TOUCH_SCREEN ? <Joystick session={props.session} /> : null}
       <div class="play__icons">
         <IconButton
+          label="Interact (F)"
+          why={props.hud?.hint === undefined && "Nothing to interact with here."}
+          onClick={() => {
+            props.session.current?.useNearby();
+          }}
+          path="M9 11V5a1.5 1.5 0 0 1 3 0v5m0-1a1.5 1.5 0 0 1 3 0v2m0-1a1.5 1.5 0 0 1 3 0v4c0 4-2.500 6-6 6-2.500 0-3.700-1-5-3l-2-3.500a1.5 1.5 0 0 1 2.500-1.500L9 14v-3"
+        />
+        <IconButton
           label={firstPerson ? "Third-person view" : "First-person view"}
           pressed={firstPerson}
           why={why.view}
@@ -266,7 +274,7 @@ export function Hud(props: {
               props.session.current?.useNearby();
             }}
           >
-            {hud.hint}
+            {hud.hint} (F)
           </button>
         </div>
       ) : null}

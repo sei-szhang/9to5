@@ -80,6 +80,25 @@ Footprint 44 × 32 m.
 | Nap room        | 9, 26    | 10 × 6            | South tunnel | A mattress           |
 | Prototype vault | 19, 26   | 10 × 6            | South tunnel | Locked cartridges    |
 
+## Starting point
+
+The terminal stands where the computer would, and works the same way ([Story worlds](story-worlds.md#starting-points)).
+
+- **Object:** terminal: a chunky beige computer of the 1980s with a green screen, floppy disks and a sticker on its side.
+- **Its desktop is called:** Main Menu.
+
+| Usual name | Name in this world |
+| ---------- | ------------------ |
+| Inbox      | Memos              |
+| Help!      | README             |
+| AI Chat    | Oracle             |
+| Map        | Level Map          |
+| Tasks      | Bug List           |
+| Calendar   | Ship Dates         |
+| Directory  | Credits            |
+| Me         | Player One         |
+| Leave Work | Power Off          |
+
 ## Things to find and play
 
 - **Collectibles, "The lost sprites":** eight printed sprites: the first hero, the square dragon, the key with teeth, the cloud that was a bush, the unused boss, the two-frame cat, the debug skull, the ending star. One to a room, spread over every floor.

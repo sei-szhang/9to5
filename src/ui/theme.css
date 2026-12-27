@@ -749,10 +749,16 @@ kbd,
 .app:has(.play) .ui-modal {
   max-height: calc(100dvh - var(--popup-top) - var(--popup-bottom));
 }
+/* The buttons at the foot of a dialog stay in view while the rest scrolls (SCR-1952). */
 .ui-modal__actions {
+  position: sticky;
+  bottom: calc(-1 * var(--dialog-pad, 0px));
   display: flex;
   justify-content: flex-end;
   gap: var(--space-2);
+  margin-bottom: calc(-1 * var(--dialog-pad, 0px));
+  padding: var(--space-2) 0 var(--dialog-pad, 0px);
+  background: var(--color-surface);
 }
 
 /* ---------- Key/value list ---------- */

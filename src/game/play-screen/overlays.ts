@@ -52,6 +52,7 @@ export function usePlayInput(
       },
     },
   );
+  useInteractKey(session, o, recap, ww, hud);
   const newMeeting = useNewMeetings(ww.run, ww.modal?.t === "calendar");
   return useStartEntries({
     ww,
@@ -73,6 +74,40 @@ export function usePlayInput(
       ww.computer ||
       isMeetingModal(ww.modal),
   });
+}
+
+/**
+ * F uses what is in reach, with no window up (SCR-1959). A hotkey like the Menu's lines, but it is
+ * none of them.
+ */
+function useInteractKey(
+  session: { current: GameSession | undefined },
+  o: ReturnType<typeof useOverlayState>,
+  recap: Recap,
+  ww: PlayWorkWeek,
+  hud: HudState | undefined,
+): void {
+  const windows = [
+    o.paused,
+    o.exitOpen,
+    o.popupOpen,
+    o.sheetOpen,
+    o.bigMap,
+    ww.computer,
+    ww.modal !== undefined,
+    recap.dayEnd !== undefined,
+    hud?.choice !== undefined,
+  ];
+  const entry = {
+    id: "interact",
+    label: "Interact",
+    key: "F",
+    code: codeOf("interact"),
+    run: () => {
+      session.current?.useNearby();
+    },
+  };
+  useEntryHotkeys([entry], windows.includes(true));
 }
 
 /** The open dialogs, and whether a start popup may show yet (SCR-1500). */

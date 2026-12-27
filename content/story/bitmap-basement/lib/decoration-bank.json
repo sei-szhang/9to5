@@ -1,0 +1,104 @@
+{
+ "format": "9to5-decoration-bank",
+ "version": 2,
+ "simplename": "Decor",
+ "id": "bitmap-basement-decoration-bank",
+ "presets": [
+  {
+   "id": "front",
+   "label": "Front desk: red",
+   "floorColor": "#5A3A3A",
+   "wallColor": "#F0D8C8"
+  },
+  {
+   "id": "founder",
+   "label": "Founder: amber",
+   "floorColor": "#6B4A2A",
+   "wallColor": "#F6DFA8"
+  },
+  {
+   "id": "art",
+   "label": "Art: mint",
+   "floorColor": "#3A5A4A",
+   "wallColor": "#D4F0DC"
+  },
+  {
+   "id": "booth",
+   "label": "Booth: violet",
+   "floorColor": "#2E2446",
+   "wallColor": "#8E78C0"
+  },
+  {
+   "id": "grid-hall",
+   "label": "Corridor: chequer grey",
+   "floorColor": "#555B6E",
+   "wallColor": "#D8D8E4"
+  },
+  {
+   "id": "pit",
+   "label": "Code pit: blue",
+   "floorColor": "#2A3658",
+   "wallColor": "#B8C8F0"
+  },
+  {
+   "id": "phone",
+   "label": "Phone room: ochre",
+   "floorColor": "#6A5A30",
+   "wallColor": "#EFE3B0"
+  },
+  {
+   "id": "kitchen",
+   "label": "Kitchen: tomato",
+   "floorColor": "#8A8A8A",
+   "wallColor": "#F6C9B8"
+  },
+  {
+   "id": "meeting",
+   "label": "Meeting: teal",
+   "floorColor": "#24504A",
+   "wallColor": "#CDE8E2"
+  },
+  {
+   "id": "manual",
+   "label": "Manuals: lilac",
+   "floorColor": "#4A3A66",
+   "wallColor": "#E0D4F4"
+  },
+  {
+   "id": "tunnel",
+   "label": "Tunnel: concrete",
+   "floorColor": "#3A3A44",
+   "wallColor": "#6E7080"
+  },
+  {
+   "id": "arcade",
+   "label": "Arcade: night",
+   "floorColor": "#1E1A36",
+   "wallColor": "#4A3A8A"
+  },
+  {
+   "id": "backup",
+   "label": "Backups: green",
+   "floorColor": "#2A3A2A",
+   "wallColor": "#8AB090"
+  },
+  {
+   "id": "server",
+   "label": "Server: cold",
+   "floorColor": "#20303A",
+   "wallColor": "#7AA0B8"
+  },
+  {
+   "id": "nap",
+   "label": "Nap: dusk",
+   "floorColor": "#2E2A4A",
+   "wallColor": "#A898D0"
+  },
+  {
+   "id": "vault",
+   "label": "Vault: rust",
+   "floorColor": "#3A2A20",
+   "wallColor": "#B88A60"
+  }
+ ]
+}

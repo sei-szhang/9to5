@@ -403,3 +403,17 @@ The first world with round walls and several floors (`tools/worlds/millwheel-bak
   Errands in the morning mail are done on one round and add little time. One timed errand on three of
   the five days made doing everything take about twice as long as passing; two a day made it three
   times.
+
+### Bitmap Basement
+
+- **More than one floor, or tunnels:** the kit draws one floor of rooms with doors. This world
+  brings its own blueprint (`tools/worlds/bitmap-basement/blueprint.mjs`) with stairs and open
+  joins, and gives each room a `level`.
+- **Keep stair rooms small** (6 m × 9 m) with the door at the landing. The stairs fill a `stair`
+  room, so a large one becomes a staircase nobody can cross.
+- **A small square `corridor` makes the game enlarge the whole plan.** Type a short spur as `lobby`.
+- **Walking across two floors costs meetings.** Auto play leaves 30 minutes ahead; if it misses one,
+  shorten the longest routes first.
+- **Raise PP goals before anything else.** Tasks take no game time, so starting goals from a design
+  table are usually far too low. Extreme social goals cannot exceed what the worst seed can reach,
+  because each person awards a social test at most three times a week.

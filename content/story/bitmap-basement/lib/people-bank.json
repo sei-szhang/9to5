@@ -1,0 +1,216 @@
+{
+ "format": "9to5-people-bank",
+ "version": 1,
+ "simplename": "People",
+ "id": "bitmap-basement-people-bank",
+ "personalities": [
+  {
+   "id": "expert",
+   "label": "Expert",
+   "capital": "skill"
+  },
+  {
+   "id": "host",
+   "label": "Host",
+   "capital": "vibe"
+  },
+  {
+   "id": "driver",
+   "label": "Driver",
+   "capital": "power"
+  },
+  {
+   "id": "keeper",
+   "label": "Keeper",
+   "capital": "rules"
+  },
+  {
+   "id": "strategist",
+   "label": "Strategist",
+   "capitals": [
+    "skill",
+    "power"
+   ]
+  },
+  {
+   "id": "auditor",
+   "label": "Auditor",
+   "capitals": [
+    "skill",
+    "rules"
+   ]
+  },
+  {
+   "id": "champion",
+   "label": "Champion",
+   "capitals": [
+    "vibe",
+    "power"
+   ]
+  },
+  {
+   "id": "regular",
+   "label": "Regular",
+   "capitals": []
+  }
+ ],
+ "people": [
+  {
+   "id": "vic",
+   "name": "Vic",
+   "title": "Founder",
+   "personalityId": "driver",
+   "person": {
+    "height": "tall",
+    "size": "medium",
+    "skinColor": "#c68642",
+    "top": "suit",
+    "clothingColor": "#2F3A55",
+    "bottom": "pants",
+    "bottomColor": "#1f2430",
+    "hair": true,
+    "hairColor": "#8a8d91",
+    "gender": "male",
+    "voice": "game-hello-profound-m"
+   },
+   "manner": "Fast, loud, counts days, secretly soft about the game"
+  },
+  {
+   "id": "nova",
+   "name": "Nova",
+   "title": "Composer",
+   "personalityId": "champion",
+   "person": {
+    "height": "medium",
+    "size": "small",
+    "skinColor": "#8d5524",
+    "top": "hoodie",
+    "clothingColor": "#7A4FB0",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": true,
+    "hairColor": "#14100e",
+    "gender": "female",
+    "voice": "game-hello-energy-f"
+   },
+   "manner": "Hums, taps the desk, treats three voices as an orchestra"
+  },
+  {
+   "id": "hex",
+   "name": "Hex",
+   "title": "Lead programmer",
+   "personalityId": "expert",
+   "person": {
+    "height": "medium",
+    "size": "medium",
+    "skinColor": "#f1c9a5",
+    "top": "t-shirt",
+    "clothingColor": "#2F8F6B",
+    "bottom": "pants",
+    "bottomColor": "#3a3f4a",
+    "hair": true,
+    "hairColor": "#2b1b12",
+    "gender": "neutral"
+   },
+   "manner": "Counts in bytes, speaks exactly, keeps one joke per week"
+  },
+  {
+   "id": "lumen",
+   "name": "Lumen",
+   "title": "Pixel artist",
+   "personalityId": "strategist",
+   "person": {
+    "height": "tall",
+    "size": "small",
+    "skinColor": "#e0ac69",
+    "top": "long-shirt",
+    "clothingColor": "#E07B39",
+    "bottom": "pants",
+    "bottomColor": "#4a3b30",
+    "hair": true,
+    "hairColor": "#B89058",
+    "gender": "female",
+    "voice": "game-hello-surprise-f"
+   },
+   "manner": "Sees everything as a grid, gentle and stubborn about color"
+  },
+  {
+   "id": "parity",
+   "name": "Parity",
+   "title": "Tester lead",
+   "personalityId": "auditor",
+   "person": {
+    "height": "short",
+    "size": "medium",
+    "skinColor": "#d9a071",
+    "top": "long-shirt",
+    "clothingColor": "#3E6FD8",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": true,
+    "hairColor": "#6b3e26",
+    "gender": "female",
+    "voice": "game-hello-surprise-f"
+   },
+   "manner": "Calm, numbered lists, asks for steps before feelings"
+  },
+  {
+   "id": "dot",
+   "name": "Dot Matrix",
+   "title": "Office manager",
+   "personalityId": "host",
+   "person": {
+    "height": "medium",
+    "size": "large",
+    "skinColor": "#c68642",
+    "top": "dress",
+    "clothingColor": "#D9534F",
+    "bottom": "pants",
+    "bottomColor": "#4a3b30",
+    "hair": true,
+    "hairColor": "#14100e",
+    "gender": "female",
+    "voice": "game-hello-energy-f"
+   },
+   "manner": "Feeds everyone, knows where everything is, never types"
+  },
+  {
+   "id": "factory",
+   "name": "The Factory",
+   "title": "Voice on the phone",
+   "personalityId": "keeper",
+   "person": {
+    "height": "medium",
+    "size": "medium",
+    "skinColor": "#8d5524",
+    "top": "suit",
+    "clothingColor": "#8F99A6",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": false,
+    "gender": "neutral"
+   },
+   "manner": "Polite, slow, reads every box of the form aloud"
+  },
+  {
+   "id": "tape",
+   "name": "Tape",
+   "title": "Night intern",
+   "personalityId": "regular",
+   "person": {
+    "height": "short",
+    "size": "small",
+    "skinColor": "#f1c9a5",
+    "top": "hoodie",
+    "clothingColor": "#4A3A66",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": true,
+    "hairColor": "#5A2F2F",
+    "gender": "male",
+    "voice": "game-hello-rough-m"
+   },
+   "manner": "Quiet, awake at odd hours, knows where every backup is"
+  }
+ ]
+}

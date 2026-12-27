@@ -199,7 +199,7 @@
         },
         {
           "id": "e",
-          "text": "Netherlands korfball shooting"
+          "text": "Dodgeball"
         }
       ],
       "correctChoiceId": "a",
@@ -295,7 +295,7 @@
         },
         {
           "id": "e",
-          "text": "Rounders polo"
+          "text": "Polo"
         }
       ],
       "correctChoiceId": "a",
@@ -371,7 +371,7 @@
       "categoryId": "sport",
       "subcategoryId": "racket-games",
       "difficulty": "easy",
-      "question": "In which racket sport do players hit a shuttlecock?",
+      "question": "In which racket sport must every serve be hit upward from below, and does a rally end as soon as the object in play touches the floor?",
       "choices": [
         {
           "id": "a",
@@ -395,7 +395,7 @@
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Badminton uses a shuttlecock.",
+      "explanation": "Serves are struck below waist height and the shuttle may not bounce.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Badminton"
     },
     {
@@ -723,7 +723,7 @@
       "categoryId": "sport",
       "subcategoryId": "water-sports",
       "difficulty": "easy",
-      "question": "Which sport, once called synchronized swimming, has been renamed \"artistic swimming\"?",
+      "question": "Which name has the world governing body used since 2017 for synchronised swimming?",
       "choices": [
         {
           "id": "a",
@@ -731,19 +731,19 @@
         },
         {
           "id": "b",
-          "text": "Water polo"
+          "text": "Water ballet"
         },
         {
           "id": "c",
-          "text": "Diving"
+          "text": "Rhythmic swimming"
         },
         {
           "id": "d",
-          "text": "Water aerobics"
+          "text": "Aquatic gymnastics"
         },
         {
           "id": "e",
-          "text": "Finswimming"
+          "text": "Figure swimming"
         }
       ],
       "correctChoiceId": "a",
@@ -1075,7 +1075,7 @@
       "categoryId": "sport",
       "subcategoryId": "combat-sports",
       "difficulty": "medium",
-      "question": "In which sport do fighters use bamboo swords and armor?",
+      "question": "In which Japanese martial art do fighters shout as they strike for points at the head, wrists, torso or throat?",
       "choices": [
         {
           "id": "a",
@@ -1099,7 +1099,7 @@
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Kendo uses shinai.",
+      "explanation": "Kendo scores men, kote, do and tsuki.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Kendo"
     },
     {
@@ -1171,7 +1171,7 @@
       "categoryId": "sport",
       "subcategoryId": "target-sports",
       "difficulty": "medium",
-      "question": "In which sport do athletes shoot arrows at a target?",
+      "question": "In which target sport do the two innermost scoring zones, worth nine and ten points, form a gold centre?",
       "choices": [
         {
           "id": "a",
@@ -1183,27 +1183,27 @@
         },
         {
           "id": "c",
-          "text": "Biathlon"
+          "text": "Curling"
         },
         {
           "id": "d",
-          "text": "Shot put"
+          "text": "Bowls"
         },
         {
           "id": "e",
-          "text": "Javelin"
+          "text": "Snooker"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Archers shoot arrows.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Archery"
+      "explanation": "The 9 and 10 rings of the target are gold.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Target_archery"
     },
     {
       "id": "target-sports-3",
       "categoryId": "sport",
       "subcategoryId": "target-sports",
       "difficulty": "medium",
-      "question": "In which sport do players roll heavy balls to knock down ten pins?",
+      "question": "In which sport does a perfect game, twelve strikes in a row, score 300?",
       "choices": [
         {
           "id": "a",
@@ -1211,15 +1211,15 @@
         },
         {
           "id": "b",
-          "text": "Skittles bowls"
+          "text": "Darts"
         },
         {
           "id": "c",
-          "text": "Boules"
+          "text": "Golf"
         },
         {
           "id": "d",
-          "text": "Curling"
+          "text": "Snooker"
         },
         {
           "id": "e",
@@ -1227,8 +1227,8 @@
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Ten-pin bowling uses ten pins.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Ten-pin_bowling"
+      "explanation": "Twelve strikes make 300.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Perfect_game_(bowling)"
     },
     {
       "id": "target-sports-4",
@@ -1331,7 +1331,7 @@
       "categoryId": "sport",
       "subcategoryId": "regional-sports",
       "difficulty": "hard",
-      "question": "Which fast team sport, played with a wooden stick called a hurley, is native to Ireland?",
+      "question": "Which fast field sport, native to Ireland, lets a player run while balancing the ball on the end of a stick?",
       "choices": [
         {
           "id": "a",
@@ -1351,11 +1351,11 @@
         },
         {
           "id": "e",
-          "text": "Camogie for men"
+          "text": "Gaelic football"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Hurling is a Gaelic game.",
+      "explanation": "The move is called a solo.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Hurling"
     },
     {
@@ -1363,7 +1363,7 @@
       "categoryId": "sport",
       "subcategoryId": "regional-sports",
       "difficulty": "hard",
-      "question": "In which South Asian contact sport must a raider tag opponents while holding one breath?",
+      "question": "In which South Asian contact sport does a raider cross into the other half to tag defenders, traditionally chanting on a single breath?",
       "choices": [
         {
           "id": "a",
@@ -1587,32 +1587,32 @@
       "categoryId": "sport",
       "subcategoryId": "athletics-events",
       "difficulty": "hard",
-      "question": "Which high jump technique, going over the bar backwards, was popularised at the 1968 Games?",
+      "question": "Which event opens the second day of a men's decathlon?",
       "choices": [
         {
           "id": "a",
-          "text": "Fosbury Flop"
+          "text": "110 m hurdles"
         },
         {
           "id": "b",
-          "text": "Western roll"
+          "text": "Discus throw"
         },
         {
           "id": "c",
-          "text": "Straddle"
+          "text": "Pole vault"
         },
         {
           "id": "d",
-          "text": "Scissors"
+          "text": "Javelin throw"
         },
         {
           "id": "e",
-          "text": "Eastern cut-off"
+          "text": "400 metres"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Dick Fosbury won with it.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Fosbury_Flop"
+      "explanation": "Day two starts with the hurdles.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Decathlon"
     },
     {
       "id": "athletics-events-4",
@@ -1651,32 +1651,32 @@
       "categoryId": "sport",
       "subcategoryId": "athletics-events",
       "difficulty": "hard",
-      "question": "On which gymnastics apparatus is the \"Tkachev\" release move performed?",
+      "question": "How wide is the top of a competition balance beam in gymnastics?",
       "choices": [
         {
           "id": "a",
-          "text": "High bar and uneven bars"
+          "text": "10 cm"
         },
         {
           "id": "b",
-          "text": "Pommel horse"
+          "text": "5 cm"
         },
         {
           "id": "c",
-          "text": "Balance beam"
+          "text": "8 cm"
         },
         {
           "id": "d",
-          "text": "Vault"
+          "text": "12 cm"
         },
         {
           "id": "e",
-          "text": "Floor"
+          "text": "15 cm"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "The Tkachev is a bar release.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Tkatchev_salto"
+      "explanation": "The beam is 10 cm wide.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Balance_beam"
     },
     {
       "id": "athletics-events-6",
@@ -1715,64 +1715,64 @@
       "categoryId": "sport",
       "subcategoryId": "olympic-changes",
       "difficulty": "hard",
-      "question": "Which sport made its Olympic debut at Tokyo 2020 in park and street events?",
+      "question": "At which Summer Games was women's boxing first contested?",
       "choices": [
         {
           "id": "a",
-          "text": "Skateboarding"
+          "text": "London 2012"
         },
         {
           "id": "b",
-          "text": "Breaking"
+          "text": "Sydney 2000"
         },
         {
           "id": "c",
-          "text": "Parkour"
+          "text": "Athens 2004"
         },
         {
           "id": "d",
-          "text": "BMX freestyle"
+          "text": "Beijing 2008"
         },
         {
           "id": "e",
-          "text": "Roller derby"
+          "text": "Rio 2016"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Skateboarding debuted in Tokyo.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Skateboarding_at_the_2020_Summer_Olympics"
+      "explanation": "Women boxed for the first time in London.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Boxing_at_the_2012_Summer_Olympics"
     },
     {
       "id": "olympic-changes-2",
       "categoryId": "sport",
       "subcategoryId": "olympic-changes",
       "difficulty": "hard",
-      "question": "Which dance sport made its Olympic debut at Paris 2024?",
+      "question": "Which sport made its Olympic debut at the 1998 Winter Games in Nagano?",
       "choices": [
         {
           "id": "a",
-          "text": "Breaking"
+          "text": "Snowboarding"
         },
         {
           "id": "b",
-          "text": "Ballroom"
+          "text": "Freestyle skiing"
         },
         {
           "id": "c",
-          "text": "Tango"
+          "text": "Skeleton"
         },
         {
           "id": "d",
-          "text": "Cheerleading"
+          "text": "Short track speed skating"
         },
         {
           "id": "e",
-          "text": "Pole dance"
+          "text": "Biathlon"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Breaking debuted in Paris.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Breaking_at_the_2024_Summer_Olympics"
+      "explanation": "Snowboarding first appeared in 1998.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Snowboarding_at_the_1998_Winter_Olympics"
     },
     {
       "id": "olympic-changes-3",
@@ -1907,7 +1907,7 @@
       "categoryId": "athletes",
       "subcategoryId": "summer-olympians",
       "difficulty": "easy",
-      "question": "Which American swimmer holds the record for most Olympic gold medals by any athlete?",
+      "question": "Which American swimmer won 23 Olympic gold medals, eight of them at Beijing 2008?",
       "choices": [
         {
           "id": "a",
@@ -1931,7 +1931,7 @@
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Phelps won 23 golds.",
+      "explanation": "Phelps won eight golds in Beijing.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Michael_Phelps"
     },
     {
@@ -2131,7 +2131,7 @@
       "categoryId": "athletes",
       "subcategoryId": "winter-olympians",
       "difficulty": "easy",
-      "question": "Which American skier is a three-time Olympic gold medalist known for slalom, debuting at Sochi 2014?",
+      "question": "Which American skier became the youngest Olympic slalom champion at Sochi in 2014?",
       "choices": [
         {
           "id": "a",
@@ -2155,7 +2155,7 @@
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Shiffrin won slalom in 2014.",
+      "explanation": "Shiffrin won at 18.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Mikaela_Shiffrin"
     },
     {
@@ -2419,7 +2419,7 @@
       "categoryId": "athletes",
       "subcategoryId": "tennis-golf",
       "difficulty": "easy",
-      "question": "Which Swedish golfer is the only woman to shoot a 59 in LPGA competition?",
+      "question": "Which Swedish golfer became the first woman to shoot a 59 in LPGA competition?",
       "choices": [
         {
           "id": "a",
@@ -2739,7 +2739,7 @@
       "categoryId": "athletes",
       "subcategoryId": "basketball",
       "difficulty": "medium",
-      "question": "Which Milwaukee Bucks forward is nicknamed the \"Greek Freak\"?",
+      "question": "Which forward, born in Athens to Nigerian parents, led the Milwaukee Bucks to the 2021 NBA title?",
       "choices": [
         {
           "id": "a",
@@ -2747,23 +2747,23 @@
         },
         {
           "id": "b",
-          "text": "Nikola Jokić"
+          "text": "Khris Middleton"
         },
         {
           "id": "c",
-          "text": "Luka Dončić"
+          "text": "Jrue Holiday"
         },
         {
           "id": "d",
-          "text": "Joel Embiid"
+          "text": "Pascal Siakam"
         },
         {
           "id": "e",
-          "text": "Khris Middleton"
+          "text": "Joel Embiid"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Antetokounmpo's nickname.",
+      "explanation": "Antetokounmpo was Finals MVP in 2021.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Giannis_Antetokounmpo"
     },
     {
@@ -2803,7 +2803,7 @@
       "categoryId": "athletes",
       "subcategoryId": "basketball",
       "difficulty": "medium",
-      "question": "Which Golden State guard is known for transforming the game with three-point shooting?",
+      "question": "Which guard became the NBA's first unanimous Most Valuable Player in 2016?",
       "choices": [
         {
           "id": "a",
@@ -2827,7 +2827,7 @@
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Curry plays for the Warriors.",
+      "explanation": "Curry received every first-place vote.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Stephen_Curry"
     },
     {
@@ -3027,7 +3027,7 @@
       "categoryId": "athletes",
       "subcategoryId": "other-team",
       "difficulty": "medium",
-      "question": "Which Pittsburgh Penguins captain scored the golden goal for Canada at the 2010 Olympics?",
+      "question": "Who scored the overtime goal that won Canada the men's ice hockey gold at the 2010 Olympics?",
       "choices": [
         {
           "id": "a",
@@ -3067,7 +3067,7 @@
         },
         {
           "id": "b",
-          "text": "Stockport County"
+          "text": "Northampton Town"
         },
         {
           "id": "c",
@@ -3155,64 +3155,64 @@
       "categoryId": "athletes",
       "subcategoryId": "nicknames",
       "difficulty": "hard",
-      "question": "The NHL's Canadiens are nicknamed \"the Habs\". In which city do they play?",
+      "question": "Which German club is nicknamed 'Die Geißböcke', the Billy Goats?",
       "choices": [
         {
           "id": "a",
-          "text": "Montreal"
+          "text": "1. FC Köln"
         },
         {
           "id": "b",
-          "text": "Toronto"
+          "text": "Bayer Leverkusen"
         },
         {
           "id": "c",
-          "text": "Ottawa"
+          "text": "Hamburger SV"
         },
         {
           "id": "d",
-          "text": "Quebec City"
+          "text": "Eintracht Frankfurt"
         },
         {
           "id": "e",
-          "text": "Winnipeg"
+          "text": "VfL Bochum"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Habs from Habitants.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Montreal_Canadiens"
+      "explanation": "The nickname comes from its goat mascot.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/1._FC_K%C3%B6ln"
     },
     {
       "id": "nicknames-5",
       "categoryId": "athletes",
       "subcategoryId": "nicknames",
       "difficulty": "hard",
-      "question": "The NBA's Utah Jazz took their name from which city, where the team began?",
+      "question": "Which French football club is nicknamed 'Les Canaris' for its yellow shirts?",
       "choices": [
         {
           "id": "a",
-          "text": "New Orleans"
+          "text": "Nantes"
         },
         {
           "id": "b",
-          "text": "Memphis"
+          "text": "Sochaux"
         },
         {
           "id": "c",
-          "text": "St. Louis"
+          "text": "Lens"
         },
         {
           "id": "d",
-          "text": "Chicago"
+          "text": "Monaco"
         },
         {
           "id": "e",
-          "text": "Kansas City"
+          "text": "Lyon"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Founded in New Orleans in 1974.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Utah_Jazz"
+      "explanation": "Nantes play in yellow.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/FC_Nantes"
     },
     {
       "id": "nicknames-6",
@@ -3443,32 +3443,32 @@
       "categoryId": "athletes",
       "subcategoryId": "firsts",
       "difficulty": "hard",
-      "question": "Who was the first person to run a mile in under four minutes, in 1954?",
+      "question": "Which country's team was the first from Africa to reach a men's World Cup quarter-final, in 1990?",
       "choices": [
         {
           "id": "a",
-          "text": "Roger Bannister"
+          "text": "Cameroon"
         },
         {
           "id": "b",
-          "text": "John Landy"
+          "text": "Morocco"
         },
         {
           "id": "c",
-          "text": "Chris Chataway"
+          "text": "Senegal"
         },
         {
           "id": "d",
-          "text": "Sebastian Coe"
+          "text": "Nigeria"
         },
         {
           "id": "e",
-          "text": "Herb Elliott"
+          "text": "Ghana"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Bannister ran 3:59.4.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Roger_Bannister"
+      "explanation": "Cameroon lost that quarter-final to England.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Cameroon_at_the_FIFA_World_Cup"
     },
     {
       "id": "firsts-2",
@@ -3507,7 +3507,7 @@
       "categoryId": "athletes",
       "subcategoryId": "firsts",
       "difficulty": "hard",
-      "question": "Who was the first woman to officially run the Boston Marathon with a number, in 1967?",
+      "question": "Who was the first woman to run the Boston Marathon wearing an official race number, in 1967?",
       "choices": [
         {
           "id": "a",
@@ -3539,7 +3539,7 @@
       "categoryId": "athletes",
       "subcategoryId": "firsts",
       "difficulty": "hard",
-      "question": "Who was the first woman to win the Indy Japan 300 and thus a top-level American open-wheel race, in 2008?",
+      "question": "Who became the first woman to win an IndyCar Series race, in Japan in 2008?",
       "choices": [
         {
           "id": "a",
@@ -3923,32 +3923,32 @@
       "categoryId": "rules",
       "subcategoryId": "racket-scoring",
       "difficulty": "easy",
-      "question": "How many points win a game in BWF badminton, with a two-point lead up to a cap of 30?",
+      "question": "In tennis, a standard tiebreak is won by the first player to reach how many points, with a two-point lead?",
       "choices": [
         {
           "id": "a",
-          "text": "21"
+          "text": "7"
         },
         {
           "id": "b",
-          "text": "11"
+          "text": "5"
         },
         {
           "id": "c",
-          "text": "15"
+          "text": "6"
         },
         {
           "id": "d",
-          "text": "25"
+          "text": "11"
         },
         {
           "id": "e",
-          "text": "18"
+          "text": "12"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Rally scoring to 21.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Badminton"
+      "explanation": "A standard tiebreak goes to seven.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Tennis_scoring_system"
     },
     {
       "id": "racket-scoring-5",
@@ -4595,32 +4595,32 @@
       "categoryId": "rules",
       "subcategoryId": "timed",
       "difficulty": "medium",
-      "question": "In which unit are sprint times usually given, to the hundredth?",
+      "question": "In sprint races, which equipment carries the pressure sensors that detect a false start?",
       "choices": [
         {
           "id": "a",
-          "text": "Seconds"
+          "text": "Starting blocks"
         },
         {
           "id": "b",
-          "text": "Minutes only"
+          "text": "Finish posts"
         },
         {
           "id": "c",
-          "text": "Frames"
+          "text": "The photo-finish camera"
         },
         {
           "id": "d",
-          "text": "Heartbeats"
+          "text": "The wind gauge"
         },
         {
           "id": "e",
-          "text": "Strides"
+          "text": "The relay baton"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Sprints are timed in seconds.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/100_metres"
+      "explanation": "Sensors in the blocks register an early push.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Starting_blocks"
     },
     {
       "id": "timed-2",
@@ -4819,32 +4819,32 @@
       "categoryId": "rules",
       "subcategoryId": "golf-bowling",
       "difficulty": "hard",
-      "question": "In golf, what is a score of two over par on a hole called?",
+      "question": "Which golf pairs format, also called alternate shot, has partners take turns hitting one ball?",
       "choices": [
         {
           "id": "a",
-          "text": "Double bogey"
+          "text": "Foursomes"
         },
         {
           "id": "b",
-          "text": "Triple bogey"
+          "text": "Four-ball"
         },
         {
           "id": "c",
-          "text": "Buzzard"
+          "text": "Scramble"
         },
         {
           "id": "d",
-          "text": "Snowman"
+          "text": "Skins"
         },
         {
           "id": "e",
-          "text": "Double eagle"
+          "text": "Stableford"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Two over par is a double bogey.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Par_(score)"
+      "explanation": "Partners share one ball.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Foursomes"
     },
     {
       "id": "golf-bowling-3",
@@ -4883,31 +4883,31 @@
       "categoryId": "rules",
       "subcategoryId": "golf-bowling",
       "difficulty": "hard",
-      "question": "In ten-pin bowling, a split leaving the 7 and 10 pins is known by what?",
+      "question": "In ten-pin bowling, what is the split that leaves the 4, 6, 7 and 10 pins called?",
       "choices": [
         {
           "id": "a",
-          "text": "7–10 split"
-        },
-        {
-          "id": "b",
-          "text": "Washout"
-        },
-        {
-          "id": "c",
-          "text": "Greek church"
-        },
-        {
-          "id": "d",
           "text": "Big four"
         },
         {
-          "id": "e",
+          "id": "b",
+          "text": "Greek church"
+        },
+        {
+          "id": "c",
+          "text": "Washout"
+        },
+        {
+          "id": "d",
           "text": "Cincinnati"
+        },
+        {
+          "id": "e",
+          "text": "Bedposts"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "The 7-10.",
+      "explanation": "Two pins stand on each side of the deck.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Split_(bowling)"
     },
     {
@@ -4915,32 +4915,32 @@
       "categoryId": "rules",
       "subcategoryId": "golf-bowling",
       "difficulty": "hard",
-      "question": "In a ten-pin game, how many bonus balls follow a strike in the tenth frame?",
+      "question": "In ten-pin bowling, what is the highest score possible in a game without a single strike?",
       "choices": [
         {
           "id": "a",
-          "text": "2"
+          "text": "190"
         },
         {
           "id": "b",
-          "text": "1"
+          "text": "150"
         },
         {
           "id": "c",
-          "text": "3"
+          "text": "180"
         },
         {
           "id": "d",
-          "text": "0"
+          "text": "200"
         },
         {
           "id": "e",
-          "text": "4"
+          "text": "210"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Two extra balls.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Ten-pin_bowling"
+      "explanation": "Nine pins then a spare in every frame, plus a final nine, gives 190.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Tenpin_bowling"
     },
     {
       "id": "golf-bowling-6",
@@ -5023,7 +5023,7 @@
         },
         {
           "id": "c",
-          "text": "Carrom ball only"
+          "text": "Yorker"
         },
         {
           "id": "d",
@@ -5139,47 +5139,47 @@
       "categoryId": "rules",
       "subcategoryId": "cricket-baseball",
       "difficulty": "hard",
-      "question": "In baseball, what is a ground ball double play recorded shortstop to second to first?",
+      "question": "In baseball, what is it called when one batter hits a single, double, triple and home run in the same game?",
       "choices": [
         {
           "id": "a",
-          "text": "6-4-3"
+          "text": "Hitting for the cycle"
         },
         {
           "id": "b",
-          "text": "4-6-3"
+          "text": "A grand slam"
         },
         {
           "id": "c",
-          "text": "5-4-3"
+          "text": "The Triple Crown"
         },
         {
           "id": "d",
-          "text": "6-3-4"
+          "text": "A golden sombrero"
         },
         {
           "id": "e",
-          "text": "1-6-3"
+          "text": "A perfect game"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "6-4-3.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Double_play"
+      "explanation": "All four kinds of hit complete the cycle.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hitting_for_the_cycle"
     },
     {
       "id": "calls-1",
       "categoryId": "rules",
       "subcategoryId": "calls",
       "difficulty": "hard",
-      "question": "In football (soccer), an attacker is nearer the goal line than both the ball and the second-last defender when a teammate passes to them, and they join play. What is the call?",
+      "question": "In football (soccer), a player takes the ball straight from a throw-in while beyond every defender except the goalkeeper. What is the call?",
       "choices": [
         {
           "id": "a",
-          "text": "Offside"
+          "text": "No offence: play on"
         },
         {
           "id": "b",
-          "text": "Goal kick"
+          "text": "Offside"
         },
         {
           "id": "c",
@@ -5187,15 +5187,15 @@
         },
         {
           "id": "d",
-          "text": "Handball"
+          "text": "Indirect free kick"
         },
         {
           "id": "e",
-          "text": "Advantage"
+          "text": "Goal kick"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "The offside law.",
+      "explanation": "There is no offside from a throw-in.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Offside_(association_football)"
     },
     {
@@ -5203,32 +5203,32 @@
       "categoryId": "rules",
       "subcategoryId": "calls",
       "difficulty": "hard",
-      "question": "In basketball, a player dribbles, stops and holds the ball, then starts dribbling again. What is the call?",
+      "question": "In baseball, with a runner on base, the pitcher begins the pitching motion and stops without throwing. What is called?",
       "choices": [
         {
           "id": "a",
-          "text": "Double dribble"
+          "text": "Balk"
         },
         {
           "id": "b",
-          "text": "Travelling"
+          "text": "Wild pitch"
         },
         {
           "id": "c",
-          "text": "Carrying"
+          "text": "Ball"
         },
         {
           "id": "d",
-          "text": "Goaltending"
+          "text": "Interference"
         },
         {
           "id": "e",
-          "text": "Backcourt violation"
+          "text": "Obstruction"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "A second dribble is illegal.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Double_dribble"
+      "explanation": "An illegal move by the pitcher is a balk.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Balk"
     },
     {
       "id": "calls-3",
@@ -5395,64 +5395,64 @@
       "categoryId": "gear",
       "subcategoryId": "balls",
       "difficulty": "easy",
-      "question": "What object is struck in ice hockey?",
+      "question": "What colour is the ball traditionally used in Test cricket?",
       "choices": [
         {
           "id": "a",
-          "text": "A puck"
+          "text": "Red"
         },
         {
           "id": "b",
-          "text": "A ball"
+          "text": "White"
         },
         {
           "id": "c",
-          "text": "A shuttlecock"
+          "text": "Yellow"
         },
         {
           "id": "d",
-          "text": "A stone"
+          "text": "Orange"
         },
         {
           "id": "e",
-          "text": "A disc golf disc"
+          "text": "Green"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "A rubber puck.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Hockey_puck"
+      "explanation": "Test cricket traditionally uses a red ball.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Cricket_ball"
     },
     {
       "id": "balls-3",
       "categoryId": "gear",
       "subcategoryId": "balls",
       "difficulty": "easy",
-      "question": "What is the flying object in badminton, often made with feathers?",
+      "question": "What is the inflatable inner part of a soccer ball, which holds the air, called?",
       "choices": [
         {
           "id": "a",
-          "text": "Shuttlecock"
+          "text": "Bladder"
         },
         {
           "id": "b",
-          "text": "Puck"
+          "text": "Valve"
         },
         {
           "id": "c",
-          "text": "Pétanque"
+          "text": "Lining"
         },
         {
           "id": "d",
-          "text": "Birdball"
+          "text": "Casing"
         },
         {
           "id": "e",
-          "text": "Quoit"
+          "text": "Core"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "The shuttlecock.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Shuttlecock"
+      "explanation": "The bladder sits inside the outer panels.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ball_(association_football)"
     },
     {
       "id": "balls-4",
@@ -5567,7 +5567,7 @@
         },
         {
           "id": "c",
-          "text": "Gum shield band"
+          "text": "Tongue guard"
         },
         {
           "id": "d",
@@ -5619,31 +5619,31 @@
       "categoryId": "gear",
       "subcategoryId": "protective",
       "difficulty": "easy",
-      "question": "What pads do cricket batters wear on their legs?",
+      "question": "What do cricketers call the hard cup that protects a batter's groin?",
       "choices": [
         {
           "id": "a",
-          "text": "Leg pads"
+          "text": "Box"
         },
         {
           "id": "b",
-          "text": "Shin socks"
+          "text": "Bib"
         },
         {
           "id": "c",
-          "text": "Knee braces"
+          "text": "Bail"
         },
         {
           "id": "d",
-          "text": "Greaves of steel"
+          "text": "Sleeve"
         },
         {
           "id": "e",
-          "text": "Chaps"
+          "text": "Gaiter"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Batting pads.",
+      "explanation": "The groin protector is known as a box.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Cricket_clothing_and_equipment"
     },
     {
@@ -5651,27 +5651,27 @@
       "categoryId": "gear",
       "subcategoryId": "protective",
       "difficulty": "easy",
-      "question": "What protective mask does a baseball catcher wear behind the plate?",
+      "question": "What protects a baseball catcher's legs from pitches in the dirt?",
       "choices": [
         {
           "id": "a",
-          "text": "Catcher's mask"
+          "text": "Shin guards"
         },
         {
           "id": "b",
-          "text": "Visor"
+          "text": "Elbow guards"
         },
         {
           "id": "c",
-          "text": "Goggles"
+          "text": "Sliding mitts"
         },
         {
           "id": "d",
-          "text": "Fencing mask"
+          "text": "A chest protector"
         },
         {
           "id": "e",
-          "text": "Hockey visor"
+          "text": "Batting gloves"
         }
       ],
       "correctChoiceId": "a",
@@ -5875,32 +5875,32 @@
       "categoryId": "gear",
       "subcategoryId": "footwear",
       "difficulty": "easy",
-      "question": "What soft, thin footwear do rock climbers wear for grip?",
+      "question": "What are the speed skates with a blade hinged to the boot at the front called?",
       "choices": [
         {
           "id": "a",
-          "text": "Climbing shoes"
+          "text": "Clap skates"
         },
         {
           "id": "b",
-          "text": "Hiking boots"
+          "text": "Figure skates"
         },
         {
           "id": "c",
-          "text": "Crampons"
+          "text": "Hockey skates"
         },
         {
           "id": "d",
-          "text": "Running spikes"
+          "text": "Bandy skates"
         },
         {
           "id": "e",
-          "text": "Deck shoes"
+          "text": "Touring skates"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Sticky rubber shoes.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Climbing_shoe"
+      "explanation": "The blade stays on the ice as the heel lifts.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Clap_skate"
     },
     {
       "id": "footwear-6",
@@ -5939,95 +5939,95 @@
       "categoryId": "gear",
       "subcategoryId": "snow-ice",
       "difficulty": "medium",
-      "question": "What do skiers hold in each hand?",
+      "question": "What is the jagged point at the front of a figure skate blade called?",
       "choices": [
         {
           "id": "a",
-          "text": "Ski poles"
+          "text": "Toe pick"
         },
         {
           "id": "b",
-          "text": "Oars"
+          "text": "Heel lift"
         },
         {
           "id": "c",
-          "text": "Paddles"
+          "text": "Hollow"
         },
         {
           "id": "d",
-          "text": "Mallets"
+          "text": "Rocker"
         },
         {
           "id": "e",
-          "text": "Batons"
+          "text": "Edge guard"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Ski poles.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Ski_pole"
+      "explanation": "Skaters use the toe pick in jumps.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Figure_skate"
     },
     {
       "id": "snow-ice-2",
       "categoryId": "gear",
       "subcategoryId": "snow-ice",
       "difficulty": "medium",
-      "question": "What is the flat frame strapped to boots to walk on deep snow?",
+      "question": "What are the removable strips fixed under skis so they can climb uphill without sliding back?",
       "choices": [
         {
           "id": "a",
-          "text": "Snowshoe"
+          "text": "Skins"
         },
         {
           "id": "b",
-          "text": "Ski"
+          "text": "Edges"
         },
         {
           "id": "c",
-          "text": "Skate"
+          "text": "Risers"
         },
         {
           "id": "d",
-          "text": "Sled"
+          "text": "Brakes"
         },
         {
           "id": "e",
-          "text": "Crampon"
+          "text": "Leashes"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Snowshoes spread weight.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Snowshoe"
+      "explanation": "Climbing skins grip in one direction.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ski_skins"
     },
     {
       "id": "snow-ice-3",
       "categoryId": "gear",
       "subcategoryId": "snow-ice",
       "difficulty": "medium",
-      "question": "What board do riders stand on sideways on snow?",
+      "question": "What is the grip pad stuck between a snowboard's bindings, for riding with one foot unstrapped, called?",
       "choices": [
         {
           "id": "a",
-          "text": "Snowboard"
+          "text": "Stomp pad"
         },
         {
           "id": "b",
-          "text": "Skeleton"
+          "text": "Toe strap"
         },
         {
           "id": "c",
-          "text": "Luge"
+          "text": "Heel cup"
         },
         {
           "id": "d",
-          "text": "Toboggan"
+          "text": "Edge guard"
         },
         {
           "id": "e",
-          "text": "Monoski"
+          "text": "Highback"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "A snowboard.",
+      "explanation": "The free foot rests on the stomp pad.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Snowboard"
     },
     {
@@ -6035,31 +6035,31 @@
       "categoryId": "gear",
       "subcategoryId": "snow-ice",
       "difficulty": "medium",
-      "question": "In curling, what is the implement used to sweep the ice called?",
+      "question": "In curling, what are the footholds that a player pushes off from to deliver a stone called?",
       "choices": [
         {
           "id": "a",
-          "text": "Curling broom"
+          "text": "Hacks"
         },
         {
           "id": "b",
-          "text": "Rake"
+          "text": "Hogs"
         },
         {
           "id": "c",
-          "text": "Stick"
+          "text": "Buttons"
         },
         {
           "id": "d",
-          "text": "Squeegee"
+          "text": "Tees"
         },
         {
           "id": "e",
-          "text": "Paddle"
+          "text": "Blocks"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "The broom or brush.",
+      "explanation": "The hacks sit behind each house.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Curling"
     },
     {
@@ -6131,96 +6131,96 @@
       "categoryId": "gear",
       "subcategoryId": "water-gear",
       "difficulty": "medium",
-      "question": "What do swimmers wear to protect their eyes and see underwater?",
+      "question": "What float do swimmers hold between their thighs to train their arms alone?",
       "choices": [
         {
           "id": "a",
-          "text": "Goggles"
+          "text": "Pull buoy"
         },
         {
           "id": "b",
-          "text": "Visor"
+          "text": "Kickboard"
         },
         {
           "id": "c",
-          "text": "Spectacles"
+          "text": "Hand paddle"
         },
         {
           "id": "d",
-          "text": "Monocle"
+          "text": "Lane float"
         },
         {
           "id": "e",
-          "text": "Mask only"
+          "text": "Snorkel"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Swim goggles.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Goggles"
+      "explanation": "It keeps the legs up without kicking.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Pull_buoy"
     },
     {
       "id": "water-gear-2",
       "categoryId": "gear",
       "subcategoryId": "water-gear",
       "difficulty": "medium",
-      "question": "What breathing tube lets a swimmer breathe with the face in the water?",
+      "question": "What retractable board pivots down through a dinghy hull to stop it slipping sideways?",
       "choices": [
         {
           "id": "a",
-          "text": "Snorkel"
+          "text": "Centreboard"
         },
         {
           "id": "b",
-          "text": "Regulator"
+          "text": "Rudder"
         },
         {
           "id": "c",
-          "text": "Straw"
+          "text": "Boom"
         },
         {
           "id": "d",
-          "text": "Periscope"
+          "text": "Tiller"
         },
         {
           "id": "e",
-          "text": "Valve"
+          "text": "Spinnaker"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "A snorkel.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Snorkel_(swimming)"
+      "explanation": "The centreboard resists sideways drift.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Centreboard"
     },
     {
       "id": "water-gear-3",
       "categoryId": "gear",
       "subcategoryId": "water-gear",
       "difficulty": "medium",
-      "question": "What long blade is used to propel a canoe?",
+      "question": "What cover seals the cockpit of a kayak around the paddler to keep water out?",
       "choices": [
         {
           "id": "a",
-          "text": "Paddle"
+          "text": "Spray deck"
         },
         {
           "id": "b",
-          "text": "Oar with oarlock"
+          "text": "Bilge pump"
         },
         {
           "id": "c",
-          "text": "Pole"
+          "text": "Gunwale"
         },
         {
           "id": "d",
-          "text": "Sail"
+          "text": "Thwart"
         },
         {
           "id": "e",
-          "text": "Rudder"
+          "text": "Buoyancy aid"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Canoes are paddled.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Paddle"
+      "explanation": "It is also called a spray skirt.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Spray_deck"
     },
     {
       "id": "water-gear-4",
@@ -6316,38 +6316,38 @@
       ],
       "correctChoiceId": "a",
       "explanation": "Riggers carry the oarlocks.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Rigger_(rowing)"
+      "sourceUrl": "https://en.wikipedia.org/wiki/Glossary_of_rowing_terms"
     },
     {
       "id": "clubs-bats-1",
       "categoryId": "gear",
       "subcategoryId": "clubs-bats",
       "difficulty": "medium",
-      "question": "What does a golfer use to strike the ball?",
+      "question": "Apart from the putter, which golf club usually has the least loft?",
       "choices": [
         {
           "id": "a",
-          "text": "Club"
+          "text": "Driver"
         },
         {
           "id": "b",
-          "text": "Racket"
+          "text": "Sand wedge"
         },
         {
           "id": "c",
-          "text": "Bat"
+          "text": "Nine iron"
         },
         {
           "id": "d",
-          "text": "Mallet"
+          "text": "Pitching wedge"
         },
         {
           "id": "e",
-          "text": "Cue"
+          "text": "Five iron"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Golf clubs.",
+      "explanation": "The driver is built for distance.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Golf_club"
     },
     {
@@ -6355,32 +6355,32 @@
       "categoryId": "gear",
       "subcategoryId": "clubs-bats",
       "difficulty": "medium",
-      "question": "What does a snooker player strike the ball with?",
+      "question": "In snooker, what is the long implement that supports the cue when the cue ball is out of reach called?",
       "choices": [
         {
           "id": "a",
-          "text": "Cue"
+          "text": "Rest"
         },
         {
           "id": "b",
-          "text": "Club"
+          "text": "Triangle"
         },
         {
           "id": "c",
-          "text": "Stick bat"
+          "text": "Ferrule"
         },
         {
           "id": "d",
-          "text": "Mallet"
+          "text": "Cushion"
         },
         {
           "id": "e",
-          "text": "Paddle"
+          "text": "Spot"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "A cue.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Cue_stick"
+      "explanation": "Americans call it a mechanical bridge.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Cue_sports"
     },
     {
       "id": "clubs-bats-3",
@@ -6515,63 +6515,63 @@
       "categoryId": "gear",
       "subcategoryId": "climb-cycle",
       "difficulty": "hard",
-      "question": "What D-shaped metal link with a gate do climbers clip ropes into?",
+      "question": "What is the sewn sling that joins the two carabiners of a quickdraw nicknamed?",
       "choices": [
         {
           "id": "a",
-          "text": "Carabiner"
+          "text": "Dogbone"
         },
         {
           "id": "b",
-          "text": "Piton"
+          "text": "Wishbone"
         },
         {
           "id": "c",
-          "text": "Ferrule"
+          "text": "Backbone"
         },
         {
           "id": "d",
-          "text": "Shackle"
+          "text": "Lanyard"
         },
         {
           "id": "e",
-          "text": "Cleat"
+          "text": "Tether"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "A carabiner.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Carabiner"
+      "explanation": "The sling is called the dogbone.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Quickdraw"
     },
     {
       "id": "climb-cycle-2",
       "categoryId": "gear",
       "subcategoryId": "climb-cycle",
       "difficulty": "hard",
-      "question": "What waist-and-leg strap system attaches a climber to the rope?",
+      "question": "What is the strong loop on a climbing harness that joins the waist belt to the leg loops at the front?",
       "choices": [
         {
           "id": "a",
-          "text": "Harness"
+          "text": "Belay loop"
         },
         {
           "id": "b",
-          "text": "Sling belt"
+          "text": "Gear loop"
         },
         {
           "id": "c",
-          "text": "Saddle"
+          "text": "Haul loop"
         },
         {
           "id": "d",
-          "text": "Girdle"
+          "text": "Leg loop"
         },
         {
           "id": "e",
-          "text": "Bandolier"
+          "text": "Chalk loop"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "A climbing harness.",
+      "explanation": "The belay device clips to the belay loop.",
       "sourceUrl": "https://en.wikipedia.org/wiki/Climbing_harness"
     },
     {
@@ -6579,64 +6579,64 @@
       "categoryId": "gear",
       "subcategoryId": "climb-cycle",
       "difficulty": "hard",
-      "question": "What powder do climbers use to keep hands dry?",
+      "question": "Which bicycle tyre valve, with a thin stem and a small locknut tip, is common on road bikes?",
       "choices": [
         {
           "id": "a",
-          "text": "Chalk (magnesium carbonate)"
+          "text": "Presta"
         },
         {
           "id": "b",
-          "text": "Talc"
+          "text": "Schrader"
         },
         {
           "id": "c",
-          "text": "Flour"
+          "text": "Dunlop"
         },
         {
           "id": "d",
-          "text": "Lime"
+          "text": "Bleed"
         },
         {
           "id": "e",
-          "text": "Resin"
+          "text": "Gate"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Magnesium carbonate.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Climbing_chalk"
+      "explanation": "Road wheels usually take Presta valves.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Presta_valve"
     },
     {
       "id": "climb-cycle-4",
       "categoryId": "gear",
       "subcategoryId": "climb-cycle",
       "difficulty": "hard",
-      "question": "What bicycle part moves the chain between sprockets?",
+      "question": "What is the small part of a bicycle frame that the rear derailleur bolts to, often replaceable, called?",
       "choices": [
         {
           "id": "a",
-          "text": "Derailleur"
+          "text": "Derailleur hanger"
         },
         {
           "id": "b",
-          "text": "Crankset"
+          "text": "Chain catcher"
         },
         {
           "id": "c",
-          "text": "Headset"
+          "text": "Freehub pawl"
         },
         {
           "id": "d",
-          "text": "Freehub"
+          "text": "Headset spacer"
         },
         {
           "id": "e",
-          "text": "Bottom bracket"
+          "text": "Seatpost collar"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "The derailleur.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Derailleur"
+      "explanation": "A replaceable hanger protects the frame.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Fork_end"
     },
     {
       "id": "climb-cycle-5",
@@ -6675,32 +6675,32 @@
       "categoryId": "gear",
       "subcategoryId": "climb-cycle",
       "difficulty": "hard",
-      "question": "What camming device with spring-loaded lobes is placed in cracks?",
+      "question": "What are the passive metal wedges on wire that climbers slot into narrowing cracks called?",
       "choices": [
         {
           "id": "a",
-          "text": "Friend (spring-loaded camming device)"
+          "text": "Nuts"
         },
         {
           "id": "b",
-          "text": "Hex"
+          "text": "Pitons"
         },
         {
           "id": "c",
-          "text": "Piton"
+          "text": "Cams"
         },
         {
           "id": "d",
-          "text": "Sling"
+          "text": "Bolts"
         },
         {
           "id": "e",
-          "text": "Belay plate"
+          "text": "Ascenders"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "The first commercial cam was the Friend.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Spring-loaded_camming_device"
+      "explanation": "A nut jams where the crack narrows.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Nut_(climbing)"
     },
     {
       "id": "riding-archery-1",
@@ -6787,7 +6787,7 @@
         },
         {
           "id": "d",
-          "text": "Vambrace only"
+          "text": "Cuff"
         },
         {
           "id": "e",
@@ -6803,32 +6803,32 @@
       "categoryId": "gear",
       "subcategoryId": "riding-archery",
       "difficulty": "hard",
-      "question": "Which part of a horse's bridle goes into its mouth?",
+      "question": "A horse's crupper is a strap from the saddle or harness that loops under which part of the animal?",
       "choices": [
         {
           "id": "a",
-          "text": "Bit"
+          "text": "The tail"
         },
         {
           "id": "b",
-          "text": "Noseband"
+          "text": "The belly"
         },
         {
           "id": "c",
-          "text": "Browband"
+          "text": "The neck"
         },
         {
           "id": "d",
-          "text": "Headpiece"
+          "text": "The chest"
         },
         {
           "id": "e",
-          "text": "Throatlatch"
+          "text": "The chin"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "The bit.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Bit_(horse)"
+      "explanation": "It stops tack sliding forward.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Crupper"
     },
     {
       "id": "riding-archery-5",
@@ -6931,32 +6931,32 @@
       "categoryId": "gear",
       "subcategoryId": "materials",
       "difficulty": "hard",
-      "question": "How high is the rim of a basketball hoop above the floor?",
+      "question": "How high is the top of the net in men's indoor volleyball?",
       "choices": [
         {
           "id": "a",
-          "text": "10 feet"
+          "text": "2.43 m"
         },
         {
           "id": "b",
-          "text": "9 feet"
+          "text": "2.24 m"
         },
         {
           "id": "c",
-          "text": "11 feet"
+          "text": "2.35 m"
         },
         {
           "id": "d",
-          "text": "8 feet"
+          "text": "2.50 m"
         },
         {
           "id": "e",
-          "text": "12 feet"
+          "text": "2.55 m"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Ten feet.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Basketball_court"
+      "explanation": "The men's net is 2.43 m, the women's 2.24 m.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Volleyball"
     },
     {
       "id": "materials-3",

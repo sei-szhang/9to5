@@ -61,28 +61,43 @@ export interface FolderTree {
   bytes: number;
 }
 
-/** Reads every world file under `dir` (paths relative to it, `/` separated). */
-export async function readTree(dir: DirEntry, prefix = "", depth = 0): Promise<FolderTree> {
+/** Reads one entry of a folder: a subfolder's tree, or one file. */
+async function readEntry(
+  name: string,
+  entry: DirEntry | FileEntry,
+  prefix: string,
+  depth: number,
+): Promise<FolderTree> {
   const tree: FolderTree = { texts: new Map(), binaries: new Map(), bytes: 0 };
+  const path = `${prefix}${name}`;
+  if (entry.kind === "directory") {
+    return depth >= MAX_DEPTH ? tree : readTree(entry, `${path}/`, depth + 1);
+  }
+  // Every file counts toward the size; only the kinds the game uses are read.
+  const file = await entry.getFile();
+  tree.bytes = file.size;
+  if (TEXT_FILE.test(name)) {
+    tree.texts.set(path, await file.text());
+  } else if (BINARY_FILE.test(name)) {
+    tree.binaries.set(path, new Uint8Array(await file.arrayBuffer()));
+  }
+  return tree;
+}
+
+/**
+ * Reads every world file under `dir` (paths relative to it, `/` separated), all at once: one
+ * after another, each file waits for the disk on its own (SCR-1970).
+ */
+export async function readTree(dir: DirEntry, prefix = "", depth = 0): Promise<FolderTree> {
+  const reads: Promise<FolderTree>[] = [];
   for await (const [name, entry] of dir.entries()) {
-    if (SKIP.test(name)) continue;
-    const path = `${prefix}${name}`;
-    if (entry.kind === "directory") {
-      if (depth >= MAX_DEPTH) continue;
-      const sub = await readTree(entry, `${path}/`, depth + 1);
-      for (const [k, v] of sub.texts) tree.texts.set(k, v);
-      for (const [k, v] of sub.binaries) tree.binaries.set(k, v);
-      tree.bytes += sub.bytes;
-      continue;
-    }
-    // Every file counts toward the size; only the kinds the game uses are read.
-    const file = await entry.getFile();
-    tree.bytes += file.size;
-    if (TEXT_FILE.test(name)) {
-      tree.texts.set(path, await file.text());
-    } else if (BINARY_FILE.test(name)) {
-      tree.binaries.set(path, new Uint8Array(await file.arrayBuffer()));
-    }
+    if (!SKIP.test(name)) reads.push(readEntry(name, entry, prefix, depth));
+  }
+  const tree: FolderTree = { texts: new Map(), binaries: new Map(), bytes: 0 };
+  for (const sub of await Promise.all(reads)) {
+    for (const [k, v] of sub.texts) tree.texts.set(k, v);
+    for (const [k, v] of sub.binaries) tree.binaries.set(k, v);
+    tree.bytes += sub.bytes;
   }
   return tree;
 }
@@ -101,12 +116,12 @@ export function folderOfTree(id: string, tree: FolderTree): WorldFolder {
 
 /** Every world folder directly inside `root` (`content/user/`), as `user/<name>`. */
 export async function readUserFolders(root: DirEntry): Promise<WorldFolder[]> {
-  const out: WorldFolder[] = [];
+  const reads: Promise<WorldFolder>[] = [];
   for await (const [name, entry] of root.entries()) {
     if (entry.kind !== "directory" || SKIP.test(name)) continue;
-    out.push(folderOfTree(`user/${name}`, await readTree(entry)));
+    reads.push(readTree(entry).then((tree) => folderOfTree(`user/${name}`, tree)));
   }
-  return out.sort((a, b) => a.id.localeCompare(b.id));
+  return (await Promise.all(reads)).sort((a, b) => a.id.localeCompare(b.id));
 }
 
 /** A path inside a world folder that is safe to write (no `..`, no absolute paths). */
@@ -117,26 +132,42 @@ export function safePath(path: string): boolean {
   );
 }
 
-async function writeFile(dir: DirEntry, path: string, data: string | Uint8Array): Promise<void> {
-  const parts = path.split("/");
-  let at = dir;
-  for (const part of parts.slice(0, -1)) at = await at.getDirectoryHandle(part, { create: true });
-  const file = await at.getFileHandle(parts[parts.length - 1] ?? "", { create: true });
+async function writeFile(dir: DirEntry, name: string, data: string | Uint8Array): Promise<void> {
+  const file = await dir.getFileHandle(name, { create: true });
   const out = await file.createWritable();
   await out.write(data);
   await out.close();
 }
 
-/** Writes texts and binaries into `root/<name>/`, creating folders as needed. */
+/**
+ * Writes texts and binaries into `root/<name>/`, creating folders as needed. The folders are made
+ * first, then the files are written all at once: the browser checks each file as it is closed,
+ * and waiting for one after another made a copy slow (SCR-1970).
+ */
 export async function writeWorldFiles(
   root: DirEntry,
   name: string,
   texts: ReadonlyMap<string, string>,
   binaries: ReadonlyMap<string, Uint8Array> = new Map(),
 ): Promise<void> {
-  const dir = await root.getDirectoryHandle(name, { create: true });
-  for (const [path, text] of texts) if (safePath(path)) await writeFile(dir, path, text);
-  for (const [path, data] of binaries) if (safePath(path)) await writeFile(dir, path, data);
+  const dirs = new Map([["", await root.getDirectoryHandle(name, { create: true })]]);
+  const writes: { dir: DirEntry; file: string; data: string | Uint8Array }[] = [];
+  for (const [path, data] of [...texts, ...binaries]) {
+    if (!safePath(path)) continue;
+    const parts = path.split("/");
+    let at = "";
+    let dir = dirs.get(at) as DirEntry;
+    for (const part of parts.slice(0, -1)) {
+      at = `${at}${part}/`;
+      dir = dirs.get(at) ?? (await dir.getDirectoryHandle(part, { create: true }));
+      dirs.set(at, dir);
+    }
+    writes.push({ dir, file: parts[parts.length - 1] ?? "", data });
+  }
+  // Every write ends before a failure is reported, so that cleaning up does not race them.
+  const done = await Promise.allSettled(writes.map((w) => writeFile(w.dir, w.file, w.data)));
+  const failed = done.find((r) => r.status === "rejected");
+  if (failed) throw failed.reason;
 }
 
 /** Removes `root/<name>/` with everything in it. */
@@ -244,6 +275,26 @@ export async function refreshUserFolder(): Promise<boolean> {
   if (!dir) return false;
   try {
     folders = await readUserFolders(dir);
+    return true;
+  } catch {
+    userFolderState.value = { kind: "reconnect", name: dir.name };
+    return false;
+  }
+}
+
+/**
+ * Re-reads the one world `content/user/<name>/` after the game wrote it: the others stay as they
+ * were read, so saving does not slow down with every world in the folder (SCR-1970).
+ */
+export async function refreshUserWorld(name: string): Promise<boolean> {
+  const dir = userRoot();
+  if (!dir) return false;
+  try {
+    const tree = await readTree(await dir.getDirectoryHandle(name));
+    const world = folderOfTree(`user/${name}`, tree);
+    folders = [...folders.filter((f) => f.id !== world.id), world].sort((a, b) =>
+      a.id.localeCompare(b.id),
+    );
     return true;
   } catch {
     userFolderState.value = { kind: "reconnect", name: dir.name };

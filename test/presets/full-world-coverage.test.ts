@@ -17,7 +17,7 @@ const isObject = (v: unknown): v is Json =>
 
 const OTHER_FLOOR_WALKS = "Walks to another floor are in Test: NPC behaviours (SCR-450).";
 const ONE_SCALE =
-  "A building has one scale method; the Blueprint Schema preset samples the others (it uses cad).";
+  "A building has one scale method; the schema tests in test/plan sample the others (cad in docs/blueprint-spec).";
 const DEFAULT_FIGURE =
   "Two scenarios cannot show all three values; medium and neutral are what an omitted field gives.";
 

@@ -218,6 +218,14 @@ try {
   await page.keyboard.press("KeyG");
   await page.keyboard.press("Escape");
   await settings.waitFor({ state: "detached", timeout: TIMEOUT });
+  // The runner draws in software, where High's shadows take so long that walks time out: the rest
+  // of the run is at Medium (the phone checks keep the default, High).
+  await page.keyboard.press("KeyG");
+  await settings.getByRole("tab", { name: "Display" }).click();
+  await settings.getByText("Medium", { exact: true }).click();
+  await settings.getByRole("button", { name: "Save settings" }).click();
+  await settings.getByRole("button", { name: "Close", exact: true }).click();
+  await settings.waitFor({ state: "detached", timeout: TIMEOUT });
   // With nothing open Esc opens the Menu and a second Esc closes it (D-103); it never opens Settings.
   await page.keyboard.press("Escape");
   const menuItem = page.getByRole("menuitem", { name: /^Settings/ });

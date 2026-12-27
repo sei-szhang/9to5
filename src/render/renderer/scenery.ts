@@ -8,7 +8,6 @@ import {
 import { type Vec2 } from "../../core";
 import * as THREE from "three";
 import { PALETTE } from "../palette";
-import { planGeometry } from "../meshes";
 
 /** Box kinds that belong to a door: a click on them selects that door (issue #20). */
 /** Far enough to reach the horizon from inside any building. */
@@ -69,18 +68,6 @@ export function ring(inner: number, outer: number, color: string): THREE.Mesh {
 export function placeRing(mesh: THREE.Mesh, at: Vec2 | undefined, y: number): void {
   mesh.visible = at !== undefined;
   if (at) mesh.position.set(at[0], y, at[1]);
-}
-
-/** A dark slab under the whole building footprint, slightly below the room slabs. */
-/** A ceiling over every room at wall height, shown in first person only. */
-export function ceilingPlane(slabs: FloorModel["geometry"]["slabs"], y: number): THREE.Mesh {
-  const mesh = new THREE.Mesh(
-    planGeometry(slabs, y),
-    // Unlit: a ceiling faces away from the sun and would otherwise come out near black.
-    new THREE.MeshBasicMaterial({ color: PALETTE.ceiling, side: THREE.DoubleSide }),
-  );
-  mesh.name = "ceiling";
-  return mesh;
 }
 
 /** The floor plane under a room or building. */

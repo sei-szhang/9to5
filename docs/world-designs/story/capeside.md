@@ -37,77 +37,77 @@ The names below are the ones the tables use. All are invented.
 
 ## Building
 
-A narrow tower on one lift and one stair, with a different plan on every floor. Plan coordinates: x to the right, y downwards, from the top left corner. Stairs and lift sit at the same place on every floor they serve. The "Lift and stair" rows below are two rooms, a lift (the north 5 × 2 m) and the stairs (the south
-5 × 2 m), both opening onto the floor's open room. On the round floor the ring holds stairs at 30 to 60
-degrees and the lift at 60 to 90. The open rooms (bay, call desk, lab, lounge, deck) have no door.
+A narrow tower on one lift and one stair, with a different plan on every floor. Plan coordinates: x to the right, y downwards, from the top left corner. Stairs and lift sit at the same place on every floor they serve. The "Lift and stair" rows below are two rooms, a lift (the north 6.25 × 2.5 m) and the stairs (the south
+6.25 × 2.5 m), both opening onto the floor's open room. On the round floor the ring holds the lift at 38 to 79
+degrees and the stairs at 79 to 101, facing due east so that the flight fits. The open rooms (bay, call desk, lab, lounge, deck) have no door.
 
 ### 1. Vehicle bay
 
 One open garage with two small rooms.
 
-Footprint 16 × 12 m.
+Footprint 20 × 15 m.
 
-| Room           | x, y (m) | Width × depth (m) | Door to     | For                         |
-| -------------- | -------- | ----------------- | ----------- | --------------------------- |
-| Vehicle bay    | 0, 0     | 11 × 12           |             | The hero van and a jet bike |
-| Lift and stair | 11, 0    | 5 × 4             | Vehicle bay | Up                          |
-| Tool store     | 11, 4    | 5 × 4             | Vehicle bay | Spares                      |
-| Fuel cupboard  | 11, 8    | 5 × 4             | Vehicle bay | Odd smells                  |
+| Room           | x, y (m)  | Width × depth (m) | Door to     | For                         |
+| -------------- | --------- | ----------------- | ----------- | --------------------------- |
+| Vehicle bay    | 0, 0      | 13.75 × 15        |             | The hero van and a jet bike |
+| Lift and stair | 13.75, 0  | 6.25 × 5          | Vehicle bay | Up                          |
+| Tool store     | 13.75, 5  | 6.25 × 5          | Vehicle bay | Spares                      |
+| Fuel cupboard  | 13.75, 10 | 6.25 × 5          | Vehicle bay | Odd smells                  |
 
 ### 2. Call desk
 
 A front desk and a row of little booths.
 
-Footprint 16 × 12 m.
+Footprint 20 × 15 m.
 
 | Room           | x, y (m) | Width × depth (m) | Door to   | For                      |
 | -------------- | -------- | ----------------- | --------- | ------------------------ |
-| Call desk      | 0, 0     | 11 × 8            |           | Your start desk and mail |
-| Lift and stair | 11, 0    | 5 × 4             | Call desk | Up and down              |
-| Booth one      | 0, 8     | 4 × 4             | Call desk | Private complaints       |
-| Booth two      | 4, 8     | 4 × 4             | Call desk | Accounts                 |
-| Booth three    | 8, 8     | 4 × 4             | Call desk | Phone                    |
-| Post nook      | 11, 4    | 5 × 4             | Call desk | Fan mail                 |
+| Call desk      | 0, 0     | 13.75 × 10        |           | Your start desk and mail |
+| Lift and stair | 13.75, 0 | 6.25 × 5          | Call desk | Up and down              |
+| Booth one      | 0, 10    | 5 × 5             | Call desk | Private complaints       |
+| Booth two      | 5, 10    | 5 × 5             | Call desk | Accounts                 |
+| Booth three    | 10, 10   | 5 × 5             | Call desk | Phone                    |
+| Post nook      | 13.75, 5 | 6.25 × 5          | Call desk | Fan mail                 |
 
 ### 3. Lab maze
 
 Small rooms that open into one another, with no corridor.
 
-Footprint 16 × 12 m.
+Footprint 20 × 15 m.
 
-| Room           | x, y (m) | Width × depth (m) | Door to   | For              |
-| -------------- | -------- | ----------------- | --------- | ---------------- |
-| Lift and stair | 11, 0    | 5 × 4             | Lab       | Up and down      |
-| Lab            | 6, 0     | 5 × 7             |           | Dr. Fizz's bench |
-| Test cell      | 0, 0     | 6 × 5             | Lab       | Scorch marks     |
-| Parts maze     | 0, 5     | 6 × 7             | Test cell | Shelves          |
-| Vault          | 6, 7     | 5 × 5             | Lab       | Locked gadgets   |
-| Cooling room   | 11, 4    | 5 × 8             | Vault     | The shrink ray   |
+| Room           | x, y (m)  | Width × depth (m) | Door to   | For              |
+| -------------- | --------- | ----------------- | --------- | ---------------- |
+| Lift and stair | 13.75, 0  | 6.25 × 5          | Lab       | Up and down      |
+| Lab            | 7.5, 0    | 6.25 × 8.75       |           | Dr. Fizz's bench |
+| Test cell      | 0, 0      | 7.5 × 6.25        | Lab       | Scorch marks     |
+| Parts maze     | 0, 6.25   | 7.5 × 8.75        | Test cell | Shelves          |
+| Vault          | 7.5, 8.75 | 6.25 × 6.25       | Lab       | Locked gadgets   |
+| Cooling room   | 13.75, 5  | 6.25 × 10         | Vault     | The shrink ray   |
 
 ### 4. Hero lounge
 
-One round lounge, radius 6 m, with a ring of small rooms inside its wall. Angles run clockwise from north.
+One round lounge, radius 8 m, with a ring of small rooms inside its wall. Angles run clockwise from north.
 
 | Room           | Ring (inner to outer radius, m) | Angles (degrees) | Door to | For                       |
 | -------------- | ------------------------------- | ---------------- | ------- | ------------------------- |
-| Lounge         | 0 to 3.5                        | 0 to 360         |         | Sofas and the trophy wall |
-| Lift and stair | 3.5 to 6                        | 30 to 90         | Lounge  | Up and down               |
-| Costume room   | 3.5 to 6                        | 90 to 180        | Lounge  | Capes                     |
-| Kitchenette    | 3.5 to 6                        | 180 to 260       | Lounge  | Protein shakes            |
-| Memorial hall  | 3.5 to 6                        | 260 to 30        | Lounge  | Old posters               |
+| Lounge         | 0 to 4.75                       | 0 to 360         |         | Sofas and the trophy wall |
+| Lift and stair | 4.75 to 8                       | 38 to 101        | Lounge  | Up and down               |
+| Costume room   | 4.75 to 8                       | 101 to 180       | Lounge  | Capes                     |
+| Kitchenette    | 4.75 to 8                       | 180 to 260       | Lounge  | Protein shakes            |
+| Memorial hall  | 4.75 to 8                       | 260 to 38        | Lounge  | Old posters               |
 
 ### 5. Rooftop
 
 An open deck with two huts and the signal lamp.
 
-Footprint 16 × 12 m.
+Footprint 20 × 15 m.
 
-| Room           | x, y (m) | Width × depth (m) | Door to | For                              |
-| -------------- | -------- | ----------------- | ------- | -------------------------------- |
-| Deck           | 0, 0     | 11 × 12           |         | Landing spot and the signal lamp |
-| Lift and stair | 11, 0    | 5 × 4             | Deck    | Down                             |
-| Radio hut      | 11, 4    | 5 × 4             | Deck    | Weather and radio                |
-| Pigeon loft    | 11, 8    | 5 × 4             | Deck    | A backup messenger               |
+| Room           | x, y (m)  | Width × depth (m) | Door to | For                              |
+| -------------- | --------- | ----------------- | ------- | -------------------------------- |
+| Deck           | 0, 0      | 13.75 × 15        |         | Landing spot and the signal lamp |
+| Lift and stair | 13.75, 0  | 6.25 × 5          | Deck    | Down                             |
+| Radio hut      | 13.75, 5  | 6.25 × 5          | Deck    | Weather and radio                |
+| Pigeon loft    | 13.75, 10 | 6.25 × 5          | Deck    | A backup messenger               |
 
 ## What sets it apart
 
@@ -151,10 +151,10 @@ Friday is the city parade, and nothing with a plug is behaving.
 | Day               | Main tasks                                                                                                             | Meeting                                                           | Optional                                                                                                                                                                                                                                                      | Opens | To pass the day                                                                              |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | -------------------------------------------------------------------------------------------- |
 | **Mon: Tickets**  | The ticket pile (Inbox Sort)<br>Fix the signal lamp (Cable Connect, The Gust)<br>Unjam the cape (Copier Jam)           | Welcome Tea, 14:00 to 16:30, Lounge, Marigold invites             | Shakes for Meridian (fetch, Captain Meridian)<br>Fan mail (fetch)<br>Charge the radios (fetch)<br>Borrow the manual (fetch, Tuck) [Sidekick Exam]<br>New bulb (fetch) [Lamp Duty]<br>Sort the Toolbox (Inbox Sort)                                            | Lab   | 15 PP; bonus 29 PP                                                                           |
-| **Tue: Shrink**   | Find the small wrench (fetch)<br>Unshrink it (Cable Connect, Dr. Fizz)<br>Log the damage (Spreadsheet Sum, Nan Ledger) | Key Briefing, 13:30 to 16:00, Call desk, Stone invites            | Polish the van (Stapler Timing, Tuck)<br>Count the bricks (Spreadsheet Sum) [The Invoice]<br>Print the badges (Copier Jam, Marigold) [Visitor Day]<br>The Patrol Rota (Calendar Tetris)                                                                       | Vault | 13 PP, one of Reputation 42 or skill 4 (any 2 of 3); bonus 27 PP                             |
-| **Wed: Purple**   | Carry the dye tank (fetch)<br>Reset the sprayer (Stapler Timing, Stone)<br>Calm the Gust (talk, The Gust)              | Parade Planning, 11:00 to 13:30, Lounge, Captain Meridian invites | Birthday cake (fetch, Marigold)<br>Badge audit (Spot the Typo)<br>Practice the knot (Stapler Timing) [Sidekick Exam]<br>Find the old cape (fetch, Mothwing) [Old Glory]<br>Aim the beam (Cable Connect) [Lamp Duty]                                           |       | 32 PP, one of Reputation 45 or skill 8 (any 2 of 3); bonus 46 PP                             |
-| **Thu: Blackout** | Trace the fault (Cable Connect, Dr. Fizz)<br>The fuse code (Mini Sudoku, Stone)<br>Reassure Meridian (talk)            | Blackout Huddle, 11:00 to 13:30, Lounge, Marigold invites         | Van keys (fetch, Tuck)<br>Find the receipt (fetch) [The Invoice]<br>Stitch it (Stapler Timing) [Old Glory]<br>Lay the chairs (fetch) [Visitor Day]<br>Printer by Candlelight (Copier Jam)                                                                     |       | 34 PP, one of Reputation 54 or skill 14 (any 2 of 3); bonus 48 PP                            |
-| **Fri: Parade**   | Last cape (Copier Jam)<br>Hand out radios (fetch, Marigold)<br>Light the signal (Cable Connect)                        | Go or No Go, 10:00 to 12:30, Call desk, Nan Ledger invites        | Wave (talk, Mothwing)<br>Recommend them (talk) [Sidekick Exam]<br>Argue it down (talk) [The Invoice]<br>Hear the story (talk) [Old Glory]<br>Test at noon (talk) [Lamp Duty]<br>Greet the school (talk) [Visitor Day]<br>Count the Confetti (Spreadsheet Sum) |       | 49 PP, one of Reputation 58 or skill 19, finish the last main task (any 3 of 4); bonus 58 PP |
+| **Tue: Shrink**   | Find the small wrench (fetch)<br>Unshrink it (Cable Connect, Dr. Fizz)<br>Log the damage (Spreadsheet Sum, Nan Ledger) | Key Briefing, 13:30 to 16:00, Call desk, Stone invites            | Polish the van (Stapler Timing, Tuck)<br>Count the bricks (Spreadsheet Sum) [The Invoice]<br>Print the badges (Copier Jam, Marigold) [Visitor Day]<br>The Patrol Rota (Calendar Tetris)                                                                       | Vault | 13 PP, one of Reputation 45 or skill 4 (any 2 of 3); bonus 27 PP                             |
+| **Wed: Purple**   | Carry the dye tank (fetch)<br>Reset the sprayer (Stapler Timing, Stone)<br>Calm the Gust (talk, The Gust)              | Parade Planning, 11:00 to 13:30, Lounge, Captain Meridian invites | Birthday cake (fetch, Marigold)<br>Badge audit (Spot the Typo)<br>Practice the knot (Stapler Timing) [Sidekick Exam]<br>Find the old cape (fetch, Mothwing) [Old Glory]<br>Aim the beam (Cable Connect) [Lamp Duty]                                           |       | 32 PP, one of Reputation 48 or skill 8 (any 2 of 3); bonus 46 PP                             |
+| **Thu: Blackout** | Trace the fault (Cable Connect, Dr. Fizz)<br>The fuse code (Mini Sudoku, Stone)<br>Reassure Meridian (talk)            | Blackout Huddle, 11:00 to 13:30, Lounge, Marigold invites         | Van keys (fetch, Tuck)<br>Find the receipt (fetch) [The Invoice]<br>Stitch it (Stapler Timing) [Old Glory]<br>Lay the chairs (fetch) [Visitor Day]<br>Printer by Candlelight (Copier Jam)                                                                     |       | 34 PP, one of Reputation 59 or skill 14 (any 2 of 3); bonus 48 PP                            |
+| **Fri: Parade**   | Last cape (Copier Jam)<br>Hand out radios (fetch, Marigold)<br>Light the signal (Cable Connect)                        | Go or No Go, 10:00 to 12:30, Call desk, Nan Ledger invites        | Wave (talk, Mothwing)<br>Recommend them (talk) [Sidekick Exam]<br>Argue it down (talk) [The Invoice]<br>Hear the story (talk) [Old Glory]<br>Test at noon (talk) [Lamp Duty]<br>Greet the school (talk) [Visitor Day]<br>Count the Confetti (Spreadsheet Sum) |       | 49 PP, one of Reputation 64 or skill 19, finish the last main task (any 3 of 4); bonus 58 PP |
 
 **Paths** (each an epic of three steps; the marker in the table says which): Sidekick Exam, with Tuck; The Invoice, with Nan Ledger; Old Glory, with Mothwing; Lamp Duty, with The Gust; Visitor Day, with Marigold.
 
@@ -219,7 +219,7 @@ The new hire used to work for the other side, and somebody is meddling with the 
 ## Meetings, errands and locks
 
 - **A meeting every day.** Where the story has none, the day has a short briefing with its own two
-  quiz questions. Ep. 1's meetings take two and a half hours, those of Ep. 2 just under three and those of Ep. 3 three and
+  quiz questions. Ep. 1's meetings take two and a quarter hours, those of Ep. 2 two and two thirds and those of Ep. 3 three and
   a quarter.
   Without them the tower's short walks left a week far more idle than its level allows.
 - **Five o'clock couriers** (Ep. 2 and 3): a fetch worth 20 PP arrives by mail at 16:46 each day. It
@@ -241,14 +241,15 @@ main tasks with meetings, and optional tasks with the couriers.
 
 | Scenario             | Level  | PP main / optional | Idle, average player | Passes every day first time: perfect / average / careless |
 | -------------------- | ------ | ------------------ | -------------------- | --------------------------------------------------------- |
-| Gadget Monday        | Medium | 186 / 194          | 50 %                 | 100 % / 94 % / 56 %                                       |
-| Secret Identities    | Hard   | 210 / 278          | 38 %                 | 100 % / 72 % / 14 %                                       |
-| The Villain's Intern | Hard   | 206 / 278          | 40 %                 | 100 % / 82 % / 26 %                                       |
+| Gadget Monday        | Medium | 186 / 194          | 49 %                 | 100 % / 89 % / 64 %                                       |
+| Secret Identities    | Hard   | 210 / 278          | 37 %                 | 100 % / 76 % / 9 %                                        |
+| The Villain's Intern | Hard   | 206 / 278          | 37 %                 | 100 % / 83 % / 26 %                                       |
 
-Idle time meets the targets of [Story worlds](story-worlds.md#difficulty-levels) in all three, and so do
-the passes of Ep. 1 and Ep. 2. Ep. 3 is a little easy to pass: an average player passes every day 82 % of
-the time (target 50 to 80 %) and a careless one 26 % (target under 20 %). A perfect player misses a day
-rarely, when the day's social questions fall badly.
+Ep. 2 meets the targets of [Story worlds](story-worlds.md#difficulty-levels). Ep. 1 is a point short
+of the idle target and a careless player passes every day 64 % of the time (target under 60 %). Ep. 3
+is a little easy to pass: an average player passes every day 83 % of the time (target 50 to 80 %) and
+a careless one 26 % (target under 20 %). A perfect player misses a day rarely, when the day's social
+questions fall badly.
 
 ## Music brief
 

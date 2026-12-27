@@ -194,7 +194,7 @@ export const S1 = {
     {
       goals: [
         { kind: "pp", min: 13 },
-        { kind: "reputation", min: 42 },
+        { kind: "reputation", min: 45 },
         { kind: "social", axis: "skill", min: 4 },
       ],
       pick: 2,
@@ -247,7 +247,7 @@ export const S1 = {
     {
       goals: [
         { kind: "pp", min: 32 },
-        { kind: "reputation", min: 45 },
+        { kind: "reputation", min: 48 },
         { kind: "social", axis: "skill", min: 8 },
       ],
       pick: 2,
@@ -346,7 +346,7 @@ export const S1 = {
     {
       goals: [
         { kind: "pp", min: 34 },
-        { kind: "reputation", min: 54 },
+        { kind: "reputation", min: 59 },
         { kind: "social", axis: "skill", min: 14 },
       ],
       pick: 2,
@@ -411,7 +411,7 @@ export const S1 = {
     {
       goals: [
         { kind: "pp", min: 49 },
-        { kind: "reputation", min: 58 },
+        { kind: "reputation", min: 64 },
         { kind: "social", axis: "skill", min: 19 },
         { kind: "task", taskId: "g-signal" },
       ],

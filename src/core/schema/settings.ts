@@ -3,7 +3,7 @@ import { LLM_CONFIG } from "../config/app-config";
 import { domainError, err, ok, type Result } from "../result";
 
 /** Current `Settings` schema version (doc 03 §5). */
-export const SETTINGS_SCHEMA_VERSION = 1;
+export const SETTINGS_SCHEMA_VERSION = 2;
 
 /** Graphics quality presets (doc 07 §6). */
 export const GRAPHICS_QUALITIES = ["low", "medium", "high"] as const;
@@ -124,7 +124,7 @@ export const settingsSchema = z.object({
     .prefault({}),
   graphics: z
     .object({
-      quality: z.enum(GRAPHICS_QUALITIES).default("medium"),
+      quality: z.enum(GRAPHICS_QUALITIES).default("high"),
       /** The style the player picked; left out, each world is drawn in its own (SCR-1950). */
       styleChoice: z.enum(STYLE_IDS).optional().catch(undefined),
       lowWalls: z.boolean().default(false),
@@ -188,7 +188,7 @@ export function defaultSettings(): Settings {
 
 /** Validates untrusted settings data, filling defaults for missing fields (FR-BLD-03). */
 export function parseSettings(data: unknown): Result<Settings> {
-  const parsed = settingsSchema.safeParse(keepingStoredKey(data ?? {}));
+  const parsed = settingsSchema.safeParse(keepingStoredKey(upgraded(data ?? {})));
   if (parsed.success) {
     return ok(parsed.data);
   }
@@ -197,6 +197,21 @@ export function parseSettings(data: unknown): Result<Settings> {
   return err(
     domainError("SETTINGS_INVALID", `${where || "settings"}: ${issue?.message ?? "invalid"}`),
   );
+}
+
+/**
+ * Version 1 stored the old default, Medium, along with whatever else was changed, so it cannot
+ * be told from a pick: it moves to the new default, High (SCR-2190). Low stays.
+ */
+function upgraded(data: unknown): unknown {
+  const old = data as { schemaVersion?: unknown; graphics?: { quality?: unknown } } | null;
+  if (old?.schemaVersion !== 1) return data;
+  const { quality, ...graphics } = old.graphics ?? {};
+  return {
+    ...old,
+    schemaVersion: SETTINGS_SCHEMA_VERSION,
+    graphics: quality === "medium" ? graphics : old.graphics,
+  };
 }
 
 /** A key saved before the choice existed stays saved: it counts as remembered. */

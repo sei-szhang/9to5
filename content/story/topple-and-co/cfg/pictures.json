@@ -39,7 +39,8 @@
     {
       "id": "kitchen-cake",
       "scenarios": [
-        "the-new-hire"
+        "the-new-hire",
+        "secret-send-off"
       ],
       "imageId": "cake-days",
       "floorId": "f1-floor",
@@ -97,7 +98,8 @@
     {
       "id": "sales-up",
       "scenarios": [
-        "the-new-hire"
+        "the-new-hire",
+        "secret-send-off"
       ],
       "imageId": "sales-chart",
       "floorId": "f2-floor",
@@ -132,7 +134,8 @@
     {
       "id": "sales-up-2",
       "scenarios": [
-        "the-new-hire"
+        "the-new-hire",
+        "secret-send-off"
       ],
       "imageId": "sales-chart-2",
       "floorId": "f2-floor",
@@ -150,7 +153,8 @@
     {
       "id": "sales-up-3",
       "scenarios": [
-        "the-new-hire"
+        "the-new-hire",
+        "secret-send-off"
       ],
       "imageId": "sales-chart-3",
       "floorId": "f2-floor",

@@ -9,16 +9,16 @@ One world per rendering style, three scenarios each. A world's scenarios share o
 buildings differ between worlds. Each scenario opens once the one before it is passed. The world sets
 its style as the default, and the player can still change it.
 
-| World                                       | Style      | Levels | Days | State                                          |
-| ------------------------------------------- | ---------- | ------ | ---- | ---------------------------------------------- |
-| [Topple & Co.](topple-and-co.md)            | Lifelike   | E E E  | 5    | Ep. 1 and 2 built; the three easy ones are not |
-| [The Millwheel Bakery](millwheel-bakery.md) | Storybook  | E E M  | 3    | Not built                                      |
-| [The Little Museum](little-museum.md)       | Papercraft | E M M  | 5    | Not built                                      |
-| [Two Names on the Door](two-names.md)       | Sketch     | M M H  | 5    | Not built                                      |
-| [Capeside Support](capeside.md)             | Comic      | M H H  | 5    | Not built                                      |
-| [Bitmap Basement](bitmap-basement.md)       | Pixel      | H H X  | 4    | Not built                                      |
-| [The Harbor Gazette](harbor-gazette.md)     | Noir       | H X X  | 5    | Not built                                      |
-| [Skyport Nine](skyport-nine.md)             | Cyber      | X X X  | 5    | Not built                                      |
+| World                                       | Style      | Levels | Days | State     |
+| ------------------------------------------- | ---------- | ------ | ---- | --------- |
+| [Topple & Co.](topple-and-co.md)            | Lifelike   | E E E  | 5    | Built     |
+| [The Millwheel Bakery](millwheel-bakery.md) | Storybook  | E E M  | 3    | Not built |
+| [The Little Museum](little-museum.md)       | Papercraft | E M M  | 5    | Not built |
+| [Two Names on the Door](two-names.md)       | Sketch     | M M H  | 5    | Not built |
+| [Capeside Support](capeside.md)             | Comic      | M H H  | 5    | Not built |
+| [Bitmap Basement](bitmap-basement.md)       | Pixel      | H H X  | 4    | Not built |
+| [The Harbor Gazette](harbor-gazette.md)     | Noir       | H X X  | 5    | Not built |
+| [Skyport Nine](skyport-nine.md)             | Cyber      | X X X  | 5    | Not built |
 
 [Night Shift](night-shift.md), [Opening Night](opening-night.md) and [Storm Lodge](storm-lodge.md)
 need new mechanics. They are not part of this set and are not approved for building.

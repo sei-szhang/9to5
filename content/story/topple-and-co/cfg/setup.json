@@ -46,7 +46,36 @@
           }
         },
         {
-          "day": "tue"
+          "day": "mon",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "s-nell-mon"
+          }
+        },
+        {
+          "day": "tue",
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "tue",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "task",
+            "taskId": "s-code-word",
+            "deadline": {
+              "day": "tue",
+              "at": "17:00"
+            }
+          }
         },
         {
           "day": "wed",
@@ -66,7 +95,23 @@
           ]
         },
         {
-          "day": "thu"
+          "day": "wed",
+          "scenarios": [
+            "secret-send-off"
+          ]
+        },
+        {
+          "day": "thu",
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "thu",
+          "scenarios": [
+            "secret-send-off"
+          ]
         },
         {
           "day": "fri",
@@ -89,6 +134,12 @@
             "ep": 2,
             "promptId": "r-nell-goodbye"
           }
+        },
+        {
+          "day": "fri",
+          "scenarios": [
+            "secret-send-off"
+          ]
         }
       ]
     },
@@ -133,6 +184,12 @@
           }
         },
         {
+          "day": "mon",
+          "scenarios": [
+            "secret-send-off"
+          ]
+        },
+        {
           "day": "tue",
           "scenarios": [
             "the-new-hire"
@@ -153,6 +210,12 @@
           }
         },
         {
+          "day": "tue",
+          "scenarios": [
+            "secret-send-off"
+          ]
+        },
+        {
           "day": "wed",
           "scenarios": [
             "the-new-hire"
@@ -171,6 +234,17 @@
           "scenarios": [
             "return-to-sender"
           ]
+        },
+        {
+          "day": "wed",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "s-bea-wed"
+          }
         },
         {
           "day": "thu",
@@ -195,6 +269,20 @@
           }
         },
         {
+          "day": "thu",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "task",
+            "taskId": "s-order-tea",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          }
+        },
+        {
           "day": "fri",
           "scenarios": [
             "the-new-hire"
@@ -210,6 +298,20 @@
           "scenarios": [
             "return-to-sender"
           ]
+        },
+        {
+          "day": "fri",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "task",
+            "taskId": "s-carry-cake",
+            "deadline": {
+              "day": "fri",
+              "at": "17:00"
+            }
+          }
         }
       ]
     },
@@ -246,6 +348,12 @@
           ]
         },
         {
+          "day": "mon",
+          "scenarios": [
+            "secret-send-off"
+          ]
+        },
+        {
           "day": "tue",
           "scenarios": [
             "the-new-hire"
@@ -268,6 +376,20 @@
             "type": "conversation",
             "ep": 2,
             "promptId": "r-otto-blame"
+          }
+        },
+        {
+          "day": "tue",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "task",
+            "taskId": "s-first-stitch",
+            "deadline": {
+              "day": "tue",
+              "at": "17:00"
+            }
           }
         },
         {
@@ -299,6 +421,20 @@
           }
         },
         {
+          "day": "wed",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "task",
+            "taskId": "s-wind-penguins",
+            "deadline": {
+              "day": "wed",
+              "at": "17:00"
+            }
+          }
+        },
+        {
           "day": "thu",
           "scenarios": [
             "the-new-hire"
@@ -312,6 +448,20 @@
           "offer": {
             "type": "task",
             "taskId": "r-sew-flap",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "thu",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "task",
+            "taskId": "s-line-up",
             "deadline": {
               "day": "thu",
               "at": "17:00"
@@ -337,6 +487,20 @@
           "scenarios": [
             "return-to-sender"
           ]
+        },
+        {
+          "day": "fri",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "task",
+            "taskId": "s-rehearse",
+            "deadline": {
+              "day": "fri",
+              "at": "17:00"
+            }
+          }
         }
       ]
     },
@@ -353,7 +517,25 @@
       "greets": true,
       "days": [
         {
-          "day": "mon"
+          "day": "mon",
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "mon",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "task",
+            "taskId": "s-gus-quiet",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
         },
         {
           "day": "tue",
@@ -378,10 +560,41 @@
           }
         },
         {
-          "day": "wed"
+          "day": "tue",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "s-gus-tue"
+          }
         },
         {
-          "day": "thu"
+          "day": "wed",
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "wed",
+          "scenarios": [
+            "secret-send-off"
+          ]
+        },
+        {
+          "day": "thu",
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "thu",
+          "scenarios": [
+            "secret-send-off"
+          ]
         },
         {
           "day": "fri",
@@ -403,6 +616,17 @@
             "type": "conversation",
             "ep": 2,
             "promptId": "r-gus-goodbye"
+          }
+        },
+        {
+          "day": "fri",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "s-gus-fri"
           }
         }
       ],
@@ -458,10 +682,35 @@
       "greets": true,
       "days": [
         {
-          "day": "mon"
+          "day": "mon",
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
         },
         {
-          "day": "tue"
+          "day": "mon",
+          "scenarios": [
+            "secret-send-off"
+          ]
+        },
+        {
+          "day": "tue",
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "tue",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "s-ines-tue"
+          }
         },
         {
           "day": "wed",
@@ -495,6 +744,20 @@
           }
         },
         {
+          "day": "wed",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "task",
+            "taskId": "s-hide-banner",
+            "deadline": {
+              "day": "wed",
+              "at": "17:00"
+            }
+          }
+        },
+        {
           "day": "thu",
           "scenarios": [
             "the-new-hire"
@@ -508,6 +771,12 @@
           "meetingOffer": {
             "meetingCandidateId": "thu-relaunch"
           }
+        },
+        {
+          "day": "thu",
+          "scenarios": [
+            "secret-send-off"
+          ]
         },
         {
           "day": "fri",
@@ -528,6 +797,17 @@
           "scenarios": [
             "return-to-sender"
           ]
+        },
+        {
+          "day": "fri",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "s-ines-fri"
+          }
         }
       ]
     },
@@ -544,10 +824,35 @@
       "greets": true,
       "days": [
         {
-          "day": "mon"
+          "day": "mon",
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
         },
         {
-          "day": "tue"
+          "day": "mon",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "s-marcus-mon"
+          }
+        },
+        {
+          "day": "tue",
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "tue",
+          "scenarios": [
+            "secret-send-off"
+          ]
         },
         {
           "day": "wed",
@@ -581,6 +886,12 @@
           }
         },
         {
+          "day": "wed",
+          "scenarios": [
+            "secret-send-off"
+          ]
+        },
+        {
           "day": "thu",
           "scenarios": [
             "the-new-hire"
@@ -609,6 +920,20 @@
           }
         },
         {
+          "day": "thu",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "task",
+            "taskId": "s-cut-speech",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          }
+        },
+        {
           "day": "fri",
           "scenarios": [
             "the-new-hire"
@@ -627,6 +952,20 @@
           "scenarios": [
             "return-to-sender"
           ]
+        },
+        {
+          "day": "fri",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "task",
+            "taskId": "s-time-speech",
+            "deadline": {
+              "day": "fri",
+              "at": "17:00"
+            }
+          }
         }
       ],
       "wander": true
@@ -644,7 +983,25 @@
       "greets": true,
       "days": [
         {
-          "day": "mon"
+          "day": "mon",
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "mon",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "task",
+            "taskId": "s-old-photo",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
         },
         {
           "day": "tue",
@@ -667,7 +1024,31 @@
           }
         },
         {
-          "day": "wed"
+          "day": "tue",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "task",
+            "taskId": "s-dots-photos",
+            "deadline": {
+              "day": "tue",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "wed",
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "wed",
+          "scenarios": [
+            "secret-send-off"
+          ]
         },
         {
           "day": "thu",
@@ -701,6 +1082,12 @@
           }
         },
         {
+          "day": "thu",
+          "scenarios": [
+            "secret-send-off"
+          ]
+        },
+        {
           "day": "fri",
           "scenarios": [
             "the-new-hire"
@@ -721,6 +1108,12 @@
             "ep": 2,
             "promptId": "r-dot-goodbye"
           }
+        },
+        {
+          "day": "fri",
+          "scenarios": [
+            "secret-send-off"
+          ]
         }
       ],
       "wander": true
@@ -738,7 +1131,17 @@
       "greets": true,
       "days": [
         {
-          "day": "mon"
+          "day": "mon",
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "mon",
+          "scenarios": [
+            "secret-send-off"
+          ]
         },
         {
           "day": "tue",
@@ -761,7 +1164,28 @@
           }
         },
         {
-          "day": "wed"
+          "day": "tue",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "s-hana-tue"
+          }
+        },
+        {
+          "day": "wed",
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "wed",
+          "scenarios": [
+            "secret-send-off"
+          ]
         },
         {
           "day": "thu",
@@ -784,6 +1208,17 @@
           ]
         },
         {
+          "day": "thu",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "s-hana-thu"
+          }
+        },
+        {
           "day": "fri",
           "scenarios": [
             "the-new-hire"
@@ -804,6 +1239,12 @@
             "ep": 2,
             "promptId": "r-hana-goodbye"
           }
+        },
+        {
+          "day": "fri",
+          "scenarios": [
+            "secret-send-off"
+          ]
         }
       ],
       "wander": true
@@ -838,7 +1279,28 @@
           }
         },
         {
-          "day": "tue"
+          "day": "mon",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "s-winifred-mon"
+          }
+        },
+        {
+          "day": "tue",
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "tue",
+          "scenarios": [
+            "secret-send-off"
+          ]
         },
         {
           "day": "wed",
@@ -853,6 +1315,17 @@
           ],
           "meetingOffer": {
             "meetingCandidateId": "wed-recall"
+          }
+        },
+        {
+          "day": "wed",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "s-winifred-wed"
           }
         },
         {
@@ -876,6 +1349,12 @@
           ]
         },
         {
+          "day": "thu",
+          "scenarios": [
+            "secret-send-off"
+          ]
+        },
+        {
           "day": "fri",
           "scenarios": [
             "the-new-hire"
@@ -896,6 +1375,17 @@
             "ep": 2,
             "promptId": "r-winifred-goodbye"
           }
+        },
+        {
+          "day": "fri",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "s-winifred-fri"
+          }
         }
       ]
     },
@@ -912,7 +1402,17 @@
       "greets": true,
       "days": [
         {
-          "day": "mon"
+          "day": "mon",
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "mon",
+          "scenarios": [
+            "secret-send-off"
+          ]
         },
         {
           "day": "tue",
@@ -932,6 +1432,12 @@
           "day": "tue",
           "scenarios": [
             "return-to-sender"
+          ]
+        },
+        {
+          "day": "tue",
+          "scenarios": [
+            "secret-send-off"
           ]
         },
         {
@@ -955,7 +1461,28 @@
           }
         },
         {
-          "day": "thu"
+          "day": "wed",
+          "scenarios": [
+            "secret-send-off"
+          ]
+        },
+        {
+          "day": "thu",
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "thu",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "conversation",
+            "ep": 2,
+            "promptId": "s-felix-thu"
+          }
         },
         {
           "day": "fri",
@@ -975,6 +1502,12 @@
           "day": "fri",
           "scenarios": [
             "return-to-sender"
+          ]
+        },
+        {
+          "day": "fri",
+          "scenarios": [
+            "secret-send-off"
           ]
         }
       ],
@@ -1013,7 +1546,23 @@
           ]
         },
         {
-          "day": "tue"
+          "day": "mon",
+          "scenarios": [
+            "secret-send-off"
+          ]
+        },
+        {
+          "day": "tue",
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "tue",
+          "scenarios": [
+            "secret-send-off"
+          ]
         },
         {
           "day": "wed",
@@ -1031,6 +1580,20 @@
             "taskId": "r-late-van",
             "deadline": {
               "day": "thu",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "wed",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "task",
+            "taskId": "s-gather-stories",
+            "deadline": {
+              "day": "wed",
               "at": "17:00"
             }
           }
@@ -1056,7 +1619,31 @@
           }
         },
         {
-          "day": "fri"
+          "day": "thu",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "task",
+            "taskId": "s-move-cake",
+            "deadline": {
+              "day": "thu",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "fri",
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "fri",
+          "scenarios": [
+            "secret-send-off"
+          ]
         }
       ],
       "walk": {
@@ -1110,7 +1697,31 @@
           }
         },
         {
-          "day": "tue"
+          "day": "mon",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "task",
+            "taskId": "s-invitations",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "tue",
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "tue",
+          "scenarios": [
+            "secret-send-off"
+          ]
         },
         {
           "day": "wed",
@@ -1141,7 +1752,31 @@
           }
         },
         {
-          "day": "thu"
+          "day": "wed",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "task",
+            "taskId": "s-count-answers",
+            "deadline": {
+              "day": "wed",
+              "at": "17:00"
+            }
+          }
+        },
+        {
+          "day": "thu",
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "thu",
+          "scenarios": [
+            "secret-send-off"
+          ]
         },
         {
           "day": "fri",
@@ -1163,6 +1798,20 @@
             "type": "conversation",
             "ep": 2,
             "promptId": "r-rosa-goodbye"
+          }
+        },
+        {
+          "day": "fri",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "offer": {
+            "type": "task",
+            "taskId": "s-set-places",
+            "deadline": {
+              "day": "fri",
+              "at": "17:00"
+            }
           }
         }
       ],
@@ -1245,6 +1894,14 @@
     {
       "key": "marcus",
       "npcId": "marcus-at-work"
+    },
+    {
+      "key": "hana",
+      "npcId": "hana-at-work"
+    },
+    {
+      "key": "dot",
+      "npcId": "dot-at-work"
     }
   ],
   "minigameLogo": true,
@@ -1252,7 +1909,8 @@
     {
       "gameType": "stapler-timing",
       "scenarios": [
-        "the-new-hire"
+        "the-new-hire",
+        "secret-send-off"
       ],
       "title": "Close the box",
       "line": "Every penguin leaves in a box that stays shut."
@@ -1268,7 +1926,8 @@
     {
       "gameType": "cable-connect",
       "scenarios": [
-        "the-new-hire"
+        "the-new-hire",
+        "secret-send-off"
       ],
       "title": "Rewire the wobble machine",
       "line": "It was built in 1974. So was its wiring."
@@ -1284,7 +1943,8 @@
     {
       "gameType": "spreadsheet-sum",
       "scenarios": [
-        "the-new-hire"
+        "the-new-hire",
+        "secret-send-off"
       ],
       "title": "Felix wants to know",
       "line": "To the penny. He will check."
@@ -1300,7 +1960,8 @@
     {
       "gameType": "copier-jam",
       "scenarios": [
-        "the-new-hire"
+        "the-new-hire",
+        "secret-send-off"
       ],
       "title": "A sheet of Wobbert’s parts",
       "line": "It went in flat. It will not come out flat."
@@ -1316,7 +1977,8 @@
     {
       "gameType": "sudoku-4x4",
       "scenarios": [
-        "the-new-hire"
+        "the-new-hire",
+        "secret-send-off"
       ],
       "title": "One of each, says Ines",
       "line": "No color twice in a row. She is strict about it."
@@ -1332,7 +1994,8 @@
     {
       "gameType": "calendar-tetris",
       "scenarios": [
-        "the-new-hire"
+        "the-new-hire",
+        "secret-send-off"
       ],
       "title": "Pack the van",
       "line": "Sol leaves on time, full or not."
@@ -1348,7 +2011,8 @@
     {
       "gameType": "inbox-sort",
       "scenarios": [
-        "the-new-hire"
+        "the-new-hire",
+        "secret-send-off"
       ],
       "title": "The morning post",
       "line": "Orders, cake and dragons. Mostly dragons."
@@ -1364,7 +2028,8 @@
     {
       "gameType": "meeting-memory",
       "scenarios": [
-        "the-new-hire"
+        "the-new-hire",
+        "secret-send-off"
       ],
       "title": "Who said what?",
       "line": "Winifred will ask. She always asks."
@@ -1380,7 +2045,8 @@
     {
       "gameType": "coffee-run",
       "scenarios": [
-        "the-new-hire"
+        "the-new-hire",
+        "secret-send-off"
       ],
       "title": "The tea run",
       "line": "Winifred likes it hot and her corridors straight."
@@ -1396,7 +2062,8 @@
     {
       "gameType": "spot-the-typo",
       "scenarios": [
-        "the-new-hire"
+        "the-new-hire",
+        "secret-send-off"
       ],
       "title": "Before it goes to print",
       "line": "One wrong letter, and it is on two thousand boxes."
@@ -1437,8 +2104,16 @@
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "medium",
-          "ep": 2
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "mon",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "tue",
@@ -1453,13 +2128,33 @@
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "medium",
-          "ep": 2
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "tue",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "wed",
           "difficulty": "medium",
-          "ep": 2
+          "ep": 2,
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "wed",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "thu",
@@ -1474,13 +2169,33 @@
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "hard",
-          "ep": 3
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "thu",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "fri",
           "difficulty": "hard",
-          "ep": 3
+          "ep": 3,
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "fri",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         }
       ]
     },
@@ -1510,8 +2225,16 @@
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "medium",
-          "ep": 2
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "mon",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "tue",
@@ -1526,13 +2249,33 @@
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "medium",
-          "ep": 2
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "tue",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "wed",
           "difficulty": "medium",
-          "ep": 2
+          "ep": 2,
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "wed",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "thu",
@@ -1547,13 +2290,33 @@
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "hard",
-          "ep": 3
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "thu",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "fri",
           "difficulty": "hard",
-          "ep": 3
+          "ep": 3,
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "fri",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         }
       ]
     },
@@ -1583,8 +2346,16 @@
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "medium",
-          "ep": 2
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "mon",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "tue",
@@ -1599,13 +2370,33 @@
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "medium",
-          "ep": 2
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "tue",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "wed",
           "difficulty": "medium",
-          "ep": 2
+          "ep": 2,
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "wed",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "thu",
@@ -1620,13 +2411,33 @@
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "hard",
-          "ep": 3
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "thu",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "fri",
           "difficulty": "hard",
-          "ep": 3
+          "ep": 3,
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "fri",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         }
       ]
     },
@@ -1648,8 +2459,16 @@
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "medium",
-          "ep": 2
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "mon",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "tue",
@@ -1664,8 +2483,16 @@
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "medium",
-          "ep": 2
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "tue",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "wed",
@@ -1680,8 +2507,16 @@
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "medium",
-          "ep": 2
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "wed",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "thu",
@@ -1696,13 +2531,33 @@
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "hard",
-          "ep": 3
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "thu",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "fri",
           "difficulty": "hard",
-          "ep": 3
+          "ep": 3,
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "fri",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         }
       ]
     },
@@ -1724,16 +2579,32 @@
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "medium",
-          "ep": 2
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "mon",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "tue",
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "medium",
-          "ep": 2
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "tue",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "wed",
@@ -1748,8 +2619,16 @@
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "medium",
-          "ep": 2
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "wed",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "thu",
@@ -1764,13 +2643,33 @@
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "hard",
-          "ep": 3
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "thu",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "fri",
           "difficulty": "hard",
-          "ep": 3
+          "ep": 3,
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "fri",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         }
       ]
     },
@@ -1792,16 +2691,32 @@
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "medium",
-          "ep": 2
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "mon",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "tue",
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "medium",
-          "ep": 2
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "tue",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "wed",
@@ -1816,8 +2731,16 @@
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "medium",
-          "ep": 2
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "wed",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "thu",
@@ -1832,13 +2755,33 @@
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "hard",
-          "ep": 3
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "thu",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "fri",
           "difficulty": "hard",
-          "ep": 3
+          "ep": 3,
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "fri",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         }
       ]
     },
@@ -1860,16 +2803,32 @@
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "medium",
-          "ep": 2
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "mon",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "tue",
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "medium",
-          "ep": 2
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "tue",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "wed",
@@ -1884,8 +2843,16 @@
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "medium",
-          "ep": 2
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "wed",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "thu",
@@ -1900,13 +2867,33 @@
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "hard",
-          "ep": 3
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "thu",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "fri",
           "difficulty": "hard",
-          "ep": 3
+          "ep": 3,
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "fri",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         }
       ]
     },
@@ -1928,24 +2915,48 @@
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "medium",
-          "ep": 2
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "mon",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "tue",
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "medium",
-          "ep": 2
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "tue",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "wed",
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "medium",
-          "ep": 2
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "wed",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "thu",
@@ -1960,13 +2971,33 @@
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "hard",
-          "ep": 3
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "thu",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "fri",
           "difficulty": "hard",
-          "ep": 3
+          "ep": 3,
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "fri",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         }
       ]
     },
@@ -1988,24 +3019,48 @@
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "medium",
-          "ep": 2
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "mon",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "tue",
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "medium",
-          "ep": 2
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "tue",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "wed",
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "medium",
-          "ep": 2
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "wed",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "thu",
@@ -2020,13 +3075,33 @@
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "hard",
-          "ep": 3
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "thu",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "fri",
           "difficulty": "hard",
-          "ep": 3
+          "ep": 3,
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "fri",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         }
       ]
     },
@@ -2048,24 +3123,48 @@
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "medium",
-          "ep": 2
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "mon",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "tue",
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "medium",
-          "ep": 2
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "tue",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "wed",
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "medium",
-          "ep": 2
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "wed",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "thu",
@@ -2080,13 +3179,33 @@
           "scenarios": [
             "return-to-sender"
           ],
-          "difficulty": "hard",
-          "ep": 3
+          "difficulty": "easy",
+          "ep": 1
+        },
+        {
+          "day": "thu",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         },
         {
           "day": "fri",
           "difficulty": "hard",
-          "ep": 3
+          "ep": 3,
+          "scenarios": [
+            "the-new-hire",
+            "return-to-sender"
+          ]
+        },
+        {
+          "day": "fri",
+          "scenarios": [
+            "secret-send-off"
+          ],
+          "difficulty": "easy",
+          "ep": 1
         }
       ]
     }
@@ -2163,6 +3282,10 @@
     {
       "key": "party-cake",
       "placementId": "party-cake"
+    },
+    {
+      "key": "reception",
+      "placementId": "nells-desk"
     }
   ]
 }

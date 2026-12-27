@@ -1,5 +1,5 @@
 // Makes the sizes of the logo from its one source, src/ui/brand/logo.svg (`npm run icons`), and
-// copies the source into the test worlds that show it on their computer desktop.
+// copies the source into the tutorial worlds that show it on their computer desktop.
 import { copyFile, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";

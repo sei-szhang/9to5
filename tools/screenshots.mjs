@@ -1,6 +1,6 @@
 /**
  * Retakes the pictures of the game listed in tools/pictures.mjs: drives dist/9to5.html with the
- * bundled test worlds. The manual and Help! pictures are small WebP files in
+ * bundled tutorial worlds. The manual and Help! pictures are small WebP files in
  * docs/manual/screenshots/, built into 9to5.html; the style guide's, named `ui/…`, are JPEG files
  * in docs/spec/ui/. Run `npm run build && npm run screenshots && npm run build`
  * after a screen changes. Usage: npm run screenshots [name ...] (all pictures when none is named).
@@ -120,7 +120,7 @@ async function ui(page, name) {
   console.log(`${name}.jpg`);
 }
 
-/** Opens a list on its Test filter and follows a row's link for the Full World Test. */
+/** Opens a list on its Tutorial filter and follows a row's link for the Full World Test. */
 async function fromList(page, hash, action) {
   await page.goto(`${PAGE_URL}#/${hash}`);
   await page.getByRole("button", { name: "Tutorial", exact: true }).click();

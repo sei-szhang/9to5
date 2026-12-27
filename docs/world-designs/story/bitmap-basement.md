@@ -222,6 +222,6 @@ The week is minigames against deadlines, many of them repeatable. There is littl
 
 ## Music brief
 
-The human will generate one track for each scenario from the
-[music prompts](../../prompts/scenario-music.md#bitmap-basement). Until they arrive,
+The human will generate the music from the
+[music prompts](../../prompts/scenario-music.md#bitmap-basement): one for the world, or one per scenario. Until it arrives,
 use the built-in track “Clock In”.

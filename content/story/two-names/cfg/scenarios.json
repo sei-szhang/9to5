@@ -1,0 +1,661 @@
+{
+ "format": "9to5-scenarios",
+ "version": 3,
+ "simplename": "Scenarios",
+ "id": "two-names-scenarios",
+ "scenarios": [
+  {
+   "id": "two-kitchens",
+   "title": "Integration Coordinator",
+   "episode": "Ep. 1: Two Kitchens",
+   "character": "noa",
+   "startRoom": {
+    "floorId": "f1-floor",
+    "spaceId": "f1-library"
+   },
+   "helpCooldownHours": 4,
+   "difficulty": "medium",
+   "start": {
+    "reputation": 40
+   },
+   "minReputation": 10,
+   "objectives": [
+    {
+     "day": "mon",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 32
+      }
+     ],
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 46,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "k-meet-ambrose",
+       "k-lunch",
+       "k-card"
+      ]
+     }
+    },
+    {
+     "day": "tue",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 38
+      },
+      {
+       "kind": "reputation",
+       "min": 46
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 6
+      }
+     ],
+     "pick": 2,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 52,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "k-lists",
+       "k-tools"
+      ]
+     }
+    },
+    {
+     "day": "wed",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 36
+      },
+      {
+       "kind": "reputation",
+       "min": 50
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 10
+      }
+     ],
+     "pick": 2,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 56,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "k-count",
+       "k-chair-letter"
+      ]
+     }
+    },
+    {
+     "day": "thu",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 44
+      },
+      {
+       "kind": "reputation",
+       "min": 54
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 14
+      }
+     ],
+     "pick": 2,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 58,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "k-ask-partners",
+       "k-drawing"
+      ]
+     }
+    },
+    {
+     "day": "fri",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 50
+      },
+      {
+       "kind": "reputation",
+       "min": 54
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 15
+      },
+      {
+       "kind": "task",
+       "taskId": "k-hang"
+      }
+     ],
+     "pick": 3,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 64,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "k-plate",
+       "k-recap",
+       "k-hang"
+      ]
+     }
+    }
+   ],
+   "carryOver": {
+    "percent": 25,
+    "max": 5
+   },
+   "intro": {
+    "background": "Larkin and Odunsi, two small architecture studios, moved onto one floor over the weekend. One works from whiteboards and hugs, the other from binders and agendas.",
+    "level": "Two Kitchens: the first week of the merger.",
+    "role": "You are {player}, the Integration Coordinator: the only person both sides will talk to.",
+    "goal": "Get through the week of software, chairs and kitchens, and help them choose one name on Friday. Start at your drafting table."
+   },
+   "config": {
+    "setup": "cfg/setup.json",
+    "furnishingLayout": "cfg/furnishings.json",
+    "playerSchedule": "cfg/player-schedule-setup.json",
+    "rules": "cfg/gameplay-rules.json",
+    "finishes": "cfg/building-finishes.json",
+    "access": "cfg/access.json",
+    "pictures": "cfg/pictures.json",
+    "endings": "cfg/endings.json",
+    "sounds": "cfg/sounds.json",
+    "collectibles": "cfg/collectibles.json",
+    "perks": "cfg/perks.json"
+   }
+  },
+  {
+   "id": "first-project",
+   "title": "Project Coordinator",
+   "episode": "Ep. 2: The First Project",
+   "requires": "two-kitchens",
+   "character": "noa",
+   "startRoom": {
+    "floorId": "f1-floor",
+    "spaceId": "f1-library"
+   },
+   "helpCooldownHours": 4,
+   "difficulty": "medium",
+   "start": {
+    "reputation": 40
+   },
+   "minReputation": 10,
+   "objectives": [
+    {
+     "day": "mon",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 32
+      }
+     ],
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 48,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "p-brief",
+       "p-take-brief"
+      ]
+     }
+    },
+    {
+     "day": "tue",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 38
+      },
+      {
+       "kind": "reputation",
+       "min": 44
+      },
+      {
+       "kind": "social",
+       "axis": "skill",
+       "min": 5
+      }
+     ],
+     "pick": 2,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 54,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "p-wall",
+       "p-binder",
+       "p-needs"
+      ]
+     }
+    },
+    {
+     "day": "wed",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 44
+      },
+      {
+       "kind": "reputation",
+       "min": 47
+      },
+      {
+       "kind": "social",
+       "axis": "skill",
+       "min": 8
+      }
+     ],
+     "pick": 2,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 60,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "p-figures",
+       "p-check",
+       "p-calm"
+      ]
+     }
+    },
+    {
+     "day": "thu",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 46
+      },
+      {
+       "kind": "reputation",
+       "min": 50
+      },
+      {
+       "kind": "social",
+       "axis": "skill",
+       "min": 11
+      }
+     ],
+     "pick": 2,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 62,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "p-merge",
+       "p-base",
+       "p-words"
+      ]
+     }
+    },
+    {
+     "day": "fri",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 34
+      },
+      {
+       "kind": "reputation",
+       "min": 48
+      },
+      {
+       "kind": "social",
+       "axis": "skill",
+       "min": 12
+      },
+      {
+       "kind": "task",
+       "taskId": "p-sign"
+      }
+     ],
+     "pick": 3,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 46,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "p-final",
+       "p-carry",
+       "p-sign"
+      ]
+     }
+    }
+   ],
+   "carryOver": {
+    "percent": 25,
+    "max": 5
+   },
+   "intro": {
+    "background": "The first project the joined studio enters together: a reading room for the town of Quillmere, on a sloping site by the river. The entry is due on Friday.",
+    "level": "The First Project: two schemes, one deadline.",
+    "role": "You are {player}, the Project Coordinator.",
+    "goal": "Help the two sides turn two schemes into one entry, and send it on Friday."
+   },
+   "config": {
+    "setup": "cfg/setup.json",
+    "furnishingLayout": "cfg/furnishings.json",
+    "playerSchedule": "cfg/player-schedule-setup.json",
+    "rules": "cfg/gameplay-rules.json",
+    "finishes": "cfg/building-finishes.json",
+    "access": "cfg/access.json",
+    "pictures": "cfg/pictures.json",
+    "endings": "cfg/endings.json",
+    "sounds": "cfg/sounds.json",
+    "collectibles": "cfg/collectibles.json",
+    "perks": "cfg/perks.json"
+   }
+  },
+  {
+   "id": "one-year-on",
+   "title": "Office Lead",
+   "episode": "Ep. 3: One Year On",
+   "requires": "first-project",
+   "character": "noa",
+   "startRoom": {
+    "floorId": "f1-floor",
+    "spaceId": "f1-library"
+   },
+   "helpCooldownHours": 6,
+   "difficulty": "hard",
+   "start": {
+    "reputation": 30
+   },
+   "minReputation": 20,
+   "objectives": [
+    {
+     "day": "mon",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 46
+      }
+     ],
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 62,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "y-walk",
+       "y-late",
+       "y-changed"
+      ]
+     }
+    },
+    {
+     "day": "tue",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 52
+      },
+      {
+       "kind": "reputation",
+       "min": 34
+      }
+     ],
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 70,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "y-hear-pascal",
+       "y-hear-ren",
+       "y-minutes",
+       "y-lost"
+      ]
+     }
+    },
+    {
+     "day": "wed",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 56
+      },
+      {
+       "kind": "reputation",
+       "min": 38
+      },
+      {
+       "kind": "social",
+       "axis": "power",
+       "min": 9
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 9
+      }
+     ],
+     "pick": 3,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 74,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "y-offer",
+       "y-reply",
+       "y-rework"
+      ]
+     }
+    },
+    {
+     "day": "thu",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 56
+      },
+      {
+       "kind": "reputation",
+       "min": 42
+      },
+      {
+       "kind": "social",
+       "axis": "power",
+       "min": 12
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 12
+      }
+     ],
+     "pick": 3,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 74,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "y-split",
+       "y-fees",
+       "y-owes"
+      ]
+     }
+    },
+    {
+     "day": "fri",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 56
+      },
+      {
+       "kind": "reputation",
+       "min": 46
+      },
+      {
+       "kind": "social",
+       "axis": "power",
+       "min": 12
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 12
+      },
+      {
+       "kind": "task",
+       "taskId": "y-answer"
+      }
+     ],
+     "pick": 4,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 72,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "y-check",
+       "y-courier",
+       "y-answer"
+      ]
+     }
+    }
+   ],
+   "carryOver": {
+    "percent": 25,
+    "max": 5
+   },
+   "intro": {
+    "background": "A year on, the Quillmere reading room is three months late. The two halves have quietly moved back to their own kitchens, and the client, Councillor Bee Ashby, is coming on the phone on Friday.",
+    "level": "One Year On: a harder week.",
+    "role": "You are {player}, now Office Lead.",
+    "goal": "Find out what went wrong, keep the office together and deliver by Friday. Both sides are tired."
+   },
+   "config": {
+    "setup": "cfg/setup.json",
+    "furnishingLayout": "cfg/furnishings.json",
+    "playerSchedule": "cfg/player-schedule-setup.json",
+    "rules": "cfg/gameplay-rules.json",
+    "finishes": "cfg/building-finishes.json",
+    "access": "cfg/access.json",
+    "pictures": "cfg/pictures.json",
+    "endings": "cfg/endings.json",
+    "sounds": "cfg/sounds.json",
+    "collectibles": "cfg/collectibles.json",
+    "perks": "cfg/perks.json"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1054 @@
+{
+ "format": "9to5-schedule-bank",
+ "version": 1,
+ "simplename": "Events",
+ "id": "two-names-schedule-bank",
+ "emails": [
+  {
+   "id": "mail-k-meet-ambrose",
+   "sender": "Ambrose Pell",
+   "subject": "Welcome, both of you",
+   "body": "There is only one of you, which is the point. Come and find me in the Commons, the room with the long table. Larkin's side is to the west and Odunsi's to the east. Please do not pick one yet."
+  },
+  {
+   "id": "mail-k-lunch",
+   "sender": "Ambrose Pell",
+   "subject": "A note on lunch (read this)",
+   "body": "Larkin's side call lunch the table. It starts at one, everyone together, and nobody may eat at a desk.\n\nOdunsi's side call it the interval. It starts at 12:30 sharp, it lasts thirty minutes, and people may sit wherever they like.\n\nDo not, this week, call it lunch."
+  },
+  {
+   "id": "mail-k-card",
+   "sender": "Ambrose Pell",
+   "subject": "A card for Odunsi",
+   "body": "Larkin's side drew a welcome card for Odunsi. They left it on the bookcase in the gallery because nobody dared carry it. You are not nobody."
+  },
+  {
+   "id": "mail-k-mugs",
+   "sender": "Ambrose Pell",
+   "subject": "Mugs",
+   "body": "I have guests and no mugs. Larkin's kitchen has forty. Bring me two from the shelf."
+  },
+  {
+   "id": "mail-all-hands",
+   "sender": "Ambrose Pell",
+   "subject": "First all hands, 11:00",
+   "body": "Everyone, both studios, in the Commons at eleven. There will be chairs for most of you."
+  },
+  {
+   "id": "mail-k-tools",
+   "sender": "Pascal Reyl",
+   "subject": "Software, the facts",
+   "body": "Us: Doodlebase, freehand, fast. Them: Gridwright, layers, a hundred and forty of them. Both save to the same server, called the Shelf. Neither can open the other's files. This is the meeting at two."
+  },
+  {
+   "id": "mail-k-budgets",
+   "sender": "Ren Okabe",
+   "subject": "Two budgets",
+   "body": "There are two budgets for one company. Both are in the library bookcase. I would like them on my desk."
+  },
+  {
+   "id": "mail-k-invoices",
+   "sender": "Ren Okabe",
+   "subject": "Invoices",
+   "body": "The invoices of both firms now arrive in one place. Please sort them before somebody pays the kettle twice."
+  },
+  {
+   "id": "mail-software",
+   "sender": "Pascal Reyl",
+   "subject": "Software, 14:00, the Beanbag Room",
+   "body": "Two programs, one server. We decide today, or at least we start deciding. Bring a chair if you hate beanbags."
+  },
+  {
+   "id": "mail-k-chair-letter",
+   "sender": "Larkin Vale",
+   "subject": "Would you take Odunsi a letter?",
+   "body": "I wrote down how we feel about chairs. It is three pages. It is in my cabinet. Take it over before I add a fourth."
+  },
+  {
+   "id": "mail-k-pin-up",
+   "sender": "Ambrose Pell",
+   "subject": "Desk plan",
+   "body": "I have drawn a desk plan. Pascal has to agree before it goes on the wall. Ask in person; Pascal does not read me."
+  },
+  {
+   "id": "mail-k-cook",
+   "sender": "Juniper Hart",
+   "subject": "Cooking for both",
+   "body": "I am cooking on Friday and I want their side to come. They like to eat where they like, so nothing that drips. I learned their rule too: whoever fills a jar labels it. I quite like it."
+  },
+  {
+   "id": "mail-k-trim",
+   "sender": "Sade Umber",
+   "subject": "Roof",
+   "body": "One cut. I have shaky hands today. Come when you can."
+  },
+  {
+   "id": "mail-chairs",
+   "sender": "Odunsi Bel",
+   "subject": "Chairs, 10:30, the Agenda Room",
+   "body": "Agenda attached. Item one: chairs. Items two to nine: also chairs."
+  },
+  {
+   "id": "mail-k-ask-partners",
+   "sender": "Ambrose Pell",
+   "subject": "What they told me",
+   "body": "Larkin says the name must make people want to walk in. Odunsi says it must be written down and agreed by both before anyone says it aloud. Please do not repeat either to the other with that face."
+  },
+  {
+   "id": "mail-k-reconcile",
+   "sender": "Ren Okabe",
+   "subject": "One budget",
+   "body": "I need a second pair of eyes on the joined figures."
+  },
+  {
+   "id": "mail-k-chapel",
+   "sender": "Kit Solberg",
+   "subject": "The chapel",
+   "body": "You should know how those two got through the chapel roof. Come and sit."
+  },
+  {
+   "id": "mail-k-missing",
+   "sender": "Pascal Reyl",
+   "subject": "Sheet 12",
+   "body": "One sheet is missing from the set. Last seen in the Beanbag Room. Find it, bring it."
+  },
+  {
+   "id": "mail-name-meeting",
+   "sender": "Larkin Vale",
+   "subject": "The name, 15:00, Commons",
+   "body": "Today we say it out loud. Bring your honest opinion. I will bring cake in case."
+  },
+  {
+   "id": "mail-k-plate",
+   "sender": "Ambrose Pell",
+   "subject": "The plate has arrived",
+   "body": "It is on the sideboard. Bring it to me. I will not say what it reads until two o'clock."
+  },
+  {
+   "id": "mail-k-hang",
+   "sender": "Ambrose Pell",
+   "subject": "Hanging",
+   "body": "Somebody with no name on the plate should hang it. That is you. Once, straight."
+  },
+  {
+   "id": "mail-k-seat-mixed",
+   "sender": "Juniper Hart",
+   "subject": "Seating",
+   "body": "Would Odunsi sit with our lot? I cannot ask. I would cry or bake."
+  },
+  {
+   "id": "mail-k-explain",
+   "sender": "Ambrose Pell",
+   "subject": "Ren's line",
+   "body": "The joined budget drops the line Ren called “checking time”. Ren should hear it from a friend."
+  },
+  {
+   "id": "mail-k-retell",
+   "sender": "Kit Solberg",
+   "subject": "Your turn to tell it",
+   "body": "Somebody young should tell the chapel story. It took three winters. I taught them both. Keep those two facts and invent nothing else."
+  },
+  {
+   "id": "mail-k-show",
+   "sender": "Sade Umber",
+   "subject": "Model is done",
+   "body": "Both halves. Tell Larkin first; Larkin is slower to arrive."
+  },
+  {
+   "id": "mail-k-gap",
+   "sender": "Ren Okabe",
+   "subject": "The gap",
+   "body": "Found it: the kettle was counted twice, once by each firm. Tell both partners together, so neither thinks it was theirs."
+  },
+  {
+   "id": "mail-unveiling",
+   "sender": "Ambrose Pell",
+   "subject": "Unveiling, 14:00, Commons",
+   "body": "Everyone. There is a cloth over something brass. There is also soup."
+  },
+  {
+   "id": "mail-p-brief",
+   "sender": "Larkin Vale",
+   "subject": "The brief! Our first!",
+   "body": "Quillmere wants a reading room. 900 square meters in all, 240 of them the reading room itself. The site falls two meters toward the river. It is due Friday. I have already drawn a roof."
+  },
+  {
+   "id": "mail-p-take-brief",
+   "sender": "Odunsi Bel",
+   "subject": "The brief, on paper",
+   "body": "Please bring me a printed copy from the Agenda Room shelf. Larkin will have had the screen version with a roof drawn on it."
+  },
+  {
+   "id": "mail-kickoff",
+   "sender": "Larkin Vale",
+   "subject": "Kickoff, 10:00, Commons",
+   "body": "Our first together. Come hungry for ideas and also in general."
+  },
+  {
+   "id": "mail-p-wall",
+   "sender": "Larkin Vale",
+   "subject": "Come see the wall",
+   "body": "Juniper will show you our scheme. It is on the wall, the whole wall."
+  },
+  {
+   "id": "mail-p-binder",
+   "sender": "Odunsi Bel",
+   "subject": "The binder",
+   "body": "Ren will show you our scheme, tab by tab."
+  },
+  {
+   "id": "mail-p-permit",
+   "sender": "Ren Okabe",
+   "subject": "Permit",
+   "body": "There is an old permit for the site on the shelf in Odunsi's office. I would like it before anyone draws over the boundary."
+  },
+  {
+   "id": "mail-crit",
+   "sender": "Larkin Vale",
+   "subject": "Crit, 14:00, Beanbag Room",
+   "body": "Both schemes on the wall. Be kind, be exact."
+  },
+  {
+   "id": "mail-p-check",
+   "sender": "Ren Okabe",
+   "subject": "Check the totals",
+   "body": "Please check my sums before the review. I have checked them once, which is not enough."
+  },
+  {
+   "id": "mail-p-calm",
+   "sender": "Juniper Hart",
+   "subject": "Pascal",
+   "body": "Pascal read the agenda for the review. It has nineteen items. Please go before he prints it out to tear it up."
+  },
+  {
+   "id": "mail-p-lunch",
+   "sender": "Ambrose Pell",
+   "subject": "Lunch",
+   "body": "Nobody has eaten. Please do the order."
+  },
+  {
+   "id": "mail-p-glue-roof",
+   "sender": "Sade Umber",
+   "subject": "Roof glue",
+   "body": "It grabs in four seconds. Come."
+  },
+  {
+   "id": "mail-p-slope",
+   "sender": "Kit Solberg",
+   "subject": "Levels",
+   "body": "A grid of levels with gaps in it. Every row and column takes each height once."
+  },
+  {
+   "id": "mail-scheme-review",
+   "sender": "Odunsi Bel",
+   "subject": "Scheme review, 11:00, Agenda Room",
+   "body": "Nineteen items. We will reach at least four."
+  },
+  {
+   "id": "mail-p-words",
+   "sender": "Larkin Vale",
+   "subject": "The words",
+   "body": "I wrote the page of words. Somebody with patience has to read it. That is not me."
+  },
+  {
+   "id": "mail-p-form",
+   "sender": "Ambrose Pell",
+   "subject": "The form",
+   "body": "Without the form the panel reads nothing. I put it somewhere safe, which is the problem. Try the sideboard."
+  },
+  {
+   "id": "mail-p-playlist",
+   "sender": "Juniper Hart",
+   "subject": "Songs",
+   "body": "Everyone told me a song. I wrote them on sticky notes. Help."
+  },
+  {
+   "id": "mail-p-dates",
+   "sender": "Ren Okabe",
+   "subject": "Dates",
+   "body": "Permit, post, panel. None of the dates agree. Please fit them."
+  },
+  {
+   "id": "mail-decide",
+   "sender": "Ambrose Pell",
+   "subject": "Decide, 15:00, Commons",
+   "body": "One scheme leaves this room. Or one and a half. Not two."
+  },
+  {
+   "id": "mail-p-sign",
+   "sender": "Larkin Vale",
+   "subject": "Signature",
+   "body": "I signed. Slightly large. Would you get Odunsi to sign next to it?"
+  },
+  {
+   "id": "mail-p-phone",
+   "sender": "Ambrose Pell",
+   "subject": "The jury's number",
+   "body": "Somebody should ring the panel about the delivery time. Come to the Commons and we will ring together."
+  },
+  {
+   "id": "mail-p-tiny-people",
+   "sender": "Sade Umber",
+   "subject": "People",
+   "body": "Tiny people. In the cabinet. Bring them all."
+  },
+  {
+   "id": "mail-p-fill",
+   "sender": "Ambrose Pell",
+   "subject": "The form, again",
+   "body": "Filled in, please, by someone who spells both names right."
+  },
+  {
+   "id": "mail-p-invite",
+   "sender": "Juniper Hart",
+   "subject": "Tonight",
+   "body": "Tell Larkin it is tonight. If Larkin comes, everyone comes."
+  },
+  {
+   "id": "mail-p-report",
+   "sender": "Kit Solberg",
+   "subject": "For the team",
+   "body": "Tell them: there is an old footpath down to the river, and the ramp should follow it. That is the whole report."
+  },
+  {
+   "id": "mail-p-file",
+   "sender": "Ren Okabe",
+   "subject": "Filing",
+   "body": "Twelve files called final. Please fix."
+  },
+  {
+   "id": "mail-y-walk",
+   "sender": "Ambrose Pell",
+   "subject": "Cold coffee",
+   "body": "Two coffee machines are on again. Walk both kitchens and ask Juniper what happened. I am too old to hear it twice."
+  },
+  {
+   "id": "mail-y-late",
+   "sender": "Pascal Reyl",
+   "subject": "Everything is late",
+   "body": "Here is every late thing. Sort it: what is truly on fire, what can wait."
+  },
+  {
+   "id": "mail-y-changed",
+   "sender": "Ambrose Pell",
+   "subject": "Where we are",
+   "body": "The Quillmere reading room is three months late. Councillor Bee Ashby will ring on Friday. The two sides have their own kitchens again. Also the plant is dying."
+  },
+  {
+   "id": "mail-y-plant-water",
+   "sender": "Kit Solberg",
+   "subject": "The plant",
+   "body": "Ambrose's plant is dying and Ambrose has not noticed. A gentle word, please."
+  },
+  {
+   "id": "mail-status",
+   "sender": "Ambrose Pell",
+   "subject": "Status, 11:00, Commons",
+   "body": "All of us, one room. I have booked ninety minutes and two kettles."
+  },
+  {
+   "id": "mail-y-hear-pascal",
+   "sender": "Pascal Reyl",
+   "subject": "My side",
+   "body": "Come and hear it before the review. Five minutes."
+  },
+  {
+   "id": "mail-y-hear-ren",
+   "sender": "Ren Okabe",
+   "subject": "My side",
+   "body": "I would like to explain the stair before the review, with the dates."
+  },
+  {
+   "id": "mail-y-minutes",
+   "sender": "Ambrose Pell",
+   "subject": "The minutes of 3 June",
+   "body": "Item 14 of 19: stair drawing sent for approval. Approver: (blank). Date needed: (blank). Biscuits: finished."
+  },
+  {
+   "id": "mail-y-lost",
+   "sender": "Ren Okabe",
+   "subject": "The lost sheet",
+   "body": "There was a corrected stair drawing. Larkin's cabinet is where things go to be loved and lost."
+  },
+  {
+   "id": "mail-y-printer",
+   "sender": "Ambrose Pell",
+   "subject": "The printer",
+   "body": "It has chosen today."
+  },
+  {
+   "id": "mail-y-setup-desk",
+   "sender": "Pascal Reyl",
+   "subject": "Junior",
+   "body": "New hire starts and has no lamp. Spare one in our studio. Bring it to me."
+  },
+  {
+   "id": "mail-y-find-file",
+   "sender": "Odunsi Bel",
+   "subject": "A file",
+   "body": "A client from before the merger has written. The file is in the studio binders, under the old name."
+  },
+  {
+   "id": "mail-delay-review",
+   "sender": "Odunsi Bel",
+   "subject": "Delay review, 14:00, Agenda Room",
+   "body": "Facts, dates and no adjectives. Ninety minutes."
+  },
+  {
+   "id": "mail-y-reply",
+   "sender": "Odunsi Bel",
+   "subject": "My reply",
+   "body": "It is on my shelf, in a sealed envelope. Please carry it. If I walk it over we will talk, and I am not ready."
+  },
+  {
+   "id": "mail-y-rework",
+   "sender": "Pascal Reyl",
+   "subject": "Schedule",
+   "body": "Twelve weeks of work, nine weeks. Make it fit."
+  },
+  {
+   "id": "mail-y-advice",
+   "sender": "Kit Solberg",
+   "subject": "If you want it",
+   "body": "I have advice. It is short and you may ignore it."
+  },
+  {
+   "id": "mail-y-cook-two",
+   "sender": "Juniper Hart",
+   "subject": "Lunch again",
+   "body": "Last year lidded mugs did it: eat where you like. And ask Ren before you put lentils in anything."
+  },
+  {
+   "id": "mail-y-napkin",
+   "sender": "Kit Solberg",
+   "subject": "The napkin",
+   "body": "The napkin they signed. It is in the library bookcase. Bring it to me."
+  },
+  {
+   "id": "mail-y-balance",
+   "sender": "Ren Okabe",
+   "subject": "Balance",
+   "body": "Receipts against invoices. They differ."
+  },
+  {
+   "id": "mail-y-complaints",
+   "sender": "Ambrose Pell",
+   "subject": "The jar",
+   "body": "The complaint jar is full. Sort it."
+  },
+  {
+   "id": "mail-y-beds",
+   "sender": "Sade Umber",
+   "subject": "Watering",
+   "body": "A rota. Or they die."
+  },
+  {
+   "id": "mail-partners",
+   "sender": "Ambrose Pell",
+   "subject": "Partners, 15:00, Larkin's Office",
+   "body": "The two of them and you. I will guard the door."
+  },
+  {
+   "id": "mail-y-owes",
+   "sender": "Pascal Reyl",
+   "subject": "Promises",
+   "body": "Everyone promised something on Tuesday. Nobody wrote it down. You were there."
+  },
+  {
+   "id": "mail-y-ask",
+   "sender": "Kit Solberg",
+   "subject": "Ask Larkin",
+   "body": "Larkin has forgotten what they wrote. Ask anyway."
+  },
+  {
+   "id": "mail-y-template",
+   "sender": "Pascal Reyl",
+   "subject": "Teach the junior",
+   "body": "Show them the new block: every issued sheet names an approver. The word sketch goes only on things nobody will build from."
+  },
+  {
+   "id": "mail-y-draft",
+   "sender": "Ambrose Pell",
+   "subject": "Rules",
+   "body": "Draft them. Spell kindly."
+  },
+  {
+   "id": "mail-y-memory",
+   "sender": "Odunsi Bel",
+   "subject": "They will ask",
+   "body": "Our old client will ask after people by name. Refresh your memory."
+  },
+  {
+   "id": "mail-all-hands-year",
+   "sender": "Larkin Vale",
+   "subject": "All hands, 10:00, Commons",
+   "body": "No slides. We say what we are now."
+  },
+  {
+   "id": "mail-y-answer",
+   "sender": "Councillor Bee Ashby",
+   "subject": "Before Friday's call",
+   "body": "I will ask two things: why it is late, and who approves your drawings now. Please have plain answers."
+  },
+  {
+   "id": "mail-y-set-table",
+   "sender": "Juniper Hart",
+   "subject": "One table",
+   "body": "Fetch the cloth from their kitchen and bring it to me. One table today."
+  },
+  {
+   "id": "mail-y-put-table",
+   "sender": "Sade Umber",
+   "subject": "It holds",
+   "body": "Bring the model to me. It goes on the table."
+  },
+  {
+   "id": "mail-y-read",
+   "sender": "Kit Solberg",
+   "subject": "Read it out",
+   "body": "It says: we will say when something is unclear. Both signed. Read it to them."
+  },
+  {
+   "id": "mail-y-show-partners",
+   "sender": "Ren Okabe",
+   "subject": "The books",
+   "body": "Check the summary before the partners see it."
+  },
+  {
+   "id": "mail-y-review",
+   "sender": "Pascal Reyl",
+   "subject": "First sheet",
+   "body": "The junior's first sheet. Be kind, be exact."
+  },
+  {
+   "id": "mail-y-post",
+   "sender": "Ambrose Pell",
+   "subject": "Print's done",
+   "body": "The rules are on the sideboard. I will do the pinning."
+  },
+  {
+   "id": "mail-y-plant",
+   "sender": "Sade Umber",
+   "subject": "Planting",
+   "body": "Bring the seedling. I will hold the pot."
+  },
+  {
+   "id": "mail-y-card",
+   "sender": "Odunsi Bel",
+   "subject": "A card",
+   "body": "A card from the gallery bookcase, please, for me to sign."
+  },
+  {
+   "id": "mail-client-call",
+   "sender": "Pascal Reyl",
+   "subject": "Client call, 14:00, Commons",
+   "body": "Councillor Ashby on the big speaker. One voice at a time."
+  }
+ ],
+ "meetings": [
+  {
+   "id": "all-hands",
+   "title": "First All Hands",
+   "dialogue": [
+    {
+     "speaker": "Ambrose",
+     "text": "Welcome. Two studios, one floor, one kettle pending. Third merger of my life."
+    },
+    {
+     "speaker": "Larkin",
+     "text": "We start with the big idea. A studio where nobody is afraid to draw on the wall."
+    },
+    {
+     "speaker": "Odunsi",
+     "text": "We start with item one. Which wall, and who paints over it."
+    },
+    {
+     "speaker": "Ambrose",
+     "text": "Lunch is at half past twelve and also at one. We will discuss that never."
+    },
+    {
+     "speaker": "Juniper",
+     "text": "I brought biscuits for both times."
+    }
+   ],
+   "taskIds": [
+    "all-hands-quiz"
+   ],
+   "promptIds": [
+    "all-hands-opinion"
+   ],
+   "briefing": {
+    "all-hands-quiz": "Let us see who was listening. It is allowed to have listened to both.",
+    "all-hands-opinion": "One rule, please. Short enough to fit on a mug."
+   }
+  },
+  {
+   "id": "software",
+   "title": "Software",
+   "dialogue": [
+    {
+     "speaker": "Pascal",
+     "text": "Decision by three. Doodlebase, Gridwright, or both."
+    },
+    {
+     "speaker": "Ren",
+     "text": "Both means every drawing is drawn twice."
+    },
+    {
+     "speaker": "Juniper",
+     "text": "Doodlebase is friendly. You can draw with your finger."
+    },
+    {
+     "speaker": "Odunsi",
+     "text": "You can draw with your finger. You cannot measure with it."
+    },
+    {
+     "speaker": "Pascal",
+     "text": "Fine. Sketch in one, build the set in the other, and a date on every file."
+    }
+   ],
+   "taskIds": [
+    "software-quiz"
+   ],
+   "promptIds": [
+    "software-opinion"
+   ],
+   "briefing": {
+    "software-quiz": "Quick check before we decide anything.",
+    "software-opinion": "Say how we switch. One sentence."
+   }
+  },
+  {
+   "id": "chairs",
+   "title": "Chairs",
+   "dialogue": [
+    {
+     "speaker": "Odunsi",
+     "text": "Item one. We own thirty chairs, fourteen beanbags and thirty-four people."
+    },
+    {
+     "speaker": "Larkin",
+     "text": "A beanbag is a chair that trusts you."
+    },
+    {
+     "speaker": "Odunsi",
+     "text": "A beanbag is a chair that keeps you."
+    },
+    {
+     "speaker": "Ren",
+     "text": "My back would like the record to show that it voted."
+    },
+    {
+     "speaker": "Odunsi",
+     "text": "The record shows it. Item two."
+    }
+   ],
+   "taskIds": [
+    "chairs-quiz"
+   ],
+   "promptIds": [
+    "chairs-opinion"
+   ],
+   "briefing": {
+    "chairs-quiz": "Before item two, please confirm item one.",
+    "chairs-opinion": "Your proposal, for the minutes."
+   }
+  },
+  {
+   "id": "name-meeting",
+   "title": "The Name",
+   "dialogue": [
+    {
+     "speaker": "Larkin",
+     "text": "Larkin Odunsi. It rolls. Say it."
+    },
+    {
+     "speaker": "Odunsi",
+     "text": "Odunsi Larkin. It is alphabetical if you begin in the middle."
+    },
+    {
+     "speaker": "Kit",
+     "text": "Or a word that is neither of you. I drew one once."
+    },
+    {
+     "speaker": "Juniper",
+     "text": "As long as it fits on the soup pot."
+    },
+    {
+     "speaker": "Ambrose",
+     "text": "Then we ask the one person who has no name in it."
+    }
+   ],
+   "taskIds": [
+    "name-meeting-quiz"
+   ],
+   "promptIds": [
+    "name-meeting-opinion"
+   ],
+   "briefing": {
+    "name-meeting-quiz": "First, so that we know you heard us all.",
+    "name-meeting-opinion": "Now yours. Take a breath. No pressure at all."
+   }
+  },
+  {
+   "id": "unveiling",
+   "title": "Unveiling",
+   "dialogue": [
+    {
+     "speaker": "Ambrose",
+     "text": "Five days. No resignations. A personal best."
+    },
+    {
+     "speaker": "Juniper",
+     "text": "The soup is in lidded mugs, so sit wherever you like."
+    },
+    {
+     "speaker": "Odunsi",
+     "text": "I have read the plate. It has been checked."
+    },
+    {
+     "speaker": "Larkin",
+     "text": "I have not read it. I like surprises."
+    },
+    {
+     "speaker": "Ambrose",
+     "text": "Three, two, one."
+    }
+   ],
+   "taskIds": [
+    "unveiling-quiz"
+   ],
+   "promptIds": [
+    "unveiling-opinion"
+   ],
+   "briefing": {
+    "unveiling-quiz": "One last check. You know the form by now.",
+    "unveiling-opinion": "And now you say something."
+   }
+  },
+  {
+   "id": "kickoff",
+   "title": "Kickoff",
+   "dialogue": [
+    {
+     "speaker": "Larkin",
+     "text": "One roof. Big, warm, you can see it from the bridge."
+    },
+    {
+     "speaker": "Odunsi",
+     "text": "A court. Quiet rooms around a tree. You hear it from inside."
+    },
+    {
+     "speaker": "Kit",
+     "text": "Go and stand on the slope before either of you draws another line."
+    },
+    {
+     "speaker": "Pascal",
+     "text": "Both sides sketch by Tuesday. Crit at two."
+    },
+    {
+     "speaker": "Ambrose",
+     "text": "And nobody staples anything yet."
+    }
+   ],
+   "taskIds": [
+    "kickoff-quiz"
+   ],
+   "promptIds": [
+    "kickoff-opinion"
+   ],
+   "briefing": {
+    "kickoff-quiz": "Quick one: were we listening?",
+    "kickoff-opinion": "Your view on how we work."
+   }
+  },
+  {
+   "id": "crit",
+   "title": "Crit",
+   "dialogue": [
+    {
+     "speaker": "Juniper",
+     "text": "The roof makes one big room that everyone shares."
+    },
+    {
+     "speaker": "Ren",
+     "text": "It also makes one big gutter, seven meters up."
+    },
+    {
+     "speaker": "Odunsi",
+     "text": "Our court brings light to every room."
+    },
+    {
+     "speaker": "Pascal",
+     "text": "Your court eats sixty square meters of reading room."
+    },
+    {
+     "speaker": "Sade",
+     "text": "Both models will need more card."
+    }
+   ],
+   "taskIds": [
+    "crit-quiz"
+   ],
+   "promptIds": [
+    "crit-opinion"
+   ],
+   "briefing": {
+    "crit-quiz": "First the facts of the crit.",
+    "crit-opinion": "Now your advice."
+   }
+  },
+  {
+   "id": "scheme-review",
+   "title": "Scheme Review",
+   "dialogue": [
+    {
+     "speaker": "Odunsi",
+     "text": "Item one: the area table. Ren?"
+    },
+    {
+     "speaker": "Ren",
+     "text": "The roof scheme is 30 square meters over. The court scheme is 18 under."
+    },
+    {
+     "speaker": "Larkin",
+     "text": "So together they are nearly perfect!"
+    },
+    {
+     "speaker": "Odunsi",
+     "text": "That is not how buildings work."
+    },
+    {
+     "speaker": "Kit",
+     "text": "It is sometimes how partners work."
+    }
+   ],
+   "taskIds": [
+    "scheme-review-quiz"
+   ],
+   "promptIds": [
+    "scheme-review-opinion"
+   ],
+   "briefing": {
+    "scheme-review-quiz": "The numbers, please.",
+    "scheme-review-opinion": "And your recommendation."
+   }
+  },
+  {
+   "id": "decide",
+   "title": "Decide",
+   "dialogue": [
+    {
+     "speaker": "Ambrose",
+     "text": "We have a day. Choose."
+    },
+    {
+     "speaker": "Larkin",
+     "text": "The roof. It is what a town remembers."
+    },
+    {
+     "speaker": "Odunsi",
+     "text": "The court. It is what a reader feels."
+    },
+    {
+     "speaker": "Sade",
+     "text": "I built both. The roof fits over the court. I tried it at lunch."
+    },
+    {
+     "speaker": "Pascal",
+     "text": "Somebody who has not drawn either, decide."
+    }
+   ],
+   "taskIds": [
+    "decide-quiz"
+   ],
+   "promptIds": [
+    "decide-opinion"
+   ],
+   "briefing": {
+    "decide-quiz": "Last check that you heard Sade.",
+    "decide-opinion": "Your call. We will stand by it."
+   }
+  },
+  {
+   "id": "status",
+   "title": "Status",
+   "dialogue": [
+    {
+     "speaker": "Ambrose",
+     "text": "Quillmere: three months late. Morale: also late."
+    },
+    {
+     "speaker": "Pascal",
+     "text": "We waited eight weeks for Odunsi's side to approve the stair."
+    },
+    {
+     "speaker": "Ren",
+     "text": "The stair you sent was 30 centimeters short."
+    },
+    {
+     "speaker": "Larkin",
+     "text": "It was a very beautiful short stair."
+    },
+    {
+     "speaker": "Odunsi",
+     "text": "Let us not do this in front of the plant."
+    }
+   ],
+   "taskIds": [
+    "status-quiz"
+   ],
+   "promptIds": [
+    "status-opinion"
+   ],
+   "briefing": {
+    "status-quiz": "Let us check what we all heard.",
+    "status-opinion": "Where do we start?"
+   }
+  },
+  {
+   "id": "delay-review",
+   "title": "Delay Review",
+   "dialogue": [
+    {
+     "speaker": "Odunsi",
+     "text": "A drawing went out on 3 June with no approver named."
+    },
+    {
+     "speaker": "Pascal",
+     "text": "I thought Ren was approving it."
+    },
+    {
+     "speaker": "Ren",
+     "text": "I thought it was a sketch. It said sketch."
+    },
+    {
+     "speaker": "Juniper",
+     "text": "It said sketch because ours all say sketch."
+    },
+    {
+     "speaker": "Kit",
+     "text": "So the word means two things. That is the whole delay."
+    }
+   ],
+   "taskIds": [
+    "delay-review-quiz"
+   ],
+   "promptIds": [
+    "delay-review-opinion"
+   ],
+   "briefing": {
+    "delay-review-quiz": "The dates first.",
+    "delay-review-opinion": "Then the change."
+   }
+  },
+  {
+   "id": "partners",
+   "title": "Partners",
+   "dialogue": [
+    {
+     "speaker": "Larkin",
+     "text": "Say it. You want your studio back."
+    },
+    {
+     "speaker": "Odunsi",
+     "text": "I want my evenings back. That is different."
+    },
+    {
+     "speaker": "Larkin",
+     "text": "I want the kitchen to be loud again."
+    },
+    {
+     "speaker": "Odunsi",
+     "text": "I could bear it on Fridays."
+    },
+    {
+     "speaker": "Larkin",
+     "text": "Two days."
+    }
+   ],
+   "taskIds": [
+    "partners-quiz"
+   ],
+   "promptIds": [
+    "partners-opinion"
+   ],
+   "briefing": {
+    "partners-quiz": "Tell me you heard what they meant.",
+    "partners-opinion": "And what do you suggest?"
+   }
+  },
+  {
+   "id": "all-hands-year",
+   "title": "All Hands",
+   "dialogue": [
+    {
+     "speaker": "Larkin",
+     "text": "We drew one door with two names. We should say if we still mean it."
+    },
+    {
+     "speaker": "Ren",
+     "text": "I would stay, with a named approver."
+    },
+    {
+     "speaker": "Juniper",
+     "text": "I would stay, with one kitchen on Fridays."
+    },
+    {
+     "speaker": "Pascal",
+     "text": "I would stay if decisions take a day, not a month."
+    },
+    {
+     "speaker": "Odunsi",
+     "text": "Our Office Lead has heard all of us. What are we?"
+    }
+   ],
+   "taskIds": [
+    "all-hands-year-quiz"
+   ],
+   "promptIds": [
+    "all-hands-year-opinion"
+   ],
+   "briefing": {
+    "all-hands-year-quiz": "First say back what they asked for.",
+    "all-hands-year-opinion": "Now say it."
+   }
+  },
+  {
+   "id": "client-call",
+   "title": "Client Call",
+   "dialogue": [
+    {
+     "speaker": "Councillor Ashby",
+     "text": "Three months. My readers are sitting on crates."
+    },
+    {
+     "speaker": "Pascal",
+     "text": "The set left this morning, with a name on every sheet."
+    },
+    {
+     "speaker": "Councillor Ashby",
+     "text": "Who is in charge over there? I get two emails."
+    },
+    {
+     "speaker": "Odunsi",
+     "text": "You will get one."
+    },
+    {
+     "speaker": "Larkin",
+     "text": "With one very small drawing on it."
+    }
+   ],
+   "taskIds": [
+    "client-call-quiz"
+   ],
+   "promptIds": [
+    "client-call-opinion"
+   ],
+   "briefing": {
+    "client-call-quiz": "Before you close, what did they say?",
+    "client-call-opinion": "Close it."
+   }
+  }
+ ]
+}

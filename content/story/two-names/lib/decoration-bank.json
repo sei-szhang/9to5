@@ -1,0 +1,50 @@
+{
+ "format": "9to5-decoration-bank",
+ "version": 2,
+ "simplename": "Decor",
+ "id": "two-names-decoration-bank",
+ "presets": [
+  {
+   "id": "gallery",
+   "label": "Gallery: pale boards",
+   "floorColor": "#C9B48A",
+   "wallColor": "#F6F1E4"
+  },
+  {
+   "id": "larkin",
+   "label": "Larkin: blue wash",
+   "floorColor": "#B9A27E",
+   "wallColor": "#DCE6F2"
+  },
+  {
+   "id": "larkin-warm",
+   "label": "Larkin kitchen: butter",
+   "floorColor": "#C7A36B",
+   "wallColor": "#F6E7C1"
+  },
+  {
+   "id": "odunsi",
+   "label": "Odunsi: rust and grey",
+   "floorColor": "#8E8A84",
+   "wallColor": "#F0DCD1"
+  },
+  {
+   "id": "odunsi-cool",
+   "label": "Odunsi kitchen: stone",
+   "floorColor": "#8E8A84",
+   "wallColor": "#E3E3DE"
+  },
+  {
+   "id": "commons",
+   "label": "Commons: sage",
+   "floorColor": "#A98A63",
+   "wallColor": "#DFE8D2"
+  },
+  {
+   "id": "library",
+   "label": "Library: warm paper",
+   "floorColor": "#8F6A48",
+   "wallColor": "#EFE3C6"
+  }
+ ]
+}

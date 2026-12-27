@@ -1,0 +1,494 @@
+{
+ "format": "9to5-dialogue-bank",
+ "version": 1,
+ "simplename": "Dialogue",
+ "id": "two-names-dialogue-bank",
+ "linePools": [
+  {
+   "id": "larkin-greeting",
+   "personId": "larkin",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Come and look at this, {first}!"
+    },
+    {
+     "id": "line-2",
+     "text": "There is my favorite neutral party."
+    },
+    {
+     "id": "line-3",
+     "text": "Have you eaten? Eat first, then tell me things."
+    },
+    {
+     "id": "line-4",
+     "text": "Read the wall today. It has opinions.",
+     "days": [
+      "mon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "larkin-ambient",
+   "personId": "larkin",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "A building should make you want to walk into it."
+    },
+    {
+     "id": "line-2",
+     "text": "I drew our first idea on a napkin. I drew most of them on napkins."
+    },
+    {
+     "id": "line-3",
+     "text": "Odunsi and I shared a desk at school. It was a very tidy half and my half."
+    }
+   ]
+  },
+  {
+   "id": "larkin-follow-up",
+   "personId": "larkin",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Yes! Bold. I like it."
+    },
+    {
+     "id": "line-2",
+     "text": "Hm. Write that on the wall."
+    }
+   ]
+  },
+  {
+   "id": "juniper-greeting",
+   "personId": "juniper",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! There is soup."
+    },
+    {
+     "id": "line-2",
+     "text": "Hello, hello. Sit anywhere, move anything."
+    },
+    {
+     "id": "line-3",
+     "text": "You look like someone who skipped breakfast."
+    },
+    {
+     "id": "line-4",
+     "text": "Lunch is where the two halves meet.",
+     "days": [
+      "mon",
+      "tue"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "juniper-ambient",
+   "personId": "juniper",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "A table is the best meeting room we have."
+    },
+    {
+     "id": "line-2",
+     "text": "I labelled one jar once. It felt very strange."
+    },
+    {
+     "id": "line-3",
+     "text": "If people eat together they forgive each other faster."
+    }
+   ]
+  },
+  {
+   "id": "juniper-follow-up",
+   "personId": "juniper",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Lovely. Have a biscuit."
+    },
+    {
+     "id": "line-2",
+     "text": "Noted, with crumbs."
+    }
+   ]
+  },
+  {
+   "id": "pascal-greeting",
+   "personId": "pascal",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Short version?"
+    },
+    {
+     "id": "line-2",
+     "text": "Good, you are here. We are shipping something."
+    },
+    {
+     "id": "line-3",
+     "text": "What is blocked? Tell me and I unblock it."
+    },
+    {
+     "id": "line-4",
+     "text": "Ask what gets decided before you sit down.",
+     "days": [
+      "tue",
+      "wed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pascal-ambient",
+   "personId": "pascal",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "A drawing that is late is a drawing that does not exist."
+    },
+    {
+     "id": "line-2",
+     "text": "I like Ren. I would like Ren faster."
+    },
+    {
+     "id": "line-3",
+     "text": "Three options is two too many."
+    }
+   ]
+  },
+  {
+   "id": "pascal-follow-up",
+   "personId": "pascal",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Done. Next."
+    },
+    {
+     "id": "line-2",
+     "text": "Fine. Put a date on it."
+    }
+   ]
+  },
+  {
+   "id": "odunsi-greeting",
+   "personId": "odunsi",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Good morning, {first}. You are punctual."
+    },
+    {
+     "id": "line-2",
+     "text": "Do sit. I have allowed four minutes."
+    },
+    {
+     "id": "line-3",
+     "text": "I have added you to the list. It is a good list."
+    },
+    {
+     "id": "line-4",
+     "text": "The agenda is on the door. Read item three.",
+     "days": [
+      "mon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "odunsi-ambient",
+   "personId": "odunsi",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "A process is a kindness to the person who comes next."
+    },
+    {
+     "id": "line-2",
+     "text": "Larkin's napkins were often very good. Unfiled, but good."
+    },
+    {
+     "id": "line-3",
+     "text": "I keep the minutes of meetings nobody remembers."
+    }
+   ]
+  },
+  {
+   "id": "odunsi-follow-up",
+   "personId": "odunsi",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Properly answered. Thank you."
+    },
+    {
+     "id": "line-2",
+     "text": "I shall make a note of that."
+    }
+   ]
+  },
+  {
+   "id": "ren-greeting",
+   "personId": "ren",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. One moment, I am at a total."
+    },
+    {
+     "id": "line-2",
+     "text": "Hello. The numbers are fine. Mostly."
+    },
+    {
+     "id": "line-3",
+     "text": "Good. A second pair of eyes."
+    },
+    {
+     "id": "line-4",
+     "text": "Check the area table. It has two totals.",
+     "days": [
+      "wed",
+      "thu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ren-ambient",
+   "personId": "ren",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "A wall that is 5 cm out is 5 cm out on every floor."
+    },
+    {
+     "id": "line-2",
+     "text": "Pascal is quick. Quick is fine if someone checks."
+    },
+    {
+     "id": "line-3",
+     "text": "I keep a spreadsheet of spreadsheets."
+    }
+   ]
+  },
+  {
+   "id": "ren-follow-up",
+   "personId": "ren",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "That adds up."
+    },
+    {
+     "id": "line-2",
+     "text": "I will check it. Then agree."
+    }
+   ]
+  },
+  {
+   "id": "sade-greeting",
+   "personId": "sade",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Do not touch the wet one."
+    },
+    {
+     "id": "line-2",
+     "text": "One to fifty. Always check."
+    },
+    {
+     "id": "line-3",
+     "text": "You may hold this. Carefully."
+    },
+    {
+     "id": "line-4",
+     "text": "The knife has gone to a kitchen. Again.",
+     "days": [
+      "mon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sade-ambient",
+   "personId": "sade",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "A model never lies about a stair."
+    },
+    {
+     "id": "line-2",
+     "text": "I use card, glue and patience. I am low on glue."
+    },
+    {
+     "id": "line-3",
+     "text": "Tiny people make a building honest."
+    }
+   ]
+  },
+  {
+   "id": "sade-follow-up",
+   "personId": "sade",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Good hands, good answer."
+    },
+    {
+     "id": "line-2",
+     "text": "Hm. I will try it at one to fifty."
+    }
+   ]
+  },
+  {
+   "id": "ambrose-greeting",
+   "personId": "ambrose",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}, still standing? Splendid."
+    },
+    {
+     "id": "line-2",
+     "text": "Ah, the only one both sides phone."
+    },
+    {
+     "id": "line-3",
+     "text": "Tea first. Always tea first."
+    },
+    {
+     "id": "line-4",
+     "text": "I drew a chart of my old mergers. See it.",
+     "days": [
+      "mon",
+      "tue"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ambrose-ambient",
+   "personId": "ambrose",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "This is my third merger. The second had fewer mugs."
+    },
+    {
+     "id": "line-2",
+     "text": "Never merge the coffee budget on a Monday."
+    },
+    {
+     "id": "line-3",
+     "text": "Both sides are right. That is the difficulty."
+    }
+   ]
+  },
+  {
+   "id": "ambrose-follow-up",
+   "personId": "ambrose",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Very diplomatic."
+    },
+    {
+     "id": "line-2",
+     "text": "I shall pretend I thought of it."
+    }
+   ]
+  },
+  {
+   "id": "kit-greeting",
+   "personId": "kit",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Pull up a chair, if you find one."
+    },
+    {
+     "id": "line-2",
+     "text": "I was just remembering a staircase."
+    },
+    {
+     "id": "line-3",
+     "text": "You walk fast. Who is it for?"
+    },
+    {
+     "id": "line-4",
+     "text": "There is an old photo here. Look closely.",
+     "days": [
+      "mon",
+      "wed",
+      "thu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kit-ambient",
+   "personId": "kit",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "A building is for the person waiting inside it for a bus, or a friend."
+    },
+    {
+     "id": "line-2",
+     "text": "I taught both partners. Neither listened. It turned out well."
+    },
+    {
+     "id": "line-3",
+     "text": "The chapel roof took three winters. Worth all of them."
+    }
+   ]
+  },
+  {
+   "id": "kit-follow-up",
+   "personId": "kit",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "That will do nicely."
+    },
+    {
+     "id": "line-2",
+     "text": "I would have said the same, slower."
+    }
+   ]
+  }
+ ]
+}

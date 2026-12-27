@@ -115,7 +115,8 @@ scenario: "World Tester" shows under "You".
 - A user world of the older format (blueprint version 2 and the files that went with it) says so
   under the header, with **Upgrade a copy** (off while anything is unsaved). It opens a new world,
   "... (upgraded)", with the records; the original is not changed. A missing file or bad JSON is
-  named, and nothing is made.
+  named, and nothing is made. A version 2 blueprint is offered the upgrade also when the folder
+  has no `.world`, or one that does not name it; the version message points to the button.
 - A box above the tabs shows the `.world`; name, description, author and source are editable.
 - Tabs **Blueprint**, **Manifest**, **Library**, **Create from AI**. The three section tabs carry
   the section colors (doc 09). Every manifest and library

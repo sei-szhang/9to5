@@ -558,7 +558,7 @@ is `scenariosMeta` in `src/workweek/package.ts`.
 | trivia-bank.json | Category/subcategory taxonomy, five-choice questions, answer IDs and explanations; a trivia question, a work prompt and a social question may each set `seconds`, its time to answer (doc 05 §4) | Local taxonomy and optional source URLs |
 | sudoku-puzzles-bank.json | Sudoku levels with givens and completed grids | Puzzle-bank envelope plus the Sudoku schema |
 | task-bank.json | Reusable task activities, difficulty, EP, PP range and trivia/puzzle selection rules | Logical setup aliases, question/puzzle IDs and pools |
-| schedule-bank.json | Reusable email text and meeting definitions, including ordered tasks | Task IDs for meeting activities |
+| schedule-bank.json | Reusable email text and meeting definitions, including ordered tasks. A meeting may hold `dialogue` (opening lines) and `briefing`: by task or prompt id of that meeting, what its sender says at the step (any other id is rejected) | Task IDs for meeting activities |
 | player-schedule-setup.json | Weekday email occurrences, task offer deadlines, meeting candidates and per-day counts | Schedule templates, task definitions, setup room aliases |
 | gameplay-rules.json | Shared system constants and tunable defaults | Engine rules described in the gameplay guide |
 | image-bank.json | Pictures, as SVG text (`svg`) or `.svg`/`.png`/`.jpg` files beside the bank (`file`, ≤ 2 MB; PNG and JPEG at most 4096 pixels a side) | None |

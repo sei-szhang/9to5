@@ -6,7 +6,7 @@
   "tasks": [
     {
       "id": "planning-check",
-      "title": "Planning warm-up",
+      "title": "Planning Warm-Up",
       "description": "Answer one question about Sprint Planning.",
       "difficulty": "easy",
       "activity": {

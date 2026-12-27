@@ -29,6 +29,10 @@ function linesToday(lines: readonly DialogueLine[], day: number): readonly Dialo
   return today.length > 0 ? today : lines.filter((l) => !l.days);
 }
 
+/** A work talk answer with Reputation at stake that did not pay off. */
+const backfired = (c: DialoguePrompt["choices"][number], won: boolean): boolean =>
+  !won && (c.reward.reputation !== 0 || c.penalty.reputation !== 0);
+
 /** Coworkers: what they offer, say and ask. */
 export abstract class RunPeople extends RunClock {
   /** Implemented in the items layer. */
@@ -315,7 +319,13 @@ export abstract class RunPeople extends RunClock {
     const line = this.lineOf(pool?.lines, `follow:${key}`);
     const who = this.files.peopleBank.people.find((p) => p.id === c.personId)?.name ?? c.id;
     for (const fn of this.talkListeners)
-      fn({ npcId: c.id, name: who, ep, reputation: this.reputation - before });
+      fn({
+        npcId: c.id,
+        name: who,
+        ep,
+        reputation: this.reputation - before,
+        backfired: backfired(choice, won),
+      });
     const ids = choice.reward.unlock ?? [];
     const unlocked = won ? this.access.unlock(ids, "talk") : undefined;
     this.changed();

@@ -1,4 +1,5 @@
 import { BelowMinimumLine } from "./BelowMinimumLine";
+import { Character } from "./Character";
 import type { JSX } from "preact";
 import { Minigame } from "./minigames/Minigame";
 import { useEffect, useRef, useState } from "preact/hooks";
@@ -163,23 +164,47 @@ function LeaveConfirm(props: {
   );
 }
 
+/** What whoever sent the meeting says about the step at hand (SCR-1941). */
+function Briefing({
+  run,
+  briefing,
+}: {
+  readonly run: WorkWeekRun;
+  readonly briefing: MeetingView["briefing"];
+}): JSX.Element | null {
+  if (!briefing) return null;
+  const view = briefing.npcId === undefined ? undefined : run.view(briefing.npcId);
+  return (
+    <div class="ww-briefing" data-testid="meeting-briefing">
+      {view ? <Character look={view.look} size={40} label={`Portrait of ${view.name}`} /> : null}
+      <p class="ww-line">
+        <strong>{briefing.from}:</strong> “{briefing.text}”
+      </p>
+    </div>
+  );
+}
+
 /** The current task (quiz or Sudoku) or reputation question. */
 function MeetingStep(props: {
   readonly run: WorkWeekRun;
   readonly meetingId: string;
-  readonly step: MeetingView["step"];
-  readonly done: boolean;
+  readonly view: MeetingView;
 }): JSX.Element {
-  const { run, meetingId, step, done } = props;
+  const { run, meetingId } = props;
+  const { step, stepDone: done, briefing } = props.view;
   if (step.kind === "prompt")
     return (
-      <MeetingPrompt key={step.prompt.id} run={run} meetingId={meetingId} step={step} done={done} />
+      <div key={step.prompt.id}>
+        <Briefing run={run} briefing={briefing} />
+        <MeetingPrompt run={run} meetingId={meetingId} step={step} done={done} />
+      </div>
     );
   const a = step.attempt;
   return (
     <div key={a.id}>
       <h3 class="ww-cal__heading">{a.offer.task.title}</h3>
       <p class="ww-offer__desc">{a.offer.task.description}</p>
+      <Briefing run={run} briefing={briefing} />
       {a.trivia ? <Quiz attempt={a} /> : null}
       {a.trivia && a.status !== "active" ? <p class="ww-line">{attemptStatus(a)}.</p> : null}
       {a.sudoku ? <Sudoku run={run} attempt={a} /> : null}
@@ -248,7 +273,7 @@ export function MeetingDialog(props: {
                 </p>
               ))
             : null}
-          <MeetingStep run={run} meetingId={meetingId} step={step} done={v.stepDone} />
+          <MeetingStep run={run} meetingId={meetingId} view={v} />
           <BelowMinimumLine run={run} action="Press See day results." />
           {v.stepDone || run.belowMinimum ? (
             <div class="ww-cal__actions">

@@ -96,6 +96,10 @@ export interface TalkReply {
 
 /** What the meeting dialog shows. */
 export interface MeetingView {
+  /** What whoever sent the meeting says at this step, when the meeting has words for it. */
+  readonly briefing:
+    | { readonly from: string; readonly npcId: string | undefined; readonly text: string }
+    | undefined;
   readonly meeting: Meeting;
   /** Meeting tasks and questions in the chain, and the 0-based one shown. */
   readonly total: number;
@@ -275,6 +279,8 @@ export interface TalkDone {
   readonly ep: number;
   /** How far the answer moved Reputation, after clamping. */
   readonly reputation: number;
+  /** A talk with Reputation at stake that did not pay off. */
+  readonly backfired: boolean;
 }
 
 /** A Reputation requirement as the NPC dialog shows it (SCR-302). */

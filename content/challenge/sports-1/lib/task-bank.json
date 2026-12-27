@@ -104,7 +104,7 @@
   "tasks": [
     {
       "id": "ball-games-quiz",
-      "title": "Ball games",
+      "title": "Ball Games",
       "description": "One question: Ball games.",
       "difficulty": "easy",
       "activity": {
@@ -125,7 +125,7 @@
     },
     {
       "id": "racket-games-quiz",
-      "title": "Racket and paddle games",
+      "title": "Racket and Paddle Games",
       "description": "One question: Racket and paddle games.",
       "difficulty": "easy",
       "activity": {
@@ -146,7 +146,7 @@
     },
     {
       "id": "water-sports-quiz",
-      "title": "Water sports",
+      "title": "Water Sports",
       "description": "One question: Water sports.",
       "difficulty": "easy",
       "activity": {
@@ -167,7 +167,7 @@
     },
     {
       "id": "winter-sports-quiz",
-      "title": "Winter sports",
+      "title": "Winter Sports",
       "description": "One question: Winter sports.",
       "difficulty": "medium",
       "activity": {
@@ -188,7 +188,7 @@
     },
     {
       "id": "combat-sports-quiz",
-      "title": "Combat sports",
+      "title": "Combat Sports",
       "description": "One question: Combat sports.",
       "difficulty": "medium",
       "activity": {
@@ -209,7 +209,7 @@
     },
     {
       "id": "target-sports-quiz",
-      "title": "Target and precision sports",
+      "title": "Target and Precision Sports",
       "description": "One question: Target and precision sports.",
       "difficulty": "medium",
       "activity": {
@@ -230,7 +230,7 @@
     },
     {
       "id": "regional-sports-quiz",
-      "title": "Sports found mostly in one part of the world",
+      "title": "Sports Found Mostly in One Part of the World",
       "description": "One question: Sports found mostly in one part of the world.",
       "difficulty": "hard",
       "activity": {
@@ -250,7 +250,7 @@
     },
     {
       "id": "athletics-events-quiz",
-      "title": "Athletics and gymnastics events",
+      "title": "Athletics and Gymnastics Events",
       "description": "One question: Athletics and gymnastics events.",
       "difficulty": "hard",
       "activity": {
@@ -342,7 +342,7 @@
     },
     {
       "id": "tennis-golf-quiz",
-      "title": "Tennis and golf players",
+      "title": "Tennis and Golf Players",
       "description": "One question: Tennis and golf players.",
       "difficulty": "easy",
       "activity": {
@@ -363,7 +363,7 @@
     },
     {
       "id": "soccer-quiz",
-      "title": "Football (soccer)",
+      "title": "Football (Soccer)",
       "description": "One question: Football (soccer).",
       "difficulty": "medium",
       "activity": {
@@ -405,7 +405,7 @@
     },
     {
       "id": "other-team-quiz",
-      "title": "Baseball, gridiron football and ice hockey",
+      "title": "Baseball, Gridiron Football and Ice Hockey",
       "description": "One question: Baseball, gridiron football and ice hockey.",
       "difficulty": "medium",
       "activity": {
@@ -426,7 +426,7 @@
     },
     {
       "id": "nicknames-quiz",
-      "title": "Team nicknames and home cities",
+      "title": "Team Nicknames and Home Cities",
       "description": "One question: Team nicknames and home cities.",
       "difficulty": "hard",
       "activity": {
@@ -446,7 +446,7 @@
     },
     {
       "id": "motor-cycling-quiz",
-      "title": "Motor racing and cycling",
+      "title": "Motor Racing and Cycling",
       "description": "One question: Motor racing and cycling.",
       "difficulty": "hard",
       "activity": {
@@ -496,7 +496,7 @@
     },
     {
       "id": "ball-points-quiz",
-      "title": "Points in ball games",
+      "title": "Points in Ball Games",
       "description": "One question: Points in ball games.",
       "difficulty": "easy",
       "activity": {
@@ -517,7 +517,7 @@
     },
     {
       "id": "racket-scoring-quiz",
-      "title": "Scoring in racket sports",
+      "title": "Scoring in Racket Sports",
       "description": "One question: Scoring in racket sports.",
       "difficulty": "easy",
       "activity": {
@@ -538,7 +538,7 @@
     },
     {
       "id": "team-sizes-quiz",
-      "title": "Team sizes and playing areas",
+      "title": "Team Sizes and Playing Areas",
       "description": "One question: Team sizes and playing areas.",
       "difficulty": "easy",
       "activity": {
@@ -559,7 +559,7 @@
     },
     {
       "id": "fouls-quiz",
-      "title": "Fouls and penalties",
+      "title": "Fouls and Penalties",
       "description": "One question: Fouls and penalties.",
       "difficulty": "medium",
       "activity": {
@@ -580,7 +580,7 @@
     },
     {
       "id": "judged-quiz",
-      "title": "Judged sports",
+      "title": "Judged Sports",
       "description": "One question: Judged sports.",
       "difficulty": "medium",
       "activity": {
@@ -601,7 +601,7 @@
     },
     {
       "id": "timed-quiz",
-      "title": "Timed and measured events",
+      "title": "Timed and Measured Events",
       "description": "One question: Timed and measured events.",
       "difficulty": "medium",
       "activity": {
@@ -622,7 +622,7 @@
     },
     {
       "id": "golf-bowling-quiz",
-      "title": "Golf and bowling scores",
+      "title": "Golf and Bowling Scores",
       "description": "One question: Golf and bowling scores.",
       "difficulty": "hard",
       "activity": {
@@ -642,7 +642,7 @@
     },
     {
       "id": "cricket-baseball-quiz",
-      "title": "Cricket and baseball terms",
+      "title": "Cricket and Baseball Terms",
       "description": "One question: Cricket and baseball terms.",
       "difficulty": "hard",
       "activity": {
@@ -692,7 +692,7 @@
     },
     {
       "id": "balls-quiz",
-      "title": "Balls, pucks and shuttles",
+      "title": "Balls, Pucks and Shuttles",
       "description": "One question: Balls, pucks and shuttles.",
       "difficulty": "easy",
       "activity": {
@@ -713,7 +713,7 @@
     },
     {
       "id": "protective-quiz",
-      "title": "Protective gear",
+      "title": "Protective Gear",
       "description": "One question: Protective gear.",
       "difficulty": "easy",
       "activity": {
@@ -755,7 +755,7 @@
     },
     {
       "id": "snow-ice-quiz",
-      "title": "Snow and ice gear",
+      "title": "Snow and Ice Gear",
       "description": "One question: Snow and ice gear.",
       "difficulty": "medium",
       "activity": {
@@ -776,7 +776,7 @@
     },
     {
       "id": "water-gear-quiz",
-      "title": "Water sports gear",
+      "title": "Water Sports Gear",
       "description": "One question: Water sports gear.",
       "difficulty": "medium",
       "activity": {
@@ -797,7 +797,7 @@
     },
     {
       "id": "clubs-bats-quiz",
-      "title": "Rackets, clubs and bats",
+      "title": "Rackets, Clubs and Bats",
       "description": "One question: Rackets, clubs and bats.",
       "difficulty": "medium",
       "activity": {
@@ -818,7 +818,7 @@
     },
     {
       "id": "climb-cycle-quiz",
-      "title": "Climbing and cycling gear",
+      "title": "Climbing and Cycling Gear",
       "description": "One question: Climbing and cycling gear.",
       "difficulty": "hard",
       "activity": {
@@ -838,7 +838,7 @@
     },
     {
       "id": "riding-archery-quiz",
-      "title": "Riding and archery gear",
+      "title": "Riding and Archery Gear",
       "description": "One question: Riding and archery gear.",
       "difficulty": "hard",
       "activity": {

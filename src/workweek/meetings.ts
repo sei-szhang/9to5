@@ -34,6 +34,8 @@ export interface Meeting {
   readonly taskIds: readonly string[];
   /** Reputation questions asked after the tasks (dialogue bank prompt ids). */
   readonly promptIds: readonly string[];
+  /** What the sender says at a step, by task or prompt id (SCR-1941). */
+  readonly briefing: Readonly<Record<string, string>>;
   /** The authored opening dialogue. */
   readonly lines: readonly { readonly speaker: string; readonly text: string }[];
   /** Total rewards of the task chain: EP, and the PP range. */
@@ -154,6 +156,7 @@ export function resolveMeetings(files: WorldFiles, rngFor: (event: string) => Rn
         taskIds: t.taskIds,
         promptIds: t.promptIds ?? [],
         lines: t.dialogue ?? [],
+        briefing: t.briefing ?? {},
         reward: chainReward(t.taskIds, tasks),
         ...invitation(files, d, c, day),
       });

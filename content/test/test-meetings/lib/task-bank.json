@@ -6,7 +6,7 @@
   "tasks": [
     {
       "id": "meeting-purpose",
-      "title": "Planning discussion",
+      "title": "Planning Discussion",
       "description": "Answer questions on the Sprint Goal and the selection of work.",
       "difficulty": "easy",
       "activity": {
@@ -27,7 +27,7 @@
     },
     {
       "id": "meeting-delivery",
-      "title": "Delivery discussion",
+      "title": "Delivery Discussion",
       "description": "Answer questions on delivery planning and the Sprint Backlog.",
       "difficulty": "medium",
       "activity": {
@@ -48,7 +48,7 @@
     },
     {
       "id": "sudoku-break",
-      "title": "Sudoku break",
+      "title": "Sudoku Break",
       "description": "Solve a small Sudoku grid.",
       "difficulty": "easy",
       "activity": {

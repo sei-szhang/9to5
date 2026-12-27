@@ -285,7 +285,16 @@ const pictures = [
   wall("safety-tower", "safety", "tower", "west", undefined, undefined, 1.3, 1),
 ];
 
+// The story each scenario should close before the Friday flights leave.
+const CLEARED = {
+  "festival-rush": "belt-team",
+  "lost-luggage": "lost-found",
+  "mayors-flight": "red-carpet",
+};
+
 export const world = {
+  // Friday's bonus is one whole story cleared, on top of the PP.
+  bonus: (s, d, n) => (n === 4 ? [{ kind: "epic", epicId: CLEARED[s.id], ep: 1 }] : []),
   meta: {
     name: NAME,
     description:

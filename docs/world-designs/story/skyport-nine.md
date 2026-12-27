@@ -164,6 +164,11 @@ A departure must stay a surprise, and reporters are working out which gate.
   PP is close to the design, Reputation is higher and the social goals are lower, because a few
   people give each capital and unlucky weeks could not reach the designed values.
 
+- **Friday bonus:** besides the extra PP, clear one whole story by the end of Friday for more EP:
+  Belt Team (Festival Rush), Lost and Found (Lost Luggage), Red Carpet (The Mayor's Flight).
+  Missing it never fails the day.
+- **Furniture:** every piece is Skyport's own model; none is shared with another world.
+
 ## Task mix
 
 The week is overlapping meetings as gate calls, long routes and timed minigames. Quizzes are few. Counted over all three scenarios, without meetings and objects:
@@ -200,9 +205,9 @@ idle 22 to 29 %, average player passes 25 to 50 %, careless near 0 %.
 
 | Scenario           | Idle, average | Passes first time: perfect / average / careless |
 | ------------------ | ------------- | ----------------------------------------------- |
-| Festival Rush      | 23 %          | 100 / 42 / 0 %                                  |
-| Lost Luggage       | 23 %          | 96 / 31 / 6 %                                   |
-| The Mayor's Flight | 28 %          | 98 / 48 / 6 %                                   |
+| Festival Rush      | 25 %          | 100 / 27 / 0 %                                  |
+| Lost Luggage       | 27 %          | 96 / 29 / 13 %                                  |
+| The Mayor's Flight | 28 %          | 98 / 52 / 0 %                                   |
 
 The first scenario is passable without perks. With all work and the three perks above, a perfect
 player reaches 100 % Completion with the best-paying ending (tested). A perfect player misses a

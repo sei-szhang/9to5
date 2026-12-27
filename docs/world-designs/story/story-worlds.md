@@ -104,6 +104,7 @@ seven, and give it its own:
 | Two Names on the Door | leaning on one side  | both social scales      | free                |
 | Capeside Support      | one round floor      | Friday: Reputation      | free                |
 | Bitmap Basement       | eight-sided, tunnels | Thursday: machine game  | free                |
+| Skyport Nine          | angled, four floors  | Friday: a whole story   | free                |
 
 The kit's `chain`, `bonus`, `odds` and `tint` set these (`tools/worlds/kit.mjs`).
 

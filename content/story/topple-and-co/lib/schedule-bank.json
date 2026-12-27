@@ -219,6 +219,96 @@
       "sender": "The Topple Times",
       "subject": "Friday’s quiz",
       "body": "YESTERDAY: two thousand labels and one flap.\nTODAY: him, again.\n\nThis is the hard one."
+    },
+    {
+      "id": "s-mon-secret",
+      "sender": "Bea Castellanos",
+      "subject": "Read this sitting down",
+      "body": "Winifred retires on Friday, and she must not find out until three o’clock that afternoon, on the terrace. Never say the word “retire” where she can hear it.\n\nYou are our Party Planner. What she loves: ginger biscuits (only ginger) and yellow roses, like the lid of the first box.\n\nStart with the tasks here, then come to the kitchen.\n\nBea"
+    },
+    {
+      "id": "s-mon-replies",
+      "sender": "Nell Abernathy",
+      "subject": "The first replies",
+      "body": "I sent a few early notes and the answers are pouring in. Sort them, would you? Anything that needs a word today goes on top.\n\nGus reads envelopes. Somebody should have a word.\n\nNell"
+    },
+    {
+      "id": "s-mon-banner",
+      "sender": "Nell Abernathy",
+      "subject": "Something to hide",
+      "body": "The old launch banner is on the key shelf in the stockroom. Bring it to me and it will live under the desk.\n\nNell"
+    },
+    {
+      "id": "s-tue-plan",
+      "sender": "Bea Castellanos",
+      "subject": "Huddle at 11:00, kitchen",
+      "body": "Eleven o’clock in the kitchen. Shut the door behind you.\n\nThe bunting is in a crate marked “spare wings” on the post shelf; it belongs in the Toy Box. I also want my big tins back from Packaging.\n\nBea"
+    },
+    {
+      "id": "s-tue-dates",
+      "sender": "Felix Ambrose",
+      "subject": "Dates for the book",
+      "body": "For the record: the company starts in the ledger in 1962. The first Wobbert was made that year at her kitchen table, not in the workshop, whatever Otto says. A question or two follows.\n\nFelix"
+    },
+    {
+      "id": "s-tue-rosa",
+      "sender": "Rosa Adeyemi",
+      "subject": "A letter I kept",
+      "body": "I found a letter she wrote to a little boy in 1970. Come to customer care and I will read it to you.\n\nRosa"
+    },
+    {
+      "id": "s-wed-cover",
+      "sender": "Marcus Bell",
+      "subject": "The cover story",
+      "body": "From now on: a very important buyer visits on Friday afternoon. That is why the chairs, the flowers and the clean shirts. Come and hear me say it.\n\nThen fit the whole party into the launch plan so that it looks like work.\n\nMarcus"
+    },
+    {
+      "id": "s-wed-jobs",
+      "sender": "Bea Castellanos",
+      "subject": "Chairs, confetti, lights",
+      "body": "Forty guests. Count the chairs, ask Hana about confetti, and see to the lights before they see to you.\n\nBea"
+    },
+    {
+      "id": "s-wed-pages",
+      "sender": "Dot Kowalski",
+      "subject": "Pages everywhere",
+      "body": "If you found the 1962 photo, the pages are ready to sort. If not, hello anyway.\n\nDot"
+    },
+    {
+      "id": "s-thu-saw",
+      "sender": "Nell Abernathy",
+      "subject": "She is looking around",
+      "body": "Careful today. Gus saw her outside the stockroom before nine, and she asked Hana whether balloons are safe.\n\nSomebody should take her mind off it. The tall cake stand has to move too.\n\nNell"
+    },
+    {
+      "id": "s-thu-huddle",
+      "sender": "Nell Abernathy",
+      "subject": "Last huddle, 2:00 PM, Toy Box",
+      "body": "Two o’clock, Toy Box. We check everything once and choose her present.\n\nNell"
+    },
+    {
+      "id": "s-thu-jobs",
+      "sender": "Dot Kowalski",
+      "subject": "Before it is bound",
+      "body": "The memory book needs one last read, and the late invitations want stamping.\n\nDot"
+    },
+    {
+      "id": "s-fri-day",
+      "sender": "Bea Castellanos",
+      "subject": "It is today",
+      "body": "Cake to the terrace, chairs out, book on her seat. The terrace opens at one.\n\nBea"
+    },
+    {
+      "id": "s-fri-story",
+      "sender": "Rosa Adeyemi",
+      "subject": "Her favorite story",
+      "body": "She tells it every year. The first Wobbert fell off her kitchen table on a Friday, lay there, and then, when the floorboard creaked, rocked himself upright. She says that is why she likes Fridays.\n\nRosa"
+    },
+    {
+      "id": "s-fri-invite",
+      "sender": "Nell Abernathy",
+      "subject": "3:00 PM, the terrace",
+      "body": "Everybody on the terrace for three. Walk up as if you are going to count something.\n\nNell"
     }
   ],
   "meetings": [
@@ -476,6 +566,94 @@
       "briefing": {
         "r-mend-on-stage": "People trust what they can watch. Mend him slowly enough to see, and neatly enough to believe.",
         "r-kids-questions": "They found the fault before some of us did. They have earned straight answers."
+      }
+    },
+    {
+      "id": "s-huddle",
+      "title": "Planning huddle",
+      "dialogue": [
+        {
+          "speaker": "Bea",
+          "text": "Door shut? Good. Friday, three o’clock, on the terrace."
+        },
+        {
+          "speaker": "Nell",
+          "text": "She takes the stairs at five to. I have timed it since spring."
+        },
+        {
+          "speaker": "Otto",
+          "text": "I can give you twelve penguins that walk. Thirteen is luck."
+        },
+        {
+          "speaker": "Bea",
+          "text": "And nobody says “retire”. Not even quietly."
+        }
+      ],
+      "taskIds": [
+        "s-huddle-quiz"
+      ],
+      "briefing": {
+        "s-huddle-quiz": "Say it back to me. If one of us turns up at the wrong door, the whole secret goes with them."
+      }
+    },
+    {
+      "id": "s-last-huddle",
+      "title": "Last huddle",
+      "dialogue": [
+        {
+          "speaker": "Nell",
+          "text": "One more night. Let us check nothing is showing."
+        },
+        {
+          "speaker": "Marcus",
+          "text": "The buyer is very real to me now. He is called Gerald."
+        },
+        {
+          "speaker": "Dot",
+          "text": "The book is nearly bound. The parade is nearly straight."
+        },
+        {
+          "speaker": "Nell",
+          "text": "Then there is one thing left: what we give her."
+        }
+      ],
+      "taskIds": [
+        "s-last-quiz"
+      ],
+      "promptIds": [
+        "s-present-vote"
+      ],
+      "briefing": {
+        "s-last-quiz": "If she asks you anything tonight, you need the right answer before she finishes asking.",
+        "s-present-vote": "We can only wrap one big thing. You have seen it all this week, so which is hers?"
+      }
+    },
+    {
+      "id": "s-send-off",
+      "title": "The send-off",
+      "dialogue": [
+        {
+          "speaker": "Nell",
+          "text": "Here she comes. Quiet, everyone. Quiet, Sol."
+        },
+        {
+          "speaker": "Winifred",
+          "text": "A buyer, was it? He has brought a great many chairs."
+        },
+        {
+          "speaker": "Bea",
+          "text": "Surprise. Sit down before you argue."
+        },
+        {
+          "speaker": "Winifred",
+          "text": "Very well. But first I want to know that you were listening, all these years."
+        }
+      ],
+      "taskIds": [
+        "s-sendoff-quiz"
+      ],
+      "briefing": {
+        "s-sendoff-quiz": "She is going to test us, she always does. Answer for all of us, and do not mumble."
       }
     }
   ]

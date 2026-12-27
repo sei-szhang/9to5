@@ -5,7 +5,7 @@ import { Playtest } from "../helpers/playtest";
 import { testWorld } from "../helpers/test-world";
 
 describe("EP only where perks are enabled with it (SCR-1962)", () => {
-  const world = testWorld("test-collectibles");
+  const world = testWorld("tutorial-collectibles");
   const explore = (pays: boolean) => {
     const g = new Playtest(pays ? paying(world) : world);
     g.walkToComputer();

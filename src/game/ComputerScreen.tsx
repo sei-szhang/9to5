@@ -94,7 +94,12 @@ export function ComputerScreen(props: {
   const chatOk = props.chat?.available === true;
   if (extra?.window) return <>{extra.window(back)}</>;
   return (
-    <div class="computer" role="dialog" aria-modal="true" aria-label={fillStation("{Station}", words)}>
+    <div
+      class="computer"
+      role="dialog"
+      aria-modal="true"
+      aria-label={fillStation("{Station}", words)}
+    >
       <div class="computer__screen computer__screen--computer">
         <div class="computer__bar">
           <span>{titleOf(app, extra, words)}</span>

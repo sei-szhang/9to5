@@ -13,7 +13,11 @@ const isRecord = (v: unknown): v is Record<string, unknown> =>
 const textOf = (v: unknown): string => (typeof v === "string" ? v : "");
 
 /** `record` with `key` set, or left out when empty; undefined when nothing is left. */
-function withKey(record: unknown, key: string, value: unknown): Record<string, unknown> | undefined {
+function withKey(
+  record: unknown,
+  key: string,
+  value: unknown,
+): Record<string, unknown> | undefined {
   const rest = Object.entries(isRecord(record) ? record : {}).filter(([k]) => k !== key);
   if (value !== undefined && value !== "") rest.push([key, value]);
   return rest.length > 0 ? Object.fromEntries(rest) : undefined;

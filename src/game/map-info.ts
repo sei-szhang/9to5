@@ -394,7 +394,9 @@ function roomInfo(
     floorName(s, s.floorId),
     ...(inside.some((m) => m.goal === true) ? ["Task goal"] : []),
     ...(inside.some((m) => m.kind === "meeting") ? ["Meeting room"] : []),
-    ...(inside.some((m) => m.kind === "computer") ? [`Your ${s.words?.name ?? "computer"} is here.`] : []),
+    ...(inside.some((m) => m.kind === "computer")
+      ? [`Your ${s.words?.name ?? "computer"} is here.`]
+      : []),
     ...(!s.known(room.id)
       ? ["Not discovered yet."]
       : here.length > 0

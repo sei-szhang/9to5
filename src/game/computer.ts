@@ -24,7 +24,9 @@ export const APPROACH_M = 0.6;
 /** True when `p` (plan meters) can use the station. */
 export function atStation(s: ComputerStation, p: Vec2): boolean {
   const near = (q: Vec2, m: number): boolean => Math.hypot(p[0] - q[0], p[1] - q[1]) <= m;
-  return near(s.position, STATION_USE_M) || (s.approach !== undefined && near(s.approach, APPROACH_M));
+  return (
+    near(s.position, STATION_USE_M) || (s.approach !== undefined && near(s.approach, APPROACH_M))
+  );
 }
 
 /** True when a click at `p` is on the station. */

@@ -2,7 +2,7 @@
 
 What happens in a run. The files that configure it are in doc 04; the screens are in docs 06 and 09.
 
-**Contents:** [1 A run](#1-a-run) · [2 Scores](#2-scores) · [3 The computer](#3-the-computer) ·
+**Contents:** [1 A run](#1-a-run) · [2 Scores](#2-scores) · [3 The starting point](#3-the-starting-point) ·
 [4 Tasks](#4-tasks) · [5 Hints](#5-hints) · [6 Access and places](#6-objectives-access-and-places) ·
 [7 Minigames](#7-minigames) · [8 NPCs](#8-npcs) ·
 [9 Objectives and endings](#9-daily-objectives-leaving-work-endings) ·
@@ -18,7 +18,7 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
   day's objectives and "First time? Click the computer in front of you, then open the Help! app for a
   short manual." It closes with Esc or its button. While it or a later day's objectives popup is up
   the clock and the player stand still and no key opens anything behind it.
-- The scenario's start room holds the start computer (`canStart`); the run seed picks one when there
+- The scenario's start room holds the starting point (`canStart`); the run seed picks one when there
   are several. Every morning starts there at 09:00.
 - A run is Monday to Friday, or fewer days when the world's `days` says so (the last of them then stands for Friday below), 09:00 to 17:00. A day takes 6 real minutes at normal **Game speed**.
   The HUD clock shows seconds and a progress bar.
@@ -27,7 +27,7 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
   doors, stairs and elevators, first-person turning, on-screen animation and the pace of auto play.
   So a game hour holds the same distance at every speed. Minigame timers, speech bubbles and
   interface transitions keep real time. A change applies as soon as it is saved, also in a run.
-- The clock stops while a dialog, the computer, a minigame, a meeting, the character sheet, the
+- The clock stops while a dialog, the starting point, a minigame, a meeting, the character sheet, the
   Calendar or the scorecard is open, and while the tab is hidden. The full map does not stop it.
 - Clock advances, including jumps, process mail, deadlines, unlocks and meetings crossed, in time
   order. Nothing passes 17:00. An offer can be accepted only strictly before its deadline.
@@ -83,7 +83,7 @@ A scenario with a `challenge` field (doc 04) is a test with a few lives, played 
   does not beat the scenario. **End run** at a trophy wins. The results open with no walk back to a
   computer: paths finished, right answers, misses, PP and the EP banked, with **Try again** and
   **End run**.
-- **No computer needed.** Without a start computer the run starts at the blueprint's start point.
+- **No starting point needed.** Without a starting point the run starts at the blueprint's start point.
 - The start popup says how many misses are allowed, in place of the day and the first-time hint.
 
 ## 2. Scores
@@ -137,7 +137,7 @@ perks off, a run has all of the listed perks or none, as the world says; none is
 |---|---|---|---|
 | Movement | Brisk Walk | 1 | Walk 15 % faster, on top of game speed |
 | Movement | Errand Runner (`second-wind`) | 2 | Walk 5 % faster for each task finished in the run; adds to Brisk Walk before game speed applies |
-| Movement | Back to Work | 2 | Teleport to the starting computer |
+| Movement | Back to Work | 2 | Teleport to the starting point |
 | Movement | Room Hop | 3 | Teleport to any room on this floor entered before |
 | Movement | Express Pass | 3 | Teleport to the stairs or elevator of a visited, unlocked floor |
 | Knowledge | Insider's Map | 1 | Every floor's map and every lock's condition known from the start; rooms still pay EP only when entered |
@@ -145,7 +145,7 @@ perks off, a run has all of the listed perks or none, as the world says; none is
 | Knowledge | Future Sight (`early-word`) | 2 | The task list always reads *The future says: "…"*, the next step a hint would give; its hint button is off ("You can see the future already.") |
 | Knowledge | Treasure Sense | 2 | The map stars rooms with a collectible not yet found, also undiscovered rooms of floors on the map |
 | Knowledge | Hold the Door | 2 | A door that opened stays open for the whole run |
-| Knowledge | Remote Work | 3 | The mail icon becomes a computer button that opens the computer from anywhere (not during a dialog that covers the screen). The clock holds while it is open, as at the desk. Auto play still walks to the desk |
+| Knowledge | Remote Work | 3 | The mail icon becomes a computer button that opens the starting point from anywhere (not during a dialog that covers the screen). The clock holds while it is open, as at the desk. Auto play still walks to the desk |
 | Focus | Grace Period | 1 | Task offers are due at the end of their day |
 | Focus | Two in the Tank | 1 | Two hint charges, refilling one at a time; both full each morning |
 | Focus | Extra Seconds | 2 | 5 more seconds on a minigame's countdown, drawn in their own color; speed is scored on the original time, so finishing in the bonus counts as using all of it. Inbox Sort shares them over its emails; Coffee Run, a walk of fixed length, has none |
@@ -159,7 +159,7 @@ perks off, a run has all of the listed perks or none, as the world says; none is
 
 Default prices are 25, 50 and 100 EP for tiers 1 to 3. A replaced perk keeps its id, so world files still name it. An owned perk whose price has dropped since it was enabled gives back the difference.
 
-**Teleports** are used from the map: the room with the starting computer (or its symbol) for Back to
+**Teleports** are used from the map: the room with the starting point (or its symbol) for Back to
 work or, on that floor, Room Hop (either one is enough; a ready one is used, Back to Work first),
 another room for Room Hop, stairs or an elevator for Express Pass. Every teleport by a perk, also
 from the mail icon and the Directory, asks first and says how long the recharge is, with Quick
@@ -178,9 +178,16 @@ hurt a new player. No objective or lock depends on a perk, and a week that falls
 meant to be played again. A best PP is kept with the perks it was scored with. Auto play walks and
 does not teleport.
 
-## 3. The computer
+## 3. The starting point
 
-Click the computer (within 1.8 m). Its desktop shows its own apps, then a line, then the Menu's
+The **starting point** is what a run starts beside and works from: a computer, unless the world says
+otherwise (`startingPoint` in its `.world`, doc 04). A world may give it its own object, name,
+desktop title, mark and app names and icons; the rules are the same, and every text that would say
+computer, or name an app, uses the world's words. This spec and pages about the game in general say
+starting point (a blueprint's "start points" are another thing: where a run without one begins).
+The names below are a computer's.
+
+Click the starting point (within 1.8 m of its middle, or from its approach point). Its desktop shows its own apps, then a line, then the Menu's
 windows as apps, then another line and **Leave Work** alone:
 
 - **Inbox** (mail, task offers, meeting invitations), **Help!** (short
@@ -192,7 +199,7 @@ windows as apps, then another line and **Leave Work** alone:
   same names. The clock stays stopped.
 
 × and Esc leave an app for the desktop, and the desktop for the game; no app has a Back button. "Go
-here" on the map and Teleport in the Calendar close the computer. Behind the desktop is the
+here" on the map and Teleport in the Calendar close the starting point. Behind the desktop is the
 world's picture (`desktopImageId` of its picture layout), faint, or a plain "9to5" mark.
 
 The Inbox opens with no mail selected, so the newest stays unread until picked. Read or unread is
@@ -201,8 +208,8 @@ press (an offer to take or play, an unanswered invitation) has a **"!"** beside 
 
 A mail icon (a computer with Remote Work) sits left of the player's character, over the button that
 hides the tracker, with a dot while mail is unread. It opens a small popup with the unread count and
-**Teleport to computer** (the Back to Work perk, or Room Hop on the computer's floor; grayed with the reason without them). Mail is read at
-the start computer; with Remote Work the icon opens the computer directly.
+**Teleport to computer** (the Back to Work perk, or Room Hop on the starting point's floor; grayed with the reason without them). Mail is read at
+the starting point; with Remote Work the icon opens the starting point directly.
 
 ## 4. Tasks
 
@@ -298,12 +305,12 @@ weekday and time, from a task's `reward.unlock` when the result is fully right (
 puzzle solved, talk or delivery done), or from a talk or meeting answer's `unlock` when that answer
 pays off. A door with `unlocksOnAccept` also opens as soon as that task is accepted, or at the
 deadline of the task's first offer if it never was; while it waits for a task offered by mail, the
-computer's mark pulses. The offer of such a task says that accepting it unlocks the door. Opened locks stay open for the run, with a notice. A locked door or closed floor refuses
+starting point's mark pulses. The offer of such a task says that accepting it unlocks the door. Opened locks stay open for the run, with a notice. A locked door or closed floor refuses
 with the reason and, if known, when it opens. Walking NPCs ignore locks.
 
 ## 7. Minigames
 
-Each under 30 seconds, playable by touch, mouse and keyboard, opened in the computer window with a
+Each under 30 seconds, playable by touch, mouse and keyboard, opened in the starting point window with a
 one-line instruction. Every step shows what happened (a mark, a flash or a short movement;
 reduced-motion settings cut the movement). A partly right result earns PP in proportion and counts
 as done, not solved.
@@ -492,7 +499,7 @@ with its EP) and **Practice**.
 Overhead marks over NPCs, items and rooms: **"!"** something new (an offer, meeting or work
 talk), **"?"** a goal is done here (talk or delivery target, item to fetch, destination room,
 joinable meeting room, placed task), a blue **"i"** something to read that gives no task (an unread
-picture), none when nothing. "?" wins. The start computer always shows **"@"**.
+picture), none when nothing. "?" wins. The starting point always shows **"@"**.
 
 Every reward, Reputation change, social capital award, unlock, finished meeting and discovery
 is a notification. The chat window has tabs **Chat**, **Events** (notifications and updates
@@ -564,7 +571,7 @@ Updates gets one line, "Your hint is ready again." (not a notification).
 
 ## 14. Character sheet
 
-**Me** (H, or the app on the computer) has these tabs:
+**Me** (H, or the app on the starting point) has these tabs:
 
 - **Identity:** height, size, skin, top, bottom and hair in words ("Blue long shirt", "Dress"; the
   face is in the picture), then EP, PP, **Speed** (walking pace, 100 without perks), Reputation and social capital, with a row of awards per

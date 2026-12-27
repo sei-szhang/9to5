@@ -173,7 +173,11 @@ export function scorecardRows(
       ),
       row(
         "mail",
-        run.words.apps.inbox === APP_NAMES.inbox ? "Emails received" : `${run.words.apps.inbox} received`, (d) => run.inbox.filter((m) => m.day === d).length),
+        run.words.apps.inbox === APP_NAMES.inbox
+          ? "Emails received"
+          : `${run.words.apps.inbox} received`,
+        (d) => run.inbox.filter((m) => m.day === d).length,
+      ),
       row("people", "People talked to", (d) => stats.of(d).people.length),
     );
   }
@@ -183,7 +187,9 @@ export function scorecardRows(
     row("floors", "Floor changes", (d) => stats.of(d).floorChanges),
     row(
       "ai",
-      run && run.words.apps.ai !== APP_NAMES.ai ? `${run.words.apps.ai} messages` : "AI messages", (d) => stats.of(d).aiMessages),
+      run && run.words.apps.ai !== APP_NAMES.ai ? `${run.words.apps.ai} messages` : "AI messages",
+      (d) => stats.of(d).aiMessages,
+    ),
   );
   if (run) {
     for (const axis of SOCIAL_AXES)

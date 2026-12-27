@@ -1,11 +1,5 @@
 import type { LlmMessage } from "../core";
-import {
-  APP_NAMES,
-  formatDeadline,
-  stationWords,
-  type World,
-  type WorkWeekRun,
-} from "../workweek";
+import { APP_NAMES, formatDeadline, stationWords, type World, type WorkWeekRun } from "../workweek";
 import { assistantMessages, type GameStateContext, type OfficeContext } from "./llm-context";
 
 /** Last events given to the assistant. */

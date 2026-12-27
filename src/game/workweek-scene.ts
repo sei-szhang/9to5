@@ -1,4 +1,4 @@
-import { stationWords, type StationWords } from "../workweek";
+import { stationWords, type StartingPoint, type StationWords } from "../workweek";
 import { Rng, type Vec2, type WeekdayKey } from "../core";
 import type {
   CollectibleVisual,
@@ -208,6 +208,21 @@ function greeterIds(world: World): ReadonlySet<string> {
   return new Set(world.office.npcs.filter((c) => c.placement.greets).map((c) => c.placement.id));
 }
 
+/**
+ * The scene's starting point: where it stands and how far a click on its object reaches, its
+ * placement and the world's words for it.
+ */
+function startingPointOf(
+  start: PlacedFurnishing | undefined,
+  config: StartingPoint | undefined,
+): Pick<SessionScene, "station" | "startId" | "words"> {
+  const words = stationWords(config);
+  if (!start) return { words };
+  const { id, floorId, position, approach, size } = start;
+  const station = { floorId, position, approach, reach: Math.hypot(...size) * 0.5 };
+  return { words, startId: id, station };
+}
+
 /** The map symbol of the start computer. */
 function startMarker(start: PlacedFurnishing, words: StationWords): MapMarker {
   return {
@@ -391,13 +406,12 @@ export function sessionScene(
   if (!start && !world.scenario?.challenge) return undefined;
   const walkers = new Walkers(world.office.npcs, seed);
   const { files } = world;
-  const words = stationWords(files.startingPoint);
   const people = new Map(files.peopleBank.people.map((p) => [p.id, p]));
   const personalities = new Map(files.peopleBank.personalities.map((p) => [p.id, p]));
   const furnishings = world.office.furnishings.map(furnishingVisual);
   const npcs: NpcVisual[] = [];
   const spots: Spot[] = [];
-  const markers: MapMarker[] = start ? [startMarker(start, words)] : [];
+  const markers: MapMarker[] = start ? [startMarker(start, stationWords(files.startingPoint))] : [];
   for (const c of world.office.npcs) {
     const pose = walkers.pose(c.placement.id);
     if (!pose) continue;
@@ -448,13 +462,7 @@ export function sessionScene(
       playerLook: world.scenario?.player.person,
     },
     spawn: start ? startSpawn(start) : entrySpawn(world, seed),
-    station: start && {
-      floorId: start.floorId,
-      position: start.position,
-      approach: start.approach,
-      reach: Math.hypot(...start.size) * 0.5,
-    },
-    words,
+    ...startingPointOf(start, files.startingPoint),
     spots,
     pickups: pickupSpots(world),
     readables,
@@ -464,7 +472,6 @@ export function sessionScene(
     walkers,
     greeters: greeterIds(world),
     peers: peerVoices(world, seed),
-    startId: start?.id,
     markers,
     models: world.office.models,
     checkFloor: (floorId) => world.office.checkFloor(floorId).map(formatWorldProblem),

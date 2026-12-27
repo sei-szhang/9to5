@@ -3,7 +3,7 @@
 ## 1. Product
 
 Nine to Five (9to5) is a browser game played in an office building. The player is an employee
-with a five-day work week (09:00 to 17:00). They take tasks from their computer, NPCs and
+with a five-day work week (09:00 to 17:00). They take tasks from their starting point, NPCs and
 meetings, solve short quizzes and minigames, manage deadlines, Reputation and social capital, and
 finish the week with a score. The building and all gameplay content are data files that any AI (or
 a person) can write and that the app checks. The app is the engine; a **world** is the content.
@@ -87,7 +87,7 @@ worlds and contributions, not license terms.
 
 | ID | Requirement |
 |---|---|
-| FR-WW-01 | One to five days from Monday (the world's `days`, five by default), 09:00 to 17:00, at a game speed the player sets in five steps (normal: 6 real minutes a day). Each day starts at the scenario's computer. |
+| FR-WW-01 | One to five days from Monday (the world's `days`, five by default), 09:00 to 17:00, at a game speed the player sets in five steps (normal: 6 real minutes a day). Each day starts at the scenario's starting point. |
 | FR-WW-02 | Work arrives as Inbox mail, NPC offers and meetings. Tasks: talk, fetch, trivia, minigame; with deadlines, EP, PP range, difficulty, chains, epics, places and unlock rewards. |
 | FR-WW-03 | Ten minigames, each under 30 seconds and playable by touch and keyboard. |
 | FR-WW-04 | Reputation, four social capital axes, work talks with risky answers, NPC chat, personality types, greetings and walking NPCs. |
@@ -119,7 +119,7 @@ worlds and contributions, not license terms.
 | ID | Requirement |
 |---|---|
 | FR-LLM-01 | Optional OpenAI-compatible endpoint: URL, key, model (with model list), timeout, enable switch, test connection. |
-| FR-LLM-02 | Used for NPC chat replies, social capital scoring and the computer's AI Chat. It never grades tasks or changes PP. Everything is playable without it. |
+| FR-LLM-02 | Used for NPC chat replies, social capital scoring and the starting point's AI Chat. It never grades tasks or changes PP. Everything is playable without it. |
 | FR-LLM-03 | Every reply is counted as "AI messages". Prompts never include answer keys, floor-plan geometry or the API key. |
 
 ## 5. Non-functional requirements

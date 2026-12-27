@@ -36,7 +36,13 @@ function target(session: GameSession, scene: SessionScene, step: PlanStep): Targ
       // A big object's approach can lie beyond reach of its middle: standing there counts.
       const far = Math.hypot(at[0] - s.position[0], at[1] - s.position[1]) > STATION_USE_M - 0.2;
       const near = far ? at : s.position;
-      return { floorId: s.floorId, walkTo: at, near, reach: far ? APPROACH_M : STATION_USE_M, thing };
+      return {
+        floorId: s.floorId,
+        walkTo: at,
+        near,
+        reach: far ? APPROACH_M : STATION_USE_M,
+        thing,
+      };
     }
     case "npc": {
       const s = scene.spots.find((x) => x.id === step.npcId);

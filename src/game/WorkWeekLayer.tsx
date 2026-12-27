@@ -590,6 +590,17 @@ export function TaskListPanel(props: {
   );
 }
 
+/** Said once the day's work is done. */
+const doneNotice = (run: WorkWeekRun): string =>
+  `You're done for today. You can leave work early from your ${run.words.name}.`;
+
+/** "New mail: …", or the world's own name for its Inbox. */
+function mailNotice(run: WorkWeekRun, fresh: readonly { readonly subject: string }[]): string {
+  const { inbox } = run.words.apps;
+  const from = inbox === APP_NAMES.inbox ? "mail" : `in ${inbox}`;
+  return `New ${from}: ${fresh.map((m) => m.subject).join(", ")}`;
+}
+
 /**
  * Advances the run with the clock; raises a mail notification per delivered batch and a reward
  * notification for every task completed (WW1.1 playtest 19, 21).
@@ -615,8 +626,7 @@ function useNotifications(
     if (hold || day === undefined || minute === undefined) return;
     const fresh = run.advance(day, minute);
     if (fresh.length === 0) return;
-    const from = run.words.apps.inbox === APP_NAMES.inbox ? "mail" : `in ${run.words.apps.inbox}`;
-      send.current("mail", `New ${from}: ${fresh.map((m) => m.subject).join(", ")}`);
+    send.current("mail", mailNotice(run, fresh));
   }, [day, minute, hold]);
   useEffect(() => {
     // Forgotten whenever it stops being true, so a reloaded day says it again.
@@ -625,7 +635,7 @@ function useNotifications(
     // A reload moves the run before the clock: say nothing while they are on different days.
     if (Math.floor(run.now / 1440) !== day) return;
     told.current = day;
-    send.current("info", `You're done for today. You can leave work early from your ${run.words.name}.`);
+    send.current("info", doneNotice(run));
   }, [canLeave, day]);
   useEffect(() => {
     const offs = [

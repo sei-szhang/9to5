@@ -1,9 +1,10 @@
+import { COMPUTER_WORDS, fillStation, type StationWords } from "./starting-point";
+
 /**
  * Perks (SCR-1290): bought with a world's banked EP and equipped one per tier. The world's
  * Perks element (`9to5-perks`) says which are offered and what they cost; this file is what each
  * one is called and which run rules it changes.
  */
-import { COMPUTER_WORDS, fillStation, type StationWords } from "./starting-point";
 
 export type PerkTheme = "movement" | "knowledge" | "focus" | "people";
 /** A perk's tier: its price band; one of each is equipped. */

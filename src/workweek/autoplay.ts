@@ -615,7 +615,8 @@ function npcName(run: WorkWeekRun, id: string): string {
 }
 
 function computerText(run: WorkWeekRun, a: Of<"computer">["action"]): string {
-  if (a.type === "accept") return `Accept "${offerTitle(run, a.offerId)}" in your ${run.words.apps.inbox}.`;
+  if (a.type === "accept")
+    return `Accept "${offerTitle(run, a.offerId)}" in your ${run.words.apps.inbox}.`;
   if (a.type === "invite") return `Accept the invitation to ${meetingName(run, a.meetingId)}.`;
   return fillStation("{leaveWork} at your {station}: today's work is done.", run.words);
 }

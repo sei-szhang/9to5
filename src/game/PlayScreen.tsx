@@ -122,17 +122,17 @@ function PlayContexts(props: {
   const play: PlaySound = (sound, rate) => props.player?.ui(sound, rate);
   return (
     <AssistContext.Provider value={props.assist}>
-     <StationContext.Provider value={props.run?.words ?? COMPUTER_WORDS}>
-      <GameSound.Provider value={play}>
-        <TextSpeedContext.Provider value={props.of.textSpeed ?? "normal"}>
-          <PortraitStyle.Provider value={props.of.graphics.style}>
-            <div class="play" style={props.style}>
-              <TeleportGate run={props.run}>{props.children}</TeleportGate>
-            </div>
-          </PortraitStyle.Provider>
-        </TextSpeedContext.Provider>
-      </GameSound.Provider>
-     </StationContext.Provider>
+      <StationContext.Provider value={props.run?.words ?? COMPUTER_WORDS}>
+        <GameSound.Provider value={play}>
+          <TextSpeedContext.Provider value={props.of.textSpeed ?? "normal"}>
+            <PortraitStyle.Provider value={props.of.graphics.style}>
+              <div class="play" style={props.style}>
+                <TeleportGate run={props.run}>{props.children}</TeleportGate>
+              </div>
+            </PortraitStyle.Provider>
+          </TextSpeedContext.Provider>
+        </GameSound.Provider>
+      </StationContext.Provider>
     </AssistContext.Provider>
   );
 }

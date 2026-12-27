@@ -62,7 +62,7 @@ export function checkWording(
   const gone = givenUp(stationWords(files.startingPoint));
   if (gone.length === 0) return [];
   const sources = [
-    ...TEXT_FILES.map((k) => ({ file: files.setup.files[k], value: files[k] as unknown })),
+    ...TEXT_FILES.map((k) => ({ file: files.setup.files[k], value: files[k] })),
     ...(intro ? [intro] : []),
   ];
   return sources.flatMap(({ file, value }) => {

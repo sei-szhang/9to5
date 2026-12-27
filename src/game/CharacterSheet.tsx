@@ -83,7 +83,12 @@ export function CharacterSheet(props: {
     (t) => (t.id !== "collectibles" || collects) && (t.id !== "perks" || perks.length > 0),
   );
   return (
-    <AppWindow title={words.apps.me} label="Character sheet" class="charsheet" onClose={props.onClose}>
+    <AppWindow
+      title={words.apps.me}
+      label="Character sheet"
+      class="charsheet"
+      onClose={props.onClose}
+    >
       <div class="ww-panel__body charsheet__body">
         <header class="charsheet__head">
           <Character
@@ -133,7 +138,9 @@ export function CharacterSheet(props: {
 function treePerks(run: WorkWeekRun | undefined): readonly OfferedPerk[] {
   const config = run?.files.perks;
   // A world may also give everyone every perk without selling any: they show as enabled.
-  return config && (config.enabled || config.all === "enabled") ? offeredPerks(config, run.words) : [];
+  return config && (config.enabled || config.all === "enabled")
+    ? offeredPerks(config, run.words)
+    : [];
 }
 
 /** The Identity tab: person attributes, EP, PP, the Reputation bar and social capital. */

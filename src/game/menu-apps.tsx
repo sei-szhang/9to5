@@ -91,12 +91,12 @@ export function menuApps(d: MenuAppDeps): ComputerApp[] {
   ): ComputerApp => {
     const own = id === "people" ? "directory" : id;
     return {
-    id,
-    label: words.apps[own],
-    color,
-    icon: words.icons[own] ?? <Icon path={ICONS[id]} />,
-    menu: true,
-    window,
+      id,
+      label: words.apps[own],
+      color,
+      icon: words.icons[own] ?? <Icon path={ICONS[id]} />,
+      menu: true,
+      window,
     };
   };
   const { run, session } = d;

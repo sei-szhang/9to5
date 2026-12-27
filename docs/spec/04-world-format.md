@@ -87,12 +87,31 @@ it; a test fails when they differ).
 | `modified`    | no       | ISO timestamp (set by the Editor on save)                           |
 | `days`        | no       | Days played from Monday, 1 to 5; 5 when left out                   |
 | `style`       | no       | Default rendering style (07 §10); `lifelike` when left out         |
+| `startingPoint` | no     | The starting point's own words, when it is not a computer (below)  |
 | `blueprint`   | yes      | Path of the blueprint (`bp/blueprint.json`)                                 |
 | `library`     | with scenarios | Paths of the banks (below)                                            |
 | `scenarios`    | with library | Path of the scenarios file (`cfg/scenarios.json`, below); none means blueprint only |
 | `characters`     | with scenarios | Path of the characters file (`cfg/characters.json`, below); left out only with a version 1 or 2 scenarios file |
 
 Paths are relative to the folder, lower-case, `/` between folders, ending in `.json`, never `..`.
+
+**`startingPoint`** (all parts optional; a part left out keeps the computer's):
+
+| Field     | Meaning                                                                             |
+| --------- | ------------------------------------------------------------------------------------ |
+| `name`    | A singular noun that reads well after "your" and "the" (`"order board"`)            |
+| `desktop` | The title of its main screen (`"The Slate"`)                                        |
+| `mark`    | One character or emoji overhead and on the maps, in place of "@" and the monitor    |
+| `apps`    | Per app `{ "name", "icon" }`: `inbox`, `help`, `ai`, `map`, `tasks`, `calendar`, `directory`, `me`, `leaveWork` |
+
+It changes words, icons and marks only. The object is the `canStart` workstation of the furnishing
+bank, of any shape and size: it is used from its approach point or close to its middle, and a click
+anywhere on its footprint counts. App names also head the Menu's windows, the Help! pages and the
+list of keys. A renamed app's name replaces the usual one in notices and hints; renaming the Inbox or
+the AI chat also renames what the scorecard counts, and the AI chat's prompt says what it runs on.
+The World Editor edits these fields, and its checks warn when a file's own text still says computer,
+desktop, Inbox, AI Chat or Leave Work although the world calls that something else (question and
+puzzle banks are not checked).
 
 **`library`**: `furnishingBank`, `peopleBank`, `dialogueBank`, `triviaBank`, `taskBank`,
 `scheduleBank` (required), `decorationBank` (optional, used by building finishes), `questionBank` (required: work talk and the questions of the offline social test) and
@@ -148,8 +167,8 @@ Scenario fields:
 | `title`                 | Job title; what the scenario is called in lists when it has no `episode`      |
 | `episode`               | Optional name in lists, for a world whose scenarios are episodes of one story |
 | `character`                | Optional id of the character picked when none is chosen; else the first        |
-| `startRoom`             | `{ "floorId", "spaceId" }`: the run starts at a start computer (`canStart`) in this room every morning. Without it the run seed picks among all start computers. |
-| `intro`                 | Optional text of the scenario popup shown before a run (SCR-120): `background` (the story), `level` (accepted, not shown), `role` (who you are; defaults to the character name and job title) and `goal` (what to do). Keep each under about 600 characters. Put a start computer (`canStart`) in `startRoom`, close to where the player stands, because the start-of-run popup tells new players to click it. |
+| `startRoom`             | `{ "floorId", "spaceId" }`: the run starts at a starting point (`canStart`) in this room every morning. Without it the run seed picks among all starting points. |
+| `intro`                 | Optional text of the scenario popup shown before a run (SCR-120): `background` (the story), `level` (accepted, not shown), `role` (who you are; defaults to the character name and job title) and `goal` (what to do). Keep each under about 600 characters. Put a starting point (`canStart`) in `startRoom`, close to where the player stands, because the start-of-run popup tells new players to click it. |
 | `difficulty`            | Optional author's rating: `easy`, `medium` or `hard`. |
 | `start`                 | Optional starting values: `reputation` (in place of the gameplay rules' start) and `social` (any of the four axes, -100 to 100). |
 | `objectives`            | Optional daily objectives, see "Daily objectives" below. |
@@ -232,7 +251,7 @@ The Full World Test's package and its scenarios file, shortened:
 ```
 
 A file the package names
-that is missing, a wrong path, a duplicate scenario id or a start room with no start computer are
+that is missing, a wrong path, a duplicate scenario id or a start room with no starting point are
 reported when the world loads (World Inspector, Play). Play uses the scenario picked in the
 lobby, or the one in the link (`#/play/preset%2Ffull-world-test?scenario=bob&character=joy`; `character` may be left out).
 
@@ -253,7 +272,7 @@ not passed ends the run.
 | `bonus`   | Optional goals (same kinds) that pay `ep` when met. Missing one never fails the day. |
 | `limits`  | Rules to keep all day: `reputation-floor` (`min`) or `help` (`max` hints; 0 forbids them). |
 | `checkIn` | `{ "at": "HH:MM" }`: a notice at that time if the day is not on track. |
-| `goHome`  | Leaving work early: `{ "tasks": [ids] }`. Once the objectives are met and those tasks finished, the computer offers to end the day. `tasks` may be left out. |
+| `goHome`  | Leaving work early: `{ "tasks": [ids] }`. Once the objectives are met and those tasks finished, the starting point offers to end the day. `tasks` may be left out. |
 
 ### Minimum Reputation
 
@@ -344,7 +363,7 @@ Three small options give players a reason to look around again (SCR-1061 to 1063
 
 - **`days`** (`["thu", "fri"]`) on a picture or a furnishing placement: it is there on these days
   only. Two pictures may take the same spot on different days, so that a chart or a note changes. A
-  furnishing with `days` is not solid, is no start computer and is used by no task.
+  furnishing with `days` is not solid, is no starting point and is used by no task.
 - **`days`** on a line of a line pool: said on these days only, and then before the pool's other
   lines. Use it for a greeting that hints at something the player can go and see. Speech bubbles
   show 60 characters, the player's name included. Every pool keeps a line without `days`.
@@ -547,7 +566,7 @@ is `scenariosMeta` in `src/workweek/package.ts`.
 | `bp/blueprint.json` | Building geometry, spaces, connections, start points | `blueprint-spec/` |
 | setup.json (version 3) | NPC placements and weekday offers, room/person/object aliases | Blueprint, furnishing layout, gameplay banks and player schedule |
 | furnishing-bank.json | Reusable furnishing types, metric footprints, collision and interaction metadata, and optional GLB paths | Bundled assets relative to the bank, or existing built-in visuals |
-| furnishings.json | Fixed meter or percentage placements, yaw, optional scale and palette, approach overrides, eligible computer instances | Plan IDs and furnishing definitions |
+| furnishings.json | Fixed meter or percentage placements, yaw, optional scale and palette, approach overrides, eligible starting point instances | Plan IDs and furnishing definitions |
 | decoration-bank.json | Reusable floor and wall color presets, with at least one color per preset | Loaded through the optional building finishes file |
 | building-finishes.json | Optional building-wide default preset, room preset overrides and procedural window opt-in | Blueprint building/floor/space IDs and the optional decoration bank |
 | access.json | Optional. Per door: `open`/`closed` and `locked`/`unlocked` at the start; per floor: accessible or not; an optional weekday and time when it unlocks; per door also `unlocksOnAccept`, a task whose acceptance unlocks it. A task's `reward.unlock` (fully right result) or a dialogue choice's `reward.unlock` (when it pays off) can open them too | Blueprint connection and floor IDs |
@@ -575,7 +594,7 @@ world does not play.
 
 A wall picture keeps its shape inside its box, lies on one stretch of wall and is clear of doors,
 windows and other pictures. Wall offsets and sizes are in game meters; floor positions in plan
-meters. `desktopImageId` (optional) names the image shown faintly behind the computer's desktop,
+meters. `desktopImageId` (optional) names the image shown faintly behind the starting point's desktop,
 such as the company's logo.
 
 ### References and coordinates
@@ -608,7 +627,7 @@ invalid GLB).
 
 - Initialize a seeded run from a stable ordered candidate list. Derive random streams or persisted draws scoped by logical event, such as an offer ID. Unrelated ambient interactions must not change calendar or task selections.
 - Fixed selectors preserve authored order. Draw selectors filter by the listed game type or trivia taxonomy and optional difficulty, then sample the declared count without replacement within that task. Across tasks, prefer unseen items when possible and allow reuse when the bank is too small; explicit selections override that preference. If a task pool cannot supply its count before applying any cross-task preference, fail setup validation. Persist the selected task data/IDs by instance and restore the same results on reload or reopen.
-- Pick one eligible authored computer at run start. Reuse its approach and instance all week. The blueprint start list is for blueprint-only play.
+- Pick one eligible authored starting point at run start. Reuse its approach and instance all week. The blueprint start list is for blueprint-only play.
 - Each day draw the specified count of meeting candidates, which may overlap. Sort eligible candidates by ID, seed-shuffle, and take the first ones. Reject a count larger than the pool. Save selected IDs for the week. An invitation to an unselected occurrence is suppressed. Calendar is a view of the selected occurrences.
 - Resolve timed Inbox offers and NPC schedules from authored entries. Runtime randomizes eligible puzzle, question and conversation content and the candidate meetings. It keeps email times, furniture, finishes and NPC positions fixed. It does not generate new levels or resample a previously shown offer. See doc 05 §8 for the answered-prompt exception.
 

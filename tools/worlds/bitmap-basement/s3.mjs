@@ -117,10 +117,10 @@ export const S3 = {
   days: [
     {
       goals: [
-        { kind: "pp", min: 50 },
+        { kind: "pp", min: 42 },
         { kind: "reputation", min: 31 },
       ],
-      bonus: 62,
+      bonus: 46,
       main: [
         game("c-reports", "Read the Reports", "inbox-sort", {
           giver: "parity",
@@ -278,11 +278,11 @@ export const S3 = {
     },
     {
       goals: [
-        { kind: "pp", min: 58 },
+        { kind: "pp", min: 50 },
         { kind: "reputation", min: 39 },
         { kind: "social", axis: "rules", min: 8 },
       ],
-      bonus: 70,
+      bonus: 54,
       main: [
         game("c-bus", "Patch the Bus", "cable-connect", {
           giver: "tape",
@@ -436,12 +436,12 @@ export const S3 = {
     },
     {
       goals: [
-        { kind: "pp", min: 66 },
+        { kind: "pp", min: 56 },
         { kind: "reputation", min: 52 },
         { kind: "social", axis: "skill", min: 2 },
         { kind: "social", axis: "rules", min: 12 },
       ],
-      bonus: 80,
+      bonus: 60,
       main: [
         game("c-order", "Order the Patches", "sudoku-4x4", {
           giver: "hex",
@@ -617,13 +617,13 @@ export const S3 = {
     },
     {
       goals: [
-        { kind: "pp", min: 58 },
+        { kind: "pp", min: 50 },
         { kind: "reputation", min: 56 },
         { kind: "social", axis: "skill", min: 2 },
         { kind: "social", axis: "rules", min: 12 },
         { kind: "task", taskId: "c-play-end" },
       ],
-      bonus: 76,
+      bonus: 54,
       main: [
         game(
           "c-final",

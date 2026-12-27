@@ -430,6 +430,12 @@ A tower of five floors with a lift, one of them round (`tools/worlds/capeside/ge
 - **A small square `corridor` makes the game enlarge the whole plan.** Type a short spur as `lobby`.
 - **Walking across two floors costs meetings.** Auto play leaves 30 minutes ahead; if it misses one,
   shorten the longest routes first.
-- **Raise PP goals before anything else.** Tasks take no game time, so starting goals from a design
-  table are usually far too low. Extreme social goals cannot exceed what the worst seed can reach,
-  because each person awards a social test at most three times a week.
+- **The bonus sets how busy a player is, not the goal to pass.** Auto play counts a bonus objective
+  as work to do. Lowering the pass goals alone left idle time exactly where it was; lowering the
+  bonus PP raised it. Keep the bonus a few points above the goal.
+- **Extreme weeks, in this order.** First set the bonus PP until the average player is idle 22 to
+  29 % (here 46 to 60 a day, down from 62 to 80, moved idle from 17 to 28 %). Then set the pass
+  rate with Reputation and social goals, which depend on answers and not on time, to 25 to 50 %.
+  Last, run the perfect player alone with `--seeds 12`: one Reputation point or one social point too
+  many shows only on some seeds. Social goals cannot exceed what the worst seed can reach, because
+  each person awards a social test at most three times a week.

@@ -3020,6 +3020,158 @@
     "ppMin": 0,
     "ppMax": 12
    }
+  },
+  {
+   "id": "favor-meridian",
+   "title": "Captain's Briefing Folder",
+   "description": "Captain Meridian cannot brief without it.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "parts-shelf",
+    "recipientKey": "meridian",
+    "itemLabel": "Briefing folder"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-fizz",
+   "title": "Dr. Fizz's Spare Coil",
+   "description": "A gadget is one coil short. Fetch it for Dr. Fizz.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "booth2-files",
+    "recipientKey": "fizz",
+    "itemLabel": "Spare coil"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-pip",
+   "title": "Tuck's Utility Belt",
+   "description": "Tuck left the belt again. Bring it back.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "post-shelf",
+    "recipientKey": "pip",
+    "itemLabel": "Utility belt"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-nan",
+   "title": "Nan's Receipts",
+   "description": "Nan cannot close the books without these.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "tool-shelf",
+    "recipientKey": "nan",
+    "itemLabel": "Box of receipts"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-gust",
+   "title": "The Gust's Spare Boots",
+   "description": "The Gust wears out a pair a day. Fetch the spare.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "costume-rack",
+    "recipientKey": "gust",
+    "itemLabel": "Spare boots"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-marigold",
+   "title": "Marigold's Visitor Book",
+   "description": "Marigold wants the old visitor book at the desk.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "tool-shelf",
+    "recipientKey": "marigold",
+    "itemLabel": "Visitor book"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-stone",
+   "title": "Stone's Key Log",
+   "description": "Stone checks every key. Bring the log.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "desk-cabinet",
+    "recipientKey": "stone",
+    "itemLabel": "Key log"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-mothwing",
+   "title": "Mothwing's Scrapbook",
+   "description": "A retired hero would like the old clippings.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "parts-shelf",
+    "recipientKey": "mothwing",
+    "itemLabel": "Scrapbook"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
   }
  ]
 }

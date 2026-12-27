@@ -561,6 +561,25 @@
         "ppMin": 0,
         "ppMax": 8
       }
+    },
+    {
+      "id": "favor-devon",
+      "title": "Devon's Parcel",
+      "description": "Devon is waiting for a parcel.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "notebook-source",
+        "recipientKey": "delivery-contact",
+        "itemLabel": "Parcel"
+      },
+      "reward": {
+        "ep": 0,
+        "ppMin": 0,
+        "ppMax": 0,
+        "reputation": 5,
+        "capital": 6
+      }
     }
   ]
 }

@@ -2953,6 +2953,196 @@
         "ppMin": 0,
         "ppMax": 12
       }
+    },
+    {
+      "id": "favor-nell",
+      "title": "Nell's Visitor Badges",
+      "description": "Nell is out of visitor badges at the front.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "loading-shelf",
+        "recipientKey": "nell",
+        "itemLabel": "Box of badges"
+      },
+      "reward": {
+        "ep": 0,
+        "ppMin": 0,
+        "ppMax": 0,
+        "reputation": 5,
+        "capital": 6
+      }
+    },
+    {
+      "id": "favor-bea",
+      "title": "Bea's Tea Tin",
+      "description": "The office runs on tea. Bring Bea the tin.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "post-shelf",
+        "recipientKey": "bea",
+        "itemLabel": "Tea tin"
+      },
+      "reward": {
+        "ep": 0,
+        "ppMin": 0,
+        "ppMax": 0,
+        "reputation": 5,
+        "capital": 6
+      }
+    },
+    {
+      "id": "favor-otto",
+      "title": "Otto's Sanding Blocks",
+      "description": "Otto has rough edges to smooth. Fetch the blocks.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "reception",
+        "recipientKey": "otto",
+        "itemLabel": "Sanding blocks"
+      },
+      "reward": {
+        "ep": 0,
+        "ppMin": 0,
+        "ppMax": 0,
+        "reputation": 5,
+        "capital": 6
+      }
+    },
+    {
+      "id": "favor-ines",
+      "title": "Ines's Sketch Pad",
+      "description": "Ines has an idea and no paper.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "loading-shelf",
+        "recipientKey": "ines",
+        "itemLabel": "Sketch pad"
+      },
+      "reward": {
+        "ep": 0,
+        "ppMin": 0,
+        "ppMax": 0,
+        "reputation": 5,
+        "capital": 6
+      }
+    },
+    {
+      "id": "favor-marcus",
+      "title": "Marcus's Sample Case",
+      "description": "Marcus has a buyer to impress. Bring the case.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "restroom-cabinet",
+        "recipientKey": "marcus",
+        "itemLabel": "Sample case"
+      },
+      "reward": {
+        "ep": 0,
+        "ppMin": 0,
+        "ppMax": 0,
+        "reputation": 5,
+        "capital": 6
+      }
+    },
+    {
+      "id": "favor-dot",
+      "title": "Dot's Film Rolls",
+      "description": "Dot is out of film mid-shoot.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "reception",
+        "recipientKey": "dot",
+        "itemLabel": "Film rolls"
+      },
+      "reward": {
+        "ep": 0,
+        "ppMin": 0,
+        "ppMax": 0,
+        "reputation": 5,
+        "capital": 6
+      }
+    },
+    {
+      "id": "favor-hana",
+      "title": "Hana's Test Weights",
+      "description": "Nothing ships untested. Carry Hana the weights.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "loading-shelf",
+        "recipientKey": "hana",
+        "itemLabel": "Test weights"
+      },
+      "reward": {
+        "ep": 0,
+        "ppMin": 0,
+        "ppMax": 0,
+        "reputation": 5,
+        "capital": 6
+      }
+    },
+    {
+      "id": "favor-winifred",
+      "title": "Winifred's Photo Album",
+      "description": "The founder wants the old album.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "reception",
+        "recipientKey": "winifred",
+        "itemLabel": "Photo album"
+      },
+      "reward": {
+        "ep": 0,
+        "ppMin": 0,
+        "ppMax": 0,
+        "reputation": 5,
+        "capital": 6
+      }
+    },
+    {
+      "id": "favor-felix",
+      "title": "Felix's Receipt Spike",
+      "description": "Felix has receipts and nowhere to put them.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "loading-shelf",
+        "recipientKey": "felix",
+        "itemLabel": "Receipt spike"
+      },
+      "reward": {
+        "ep": 0,
+        "ppMin": 0,
+        "ppMax": 0,
+        "reputation": 5,
+        "capital": 6
+      }
+    },
+    {
+      "id": "favor-rosa",
+      "title": "Rosa's Reply Cards",
+      "description": "Rosa writes back to every child. Bring more cards.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "reception",
+        "recipientKey": "rosa",
+        "itemLabel": "Reply cards"
+      },
+      "reward": {
+        "ep": 0,
+        "ppMin": 0,
+        "ppMax": 0,
+        "reputation": 5,
+        "capital": 6
+      }
     }
   ]
 }

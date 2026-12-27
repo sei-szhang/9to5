@@ -23,6 +23,44 @@
         "ppMin": 0,
         "ppMax": 6
       }
+    },
+    {
+      "id": "favor-devon",
+      "title": "Bob's Parcel",
+      "description": "Bob is waiting for a parcel.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "parcel-shelf",
+        "recipientKey": "devon",
+        "itemLabel": "Parcel"
+      },
+      "reward": {
+        "ep": 0,
+        "ppMin": 0,
+        "ppMax": 0,
+        "reputation": 5,
+        "capital": 6
+      }
+    },
+    {
+      "id": "favor-mira",
+      "title": "Carol's Parcel",
+      "description": "Carol is waiting for a parcel.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "parcel-shelf",
+        "recipientKey": "mira",
+        "itemLabel": "Parcel"
+      },
+      "reward": {
+        "ep": 0,
+        "ppMin": 0,
+        "ppMax": 0,
+        "reputation": 5,
+        "capital": 6
+      }
     }
   ]
 }

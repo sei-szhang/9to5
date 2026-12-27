@@ -28,6 +28,8 @@ export interface Offer {
   /** Who it came from: the email's sender or the NPC's name. */
   readonly origin?: string;
   status: "open" | "accepted" | "expired";
+  /** A favor, offered while a Reputation or social capital goal is short (SCR-2250). */
+  readonly favor?: boolean;
   /** How often the task was abandoned and offered again (SCR-1551). */
   abandoned?: number;
 }
@@ -391,6 +393,8 @@ export interface NpcView {
   readonly look: PersonLookInput | undefined;
   readonly conversationEp: number | undefined;
   readonly offer: Offer | undefined;
+  /** Their favor, while it helps a goal the run is short of (SCR-2250). */
+  readonly favor: Offer | undefined;
   /** The meeting they offer today that can still be accepted (SCR-290). */
   readonly meetingOffer: CalendarEntry | undefined;
   /** Active talk tasks whose objective is this NPC. */

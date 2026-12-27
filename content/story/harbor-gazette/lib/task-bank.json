@@ -3375,6 +3375,158 @@
     "ppMin": 0,
     "ppMax": 12
    }
+  },
+  {
+   "id": "favor-ida",
+   "title": "Ida's Marked Proofs",
+   "description": "The editor wants the marked proofs on her desk.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "booth-shelf",
+    "recipientKey": "ida",
+    "itemLabel": "Marked proofs"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-osei",
+   "title": "Osei's Clipping Box",
+   "description": "The archivist needs a box of clippings brought back.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "booth-shelf",
+    "recipientKey": "osei",
+    "itemLabel": "Clipping box"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-vance",
+   "title": "Vance's Rate Cards",
+   "description": "Vance has an advertiser waiting. Fetch the rate cards.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "booth-shelf",
+    "recipientKey": "vance",
+    "itemLabel": "Rate cards"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-mina",
+   "title": "Mina's Source Notes",
+   "description": "Mina will not pass a line without the source notes.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "booth-shelf",
+    "recipientKey": "mina",
+    "itemLabel": "Source notes"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-joe",
+   "title": "Joe's Ink Tin",
+   "description": "The press is running low. Carry Joe the ink.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "morgue-stacks",
+    "recipientKey": "joe",
+    "itemLabel": "Ink tin"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-lil",
+   "title": "Lil's Late Bundle",
+   "description": "Lil's stand is out of papers. Bring a bundle.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "morgue-stacks",
+    "recipientKey": "lil",
+    "itemLabel": "Late bundle"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-harlan",
+   "title": "Harlan's Account Book",
+   "description": "The publisher wants the account book. Do not open it.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "booth-shelf",
+    "recipientKey": "harlan",
+    "itemLabel": "Account book"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-widow",
+   "title": "The Widow's Envelope",
+   "description": "She will talk again once the envelope is with her.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "morgue-stacks",
+    "recipientKey": "widow",
+    "itemLabel": "Sealed envelope"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
   }
  ]
 }

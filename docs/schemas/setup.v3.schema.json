@@ -69,6 +69,11 @@
             "type": "string",
             "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
           },
+          "favor": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "description": "A fetch task (task bank) that ends with this person and pays Reputation or capital. They offer it again and again, while the run is short of a day's Reputation or social capital goal that it raises: the sure, slower way to such a goal. Give one to people in any world whose objectives ask for Reputation or social capital."
+          },
           "days": {
             "type": "array",
             "items": {

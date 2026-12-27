@@ -109,6 +109,8 @@ interface Candidate {
   readonly step: PlanStep;
   readonly by: number;
   readonly extra?: boolean;
+  /** A favor: only when there is nothing else to do; the one helping more goals first. */
+  readonly favor?: number;
 }
 
 /** What the objectives ask for, and whether a lock is in the way of it. */
@@ -338,12 +340,14 @@ function stuck(run: WorkWeekRun, ctx: PlanContext, aims: Aims): boolean {
 function attemptSteps(run: WorkWeekRun, ctx: PlanContext, goals: Goals): Candidate[] {
   const short = goals.pp(today(run).day) > 0;
   return openAttempts(run, ctx).flatMap((a) => {
+    const favor = a.offer.favor ? 1 : undefined;
     const extra = !needed(run, goals, a.offer.task);
-    if (extra && !(short && a.offer.task.reward.ppMax > 0)) return [];
+    // A favor in hand is finished.
+    if (favor === undefined && extra && !(short && a.offer.task.reward.ppMax > 0)) return [];
     const by = deadlineMinute(a.offer.deadline);
     return waysFor(run, ctx, a)
       .filter((w) => canTake(ctx, w))
-      .map(([step]) => ({ step, by, extra }));
+      .map(([step]) => ({ step, by, extra, ...(favor === undefined ? {} : { favor }) }));
   });
 }
 
@@ -411,6 +415,21 @@ function talkChoice(
   return best && !best.breaksLimit && best.risk === 0 ? best.choiceId : undefined;
 }
 
+/** The favors that raise a goal of today, unless one is in hand (SCR-2250). */
+function favorSteps(run: WorkWeekRun, ctx: PlanContext): Candidate[] {
+  const { day, minute } = today(run);
+  if (minute >= DAY_END || run.activeAttempts().some((a) => a.offer.favor)) return [];
+  return run.files.setup.npcPlacements.flatMap((c) => {
+    if (c.favor === undefined || !ctx.reachable.has(nodeOf(roomOfNpc(c, ctx)))) return [];
+    const offer = run.view(c.id)?.favor;
+    const favor = offer ? run.favorHelpsToday(c.id) : 0;
+    if (!offer || favor === 0) return [];
+    const action = { type: "accept", offerId: offer.id } as const;
+    const step: PlanStep = { kind: "npc", npcId: c.id, action };
+    return [{ step, by: weekMinute(day, DAY_END), favor }];
+  });
+}
+
 /** What the NPCs have for the player today. */
 function npcSteps(run: WorkWeekRun, ctx: PlanContext, goals: Goals): Candidate[] {
   const out: Candidate[] = [];
@@ -442,6 +461,7 @@ function npcSteps(run: WorkWeekRun, ctx: PlanContext, goals: Goals): Candidate[]
     const answer = socialAnswer(run, c.id, goals.social);
     if (answer !== undefined) add({ type: "social", answerIndex: answer });
   }
+  out.push(...favorSteps(run, ctx));
   return out;
 }
 
@@ -512,8 +532,14 @@ export function nextStep(run: WorkWeekRun, ctx: PlanContext): PlanStep {
   const urgency = (c: Candidate): number => Math.min(c.by, weekMinute(today(run).day, DAY_END));
   const distance = (s: PlanStep): number => ctx.distance?.(s) ?? 0;
   const extra = (c: Candidate): number => Number(c.extra ?? false);
+  const last = (c: Candidate): number => Number(c.favor !== undefined);
   all.sort(
-    (a, b) => urgency(a) - urgency(b) || extra(a) - extra(b) || distance(a.step) - distance(b.step),
+    (a, b) =>
+      last(a) - last(b) ||
+      urgency(a) - urgency(b) ||
+      extra(a) - extra(b) ||
+      (b.favor ?? 0) - (a.favor ?? 0) ||
+      distance(a.step) - distance(b.step),
   );
   if (all[0]) return all[0].step;
   const next = nextEvent(run, ctx);

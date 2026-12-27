@@ -13,6 +13,8 @@ import type { Thoughts } from "./thoughts";
 import { collectiblesOf } from "./collectibles";
 import type { WorldFiles, WorldProblem } from "./types";
 
+const WEEK = ["mon", "tue", "wed", "thu", "fri"] as const;
+
 /** What a scenario says about starting values and daily objectives (SCR-530). */
 /** How a Challenge scenario plays (SCR-1630). */
 export interface ChallengeRules {
@@ -166,11 +168,29 @@ export function checkObjectives(
   return out;
 }
 
-const WEEK = ["mon", "tue", "wed", "thu", "fri"] as const;
-
 /** The entry of the 0-based weekday `day`, when the scenario asks something of it. */
 export function objectiveDay(rules: ScenarioRules, day: number): ObjectiveDay | undefined {
   return rules.objectives?.find((d) => d.day === WEEK[day]);
+}
+
+/** The most a day's goals ask of Reputation and each social capital. */
+export interface StandingTargets {
+  readonly reputation: number | undefined;
+  readonly social: Readonly<Partial<Record<SocialAxis, number>>>;
+}
+
+/** The highest Reputation and social capital any goal asks for on 0-based weekday `from` or later. */
+export function standingTargets(rules: ScenarioRules, from: number): StandingTargets {
+  let reputation: number | undefined;
+  const social: Partial<Record<SocialAxis, number>> = {};
+  for (const d of rules.objectives ?? []) {
+    if (WEEK.indexOf(d.day) < from) continue;
+    for (const g of d.goals) {
+      if (g.kind === "reputation") reputation = Math.max(reputation ?? g.min, g.min);
+      if (g.kind === "social") social[g.axis] = Math.max(social[g.axis] ?? g.min, g.min);
+    }
+  }
+  return { reputation, social };
 }
 
 /** A goal or limit as numbers, for the objective bar (SCR-981). */

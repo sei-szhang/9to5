@@ -2712,6 +2712,138 @@
     "ppMin": 0,
     "ppMax": 12
    }
+  },
+  {
+   "id": "favor-amsel",
+   "title": "The Director's Index Cards",
+   "description": "Dr. Amsel wants the old index cards brought in.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "cafe-counter",
+    "recipientKey": "amsel",
+    "itemLabel": "Index cards"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-bruno",
+   "title": "Bruno's Soft Brushes",
+   "description": "Bruno cannot dust a fossil with anything else.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "front-drawer",
+    "recipientKey": "bruno",
+    "itemLabel": "Soft brushes"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-celeste",
+   "title": "Celeste's Donor List",
+   "description": "Celeste has calls to make. Fetch the donor list.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "office-shelf",
+    "recipientKey": "celeste",
+    "itemLabel": "Donor list"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-dov",
+   "title": "Dov's Flashlight Batteries",
+   "description": "The night rounds need light. Bring Dov batteries.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "office-shelf",
+    "recipientKey": "dov",
+    "itemLabel": "Batteries"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-eira",
+   "title": "Eira's Loan Forms",
+   "description": "Nothing moves without a form. Fetch them for Eira.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "front-drawer",
+    "recipientKey": "eira",
+    "itemLabel": "Loan forms"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-fitch",
+   "title": "Fitch's Wood Clamps",
+   "description": "A case is coming apart. Bring Fitch the clamps.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "cafe-counter",
+    "recipientKey": "fitch",
+    "itemLabel": "Wood clamps"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-gilly",
+   "title": "Gilly's Tour Cards",
+   "description": "Gilly forgot the tour cards. A group is due.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "front-drawer",
+    "recipientKey": "gilly",
+    "itemLabel": "Tour cards"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5
+   }
   }
  ]
 }

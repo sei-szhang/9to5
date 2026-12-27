@@ -1727,6 +1727,138 @@
     "ppMin": 0,
     "ppMax": 12
    }
+  },
+  {
+   "id": "favor-mabel",
+   "title": "Mabel's Starter Jar",
+   "description": "Mabel's sourdough starter needs to come to her.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "flour-sacks",
+    "recipientKey": "mabel",
+    "itemLabel": "Starter jar"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-osric",
+   "title": "Osric's Grain Sample",
+   "description": "The miller wants to taste the last delivery.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "flour-sacks",
+    "recipientKey": "osric",
+    "itemLabel": "Grain sample"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-pim",
+   "title": "Pim's Delivery Satchel",
+   "description": "Pim cannot ride without the satchel.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "recipe-shelf",
+    "recipientKey": "pim",
+    "itemLabel": "Delivery satchel"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-hettie",
+   "title": "Hettie's Paper Bags",
+   "description": "The counter is out of bags. Bring Hettie more.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "recipe-shelf",
+    "recipientKey": "hettie",
+    "itemLabel": "Bundle of bags"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-barnaby",
+   "title": "Barnaby's Oven Cloths",
+   "description": "No cloths, no bread. Fetch them for Barnaby.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "recipe-shelf",
+    "recipientKey": "barnaby",
+    "itemLabel": "Oven cloths"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-lark",
+   "title": "Lark's Piping Tips",
+   "description": "Lark has a cake half done. Bring the tips.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "flour-sacks",
+    "recipientKey": "lark",
+    "itemLabel": "Piping tips"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-fennel",
+   "title": "Fennel's Foraging Basket",
+   "description": "Fennel is off to the hedges. Bring the basket.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "recipe-shelf",
+    "recipientKey": "fennel",
+    "itemLabel": "Foraging basket"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5
+   }
   }
  ]
 }

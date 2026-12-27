@@ -17,6 +17,7 @@ import {
   TYPE_COLORS,
   formatTimeLeft,
   TYPE_LABELS,
+  SOCIAL_AXIS_INFO,
   DEFAULT_DIR,
   NO_FILTERS,
   type DifficultyFilter,
@@ -50,13 +51,27 @@ const UNLOCK_NEEDS: Partial<Record<TaskAttempt["offer"]["task"]["activity"]["typ
   minigame: " (only when solved)",
 };
 
+/** "+4 Reputation", "+5 Vibe": what an offer adds to the run's standing (SCR-2250). */
+export function standingRewards(run: WorkWeekRun, offer: Offer): string[] {
+  const { reputation, capital } = offer.task.reward;
+  const colors = capital && offer.npcId !== undefined ? run.socialColors(offer.npcId) : [];
+  return [
+    ...(reputation ? [`+${String(reputation)} Reputation`] : []),
+    ...colors.map((a) => `+${String(capital)} ${SOCIAL_AXIS_INFO[a].label}`),
+  ];
+}
+
 /** What an offer pays, in one line, for the interaction panel. */
 export function offerRewards(run: WorkWeekRun, offer: Offer): string {
   const t = offer.task;
   const unlocks = run.access.rewardNames(t.reward.unlock);
+  const standing = standingRewards(run, offer);
+  // A favor pays nothing but Reputation and social capital (SCR-2250).
+  const points = !offer.favor;
   return [
-    ...(run.earnsEp ? [`${String(t.reward.ep)} EP`] : []),
-    `PP ${String(t.reward.ppMin)} to ${String(t.reward.ppMax)}`,
+    ...(run.earnsEp && points ? [`${String(t.reward.ep)} EP`] : []),
+    ...(points ? [`PP ${String(t.reward.ppMin)} to ${String(t.reward.ppMax)}`] : []),
+    ...standing,
     ...(unlocks.length > 0
       ? [`Unlocks ${unlocks.join(", ")}${UNLOCK_NEEDS[t.activity.type] ?? ""}`]
       : []),

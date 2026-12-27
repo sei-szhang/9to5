@@ -15,6 +15,7 @@
     4
    ],
    "ambientPoolId": "vic-ambient",
+   "favor": "favor-vic",
    "greets": true,
    "days": [
     {
@@ -125,6 +126,7 @@
     4
    ],
    "ambientPoolId": "nova-ambient",
+   "favor": "favor-nova",
    "greets": true,
    "days": [
     {
@@ -275,6 +277,7 @@
     16
    ],
    "ambientPoolId": "hex-ambient",
+   "favor": "favor-hex",
    "greets": true,
    "days": [
     {
@@ -433,6 +436,7 @@
     4
    ],
    "ambientPoolId": "lumen-ambient",
+   "favor": "favor-lumen",
    "greets": true,
    "days": [
     {
@@ -583,6 +587,7 @@
     14.5
    ],
    "ambientPoolId": "parity-ambient",
+   "favor": "favor-parity",
    "greets": true,
    "days": [
     {
@@ -729,6 +734,7 @@
     3
    ],
    "ambientPoolId": "dot-ambient",
+   "favor": "favor-dot",
    "greets": true,
    "days": [
     {
@@ -883,6 +889,7 @@
     15.5
    ],
    "ambientPoolId": "factory-ambient",
+   "favor": "favor-factory",
    "greets": true,
    "days": [
     {
@@ -1021,6 +1028,7 @@
     18
    ],
    "ambientPoolId": "tape-ambient",
+   "favor": "favor-tape",
    "greets": true,
    "days": [
     {

@@ -6,6 +6,8 @@
  *   node tools/build-world.mjs two-names
  */
 import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { errandPickup, favorTask } from "./favor-rules.mjs";
+import { FAVORS } from "./favors.mjs";
 import { between, polyOf, wallsOf } from "./geometry.mjs";
 import { glb } from "./glb.mjs";
 
@@ -503,6 +505,36 @@ export function buildWorld(name, world) {
     );
   }
 
+  // Everyone's favor (SCR-2250): an item from the far side of the building, behind no lock.
+  const roomOf = new Map(world.floor.rooms.map((r) => [r.id, r]));
+  const middle = (room) => {
+    const [x, y, w, h] = roomOf.get(room).rect;
+    return { at: [x + w / 2, y + h / 2], level: roomOf.get(room).level ?? 1 };
+  };
+  const shut = new Set(
+    scenarios.flatMap((s) => [
+      ...(s.locks ?? []).map((l) => l.connectionId),
+      ...(s.floorLocks ?? []).map((l) => l.floorId),
+    ]),
+  );
+  const locked = (room) =>
+    shut.has(spot.door(room)) ||
+    shut.has(spot.door(roomOf.get(room).entrance ?? room)) ||
+    shut.has(spot.at(room).floorId);
+  const lying = world.pickups.map((key) => {
+    const [, , room] = world.placements.find(([id]) => id === key);
+    return { key, ...middle(room), locked: locked(room) };
+  });
+  const colored = (p) => {
+    const type = world.personalities.find((t) => t.id === p.type);
+    return type.capital !== undefined || (type.capitals?.length ?? 0) > 0;
+  };
+  for (const p of people) {
+    const favor = FAVORS[name]?.[p.id];
+    if (!favor) throw new Error(`no favor for ${p.id}`);
+    tasks.push(favorTask(p.id, favor, errandPickup(middle(p.room), lying), colored(p)));
+  }
+
   write("lib/task-bank.json", { ...head("task-bank", "Tasks"), epics, tasks });
   write("lib/schedule-bank.json", {
     ...head("schedule-bank", "Events"),
@@ -570,6 +602,7 @@ export function buildWorld(name, world) {
       ...spot.at(p.room),
       at: place(world, p.room, p.at),
       ambientPoolId: `${p.id}-ambient`,
+      favor: `favor-${p.id}`,
       greets: true,
       ...(p.wander ? { wander: true } : {}),
       days: npcDays.get(p.id),

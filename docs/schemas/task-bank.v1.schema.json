@@ -337,13 +337,23 @@
             "properties": {
               "ep": {
                 "type": "integer",
-                "minimum": 1
+                "minimum": 0
               },
               "ppMin": {
                 "type": "integer"
               },
               "ppMax": {
                 "type": "integer"
+              },
+              "reputation": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Reputation a fully right result adds."
+              },
+              "capital": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Points a fully right result adds to each social capital the offering person's personality type stands for. For tasks a person offers."
               },
               "unlock": {
                 "type": "array",

@@ -143,7 +143,7 @@ export abstract class RunSocial extends RunState {
       .map((a) => a.text ?? "");
   }
 
-  private recordSocial(given: SocialAward): SocialAward {
+  protected recordSocial(given: SocialAward): SocialAward {
     // Social Butterfly: social capital never drops (SCR-1750).
     const award = this.hasPerk("projecting-voice")
       ? { ...given, scores: withoutLosses(given.scores) }

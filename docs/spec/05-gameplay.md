@@ -103,6 +103,17 @@ wail), sad (frown, one tear), neutral, happy (smile), very happy (:D and sparkle
 changes once Reputation is more than 2 points in a hundred past a border, so it does not flicker.
 The corner portrait hops when it changes; there is no notice. Outside a run it is neutral.
 
+**Favors** are the sure way to a Reputation or social capital goal. Talks, meeting questions and
+social questions are a matter of chance; a favor pays a fixed amount and takes longer. A person with
+one (`favor` in the setup) offers it beside whatever else they have for the day while the run is
+below a goal (not a bonus goal) of today or a later day that it raises: a Reputation goal, or a goal
+for a social capital their type stands for. It is a delivery back to them of an item some way off,
+so it cannot fail. It is due the same day at 17:00, and can be asked for again as often as the goal
+is short, one at a time per person. Once nothing is short, nobody offers it. It pays no EP and no PP:
+the task's `reward.reputation`, and `reward.capital` to each social capital of the giver's type
+(a type with none pays Reputation only). Favors are not part of a scenario's max PP, and a
+Challenge has none.
+
 **EP bank:** at each day end only the EP above the most ever banked for that scenario's same day is
 added. The results show earned, already banked and added. EP is spent on [perks](#perks). Where
 perks are on, the pool (spent and unspent together) holds at most the price of every offered perk;

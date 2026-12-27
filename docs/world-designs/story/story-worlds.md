@@ -40,6 +40,10 @@ player, without perks, has nothing required of them.
 
 Hints are ready every 4 hours at every level, in every world; only perks change that.
 
+**Favors** (SCR-2250): everyone who stands still has one, so no week is lost to chance alone on a
+Reputation or social goal. A player who uses them passes those goals every time, so the pass rates
+above are now met mostly through PP goals, minimum Reputation and time.
+
 A perfect player passes every day at every level with no perks. Idle time alone does not measure
 difficulty: stricter Reputation or social goals make days fail without changing it, so tune both
 columns.

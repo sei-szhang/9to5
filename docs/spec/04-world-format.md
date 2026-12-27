@@ -491,6 +491,14 @@ An NPC placement may add `"greets": true`. Once per game day that NPC says hello
 
 ## Library elements
 
+### Favors
+
+A setup person may name a `favor`: a `fetch` task of the task bank whose `recipientKey` is bound to
+that person (so they stand still), with a `reward.reputation`, a `reward.capital` or both. Doc 05,
+"Favors", says when it is offered and what it pays. A task's `reward.reputation` and
+`reward.capital` are paid for a fully right result; `capital` goes to the colors of the personality
+type of the person who offered the task.
+
 ### Entries of one scenario
 
 Scenarios of one world share their config files. An entry that differs between them names the

@@ -183,8 +183,8 @@ export interface SocialAward {
   /** 0-based weekday and week minute it was earned. */
   readonly day: number;
   readonly minute: number;
-  /** "llm": scored chat message; "test": rolled by "Test social interaction". */
-  readonly source: "llm" | "test";
+  /** "llm": scored chat message; "test": rolled by "Test social interaction"; "task": a reward. */
+  readonly source: "llm" | "test" | "task";
   readonly scores: SocialScores;
   /** For a chat, the span it was scored within. */
   readonly ranges?: Readonly<Record<SocialAxis, SocialRange>>;

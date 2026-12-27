@@ -4,18 +4,25 @@ One design per world, and one for what all Challenge worlds share, written and a
 the world is built. A design says
 what the player does, meets and learns; the files in `content/story/<name>/` carry it out.
 
-| Design                                                                | World folder                           | Status                             |
-| --------------------------------------------------------------------- | -------------------------------------- | ---------------------------------- |
-| [Topple & Co.](story/topple-and-co.md)                                | `content/story/topple-and-co/`         | Ep. 1 and Ep. 2 approved and built |
-| [Night Shift at Tern Relay](story/night-shift.md)                     | `content/story/night-shift/`           | Draft for review                   |
-| [Opening Night](story/opening-night.md)                               | `content/story/opening-night/`         | Draft for review                   |
-| [Storm Lodge](story/storm-lodge.md)                                   | `content/story/storm-lodge/`           | Draft for review                   |
-| [Traditional office proposals](story/traditional-office-proposals.md) | two of six, to be chosen               | Draft for review                   |
-| [Challenge worlds](challenge/challenge-worlds.md)                     | `content/challenge/<name>/`            | Built                              |
-| [Video Game 1](challenge/video-game-trivia.md)                        | `content/challenge/video-game-trivia/` | Built                              |
-| [Sports 1](challenge/sports-1.md)                                     | `content/challenge/sports-1/`          | Built                              |
-| [Cinema 1](challenge/cinema-1.md)                                     | `content/challenge/cinema-1/`          | Built                              |
-| [Culinary 1](challenge/culinary-1.md)                                 | `content/challenge/culinary-1/`        | Built                              |
+| Design                                              | World folder                           | Status                           |
+| --------------------------------------------------- | -------------------------------------- | -------------------------------- |
+| [Story worlds: shared rules](story/story-worlds.md) | all eight                              | Approved                         |
+| [Topple & Co.](story/topple-and-co.md)              | `content/story/topple-and-co/`         | Ep. 1 and 2 built; easy plan not |
+| [The Millwheel Bakery](story/millwheel-bakery.md)   | `content/story/millwheel-bakery/`      | Approved, not built              |
+| [The Little Museum](story/little-museum.md)         | `content/story/little-museum/`         | Approved, not built              |
+| [Two Names on the Door](story/two-names.md)         | `content/story/two-names/`             | Approved, not built              |
+| [Capeside Support](story/capeside.md)               | `content/story/capeside/`              | Approved, not built              |
+| [Bitmap Basement](story/bitmap-basement.md)         | `content/story/bitmap-basement/`       | Approved, not built              |
+| [The Harbor Gazette](story/harbor-gazette.md)       | `content/story/harbor-gazette/`        | Approved, not built              |
+| [Skyport Nine](story/skyport-nine.md)               | `content/story/skyport-nine/`          | Approved, not built              |
+| [Night Shift at Tern Relay](story/night-shift.md)   | `content/story/night-shift/`           | Draft, needs new mechanics       |
+| [Opening Night](story/opening-night.md)             | `content/story/opening-night/`         | Draft, needs new mechanics       |
+| [Storm Lodge](story/storm-lodge.md)                 | `content/story/storm-lodge/`           | Draft, needs new mechanics       |
+| [Challenge worlds](challenge/challenge-worlds.md)   | `content/challenge/<name>/`            | Built                            |
+| [Video Game 1](challenge/video-game-trivia.md)      | `content/challenge/video-game-trivia/` | Built                            |
+| [Sports 1](challenge/sports-1.md)                   | `content/challenge/sports-1/`          | Built                            |
+| [Cinema 1](challenge/cinema-1.md)                   | `content/challenge/cinema-1/`          | Built                            |
+| [Culinary 1](challenge/culinary-1.md)               | `content/challenge/culinary-1/`        | Built                            |
 
 ## How a world gets made
 

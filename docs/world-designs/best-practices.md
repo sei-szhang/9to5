@@ -275,3 +275,14 @@ Write the lesson, not the world's facts: counts, names and lists go out of date 
   in the day and that a player who fails still gets to the end.
 - The odds of a Reputation goal are worth calculating. Six careful answers reached it nearly every
   time, six bold ones only one time in three. That is a fair difference.
+
+### Designing a set of worlds
+
+- Give each world one thing its week is mostly made of, and one thing it has little of. Worlds that
+  blend everything feel alike.
+- Change the building, not only the walls: a different shape, size, floor count and way round. In a
+  building with several floors, give each floor its own plan.
+- More free time must not mean less to do. An easy week still holds enough optional work to fill it
+  twice.
+- Write the day table with the person who gives each task before any file. It shows at once when one
+  person offers two things a day, or too few are left to talk to.

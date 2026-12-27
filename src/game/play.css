@@ -104,7 +104,7 @@
 .play__minimap-frame:has(.play__minimap[hidden]) .play__room {
   position: static;
   display: block;
-  margin-left: auto;
+  margin: 0 auto;
   transform: none;
 }
 /* What the player can do here: part of the bottom center, right above the clock (SCR-1591). */

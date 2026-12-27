@@ -12,6 +12,8 @@ export const KEYS = {
   moveRight: ["KeyD", "ArrowRight"],
   strafeLeft: ["KeyQ"],
   strafeRight: ["KeyE"],
+  // Uses what is in reach, as a press on the prompt above the clock does (SCR-1959).
+  interact: ["KeyF"],
   // Game menu entries.
   map: ["KeyM"],
   tasks: ["KeyT"],

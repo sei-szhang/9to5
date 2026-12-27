@@ -39,6 +39,8 @@ export interface BodyMotion {
   readonly moving: boolean;
   /** The simulation's facing of the player. */
   readonly facing: number;
+  /** The body follows a clicked path, not the keys or the joystick. */
+  readonly walking?: boolean;
 }
 
 /** Wraps an angle into (−π, π]. */
@@ -100,6 +102,11 @@ export class FirstPersonView {
   lookPitch = 0;
   /** The look-around is being dragged: it does not ease back meanwhile. */
   looking = false;
+  /**
+   * The body is still under the keys or the joystick, coasting to a stop included: it then keeps
+   * facing the heading, however it moves (strafing, backing up).
+   */
+  driven = false;
 
   constructor(facing: number) {
     this.heading = wrap(facing);
@@ -128,7 +135,9 @@ export class FirstPersonView {
     if (dt <= 0) return;
     const steering = input.forward !== 0 || input.strafe !== 0 || input.turn !== 0;
     this.heading = wrap(this.heading + clamp1(input.turn) * FIRST_PERSON_CONFIG.turnRadPerS * dt);
-    if (!steering && body.moving) {
+    if (steering) this.driven = true;
+    else if (body.walking === true || !body.moving) this.driven = false;
+    if (!this.driven && body.moving) {
       const diff = wrap(body.facing - this.heading);
       const eased = easeToward(0, diff, FIRST_PERSON_CONFIG.followFacingTimeConstant, dt);
       this.heading = wrap(this.heading + eased);

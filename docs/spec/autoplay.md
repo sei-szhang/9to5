@@ -24,8 +24,9 @@ goals, and break no limit. It is not a collector of points. Work counts when:
   chances, the easiest social goal left is worked on too);
 - it opens a lock that keeps the player from such work.
 
-Collectibles, the games of objects, errands, newsletters and optional meetings that do none of this
-are left alone. A scenario with no objectives has nothing to aim at, so all of its work counts. It is
+Collectibles, errands, newsletters and optional meetings that do none of this are left alone. The
+games of objects are played only for a `games` goal, and a `collectibles` goal is left to the
+player. A scenario with no objectives has nothing to aim at, so all of its work counts. It is
 a good greedy player, not a proof: it does not try every possible week.
 
 ## How it picks a step
@@ -42,8 +43,8 @@ it could be done without end.
 ## Random results
 
 Reputation answers are picked by their expected value, never one that could break the day's
-Reputation floor, and a chance to open a lock counts for much more. A social answer the bank marks
-as `good` is picked; otherwise which range it rolls from is chance. A rehearsal and the real run
+Reputation floor, and a chance to open a lock counts for much more. A social answer is picked only when
+its odds and number, both on the screen, are expected to help a social goal; the rest is left. A rehearsal and the real run
 use the same seed, but the plan only decides *when* to finish tasks, never which answer to give.
 The scenario's minimum Reputation comes first: the answer least likely to drop Reputation below it
 is picked, and a work talk that could drop it there is skipped. Once the run is lost, auto play

@@ -5,7 +5,7 @@ why. The exact rules are in [the gameplay spec](../spec/05-gameplay.md).
 
 ## What it is
 
-A game about a work week in an office. You take tasks from your computer and from NPCs, play
+A game about a work week in an office. You take tasks from your starting point (a computer in many worlds) and from NPCs, play
 quizzes and short minigames, go to meetings, keep an eye on your Reputation and try to finish Friday
 with a good score. It is warm, a bit meta and safe to open at work.
 

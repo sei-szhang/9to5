@@ -89,5 +89,5 @@ are off on Low; they and the lantern flicker are off when the device asks for re
 
 ## Not measured
 
-No phone or desktop GPU was timed. Software rendering put Lifelike on Medium about level with
-Toybox. A floor with hundreds of rooms has not been timed.
+No phone or desktop GPU was timed. Software rendering put Lifelike on Medium about level with the
+plain look it replaced. A floor with hundreds of rooms has not been timed.

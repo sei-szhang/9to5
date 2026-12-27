@@ -5,6 +5,65 @@ tables at the end of each version list every commit, oldest first. Behavior deta
 in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 [decisions-log.md](decisions-log.md) (D).
 
+## 2.4 (2026-12-27)
+
+The spec, the READMEs, the manual, the Help! pages and every game picture brought up to date with
+the work since 2.3.
+
+### Changes since 2.3
+
+- Eight rendering styles with Lifelike as the default, and a world's own default (`aa46647`,
+  `e0c1d68`; SCR-1840 to 1844, 1890, 1891, 1950).
+- People and objects are used in a panel above the time bar, with an Interact button and the F key
+  (`8ebb5c0`, `7301a05`; SCR-1880 to 1882, 1900 to 1902, 1959).
+- Social answers show their odds and can gain or lose (`661ea1c`, `e04d930`; SCR-1830, SCR-1940).
+- Completion replaces the PP record, EP is paid only where perks are, and perks climb by tier
+  (`1111e0c`, `ff9a468`; SCR-1870, SCR-1961, SCR-1962).
+- Themed worlds are Story worlds, three more trivia worlds ship, and the Test worlds are Tutorial
+  worlds of one mechanic each (`72185f1`, `61f8ef6`, `8adc200`, `ab3e4ec`; SCR-1920, 1930, 1972 to
+  1974).
+- Kept items, meeting briefings, and a world's own starting point (`65f7e39`, `e04d930`,
+  `00d912b`; SCR-1913, SCR-1941, SCR-2000, SCR-2001).
+
+### Commits after 2.3
+
+| Commit | Date | PR | Change | Log entries |
+|---|---|---|---|---|
+| 63fd77e | 2026-12-26 | #370 | Docs: bring the manual, Help! pages and spec up to date with batches 1 to 8 |  |
+| 4aa0377 | 2026-12-26 | #371 | Fix the Directory's key in the Menu and the music player covering the main menu |  |
+| 13e1f4b | 2026-12-26 | #372 | Raise the built file's size budget to 100 MB | SCR-1820 |
+| 083bb69 | 2026-12-26 | #373 | Add a style gallery test world for comparing rendering styles |  |
+| 661ea1c | 2026-12-26 | #374 | Social test shows odds per color and rolls one with a bouncing slider | SCR-1830 |
+| 847d847 | 2026-12-26 | #375 | Upgrade old worlds from the World Editor | SCR-1831 |
+| e000fe8 | 2026-12-26 | #376 | Add a frame rate limit and tile props on big floors | SCR-1840 |
+| 1111e0c | 2026-12-26 | #377 | Replace the PP record with Completion | SCR-1870 |
+| aa46647 | 2026-12-26 | #378 | Add rendering styles with Lifelike as the default | SCR-1841 |
+| 9405a31 | 2026-12-26 | #379 | Add the Comic and Pixel styles | SCR-1842 |
+| d35c258 | 2026-12-26 | #380 | Add the Storybook style | SCR-1843 |
+| b3b225a | 2026-12-26 | #381 | Add the Sketch, Noir, Papercraft and Cyber styles | SCR-1844 |
+| 8ebb5c0 | 2026-12-26 | #382 | Talk to people and use objects in a bottom-center panel; pin the chat window | SCR-1880 |
+| 44c2c64 | 2026-12-26 | #385 | Docs: add the visual editors proposal |  |
+| f99f6f6 | 2026-12-26 | #383 | Fix style feedback: one typeface, light and dark, quieter floors, no Toybox | SCR-1890 |
+| 72185f1 | 2026-12-26 | #387 | Rename Themed worlds to Story | SCR-1920 |
+| cbae466 | 2026-12-26 | #384 | Fix the chat pin, panel buttons, task facts, game results and social strip | SCR-1900 |
+| 0c4a071 | 2026-12-26 | #389 | Give every style its own walk, particles and portraits | SCR-1891 |
+| e05f7db | 2026-12-26 | #386 | Fix menus, perk teleports and the phone display | SCR-1910 |
+| 65f7e39 | 2026-12-26 | #390 | Add items to take and keep without a task |  |
+| 61f8ef6 | 2026-12-26 | #388 | Add three trivia worlds and two scenarios a world | SCR-1930 |
+| e0c1d68 | 2026-12-26 | #391 | Give worlds a default rendering style | SCR-1950 |
+| 0cd85f1 | 2026-12-26 | #392 | Offer Upgrade a copy wherever an old blueprint is | SCR-1960 |
+| 5c388cc | 2026-12-26 | #393 | Retake the welcome screen pictures in Lifelike | SCR-1980 |
+| 7bdcf4b | 2026-12-26 | #394 | Faster world copy, title-case names, no blueprint schema world | SCR-1970 |
+| dff3ae9 | 2026-12-27 | #395 | Give Lifelike portraits their larger head back | SCR-1981 |
+| e04d930 | 2026-12-27 | #396 | Let social answers gain or lose, and brief each meeting step | SCR-1940 |
+| d2d98b9 | 2026-12-27 | #398 | Add the approved designs of the eight story worlds |  |
+| 7301a05 | 2026-12-27 | #399 | Keep dialog buttons in view, add Interact and About, and fix turning |  |
+| 3527679 | 2026-12-27 | #400 | Give each new story world its own starting point in the designs |  |
+| 8adc200 | 2026-12-27 | #401 | Rename the Test worlds to Tutorial worlds; days can end themselves | SCR-1973 |
+| ff9a468 | 2026-12-27 | #397 | EP only with perks, quiz result screens and perk tiers | SCR-1961..1964 |
+| 00d912b | 2026-12-27 | #402 | Give each world its own starting point | SCR-2000, SCR-2001, D-2040 |
+| ab3e4ec | 2026-12-27 | #403 | Rework the tutorial worlds so each teaches one mechanic | SCR-1974 |
+
 ## 2.3 (2026-12-26)
 
 The spec, the manual, the Help! pages and every game picture brought up to date with feedback

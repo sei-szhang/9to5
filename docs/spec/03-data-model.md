@@ -57,11 +57,14 @@ Version 1, validated with Zod; unknown old keys are ignored and missing keys tak
 | `llm.rememberKey` | `false` | Off: `apiKey` is not stored and lasts until the page closes. A key stored before the choice existed counts as remembered. |
 | `graphics.quality` | `medium` | low, medium, high |
 | `graphics.lowWalls`, `minimap`, `perfStats` | false, true, false | |
+| `graphics.styleChoice` | unset (the world's style) | one of the eight styles |
+| `graphics.fpsCap` | off | off, 60, 30, auto |
 | `graphics.cameraRotationSpeed` | 1 | 0.25–3 |
 | `game.speed` | `normal` | very-slow, slow, normal, fast, very-fast |
 | `game.seed` | unset (random) | integer ≥ 0 |
 | `game.textSpeed` | `normal` | slow, normal, fast, instant |
-| `ui.scale` | `100` | auto, 80, 90, 100, 115, 130 |
+| `ui.scale` | `100` | auto, 60–140 in tens |
+| `ui.areas` | `auto` each | a scale per screen area (doc 09 §6) |
 | `audio.muted` | false | |
 | `audio.music`, `effects`, `voices` | 0.5, 0.8, 0.8 | volume 0–1 |
 | `audio.menu.muted`, `repeat`, `shuffle` | false | the music player outside a run |

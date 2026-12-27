@@ -50,7 +50,7 @@ smoothed by line of sight and recomputed when stuck (15 ticks, at most 3 times).
 
 | Input | Action |
 |---|---|
-| Click / tap | Walk there; on a starting point, NPC, item, picture or connector within 1.8 m, use it (else walk to it) |
+| Click / tap | Walk there; on a starting point, NPC, item, picture or connector within 1.8 m, use it (else walk to it). The starting point is also used from its approach point, and a click anywhere on its footprint counts |
 | F, or the Interact button | Use what is in reach, as the prompt above the clock does |
 | Hold mouse | Keep walking toward the cursor |
 | W A S D, arrows | Walk relative to the camera; cancels a path |

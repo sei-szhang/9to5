@@ -41,7 +41,7 @@ place while the tabs change its height.
 Requirements FR-PLY-01–05. The start popup has a small character picker across the
 top, a divider, then the scenarios at the left and
 the selected scenario at the right (stacked on phones), showing what the two start with together (totals only, never the
-character's adjustments). An **About** button beside the scenario's name opens a popup with its Background, Your goal and Who you are. A chosen character
+character's adjustments). Character portraits are drawn in the style the world would be played in. An **About** button beside the scenario's name opens a popup with its Background, Your goal and Who you are. A chosen character
 is pictured beside "Random scenario"; "?" stands only for both left to chance. "Random" (character) and "Random scenario" show only when there is more than one to pick from; a locked scenario does not count. A lone character or open scenario is already chosen.
 Starting Reputation and all four social capitals are drawn as the bars of the character sheet.
 Daily objectives have one tab per day, the first day open, as bars from the character's start.
@@ -55,7 +55,7 @@ Each picker has a Random choice; Random play opens with both on Random. The butt
 ([05 §2](05-gameplay.md)) as a bold percent. In the start popup, a played scenario shows its best
 PP and its percent, never the max; the info button (hover or tap) lists the furthest day, the date,
 the character and the perks, leaving out what an older save lacks. **EP** has its own column, a bold number.
-**Source** is Test, Story, Challenge or User. While the list shows a user world, a **Storage** column says
+**Source** is Tutorial, Story, Challenge or User. While the list shows a user world, a **Storage** column says
 **Local file** or **Browser cache**. There is no text above the table. A row has no Edit button. The filter is shared with the World Inspector and is kept
 while the page is open, so moving between the two, or back from a world, keeps it. **Perks** has a **Customize**
 button for a world with perks (else "–"). It opens the perk screen. The top line reads
@@ -87,7 +87,7 @@ blueprint), **Switch to Play** (the Play lobby, on the same filter) and **Help**
 same popup as the editor's). There is no text above them. There is no import: a folder put into `content/user/` is listed. Both
 screens show where worlds are saved, with the connect, reconnect or change folder button, at the
 right of the page header. While they are saved to a folder, **Refresh** stands beside it and reads
-the folder again without a status line; saving in the browser has no Refresh. An empty list says so and points to Test.
+the folder again without a status line; saving in the browser has no Refresh. An empty list says so; an empty Story list points to Tutorial.
 
 A user world behaves the same whether it is a local file or in the browser cache. It stays where
 it is until moved: after a folder is connected, reconnected or changed, the game asks whether to move
@@ -100,7 +100,7 @@ scenario: "World Tester" shows under "You".
 ## 5. World Editor
 
 - The top bar's back button returns to the list. Under the world's name the header says whether it
-  is a Test, Story, Challenge or User world.
+  is a Tutorial, Story, Challenge or User world.
 - Header: **Play** (green, off while anything is unsaved; leaving that run returns to the editor's
   Blueprint **Test** tab), **Export zip** (built-in worlds are read-only) and **Help**: searchable
   sections beside the one shown, with the world map diagram and, under "Working with files", the
@@ -117,7 +117,9 @@ scenario: "World Tester" shows under "You".
   "... (upgraded)", with the records; the original is not changed. A missing file or bad JSON is
   named, and nothing is made. A version 2 blueprint is offered the upgrade also when the folder
   has no `.world`, or one that does not name it; the version message points to the button.
-- A box above the tabs shows the `.world`; name, description, author and source are editable.
+- A box above the tabs shows the `.world`; name, description, author and source are editable, as
+  are the default **Style** ([07 §10](07-world-rendering-camera.md)) and the starting point's words,
+  mark and app names and icons ([04](04-world-format.md)).
 - Tabs **Blueprint**, **Manifest**, **Library**, **Create from AI**. The three section tabs carry
   the section colors (doc 09). Every manifest and library
   format has a sub-tab, also when the world has no file for it (saving content then creates the

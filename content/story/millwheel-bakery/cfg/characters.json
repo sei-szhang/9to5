@@ -7,7 +7,7 @@
   {
    "id": "robin",
    "firstName": "Robin",
-   "lastName": "Vale",
+   "lastName": "Cotter",
    "person": {
     "height": "short",
     "size": "medium",
@@ -88,8 +88,8 @@
   },
   {
    "id": "wren",
-   "firstName": "Wren",
-   "lastName": "Ashby",
+   "firstName": "Poppy",
+   "lastName": "Lowry",
    "person": {
     "height": "medium",
     "size": "medium",

@@ -681,7 +681,7 @@ export const CHARACTERS = [
   {
     id: "sunny",
     firstName: "Sunny",
-    lastName: "Okafor",
+    lastName: "Adewale",
     person: look(
       "short",
       "medium",

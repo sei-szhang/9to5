@@ -545,7 +545,10 @@
     "ppMin": 0,
     "ppMax": 4
    },
-   "epicId": "d-night-rounds"
+   "epicId": "d-night-rounds",
+   "requires": [
+    "d-torch"
+   ]
   },
   {
    "id": "d-brush",
@@ -731,7 +734,10 @@
     "ppMin": 0,
     "ppMax": 10
    },
-   "epicId": "d-donor"
+   "epicId": "d-donor",
+   "requires": [
+    "d-pledge"
+   ]
   },
   {
    "id": "d-fern",
@@ -752,7 +758,10 @@
     "ppMin": 0,
     "ppMax": 10
    },
-   "epicId": "d-repairs"
+   "epicId": "d-repairs",
+   "requires": [
+    "d-brush"
+   ]
   },
   {
    "id": "d-tea",
@@ -929,7 +938,10 @@
     "ppMin": 0,
     "ppMax": 8
    },
-   "epicId": "d-night-rounds"
+   "epicId": "d-night-rounds",
+   "requires": [
+    "d-walk"
+   ]
   },
   {
    "id": "d-deliver",
@@ -947,7 +959,10 @@
     "ppMin": 0,
     "ppMax": 6
    },
-   "epicId": "d-donor"
+   "epicId": "d-donor",
+   "requires": [
+    "d-thanks"
+   ]
   },
   {
    "id": "d-back",
@@ -965,7 +980,10 @@
     "ppMin": 0,
     "ppMax": 6
    },
-   "epicId": "d-repairs"
+   "epicId": "d-repairs",
+   "requires": [
+    "d-fern"
+   ]
   },
   {
    "id": "d-flowers",
@@ -1455,7 +1473,10 @@
     "ppMin": 0,
     "ppMax": 10
    },
-   "epicId": "b-custody"
+   "epicId": "b-custody",
+   "requires": [
+    "b-slips"
+   ]
   },
   {
    "id": "b-windows",
@@ -1489,7 +1510,10 @@
     "ppMin": 0,
     "ppMax": 6
    },
-   "epicId": "b-cafe"
+   "epicId": "b-cafe",
+   "requires": [
+    "b-chairs"
+   ]
   },
   {
    "id": "b-signature-quiz",
@@ -1626,7 +1650,10 @@
     "ppMin": 0,
     "ppMax": 8
    },
-   "epicId": "b-jealous"
+   "epicId": "b-jealous",
+   "requires": [
+    "b-complaint"
+   ]
   },
   {
    "id": "b-alarm",
@@ -1647,7 +1674,10 @@
     "ppMin": 0,
     "ppMax": 10
    },
-   "epicId": "b-night"
+   "epicId": "b-night",
+   "requires": [
+    "b-windows"
+   ]
   },
   {
    "id": "inspection-quiz",
@@ -1755,7 +1785,10 @@
     "ppMin": 0,
     "ppMax": 6
    },
-   "epicId": "b-custody"
+   "epicId": "b-custody",
+   "requires": [
+    "b-order"
+   ]
   },
   {
    "id": "b-move",
@@ -1773,7 +1806,10 @@
     "ppMin": 0,
     "ppMax": 6
    },
-   "epicId": "b-jealous"
+   "epicId": "b-jealous",
+   "requires": [
+    "b-spot"
+   ]
   },
   {
    "id": "b-log",
@@ -1794,7 +1830,10 @@
     "ppMin": 0,
     "ppMax": 10
    },
-   "epicId": "b-night"
+   "epicId": "b-night",
+   "requires": [
+    "b-alarm"
+   ]
   },
   {
    "id": "b-serve",
@@ -1815,7 +1854,10 @@
     "ppMin": 0,
     "ppMax": 10
    },
-   "epicId": "b-cafe"
+   "epicId": "b-cafe",
+   "requires": [
+    "b-urn"
+   ]
   },
   {
    "id": "b-opening-quiz",
@@ -2246,7 +2288,10 @@
     "ppMin": 0,
     "ppMax": 8
    },
-   "epicId": "s-founder"
+   "epicId": "s-founder",
+   "requires": [
+    "s-box"
+   ]
   },
   {
    "id": "s-story",
@@ -2283,7 +2328,10 @@
     "ppMin": 0,
     "ppMax": 10
    },
-   "epicId": "s-workshop"
+   "epicId": "s-workshop",
+   "requires": [
+    "s-tacks"
+   ]
   },
   {
    "id": "s-ledger-quiz",
@@ -2420,7 +2468,10 @@
     "ppMin": 0,
     "ppMax": 10
    },
-   "epicId": "s-fish"
+   "epicId": "s-fish",
+   "requires": [
+    "s-eye"
+   ]
   },
   {
    "id": "s-checkstory",
@@ -2442,7 +2493,10 @@
     "ppMin": 0,
     "ppMax": 8
    },
-   "epicId": "s-guard"
+   "epicId": "s-guard",
+   "requires": [
+    "s-story"
+   ]
   },
   {
    "id": "vase-quiz",
@@ -2569,7 +2623,10 @@
     "ppMin": 0,
     "ppMax": 6
    },
-   "epicId": "s-workshop"
+   "epicId": "s-workshop",
+   "requires": [
+    "s-plinth"
+   ]
   },
   {
    "id": "s-name",
@@ -2585,7 +2642,10 @@
     "ppMin": 0,
     "ppMax": 4
    },
-   "epicId": "s-fish"
+   "epicId": "s-fish",
+   "requires": [
+    "s-fit"
+   ]
   },
   {
    "id": "s-write",
@@ -2606,7 +2666,10 @@
     "ppMin": 0,
     "ppMax": 10
    },
-   "epicId": "s-guard"
+   "epicId": "s-guard",
+   "requires": [
+    "s-checkstory"
+   ]
   },
   {
    "id": "s-return",
@@ -2624,7 +2687,10 @@
     "ppMin": 0,
     "ppMax": 6
    },
-   "epicId": "s-founder"
+   "epicId": "s-founder",
+   "requires": [
+    "s-letters"
+   ]
   },
   {
    "id": "s-rehearsal-quiz",

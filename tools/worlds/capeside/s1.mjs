@@ -3,7 +3,7 @@ import { fetch, game, mail, talk } from "../two-names/tasks.mjs";
 
 const NAN = "Nan Ledger";
 const MARIGOLD = "Marigold";
-const PIP = "Pip";
+const PIP = "Tuck";
 const STONE = "Stone";
 const FIZZ = "Dr. Fizz";
 const GUST = "The Gust";
@@ -36,7 +36,7 @@ export const S1 = {
     person: "meridian",
     question: "Somebody has to lead the parade, and it is your call, support. Who?",
     answers: [
-      ["pip", "Pip. That wave has been earned."],
+      ["pip", "Tuck. That wave has been earned."],
       ["meridian", "You, Captain. It is what the city expects."],
       ["straws", "Draw straws at the fountain."],
     ],
@@ -45,8 +45,8 @@ export const S1 = {
     {
       id: "g-exam",
       name: "Sidekick Exam",
-      description: "Help Pip pass, with Pip.",
-      ending: "Pip passed the Sidekick Exam. The certificate has been laminated twice.",
+      description: "Help Tuck pass, with Tuck.",
+      ending: "Tuck passed the Sidekick Exam. The certificate has been laminated twice.",
       tasks: ["g-manual", "g-knot", "g-recommend"],
     },
     {
@@ -85,7 +85,7 @@ export const S1 = {
       [
         "g-pip",
         "The Sidekick Leads",
-        "Pip led the parade, waving the practised wave. Meridian walked behind and briefed nobody, happily.",
+        "Tuck led the parade, waving the practised wave. Meridian walked behind and briefed nobody, happily.",
         1.2,
         1.2,
         "pip",
@@ -166,7 +166,7 @@ export const S1 = {
         }),
         fetch("g-manual", "Borrow the Manual", "lab-shelf", "pip", "Gadget manual", {
           giver: "pip",
-          desc: "Pip needs the gadget manual to study. Dr. Fizz keeps it on the lab shelf.",
+          desc: "Tuck needs the gadget manual to study. Dr. Fizz keeps it on the lab shelf.",
         }),
         fetch("g-bulb", "New Bulb", "tool-shelf", "gust", "Signal bulb", {
           desc: "The lamp needs a new bulb from the tool store, up to The Gust.",
@@ -211,7 +211,7 @@ export const S1 = {
         }),
         game("g-polish", "Polish the Van", "stapler-timing", {
           giver: "pip",
-          desc: "Pip wants the hero van gleaming. One clean pass at the right moment.",
+          desc: "Tuck wants the hero van gleaming. One clean pass at the right moment.",
         }),
         game("g-bricks", "Count the Bricks", "spreadsheet-sum", {
           desc: "Count the bricks in the broken wall for Nan's invoice.",
@@ -267,7 +267,7 @@ export const S1 = {
           ),
         }),
         game("g-knot", "Practice the Knot", "stapler-timing", {
-          desc: "Pip's exam has a knot in it. Practise together.",
+          desc: "Tuck's exam has a knot in it. Practise together.",
           mail: mail(
             PIP,
             "The knot part",
@@ -363,7 +363,7 @@ export const S1 = {
         }),
         fetch("g-keys", "Van Keys", "bay-rack", "pip", "Van keys", {
           giver: "pip",
-          desc: "The van keys are on the rack in the bay. Pip has lost them before.",
+          desc: "The van keys are on the rack in the bay. Tuck has lost them before.",
         }),
         fetch("g-receipt", "Find the Receipt", "desk-cabinet", "nan", "Wall receipt", {
           desc: "The wall receipt is in the call desk cabinet. Nan wants it.",
@@ -393,7 +393,7 @@ export const S1 = {
     },
     {
       goals: [
-        { kind: "pp", min: 46 },
+        { kind: "pp", min: 49 },
         { kind: "reputation", min: 58 },
         { kind: "social", axis: "skill", min: 19 },
         { kind: "task", taskId: "g-signal" },
@@ -432,7 +432,7 @@ export const S1 = {
           mail: mail(MOTH, "A wave", "Come and wave at an old lady, so I know how it is done now."),
         }),
         talk("g-recommend", "Recommend Them", "meridian", {
-          desc: "Put in a word for Pip with the Captain.",
+          desc: "Put in a word for Tuck with the Captain.",
           mail: mail(
             PIP,
             "Will you say something?",
@@ -488,7 +488,7 @@ export const S1 = {
           ["Nan Ledger", "Item one: the insurance covers capes, not confetti."],
           ["Dr. Fizz", "The sprayer is loaded with purple. Only purple."],
           ["Stone", "The vault stays locked until the float is back."],
-          ["Pip", "I have practised my wave four hundred times."],
+          ["Tuck", "I have practised my wave four hundred times."],
           ["Captain Meridian", "And if it rains, we pose wetter."],
         ],
         quiz: [

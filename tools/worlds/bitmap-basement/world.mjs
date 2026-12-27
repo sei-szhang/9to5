@@ -137,6 +137,67 @@ const basement = {
   ],
 };
 
+// Upstairs stays a square grid, like a level map. Below, the tunnels cut their corners and the
+// arcade is eight-sided.
+const ANGLED = {
+  "north-tunnel": [
+    [6, 6],
+    [6, 5],
+    [8, 3],
+    [35, 3],
+    [35, 6],
+    [9, 6],
+  ],
+  east: [
+    [35, 3],
+    [36, 3],
+    [38, 5],
+    [38, 23],
+    [35, 23],
+  ],
+  "west-tunnel": [
+    [6, 6],
+    [9, 6],
+    [9, 26],
+    [8, 26],
+    [6, 24],
+  ],
+  arcade: [
+    [15, 9],
+    [29, 9],
+    [32, 12],
+    [32, 17],
+    [29, 20],
+    [15, 20],
+    [12, 17],
+    [12, 12],
+  ],
+  backup: [
+    [2, 9],
+    [6, 9],
+    [6, 17],
+    [2, 17],
+    [0, 15],
+    [0, 11],
+  ],
+  nap: [
+    [9, 26],
+    [19, 26],
+    [19, 32],
+    [11, 32],
+    [9, 30],
+  ],
+  vault: [
+    [19, 26],
+    [29, 26],
+    [29, 30],
+    [27, 32],
+    [21, 32],
+    [19, 30],
+  ],
+};
+for (const r of basement.rooms) if (ANGLED[r.id]) r.poly = ANGLED[r.id];
+
 const def = (id, label, kind, sizeM, extra = {}) => {
   const solid = extra.solid ?? true;
   return {
@@ -255,28 +316,28 @@ const placements = [
   ["north-planter", "planter", "north", [16.5, 2.65], 180],
   ["south-bench", "bench", "south", [30, 2.6], 180],
 
-  ["arcade-old", "arcade-blue", "arcade", [2, 1], 0],
+  ["arcade-old", "arcade-blue", "arcade", [3.2, 1], 0],
   ["arcade-2", "arcade-red", "arcade", [4, 1], 0],
   ["arcade-3", "arcade-purple", "arcade", [15, 1], 0],
   ["arcade-4", "arcade-blue", "arcade", [17, 1], 0],
-  ["arcade-5", "arcade-red", "arcade", [2, 10], 180],
+  ["arcade-5", "arcade-red", "arcade", [3.2, 10], 180],
   ["arcade-6", "arcade-purple", "arcade", [4, 10], 180],
   ["arcade-7", "arcade-blue", "arcade", [15, 10], 180],
   ["arcade-8", "arcade-red", "arcade", [17, 10], 180],
   ["arcade-desk", "desk", "arcade", [10, 4], 0],
 
-  ["backup-shelf", "tape-shelf", "backup", [2.4, 0.4], 0],
-  ["tape-rack", "tape-shelf", "backup", [2.4, 7.6], 180],
+  ["backup-shelf", "tape-shelf", "backup", [3.4, 0.4], 0],
+  ["tape-rack", "tape-shelf", "backup", [3.4, 7.6], 180],
 
   ["patch-panel", "patch-panel", "server", [1.5, 0.3], 0],
   ["server-rack", "server-rack", "server", [2.5, 5.4], 90],
   ["server-reel", "cable-reel", "server", [1, 7.3], 180],
 
   ["mattress", "mattress", "nap", [8.6, 3.6], 0],
-  ["nap-shelf", "box-shelf", "nap", [2.4, 5.7], 180],
+  ["nap-shelf", "box-shelf", "nap", [2.8, 5.7], 180],
 
   ["vault-safe", "vault-safe", "vault", [5, 5.6], 180],
-  ["vault-case", "bookcase", "vault", [1, 5.7], 180],
+  ["vault-case", "bookcase", "vault", [2.7, 5.7], 180],
 ];
 
 /** Places a fetch task takes things from, by the furnishing's id. */
@@ -435,6 +496,10 @@ const connectors = [
 ];
 
 export const world = {
+  tint: "#c8bfa0",
+  // Gold day: the bonus is one high score at the machines lying around.
+  bonus: (s, d, n) => (n === 3 ? [{ kind: "games", min: 1, ep: 1 }] : []),
+
   meta: {
     name: "Bitmap Basement",
     description:

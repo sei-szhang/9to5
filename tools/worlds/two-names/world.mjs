@@ -69,6 +69,49 @@ const floor = {
   pois: [{ kind: "exit", at: [0.8, 9], room: G }],
 };
 
+// Larkin's half was fitted out by eye and nothing in it is square; Odunsi's is all right angles.
+const ANGLED = {
+  "larkin-office": [
+    [2, 0],
+    [7, 0],
+    [9, 7.5],
+    [0, 7.5],
+    [0, 2],
+  ],
+  "larkin-studio": [
+    [7, 0],
+    [20, 0],
+    [18, 7.5],
+    [9, 7.5],
+  ],
+  commons: [
+    [20, 0],
+    [29, 0],
+    [29, 7.5],
+    [18, 7.5],
+  ],
+  "larkin-kitchen": [
+    [0, 10.5],
+    [10, 10.5],
+    [8, 18],
+    [2, 18],
+    [0, 16],
+  ],
+  "larkin-meeting": [
+    [10, 10.5],
+    [18, 10.5],
+    [20, 18],
+    [8, 18],
+  ],
+  "model-shop": [
+    [18, 10.5],
+    [24, 10.5],
+    [24, 18],
+    [20, 18],
+  ],
+};
+for (const r of floor.rooms) if (ANGLED[r.id]) r.poly = ANGLED[r.id];
+
 const def = (id, label, kind, sizeM, extra = {}) => {
   const solid = extra.solid ?? true;
   return {
@@ -133,8 +176,8 @@ const placements = [
   ["ls-board-east", "whiteboard", "larkin-studio", [8.4, 0.3], 0],
   ["ls-table-west", "drawing-table", "larkin-studio", [2.8, 3.2], 0],
   ["ls-table-east", "drawing-table", "larkin-studio", [8.6, 3.2], 0],
-  ["sticky-wall", "sticky-wall", "larkin-studio", [0.35, 4.8], 270],
-  ["ls-shelf", "binder-shelf", "larkin-studio", [10.7, 5], 90],
+  ["sticky-wall", "sticky-wall", "larkin-studio", [0.75, 4.8], 270],
+  ["ls-shelf", "binder-shelf", "larkin-studio", [10.05, 5], 90],
   ["ls-plant", "plant", "larkin-studio", [10.5, 0.6], 0],
 
   ["long-table", "long-table", "commons", [5, 2.6], 0],
@@ -143,10 +186,10 @@ const placements = [
   ["commons-chair-3", "chair", "commons", [6.4, 1.5], 0],
   ["commons-chair-4", "chair", "commons", [3.6, 3.7], 180],
   ["commons-chair-5", "chair", "commons", [6.4, 3.7], 180],
-  ["shared-printer", "copier", "commons", [0.4, 2.6], 270],
+  ["shared-printer", "copier", "commons", [1.05, 2.6], 270],
   ["sideboard", "wall-cabinet", "commons", [9.6, 3], 90],
   ["commons-fountain", "fountain", "commons", [9.65, 5.6], 90],
-  ["commons-planter", "planter", "commons", [1.2, 0.35], 0],
+  ["commons-planter", "planter", "commons", [1.75, 0.35], 0],
 
   ["os-binders", "binder-shelf", "odunsi-studio", [2.6, 0.3], 0],
   ["os-binders-2", "binder-shelf", "odunsi-studio", [4.3, 0.3], 0],
@@ -161,14 +204,14 @@ const placements = [
   ["oo-planter", "planter", "odunsi-office", [2, 0.35], 0],
   ["oo-bench", "bench", "odunsi-office", [0.4, 3.6], 270],
 
-  ["lk-shelf", "jar-shelf", "larkin-kitchen", [2.4, 7.2], 180],
-  ["lk-fridge", "fridge", "larkin-kitchen", [0.45, 6.9], 180],
+  ["lk-shelf", "jar-shelf", "larkin-kitchen", [2.95, 7.2], 180],
+  ["lk-fridge", "fridge", "larkin-kitchen", [0.45, 5], 180],
   ["lk-table", "meeting-table", "larkin-kitchen", [5.6, 4.4], 0],
   ["lk-chair-1", "chair", "larkin-kitchen", [4.8, 3.4], 0],
   ["lk-chair-2", "chair", "larkin-kitchen", [6.4, 3.4], 0],
   ["lk-chair-3", "chair", "larkin-kitchen", [4.8, 5.4], 180],
   ["lk-chair-4", "chair", "larkin-kitchen", [6.4, 5.4], 180],
-  ["lk-plant", "plant", "larkin-kitchen", [8.5, 7], 0],
+  ["lk-plant", "plant", "larkin-kitchen", [7.55, 7], 0],
 
   ["lm-beanbag-1", "beanbag", "larkin-meeting", [2, 3], 0],
   ["lm-beanbag-2", "beanbag", "larkin-meeting", [3.4, 5], 0],
@@ -177,7 +220,7 @@ const placements = [
   ["lm-board", "whiteboard", "larkin-meeting", [5, 7.2], 180],
   ["lm-shelf", "bookcase", "larkin-meeting", [9.7, 5.4], 90],
 
-  ["ms-bench", "workbench", "model-shop", [1.4, 7], 180],
+  ["ms-bench", "workbench", "model-shop", [2.2, 7], 180],
   ["ms-table", "model-table", "model-shop", [1.1, 3.4], 270],
   ["ms-cabinet", "wall-cabinet", "model-shop", [4.6, 3], 90],
 
@@ -258,7 +301,7 @@ const collectibles = {
     [
       "chapel-roof",
       "The Chapel Roof",
-      "Kit keeps it where Kit sits.",
+      "Wynn keeps it where Wynn sits.",
       "Three winters of slate, drawn on a train ticket.",
       "library",
       [55, 30],
@@ -348,6 +391,27 @@ const pictures = [
 ];
 
 export const world = {
+  tint: "#d9c49a",
+  // Both sides keep score: the bonus is winning over each of the week's two social scales.
+  bonus: (s, d, n) => {
+    const axes = [
+      ...new Set(
+        s.days
+          .flatMap((x) => x.goals)
+          .filter((g) => g.kind === "social")
+          .map((g) => g.axis),
+      ),
+    ];
+    // Not on Monday: some players' characters start ahead on one scale.
+    if (n === 0) return [];
+    return axes.map((axis) => ({
+      kind: "social",
+      axis,
+      min: (s.start.social?.[axis] ?? 0) + 4 * (n + 1),
+      ep: 1,
+    }));
+  },
+
   meta: {
     name: "Two Names on the Door",
     description:

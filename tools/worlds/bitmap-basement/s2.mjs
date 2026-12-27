@@ -28,7 +28,7 @@ export const S2 = {
     epic(
       "peace-pizza",
       "Peace Pizza",
-      "One table, one order, with Dot Matrix.",
+      "One table, one order, with Daisy Wheel.",
       "All three sides ate at one table. There was a truce as far as the last slice.",
       ["b-orders", "b-plan-table", "b-pizza-deliver"],
     ),
@@ -181,7 +181,7 @@ export const S2 = {
         }),
         fetch("b-chairs", "Borrow Chairs", "nap-shelf", "dot", "Folding stool", {
           giver: "tape",
-          desc: "The only spare stool is in the nap room. Take it up to Dot.",
+          desc: "The only spare stool is in the nap room. Take it up to Daisy.",
         }),
         game(
           "b-sprite-count",

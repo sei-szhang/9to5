@@ -55,7 +55,7 @@ const FIGURES = {
       text(100, 186, "1971", 18),
   ],
   "fig-pip": [
-    "Pip with no mask",
+    "Tuck with no mask",
     hero(100, 92, GREEN, YELLOW, path("M10 -26l3 5 5 1-4 4 1 5-5-3-5 3 1-5-4-4 5-1z", RED, 1)),
   ],
   "fig-fizz": [

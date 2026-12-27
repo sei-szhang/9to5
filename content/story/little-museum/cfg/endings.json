@@ -9,8 +9,8 @@
    "scenarios": [
     "dinosaur-room"
    ],
-   "title": "Everybody Meet Dot",
-   "text": "The plaque says Dot. Three hundred children say it at once, very loudly.",
+   "title": "Everybody Meet Speckle",
+   "text": "The plaque says Speckle. Three hundred children say it at once, very loudly.",
    "epMultiplier": 1,
    "ppMultiplier": 1.2,
    "when": [
@@ -44,7 +44,7 @@
     "dinosaur-room"
    ],
    "title": "The Dinosaur",
-   "text": "No vote was counted. The plaque says The Dinosaur, which is true, and the children call it Dot anyway.",
+   "text": "No vote was counted. The plaque says The Dinosaur, which is true, and the children call it Speckle anyway.",
    "epMultiplier": 1,
    "ppMultiplier": 1
   },

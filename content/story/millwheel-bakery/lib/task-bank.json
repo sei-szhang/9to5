@@ -117,7 +117,10 @@
     "ep": 3,
     "ppMin": 0,
     "ppMax": 6
-   }
+   },
+   "requires": [
+    "a-meet-hettie"
+   ]
   },
   {
    "id": "a-rules",
@@ -139,7 +142,10 @@
     "ep": 4,
     "ppMin": 0,
     "ppMax": 8
-   }
+   },
+   "requires": [
+    "a-flour"
+   ]
   },
   {
    "id": "a-loaf",
@@ -159,7 +165,10 @@
     "ep": 4,
     "ppMin": 0,
     "ppMax": 10
-   }
+   },
+   "requires": [
+    "a-rules"
+   ]
   },
   {
    "id": "a-eggs",
@@ -291,7 +300,10 @@
     "ep": 3,
     "ppMin": 0,
     "ppMax": 6
-   }
+   },
+   "requires": [
+    "a-weigh"
+   ]
   },
   {
    "id": "a-margin",
@@ -313,7 +325,10 @@
     "ep": 4,
     "ppMin": 0,
     "ppMax": 8
-   }
+   },
+   "requires": [
+    "a-tin"
+   ]
   },
   {
    "id": "a-buns",
@@ -451,7 +466,10 @@
     "ep": 4,
     "ppMin": 0,
     "ppMax": 10
-   }
+   },
+   "requires": [
+    "a-last-layer"
+   ]
   },
   {
    "id": "a-cake-up",
@@ -468,7 +486,10 @@
     "ep": 3,
     "ppMin": 0,
     "ppMax": 6
-   }
+   },
+   "requires": [
+    "a-ice"
+   ]
   },
   {
    "id": "a-ride",
@@ -483,7 +504,10 @@
     "ep": 3,
     "ppMin": 0,
     "ppMax": 4
-   }
+   },
+   "requires": [
+    "a-cake-up"
+   ]
   },
   {
    "id": "a-goose",
@@ -600,7 +624,10 @@
     "ep": 4,
     "ppMin": 0,
     "ppMax": 8
-   }
+   },
+   "requires": [
+    "b-crock"
+   ]
   },
   {
    "id": "b-prints",
@@ -617,7 +644,10 @@
     "ep": 3,
     "ppMin": 0,
     "ppMax": 6
-   }
+   },
+   "requires": [
+    "b-last-night"
+   ]
   },
   {
    "id": "b-night-buns",
@@ -637,7 +667,10 @@
     "ep": 4,
     "ppMin": 0,
     "ppMax": 10
-   }
+   },
+   "requires": [
+    "b-prints"
+   ]
   },
   {
    "id": "b-cocoa",
@@ -768,7 +801,10 @@
     "ep": 4,
     "ppMin": 0,
     "ppMax": 8
-   }
+   },
+   "requires": [
+    "b-miller"
+   ]
   },
   {
    "id": "b-ribbon",
@@ -785,7 +821,10 @@
     "ep": 3,
     "ppMin": 0,
     "ppMax": 6
-   }
+   },
+   "requires": [
+    "b-log"
+   ]
   },
   {
    "id": "b-whose",
@@ -805,7 +844,10 @@
     "ep": 4,
     "ppMin": 0,
     "ppMax": 10
-   }
+   },
+   "requires": [
+    "b-ribbon"
+   ]
   },
   {
    "id": "b-round",
@@ -938,7 +980,10 @@
     "ep": 4,
     "ppMin": 0,
     "ppMax": 10
-   }
+   },
+   "requires": [
+    "b-open"
+   ]
   },
   {
    "id": "b-loaf",
@@ -958,7 +1003,10 @@
     "ep": 4,
     "ppMin": 0,
     "ppMax": 10
-   }
+   },
+   "requires": [
+    "b-feed"
+   ]
   },
   {
    "id": "b-tell",
@@ -973,7 +1021,10 @@
     "ep": 3,
     "ppMin": 0,
     "ppMax": 4
-   }
+   },
+   "requires": [
+    "b-loaf"
+   ]
   },
   {
    "id": "b-apology",
@@ -1098,7 +1149,10 @@
     "ep": 3,
     "ppMin": 0,
     "ppMax": 6
-   }
+   },
+   "requires": [
+    "c-mail"
+   ]
   },
   {
    "id": "c-nuts",
@@ -1120,7 +1174,10 @@
     "ep": 4,
     "ppMin": 0,
     "ppMax": 8
-   }
+   },
+   "requires": [
+    "c-tray"
+   ]
   },
   {
    "id": "c-hours",
@@ -1140,7 +1197,10 @@
     "ep": 4,
     "ppMin": 0,
     "ppMax": 10
-   }
+   },
+   "requires": [
+    "c-nuts"
+   ]
   },
   {
    "id": "c-ribbons",
@@ -1297,7 +1357,10 @@
     "ep": 4,
     "ppMin": 0,
     "ppMax": 10
-   }
+   },
+   "requires": [
+    "c-lemon"
+   ]
   },
   {
    "id": "c-feud",
@@ -1319,7 +1382,10 @@
     "ep": 4,
     "ppMin": 0,
     "ppMax": 8
-   }
+   },
+   "requires": [
+    "c-flour"
+   ]
   },
   {
    "id": "c-sample",
@@ -1336,7 +1402,10 @@
     "ep": 3,
     "ppMin": 0,
     "ppMax": 6
-   }
+   },
+   "requires": [
+    "c-feud"
+   ]
   },
   {
    "id": "c-board",
@@ -1497,7 +1566,10 @@
     "ep": 4,
     "ppMin": 0,
     "ppMax": 10
-   }
+   },
+   "requires": [
+    "c-ice"
+   ]
   },
   {
    "id": "c-tall",
@@ -1514,7 +1586,10 @@
     "ep": 3,
     "ppMin": 0,
     "ppMax": 6
-   }
+   },
+   "requires": [
+    "c-load"
+   ]
   },
   {
    "id": "c-toast",
@@ -1536,7 +1611,10 @@
     "ep": 4,
     "ppMin": 0,
     "ppMax": 8
-   }
+   },
+   "requires": [
+    "c-tall"
+   ]
   },
   {
    "id": "c-buns",

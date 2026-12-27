@@ -161,7 +161,7 @@
     },
     {
      "id": "line-2",
-     "text": "Mrs. Pell's seat has a little dent. Leave it."
+     "text": "Mrs. Yarrow's seat has a little dent. Leave it."
     },
     {
      "id": "line-3",
@@ -306,8 +306,8 @@
    ]
   },
   {
-   "id": "quill-greeting",
-   "personId": "quill",
+   "id": "tally-greeting",
+   "personId": "tally",
    "use": "greeting",
    "lines": [
     {
@@ -333,8 +333,8 @@
    ]
   },
   {
-   "id": "quill-ambient",
-   "personId": "quill",
+   "id": "tally-ambient",
+   "personId": "tally",
    "use": "ambient",
    "lines": [
     {
@@ -352,8 +352,8 @@
    ]
   },
   {
-   "id": "quill-follow-up",
-   "personId": "quill",
+   "id": "tally-follow-up",
+   "personId": "tally",
    "use": "follow-up",
    "lines": [
     {
@@ -428,8 +428,8 @@
    ]
   },
   {
-   "id": "pell-greeting",
-   "personId": "pell",
+   "id": "yarrow-greeting",
+   "personId": "yarrow",
    "use": "greeting",
    "lines": [
     {
@@ -454,8 +454,8 @@
    ]
   },
   {
-   "id": "pell-ambient",
-   "personId": "pell",
+   "id": "yarrow-ambient",
+   "personId": "yarrow",
    "use": "ambient",
    "lines": [
     {
@@ -473,8 +473,8 @@
    ]
   },
   {
-   "id": "pell-follow-up",
-   "personId": "pell",
+   "id": "yarrow-follow-up",
+   "personId": "yarrow",
    "use": "follow-up",
    "lines": [
     {

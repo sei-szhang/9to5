@@ -57,7 +57,14 @@ const furnishings = [
 
 // [id, furnishing, room, [x, y], yaw, extra] in plan meters. Yaw 0 faces south, 90 west, 180
 // north, 270 east.
-const P = (id, furnishing, room, x, y, yaw = 0, extra) => [id, furnishing, room, [x, y], yaw, extra];
+const P = (id, furnishing, room, x, y, yaw = 0, extra) => [
+  id,
+  furnishing,
+  room,
+  [x, y],
+  yaw,
+  extra,
+];
 const placements = [
   // Baggage
   P("pylon", "pylon", "arrivals", 14, 2, 0, { canStart: true }),
@@ -145,8 +152,14 @@ const pct = (id, [x, y]) => {
   const share = (v, list) =>
     Math.round(((v - Math.min(...list)) / (Math.max(...list) - Math.min(...list))) * 100);
   return [
-    share(x, poly.map((p) => p[0])),
-    share(y, poly.map((p) => p[1])),
+    share(
+      x,
+      poly.map((p) => p[0]),
+    ),
+    share(
+      y,
+      poly.map((p) => p[1]),
+    ),
   ];
 };
 const stub = (id, name, hint, flavor, room, at) => [id, name, hint, flavor, room, pct(room, at)];
@@ -154,14 +167,70 @@ const stub = (id, name, hint, flavor, room, at) => [id, name, hint, flavor, room
 const collectibles = {
   set: { id: "boarding-stubs", name: "The boarding stubs" },
   items: [
-    stub("stub-first", "The first flight", "Where everyone comes in.", "Flight 001. The pilot signed it twice, to be sure.", "arrivals", [44, 3]),
-    stub("stub-dog", "The dog's ticket", "Among things nobody came back for.", "One dog, window seat. The dog did not enjoy the window.", "lost", [5, 33]),
-    stub("stub-zero", "Seat zero", "Somewhere kept very cold.", "A misprint, framed by nobody. Somebody sat in it anyway.", "cold", [47, 9]),
-    stub("stub-fog", "The fog night", "Where the old paper is filed.", "Every flight that night is marked late, and then, gently, arrived.", "records", [22, 36]),
-    stub("stub-wedding", "The wedding party", "Past the shops.", "Twelve seats and one very large hat, booked as a thirteenth.", "kiosk", [46, 25]),
-    stub("stub-comet", "The cancelled comet tour", "Out at the stand for special guests.", "The comet was on time. The clouds were not.", "gatec", [29, 34]),
-    stub("stub-child", "A child's drawing pass", "Where the first gate stands.", "Crayon, with a star for the pilot. It was honored.", "gatea", [10, 7]),
-    stub("stub-chief", "The chief's own first ride", "As high as you can go.", "Seat 7, age nine. In the margin: I will run this.", "mast", [44.5, 27]),
+    stub(
+      "stub-first",
+      "The first flight",
+      "Where everyone comes in.",
+      "Flight 001. The pilot signed it twice, to be sure.",
+      "arrivals",
+      [44, 3],
+    ),
+    stub(
+      "stub-dog",
+      "The dog's ticket",
+      "Among things nobody came back for.",
+      "One dog, window seat. The dog did not enjoy the window.",
+      "lost",
+      [5, 33],
+    ),
+    stub(
+      "stub-zero",
+      "Seat zero",
+      "Somewhere kept very cold.",
+      "A misprint, framed by nobody. Somebody sat in it anyway.",
+      "cold",
+      [47, 9],
+    ),
+    stub(
+      "stub-fog",
+      "The fog night",
+      "Where the old paper is filed.",
+      "Every flight that night is marked late, and then, gently, arrived.",
+      "records",
+      [22, 36],
+    ),
+    stub(
+      "stub-wedding",
+      "The wedding party",
+      "Past the shops.",
+      "Twelve seats and one very large hat, booked as a thirteenth.",
+      "kiosk",
+      [46, 25],
+    ),
+    stub(
+      "stub-comet",
+      "The cancelled comet tour",
+      "Out at the stand for special guests.",
+      "The comet was on time. The clouds were not.",
+      "gatec",
+      [29, 34],
+    ),
+    stub(
+      "stub-child",
+      "A child's drawing pass",
+      "Where the first gate stands.",
+      "Crayon, with a star for the pilot. It was honored.",
+      "gatea",
+      [10, 7],
+    ),
+    stub(
+      "stub-chief",
+      "The chief's own first ride",
+      "As high as you can go.",
+      "Seat 7, age nine. In the margin: I will run this.",
+      "mast",
+      [44.5, 27],
+    ),
   ],
 };
 
@@ -178,13 +247,40 @@ const wall = (id, image, room, side, offsetM, popup, widthM = 1.5, heightM = 1.1
 ];
 const pictures = [
   wall("port-logo", "logo", "arrivals", "north", 9, undefined, 1.3, 1.3),
-  wall("festival", "festival", "arrivals", "north", 40, ["The festival", "Three nights of lights. Somebody has written under it: three nights of luggage."]),
-  wall("old-board", "old-board", "arrivals", "north", 28, ["Opening week", "Four gates on the board. The port has three. Gate D has a little lamp drawn beside it."]),
-  wall("seating", "seating", "lounge", "north", undefined, ["Who sits where", "One seat is colored in and labeled PELL, in three different inks."]),
-  wall("pad-sketch", "pad-sketch", "hangar", "south", 12, ["Gearhart's sketch", "Four pads. Pad four is circled twice and says hmmm."]),
+  wall("festival", "festival", "arrivals", "north", 40, [
+    "The festival",
+    "Three nights of lights. Somebody has written under it: three nights of luggage.",
+  ]),
+  wall("old-board", "old-board", "arrivals", "north", 28, [
+    "Opening week",
+    "Four gates on the board. The port has three. Gate D has a little lamp drawn beside it.",
+  ]),
+  wall("seating", "seating", "lounge", "north", undefined, [
+    "Who sits where",
+    "One seat is colored in and labeled YARROW, in three different inks.",
+  ]),
+  wall("pad-sketch", "pad-sketch", "hangar", "south", 12, [
+    "Gearhart's sketch",
+    "Four pads. Pad four is circled twice and says hmmm.",
+  ]),
   wall("safety", "safety", "westaisle", "west", 14, undefined, 1.3, 1),
-  wall("routes", "routes", "belt", "west", 3.5, ["Routes from Nine", "Every line starts in the middle. Bo has added: and every bag."]),
-  wall("night-crew", "staff", "lost", "north", 3, ["The night crew", "Five people on the fog night. The one in white is holding a very young passenger's hand."], 1.3, 1),
+  wall("routes", "routes", "belt", "west", 3.5, [
+    "Routes from Nine",
+    "Every line starts in the middle. Bo has added: and every bag.",
+  ]),
+  wall(
+    "night-crew",
+    "staff",
+    "lost",
+    "north",
+    3,
+    [
+      "The night crew",
+      "Five people on the fog night. The one in white is holding a very young passenger's hand.",
+    ],
+    1.3,
+    1,
+  ),
   wall("routes-office", "routes", "office", "east", undefined, undefined, 1.3, 1),
   wall("safety-tower", "safety", "tower", "west", undefined, undefined, 1.3, 1),
 ];
@@ -289,7 +385,7 @@ export const world = {
       lines: [
         "Welcome. I remember your order. I remember it wrong.",
         "Today's special is whatever is warm.",
-        "Mrs. Pell takes hers with a sigh.",
+        "Mrs. Yarrow takes hers with a sigh.",
       ],
     },
     {
@@ -298,7 +394,7 @@ export const world = {
       game: "spreadsheet-sum",
       lines: [
         "Passengers boarded: 40. Passengers landed: 41. Discuss.",
-        "Quill checks my sums. I check Quill's.",
+        "Tally checks my sums. I check Tally's.",
         "One of these numbers is a phone number.",
       ],
     },

@@ -134,7 +134,8 @@ export const tower = () => {
 export const cart = () => {
   const p = prop();
   p.box(STEEL, 0, 0.25, 0, 1.4, 0.08, 0.7);
-  for (const x of [-0.6, 0.6]) for (const z of [-0.25, 0.25]) p.cylinder(NIGHT, x, 0, z, 0.12, 0.25, 8);
+  for (const x of [-0.6, 0.6])
+    for (const z of [-0.25, 0.25]) p.cylinder(NIGHT, x, 0, z, 0.12, 0.25, 8);
   p.box(PINK, -0.35, 0.33, 0, 0.55, 0.4, 0.5);
   p.box(CYAN, 0.3, 0.33, 0, 0.6, 0.28, 0.45);
   p.box(YELLOW, 0.3, 0.61, 0, 0.45, 0.22, 0.4);
@@ -149,7 +150,15 @@ export const rack = () => {
     p.box(NIGHT, 0, y, 0, 1.5, 0.05, 0.44);
     const colors = [PINK, CYAN, YELLOW, VIOLET, GREEN];
     for (let k = 0; k < 3; k += 1)
-      p.box(colors[(i + k) % 5], -0.45 + k * 0.45, y + 0.05, 0, 0.32, 0.26 + ((i + k) % 2) * 0.1, 0.3);
+      p.box(
+        colors[(i + k) % 5],
+        -0.45 + k * 0.45,
+        y + 0.05,
+        0,
+        0.32,
+        0.26 + ((i + k) % 2) * 0.1,
+        0.3,
+      );
   }
   return p;
 };

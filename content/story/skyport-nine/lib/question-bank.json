@@ -1105,22 +1105,10 @@
    "followUpPoolId": "sable-follow-up"
   },
   {
-   "id": "quill-talk-1",
-   "personId": "quill",
+   "id": "tally-talk-1",
+   "personId": "tally",
    "question": "The count says forty, the seats say forty-one.",
    "choices": [
-    {
-     "id": "careful",
-     "text": "“Note the difference and file it.”",
-     "reward": {
-      "reputation": 3,
-      "percent": 90
-     },
-     "penalty": {
-      "reputation": -1,
-      "percent": 10
-     }
-    },
     {
      "id": "bold",
      "text": "“Stop the flight and recount aloud.”",
@@ -1144,15 +1132,39 @@
       "reputation": -2,
       "percent": 35
      }
+    },
+    {
+     "id": "careful",
+     "text": "“Note the difference and file it.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
     }
    ],
-   "followUpPoolId": "quill-follow-up"
+   "followUpPoolId": "tally-follow-up"
   },
   {
-   "id": "quill-talk-2",
-   "personId": "quill",
+   "id": "tally-talk-2",
+   "personId": "tally",
    "question": "A form is missing one signature.",
    "choices": [
+    {
+     "id": "careful",
+     "text": "“Reject the form.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
     {
      "id": "bold",
      "text": "“Chase the signer before they leave.”",
@@ -1176,39 +1188,15 @@
       "reputation": -2,
       "percent": 35
      }
-    },
-    {
-     "id": "careful",
-     "text": "“Reject the form.”",
-     "reward": {
-      "reputation": 3,
-      "percent": 90
-     },
-     "penalty": {
-      "reputation": -1,
-      "percent": 10
-     }
     }
    ],
-   "followUpPoolId": "quill-follow-up"
+   "followUpPoolId": "tally-follow-up"
   },
   {
-   "id": "quill-talk-3",
-   "personId": "quill",
+   "id": "tally-talk-3",
+   "personId": "tally",
    "question": "The rulebook contradicts itself.",
    "choices": [
-    {
-     "id": "bold",
-     "text": "“Use the newer page and tell everyone.”",
-     "reward": {
-      "reputation": 6,
-      "percent": 40
-     },
-     "penalty": {
-      "reputation": -4,
-      "percent": 60
-     }
-    },
     {
      "id": "middle",
      "text": "“Ask the tower which applies.”",
@@ -1232,13 +1220,25 @@
       "reputation": -1,
       "percent": 10
      }
+    },
+    {
+     "id": "bold",
+     "text": "“Use the newer page and tell everyone.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
     }
    ],
-   "followUpPoolId": "quill-follow-up"
+   "followUpPoolId": "tally-follow-up"
   },
   {
-   "id": "quill-talk-4",
-   "personId": "quill",
+   "id": "tally-talk-4",
+   "personId": "tally",
    "question": "Lumi gave a free cup without a receipt.",
    "choices": [
     {
@@ -1278,23 +1278,23 @@
      }
     }
    ],
-   "followUpPoolId": "quill-follow-up"
+   "followUpPoolId": "tally-follow-up"
   },
   {
-   "id": "quill-talk-5",
-   "personId": "quill",
+   "id": "tally-talk-5",
+   "personId": "tally",
    "question": "Could you audit my desk drawer?",
    "choices": [
     {
-     "id": "middle",
-     "text": "“Only the top tray.”",
+     "id": "bold",
+     "text": "“Yes, and I'll bring a box.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 6,
+      "percent": 40
      },
      "penalty": {
-      "reputation": -2,
-      "percent": 35
+      "reputation": -4,
+      "percent": 60
      }
     },
     {
@@ -1310,19 +1310,19 @@
      }
     },
     {
-     "id": "bold",
-     "text": "“Yes, and I'll bring a box.”",
+     "id": "middle",
+     "text": "“Only the top tray.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 4,
+      "percent": 65
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -2,
+      "percent": 35
      }
     }
    ],
-   "followUpPoolId": "quill-follow-up"
+   "followUpPoolId": "tally-follow-up"
   },
   {
    "id": "bo-talk-1",
@@ -1545,22 +1545,10 @@
    "followUpPoolId": "bo-follow-up"
   },
   {
-   "id": "pell-talk-1",
-   "personId": "pell",
+   "id": "yarrow-talk-1",
+   "personId": "yarrow",
    "question": "My cushion has wandered off.",
    "choices": [
-    {
-     "id": "middle",
-     "text": "“I'll look on my next round.”",
-     "reward": {
-      "reputation": 4,
-      "percent": 65
-     },
-     "penalty": {
-      "reputation": -2,
-      "percent": 35
-     }
-    },
     {
      "id": "careful",
      "text": "“The lounge will lend you one.”",
@@ -1571,6 +1559,18 @@
      "penalty": {
       "reputation": -1,
       "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“I'll look on my next round.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
      }
     },
     {
@@ -1586,23 +1586,23 @@
      }
     }
    ],
-   "followUpPoolId": "pell-follow-up"
+   "followUpPoolId": "yarrow-follow-up"
   },
   {
-   "id": "pell-talk-2",
-   "personId": "pell",
+   "id": "yarrow-talk-2",
+   "personId": "yarrow",
    "question": "They moved my gate. Why?",
    "choices": [
     {
-     "id": "careful",
-     "text": "“It's on the board.”",
+     "id": "middle",
+     "text": "“Weather, and here is the new time.”",
      "reward": {
-      "reputation": 3,
-      "percent": 90
+      "reputation": 4,
+      "percent": 65
      },
      "penalty": {
-      "reputation": -1,
-      "percent": 10
+      "reputation": -2,
+      "percent": 35
      }
     },
     {
@@ -1618,23 +1618,23 @@
      }
     },
     {
-     "id": "middle",
-     "text": "“Weather, and here is the new time.”",
+     "id": "careful",
+     "text": "“It's on the board.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 3,
+      "percent": 90
      },
      "penalty": {
-      "reputation": -2,
-      "percent": 35
+      "reputation": -1,
+      "percent": 10
      }
     }
    ],
-   "followUpPoolId": "pell-follow-up"
+   "followUpPoolId": "yarrow-follow-up"
   },
   {
-   "id": "pell-talk-3",
-   "personId": "pell",
+   "id": "yarrow-talk-3",
+   "personId": "yarrow",
    "question": "I want the pilot with the pink hoodie.",
    "choices": [
     {
@@ -1650,18 +1650,6 @@
      }
     },
     {
-     "id": "careful",
-     "text": "“Pilots are assigned by rota.”",
-     "reward": {
-      "reputation": 3,
-      "percent": 90
-     },
-     "penalty": {
-      "reputation": -1,
-      "percent": 10
-     }
-    },
-    {
      "id": "middle",
      "text": "“I'll request it, no promises.”",
      "reward": {
@@ -1672,25 +1660,37 @@
       "reputation": -2,
       "percent": 35
      }
+    },
+    {
+     "id": "careful",
+     "text": "“Pilots are assigned by rota.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
     }
    ],
-   "followUpPoolId": "pell-follow-up"
+   "followUpPoolId": "yarrow-follow-up"
   },
   {
-   "id": "pell-talk-4",
-   "personId": "pell",
+   "id": "yarrow-talk-4",
+   "personId": "yarrow",
    "question": "The festival fireworks frighten my knees.",
    "choices": [
     {
-     "id": "bold",
-     "text": "“Window seat on the far side, away from them.”",
+     "id": "careful",
+     "text": "“They only last an hour.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 3,
+      "percent": 90
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -1,
+      "percent": 10
      }
     },
     {
@@ -1706,28 +1706,8 @@
      }
     },
     {
-     "id": "careful",
-     "text": "“They only last an hour.”",
-     "reward": {
-      "reputation": 3,
-      "percent": 90
-     },
-     "penalty": {
-      "reputation": -1,
-      "percent": 10
-     }
-    }
-   ],
-   "followUpPoolId": "pell-follow-up"
-  },
-  {
-   "id": "pell-talk-5",
-   "personId": "pell",
-   "question": "Do you know what this port used to be?",
-   "choices": [
-    {
      "id": "bold",
-     "text": "“Tell me, I've got five minutes.”",
+     "text": "“Window seat on the far side, away from them.”",
      "reward": {
       "reputation": 6,
       "percent": 40
@@ -1736,7 +1716,15 @@
       "reputation": -4,
       "percent": 60
      }
-    },
+    }
+   ],
+   "followUpPoolId": "yarrow-follow-up"
+  },
+  {
+   "id": "yarrow-talk-5",
+   "personId": "yarrow",
+   "question": "Do you know what this port used to be?",
+   "choices": [
     {
      "id": "middle",
      "text": "“Tell me while we walk.”",
@@ -1760,9 +1748,21 @@
       "reputation": -1,
       "percent": 10
      }
+    },
+    {
+     "id": "bold",
+     "text": "“Tell me, I've got five minutes.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
     }
    ],
-   "followUpPoolId": "pell-follow-up"
+   "followUpPoolId": "yarrow-follow-up"
   },
   {
    "id": "vesper-talk-1",
@@ -2118,7 +2118,7 @@
   },
   {
    "id": "city-link-opinion",
-   "personId": "quill",
+   "personId": "tally",
    "question": "What gets the last pad?",
    "choices": [
     {
@@ -2158,7 +2158,7 @@
      }
     }
    ],
-   "followUpPoolId": "quill-follow-up"
+   "followUpPoolId": "tally-follow-up"
   },
   {
    "id": "stand-down-opinion",
@@ -2250,7 +2250,7 @@
   },
   {
    "id": "claims-review-opinion",
-   "personId": "quill",
+   "personId": "tally",
    "question": "Whose fault is a misread tag?",
    "choices": [
     {
@@ -2290,7 +2290,7 @@
      }
     }
    ],
-   "followUpPoolId": "quill-follow-up"
+   "followUpPoolId": "tally-follow-up"
   },
   {
    "id": "wedding-call-opinion",
@@ -2382,7 +2382,7 @@
   },
   {
    "id": "debrief-opinion",
-   "personId": "quill",
+   "personId": "tally",
    "question": "What do we change for next festival?",
    "choices": [
     {
@@ -2422,7 +2422,7 @@
      }
     }
    ],
-   "followUpPoolId": "quill-follow-up"
+   "followUpPoolId": "tally-follow-up"
   },
   {
    "id": "sealed-brief-opinion",
@@ -2514,7 +2514,7 @@
   },
   {
    "id": "press-line-opinion",
-   "personId": "quill",
+   "personId": "tally",
    "question": "What do we tell the press?",
    "choices": [
     {
@@ -2554,7 +2554,7 @@
      }
     }
    ],
-   "followUpPoolId": "quill-follow-up"
+   "followUpPoolId": "tally-follow-up"
   },
   {
    "id": "change-plan-opinion",
@@ -2760,7 +2760,7 @@
     {
      "id": "b",
      "text": "Never, doors shut on the dot.",
-     "reply": "Harsh. Even I wait for Mrs. Pell.",
+     "reply": "Harsh. Even I wait for Mrs. Yarrow.",
      "result": "poor"
     },
     {
@@ -3022,8 +3022,8 @@
    ]
   },
   {
-   "id": "quill-social-1",
-   "personId": "quill",
+   "id": "tally-social-1",
+   "personId": "tally",
    "question": "“What is the point of records?”",
    "answers": [
     {
@@ -3034,34 +3034,34 @@
     },
     {
      "id": "b",
-     "text": "So the next shift knows what really happened.",
-     "reply": "The next shift. Yes. Exactly.",
-     "result": "good"
+     "text": "To keep Tally busy.",
+     "reply": "I am never idle enough for that.",
+     "result": "poor"
     },
     {
      "id": "c",
-     "text": "To keep Quill busy.",
-     "reply": "I am never idle enough for that.",
-     "result": "poor"
+     "text": "So the next shift knows what really happened.",
+     "reply": "The next shift. Yes. Exactly.",
+     "result": "good"
     }
    ]
   },
   {
-   "id": "quill-social-2",
-   "personId": "quill",
+   "id": "tally-social-2",
+   "personId": "tally",
    "question": "“Is a small error worth reporting?”",
    "answers": [
     {
      "id": "a",
-     "text": "Yes, with what you did about it.",
-     "reply": "With what you did. Beautiful.",
-     "result": "good"
-    },
-    {
-     "id": "b",
      "text": "No, errors are private.",
      "reply": "Errors are public by section two.",
      "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Yes, with what you did about it.",
+     "reply": "With what you did. Beautiful.",
+     "result": "good"
     },
     {
      "id": "c",
@@ -3072,15 +3072,15 @@
    ]
   },
   {
-   "id": "quill-social-3",
-   "personId": "quill",
+   "id": "tally-social-3",
+   "personId": "tally",
    "question": "“How should a rule change?”",
    "answers": [
     {
      "id": "a",
-     "text": "Quietly, whenever handy.",
-     "reply": "I felt that in my filing.",
-     "result": "poor"
+     "text": "In writing, with a date, after someone tries it.",
+     "reply": "Tried, written, dated. Perfect.",
+     "result": "good"
     },
     {
      "id": "b",
@@ -3090,9 +3090,9 @@
     },
     {
      "id": "c",
-     "text": "In writing, with a date, after someone tries it.",
-     "reply": "Tried, written, dated. Perfect.",
-     "result": "good"
+     "text": "Quietly, whenever handy.",
+     "reply": "I felt that in my filing.",
+     "result": "poor"
     }
    ]
   },
@@ -3172,8 +3172,8 @@
    ]
   },
   {
-   "id": "pell-social-1",
-   "personId": "pell",
+   "id": "yarrow-social-1",
+   "personId": "yarrow",
    "question": "“What should a regular get?”",
    "answers": [
     {
@@ -3197,8 +3197,8 @@
    ]
   },
   {
-   "id": "pell-social-2",
-   "personId": "pell",
+   "id": "yarrow-social-2",
+   "personId": "yarrow",
    "question": "“Are the old ways better?”",
    "answers": [
     {
@@ -3222,27 +3222,27 @@
    ]
   },
   {
-   "id": "pell-social-3",
-   "personId": "pell",
+   "id": "yarrow-social-3",
+   "personId": "yarrow",
    "question": "“Should I still be flying at my age?”",
    "answers": [
     {
      "id": "a",
-     "text": "Ask your doctor.",
-     "reply": "I did. The doctor flies too.",
-     "result": "okay"
-    },
-    {
-     "id": "b",
      "text": "Maybe take the tram.",
      "reply": "The TRAM.",
      "result": "poor"
     },
     {
-     "id": "c",
+     "id": "b",
      "text": "If you enjoy it, we'll make it easy.",
      "reply": "Easy. I'll take easy.",
      "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Ask your doctor.",
+     "reply": "I did. The doctor flies too.",
+     "result": "okay"
     }
    ]
   },

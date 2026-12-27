@@ -7,7 +7,7 @@
   {
    "id": "regulars",
    "name": "Regulars",
-   "description": "Look after Mrs. Pell.",
+   "description": "Look after Mrs. Yarrow.",
    "reward": {
     "ep": 2,
     "pp": 0
@@ -52,7 +52,7 @@
   {
    "id": "audit",
    "name": "Audit",
-   "description": "With Quill, in records.",
+   "description": "With Tally, in records.",
    "reward": {
     "ep": 2,
     "pp": 0
@@ -106,7 +106,7 @@
   {
    "id": "cello",
    "name": "Cello Lessons",
-   "description": "With Mrs. Pell.",
+   "description": "With Mrs. Yarrow.",
    "reward": {
     "ep": 2,
     "pp": 0
@@ -115,7 +115,7 @@
   {
    "id": "paper-trail",
    "name": "Paper Trail",
-   "description": "With Quill.",
+   "description": "With Tally.",
    "reward": {
     "ep": 2,
     "pp": 0
@@ -151,7 +151,7 @@
   {
    "id": "small-print",
    "name": "Small Print",
-   "description": "With Quill.",
+   "description": "With Tally.",
    "reward": {
     "ep": 2,
     "pp": 0
@@ -169,7 +169,7 @@
   {
    "id": "disguise",
    "name": "Disguise",
-   "description": "With Mrs. Pell.",
+   "description": "With Mrs. Yarrow.",
    "reward": {
     "ep": 2,
     "pp": 0
@@ -178,7 +178,7 @@
   {
    "id": "the-press",
    "name": "The Press",
-   "description": "With Quill.",
+   "description": "With Tally.",
    "reward": {
     "ep": 2,
     "pp": 0
@@ -290,13 +290,13 @@
    }
   },
   {
-   "id": "f-seat-pell",
-   "title": "Seat Mrs. Pell",
-   "description": "Find Mrs. Pell her seat and hear about it.",
+   "id": "f-seat-yarrow",
+   "title": "Seat Mrs. Yarrow",
+   "description": "Find Mrs. Yarrow her seat and hear about it.",
    "difficulty": "extreme",
    "activity": {
     "type": "talk",
-    "personKey": "pell"
+    "personKey": "yarrow"
    },
    "reward": {
     "ep": 3,
@@ -366,7 +366,7 @@
    "activity": {
     "type": "fetch",
     "pickupKey": "lost-shelf",
-    "recipientKey": "pell",
+    "recipientKey": "yarrow",
     "itemLabel": "Blue cushion"
    },
    "reward": {
@@ -423,7 +423,7 @@
    "activity": {
     "type": "fetch",
     "pickupKey": "gatec-case",
-    "recipientKey": "quill",
+    "recipientKey": "tally",
     "itemLabel": "Festival permit"
    },
    "reward": {
@@ -613,7 +613,7 @@
    "activity": {
     "type": "fetch",
     "pickupKey": "tower-cabinet",
-    "recipientKey": "pell",
+    "recipientKey": "yarrow",
     "itemLabel": "Hat box"
    },
    "reward": {
@@ -747,7 +747,7 @@
    "difficulty": "extreme",
    "activity": {
     "type": "talk",
-    "personKey": "pell"
+    "personKey": "yarrow"
    },
    "reward": {
     "ep": 3,
@@ -798,12 +798,12 @@
   {
    "id": "f-records",
    "title": "Pull the Records",
-   "description": "Quill wants last year's festival binder.",
+   "description": "Tally wants last year's festival binder.",
    "difficulty": "extreme",
    "activity": {
     "type": "fetch",
     "pickupKey": "records-shelf",
-    "recipientKey": "quill",
+    "recipientKey": "tally",
     "itemLabel": "Binder of records"
    },
    "reward": {
@@ -918,7 +918,7 @@
    "activity": {
     "type": "fetch",
     "pickupKey": "gatea-locker",
-    "recipientKey": "pell",
+    "recipientKey": "yarrow",
     "itemLabel": "Folding stroller"
    },
    "reward": {
@@ -1111,7 +1111,7 @@
    "activity": {
     "type": "fetch",
     "pickupKey": "deck-locker",
-    "recipientKey": "quill",
+    "recipientKey": "tally",
     "itemLabel": "Signed order"
    },
    "reward": {
@@ -1241,8 +1241,8 @@
    "activity": {
     "type": "fetch",
     "pickupKey": "lounge-cabinet",
-    "recipientKey": "pell",
-    "itemLabel": "Mrs. Pell's coat"
+    "recipientKey": "yarrow",
+    "itemLabel": "Mrs. Yarrow's coat"
    },
    "reward": {
     "ep": 3,
@@ -1328,11 +1328,11 @@
   {
    "id": "f-sign",
    "title": "Sign the Audit",
-   "description": "Sign the audit with Quill.",
+   "description": "Sign the audit with Tally.",
    "difficulty": "extreme",
    "activity": {
     "type": "talk",
-    "personKey": "quill"
+    "personKey": "tally"
    },
    "reward": {
     "ep": 3,
@@ -1460,11 +1460,11 @@
   {
    "id": "l-cellist",
    "title": "Calm the Cellist",
-   "description": "The cellist is fretting. Mrs. Pell knows how to help.",
+   "description": "The cellist is fretting. Mrs. Yarrow knows how to help.",
    "difficulty": "extreme",
    "activity": {
     "type": "talk",
-    "personKey": "pell"
+    "personKey": "yarrow"
    },
    "reward": {
     "ep": 3,
@@ -1555,7 +1555,7 @@
    "activity": {
     "type": "fetch",
     "pickupKey": "records-shelf",
-    "recipientKey": "quill",
+    "recipientKey": "tally",
     "itemLabel": "Claim stubs"
    },
    "reward": {
@@ -1779,7 +1779,7 @@
    "activity": {
     "type": "fetch",
     "pickupKey": "clinic-cabinet",
-    "recipientKey": "pell",
+    "recipientKey": "yarrow",
     "itemLabel": "Ring box"
    },
    "reward": {
@@ -1927,12 +1927,12 @@
   {
    "id": "l-chair",
    "title": "Fetch a Chair",
-   "description": "Mrs. Pell wants a chair without arms, for the cello.",
+   "description": "Mrs. Yarrow wants a chair without arms, for the cello.",
    "difficulty": "extreme",
    "activity": {
     "type": "fetch",
     "pickupKey": "kiosk-shelf",
-    "recipientKey": "pell",
+    "recipientKey": "yarrow",
     "itemLabel": "Folding chair"
    },
    "reward": {
@@ -2028,7 +2028,7 @@
    "activity": {
     "type": "fetch",
     "pickupKey": "mast-box",
-    "recipientKey": "pell",
+    "recipientKey": "yarrow",
     "itemLabel": "Sheet music"
    },
    "reward": {
@@ -2174,11 +2174,11 @@
   {
    "id": "l-listen",
    "title": "Listen",
-   "description": "Sit and listen to Mrs. Pell's story about the cello.",
+   "description": "Sit and listen to Mrs. Yarrow's story about the cello.",
    "difficulty": "extreme",
    "activity": {
     "type": "talk",
-    "personKey": "pell"
+    "personKey": "yarrow"
    },
    "reward": {
     "ep": 3,
@@ -2274,7 +2274,7 @@
    "activity": {
     "type": "fetch",
     "pickupKey": "deck-locker",
-    "recipientKey": "quill",
+    "recipientKey": "tally",
     "itemLabel": "Signed claim form"
    },
    "reward": {
@@ -2514,7 +2514,7 @@
    "activity": {
     "type": "fetch",
     "pickupKey": "gateb-cart",
-    "recipientKey": "pell",
+    "recipientKey": "yarrow",
     "itemLabel": "Wedding hat"
    },
    "reward": {
@@ -2531,7 +2531,7 @@
    "difficulty": "extreme",
    "activity": {
     "type": "talk",
-    "personKey": "quill"
+    "personKey": "tally"
    },
    "reward": {
     "ep": 3,
@@ -2689,12 +2689,12 @@
   {
    "id": "m-hat",
    "title": "Borrow a Hat",
-   "description": "Mrs. Pell wants a particular hat for a particular someone.",
+   "description": "Mrs. Yarrow wants a particular hat for a particular someone.",
    "difficulty": "extreme",
    "activity": {
     "type": "fetch",
     "pickupKey": "lost-shelf",
-    "recipientKey": "pell",
+    "recipientKey": "yarrow",
     "itemLabel": "Wide hat"
    },
    "reward": {
@@ -2941,7 +2941,7 @@
    "activity": {
     "type": "fetch",
     "pickupKey": "tower-cabinet",
-    "recipientKey": "pell",
+    "recipientKey": "yarrow",
     "itemLabel": "Gift box"
    },
    "reward": {
@@ -3071,11 +3071,11 @@
   {
    "id": "m-story",
    "title": "Lend a Story",
-   "description": "Mrs. Pell will say she is meeting her grandson. Help rehearse.",
+   "description": "Mrs. Yarrow will say she is meeting her grandson. Help rehearse.",
    "difficulty": "extreme",
    "activity": {
     "type": "talk",
-    "personKey": "pell"
+    "personKey": "yarrow"
    },
    "reward": {
     "ep": 3,
@@ -3188,7 +3188,7 @@
    "activity": {
     "type": "fetch",
     "pickupKey": "deck-locker",
-    "recipientKey": "quill",
+    "recipientKey": "tally",
     "itemLabel": "Embargo form"
    },
    "reward": {
@@ -3569,7 +3569,7 @@
    "activity": {
     "type": "fetch",
     "pickupKey": "gatehall-bin",
-    "recipientKey": "pell",
+    "recipientKey": "yarrow",
     "itemLabel": "Picnic basket"
    },
    "reward": {

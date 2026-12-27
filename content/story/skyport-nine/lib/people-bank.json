@@ -164,8 +164,8 @@
    "manner": "Smooth, amused, keeps a ledger of favors, never raises the voice"
   },
   {
-   "id": "quill",
-   "name": "Quill",
+   "id": "tally",
+   "name": "Tally",
    "title": "Compliance",
    "personalityId": "auditor",
    "person": {
@@ -203,8 +203,8 @@
    "manner": "Loud, loyal, nicknames everyone, counts the team before the bags"
   },
   {
-   "id": "pell",
-   "name": "Mrs. Pell",
+   "id": "yarrow",
+   "name": "Mrs. Yarrow",
    "title": "Frequent flyer",
    "personalityId": "regular",
    "person": {

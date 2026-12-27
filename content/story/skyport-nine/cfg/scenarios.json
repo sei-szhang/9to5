@@ -45,7 +45,7 @@
       "tasks": [
        "f-roster",
        "f-pad-power",
-       "f-seat-pell",
+       "f-seat-yarrow",
        "f-board-first"
       ]
      }
@@ -59,7 +59,7 @@
       },
       {
        "kind": "reputation",
-       "min": 34
+       "min": 37
       },
       {
        "kind": "social",
@@ -69,7 +69,7 @@
       {
        "kind": "social",
        "axis": "rules",
-       "min": 8
+       "min": 4
       }
      ],
      "bonus": [
@@ -100,7 +100,7 @@
       },
       {
        "kind": "reputation",
-       "min": 40
+       "min": 43
       },
       {
        "kind": "social",
@@ -110,7 +110,7 @@
       {
        "kind": "social",
        "axis": "rules",
-       "min": 12
+       "min": 4
       }
      ],
      "bonus": [
@@ -141,7 +141,7 @@
       },
       {
        "kind": "reputation",
-       "min": 49
+       "min": 52
       },
       {
        "kind": "social",
@@ -151,7 +151,7 @@
       {
        "kind": "social",
        "axis": "rules",
-       "min": 18
+       "min": 7
       }
      ],
      "bonus": [
@@ -182,17 +182,17 @@
       },
       {
        "kind": "reputation",
-       "min": 56
+       "min": 58
       },
       {
        "kind": "social",
        "axis": "power",
-       "min": 18
+       "min": 16
       },
       {
        "kind": "social",
        "axis": "rules",
-       "min": 22
+       "min": 7
       },
       {
        "kind": "task",
@@ -268,7 +268,7 @@
       },
       {
        "kind": "reputation",
-       "min": 29
+       "min": 28
       }
      ],
      "bonus": [
@@ -299,7 +299,7 @@
       },
       {
        "kind": "reputation",
-       "min": 34
+       "min": 36
       },
       {
        "kind": "social",
@@ -340,7 +340,7 @@
       },
       {
        "kind": "reputation",
-       "min": 40
+       "min": 42
       },
       {
        "kind": "social",
@@ -381,12 +381,12 @@
       },
       {
        "kind": "reputation",
-       "min": 47
+       "min": 50
       },
       {
        "kind": "social",
        "axis": "skill",
-       "min": 18
+       "min": 17
       },
       {
        "kind": "social",
@@ -422,17 +422,17 @@
       },
       {
        "kind": "reputation",
-       "min": 54
+       "min": 56
       },
       {
        "kind": "social",
        "axis": "skill",
-       "min": 20
+       "min": 17
       },
       {
        "kind": "social",
        "axis": "vibe",
-       "min": 11
+       "min": 9
       },
       {
        "kind": "task",
@@ -539,12 +539,12 @@
       },
       {
        "kind": "reputation",
-       "min": 34
+       "min": 37
       },
       {
        "kind": "social",
        "axis": "rules",
-       "min": 8
+       "min": 4
       },
       {
        "kind": "social",
@@ -580,12 +580,12 @@
       },
       {
        "kind": "reputation",
-       "min": 40
+       "min": 42
       },
       {
        "kind": "social",
        "axis": "rules",
-       "min": 12
+       "min": 4
       },
       {
        "kind": "social",
@@ -621,12 +621,12 @@
       },
       {
        "kind": "reputation",
-       "min": 47
+       "min": 49
       },
       {
        "kind": "social",
        "axis": "rules",
-       "min": 18
+       "min": 7
       },
       {
        "kind": "social",
@@ -662,17 +662,17 @@
       },
       {
        "kind": "reputation",
-       "min": 54
+       "min": 55
       },
       {
        "kind": "social",
        "axis": "rules",
-       "min": 22
+       "min": 7
       },
       {
        "kind": "social",
        "axis": "vibe",
-       "min": 13
+       "min": 11
       },
       {
        "kind": "task",

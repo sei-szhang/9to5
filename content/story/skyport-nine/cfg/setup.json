@@ -914,15 +914,15 @@
    ]
   },
   {
-   "id": "quill-at-work",
-   "personId": "quill",
+   "id": "tally-at-work",
+   "personId": "tally",
    "floorId": "f2-floor",
    "spaceId": "f2-records",
    "at": [
     22,
     34
    ],
-   "ambientPoolId": "quill-ambient",
+   "ambientPoolId": "tally-ambient",
    "greets": true,
    "days": [
     {
@@ -1298,15 +1298,15 @@
    ]
   },
   {
-   "id": "pell-at-work",
-   "personId": "pell",
+   "id": "yarrow-at-work",
+   "personId": "yarrow",
    "floorId": "f2-floor",
    "spaceId": "f2-lounge",
    "at": [
     36,
     37
    ],
-   "ambientPoolId": "pell-ambient",
+   "ambientPoolId": "yarrow-ambient",
    "greets": true,
    "days": [
     {
@@ -1316,7 +1316,7 @@
      ],
      "offer": {
       "type": "task",
-      "taskId": "f-seat-pell",
+      "taskId": "f-seat-yarrow",
       "deadline": {
        "day": "mon",
        "at": "17:00"
@@ -1900,16 +1900,16 @@
    "npcId": "sable-at-work"
   },
   {
-   "key": "quill",
-   "npcId": "quill-at-work"
+   "key": "tally",
+   "npcId": "tally-at-work"
   },
   {
    "key": "bo",
    "npcId": "bo-at-work"
   },
   {
-   "key": "pell",
-   "npcId": "pell-at-work"
+   "key": "yarrow",
+   "npcId": "yarrow-at-work"
   },
   {
    "key": "vesper",
@@ -2241,7 +2241,7 @@
    "lines": [
     "Welcome. I remember your order. I remember it wrong.",
     "Today's special is whatever is warm.",
-    "Mrs. Pell takes hers with a sigh."
+    "Mrs. Yarrow takes hers with a sigh."
    ],
    "activity": {
     "type": "minigame",
@@ -2375,7 +2375,7 @@
    "name": "The manifest terminal",
    "lines": [
     "Passengers boarded: 40. Passengers landed: 41. Discuss.",
-    "Quill checks my sums. I check Quill's.",
+    "Tally checks my sums. I check Tally's.",
     "One of these numbers is a phone number."
    ],
    "activity": {

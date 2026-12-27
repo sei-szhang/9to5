@@ -143,7 +143,7 @@
    "scenarios": [
     "festival-rush"
    ],
-   "text": "Mrs. Pell got her seat, her cushion and, for once, no complaints.",
+   "text": "Mrs. Yarrow got her seat, her cushion and, for once, no complaints.",
    "when": [
     {
      "kind": "epic",
@@ -208,7 +208,7 @@
    "scenarios": [
     "festival-rush"
    ],
-   "text": "Quill's audit found one error, in the audit.",
+   "text": "Tally's audit found one error, in the audit.",
    "when": [
     {
      "kind": "epic",
@@ -306,7 +306,7 @@
    "scenarios": [
     "lost-luggage"
    ],
-   "text": "Mrs. Pell turns out to have played, once, and well.",
+   "text": "Mrs. Yarrow turns out to have played, once, and well.",
    "when": [
     {
      "kind": "epic",

@@ -18,7 +18,7 @@
   },
   {
    "id": "mail-f-cushion",
-   "sender": "Mrs. Pell",
+   "sender": "Mrs. Yarrow",
    "subject": "Find Her Cushion",
    "body": "My cushion went to lost property. It is blue and it is mine."
   },
@@ -30,7 +30,7 @@
   },
   {
    "id": "mail-f-courier-mon",
-   "sender": "Quill",
+   "sender": "Tally",
    "subject": "Before five: festival permit",
    "body": "The festival permit is at Gate C and the city courier leaves at five. Without it the fireworks are unlicensed."
   },
@@ -60,7 +60,7 @@
   },
   {
    "id": "mail-f-courier-tue",
-   "sender": "Mrs. Pell",
+   "sender": "Mrs. Yarrow",
    "subject": "Before five: hat box",
    "body": "My hat box went up to the tower by mistake and the porter leaves at five."
   },
@@ -86,7 +86,7 @@
    "id": "mail-f-hold-seat",
    "sender": "Lumi",
    "subject": "Hold Her Seat",
-   "body": "Somebody is eyeing Mrs. Pell's seat. Go and tell her it is safe."
+   "body": "Somebody is eyeing Mrs. Yarrow's seat. Go and tell her it is safe."
   },
   {
    "id": "mail-f-sort-tags",
@@ -120,7 +120,7 @@
   },
   {
    "id": "mail-f-stroller",
-   "sender": "Mrs. Pell",
+   "sender": "Mrs. Yarrow",
    "subject": "Lost Stroller",
    "body": "A young family left a stroller at Gate A. Bring it to the lounge; I am holding the baby."
   },
@@ -132,7 +132,7 @@
   },
   {
    "id": "mail-f-delays",
-   "sender": "Quill",
+   "sender": "Tally",
    "subject": "Sum the Delays",
    "body": "City hall will ask for total delay minutes. Have them ready by three."
   },
@@ -152,11 +152,11 @@
    "id": "mail-f-tables",
    "sender": "Lumi",
    "subject": "Set the Tables",
-   "body": "Fireworks tables: families, crews and Mrs. Pell, without anyone's elbow in the cake."
+   "body": "Fireworks tables: families, crews and Mrs. Yarrow, without anyone's elbow in the cake."
   },
   {
    "id": "mail-f-stamps",
-   "sender": "Quill",
+   "sender": "Tally",
    "subject": "Check the Stamps",
    "body": "Every stamp since Monday. One of them says FESTIVLA."
   },
@@ -174,13 +174,13 @@
   },
   {
    "id": "mail-f-courier-thu",
-   "sender": "Quill",
+   "sender": "Tally",
    "subject": "Before five: signed order",
    "body": "The signed order for the pads is in the deck locker. City hall's courier leaves at five."
   },
   {
    "id": "mail-city-link",
-   "sender": "Quill",
+   "sender": "Tally",
    "subject": "City Hall Link, 15:00",
    "body": "Office at three. City hall on the screen. Bring your best sentences."
   },
@@ -198,7 +198,7 @@
   },
   {
    "id": "mail-f-final-manifest",
-   "sender": "Quill",
+   "sender": "Tally",
    "subject": "Final Manifest",
    "body": "Every seat this week, one total. Make it match."
   },
@@ -216,7 +216,7 @@
   },
   {
    "id": "mail-f-walk-up",
-   "sender": "Mrs. Pell",
+   "sender": "Mrs. Yarrow",
    "subject": "Walk Her Up",
    "body": "Bring my coat from the lounge cabinet and walk me up to see the lights."
   },
@@ -258,7 +258,7 @@
   },
   {
    "id": "mail-l-claims",
-   "sender": "Quill",
+   "sender": "Tally",
    "subject": "Take the Claims",
    "body": "Three owners, forty calls. Put the three claims on top."
   },
@@ -312,19 +312,19 @@
   },
   {
    "id": "mail-l-rules",
-   "sender": "Quill",
+   "sender": "Tally",
    "subject": "Read the Rules",
    "body": "Before the claims review ends: section nine, part b covers instruments. Found items have twenty-one days."
   },
   {
    "id": "mail-l-courier-tue",
-   "sender": "Mrs. Pell",
+   "sender": "Mrs. Yarrow",
    "subject": "Before five: ring box",
    "body": "The wedding ring turned up on the clinic bench. The groom leaves town at five."
   },
   {
    "id": "mail-claims-review",
-   "sender": "Quill",
+   "sender": "Tally",
    "subject": "Claims Review, 11:30",
    "body": "Records at eleven. Bring what you found."
   },
@@ -348,7 +348,7 @@
   },
   {
    "id": "mail-l-add",
-   "sender": "Quill",
+   "sender": "Tally",
    "subject": "Add Them",
    "body": "Add the day's claim values. Two decimals."
   },
@@ -366,7 +366,7 @@
   },
   {
    "id": "mail-l-courier-wed",
-   "sender": "Mrs. Pell",
+   "sender": "Mrs. Yarrow",
    "subject": "Before five: sheet music",
    "body": "My neighbor's sheet music blew into the mast box. The post goes at five."
   },
@@ -390,7 +390,7 @@
   },
   {
    "id": "mail-l-explain",
-   "sender": "Quill",
+   "sender": "Tally",
    "subject": "Explain It to the Tower",
    "body": "The tower needs telling that a robot is a passenger. Please go and say it to Chief Ora."
   },
@@ -414,7 +414,7 @@
   },
   {
    "id": "mail-l-forms",
-   "sender": "Quill",
+   "sender": "Tally",
    "subject": "Sort the Forms",
    "body": "Claim forms in date order. By section."
   },
@@ -426,7 +426,7 @@
   },
   {
    "id": "mail-l-courier-thu",
-   "sender": "Quill",
+   "sender": "Tally",
    "subject": "Before five: signed claim form",
    "body": "The insurer's form is on the roof. Their office shuts at five."
   },
@@ -456,7 +456,7 @@
   },
   {
    "id": "mail-l-close",
-   "sender": "Quill",
+   "sender": "Tally",
    "subject": "Close the Claims",
    "body": "Add up the claims and close the book. Then, and only then, celebrate."
   },
@@ -468,13 +468,13 @@
   },
   {
    "id": "mail-l-tune",
-   "sender": "Mrs. Pell",
+   "sender": "Mrs. Yarrow",
    "subject": "Remember the Tune",
    "body": "The cellist's piece has a part that comes back. Find the pairs."
   },
   {
    "id": "mail-l-file",
-   "sender": "Quill",
+   "sender": "Tally",
    "subject": "File",
    "body": "Proofread the closing file. It says CELLOO."
   },
@@ -482,11 +482,11 @@
    "id": "mail-l-deliver-hat",
    "sender": "Vesper",
    "subject": "Deliver It",
-   "body": "Take the hat to Mrs. Pell, who has volunteered to wear it to the church."
+   "body": "Take the hat to Mrs. Yarrow, who has volunteered to wear it to the church."
   },
   {
    "id": "mail-l-stamp-one",
-   "sender": "Quill",
+   "sender": "Tally",
    "subject": "Stamp One",
    "body": "One claim needs a stamp and a witness. Be the witness."
   },
@@ -498,7 +498,7 @@
   },
   {
    "id": "mail-debrief",
-   "sender": "Quill",
+   "sender": "Tally",
    "subject": "Debrief, 13:00",
    "body": "Records at one. What went right, what went to Gate D."
   },
@@ -552,13 +552,13 @@
   },
   {
    "id": "mail-m-notes",
-   "sender": "Quill",
+   "sender": "Tally",
    "subject": "Read Their Notes",
    "body": "A reporter's notes, left on a table. Which gate do they think it is? Spot the slip."
   },
   {
    "id": "mail-m-courier-tue",
-   "sender": "Mrs. Pell",
+   "sender": "Mrs. Yarrow",
    "subject": "Before five: gift box",
    "body": "The gift for the sister city is in the tower cabinet. The afternoon post shuts at five."
   },
@@ -576,7 +576,7 @@
   },
   {
    "id": "mail-m-proof",
-   "sender": "Quill",
+   "sender": "Tally",
    "subject": "Proof the Statement",
    "body": "The press statement must say nothing, spelled correctly."
   },
@@ -600,13 +600,13 @@
   },
   {
    "id": "mail-m-courier-wed",
-   "sender": "Quill",
+   "sender": "Tally",
    "subject": "Before five: embargo form",
    "body": "The embargo form is on the roof. The paper signs at five or prints what it has."
   },
   {
    "id": "mail-press-line",
-   "sender": "Quill",
+   "sender": "Tally",
    "subject": "Press Line, 14:00",
    "body": "Gate hall at two. We agree what we say to the press, and then we say only that."
   },
@@ -666,7 +666,7 @@
   },
   {
    "id": "mail-m-announce",
-   "sender": "Quill",
+   "sender": "Tally",
    "subject": "The Announcement",
    "body": "After wheels up, the announcement. Proofread it. It must not name a gate."
   },
@@ -678,13 +678,13 @@
   },
   {
    "id": "mail-m-family",
-   "sender": "Mrs. Pell",
+   "sender": "Mrs. Yarrow",
    "subject": "Walk as Family",
    "body": "Bring the basket from the gate hall. A family with a basket is invisible."
   },
   {
    "id": "mail-m-feed",
-   "sender": "Quill",
+   "sender": "Tally",
    "subject": "Feed Them",
    "body": "One last round for the reporters. Make it long."
   },
@@ -831,7 +831,7 @@
      "text": "City hall is now on the line. Or a taxi. One of them."
     },
     {
-     "speaker": "Quill",
+     "speaker": "Tally",
      "text": "City hall asks for one pad kept free for emergencies, or they will count our receipts."
     },
     {
@@ -891,7 +891,7 @@
    "title": "First Claims",
    "dialogue": [
     {
-     "speaker": "Quill",
+     "speaker": "Tally",
      "text": "Claim one, a cello. Claim two, a dress. Claim three, a robot."
     },
     {
@@ -899,7 +899,7 @@
      "text": "The cello tag says Gate B. The dress is in the cold, somewhere."
     },
     {
-     "speaker": "Mrs. Pell",
+     "speaker": "Mrs. Yarrow",
      "text": "That cello is my neighbor's. Mind the neck."
     },
     {
@@ -923,7 +923,7 @@
    "title": "Claims Review",
    "dialogue": [
     {
-     "speaker": "Quill",
+     "speaker": "Tally",
      "text": "The cello rode belt two on Sunday night."
     },
     {
@@ -991,7 +991,7 @@
      "text": "One seat and one belt on Friday's last flight. Three items."
     },
     {
-     "speaker": "Quill",
+     "speaker": "Tally",
      "text": "The insurer covers instruments above garments."
     },
     {
@@ -1019,7 +1019,7 @@
    "title": "Debrief",
    "dialogue": [
     {
-     "speaker": "Quill",
+     "speaker": "Tally",
      "text": "Three claims. All dated. One has jam on it."
     },
     {
@@ -1087,7 +1087,7 @@
      "text": "Three decoy passes, printed today."
     },
     {
-     "speaker": "Quill",
+     "speaker": "Tally",
      "text": "The boards will show Gate A. The real one is the deck."
     },
     {
@@ -1115,7 +1115,7 @@
    "title": "Press Line",
    "dialogue": [
     {
-     "speaker": "Quill",
+     "speaker": "Tally",
      "text": "The press asked which gate. We cannot lie and need not answer."
     },
     {
@@ -1151,7 +1151,7 @@
      "text": "The reporters know it is a pad, not a gate."
     },
     {
-     "speaker": "Quill",
+     "speaker": "Tally",
      "text": "The leak is a bag tag with a crest on it."
     },
     {

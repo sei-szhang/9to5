@@ -96,6 +96,7 @@ describe("focused test presets (round-3c)", () => {
       "preset/capeside",
       "preset/little-museum",
       "preset/millwheel-bakery",
+      "preset/skyport-nine",
       "preset/topple-and-co",
       "preset/two-names",
     ]);
@@ -105,7 +106,7 @@ describe("focused test presets (round-3c)", () => {
       "preset/sports-1",
       "preset/video-game-trivia",
     ]);
-    expect(filterRows(rows, "tutorial")).toHaveLength(rows.length - 10);
+    expect(filterRows(rows, "tutorial")).toHaveLength(rows.length - 11);
     expect(pickRandomPlay(filterRows(rows, "user"))).toBeUndefined();
     const ids = new Set<string>();
     for (let i = 0; i < 40; i += 1) {

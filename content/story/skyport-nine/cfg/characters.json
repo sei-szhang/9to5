@@ -59,9 +59,9 @@
    }
   },
   {
-   "id": "juno",
-   "firstName": "Juno",
-   "lastName": "Vale",
+   "id": "nika",
+   "firstName": "Nika",
+   "lastName": "Ferro",
    "person": {
     "height": "short",
     "size": "medium",
@@ -164,7 +164,7 @@
   "vibe": {
    "10": [
     "Bo gave me a nickname. A nice one.",
-    "Mrs. Pell said good morning."
+    "Mrs. Yarrow said good morning."
    ],
    "25": [
     "Someone brought me soup."
@@ -197,7 +197,7 @@
     "I enjoy a clean queue."
    ],
    "25": [
-    "Quill smiled. Small, but real."
+    "Tally smiled. Small, but real."
    ],
    "50": [
     "The manifests match themselves around me."

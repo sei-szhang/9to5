@@ -41,6 +41,7 @@ describe("world summaries (SCR-036, SCR-042)", () => {
       "preset/full-world-test",
       "preset/little-museum",
       "preset/millwheel-bakery",
+      "preset/skyport-nine",
       "preset/sports-1",
       "preset/topple-and-co",
       "preset/tutorial-challenge",

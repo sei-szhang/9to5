@@ -10,7 +10,7 @@ import { Playtest } from "../helpers/playtest";
 
 const DIR = "content/story/skyport-nine/";
 const SCENARIOS = ["festival-rush", "lost-luggage", "mayors-flight"] as const;
-const CHARACTERS = ["ari", "mika", "juno", "rafi"];
+const CHARACTERS = ["ari", "mika", "nika", "rafi"];
 const ALL_DAYS = [true, true, true, true, true];
 const perfect = PLAYERS.find((p) => p.id === "perfect")!;
 /** A perk set that reaches every five o'clock courier of the hard week. */
@@ -112,9 +112,12 @@ describe("Skyport Nine's building", () => {
     }
   });
 
-  it.each(["charging-bay", "belt-planner", "lounge-snacks", "manifest-terminal"])("has a game at the %s", (id) => {
-    const g = new Playtest(skyport("lost-luggage"));
-    expect(g.walkToPickup(id)).toBe(true);
-    expect(g.useObject(id)).toBeDefined();
-  });
+  it.each(["charging-bay", "belt-planner", "lounge-snacks", "manifest-terminal"])(
+    "has a game at the %s",
+    (id) => {
+      const g = new Playtest(skyport("lost-luggage"));
+      expect(g.walkToPickup(id)).toBe(true);
+      expect(g.useObject(id)).toBeDefined();
+    },
+  );
 });

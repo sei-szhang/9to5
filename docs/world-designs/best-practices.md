@@ -439,3 +439,19 @@ A tower of five floors with a lift, one of them round (`tools/worlds/capeside/ge
   Last, run the perfect player alone with `--seeds 12`: one Reputation point or one social point too
   many shows only on some seeds. Social goals cannot exceed what the worst seed can reach, because
   each person awards a social test at most three times a week.
+
+### Skyport Nine
+
+Four floors of angled rooms, one of them a ring, all three weeks extreme
+(`tools/worlds/skyport-nine/geometry.mjs`).
+
+- **A stair room of type `stair` gets solid treads**, and a player who arrives by a connector that
+  stands on them cannot walk away. Where the lift and stair are not exactly as the kit draws them,
+  type the stair room `lobby`.
+- **Type angled or bent passages `lobby`, not `corridor`.** A short diagonal corridor measures
+  narrow and the game enlarges the whole plan, which moves every distance and picture.
+- **A large building makes morning meetings impossible.** Start them at 11:00 or later.
+- **Check every courier with the perks on.** Back to Work and Room Hop reach some pickup and person
+  pairs and not others. Swap the pair, not the perks.
+- **Set social goals from the worst of 25 seeds, not a few.** With three or four sources of a
+  capital, one seed in a hundred stays near zero. Read each day's lowest value before choosing.

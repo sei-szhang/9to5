@@ -64,7 +64,7 @@
     },
     {
      "id": "c",
-     "text": "Quill's"
+     "text": "Tally's"
     },
     {
      "id": "d",
@@ -231,7 +231,7 @@
     }
    ],
    "correctChoiceId": "e",
-   "explanation": "Quill said one pad kept free."
+   "explanation": "Tally said one pad kept free."
   },
   {
    "id": "city-link-quiz-q2",
@@ -262,7 +262,7 @@
     }
    ],
    "correctChoiceId": "d",
-   "explanation": "Quill said city hall would count receipts."
+   "explanation": "Tally said city hall would count receipts."
   },
   {
    "id": "stand-down-quiz-q1",
@@ -320,7 +320,7 @@
     },
     {
      "id": "e",
-     "text": "Mrs. Pell"
+     "text": "Mrs. Yarrow"
     }
    ],
    "correctChoiceId": "d",
@@ -603,7 +603,7 @@
     }
    ],
    "correctChoiceId": "d",
-   "explanation": "Quill said instruments."
+   "explanation": "Tally said instruments."
   },
   {
    "id": "liability-quiz-q2",
@@ -665,7 +665,7 @@
     }
    ],
    "correctChoiceId": "c",
-   "explanation": "Quill said jam."
+   "explanation": "Tally said jam."
   },
   {
    "id": "debrief-quiz-q2",
@@ -789,7 +789,7 @@
     }
    ],
    "correctChoiceId": "a",
-   "explanation": "Quill said Gate A."
+   "explanation": "Tally said Gate A."
   },
   {
    "id": "protocol-quiz-q2",
@@ -913,7 +913,7 @@
     }
    ],
    "correctChoiceId": "d",
-   "explanation": "Quill said a bag tag with a crest."
+   "explanation": "Tally said a bag tag with a crest."
   },
   {
    "id": "change-plan-quiz-q2",

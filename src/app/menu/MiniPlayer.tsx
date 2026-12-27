@@ -5,11 +5,13 @@ import type { AppServices } from "../composition-root";
 import { menuPlayer, TRACKS } from "./menu-player";
 import { off } from "../../ui";
 
-const ICONS = {
+/** The keys of the game's music players, as SVG paths. */
+export const ICONS = {
   previous: "M7 6h2v12H7zM19 6v12l-9-6z",
   play: "M8 5v14l11-7z",
   pause: "M7 5h4v14H7zM13 5h4v14h-4z",
   next: "M15 6h2v12h-2zM5 6l9 6-9 6z",
+  stop: "M7 7h10v10H7z",
   repeat: "M7 7h10v3l4-4-4-4v3H5v6h2zM17 17H7v-3l-4 4 4 4v-3h12v-6h-2z",
   shuffle:
     "M14 4l2 2-3 3 1.4 1.4 3-3L20 10V4zM4 5.4 5.4 4l13 13 2.1-2.1V20h-5.1l2-2zM4 18.6l4.6-4.6 1.4 1.4L5.4 20z",

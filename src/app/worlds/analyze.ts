@@ -1,3 +1,4 @@
+import type { StyleId } from "../../core";
 import { dayCount } from "../../workweek";
 import {
   CHARACTERS_FORMAT,
@@ -6,6 +7,7 @@ import {
   readPackage,
   type WorldPackage,
   scenarioLabel,
+  DIFFICULTIES,
 } from "../../workweek";
 import { checkJson } from "../plans/JsonEditor";
 import { FORMATS } from "./formats";
@@ -144,6 +146,10 @@ export interface WorldSummary {
   readonly hasSetup: boolean;
   /** The scenarios of the `.world` (id and job title), in file order. */
   readonly scenarios: readonly { readonly id: string; readonly name: string }[];
+  /** The ratings of its scenarios added up (easy 1 to extreme 4); 0 when none is rated. */
+  readonly difficulty: number;
+  /** The rendering style the world is made in, when it names one. */
+  readonly style?: StyleId;
   /** Ids of the things to find in any scenario (SCR-1071). */
   readonly collectibles: readonly string[];
   /** The characters of the `.world` (id and name), in file order. */
@@ -369,6 +375,16 @@ function packageInfo(
   return { pkg: read?.pkg, meta: metaRead.meta, problems };
 }
 
+const styleOf = (pkg: WorldPackage | undefined): { style?: StyleId } =>
+  pkg?.style ? { style: pkg.style } : {};
+
+function totalDifficulty(pkg: WorldPackage | undefined): number {
+  const ranks = pkg?.scenarios.map((v) =>
+    v.difficulty ? DIFFICULTIES.indexOf(v.difficulty) + 1 : 0,
+  );
+  return ranks?.reduce((sum, rank) => sum + rank, 0) ?? 0;
+}
+
 /** The ids of everything to find, read leniently: a broken file counts for nothing. */
 function collectibleIds(
   pkg: WorldPackage | undefined,
@@ -423,6 +439,8 @@ export function summarizeWorld(args: {
     ...building,
     hasSetup: (pkg?.scenarios.length ?? 0) > 0,
     scenarios: pkg?.scenarios.map((v) => ({ id: v.id, name: scenarioLabel(v) })) ?? [],
+    difficulty: totalDifficulty(pkg),
+    ...styleOf(pkg),
     characters: pkg?.characters.map((a) => ({ id: a.id, name: a.name })) ?? [],
     collectibles: collectibleIds(pkg, files),
     elements,

@@ -77,6 +77,6 @@ export * from "./help";
 export * from "./questions";
 export { Walkers, WALK_CONFIG, type NpcPose } from "./walking";
 export * from "./objectives";
-export { type StartValues } from "./objective-schema";
+export { DIFFICULTIES, type StartValues } from "./objective-schema";
 export * from "./marks";
 export * from "./personality";

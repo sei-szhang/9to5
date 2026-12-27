@@ -10,6 +10,16 @@ const JUNIPER = "Juniper Hart";
 const SADE = "Sade Umber";
 const KIT = "Kit Solberg";
 
+// The five o'clock courier: one errand a day that arrives at 16:38, too far to walk in time. Taking
+// them all needs perks, so 100 % Completion on this week does too. Nothing else depends on them.
+const courier = (id, title, from, to, item, sender, body) =>
+  fetch(id, title, from, to, item, {
+    pp: 20,
+    sentAt: "16:38",
+    desc: "The courier leaves at five. Fetch it and get it there first.",
+    mail: mail(sender, `Before five: ${item.toLowerCase()}`, body),
+  });
+
 export const S3 = {
   id: "one-year-on",
   title: "Office Lead",
@@ -173,6 +183,15 @@ export const S3 = {
         ),
       ],
       optional: [
+        courier(
+          "y-courier-mon",
+          "The Stamped Permit",
+          "lo-cabinet",
+          "odunsi",
+          "Stamped permit",
+          PASCAL,
+          "The stamped permit is in Larkin's cabinet. Odunsi must have it before the courier goes at five.",
+        ),
         talk("y-plant-water", "Water the Plant", "ambrose", {
           desc: "Ambrose's plant is dying. Remind Ambrose, gently.",
           mail: mail(
@@ -298,6 +317,15 @@ export const S3 = {
         }),
       ],
       optional: [
+        courier(
+          "y-courier-tue",
+          "The Sample Tile",
+          "lk-shelf",
+          "odunsi",
+          "Sample tile",
+          JUNIPER,
+          "Councillor Ashby wants the tile sample. It is on our kitchen shelf. Odunsi packs the parcel at five.",
+        ),
         game("y-printer", "Fix the Printer", "copier-jam", {
           desc: "The shared printer has jammed again, on both studios' paper.",
           mail: mail(AMBROSE, "The printer", "It has chosen today."),
@@ -403,6 +431,15 @@ export const S3 = {
         }),
       ],
       optional: [
+        courier(
+          "y-courier-wed",
+          "The Signed Page",
+          "oo-shelf",
+          "larkin",
+          "Signed page",
+          ODUNSI,
+          "I have signed. The page is on my shelf. Larkin must countersign before five or it waits a week.",
+        ),
         talk("y-advice", "Kit's Advice", "kit", {
           desc: "Ask Kit what Kit would do.",
           mail: mail(KIT, "If you want it", "I have advice. It is short and you may ignore it."),
@@ -531,6 +568,15 @@ export const S3 = {
         }),
       ],
       optional: [
+        courier(
+          "y-courier-thu",
+          "The Window Schedule",
+          "lo-cabinet",
+          "ren",
+          "Window schedule",
+          SADE,
+          "The window schedule was filed with Larkin's treasures. Ren sends the set at five.",
+        ),
         game("y-dinner", "Dinner Order", "coffee-run", {
           giver: "juniper",
           desc: "A late night. Get the order right for both sides.",
@@ -682,6 +728,15 @@ export const S3 = {
         ),
       ],
       optional: [
+        courier(
+          "y-courier-fri",
+          "The Last Envelope",
+          "ok-shelf-2",
+          "larkin",
+          "Last envelope",
+          AMBROSE,
+          "There is one envelope left on the Odunsi kitchen shelf. Larkin signs it before five. Run.",
+        ),
         fetch("y-cake", "Cake", "lk-shelf", "juniper", "Cake", {
           giver: "juniper",
           desc: "The cake is on Larkin's kitchen shelf. Carry it level.",

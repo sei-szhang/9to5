@@ -55,12 +55,12 @@
       },
       {
        "kind": "reputation",
-       "min": 46
+       "min": 44
       },
       {
        "kind": "social",
        "axis": "vibe",
-       "min": 6
+       "min": 5
       }
      ],
      "pick": 2,
@@ -90,12 +90,12 @@
       },
       {
        "kind": "reputation",
-       "min": 50
+       "min": 48
       },
       {
        "kind": "social",
        "axis": "vibe",
-       "min": 10
+       "min": 9
       }
      ],
      "pick": 2,
@@ -125,12 +125,12 @@
       },
       {
        "kind": "reputation",
-       "min": 54
+       "min": 52
       },
       {
        "kind": "social",
        "axis": "vibe",
-       "min": 14
+       "min": 13
       }
      ],
      "pick": 2,
@@ -160,12 +160,12 @@
       },
       {
        "kind": "reputation",
-       "min": 54
+       "min": 52
       },
       {
        "kind": "social",
        "axis": "vibe",
-       "min": 15
+       "min": 14
       },
       {
        "kind": "task",

@@ -902,6 +902,21 @@
        ]
       },
       {
+       "id": "mon-mail-y-courier-mon",
+       "emailId": "mail-y-courier-mon",
+       "at": "16:38",
+       "offers": [
+        {
+         "id": "mon-y-courier-mon",
+         "taskId": "y-courier-mon",
+         "deadline": {
+          "day": "mon",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
        "id": "mon-mail-y-plant-water",
        "emailId": "mail-y-plant-water",
        "at": "09:00",
@@ -998,6 +1013,21 @@
        ]
       },
       {
+       "id": "tue-mail-y-courier-tue",
+       "emailId": "mail-y-courier-tue",
+       "at": "16:38",
+       "offers": [
+        {
+         "id": "tue-y-courier-tue",
+         "taskId": "y-courier-tue",
+         "deadline": {
+          "day": "tue",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
        "id": "tue-mail-y-printer",
        "emailId": "mail-y-printer",
        "at": "09:00",
@@ -1086,6 +1116,21 @@
         {
          "id": "wed-y-rework",
          "taskId": "y-rework",
+         "deadline": {
+          "day": "wed",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "wed-mail-y-courier-wed",
+       "emailId": "mail-y-courier-wed",
+       "at": "16:38",
+       "offers": [
+        {
+         "id": "wed-y-courier-wed",
+         "taskId": "y-courier-wed",
          "deadline": {
           "day": "wed",
           "at": "17:00"
@@ -1220,6 +1265,21 @@
        ]
       },
       {
+       "id": "thu-mail-y-courier-thu",
+       "emailId": "mail-y-courier-thu",
+       "at": "16:38",
+       "offers": [
+        {
+         "id": "thu-y-courier-thu",
+         "taskId": "y-courier-thu",
+         "deadline": {
+          "day": "thu",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
        "id": "thu-mail-y-ask",
        "emailId": "mail-y-ask",
        "at": "09:00",
@@ -1308,6 +1368,21 @@
         {
          "id": "fri-y-answer",
          "taskId": "y-answer",
+         "deadline": {
+          "day": "fri",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "fri-mail-y-courier-fri",
+       "emailId": "mail-y-courier-fri",
+       "at": "16:38",
+       "offers": [
+        {
+         "id": "fri-y-courier-fri",
+         "taskId": "y-courier-fri",
          "deadline": {
           "day": "fri",
           "at": "17:00"

@@ -361,7 +361,11 @@ export function buildWorld(name, world) {
       description: desc,
       difficulty: t.difficulty ?? difficulty,
       activity,
-      reward: { ep: EP[kind] + (t.difficulty === "hard" ? 1 : 0), ppMin: 0, ppMax: PP[kind] },
+      reward: {
+        ep: EP[kind] + (t.difficulty === "hard" ? 1 : 0),
+        ppMin: 0,
+        ppMax: t.pp ?? PP[kind],
+      },
       ...(epicId ? { epicId } : {}),
       ...(t.at ? { placeKey: t.at } : {}),
       ...(t.requires ? { requires: t.requires } : {}),

@@ -1,7 +1,8 @@
 /** Two Names on the Door (docs/world-designs/story/two-names.md): all three weeks, played. */
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { loadPackage, type World } from "../../src/workweek";
+import { SIM_CONFIG } from "../../src/sim/config";
+import { loadPackage, maxPp, type PerkId, type World } from "../../src/workweek";
 import { PLAYERS } from "../../tools/difficulty/players";
 import { playWeek } from "../../tools/difficulty/week";
 import { autoPlay } from "../helpers/autoplay";
@@ -12,6 +13,13 @@ const SCENARIOS = ["two-kitchens", "first-project", "one-year-on"] as const;
 const CHARACTERS = ["noa", "priya", "marek", "dee"];
 const ALL_DAYS = [true, true, true, true, true];
 const perfect = PLAYERS.find((p) => p.id === "perfect")!;
+/** A perk set that reaches every five o'clock courier of the hard week. */
+const COURIER_PERKS: readonly PerkId[] = ["brisk-walk", "back-to-work", "room-hop"];
+
+const withPerks = (world: World, perks: readonly PerkId[]): World => ({
+  ...world,
+  scenario: { ...world.scenario!, perks },
+});
 
 function twoNames(scenarioId: string, characterId = "noa"): World {
   const load = loadPackage(
@@ -49,10 +57,50 @@ describe.each(SCENARIOS)("Two Names on the Door, %s", (scenario) => {
   });
 
   it("has time for every task and meeting in the week", () => {
-    const world = twoNames(scenario);
+    const hard = scenario === "one-year-on";
+    const world = withPerks(twoNames(scenario), hard ? COURIER_PERKS : []);
     const week = playWeek(world, 7, perfect, true);
     expect(week.days.map((d) => d.passed)).toEqual(ALL_DAYS);
-    expect(week.days.reduce((sum, d) => sum + d.tasks, 0)).toBe(offered(world));
+    expect(week.total).toBeGreaterThanOrEqual(maxPp(world.files, world.scenario!));
+    if (!hard) expect(week.days.reduce((sum, d) => sum + d.tasks, 0)).toBe(offered(world));
+  });
+});
+
+describe("Two Names on the Door's five o'clock couriers", () => {
+  it("need perks for all of the hard week", () => {
+    const world = twoNames("one-year-on");
+    const week = playWeek(world, 7, perfect, true);
+    expect(week.days.map((d) => d.passed)).toEqual(ALL_DAYS);
+    expect(week.total).toBeLessThan(maxPp(world.files, world.scenario!));
+  });
+
+  // Without perks, not even a player who runs and is already at the drafting table makes it.
+  it("are each too far to run in the time there is", () => {
+    const g = new Playtest(twoNames("one-year-on"));
+    const { files } = g.run;
+    const couriers = files.playerSchedule.days.flatMap((d) =>
+      d.emails.filter((e) => e.offers?.some((o) => o.taskId.startsWith("y-courier-"))),
+    );
+    expect(couriers).toHaveLength(5);
+    for (const mail of couriers) {
+      const task = files.taskBank.tasks.find((t) => t.id === mail.offers![0]!.taskId)!;
+      if (task.activity.type !== "fetch") throw new Error(task.id);
+      const { pickupKey, recipientKey } = task.activity;
+      const item = g.scene.pickups.find((x) => x.id === pickupKey)!;
+      const person = g.scene.spots.find((x) => x.id === `${recipientKey}-at-work`)!;
+      const at = (position: typeof item.position): void => {
+        g.sim.respawn({ ...g.scene.spawn, position });
+      };
+      at(g.scene.spawn.position);
+      const there = g.distanceTo(item.position);
+      at(item.position);
+      const back = g.distanceTo(person.approach);
+      // Game minutes from the mail to 17:00, at 6 real minutes to the 480 minute day.
+      const [hours, minutes] = mail.at.split(":").map(Number);
+      const seconds = (17 * 60 - (hours! * 60 + minutes!)) * ((6 * 60) / 480);
+      // A few meters less than the way: both ends can be used from a short distance.
+      expect(there + back - 5, task.id).toBeGreaterThan(seconds * SIM_CONFIG.hurrySpeed);
+    }
   });
 });
 

@@ -67,16 +67,16 @@ floors only draw what is near the view.
 
 ## Motion, effects and portraits
 
-| Style      | Walk                                       | In the air                        | Portrait                        |
-| ---------- | ------------------------------------------ | --------------------------------- | ------------------------------- |
-| Lifelike   | Short swings with bending knees and elbows | Dust motes                        | Small head, soft shade, no line |
-| Comic      | Big bouncy swings with squash              | Dust puffs                        | Thick ink, hard shade, dots     |
-| Pixel      | Two hops in four frames                    | Square dust                       | The sprite's head and shoulders |
-| Storybook  | A floating glide                           | Sparks around and behind; flicker | Pointed hat and robe            |
-| Sketch     | Redrawn eight times a second               | Scribbled loops                   | Pencil, hatching, a second line |
-| Noir       | Long slow strides, head down               | Falling dust and smoke            | Fedora, blind light, red tie    |
-| Papercraft | The card rocks from corner to corner       | Falling scraps                    | Cut paper sheets                |
-| Cyber      | A leaning skate                            | Rising bits and a neon trail      | Neon rim and visor              |
+| Style      | Walk                                       | In the air                        | Portrait                          |
+| ---------- | ------------------------------------------ | --------------------------------- | --------------------------------- |
+| Lifelike   | Short swings with bending knees and elbows | Dust motes                        | Large head, soft light, fine line |
+| Comic      | Big bouncy swings with squash              | Dust puffs                        | Thick ink, hard shade, dots       |
+| Pixel      | Two hops in four frames                    | Square dust                       | The sprite's head and shoulders   |
+| Storybook  | A floating glide                           | Sparks around and behind; flicker | Pointed hat and robe              |
+| Sketch     | Redrawn eight times a second               | Scribbled loops                   | Pencil, hatching, a second line   |
+| Noir       | Long slow strides, head down               | Falling dust and smoke            | Fedora, blind light, red tie      |
+| Papercraft | The card rocks from corner to corner       | Falling scraps                    | Cut paper sheets                  |
+| Cyber      | A leaning skate                            | Rising bits and a neon trail      | Neon rim and visor                |
 
 The walk is `gait.ts` (the same walk phase, played differently; nobody moves faster), particles are
 a fixed pool of 48 sprites in `effects.ts`, and portraits are `game/StyledPortrait.tsx`. Particles

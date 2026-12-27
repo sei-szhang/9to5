@@ -11,7 +11,7 @@ export const S2 = {
   difficulty: "hard",
   gameDifficulty: "medium",
   objectDifficulty: ["medium", "medium", "hard", "hard"],
-  helpCooldownHours: 6,
+  helpCooldownHours: 4,
   minReputation: 20,
   start: { reputation: 30 },
   intro: {
@@ -577,8 +577,8 @@ export const S2 = {
       goals: [
         { kind: "pp", min: 55 },
         { kind: "reputation", min: 42 },
-        { kind: "social", axis: "vibe", min: 12 },
-        { kind: "social", axis: "power", min: 12 },
+        { kind: "social", axis: "vibe", min: 13 },
+        { kind: "social", axis: "power", min: 13 },
         { kind: "task", taskId: "b-call" },
       ],
       pick: 4,

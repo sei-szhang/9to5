@@ -1,0 +1,184 @@
+# The Little Museum: world design
+
+- **Status:** design approved by the human on 2026-12-27. **Not built.**
+- **World folder:** `content/story/little-museum/`. **Style:** `"style": "papercraft"`. **Days:** `"days": 5` (Monday to Friday).
+- **Difficulty:** Easy, Medium, Medium.
+- **Shared rules:** [Story worlds](story-worlds.md): points, objectives, targets, perks and how to build. They are not repeated here.
+
+## The idea
+
+A town museum opens a new exhibition on Friday. Half the crates are unopened, the floor plan has coffee on it and somebody has shuffled the labels. You carry things to where they belong and learn what they are on the way.
+
+**Tone:** quiet, curious and fond, like a pop-up book. Jokes are about objects with grand histories and small ones.
+
+## Characters
+
+| Character    | Looks                            | `adjust`            |
+| ------------ | -------------------------------- | ------------------- |
+| Alex Marlow  | medium, brown bob, teal cardigan | none                |
+| Sunny Okafor | short, shaved head, yellow shirt | vibe +10, skill -5  |
+| Ingrid Sole  | tall, grey plait, navy smock     | skill +10, power -5 |
+| Theo Quill   | slim, round face, burgundy vest  | rules +10, vibe -5  |
+
+## People
+
+The names below are the ones the tables use. All are invented.
+
+| Name      | Type     | Job             | Where        | What they care about            |
+| --------- | -------- | --------------- | ------------ | ------------------------------- |
+| Dr. Amsel | Keeper   | Director        | Office       | The catalogue matching the room |
+| Bruno     | Expert   | Restorer        | Workshop     | Glue that can be undone         |
+| Celeste   | Champion | Fundraiser      | Cafe         | The donors arriving happy       |
+| Dov       | Host     | Night guard     | Front desk   | Knowing every story             |
+| Eira      | Auditor  | Registrar       | Loading dock | Signatures on loan forms        |
+| Fitch     | Driver   | Exhibit builder | Great hall   | Nails in before noon            |
+| Gilly     | Regular  | Volunteer guide | Sea gallery  | Her favorite fish               |
+
+## Building
+
+One floor with no corridor: galleries open into each other, so the way to the far room runs through the exhibits. Plan coordinates: x to the right, y downwards, from the top left corner. Stairs and lift sit at the same place on every floor they serve. Corridors are 3 m wide where there are any, so that the game does not enlarge the plan.
+
+### The museum floor
+
+A rectangle of rooms in two rows. Doors between galleries are wide double doors.
+
+Footprint 34 × 14 m.
+
+| Room          | x, y (m) | Width × depth (m) | Door to       | For                     |
+| ------------- | -------- | ----------------- | ------------- | ----------------------- |
+| Front desk    | 0, 7     | 5 × 7             |               | Start desk and entrance |
+| Cafe          | 0, 0     | 5 × 7             | Front desk    | Tables and the donors   |
+| Dinosaur hall | 5, 7     | 10 × 7            | Front desk    | The skeleton            |
+| Clock room    | 5, 0     | 7 × 7             | Dinosaur hall | Ticking                 |
+| Sea gallery   | 12, 0    | 8 × 7             | Clock room    | A whale jaw and fish    |
+| Great hall    | 15, 7    | 11 × 7            | Dinosaur hall | Friday's exhibition     |
+| Workshop      | 20, 0    | 7 × 7             | Great hall    | Restoring               |
+| Office        | 27, 0    | 7 × 7             | Workshop      | Mail and records        |
+| Loading dock  | 26, 7    | 8 × 7             | Great hall    | Crates arrive           |
+
+## Things to find and play
+
+- **Collectibles, "The ticket stubs":** eight stubs from past openings: 1911 moon rock, the two-headed spoon, the year of the flood, the first whale, the clock week, the cancelled mummy, the school choir night, the very first one. One to a room, spread over every floor.
+- **Pictures with a clue:** an old photograph of the great hall with the disputed vase in it, a visitor's crayon drawing of the skeleton with one bone too many, and the director's family tree.
+- **Objects with games:** the label press (Spot the Typo, Office); the crate puzzle (Calendar Tetris, Loading dock); the cabinet of small drawers (Meeting Memory, Clock room); the lighting board (Cable Connect, Great hall).
+- **Minigame words:** Calendar Tetris is "Hang the wall", Spot the Typo "Read the label", Meeting Memory "Which drawer".
+
+## Scenario 1: The Dinosaur Room (Easy)
+
+The town's one dinosaur arrived in eleven crates and no instructions.
+
+- **Role:** Junior curator. **Open** from the start.
+- **Start:** Reputation 45, minimum Reputation 0, Help every 4 hours.
+
+| Day                   | Main tasks                                                                                                      | Meeting                                                 | Optional                                                                                                                                                                 | Opens      | To pass the day                            |
+| --------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | ------------------------------------------ |
+| **Mon: Bones**        | Meet Dov (talk)<br>Carry the skull (fetch)<br>Carry the left leg (fetch, Eira)<br>What a plaque is for (quiz)   |                                                         | Coffee for Fitch (fetch, Fitch)<br>Dust the whale (talk, Gilly)<br>Borrow the torch (fetch, Dov) [Night Rounds]                                                          | Workshop   | 8 PP; bonus 19 PP                          |
+| **Tue: More bones**   | Ribs to the hall (fetch, Fitch)<br>The tail in order (fetch, Eira)<br>Read the dig diary (quiz, Bruno)          |                                                         | Sort donor letters (Inbox Sort, Celeste)<br>Wind the big clock (talk)<br>Find the old pledge (fetch) [The Donor]                                                         | Clock room | 7 PP; bonus 16 PP                          |
+| **Wed: The odd bone** | Show Bruno the extra bone (fetch)<br>Whose bone is it (quiz, Dr. Amsel)<br>Find the field notes (fetch)         |                                                         | Glue the crest (Stapler Timing, Bruno)<br>Count school bookings (Spreadsheet Sum)<br>Walk the galleries (talk) [Night Rounds]<br>Fetch the brush (fetch) [Small Repairs] |            | 7 PP; bonus 16 PP                          |
+| **Thu: It stands**    | Hang the last rib (fetch, Fitch)<br>The name plaque (quiz, Dr. Amsel)<br>Light the hall (Cable Connect)         | Naming the dinosaur, 14:00, Great hall, Celeste invites | Cafe cake (fetch)<br>Fish facts (quiz, Gilly)<br>Write the thank you (Spot the Typo) [The Donor]<br>Mend the fern fossil (Mini Sudoku) [Small Repairs]                   |            | 13 PP; bonus 29 PP                         |
+| **Fri: Opening**      | Seat the director (talk)<br>The last bone (fetch, Bruno)<br>Tell the story (quiz, Dov)<br>Open the doors (talk) |                                                         | Guide the choir (talk, Gilly)<br>The sound in the sea room (quiz) [Night Rounds]<br>Deliver it (fetch) [The Donor]<br>Put it back (fetch) [Small Repairs]                |            | 8 PP, finish “Open the doors”; bonus 18 PP |
+
+**Paths** (each an epic of three steps; the marker in the table says which): Night Rounds, with Dov; The Donor, with Celeste; Small Repairs, with Bruno.
+
+**The choice and the endings.** On Thursday the town votes on the dinosaur's name.
+
+| Headline           | When                     | EP / PP multiplier |
+| ------------------ | ------------------------ | ------------------ |
+| Everybody Meet Dot | took the children's name | 1.0 / 1.2          |
+| Professor Longneck | took the scholars' name  | 1.2 / 1.0          |
+| The Dinosaur       | no vote                  | 1.0 / 1.0          |
+
+## Scenario 2: The Borrowed Collection (Medium)
+
+Five museums are lending their treasures, each with its own delivery hour and its own forms.
+
+- **Role:** Registrar for the week. **Opens** after “The Dinosaur Room” is passed.
+- **Start:** Reputation 40, minimum Reputation 10, Help every 4 hours. Social goals use **rules** and **skill**.
+
+| Day                          | Main tasks                                                                                                                                                | Meeting                                                   | Optional                                                                                                                                                                                                       | Opens        | To pass the day                                                              |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | ---------------------------------------------------------------------------- |
+| **Mon: Forms**               | The loan mail (Inbox Sort)<br>Meet the first van (fetch)<br>Condition check (quiz, Bruno)<br>Silver to the case (fetch)                                   |                                                           | Tea at the dock (Coffee Run)<br>Which crate is which (Meeting Memory)<br>Collect the slips (fetch, Eira) [Chain of Custody]<br>Count the chairs (Spreadsheet Sum, Fitch) [The Cafe]                            | Loading dock | 15 PP; bonus 24 PP                                                           |
+| **Tue: Deliveries**          | Clock to the clock room (fetch, Eira)<br>Check the seals (Spot the Typo)<br>Fit the van times (Calendar Tetris, Dr. Amsel)<br>What may not get sun (quiz) |                                                           | Calm the lender (talk, Celeste)<br>Hear the complaint (talk) [The Jealous Lender]                                                                                                                              |              | 17 PP, one of Reputation 42 or rules 4; bonus 27 PP                          |
+| **Wed: A missing signature** | Trace the form (fetch)<br>Ask who signed (talk, Dov)<br>Loan rules (quiz, Eira)<br>Rehang case four (fetch, Fitch)                                        |                                                           | Polish the mount (Stapler Timing)<br>Count the insurance (Spreadsheet Sum)<br>Put them in order (Mini Sudoku) [Chain of Custody]<br>Check the windows (talk) [Night Shift]<br>Carry the urn (fetch) [The Cafe] |              | 12 PP, one of Reputation 45 or rules 8; bonus 19 PP                          |
+| **Thu: Inspection**          | Walk the lender round (talk, Celeste)<br>The cracked frame (fetch, Bruno)<br>Answer the inspector (quiz)                                                  | Lenders' inspection, 11:00, Great hall, Dr. Amsel invites | Light levels (Cable Connect)<br>Gilly's list (Meeting Memory, Gilly)<br>Find the better spot (quiz) [The Jealous Lender]<br>Reset the alarm (Cable Connect) [Night Shift]                                      |              | 15 PP, one of Reputation 48 or rules 12; bonus 24 PP                         |
+| **Fri: Opening**             | Last case in (fetch, Fitch)<br>The catalogue proof (Spot the Typo, Dr. Amsel)<br>Lock and sign (talk)                                                     |                                                           | Thank the drivers (fetch, Eira)<br>File them (fetch) [Chain of Custody]<br>Move the case (fetch) [The Jealous Lender]<br>Log it (Spot the Typo) [Night Shift]<br>Serve the lender (Coffee Run) [The Cafe]      |              | 10 PP, one of Reputation 50 or rules 15, finish “Lock and sign”; bonus 16 PP |
+
+**Paths** (each an epic of three steps; the marker in the table says which): Chain of Custody, with Eira; The Jealous Lender, with Celeste; Night Shift, with Dov; The Cafe, with Fitch.
+
+**The choice and the endings.** On Thursday you choose what hangs in the center of the hall.
+
+| Headline                | When                    | EP / PP multiplier |
+| ----------------------- | ----------------------- | ------------------ |
+| The Lenders Return      | chose the lent treasure | 1.0 / 1.3          |
+| A Town's Own Things     | chose the local piece   | 1.3 / 1.0          |
+| Something in the Middle | missed the meeting      | 1.0 / 1.0          |
+
+## Scenario 3: The Shuffled Labels (Medium)
+
+Every label is on the wrong case, and one exhibit, the founder's vase, is not what it says it is.
+
+- **Role:** Gallery guide. **Opens** after “The Borrowed Collection” is passed.
+- **Start:** Reputation 40, minimum Reputation 10, Help every 4 hours. Social goals use **vibe** and **skill**.
+
+| Day               | Main tasks                                                                                                                                         | Meeting                                             | Optional                                                                                                                                                                                     | Opens       | To pass the day                                                             |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------- |
+| **Mon: Muddle**   | Read the whale label (quiz)<br>Return it (fetch)<br>Return the clock label (fetch)                                                                 |                                                     | Visitor questions (talk, Celeste)<br>Sweep up glitter (talk)<br>Open the family box (fetch, Dr. Amsel) [The Founder]<br>Sort the tacks (Inbox Sort, Fitch) [The Workshop]                    | Sea gallery | 10 PP; bonus 16 PP                                                          |
+| **Tue: Sorting**  | Three more labels (fetch, Eira)<br>Which date fits (quiz, Bruno)<br>Reprint the list (Spot the Typo, Dr. Amsel)<br>Tour the school (talk, Celeste) |                                                     | Match the drawers (Meeting Memory)<br>Find the glass eye (fetch, Gilly) [Gilly's Fish]                                                                                                       |             | 14 PP, one of Reputation 42 or vibe 4; bonus 22 PP                          |
+| **Wed: The vase** | Borrow the lens (fetch, Bruno)<br>What the photo shows (quiz)<br>Ask about 1911 (talk, Dov)<br>Fetch the receipt (fetch)                           |                                                     | Glaze chart (Mini Sudoku)<br>Cafe orders (Coffee Run, Celeste)<br>Read the letters (quiz) [The Founder]<br>Hear a story (talk) [Old Guard]<br>Build a plinth (Stapler Timing) [The Workshop] |             | 12 PP, one of Reputation 45 or vibe 8; bonus 19 PP                          |
+| **Thu: Proof**    | Compare the marks (quiz, Bruno)<br>Put the proof together (Calendar Tetris)<br>Show the director (fetch)                                           | The vase question, 15:00, Office, Dr. Amsel invites | Feed the donors (fetch, Celeste)<br>Guide's notes (Inbox Sort)<br>Fit it (Stapler Timing) [Gilly's Fish]<br>Check the story (quiz) [Old Guard]                                               |             | 18 PP, one of Reputation 48 or vibe 12; bonus 29 PP                         |
+| **Fri: Honesty**  | Write the new label (Spot the Typo)<br>Place it (fetch, Fitch)<br>Answer the visitor (quiz, Gilly)<br>Give the tour (talk)                         |                                                     | Ring the bell (talk)<br>Return the box (fetch) [The Founder]<br>Name the fish (talk) [Gilly's Fish]<br>Write it down (Spot the Typo) [Old Guard]<br>Carry it through (fetch) [The Workshop]  |             | 14 PP, one of Reputation 50 or vibe 15, finish “Give the tour”; bonus 22 PP |
+
+**Paths** (each an epic of three steps; the marker in the table says which): The Founder, with Dr. Amsel; Gilly's Fish, with Gilly; Old Guard, with Dov; The Workshop, with Fitch.
+
+**The choice and the endings.** On Thursday you say what goes on the vase's label.
+
+| Headline               | When               | EP / PP multiplier |
+| ---------------------- | ------------------ | ------------------ |
+| A Very Good Copy       | told the truth     | 1.3 / 1.0          |
+| The Founder's Favorite | kept the story     | 1.0 / 1.3          |
+| Ask Us About the Vase  | missed the meeting | 1.1 / 1.1          |
+
+## Task mix
+
+The week is carrying objects and quizzes on the plaques you placed. Minigames are rare and only extra. Counted over all three scenarios, without meetings and objects:
+
+| Kind            | Tasks |
+| --------------- | ----- |
+| fetch           | 39    |
+| talk            | 21    |
+| quiz            | 19    |
+| Spot the Typo   | 7     |
+| Inbox Sort      | 4     |
+| Stapler Timing  | 4     |
+| Spreadsheet Sum | 3     |
+| Cable Connect   | 3     |
+| Mini Sudoku     | 3     |
+| Coffee Run      | 3     |
+| Meeting Memory  | 3     |
+| Calendar Tetris | 2     |
+
+## Target numbers
+
+Measure with `npm run difficulty` and tune the goals above until they fit. The goals are starting values.
+
+| Scenario                | Level  | PP in main tasks and meetings | PP in optional tasks | Idle, average player | Passes first time: average / careless |
+| ----------------------- | ------ | ----------------------------- | -------------------- | -------------------- | ------------------------------------- |
+| The Dinosaur Room       | Easy   | 122                           | 124                  | 65 % or more         | 95 % or more / 60 % or more           |
+| The Borrowed Collection | Medium | 138                           | 160                  | 50 to 57 %           | 80 to 95 % / 20 to 60 %               |
+| The Shuffled Labels     | Medium | 136                           | 146                  | 50 to 57 %           | 80 to 95 % / 20 to 60 %               |
+
+## Music brief
+
+The human will generate the theme. Until the track arrives, use the built-in track “Window Seat”. Paste everything between the two lines into an AI that makes audio.
+
+---
+
+Compose the theme of **The Little Museum**, a friendly video game about a week of work. A small town museum opens a new exhibition on Friday. You unpack crates, carry strange objects through quiet galleries and learn their stories.
+
+**Feeling and style:** Light, curious and a little grand, like a paper theater: pizzicato strings, harpsichord and bassoon with a soft glockenspiel, about 92 BPM, major key with one wistful turn. Instrumental only: no vocals, spoken words, humming, whistling or sampled voices.
+
+**Shape:** start straight on the theme with no intro. A first part, a softer second part, then the first again with one new color. It must loop seamlessly: no fade, no final chord, no silence at either end. It plays for minutes while someone reads and thinks, so keep it gentle, with no loud hits or big build-ups.
+
+**File:** 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant, about -18 LUFS, peaks below -1 dBFS. File name: `little-museum.mp3`
+
+---

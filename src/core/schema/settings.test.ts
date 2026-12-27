@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { defaultSettings, isLlmConfigured, parseSettings, settingsSchema } from "./settings";
+import {
+  defaultSettings,
+  isLlmConfigured,
+  parseSettings,
+  settingsSchema,
+  styleInForce,
+} from "./settings";
 
 describe("Settings schema (doc 03 §5)", () => {
   it("FR-PLT-01 provides defaults for every field, including Phase 2 settings", () => {
@@ -16,7 +22,6 @@ describe("Settings schema (doc 03 §5)", () => {
       },
       graphics: {
         quality: "medium",
-        style: "lifelike",
         lowWalls: false,
         minimap: true,
         cameraRotationSpeed: 1,
@@ -44,19 +49,22 @@ describe("Settings schema (doc 03 §5)", () => {
     });
   });
 
-  it("turns a style that no longer exists into the default, keeping the other settings", () => {
-    const result = parseSettings({ graphics: { quality: "low", style: "toybox" } });
-    expect(result.ok && result.value.graphics).toMatchObject({
-      quality: "low",
-      style: "lifelike",
-    });
+  it("drops a picked style that no longer exists, keeping the other settings", () => {
+    const result = parseSettings({ graphics: { quality: "low", styleChoice: "toybox" } });
+    expect(result.ok && result.value.graphics).toMatchObject({ quality: "low" });
+    expect(result.ok && result.value.graphics.styleChoice).toBeUndefined();
+  });
+
+  it("draws in the player's pick, else the world's style, else Lifelike (SCR-1950)", () => {
+    expect(styleInForce("noir", "comic")).toBe("noir");
+    expect(styleInForce(undefined, "comic")).toBe("comic");
+    expect(styleInForce(undefined, undefined)).toBe("lifelike");
   });
 
   it("FR-BLD-03 fills missing nested fields from defaults", () => {
     const result = parseSettings({ graphics: { quality: "low" } });
     expect(result.ok && result.value.graphics).toEqual({
       quality: "low",
-      style: "lifelike",
       lowWalls: false,
       minimap: true,
       cameraRotationSpeed: 1,

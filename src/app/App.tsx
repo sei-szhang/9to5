@@ -103,6 +103,7 @@ function renderScreen(
           storage={services.storage}
           modals={services.modals}
           volumes={() => services.settings.shown.value.audio}
+          styleChoice={() => services.settings.shown.value.graphics.styleChoice}
         />
       ) : (
         <PlayRoute key={param} services={services} buildingId={param} />

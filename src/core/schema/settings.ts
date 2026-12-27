@@ -24,6 +24,23 @@ export const STYLE_IDS = [
 ] as const;
 /** A rendering style. */
 export type StyleId = (typeof STYLE_IDS)[number];
+/** What each style is called. */
+export const STYLE_NAMES: Readonly<Record<StyleId, string>> = {
+  lifelike: "Lifelike",
+  comic: "Comic",
+  pixel: "Pixel",
+  storybook: "Storybook",
+  sketch: "Sketch",
+  noir: "Noir",
+  papercraft: "Papercraft",
+  cyber: "Cyber",
+};
+/** The style of a world that names none. */
+export const DEFAULT_STYLE: StyleId = "lifelike";
+
+/** The style things are drawn in: the player's pick, else the world's, else {@link DEFAULT_STYLE}. */
+export const styleInForce = (picked: StyleId | undefined, world: StyleId | undefined): StyleId =>
+  picked ?? world ?? DEFAULT_STYLE;
 
 /** Play-screen UI scale choices: automatic, or a fixed percentage (SCR-250). */
 export const UI_SCALES = [
@@ -108,8 +125,8 @@ export const settingsSchema = z.object({
   graphics: z
     .object({
       quality: z.enum(GRAPHICS_QUALITIES).default("medium"),
-      /** How the world and the play screen are drawn. World files know nothing about it. */
-      style: z.enum(STYLE_IDS).default("lifelike").catch("lifelike"),
+      /** The style the player picked; left out, each world is drawn in its own (SCR-1950). */
+      styleChoice: z.enum(STYLE_IDS).optional().catch(undefined),
       lowWalls: z.boolean().default(false),
       minimap: z.boolean().default(true),
       /** Camera turn speed multiplier for drags. */

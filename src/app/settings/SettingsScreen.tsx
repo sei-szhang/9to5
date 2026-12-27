@@ -3,11 +3,16 @@ import type { JSX } from "preact";
 import {
   defaultSettings,
   parseSettings,
+  DEFAULT_STYLE,
+  STYLE_IDS,
+  STYLE_NAMES,
+  styleInForce,
   GAME_SPEEDS,
   GAME_SPEED_FACTORS,
   type GameSpeed,
   type LlmHealth,
   type Settings,
+  type StyleId,
 } from "../../core";
 import {
   Button,
@@ -63,7 +68,9 @@ function sectionTabs({
   update,
   error,
   inRun,
+  worldStyle,
 }: SectionProps & {
+  readonly worldStyle: StyleId | undefined;
   readonly services: AppServices;
   readonly error: string | undefined;
   readonly inRun: boolean;
@@ -76,7 +83,7 @@ function sectionTabs({
   const graphics = {
     id: "graphics",
     label: "Display",
-    content: <GraphicsSection draft={draft} update={update} />,
+    content: <GraphicsSection draft={draft} update={update} worldStyle={worldStyle} />,
   };
   const game = {
     id: "game",
@@ -105,6 +112,8 @@ export function SettingsForm(props: {
   readonly services: AppServices;
   readonly inRun?: boolean;
   readonly className?: string;
+  /** The default style of the world being played. */
+  readonly worldStyle?: StyleId | undefined;
   /** More tabs (the in-game dialog adds Saves, Controls and Log). They have no Save buttons. */
   readonly extraTabs?: readonly TabSpec[];
 }): JSX.Element {
@@ -137,7 +146,7 @@ export function SettingsForm(props: {
   const extra = props.extraTabs ?? [];
   const data = { id: "data", label: "Data", content: <DataSection services={services} /> };
   const tabs = orderTabs([
-    ...sectionTabs({ services, draft, update, error, inRun }),
+    ...sectionTabs({ services, draft, update, error, inRun, worldStyle: props.worldStyle }),
     ...(inRun ? [] : [data]),
     ...extra,
   ]);
@@ -196,6 +205,7 @@ function usePreview(services: AppServices, draft: Settings, dirty: boolean): voi
 
 /** Shared props of the settings sections. */
 interface SectionProps {
+  readonly worldStyle?: StyleId | undefined;
   readonly draft: Settings;
   readonly update: (change: (next: Settings) => void) => void;
 }
@@ -337,8 +347,12 @@ const QUALITY_HINTS: Readonly<Record<Settings["graphics"]["quality"], string>> =
   high: "Sharpest on high-resolution screens, with shadows. Slowest.",
 };
 
-/** The rendering style and the frame rate limit. */
-function StyleAndRate({ draft, update }: SectionProps): JSX.Element {
+/**
+ * The rendering style. The world's own style is the colored button; picking it follows each world's
+ * again (SCR-1950).
+ */
+function StyleAndRate({ draft, update, worldStyle }: SectionProps): JSX.Element {
+  const own = worldStyle ?? DEFAULT_STYLE;
   return (
     <>
       <div class="ui-field">
@@ -347,19 +361,14 @@ function StyleAndRate({ draft, update }: SectionProps): JSX.Element {
           name="style"
           legend="Style"
           wrap
-          value={draft.graphics.style}
-          options={[
-            { value: "lifelike", label: "Lifelike", marked: true },
-            { value: "comic", label: "Comic" },
-            { value: "pixel", label: "Pixel" },
-            { value: "storybook", label: "Storybook" },
-            { value: "sketch", label: "Sketch" },
-            { value: "noir", label: "Noir" },
-            { value: "papercraft", label: "Papercraft" },
-            { value: "cyber", label: "Cyber" },
-          ]}
+          value={styleInForce(draft.graphics.styleChoice, worldStyle)}
+          options={STYLE_IDS.map((id) => ({
+            value: id,
+            label: STYLE_NAMES[id],
+            marked: id === own,
+          }))}
           onChange={(v) => {
-            update((s) => (s.graphics.style = v));
+            update((s) => (s.graphics.styleChoice = v === own ? undefined : v));
           }}
         />
       </div>
@@ -367,7 +376,7 @@ function StyleAndRate({ draft, update }: SectionProps): JSX.Element {
   );
 }
 
-function GraphicsSection({ draft, update }: SectionProps): JSX.Element {
+function GraphicsSection({ draft, update, worldStyle }: SectionProps): JSX.Element {
   return (
     <Section title="Display">
       <div class="ui-field">
@@ -406,7 +415,7 @@ function GraphicsSection({ draft, update }: SectionProps): JSX.Element {
           }}
         />
       </div>
-      <StyleAndRate draft={draft} update={update} />
+      <StyleAndRate draft={draft} update={update} worldStyle={worldStyle} />
       <Switch
         id="low-walls"
         label="Low walls: show every wall at knee height"

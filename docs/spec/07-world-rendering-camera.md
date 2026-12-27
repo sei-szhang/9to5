@@ -105,7 +105,10 @@ With `proceduralWindows`, each room (not corridor, stair or elevator) gets, on e
 exterior wall, one 1.2 × 0.9 m window at a 1.0 m sill, centered on the longest clear stretch of at
 least 1.6 m. Manual windows replace the procedural one on their side. A window is a real opening
 with a frame and faint pane, visual only; a see-through wall keeps it, a lowered wall has none.
-Pictures are textured planes on walls or floors (doc 04).
+Pictures are textured planes on walls or floors (doc 04). A wall picture lies flat against its wall,
+at the wall's own angle. On a curve it may span several pieces that meet end to end, as a chord set
+in front of the outermost corner, as long as no corner is more than 0.25 m off the chord. A window
+needs one straight piece, so short pieces get none (SCR-1992).
 
 ## 7. See-through walls
 

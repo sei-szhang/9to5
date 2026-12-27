@@ -574,7 +574,7 @@ is `scenariosMeta` in `src/workweek/package.ts`.
 A JSON file of a world may be at most 2 MB. A file over a limit is reported as a problem, and the
 world does not play.
 
-A wall picture keeps its shape inside its box, lies on one stretch of wall and is clear of doors,
+A wall picture keeps its shape inside its box, lies on one unbroken stretch of wall and is clear of doors,
 windows and other pictures. Wall offsets and sizes are in game meters; floor positions in plan
 meters. `desktopImageId` (optional) names the image shown faintly behind the computer's desktop,
 such as the company's logo.

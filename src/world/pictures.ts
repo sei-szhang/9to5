@@ -99,10 +99,10 @@ function onWall(cx: Context, p: PictureSpec): PicturePlacement | string {
       : Math.min(...mine.map((sp) => sp.lo)) + p.offsetM;
   const lo = coord - width / 2;
   const hi = coord + width / 2;
-  // Wall pieces end at doors, so fitting inside one span keeps clear of them.
-  const sp = mine.find((s) => lo >= s.lo - 1e-6 && hi <= s.hi + 1e-6);
-  if (!sp) return "The picture overlaps a door or runs past the end of its wall.";
-  const spot: Taken = {
+  // Wall pieces end at doors, so fitting inside an unbroken run of spans keeps clear of them.
+  const run = runFor(cx.walls, mine, lo, hi);
+  if (!run) return "The picture overlaps a door or runs past the end of its wall.";
+  const spots: Taken[] = run.map((sp) => ({
     pieceIndex: sp.pieceIndex,
     roomId: p.spaceId,
     lo,
@@ -111,31 +111,13 @@ function onWall(cx: Context, p: PictureSpec): PicturePlacement | string {
     top: bottom + height,
     what: `picture "${p.id}"`,
     days: p.days,
-  };
-  const hit = cx.taken.find(
-    (t) =>
-      t.pieceIndex === spot.pieceIndex &&
-      t.lo < hi - 1e-6 &&
-      t.hi > lo + 1e-6 &&
-      t.bottom < spot.top - 1e-6 &&
-      t.top > bottom + 1e-6 &&
-      // A window goes through the wall; a picture on the other face is not in its way.
-      (t.roomId === p.spaceId || t.what.startsWith("window")) &&
-      shareDay(t.days, p.days),
-  );
+  }));
+  const hit = cx.taken.find((t) => spots.some((spot) => collide(t, spot)));
   if (hit) return `The picture overlaps the ${hit.what}.`;
-  const w = cx.walls[sp.pieceIndex];
-  if (!w) return "The picture is not on a wall.";
-  const a = along(side, w.a);
-  const b = along(side, w.b);
-  const t = b === a ? 0.5 : (coord - a) / (b - a);
-  const n = INWARD[side];
-  const off = w.thickness / 2 + PROUD_M;
-  const center: Vec2 = [
-    w.a[0] + (w.b[0] - w.a[0]) * t + n[0] * off,
-    w.a[1] + (w.b[1] - w.a[1]) * t + n[1] * off,
-  ];
-  cx.taken.push(spot);
+  const face = faceFor(cx.walls, run, side, coord, lo, hi);
+  if (!face) return "The wall is too curved here for a picture this wide.";
+  cx.taken.push(...spots);
+  const { center, normal: n, pieceIndex } = face;
   return {
     id: p.id,
     roomId: p.spaceId,
@@ -145,8 +127,105 @@ function onWall(cx: Context, p: PictureSpec): PicturePlacement | string {
     height,
     bottom,
     rotationY: Math.atan2(n[0], n[1]),
-    pieceIndex: sp.pieceIndex,
+    pieceIndex,
     stand: [center[0] + n[0] * STAND_M, center[1] + n[1] * STAND_M],
+  };
+}
+
+/** True when two things on one wall piece cover each other on a day. */
+const collide = (t: Taken, spot: Taken): boolean =>
+  t.pieceIndex === spot.pieceIndex &&
+  t.lo < spot.hi - 1e-6 &&
+  t.hi > spot.lo + 1e-6 &&
+  t.bottom < spot.top - 1e-6 &&
+  t.top > spot.bottom + 1e-6 &&
+  // A window goes through the wall; a picture on the other face is not in its way.
+  (t.roomId === spot.roomId || t.what.startsWith("window")) &&
+  shareDay(t.days, spot.days);
+
+type Span = ReturnType<typeof wallSpans>[number];
+
+/** Whether two pieces meet end to end, as the pieces of one curved wall do. */
+function joined(a: WallPiece, b: WallPiece): boolean {
+  const near = (p: Vec2, q: Vec2): boolean => Math.hypot(p[0] - q[0], p[1] - q[1]) < 0.02;
+  return near(a.a, b.a) || near(a.a, b.b) || near(a.b, b.a) || near(a.b, b.b);
+}
+
+/** The spans that cover `lo` to `hi` without a gap: one on a straight wall, several on a curve. */
+function runFor(
+  walls: readonly WallPiece[],
+  mine: readonly Span[],
+  lo: number,
+  hi: number,
+): Span[] | undefined {
+  const one = mine.find((s) => lo >= s.lo - 1e-6 && hi <= s.hi + 1e-6);
+  if (one) return [one];
+  const run: Span[] = [];
+  for (const s of [...mine].sort((a, b) => a.lo - b.lo)) {
+    const last = run[run.length - 1];
+    const a = last && walls[last.pieceIndex];
+    const b = walls[s.pieceIndex];
+    if (last && a && b && s.lo <= last.hi + 0.02 && joined(a, b)) run.push(s);
+    else if (s.lo <= lo + 1e-6) run.splice(0, run.length, s);
+    else continue;
+    if (s.hi >= hi - 1e-6) return run;
+  }
+  return undefined;
+}
+
+/** How far a wall may bulge from a picture's flat back before it looks detached. */
+const BULGE_M = 0.25;
+
+/**
+ * Where the flat face of a picture goes: on its piece, or across a run of pieces along the chord
+ * from `lo` to `hi`, moved out to clear every corner that bulges into the room.
+ */
+function faceFor(
+  walls: readonly WallPiece[],
+  run: readonly Span[],
+  side: WindowSide,
+  coord: number,
+  lo: number,
+  hi: number,
+): { center: Vec2; normal: Vec2; pieceIndex: number } | undefined {
+  const pointOn = (c: number): { point: Vec2; wall: WallPiece; pieceIndex: number } | undefined => {
+    const sp = run.find((s) => c >= s.lo - 0.02 && c <= s.hi + 0.02);
+    const wall = sp && walls[sp.pieceIndex];
+    if (!sp || !wall) return undefined;
+    const a = along(side, wall.a);
+    const b = along(side, wall.b);
+    const t = b === a ? 0.5 : (c - a) / (b - a);
+    const point: Vec2 = [
+      wall.a[0] + (wall.b[0] - wall.a[0]) * t,
+      wall.a[1] + (wall.b[1] - wall.a[1]) * t,
+    ];
+    return { point, wall, pieceIndex: sp.pieceIndex };
+  };
+  const mid = pointOn(coord);
+  const start = pointOn(lo);
+  const end = pointOn(hi);
+  if (!mid || !start || !end) return undefined;
+  const off = mid.wall.thickness / 2 + PROUD_M;
+  const [dx, dy] = [end.point[0] - start.point[0], end.point[1] - start.point[1]];
+  const len = Math.hypot(dx, dy) || 1;
+  const inward = INWARD[side];
+  const sign = -dy * inward[0] + dx * inward[1] < 0 ? -1 : 1;
+  const n: Vec2 = [(-dy / len) * sign, (dx / len) * sign];
+  // The chord's point at `coord`, which on a straight wall is the wall's own.
+  const axis = along(side, end.point) - along(side, start.point);
+  const t = axis === 0 ? 0.5 : (coord - along(side, start.point)) / axis;
+  const chord: Vec2 = [start.point[0] + dx * t, start.point[1] + dy * t];
+  // How far each corner inside the picture's width stands out of the chord, into the room or away.
+  const out = run
+    .flatMap((s) => [walls[s.pieceIndex]?.a, walls[s.pieceIndex]?.b])
+    .filter((q): q is Vec2 => !!q && along(side, q) > lo && along(side, q) < hi)
+    .map((q) => (q[0] - start.point[0]) * n[0] + (q[1] - start.point[1]) * n[1]);
+  if (out.some((d) => Math.abs(d) > BULGE_M)) return undefined;
+  const lift = off + Math.max(0, ...out);
+  return {
+    center: [chord[0] + n[0] * lift, chord[1] + n[1] * lift],
+    normal: n,
+    pieceIndex: mid.pieceIndex,
   };
 }
 

@@ -234,6 +234,9 @@ the difficulty you aimed for, and put them in the world's design.
   it. Say so, do not guess the numbers, and ask the person to have it measured.
 - With the repository, run `npm run difficulty` and follow
   [simulated play testing](https://github.com/sei-szhang/9to5/blob/main/docs/engineering/simulated-playtesting.md).
+- **Curved walls** are runs of short straight pieces (there are no arcs; 12 to 32 to a circle).
+  Put each door on one piece at least 0.4 m longer than the door is wide. Windows need a straight
+  piece of 1.6 m or more. Pictures may cross pieces on a gentle curve.
 - **Less idle time comes from meetings and distance.** Tasks take no clock time. A meeting's length
   does, as do long walks: hard and extreme days need meetings of 60 to 105 minutes, a large building
   and goals that need most of the work (measured in decisions log D-2030).

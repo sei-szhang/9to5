@@ -1633,6 +1633,94 @@
    "followUpPoolId": "hettie-follow-up"
   },
   {
+   "id": "tasting-council-opinion",
+   "personId": "hettie",
+   "question": "How should the bakery run these three days?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Bake in the order the couples shout.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“One cake at a time, finished.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Make a board with every hour on it.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "hettie-follow-up"
+  },
+  {
+   "id": "hedge-summit-opinion",
+   "personId": "mabel",
+   "question": "What should be done about the hedge?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Seat them on both sides of a new one.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Ban the word for the day.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask each side what it wants, then tell the other.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "mabel-follow-up"
+  },
+  {
    "id": "c-seating",
    "personId": "mabel",
    "question": "“They all want one answer about the tables. What is it, {first}?”",
@@ -1675,6 +1763,50 @@
     }
    ],
    "followUpPoolId": "mabel-follow-up"
+  },
+  {
+   "id": "run-through-opinion",
+   "personId": "hettie",
+   "question": "What matters most before noon?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Speed. Load whatever is ready.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Looks. Finish every flower.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Safety. Tie each tier and check the list.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "hettie-follow-up"
   }
  ],
  "social": [

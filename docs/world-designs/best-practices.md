@@ -382,7 +382,10 @@ The first world with round walls and several floors (`tools/worlds/millwheel-bak
 - A room of type `stair` with a stairs stop gets solid treads. On a landing, place a stair model of
   your own.
 - Without meetings an easy week's idle target is met, but goals do not bring a medium week near its
-  own.
+  own. One meeting of 90 to 105 minutes a day took this medium week from 79 % idle to 51 %. A
+  meeting pays PP, so raise the PP goals with it (46 became 56).
+- Completion is measured against the ending with the highest PP multiplier. Check 100 % with that
+  answer: the simulated perfect player takes the first one.
 - Without meetings a careless player passes as often as an average one on Reputation and social
   goals, because there is time for every talk. A PP goal well above what the main tasks pay is what
   separates them.

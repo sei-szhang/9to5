@@ -7,15 +7,15 @@
     {
       "id": "alice",
       "helpCooldownHours": 4,
-      "title": "Analyst",
+      "title": "New hire",
       "startRoom": {
         "floorId": "f1-floor",
         "spaceId": "f1-office-west"
       },
       "character": "alice",
       "intro": {
-        "role": "You are {player}, an Analyst in the west office.",
-        "goal": "Do each Inbox task where it says."
+        "role": "You are {player}.",
+        "goal": "Do the three tasks at the copier, the shelf and the desk."
       },
       "config": {
         "access": "cfg/access.json",
@@ -25,7 +25,29 @@
         "rules": "cfg/gameplay-rules.json",
         "finishes": "cfg/building-finishes.json",
         "sounds": "cfg/sounds.json"
-      }
+      },
+      "objectives": [
+        {
+          "day": "mon",
+          "goals": [
+            {
+              "kind": "task",
+              "taskId": "unjam-copier"
+            },
+            {
+              "kind": "task",
+              "taskId": "shelf-check"
+            },
+            {
+              "kind": "task",
+              "taskId": "desk-review"
+            }
+          ],
+          "goHome": {
+            "auto": true
+          }
+        }
+      ]
     }
   ]
 }

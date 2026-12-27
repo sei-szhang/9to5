@@ -7,26 +7,28 @@
     {
       "id": "alice",
       "helpCooldownHours": 4,
-      "title": "Analyst",
+      "title": "New hire",
       "startRoom": {
         "floorId": "f1-floor",
         "spaceId": "f1-office-west"
       },
       "character": "alice",
       "intro": {
-        "role": "You are {player}, an Analyst in the west office.",
-        "goal": "Find the hidden things. Your Inventory has hints."
+        "role": "You are {player}.",
+        "goal": "Find the three hidden things in this room."
       },
       "objectives": [
         {
           "day": "mon",
-          "limits": [
+          "goals": [
             {
-              "kind": "reputation-floor",
-              "min": 0
+              "kind": "collectibles",
+              "min": 3
             }
           ],
-          "goHome": {}
+          "goHome": {
+            "auto": true
+          }
         }
       ],
       "config": {

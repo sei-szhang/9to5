@@ -6,16 +6,16 @@
   "scenarios": [
     {
       "id": "alice",
-      "helpCooldownHours": 1,
-      "title": "Analyst",
+      "helpCooldownHours": 4,
+      "title": "New hire",
       "startRoom": {
         "floorId": "f1-floor",
         "spaceId": "f1-office-west"
       },
       "character": "alice",
       "intro": {
-        "role": "You are {player}, an Analyst in the west office.",
-        "goal": "Play every game."
+        "role": "You are {player}.",
+        "goal": "Practice if you like, then win any game marked \"!\"."
       },
       "config": {
         "access": "cfg/access.json",
@@ -24,8 +24,23 @@
         "playerSchedule": "cfg/player-schedule-setup.json",
         "rules": "cfg/gameplay-rules.json",
         "finishes": "cfg/building-finishes.json",
-        "sounds": "cfg/sounds.json"
-      }
+        "sounds": "cfg/sounds.json",
+        "pictures": "cfg/pictures.json"
+      },
+      "objectives": [
+        {
+          "day": "mon",
+          "goals": [
+            {
+              "kind": "games",
+              "min": 1
+            }
+          ],
+          "goHome": {
+            "auto": true
+          }
+        }
+      ]
     }
   ]
 }

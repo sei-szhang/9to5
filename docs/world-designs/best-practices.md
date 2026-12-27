@@ -67,6 +67,10 @@ with how and when each opens; the points per day; the ending.
 
 ## The building
 
+- **Give the starting point its own words** in the `.world` (`startingPoint`,
+  [world format](../spec/04-world-format.md)) and its own object as the `canStart` workstation in the
+  furnishing bank. The editor's checks list texts that still use the computer's words.
+
 - **Give every room a sign.** Set each room's `label` in the blueprint: its room number, or else its
   name. The game shows it beside the door, and a room without one has no sign. Stairs, elevators and
   corridors need none.

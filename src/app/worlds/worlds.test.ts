@@ -54,7 +54,6 @@ describe("world summaries (SCR-036, SCR-042)", () => {
       "preset/tutorial-npc-floors",
       "preset/tutorial-npc-greetings",
       "preset/tutorial-npc-walking",
-      "preset/tutorial-object-games",
       "preset/tutorial-objectives",
       "preset/tutorial-perks",
       "preset/tutorial-personality-types",
@@ -127,7 +126,7 @@ describe("the content folder layout (SCR-042)", () => {
 
   it("holds one folder per world, each with a valid <folder>.world", () => {
     const folders = bundledFolders();
-    expect(folders.length).toBe(30);
+    expect(folders.length).toBe(29);
     for (const f of folders) {
       expect(sourceOf(f.id), f.id).toBeDefined();
       const s = summarizeWorld({ id: f.id, source: "preset", files: f.files });

@@ -1,9 +1,11 @@
+import { useStationWords } from "./station-words";
+import { fillStation } from "../workweek";
 import { useStartPopupKeys } from "./start-popup";
 import type { JSX } from "preact";
 import { Button } from "../ui";
 import type { DayReport } from "../workweek";
 import { ObjectiveList } from "./Objectives";
-import { FIRST_TIME_HINT } from "./intro";
+import { FIRST_TIME_HINT, OWN_FIRST_TIME_HINT } from "./intro";
 import { weekdayName } from "./Scorecard";
 
 /**
@@ -19,6 +21,7 @@ export function IntroPopup(props: {
   readonly lives?: number | undefined;
   readonly onClose: () => void;
 }): JSX.Element {
+  const words = useStationWords();
   const dialog = useStartPopupKeys(props.onClose);
   return (
     <div class="play__scrim intro-scrim">
@@ -42,7 +45,7 @@ export function IntroPopup(props: {
         ) : null}
         {props.lives === undefined ? (
           <p class="intro__hint" data-testid="intro-hint">
-            {FIRST_TIME_HINT}
+            {fillStation(words.renamed ? OWN_FIRST_TIME_HINT : FIRST_TIME_HINT, words)}
           </p>
         ) : null}
         <div class="play__pause-actions">

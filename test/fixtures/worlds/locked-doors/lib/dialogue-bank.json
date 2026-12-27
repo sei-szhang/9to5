@@ -1,0 +1,53 @@
+{
+  "format": "9to5-dialogue-bank",
+  "version": 1,
+  "simplename": "Dialogue",
+  "id": "fst-dialogue",
+  "linePools": [
+    {
+      "id": "office-ambient",
+      "personalityId": "driver",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Morning. I’m clearing my queue."
+        },
+        {
+          "id": "line-2",
+          "text": "The break room has fresh supplies."
+        }
+      ]
+    },
+    {
+      "id": "review-ambient",
+      "personalityId": "auditor",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I’m going over the notes."
+        },
+        {
+          "id": "line-2",
+          "text": "I’ll be here if you need a second look."
+        }
+      ]
+    },
+    {
+      "id": "auditor-follow-up",
+      "personalityId": "auditor",
+      "use": "follow-up",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "That gives me something concrete to weigh."
+        },
+        {
+          "id": "line-2",
+          "text": "I’ll make a note of the tradeoff."
+        }
+      ]
+    }
+  ]
+}

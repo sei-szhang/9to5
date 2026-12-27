@@ -7,15 +7,15 @@
     {
       "id": "alice",
       "helpCooldownHours": 4,
-      "title": "Analyst",
+      "title": "New hire",
       "startRoom": {
         "floorId": "f1-floor",
         "spaceId": "f1-office-west"
       },
       "character": "alice",
       "intro": {
-        "role": "You are {player}, an Analyst in the west office.",
-        "goal": "Sign in with Devon, then follow your Inbox."
+        "role": "You are {player}.",
+        "goal": "Sign in with Bob, then do the tasks in your Inbox in order."
       },
       "config": {
         "access": "cfg/access.json",
@@ -25,7 +25,21 @@
         "rules": "cfg/gameplay-rules.json",
         "finishes": "cfg/building-finishes.json",
         "sounds": "cfg/sounds.json"
-      }
+      },
+      "objectives": [
+        {
+          "day": "mon",
+          "goals": [
+            {
+              "kind": "task",
+              "taskId": "setup-stock"
+            }
+          ],
+          "goHome": {
+            "auto": true
+          }
+        }
+      ]
     }
   ]
 }

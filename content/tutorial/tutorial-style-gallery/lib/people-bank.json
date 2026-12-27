@@ -13,8 +13,8 @@
   "people": [
     {
       "id": "devon",
-      "name": "Devon Hale",
-      "title": "Model",
+      "name": "Bob",
+      "title": "Coworker",
       "personalityId": "driver",
       "person": {
         "top": "t-shirt",
@@ -30,8 +30,8 @@
     },
     {
       "id": "mira",
-      "name": "Mira Chen",
-      "title": "Model",
+      "name": "Carol",
+      "title": "Coworker",
       "personalityId": "driver",
       "person": {
         "top": "suit",
@@ -47,8 +47,8 @@
     },
     {
       "id": "omar",
-      "name": "Omar Reyes",
-      "title": "Model",
+      "name": "Mike",
+      "title": "Coworker",
       "personalityId": "driver",
       "person": {
         "top": "hoodie",
@@ -64,8 +64,8 @@
     },
     {
       "id": "lena",
-      "name": "Lena Vogt",
-      "title": "Model",
+      "name": "Grace",
+      "title": "Coworker",
       "personalityId": "driver",
       "person": {
         "top": "dress",
@@ -81,8 +81,8 @@
     },
     {
       "id": "kofi",
-      "name": "Kofi Mensah",
-      "title": "Model",
+      "name": "Oscar",
+      "title": "Coworker",
       "personalityId": "driver",
       "person": {
         "top": "long-shirt",
@@ -98,8 +98,8 @@
     },
     {
       "id": "ines",
-      "name": "Ines Duarte",
-      "title": "Model",
+      "name": "Peggy",
+      "title": "Coworker",
       "personalityId": "driver",
       "person": {
         "top": "sleeveless",
@@ -115,8 +115,8 @@
     },
     {
       "id": "pavel",
-      "name": "Pavel Orlov",
-      "title": "Model",
+      "name": "Quinn",
+      "title": "Coworker",
       "personalityId": "driver",
       "person": {
         "top": "long-shirt",

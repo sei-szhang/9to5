@@ -1,0 +1,20 @@
+{
+  "format": "9to5-player-schedule-setup",
+  "version": 1,
+  "simplename": "Schedule",
+  "id": "tutorial-reputation-schedule",
+  "days": [
+    {
+      "day": "mon",
+      "emails": [],
+      "meetingsToSelect": 0,
+      "meetingCandidates": []
+    },
+    {
+      "day": "tue",
+      "emails": [],
+      "meetingsToSelect": 0,
+      "meetingCandidates": []
+    }
+  ]
+}

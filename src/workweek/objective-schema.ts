@@ -80,7 +80,7 @@ const day = z
       .optional(),
     /**
      * Leaving work early (SCR-571): once the day's objectives are met and `tasks` are finished, the
-     * computer offers to end the day. With `auto` the day ends by itself instead, once the player
+     * starting point offers to end the day. With `auto` the day ends by itself instead, once the player
      * has closed what was open (SCR-1972).
      */
     goHome: z

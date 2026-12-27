@@ -1,0 +1,218 @@
+{
+  "format": "9to5-task-bank",
+  "version": 1,
+  "simplename": "Tasks",
+  "id": "fst-tasks",
+  "tasks": [
+    {
+      "id": "game-sudoku",
+      "title": "Sudoku",
+      "description": "Solve a small Sudoku grid.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4",
+        "selection": {
+          "mode": "draw",
+          "count": 1
+        },
+        "repeatable": true,
+        "retryAfterAbandon": true
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "game-inbox-sort",
+      "title": "Inbox Sort",
+      "description": "File eight emails before they slip past.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "inbox-sort",
+        "selection": {
+          "mode": "draw",
+          "count": 1
+        },
+        "repeatable": true,
+        "retryAfterAbandon": true
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "game-cable-connect",
+      "title": "Cable Connect",
+      "description": "Plug three cables in without crossing them.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "cable-connect",
+        "selection": {
+          "mode": "draw",
+          "count": 1
+        },
+        "repeatable": true,
+        "retryAfterAbandon": true
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "game-stapler-timing",
+      "title": "Stapler Timing",
+      "description": "Staple on the beat three times.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing",
+        "selection": {
+          "mode": "draw",
+          "count": 1
+        },
+        "repeatable": true,
+        "retryAfterAbandon": true
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "game-spreadsheet-sum",
+      "title": "Spreadsheet Sum",
+      "description": "Find the two cells that add up.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spreadsheet-sum",
+        "selection": {
+          "mode": "draw",
+          "count": 1
+        },
+        "repeatable": true,
+        "retryAfterAbandon": true
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "game-meeting-memory",
+      "title": "Meeting Memory",
+      "description": "Match the pairs of colleagues.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "meeting-memory",
+        "selection": {
+          "mode": "draw",
+          "count": 1
+        },
+        "repeatable": true,
+        "retryAfterAbandon": true
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "game-copier-jam",
+      "title": "Copier Jam",
+      "description": "Slide the sheets back into order.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "copier-jam",
+        "selection": {
+          "mode": "draw",
+          "count": 1
+        },
+        "repeatable": true,
+        "retryAfterAbandon": true
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "game-coffee-run",
+      "title": "Coffee Run",
+      "description": "Carry a full cup down the hallway.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "coffee-run",
+        "selection": {
+          "mode": "draw",
+          "count": 1
+        },
+        "repeatable": true,
+        "retryAfterAbandon": true
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "game-spot-the-typo",
+      "title": "Spot the Typo",
+      "description": "Find the three typos.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spot-the-typo",
+        "selection": {
+          "mode": "draw",
+          "count": 1
+        },
+        "repeatable": true,
+        "retryAfterAbandon": true
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "game-calendar-tetris",
+      "title": "Calendar Tetris",
+      "description": "Fit four meetings into the calendar.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "calendar-tetris",
+        "selection": {
+          "mode": "draw",
+          "count": 1
+        },
+        "repeatable": true,
+        "retryAfterAbandon": true
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    }
+  ]
+}

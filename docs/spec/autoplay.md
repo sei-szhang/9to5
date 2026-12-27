@@ -31,7 +31,7 @@ a good greedy player, not a proof: it does not try every possible week.
 ## How it picks a step
 
 1. The meeting that is on, or starts within 30 game minutes.
-2. Anything due today: finishing accepted tasks, accepting mail and invitations at the computer,
+2. Anything due today: finishing accepted tasks, accepting mail and invitations at the starting point,
    NPCs' offers, work talks and social chats. Equally urgent steps go to named work before
    extra PP, then nearest first.
 3. Otherwise wait for the next mail, meeting or unlocking door, or leave work.

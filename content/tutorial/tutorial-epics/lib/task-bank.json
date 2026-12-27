@@ -18,7 +18,7 @@
     {
       "id": "setup-sign-in",
       "title": "Sign In",
-      "description": "Answer one question so Devon can activate your badge.",
+      "description": "Answer one question.",
       "difficulty": "easy",
       "activity": {
         "type": "trivia",
@@ -38,8 +38,8 @@
     },
     {
       "id": "setup-parcel",
-      "title": "Collect Your Welcome Parcel",
-      "description": "Pick up the parcel from the shelf in the west office and take it to Mira, who is in your office.",
+      "title": "Deliver the Parcel",
+      "description": "Pick up the parcel from the shelf and take it to Carol.",
       "difficulty": "easy",
       "activity": {
         "type": "fetch",
@@ -56,8 +56,8 @@
     },
     {
       "id": "setup-stock",
-      "title": "Count the Stock with Sam",
-      "description": "Sam is in your office. Talk to them and confirm the count.",
+      "title": "Talk to Dan",
+      "description": "Talk to Dan and confirm.",
       "difficulty": "easy",
       "activity": {
         "type": "talk",

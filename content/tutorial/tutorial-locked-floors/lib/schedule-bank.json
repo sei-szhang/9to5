@@ -7,8 +7,8 @@
     {
       "id": "welcome",
       "sender": "Office coordinator",
-      "subject": "The floors are locked",
-      "body": "Mira Chen on floor 2 would like to meet you. One quiz question unlocks that floor. Floor 3 opens on its own at 9:30."
+      "subject": "Floor 2 is locked",
+      "body": "Answer the badge quiz to unlock floor 2. Then talk to Carol. Floor 3 opens at 9:30."
     }
   ],
   "meetings": []

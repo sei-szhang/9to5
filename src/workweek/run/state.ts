@@ -1,3 +1,4 @@
+import { fillStation, stationWords, type StationWords } from "../starting-point";
 import { paysEp, type PerkId } from "../perks";
 import type { Rng } from "../../core";
 import { weekMinute } from "../time";
@@ -144,6 +145,8 @@ export abstract class RunState {
 
   /** The Reputation the run began with. */
   protected readonly startReputation: number;
+  /** What the world calls its starting point and apps (SCR-2000). */
+  readonly words: StationWords;
 
   constructor(
     readonly files: WorldFiles,
@@ -159,6 +162,7 @@ export abstract class RunState {
     /** The rooms of each floor that count as explorable ({@link explorableRooms}). */
     protected readonly rooms: ReadonlyMap<string, readonly string[]> = new Map(),
   ) {
+    this.words = stationWords(files.startingPoint);
     this.placeNames = names ?? new Map();
     this.helpCooldownMinutes =
       helpCooldownHours === undefined
@@ -180,6 +184,7 @@ export abstract class RunState {
       names,
       files.questionBank.reputation,
       firstOffers(files),
+      this.words,
     );
     this.access.advance(this.now);
     this.meetings = resolveMeetings(files, (event) => this.rng(event));
@@ -224,7 +229,7 @@ export abstract class RunState {
       about === "break"
         ? (thoughts?.break ?? [BREAK_THOUGHT])
         : about === "autoplay"
-          ? AUTOPLAY_THOUGHTS
+          ? AUTOPLAY_THOUGHTS.map((t) => fillStation(t, this.words))
           : thoughts?.[about.topic]?.[String(about.mark)];
     if (!lines?.length) return;
     this.thoughtCount += 1;

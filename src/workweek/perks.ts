@@ -1,3 +1,5 @@
+import { COMPUTER_WORDS, fillStation, type StationWords } from "./starting-point";
+
 /**
  * Perks (SCR-1290): bought with a world's banked EP and equipped one per tier. The world's
  * Perks element (`9to5-perks`) says which are offered and what they cost; this file is what each
@@ -41,7 +43,7 @@ export const PERKS = {
     2,
     "🖥️",
     "Back to Work",
-    "Teleport to your computer. 4 h cooldown.",
+    "Teleport to your {station}. 4 h cooldown.",
   ),
   "room-hop": perk("movement", 3, "🌀", "Room Hop", "Teleport to visited rooms. 4 h cooldown."),
   "express-pass": perk(
@@ -74,7 +76,7 @@ export const PERKS = {
     "The map marks collectibles not yet found.",
   ),
   "hold-the-door": perk("knowledge", 2, "🚪", "Hold the Door", "Doors you open stay open."),
-  "remote-work": perk("knowledge", 3, "💻", "Remote Work", "Use your computer from anywhere."),
+  "remote-work": perk("knowledge", 3, "💻", "Remote Work", "Use your {station} from anywhere."),
   "grace-period": perk(
     "focus",
     1,
@@ -105,7 +107,7 @@ export const PERKS = {
     1,
     "👋",
     "People Greeter",
-    "The Directory lists everyone and walks you to people you have met.",
+    "The {directory} lists everyone and walks you to people you have met.",
   ),
   "thick-skin": perk("people", 2, "🛡️", "Thick Skin", "Reputation losses are halved."),
   networker: perk(
@@ -150,17 +152,24 @@ export interface OfferedPerk {
   readonly cost: number;
 }
 
-/** The perks a config lists, in catalog order, with the world's names and prices. */
-export function offeredPerks(config: PerksConfig | undefined): readonly OfferedPerk[] {
+/** The perks whose icon is a computer: a world's own starting point shows its mark instead. */
+const STATION_PERKS: readonly PerkId[] = ["back-to-work", "remote-work"];
+
+/** The perks a config lists, in catalog order, with the world's names, prices and words. */
+export function offeredPerks(
+  config: PerksConfig | undefined,
+  words: StationWords = COMPUTER_WORDS,
+): readonly OfferedPerk[] {
   if (!config) return [];
   const listed = new Map((config.perks ?? PERK_IDS.map((id) => ({ id }))).map((p) => [p.id, p]));
   return PERK_IDS.flatMap((id) => {
     const own = listed.get(id) as { name?: string; costEp?: number } | undefined;
     if (!own) return [];
     const base = PERKS[id];
-    return [
-      { ...base, id, name: own.name ?? base.name, cost: own.costEp ?? PERK_COSTS[base.tier] },
-    ];
+    const icon = (STATION_PERKS.includes(id) ? words.mark : undefined) ?? base.icon;
+    const text = fillStation(base.text, words);
+    const name = own.name ?? base.name;
+    return [{ ...base, id, icon, text, name, cost: own.costEp ?? PERK_COSTS[base.tier] }];
   });
 }
 

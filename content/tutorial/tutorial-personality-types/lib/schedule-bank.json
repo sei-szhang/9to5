@@ -3,6 +3,13 @@
   "version": 1,
   "simplename": "Events",
   "id": "tutorial-personality-types-schedule-bank",
-  "emails": [],
+  "emails": [
+    {
+      "id": "welcome",
+      "sender": "Office coordinator",
+      "subject": "Say hello",
+      "body": "Find Judy and talk to them. Accept the task below."
+    }
+  ],
   "meetings": []
 }

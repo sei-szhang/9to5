@@ -111,5 +111,5 @@ exactly as the computer, so the rules are unchanged. Topple & Co. keeps its comp
 - **Curved and angled walls** work as short straight pieces
   ([best practices](../best-practices.md#the-building)).
 - **Music** is built-in (`game-…` clips); a world ships no audio files.
-- **Not built yet:** a world's own starting point (its object and its desktop and app names). The game
-  shows the computer in every world.
+- **A world's own starting point** is `startingPoint` in the `.world` (doc 04): its object, desktop,
+  mark and app names.

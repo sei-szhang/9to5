@@ -14,19 +14,23 @@
       },
       "character": "alice",
       "intro": {
-        "role": "You are {player}, an Analyst in the west office.",
-        "goal": "Answer Devon, check the shelf if you like, then leave work."
+        "role": "You are {player}.",
+        "goal": "Do the task, then use Leave Work to see your ending."
       },
       "objectives": [
         {
           "day": "mon",
-          "limits": [
+          "goals": [
             {
-              "kind": "reputation-floor",
-              "min": 0
+              "kind": "task",
+              "taskId": "shelf-check"
             }
           ],
-          "goHome": {}
+          "goHome": {
+            "tasks": [
+              "shelf-check"
+            ]
+          }
         }
       ],
       "config": {
@@ -51,19 +55,23 @@
       },
       "character": "alice",
       "intro": {
-        "role": "You are {player}, now a Team lead.",
-        "goal": "Answer Devon, check the shelf if you like, then leave work."
+        "role": "You are {player}.",
+        "goal": "Do the task, then use Leave Work to see your ending."
       },
       "objectives": [
         {
           "day": "mon",
-          "limits": [
+          "goals": [
             {
-              "kind": "reputation-floor",
-              "min": 0
+              "kind": "task",
+              "taskId": "shelf-check"
             }
           ],
-          "goHome": {}
+          "goHome": {
+            "tasks": [
+              "shelf-check"
+            ]
+          }
         }
       ],
       "config": {

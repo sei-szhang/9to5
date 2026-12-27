@@ -1,3 +1,4 @@
+import { calendarWord } from "../starting-point";
 import { dayName, deadlineMinute, formatClock, minutesOf, weekMinute } from "../time";
 import { WEEKDAYS, type DayTime, type ScheduledEmail } from "../types";
 import { DEFAULT_JOIN_MINUTES } from "../meetings";
@@ -67,9 +68,9 @@ export abstract class RunClock extends RunPerks {
         id,
         day: m.day,
         at: clockText(m.invitationAt % 1440),
-        sender: "Calendar",
+        sender: this.words.apps.calendar,
         subject: `Meeting invitation: ${m.title}`,
-        body: `You are invited to ${m.title} on ${day}, ${formatClock(minutesOf(m.start))} to ${formatClock(minutesOf(m.end))}, in room ${this.roomLabel(m.floorId, m.spaceId) ?? m.spaceId}. Accept to put it on your calendar.`,
+        body: `You are invited to ${m.title} on ${day}, ${formatClock(minutesOf(m.start))} to ${formatClock(minutesOf(m.end))}, in room ${this.roomLabel(m.floorId, m.spaceId) ?? m.spaceId}. Accept to put it on your ${calendarWord(this.words)}.`,
         offerIds: [],
         meetingId: m.id,
         read: false,

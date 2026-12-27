@@ -127,7 +127,7 @@ floor, a corner badge shows "?" with ▲ (above) and/or ▼ (below). Click opens
 and cone, and a search over the discovered rooms of all floors. A room is **discovered** once the
 player has been in it (doc 05 §12). The map has two room colors: discovered rooms are light, the
 others gray with no name and no symbol except locks, task goals and Treasure Sense stars (the
-player's own computer always shows). Names are bold. Insider's Map also names the undiscovered
+player's own starting point always shows). Names are bold. Insider's Map also names the undiscovered
 rooms, which stay gray. Drag moves the map; a slider, a pinch or the mouse wheel zooms it up to 6
 times the whole floor, and **↺** shows the whole floor again. On a phone it opens zoomed (at most
 2.2 times) around the player when the whole floor would fill much less than the frame.
@@ -142,7 +142,7 @@ and replace the thing's usual symbol. On a visited floor their popups work and s
 
 Symbols (only in discovered rooms unless stated; the minimap also shows those seen through an open
 door): orange
-start computer, NPCs, teal diamond usable item, purple calendar meeting room, pictures
+starting point, NPCs, teal diamond usable item, purple calendar meeting room, pictures
 with text, red padlock for a locked door the player came near (green once open). Clicking a room,
 door, stair, elevator, person or item opens a popup with what and where it is, who is in a discovered
 room (an undiscovered one is titled "Undiscovered"), any lock state met, and **Go here** / **Go to <floor>** (walking there across floors, one

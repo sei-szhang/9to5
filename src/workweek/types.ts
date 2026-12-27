@@ -1,3 +1,4 @@
+import { type StartingPoint } from "./starting-point";
 import type { PerksConfig } from "./perks";
 import type { PictureSpec } from "../world";
 /**
@@ -743,6 +744,8 @@ export interface WorldFiles {
   readonly playerSchedule: PlayerSchedule;
   /** How many days the world is played; five when left out (see {@link dayCount}). */
   readonly days?: number | undefined;
+  /** What the world calls its starting point (SCR-2000); a computer when left out. */
+  readonly startingPoint?: StartingPoint | undefined;
   readonly rules: GameplayRules;
   readonly puzzleBanks: readonly PuzzleBank[];
   readonly finishes: BuildingFinishes | undefined;

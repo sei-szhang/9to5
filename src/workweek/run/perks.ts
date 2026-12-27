@@ -1,3 +1,4 @@
+import { calendarWord } from "../starting-point";
 import {
   dayReport,
   goalNames,
@@ -252,7 +253,11 @@ export abstract class RunPerks extends RunMeetings {
   canTeleport(id: string): TeleportCheck {
     const m = this.meeting(id);
     if (!m || !this.onCalendar(id))
-      return { ok: false, reason: "unknown", message: "That meeting is not on your calendar." };
+      return {
+        ok: false,
+        reason: "unknown",
+        message: `That meeting is not on your ${calendarWord(this.words)}.`,
+      };
     const st = this.meetingStates.get(id);
     if (st?.teleported)
       return {

@@ -1,3 +1,4 @@
+import { stationWords } from "../../workweek";
 import { signal } from "@preact/signals";
 import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
@@ -190,7 +191,10 @@ function useScenarioPopup(
             <PortraitStyle.Provider value={styleInForce(styleChoice(), pkg.style)}>
               <ScenarioSelect
                 perksOf={(scenario) =>
-                  offeredPerks(perksConfigOf(pkg, (name) => folder.files.get(name), scenario))
+                  offeredPerks(
+                    perksConfigOf(pkg, (name) => folder.files.get(name), scenario),
+                    stationWords(pkg.startingPoint),
+                  )
                 }
                 cards={cards}
                 characters={characters}
@@ -282,6 +286,7 @@ function perksPopup(props: {
         render: () => (
           <PerkShop
             config={perks}
+            startingPoint={pkg?.startingPoint}
             progress={capEp(latest, cap)}
             onHelp={(max) => {
               openPerkHelp(modals, max);

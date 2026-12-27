@@ -6,8 +6,8 @@
   "tasks": [
     {
       "id": "fetch-parcel",
-      "title": "Bring the Parcel to Mira",
-      "description": "Pick up the parcel from the shelf in the west office and take it to Mira across the office.",
+      "title": "Bring the Parcel to Carol",
+      "description": "Pick up the parcel from the shelf and take it to Carol.",
       "difficulty": "easy",
       "activity": {
         "type": "fetch",

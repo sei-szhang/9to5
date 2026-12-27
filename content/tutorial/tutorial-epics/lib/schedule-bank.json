@@ -7,8 +7,8 @@
     {
       "id": "welcome",
       "sender": "Office coordinator",
-      "subject": "Your first morning",
-      "body": "Three things to do, in any order. Devon has the sign-in quiz."
+      "subject": "Three tasks, any order",
+      "body": "Bob has the first one. The other two are here."
     }
   ],
   "meetings": []

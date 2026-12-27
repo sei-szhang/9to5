@@ -1,3 +1,4 @@
+import { stationWords, type StartingPoint } from "../../workweek";
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import { PerkTree } from "../../game";
@@ -54,11 +55,13 @@ export function equip(
 export function PerkShop(props: {
   readonly config: PerksConfig;
   readonly progress: WorldProgress;
+  /** The world's starting point, for perk texts (SCR-2000). */
+  readonly startingPoint?: StartingPoint | undefined;
   readonly onChange: (next: WorldProgress) => void;
   /** Opens the help page; it gets the most EP the pool holds. */
   readonly onHelp: (max: number) => void;
 }): JSX.Element {
-  const offered = offeredPerks(props.config);
+  const offered = offeredPerks(props.config, stationWords(props.startingPoint));
   // A pool saved before tiers asked for the earlier ones gives those perks back (SCR-1961).
   const [progress, setProgress] = useState(() => reprice(props.progress, offered));
   const apply = (next: WorldProgress): void => {

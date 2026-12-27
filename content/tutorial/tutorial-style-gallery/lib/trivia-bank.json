@@ -21,32 +21,31 @@
       "categoryId": "agile",
       "subcategoryId": "sprint-planning",
       "difficulty": "easy",
-      "question": "What does the Sprint Goal primarily communicate?",
+      "question": "Where do you change the rendering style?",
       "choices": [
         {
           "id": "a",
-          "text": "Why this Sprint is valuable"
+          "text": "Settings, on the Display tab"
         },
         {
           "id": "b",
-          "text": "Who will approve each pull request"
+          "text": "The Inbox"
         },
         {
           "id": "c",
-          "text": "Which day the review begins"
+          "text": "The Calendar"
         },
         {
           "id": "d",
-          "text": "How much budget remains"
+          "text": "The Directory"
         },
         {
           "id": "e",
-          "text": "How many tickets each person owns"
+          "text": "The character sheet"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "The Sprint Goal gives the Sprint a shared purpose and explains its value.",
-      "sourceUrl": "https://scrumguides.org/scrum-guide.html#sprint-planning"
+      "explanation": "Settings (G) has the styles and the frame rate limit."
     }
   ]
 }

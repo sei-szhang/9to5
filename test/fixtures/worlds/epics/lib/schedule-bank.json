@@ -1,0 +1,15 @@
+{
+  "format": "9to5-schedule-bank",
+  "version": 1,
+  "simplename": "Events",
+  "id": "tutorial-epics-schedule-bank",
+  "emails": [
+    {
+      "id": "welcome",
+      "sender": "Office coordinator",
+      "subject": "Your first morning",
+      "body": "Three things to do, in any order. Devon has the sign-in quiz."
+    }
+  ],
+  "meetings": []
+}

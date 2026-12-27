@@ -10,6 +10,22 @@
   "modified": "2026-12-27T05:00:00.000Z",
   "days": 5,
   "style": "lifelike",
+  "startingPoint": {
+    "name": "computer",
+    "desktop": "Desktop",
+    "mark": "@",
+    "apps": {
+      "inbox": { "name": "Inbox", "icon": "✉" },
+      "help": { "name": "Help!", "icon": "?" },
+      "ai": { "name": "AI Chat", "icon": "AI" },
+      "map": { "name": "Map" },
+      "tasks": { "name": "Tasks" },
+      "calendar": { "name": "Calendar" },
+      "directory": { "name": "Directory" },
+      "me": { "name": "Me" },
+      "leaveWork": { "name": "Leave Work", "icon": "⌂" }
+    }
+  },
   "blueprint": "bp/blueprint.json",
   "library": {
     "furnishingBank": "lib/furnishing-bank.json",

@@ -81,8 +81,8 @@
   "people": [
     {
       "id": "devon",
-      "name": "Devon Hale",
-      "title": "Delivery lead",
+      "name": "Bob",
+      "title": "Coworker",
       "personalityId": "driver",
       "person": {
         "top": "hoodie",
@@ -99,8 +99,8 @@
     },
     {
       "id": "mira",
-      "name": "Mira Chen",
-      "title": "Quality engineer",
+      "name": "Carol",
+      "title": "Coworker",
       "personalityId": "auditor",
       "person": {
         "top": "sleeveless",
@@ -116,8 +116,8 @@
     },
     {
       "id": "sam",
-      "name": "Sam Ortiz",
-      "title": "Facilities coordinator",
+      "name": "Dan",
+      "title": "Coworker",
       "personalityId": "host",
       "person": {
         "top": "dress",
@@ -131,8 +131,8 @@
     },
     {
       "id": "priya",
-      "name": "Priya Nair",
-      "title": "Office manager",
+      "name": "Frank",
+      "title": "Coworker",
       "personalityId": "diplomat",
       "person": {
         "top": "t-shirt",
@@ -148,8 +148,8 @@
     },
     {
       "id": "theo",
-      "name": "Theo Brandt",
-      "title": "Mail clerk",
+      "name": "Erin",
+      "title": "Coworker",
       "personalityId": "keeper",
       "person": {
         "top": "long-shirt",
@@ -165,8 +165,8 @@
     },
     {
       "id": "lena",
-      "name": "Lena Fischer",
-      "title": "Program manager",
+      "name": "Grace",
+      "title": "Coworker",
       "personalityId": "champion",
       "person": {
         "top": "suit",
@@ -182,8 +182,8 @@
     },
     {
       "id": "ada",
-      "name": "Ada Kovacs",
-      "title": "Trainer",
+      "name": "Heidi",
+      "title": "Coworker",
       "personalityId": "mentor",
       "person": {
         "top": "t-shirt",
@@ -193,8 +193,8 @@
     },
     {
       "id": "bruno",
-      "name": "Bruno Salas",
-      "title": "Planner",
+      "name": "Ivan",
+      "title": "Coworker",
       "personalityId": "strategist",
       "person": {
         "top": "suit",
@@ -204,8 +204,8 @@
     },
     {
       "id": "colette",
-      "name": "Colette Ngata",
-      "title": "Office captain",
+      "name": "Judy",
+      "title": "Coworker",
       "personalityId": "captain",
       "person": {
         "top": "hoodie",
@@ -215,8 +215,8 @@
     },
     {
       "id": "dario",
-      "name": "Dario Venn",
-      "title": "Systems specialist",
+      "name": "Ken",
+      "title": "Coworker",
       "personalityId": "expert",
       "person": {
         "top": "sleeveless",
@@ -226,8 +226,8 @@
     },
     {
       "id": "elin",
-      "name": "Elin Moss",
-      "title": "Temp",
+      "name": "Liz",
+      "title": "Coworker",
       "personalityId": "regular",
       "person": {
         "top": "dress",

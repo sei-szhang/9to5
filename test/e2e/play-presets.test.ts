@@ -18,7 +18,6 @@ const FOCUSED = [
   "tutorial-npc-floors",
   "tutorial-npc-greetings",
   "tutorial-npc-walking",
-  "tutorial-object-games",
   "tutorial-objectives",
   "tutorial-personality-types",
   "tutorial-reputation",

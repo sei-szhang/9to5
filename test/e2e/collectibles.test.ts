@@ -2,10 +2,10 @@ import { discoveryNotice } from "../../src/game/WorkWeekLayer";
 import { describe, expect, it } from "vitest";
 import { itemMarks, DISCOVERY_EP } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
-import { testWorld } from "../helpers/test-world";
+import { fixtureWorld } from "../helpers/test-world";
 import { paying } from "../helpers/paying";
 
-const world = testWorld("tutorial-collectibles");
+const world = fixtureWorld("collectibles");
 
 /** Goes home on each of the world's days. */
 function finishWeek(g: Playtest): void {

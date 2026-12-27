@@ -21,10 +21,10 @@ const FRI = 4;
 
 /** Tutorial: Minigames, where NPCs hand out games and quizzes. */
 function testMinigames(): World {
-  const dir = "content/tutorial/tutorial-minigames/";
+  const dir = "test/fixtures/worlds/minigames/";
   const loaded = loadPackage(
     (n) => JSON.parse(readFileSync(dir + n, "utf8")) as unknown,
-    "tutorial-minigames.world",
+    "minigames.world",
     {
       asset: (p) => new Uint8Array(readFileSync(dir + p)),
       now: "2000-01-01T00:00:00.000Z",

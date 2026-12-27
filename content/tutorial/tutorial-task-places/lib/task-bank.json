@@ -7,7 +7,7 @@
     {
       "id": "unjam-copier",
       "title": "Unjam the Copier",
-      "description": "The copier by your desk has eaten a page. Fix it there.",
+      "description": "Play the game at the copier.",
       "difficulty": "easy",
       "activity": {
         "type": "minigame",
@@ -28,8 +28,8 @@
     },
     {
       "id": "shelf-check",
-      "title": "Check the Supply Shelf",
-      "description": "Answer the question taped to the supply shelf in your office.",
+      "title": "Check the Shelf",
+      "description": "Answer the question at the shelf.",
       "difficulty": "easy",
       "activity": {
         "type": "trivia",
@@ -49,8 +49,8 @@
     },
     {
       "id": "desk-review",
-      "title": "Review the Plan",
-      "description": "Answer the question left on the second desk in your office.",
+      "title": "Check the Desk",
+      "description": "Answer the question at the desk.",
       "difficulty": "easy",
       "activity": {
         "type": "trivia",

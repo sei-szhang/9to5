@@ -2,14 +2,7 @@
   "format": "9to5-schedule-bank",
   "version": 1,
   "simplename": "Events",
-  "id": "fst-schedule-bank",
-  "emails": [
-    {
-      "id": "games-note",
-      "sender": "Office coordinator",
-      "subject": "Ten colleagues, ten games",
-      "body": "Each colleague in your office offers one minigame. Talk to them and press Play, or press Play on any game below. Play again as often as you like."
-    }
-  ],
+  "id": "tutorial-minigames-schedule-bank",
+  "emails": [],
   "meetings": []
 }

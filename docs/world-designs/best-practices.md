@@ -430,6 +430,9 @@ A tower of five floors with a lift, one of them round (`tools/worlds/capeside/ge
 - **A small square `corridor` makes the game enlarge the whole plan.** Type a short spur as `lobby`.
 - **Walking across two floors costs meetings.** Auto play leaves 30 minutes ahead; if it misses one,
   shorten the longest routes first.
+- **Raise PP goals before anything else.** Tasks take no game time, so starting goals from a design
+  table are usually far too low. Extreme social goals cannot exceed what the worst seed can reach,
+  because each person awards a social test at most three times a week.
 - **The bonus sets how busy a player is, not the goal to pass.** Auto play counts a bonus objective
   as work to do. Lowering the pass goals alone left idle time exactly where it was; lowering the
   bonus PP raised it. Keep the bonus a few points above the goal.
@@ -439,6 +442,22 @@ A tower of five floors with a lift, one of them round (`tools/worlds/capeside/ge
   Last, run the perfect player alone with `--seeds 12`: one Reputation point or one social point too
   many shows only on some seeds. Social goals cannot exceed what the worst seed can reach, because
   each person awards a social test at most three times a week.
+
+### The Harbor Gazette
+
+- **Stairs are a `lobby` with a drawn flight.** A `stair` room fills with treads and blocks
+  everything behind it.
+- **Task and meeting ids share the mail ids.** A meeting `a-print` clashed with a task `a-print`.
+- **A meeting every day** was what brought idle time into range: quizzes, talks and fetches take no
+  game time.
+- **Do not require both social goals, even in extreme.** What an answer pays is drawn by chance, and
+  some seeds cannot be won. Use `pick`.
+- **Late errands across floors** need a recipient far from the item. Measure the path through the
+  stairs, not the straight line.
+- **A `games` bonus costs walking time**, because auto play goes to the objects. It dropped extreme
+  weeks under their idle target. A Reputation bonus costs none.
+- **Ordering the main tasks (a task chain) moves idle time a lot.** `sign-off` pushed the extreme weeks
+  under target, so this world keeps free paths.
 
 ### Skyport Nine
 

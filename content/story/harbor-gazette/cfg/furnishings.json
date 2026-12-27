@@ -1,0 +1,472 @@
+{
+ "format": "9to5-furnishing-layout",
+ "version": 2,
+ "simplename": "Furnishings",
+ "id": "harbor-gazette-furnishing-layout",
+ "buildingId": "fb-gazette",
+ "placements": [
+  {
+   "id": "stairs-1",
+   "furnishingId": "flight",
+   "floorId": "f1-floor",
+   "spaceId": "f1-stair",
+   "yawDeg": 0,
+   "at": [
+    32,
+    8.7
+   ]
+  },
+  {
+   "id": "stairs-2",
+   "furnishingId": "flight",
+   "floorId": "f2-floor",
+   "spaceId": "f2-stair2",
+   "yawDeg": 0,
+   "at": [
+    32,
+    8.7
+   ]
+  },
+  {
+   "id": "stairs-3",
+   "furnishingId": "flight",
+   "floorId": "f3-floor",
+   "spaceId": "f3-stair3",
+   "yawDeg": 0,
+   "at": [
+    32,
+    8.7
+   ]
+  },
+  {
+   "id": "copy-desk",
+   "furnishingId": "copy-desk",
+   "floorId": "f1-floor",
+   "spaceId": "f1-mail",
+   "yawDeg": 0,
+   "at": [
+    37,
+    3.2
+   ],
+   "canStart": true
+  },
+  {
+   "id": "mail-pigeonholes",
+   "furnishingId": "pigeonholes",
+   "floorId": "f1-floor",
+   "spaceId": "f1-mail",
+   "yawDeg": 90,
+   "at": [
+    39.5,
+    4
+   ]
+  },
+  {
+   "id": "mail-sacks",
+   "furnishingId": "crates",
+   "floorId": "f1-floor",
+   "spaceId": "f1-mail",
+   "yawDeg": 90,
+   "at": [
+    39.4,
+    10.2
+   ]
+  },
+  {
+   "id": "booth-seat",
+   "furnishingId": "sofa",
+   "floorId": "f1-floor",
+   "spaceId": "f1-booth",
+   "yawDeg": 90,
+   "at": [
+    39.4,
+    15.5
+   ]
+  },
+  {
+   "id": "booth-table",
+   "furnishingId": "desk",
+   "floorId": "f1-floor",
+   "spaceId": "f1-booth",
+   "yawDeg": 0,
+   "at": [
+    36.6,
+    17.6
+   ]
+  },
+  {
+   "id": "booth-shelf",
+   "furnishingId": "bookcase",
+   "floorId": "f1-floor",
+   "spaceId": "f1-booth",
+   "yawDeg": 270,
+   "at": [
+    34.4,
+    16
+   ]
+  },
+  {
+   "id": "stand-stall",
+   "furnishingId": "stall",
+   "floorId": "f1-floor",
+   "spaceId": "f1-newsstand",
+   "yawDeg": 0,
+   "at": [
+    4.6,
+    8
+   ]
+  },
+  {
+   "id": "stand-rack",
+   "furnishingId": "bales",
+   "floorId": "f1-floor",
+   "spaceId": "f1-newsstand",
+   "yawDeg": 180,
+   "at": [
+    4.8,
+    14.2
+   ]
+  },
+  {
+   "id": "press-one",
+   "furnishingId": "press",
+   "floorId": "f1-floor",
+   "spaceId": "f1-pressroom",
+   "yawDeg": 0,
+   "at": [
+    13,
+    7
+   ]
+  },
+  {
+   "id": "press-two",
+   "furnishingId": "press",
+   "floorId": "f1-floor",
+   "spaceId": "f1-pressroom",
+   "yawDeg": 0,
+   "at": [
+    23,
+    7
+   ]
+  },
+  {
+   "id": "press-three",
+   "furnishingId": "press",
+   "floorId": "f1-floor",
+   "spaceId": "f1-pressroom",
+   "yawDeg": 180,
+   "at": [
+    13,
+    14.8
+   ]
+  },
+  {
+   "id": "bundle-rack",
+   "furnishingId": "bales",
+   "floorId": "f1-floor",
+   "spaceId": "f1-pressroom",
+   "yawDeg": 180,
+   "at": [
+    18.5,
+    16.4
+   ]
+  },
+  {
+   "id": "ink-shelf",
+   "furnishingId": "stacks",
+   "floorId": "f1-floor",
+   "spaceId": "f1-pressroom",
+   "yawDeg": 180,
+   "at": [
+    23,
+    16.6
+   ]
+  },
+  {
+   "id": "plate-rack",
+   "furnishingId": "map-rack",
+   "floorId": "f1-floor",
+   "spaceId": "f1-pressroom",
+   "yawDeg": 180,
+   "at": [
+    27.5,
+    16.6
+   ]
+  },
+  {
+   "id": "news-typewriter",
+   "furnishingId": "typing-desk",
+   "floorId": "f2-floor",
+   "spaceId": "f2-newsroom",
+   "yawDeg": 0,
+   "at": [
+    12,
+    9
+   ]
+  },
+  {
+   "id": "news-desk-2",
+   "furnishingId": "desk",
+   "floorId": "f2-floor",
+   "spaceId": "f2-newsroom",
+   "yawDeg": 0,
+   "at": [
+    19,
+    12.8
+   ]
+  },
+  {
+   "id": "news-desk-3",
+   "furnishingId": "desk",
+   "floorId": "f2-floor",
+   "spaceId": "f2-newsroom",
+   "yawDeg": 0,
+   "at": [
+    25,
+    9
+   ]
+  },
+  {
+   "id": "news-chair-1",
+   "furnishingId": "chair",
+   "floorId": "f2-floor",
+   "spaceId": "f2-newsroom",
+   "yawDeg": 180,
+   "at": [
+    19,
+    13.8
+   ]
+  },
+  {
+   "id": "clip-shelf",
+   "furnishingId": "bookcase",
+   "floorId": "f2-floor",
+   "spaceId": "f2-newsroom",
+   "yawDeg": 180,
+   "at": [
+    23,
+    14.6
+   ]
+  },
+  {
+   "id": "ad-file",
+   "furnishingId": "cabinet",
+   "floorId": "f2-floor",
+   "spaceId": "f2-newsroom",
+   "yawDeg": 180,
+   "at": [
+    28.5,
+    14.5
+   ]
+  },
+  {
+   "id": "coffee-cart",
+   "furnishingId": "coffee-cart",
+   "floorId": "f2-floor",
+   "spaceId": "f2-newsroom",
+   "yawDeg": 180,
+   "at": [
+    17.2,
+    14.4
+   ]
+  },
+  {
+   "id": "editor-desk",
+   "furnishingId": "desk",
+   "floorId": "f2-floor",
+   "spaceId": "f2-editor",
+   "yawDeg": 0,
+   "at": [
+    16,
+    4.2
+   ]
+  },
+  {
+   "id": "editor-chair",
+   "furnishingId": "chair",
+   "floorId": "f2-floor",
+   "spaceId": "f2-editor",
+   "yawDeg": 0,
+   "at": [
+    16,
+    3.3
+   ]
+  },
+  {
+   "id": "editor-cabinet",
+   "furnishingId": "cabinet",
+   "floorId": "f2-floor",
+   "spaceId": "f2-editor",
+   "yawDeg": 90,
+   "at": [
+    18.55,
+    4.5
+   ]
+  },
+  {
+   "id": "proof-desk",
+   "furnishingId": "desk",
+   "floorId": "f2-floor",
+   "spaceId": "f2-proof",
+   "yawDeg": 0,
+   "at": [
+    22,
+    2.4
+   ]
+  },
+  {
+   "id": "proof-shelf",
+   "furnishingId": "bookcase",
+   "floorId": "f2-floor",
+   "spaceId": "f2-proof",
+   "yawDeg": 90,
+   "at": [
+    29.6,
+    4
+   ]
+  },
+  {
+   "id": "layout-table",
+   "furnishingId": "light-table",
+   "floorId": "f2-floor",
+   "spaceId": "f2-layout",
+   "yawDeg": 0,
+   "at": [
+    15,
+    18
+   ]
+  },
+  {
+   "id": "layout-shelf",
+   "furnishingId": "bookcase",
+   "floorId": "f2-floor",
+   "spaceId": "f2-layout",
+   "yawDeg": 270,
+   "at": [
+    9.4,
+    16.8
+   ]
+  },
+  {
+   "id": "dark-bench",
+   "furnishingId": "dark-bench",
+   "floorId": "f2-floor",
+   "spaceId": "f2-dark",
+   "yawDeg": 180,
+   "at": [
+    24.5,
+    20.5
+   ]
+  },
+  {
+   "id": "dark-shelf",
+   "furnishingId": "bookcase",
+   "floorId": "f2-floor",
+   "spaceId": "f2-dark",
+   "yawDeg": 90,
+   "at": [
+    29.6,
+    17.5
+   ]
+  },
+  {
+   "id": "morgue-stacks",
+   "furnishingId": "stacks",
+   "floorId": "f3-floor",
+   "spaceId": "f3-morgue",
+   "yawDeg": 270,
+   "at": [
+    9,
+    5.5
+   ]
+  },
+  {
+   "id": "morgue-shelf",
+   "furnishingId": "stacks",
+   "floorId": "f3-floor",
+   "spaceId": "f3-morgue",
+   "yawDeg": 0,
+   "at": [
+    15,
+    3.5
+   ]
+  },
+  {
+   "id": "card-cabinet",
+   "furnishingId": "card-cabinet",
+   "floorId": "f3-floor",
+   "spaceId": "f3-cards",
+   "yawDeg": 0,
+   "at": [
+    20,
+    3.4
+   ]
+  },
+  {
+   "id": "map-rack",
+   "furnishingId": "map-rack",
+   "floorId": "f3-floor",
+   "spaceId": "f3-maps",
+   "yawDeg": 0,
+   "at": [
+    26.5,
+    3.4
+   ]
+  },
+  {
+   "id": "publisher-safe",
+   "furnishingId": "safe",
+   "floorId": "f3-floor",
+   "spaceId": "f3-publisher",
+   "yawDeg": 270,
+   "at": [
+    8.6,
+    16.5
+   ]
+  },
+  {
+   "id": "publisher-table",
+   "furnishingId": "table",
+   "floorId": "f3-floor",
+   "spaceId": "f3-publisher",
+   "yawDeg": 0,
+   "at": [
+    13.5,
+    17
+   ]
+  },
+  {
+   "id": "type-shelf",
+   "furnishingId": "type-case",
+   "floorId": "f3-floor",
+   "spaceId": "f3-nook",
+   "yawDeg": 180,
+   "at": [
+    21,
+    18.6
+   ]
+  },
+  {
+   "id": "roof-crate",
+   "furnishingId": "crates",
+   "floorId": "f3-floor",
+   "spaceId": "f3-roof",
+   "yawDeg": 180,
+   "at": [
+    28.8,
+    18
+   ]
+  },
+  {
+   "id": "roof-bench",
+   "furnishingId": "bench",
+   "floorId": "f3-floor",
+   "spaceId": "f3-roof",
+   "yawDeg": 270,
+   "at": [
+    25,
+    17
+   ]
+  }
+ ]
+}

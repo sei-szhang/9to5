@@ -1,0 +1,70 @@
+{
+ "format": "9to5-world",
+ "version": 3,
+ "simplename": "Package",
+ "name": "The Harbor Gazette",
+ "description": "A hundred-year-old city daily prepares its Centennial Edition, and the lead story turns out to be rumor. Trace the sources before it goes to print.",
+ "author": "Claude",
+ "source": "Designed and written by Claude for 9to5; the design is docs/world-designs/story/harbor-gazette.md.",
+ "created": "2026-12-27",
+ "modified": "2026-12-27T12:00:00.000Z",
+ "days": 5,
+ "style": "noir",
+ "startingPoint": {
+  "name": "copy desk",
+  "desktop": "The Blotter",
+  "mark": "✎",
+  "apps": {
+   "inbox": {
+    "name": "The Wire",
+    "icon": "📰"
+   },
+   "help": {
+    "name": "Style Book",
+    "icon": "📕"
+   },
+   "ai": {
+    "name": "The Tipster",
+    "icon": "🕵️"
+   },
+   "map": {
+    "name": "Floor Plan",
+    "icon": "🗺️"
+   },
+   "tasks": {
+    "name": "Assignments",
+    "icon": "📌"
+   },
+   "calendar": {
+    "name": "Deadlines",
+    "icon": "⏰"
+   },
+   "directory": {
+    "name": "Contacts",
+    "icon": "📇"
+   },
+   "me": {
+    "name": "Press Card",
+    "icon": "🎫"
+   },
+   "leaveWork": {
+    "name": "Put to Bed",
+    "icon": "🌙"
+   }
+  }
+ },
+ "blueprint": "bp/blueprint.json",
+ "library": {
+  "furnishingBank": "lib/furnishing-bank.json",
+  "decorationBank": "lib/decoration-bank.json",
+  "imageBank": "lib/image-bank.json",
+  "peopleBank": "lib/people-bank.json",
+  "dialogueBank": "lib/dialogue-bank.json",
+  "questionBank": "lib/question-bank.json",
+  "triviaBank": "lib/trivia-bank.json",
+  "taskBank": "lib/task-bank.json",
+  "scheduleBank": "lib/schedule-bank.json"
+ },
+ "characters": "cfg/characters.json",
+ "scenarios": "cfg/scenarios.json"
+}

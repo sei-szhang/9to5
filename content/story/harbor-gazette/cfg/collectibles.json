@@ -1,0 +1,118 @@
+{
+ "format": "9to5-collectibles",
+ "version": 1,
+ "simplename": "Collectibles",
+ "id": "harbor-gazette-collectibles",
+ "sets": [
+  {
+   "id": "lead-type",
+   "name": "Eight lead type blocks",
+   "items": [
+    {
+     "id": "type-0",
+     "name": "The F",
+     "hint": "Where the sacks arrive.",
+     "flavor": "Last used in 1958, for “Fire at the Fish Dock”.",
+     "imageId": "type-0",
+     "floorId": "f1-floor",
+     "spaceId": "f1-mail",
+     "atPct": [
+      33,
+      58
+     ]
+    },
+    {
+     "id": "type-1",
+     "name": "The O",
+     "hint": "By the biggest noise.",
+     "flavor": "Last used in 1933, for “Ocean Liner Calls”.",
+     "imageId": "type-1",
+     "floorId": "f1-floor",
+     "spaceId": "f1-pressroom",
+     "atPct": [
+      57,
+      42
+     ]
+    },
+    {
+     "id": "type-2",
+     "name": "The U",
+     "hint": "Where the regulars stand.",
+     "flavor": "Last used in 1971, for “Umbrellas Sold Out”.",
+     "imageId": "type-2",
+     "floorId": "f1-floor",
+     "spaceId": "f1-newsstand",
+     "atPct": [
+      37,
+      60
+     ]
+    },
+    {
+     "id": "type-3",
+     "name": "The N",
+     "hint": "Where the red light burns.",
+     "flavor": "Last used in 1949, for “Night Ferry Returns”.",
+     "imageId": "type-3",
+     "floorId": "f2-floor",
+     "spaceId": "f2-dark",
+     "atPct": [
+      18,
+      50
+     ]
+    },
+    {
+     "id": "type-4",
+     "name": "The D",
+     "hint": "On the light tables.",
+     "flavor": "Last used in 1962, for “Dog Elected Harbor Mascot”.",
+     "imageId": "type-4",
+     "floorId": "f2-floor",
+     "spaceId": "f2-layout",
+     "atPct": [
+      30,
+      27
+     ]
+    },
+    {
+     "id": "type-5",
+     "name": "The E",
+     "hint": "Among the names.",
+     "flavor": "Last used in 1987, for “Every Boat Home”.",
+     "imageId": "type-5",
+     "floorId": "f3-floor",
+     "spaceId": "f3-cards",
+     "atPct": [
+      23,
+      50
+     ]
+    },
+    {
+     "id": "type-6",
+     "name": "The R",
+     "hint": "Old plans keep it.",
+     "flavor": "Last used in 2001, for “Roof Repaired, Mostly”.",
+     "imageId": "type-6",
+     "floorId": "f3-floor",
+     "spaceId": "f3-maps",
+     "atPct": [
+      80,
+      46
+     ]
+    },
+    {
+     "id": "type-7",
+     "name": "The blank",
+     "hint": "Where a typesetter sat.",
+     "flavor": "Never used. It was kept for a name that was not to be printed.",
+     "imageId": "type-7",
+     "floorId": "f3-floor",
+     "spaceId": "f3-nook",
+     "atPct": [
+      20,
+      33
+     ]
+    }
+   ]
+  }
+ ]
+}

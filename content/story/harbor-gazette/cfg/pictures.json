@@ -1,0 +1,209 @@
+{
+ "format": "9to5-picture-layout",
+ "version": 1,
+ "simplename": "Pictures",
+ "id": "harbor-gazette-picture-layout",
+ "buildingId": "fb-gazette",
+ "desktopImageId": "logo-mark",
+ "pictures": [
+  {
+   "id": "first-front",
+   "imageId": "first-front",
+   "floorId": "f2-floor",
+   "spaceId": "f2-newsroom",
+   "on": "wall",
+   "side": "north",
+   "offsetM": 12,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "The first front page",
+    "text": "Look at the byline: “by Tobais Sell”. Somebody set his own name wrong, and nobody was allowed to fix it."
+   }
+  },
+  {
+   "id": "harbor-photo",
+   "imageId": "harbor-photo",
+   "floorId": "f2-floor",
+   "spaceId": "f2-layout",
+   "on": "wall",
+   "side": "east",
+   "offsetM": 2.2,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "Pier Street, 1926",
+    "text": "The Gazette's sign is already on the door. The first issue is dated 1927."
+   }
+  },
+  {
+   "id": "ledger",
+   "imageId": "ledger",
+   "floorId": "f1-floor",
+   "spaceId": "f1-newsstand",
+   "on": "wall",
+   "side": "east",
+   "offsetM": 1.2,
+   "bottomM": 1,
+   "widthM": 1.3,
+   "heightM": 1,
+   "popup": {
+    "title": "A page framed by Lil's mother",
+    "text": "One line reads: “T.S., lunch, paid”. Lil's mother liked the handwriting."
+   }
+  },
+  {
+   "id": "rain",
+   "imageId": "noir-window",
+   "floorId": "f1-floor",
+   "spaceId": "f1-booth",
+   "on": "wall",
+   "side": "north",
+   "offsetM": 3,
+   "bottomM": 1,
+   "widthM": 1.4,
+   "heightM": 1.05
+  },
+  {
+   "id": "poster",
+   "imageId": "ad-poster",
+   "floorId": "f2-floor",
+   "spaceId": "f2-newsroom",
+   "on": "wall",
+   "side": "south",
+   "offsetM": 2,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "Vance's poster",
+    "text": "Underneath, in pencil: “Ask nicely. Then ask again.”"
+   }
+  },
+  {
+   "id": "rules",
+   "imageId": "rules",
+   "floorId": "f1-floor",
+   "spaceId": "f1-pressroom",
+   "on": "wall",
+   "side": "south",
+   "offsetM": 3,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "Joe's rules",
+    "text": "Rule two has been underlined by every printer since."
+   }
+  },
+  {
+   "id": "staff",
+   "imageId": "staff-1927",
+   "floorId": "f2-floor",
+   "spaceId": "f2-editor",
+   "on": "wall",
+   "side": "east",
+   "offsetM": 2,
+   "bottomM": 1,
+   "widthM": 1.4,
+   "heightM": 1.05,
+   "popup": {
+    "title": "Staff, 1927",
+    "text": "Five people and one very small man at the end, standing by the type case."
+   }
+  },
+  {
+   "id": "wharves",
+   "imageId": "morgue-map",
+   "floorId": "f3-floor",
+   "spaceId": "f3-maps",
+   "on": "wall",
+   "side": "west",
+   "offsetM": 3,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "The old wharves",
+    "text": "Half of them are gone. The Gazette's corner is still there."
+   }
+  },
+  {
+   "id": "countdown-mon",
+   "imageId": "countdown-4",
+   "floorId": "f1-floor",
+   "spaceId": "f1-pressroom",
+   "on": "wall",
+   "side": "north",
+   "offsetM": 9.5,
+   "bottomM": 1,
+   "widthM": 1.4,
+   "heightM": 1.05,
+   "days": [
+    "mon"
+   ]
+  },
+  {
+   "id": "countdown-tue",
+   "imageId": "countdown-3",
+   "floorId": "f1-floor",
+   "spaceId": "f1-pressroom",
+   "on": "wall",
+   "side": "north",
+   "offsetM": 9.5,
+   "bottomM": 1,
+   "widthM": 1.4,
+   "heightM": 1.05,
+   "days": [
+    "tue"
+   ]
+  },
+  {
+   "id": "countdown-wed",
+   "imageId": "countdown-2",
+   "floorId": "f1-floor",
+   "spaceId": "f1-pressroom",
+   "on": "wall",
+   "side": "north",
+   "offsetM": 9.5,
+   "bottomM": 1,
+   "widthM": 1.4,
+   "heightM": 1.05,
+   "days": [
+    "wed"
+   ]
+  },
+  {
+   "id": "countdown-thu",
+   "imageId": "countdown-1",
+   "floorId": "f1-floor",
+   "spaceId": "f1-pressroom",
+   "on": "wall",
+   "side": "north",
+   "offsetM": 9.5,
+   "bottomM": 1,
+   "widthM": 1.4,
+   "heightM": 1.05,
+   "days": [
+    "thu"
+   ]
+  },
+  {
+   "id": "countdown-fri",
+   "imageId": "countdown-0",
+   "floorId": "f1-floor",
+   "spaceId": "f1-pressroom",
+   "on": "wall",
+   "side": "north",
+   "offsetM": 9.5,
+   "bottomM": 1,
+   "widthM": 1.4,
+   "heightM": 1.05,
+   "days": [
+    "fri"
+   ]
+  }
+ ]
+}

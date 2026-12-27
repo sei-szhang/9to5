@@ -1,0 +1,2246 @@
+{
+ "format": "9to5-setup",
+ "version": 3,
+ "simplename": "NPCs",
+ "id": "harbor-gazette-setup",
+ "buildingId": "fb-gazette",
+ "npcPlacements": [
+  {
+   "id": "ida-at-work",
+   "personId": "ida",
+   "floorId": "f2-floor",
+   "spaceId": "f2-editor",
+   "at": [
+    14,
+    4.6
+   ],
+   "ambientPoolId": "ida-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-coffee",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "stop-the-press"
+     ]
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "stop-the-press"
+     ]
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-warn",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "extra-extra"
+     ]
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "extra-extra"
+     ]
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-draft",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "final-edition"
+     ]
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-fit",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "final-edition"
+     ]
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-send",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "osei-at-work",
+   "personId": "osei",
+   "floorId": "f3-floor",
+   "spaceId": "f3-morgue",
+   "at": [
+    12.5,
+    6.2
+   ],
+   "ambientPoolId": "osei-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-archivist",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-cards",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-ledger",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-gap",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-folder",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-deed",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-dates",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-plates",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-date",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-box",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-founder",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-index",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-first",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "vance-at-work",
+   "personId": "vance",
+   "floorId": "f2-floor",
+   "spaceId": "f2-newsroom",
+   "at": [
+    23,
+    9.3
+   ],
+   "ambientPoolId": "vance-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-sell",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-corner",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-deliver",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-threat",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-calm",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-rework",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-account",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-vance",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-desks",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-price",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-present",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mina-at-work",
+   "personId": "mina",
+   "floorId": "f2-floor",
+   "spaceId": "f2-proof",
+   "at": [
+    24.5,
+    4
+   ],
+   "ambientPoolId": "mina-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-tray",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-dates",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "stop-the-press"
+     ]
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-test",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-facts",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-claims",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-sheets",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-verify",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-reply",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-lookup",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-clause",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-claims",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-layout",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "joe-at-work",
+   "personId": "joe",
+   "floorId": "f1-floor",
+   "spaceId": "f1-pressroom",
+   "at": [
+    18,
+    9
+   ],
+   "ambientPoolId": "joe-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-oil",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-printer",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-load",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-plate",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-memory-joe",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-folder",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-press",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "final-edition"
+     ]
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-rulebook",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-printer",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-stamp",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "lil-at-work",
+   "personId": "lil",
+   "floorId": "f1-floor",
+   "spaceId": "f1-newsstand",
+   "at": [
+    4.6,
+    11
+   ],
+   "ambientPoolId": "lil-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-stand",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-bundle",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-regulars",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-remember",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-buys",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-lil",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-handle",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-invite",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-leaflets",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-hand",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-signatures",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-collect",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "harlan-at-work",
+   "personId": "harlan",
+   "floorId": "f3-floor",
+   "spaceId": "f3-publisher",
+   "at": [
+    13.2,
+    15.6
+   ],
+   "ambientPoolId": "harlan-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "stop-the-press"
+     ]
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-letters",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "stop-the-press"
+     ]
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-report",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "extra-extra"
+     ]
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-note",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "extra-extra"
+     ]
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-total",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "extra-extra"
+     ]
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-publisher",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-accounts",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "final-edition"
+     ]
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "final-edition"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "widow-at-work",
+   "personId": "widow",
+   "floorId": "f1-floor",
+   "spaceId": "f1-booth",
+   "at": [
+    37.4,
+    16
+   ],
+   "ambientPoolId": "widow-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-trust",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-celebrate",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-flowers",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-listen",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-widow",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-memory",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-tell",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-pledge",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "final-edition"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-sign",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "roomBindings": [
+  {
+   "key": "newsstand",
+   "floorId": "f1-floor",
+   "spaceId": "f1-newsstand",
+   "entranceConnectionId": "f1-door-newsstand"
+  },
+  {
+   "key": "pressroom",
+   "floorId": "f1-floor",
+   "spaceId": "f1-pressroom",
+   "entranceConnectionId": "f1-door-pressroom"
+  },
+  {
+   "key": "mail",
+   "floorId": "f1-floor",
+   "spaceId": "f1-mail",
+   "entranceConnectionId": "f1-door-mail"
+  },
+  {
+   "key": "booth",
+   "floorId": "f1-floor",
+   "spaceId": "f1-booth",
+   "entranceConnectionId": "f1-door-booth"
+  },
+  {
+   "key": "newsroom",
+   "floorId": "f2-floor",
+   "spaceId": "f2-newsroom",
+   "entranceConnectionId": "f2-door-newsroom"
+  },
+  {
+   "key": "editor",
+   "floorId": "f2-floor",
+   "spaceId": "f2-editor",
+   "entranceConnectionId": "f2-door-editor"
+  },
+  {
+   "key": "proof",
+   "floorId": "f2-floor",
+   "spaceId": "f2-proof",
+   "entranceConnectionId": "f2-door-proof"
+  },
+  {
+   "key": "layout",
+   "floorId": "f2-floor",
+   "spaceId": "f2-layout",
+   "entranceConnectionId": "f2-door-layout"
+  },
+  {
+   "key": "dark",
+   "floorId": "f2-floor",
+   "spaceId": "f2-dark",
+   "entranceConnectionId": "f2-door-dark"
+  },
+  {
+   "key": "passage",
+   "floorId": "f3-floor",
+   "spaceId": "f3-passage",
+   "entranceConnectionId": "f3-door-passage"
+  },
+  {
+   "key": "morgue",
+   "floorId": "f3-floor",
+   "spaceId": "f3-morgue",
+   "entranceConnectionId": "f3-door-morgue"
+  },
+  {
+   "key": "cards",
+   "floorId": "f3-floor",
+   "spaceId": "f3-cards",
+   "entranceConnectionId": "f3-door-cards"
+  },
+  {
+   "key": "maps",
+   "floorId": "f3-floor",
+   "spaceId": "f3-maps",
+   "entranceConnectionId": "f3-door-maps"
+  },
+  {
+   "key": "publisher",
+   "floorId": "f3-floor",
+   "spaceId": "f3-publisher",
+   "entranceConnectionId": "f3-door-publisher"
+  },
+  {
+   "key": "nook",
+   "floorId": "f3-floor",
+   "spaceId": "f3-nook",
+   "entranceConnectionId": "f3-door-nook"
+  },
+  {
+   "key": "roof",
+   "floorId": "f3-floor",
+   "spaceId": "f3-roof",
+   "entranceConnectionId": "f3-door-roof"
+  }
+ ],
+ "personBindings": [
+  {
+   "key": "ida",
+   "npcId": "ida-at-work"
+  },
+  {
+   "key": "osei",
+   "npcId": "osei-at-work"
+  },
+  {
+   "key": "vance",
+   "npcId": "vance-at-work"
+  },
+  {
+   "key": "mina",
+   "npcId": "mina-at-work"
+  },
+  {
+   "key": "joe",
+   "npcId": "joe-at-work"
+  },
+  {
+   "key": "lil",
+   "npcId": "lil-at-work"
+  },
+  {
+   "key": "harlan",
+   "npcId": "harlan-at-work"
+  },
+  {
+   "key": "widow",
+   "npcId": "widow-at-work"
+  }
+ ],
+ "minigameLogo": true,
+ "minigameText": [
+  {
+   "gameType": "spot-the-typo",
+   "title": "Stop press",
+   "line": "One wrong letter and it is in every house by seven."
+  },
+  {
+   "gameType": "meeting-memory",
+   "title": "Whose face",
+   "line": "Match the old faces to their twins."
+  },
+  {
+   "gameType": "sudoku-4x4",
+   "title": "Set the type",
+   "line": "Every row, column and block once."
+  },
+  {
+   "gameType": "inbox-sort",
+   "title": "Sort the copy",
+   "line": "What runs today, and what waits."
+  },
+  {
+   "gameType": "calendar-tetris",
+   "title": "Fit the page",
+   "line": "Every column has a place, and none overlap."
+  },
+  {
+   "gameType": "copier-jam",
+   "title": "Clear the folder",
+   "line": "It has eaten page three."
+  },
+  {
+   "gameType": "spreadsheet-sum",
+   "title": "Check the books",
+   "line": "Find the two figures that make the total."
+  },
+  {
+   "gameType": "stapler-timing",
+   "title": "Pull the lever",
+   "line": "Once, clean, on the mark."
+  },
+  {
+   "gameType": "coffee-run",
+   "title": "The lunch run",
+   "line": "Every desk, the right cup."
+  }
+ ],
+ "objectTasks": [
+  {
+   "placementId": "news-typewriter",
+   "name": "The typewriter",
+   "lines": [
+    "My E sticks. I have decided it is a style.",
+    "Type something true. I dare you.",
+    "A hundred years of carriage returns."
+   ],
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo"
+   },
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "final-edition"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "final-edition"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "final-edition"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "final-edition"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "final-edition"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    }
+   ]
+  },
+  {
+   "placementId": "type-shelf",
+   "name": "The type case",
+   "lines": [
+    "Mind your p's and q's. Literally.",
+    "Somebody cut a blank and kept it.",
+    "Every letter in its box, or none."
+   ],
+   "activity": {
+    "type": "minigame",
+    "gameType": "sudoku-4x4"
+   },
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "final-edition"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "final-edition"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "final-edition"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "final-edition"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "final-edition"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    }
+   ]
+  },
+  {
+   "placementId": "dark-bench",
+   "name": "The contact sheets",
+   "lines": [
+    "Thirty-six frames, one good face.",
+    "Do not open the door.",
+    "That is Osei, age nine. Do not tell."
+   ],
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory"
+   },
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "stop-the-press"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "extra-extra"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "final-edition"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "final-edition"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "final-edition"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "final-edition"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "final-edition"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    }
+   ]
+  }
+ ],
+ "objectBindings": [
+  {
+   "key": "mail-pigeonholes",
+   "placementId": "mail-pigeonholes"
+  },
+  {
+   "key": "mail-sacks",
+   "placementId": "mail-sacks"
+  },
+  {
+   "key": "booth-shelf",
+   "placementId": "booth-shelf"
+  },
+  {
+   "key": "stand-rack",
+   "placementId": "stand-rack"
+  },
+  {
+   "key": "bundle-rack",
+   "placementId": "bundle-rack"
+  },
+  {
+   "key": "ink-shelf",
+   "placementId": "ink-shelf"
+  },
+  {
+   "key": "plate-rack",
+   "placementId": "plate-rack"
+  },
+  {
+   "key": "clip-shelf",
+   "placementId": "clip-shelf"
+  },
+  {
+   "key": "ad-file",
+   "placementId": "ad-file"
+  },
+  {
+   "key": "coffee-cart",
+   "placementId": "coffee-cart"
+  },
+  {
+   "key": "editor-cabinet",
+   "placementId": "editor-cabinet"
+  },
+  {
+   "key": "proof-shelf",
+   "placementId": "proof-shelf"
+  },
+  {
+   "key": "layout-shelf",
+   "placementId": "layout-shelf"
+  },
+  {
+   "key": "dark-shelf",
+   "placementId": "dark-shelf"
+  },
+  {
+   "key": "morgue-stacks",
+   "placementId": "morgue-stacks"
+  },
+  {
+   "key": "morgue-shelf",
+   "placementId": "morgue-shelf"
+  },
+  {
+   "key": "card-cabinet",
+   "placementId": "card-cabinet"
+  },
+  {
+   "key": "map-rack",
+   "placementId": "map-rack"
+  },
+  {
+   "key": "publisher-safe",
+   "placementId": "publisher-safe"
+  },
+  {
+   "key": "type-shelf",
+   "placementId": "type-shelf"
+  },
+  {
+   "key": "roof-crate",
+   "placementId": "roof-crate"
+  }
+ ]
+}

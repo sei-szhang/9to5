@@ -1,6 +1,6 @@
 # The Harbor Gazette: world design
 
-- **Status:** design approved by the human on 2026-12-27. **Not built.**
+- **Status:** design approved by the human on 2026-12-27. **Built.** See [As built](#as-built).
 - **World folder:** `content/story/harbor-gazette/`. **Style:** `"style": "noir"`. **Days:** `"days": 5` (Monday to Friday).
 - **Difficulty:** Hard, Extreme, Extreme.
 - **Shared rules:** [Story worlds](story-worlds.md): points, objectives, targets, perks and how to build. They are not repeated here.
@@ -214,6 +214,52 @@ Measure with `npm run difficulty` and tune the goals above until they fit. The g
 | Stop the Press | Hard    | 170                           | 198                  | 36 to 43 %           | 50 to 80 % / under 20 %               |
 | Extra! Extra!  | Extreme | 188                           | 196                  | 22 to 29 %           | 25 to 50 % / near 0 %                 |
 | Final Edition  | Extreme | 198                           | 202                  | 22 to 29 %           | 25 to 50 % / near 0 %                 |
+
+## As built
+
+The tables above are the design. These are the differences, and the numbers the build ended with
+(sources in `tools/worlds/harbor-gazette/`, record in SCR-2080 and D-2120).
+
+- **Hint** waits the game's default 4 hours in all three weeks.
+- **Meetings** happen every day: 105 minutes in the hard week, 150 in the extreme ones.
+
+| Scenario       | Mon                | Tue              | Wed           | Thu              | Fri           |
+| -------------- | ------------------ | ---------------- | ------------- | ---------------- | ------------- |
+| Stop the Press | Morning conference | Story conference | Page budget   | Print or hold    | Last call     |
+| Extra! Extra!  | Emergency meeting  | War room         | Legal check   | Stand or retract | Edition night |
+| Final Edition  | Monday huddle      | Staff meeting    | Buyer's visit | The vote         | Signing       |
+
+- **Late Wire:** every day of every week has one more optional errand of 20 PP that arrives at 16:38
+  and is too far to walk, so 100 % Completion needs perks.
+- **Second bonus, the byline:** each day, 1 EP for ending with a little more Reputation than the day
+  asks. The PP bonus pays 2 EP instead of 3.
+- **Furniture** shared with other worlds is tinted a newsprint grey-green.
+- **Social goals** can be skipped one at a time, also in the extreme weeks.
+- The starting point stands in the Mail Desk, the room upstairs is the Proof Room, the stairs have
+  landings with a drawn flight, there is no lift, and the upper floors widen faster from the tip.
+
+**Goals to pass each day.** "Any 3" means three of that day's goals are enough. The extreme weeks
+ask for no Reputation on Monday, because Cal would start with it already met.
+
+| Scenario       | Mon   | Tue                                       | Wed                                       | Thu                                       | Fri                                                  |
+| -------------- | ----- | ----------------------------------------- | ----------------------------------------- | ----------------------------------------- | ---------------------------------------------------- |
+| Stop the Press | 17 PP | 25 PP, Rep 33 (any 2)                     | 16 PP, Rep 35, skill 8, rules 8 (any 3)   | 25 PP, Rep 42, skill 12, rules 12 (any 3) | 29 PP, Rep 46, skill 16, rules 16, last quiz (any 4) |
+| Extra! Extra!  | 34 PP | 40 PP, Rep 37, skill 12, power 12 (any 3) | 50 PP, Rep 38, skill 13, power 13 (any 3) | 54 PP, Rep 42, skill 16, power 16 (any 3) | 60 PP, Rep 47, skill 23, power 23, last quiz (any 4) |
+| Final Edition  | 34 PP | 44 PP, Rep 40, power 10, vibe 10 (any 3)  | 54 PP, Rep 40, power 13, vibe 13 (any 3)  | 60 PP, Rep 46, power 16, vibe 16 (any 3)  | 66 PP, Rep 47, power 19, vibe 19, last quiz (any 4)  |
+
+**Measured** (25 seeds, four characters, auto play, no perks).
+
+| Scenario       | Idle, average player | Passes first time: perfect / average / careless | Completion, average (best) |
+| -------------- | -------------------- | ----------------------------------------------- | -------------------------- |
+| Stop the Press | 40 %                 | 96 % / 70 % / 17 %                              | 52 % (59 %)                |
+| Extra! Extra!  | 22 %                 | 93 % / 51 % / 3 %                               | 57 % (77 %)                |
+| Final Edition  | 23 %                 | 96 % / 52 % / 1 %                               | 58 % (75 %)                |
+
+A perfect player still misses a day in some runs, because what a social answer pays is drawn by
+chance. The extreme weeks are within 2 points of their pass target.
+
+With Brisk Walk, Second Wind and Room Hop a perfect player reaches 100 % Completion in all three
+weeks. Without perks only the Late Wire errands are missed.
 
 ## Music brief
 

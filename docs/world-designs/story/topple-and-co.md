@@ -78,7 +78,7 @@ You must pass each day’s objective to reach the next day. Each day introduces 
 - **A warning in time.** If you are behind, a notice comes at 2:00 PM, or at 12:30 PM on Friday, before the launch.
 - **Head start.** A quarter of Wednesday’s extra PP, up to 5, comes off Thursday’s PP goal.
 - **If you miss it,** the results show each goal beside where you got to, and you can try the same day again.
-- **No limits for The New Hire.** Rules such as “no hints today” are kept for the harder scenario.
+- **No limits for The New Hire.** Rules such as “no hints today” are not used.
 
 The objective is a floor, not the point of the day. It asks for about a quarter to a half of the day’s main PP, so there is room to explore.
 
@@ -461,10 +461,11 @@ Added during the design review:
 
 **Topple & Co.** is one world, and its scenarios are episodes of one story.
 
-| Episode                     | Job title        | Difficulty | Opens                                |
-| --------------------------- | ---------------- | ---------- | ------------------------------------ |
-| **Ep. 1: Launch Week**      | Launch Assistant | Easy       | From the start                       |
-| **Ep. 2: Return to Sender** | Recall Lead      | Hard       | After Ep. 1 is won without auto play |
+| Episode                        | Job title        | Difficulty | Opens                                |
+| ------------------------------ | ---------------- | ---------- | ------------------------------------ |
+| **Ep. 1: Launch Week**         | Launch Assistant | Easy       | From the start                       |
+| **Ep. 2: Return to Sender**    | Recall Lead      | Easy       | After Ep. 1 is won without auto play |
+| **Ep. 3: The Secret Send-off** | Party Planner    | Easy       | After Ep. 2 is passed                |
 
 The folder and the ids stay `topple-and-co` and `the-new-hire`, so records are kept.
 

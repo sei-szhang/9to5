@@ -42,7 +42,8 @@ The game can be drawn in several [rendering styles](docs/architecture/rendering-
 Settings during a run.
 
 Worlds come as **Tutorial** (one mechanic each), **Story** and **Challenge** (quizzes with a few
-lives), plus your own. They are folders in `content/tutorial/`, `content/story/` and
+lives), plus your own. Each Story world has its own rendering style, building and starting point,
+and three scenarios that open one after another, from easy to extreme across the set. They are folders in `content/tutorial/`, `content/story/` and
 `content/challenge/` (built in) and `content/user/` (yours, git-ignored); see
 [`content/README.md`](content/README.md).
 
@@ -140,5 +141,5 @@ content/      worlds
 docs/         specification, manual, decisions and change logs
 fixtures/     synthetic test data
 test/         scripted play, world and unit tests
-tools/        build, CI and test helpers
+tools/        build, CI and test helpers, and the story world builder (tools/worlds/)
 ```

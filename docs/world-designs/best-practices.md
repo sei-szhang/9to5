@@ -74,6 +74,17 @@ with how and when each opens; the points per day; the ending.
 - **Give every room a sign.** Set each room's `label` in the blueprint: its room number, or else its
   name. The game shows it beside the door, and a room without one has no sign. Stairs, elevators and
   corridors need none.
+- **Curved walls** are runs of short straight pieces (there are no arcs; 12 to 32 to a circle).
+  Put each door on one piece at least 0.4 m longer than the door is wide. Windows need a straight
+  piece of 1.6 m or more. Pictures may cross pieces on a gentle curve.
+- **Change the shape, not only the walls:** a different outline, size, floor count and way round
+  from the other worlds. In a building with several floors, give each floor its own plan.
+- **Keep stairwells small,** with the door at the landing. Stairs fill a room of type `stair` with
+  solid treads, so a large one is a staircase nobody can cross, and someone who arrives on the treads
+  cannot walk away. For stairs in an open space, type the room `lobby` and place a stair model.
+- **Type short, bent or angled passages `lobby`,** not `corridor`. A short diagonal corridor measures
+  narrow, and the game then enlarges the whole plan, which moves every distance and picture.
+- **A meeting in a room without a door** needs a door that leads into it.
 - **A loop is better than a dead end.** With two ways to a room, walking feels like exploring. A
   small floor needs only one corridor around a few inner rooms.
 - **Give each floor its own colors** and each important room one large thing you recognize from the
@@ -243,14 +254,50 @@ the difficulty you aimed for, and put them in the world's design.
   it. Say so, do not guess the numbers, and ask the person to have it measured.
 - With the repository, run `npm run difficulty` and follow
   [simulated play testing](https://github.com/sei-szhang/9to5/blob/main/docs/engineering/simulated-playtesting.md).
-- **Curved walls** are runs of short straight pieces (there are no arcs; 12 to 32 to a circle).
-  Put each door on one piece at least 0.4 m longer than the door is wide. Windows need a straight
-  piece of 1.6 m or more. Pictures may cross pieces on a gentle curve.
-- **Less idle time comes from meetings and distance.** Tasks take no clock time. A meeting's length
-  does, as do long walks: hard and extreme days need meetings of 60 to 105 minutes, a large building
-  and goals that need most of the work (measured in decisions log D-2030).
-- **Perfect play passes every day with every character.** Judge difficulty by how often an average
-  player passes the week. Free time alone does not say it.
+
+## Tuning a week
+
+Idle time and pass rates are two different dials. Set them in this order, and measure after each.
+
+1. **Idle time.** Tasks take no game time, so a quiz, a talk or a fetch close by fills none of the
+   week. Meetings and long walks do. Medium, hard and extreme weeks need a meeting every day, often of
+   one and a half to three hours, the longer the smaller the building. A meeting pays PP, so raise the
+   PP goals with it. Decide every day's meetings while designing.
+2. **The bonus goal sets how busy a player is.** Auto play counts it as work to do: raising bonus PP
+   lowers idle time, lowering only the pass goals does not. A bonus that sends the player to games at
+   objects adds walking, a Reputation bonus adds none.
+3. **Pass rates.** Then set the PP, Reputation and social goals. A PP goal near what the main work pays
+   separates careless players from average ones. Starting goals in a design table are usually far too
+   low.
+4. **Social goals come from the worst seed.** What an answer pays is drawn by chance and each person
+   gives only a few social questions a week, so read each day's lowest value before choosing. Do not
+   require both social goals, even in extreme: let the day's `pick` skip one. A player can then skip
+   the PP goal too, so keep the other goals high.
+5. **The perfect player last,** on every character and at least 12 seeds, one by one and not as a
+   rounded total. One point too many shows only on some seeds, most often on the last day.
+6. **Task paths and order change everything.** A forced order of tasks can halve idle time and pass
+   rates in a hard week. Keep tasks free there, or retune every goal for the order.
+
+- **Longer easy weeks:** optional errands fill them only if they arrive during the day. Errands in
+  the morning mail are done on one round.
+- **After any change of a goal,** play every week through again with every character.
+
+## Hard and extreme weeks: making 100 % need perks
+
+Completion counts the week's PP, Reputation included, against every PP the tasks can pay plus only
+the starting Reputation. So Reputation earned during the week is slack, and a perfect player may skip
+that much work. Ordinary optional work changes nothing, because tasks take no time.
+
+1. Add one errand a day that arrives by mail shortly before 17:00: a fetch with its own send time and
+   PP (20 works). No objective uses it.
+2. Make each one too far to run: the way from the starting point to the item and on to the person,
+   less 5 m, is longer than the time left at the hurry speed (3.3 m/s; one game minute is 0.75 real
+   seconds). Walk the way in a test. A straight line ignores stairs and lifts.
+3. Together the errands must be worth more than the slack, at least the most Reputation can rise from
+   the start.
+4. Check each one with the movement perks on. A perk only saves an errand if the pickup's room has
+   been visited and the way from it to the person is short, so swap the pickup and person pair until
+   it works.
 
 ## Before you hand it over
 
@@ -306,11 +353,9 @@ Write the lesson, not the world's facts: counts, names and lists go out of date 
 - Write the day table with the person who gives each task before any file. It shows at once when one
   person offers two things a day, or too few are left to talk to.
 
-### Two Names on the Door
+### Building a story world with the builder
 
-The first world built from a day table with the builder in `tools/worlds/` (needs the repository).
-
-**The steps that worked**
+This needs the 9to5 source repository.
 
 1. Copy `tools/worlds/two-names/` to the new world's name. `world.mjs` holds the building,
    furniture, pictures and collectibles, `people.mjs` the people, their lines and the characters,
@@ -320,160 +365,43 @@ The first world built from a day table with the builder in `tools/worlds/` (need
    writes the offers, gives everyone without one a work talk, and stops at two offers for one
    person on a day.
 3. `node tools/build-world.mjs <name>`, then load it in a test and read the problem list. Never
-   edit `content/story/<name>/` by hand: the next build replaces it.
-4. Measure with 3 or 4 seeds while tuning and 25 for the numbers you record.
+   edit the built folder in `content/story/` by hand: the next build replaces it.
+4. Measure with 3 or 4 seeds while tuning and 25 for the numbers you record. One process per
+   scenario, side by side, saves most of the wait.
 5. Copy `test/e2e/two-names.test.ts`: it passes every week with every character, takes up every
-   task, and reaches every collectible and object game.
+   task, and reaches every collectible, object game and late errand.
+6. Add the world to the lists in `src/app/worlds/worlds.test.ts` and
+   `test/e2e/play-presets.test.ts`.
 
-**Tuning**
+The kit draws one floor of rooms with doors. Several floors, stairs, tunnels and odd shapes come from
+a world's own building file: see the `blueprint.mjs` of Bitmap Basement, and the `geometry.mjs` of
+The Millwheel Bakery, which derives walls from room polygons.
 
-- Set idle time first, with meeting length and PP goals; then pass rates, with the Reputation and
-  social goals, which do not change idle time. Medium took meetings of 75 to 105 minutes, hard 120.
-- A careless player earns less PP, so a PP goal near what the main work pays already separates
-  players. A day with no meeting is mostly idle.
-- Look at the perfect player on every seed and character, not at the rounded total. The last day
-  was the one that failed, because its Reputation and social goals were highest.
-- Print the values players reach on each day's goals before guessing new targets.
-
-**What the checks caught**
+**What the checks catch**
 
 - A solid plant or beanbag needs no approach point: give decoration none.
 - An object's approach point must have room: turn things by a side wall to face into the room.
+- One counter can block a narrow neck of a room. Put furniture first where nobody has to pass.
 - Picture offsets measure to the middle of the picture.
 - A meeting's question takes no `scenarios`, and a meeting needs three answers.
 - Everyone needs an entry for every day, also the person who only sends the invitation.
-- Room types and the blueprint's one start point are required.
+- Task and meeting ids share the mail ids, so none may repeat.
+- A quiz question needs five choices, and a personality without a capital needs a `color`.
+- A room behind a locked room is locked too, and no first-day task may need a locked one. Check each
+  day's givers against the whole path to them.
+- A character's starting adjustments may already meet a Monday goal. Keep Monday's goals above them.
 
-**What took long:** the text. A week of three scenarios is about 130 tasks, their mails and 70
-quiz questions. Settle the people and the facts the quizzes ask about before writing days.
+**What takes long** is the text. A week of three scenarios is over a hundred tasks, their mails and
+dozens of quiz questions. Settle the people and the facts the quizzes ask about before writing days.
 
-**Hard and extreme weeks: making 100 % need perks**
+### Each world
 
-Completion counts the week's PP, Reputation included, against every PP the tasks can pay plus only
-the starting Reputation. So Reputation earned during the week is slack: in Two Names a perfect
-player ends 40 to 60 PP above what 100 % needs before the ending's multiplier, and may skip that
-much work. Tasks also take no game time, so adding ordinary optional work changes nothing.
-
-1. Add one errand a day that arrives by mail shortly before 17:00: in the builder a `fetch` with its own
-   send time and PP. Two Names uses 16:38 and 20 PP, 100 PP in the week. No objective uses it.
-2. Make each one too far to run: the way from the starting point to the item and on to the person,
-   less 5 m, must be longer than the time left at the hurry speed (3.3 m/s; one game minute is
-   0.75 real seconds). At 16:38 that is 54 m; Two Names uses ways of 66 to 78 m.
-3. Together they must be worth more than the slack: at least the most Reputation can rise from the
-   start, 70 in One Year On.
-4. Test it: copy the courier tests in `test/e2e/two-names.test.ts`, then measure with
-   `--all --perks`.
-
-Measured on One Year On (perfect player, all work, 4 characters, 3 seeds): 91 to 94 % with no perks,
-100 % with Brisk Walk, Back to Work and Room Hop. Auto play walks and rarely meets people, so it
-does not show what other sets (Networker, Remote Work, Errand Runner) reach for a person.
-
-## The Millwheel Bakery
-
-The first world with round walls and several floors (`tools/worlds/millwheel-bakery/geometry.mjs`).
-
-- Describe rooms as polygons and derive the walls from their edges, cut at every corner that lies on
-  them and joined again where they run straight on. Curved rooms then need no wall list.
-- Start and end a straight room on a corner of the circle, and choose the hall's width to suit.
-- A landing with a door on each side is a polygon with one corner at each wall between rooms. A
-  small round landing has no side long enough for a door.
-- One counter can block a narrow neck of a room. Put furniture first where nobody has to pass, and
-  load the world after each move.
-- A room of type `stair` with a stairs stop gets solid treads. On a landing, place a stair model of
-  your own.
-- Without meetings an easy week's idle target is met, but goals do not bring a medium week near its
-  own. One meeting of 90 to 105 minutes a day took this medium week from 79 % idle to 51 %. A
-  meeting pays PP, so raise the PP goals with it (46 became 56).
-- Completion is measured against the ending with the highest PP multiplier. Check 100 % with that
-  answer: the simulated perfect player takes the first one.
-- Without meetings a careless player passes as often as an average one on Reputation and social
-  goals, because there is time for every talk. A PP goal well above what the main tasks pay is what
-  separates them.
-
-### The Little Museum
-
-- A small building cannot reach medium's idle time by walking. With one meeting a week a medium
-  scenario was 82 % idle; a two hour meeting on every day brought it to about 52 %. Decide the
-  meetings of every day while designing, not while tuning.
-- A room behind a locked room is locked too. Check each day's givers against the whole path to them.
-- Every quiz question needs five choices, and a personality without a capital needs a `color`.
-- Auto play's other seeds can lose a day the measured perfect player wins: run the end to end test
-  again after every change of a goal.
-- To give an easy week “plenty to do”, add optional errands and let some arrive in the afternoon.
-  Errands in the morning mail are done on one round and add little time. One timed errand on three of
-  the five days made doing everything take about twice as long as passing; two a day made it three
-  times.
-
-### Capeside Support
-
-A tower of five floors with a lift, one of them round (`tools/worlds/capeside/geometry.mjs`).
-
-- A small building with a lift makes walks short, so tasks and walking fill little of the day. A
-  meeting every day is what brings idle time down, and its length is the dial: two and a half hours
-  for medium, three and a quarter for hard.
-- A late courier in such a tower must arrive later (16:46) and still be longer than the time left.
-  Measure the way by walking it in a test, not as a straight line, which ignores stairs and lift.
-- Perks only save a courier if the pickup's room has been visited and the way from it to the person
-  is short. Try pickup and person pairs in the playtest harness rather than guess.
-- A meeting in an open room with no door needs a door that leads into it.
-- Locks in a ring or maze are easy to get wrong: check that no Monday task needs a locked room.
-- With `pick`, a player can skip the points goal and pass on the others. Hard weeks need their other
-  goals high as well.
-
-### Bitmap Basement
-
-- **More than one floor, or tunnels:** the kit draws one floor of rooms with doors. This world
-  brings its own blueprint (`tools/worlds/bitmap-basement/blueprint.mjs`) with stairs and open
-  joins, and gives each room a `level`.
-- **Keep stair rooms small** (6 m × 9 m) with the door at the landing. The stairs fill a `stair`
-  room, so a large one becomes a staircase nobody can cross.
-- **A small square `corridor` makes the game enlarge the whole plan.** Type a short spur as `lobby`.
-- **Walking across two floors costs meetings.** Auto play leaves 30 minutes ahead; if it misses one,
-  shorten the longest routes first.
-- **Raise PP goals before anything else.** Tasks take no game time, so starting goals from a design
-  table are usually far too low. Extreme social goals cannot exceed what the worst seed can reach,
-  because each person awards a social test at most three times a week.
-- **The bonus sets how busy a player is, not the goal to pass.** Auto play counts a bonus objective
-  as work to do. Lowering the pass goals alone left idle time exactly where it was; lowering the
-  bonus PP raised it. Keep the bonus a few points above the goal.
-- **Extreme weeks, in this order.** First set the bonus PP until the average player is idle 22 to
-  29 % (here 46 to 60 a day, down from 62 to 80, moved idle from 17 to 28 %). Then set the pass
-  rate with Reputation and social goals, which depend on answers and not on time, to 25 to 50 %.
-  Last, run the perfect player alone with `--seeds 12`: one Reputation point or one social point too
-  many shows only on some seeds. Social goals cannot exceed what the worst seed can reach, because
-  each person awards a social test at most three times a week.
-
-### The Harbor Gazette
-
-- **Stairs are a `lobby` with a drawn flight.** A `stair` room fills with treads and blocks
-  everything behind it.
-- **Task and meeting ids share the mail ids.** A meeting `a-print` clashed with a task `a-print`.
-- **A meeting every day** was what brought idle time into range: quizzes, talks and fetches take no
-  game time.
-- **Do not require both social goals, even in extreme.** What an answer pays is drawn by chance, and
-  some seeds cannot be won. Use `pick`.
-- **Late errands across floors** need a recipient far from the item. Measure the path through the
-  stairs, not the straight line.
-- **A `games` bonus costs walking time**, because auto play goes to the objects. It dropped extreme
-  weeks under their idle target. A Reputation bonus costs none.
-- **Ordering the main tasks (a task chain) moves idle time a lot.** `sign-off` pushed the extreme weeks
-  under target, so this world keeps free paths.
-
-### Skyport Nine
-
-Four floors of angled rooms, one of them a ring, all three weeks extreme
-(`tools/worlds/skyport-nine/geometry.mjs`).
-
-- **A stair room of type `stair` gets solid treads**, and a player who arrives by a connector that
-  stands on them cannot walk away. Where the lift and stair are not exactly as the kit draws them,
-  type the stair room `lobby`.
-- **Type angled or bent passages `lobby`, not `corridor`.** A short diagonal corridor measures
-  narrow and the game enlarges the whole plan, which moves every distance and picture.
-- **A large building makes morning meetings impossible.** Start them at 11:00 or later.
-- **Check every courier with the perks on.** Back to Work and Room Hop reach some pickup and person
-  pairs and not others. Swap the pair, not the perks.
-- **Set social goals from the worst of 25 seeds, not a few.** With three or four sources of a
-  capital, one seed in a hundred stays near zero. Read each day's lowest value before choosing.
-- The "sign-off" task path is too harsh for an extreme week: it halved idle time and pass rates.
-  Keep tasks free there, or retune every goal for it.
-- A world tint only colors models copied from Topple; a world with all its own models needs none.
+- **Two Names on the Door:** a day table and a builder keep many files consistent.
+- **The Millwheel Bakery:** round walls work when rooms are polygons and walls follow their edges.
+  A small round landing has no side long enough for a door.
+- **The Little Museum:** a small building cannot reach medium's idle time by walking.
+- **Capeside Support:** a lift makes walks short, so meetings carry the idle time.
+- **Bitmap Basement:** walking across two floors costs meetings; shorten the longest routes first.
+- **The Harbor Gazette:** ordered tasks and games at objects both moved idle time more than expected.
+- **Skyport Nine:** a large building makes morning meetings impossible, so start them at 11:00 or
+  later.

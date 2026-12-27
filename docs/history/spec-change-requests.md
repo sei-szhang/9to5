@@ -4018,3 +4018,166 @@ line, a nose and a shine on the hair, in place of the small head on a long neck 
   it, and a click anywhere within its footprint's radius counts.
 - Reason: a wide or deep object would otherwise be out of its own reach.
 - Impact on other modules / phases: auto play walks to the approach point of such an object.
+
+## SCR-1990: A fourth difficulty, extreme
+
+- Date / milestone: 2026-12-27, groundwork for the story worlds.
+- Status: implemented-pending-spec (docs 04 and 05 updated).
+- Spec sections affected: doc 04 (scenario rating, task, trivia, puzzle and object-task schemas), doc 05 §7.
+- Change: `extreme` joins `easy`, `medium` and `hard` wherever a difficulty is named: the scenario
+  rating, tasks, trivia questions, puzzle levels, draw selections and object tasks.
+- No built-in extreme minigame levels were added. An extreme task draws the world's own extreme
+  levels when it has any, else the built-in hard ones with 80 % of their time (rounded to whole
+  seconds; Inbox Sort divides it over its emails). Extreme trivia has no fallback: a world writes it.
+- Reason: the Story worlds design has hard and extreme scenarios, and the hard levels with less time
+  are all still winnable (tested), so 330 more levels would add work and little else.
+
+## SCR-1991: The difficulty check plays with perks and reports Completion
+
+- Date / milestone: 2026-12-27, groundwork for the story worlds.
+- Status: implemented (docs/engineering/simulated-playtesting.md updated).
+- Spec sections affected: none of the game's; the measuring tool only.
+- Change: `npm run difficulty` takes `--all` (auto play takes up all work) and `--perks <ids>`, and
+  prints the idle share of the week and Completion. It also stops after the world's last day.
+- Reason: hard and extreme scenarios must need well-chosen perks to reach 100 % Completion.
+- Impact: the planner has an `all` option that only the tool sets.
+
+## SCR-1992: Walls at a slant can be slid along, and pictures hang on curves
+
+- Date / milestone: 2026-12-27, groundwork for the story worlds.
+- Status: implemented-pending-spec (docs 04, 07 and 08 updated).
+- Spec sections affected: doc 08 §2 (collision), doc 07 §6 (pictures and windows), doc 04.
+- Change: walking into a slanted wall slides along it instead of stopping. A wall picture follows
+  its wall's angle, and may cross the pieces of a gentle curve.
+- Reason: the story worlds have curved and angled walls. Walking with the keyboard stuck at every
+  slanted wall, and a picture on one cut into it.
+- Impact: none on formats. Axis-aligned walls behave as before. Windows on curves still need one
+  straight piece.
+
+## SCR-2020: Topple & Co. is three easy scenarios
+
+- Date / milestone: 2026-12-27, story worlds.
+- Status: implemented (world content; the design is docs/world-designs/story/topple-and-co.md).
+- Spec sections affected: none.
+- Change: Ep. 2 drops from Hard to Easy (every task and game easy, no minimum Reputation, lower daily
+  goals, Help every 4 hours). Ep. 3, The Secret Send-off, is new and opens after Ep. 2.
+- Reason: the approved story world set is E E E.
+- Impact: records and EP of Ep. 2 are kept under the same id. No format or code change.
+
+## SCR-2030: Two Names on the Door is built, from a world builder
+
+- Date / milestone: 2026-12-27, the first of the seven new story worlds.
+- Status: implemented.
+- Spec sections affected: none. Formats and rules are unchanged.
+- Change: the shipped world `content/story/two-names/` (three weeks, one floor, its own starting
+  point). Its files are written by `node tools/build-world.mjs two-names` from
+  `tools/worlds/two-names/`; the low-poly model writer moved to `tools/worlds/glb.mjs`, shared with
+  `tools/make-game-props.mjs`.
+- Reason: the approved story world designs. Writing a world once, as rooms, people and a day table,
+  keeps its many files consistent and gives the next worlds a pattern.
+- Impact: none on the app. Shared furniture models are copied from Topple & Co. at build time.
+
+## SCR-2040: The Little Museum is built
+
+- Date / milestone: 2026-12-27, the third of the new story worlds.
+- Status: implemented.
+- Spec sections affected: none. Formats and rules are unchanged.
+- Change: the shipped world `content/story/little-museum/` (three weeks, one floor of galleries, the
+  catalogue desk as its starting point, Papercraft style), written by
+  `node tools/build-world.mjs little-museum` from `tools/worlds/little-museum/`.
+- Reason: the approved story world designs.
+- Impact: none on the app or on `tools/worlds/kit.mjs`.
+
+## SCR-2041: The Little Museum has more to do on easy
+
+- Date / milestone: 2026-12-27.
+- Status: implemented.
+- Spec sections affected: none. Formats and rules are unchanged.
+- Change: “The Dinosaur Room” gets three optional errands a day; “The Borrowed Collection” asks for
+  Reputation 56 instead of 55 on Thursday.
+- Reason: human asked for both misses to be closed: doing everything on easy should take about twice
+  as long as passing, and careless play on medium should pass under 60 %.
+- Impact: none on the app.
+
+## SCR-2050: Stair treads are drawn in stairwells only
+
+- Date / milestone: 2026-12-27, The Millwheel Bakery
+- Status: implemented
+- Spec sections affected: blueprint spec (stairs connectors)
+- Change: a stairs stop draws treads only when it lies in a space of type `stair`. A stop on a
+  landing or in a room gets the up or down badge and keeps its floor free.
+- Reason: treads fill the space they are in and are solid. On a round landing or in an open loft they
+  blocked the doors. A world there places its own stair model.
+- Impact: none on existing buildings, whose stops all lie in stairwells.
+
+## SCR-2051: The world builder takes several floors, odd shapes and a choice without a meeting
+
+- Date / milestone: 2026-12-27, The Millwheel Bakery
+- Status: implemented
+- Spec sections affected: none (tooling, `tools/worlds/kit.mjs`)
+- Change: a room may say its `level`, and a world may bring its own `blueprint`. A scenario may lock
+  floors (`floorLocks`) and ask its week's choice in a work talk on one day (`choice`). Object games
+  are offered on the world's own days only.
+- Reason: the Millwheel Bakery has three floors, round walls, three days and no meetings.
+- Impact: Two Names on the Door builds unchanged.
+
+## SCR-2060: Capeside Support is built, with changes to its design
+
+- The world is `content/story/capeside/`, written by `node tools/build-world.mjs capeside`.
+- **A meeting every day** in all three scenarios, two and a half hours in Ep. 1 and three and a
+  quarter in Ep. 2 and 3. The design had one or two a week. In a small tower with a lift that left
+  an average player idle 75 to 81 % of the week.
+- **Five o'clock couriers** in Ep. 2 and 3, as in Two Names, so that 100 % Completion needs perks.
+- "Lift and stair" is two rooms. Every goal and bonus was retuned by measurement; the design's
+  tables hold the built numbers.
+
+## SCR-2070: Bitmap Basement, the second story world
+
+The approved design is built: a game studio of 1987 on two floors with three scenarios (Hard, Hard,
+Extreme), pixel style. Sources are in `tools/worlds/bitmap-basement/`; the shared kit now builds
+worlds with several floors, stairs and open tunnel joins. No format or rule change.
+
+## SCR-2080: The Harbor Gazette is built
+
+- Date / milestone: 2026-12-27, the fifth of the new story worlds.
+- Status: implemented.
+- Spec sections affected: none. Formats and rules are unchanged.
+- Change: the shipped world `content/story/harbor-gazette/` (three weeks, three floors, a wedge-shaped
+  newspaper building, the copy desk as its starting point, Noir style), written by
+  `node tools/build-world.mjs harbor-gazette` from `tools/worlds/harbor-gazette/`.
+- Reason: the approved story world designs.
+- Impact: none on the app or on `tools/worlds/kit.mjs`. The building uses the polygon floor writer in
+  `tools/worlds/millwheel-bakery/geometry.mjs`.
+
+## SCR-2090: One hint cooldown in every scenario
+
+- Date / milestone: 2026-12-27, human feedback.
+- Status: implemented.
+- Spec sections affected: 04 (scenario fields), 05 §5.
+- Change: a hint is ready again 4 in-game hours after it is used, in every scenario, and every
+  morning. The scenario field `helpCooldownHours` (SCR-130) is removed; a scenarios file that still
+  has it no longer loads. "Upgrade a copy" and `tools/upgrade-world.mjs` delete it. Perks that
+  shorten or double up the cooldown are unchanged.
+- Reason: the cooldown for a hint should be the same at every difficulty.
+- Impact: difficulty now comes from goals, minimum Reputation, game difficulty, meetings and
+  timers. Weeks that had 6 or 8 hours offer more hints. The simulated players take no hints without
+  Mastermind, so the measured idle and pass numbers do not change.
+
+## SCR-2100: The story worlds differ in bonus goals, task paths, talk, walls and names
+
+Asked by the human on 2026-12-27. No format or rule change; only content and the story world builder.
+
+- Built worlds but Topple ask for a second bonus of their own: social scales, ticket stubs or a named
+  job daily, spare Reputation on Capeside's Friday, a machine game on Bitmap's Thursday. The PP
+  bonus pays 2 EP instead of 3 and the second 1.
+- Tasks use `requires`, which no story world did: paths in order (Museum), main tasks in order
+  (Bakery).
+- The Museum and the Bakery have their own work talk odds.
+- Capeside's first week asks a little more on Friday, and Two Names' third week a little less Reputation.
+- Angled walls in Two Names, the Museum and Bitmap Basement's basement. Some furniture moved to fit.
+- Shared Topple models are tinted per world.
+- Names used by more than one world were changed.
+
+## SCR-2120: Skyport Nine built
+
+The eighth story world, from its approved design, with these differences: angled floors, a Monday meeting in each scenario, a late courier each day so that 100 % Completion needs perks, meeting times of 11:00 or later, goals retuned from simulated play, and no hint cooldown of its own. As the variety rules ask, Friday has a second bonus (one whole story cleared) and all furniture is the world's own models.

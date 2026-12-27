@@ -146,8 +146,8 @@ Every label is on the wrong case, and one exhibit, the founder's vase, is not wh
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------- |
 | **Mon: Muddle**   | Read the whale label (quiz)<br>Return it (fetch)<br>Return the clock label (fetch)                                                                 | Label Muster, 13:30, Great hall, Eira invites                | Visitor questions (talk, Celeste)<br>Sweep up glitter (talk)<br>Open the family box (fetch, Dr. Amsel) [The Founder]<br>Sort the tacks (Inbox Sort, Fitch) [The Workshop]                    | Sea gallery | 26 PP; bonus 36 PP                                                          |
 | **Tue: Sorting**  | Three more labels (fetch, Eira)<br>Which date fits (quiz, Bruno)<br>Reprint the list (Spot the Typo, Dr. Amsel)<br>Tour the school (talk, Celeste) | School Visit Plan, 13:30, Sea gallery, Dov invites           | Match the drawers (Meeting Memory)<br>Find the glass eye (fetch, Gilly) [Gilly's Fish]                                                                                                       |             | 34 PP, one of Reputation 47 or vibe 8; bonus 44 PP                          |
-| **Wed: The vase** | Borrow the lens (fetch, Bruno)<br>What the photo shows (quiz)<br>Ask about 1911 (talk, Dov)<br>Fetch the receipt (fetch)                           | Ledger Reading, 13:30, Office, Dr. Amsel invites             | Glaze chart (Mini Sudoku)<br>Cafe orders (Coffee Run, Celeste)<br>Read the letters (quiz) [The Founder]<br>Hear a story (talk) [Old Guard]<br>Build a plinth (Stapler Timing) [The Workshop] |             | 32 PP, one of Reputation 52 or vibe 11; bonus 42 PP                         |
-| **Thu: Proof**    | Compare the marks (quiz, Bruno)<br>Put the proof together (Calendar Tetris)<br>Show the director (fetch)                                           | The vase question, 14:15 to 16:15, Office, Dr. Amsel invites | Feed the donors (fetch, Celeste)<br>Guide's notes (Inbox Sort)<br>Fit it (Stapler Timing) [Gilly's Fish]<br>Check the story (quiz) [Old Guard]                                               |             | 38 PP, one of Reputation 54 or vibe 13; bonus 48 PP                         |
+| **Wed: The vase** | Borrow the lens (fetch, Bruno)<br>What the photo shows (quiz)<br>Ask about 1911 (talk, Dov)<br>Fetch the receipt (fetch)                           | Ledger Reading, 13:30, Office, Dr. Amsel invites             | Glaze chart (Mini Sudoku)<br>Cafe orders (Coffee Run, Celeste)<br>Read the letters (quiz) [The Founder]<br>Hear a story (talk) [Old Guard]<br>Build a plinth (Stapler Timing) [The Workshop] |             | 32 PP, one of Reputation 51 or vibe 10; bonus 42 PP                         |
+| **Thu: Proof**    | Compare the marks (quiz, Bruno)<br>Put the proof together (Calendar Tetris)<br>Show the director (fetch)                                           | The vase question, 14:15 to 16:15, Office, Dr. Amsel invites | Feed the donors (fetch, Celeste)<br>Guide's notes (Inbox Sort)<br>Fit it (Stapler Timing) [Gilly's Fish]<br>Check the story (quiz) [Old Guard]                                               |             | 38 PP, one of Reputation 48 or vibe 13; bonus 48 PP                         |
 | **Fri: Honesty**  | Write the new label (Spot the Typo)<br>Place it (fetch, Fitch)<br>Answer the visitor (quiz, Gilly)<br>Give the tour (talk)                         | Tour Rehearsal, 10:30, Clock room, Celeste invites           | Ring the bell (talk)<br>Return the box (fetch) [The Founder]<br>Name the fish (talk) [Gilly's Fish]<br>Write it down (Spot the Typo) [Old Guard]<br>Carry it through (fetch) [The Workshop]  |             | 30 PP, one of Reputation 54 or vibe 15, finish “Give the tour”; bonus 40 PP |
 
 **Paths** (each an epic of three steps; the marker in the table says which): The Founder, with Dr. Amsel; Gilly's Fish, with Gilly; Old Guard, with Dov; The Workshop, with Fitch.
@@ -191,7 +191,19 @@ The goals in the day tables are the built ones, tuned with `npm run difficulty`.
 
 ## Measured
 
-MEASURED
+Simulated play, 100 weeks per player, four characters, no perks, 2026-12-27.
+
+| Scenario                | Idle, average player | Passes first time: perfect / average / careless | Completion, average player: to pass / all work |
+| ----------------------- | -------------------- | ----------------------------------------------- | ---------------------------------------------- |
+| The Dinosaur Room       | 84 %                 | 100 / 100 / 100 %                               | 55 / 100 %                                     |
+| The Borrowed Collection | 51 %                 | 100 / 89 / 61 %                                 | 76 / 79 %                                      |
+| The Shuffled Labels     | 52 %                 | 100 / 93 / 56 %                                 | 68 / 78 %                                      |
+
+All work was measured with 16 weeks per player. Two targets are a little off:
+
+- **Borrowed Collection, careless:** 61 % against 20 to 60 %, within the noise of 100 weeks.
+- **Dinosaur Room, “doing everything takes twice as long as passing”:** not met. Tasks take no game
+  time, so doing everything adds only walking: about 1.6 times the busy time outside the meeting.
 
 ## Music brief
 

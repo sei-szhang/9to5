@@ -346,3 +346,13 @@ The first world built from a day table with the builder in `tools/worlds/` (need
 
 **What took long:** the text. A week of three scenarios is about 130 tasks, their mails and 70
 quiz questions. Settle the people and the facts the quizzes ask about before writing days.
+
+### The Little Museum
+
+- A small building cannot reach medium's idle time by walking. With one meeting a week a medium
+  scenario was 82 % idle; a two hour meeting on every day brought it to about 52 %. Decide the
+  meetings of every day while designing, not while tuning.
+- A room behind a locked room is locked too. Check each day's givers against the whole path to them.
+- Every quiz question needs five choices, and a personality without a capital needs a `color`.
+- Auto play's other seeds can lose a day the measured perfect player wins: run the end to end test
+  again after every change of a goal.

@@ -231,8 +231,8 @@ export const S3 = {
     {
       goals: [
         { kind: "pp", min: 32 },
-        { kind: "reputation", min: 52 },
-        { kind: "social", axis: "vibe", min: 11 },
+        { kind: "reputation", min: 51 },
+        { kind: "social", axis: "vibe", min: 10 },
       ],
       pick: 2,
       bonus: 42,
@@ -363,7 +363,7 @@ export const S3 = {
     {
       goals: [
         { kind: "pp", min: 38 },
-        { kind: "reputation", min: 54 },
+        { kind: "reputation", min: 48 },
         { kind: "social", axis: "vibe", min: 13 },
       ],
       pick: 2,

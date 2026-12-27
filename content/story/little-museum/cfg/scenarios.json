@@ -489,12 +489,12 @@
       },
       {
        "kind": "reputation",
-       "min": 52
+       "min": 51
       },
       {
        "kind": "social",
        "axis": "vibe",
-       "min": 11
+       "min": 10
       }
      ],
      "pick": 2,
@@ -526,7 +526,7 @@
       },
       {
        "kind": "reputation",
-       "min": 54
+       "min": 48
       },
       {
        "kind": "social",

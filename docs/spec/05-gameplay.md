@@ -404,8 +404,10 @@ with its EP) and **Practice**.
   lettered answers, each with a Reputation **reward** and **penalty** and their percent chances
   (summing to 100), shown before choosing. A prompt's `insight` (doc 04) adds a fourth answer once
   the player has looked at the picture it names; what they have seen is kept in save points. One seeded roll applies one. The conversation pays its
-  EP, shows a follow-up line and may unlock (§6). Each answer shows the stakes as one bar split by
-  chance: gain at the left ("▲"), loss at the right ("▼", striped part).
+  EP, shows a follow-up line and may unlock (§6). Under each answer is one bar split by chance (no
+  percents): the gain's number at its left, the loss's at its right. The picked answer's slider
+  bounces along it, as a social answer's does, and stops in the part rolled; only then does the
+  answer count. The result names the Reputation change, not the chance. A meeting's question is the same.
 - **Starting from the panel:** while a quiz or minigame task this NPC gave is active, their
   panel lists it with **Start now**, which opens the game, or asks the quiz right there. A placed task says where to go instead. A repeatable minigame offered there says **Play** and opens at once.
 - **Chat:** Enter, type, Enter. A person's `manner`, or their personality's label, sets how they

@@ -10,6 +10,7 @@ import {
   type MeetingView,
   type Offer,
   type PromptResult,
+  type PromptRoll,
 } from "./types";
 
 /** Meetings and the calendar. */
@@ -266,6 +267,24 @@ export abstract class RunMeetings extends RunTasks {
     return { ...prompt, choices: [...prompt.choices, insight] };
   }
 
+  /** The roll {@link answerMeetingPrompt} would make, without applying it (SCR-2240). */
+  rollMeetingPrompt(id: string, choiceId: string): PromptRoll | undefined {
+    const v = this.meetingView(id);
+    if (this.lost || v?.step.kind !== "prompt" || v.stepDone) return undefined;
+    const choice = v.step.prompt.choices.find((c) => c.id === choiceId);
+    return choice && this.meetingRoll(id, v.step, choice);
+  }
+
+  private meetingRoll(
+    id: string,
+    step: { readonly prompt: DialoguePrompt; readonly odds: Readonly<Record<string, number>> },
+    choice: DialoguePrompt["choices"][number],
+  ): PromptRoll {
+    const percent = step.odds[choice.id] ?? choice.reward.percent;
+    const roll = this.rng(`roll:meeting:${id}/${step.prompt.id}/${choice.id}`).next() * 100;
+    return { roll, percent, won: roll < percent };
+  }
+
   /** Answers the current reputation question, rolled on the run seed like a work talk. */
   answerMeetingPrompt(id: string, choiceId: string): PromptResult | undefined {
     const v = this.meetingView(id);
@@ -273,9 +292,7 @@ export abstract class RunMeetings extends RunTasks {
     if (this.lost || v?.step.kind !== "prompt" || v.stepDone || !flow) return undefined;
     const choice = v.step.prompt.choices.find((c) => c.id === choiceId);
     if (!choice) return undefined;
-    const percent = v.step.odds[choiceId] ?? choice.reward.percent;
-    const roll = this.rng(`roll:meeting:${id}/${v.step.prompt.id}/${choiceId}`).next();
-    const won = roll * 100 < percent;
+    const { percent, won } = this.meetingRoll(id, v.step, choice);
     const raw = won ? choice.reward.reputation : choice.penalty.reputation;
     const delta = this.softened(raw);
     const before = this.reputation;

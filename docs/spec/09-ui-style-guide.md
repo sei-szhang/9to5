@@ -145,9 +145,9 @@ lose or says why they are stuck. Prefer a picture (bars, dots) to a sentence.
 
 The answers of a timed question read from the left and wrap, and its time bar is as wide as they are.
 
-Offers are cards on the sunken color. Work talk odds sit on a white
-strip in each answer: green `#1f7a3d` gain, red-striped loss, percent inside each part, "▲ +N" and
-"−N ▼" at the ends. In the character sheet, Social capital, "Carrying now" and "Log" are each a
+Offers are cards on the sunken color. Reputation odds sit under each
+answer like a social answer's: one bar, green `#1f7a3d` gain and red `#b3261e` loss, no percents,
+"+N" and "−N" at the ends. In the character sheet, Social capital, "Carrying now" and "Log" are each a
 bordered box. Minigame pieces use `#1d4ed8` for player entries.
 
 **3D palette:** floors base `#D9D6CF`, office `#C9CED6`, conference `#C6D3CB`, kitchen `#E3D7C1`,

@@ -1,6 +1,7 @@
 /** The parts of a reputation question's answers. */
 import type { JSX } from "preact";
 import type { DialoguePrompt } from "../workweek";
+import { SlideMarker } from "./SocialStrip";
 import { signed } from "./words";
 
 /** What a work talk shows before it is answered: its stakes, or its EP where none. */
@@ -32,11 +33,14 @@ export function InsightHint({ prompt }: { readonly prompt: DialoguePrompt }): JS
   );
 }
 
-/** One answer's stakes at a glance: what it can gain and lose, and how likely each is. */
+/** One answer's stakes at a glance: what it can gain and lose, the chance of each as its width. */
 export function OddsBar(props: {
   readonly gain: number;
   readonly loss: number;
   readonly win: number;
+  /** Where the slider stops; only the picked answer has one. */
+  readonly stop?: number | undefined;
+  readonly onStop?: (() => void) | undefined;
 }): JSX.Element {
   const { gain, loss, win } = props;
   const lose = 100 - win;
@@ -46,16 +50,20 @@ export function OddsBar(props: {
         Reputation {signed(gain)} ({win}% chance) or {signed(loss)} ({lose}% chance)
       </span>
       <b class="ww-odds__amt ww-odds__win" aria-hidden="true">
-        ▲ {signed(gain)}
+        {signed(gain)}
       </b>
-      <span class="ww-odds__bar" aria-hidden="true">
-        <span class="ww-odds__chance--win" style={{ width: `${String(win)}%` }}>
-          {win}%
+      <span class="ww-odds__track" aria-hidden="true">
+        <span class="ww-strip__bar">
+          <span class="ww-strip__part ww-odds__chance--win" style={{ width: `${String(win)}%` }} />
+          <span
+            class="ww-strip__part ww-odds__chance--lose"
+            style={{ width: `${String(lose)}%` }}
+          />
         </span>
-        <span class="ww-odds__chance--lose">{lose}%</span>
+        <SlideMarker stop={props.stop} onStop={props.onStop} testId="reputation-slider" />
       </span>
       <b class="ww-odds__amt ww-odds__lose" aria-hidden="true">
-        {signed(loss)} ▼
+        {signed(loss)}
       </b>
     </span>
   );

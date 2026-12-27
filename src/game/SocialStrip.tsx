@@ -18,8 +18,12 @@ export function stopAt(odds: SocialOdds, landed: SocialAxis, spot: number): numb
     if (a === landed) break;
     start += odds[a];
   }
-  // Kept off the segment's edges, so the color it stopped on is plain.
-  return start + odds[landed] * (0.2 + 0.6 * spot);
+  return stopWithin(start, odds[landed], spot);
+}
+
+/** A place in the part from `start`, `width` wide: kept off its edges, so the part is plain. */
+export function stopWithin(start: number, width: number, spot: number): number {
+  return start + width * (0.2 + 0.6 * spot);
 }
 
 /** The slider's place after `t` of its run (0..1): back and forth, slower and slower, to `end`. */
@@ -51,6 +55,25 @@ function useSlide(end: number | undefined, onStop: (() => void) | undefined): nu
   return at;
 }
 
+/** The slider over a bar: there once the answer is picked, moving until `stop`. */
+export function SlideMarker(props: {
+  /** Where it stops, in percent; only the picked answer has one. */
+  readonly stop?: number | undefined;
+  readonly onStop?: (() => void) | undefined;
+  readonly testId: string;
+}): JSX.Element | null {
+  const at = useSlide(props.stop, props.onStop);
+  if (props.stop === undefined) return null;
+  return (
+    <span
+      class="ww-strip__marker"
+      data-testid={props.testId}
+      aria-hidden="true"
+      style={{ left: `${String(at)}%` }}
+    />
+  );
+}
+
 /** An answer's odds, with the slider once it is the picked one. */
 export function SocialStrip(props: {
   readonly odds: SocialOdds;
@@ -58,7 +81,6 @@ export function SocialStrip(props: {
   readonly stop?: number | undefined;
   readonly onStop?: (() => void) | undefined;
 }): JSX.Element {
-  const at = useSlide(props.stop, props.onStop);
   const { odds } = props;
   const said = SOCIAL_AXES.map((a) => `${SOCIAL_AXIS_INFO[a].label} ${String(odds[a])}%`);
   return (
@@ -73,14 +95,7 @@ export function SocialStrip(props: {
           />
         ))}
       </span>
-      {props.stop === undefined ? null : (
-        <span
-          class="ww-strip__marker"
-          data-testid="social-slider"
-          aria-hidden="true"
-          style={{ left: `${String(at)}%` }}
-        />
-      )}
+      <SlideMarker stop={props.stop} onStop={props.onStop} testId="social-slider" />
     </span>
   );
 }

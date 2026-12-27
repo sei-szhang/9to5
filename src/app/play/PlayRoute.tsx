@@ -5,6 +5,8 @@ import { useEffect, useState } from "preact/hooks";
 import {
   GAME_SPEED_FACTORS,
   isLlmConfigured,
+  styleInForce,
+  type StyleId,
   type BuildingSpec,
   type LlmPort,
   type Logger,
@@ -52,6 +54,8 @@ type LoadState =
       readonly spec: BuildingSpec;
       /** The world's name, shown in Settings and the start popup. */
       readonly title?: string;
+      /** The world's default rendering style, when it names one. */
+      readonly style?: StyleId;
       readonly world?: World;
       readonly scene?: SessionScene;
       readonly progress?: ReturnType<typeof runProgress>;
@@ -102,8 +106,9 @@ async function loadState(
       seed,
       progress.found,
     );
-    const title = packageOf(folder)?.name;
-    return state.t === "ready" && title !== undefined ? { ...state, title } : state;
+    const pkg = packageOf(folder);
+    if (state.t !== "ready" || !pkg) return state;
+    return { ...state, title: pkg.name, ...(pkg.style ? { style: pkg.style } : {}) };
   }
   try {
     const spec = await loadPlayable(services.storage, buildingId);
@@ -266,7 +271,13 @@ export function PlayRoute(props: {
     <PlayScreen
       spec={state.spec}
       title={state.title}
-      graphics={{ ...look.graphics, ui: look.ui } satisfies PlayGraphics}
+      graphics={
+        {
+          ...look.graphics,
+          style: styleInForce(look.graphics.styleChoice, state.style),
+          ui: look.ui,
+        } satisfies PlayGraphics
+      }
       volumes={look.audio}
       seed={seed}
       start={playStartOf(location.hash) ?? "random"}
@@ -283,7 +294,7 @@ export function PlayRoute(props: {
         settings.llm.model,
         services.logger,
       )}
-      renderSettings={settingsRenderer(services)}
+      renderSettings={settingsRenderer(services, state.style)}
       log={services.logger}
       held={asking}
       onQuit={() => {
@@ -338,8 +349,17 @@ function clip(text: string, max = 4000): string {
 }
 
 /** The in-game Settings form, with the dialog's own tabs after its tabs. */
-function settingsRenderer(services: AppServices): (extra: readonly TabSpec[]) => JSX.Element {
+function settingsRenderer(
+  services: AppServices,
+  worldStyle: StyleId | undefined,
+): (extra: readonly TabSpec[]) => JSX.Element {
   return (extraTabs) => (
-    <SettingsForm services={services} inRun className="play-settings" extraTabs={extraTabs} />
+    <SettingsForm
+      services={services}
+      inRun
+      className="play-settings"
+      extraTabs={extraTabs}
+      worldStyle={worldStyle}
+    />
   );
 }

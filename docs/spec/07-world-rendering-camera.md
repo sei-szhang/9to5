@@ -158,10 +158,12 @@ Auto drops to 30 while frames keep coming late.
 ## 10. Rendering styles
 
 The **Style** setting (Settings > Display) chooses how the world and the play screen are drawn:
-**Lifelike** (the default), **Comic**, **Pixel**, **Storybook**, **Sketch**, **Noir**, **Papercraft**
-or **Cyber**. Switching while playing redraws the floor; the run, clock and position stay. World and
-scenario files know nothing about styles. A style changes looks only: same floor plan, collision,
-speeds, timers, words and meanings (lock and connector colors), and world colors keep their hue.
+**Lifelike**, **Comic**, **Pixel**, **Storybook**, **Sketch**, **Noir**, **Papercraft** or **Cyber**.
+Switching while playing redraws the floor; the run, clock and position stay. A world's optional
+`style` names its default (Lifelike when left out); a style the player picked wins over every
+world's, and picking the current world's default again follows each world's. A style changes looks
+only: same floor plan, collision, speeds, timers, words and meanings (lock and connector colors), and
+world colors keep their hue.
 
 `render/styles/` holds each style's skin (labels, signs, marks, floor markers, knobs), materials,
 lights and figure. Lifelike: adult proportions, planks, carpet, tiles and plaster drawn in the
@@ -194,5 +196,5 @@ Each style walks its own way from the same distance walked (Lifelike bends knees
 bounces and squashes, Pixel hops in four frames, Storybook glides, Sketch jitters, Noir takes long
 slow strides, Papercraft rocks, Cyber skates) and puts small particles in the air around the player
 (dust, sparks, scraps, trails). Lantern flames flicker. Particles stop on Low; particles and flicker
-stop when the device asks for reduced motion. On the play screen every portrait is drawn in the
-style; the main menu and editor keep the plain portrait.
+stop when the device asks for reduced motion. On the play screen and in character select every
+portrait is drawn in the style; the main menu and editor keep the plain portrait.

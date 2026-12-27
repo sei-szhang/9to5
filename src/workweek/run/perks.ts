@@ -53,7 +53,11 @@ export abstract class RunPerks extends RunMeetings {
   private gamesWon(day: number): number {
     const weekday = WEEKDAYS[day] ?? "fri";
     return [...this.objectGames.values()].filter(
-      (a) => a.status === "completed" && a.outcome !== "failed" && a.id.startsWith("object:") && a.id.endsWith(`:${weekday}`),
+      (a) =>
+        a.status === "completed" &&
+        a.outcome !== "failed" &&
+        a.id.startsWith("object:") &&
+        a.id.endsWith(`:${weekday}`),
     ).length;
   }
 

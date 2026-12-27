@@ -18,7 +18,9 @@ function load(folder: string, file: string, scenarioId?: string): World {
 
 describe("On-screen tracker (SCR-1030, SCR-1031)", () => {
   it("lists today's goals and each task from accept until it is done", () => {
-    const g = new Playtest(load("content/tutorial/tutorial-objectives/", "tutorial-objectives.world", "nia"));
+    const g = new Playtest(
+      load("content/tutorial/tutorial-objectives/", "tutorial-objectives.world", "nia"),
+    );
     const tasks = () => trackerTasks(g.run.attempts.values(), g.run.epics());
     expect(trackerGoals(g.run.dayReport(0))).toHaveLength(1);
     expect(openTaskCount(g.run.attempts.values())).toBe(0);

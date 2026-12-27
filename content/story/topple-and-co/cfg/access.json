@@ -134,6 +134,20 @@
         }
       ],
       "floors": []
+    },
+    "secret-send-off": {
+      "doors": [
+        {
+          "connectionId": "f3-door-terrace",
+          "state": "closed",
+          "access": "locked",
+          "unlocksAt": {
+            "day": "fri",
+            "at": "13:00"
+          }
+        }
+      ],
+      "floors": []
     }
   }
 }

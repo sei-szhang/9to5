@@ -1270,6 +1270,661 @@
         }
       ],
       "followUpPoolId": "ines-follow-up"
+    },
+    {
+      "id": "s-nell-mon",
+      "personId": "nell",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "question": "She asked me why I was smiling. What should I have said?",
+      "choices": [
+        {
+          "id": "bold",
+          "text": "“I won a raffle.”",
+          "reward": {
+            "reputation": 7,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -4,
+            "percent": 55
+          }
+        },
+        {
+          "id": "mid",
+          "text": "“That you like Mondays.”",
+          "reward": {
+            "reputation": 5,
+            "percent": 65
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 35
+          }
+        },
+        {
+          "id": "safe",
+          "text": "“Nothing. Hand her the post.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        }
+      ],
+      "followUpPoolId": "nell-follow-up"
+    },
+    {
+      "id": "s-marcus-mon",
+      "personId": "marcus",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "question": "I want fireworks. Small ones. Say yes.",
+      "choices": [
+        {
+          "id": "mid",
+          "text": "“Sparklers, if Hana agrees.”",
+          "reward": {
+            "reputation": 5,
+            "percent": 65
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 35
+          }
+        },
+        {
+          "id": "safe",
+          "text": "“Let us ask Bea first.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        },
+        {
+          "id": "bold",
+          "text": "“Yes, after dark.”",
+          "reward": {
+            "reputation": 7,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -4,
+            "percent": 55
+          }
+        }
+      ],
+      "followUpPoolId": "marcus-follow-up"
+    },
+    {
+      "id": "s-winifred-mon",
+      "personId": "winifred",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "question": "Everyone is very polite to me today, dear. Have I done something?",
+      "choices": [
+        {
+          "id": "safe",
+          "text": "“I had not noticed.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        },
+        {
+          "id": "bold",
+          "text": "“You always do something.”",
+          "reward": {
+            "reputation": 7,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -4,
+            "percent": 55
+          }
+        },
+        {
+          "id": "mid",
+          "text": "“It is Monday. We are fresh.”",
+          "reward": {
+            "reputation": 5,
+            "percent": 65
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 35
+          }
+        }
+      ],
+      "followUpPoolId": "winifred-follow-up"
+    },
+    {
+      "id": "s-gus-tue",
+      "personId": "gus",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "question": "A letter for her from an old friend. Do I deliver it?",
+      "choices": [
+        {
+          "id": "bold",
+          "text": "“Hold it until Friday.”",
+          "reward": {
+            "reputation": 7,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -4,
+            "percent": 55
+          }
+        },
+        {
+          "id": "mid",
+          "text": "“Deliver it. She likes letters.”",
+          "reward": {
+            "reputation": 5,
+            "percent": 65
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 35
+          }
+        },
+        {
+          "id": "safe",
+          "text": "“Ask Nell what it says outside.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        }
+      ],
+      "followUpPoolId": "gus-follow-up"
+    },
+    {
+      "id": "s-hana-tue",
+      "personId": "hana",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "question": "Candles on a terrace. Your view?",
+      "choices": [
+        {
+          "id": "mid",
+          "text": "“The wind-up kind.”",
+          "reward": {
+            "reputation": 5,
+            "percent": 65
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 35
+          }
+        },
+        {
+          "id": "safe",
+          "text": "“Whatever passes your test.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        },
+        {
+          "id": "bold",
+          "text": "“Real ones. I will watch them.”",
+          "reward": {
+            "reputation": 7,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -4,
+            "percent": 55
+          }
+        }
+      ],
+      "followUpPoolId": "hana-follow-up"
+    },
+    {
+      "id": "s-ines-tue",
+      "personId": "ines",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "question": "Her portrait on the banner, or a penguin?",
+      "choices": [
+        {
+          "id": "safe",
+          "text": "“The penguin. Safe.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        },
+        {
+          "id": "bold",
+          "text": "“Her, in full apricot.”",
+          "reward": {
+            "reputation": 7,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -4,
+            "percent": 55
+          }
+        },
+        {
+          "id": "mid",
+          "text": "“Her holding a penguin.”",
+          "reward": {
+            "reputation": 5,
+            "percent": 65
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 35
+          }
+        }
+      ],
+      "followUpPoolId": "ines-follow-up"
+    },
+    {
+      "id": "s-bea-wed",
+      "personId": "bea",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "question": "The oven is booked and the cake needs two goes. Help me choose.",
+      "choices": [
+        {
+          "id": "bold",
+          "text": "“Bake both at once.”",
+          "reward": {
+            "reputation": 7,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -4,
+            "percent": 55
+          }
+        },
+        {
+          "id": "mid",
+          "text": "“Bake tonight and tomorrow.”",
+          "reward": {
+            "reputation": 5,
+            "percent": 65
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 35
+          }
+        },
+        {
+          "id": "safe",
+          "text": "“Make the smaller one.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        }
+      ],
+      "followUpPoolId": "bea-follow-up"
+    },
+    {
+      "id": "s-winifred-wed",
+      "personId": "winifred",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "question": "A buyer on Friday, Marcus says. Should I wear the good hat?",
+      "choices": [
+        {
+          "id": "mid",
+          "text": "“Any hat suits a buyer.”",
+          "reward": {
+            "reputation": 5,
+            "percent": 65
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 35
+          }
+        },
+        {
+          "id": "safe",
+          "text": "“He did not say.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        },
+        {
+          "id": "bold",
+          "text": "“Wear the very good one.”",
+          "reward": {
+            "reputation": 7,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -4,
+            "percent": 55
+          }
+        }
+      ],
+      "followUpPoolId": "winifred-follow-up"
+    },
+    {
+      "id": "s-felix-thu",
+      "personId": "felix",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "question": "This party is over budget by one cake. Do I sign?",
+      "choices": [
+        {
+          "id": "safe",
+          "text": "“Ask Bea to explain it.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        },
+        {
+          "id": "bold",
+          "text": "“Sign for two cakes.”",
+          "reward": {
+            "reputation": 7,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -4,
+            "percent": 55
+          }
+        },
+        {
+          "id": "mid",
+          "text": "“Sign, and note it as stock.”",
+          "reward": {
+            "reputation": 5,
+            "percent": 65
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 35
+          }
+        }
+      ],
+      "followUpPoolId": "felix-follow-up"
+    },
+    {
+      "id": "s-hana-thu",
+      "personId": "hana",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "question": "Forty people and one terrace door. I am worried.",
+      "choices": [
+        {
+          "id": "bold",
+          "text": "“Prop it open all day.”",
+          "reward": {
+            "reputation": 7,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -4,
+            "percent": 55
+          }
+        },
+        {
+          "id": "mid",
+          "text": "“Put somebody on the door.”",
+          "reward": {
+            "reputation": 5,
+            "percent": 65
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 35
+          }
+        },
+        {
+          "id": "safe",
+          "text": "“Ask them to come in twos.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        }
+      ],
+      "followUpPoolId": "hana-follow-up"
+    },
+    {
+      "id": "s-gus-fri",
+      "personId": "gus",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "question": "I may cry at three. What do I do?",
+      "choices": [
+        {
+          "id": "mid",
+          "text": "“Hold the tray and look up.”",
+          "reward": {
+            "reputation": 5,
+            "percent": 65
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 35
+          }
+        },
+        {
+          "id": "safe",
+          "text": "“Stand at the back.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        },
+        {
+          "id": "bold",
+          "text": "“Cry. Loudly.”",
+          "reward": {
+            "reputation": 7,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -4,
+            "percent": 55
+          }
+        }
+      ],
+      "followUpPoolId": "gus-follow-up"
+    },
+    {
+      "id": "s-winifred-fri",
+      "personId": "winifred",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "question": "You have been up and down those stairs all week. What were you up to?",
+      "choices": [
+        {
+          "id": "safe",
+          "text": "“Just my job.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        },
+        {
+          "id": "bold",
+          "text": "“Ask me at three.”",
+          "reward": {
+            "reputation": 7,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -4,
+            "percent": 55
+          }
+        },
+        {
+          "id": "mid",
+          "text": "“Counting things, mostly.”",
+          "reward": {
+            "reputation": 5,
+            "percent": 65
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 35
+          }
+        }
+      ],
+      "followUpPoolId": "winifred-follow-up"
+    },
+    {
+      "id": "s-ines-fri",
+      "personId": "ines",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "question": "I am drawing everyone. Before or after the cake?",
+      "choices": [
+        {
+          "id": "bold",
+          "text": "“After, with crumbs.”",
+          "reward": {
+            "reputation": 7,
+            "percent": 45
+          },
+          "penalty": {
+            "reputation": -4,
+            "percent": 55
+          }
+        },
+        {
+          "id": "mid",
+          "text": "“The moment she sits.”",
+          "reward": {
+            "reputation": 5,
+            "percent": 65
+          },
+          "penalty": {
+            "reputation": -3,
+            "percent": 35
+          }
+        },
+        {
+          "id": "safe",
+          "text": "“Before, while it is tidy.”",
+          "reward": {
+            "reputation": 3,
+            "percent": 90
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 10
+          }
+        }
+      ],
+      "followUpPoolId": "ines-follow-up"
+    },
+    {
+      "id": "s-present-vote",
+      "personId": "nell",
+      "question": "One present. The book, or the parade?",
+      "choices": [
+        {
+          "id": "book",
+          "text": "“The memory book, so she can take all of us home.”",
+          "reward": {
+            "reputation": 6,
+            "percent": 80
+          },
+          "penalty": {
+            "reputation": -2,
+            "percent": 20
+          }
+        },
+        {
+          "id": "parade",
+          "text": "“The toy parade, so she sees what she started.”",
+          "reward": {
+            "reputation": 6,
+            "percent": 80
+          },
+          "penalty": {
+            "reputation": -2,
+            "percent": 20
+          }
+        },
+        {
+          "id": "stitch",
+          "text": "“Her first stitch, framed, and nothing else.”",
+          "reward": {
+            "reputation": 6,
+            "percent": 80
+          },
+          "penalty": {
+            "reputation": -2,
+            "percent": 20
+          }
+        }
+      ],
+      "followUpPoolId": "nell-follow-up"
     }
   ],
   "social": [

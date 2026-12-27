@@ -202,12 +202,15 @@ are the design; where the built world differs, this section says so.
   Model Shop on Monday at noon, because Monday has an errand for Sade.
 - "Phone the jury" and "Water the plant" arrive by mail. Week three's Thursday choice has a third
   answer that leaves the office unnamed.
+- Week three has a five o'clock courier every day: an errand that arrives by mail at 16:38, pays
+  20 PP and is too far to run without perks. No objective needs it. It raises that week's PP by 100,
+  so its 100 % Completion takes perks.
 - Meetings last 75 minutes in week one, 105 in week two and 120 in week three.
 - Daily goals are higher than in the tables:
 
 | Scenario          | PP goal, Mon to Fri | Reputation, Tue to Fri | Social goal, Tue to Fri |
 | ----------------- | ------------------- | ---------------------- | ----------------------- |
-| Two Kitchens      | 32, 38, 36, 44, 50  | 46, 50, 54, 54         | 6, 10, 14, 15           |
+| Two Kitchens      | 32, 38, 36, 44, 50  | 44, 48, 52, 52         | 5, 9, 13, 14            |
 | The First Project | 32, 38, 44, 46, 34  | 44, 47, 50, 48         | 5, 8, 11, 12            |
 | One Year On       | 46, 52, 56, 56, 56  | 34, 38, 42, 46         | 9, 12, 12 (from Wed)    |
 
@@ -218,14 +221,14 @@ Idle time and passes are for a player who does what the objectives need.
 
 | Scenario          | Level  | Idle, average | Passes every day: perfect / average / careless | Completion, average |
 | ----------------- | ------ | ------------- | ---------------------------------------------- | ------------------- |
-| Two Kitchens      | Medium | 52 %          | 100 % / 79 % / 17 %                            | 88 %                |
+| Two Kitchens      | Medium | 52 %          | 100 % / 93 % / 22 %                            | 89 %                |
 | The First Project | Medium | 55 %          | 100 % / 92 % / 28 %                            | 84 %                |
-| One Year On       | Hard   | 42 %          | 100 % / 55 % / 0 %                             | 84 %                |
+| One Year On       | Hard   | 41 %          | 100 % / 55 % / 2 %                             | 68 %                |
 
-Taking up all work (`--all`, 3 seeds), a perfect player reaches 100 % Completion in every scenario
-without perks, and an average player 93, 90 and 83 %. With Brisk Walk, Back to Work and Room Hop
-(225 EP) the average player reaches 95, 90 and 82 %. So 100 % does not yet need perks on the hard
-week, which the [shared rules](story-worlds.md) ask for.
+Taking up all work (`--all`), a perfect player reaches 100 % Completion in weeks one and two without
+perks. In week three, without perks, a perfect player reaches 91 to 94 % (4 characters, 3 seeds),
+and 100 % with Brisk Walk, Back to Work and Room Hop (225 EP to enable), as the
+[shared rules](story-worlds.md) ask of a hard week.
 
 ## Music brief
 

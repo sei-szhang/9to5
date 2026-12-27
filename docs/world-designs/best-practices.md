@@ -415,3 +415,17 @@ A tower of five floors with a lift, one of them round (`tools/worlds/capeside/ge
 - Locks in a ring or maze are easy to get wrong: check that no Monday task needs a locked room.
 - With `pick`, a player can skip the points goal and pass on the others. Hard weeks need their other
   goals high as well.
+
+### Bitmap Basement
+
+- **More than one floor, or tunnels:** the kit draws one floor of rooms with doors. This world
+  brings its own blueprint (`tools/worlds/bitmap-basement/blueprint.mjs`) with stairs and open
+  joins, and gives each room a `level`.
+- **Keep stair rooms small** (6 m × 9 m) with the door at the landing. The stairs fill a `stair`
+  room, so a large one becomes a staircase nobody can cross.
+- **A small square `corridor` makes the game enlarge the whole plan.** Type a short spur as `lobby`.
+- **Walking across two floors costs meetings.** Auto play leaves 30 minutes ahead; if it misses one,
+  shorten the longest routes first.
+- **Raise PP goals before anything else.** Tasks take no game time, so starting goals from a design
+  table are usually far too low. Extreme social goals cannot exceed what the worst seed can reach,
+  because each person awards a social test at most three times a week.

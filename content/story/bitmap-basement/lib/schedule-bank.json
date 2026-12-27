@@ -1,0 +1,1108 @@
+{
+ "format": "9to5-schedule-bank",
+ "version": 1,
+ "simplename": "Events",
+ "id": "bitmap-basement-schedule-bank",
+ "emails": [
+  {
+   "id": "mail-g-bug-mail",
+   "sender": "Parity",
+   "subject": "Level eight never ends",
+   "body": "Step one: beat the square dragon. Step two: the door does not open. Step three: the level starts again. Sort the other reports first, so I know what is new."
+  },
+  {
+   "id": "mail-g-crash",
+   "sender": "Parity",
+   "subject": "Log the crash",
+   "body": "Write the crash report so that a stranger could repeat it. No slips."
+  },
+  {
+   "id": "mail-g-text",
+   "sender": "Hex",
+   "subject": "Text on screen two",
+   "body": "The second screen says DRAGOON. It should say DRAGON. There may be others."
+  },
+  {
+   "id": "mail-g-booklet",
+   "sender": "Dot Matrix",
+   "subject": "The booklet",
+   "body": "Somebody has to write the little book that goes in the box. It has typing in it. I do not type, love."
+  },
+  {
+   "id": "mail-g-old-disk",
+   "sender": "Tape",
+   "subject": "A disk",
+   "body": "There is a disk in the prototype vault marked five and a half. Bring it to me in the tunnels. Vault opens at eleven."
+  },
+  {
+   "id": "mail-g-form-rules",
+   "sender": "The Factory",
+   "subject": "About our form",
+   "body": "Dear studio. We require Form 7-B, two copies, signed in blue ink, with the cartridge, by five on Thursday. Kindly confirm that you have read this."
+  },
+  {
+   "id": "mail-g-courier-mon",
+   "sender": "Vic",
+   "subject": "Before five: chip order sheet",
+   "body": "The chip order is filed with the prototypes. Get it to Tape, who takes the post at five."
+  },
+  {
+   "id": "mail-g-jump",
+   "sender": "Parity",
+   "subject": "Jump test",
+   "body": "The hero jumps one frame late on some machines. Press on the frame and tell me which."
+  },
+  {
+   "id": "mail-g-menu",
+   "sender": "Hex",
+   "subject": "Menu",
+   "body": "The menu says STRAT. Please."
+  },
+  {
+   "id": "mail-g-phone",
+   "sender": "Vic",
+   "subject": "Ring the factory",
+   "body": "Ring them from the phone room and say we are on time. Sound like it."
+  },
+  {
+   "id": "mail-g-colors",
+   "sender": "Lumen",
+   "subject": "Colors for the box",
+   "body": "Sixteen colors, and the box uses all of them. Help me pair them up."
+  },
+  {
+   "id": "mail-g-cabinets",
+   "sender": "Parity",
+   "subject": "Arcade night",
+   "body": "If we finish, the arcade opens to friends. Somebody must wire the cabinets first."
+  },
+  {
+   "id": "mail-g-courier-tue",
+   "sender": "Lumen",
+   "subject": "Before five: label proof",
+   "body": "My label proof went down to the server closet with the cables. Parity posts it on the way home at five."
+  },
+  {
+   "id": "mail-triage",
+   "sender": "Parity",
+   "subject": "Triage, 11:00, Meeting room",
+   "body": "Sixty reports. We decide which are bugs. Bring steps."
+  },
+  {
+   "id": "mail-g-retest",
+   "sender": "Parity",
+   "subject": "Retest the boss",
+   "body": "Hex has a theory: the boss music counter runs into the byte that says the level is done. Beat the boss on the last beat and see."
+  },
+  {
+   "id": "mail-g-build",
+   "sender": "Hex",
+   "subject": "Build disk",
+   "body": "The new build is in the front desk cabinet. Carry it down to Parity. Do not put it near the phone."
+  },
+  {
+   "id": "mail-g-snack",
+   "sender": "Dot Matrix",
+   "subject": "Snacks",
+   "body": "Everyone has stopped eating. Get the order."
+  },
+  {
+   "id": "mail-g-fit-pictures",
+   "sender": "Dot Matrix",
+   "subject": "Pictures in the booklet",
+   "body": "Four pictures, two pages. Fit them in."
+  },
+  {
+   "id": "mail-g-fit-loop",
+   "sender": "Nova",
+   "subject": "The loop, the good one",
+   "body": "Fit my tune into the space Hex left. It is a small space."
+  },
+  {
+   "id": "mail-g-restore",
+   "sender": "Tape",
+   "subject": "The disk reads",
+   "body": "Half of it reads. Fill in the other half."
+  },
+  {
+   "id": "mail-g-title",
+   "sender": "Lumen",
+   "subject": "Title screen",
+   "body": "The title screen says SQAURE. I drew it. I cannot see it any more."
+  },
+  {
+   "id": "mail-g-trim-text",
+   "sender": "Hex",
+   "subject": "Every letter is a byte",
+   "body": "Cut the doubled letters and spaces from the text."
+  },
+  {
+   "id": "mail-g-beat",
+   "sender": "Parity",
+   "subject": "The board",
+   "body": "Somebody with the initials TPE has 99990. Get close, and check the counter does not roll."
+  },
+  {
+   "id": "mail-g-samples",
+   "sender": "The Factory",
+   "subject": "Samples",
+   "body": "Please take two label samples from your manual room to your telephone, so that I may hear them rustle."
+  },
+  {
+   "id": "mail-g-courier-wed",
+   "sender": "The Factory",
+   "subject": "Before five: board wiring note",
+   "body": "Your wiring note, I am told, was left in the nap room. Your intern posts it to me at five."
+  },
+  {
+   "id": "mail-cut-list",
+   "sender": "Vic",
+   "subject": "Cut list, 14:00, Meeting room",
+   "body": "Something goes. Come and say what."
+  },
+  {
+   "id": "mail-g-burn",
+   "sender": "Hex",
+   "subject": "Burn it",
+   "body": "Wire the burner and write the master chip. Once."
+  },
+  {
+   "id": "mail-g-hand",
+   "sender": "Hex",
+   "subject": "It is done",
+   "body": "The master chip is in your pocket. Put it in Vic's hand."
+  },
+  {
+   "id": "mail-g-label",
+   "sender": "Dot Matrix",
+   "subject": "Labels",
+   "body": "Stick the labels on straight. One press each."
+  },
+  {
+   "id": "mail-g-print",
+   "sender": "Dot Matrix",
+   "subject": "Print the booklet",
+   "body": "The dot matrix has the booklet and it is chewing it."
+  },
+  {
+   "id": "mail-g-cue",
+   "sender": "Nova",
+   "subject": "Cue",
+   "body": "Come to the booth and say go."
+  },
+  {
+   "id": "mail-g-hide-door",
+   "sender": "Tape",
+   "subject": "The door",
+   "body": "The secret door should open on one exact frame. Find it."
+  },
+  {
+   "id": "mail-g-deliver-art",
+   "sender": "Lumen",
+   "subject": "The box",
+   "body": "The final art is flat on my shelf. Read it to The Factory in the phone room."
+  },
+  {
+   "id": "mail-g-report",
+   "sender": "Hex",
+   "subject": "Bytes",
+   "body": "Tell me the number to my face."
+  },
+  {
+   "id": "mail-g-record",
+   "sender": "Parity",
+   "subject": "Scores",
+   "body": "Sort the arcade night score slips before someone improves theirs."
+  },
+  {
+   "id": "mail-g-thanks",
+   "sender": "Dot Matrix",
+   "subject": "Manners",
+   "body": "The voice on the phone has been patient. Say thank you."
+  },
+  {
+   "id": "mail-g-courier-thu",
+   "sender": "Vic",
+   "subject": "Before five: final proof",
+   "body": "The sound proof is in the vault. It goes with Tape to the five o clock post or not at all."
+  },
+  {
+   "id": "mail-go-gold",
+   "sender": "Vic",
+   "subject": "Go gold, 13:00, Meeting room",
+   "body": "The last meeting. Stand up if you must, but come."
+  },
+  {
+   "id": "mail-b-hear-nova",
+   "sender": "Vic",
+   "subject": "Three claims",
+   "body": "Art, music and code want the last four kilobytes. Hear all three before you say a word. Start in the booth."
+  },
+  {
+   "id": "mail-b-hear-lumen",
+   "sender": "Lumen",
+   "subject": "My claim",
+   "body": "Before you decide anything, come and look at my grass."
+  },
+  {
+   "id": "mail-b-hear-hex",
+   "sender": "Hex",
+   "subject": "My claim",
+   "body": "Mine is the only claim with numbers. Code pit."
+  },
+  {
+   "id": "mail-b-memos",
+   "sender": "Dot Matrix",
+   "subject": "Memos",
+   "body": "Eleven memos about bytes since breakfast. Sort them before I use them for napkins."
+  },
+  {
+   "id": "mail-b-chart",
+   "sender": "Hex",
+   "subject": "Chart",
+   "body": "Free space is four kilobytes: art wants three, music wants two, code wants two. Add up what exists."
+  },
+  {
+   "id": "mail-b-sprite-count",
+   "sender": "Lumen",
+   "subject": "Sprite census",
+   "body": "How many sprites do we have, and which are twins?"
+  },
+  {
+   "id": "mail-b-orders",
+   "sender": "Dot Matrix",
+   "subject": "A truce, with toppings",
+   "body": "If they eat together they may forgive each other. Remember who wants what."
+  },
+  {
+   "id": "mail-b-sixteen",
+   "sender": "Lumen",
+   "subject": "Sixteen",
+   "body": "No color may sit beside itself. Arrange them."
+  },
+  {
+   "id": "mail-b-find-three",
+   "sender": "Parity",
+   "subject": "Bounty",
+   "body": "Three real bugs hide in these reports. Dig them out."
+  },
+  {
+   "id": "mail-b-rules",
+   "sender": "The Factory",
+   "subject": "The rules, again",
+   "body": "Dear studio. We cannot press a label wider than the mark, nor a chip with no checksum. Files by five on Thursday."
+  },
+  {
+   "id": "mail-b-courier-mon",
+   "sender": "Lumen",
+   "subject": "Before five: old box",
+   "body": "The box from the first game is in the vault. Tape drops it at the magazine at five."
+  },
+  {
+   "id": "mail-b-font",
+   "sender": "Hex",
+   "subject": "Small font",
+   "body": "A smaller font saves 512 bytes. See whether anyone can read it."
+  },
+  {
+   "id": "mail-b-proofs",
+   "sender": "Lumen",
+   "subject": "Proofs for Vic",
+   "body": "Take the two box proofs from my shelf to Vic. Do not say which one I like."
+  },
+  {
+   "id": "mail-b-tea",
+   "sender": "Dot Matrix",
+   "subject": "Tea",
+   "body": "Before the fight, tea."
+  },
+  {
+   "id": "mail-b-record",
+   "sender": "Nova",
+   "subject": "Demo tape",
+   "body": "Press record on the first beat. The first, not the second."
+  },
+  {
+   "id": "mail-b-read-code",
+   "sender": "Hex",
+   "subject": "Review",
+   "body": "Read the loader. Point at anything that looks wrong."
+  },
+  {
+   "id": "mail-b-courier-tue",
+   "sender": "Vic",
+   "subject": "Before five: chip quote",
+   "body": "The chip quote fell behind the server rack. Parity signs it and posts it back at five."
+  },
+  {
+   "id": "mail-budget-fight",
+   "sender": "Vic",
+   "subject": "Budget fight, 10:30, Meeting room",
+   "body": "Four kilobytes. No throwing."
+  },
+  {
+   "id": "mail-b-swap",
+   "sender": "Vic",
+   "subject": "Try a trade",
+   "body": "Offer Lumen one grass frame for a second dragon color. See what happens."
+  },
+  {
+   "id": "mail-b-savings",
+   "sender": "Hex",
+   "subject": "Check me",
+   "body": "I say I saved 900 bytes. Check it cell by cell."
+  },
+  {
+   "id": "mail-b-demo-build",
+   "sender": "Parity",
+   "subject": "Demo build",
+   "body": "Wire the demo cabinet for this afternoon."
+  },
+  {
+   "id": "mail-b-buttons",
+   "sender": "Parity",
+   "subject": "Buttons",
+   "body": "The testers vote by button. Make sure each press counts once."
+  },
+  {
+   "id": "mail-b-plan-table",
+   "sender": "Dot Matrix",
+   "subject": "Seating",
+   "body": "Who sits beside whom, and nobody beside the soup who argues."
+  },
+  {
+   "id": "mail-b-tape-label",
+   "sender": "Nova",
+   "subject": "Label",
+   "body": "My name, spelled right."
+  },
+  {
+   "id": "mail-b-test-colors",
+   "sender": "Lumen",
+   "subject": "Tests",
+   "body": "Show each pair twice."
+  },
+  {
+   "id": "mail-b-untangle",
+   "sender": "Hex",
+   "subject": "Spaghetti",
+   "body": "Untangle the loader's jumps."
+  },
+  {
+   "id": "mail-b-reproduce",
+   "sender": "Parity",
+   "subject": "Once more",
+   "body": "Make the ice bug happen twice in a row."
+  },
+  {
+   "id": "mail-b-check-tapes",
+   "sender": "Tape",
+   "subject": "Tapes",
+   "body": "Which tape is which? I forgot."
+  },
+  {
+   "id": "mail-b-fix-label",
+   "sender": "The Factory",
+   "subject": "Label",
+   "body": "Your label reads SQUARE DRAGOON. I presume in error."
+  },
+  {
+   "id": "mail-b-courier-wed",
+   "sender": "Parity",
+   "subject": "Before five: tester list",
+   "body": "The tester list is under somebody's pillow in the nap room. Tape posts it at five."
+  },
+  {
+   "id": "mail-demo",
+   "sender": "Parity",
+   "subject": "Demo, 15:00, Test arcade",
+   "body": "Three builds on three cabinets. Play all three."
+  },
+  {
+   "id": "mail-b-box",
+   "sender": "Lumen",
+   "subject": "The box",
+   "body": "One more pair of eyes."
+  },
+  {
+   "id": "mail-b-ship",
+   "sender": "Hex",
+   "subject": "Master disk",
+   "body": "The master is in the front desk cabinet. Take it to the phone and read the number on it to The Factory."
+  },
+  {
+   "id": "mail-b-call",
+   "sender": "Vic",
+   "subject": "Make the call",
+   "body": "Ring them and say it is coming."
+  },
+  {
+   "id": "mail-b-celebrate",
+   "sender": "Nova",
+   "subject": "Come",
+   "body": "Come to the booth and listen to the whole thing."
+  },
+  {
+   "id": "mail-b-pizza-deliver",
+   "sender": "Dot Matrix",
+   "subject": "Lumen forgot to eat",
+   "body": "Take Lumen a slice."
+  },
+  {
+   "id": "mail-b-tape-send",
+   "sender": "Nova",
+   "subject": "The tape",
+   "body": "Give the tape to Vic for the magazine."
+  },
+  {
+   "id": "mail-b-sign-colors",
+   "sender": "Lumen",
+   "subject": "Signature",
+   "body": "Sign the color sheet. Any color."
+  },
+  {
+   "id": "mail-b-show-code",
+   "sender": "Hex",
+   "subject": "Look",
+   "body": "Ask me to show you the loader. Please."
+  },
+  {
+   "id": "mail-b-file",
+   "sender": "Parity",
+   "subject": "Bounty sheet",
+   "body": "Total the biscuits owed."
+  },
+  {
+   "id": "mail-b-shelve",
+   "sender": "Tape",
+   "subject": "Shelve",
+   "body": "Bring me the tapes from the backup room. I am in the east tunnel."
+  },
+  {
+   "id": "mail-b-confirm",
+   "sender": "The Factory",
+   "subject": "Confirmation",
+   "body": "Kindly confirm that you have confirmed."
+  },
+  {
+   "id": "mail-b-courier-thu",
+   "sender": "Vic",
+   "subject": "Before five: wrap drawing",
+   "body": "The shrink wrap drawing is in the vault. Tape has the five o clock post."
+  },
+  {
+   "id": "mail-ruling",
+   "sender": "Vic",
+   "subject": "The ruling, 13:00, Meeting room",
+   "body": "The Producer rules. The rest of us pretend to be calm."
+  },
+  {
+   "id": "mail-c-freeze",
+   "sender": "Vic",
+   "subject": "It freezes",
+   "body": "It passed everything and now it freezes. Make it happen in front of you. Start with the reports."
+  },
+  {
+   "id": "mail-c-pattern",
+   "sender": "Parity",
+   "subject": "The pattern",
+   "body": "It freezes only with all three fixes: sound bus, palette and score table. With any two it runs."
+  },
+  {
+   "id": "mail-c-vault-log",
+   "sender": "Tape",
+   "subject": "The vault log",
+   "body": "First line, 1984: a little demo, saved by V. Last line: block 27, do not. I did not write either."
+  },
+  {
+   "id": "mail-c-joystick",
+   "sender": "Parity",
+   "subject": "Joystick",
+   "body": "There is a spare joystick in the nap room. Do not ask."
+  },
+  {
+   "id": "mail-c-initials",
+   "sender": "Lumen",
+   "subject": "Initials",
+   "body": "The old code listing in the vault has initials at the bottom. Bring it to me."
+  },
+  {
+   "id": "mail-c-key",
+   "sender": "Tape",
+   "subject": "Key",
+   "body": "The key to the inner drawer lives in the server closet, on the reel."
+  },
+  {
+   "id": "mail-c-steps",
+   "sender": "Parity",
+   "subject": "Steps",
+   "body": "Numbered. All of them."
+  },
+  {
+   "id": "mail-c-terms",
+   "sender": "The Factory",
+   "subject": "Terms of recall",
+   "body": "A recall may be asked within seven days of pressing. It must carry the checksum written on your Form 7-B."
+  },
+  {
+   "id": "mail-c-courier-mon",
+   "sender": "The Factory",
+   "subject": "Before five: test cartridge",
+   "body": "Our line needs a test cartridge from your vault. Your intern posts it at five."
+  },
+  {
+   "id": "mail-c-table",
+   "sender": "Hex",
+   "subject": "Score table",
+   "body": "Third fix comes last: the score table. Bus, palette, table. Never another order."
+  },
+  {
+   "id": "mail-c-schematics",
+   "sender": "Hex",
+   "subject": "Schematics",
+   "body": "The board schematics are with the manuals. I need them on my desk."
+  },
+  {
+   "id": "mail-c-call",
+   "sender": "Vic",
+   "subject": "Warn them",
+   "body": "Tell them we may be tight."
+  },
+  {
+   "id": "mail-c-pizza",
+   "sender": "Dot Matrix",
+   "subject": "Pizza",
+   "body": "Nobody has left. Order."
+  },
+  {
+   "id": "mail-c-isolate",
+   "sender": "Nova",
+   "subject": "A fourth voice",
+   "body": "The chip has three voices. I hear four. Stop the tune on the extra note."
+  },
+  {
+   "id": "mail-c-comment",
+   "sender": "Hex",
+   "subject": "Comments",
+   "body": "Write what each line does."
+  },
+  {
+   "id": "mail-c-printer",
+   "sender": "Dot Matrix",
+   "subject": "Listing",
+   "body": "The listing is stuck in the dot matrix."
+  },
+  {
+   "id": "mail-c-first-build",
+   "sender": "Vic",
+   "subject": "An old thing",
+   "body": "If you are in the vault, there is a cartridge with a paper label. Bring it to me. Do not play it."
+  },
+  {
+   "id": "mail-c-courier-tue",
+   "sender": "Nova",
+   "subject": "Before five: voice tape",
+   "body": "I left a tape of the fourth voice on the reel in the server closet. Parity takes it to the lab at five."
+  },
+  {
+   "id": "mail-theory",
+   "sender": "Hex",
+   "subject": "Theory, 10:00, Meeting room",
+   "body": "I have one. It is bad news."
+  },
+  {
+   "id": "mail-c-save",
+   "sender": "Parity",
+   "subject": "Save file",
+   "body": "After the second fix a save file gained one byte. Find it."
+  },
+  {
+   "id": "mail-c-frames",
+   "sender": "Hex",
+   "subject": "Frames",
+   "body": "The routine wakes on frame 50 of the title screen. Stop it there."
+  },
+  {
+   "id": "mail-c-rebuild",
+   "sender": "Hex",
+   "subject": "Rebuild",
+   "body": "Put it all back together, tighter."
+  },
+  {
+   "id": "mail-c-calm",
+   "sender": "Dot Matrix",
+   "subject": "Nova is upset",
+   "body": "Nova thinks you will delete the fourth voice. Say something kind."
+  },
+  {
+   "id": "mail-c-style",
+   "sender": "Lumen",
+   "subject": "Style",
+   "body": "Whoever wrote this drew their letters like this. Match them."
+  },
+  {
+   "id": "mail-c-reverse",
+   "sender": "Nova",
+   "subject": "Backwards",
+   "body": "Play the ghost backwards."
+  },
+  {
+   "id": "mail-c-open",
+   "sender": "Tape",
+   "subject": "Inner drawer",
+   "body": "The key turns but the alarm is wired. Rewire it."
+  },
+  {
+   "id": "mail-c-flow",
+   "sender": "Hex",
+   "subject": "Flow",
+   "body": "Fit the whole loader on one board."
+  },
+  {
+   "id": "mail-c-run",
+   "sender": "Parity",
+   "subject": "Run",
+   "body": "Run your own steps. Do they work?"
+  },
+  {
+   "id": "mail-c-dust",
+   "sender": "Dot Matrix",
+   "subject": "The old kit",
+   "body": "The 1984 machine is under the nap room shelf. Bring it up."
+  },
+  {
+   "id": "mail-c-stock",
+   "sender": "The Factory",
+   "subject": "Stock",
+   "body": "How many blank chips do you hold?"
+  },
+  {
+   "id": "mail-c-play-demo",
+   "sender": "Vic",
+   "subject": "The demo",
+   "body": "All right. Play it. Once."
+  },
+  {
+   "id": "mail-c-courier-wed",
+   "sender": "Hex",
+   "subject": "Before five: memory dump",
+   "body": "I slept on the dump of block 27, in the nap room. Tape posts it to my old professor at five."
+  },
+  {
+   "id": "mail-risk-review",
+   "sender": "Vic",
+   "subject": "Risk review, 14:00, Meeting room",
+   "body": "What can go wrong. Keep it short. It will not be."
+  },
+  {
+   "id": "mail-c-final",
+   "sender": "Hex",
+   "subject": "Once more",
+   "body": "Trace it once more from the start."
+  },
+  {
+   "id": "mail-c-burn",
+   "sender": "Hex",
+   "subject": "Burn",
+   "body": "The master chip. Once."
+  },
+  {
+   "id": "mail-c-play-end",
+   "sender": "Parity",
+   "subject": "The last run",
+   "body": "Play it from the title to the last door."
+  },
+  {
+   "id": "mail-c-breathe",
+   "sender": "Dot Matrix",
+   "subject": "Sit",
+   "body": "Sit with me a minute."
+  },
+  {
+   "id": "mail-c-ask",
+   "sender": "Lumen",
+   "subject": "Ask",
+   "body": "Ask Vic about the initials. Gently."
+  },
+  {
+   "id": "mail-c-credit",
+   "sender": "Nova",
+   "subject": "Credit",
+   "body": "Who wrote the ghost track? Say it."
+  },
+  {
+   "id": "mail-c-catalogue",
+   "sender": "Tape",
+   "subject": "Catalogue",
+   "body": "Count the vault."
+  },
+  {
+   "id": "mail-c-teach",
+   "sender": "Hex",
+   "subject": "Teach",
+   "body": "Explain the loader to the night intern."
+  },
+  {
+   "id": "mail-c-sign",
+   "sender": "Parity",
+   "subject": "Oath",
+   "body": "Sort the sworn reports and sign."
+  },
+  {
+   "id": "mail-c-power",
+   "sender": "Dot Matrix",
+   "subject": "Old kit",
+   "body": "Plug the old thing in."
+  },
+  {
+   "id": "mail-c-phone-them",
+   "sender": "The Factory",
+   "subject": "Plan",
+   "body": "Kindly read me your plan."
+  },
+  {
+   "id": "mail-c-why",
+   "sender": "Vic",
+   "subject": "That demo",
+   "body": "Tell me why it matters. In person."
+  },
+  {
+   "id": "mail-c-courier-thu",
+   "sender": "The Factory",
+   "subject": "Before five: spare master",
+   "body": "Kindly post us the spare master from your vault. The post goes at five."
+  },
+  {
+   "id": "mail-ship-or-scrap",
+   "sender": "Vic",
+   "subject": "Ship or scrap, 12:00, Meeting room",
+   "body": "One question. The Debugger answers it."
+  }
+ ],
+ "meetings": [
+  {
+   "id": "triage",
+   "title": "Triage",
+   "dialogue": [
+    {
+     "speaker": "Parity",
+     "text": "Sixty reports. Forty one are the same loop."
+    },
+    {
+     "speaker": "Hex",
+     "text": "Then it is one bug and nineteen others."
+    },
+    {
+     "speaker": "Nova",
+     "text": "Does the music count as a bug? Asking for a friend."
+    },
+    {
+     "speaker": "Vic",
+     "text": "Anything that stops the box is a bug."
+    },
+    {
+     "speaker": "Parity",
+     "text": "Rule for this week: no fix without a retest."
+    }
+   ],
+   "taskIds": [
+    "triage-quiz"
+   ],
+   "promptIds": [
+    "triage-opinion"
+   ],
+   "briefing": {
+    "triage-quiz": "Let us see who was listening.",
+    "triage-opinion": "Your view, in one line."
+   }
+  },
+  {
+   "id": "cut-list",
+   "title": "Cut list",
+   "dialogue": [
+    {
+     "speaker": "Vic",
+     "text": "The cartridge holds sixty four kilobytes. We have sixty five."
+    },
+    {
+     "speaker": "Hex",
+     "text": "The loop is the music. The counter writes on the level flag."
+    },
+    {
+     "speaker": "Nova",
+     "text": "So make the flag move. Not my music."
+    },
+    {
+     "speaker": "Lumen",
+     "text": "Cut the title animation if you must. Not the dragon."
+    },
+    {
+     "speaker": "Vic",
+     "text": "Then somebody outside all of this tells me what goes."
+    }
+   ],
+   "taskIds": [
+    "cut-list-quiz"
+   ],
+   "promptIds": [
+    "cut-list-opinion"
+   ],
+   "briefing": {
+    "cut-list-quiz": "First, what are we dealing with?",
+    "cut-list-opinion": "Now say what goes."
+   }
+  },
+  {
+   "id": "go-gold",
+   "title": "Go gold",
+   "dialogue": [
+    {
+     "speaker": "Vic",
+     "text": "Ten thousand cartridges. One master. Do not sneeze."
+    },
+    {
+     "speaker": "Parity",
+     "text": "Forty one loop reports closed. Retested twice."
+    },
+    {
+     "speaker": "Nova",
+     "text": "The theme stops when the dragon does. As it should."
+    },
+    {
+     "speaker": "Dot Matrix",
+     "text": "Pizza is paid for. All of it."
+    },
+    {
+     "speaker": "Vic",
+     "text": "The factory closes at five. We go at four."
+    }
+   ],
+   "taskIds": [
+    "go-gold-quiz"
+   ],
+   "promptIds": [
+    "go-gold-opinion"
+   ],
+   "briefing": {
+    "go-gold-quiz": "One last check of the facts.",
+    "go-gold-opinion": "And your last word."
+   }
+  },
+  {
+   "id": "budget-fight",
+   "title": "Budget fight",
+   "dialogue": [
+    {
+     "speaker": "Vic",
+     "text": "Four kilobytes. Seven wanted. Somebody is going to be sad."
+    },
+    {
+     "speaker": "Lumen",
+     "text": "The grass needs two animation frames, or it is wallpaper."
+    },
+    {
+     "speaker": "Nova",
+     "text": "A fourth tune for the ice level. It is the best one."
+    },
+    {
+     "speaker": "Hex",
+     "text": "Two kilobytes for saving progress. Children go to bed."
+    },
+    {
+     "speaker": "Parity",
+     "text": "Testers would use the save. Every single one."
+    }
+   ],
+   "taskIds": [
+    "budget-fight-quiz"
+   ],
+   "promptIds": [
+    "budget-fight-opinion"
+   ],
+   "briefing": {
+    "budget-fight-quiz": "Say back what you heard.",
+    "budget-fight-opinion": "Your proposal, briefly."
+   }
+  },
+  {
+   "id": "demo",
+   "title": "Demo",
+   "dialogue": [
+    {
+     "speaker": "Parity",
+     "text": "Cabinet one has the grass. Cabinet two has the tune. Cabinet three saves."
+    },
+    {
+     "speaker": "Lumen",
+     "text": "Look how long people stand at cabinet one."
+    },
+    {
+     "speaker": "Nova",
+     "text": "Listen how long they stay at cabinet two."
+    },
+    {
+     "speaker": "Hex",
+     "text": "Cabinet three is the only one they came back to after lunch."
+    },
+    {
+     "speaker": "Vic",
+     "text": "So all three are right. Wonderful. Useless."
+    }
+   ],
+   "taskIds": [
+    "demo-quiz"
+   ],
+   "promptIds": [
+    "demo-opinion"
+   ],
+   "briefing": {
+    "demo-quiz": "What happened in there?",
+    "demo-opinion": "And what does it mean?"
+   }
+  },
+  {
+   "id": "ruling",
+   "title": "The ruling",
+   "dialogue": [
+    {
+     "speaker": "Vic",
+     "text": "Last word each, then the Producer."
+    },
+    {
+     "speaker": "Lumen",
+     "text": "I can live with one grass frame."
+    },
+    {
+     "speaker": "Nova",
+     "text": "I can live with a short ice tune."
+    },
+    {
+     "speaker": "Hex",
+     "text": "I can save in 900 bytes if nobody asks how."
+    },
+    {
+     "speaker": "Vic",
+     "text": "Then rule."
+    }
+   ],
+   "taskIds": [
+    "ruling-quiz"
+   ],
+   "promptIds": [
+    "ruling-opinion"
+   ],
+   "briefing": {
+    "ruling-quiz": "First, what has each side given?",
+    "ruling-opinion": "Now rule."
+   }
+  },
+  {
+   "id": "theory",
+   "title": "Theory",
+   "dialogue": [
+    {
+     "speaker": "Hex",
+     "text": "Each fix frees a few bytes. Alone, nothing. All three, and the free bytes join."
+    },
+    {
+     "speaker": "Parity",
+     "text": "Joined into what?"
+    },
+    {
+     "speaker": "Hex",
+     "text": "Block 27. Something old was written to run when there is room."
+    },
+    {
+     "speaker": "Tape",
+     "text": "The vault log says do not."
+    },
+    {
+     "speaker": "Hex",
+     "text": "So order matters. Bus, palette, table. Then we watch block 27."
+    }
+   ],
+   "taskIds": [
+    "theory-quiz"
+   ],
+   "promptIds": [
+    "theory-opinion"
+   ],
+   "briefing": {
+    "theory-quiz": "Say it back to me exactly.",
+    "theory-opinion": "And the plan?"
+   }
+  },
+  {
+   "id": "risk-review",
+   "title": "Risk review",
+   "dialogue": [
+    {
+     "speaker": "Vic",
+     "text": "Block 27 is mine. I wrote it in 1984."
+    },
+    {
+     "speaker": "Hex",
+     "text": "It draws a little figure that waves, on the title screen, frame 50."
+    },
+    {
+     "speaker": "Parity",
+     "text": "And then it waits for a button. That is the freeze."
+    },
+    {
+     "speaker": "Vic",
+     "text": "It was for my sister. I forgot it was in there."
+    },
+    {
+     "speaker": "The Factory",
+     "text": "I must remind you that recall is seven days."
+    }
+   ],
+   "taskIds": [
+    "risk-review-quiz"
+   ],
+   "promptIds": [
+    "risk-review-opinion"
+   ],
+   "briefing": {
+    "risk-review-quiz": "First the facts.",
+    "risk-review-opinion": "Then what you would do."
+   }
+  },
+  {
+   "id": "ship-or-scrap",
+   "title": "Ship or scrap",
+   "dialogue": [
+    {
+     "speaker": "Vic",
+     "text": "Three fixes in. The figure waves and lets go on any button."
+    },
+    {
+     "speaker": "Parity",
+     "text": "I ran it two hundred times."
+    },
+    {
+     "speaker": "Nova",
+     "text": "The fourth voice is the figure's. I want it kept."
+    },
+    {
+     "speaker": "Hex",
+     "text": "Listed or unlisted, it is in block 27."
+    },
+    {
+     "speaker": "Vic",
+     "text": "Debugger. Does it ship?"
+    }
+   ],
+   "taskIds": [
+    "ship-or-scrap-quiz"
+   ],
+   "promptIds": [
+    "ship-or-scrap-opinion"
+   ],
+   "briefing": {
+    "ship-or-scrap-quiz": "Facts first.",
+    "ship-or-scrap-opinion": "Your answer."
+   }
+  }
+ ]
+}

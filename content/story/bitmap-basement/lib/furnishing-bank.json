@@ -309,7 +309,8 @@
     0,
     0.9500000000000001
    ],
-   "assetPath": "assets/desk.glb"
+   "modelKey": "base-desk",
+   "tint": "#c8bfa0"
   },
   {
    "id": "meeting-table",
@@ -324,7 +325,8 @@
     0,
     1.1
    ],
-   "assetPath": "assets/meeting-table.glb"
+   "modelKey": "base-conference-table",
+   "tint": "#c8bfa0"
   },
   {
    "id": "chair",
@@ -335,7 +337,8 @@
     0.54
    ],
    "solid": false,
-   "assetPath": "assets/chair.glb"
+   "modelKey": "base-chair",
+   "tint": "#c8bfa0"
   },
   {
    "id": "sofa",
@@ -350,7 +353,8 @@
     0,
     0.98
    ],
-   "assetPath": "assets/sofa.glb"
+   "modelKey": "base-sofa",
+   "tint": "#c8bfa0"
   },
   {
    "id": "bookcase",
@@ -365,7 +369,8 @@
     0,
     0.74
    ],
-   "assetPath": "assets/bookcase.glb"
+   "modelKey": "base-bookcase",
+   "tint": "#c8bfa0"
   },
   {
    "id": "wall-cabinet",
@@ -380,7 +385,8 @@
     0,
     0.8600000000000001
    ],
-   "assetPath": "assets/wall-cabinet.glb"
+   "modelKey": "base-wall-cabinet",
+   "tint": "#c8bfa0"
   },
   {
    "id": "fridge",
@@ -395,7 +401,8 @@
     0,
     0.92
    ],
-   "assetPath": "assets/fridge.glb"
+   "modelKey": "base-refrigerator",
+   "tint": "#c8bfa0"
   },
   {
    "id": "fountain",
@@ -410,7 +417,8 @@
     0,
     0.8200000000000001
    ],
-   "assetPath": "assets/fountain.glb"
+   "modelKey": "base-water-fountain",
+   "tint": "#c8bfa0"
   },
   {
    "id": "workbench",
@@ -425,7 +433,8 @@
     0,
     1
    ],
-   "assetPath": "assets/workbench.glb"
+   "modelKey": "base-workbench",
+   "tint": "#c8bfa0"
   },
   {
    "id": "bench",
@@ -440,7 +449,8 @@
     0,
     0.8250000000000001
    ],
-   "assetPath": "assets/bench.glb"
+   "modelKey": "base-bench",
+   "tint": "#c8bfa0"
   },
   {
    "id": "planter",
@@ -451,7 +461,8 @@
     0.45
    ],
    "solid": true,
-   "assetPath": "assets/planter.glb"
+   "modelKey": "base-planter",
+   "tint": "#c8bfa0"
   },
   {
    "id": "plant",

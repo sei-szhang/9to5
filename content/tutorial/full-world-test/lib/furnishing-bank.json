@@ -13,7 +13,7 @@
         0.8
       ],
       "solid": true,
-      "assetPath": "assets/desk-computer.glb",
+      "modelKey": "base-desk-computer",
       "interactionOffsetM": [
         0,
         1
@@ -28,7 +28,8 @@
         0.54
       ],
       "solid": true,
-      "assetPath": "assets/chair.glb"
+      "modelKey": "base-chair",
+      "tint": "#7f93ad"
     },
     {
       "id": "water-fountain",
@@ -39,7 +40,7 @@
         0.54
       ],
       "solid": true,
-      "assetPath": "assets/water-fountain.glb",
+      "modelKey": "base-water-fountain",
       "interactionOffsetM": [
         0,
         0.9
@@ -65,7 +66,7 @@
         0.76
       ],
       "solid": true,
-      "assetPath": "assets/toilet.glb",
+      "modelKey": "base-toilet",
       "interactionOffsetM": [
         0,
         1
@@ -76,7 +77,7 @@
       "label": "Supply shelf",
       "kind": "pickup",
       "sizeM": [
-        1.0,
+        1,
         0.55
       ],
       "solid": true,
@@ -99,7 +100,7 @@
       "kind": "furniture",
       "solid": true,
       "label": "Desk",
-      "assetPath": "assets/desk.glb",
+      "modelKey": "base-desk",
       "sizeM": [
         1.5,
         0.8
@@ -110,7 +111,7 @@
       "kind": "furniture",
       "solid": true,
       "label": "Refrigerator",
-      "assetPath": "assets/refrigerator.glb",
+      "modelKey": "base-refrigerator",
       "sizeM": [
         0.67,
         0.74
@@ -125,7 +126,7 @@
       "kind": "furniture",
       "solid": true,
       "label": "Conference room table",
-      "assetPath": "assets/conference-table.glb",
+      "modelKey": "base-conference-table",
       "sizeM": [
         2.8,
         1.1
@@ -140,7 +141,7 @@
         0.19
       ],
       "solid": false,
-      "assetPath": "assets/bunting.glb"
+      "modelKey": "base-bunting"
     },
     {
       "id": "game-copier-jam",
@@ -156,6 +157,17 @@
         0,
         0.85
       ]
+    },
+    {
+      "id": "test-blocks",
+      "label": "Test blocks",
+      "kind": "decor",
+      "sizeM": [
+        0.4,
+        0.4
+      ],
+      "solid": false,
+      "assetPath": "assets/test-blocks.glb"
     }
   ]
 }

@@ -155,14 +155,14 @@ describe("the content folder layout (SCR-042)", () => {
 describe("opening a world folder", () => {
   it("opens the demo with its GLBs in lib/assets and its picture file, as the bank names them", () => {
     const folder = bundledFolder(DEMO_ID);
-    expect(folder?.assets.size).toBe(13);
+    expect(folder?.assets.size).toBe(6);
     expect(folder?.assets.has("lib/images/company-logo.svg")).toBe(true);
-    expect(folder?.assets.has("lib/assets/chair.glb")).toBe(true);
+    expect(folder?.assets.has("lib/assets/test-blocks.glb")).toBe(true);
     const opened = folder && openFolder(folder, STAMP);
     expect(opened?.kind).toBe("world");
     if (opened?.kind !== "world") return;
     expect(opened.world.office.starts.length).toBe(2);
-    expect(opened.assets.has("assets/chair.glb")).toBe(true);
+    expect(opened.assets.has("assets/test-blocks.glb")).toBe(true);
     expect(opened.world.scenario?.player.name).toBe("Alice");
   });
 

@@ -21,7 +21,7 @@
       "kind": "furniture",
       "solid": true,
       "label": "Conference room table",
-      "assetPath": "assets/conference-table.glb",
+      "modelKey": "base-conference-table",
       "sizeM": [
         2.8,
         1.1
@@ -36,7 +36,7 @@
         0.54
       ],
       "solid": true,
-      "assetPath": "assets/water-fountain.glb",
+      "modelKey": "base-water-fountain",
       "interactionOffsetM": [
         0,
         0.9
@@ -51,14 +51,14 @@
         0.19
       ],
       "solid": false,
-      "assetPath": "assets/bunting.glb"
+      "modelKey": "base-bunting"
     },
     {
       "id": "desk",
       "kind": "furniture",
       "solid": true,
       "label": "Desk",
-      "assetPath": "assets/desk.glb",
+      "modelKey": "base-desk",
       "sizeM": [
         1.5,
         0.8
@@ -69,7 +69,7 @@
       "kind": "furniture",
       "solid": true,
       "label": "Refrigerator",
-      "assetPath": "assets/refrigerator.glb",
+      "modelKey": "base-refrigerator",
       "sizeM": [
         0.67,
         0.74

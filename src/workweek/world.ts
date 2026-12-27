@@ -9,6 +9,7 @@ import { indexPlan } from "./check/shared";
 import { checkScenarioNames, forScenario } from "./scenario-banks";
 import { resolveLayout } from "./furnish";
 import { glbProblem, glbVariants } from "./glb";
+import { BASE_MODELS } from "./base-models";
 import { loadWorldFiles, type FileReader } from "./load";
 import { checkObjectives, goalNames, goalText, type ScenarioRules } from "./objectives";
 import type { StartValues } from "./objective-schema";
@@ -477,6 +478,8 @@ function checkAssets(
   const out: WorldProblem[] = [];
   const scenarios = new Map<string, readonly string[]>();
   for (const d of files.furnishingBank.definitions) {
+    const base = BASE_MODELS.get(d.modelKey ?? "");
+    if (base) scenarios.set(d.id, base);
     if (d.assetPath === undefined) continue;
     const bytes = asset(d.assetPath);
     const problem = bytes ? glbProblem(bytes) : "is missing";

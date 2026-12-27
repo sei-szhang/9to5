@@ -1,9 +1,9 @@
 # Topple & Co.: world design
 
 - **Status:** Ep. 1 approved by the human on 2026-12-22 and built as `content/story/topple-and-co/`.
-  [Ep. 2](#ep-2-return-to-sender) was approved on 2026-12-23 and is built.
-  A [plan for three easy scenarios](#plan-three-easy-scenarios-not-built) was approved on 2026-12-27 and
-  is **not built**.
+  [Ep. 2](#ep-2-return-to-sender) was approved on 2026-12-23. The plan for
+  [three easy scenarios](#three-easy-scenarios) was approved on 2026-12-27: Ep. 2 retuned to Easy and
+  the new [Ep. 3](#ep-3-the-secret-send-off). All three are built.
 - **Author shown in the game:** Claude.
 - **For:** new players. Difficulty Easy.
 
@@ -487,19 +487,19 @@ your idea.
 
 ### A different mix of tasks
 
-Ep. 1 is mostly errands and quizzes, nearly all Easy. Ep. 2 is mostly games, mostly Medium, and
-Hard by the end of the week. Every minigame is a main task once.
+Ep. 1 is mostly errands and quizzes. Ep. 2 is mostly games, and every minigame is a main task once.
+All of them are Easy.
 
-| Day | Main tasks, in order                                                                                                                       |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Mon | Talk with Rosa · Inbox Sort, the returns mail (Medium) · fetch Ada’s button · Coffee Run, tea for Otto (Medium)                            |
-| Tue | Cable Connect, Hana’s pull tester (Medium) · Spreadsheet Sum, the results (Medium) · Meeting Memory, Dot’s photos (Medium) · quiz (Medium) |
-| Wed | Mini Sudoku, the ledger’s index (Medium) · Spot the Typo, the order form (Hard) · meeting: quiz (Medium) and vote                          |
-| Thu | Copier Jam, the return labels (Medium) · Calendar Tetris, the van route (Hard) · Stapler Timing, the flap (Hard) · meeting: vote           |
-| Fri | Calendar Tetris, the party (Medium) · fetch Ada’s penguin · Stapler Timing, mend him on stage (Hard) · quiz (Hard)                         |
+| Day | Main tasks, in order                                                                                      |
+| --- | --------------------------------------------------------------------------------------------------------- |
+| Mon | Talk with Rosa · Inbox Sort, the returns mail · fetch Ada’s button · Coffee Run, tea for Otto             |
+| Tue | Cable Connect, Hana’s pull tester · Spreadsheet Sum, the results · Meeting Memory, Dot’s photos · quiz    |
+| Wed | Mini Sudoku, the ledger’s index · Spot the Typo, the order form · meeting: quiz and vote                  |
+| Thu | Copier Jam, the return labels · Calendar Tetris, the van route · Stapler Timing, the flap · meeting: vote |
+| Fri | Calendar Tetris, the party · fetch Ada’s penguin · Stapler Timing, mend him on stage · quiz               |
 
-Extras and paths keep the same rule: games and talks first, few errands, nothing Easy after Monday.
-The objects that play games start at Medium.
+Extras and paths keep the same rule: games and talks first, few errands. The objects that play games
+are Easy too.
 
 The building is familiar, so all floors are open on Monday. Locks move to the rooms that hold
 evidence: the stockroom, the archive and the print room, and the showroom until Friday.
@@ -550,51 +550,10 @@ part of this design, is a world that opens only after a particular ending.
 
 ### How hard it is
 
-The starting point is what was approved for The Relative. Low Reputation now has a reason: the
-recall is pinned on you.
+Easy since 2026-12-27. It was Hard before.
 
-- **Start:** Reputation 25, Power 20, Skill -20, plus each protagonist’s usual strengths.
-- **Minimum Reputation:** 17. Falling below it loses the run.
-- **Help** every 5 hours. No PP carries over.
-- **Objectives:** PP on Monday; the chain and PP on Tuesday; PP and Reputation on Wednesday; three
-  of six on Thursday; the Friday tasks and PP.
-
-**Built** with these daily goals:
-
-| Day       | To pass the day                                                           | Bonus            |
-| --------- | ------------------------------------------------------------------------- | ---------------- |
-| Monday    | 48 PP                                                                     | 70 PP            |
-| Tuesday   | Finish “Whose stitch?” and earn 62 PP                                     | 75 PP            |
-| Wednesday | 48 PP and Reputation 28                                                   | the ledger       |
-| Thursday  | Three of six: 60 PP, Reputation 34, Vibe 10, Skill -10, Power 28, Rules 8 | the card for Ada |
-| Friday    | The party plan, Ada’s penguin, both steps on stage and 55 PP              | Reputation 50    |
-
-**Measured** on 2026-12-24 with `npm run difficulty -- content/story/topple-and-co --seeds 8`
-(32 weeks per player, over every character, without perks):
-
-| Player   | Passed the week first time | Aimed for |
-| -------- | -------------------------- | --------- |
-| perfect  | 97 %                       | 99 %      |
-| average  | 75 %                       | 70 %      |
-| careless | 10 %                       | 5 %       |
-
-Perfect play misses only Milo’s Wednesday, about one week in eight. A day can be retried, so every
-character can win every day. Weeks with perks were not measured.
-
-## Plan: three easy scenarios (not built)
-
-Approved by the human on 2026-12-27 as part of the [story worlds](story-worlds.md) (set: E E E). Ep. 1
-stays as built. Ep. 2 drops from Hard to Easy. Ep. 3 is new. Building and people stay as built. The
-rest of this file describes the world as it is today.
-
-### Ep. 2: Return to Sender, retuned to Easy
-
-Story, tasks, meetings, endings and multipliers stay. These change:
-
-- **Difficulty** `easy`. Every minigame and quiz task becomes Easy, the objects that play games too.
-- **No minimum Reputation.** Start at Reputation 40 (from 25). Social starts stay.
-- **Help** every 4 hours (from 5).
-- **Daily goals** (starting values, tune with `npm run difficulty` to the Easy targets):
+- **Start:** Reputation 40, Power 20, Skill -20, plus each protagonist’s usual strengths.
+- **No minimum Reputation.** Help every 4 hours. No PP carries over.
 
 | Day       | To pass the day                                                         | Bonus            |
 | --------- | ----------------------------------------------------------------------- | ---------------- |
@@ -602,9 +561,20 @@ Story, tasks, meetings, endings and multipliers stay. These change:
 | Tuesday   | Finish “Whose stitch?” and earn 40 PP                                   | 75 PP            |
 | Wednesday | 30 PP                                                                   | the ledger       |
 | Thursday  | Two of six: 40 PP, Reputation 45, Vibe 10, Skill -10, Power 28, Rules 8 | the card for Ada |
-| Friday    | The party plan, Ada’s penguin, both steps on stage and 35 PP            | Reputation 50    |
+| Friday    | The party plan, Ada’s penguin and 35 PP                                 | Reputation 50    |
 
-### Ep. 3: The Secret Send-off (new, Easy)
+## Three easy scenarios
+
+Part of the [story worlds](story-worlds.md) (set: E E E). The building and the people are the same in
+all three, and each plays differently:
+
+| Episode | What the week is mostly made of                    |
+| ------- | -------------------------------------------------- |
+| Ep. 1   | Errands, talks and quizzes that show the game      |
+| Ep. 2   | Minigames, one of each kind, around one mystery    |
+| Ep. 3   | Six optional paths of three steps, around a secret |
+
+## Ep. 3: The Secret Send-off
 
 Winifred retires on Friday and must not find out. Gather memories and hide decorations in plain sight.
 
@@ -623,14 +593,48 @@ Winifred retires on Friday and must not find out. Gather memories and hide decor
 
 **The choice and the endings.** On Thursday you choose her present.
 
-| Headline                | When                  | EP / PP multiplier |
-| ----------------------- | --------------------- | ------------------ |
-| The Book of Falls       | chose the memory book | 1.2 / 1.0          |
-| A Parade on the Terrace | chose the toy parade  | 1.0 / 1.2          |
-| She Knew All Along      | missed the meeting    | 1.0 / 1.0          |
+| Headline                | When                   | EP / PP multiplier |
+| ----------------------- | ---------------------- | ------------------ |
+| The Book of Falls       | chose the memory book  | 1.2 / 1.0          |
+| A Parade on the Terrace | chose the toy parade   | 1.0 / 1.2          |
+| One Stitch, Framed      | chose her first stitch | 1.1 / 1.1          |
+| She Knew All Along      | missed the meeting     | 1.0 / 1.0          |
 
-Music: the tracks Topple already uses. Tasks use existing minigames and Topple’s rooms (Kitchen, Toy Box,
-Terrace, stockroom and floor 3 offices). The terrace opens on Friday afternoon, as in Ep. 1.
+Music: “Wind-up Waltz”. Tasks use existing minigames and Topple’s rooms. Every floor and room is open
+from Monday except the terrace, which opens on Friday at 1:00 PM.
+
+### As built
+
+Where the build differs from the table above:
+
+- **Gus and Sol walk their rounds,** so nothing can be delivered to them. They offer their tasks in
+  person, and those are deliveries: Gus’s reply envelopes to the kitchen, Sol’s notebook to Marcus.
+- **Raise a Toast** is a talk with Nell.
+- **A third present,** her first stitch, because a vote has three answers.
+
+## How hard the three are
+
+Measured with `npm run difficulty -- content/story/topple-and-co --seeds 25` (100 weeks per player,
+over every character, without perks), then again with `--all`.
+
+| Episode | Player   | Idle | Every day passed | Completion, objectives only | Completion, everything |
+| ------- | -------- | ---- | ---------------- | --------------------------- | ---------------------- |
+| Ep. 1   | perfect  | 77 % | 100 %            | 53 %                        | 100 %                  |
+| Ep. 1   | average  | 68 % | 100 %            | 46 %                        |                        |
+| Ep. 1   | careless | 56 % | 92 %             | 37 %                        |                        |
+| Ep. 2   | perfect  | 76 % | 100 %            | 51 %                        | 81 %                   |
+| Ep. 2   | average  | 65 % | 100 %            | 50 %                        | 75 %                   |
+| Ep. 2   | careless | 52 % | 66 %             | 44 %                        |                        |
+| Ep. 3   | perfect  | 78 % | 100 %            | 47 %                        | 90 %                   |
+| Ep. 3   | average  | 67 % | 100 %            | 44 %                        | 80 %                   |
+| Ep. 3   | careless | 49 % | 100 %            | 45 %                        |                        |
+
+Ep. 1’s Completion with everything was measured for the perfect player only. Doing everything is
+about twice the tasks of just passing in Ep. 3 and about 1.7 times in Ep. 2.
+
+Every episode meets the Easy targets for idle time and passes. 100 % Completion needs no perks: a
+perfect player who does everything gets it with the ending that pays the most PP. Auto play picks
+endings without looking at their multiplier, so its own Completion in Ep. 2 and 3 is lower.
 
 ## The ending of Ep. 1
 
@@ -657,8 +661,8 @@ Everything works without an AI model. With one, NPCs also chat in character, and
 
 ## How it is checked
 
-1. An automated playtest plays the whole week three ways: main tasks only, all paths, and failing
-   every unlock. It checks that every objective can be met and that a missed one stops the day.
+1. An automated playtest plays Ep. 1 three ways: main tasks only, all paths, and failing every
+   unlock. Auto play passes Ep. 2 and Ep. 3, and finishes every task of Ep. 3. It checks that every objective can be met and that a missed one stops the day.
 2. The built game is played in a browser at phone size, with screenshots.
 3. What was learned goes into the best practices guide for world design, which grows with every
    world and is given to the AI that helps write one.

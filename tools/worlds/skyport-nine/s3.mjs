@@ -92,7 +92,7 @@ export const S3 = {
         g("m-notes", "Read Their Notes", "spot-the-typo", [QUILL, "A reporter's notes, left on a table. Which gate do they think it is? Spot the slip."]),
         g("m-names", "Check Names", "meeting-memory", "vesper", "Match every face in the lounge to a ticket."),
         g("m-tour", "Plan the Tour", "calendar-tetris", "lumi", "Plan the school visit so it is nowhere near Friday."),
-        courier("m-courier-tue", "Sister City Gift", "gatea-locker", "pell", "Gift box", PELL, "The gift for the sister city is at Gate A. The afternoon post shuts at five."),
+        courier("m-courier-tue", "Sister City Gift", "tower-cabinet", "pell", "Gift box", PELL, "The gift for the sister city is in the tower cabinet. The afternoon post shuts at five."),
       ],
     },
     {
@@ -180,7 +180,7 @@ export const S3 = {
         g("m-brush", "Brush It", "stapler-timing", [BO, "Brush the red carpet, stroke by stroke."]),
         t("m-wave-in", "Wave Them In", "lumi", [LUMI, "The school is at the door. Wave them in after wheels up."]),
         t("m-collect", "Collect", "sable", "sable", "Collect what Sable says you are owed."),
-        courier("m-courier-fri", "The Thank-You Card", "gatec-case", "pell", "Signed card", PELL, "The sister city's card is at Gate C. It must go on the five o'clock flight."),
+        courier("m-courier-fri", "The Thank-You Card", "gatehall-bin", "gearhart", "Signed card", GEAR, "The sister city's card is in the gate hall bin. It must go on the five o'clock flight."),
       ],
     },
   ],

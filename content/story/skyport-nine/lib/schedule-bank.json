@@ -560,7 +560,7 @@
    "id": "mail-m-courier-tue",
    "sender": "Mrs. Pell",
    "subject": "Before five: gift box",
-   "body": "The gift for the sister city is at Gate A. The afternoon post shuts at five."
+   "body": "The gift for the sister city is in the tower cabinet. The afternoon post shuts at five."
   },
   {
    "id": "mail-protocol",
@@ -714,9 +714,9 @@
   },
   {
    "id": "mail-m-courier-fri",
-   "sender": "Mrs. Pell",
+   "sender": "Gearhart",
    "subject": "Before five: signed card",
-   "body": "The sister city's card is at Gate C. It must go on the five o'clock flight."
+   "body": "The sister city's card is in the gate hall bin. It must go on the five o'clock flight."
   },
   {
    "id": "mail-wheels-up",

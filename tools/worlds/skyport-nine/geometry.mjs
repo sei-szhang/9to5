@@ -38,7 +38,7 @@ const shaft = (level, hub, y, preset) => [
     1.6,
     "elevator-door",
   ]),
-  room(level, `stair${level}`, "Stairs", "stair", [[35, 6], [39, 6], [39, 11], [35, 11]], preset, [
+  room(level, `stair${level}`, "Stairs", "lobby", [[35, 6], [39, 6], [39, 11], [35, 11]], preset, [
     hub,
     [37, y],
     1.2,

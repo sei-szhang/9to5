@@ -375,7 +375,7 @@
      "id": "f1-stair1",
      "kind": "room",
      "label": "Stairs",
-     "type": "stair",
+     "type": "lobby",
      "polygon": [
       [
        35,
@@ -4261,7 +4261,7 @@
      "id": "f3-stair3",
      "kind": "room",
      "label": "Stairs",
-     "type": "stair",
+     "type": "lobby",
      "polygon": [
       [
        35,
@@ -5040,7 +5040,7 @@
      "id": "f4-stair4",
      "kind": "room",
      "label": "Stairs",
-     "type": "stair",
+     "type": "lobby",
      "polygon": [
       [
        35,

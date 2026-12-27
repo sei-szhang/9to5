@@ -157,7 +157,7 @@ const collectibles = {
     stub("stub-first", "The first flight", "Where everyone comes in.", "Flight 001. The pilot signed it twice, to be sure.", "arrivals", [44, 3]),
     stub("stub-dog", "The dog's ticket", "Among things nobody came back for.", "One dog, window seat. The dog did not enjoy the window.", "lost", [5, 33]),
     stub("stub-zero", "Seat zero", "Somewhere kept very cold.", "A misprint, framed by nobody. Somebody sat in it anyway.", "cold", [47, 9]),
-    stub("stub-fog", "The fog night", "Where the old paper is filed.", "Every flight that night is marked late, and then, gently, arrived.", "records", [21, 37]),
+    stub("stub-fog", "The fog night", "Where the old paper is filed.", "Every flight that night is marked late, and then, gently, arrived.", "records", [22, 36]),
     stub("stub-wedding", "The wedding party", "Past the shops.", "Twelve seats and one very large hat, booked as a thirteenth.", "kiosk", [46, 25]),
     stub("stub-comet", "The cancelled comet tour", "Out at the stand for special guests.", "The comet was on time. The clouds were not.", "gatec", [29, 34]),
     stub("stub-child", "A child's drawing pass", "Where the first gate stands.", "Crayon, with a star for the pilot. It was honored.", "gatea", [10, 7]),

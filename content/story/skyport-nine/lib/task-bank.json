@@ -2940,7 +2940,7 @@
    "difficulty": "extreme",
    "activity": {
     "type": "fetch",
-    "pickupKey": "gatea-locker",
+    "pickupKey": "tower-cabinet",
     "recipientKey": "pell",
     "itemLabel": "Gift box"
    },
@@ -3729,8 +3729,8 @@
    "difficulty": "extreme",
    "activity": {
     "type": "fetch",
-    "pickupKey": "gatec-case",
-    "recipientKey": "pell",
+    "pickupKey": "gatehall-bin",
+    "recipientKey": "gearhart",
     "itemLabel": "Signed card"
    },
    "reward": {

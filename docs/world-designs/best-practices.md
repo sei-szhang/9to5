@@ -411,7 +411,7 @@ A tower of five floors with a lift, one of them round (`tools/worlds/capeside/ge
   Measure the way by walking it in a test, not as a straight line, which ignores stairs and lift.
 - Perks only save a courier if the pickup's room has been visited and the way from it to the person
   is short. Try pickup and person pairs in the playtest harness rather than guess.
-- A meeting in an open room with no door names a door that leads into it (`entrance`).
+- A meeting in an open room with no door needs a door that leads into it.
 - Locks in a ring or maze are easy to get wrong: check that no Monday task needs a locked room.
 - With `pick`, a player can skip the points goal and pass on the others. Hard weeks need their other
   goals high as well.

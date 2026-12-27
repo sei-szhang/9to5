@@ -18,16 +18,20 @@ const mid = (a, b) => [
   Math.round(((a[1] + b[1]) / 2) * 100) / 100,
 ];
 
+/** The rectangular floors sit this far south, so that the round floor's lift stacks over theirs. */
+const SOUTH = 4;
+const down = ([x, y]) => [x, y + SOUTH];
+
 /** A rectangular room; a door is `[to, [x, y], width, kind]`. */
 const room = (level, id, label, type, rect, preset, door, extra = {}) => ({
   level,
   id,
   label,
   type,
-  rect,
-  poly: box(...rect),
+  rect: [rect[0], rect[1] + SOUTH, rect[2], rect[3]],
+  poly: box(rect[0], rect[1] + SOUTH, rect[2], rect[3]),
   preset,
-  ...(door ? { door: { to: door[0], at: door[1], width: door[2], kind: door[3] } } : {}),
+  ...(door ? { door: { to: door[0], at: down(door[1]), width: door[2], kind: door[3] } } : {}),
   ...extra,
 });
 
@@ -43,7 +47,8 @@ const shaft = (level, hub, preset) => [
 ];
 
 // The round floor: a lounge inside a ring of rooms. Angles run clockwise from north.
-const C = [9.5, 6.5];
+// Its center puts the lift, 4.75 m out at 75 degrees, where the other floors have theirs.
+const C = [8.91, 6.23];
 const INNER = 3.5;
 const OUTER = 6;
 
@@ -478,11 +483,11 @@ export const world = {
     },
     floors,
     rooms,
-    // The round floor's stair and lift sit in the ring, a step from where they are elsewhere.
-    stairs: [[12.6, 3], [12.6, 3], [12.6, 3], polar(C, 4.75, 45), [12.6, 3]],
-    lift: [[13.5, 1], [13.5, 1], [13.5, 1], polar(C, 4.75, 75), [13.5, 1]],
-    start: [5.5, 4],
-    exit: { room: "bay", at: [0, 8], sign: [0.8, 8] },
+    // The round floor's stairs sit in the ring, a step from where they are elsewhere.
+    stairs: [[12.6, 7], [12.6, 7], [12.6, 7], polar(C, 4.75, 45), [12.6, 7]],
+    lift: Array.from({ length: 5 }, () => polar(C, 4.75, 75)),
+    start: [5.5, 8],
+    exit: { room: "bay", at: [0, 12], sign: [0.8, 12] },
   }),
   startRoom: "desk",
   presets: [

@@ -4,4 +4,5 @@
   lounge, the stair and the lift: `tools/worlds/capeside/geometry.mjs`.
 - One small kit change: a room with no door of its own may name an `entrance`, the room whose door
   leads into it, so that a meeting can be held in an open hub.
-- The stair and lift stops of the round floor sit inside the ring, not exactly above the others.
+- The round floor is centered so that its lift stacks over the lift of the other floors (a lift's
+  stops must align); its stairs sit inside the ring.

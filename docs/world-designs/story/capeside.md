@@ -234,12 +234,12 @@ main tasks with meetings, and optional tasks with the couriers.
 
 | Scenario             | Level  | PP main / optional | Idle, average player | Passes every day first time: perfect / average / careless |
 | -------------------- | ------ | ------------------ | -------------------- | --------------------------------------------------------- |
-| Gadget Monday        | Medium | 186 / 194          | 52 %                 | 98 % / 92 % / 65 %                                        |
-| Secret Identities    | Hard   | 210 / 278          | 35 %                 | 99 % / 70 % / 15 %                                        |
-| The Villain's Intern | Hard   | 206 / 278          | 40 %                 | 99 % / 78 % / 19 %                                        |
+| Gadget Monday        | Medium | 186 / 194          | 51 %                 | 99 % / 92 % / 63 %                                        |
+| Secret Identities    | Hard   | 210 / 278          | 35 %                 | 99 % / 67 % / 15 %                                        |
+| The Villain's Intern | Hard   | 206 / 278          | 40 %                 | 99 % / 76 % / 18 %                                        |
 
 The targets of [Story worlds](story-worlds.md#difficulty-levels) are met, except two that are
-slightly off: careless players pass all of Ep. 1 65 % of the time (target 20 to 60 %), and an average
+slightly off: careless players pass all of Ep. 1 63 % of the time (target 20 to 60 %), and an average
 player is idle 35 % of Ep. 2 (target 36 to 43 %). A perfect player misses a day in one or two weeks in
 a hundred, when the day's social questions fall badly.
 

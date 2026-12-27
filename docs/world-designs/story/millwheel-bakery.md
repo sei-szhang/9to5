@@ -16,10 +16,10 @@ Three days before the valley fair, the bakery in the old windmill has more order
 
 | Character    | Looks                              | `adjust`                 |
 | ------------ | ---------------------------------- | ------------------------ |
-| Robin Vale   | short, ginger curls, green apron   | none                     |
+| Robin Cotter | short, ginger curls, green apron   | none                     |
 | Tamsin Brook | tall, black braid, mustard sweater | skill +10, vibe -5       |
 | Jory Penn    | broad, bald, blue shirt            | vibe +10, skill -5       |
-| Wren Ashby   | medium, white-blond bob, red dress | reputation +5, rules -10 |
+| Poppy Lowry  | medium, white-blond bob, red dress | reputation +5, rules -10 |
 
 ## People
 
@@ -77,6 +77,14 @@ One open eight-sided room 12 m across, with a gallery ring outside it under the 
 | Sail loft | 0 to 6                          | 0 to 360         |           | Millstones, grain and the finished fair cake |
 | Gallery   | 6 to 7.5                        | 0 to 360         | Sail loft | The view and the sails                       |
 
+## What sets it apart
+
+- **Building:** round and eight-sided floors.
+- **Main tasks:** a recipe. Each day's main tasks are done in order.
+- **Talk:** the boldest answer rarely pays but pays well.
+- **Bonus:** besides the extra PP, the day's special order: one named optional job.
+- **Furniture:** honey pine.
+
 ## Starting point
 
 The order board stands where the computer would, and works the same way ([Story worlds](story-worlds.md#starting-points)).
@@ -98,7 +106,7 @@ The order board stands where the computer would, and works the same way ([Story 
 
 ## Things to find and play
 
-- **Collectibles, "The margin notes":** eight slips in old handwriting: Gran Ida's pinch, the 1902 plum, the goose clause, the left-handed whisk, the winter loaf, the burnt one, the secret zest, the last page. One to a room, spread over every floor.
+- **Collectibles, "The margin notes":** eight slips in old handwriting: Gran Oona's pinch, the 1902 plum, the goose clause, the left-handed whisk, the winter loaf, the burnt one, the secret zest, the last page. One to a room, spread over every floor.
 - **Pictures with a clue:** a height chart of past fair cakes (the record is exactly one door tall), a floury floor plan of where the cat slept, and a photo of four generations holding the same crock.
 - **Objects with games:** Big Berta the oven peel (Stapler Timing, Oven shed); the morning round chalkboard (Coffee Run, Yard); the order spike (Inbox Sort, Office); the old scales (Spreadsheet Sum, Sail loft).
 - **Minigame words:** Stapler Timing is "Pull it now", Coffee Run "The bun round", Meeting Memory "Whose order", Spreadsheet Sum "Weigh it out".
@@ -123,7 +131,7 @@ The fair wants a cake taller than the door. Nobody has made one since 1978, and 
 | Headline                     | When                 | EP / PP multiplier |
 | ---------------------------- | -------------------- | ------------------ |
 | The Door Was Not Tall Enough | chose height         | 1.0 / 1.2          |
-| Gran Ida Would Approve       | chose the old recipe | 1.2 / 1.0          |
+| Gran Oona Would Approve      | chose the old recipe | 1.2 / 1.0          |
 | A Very Good Cake             | neither              | 1.0 / 1.0          |
 
 ## Scenario 2: The Runaway Starter (Easy)

@@ -463,7 +463,7 @@
     },
     {
      "id": "b",
-     "text": "Kit"
+     "text": "Wynn"
     },
     {
      "id": "c",
@@ -479,7 +479,7 @@
     }
    ],
    "correctChoiceId": "b",
-   "explanation": "Kit drew one once."
+   "explanation": "Wynn drew one once."
   },
   {
    "id": "name-meeting-quiz-q2",
@@ -537,7 +537,7 @@
     },
     {
      "id": "e",
-     "text": "Kit"
+     "text": "Wynn"
     }
    ],
    "correctChoiceId": "c",
@@ -556,7 +556,7 @@
     },
     {
      "id": "b",
-     "text": "Kit's initials"
+     "text": "Wynn's initials"
     },
     {
      "id": "c",
@@ -599,7 +599,7 @@
     },
     {
      "id": "e",
-     "text": "Kit's"
+     "text": "Wynn's"
     }
    ],
    "correctChoiceId": "a",
@@ -610,7 +610,7 @@
    "categoryId": "two-names",
    "subcategoryId": "week",
    "difficulty": "medium",
-   "question": "In Kit's story, what did the chapel roof take?",
+   "question": "In Wynn's story, what did the chapel roof take?",
    "choices": [
     {
      "id": "a",
@@ -634,14 +634,14 @@
     }
    ],
    "correctChoiceId": "d",
-   "explanation": "Kit said three winters."
+   "explanation": "Wynn said three winters."
   },
   {
    "id": "k-retell-q2",
    "categoryId": "two-names",
    "subcategoryId": "week",
    "difficulty": "medium",
-   "question": "Who did Kit teach?",
+   "question": "Who did Wynn teach?",
    "choices": [
     {
      "id": "a",
@@ -665,7 +665,7 @@
     }
    ],
    "correctChoiceId": "a",
-   "explanation": "Kit taught both."
+   "explanation": "Wynn taught both."
   },
   {
    "id": "k-gap-q1",
@@ -785,7 +785,7 @@
     },
     {
      "id": "e",
-     "text": "Kit"
+     "text": "Wynn"
     }
    ],
    "correctChoiceId": "d",
@@ -889,7 +889,7 @@
    "categoryId": "two-names",
    "subcategoryId": "week",
    "difficulty": "medium",
-   "question": "What did Kit tell them to do first?",
+   "question": "What did Wynn tell them to do first?",
    "choices": [
     {
      "id": "a",
@@ -913,7 +913,7 @@
     }
    ],
    "correctChoiceId": "b",
-   "explanation": "Kit wants boots on the slope."
+   "explanation": "Wynn wants boots on the slope."
   },
   {
    "id": "kickoff-quiz-q2",
@@ -951,7 +951,7 @@
    "categoryId": "two-names",
    "subcategoryId": "week",
    "difficulty": "medium",
-   "question": "Which way does Kit say the site falls?",
+   "question": "Which way does Wynn say the site falls?",
    "choices": [
     {
      "id": "a",
@@ -975,14 +975,14 @@
     }
    ],
    "correctChoiceId": "a",
-   "explanation": "Kit's note: it falls to the river."
+   "explanation": "Wynn's note: it falls to the river."
   },
   {
    "id": "p-needs-q2",
    "categoryId": "two-names",
    "subcategoryId": "week",
    "difficulty": "medium",
-   "question": "What does Kit say is already on the site?",
+   "question": "What does Wynn say is already on the site?",
    "choices": [
     {
      "id": "a",
@@ -1323,7 +1323,7 @@
    "categoryId": "two-names",
    "subcategoryId": "week",
    "difficulty": "medium",
-   "question": "What did Kit find on the slope?",
+   "question": "What did Wynn find on the slope?",
    "choices": [
     {
      "id": "a",
@@ -1354,7 +1354,7 @@
    "categoryId": "two-names",
    "subcategoryId": "week",
    "difficulty": "medium",
-   "question": "What should the ramp follow, by Kit's note?",
+   "question": "What should the ramp follow, by Wynn's note?",
    "choices": [
     {
      "id": "a",
@@ -1428,7 +1428,7 @@
     },
     {
      "id": "c",
-     "text": "Councillor Kit Solberg"
+     "text": "Councillor Wynn Solberg"
     },
     {
      "id": "d",
@@ -1664,7 +1664,7 @@
    "categoryId": "two-names",
    "subcategoryId": "week",
    "difficulty": "medium",
-   "question": "What did Kit say was the whole delay?",
+   "question": "What did Wynn say was the whole delay?",
    "choices": [
     {
      "id": "a",
@@ -1804,7 +1804,7 @@
     },
     {
      "id": "d",
-     "text": "Kit"
+     "text": "Wynn"
     },
     {
      "id": "e",
@@ -2029,7 +2029,7 @@
     }
    ],
    "correctChoiceId": "d",
-   "explanation": "Kit's note: say when something is unclear."
+   "explanation": "Wynn's note: say when something is unclear."
   },
   {
    "id": "y-read-q2",
@@ -2048,7 +2048,7 @@
     },
     {
      "id": "c",
-     "text": "Kit"
+     "text": "Wynn"
     },
     {
      "id": "d",

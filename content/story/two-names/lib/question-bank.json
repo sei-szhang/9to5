@@ -271,7 +271,7 @@
   {
    "id": "juniper-talk-2",
    "personId": "juniper",
-   "question": "Someone ate the soup I was saving for Kit.",
+   "question": "Someone ate the soup I was saving for Wynn.",
    "choices": [
     {
      "id": "middle",
@@ -2560,12 +2560,12 @@
   {
    "id": "juniper-social-4",
    "personId": "juniper",
-   "question": "“Kit says the old office had one kettle and no arguments. True?”",
+   "question": "“Wynn says the old office had one kettle and no arguments. True?”",
    "answers": [
     {
      "id": "a",
-     "text": "Kit remembers the good parts.",
-     "reply": "Probably. Kit is generous.",
+     "text": "Wynn remembers the good parts.",
+     "reply": "Probably. Wynn is generous.",
      "result": "okay"
     },
     {

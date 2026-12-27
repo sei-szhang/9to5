@@ -31,7 +31,7 @@
       {
        "kind": "pp",
        "min": 46,
-       "ep": 3
+       "ep": 2
       }
      ],
      "checkIn": {
@@ -67,7 +67,13 @@
       {
        "kind": "pp",
        "min": 52,
-       "ep": 3
+       "ep": 2
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 8,
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -102,7 +108,13 @@
       {
        "kind": "pp",
        "min": 56,
-       "ep": 3
+       "ep": 2
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 12,
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -137,7 +149,13 @@
       {
        "kind": "pp",
        "min": 58,
-       "ep": 3
+       "ep": 2
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 16,
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -176,7 +194,13 @@
       {
        "kind": "pp",
        "min": 64,
-       "ep": 3
+       "ep": 2
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 20,
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -243,7 +267,7 @@
       {
        "kind": "pp",
        "min": 48,
-       "ep": 3
+       "ep": 2
       }
      ],
      "checkIn": {
@@ -278,7 +302,13 @@
       {
        "kind": "pp",
        "min": 54,
-       "ep": 3
+       "ep": 2
+      },
+      {
+       "kind": "social",
+       "axis": "skill",
+       "min": 8,
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -314,7 +344,13 @@
       {
        "kind": "pp",
        "min": 60,
-       "ep": 3
+       "ep": 2
+      },
+      {
+       "kind": "social",
+       "axis": "skill",
+       "min": 12,
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -350,7 +386,13 @@
       {
        "kind": "pp",
        "min": 62,
-       "ep": 3
+       "ep": 2
+      },
+      {
+       "kind": "social",
+       "axis": "skill",
+       "min": 16,
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -390,7 +432,13 @@
       {
        "kind": "pp",
        "min": 46,
-       "ep": 3
+       "ep": 2
+      },
+      {
+       "kind": "social",
+       "axis": "skill",
+       "min": 20,
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -457,7 +505,7 @@
       {
        "kind": "pp",
        "min": 62,
-       "ep": 3
+       "ep": 2
       }
      ],
      "checkIn": {
@@ -487,7 +535,19 @@
       {
        "kind": "pp",
        "min": 70,
-       "ep": 3
+       "ep": 2
+      },
+      {
+       "kind": "social",
+       "axis": "power",
+       "min": 8,
+       "ep": 1
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 8,
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -511,7 +571,7 @@
       },
       {
        "kind": "reputation",
-       "min": 38
+       "min": 37
       },
       {
        "kind": "social",
@@ -529,7 +589,19 @@
       {
        "kind": "pp",
        "min": 74,
-       "ep": 3
+       "ep": 2
+      },
+      {
+       "kind": "social",
+       "axis": "power",
+       "min": 12,
+       "ep": 1
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 12,
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -552,7 +624,7 @@
       },
       {
        "kind": "reputation",
-       "min": 42
+       "min": 40
       },
       {
        "kind": "social",
@@ -570,7 +642,19 @@
       {
        "kind": "pp",
        "min": 74,
-       "ep": 3
+       "ep": 2
+      },
+      {
+       "kind": "social",
+       "axis": "power",
+       "min": 16,
+       "ep": 1
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 16,
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -593,7 +677,7 @@
       },
       {
        "kind": "reputation",
-       "min": 46
+       "min": 43
       },
       {
        "kind": "social",
@@ -615,7 +699,19 @@
       {
        "kind": "pp",
        "min": 72,
-       "ep": 3
+       "ep": 2
+      },
+      {
+       "kind": "social",
+       "axis": "power",
+       "min": 20,
+       "ep": 1
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 20,
+       "ep": 1
       }
      ],
      "checkIn": {

@@ -464,7 +464,7 @@
    "scenarios": [
     "cursed-cartridge"
    ],
-   "text": "The old kit boots. It greets Dot by name, which nobody can explain.",
+   "text": "The old kit boots. It greets Daisy by name, which nobody can explain.",
    "when": [
     {
      "kind": "epic",

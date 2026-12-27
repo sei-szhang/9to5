@@ -10,7 +10,7 @@
     "gadget-monday"
    ],
    "title": "The Sidekick Leads",
-   "text": "Pip led the parade, waving the practised wave. Meridian walked behind and briefed nobody, happily.",
+   "text": "Tuck led the parade, waving the practised wave. Meridian walked behind and briefed nobody, happily.",
    "epMultiplier": 1.2,
    "ppMultiplier": 1.2,
    "when": [
@@ -143,7 +143,7 @@
    "scenarios": [
     "gadget-monday"
    ],
-   "text": "Pip passed the Sidekick Exam. The certificate has been laminated twice.",
+   "text": "Tuck passed the Sidekick Exam. The certificate has been laminated twice.",
    "when": [
     {
      "kind": "epic",
@@ -293,7 +293,7 @@
    "scenarios": [
     "secret-identities"
    ],
-   "text": "Pip got a whole day off and spent it at the tower.",
+   "text": "Tuck got a whole day off and spent it at the tower.",
    "when": [
     {
      "kind": "epic",
@@ -378,7 +378,7 @@
    "scenarios": [
     "villains-intern"
    ],
-   "text": "Pip and Robin now share the van. Pip drives. Robin reads the map and, crucially, the manual.",
+   "text": "Tuck and Robin now share the van. Tuck drives. Robin reads the map and, crucially, the manual.",
    "when": [
     {
      "kind": "epic",

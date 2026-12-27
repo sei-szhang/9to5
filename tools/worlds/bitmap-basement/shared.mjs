@@ -6,7 +6,7 @@ export const NOVA = "Nova";
 export const HEX = "Hex";
 export const LUMEN = "Lumen";
 export const PARITY = "Parity";
-export const DOT = "Dot Matrix";
+export const DOT = "Daisy Wheel";
 export const FACTORY = "The Factory";
 export const TAPE = "Tape";
 

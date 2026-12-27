@@ -61,8 +61,8 @@ export const S1 = {
     headlines: [
       [
         "d-dot",
-        "Everybody Meet Dot",
-        "The plaque says Dot. Three hundred children say it at once, very loudly.",
+        "Everybody Meet Speckle",
+        "The plaque says Speckle. Three hundred children say it at once, very loudly.",
         1,
         1.2,
         "childrens",
@@ -78,7 +78,7 @@ export const S1 = {
       [
         "d-plain",
         "The Dinosaur",
-        "No vote was counted. The plaque says The Dinosaur, which is true, and the children call it Dot anyway.",
+        "No vote was counted. The plaque says The Dinosaur, which is true, and the children call it Speckle anyway.",
         1,
         1,
       ],
@@ -547,11 +547,11 @@ export const S1 = {
         quizTitle: "What the Room Said",
         invite: [
           "Naming the dinosaur, 14:00, Great hall",
-          "The town votes today. The children say Dot. The scholars say Professor Longneck. You get a vote too, so think.",
+          "The town votes today. The children say Speckle. The scholars say Professor Longneck. You get a vote too, so think.",
         ],
         lines: [
           ["Celeste", "Welcome, everyone, to the naming. Two names on the board."],
-          ["Gilly", "The children's name is Dot. Dot has a spotted coat in every drawing."],
+          ["Gilly", "The children's name is Speckle. Speckle has a spotted coat in every drawing."],
           [
             "Dr. Amsel",
             "The scholars' name is Professor Longneck. It is, strictly, a description.",
@@ -562,20 +562,20 @@ export const S1 = {
         quiz: [
           [
             "What name did the children choose?",
-            ["Dot", "Bert", "Professor Longneck", "Halloran", "Larch"],
-            "Gilly said the children's name is Dot.",
+            ["Speckle", "Bert", "Professor Longneck", "Halloran", "Larch"],
+            "Gilly said the children's name is Speckle.",
             "easy",
           ],
           [
             "Which name was Dov using?",
-            ["Bert", "Dot", "Spot", "Longneck", "Halloran"],
+            ["Bert", "Speckle", "Spot", "Longneck", "Halloran"],
             "Dov had been calling it Bert.",
             "easy",
           ],
         ],
         opinion: [
           "Which name gets your vote?",
-          "Dot. The children will love it.",
+          "Speckle. The children will love it.",
           "Professor Longneck. It says what it is.",
           "I'd rather the children and scholars settle it.",
         ],

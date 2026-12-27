@@ -24,8 +24,8 @@
   },
   {
    "id": "kits-stories",
-   "name": "Kit's Stories",
-   "description": "What the two partners were like, with Kit.",
+   "name": "Wynn's Stories",
+   "description": "What the two partners were like, with Wynn.",
    "reward": {
     "ep": 2,
     "pp": 0
@@ -79,7 +79,7 @@
   {
    "id": "site-visit",
    "name": "Site Visit",
-   "description": "Boots on the slope, with Kit.",
+   "description": "Boots on the slope, with Wynn.",
    "reward": {
     "ep": 2,
     "pp": 0
@@ -115,7 +115,7 @@
   {
    "id": "old-napkins",
    "name": "Old Napkins",
-   "description": "What the partners first promised, with Kit.",
+   "description": "What the partners first promised, with Wynn.",
    "reward": {
     "ep": 2,
     "pp": 0
@@ -517,7 +517,7 @@
   {
    "id": "k-album",
    "title": "Fetch the Album",
-   "description": "Kit's album of the two partners as students is in the library bookcase.",
+   "description": "Wynn's album of the two partners as students is in the library bookcase.",
    "difficulty": "medium",
    "activity": {
     "type": "fetch",
@@ -597,8 +597,8 @@
   },
   {
    "id": "k-drawing",
-   "title": "Bring Kit's Old Drawing",
-   "description": "Kit drew a door once with both names on it. It is on the Beanbag Room bookcase.",
+   "title": "Bring Wynn's Old Drawing",
+   "description": "Wynn drew a door once with both names on it. It is on the Beanbag Room bookcase.",
    "difficulty": "medium",
    "activity": {
     "type": "fetch",
@@ -676,7 +676,7 @@
   {
    "id": "k-chapel",
    "title": "Hear the Chapel Story",
-   "description": "Kit has a story about a chapel roof and the two partners. Go and hear it.",
+   "description": "Wynn has a story about a chapel roof and the two partners. Go and hear it.",
    "difficulty": "medium",
    "activity": {
     "type": "talk",
@@ -748,7 +748,7 @@
   {
    "id": "k-recap",
    "title": "Recap Who Said What",
-   "description": "Kit wants the week told back, properly.",
+   "description": "Wynn wants the week told back, properly.",
    "difficulty": "medium",
    "activity": {
     "type": "trivia",
@@ -992,7 +992,7 @@
   {
    "id": "p-boots",
    "title": "Pack the Boots",
-   "description": "Kit wants the site boots. They are under the gallery bookcase.",
+   "description": "Wynn wants the site boots. They are under the gallery bookcase.",
    "difficulty": "medium",
    "activity": {
     "type": "fetch",
@@ -1061,7 +1061,7 @@
   {
    "id": "p-needs",
    "title": "What the Site Needs",
-   "description": "Kit has walked the site. Listen, then answer.",
+   "description": "Wynn has walked the site. Listen, then answer.",
    "difficulty": "medium",
    "activity": {
     "type": "trivia",
@@ -1215,7 +1215,7 @@
   {
    "id": "p-dig",
    "title": "Plan Chest Dig",
-   "description": "Kit remembers a survey of the site from long ago, filed with Odunsi's binders.",
+   "description": "Wynn remembers a survey of the site from long ago, filed with Odunsi's binders.",
    "difficulty": "medium",
    "activity": {
     "type": "fetch",
@@ -2067,8 +2067,8 @@
   },
   {
    "id": "y-advice",
-   "title": "Kit's Advice",
-   "description": "Ask Kit what Kit would do.",
+   "title": "Wynn's Advice",
+   "description": "Ask Wynn what Wynn would do.",
    "difficulty": "medium",
    "activity": {
     "type": "talk",

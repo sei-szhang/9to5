@@ -86,6 +86,69 @@ const floor = {
   pois: [{ kind: "exit", at: [0.8, 10.5], room: "front-desk" }],
 };
 
+// The museum was a row of merchants' houses knocked together: the walls between them lean.
+const ANGLED = {
+  "front-desk": [
+    [0, 7],
+    [5, 7],
+    [5, 14],
+    [1.2, 14],
+    [0, 12.8],
+  ],
+  cafe: [
+    [2, 0],
+    [5, 0],
+    [5, 7],
+    [0, 7],
+    [0, 2],
+  ],
+  "clock-room": [
+    [5, 0],
+    [13, 0],
+    [11, 7],
+    [5, 7],
+  ],
+  "sea-gallery": [
+    [13, 0],
+    [19, 0],
+    [21, 7],
+    [11, 7],
+  ],
+  workshop: [
+    [19, 0],
+    [27, 0],
+    [27, 7],
+    [21, 7],
+  ],
+  office: [
+    [27, 0],
+    [32, 0],
+    [34, 2],
+    [34, 7],
+    [27, 7],
+  ],
+  "dinosaur-hall": [
+    [5, 7],
+    [14, 7],
+    [16, 14],
+    [5, 14],
+  ],
+  "great-hall": [
+    [14, 7],
+    [27, 7],
+    [25, 14],
+    [16, 14],
+  ],
+  "loading-dock": [
+    [27, 7],
+    [34, 7],
+    [34, 12],
+    [32, 14],
+    [25, 14],
+  ],
+};
+for (const r of floor.rooms) if (ANGLED[r.id]) r.poly = ANGLED[r.id];
+
 const def = (id, label, kind, sizeM, extra = {}) => {
   const solid = extra.solid ?? true;
   return {
@@ -134,12 +197,12 @@ const furnishings = [
 // Yaw 0 faces south, 90 west, 180 north, 270 east.
 const placements = [
   ["catalogue-desk", "catalogue-desk", "front-desk", [2, 6.3], 180, { canStart: true }],
-  ["front-drawer", "wall-cabinet", "front-desk", [0.45, 5.6], 270],
+  ["front-drawer", "wall-cabinet", "front-desk", [0.45, 5.2], 270],
   ["front-shelf", "bookcase", "front-desk", [4.6, 5.9], 90],
   ["desk-tray", "parcel-shelf", "front-desk", [4.6, 1.3], 90],
   ["front-tree", "paper-tree", "front-desk", [0.5, 0.6], 0],
 
-  ["cafe-counter", "cafe-counter", "cafe", [2.5, 0.5], 0],
+  ["cafe-counter", "cafe-counter", "cafe", [3.2, 0.5], 0],
   ["cafe-table", "desk", "cafe", [1.3, 4.2], 0],
   ["cafe-chair-1", "chair", "cafe", [1.3, 3.3], 0],
   ["cafe-chair-2", "chair", "cafe", [1.3, 5.1], 180],
@@ -147,26 +210,26 @@ const placements = [
   ["cafe-tree", "paper-tree", "cafe", [0.5, 6.4], 0],
 
   ["skeleton", "skeleton", "dinosaur-hall", [5.6, 5.1], 0],
-  ["dino-case", "glass-case", "dinosaur-hall", [8.8, 0.7], 0],
+  ["dino-case", "glass-case", "dinosaur-hall", [8.35, 0.7], 0],
   ["dino-bench", "bench", "dinosaur-hall", [1.4, 6.5], 180],
   ["dino-tree", "paper-tree", "dinosaur-hall", [9.4, 6.4], 0],
 
   ["clock-1", "tall-clock", "clock-room", [0.35, 1.0], 270],
   ["clock-2", "tall-clock", "clock-room", [0.35, 2.2], 270],
-  ["clock-3", "tall-clock", "clock-room", [6.65, 5.8], 90],
+  ["clock-3", "tall-clock", "clock-room", [5.8, 5.8], 90],
   ["drawer-cabinet", "drawer-cabinet", "clock-room", [3.2, 0.35], 0],
   ["clock-shelf", "bookcase", "clock-room", [5.7, 0.3], 0],
   ["clock-bench", "bench", "clock-room", [1.6, 5.6], 0],
 
   ["whale-jaw", "whale-jaw", "sea-gallery", [4, 0.55], 0],
-  ["gurnard", "gurnard-case", "sea-gallery", [7.6, 3.5], 90],
+  ["gurnard", "gurnard-case", "sea-gallery", [7.2, 3.5], 90],
   ["sea-case", "glass-case", "sea-gallery", [4, 6.2], 180],
   ["sea-tree", "paper-tree", "sea-gallery", [0.5, 6.4], 0],
 
-  ["lighting-board", "lighting-board", "great-hall", [1.6, 6.7], 180],
-  ["hall-cabinet", "wall-cabinet", "great-hall", [10.6, 5.8], 90],
+  ["lighting-board", "lighting-board", "great-hall", [2.1, 6.7], 180],
+  ["hall-cabinet", "wall-cabinet", "great-hall", [9.75, 5.8], 90],
   ["founders-vase", "vase-plinth", "great-hall", [3.6, 1.0], 0],
-  ["silver-case", "glass-case", "great-hall", [8.6, 6.3], 180],
+  ["silver-case", "glass-case", "great-hall", [7.8, 6.3], 180],
   ["hall-chair-1", "chair", "great-hall", [4.4, 5.0], 180],
   ["hall-chair-2", "chair", "great-hall", [5.6, 5.0], 180],
   ["hall-chair-3", "chair", "great-hall", [6.8, 5.0], 180],
@@ -174,12 +237,12 @@ const placements = [
 
   ["workbench", "workbench", "workshop", [1.5, 0.55], 0],
   ["workshop-shelf", "bookcase", "workshop", [5.2, 0.3], 0],
-  ["workshop-cabinet", "wall-cabinet", "workshop", [0.45, 4.6], 270],
+  ["workshop-cabinet", "wall-cabinet", "workshop", [1.05, 4.6], 270],
   ["workshop-desk", "desk", "workshop", [5.6, 5.9], 180],
 
   ["office-desk", "desk", "office", [3.6, 1.6], 0],
   ["office-chair", "chair", "office", [3.6, 0.8], 0],
-  ["office-shelf", "bookcase", "office", [6.7, 1.6], 90],
+  ["office-shelf", "bookcase", "office", [6.7, 3.2], 90],
   ["office-cabinet", "wall-cabinet", "office", [6.6, 5.1], 90],
   ["label-press", "label-press", "office", [1.6, 6.5], 180],
   ["office-tree", "paper-tree", "office", [0.5, 0.6], 0],
@@ -189,7 +252,7 @@ const placements = [
   ["crate-c", "crate", "loading-dock", [5.0, 0.6], 0],
   ["crate-d", "crate", "loading-dock", [6.8, 0.6], 0],
   ["dock-shelf", "parcel-shelf", "loading-dock", [3, 6.6], 180],
-  ["crate-puzzle", "crate-puzzle", "loading-dock", [6.4, 6.4], 180],
+  ["crate-puzzle", "crate-puzzle", "loading-dock", [5.5, 6.4], 180],
 ];
 
 /** Places a fetch task takes things from, by the placement's id. */
@@ -254,7 +317,7 @@ const collectibles = {
       "Somewhere that ticks.",
       "Every clock struck at once. Once.",
       "clock-room",
-      [80, 75],
+      [70, 75],
     ],
     [
       "mummy",
@@ -296,13 +359,13 @@ const wall = (id, image, room, side, offsetM, popup, widthM = 1.5, heightM = 1.1
 ];
 
 const pictures = [
-  wall("p-logo", "logo", "front-desk", "west", 1.5, undefined, 1.3, 1.3),
+  wall("p-logo", "logo", "front-desk", "west", 5.6, undefined, 1.3, 1.3),
   wall(
     "p-poster",
     "poster",
     "front-desk",
     "south",
-    4,
+    1.6,
     ["Friday's poster", "New exhibition. The ink is barely dry."],
     1.2,
     0.95,
@@ -315,7 +378,7 @@ const pictures = [
     "The great hall, 1911",
     "A vase stands on a plinth. Under its foot, if you lean close, two scratched letters: N and A.",
   ]),
-  wall("p-tree", "family-tree", "office", "north", 1.5, [
+  wall("p-tree", "family-tree", "office", "north", 1.2, [
     "The Amsels",
     "Keepers and cataloguers back to 1872. Nobody in the family has ever thrown out a receipt.",
   ]),
@@ -330,6 +393,17 @@ const pictures = [
 ];
 
 export const world = {
+  tint: "#6b3a2a",
+  chain: "epics",
+  // Curators are careful: little to win and little to lose.
+  odds: [
+    [5, 50, -5],
+    [3, 80, -2],
+    [3, 90, -1],
+  ],
+  // The bonus is the ticket stubs: more of them found by each evening.
+  bonus: (s, d, n) => [{ kind: "collectibles", min: [1, 2, 4, 5, 7][n], ep: 1 }],
+
   meta: {
     name: "The Little Museum",
     description:

@@ -200,7 +200,7 @@
     }
    ],
    "correctChoiceId": "b",
-   "explanation": "Gran Ida: hazel dowels, never metal."
+   "explanation": "Gran Oona: hazel dowels, never metal."
   },
   {
    "id": "a-margin-q2",
@@ -262,7 +262,7 @@
     }
    ],
    "correctChoiceId": "d",
-   "explanation": "Gran Ida was clear about Pim."
+   "explanation": "Gran Oona was clear about Pim."
   },
   {
    "id": "a-read-around-q1",
@@ -614,7 +614,7 @@
    "choices": [
     {
      "id": "a",
-     "text": "Nell Marsh"
+     "text": "Bess Marsh"
     },
     {
      "id": "b",
@@ -765,7 +765,7 @@
    "categoryId": "millwheel-bakery",
    "subcategoryId": "week",
    "difficulty": "medium",
-   "question": "What did Nell Marsh's gran say about sweet cake?",
+   "question": "What did Bess Marsh's gran say about sweet cake?",
    "choices": [
     {
      "id": "a",
@@ -827,7 +827,7 @@
    "categoryId": "millwheel-bakery",
    "subcategoryId": "week",
    "difficulty": "medium",
-   "question": "Where will Nell Marsh's mother not sit?",
+   "question": "Where will Bess Marsh's mother not sit?",
    "choices": [
     {
      "id": "a",
@@ -1002,7 +1002,7 @@
     },
     {
      "id": "e",
-     "text": "Nell and Rafe Marsh"
+     "text": "Bess and Rafe Marsh"
     }
    ],
    "correctChoiceId": "c",
@@ -1037,7 +1037,7 @@
     }
    ],
    "correctChoiceId": "b",
-   "explanation": "Nell and Rafe want lemon."
+   "explanation": "Bess and Rafe want lemon."
   },
   {
    "id": "c-toast-q3",

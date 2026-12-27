@@ -232,6 +232,6 @@ Completion without perks; the simulation shows no further gain from perks.
 
 ## Music brief
 
-The human will generate one track for each scenario from the
-[music prompts](../../prompts/scenario-music.md#the-millwheel-bakery). Until they arrive,
+The human will generate the music from the
+[music prompts](../../prompts/scenario-music.md#the-millwheel-bakery): one for the world, or one per scenario. Until it arrives,
 use the built-in track “Before the First Cup”.

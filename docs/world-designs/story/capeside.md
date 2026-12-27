@@ -245,6 +245,6 @@ a hundred, when the day's social questions fall badly.
 
 ## Music brief
 
-The human will generate one track for each scenario from the
-[music prompts](../../prompts/scenario-music.md#capeside-support). Until they arrive,
+The human will generate the music from the
+[music prompts](../../prompts/scenario-music.md#capeside-support): one for the world, or one per scenario. Until it arrives,
 use the built-in track “Coffee Before the Elevator”.

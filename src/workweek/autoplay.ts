@@ -3,7 +3,7 @@
  * Auto play does the step; a hint only says it. It needs nothing from the world's author and
  * never looks at the outcome of a roll that has not happened yet. Pure: no DOM, no movement.
  */
-import { fillStation } from "./starting-point";
+import { APP_NAMES, fillStation } from "./starting-point";
 import { aimsOf, type Aims } from "./aims";
 import { objectiveDay } from "./objectives";
 import { deadlineMinute, formatClock, minutesOf, weekMinute } from "./time";
@@ -450,7 +450,9 @@ function nextEvent(run: WorkWeekRun, ctx: PlanContext): { until: number; for: st
   const at = (time: number, what: string): void => {
     if (time > minute && time < best.until) best = { until: time, for: what };
   };
-  for (const e of run.files.playerSchedule.days[day]?.emails ?? []) at(minutesOf(e.at), "new mail");
+  const { inbox } = run.words.apps;
+  const newMail = inbox === APP_NAMES.inbox ? "new mail" : `news in ${inbox}`;
+  for (const e of run.files.playerSchedule.days[day]?.emails ?? []) at(minutesOf(e.at), newMail);
   for (const m of run.meetings) {
     if (m.day !== day) continue;
     if (m.automatic) at(m.invitationAt % 1440, "a meeting invitation");

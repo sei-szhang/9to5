@@ -452,7 +452,7 @@ export function sessionScene(
       floorId: start.floorId,
       position: start.position,
       approach: start.approach,
-      reach: Math.hypot(start.size[0], start.size[2]) * start.scale * 0.5,
+      reach: Math.hypot(...start.size) * 0.5,
     },
     words,
     spots,

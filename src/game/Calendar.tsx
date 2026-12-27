@@ -209,6 +209,7 @@ export function InviteCard(props: {
   readonly entry: CalendarEntry;
   readonly onRespond: (accept: boolean) => void;
 }): JSX.Element {
+  const words = useStationWords();
   const { run, entry, onRespond } = props;
   const open = run.canAcceptMeeting(entry.meeting.id);
   return (

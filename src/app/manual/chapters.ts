@@ -1,3 +1,4 @@
+import { fillStation, GENERAL_WORDS } from "../../workweek";
 import manual from "../../../docs/manual/user-manual.md?raw";
 import { CONTROLS, HELP_PAGES } from "../../game";
 
@@ -20,9 +21,9 @@ const slug = (title: string): string =>
 
 /** The shared text a directive comment pulls in, for searching. */
 function sharedText(name: string): string {
-  if (name === "controls") return CONTROLS.flat().join(" ");
+  if (name === "controls") return fillStation(CONTROLS.flat().join(" "), GENERAL_WORDS);
   const page = HELP_PAGES.find((p) => `help:${p.id}` === name);
-  return page ? [page.title, page.lead, ...page.points].join(" ") : "";
+  return page ? fillStation([page.title, page.lead, ...page.points].join(" "), GENERAL_WORDS) : "";
 }
 
 /** Splits the manual at its `##` headings; the text above the first one is for GitHub readers. */

@@ -1,3 +1,4 @@
+import { COMPUTER_WORDS } from "../../workweek";
 import { type GameSession } from "../session";
 import { type HudState } from "../session/types";
 import { type SoundPlayer } from "../sound/player";
@@ -210,6 +211,7 @@ function exitEntry(d: StartEntryDeps): StartMenuEntry {
 /** The start menu's lines (Map, Tasks, Calendar, Me, Chat, Settings, extras) and their hotkeys. */
 function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
   const { ww, set } = d;
+  const words = ww.run?.words ?? COMPUTER_WORDS;
   const entries: readonly StartMenuEntry[] = [
     {
       id: "map",

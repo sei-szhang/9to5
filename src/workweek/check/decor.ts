@@ -5,7 +5,7 @@ import { duplicates, key, space, type Out, type PlanIndex } from "./shared";
 
 /** What `days` on a furnishing asks for (SCR-1062). */
 const DAYS_ON_FURNISHING =
-  'Only a furnishing that is not solid, no start computer and used by no task can have "days".';
+  'Only a furnishing that is not solid, no starting point and used by no task can have "days".';
 
 function checkFurnishingDays(f: WorldFiles, out: Out): void {
   const solid = new Set(f.furnishingBank.definitions.filter((d) => d.solid).map((d) => d.id));

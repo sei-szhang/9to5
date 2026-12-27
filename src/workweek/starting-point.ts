@@ -79,7 +79,7 @@ export function stationWords(config?: StartingPoint): StationWords {
   return {
     name,
     desktop: config?.desktop ?? "Desktop",
-    mark: config?.mark,
+    mark: config?.mark === COMPUTER_MARK ? undefined : config?.mark,
     apps,
     icons,
     renamed: name.toLowerCase() !== "computer",
@@ -112,3 +112,6 @@ export function fillStation(text: string, words: StationWords = COMPUTER_WORDS):
 export function calendarWord(words: StationWords = COMPUTER_WORDS): string {
   return words.apps.calendar === APP_NAMES.calendar ? "calendar" : words.apps.calendar;
 }
+
+/** The words of shared pages, which speak of every world (SCR-2002). */
+export const GENERAL_WORDS = stationWords({ name: "starting point" });

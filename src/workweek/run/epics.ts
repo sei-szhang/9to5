@@ -1,4 +1,4 @@
-import { fillStation } from "../starting-point";
+import { APP_NAMES, fillStation } from "../starting-point";
 import { WEEKDAYS, type EpicDefinition, type TaskDefinition } from "../types";
 import { deadlineMinute, formatClock, minutesOf, weekMinute } from "../time";
 import { type Unlocked } from "../access";
@@ -65,7 +65,7 @@ export abstract class RunEpics extends RunItems {
         if (this.delivered.has(e.id) || !e.offers?.some((o) => o.taskId === taskId)) continue;
         const at = weekMinute(day, e.at);
         const when = `${DAY_NAMES[day] ?? d.day} ${formatClock(minutesOf(e.at))}`;
-        out.push({ at, text: `It arrives by mail on ${when}` });
+        out.push({ at, text: `It arrives ${this.words.apps.inbox === APP_NAMES.inbox ? "by mail" : `in ${this.words.apps.inbox}`} on ${when}` });
       }
     });
     return out.sort((a, b) => a.at - b.at);

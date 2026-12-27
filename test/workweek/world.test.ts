@@ -254,10 +254,10 @@ describe("Work Week rejections", () => {
       /Duplicate scenario id/,
     ],
     [
-      "a start room without a start computer",
+      "a start room without a starting point",
       "cfg/scenarios.json",
       (d) => (d.scenarios[0].startRoom.spaceId = "f1-kitchen"),
-      /start room "f1-floor\/f1-kitchen" has no start computer/,
+      /start room "f1-floor\/f1-kitchen" has no starting point/,
     ],
     [
       "a setup that still lists files (version 2)",

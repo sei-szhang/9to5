@@ -4,6 +4,7 @@ import { type WorldSummary } from "../analyze";
 import { metaFileOf, newMeta } from "../meta";
 import { useMemo } from "preact/hooks";
 import { type Draft } from "./draft";
+import { StartingPointFields } from "./starting-point";
 
 /** Fields of the `.world` a person may edit; everything else follows from the files. */
 const EDITABLE_META = ["name", "description", "author", "source"] as const;
@@ -11,7 +12,7 @@ const EDITABLE_META = ["name", "description", "author", "source"] as const;
 function WorldFileFields(props: {
   readonly doc: Record<string, unknown> | undefined;
   readonly readOnly: boolean;
-  readonly onEdit: (key: string, value: string | undefined) => void;
+  readonly onEdit: (key: string, value: unknown) => void;
 }): JSX.Element {
   const { doc, readOnly } = props;
   return (
@@ -48,6 +49,13 @@ function WorldFileFields(props: {
               ))}
             </select>
           </label>
+          <StartingPointFields
+            value={doc.startingPoint}
+            readOnly={readOnly}
+            onEdit={(next) => {
+              props.onEdit("startingPoint", next);
+            }}
+          />
         </div>
       ) : (
         <p class="scn-detail__missing">
@@ -80,7 +88,7 @@ export function WorldFileBox(props: {
       return undefined;
     }
   }, [text]);
-  const edit = (key: string, value: string | undefined): void => {
+  const edit = (key: string, value: unknown): void => {
     if (doc) d.change(file, JSON.stringify({ ...doc, [key]: value }, null, 2));
   };
   return (

@@ -454,5 +454,7 @@ A tower of five floors with a lift, one of them round (`tools/worlds/capeside/ge
   some seeds cannot be won. Use `pick`.
 - **Late errands across floors** need a recipient far from the item. Measure the path through the
   stairs, not the straight line.
-- **A second daily bonus can use `collectibles`**, which counts the whole week, so ask for more each
-  day. Auto play finds none, so measured numbers do not move.
+- **An epic bonus belongs on the last day**, when a path can be finished. Measure after adding it: auto
+  play treats bonus work as work to do.
+- **Ordering the main tasks (`chain`) moves idle time a lot.** `sign-off` pushed the extreme weeks
+  under target, so this world keeps free paths.

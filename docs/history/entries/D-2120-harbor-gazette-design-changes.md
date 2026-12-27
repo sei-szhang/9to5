@@ -13,3 +13,5 @@
   because treads filling the room would block the way through it, and there is no lift.
 - The upper floors widen faster from the tip than a straight wedge, so that their rooms keep their
   depth.
+- Cal starts with more Reputation, so the extreme weeks ask for none on Monday.
+- The second bonus is Friday's finished leads, and the PP bonus pays 2 EP.

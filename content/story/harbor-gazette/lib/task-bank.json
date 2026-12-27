@@ -258,12 +258,7 @@
     "ep": 4,
     "ppMin": 0,
     "ppMax": 8
-   },
-   "requires": [
-    "a-draft",
-    "a-archivist",
-    "a-clipping"
-   ]
+   }
   },
   {
    "id": "a-coffee",
@@ -463,12 +458,7 @@
     "ep": 4,
     "ppMin": 0,
     "ppMax": 8
-   },
-   "requires": [
-    "a-stand",
-    "a-dates",
-    "a-photo"
-   ]
+   }
   },
   {
    "id": "a-proof2",
@@ -639,12 +629,7 @@
     "ep": 3,
     "ppMin": 0,
     "ppMax": 6
-   },
-   "requires": [
-    "a-ledger",
-    "a-paid",
-    "a-printer"
-   ]
+   }
   },
   {
    "id": "a-corner",
@@ -873,12 +858,7 @@
     "ep": 4,
     "ppMin": 0,
     "ppMax": 8
-   },
-   "requires": [
-    "a-trust",
-    "a-letter",
-    "a-test"
-   ]
+   }
   },
   {
    "id": "a-headline",
@@ -1091,12 +1071,7 @@
     "ep": 4,
     "ppMin": 0,
     "ppMax": 8
-   },
-   "requires": [
-    "a-facts",
-    "a-proof",
-    "a-plate"
-   ]
+   }
   },
   {
    "id": "a-celebrate",
@@ -1338,12 +1313,7 @@
     "ep": 3,
     "ppMin": 0,
     "ppMax": 6
-   },
-   "requires": [
-    "b-blog",
-    "b-claims",
-    "b-warn"
-   ]
+   }
   },
   {
    "id": "b-tea",
@@ -1542,12 +1512,7 @@
     "ep": 4,
     "ppMin": 0,
     "ppMax": 8
-   },
-   "requires": [
-    "b-deed",
-    "b-read",
-    "b-lil"
-   ]
+   }
   },
   {
    "id": "b-calm",
@@ -1712,12 +1677,7 @@
     "ep": 4,
     "ppMin": 0,
     "ppMax": 10
-   },
-   "requires": [
-    "b-dates",
-    "b-photo",
-    "b-memory-joe"
-   ]
+   }
   },
   {
    "id": "b-sheets",
@@ -1942,12 +1902,7 @@
     "ep": 4,
     "ppMin": 0,
     "ppMax": 10
-   },
-   "requires": [
-    "b-widow",
-    "b-verify",
-    "b-proof"
-   ]
+   }
   },
   {
    "id": "b-type",
@@ -2170,12 +2125,7 @@
     "ep": 4,
     "ppMin": 0,
     "ppMax": 8
-   },
-   "requires": [
-    "b-again",
-    "b-reply",
-    "b-press"
-   ]
+   }
   },
   {
    "id": "b-bow",
@@ -2435,12 +2385,7 @@
     "ep": 3,
     "ppMin": 0,
     "ppMax": 6
-   },
-   "requires": [
-    "c-memos",
-    "c-publisher",
-    "c-notice"
-   ]
+   }
   },
   {
    "id": "c-cheer",
@@ -2628,12 +2573,7 @@
     "ep": 3,
     "ppMin": 0,
     "ppMax": 4
-   },
-   "requires": [
-    "c-accounts",
-    "c-offer",
-    "c-clause"
-   ]
+   }
   },
   {
    "id": "c-lunch",
@@ -2800,12 +2740,7 @@
     "ep": 3,
     "ppMin": 0,
     "ppMax": 4
-   },
-   "requires": [
-    "c-founder",
-    "c-case",
-    "c-page"
-   ]
+   }
   },
   {
    "id": "c-glass",
@@ -3031,12 +2966,7 @@
     "ep": 4,
     "ppMin": 0,
     "ppMax": 8
-   },
-   "requires": [
-    "c-printer",
-    "c-signatures",
-    "c-trust"
-   ]
+   }
   },
   {
    "id": "c-posters",
@@ -3252,12 +3182,7 @@
     "ep": 4,
     "ppMin": 0,
     "ppMax": 8
-   },
-   "requires": [
-    "c-front",
-    "c-layout",
-    "c-down"
-   ]
+   }
   },
   {
    "id": "c-lock",

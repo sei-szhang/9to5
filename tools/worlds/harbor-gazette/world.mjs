@@ -504,8 +504,6 @@ const pictures = [
 export const world = {
   // Newsprint grey-green on the shared desks and chairs.
   tint: "#3f4a45",
-  // A story is not filed until its sources are in: the day's last main task waits for the others.
-  chain: "sign-off",
   // The Friday edition pays for the leads that were followed to their end.
   bonus: (s, d, n) =>
     n === 4 ? s.epics.slice(0, 3).map((e) => ({ kind: "epic", epicId: e.id, ep: 1 })) : [],

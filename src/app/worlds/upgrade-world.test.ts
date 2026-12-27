@@ -69,6 +69,25 @@ describe("upgrading a world of the older format", () => {
     expect(storedFolder("user/old")?.files).toEqual(files);
   });
 
+  // SCR-1960: the version message showed, but no button, for a folder with no package.
+  it.each([
+    ["no .world file", {}],
+    ["an old package file", { "old.scnr": text({ format: "9to5-scenario", version: 3 }) }],
+  ])("upgrades the blueprint of a world with %s", async (_, extra) => {
+    const storage = new MemoryStorage();
+    await loadBrowserFolders(storage);
+    const files = { "bp/blueprint.json": oldWorld()["bp/blueprint.json"] ?? "", ...extra };
+    await putBrowserFolder(storage, "user/bare", { files, assets: {} });
+    const folder = folderById("user/bare");
+    if (!folder) throw new Error("not stored");
+    expect(needsUpgrade(textsOfFolder(folder))).toBe(true);
+    const made = await upgradeWorldCopy(storage, { id: "user/bare", name: "Bare" });
+    const after = folderById(made.id);
+    if (!after) throw new Error("not made");
+    expect(read(textsOfFolder(after), "bp/blueprint.json").version).toBe(3);
+    expect(needsUpgrade(textsOfFolder(after))).toBe(false);
+  });
+
   it("writes nothing when a file is broken, and says which", async () => {
     const storage = new MemoryStorage();
     await loadBrowserFolders(storage);

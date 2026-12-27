@@ -86,7 +86,15 @@ The objective is a floor, not the point of the day. It asks for about a quarter 
 
 The building is new, about 26 by 19 meters per floor. On every floor the corridor is a small loop, with outer rooms around it and inner rooms in the middle. There are always two ways to a room, so exploring pays off. Stairs and elevator sit in the same inner spot on every floor, as a landmark.
 
-![Plans of the three floors. Dashed rooms start locked, and so do floors 2 and 3.](topple-and-co-floors.svg)
+Where the rooms are, going around each floor from its top left corner:
+
+| Floor      | North side                         | West side   | Middle, with stairs and elevator | East side     | South side                         |
+| ---------- | ---------------------------------- | ----------- | -------------------------------- | ------------- | ---------------------------------- |
+| 3, the top | Museum, Winifred’s office          | Toy library | Archive                          | Sitting room  | Showroom\*, Terrace\*              |
+| 2, ideas   | Studio, Print room\*, Sales office | Toy Box     | Packaging lab                    | Customer care | Playroom\*, Reading nook           |
+| 1, making  | Your office, Kitchen, Lobby        | Loading bay | Accounts                         | Restroom      | Workshop\*, Stockroom\*, Mail room |
+
+Rooms marked \* start locked, and so do floors 2 and 3.
 
 Each floor has its own colors: warm wood and red on 1, paint-box blue and yellow on 2, and deep green and brass on 3. Outer rooms have windows and inner rooms don’t.
 

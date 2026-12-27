@@ -3,6 +3,9 @@
 What the eight story worlds have in common. Each world's own file holds its cast, building, days,
 endings, targets and music, and relies on the rules here. Approved by the human on 2026-12-27.
 
+**Keep this folder tidy:** one Markdown file per story, plus this page. No drawings, images or other
+loose files: put a plan in its story's file as text or a table, and update that file in place.
+
 ## The set
 
 One world per rendering style, three scenarios each. A world's scenarios share one building, so

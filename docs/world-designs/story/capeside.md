@@ -107,6 +107,25 @@ Footprint 16 × 12 m.
 | Radio hut      | 11, 4    | 5 × 4             | Deck    | Weather and radio                |
 | Pigeon loft    | 11, 8    | 5 × 4             | Deck    | A backup messenger               |
 
+## Starting point
+
+The hero hotline stands where the computer would, and works the same way ([Story worlds](story-worlds.md#starting-points)).
+
+- **Object:** hero hotline: a domed console with a big red handset, blinking lamps and a little cape on its hook.
+- **Its desktop is called:** The Switchboard.
+
+| Usual name | Name in this world |
+| ---------- | ------------------ |
+| Inbox      | Distress Calls     |
+| Help!      | Hero Manual        |
+| AI Chat    | Sidekick           |
+| Map        | Base Map           |
+| Tasks      | Missions           |
+| Calendar   | Patrols            |
+| Directory  | Hero Files         |
+| Me         | Alter Ego          |
+| Leave Work | Hang Cape          |
+
 ## Things to find and play
 
 - **Collectibles, "The action figures":** eight one-of-a-kind figures: Meridian with the wrong cape, Gust mid-blur, baby Stone, Mothwing 1971, Pip with no mask, the recalled Dr. Fizz, the villain nobody remembers, Marigold at her desk. One to a room, spread over every floor.

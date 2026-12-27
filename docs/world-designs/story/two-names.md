@@ -60,6 +60,25 @@ Footprint 48 × 18 m.
 | Odunsi meeting room | 29, 10.5 | 10 × 7.5          | Gallery | A long agenda    |
 | Odunsi kitchen      | 39, 10.5 | 9 × 7.5           | Gallery | Labeled jars     |
 
+## Starting point
+
+The drafting table stands where the computer would, and works the same way ([Story worlds](story-worlds.md#starting-points)).
+
+- **Object:** drafting table: a tilted drawing board with a parallel rule, a roll of tracing paper and two name plates.
+- **Its desktop is called:** The Board.
+
+| Usual name | Name in this world |
+| ---------- | ------------------ |
+| Inbox      | Transmittals       |
+| Help!      | Field Notes        |
+| AI Chat    | Third Partner      |
+| Map        | Plans              |
+| Tasks      | Punch List         |
+| Calendar   | Schedule           |
+| Directory  | Both Teams         |
+| Me         | Portfolio          |
+| Leave Work | Pencils Down       |
+
 ## Things to find and play
 
 - **Collectibles, "The first sketches":** eight napkins and cards from both studios' first projects: the bus shelter, the bakery counter, the bat house, the school steps, the chapel roof, the pool that leaked, the shared bench, the first handshake. One to a room, spread over every floor.

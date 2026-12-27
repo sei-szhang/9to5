@@ -1,0 +1,118 @@
+{
+ "format": "9to5-collectibles",
+ "version": 1,
+ "simplename": "Collectibles",
+ "id": "millwheel-bakery-collectibles",
+ "sets": [
+  {
+   "id": "margin-notes",
+   "name": "The margin notes",
+   "items": [
+    {
+     "id": "idas-pinch",
+     "name": "Gran Ida's Pinch",
+     "hint": "Near the counter, where it was needed.",
+     "flavor": "“A pinch is what my fingers hold. Yours are smaller. Take two.”",
+     "imageId": "idas-pinch",
+     "floorId": "f1-floor",
+     "spaceId": "f1-shop",
+     "atPct": [
+      9,
+      75
+     ]
+    },
+    {
+     "id": "winter-loaf",
+     "name": "The Winter Loaf",
+     "hint": "Among the flour sacks.",
+     "flavor": "“In a hard frost, sleep with the dough. It sulks if it is left.”",
+     "imageId": "winter-loaf",
+     "floorId": "f1-floor",
+     "spaceId": "f1-pantry",
+     "atPct": [
+      30,
+      40
+     ]
+    },
+    {
+     "id": "secret-zest",
+     "name": "The Secret Zest",
+     "hint": "Somewhere cool and dim.",
+     "flavor": "“It is orange. It was always orange. Tell your cousin it is lemon.”",
+     "imageId": "secret-zest",
+     "floorId": "f1-floor",
+     "spaceId": "f1-cellar",
+     "atPct": [
+      18,
+      33
+     ]
+    },
+    {
+     "id": "burnt-one",
+     "name": "The Burnt One",
+     "hint": "Where the heat is.",
+     "flavor": "“Burnt, 1951. Kept the recipe. Changed the baker.”",
+     "imageId": "burnt-one",
+     "floorId": "f1-floor",
+     "spaceId": "f1-shed",
+     "atPct": [
+      60,
+      42
+     ]
+    },
+    {
+     "id": "left-whisk",
+     "name": "The Left-handed Whisk",
+     "hint": "Beside the bowls.",
+     "flavor": "“Whisk the other way round on Sundays, so the arm is not offended.”",
+     "imageId": "left-whisk",
+     "floorId": "f2-floor",
+     "spaceId": "f2-mixing",
+     "atPct": [
+      54,
+      68
+     ]
+    },
+    {
+     "id": "goose-clause",
+     "name": "The Goose Clause",
+     "hint": "With the orders and the paper.",
+     "flavor": "“No goose shall be paid in cake. This was tried. There are now more geese.”",
+     "imageId": "goose-clause",
+     "floorId": "f2-floor",
+     "spaceId": "f2-office",
+     "atPct": [
+      63,
+      54
+     ]
+    },
+    {
+     "id": "plum-1902",
+     "name": "The 1902 Plum",
+     "hint": "Where things get tasted.",
+     "flavor": "“Plum, 1902: the best we ever made. Forgot to write it down.”",
+     "imageId": "plum-1902",
+     "floorId": "f2-floor",
+     "spaceId": "f2-tasting",
+     "atPct": [
+      83,
+      48
+     ]
+    },
+    {
+     "id": "last-page",
+     "name": "The Last Page",
+     "hint": "Up under the sails.",
+     "flavor": "“Whoever reads this far: the recipe is yours. Write in the margin.”",
+     "imageId": "last-page",
+     "floorId": "f3-floor",
+     "spaceId": "f3-loft",
+     "atPct": [
+      79,
+      82
+     ]
+    }
+   ]
+  }
+ ]
+}

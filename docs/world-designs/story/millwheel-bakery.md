@@ -1,6 +1,7 @@
 # The Millwheel Bakery: world design
 
-- **Status:** design approved by the human on 2026-12-27. **Not built.**
+- **Status:** design approved by the human on 2026-12-27. **Built** on 2026-12-27 from
+  `tools/worlds/millwheel-bakery/`.
 - **World folder:** `content/story/millwheel-bakery/`. **Style:** `"style": "storybook"`. **Days:** `"days": 3` (Monday to Wednesday).
 - **Difficulty:** Easy, Easy, Medium.
 - **Shared rules:** [Story worlds](story-worlds.md): points, objectives, targets, perks and how to build. They are not repeated here.
@@ -198,6 +199,32 @@ Measure with `npm run difficulty` and tune the goals above until they fit. The g
 | Fair Week           | Easy   | 82                            | 98                   | 65 % or more         | 95 % or more / 60 % or more           |
 | The Runaway Starter | Easy   | 86                            | 106                  | 65 % or more         | 95 % or more / 60 % or more           |
 | Three Weddings      | Medium | 102                           | 116                  | 50 to 57 %           | 80 to 95 % / 20 to 60 %               |
+
+## As built
+
+Where the built world differs from the tables above (decisions log D-2090, D-2091):
+
+- The round floors are centred over the round mill base. The shop wraps round the ground floor's
+  stairwell, the landing has a radius of 3 m, and a spiral stair model stands on the upper floors.
+- The gallery is a ring open to the north, where the loft has a bay for the fair cake.
+- The icing room opens at 11:00 on Monday of Fair Week, because Lark offers a task that day.
+- Three Weddings asks for 46 PP each day, then Reputation 43 (Tuesday) and 45 (Wednesday) or vibe 8,
+  with a bonus at 54 PP.
+
+## Measured
+
+`npm run difficulty`, 25 seeds with each of the four characters, 2026-12-27. Idle and pass rate do
+objectives only; Completion does all the work, without perks (10 seeds).
+
+| Scenario            | Idle: perfect / average / careless | Weeks passed: perfect / average / careless | Completion with all work: perfect / average |
+| ------------------- | ---------------------------------- | ------------------------------------------ | ------------------------------------------- |
+| Fair Week           | 93 / 89 / 83 %                     | 100 / 100 / 100 %                          | 100 / 88 %                                  |
+| The Runaway Starter | 93 / 90 / 84 %                     | 100 / 100 / 100 %                          | 100 / 92 %                                  |
+| Three Weddings      | 89 / 79 / 69 %                     | 100 / 90 / 27 %                            | 81 / 76 %                                   |
+
+Every target is met but one: **Three Weddings is idle 79 % of the week for an average player, not 50
+to 57 %.** Tasks take no game time, the mill is small and the design has no meetings. One or two long
+meetings a day would close the gap; that changes the world's task mix, so it is the human's choice.
 
 ## Music brief
 

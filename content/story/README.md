@@ -10,6 +10,7 @@ Each world has a design in `docs/world-designs/`, written before its files.
 | --- | --- | --- |
 | `topple-and-co/` | Topple & Co.: three easy weeks at a toy company, for new players | `docs/world-designs/story/topple-and-co.md` |
 | `two-names/` | Two Names on the Door: two architecture studios merge onto one floor | `docs/world-designs/story/two-names.md` |
+| `capeside/` | Capeside Support: the help desk of a superhero tower | `docs/world-designs/story/capeside.md` |
 
-`two-names/` is written by `node tools/build-world.mjs two-names` from `tools/worlds/two-names/`;
-change it there.
+`two-names/` and `capeside/` are written by `node tools/build-world.mjs <name>` from
+`tools/worlds/<name>/`; change them there.

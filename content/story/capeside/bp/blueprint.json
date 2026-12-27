@@ -1,0 +1,2742 @@
+{
+ "format": "9to5-blueprint",
+ "version": 3,
+ "simplename": "Blueprint",
+ "building": {
+  "id": "fb-capeside",
+  "name": "Capeside Support",
+  "units": "m",
+  "scale": {
+   "method": "known-measurement",
+   "estimated": false,
+   "notes": "A made-up tower of five floors, 16 m by 12 m, on one stair and one lift."
+  },
+  "wallHeightM": 3,
+  "floorToFloorM": 3.6
+ },
+ "floors": [
+  {
+   "id": "f1-floor",
+   "label": "Vehicle Bay",
+   "description": "The van, the bike and odd smells",
+   "level": 1,
+   "elevationM": 0,
+   "wallHeightM": 3,
+   "walls": [
+    {
+     "id": "f1-wall-1",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       16,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-2",
+     "kind": "interior",
+     "points": [
+      [
+       11,
+       0
+      ],
+      [
+       11,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-3",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       16,
+       12
+      ],
+      [
+       0,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-4",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       0,
+       12
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-5",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       16,
+       0
+      ],
+      [
+       16,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-6",
+     "kind": "interior",
+     "points": [
+      [
+       16,
+       2
+      ],
+      [
+       11,
+       2
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-7",
+     "kind": "interior",
+     "points": [
+      [
+       16,
+       4
+      ],
+      [
+       11,
+       4
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-8",
+     "kind": "interior",
+     "points": [
+      [
+       16,
+       8
+      ],
+      [
+       11,
+       8
+      ]
+     ]
+    }
+   ],
+   "spaces": [
+    {
+     "id": "f1-bay",
+     "kind": "room",
+     "label": "Vehicle Bay",
+     "type": "open-work",
+     "polygon": [
+      [
+       0,
+       0
+      ],
+      [
+       11,
+       0
+      ],
+      [
+       11,
+       12
+      ],
+      [
+       0,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "f1-lift1",
+     "kind": "room",
+     "label": "Lift",
+     "type": "elevator",
+     "polygon": [
+      [
+       11,
+       0
+      ],
+      [
+       16,
+       0
+      ],
+      [
+       16,
+       2
+      ],
+      [
+       11,
+       2
+      ]
+     ]
+    },
+    {
+     "id": "f1-stair1",
+     "kind": "room",
+     "label": "Stairs",
+     "type": "stair",
+     "polygon": [
+      [
+       11,
+       2
+      ],
+      [
+       16,
+       2
+      ],
+      [
+       16,
+       4
+      ],
+      [
+       11,
+       4
+      ]
+     ]
+    },
+    {
+     "id": "f1-tools",
+     "kind": "room",
+     "label": "Tool Store",
+     "type": "storage",
+     "polygon": [
+      [
+       11,
+       4
+      ],
+      [
+       16,
+       4
+      ],
+      [
+       16,
+       8
+      ],
+      [
+       11,
+       8
+      ]
+     ]
+    },
+    {
+     "id": "f1-fuel",
+     "kind": "room",
+     "label": "Fuel Cupboard",
+     "type": "storage",
+     "polygon": [
+      [
+       11,
+       8
+      ],
+      [
+       16,
+       8
+      ],
+      [
+       16,
+       12
+      ],
+      [
+       11,
+       12
+      ]
+     ]
+    }
+   ],
+   "connections": [
+    {
+     "id": "f1-door-lift1",
+     "kind": "elevator-door",
+     "at": [
+      11,
+      1
+     ],
+     "width": 1.1,
+     "connects": [
+      "f1-lift1",
+      "f1-bay"
+     ]
+    },
+    {
+     "id": "f1-door-stair1",
+     "kind": "door",
+     "at": [
+      11,
+      3
+     ],
+     "width": 0.9,
+     "connects": [
+      "f1-stair1",
+      "f1-bay"
+     ]
+    },
+    {
+     "id": "f1-door-tools",
+     "kind": "door",
+     "at": [
+      11,
+      6
+     ],
+     "width": 1.1,
+     "connects": [
+      "f1-tools",
+      "f1-bay"
+     ]
+    },
+    {
+     "id": "f1-door-fuel",
+     "kind": "door",
+     "at": [
+      11,
+      10
+     ],
+     "width": 1,
+     "connects": [
+      "f1-fuel",
+      "f1-bay"
+     ]
+    },
+    {
+     "id": "f1-exit",
+     "kind": "double-door",
+     "at": [
+      0,
+      8
+     ],
+     "width": 1.8,
+     "connects": [
+      "f1-bay",
+      "outside"
+     ]
+    }
+   ],
+   "obstacles": [],
+   "voids": [],
+   "pois": [
+    {
+     "id": "f1-poi-exit",
+     "kind": "exit",
+     "at": [
+      0.8,
+      8
+     ],
+     "space": "f1-bay"
+    }
+   ]
+  },
+  {
+   "id": "f2-floor",
+   "label": "Call Desk",
+   "description": "Your hotline and the booths",
+   "level": 2,
+   "elevationM": 3.6,
+   "wallHeightM": 3,
+   "walls": [
+    {
+     "id": "f2-wall-1",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       16,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "f2-wall-2",
+     "kind": "interior",
+     "points": [
+      [
+       11,
+       0
+      ],
+      [
+       11,
+       8
+      ]
+     ]
+    },
+    {
+     "id": "f2-wall-3",
+     "kind": "interior",
+     "points": [
+      [
+       12,
+       8
+      ],
+      [
+       0,
+       8
+      ]
+     ]
+    },
+    {
+     "id": "f2-wall-4",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       0,
+       12
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "f2-wall-5",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       16,
+       0
+      ],
+      [
+       16,
+       8
+      ]
+     ]
+    },
+    {
+     "id": "f2-wall-6",
+     "kind": "interior",
+     "points": [
+      [
+       16,
+       2
+      ],
+      [
+       11,
+       2
+      ]
+     ]
+    },
+    {
+     "id": "f2-wall-7",
+     "kind": "interior",
+     "points": [
+      [
+       16,
+       4
+      ],
+      [
+       11,
+       4
+      ]
+     ]
+    },
+    {
+     "id": "f2-wall-8",
+     "kind": "interior",
+     "points": [
+      [
+       4,
+       8
+      ],
+      [
+       4,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "f2-wall-9",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       12,
+       12
+      ],
+      [
+       0,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "f2-wall-10",
+     "kind": "interior",
+     "points": [
+      [
+       8,
+       8
+      ],
+      [
+       8,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "f2-wall-11",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       12,
+       8
+      ],
+      [
+       12,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "f2-wall-12",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       16,
+       8
+      ],
+      [
+       12,
+       8
+      ]
+     ]
+    }
+   ],
+   "spaces": [
+    {
+     "id": "f2-desk",
+     "kind": "room",
+     "label": "Call Desk",
+     "type": "lobby",
+     "polygon": [
+      [
+       0,
+       0
+      ],
+      [
+       11,
+       0
+      ],
+      [
+       11,
+       8
+      ],
+      [
+       0,
+       8
+      ]
+     ]
+    },
+    {
+     "id": "f2-lift2",
+     "kind": "room",
+     "label": "Lift",
+     "type": "elevator",
+     "polygon": [
+      [
+       11,
+       0
+      ],
+      [
+       16,
+       0
+      ],
+      [
+       16,
+       2
+      ],
+      [
+       11,
+       2
+      ]
+     ]
+    },
+    {
+     "id": "f2-stair2",
+     "kind": "room",
+     "label": "Stairs",
+     "type": "stair",
+     "polygon": [
+      [
+       11,
+       2
+      ],
+      [
+       16,
+       2
+      ],
+      [
+       16,
+       4
+      ],
+      [
+       11,
+       4
+      ]
+     ]
+    },
+    {
+     "id": "f2-booth1",
+     "kind": "room",
+     "label": "Booth One",
+     "type": "office",
+     "polygon": [
+      [
+       0,
+       8
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       4,
+       12
+      ],
+      [
+       0,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "f2-booth2",
+     "kind": "room",
+     "label": "Booth Two",
+     "type": "office",
+     "polygon": [
+      [
+       4,
+       8
+      ],
+      [
+       8,
+       8
+      ],
+      [
+       8,
+       12
+      ],
+      [
+       4,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "f2-booth3",
+     "kind": "room",
+     "label": "Booth Three",
+     "type": "office",
+     "polygon": [
+      [
+       8,
+       8
+      ],
+      [
+       12,
+       8
+      ],
+      [
+       12,
+       12
+      ],
+      [
+       8,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "f2-post",
+     "kind": "room",
+     "label": "Post Nook",
+     "type": "mail",
+     "polygon": [
+      [
+       11,
+       4
+      ],
+      [
+       16,
+       4
+      ],
+      [
+       16,
+       8
+      ],
+      [
+       11,
+       8
+      ]
+     ]
+    }
+   ],
+   "connections": [
+    {
+     "id": "f2-door-lift2",
+     "kind": "elevator-door",
+     "at": [
+      11,
+      1
+     ],
+     "width": 1.1,
+     "connects": [
+      "f2-lift2",
+      "f2-desk"
+     ]
+    },
+    {
+     "id": "f2-door-stair2",
+     "kind": "door",
+     "at": [
+      11,
+      3
+     ],
+     "width": 0.9,
+     "connects": [
+      "f2-stair2",
+      "f2-desk"
+     ]
+    },
+    {
+     "id": "f2-door-booth1",
+     "kind": "door",
+     "at": [
+      2,
+      8
+     ],
+     "width": 1,
+     "connects": [
+      "f2-booth1",
+      "f2-desk"
+     ]
+    },
+    {
+     "id": "f2-door-booth2",
+     "kind": "door",
+     "at": [
+      6,
+      8
+     ],
+     "width": 1,
+     "connects": [
+      "f2-booth2",
+      "f2-desk"
+     ]
+    },
+    {
+     "id": "f2-door-booth3",
+     "kind": "door",
+     "at": [
+      9.5,
+      8
+     ],
+     "width": 1,
+     "connects": [
+      "f2-booth3",
+      "f2-desk"
+     ]
+    },
+    {
+     "id": "f2-door-post",
+     "kind": "door",
+     "at": [
+      11,
+      6
+     ],
+     "width": 1.1,
+     "connects": [
+      "f2-post",
+      "f2-desk"
+     ]
+    }
+   ],
+   "obstacles": [],
+   "voids": [],
+   "pois": []
+  },
+  {
+   "id": "f3-floor",
+   "label": "Lab Maze",
+   "description": "Dr. Fizz's bench and the vault",
+   "level": 3,
+   "elevationM": 7.2,
+   "wallHeightM": 3,
+   "walls": [
+    {
+     "id": "f3-wall-1",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       16,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "f3-wall-2",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       16,
+       0
+      ],
+      [
+       16,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "f3-wall-3",
+     "kind": "interior",
+     "points": [
+      [
+       16,
+       2
+      ],
+      [
+       11,
+       2
+      ]
+     ]
+    },
+    {
+     "id": "f3-wall-4",
+     "kind": "interior",
+     "points": [
+      [
+       11,
+       12
+      ],
+      [
+       11,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "f3-wall-5",
+     "kind": "interior",
+     "points": [
+      [
+       16,
+       4
+      ],
+      [
+       11,
+       4
+      ]
+     ]
+    },
+    {
+     "id": "f3-wall-6",
+     "kind": "interior",
+     "points": [
+      [
+       11,
+       7
+      ],
+      [
+       6,
+       7
+      ]
+     ]
+    },
+    {
+     "id": "f3-wall-7",
+     "kind": "interior",
+     "points": [
+      [
+       6,
+       12
+      ],
+      [
+       6,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "f3-wall-8",
+     "kind": "interior",
+     "points": [
+      [
+       6,
+       5
+      ],
+      [
+       0,
+       5
+      ]
+     ]
+    },
+    {
+     "id": "f3-wall-9",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       0,
+       12
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "f3-wall-10",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       16,
+       12
+      ],
+      [
+       0,
+       12
+      ]
+     ]
+    }
+   ],
+   "spaces": [
+    {
+     "id": "f3-lift3",
+     "kind": "room",
+     "label": "Lift",
+     "type": "elevator",
+     "polygon": [
+      [
+       11,
+       0
+      ],
+      [
+       16,
+       0
+      ],
+      [
+       16,
+       2
+      ],
+      [
+       11,
+       2
+      ]
+     ]
+    },
+    {
+     "id": "f3-stair3",
+     "kind": "room",
+     "label": "Stairs",
+     "type": "stair",
+     "polygon": [
+      [
+       11,
+       2
+      ],
+      [
+       16,
+       2
+      ],
+      [
+       16,
+       4
+      ],
+      [
+       11,
+       4
+      ]
+     ]
+    },
+    {
+     "id": "f3-lab",
+     "kind": "room",
+     "label": "Lab",
+     "type": "open-work",
+     "polygon": [
+      [
+       6,
+       0
+      ],
+      [
+       11,
+       0
+      ],
+      [
+       11,
+       7
+      ],
+      [
+       6,
+       7
+      ]
+     ]
+    },
+    {
+     "id": "f3-testcell",
+     "kind": "room",
+     "label": "Test Cell",
+     "type": "open-work",
+     "polygon": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       0,
+       5
+      ]
+     ]
+    },
+    {
+     "id": "f3-parts",
+     "kind": "room",
+     "label": "Parts Maze",
+     "type": "storage",
+     "polygon": [
+      [
+       0,
+       5
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       12
+      ],
+      [
+       0,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "f3-vault",
+     "kind": "room",
+     "label": "Vault",
+     "type": "storage",
+     "polygon": [
+      [
+       6,
+       7
+      ],
+      [
+       11,
+       7
+      ],
+      [
+       11,
+       12
+      ],
+      [
+       6,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "f3-cooling",
+     "kind": "room",
+     "label": "Cooling Room",
+     "type": "storage",
+     "polygon": [
+      [
+       11,
+       4
+      ],
+      [
+       16,
+       4
+      ],
+      [
+       16,
+       12
+      ],
+      [
+       11,
+       12
+      ]
+     ]
+    }
+   ],
+   "connections": [
+    {
+     "id": "f3-door-lift3",
+     "kind": "elevator-door",
+     "at": [
+      11,
+      1
+     ],
+     "width": 1.1,
+     "connects": [
+      "f3-lift3",
+      "f3-lab"
+     ]
+    },
+    {
+     "id": "f3-door-stair3",
+     "kind": "door",
+     "at": [
+      11,
+      3
+     ],
+     "width": 0.9,
+     "connects": [
+      "f3-stair3",
+      "f3-lab"
+     ]
+    },
+    {
+     "id": "f3-door-testcell",
+     "kind": "door",
+     "at": [
+      6,
+      2.5
+     ],
+     "width": 1.4,
+     "connects": [
+      "f3-testcell",
+      "f3-lab"
+     ]
+    },
+    {
+     "id": "f3-door-parts",
+     "kind": "door",
+     "at": [
+      3,
+      5
+     ],
+     "width": 1.2,
+     "connects": [
+      "f3-parts",
+      "f3-testcell"
+     ]
+    },
+    {
+     "id": "f3-door-vault",
+     "kind": "door",
+     "at": [
+      8.5,
+      7
+     ],
+     "width": 1.1,
+     "connects": [
+      "f3-vault",
+      "f3-lab"
+     ]
+    },
+    {
+     "id": "f3-door-cooling",
+     "kind": "door",
+     "at": [
+      11,
+      9.5
+     ],
+     "width": 1.1,
+     "connects": [
+      "f3-cooling",
+      "f3-vault"
+     ]
+    }
+   ],
+   "obstacles": [],
+   "voids": [],
+   "pois": []
+  },
+  {
+   "id": "f4-floor",
+   "label": "Hero Lounge",
+   "description": "Sofas, trophies and capes",
+   "level": 4,
+   "elevationM": 10.8,
+   "wallHeightM": 3,
+   "walls": [
+    {
+     "id": "f4-wall-1",
+     "kind": "interior",
+     "points": [
+      [
+       11.25,
+       3.47
+      ],
+      [
+       11.41,
+       3.56
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-2",
+     "kind": "interior",
+     "points": [
+      [
+       11.41,
+       3.56
+      ],
+      [
+       12.44,
+       4.59
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-3",
+     "kind": "interior",
+     "points": [
+      [
+       12.44,
+       4.59
+      ],
+      [
+       12.59,
+       4.86
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-4",
+     "kind": "interior",
+     "points": [
+      [
+       12.59,
+       4.86
+      ],
+      [
+       13,
+       6.38
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-5",
+     "kind": "interior",
+     "points": [
+      [
+       13,
+       6.38
+      ],
+      [
+       13,
+       6.5
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-6",
+     "kind": "interior",
+     "points": [
+      [
+       13,
+       6.5
+      ],
+      [
+       12.86,
+       7.46
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-7",
+     "kind": "interior",
+     "points": [
+      [
+       12.86,
+       7.46
+      ],
+      [
+       12.47,
+       8.35
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-8",
+     "kind": "interior",
+     "points": [
+      [
+       12.47,
+       8.35
+      ],
+      [
+       11.35,
+       9.47
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-9",
+     "kind": "interior",
+     "points": [
+      [
+       11.35,
+       9.47
+      ],
+      [
+       10.46,
+       9.86
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-10",
+     "kind": "interior",
+     "points": [
+      [
+       10.46,
+       9.86
+      ],
+      [
+       9.5,
+       10
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-11",
+     "kind": "interior",
+     "points": [
+      [
+       9.5,
+       10
+      ],
+      [
+       8.65,
+       9.9
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-12",
+     "kind": "interior",
+     "points": [
+      [
+       8.65,
+       9.9
+      ],
+      [
+       7.91,
+       9.62
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-13",
+     "kind": "interior",
+     "points": [
+      [
+       7.91,
+       9.62
+      ],
+      [
+       6.7,
+       8.61
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-14",
+     "kind": "interior",
+     "points": [
+      [
+       6.7,
+       8.61
+      ],
+      [
+       6.3,
+       7.92
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-15",
+     "kind": "interior",
+     "points": [
+      [
+       6.3,
+       7.92
+      ],
+      [
+       6.05,
+       7.11
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-16",
+     "kind": "interior",
+     "points": [
+      [
+       6.05,
+       7.11
+      ],
+      [
+       6.01,
+       6.19
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-17",
+     "kind": "interior",
+     "points": [
+      [
+       6.01,
+       6.19
+      ],
+      [
+       6.21,
+       5.3
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-18",
+     "kind": "interior",
+     "points": [
+      [
+       6.21,
+       5.3
+      ],
+      [
+       6.9,
+       4.16
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-19",
+     "kind": "interior",
+     "points": [
+      [
+       6.9,
+       4.16
+      ],
+      [
+       8.19,
+       3.25
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-20",
+     "kind": "interior",
+     "points": [
+      [
+       8.19,
+       3.25
+      ],
+      [
+       9.19,
+       3.01
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-21",
+     "kind": "interior",
+     "points": [
+      [
+       9.19,
+       3.01
+      ],
+      [
+       10.23,
+       3.08
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-22",
+     "kind": "interior",
+     "points": [
+      [
+       10.23,
+       3.08
+      ],
+      [
+       11.25,
+       3.47
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-23",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       12.5,
+       1.3
+      ],
+      [
+       13.74,
+       2.26
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-24",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       13.74,
+       2.26
+      ],
+      [
+       14.7,
+       3.5
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-25",
+     "kind": "interior",
+     "points": [
+      [
+       14.7,
+       3.5
+      ],
+      [
+       12.53,
+       4.75
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-26",
+     "kind": "interior",
+     "points": [
+      [
+       11.25,
+       3.47
+      ],
+      [
+       12.5,
+       1.3
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-27",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       14.7,
+       3.5
+      ],
+      [
+       15.3,
+       4.95
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-28",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       15.3,
+       4.95
+      ],
+      [
+       15.5,
+       6.5
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-29",
+     "kind": "interior",
+     "points": [
+      [
+       15.5,
+       6.5
+      ],
+      [
+       13,
+       6.5
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-30",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       15.5,
+       6.5
+      ],
+      [
+       15.21,
+       8.35
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-31",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       15.21,
+       8.35
+      ],
+      [
+       14.35,
+       10.03
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-32",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       14.35,
+       10.03
+      ],
+      [
+       13.03,
+       11.35
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-33",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       13.03,
+       11.35
+      ],
+      [
+       11.35,
+       12.21
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-34",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       11.35,
+       12.21
+      ],
+      [
+       9.5,
+       12.5
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-35",
+     "kind": "interior",
+     "points": [
+      [
+       9.5,
+       12.5
+      ],
+      [
+       9.5,
+       10
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-36",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       9.5,
+       12.5
+      ],
+      [
+       7.85,
+       12.27
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-37",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       7.85,
+       12.27
+      ],
+      [
+       6.32,
+       11.59
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-38",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       6.32,
+       11.59
+      ],
+      [
+       5.04,
+       10.51
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-39",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       5.04,
+       10.51
+      ],
+      [
+       4.11,
+       9.13
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-40",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       4.11,
+       9.13
+      ],
+      [
+       3.59,
+       7.54
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-41",
+     "kind": "interior",
+     "points": [
+      [
+       3.59,
+       7.54
+      ],
+      [
+       6.05,
+       7.11
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-42",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       3.59,
+       7.54
+      ],
+      [
+       3.54,
+       5.85
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-43",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       3.54,
+       5.85
+      ],
+      [
+       3.96,
+       4.2
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-44",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       3.96,
+       4.2
+      ],
+      [
+       4.82,
+       2.74
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-45",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       4.82,
+       2.74
+      ],
+      [
+       6.06,
+       1.59
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-46",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       6.06,
+       1.59
+      ],
+      [
+       7.57,
+       0.82
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-47",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       7.57,
+       0.82
+      ],
+      [
+       9.24,
+       0.51
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-48",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       9.24,
+       0.51
+      ],
+      [
+       10.93,
+       0.67
+      ]
+     ]
+    },
+    {
+     "id": "f4-wall-49",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       10.93,
+       0.67
+      ],
+      [
+       12.5,
+       1.3
+      ]
+     ]
+    }
+   ],
+   "spaces": [
+    {
+     "id": "f4-lounge",
+     "kind": "room",
+     "label": "Hero Lounge",
+     "type": "break",
+     "polygon": [
+      [
+       11.25,
+       3.47
+      ],
+      [
+       11.41,
+       3.56
+      ],
+      [
+       12.44,
+       4.59
+      ],
+      [
+       12.53,
+       4.75
+      ],
+      [
+       12.59,
+       4.86
+      ],
+      [
+       13,
+       6.38
+      ],
+      [
+       13,
+       6.5
+      ],
+      [
+       12.86,
+       7.46
+      ],
+      [
+       12.47,
+       8.35
+      ],
+      [
+       11.35,
+       9.47
+      ],
+      [
+       10.46,
+       9.86
+      ],
+      [
+       9.5,
+       10
+      ],
+      [
+       8.65,
+       9.9
+      ],
+      [
+       7.91,
+       9.62
+      ],
+      [
+       6.7,
+       8.61
+      ],
+      [
+       6.3,
+       7.92
+      ],
+      [
+       6.05,
+       7.11
+      ],
+      [
+       6.01,
+       6.19
+      ],
+      [
+       6.21,
+       5.3
+      ],
+      [
+       6.9,
+       4.16
+      ],
+      [
+       8.19,
+       3.25
+      ],
+      [
+       9.19,
+       3.01
+      ],
+      [
+       10.23,
+       3.08
+      ]
+     ]
+    },
+    {
+     "id": "f4-stair4",
+     "kind": "room",
+     "label": "Stairs",
+     "type": "stair",
+     "polygon": [
+      [
+       12.5,
+       1.3
+      ],
+      [
+       13.74,
+       2.26
+      ],
+      [
+       14.7,
+       3.5
+      ],
+      [
+       12.53,
+       4.75
+      ],
+      [
+       12.44,
+       4.59
+      ],
+      [
+       11.41,
+       3.56
+      ],
+      [
+       11.25,
+       3.47
+      ]
+     ]
+    },
+    {
+     "id": "f4-lift4",
+     "kind": "room",
+     "label": "Lift",
+     "type": "elevator",
+     "polygon": [
+      [
+       14.7,
+       3.5
+      ],
+      [
+       15.3,
+       4.95
+      ],
+      [
+       15.5,
+       6.5
+      ],
+      [
+       13,
+       6.5
+      ],
+      [
+       13,
+       6.38
+      ],
+      [
+       12.59,
+       4.86
+      ],
+      [
+       12.53,
+       4.75
+      ]
+     ]
+    },
+    {
+     "id": "f4-costume",
+     "kind": "room",
+     "label": "Costume Room",
+     "type": "storage",
+     "polygon": [
+      [
+       15.5,
+       6.5
+      ],
+      [
+       15.21,
+       8.35
+      ],
+      [
+       14.35,
+       10.03
+      ],
+      [
+       13.03,
+       11.35
+      ],
+      [
+       11.35,
+       12.21
+      ],
+      [
+       9.5,
+       12.5
+      ],
+      [
+       9.5,
+       10
+      ],
+      [
+       10.46,
+       9.86
+      ],
+      [
+       11.35,
+       9.47
+      ],
+      [
+       12.47,
+       8.35
+      ],
+      [
+       12.86,
+       7.46
+      ],
+      [
+       13,
+       6.5
+      ]
+     ]
+    },
+    {
+     "id": "f4-kitchen",
+     "kind": "room",
+     "label": "Kitchenette",
+     "type": "kitchen",
+     "polygon": [
+      [
+       9.5,
+       12.5
+      ],
+      [
+       7.85,
+       12.27
+      ],
+      [
+       6.32,
+       11.59
+      ],
+      [
+       5.04,
+       10.51
+      ],
+      [
+       4.11,
+       9.13
+      ],
+      [
+       3.59,
+       7.54
+      ],
+      [
+       6.05,
+       7.11
+      ],
+      [
+       6.3,
+       7.92
+      ],
+      [
+       6.7,
+       8.61
+      ],
+      [
+       7.91,
+       9.62
+      ],
+      [
+       8.65,
+       9.9
+      ],
+      [
+       9.5,
+       10
+      ]
+     ]
+    },
+    {
+     "id": "f4-memorial",
+     "kind": "room",
+     "label": "Memorial Hall",
+     "type": "lobby",
+     "polygon": [
+      [
+       3.59,
+       7.54
+      ],
+      [
+       3.54,
+       5.85
+      ],
+      [
+       3.96,
+       4.2
+      ],
+      [
+       4.82,
+       2.74
+      ],
+      [
+       6.06,
+       1.59
+      ],
+      [
+       7.57,
+       0.82
+      ],
+      [
+       9.24,
+       0.51
+      ],
+      [
+       10.93,
+       0.67
+      ],
+      [
+       12.5,
+       1.3
+      ],
+      [
+       11.25,
+       3.47
+      ],
+      [
+       10.23,
+       3.08
+      ],
+      [
+       9.19,
+       3.01
+      ],
+      [
+       8.19,
+       3.25
+      ],
+      [
+       6.9,
+       4.16
+      ],
+      [
+       6.21,
+       5.3
+      ],
+      [
+       6.01,
+       6.19
+      ],
+      [
+       6.05,
+       7.11
+      ]
+     ]
+    }
+   ],
+   "connections": [
+    {
+     "id": "f4-door-stair4",
+     "kind": "door",
+     "at": [
+      11.93,
+      4.08
+     ],
+     "width": 0.9,
+     "connects": [
+      "f4-stair4",
+      "f4-lounge"
+     ]
+    },
+    {
+     "id": "f4-door-lift4",
+     "kind": "elevator-door",
+     "at": [
+      12.8,
+      5.62
+     ],
+     "width": 1.1,
+     "connects": [
+      "f4-lift4",
+      "f4-lounge"
+     ]
+    },
+    {
+     "id": "f4-door-costume",
+     "kind": "door",
+     "at": [
+      11.91,
+      8.91
+     ],
+     "width": 1.1,
+     "connects": [
+      "f4-costume",
+      "f4-lounge"
+     ]
+    },
+    {
+     "id": "f4-door-kitchen",
+     "kind": "door",
+     "at": [
+      7.31,
+      9.11
+     ],
+     "width": 1.1,
+     "connects": [
+      "f4-kitchen",
+      "f4-lounge"
+     ]
+    },
+    {
+     "id": "f4-door-memorial",
+     "kind": "door",
+     "at": [
+      7.55,
+      3.71
+     ],
+     "width": 1.1,
+     "connects": [
+      "f4-memorial",
+      "f4-lounge"
+     ]
+    }
+   ],
+   "obstacles": [],
+   "voids": [],
+   "pois": []
+  },
+  {
+   "id": "f5-floor",
+   "label": "Rooftop",
+   "description": "The signal lamp and the pigeons",
+   "level": 5,
+   "elevationM": 14.4,
+   "wallHeightM": 3,
+   "walls": [
+    {
+     "id": "f5-wall-1",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       16,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "f5-wall-2",
+     "kind": "interior",
+     "points": [
+      [
+       11,
+       0
+      ],
+      [
+       11,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "f5-wall-3",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       16,
+       12
+      ],
+      [
+       0,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "f5-wall-4",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       0,
+       12
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "f5-wall-5",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       16,
+       0
+      ],
+      [
+       16,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "f5-wall-6",
+     "kind": "interior",
+     "points": [
+      [
+       16,
+       2
+      ],
+      [
+       11,
+       2
+      ]
+     ]
+    },
+    {
+     "id": "f5-wall-7",
+     "kind": "interior",
+     "points": [
+      [
+       16,
+       4
+      ],
+      [
+       11,
+       4
+      ]
+     ]
+    },
+    {
+     "id": "f5-wall-8",
+     "kind": "interior",
+     "points": [
+      [
+       16,
+       8
+      ],
+      [
+       11,
+       8
+      ]
+     ]
+    }
+   ],
+   "spaces": [
+    {
+     "id": "f5-deck",
+     "kind": "room",
+     "label": "Deck",
+     "type": "open-work",
+     "polygon": [
+      [
+       0,
+       0
+      ],
+      [
+       11,
+       0
+      ],
+      [
+       11,
+       12
+      ],
+      [
+       0,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "f5-lift5",
+     "kind": "room",
+     "label": "Lift",
+     "type": "elevator",
+     "polygon": [
+      [
+       11,
+       0
+      ],
+      [
+       16,
+       0
+      ],
+      [
+       16,
+       2
+      ],
+      [
+       11,
+       2
+      ]
+     ]
+    },
+    {
+     "id": "f5-stair5",
+     "kind": "room",
+     "label": "Stairs",
+     "type": "stair",
+     "polygon": [
+      [
+       11,
+       2
+      ],
+      [
+       16,
+       2
+      ],
+      [
+       16,
+       4
+      ],
+      [
+       11,
+       4
+      ]
+     ]
+    },
+    {
+     "id": "f5-radio",
+     "kind": "room",
+     "label": "Radio Hut",
+     "type": "office",
+     "polygon": [
+      [
+       11,
+       4
+      ],
+      [
+       16,
+       4
+      ],
+      [
+       16,
+       8
+      ],
+      [
+       11,
+       8
+      ]
+     ]
+    },
+    {
+     "id": "f5-loft",
+     "kind": "room",
+     "label": "Pigeon Loft",
+     "type": "storage",
+     "polygon": [
+      [
+       11,
+       8
+      ],
+      [
+       16,
+       8
+      ],
+      [
+       16,
+       12
+      ],
+      [
+       11,
+       12
+      ]
+     ]
+    }
+   ],
+   "connections": [
+    {
+     "id": "f5-door-lift5",
+     "kind": "elevator-door",
+     "at": [
+      11,
+      1
+     ],
+     "width": 1.1,
+     "connects": [
+      "f5-lift5",
+      "f5-deck"
+     ]
+    },
+    {
+     "id": "f5-door-stair5",
+     "kind": "door",
+     "at": [
+      11,
+      3
+     ],
+     "width": 0.9,
+     "connects": [
+      "f5-stair5",
+      "f5-deck"
+     ]
+    },
+    {
+     "id": "f5-door-radio",
+     "kind": "door",
+     "at": [
+      11,
+      6
+     ],
+     "width": 1.1,
+     "connects": [
+      "f5-radio",
+      "f5-deck"
+     ]
+    },
+    {
+     "id": "f5-door-loft",
+     "kind": "door",
+     "at": [
+      11,
+      10
+     ],
+     "width": 1.1,
+     "connects": [
+      "f5-loft",
+      "f5-deck"
+     ]
+    }
+   ],
+   "obstacles": [],
+   "voids": [],
+   "pois": []
+  }
+ ],
+ "connectors": [
+  {
+   "id": "f1-connector-stairs",
+   "kind": "stairs",
+   "name": "Stairs",
+   "stops": [
+    {
+     "floor": "f1-floor",
+     "at": [
+      12.6,
+      3
+     ]
+    },
+    {
+     "floor": "f2-floor",
+     "at": [
+      12.6,
+      3
+     ]
+    },
+    {
+     "floor": "f3-floor",
+     "at": [
+      12.6,
+      3
+     ]
+    },
+    {
+     "floor": "f4-floor",
+     "at": [
+      12.86,
+      3.14
+     ]
+    },
+    {
+     "floor": "f5-floor",
+     "at": [
+      12.6,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f1-connector-elevator",
+   "kind": "elevator",
+   "name": "Lift",
+   "stops": [
+    {
+     "floor": "f1-floor",
+     "at": [
+      13.5,
+      1
+     ]
+    },
+    {
+     "floor": "f2-floor",
+     "at": [
+      13.5,
+      1
+     ]
+    },
+    {
+     "floor": "f3-floor",
+     "at": [
+      13.5,
+      1
+     ]
+    },
+    {
+     "floor": "f4-floor",
+     "at": [
+      14.09,
+      5.27
+     ]
+    },
+    {
+     "floor": "f5-floor",
+     "at": [
+      13.5,
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "starts": [
+  {
+   "floor": "f2-floor",
+   "at": [
+    5.5,
+    4
+   ]
+  }
+ ],
+ "uncertain": []
+}

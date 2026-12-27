@@ -1,0 +1,86 @@
+{
+ "format": "9to5-decoration-bank",
+ "version": 2,
+ "simplename": "Decor",
+ "id": "capeside-decoration-bank",
+ "presets": [
+  {
+   "id": "bay",
+   "label": "Vehicle bay: concrete",
+   "floorColor": "#8A8F98",
+   "wallColor": "#F5C518"
+  },
+  {
+   "id": "desk",
+   "label": "Call desk: sky blue",
+   "floorColor": "#C9A06B",
+   "wallColor": "#BFE3F5"
+  },
+  {
+   "id": "booth",
+   "label": "Booths: cream",
+   "floorColor": "#B98252",
+   "wallColor": "#FFF1C9"
+  },
+  {
+   "id": "lab",
+   "label": "Lab: mint",
+   "floorColor": "#9FB8B0",
+   "wallColor": "#D9F5E5"
+  },
+  {
+   "id": "scorch",
+   "label": "Test side: smoke",
+   "floorColor": "#6B6F76",
+   "wallColor": "#E4DCD2"
+  },
+  {
+   "id": "vault",
+   "label": "Vault: steel",
+   "floorColor": "#4B5563",
+   "wallColor": "#C9CDD3"
+  },
+  {
+   "id": "cool",
+   "label": "Cooling room: ice",
+   "floorColor": "#8FB4C9",
+   "wallColor": "#E3F4FF"
+  },
+  {
+   "id": "lounge",
+   "label": "Lounge: red carpet",
+   "floorColor": "#A8342E",
+   "wallColor": "#FBE3C0"
+  },
+  {
+   "id": "costume",
+   "label": "Costume room: violet",
+   "floorColor": "#7B52AB",
+   "wallColor": "#EBDDFB"
+  },
+  {
+   "id": "kitchen",
+   "label": "Kitchenette: lime",
+   "floorColor": "#8DBF5A",
+   "wallColor": "#F3FBD9"
+  },
+  {
+   "id": "memorial",
+   "label": "Memorial hall: sepia",
+   "floorColor": "#7A5A3A",
+   "wallColor": "#E8D7B5"
+  },
+  {
+   "id": "roof",
+   "label": "Rooftop: tar and sky",
+   "floorColor": "#3A3F4A",
+   "wallColor": "#8FC7F0"
+  },
+  {
+   "id": "hut",
+   "label": "Huts: planks",
+   "floorColor": "#9C7048",
+   "wallColor": "#F2C9A0"
+  }
+ ]
+}

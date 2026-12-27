@@ -69,6 +69,12 @@ const EXEMPT: Readonly<Record<string, string>> = {
       "A Challenge changes the whole scenario; Test: Challenge samples it (SCR-1630).",
     ]),
   ),
+  ...Object.fromEntries(
+    ["comic", "pixel", "storybook", "sketch", "noir", "papercraft", "cyber"].map((id) => [
+      `world/style = ${id}`,
+      "A world has one default style; Settings shows the others.",
+    ]),
+  ),
   "player-schedule-setup/scenarios":
     "A scenario's own day list would repeat the whole week; Topple & Co. samples it.",
   "building-finishes/decorationBank":

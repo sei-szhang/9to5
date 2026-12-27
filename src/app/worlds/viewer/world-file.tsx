@@ -1,4 +1,5 @@
 import { type JSX } from "preact";
+import { DEFAULT_STYLE, STYLE_IDS, STYLE_NAMES } from "../../../core";
 import { type WorldSummary } from "../analyze";
 import { metaFileOf, newMeta } from "../meta";
 import { useMemo } from "preact/hooks";
@@ -10,7 +11,7 @@ const EDITABLE_META = ["name", "description", "author", "source"] as const;
 function WorldFileFields(props: {
   readonly doc: Record<string, unknown> | undefined;
   readonly readOnly: boolean;
-  readonly onEdit: (key: string, value: string) => void;
+  readonly onEdit: (key: string, value: string | undefined) => void;
 }): JSX.Element {
   const { doc, readOnly } = props;
   return (
@@ -30,6 +31,23 @@ function WorldFileFields(props: {
               />
             </label>
           ))}
+          <label class="scn-worldfile__field">
+            <span>Style</span>
+            <select
+              value={typeof doc.style === "string" ? doc.style : ""}
+              disabled={readOnly}
+              onChange={(e) => {
+                props.onEdit("style", e.currentTarget.value || undefined);
+              }}
+            >
+              <option value="">Not set ({STYLE_NAMES[DEFAULT_STYLE]})</option>
+              {STYLE_IDS.map((id) => (
+                <option key={id} value={id}>
+                  {STYLE_NAMES[id]}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
       ) : (
         <p class="scn-detail__missing">
@@ -62,7 +80,7 @@ export function WorldFileBox(props: {
       return undefined;
     }
   }, [text]);
-  const edit = (key: string, value: string): void => {
+  const edit = (key: string, value: string | undefined): void => {
     if (doc) d.change(file, JSON.stringify({ ...doc, [key]: value }, null, 2));
   };
   return (

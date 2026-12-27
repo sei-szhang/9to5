@@ -8,6 +8,9 @@ scenario if you want them to have their own. Start with the whole world.
 Every box works on its own. If the AI can listen to an upload, attach the world's first track when
 making more, so they sound related.
 
+**If a tool blocks a prompt:** paste it from FEELING onward, leaving out THE WORLD and THIS SCENARIO.
+The whole-world prompts already describe only the sound.
+
 [Topple & Co.](#topple--co) · [The Millwheel Bakery](#the-millwheel-bakery) · [The Little Museum](#the-little-museum) · [Two Names on the Door](#two-names-on-the-door) · [Capeside Support](#capeside-support) · [Bitmap Basement](#bitmap-basement) · [The Harbor Gazette](#the-harbor-gazette) · [Skyport Nine](#skyport-nine)
 
 ## Topple & Co.
@@ -17,43 +20,28 @@ case you want replacements.
 
 ### Topple & Co.: whole world
 
+Save it as `topple-and-co.mp3`.
+
 ```text
-Compose the theme of Topple & Co., a friendly video game about a week of work.
-One track plays through all three of its stories.
+Compose a background theme for a friendly video game.
 
-THE WORLD: A small toy company that has made toys by hand since 1962. Its star
-is Wobbert, a wind-up penguin whose box says "Falls down. Gets up."
-
-THE THREE STORIES (one theme must fit them all):
-- Launch Week: Your first week, as Launch Assistant. Wobbert launches on
-  Friday, and then it turns out he only does the first half: he falls down and
-  stays down. You walk the building floor by floor to find out why.
-- Return to Sender: Three weeks after the launch, a five-year-old writes that
-  Wobbert's button came out. The boxes start coming back. You are now Recall
-  Lead: find out why, tell people the truth and bring him home mended.
-- The Secret Send-off: The founder, Winifred, retires on Friday after sixty
-  years of toys that fall over. Everybody knows but her. As Party Planner you
-  gather memories, hide decorations in plain sight and plot upstairs and down.
-
-FEELING: Warm, curious and a little wobbly: a small company that falls over
-and gets up again.
+FEELING: Warm, curious and a little wobbly, always getting back up.
 
 MUSICAL IDEAS (suggestions; add your own):
-- World style: Toy-box chamber pop, warm and a little wobbly, never babyish.
+- Style: Toy-box chamber pop, warm and a little wobbly, never babyish.
 - Motif, the hook to remember: Three notes stepping down, one beat of rest,
   then a hop back up.
 - Melody: An 8-bar toy march built on the motif, which leans, stumbles down,
-  rests and hops back; a gentler answering tune for the people who make the
-  toys.
+  rests and hops back; a gentler answering tune.
 - Instruments: Toy piano and celesta lead, clarinet doubling, pizzicato
-  strings and marimba answering, bassoon or round upright bass in penguin
+  strings and marimba answering, bassoon or round upright bass in waddling
   steps, music box, glockenspiel, brushes, woodblock, a wind-up key tick.
 - Rhythm and key: About 104 BPM, light swing, bright major key with one short
   turn to minor.
-- Shape: The tune on toy piano; a busier workshop version with marimba and
-  bassoon; a tender music box passage; then the whole band.
-- Crescendo: Start small and add one part per section, up to a proud,
-  toy-parade swell that winds down like a spring.
+- Shape: The tune on toy piano; a busier version with marimba and bassoon; a
+  tender music box passage; then the whole band.
+- Crescendo: Start small and add one part per section, up to a proud, parade
+  swell that winds down like a spring.
 - Wordless voices and chants: A friendly hummed line under the clarinet, soft
   "oh" and "ah" from a small choir at the peak, one cheerful "hup!" on the
   hop.
@@ -68,10 +56,9 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 90 to 120 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
-about -18 LUFS, peaks below -1 dBFS. File name: topple-and-co.mp3
+about -18 LUFS, peaks below -1 dBFS.
 ```
 
 ### Topple & Co. 1: Launch Week
@@ -114,7 +101,6 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS. File name: topple-and-co-the-new-hire.mp3
@@ -160,7 +146,6 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS. File name:
@@ -206,7 +191,6 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS. File name:
@@ -217,43 +201,30 @@ topple-and-co-secret-send-off.mp3
 
 ### The Millwheel Bakery: whole world
 
+Save it as `millwheel-bakery.mp3`.
+
 ```text
-Compose the theme of The Millwheel Bakery, a friendly video game about a week
-of work. One track plays through all three of its stories.
+Compose a background theme for a friendly video game.
 
-THE WORLD: A bakery in an old windmill in a valley village: a picture-book
-place, warm, floury and a little absurd, where a goose has opinions and the
-family recipe book has notes from four generations.
-
-THE THREE STORIES (one theme must fit them all):
-- Fair Week: You are the new apprentice. The valley fair wants a cake taller
-  than the door. Nobody has made one since 1978, and the note about it is
-  stained.
-- The Runaway Starter: You are the night baker. The crock with the
-  hundred-year-old sourdough starter is empty. Floury prints go everywhere,
-  and not all of them are human.
-- Three Weddings: You are head baker for a week. Three couples, three cakes,
-  one good oven, and two of the couples are not speaking.
-
-FEELING: Sunny, bustling and homely, with a dash of village mischief.
+FEELING: Sunny, bustling and homely, with a dash of mischief.
 
 MUSICAL IDEAS (suggestions; add your own):
-- World style: Village folk dance: accordion, recorder, plucked guitar and
-  hand drum.
+- Style: Village folk dance: accordion, recorder, plucked guitar and hand
+  drum.
 - Motif, the hook to remember: A turning figure of six quick notes that
   circles like a mill sail and lands on a long low note.
-- Melody: A circling folk tune that turns like the mill sails, passed from
+- Melody: A circling folk tune that keeps turning like a wheel, passed from
   recorder to accordion to fiddle.
 - Instruments: Accordion, wooden recorder, fiddle, plucked guitar, mandolin,
-  hand drum, tambourine, soft hand bells, a creaking-mill rhythm.
+  hand drum, tambourine, soft hand bells, a creaking wooden rhythm.
 - Rhythm and key: About 120 BPM in three-four time, warm major key.
-- Shape: The tune on recorder over guitar; the full kitchen with accordion and
-  drum; a quiet night-baking passage on low recorder; then the fair.
+- Shape: The tune on recorder over guitar; the full band with accordion and
+  drum; a quiet night passage on low recorder; then a village dance.
 - Crescendo: One part added per turn of the wheel, up to a village dance, then
-  settling like flour.
+  settling softly.
 - Wordless voices and chants: Cheerful "la-la", a group "hey!" on the turn, a
   low contented hum in the night passage.
-- A signature moment: Kneading tapped on a wooden table that the drum picks
+- A signature moment: A rhythm tapped on a wooden table that the drum picks
   up.
 
 RULES:
@@ -264,10 +235,9 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 90 to 120 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
-about -18 LUFS, peaks below -1 dBFS. File name: millwheel-bakery.mp3
+about -18 LUFS, peaks below -1 dBFS.
 ```
 
 ### The Millwheel Bakery 1: Fair Week
@@ -311,7 +281,6 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS. File name: millwheel-bakery-fair-week.mp3
@@ -358,7 +327,6 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS. File name:
@@ -405,7 +373,6 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS. File name:
@@ -416,43 +383,31 @@ millwheel-bakery-three-weddings.mp3
 
 ### The Little Museum: whole world
 
+Save it as `little-museum.mp3`.
+
 ```text
-Compose the theme of The Little Museum, a friendly video game about a week of
-work. One track plays through all three of its stories.
+Compose a background theme for a friendly video game.
 
-THE WORLD: A small town museum that feels like a pop-up paper theater: quiet,
-curious and fond, full of objects with grand histories and small ones.
-
-THE THREE STORIES (one theme must fit them all):
-- The Dinosaur Room: You are Junior Curator. The town's one dinosaur has
-  arrived in eleven crates with no instructions, the new room opens on Friday
-  and the town will vote on its name.
-- The Borrowed Collection: You are Registrar for the week. Five museums are
-  lending their treasures, each with its own delivery hour and its own forms.
-  Everything is precious and none of it is yours.
-- The Shuffled Labels: You are Gallery Guide. Every label is on the wrong
-  case, and one exhibit, the founder's vase, is not what it says it is.
-
-FEELING: Quiet, curious and fond, like a pop-up book opening.
+FEELING: Quiet, curious and fond.
 
 MUSICAL IDEAS (suggestions; add your own):
-- World style: Miniature chamber music: pizzicato strings, harpsichord,
-  bassoon, glockenspiel.
+- Style: Miniature chamber music: pizzicato strings, harpsichord, bassoon,
+  glockenspiel.
 - Motif, the hook to remember: A rising question of four notes, answered by
   two soft glockenspiel notes falling.
 - Melody: A small courtly theme built on the rising question, each answer a
-  little different, like moving from one case to the next.
+  little different.
 - Instruments: Pizzicato strings, harpsichord, bassoon, clarinet, flute,
   glockenspiel, celesta, harp, a soft clock tick.
 - Rhythm and key: About 96 BPM, major key with one wistful turn.
 - Shape: The theme on harpsichord and pizzicato; a comic lumbering bassoon
-  room; a hushed gallery passage with harp and celesta; then all together.
-- Crescendo: Exhibits opening one by one into a soft, grand swell, then back
-  to a single glockenspiel.
+  passage; a hushed passage with harp and celesta; then all together.
+- Crescendo: Instruments opening one by one into a soft, grand swell, then
+  back to a single glockenspiel.
 - Wordless voices and chants: A small choir on "ooh" for wonder, soft "hum-pa"
   syllables under the bassoon.
-- A signature moment: Everything pauses on one held choir note, as before a
-  precious object, then tiptoes on.
+- A signature moment: Everything pauses on one held choir note then tiptoes
+  on.
 
 RULES:
 - Voices may hum, chant or call, but never with words, in any language.
@@ -462,10 +417,9 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 90 to 120 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
-about -18 LUFS, peaks below -1 dBFS. File name: little-museum.mp3
+about -18 LUFS, peaks below -1 dBFS.
 ```
 
 ### The Little Museum 1: The Dinosaur Room
@@ -507,7 +461,6 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS. File name:
@@ -555,7 +508,6 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS. File name:
@@ -602,7 +554,6 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS. File name:
@@ -613,30 +564,16 @@ little-museum-shuffled-labels.mp3
 
 ### Two Names on the Door: whole world
 
+Save it as `two-names.mp3`.
+
 ```text
-Compose the theme of Two Names on the Door, a friendly video game about a week
-of work. One track plays through all three of its stories.
-
-THE WORLD: Two small architecture studios merge onto one floor. One works from
-whiteboards and hugs, the other from binders and agendas. A gentle comedy of
-manners where both sides are right about something.
-
-THE THREE STORIES (one theme must fit them all):
-- Two Kitchens: You are Integration Coordinator, the only person both sides
-  will talk to. There is software, chairs and kitchens to settle, and on
-  Friday a new name.
-- The First Project: You are Project Coordinator. The joined studio enters its
-  first competition: a reading room by a river. Two schemes, one deadline on
-  Friday.
-- One Year On: You are Office Lead. The first project is late and the two
-  halves have quietly moved back to their own kitchens. You have to say what
-  this office is now.
+Compose a background theme for a friendly video game.
 
 FEELING: Relaxed, wry and warm: two ways of working that slowly agree.
 
 MUSICAL IDEAS (suggestions; add your own):
-- World style: Relaxed, wry studio jazz: vibraphone for one side, clavinet for
-  the other, upright bass, brushed drums.
+- Style: Relaxed, wry studio jazz: vibraphone for one side, clavinet for the
+  other, upright bass, brushed drums.
 - Motif, the hook to remember: A duet: a loose, lazy phrase answered by the
   same notes played strictly on the beat.
 - Melody: A duet in which a loose vibraphone phrase is answered strictly by
@@ -661,10 +598,9 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 90 to 120 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
-about -18 LUFS, peaks below -1 dBFS. File name: two-names.mp3
+about -18 LUFS, peaks below -1 dBFS.
 ```
 
 ### Two Names on the Door 1: Two Kitchens
@@ -707,7 +643,6 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS. File name: two-names-two-kitchens.mp3
@@ -753,7 +688,6 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS. File name: two-names-first-project.mp3
@@ -799,7 +733,6 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS. File name: two-names-one-year-on.mp3
@@ -809,28 +742,16 @@ about -18 LUFS, peaks below -1 dBFS. File name: two-names-one-year-on.mp3
 
 ### Capeside Support: whole world
 
+Save it as `capeside.mp3`.
+
 ```text
-Compose the theme of Capeside Support, a friendly video game about a week of
-work. One track plays through all three of its stories.
+Compose a background theme for a friendly video game.
 
-THE WORLD: The help desk of a superhero headquarters, where capes snag in the
-printer and the heroes are very sensitive about it. Bright, silly and
-affectionate; nobody gets hurt.
-
-THE THREE STORIES (one theme must fit them all):
-- Gadget Monday: You are the support technician. Friday is the city parade,
-  and nothing with a plug is behaving.
-- Secret Identities: You are the records clerk. A reporter is in the building
-  all week, and no hero may be seen out of costume by the wrong person.
-- The Villain's Intern: You are onboarding lead. The new hire used to work for
-  the other side, somebody is meddling with the gadgets, and it is not the
-  obvious somebody.
-
-FEELING: Bright, silly and affectionate: heroics at desk size.
+FEELING: Bright, silly and affectionate, heroic in a small way.
 
 MUSICAL IDEAS (suggestions; add your own):
-- World style: Comic-book swagger at desk size: muted brass, surf guitar,
-  finger snaps, bouncy electric bass.
+- Style: Comic-book swagger at desk size: muted brass, surf guitar, finger
+  snaps, bouncy electric bass.
 - Motif, the hook to remember: A heroic four-note fanfare that always ends one
   note lower and sheepish.
 - Melody: A surf-guitar tune with the fanfare on muted brass at the end of
@@ -838,13 +759,13 @@ MUSICAL IDEAS (suggestions; add your own):
 - Instruments: Surf guitar, baritone guitar, muted brass, electric bass,
   organ, drum kit, finger snaps, bongos, xylophone.
 - Rhythm and key: About 112 BPM, major key with a sneaky minor middle.
-- Shape: The riff on guitar; a brassy parade passage; a tiptoeing spy passage
-  with flute and walking bass; then the fanfare in full.
-- Crescendo: A superhero build, small in volume and big in heart, that trips
-  over its last step.
-- Wordless voices and chants: Punchy group "ha!", breathy "doo-ba" in the spy
-  passage, a bright "whoa-oh" at the peak.
-- A signature moment: A gadget powering down with a falling synth slide, then
+- Shape: The riff on guitar; a brassy parade passage; a tiptoeing sneaky
+  passage with flute and walking bass; then the fanfare in full.
+- Crescendo: A heroic build, small in volume and big in heart, that trips over
+  its last step.
+- Wordless voices and chants: Punchy group "ha!", breathy "doo-ba" in the
+  sneaky passage, a bright "whoa-oh" at the peak.
+- A signature moment: A machine powering down with a falling synth slide, then
   an instant restart.
 
 RULES:
@@ -855,10 +776,9 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 90 to 120 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
-about -18 LUFS, peaks below -1 dBFS. File name: capeside.mp3
+about -18 LUFS, peaks below -1 dBFS.
 ```
 
 ### Capeside Support 1: Gadget Monday
@@ -899,7 +819,6 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS. File name: capeside-gadget-monday.mp3
@@ -943,7 +862,6 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS. File name: capeside-secret-identities.mp3
@@ -989,7 +907,6 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS. File name: capeside-villains-intern.mp3
@@ -999,27 +916,16 @@ about -18 LUFS, peaks below -1 dBFS. File name: capeside-villains-intern.mp3
 
 ### Bitmap Basement: whole world
 
+Save it as `bitmap-basement.mp3`.
+
 ```text
-Compose the theme of Bitmap Basement, a friendly video game about a week of
-work. One track plays through all three of its stories.
-
-THE WORLD: It is 1987. A tiny game studio in a basement must send its
-cartridge to the factory, and the last level does not end. Everyone is tired
-and delighted.
-
-THE THREE STORIES (one theme must fit them all):
-- Going Gold: You are the playtester. The last level loops forever: find out
-  why, fix everything else on the way and get the form to the factory.
-- The Box Art War: You are the producer. Art, music and code each want the
-  last four free kilobytes, and you have to rule.
-- The Cursed Cartridge: You are the debugger. One bug appears only after three
-  others are fixed, and the order you fix them in matters.
+Compose a background theme for a friendly video game.
 
 FEELING: Hopeful 8-bit adventure with a ticking deadline, tired and delighted.
 
 MUSICAL IDEAS (suggestions; add your own):
-- World style: Authentic-feeling 8-bit chiptune: square-wave leads, triangle
-  bass, noise percussion.
+- Style: Authentic-feeling 8-bit chiptune: square-wave leads, triangle bass,
+  noise percussion.
 - Motif, the hook to remember: A quick upward arpeggio of five notes, like
   picking up a coin, then two taps.
 - Melody: A heroic overworld tune that opens with the coin arpeggio and keeps
@@ -1027,12 +933,12 @@ MUSICAL IDEAS (suggestions; add your own):
 - Instruments: Two square waves, a thin pulse lead, triangle bass, noise
   drums, chip arpeggios, a low-resolution choir pad.
 - Rhythm and key: About 128 BPM, major key with a spooky minor middle.
-- Shape: Overworld theme; a bouncier three-voice passage; a dim basement
+- Shape: Overworld theme; a bouncier three-voice passage; a dim underground
   passage with sparse bass; then the theme with a counter-melody.
-- Crescendo: One channel added per level, up to a final-stage push, then back
-  to two channels.
+- Crescendo: One channel added per level, up to a final push, then back to two
+  channels.
 - Wordless voices and chants: Crunchy bit-crushed "hey!" shouts, ghostly "ooo"
-  in the basement, a chip choir at the peak.
+  in the dim passage, a chip choir at the peak.
 - A signature moment: A brief soft glitch loop, then the fix and release.
 
 RULES:
@@ -1043,10 +949,9 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 90 to 120 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
-about -18 LUFS, peaks below -1 dBFS. File name: bitmap-basement.mp3
+about -18 LUFS, peaks below -1 dBFS.
 ```
 
 ### Bitmap Basement 1: Going Gold
@@ -1088,7 +993,6 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS. File name: bitmap-basement-going-gold.mp3
@@ -1134,7 +1038,6 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS. File name:
@@ -1181,7 +1084,6 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS. File name:
@@ -1192,27 +1094,16 @@ bitmap-basement-cursed-cartridge.mp3
 
 ### The Harbor Gazette: whole world
 
+Save it as `harbor-gazette.mp3`.
+
 ```text
-Compose the theme of The Harbor Gazette, a friendly video game about a week of
-work. One track plays through all three of its stories.
+Compose a background theme for a friendly video game.
 
-THE WORLD: A hundred-year-old city newspaper preparing its Centennial Edition:
-dry, smoky and humane, with a mystery no worse than a kept secret.
-
-THE THREE STORIES (one theme must fit them all):
-- Stop the Press: You are the temporary copy editor. The lead story about the
-  town's mysterious benefactor is rumor, and you have until Friday's run to
-  find out what is true.
-- Extra! Extra!: You are the lead reporter. A rival blog disputes the edition,
-  and every claim needs a second source by Friday.
-- Final Edition: You are the night editor. The paper is being sold. Find out
-  to whom, and what it costs the archive, before the last page closes.
-
-FEELING: Smoky, humane and watchful: rain on the window and a story to check.
+FEELING: Smoky, humane and watchful, like rain on a window at night.
 
 MUSICAL IDEAS (suggestions; add your own):
-- World style: Film-noir jazz at low heat: muted trumpet, upright bass,
-  brushed snare, rainy piano.
+- Style: Film-noir jazz at low heat: muted trumpet, upright bass, brushed
+  snare, rainy piano.
 - Motif, the hook to remember: A slow five-note question on muted trumpet that
   bends down at the end.
 - Melody: A slow, singing muted-trumpet line built on the question, answered
@@ -1221,13 +1112,13 @@ MUSICAL IDEAS (suggestions; add your own):
   brushed drums, rainy piano, vibraphone, bowed bass, typewriter as soft
   percussion.
 - Rhythm and key: About 84 BPM, swung, minor key that turns warm.
-- Shape: Trumpet alone over bass; a brisker newsroom passage with walking bass
-  and saxophone; a late-night piano passage; then the full band.
-- Crescendo: Gathering toward press time, horns joining one at a time, then
-  exhaling into the rain.
+- Shape: Trumpet alone over bass; a brisker passage with walking bass and
+  saxophone; a late-night piano passage; then the full band.
+- Crescendo: Gathering tension, horns joining one at a time, then exhaling
+  into the rain.
 - Wordless voices and chants: A low, smoky wordless vocalise, a few crisp scat
-  syllables in the newsroom, a warm hummed staff chorus at the peak.
-- A signature moment: A typewriter bell, then the presses' slow rhythm under
+  syllables in the brisk passage, a warm hummed chorus at the peak.
+- A signature moment: A typewriter bell, then a slow machine-like rhythm under
   the returning theme.
 
 RULES:
@@ -1238,10 +1129,9 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 90 to 120 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
-about -18 LUFS, peaks below -1 dBFS. File name: harbor-gazette.mp3
+about -18 LUFS, peaks below -1 dBFS.
 ```
 
 ### The Harbor Gazette 1: Stop the Press
@@ -1282,7 +1172,6 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS. File name:
@@ -1328,7 +1217,6 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS. File name: harbor-gazette-extra-extra.mp3
@@ -1372,7 +1260,6 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS. File name:
@@ -1383,26 +1270,15 @@ harbor-gazette-final-edition.mp3
 
 ### Skyport Nine: whole world
 
+Save it as `skyport-nine.mp3`.
+
 ```text
-Compose the theme of Skyport Nine, a friendly video game about a week of work.
-One track plays through all three of its stories.
+Compose a background theme for a friendly video game.
 
-THE WORLD: A rooftop terminal for flying taxis in a neon city, in its busiest
-week, with a polite announcer system that is wrong about once an hour. Bright,
-brisk and kind; delays are the only danger.
-
-THE THREE STORIES (one theme must fit them all):
-- Festival Rush: You are the dispatcher. The festival brings three times the
-  passengers, and every crew wants you at once.
-- Lost Luggage: You are the baggage chief. A cello, a wedding dress and a very
-  small robot are each on the wrong flight.
-- The Mayor's Flight: You are the protocol officer. A departure must stay a
-  surprise, and reporters are working out which gate.
-
-FEELING: Bright, brisk and kind: a neon terminal that stays calm in a rush.
+FEELING: Bright, brisk and kind, calm in a rush.
 
 MUSICAL IDEAS (suggestions; add your own):
-- World style: Bright synthwave with a calm pulse: warm analog pads, plucked
+- Style: Bright synthwave with a calm pulse: warm analog pads, plucked
   arpeggios, soft kick.
 - Motif, the hook to remember: A three-note departure chime (low, high,
   middle) that opens every phrase.
@@ -1412,8 +1288,8 @@ MUSICAL IDEAS (suggestions; add your own):
   bass, soft four-on-the-floor kick, claps, glassy bells, a solo cello for one
   passage.
 - Rhythm and key: About 112 BPM, major key with a minor middle.
-- Shape: Arpeggio and chime; the full busy-terminal groove; a floating night
-  passage with cello and pads; then the groove lifting off.
+- Shape: Arpeggio and chime; the full busy groove; a floating night passage
+  with cello and pads; then the groove lifting off.
 - Crescendo: A filter opening slowly like a take-off into a wide, bright
   release, then gliding back to the pulse.
 - Wordless voices and chants: Airy "ah" pads, a soft far-off "oh-oh-oh" chant
@@ -1428,10 +1304,9 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 90 to 120 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
-about -18 LUFS, peaks below -1 dBFS. File name: skyport-nine.mp3
+about -18 LUFS, peaks below -1 dBFS.
 ```
 
 ### Skyport Nine 1: Festival Rush
@@ -1473,7 +1348,6 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS. File name: skyport-nine-festival-rush.mp3
@@ -1518,7 +1392,6 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS. File name: skyport-nine-lost-luggage.mp3
@@ -1562,7 +1435,6 @@ RULES:
 - It must loop seamlessly. Start straight on the theme, let any crescendo
   settle before the end, and let the last bar lead back into the first: no
   intro, fade, final chord or silence.
-- Original music only: do not imitate a real song, game or artist.
 
 FILE: 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant bit rate,
 about -18 LUFS, peaks below -1 dBFS. File name: skyport-nine-mayors-flight.mp3

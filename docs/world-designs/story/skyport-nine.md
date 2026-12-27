@@ -233,16 +233,6 @@ Measure with `npm run difficulty` and tune the goals above until they fit. The g
 
 ## Music brief
 
-The human will generate the theme. Until the track arrives, use the built-in track “Arrival at Desk Four”. Paste everything between the two lines into an AI that makes audio.
-
----
-
-Compose the theme of **Skyport Nine**, a friendly video game about a week of work. You dispatch a rooftop air-taxi terminal in a neon city during its busiest week, running between floors as calls overlap.
-
-**Feeling and style:** Bright synthwave with a calm pulse: warm analog pads, a plucked arpeggio, soft four-on-the-floor kick and a little vocoder-free chime motif like a departure announcement, about 108 BPM. Instrumental only: no vocals, spoken words, humming, whistling or sampled voices.
-
-**Shape:** start straight on the theme with no intro. A first part, a softer second part, then the first again with one new color. It must loop seamlessly: no fade, no final chord, no silence at either end. It plays for minutes while someone reads and thinks, so keep it gentle, with no loud hits or big build-ups.
-
-**File:** 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant, about -18 LUFS, peaks below -1 dBFS. File name: `skyport-nine.mp3`
-
----
+The human will generate one track for each scenario from the
+[music prompts](../../prompts/scenario-music.md#skyport-nine). Until they arrive,
+use the built-in track “Arrival at Desk Four”.

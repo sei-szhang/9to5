@@ -721,6 +721,8 @@ export function buildWorld(name, world) {
     buildingId,
     mood: world.music.mood,
     music: { default: world.music.clip },
+    // Per scenario id: what that scenario plays instead (see the sound layout schema).
+    scenarios: world.music.scenarios,
   });
   write("cfg/characters.json", {
     ...head("characters", "Characters"),

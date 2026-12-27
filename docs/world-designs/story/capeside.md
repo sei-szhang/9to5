@@ -239,16 +239,6 @@ Measure with `npm run difficulty` and tune the goals above until they fit. The g
 
 ## Music brief
 
-The human will generate the theme. Until the track arrives, use the built-in track “Coffee Before the Elevator”. Paste everything between the two lines into an AI that makes audio.
-
----
-
-Compose the theme of **Capeside Support**, a friendly video game about a week of work. You run the help desk of a superhero headquarters, fixing absurd gadgets and soothing touchy heroes.
-
-**Feeling and style:** Comic-book swagger at desk size: muted brass stabs, surf guitar, finger snaps and a bouncy electric bass, about 112 BPM, heroic but small and cheeky. Instrumental only: no vocals, spoken words, humming, whistling or sampled voices.
-
-**Shape:** start straight on the theme with no intro. A first part, a softer second part, then the first again with one new color. It must loop seamlessly: no fade, no final chord, no silence at either end. It plays for minutes while someone reads and thinks, so keep it gentle, with no loud hits or big build-ups.
-
-**File:** 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant, about -18 LUFS, peaks below -1 dBFS. File name: `capeside.mp3`
-
----
+The human will generate one track for each scenario from the
+[music prompts](../../prompts/scenario-music.md#capeside-support). Until they arrive,
+use the built-in track “Coffee Before the Elevator”.

@@ -207,16 +207,6 @@ All work was measured with 16 weeks per player. Two targets are a little off:
 
 ## Music brief
 
-The human will generate the theme. Until the track arrives, use the built-in track “Window Seat”. Paste everything between the two lines into an AI that makes audio.
-
----
-
-Compose the theme of **The Little Museum**, a friendly video game about a week of work. A small town museum opens a new exhibition on Friday. You unpack crates, carry strange objects through quiet galleries and learn their stories.
-
-**Feeling and style:** Light, curious and a little grand, like a paper theater: pizzicato strings, harpsichord and bassoon with a soft glockenspiel, about 92 BPM, major key with one wistful turn. Instrumental only: no vocals, spoken words, humming, whistling or sampled voices.
-
-**Shape:** start straight on the theme with no intro. A first part, a softer second part, then the first again with one new color. It must loop seamlessly: no fade, no final chord, no silence at either end. It plays for minutes while someone reads and thinks, so keep it gentle, with no loud hits or big build-ups.
-
-**File:** 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant, about -18 LUFS, peaks below -1 dBFS. File name: `little-museum.mp3`
-
----
+The human will generate one track for each scenario from the
+[music prompts](../../prompts/scenario-music.md#the-little-museum). Until they arrive,
+use the built-in track “Window Seat”.

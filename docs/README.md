@@ -124,6 +124,7 @@ Decision records:
 | [Main menu music](prompts/main-menu-music.md) | Brief for the menu tracks |
 | [Topple & Co. music](prompts/topple-and-co-music.md) | Brief for the Topple & Co. theme |
 | [Greeting voices](prompts/greeting-voices.md) | Brief for more wordless greetings |
+| [Scenario music](prompts/scenario-music.md) | One music prompt for each story world scenario |
 
 ## History (`history/`)
 

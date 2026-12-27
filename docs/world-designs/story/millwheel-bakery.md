@@ -232,16 +232,6 @@ Completion without perks; the simulation shows no further gain from perks.
 
 ## Music brief
 
-The human will generate the theme. Until the track arrives, use the built-in track “Before the First Cup”. Paste everything between the two lines into an AI that makes audio.
-
----
-
-Compose the theme of **The Millwheel Bakery**, a friendly video game about a week of work. A bakery in an old windmill has three days to bake for the valley fair. You knead, fetch flour up the spiral stair and pull loaves out at exactly the right moment.
-
-**Feeling and style:** Cozy and bustling, like a folk dance in a small kitchen: accordion and recorder over plucked guitar, hand drum and a soft creaking-mill rhythm in three-four time, about 120 BPM in a warm major key. Instrumental only: no vocals, spoken words, humming, whistling or sampled voices.
-
-**Shape:** start straight on the theme with no intro. A first part, a softer second part, then the first again with one new color. It must loop seamlessly: no fade, no final chord, no silence at either end. It plays for minutes while someone reads and thinks, so keep it gentle, with no loud hits or big build-ups.
-
-**File:** 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant, about -18 LUFS, peaks below -1 dBFS. File name: `millwheel-bakery.mp3`
-
----
+The human will generate one track for each scenario from the
+[music prompts](../../prompts/scenario-music.md#the-millwheel-bakery). Until they arrive,
+use the built-in track “Before the First Cup”.

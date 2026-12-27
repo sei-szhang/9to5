@@ -71,8 +71,12 @@ describe("Tutorial: Perks", () => {
       at: "2026-12-23T00:00:00Z",
       day: 1,
     });
-    for (const id of ["first-impression", "quick-recharge", "networker"]) {
+    // A perk asks for every earlier tier of its theme (SCR-1961).
+    const earlier = ["projecting-voice", "people-greeter", "grace-period", "two-in-the-tank"];
+    const picked = ["first-impression", "quick-recharge", "networker"];
+    for (const id of ["first-impression", ...earlier, "quick-recharge", "thick-skin", "networker"])
       p = buyPerk(p, id, offered.find((x) => x.id === id)!.cost);
+    for (const id of picked) {
       const tier = offered.find((x) => x.id === id)!.tier;
       p = toggleEquip(
         p,
@@ -80,7 +84,7 @@ describe("Tutorial: Perks", () => {
         offered.filter((x) => x.tier === tier).map((x) => x.id),
       );
     }
-    expect(p.ep).toBe(g.run.ep - 175);
+    expect(p.ep).toBe(g.run.ep - 325);
     expect(parseProgress(JSON.stringify(p))).toEqual(p);
     expect(activePerks(world.files.perks, ownedPerks(p), p.perks!.equipped)).toEqual([
       "quick-recharge",
@@ -378,7 +382,13 @@ describe("Tutorial: Perks", () => {
 
   it("gives back what a perk now costs less than was paid", () => {
     const offered = offeredPerks(world.files.perks);
-    const old = buyPerk({ ...emptyProgress(), ep: 100 }, "thick-skin", 100);
+    let old = { ...emptyProgress(), ep: 175 };
+    for (const id of ["first-impression", "projecting-voice", "people-greeter"])
+      old = buyPerk(old, id, 25);
+    old = buyPerk(old, "thick-skin", 100);
+    // Thick Skin without the tier below it is given back whole (SCR-1961).
+    const alone = buyPerk({ ...emptyProgress(), ep: 100 }, "thick-skin", 100);
+    expect(reprice(alone, offered)).toMatchObject({ ep: 100 });
     expect(reprice(old, offered)).toMatchObject({ ep: 50, perks: { owned: { "thick-skin": 50 } } });
   });
 

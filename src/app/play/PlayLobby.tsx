@@ -335,7 +335,7 @@ function RowCells(props: {
         <strong>{done === undefined ? "–" : `${String(done)}%`}</strong>
       </td>
       <td class="scn-ep scn-num" data-label="EP">
-        {scenarios.length > 0 ? String(capEp(progress, cap).ep) : "–"}
+        {cap === undefined ? "–" : String(capEp(progress, cap).ep)}
       </td>
       <td data-label="Perks">
         {perks ? (

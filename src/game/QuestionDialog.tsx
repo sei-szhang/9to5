@@ -12,6 +12,7 @@ import {
   questionSeconds,
   type DialoguePrompt,
   type SocialOdds,
+  type TaskAttempt,
   type TriviaQuestion,
   type WorkWeekRun,
 } from "../workweek";
@@ -22,6 +23,8 @@ import { Character } from "./Character";
 import { overlayEsc, useCloseLock } from "./close-lock";
 import { useStage } from "./dock/stage";
 import { HintButton } from "./HintButton";
+import { runPay } from "./minigames/Minigame";
+import { GameResult } from "./minigames/Result";
 import { useTicker } from "./minigames/shared";
 import { SocialStrip, stopAt } from "./SocialStrip";
 import { useGameSound } from "./sound/context";
@@ -255,10 +258,15 @@ function TalkResult(props: {
         “{r.line?.text ?? "Thanks."}”{" "}
         <span class="ww-delta" data-testid="prompt-result">
           {r.won ? "Paid off" : "Backfired"}: Reputation {signed(r.delta)} ({r.percent}% chance)
-        </span>{" "}
-        <span class="ww-delta" data-testid="talk-ep">
-          +{props.ep} EP
         </span>
+        {props.run.earnsEp ? (
+          <>
+            {" "}
+            <span class="ww-delta" data-testid="talk-ep">
+              +{props.ep} EP
+            </span>
+          </>
+        ) : null}
       </p>
       {r.access === undefined ? null : (
         <p class="ww-unlock" data-testid="unlock-result">
@@ -304,7 +312,7 @@ function TalkQuestion({ run, id, onClose }: ViewProps): JSX.Element | null {
     >
       <WithWho run={run} id={id} />
       <p class="ww-tasks__meta" data-testid="talk-reward">
-        {talkStakes(prompt, start.conversationEp ?? 0)}
+        {talkStakes(prompt, run.earnsEp ? start.conversationEp : undefined)}
       </p>
       <Asked
         question={prompt.question}
@@ -565,9 +573,32 @@ function useQuizAnswer(run: WorkWeekRun, id: string, onClose: () => void) {
   };
 }
 
+const QUIZ_HEADINGS = { win: "All correct!", lose: "Not correct.", part: "Partly correct." };
+
+/** A finished quiz's result screen, the same as a minigame's (SCR-1963). */
+function QuizSummary(props: {
+  readonly run: WorkWeekRun;
+  readonly attempt: TaskAttempt;
+  readonly onClose: () => void;
+}): JSX.Element {
+  const { run, attempt } = props;
+  return (
+    <Frame title={attempt.offer.task.title} theme="task" onClose={props.onClose}>
+      <GameResult
+        quality={attempt.quality ?? 0}
+        pay={runPay(run, attempt)}
+        headings={QUIZ_HEADINGS}
+      />
+      <BelowMinimumLine run={run} action="Close this to see the day results." />
+      <Continue label="Done" onClick={props.onClose} />
+    </Frame>
+  );
+}
+
 /** A quiz task, one question at a time, each against its own clock. */
 function TriviaQuestionView({ run, id, onClose }: ViewProps): JSX.Element | null {
   useRun(run);
+  const [summary, setSummary] = useState(false);
   const a = run.attempts.get(id);
   const open = (): string | undefined =>
     a?.trivia?.questions.find((q) => a.trivia?.answers[q.id] === undefined)?.id;
@@ -579,6 +610,7 @@ function TriviaQuestionView({ run, id, onClose }: ViewProps): JSX.Element | null
   const given = trivia.answers[q.id];
   const active = a.status === "active";
   const out = trivia.eliminated[q.id] ?? [];
+  if (summary) return <QuizSummary run={run} attempt={a} onClose={onClose} />;
   return (
     <Frame
       title={a.offer.task.title}
@@ -626,19 +658,13 @@ function TriviaQuestionView({ run, id, onClose }: ViewProps): JSX.Element | null
                 {given === q.correctChoiceId ? "Correct. " : "Not quite. "}
                 {q.explanation}
               </p>
-              {active ? (
-                <Continue
-                  label="Next question"
-                  onClick={() => {
-                    setCurrent(open());
-                  }}
-                />
-              ) : (
-                <>
-                  <BelowMinimumLine run={run} action="Close this to see the day results." />
-                  <Continue onClick={onClose} />
-                </>
-              )}
+              <Continue
+                label={active ? "Next question" : "Continue"}
+                onClick={() => {
+                  if (active) setCurrent(open());
+                  else setSummary(true);
+                }}
+              />
             </>
           )}
         </Asked>

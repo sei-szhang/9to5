@@ -157,7 +157,7 @@ export function scorecardRows(
     const attempts = [...run.attempts.values()];
     const dayOf = (weekMinute: number): number => Math.floor(weekMinute / 1440);
     rows.push(
-      row("ep", "EP earned", (d) => earned(d, "ep"), { highlight: true }),
+      ...(run.earnsEp ? [row("ep", "EP earned", (d) => earned(d, "ep"), { highlight: true })] : []),
       row("pp", "PP earned", (d) => earned(d, "pp"), { highlight: true }),
       row(
         "completed",
@@ -204,6 +204,8 @@ export function bonusRows(
     readonly ep: number;
     readonly pp: number;
   },
+  /** The run pays EP (SCR-1962). */
+  paysEp = true,
 ): ScoreRow[] {
   const values = Array.from({ length: days }, () => undefined);
   const row = (id: string, label: string, total: number, highlight = false): ScoreRow => ({
@@ -213,11 +215,12 @@ export function bonusRows(
     total,
     highlight,
   });
-  return [
-    row("bonus-reputation", "Reputation bonus (EP and PP)", t.reputation),
+  const rows = [
+    row("bonus-reputation", `Reputation bonus (${paysEp ? "EP and PP" : "PP"})`, t.reputation),
     row("bonus-ending-ep", "Ending bonus EP", t.endingEp),
     row("bonus-ending-pp", "Ending bonus PP", t.endingPp),
     row("final-ep", "Final EP", t.ep, true),
     row("final-pp", "Final PP", t.pp, true),
   ];
+  return paysEp ? rows : rows.filter((r) => !r.id.endsWith("-ep"));
 }

@@ -5,6 +5,7 @@ import type { WorkWeekRun } from "../workweek";
 import { ConfirmPopup } from "./ConfirmPopup";
 import { HintButton } from "./HintButton";
 import { RobotIcon } from "./RobotIcon";
+import { gainsWords } from "./words";
 
 /** What the Play screen lets the task list ask for. */
 export interface Assist {
@@ -67,8 +68,8 @@ function AutoPlayButton(props: {
             setAsking(false);
           }}
         >
-          <strong>Use auto play?</strong> Any further EP and PP from this run, today's included,
-          will not be recorded.
+          <strong>Use auto play?</strong> Any further {gainsWords(run)} from this run, today's
+          included, will not be recorded.
         </ConfirmPopup>
       ) : null}
     </>

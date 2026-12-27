@@ -22,6 +22,7 @@ import { UnlockLine } from "../WorkWeekPanels";
 import { offerChoice, offerRewards } from "../WorkWeekUi";
 import { useRun } from "../ww-hooks";
 import { Dock, type DockOption } from "./Dock";
+import { answeredQuizzes, triviaReply } from "./trivia-reply";
 import { ReputationBar } from "./ReputationBar";
 
 interface NpcProps {
@@ -71,11 +72,13 @@ function handoffs(t: Talk): DockOption[] {
 function workTalk(t: Talk): DockOption[] {
   const { view, npcId } = t;
   if (!view.prompt) return [];
-  const stakes = talkStakes(view.prompt, view.conversationEp ?? 0);
+  const stakes = talkStakes(view.prompt, t.run.earnsEp ? view.conversationEp : undefined);
   return [
     {
       label: "Work talk",
-      tag: stakes.startsWith("Your reputation") ? "Reputation" : stakes,
+      ...(stakes === ""
+        ? {}
+        : { tag: stakes.startsWith("Your reputation") ? "Reputation" : stakes }),
       testId: "talk-start",
       onPick: () => {
         askQuestion({ kind: "talk", npcId });
@@ -286,6 +289,7 @@ export function NpcDock(props: NpcProps): JSX.Element | null {
   const [ambient] = useState<DialogueLine | undefined>(() => run.nextAmbient(npcId));
   const [finished, finish] = useState<readonly TaskAttempt[]>([]);
   const [start] = useState(() => ({
+    quizzes: answeredQuizzes(run, npcId),
     reputation: run.reputation,
     awards: run.socialAwards.filter((a) => a.npcId === npcId).length,
   }));
@@ -293,7 +297,8 @@ export function NpcDock(props: NpcProps): JSX.Element | null {
   if (!view) return null;
   const t: Talk = { ...props, view, finished, finish };
   const awards = run.socialAwards.filter((a) => a.npcId === npcId);
-  const mood = moodSince(run, npcId, start);
+  const reply = triviaReply(run, npcId, start.quizzes);
+  const mood = reply ? (reply.right ? "happy" : "sad") : moodSince(run, npcId, start);
   return (
     <Dock
       label={`${kindOf(t)}: ${view.name}`}
@@ -319,7 +324,7 @@ export function NpcDock(props: NpcProps): JSX.Element | null {
           <span>· {view.personality.label}</span>
         </>
       }
-      line={spoken(t, ambient)}
+      line={reply ? `“${reply.text}”` : spoken(t, ambient)}
       floats={
         awards.length > start.awards ? (
           <Gains key={awards.length} award={awards[awards.length - 1]} />

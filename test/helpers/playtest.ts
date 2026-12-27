@@ -174,7 +174,6 @@ export class Playtest {
       world.files,
       seed,
       labels,
-      world.scenario?.helpCooldownHours,
       accessNames(world.plan),
       world.scenario,
       world.rooms,

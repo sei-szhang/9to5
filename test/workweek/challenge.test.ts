@@ -4,15 +4,7 @@ import { testWorld } from "../helpers/test-world";
 
 /** A run of the Challenge test world: start 50, 10 a miss, minimum 30. */
 function start(seed = 1, world: World = testWorld("tutorial-challenge")) {
-  const run = new WorkWeekRun(
-    world.files,
-    seed,
-    new Map(),
-    2,
-    undefined,
-    world.scenario,
-    world.rooms,
-  );
+  const run = new WorkWeekRun(world.files, seed, new Map(), undefined, world.scenario, world.rooms);
   run.advance(0, 9 * 60);
   return run;
 }

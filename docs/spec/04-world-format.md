@@ -164,7 +164,6 @@ Scenario fields:
 | Field                   | Meaning                                                                    |
 | ----------------------- | -------------------------------------------------------------------------- |
 | `id`                    | `alice`                                                                    |
-| `helpCooldownHours`     | Hint cooldown in in-game hours, 1 to 8, default 4. The difficulty knob: a longer wait means fewer hints. Hints are ready again at the start of every day. |
 | `title`                 | Job title; what the scenario is called in lists when it has no `episode`      |
 | `episode`               | Optional name in lists, for a world whose scenarios are episodes of one story |
 | `character`                | Optional id of the character picked when none is chosen; else the first        |
@@ -234,7 +233,6 @@ The Full World Test's package and its scenarios file, shortened:
   "scenarios": [
     {
       "id": "alice",
-      "helpCooldownHours": 2,
       "title": "Analyst",
       "startRoom": { "floorId": "f1-floor", "spaceId": "f1-office-west" },
       "character": "alice",

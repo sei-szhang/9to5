@@ -54,7 +54,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
     title: "Controls",
     lead: "Click or tap to walk and to use things.",
     points: [
-      "Keys: Esc Menu, M map, T tasks, C calendar, R directory, H me, G settings.",
+      "Keys: F use, Esc Menu, M map, T tasks, C calendar, R directory, H me, G settings.",
       "WASD moves, right-drag turns, wheel zooms. Eye button: first person.",
       "On the map, click a room or person to go there.",
       "Overhead: ! new, ? finishes a task, i to read, {mark} your {station}.",
@@ -87,12 +87,12 @@ export const HELP_PAGES: readonly HelpPage[] = [
   {
     id: "points",
     title: "EP and PP",
-    lead: "Every submitted task pays EP. PP depends on how well you did.",
+    lead: "PP is how well you did. EP is for perks.",
     points: [
-      "EP carries over between runs, even for wrong answers.",
+      "In worlds with perks, every submitted task pays EP, which you keep.",
       "PP is your score for this run. A poor result can cost you.",
       "Pass the week and your Reputation is added to EP and PP.",
-      "Your best PP and furthest day are kept for each scenario.",
+      "Completion shows how much of the PP you have earned.",
     ],
     diagram: "points",
   },
@@ -124,7 +124,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
     title: "Exploring",
     lead: "Look around: it pays.",
     points: [
-      "New rooms, floors and people pay EP. The map counts your rooms.",
+      "In worlds with perks, new rooms and people pay EP.",
       "Sparkling things are collectibles: see {me}, then Collectibles.",
       "Some objects offer a minigame: EP once a day, then practice.",
     ],

@@ -268,7 +268,7 @@ No savings were measured, so these are practices, not results.
 | Long-lived role threads (implementation, design, CI, review, product owner) got expensive | Cut to fewer roles, then module owners, then a small thread per task |
 | Token use climbed fast in the first days | Scope was cut to the essentials, then grown again |
 | Parallel threads took the same log numbers | Number blocks and a fixed merge order |
-| Parallel pull requests still conflict, because each one appends to the same two log files | Merge the main branch and rerun the checks. Not solved |
+| Parallel pull requests conflicted, because each one appended to the same two log files | [One file per log entry](../history/entries/README.md), folded into the logs between rounds |
 | CI took 4 to 7 minutes per run | Parallel jobs and sharded tests ([#160](https://github.com/sei-szhang/9to5/pull/160)) |
 | Red CI runs flooded the human with email: unchecked pushes and test timeouts | Run the full checks before pushing; one generous timeout ([#206](https://github.com/sei-szhang/9to5/pull/206)) |
 

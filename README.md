@@ -34,11 +34,17 @@ Open `dist/9to5.html` by double-clicking it. `npm run serve` serves `dist/` on
 
 ## Playing
 
-Main menu → **Play**, pick a world (**Topple & Co.** is the place to start), a character and a scenario,
-and click the computer in front of you. Controls: WASD or arrows, click to walk and use things, M map,
-T tasks, C calendar, R directory, H me, Enter chat, G settings, Esc menu.
-Worlds are folders in `content/tutorial/` and `content/story/` (built in) and `content/user/` (yours, git-ignored); see
-`content/README.md`.
+Main menu → **Play**, pick a world (**Topple & Co.** is the place to start), a character and a
+scenario, and click your **starting point**, the thing in front of you that your mail and tasks come
+to (in Topple & Co. a computer). Controls: WASD or arrows, click to walk and use things, F to use
+what is in reach, M map, T tasks, C calendar, R directory, H me, Enter chat, G settings, Esc menu.
+The game can be drawn in several [rendering styles](docs/architecture/rendering-styles.md), picked in
+Settings during a run.
+
+Worlds come as **Tutorial** (one mechanic each), **Story** and **Challenge** (quizzes with a few
+lives), plus your own. They are folders in `content/tutorial/`, `content/story/` and
+`content/challenge/` (built in) and `content/user/` (yours, git-ignored); see
+[`content/README.md`](content/README.md).
 
 ## Rules for worlds and contributions
 
@@ -108,6 +114,9 @@ Assets made with AI, as they are credited in the app's About page.
 
 9to5 is open source under the [MIT license](LICENSE), and the project is meant to stay open source.
 Anyone may fork it, change it and share their version, keeping the license notice.
+
+The fonts of the rendering styles are third-party, under the SIL Open Font License
+([NOTICE](src/render/styles/NOTICE.md)).
 
 **One exception:** the MIT license does not cover the ElevenLabs voice clips in
 `src/game/sound/builtin/elevenlabs/`. **They must be removed for any commercial use**; the game works

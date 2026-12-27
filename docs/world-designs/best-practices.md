@@ -50,11 +50,11 @@ with how and when each opens; the points per day; the ending.
 
 ## The first day and the pace
 
-- **Teach one new thing at a time.** Start with the computer and one short talk close by. Leave
+- **Teach one new thing at a time.** Start with the starting point and one short talk close by. Leave
   meetings, other floors, chains and hard choices for later days.
 - **Do not let a new player walk off with nothing to do.** Lock the start room's door until the
   first task that leads out of it is accepted (`unlocksOnAccept`). The door says what to do, the
-  player learns the computer and locks at once, and the task shows where to go next. Pick a task
+  player learns the starting point and locks at once, and the task shows where to go next. Pick a task
   offered at the start of Monday.
 - **Three to five main tasks a day** and two to four extras. Main tasks carry the story and always fit
   in the day. Extras are for players who want more.
@@ -62,8 +62,8 @@ with how and when each opens; the points per day; the ending.
   the desk with one that makes the player walk.
 - **Each day opens a new place.** A new room or floor each day is a reward in itself.
 - **The last day teaches nothing new.** It uses what the player knows and gives every thread an end.
-- **Send mail in the morning,** and at most once more in the day. Mail can only be read at the
-  computer, so every extra mail is a walk back.
+- **Send mail in the morning,** and at most once more in the day. Mail is read at the
+  starting point, so every extra mail is a walk back.
 
 ## The building
 
@@ -116,15 +116,17 @@ with how and when each opens; the points per day; the ending.
 
 - **For new players, use only the four single types:** Expert, Host, Driver and Keeper. Add pairs and
   Regular when the player has to plan who to talk to.
-- **Make the difference easy to notice.** Each answer shows its odds of landing on each color, and
-  only the color it lands on gains, 3 to 8. A single type leans to its color, a pair to both, and a
-  Regular to none. Set `capital` or `capitals`.
+- **Know how a social answer pays.** Each answer shows its odds of landing on each color and a gain
+  or loss from 1 to 10. Only the color it lands on moves. A single type leans to its color, a pair to
+  both, and a Regular to none. Set `capital` or `capitals`.
 - **Make social questions worth reading.** Give each NPC at least three questions of their own,
   with a good, an okay and a poor answer (`result`) and a short `reply` to each. The good one fits what
   this person cares about: a Host wants kindness, an Expert facts, a Driver a decision, a Keeper the
   proper way. The poor one should be right for somebody else, not silly. Mix the order of the answers.
 - **Mark every answer's `result`.** It sets the odds of the person's color: good 70 %, okay 46 %,
-  poor 19 %. Set social goals low: a good answer gives that color about 4 points on average.
+  poor 19 %. The number at stake is drawn by the game, gain or loss, whatever the result. Set social
+  goals low: they are won by picking the good offers and passing on the losses, not by answering well
+  alone.
 - **Let the player meet every type early,** before an objective asks for social capital.
 - **Write "you" to the player.** Use `{player}` for the name. Never use a fixed name, a pronoun or a
   remark about looks, because the player picks the character.
@@ -277,9 +279,9 @@ Write the lesson, not the world's facts: counts, names and lists go out of date 
   locked until they accept the task that sends them to their first NPC.
 
 - A week with one mystery made every task easier to write: each one could say what it added.
-- The first player found the social questions pointless: every answer gave +6 to +9, so there was no
-  reason to read them. Now a poor answer costs almost as much as a good one gains, depending on who
-  asks. The same goes for any choice: if you can't lose by not reading, reading has no value.
+- The first player found the social questions pointless: every answer paid about the same, so there
+  was no reason to read them. Now an answer can gain or lose, and the odds depend on who asks. The
+  same goes for any choice: if you can't lose by not reading, reading has no value.
 - One person can offer only one thing a day. A table of people and days, made first, saves rewriting.
 - Furniture that overlaps and pictures over windows were the most common mistakes in the files. Leave
   more space than you think, and place the windows and doors first.

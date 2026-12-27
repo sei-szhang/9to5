@@ -40,7 +40,8 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
   also one that asked for nothing. From a successful day: **Start <next day>** or **End run**;
   after Friday, **Play the week again**.
 - **Minimum Reputation:** every scenario has one (0 unless it says otherwise), a red tick on every
-  Reputation bar. The moment Reputation falls below it the run is lost. An open talk or meeting
+  Reputation bar. While Reputation is at or below it, the bar's solid part is in the danger color
+  and flashes (not with reduced motion). The moment Reputation falls below it the run is lost. An open talk or meeting
   dialog first shows the answer that caused it; on closing it (or at once, when none is open) the
   day ends as a Failure. The only ways on are **Try <day> again**, from that morning, and
   **Restart the run** (on Monday the two are the same, so one button). The day's EP is not banked,
@@ -177,7 +178,7 @@ too, disabled, with "Unlocks with perk: [perk name]"; perks that only change tex
 hint.
 
 **Why it works this way.** Perks give EP a use and a reason to play a week again: one per tier means
-no run has everything, and there are no dependencies, so disabling one never undoes anything else. Tiers
+no run has everything, and a theme is climbed tier by tier, so a later perk costs a real commitment. Tiers
 are set so that the good pairs can be worn together (Quick Recharge with a teleport or Two in the
 tank, Process of Elimination with Mastermind). Walking to rooms
 from the map and seeing NPCs on it are free for everyone, since taking them away would only
@@ -480,7 +481,8 @@ with its EP) and **Practice**.
 
 ## 9. Daily objectives, leaving work, endings
 
-- A scenario may give each day **goals** (`pp`, `task`, `epic`, `reputation`, `social`), `pick` (how
+- A scenario may give each day **goals** (`pp`, `task`, `epic`, `reputation`, `social`,
+  `collectibles`, `games`), `pick` (how
   many are needed), **bonus** goals paying EP, all-day **limits** (`reputation-floor`, `help` uses)
   and a midday **checkIn** notice. `carryOver` lowers the next day's PP goal by a share of the
   surplus. Objectives show in a popup at the start of a day (the world's name, the weekday under it) and atop
@@ -489,7 +491,8 @@ with its EP) and **Practice**.
   scorecard color it and add ✓ or ✗. A start popup opens once the office is loaded and drawn (for a later or reloaded day, once that morning has faded in). Until it is closed the clock stands at 9:00:00, the day's mail and meetings wait, and no key or click reaches the game. A day not passed ends the run: retry it from its morning or end (a day lost to the minimum Reputation, §1, cannot be ended this way).
 - **Leave Work:** every world's desktop has it, grayed with a short reason (hover or tap) while
   it cannot be used. When the objectives are met (and `goHome.tasks` finished) the app lists
-  what would be missed and ends the day at 17:00 as usual.
+  what would be missed and ends the day at 17:00 as usual. A day with `goHome.auto` ends this way by
+  itself, once the player has closed what was open; on the last day the week ends with it.
 - **Endings:** on passing the last day, the first matching headline and every matching line show on
   the scorecard. Conditions: a reputation answer chosen (whatever the roll), a task, an epic,
   Reputation, week PP, social capital.

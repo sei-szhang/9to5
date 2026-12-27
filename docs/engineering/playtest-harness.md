@@ -7,7 +7,7 @@ Two checks play the game beyond unit tests. Neither changes game behavior.
 `Playtest` plays a Work Week world the way a person would, with no rendering and no DOM. It
 runs the real `Simulation` (movement, collision, doors, stairs and elevators), the real
 `WorkWeekRun` (mail, offers, tasks, NPCs) and the real `Discovery`, with the Play screen's
-reach rules (talk within 1.8 m, use the computer within 1.8 m) and its notifications. It is
+reach rules (talk within 1.8 m, use the starting point within 1.8 m) and its notifications. It is
 deterministic for a seed (default 7), so a script always gives the same result.
 
 ```ts
@@ -19,7 +19,7 @@ const g = new Playtest(demoWorld(), { seed: 7 }); // one fresh playthrough per t
 
 | Group | Calls |
 | --- | --- |
-| Time | `step(n)` (30 steps = 1 s), `wait(gameMinutes)`, `skipTo(day, minute)` (0 = Monday, 540 = 09:00), `nextDay()` (back at the start computer, 09:00) |
+| Time | `step(n)` (30 steps = 1 s), `wait(gameMinutes)`, `skipTo(day, minute)` (0 = Monday, 540 = 09:00), `nextDay()` (back at the starting point, 09:00) |
 | Day end | `endDay()` (runs to 17:00, holds with the scorecard up and saves the day as Play does), `scorecard()` (its rows), `nextDay()` (refused after Friday), `resume(save)` (go back to a morning snapshot, as the Saves tab does), `aiReply()`; pass `progress: runProgress(…)` to keep scores in a `MemoryStorage`; see `test/e2e/full-week.test.ts` |
 | Walking | `walkTo(floorId, point)` (any floor, takes stairs and elevators), `walkToRoom(floorId, roomId)`, `walkToComputer()`, `walkToNpc(id)`; each returns true on arrival |
 | Interacting | `canTalkTo(id)`, `talkTo(id)` (NPC panel data, only within reach), `canUseComputer()`, `useComputer()` (Inbox, only within reach) |
@@ -30,7 +30,7 @@ const g = new Playtest(demoWorld(), { seed: 7 }); // one fresh playthrough per t
 | Access | `interact(connectorId)` (use stairs or an elevator), `chooseFloor(floorId)`, `notices` (refusals and other notices), `lockMarkers(floorId)` (padlocks on the maps), `access` on `g.run`; see `test/e2e/access-preset.test.ts` |
 | Map popups | `mapSources(floorId)` for `mapPoiAt` and `mapInfo` ; run a popup command with `walkTo(command.floorId, command.target)`; see `test/e2e/map-popups.test.ts`. Usable items have their own symbol  and overhead mark ; see `test/e2e/usable-items.test.ts` |
 | Meetings | `calendar(day?)` (known meetings with status, state, room, task count), `teleportToMeeting(id)` (the Calendar's teleport: undefined on success, else the refusal text); on `g.run`: `meetings`, `respondToInvitation`, `statusOf`, `onMeetingStatus`, `meetingTasks`, `setAttendance`; see `test/e2e/meetings-calendar.test.ts`. Joining : `joinPrompt`, `joinMeeting()`, `declineMeeting()`, `finishMeetingStep(id)`, `leaveMeeting(id)`, with `g.run.meetingView` / `answerMeetingPrompt` / `nextMeetingStep`; see `test/e2e/meeting-flow.test.ts` |
-| Escape hatches | `g.sim` (the simulation), `g.run`, `g.discovery`, `g.scene` (NPC spots, start computer) |
+| Escape hatches | `g.sim` (the simulation), `g.run`, `g.discovery`, `g.scene` (NPC spots, starting point) |
 
 Tests live in `test/e2e/` and run with the unit tests (`npm test`, CI). The Full World Test script
 is `test/e2e/full-world-test.test.ts`, and the whole week, Monday to Friday with a page reload, is `test/e2e/full-week.test.ts`. Real floor plans never go in tests; use synthetic worlds.

@@ -780,3 +780,36 @@ Where the design left something open, or did not say:
 found sounds to the list": the AI prompts are built from the full list without saving it, and the
 button adds the clips whose files are in `lib/audio/`. The web build's songs, downloaded when
 needed, count as there when a built-in world is loaded.
+
+## D-1860: the main menu on short windows
+
+So that the floating music player covers none of the menu, the menu closes up when the window is
+688 px high or lower, and at 576 px or lower the player sits in the page under it, as on phones.
+
+## D-1920: choices made building the interaction panel
+
+- The word limit asked for is a speech box about three lines high that scrolls, not a cut.
+- On screens 30rem high or lower, a full-height game hides the strip; Abandon stays in its window.
+- Not built: moving the camera or turning the person toward the player (the panel does not cover
+  them), and a panel for meetings.
+- The pin is not saved; a new run starts unpinned.
+
+## D-1980: A backfired work talk sounds like a miss
+
+A work talk that had Reputation at stake and backfired plays the `minigame-miss` cue in place of
+`points`, though it still pays its EP. Asked by the human.
+
+## D-2010: Copying a world reads and writes its files at once
+
+- A world copied, saved or moved into the connected `content/user/` folder has its files written
+  together instead of one after another, and the folder is read the same way.
+- After a write, only the world written is read again, so the time no longer grows with the number
+  of worlds in the folder.
+- In a browser without a connected folder the copy was already fast (under 0.1 s for a test world).
+  The number of built-in test worlds does not enter into a copy.
+
+## D-2040: "Starting point" is the neutral word
+
+The spec and pages about the game in general (the Help! pages in the main menu's Manual included)
+say "starting point", as the story worlds' design does. It is not the blueprint's "start points".
+In play, the Help! pages use the world's own word. Code keeps its names (`station`, `computer`).

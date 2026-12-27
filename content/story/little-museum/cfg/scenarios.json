@@ -271,7 +271,7 @@
       },
       {
        "kind": "reputation",
-       "min": 52
+       "min": 50
       },
       {
        "kind": "social",
@@ -562,7 +562,7 @@
       },
       {
        "kind": "reputation",
-       "min": 56
+       "min": 54
       },
       {
        "kind": "social",

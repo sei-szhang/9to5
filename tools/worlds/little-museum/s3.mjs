@@ -524,7 +524,7 @@ export const S3 = {
     {
       goals: [
         { kind: "pp", min: 30 },
-        { kind: "reputation", min: 56 },
+        { kind: "reputation", min: 54 },
         { kind: "social", axis: "vibe", min: 15 },
         { kind: "task", taskId: "s-give" },
       ],

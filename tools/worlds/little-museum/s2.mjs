@@ -277,7 +277,7 @@ export const S2 = {
     {
       goals: [
         { kind: "pp", min: 30 },
-        { kind: "reputation", min: 52 },
+        { kind: "reputation", min: 50 },
         { kind: "social", axis: "rules", min: 12 },
       ],
       pick: 2,

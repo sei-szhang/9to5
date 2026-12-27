@@ -150,13 +150,14 @@ export async function writeWorldFiles(
   texts: ReadonlyMap<string, string>,
   binaries: ReadonlyMap<string, Uint8Array> = new Map(),
 ): Promise<void> {
-  const dirs = new Map([["", await root.getDirectoryHandle(name, { create: true })]]);
+  const top = await root.getDirectoryHandle(name, { create: true });
+  const dirs = new Map<string, DirEntry>();
   const writes: { dir: DirEntry; file: string; data: string | Uint8Array }[] = [];
   for (const [path, data] of [...texts, ...binaries]) {
     if (!safePath(path)) continue;
     const parts = path.split("/");
     let at = "";
-    let dir = dirs.get(at) as DirEntry;
+    let dir = top;
     for (const part of parts.slice(0, -1)) {
       at = `${at}${part}/`;
       dir = dirs.get(at) ?? (await dir.getDirectoryHandle(part, { create: true }));

@@ -653,7 +653,7 @@ try {
     .click();
   await page.getByRole("tab", { name: "Blueprint" }).waitFor({ timeout: TIMEOUT });
   // Tabs with a previewer say so, and the header says what kind of world this is (SCR-1311).
-  await page.getByTestId("world-kind").getByText("Test world").waitFor({ timeout: TIMEOUT });
+  await page.getByTestId("world-kind").getByText("Tutorial world").waitFor({ timeout: TIMEOUT });
   await page
     .locator('[role="tab"][title^="Has a previewer"]')
     .first()

@@ -614,33 +614,14 @@ export function TaskListPanel(props: {
   );
 }
 
-/**
- * Advances the run with the clock; raises a mail notification per delivered batch and a reward
- * notification for every task completed (WW1.1 playtest 19, 21).
- */
-function useNotifications(
+/** Says once a day that leaving work early is now possible (SCR-571). */
+function useLeaveNotice(
   run: WorkWeekRun,
-  hud: HudState | undefined,
-  notify: WorkWeekNotify,
-  showMeeting: (id: string) => void,
-  /** A start popup is up: the day's mail and meetings wait for it to close (SCR-1500). */
-  hold: boolean,
+  day: number | undefined,
+  send: { readonly current: WorkWeekNotify },
 ): void {
-  const send = useRef(notify);
-  send.current = notify;
-  // Says once a day that leaving work early is now possible (SCR-571).
   const told = useRef<number | undefined>(undefined);
   const canLeave = run.goHome()?.ready === true;
-  const show = useRef(showMeeting);
-  show.current = showMeeting;
-  const day = hud?.clock?.day;
-  const minute = hud?.clock?.minute;
-  useEffect(() => {
-    if (hold || day === undefined || minute === undefined) return;
-    const fresh = run.advance(day, minute);
-    if (fresh.length === 0) return;
-    send.current("mail", `New mail: ${fresh.map((m) => m.subject).join(", ")}`);
-  }, [day, minute, hold]);
   useEffect(() => {
     // Forgotten whenever it stops being true, so a reloaded day says it again.
     if (!canLeave) told.current = undefined;
@@ -655,6 +636,33 @@ function useNotifications(
         : "You're done for today. You can leave work early from your computer.",
     );
   }, [canLeave, day]);
+}
+
+/**
+ * Advances the run with the clock; raises a mail notification per delivered batch and a reward
+ * notification for every task completed (WW1.1 playtest 19, 21).
+ */
+function useNotifications(
+  run: WorkWeekRun,
+  hud: HudState | undefined,
+  notify: WorkWeekNotify,
+  showMeeting: (id: string) => void,
+  /** A start popup is up: the day's mail and meetings wait for it to close (SCR-1500). */
+  hold: boolean,
+): void {
+  const send = useRef(notify);
+  send.current = notify;
+  const show = useRef(showMeeting);
+  show.current = showMeeting;
+  const day = hud?.clock?.day;
+  const minute = hud?.clock?.minute;
+  useEffect(() => {
+    if (hold || day === undefined || minute === undefined) return;
+    const fresh = run.advance(day, minute);
+    if (fresh.length === 0) return;
+    send.current("mail", `New mail: ${fresh.map((m) => m.subject).join(", ")}`);
+  }, [day, minute, hold]);
+  useLeaveNotice(run, hud?.clock?.day, send);
   useEffect(() => {
     const offs = [
       run.onCheckIn((report) => {

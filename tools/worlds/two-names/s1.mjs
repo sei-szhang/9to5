@@ -66,6 +66,28 @@ export const S1 = {
     },
   ],
   endings: {
+    farewells: {
+      "k-larkin-odunsi": [
+        "larkin",
+        "{first}! Come and see the napkin. Framed! I have never had a napkin framed before.",
+        "I will be gracious about going first. I have been practicing all afternoon. Go home, you have earned it.",
+      ],
+      "k-odunsi-larkin": [
+        "odunsi",
+        "The plate is ordered, {first}, and the order is filed in three places.",
+        "I did not expect to enjoy this week. Please do not write that down. I already have.",
+      ],
+      "k-common-ground": [
+        "juniper",
+        "Both partners are telling people it was their idea. I am going to let them.",
+        "I saved you the last of the soup. Nobody ate alone today, and that was partly you.",
+      ],
+      "k-two-names": [
+        "ambrose",
+        "I have put fresh tape on the paper sign. I expect it to see out the month.",
+        "Two mergers, {first}, and the names are always last. You did fine. Take a pencil for the road.",
+      ],
+    },
     promptId: "name-meeting-opinion",
     headlines: [
       [

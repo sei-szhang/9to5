@@ -1000,3 +1000,20 @@ name its new tracks in its `world.mjs`.
 ## D-2160: Skyport Nine stair rooms and passages
 
 Stair rooms and bent passages are typed `lobby`: a `stair` room lays treads over the connector, and a diagonal `corridor` makes the game enlarge the plan. Social goals are set from the lowest values over 25 seeds, below the design table.
+
+## D-2180: World songs are written as code
+
+- `tools/music/songs/<world>.mjs` holds each song: the picked sample clip as its opening, then more
+  sections after the shape in the world's music prompt, about 90 seconds, wrapping round as a loop.
+  The instruments moved from `tools/make-music.mjs` to `tools/music/synth.mjs`, shared with it.
+- `node tools/make-world-music.mjs` writes 80 kbps MP3s at -18 LUFS into each world's `lib/audio/`.
+- They are world clips, not built-in ones, so the main menu's track list does not change.
+
+## D-2190: How the editor's audio player steps through sounds
+
+- Date: 2026-12-27.
+- Music goes on to the next track of the list shown; an effect or a greeting plays once, so that
+  one press does not play sixty sounds.
+- Repeat, shuffle and volume belong to the editor's player and are not saved in Settings, so
+  listening there does not change how the menus sound.
+- The position slider and volume are native range inputs, which work with a keyboard and by touch.

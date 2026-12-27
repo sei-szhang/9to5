@@ -156,7 +156,6 @@ with how and when each opens; the points per day; the ending.
 - **A story world has its own song**: written in `tools/music/songs/<name>.mjs`, made by
   `node tools/make-world-music.mjs <name>` into `lib/audio/`, and named in `world.music`. The
   builder keeps `lib/audio/` and writes the audio bank.
-
 - **Write thoughts in the world of the world.** In a toy company a bad day is a loose spring, not a
   bad day. Fill every mark, make lines stronger toward the ends, and give the marks players reach most
   (Reputation 40 and 60, capitals 10 and 25) more than one line.
@@ -244,6 +243,8 @@ with how and when each opens; the points per day; the ending.
 - **Build it from what the player did:** a headline from the big choice, a line for each finished path,
   and one for a high Reputation.
 - **There is always a headline,** also for a player who skipped the choice.
+- **Someone says goodbye.** Give every headline a `farewell`: the person that ending touches most,
+  two or three short lines in their own voice, about what happened.
 - **Close with the theme** of the first day.
 
 ## Measure how hard it is
@@ -361,7 +362,7 @@ This needs the 9to5 source repository.
 1. Copy `tools/worlds/two-names/` to the new world's name. `world.mjs` holds the building,
    furniture, pictures and collectibles, `people.mjs` the people, their lines and the characters,
    `s1.mjs` to `s3.mjs` one scenario each, `models.mjs` the world's own models and `art.mjs` its
-   pictures.
+   pictures, drawn with `tools/worlds/studio.mjs` in the world's own style (D-2250).
 2. Write the day table first, as data: each task once, with its giver or its mail. The builder
    writes the offers, gives everyone without one a work talk, and stops at two offers for one
    person on a day.

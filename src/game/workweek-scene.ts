@@ -98,7 +98,7 @@ export function pickStart(world: World, seed: number): PlacedFurnishing | undefi
 function assetKeyOf(def: PlacedFurnishing["def"]): string | undefined {
   if (def.assetPath !== undefined) return def.assetPath;
   return def.modelKey !== undefined && builtinProp(def.modelKey)
-    ? builtinAssetKey(def.modelKey)
+    ? builtinAssetKey(def.modelKey, def.tint)
     : undefined;
 }
 
@@ -109,8 +109,10 @@ function withBuiltins(
 ): ReadonlyMap<string, ArrayBuffer> {
   const out = new Map(assets);
   for (const { def } of world.office.furnishings) {
-    const glb = def.assetPath === undefined ? builtinProp(def.modelKey) : undefined;
-    if (glb && def.modelKey !== undefined) out.set(builtinAssetKey(def.modelKey), glb);
+    const key = def.assetPath === undefined ? assetKeyOf(def) : undefined;
+    if (key === undefined || out.has(key)) continue;
+    const glb = builtinProp(def.modelKey, def.tint);
+    if (glb) out.set(key, glb);
   }
   return out;
 }

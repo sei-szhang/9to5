@@ -13,6 +13,13 @@
    "text": "You kept a pad free. When a late flight needed it, it was there, lit and waiting.",
    "epMultiplier": 2,
    "ppMultiplier": 2,
+   "farewell": {
+    "personId": "ora",
+    "lines": [
+     "Last flight down. Pad three, lit and waiting. Board clear.",
+     "Board's clear, so I can say it. That was good work, {first}. Go and see the lanterns."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -30,6 +37,13 @@
    "text": "You sold every pad. The boards were full all night and the last flight landed on a prayer and Zip.",
    "epMultiplier": 1.8,
    "ppMultiplier": 2.2,
+   "farewell": {
+    "personId": "zip",
+    "lines": [
+     "Landed her on a prayer and fumes and, uh, mostly the prayer.",
+     "Every pad sold, you maniac. She's fine, I'm fine. Buy me noodles sometime."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -46,7 +60,14 @@
    "title": "Delayed",
    "text": "The week ended with a polite announcement about patience.",
    "epMultiplier": 1,
-   "ppMultiplier": 1
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "lumi",
+    "lines": [
+     "Everyone's in the lounge and the announcer has said patience forty times.",
+     "Somebody has to look after you too. Sit, have something warm, then home."
+    ]
+   }
   },
   {
    "id": "l-happy",
@@ -57,6 +78,13 @@
    "text": "Cello, dress and robot, each in turn. The wedding had music and a very small ring bearer.",
    "epMultiplier": 2.2,
    "ppMultiplier": 2,
+   "farewell": {
+    "personId": "bo",
+    "lines": [
+     "Cello, dress, tiny robot! Three for three! Count the team: all here, Shiny!",
+     "Heard the robot's kid squeal from the belt. You did that. Go on, clock off."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -74,6 +102,13 @@
    "text": "The dress went first. It was a lovely wedding. The cello arrived during the vows and joined in.",
    "epMultiplier": 1.8,
    "ppMultiplier": 1.8,
+   "farewell": {
+    "personId": "yarrow",
+    "lines": [
+     "I have flown from here since the first week, and never before with a cello at the vows.",
+     "The bride got her dress. The rest became a story. Gate two, dear. Mind how you go."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -90,7 +125,14 @@
    "title": "Still in Transit",
    "text": "Somewhere over the harbor, a cello is having its own holiday.",
    "epMultiplier": 1,
-   "ppMultiplier": 1
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "bo",
+    "lines": [
+     "Cello's still out there, Shiny. Seeing the world. Lucky thing.",
+     "We'll get it. I've got its tag on my wall. You did your shift, now scram."
+    ]
+   }
   },
   {
    "id": "m-no-word",
@@ -101,6 +143,13 @@
    "text": "The mayor was gone before anybody knew which gate. The sister city cried. The reporters ate your snacks.",
    "epMultiplier": 2.2,
    "ppMultiplier": 2,
+   "farewell": {
+    "personId": "vesper",
+    "lines": [
+     "The mayor boarded at a gate I will not name, even now.",
+     "A quiet queue of one. I have never enjoyed one more. Thank you, {first}, and safe home."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -118,6 +167,13 @@
    "text": "You let them see one wave from the pier. It made the front of the second page, and everyone was pleased.",
    "epMultiplier": 2,
    "ppMultiplier": 2.2,
+   "farewell": {
+    "personId": "sable",
+    "lines": [
+     "One wave, from the pier. The reporters think they earned it. Lovely.",
+     "Everybody got something and nobody got everything. I am writing you down as a favor owed."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -134,7 +190,14 @@
    "title": "Front Page",
    "text": "The headline was GATE REVEALED, above a photo of the wrong one.",
    "epMultiplier": 1,
-   "ppMultiplier": 1
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "tally",
+    "lines": [
+     "The headline says GATE REVEALED. It reveals the wrong gate. I have checked section four.",
+     "So nothing secret was disclosed. Technically a clean manifest. Do go home, {first}."
+    ]
+   }
   }
  ],
  "lines": [

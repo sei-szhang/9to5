@@ -201,6 +201,8 @@ A language model is optional, for chat and **AI Chat**. Enter your server and ke
 The key goes only to that server, and is remembered only if you tick **Remember key on this
 device**, which saves it unencrypted.
 
+**About** has a **Credits** button for who made the game and its music.
+
 ## Troubleshooting
 
 | Problem                         | What to do                                                           |

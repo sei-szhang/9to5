@@ -5,9 +5,9 @@
  *
  *   node tools/build-world.mjs two-names
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { between, polyOf, wallsOf } from "./geometry.mjs";
-import { glb, linear } from "./glb.mjs";
+import { glb } from "./glb.mjs";
 
 /** PP each kind of work pays (docs/world-designs/story/story-worlds.md). */
 const PP = { talk: 4, fetch: 6, quiz: 8, game: 10, meeting: 12 };
@@ -128,29 +128,6 @@ function chained(chain, s) {
   return after;
 }
 
-/**
- * A model borrowed from Topple, with a part of the world's own wood mixed into every color, so the
- * shared desks and chairs belong where they stand.
- */
-function tinted(file, tint) {
-  const bytes = readFileSync(file);
-  if (!tint) return bytes;
-  const length = bytes.readUInt32LE(12);
-  const json = JSON.parse(bytes.subarray(20, 20 + length).toString("utf8"));
-  const mix = linear(tint);
-  for (const m of json.materials) {
-    const c = m.pbrMetallicRoughness.baseColorFactor;
-    for (let i = 0; i < 3; i += 1) c[i] = Number((c[i] * 0.5 + mix[i] * 0.5).toFixed(5));
-  }
-  let text = Buffer.from(JSON.stringify(json), "utf8");
-  text = Buffer.concat([text, Buffer.alloc((4 - (text.length % 4)) % 4, " ")]);
-  const rest = bytes.subarray(20 + length);
-  const head = Buffer.from(bytes.subarray(0, 20));
-  head.writeUInt32LE(20 + text.length + rest.length, 8);
-  head.writeUInt32LE(text.length, 12);
-  return Buffer.concat([head, text, rest]);
-}
-
 /** Meters from a room's top left corner to plan coordinates. */
 function place(world, room, [dx, dy]) {
   const r = world.floor.rooms.find((x) => x.id === room);
@@ -201,15 +178,12 @@ export function buildWorld(name, world) {
   write("bp/blueprint.json", world.blueprint ?? blueprint(world));
   const spot = spots(world);
 
-  // Furnishings: copied and drawn models, then placements.
+  // Furnishings: base library and drawn models, then placements.
   const definitions = world.furnishings.map(({ copy, model, ...def }) => {
     if (copy) {
-      const source = new URL(
-        `../../content/story/topple-and-co/lib/assets/${copy}.glb`,
-        import.meta.url,
-      );
-      writeFileSync(new URL(`lib/assets/${def.id}.glb`, out), tinted(source, world.tint));
-      def.assetPath = `assets/${def.id}.glb`;
+      // The base library's model, in the world's own tint (SCR-2200).
+      def.modelKey = `base-${copy === "toy-crates" ? "crates" : copy}`;
+      if (world.tint) def.tint = world.tint;
     } else if (model) {
       writeFileSync(new URL(`lib/assets/${def.id}.glb`, out), glb(def.id, model().tris));
       def.assetPath = `assets/${def.id}.glb`;
@@ -668,6 +642,12 @@ export function buildWorld(name, world) {
     })),
   });
 
+  const farewellOf = (s, hid) => {
+    const said = s.endings.farewells[hid];
+    if (!said) throw new Error(`${s.id}: the ending ${hid} has no farewell`);
+    const [personId, ...lines] = said;
+    return { personId, lines };
+  };
   write("cfg/endings.json", {
     ...head("endings", "Endings"),
     headlines: [
@@ -679,6 +659,7 @@ export function buildWorld(name, world) {
           text,
           epMultiplier: epM,
           ppMultiplier: ppM,
+          farewell: farewellOf(s, hid),
           ...(choice
             ? { when: [{ kind: "choice", promptId: s.endings.promptId, choiceId: choice }] }
             : {}),

@@ -106,6 +106,23 @@ export const S1 = {
     ),
   ],
   endings: {
+    farewells: {
+      "f-home": [
+        "ora",
+        "Last flight down. Pad three, lit and waiting. Board clear.",
+        "Board's clear, so I can say it. That was good work, {first}. Go and see the lanterns.",
+      ],
+      "f-full": [
+        "zip",
+        "Landed her on a prayer and fumes and, uh, mostly the prayer.",
+        "Every pad sold, you maniac. She's fine, I'm fine. Buy me noodles sometime.",
+      ],
+      "f-delayed": [
+        "lumi",
+        "Everyone's in the lounge and the announcer has said patience forty times.",
+        "Somebody has to look after you too. Sit, have something warm, then home.",
+      ],
+    },
     promptId: "city-link-opinion",
     headlines: [
       [

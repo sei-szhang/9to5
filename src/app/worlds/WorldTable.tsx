@@ -1,6 +1,7 @@
 import type { JSX } from "preact";
 import "./worlds.css";
 import type { CountGroup, WorldSource, WorldSummary } from "./analyze";
+import { playedText } from "./progress";
 
 /** Labels of the world sources. */
 export const SOURCE_LABEL: Readonly<Record<WorldSource, string>> = {
@@ -39,6 +40,8 @@ export function WorldTable(props: {
   readonly selectedId?: string | undefined;
   /** A small mark shown beside the world name (the New and Updated icons). */
   readonly badge?: (row: WorldSummary) => JSX.Element | null;
+  /** Real time played per world, in milliseconds, for the lobby's Played column. */
+  readonly played?: ReadonlyMap<string, number> | undefined;
   /** Ids of the collectibles found per world, for the lobby's Collectibles column. */
   readonly found?: ReadonlyMap<string, readonly string[] | undefined> | undefined;
   readonly caption?: string;
@@ -55,6 +58,7 @@ export function WorldTable(props: {
           <tr>
             <th scope="col">World</th>
             {parts ? <PartHeads storage={storage} /> : null}
+            {lobby ? <NumHead>Played</NumHead> : null}
             {lobby ? <NumHead>Collectibles</NumHead> : null}
             <LastHeads lobby={lobby !== undefined} />
           </tr>
@@ -68,6 +72,11 @@ export function WorldTable(props: {
                 {row.description ? <span class="scn-table__desc">{row.description}</span> : null}
               </th>
               {parts ? <PartCells row={row} storage={storage} named={!lobby} /> : null}
+              {lobby ? (
+                <td class="scn-table__num scn-num" data-label="Played">
+                  {playedText(props.played?.get(row.id) ?? 0)}
+                </td>
+              ) : null}
               {lobby ? <FoundCell row={row} found={props.found?.get(row.id)} /> : null}
               {lobby ? (
                 lobby(row)

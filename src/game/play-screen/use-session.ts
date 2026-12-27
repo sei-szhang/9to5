@@ -157,6 +157,7 @@ function assistScreen(
   const meeting = isMeetingModal(ww.modal);
   return {
     dayEnd: recap.dayEnd !== undefined,
+    farewell: recap.farewell !== undefined,
     busy:
       held ||
       o.paused ||

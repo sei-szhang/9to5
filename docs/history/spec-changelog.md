@@ -5,6 +5,25 @@ tables at the end of each version list every commit, oldest first. Behavior deta
 in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 [decisions-log.md](decisions-log.md) (D).
 
+## 2.6 (2026-12-27)
+
+The documents brought up to date with the new music and credits.
+
+### Changes since 2.5
+
+- Each story world plays its own song (`08da526`; SCR-2140).
+- The World Editor's audio preview is a media player (`c357ce3`; SCR-2150).
+- About has a Credits button with scrolling credits (`0208840`; SCR-2160).
+
+### Commits after 2.5
+
+| Commit | Date | PR | Change | Log entries |
+|---|---|---|---|---|
+| f8e76f2 | 2026-12-27 | #424 | Docs: bring the documents up to date with the eight story worlds (2.5) |  |
+| 1afe1ab | 2026-12-27 | #425 | Give each story world its own song | SCR-2140, D-2180 |
+| a0e08c3 | 2026-12-27 | #426 | The audio preview is a media player | SCR-2150, D-2190 |
+| 22a1df7 | 2026-12-27 | #427 | Scrolling video game credits in About | SCR-2160 |
+
 ## 2.5 (2026-12-27)
 
 The documents brought up to date with the eight story worlds.

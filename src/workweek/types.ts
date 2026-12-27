@@ -211,6 +211,8 @@ export interface FurnishingDefinition {
   readonly solid: boolean;
   readonly color?: string;
   readonly modelKey?: string;
+  /** A color mixed into every color of a base library model (SCR-2200). */
+  readonly tint?: string;
   readonly assetPath?: string;
   readonly interactionOffsetM?: Pt;
 }
@@ -414,6 +416,11 @@ export interface EndingsConfig {
     readonly text?: string;
     readonly when?: readonly EndingCondition[];
     readonly scenarios?: readonly string[];
+    /** The goodbye chat that opens before the results (SCR-2220). */
+    readonly farewell?: {
+      readonly personId: string;
+      readonly lines: readonly string[];
+    };
     /** The week's EP and PP are multiplied by these when this ending is reached (SCR-1510). */
     readonly epMultiplier?: number;
     readonly ppMultiplier?: number;

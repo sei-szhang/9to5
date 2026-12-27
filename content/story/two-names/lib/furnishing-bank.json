@@ -129,7 +129,8 @@
     0,
     0.74
    ],
-   "assetPath": "assets/bookcase.glb"
+   "modelKey": "base-bookcase",
+   "tint": "#d9c49a"
   },
   {
    "id": "wall-cabinet",
@@ -144,7 +145,8 @@
     0,
     0.8600000000000001
    ],
-   "assetPath": "assets/wall-cabinet.glb"
+   "modelKey": "base-wall-cabinet",
+   "tint": "#d9c49a"
   },
   {
    "id": "desk",
@@ -159,7 +161,8 @@
     0,
     0.9500000000000001
    ],
-   "assetPath": "assets/desk.glb"
+   "modelKey": "base-desk",
+   "tint": "#d9c49a"
   },
   {
    "id": "drawing-table",
@@ -174,7 +177,8 @@
     0,
     0.9925
    ],
-   "assetPath": "assets/drawing-table.glb"
+   "modelKey": "base-drawing-table",
+   "tint": "#d9c49a"
   },
   {
    "id": "meeting-table",
@@ -189,7 +193,8 @@
     0,
     1.1
    ],
-   "assetPath": "assets/meeting-table.glb"
+   "modelKey": "base-conference-table",
+   "tint": "#d9c49a"
   },
   {
    "id": "chair",
@@ -200,7 +205,8 @@
     0.54
    ],
    "solid": false,
-   "assetPath": "assets/chair.glb"
+   "modelKey": "base-chair",
+   "tint": "#d9c49a"
   },
   {
    "id": "copier",
@@ -215,7 +221,8 @@
     0,
     0.9
    ],
-   "assetPath": "assets/copier.glb"
+   "modelKey": "base-copier",
+   "tint": "#d9c49a"
   },
   {
    "id": "sofa",
@@ -230,7 +237,8 @@
     0,
     0.98
    ],
-   "assetPath": "assets/sofa.glb"
+   "modelKey": "base-sofa",
+   "tint": "#d9c49a"
   },
   {
    "id": "bench",
@@ -245,7 +253,8 @@
     0,
     0.8250000000000001
    ],
-   "assetPath": "assets/bench.glb"
+   "modelKey": "base-bench",
+   "tint": "#d9c49a"
   },
   {
    "id": "planter",
@@ -256,7 +265,8 @@
     0.45
    ],
    "solid": true,
-   "assetPath": "assets/planter.glb"
+   "modelKey": "base-planter",
+   "tint": "#d9c49a"
   },
   {
    "id": "fridge",
@@ -271,7 +281,8 @@
     0,
     0.92
    ],
-   "assetPath": "assets/fridge.glb"
+   "modelKey": "base-refrigerator",
+   "tint": "#d9c49a"
   },
   {
    "id": "fountain",
@@ -286,7 +297,8 @@
     0,
     0.8200000000000001
    ],
-   "assetPath": "assets/fountain.glb"
+   "modelKey": "base-water-fountain",
+   "tint": "#d9c49a"
   },
   {
    "id": "workbench",
@@ -301,7 +313,8 @@
     0,
     1
    ],
-   "assetPath": "assets/workbench.glb"
+   "modelKey": "base-workbench",
+   "tint": "#d9c49a"
   },
   {
    "id": "sticky-wall",

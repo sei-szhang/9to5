@@ -65,9 +65,10 @@ still names cannot be deleted.
   missing one cannot be saved or played.
 - The Library's **Minigames** tab has a tab for every game, with the built-in levels and the
   world's own. **Preview** there plays them with the hint button and **Restart**; nothing is scored.
-- The Library's **Audio** element has a **Preview** that lists music and sounds apart, with each
-  clip's length and size, and plays it, and a **Create from AI** with
-  one prompt per sound file for any audio AI. The Manifest's **Sounds** says where each one plays.
+- The Library's **Audio** element has a **Preview** that works like a media player: one panel lists
+  the world's and the built-in music and sounds, with filters and search, and the other plays them.
+  It also has a **Create from AI** with one prompt per sound file for any audio AI. The Manifest's
+  **Sounds** says where each one plays.
 - Every element has a tab, even one the world has no file for. It opens empty; if you save
   content there, the file is created and added to the world.
 - The Library's **Images** and the Manifest's **Pictures** elements have a **Preview**.

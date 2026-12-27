@@ -33,8 +33,9 @@ describe("files added in empty editor tabs (SCR-471)", () => {
     ]);
     const row = summarizeWorld({ id: "user/solo", source: "user", files });
     const layout = layoutFiles(row, files);
-    expect(layout.library).toHaveLength(11);
-    expect(layout.blanks.size).toBe(Object.keys(SLOTS).length);
+    // No empty puzzle bank: the built-in minigame levels stand in (SCR-2200).
+    expect(layout.library).toHaveLength(10);
+    expect(layout.blanks.size).toBe(Object.keys(SLOTS).length - 1);
   });
 
   it("names a saved config in the scenarios that lack it, and a saved bank in the .world", () => {

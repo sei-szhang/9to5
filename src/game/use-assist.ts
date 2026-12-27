@@ -31,6 +31,8 @@ const PLAN_DELAY_MS = 800;
 export interface AssistScreen {
   /** The day's results are up: only the player moves on. */
   readonly dayEnd: boolean;
+  /** The week's goodbye chat is up; it goes on by itself (SCR-2220). */
+  readonly farewell: boolean;
   /** Something the player opened themselves: auto play waits. */
   readonly busy: boolean;
   /** Closes the popups the game opens by itself (start of day, meeting). */
@@ -114,7 +116,7 @@ function useAutoPlay(
       const now = screen.current;
       if (now.dayEnd) {
         // After the last day there is nothing left to play.
-        if (Math.floor(run.now / 1440) >= run.dayCount - 1) setActive(false);
+        if (!now.farewell && Math.floor(run.now / 1440) >= run.dayCount - 1) setActive(false);
         return;
       }
       // The run is lost (SCR-1450): there is nothing more to play.

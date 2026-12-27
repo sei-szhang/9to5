@@ -1,21 +1,19 @@
-// The pictures of Bitmap Basement, drawn as SVG in big square pixels.
+// The pictures of Bitmap Basement: scenes and sprites on one grid of big square pixels.
+import { paper, star } from "../props.mjs";
+import { makeStudio } from "../studio.mjs";
 
-const INK = "#16121F";
-const PAPER = "#F2EEDF";
-const RED = "#D9534F";
-const BLUE = "#3E6FD8";
-const GREEN = "#4FE08A";
-const YELLOW = "#F0C445";
-const PURPLE = "#7A4FB0";
-const BROWN = "#8A5A36";
-const GREY = "#8F99A6";
+const INK = "#16121f";
+const PAPER = "#f2eedf";
+const RED = "#d9534f";
+const BLUE = "#3e6fd8";
+const GREEN = "#4fe08a";
+const YELLOW = "#f0c445";
+const PURPLE = "#7a4fb0";
+const BROWN = "#8a5a36";
+const GREY = "#8f99a6";
+const NIGHT = "#2a2142";
 
-const svg = (w, h, body) =>
-  `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${String(w)} ${String(h)}' shape-rendering='crispEdges'>${body}</svg>`;
-const rect = (x, y, w, h, fill) =>
-  `<rect x='${String(x)}' y='${String(y)}' width='${String(w)}' height='${String(h)}' fill='${fill}'/>`;
-const text = (x, y, s, size = 16, fill = INK, anchor = "middle") =>
-  `<text x='${String(x)}' y='${String(y)}' font-family='monospace' font-weight='bold' font-size='${String(size)}' fill='${fill}' text-anchor='${anchor}'>${s}</text>`;
+const S = makeStudio("pixel");
 
 const PALETTE = {
   r: RED,
@@ -29,180 +27,262 @@ const PALETTE = {
   w: PAPER,
 };
 
-/** A sprite from rows of letters, one letter a pixel; a dot is empty. */
-const pixels = (rows, size, x0 = 0, y0 = 0) =>
-  rows
-    .flatMap((row, y) =>
-      [...row].map((c, x) =>
-        PALETTE[c] ? rect(x0 + x * size, y0 + y * size, size, size, PALETTE[c]) : "",
-      ),
-    )
-    .join("");
-
-/** A printed sprite on a square of paper. */
-const printed = (rows) => svg(200, 200, rect(10, 10, 180, 180, PAPER) + pixels(rows, 16, 36, 36));
+/** A sprite from rows of letters, one letter a square; a dot is empty. */
+const sprite = (a, rows, size, x0, y0) =>
+  rows.forEach((row, y) =>
+    [...row].forEach((c, x) => {
+      if (PALETTE[c]) a.rect(x0 + x * size, y0 + y * size, size, size, PALETTE[c], { flat: true });
+    }),
+  );
 
 const SPRITES = {
   "first-hero": [
-    "..rrrr..",
-    ".rwwwwr.",
-    ".wkwwkw.",
-    ".wwwwww.",
-    "..bbbb..",
-    ".bbbbbb.",
-    "..b..b..",
-    ".nn..nn.",
+    "...rrrrrr...",
+    "..rrrrrrrr..",
+    "..rwwwwwwr..",
+    ".swkwwwwkws.",
+    "..wwwrrwww..",
+    "..bbbbbbbb..",
+    ".wbbyyyybbw.",
+    ".wbbbbbbbbw.",
+    "...bbbbbb...",
+    "...bb..bb...",
+    "...bb..bb...",
+    "..nnn..nnn..",
   ],
   "square-dragon": [
-    "gg....gg",
-    "gggggggg",
-    "gkggggkg",
-    "gggggggg",
-    "gwwwwwwg",
-    "gggyyggg",
-    "g.gggg.g",
-    "gg....gg",
+    "yg........gy",
+    "gg........gg",
+    "gggggggggggg",
+    "gwkggggggkwg",
+    "gggggggggggg",
+    "gkkkkkkkkkkg",
+    "gwrwrwrwrwrg",
+    "ggggyyyygggg",
+    "rgggyyyygggr",
+    "g.ggyyyygg.g",
+    "..gg....gg..",
+    ".ggg....ggg.",
   ],
   "toothed-key": [
-    ".yyy....",
-    "yy.yy...",
-    "y...y...",
-    "yy.yy...",
-    ".yyy....",
-    "..yyyyyy",
-    "....y.wy",
-    "....y..w",
+    "..yyyy......",
+    ".yy..yy.....",
+    "yy....yy....",
+    "yw....yy....",
+    "yy....yy....",
+    ".yy..yy.....",
+    "..yyyyyy....",
+    "......yyy...",
+    ".......yyyyy",
+    "........yyyw",
+    ".........w.y",
+    "..........w.",
   ],
   "bush-cloud": [
-    "........",
-    "...gg...",
-    ".gggggg.",
-    "gggwgggg",
-    "gwgggggg",
-    "gggggwgg",
-    ".gggggg.",
-    "...nn...",
+    "............",
+    ".....ggg....",
+    "..gggggggg..",
+    ".gggwggggg..",
+    "gggwwgggggg.",
+    "ggggggggwggg",
+    "gwgggggggggg",
+    "ggggggwggggg",
+    ".gggggggggg.",
+    "..ggg..ggg..",
+    ".....nn.....",
+    "....nnnn....",
   ],
   "unused-boss": [
-    "p......p",
-    "pp....pp",
-    ".pppppp.",
-    "prpppprp",
-    "pppppppp",
-    ".pwpwpw.",
-    "..pppp..",
-    ".pp..pp.",
+    "s..........s",
+    "ss........ss",
+    ".pp.pppp.pp.",
+    "..pppppppp..",
+    ".prrppprrpp.",
+    "pppppppppppp",
+    "p.kwkwkwkw.p",
+    "pp.kkkkkk.pp",
+    "ppp.wkwk.ppp",
+    "..pppppppp..",
+    "..pp....pp..",
+    ".yyy....yyy.",
   ],
   "two-frame-cat": [
-    "y....y..",
-    "yy..yy..",
-    "yyyyyy..",
-    "ykyyky..",
-    "yyrryy..",
-    ".yyyy..y",
-    ".y..y.y.",
-    ".y..yy..",
+    "y.....y.....",
+    "yy...yy.....",
+    "yyyyyyy.....",
+    "ygkygky.....",
+    "yyyryyy...yy",
+    "wwwwwww....y",
+    ".yyyyy.....y",
+    ".ynynyyyyyyy",
+    ".yyyyyyyyyy.",
+    ".yy.....yy..",
+    ".y.......y..",
+    "ww......ww..",
   ],
   "debug-skull": [
-    "..wwww..",
-    ".wwwwww.",
-    "wkkwwkkw",
-    "wkkwwkkw",
-    "wwwkkwww",
-    ".wwwwww.",
-    "..wkwk..",
-    "..wkwk..",
+    "...wwwwww...",
+    "..wwwwwwww..",
+    ".wwwwwwwwww.",
+    "wwkkkwwkkkww",
+    "wwkrkwwkrkww",
+    "wwkkkwwkkkww",
+    "wwwwwkkwwwww",
+    ".wwwwkkwwww.",
+    "..wwwwwwww..",
+    "..wkwkwkww..",
+    "..wkwkwkww..",
+    "............",
   ],
   "ending-star": [
-    "...yy...",
-    "...yy...",
-    "yyyyyyyy",
-    ".yyyyyy.",
-    "..yyyy..",
-    ".yyyyyy.",
-    ".yy..yy.",
-    "yy....yy",
+    ".....yy.....",
+    "....ywyy....",
+    "....ywyy....",
+    "yyyyywyyyyyy",
+    ".yywyyyyyyy.",
+    "..yykyykyy..",
+    "...ykyyky...",
+    "...yyyyyy...",
+    "..yyyrryyy..",
+    "..yyy..yyy..",
+    ".yy......yy.",
+    ".y........y.",
   ],
 };
 
-const frame = (w, h, body) =>
-  svg(w, h, rect(0, 0, w, h, INK) + rect(6, 6, w - 12, h - 12, PAPER) + body);
-
-/** The level map, hung upside down: the dead end at the top of level eight is a door. */
-const levelMap = () => {
-  let body = "";
-  const rooms = [
-    [30, 40],
-    [78, 40],
-    [126, 40],
-    [126, 84],
-    [78, 84],
-    [30, 84],
-    [30, 128],
-    [78, 128],
-  ];
-  rooms.forEach(([x, y], i) => {
-    body += rect(x, y, 36, 30, i === 7 ? RED : BLUE);
-    body += `<g transform='rotate(180 ${String(x + 18)} ${String(y + 15)})'>${text(x + 18, y + 21, String(i + 1), 16, PAPER)}</g>`;
+/** A printed sprite on a square of paper. */
+const printed = (id) =>
+  S.picture(200, 200, { frame: "card" }, (a) => {
+    if (id === "debug-skull") a.rect(22, 20, 156, 156, BLUE, { flat: true });
+    sprite(a, SPRITES[id], 12, 28, 26);
   });
-  body += rect(174, 128, 30, 30, GREEN) + rect(114, 140, 60, 6, GREEN);
-  body += `<g transform='rotate(180 189 144)'>${text(189, 150, "?", 18, INK)}</g>`;
-  body += `<g transform='rotate(180 120 20)'>${text(120, 26, "WORLD MAP", 16)}</g>`;
-  return frame(240, 180, body);
-};
 
-const scores = frame(
-  240,
-  180,
-  text(120, 34, "HIGH SCORES", 18, PURPLE) +
-    [
-      ["1  TPE", "99990"],
-      ["2  PAR", "41200"],
-      ["3  HEX", "40960"],
-      ["4  DOT", "00500"],
-    ]
-      .map(
-        ([a, b], i) =>
-          text(40, 68 + i * 28, a, 18, INK, "start") +
-          text(200, 68 + i * 28, b, 18, i ? INK : RED, "end"),
-      )
-      .join(""),
-);
+const sheet = (title, draw, bg = NIGHT, w = 240, h = 180) => S.picture(w, h, { title, bg }, draw);
 
-const memory = () => {
-  let body = text(120, 28, "MEMORY CHART", 16);
-  for (let i = 0; i < 40; i += 1) {
-    const x = 24 + (i % 8) * 24;
-    const y = 40 + Math.floor(i / 8) * 22;
-    body += rect(
-      x,
-      y,
-      22,
-      20,
-      i === 27 ? YELLOW : i === 26 ? RED : [BLUE, GREEN, PURPLE, GREY][Math.floor(i / 10)],
-    );
-  }
-  body += text(120, 166, "RED = MUSIC COUNT  YELLOW = DO NOT", 10);
-  return frame(240, 180, body);
-};
+/** The level map, pinned upside down: the dead end at the top of level eight is a door. */
+const turned = (svg) =>
+  svg.replace(/(<svg[^>]*>)(.*)(<\/svg>)/, "$1<g transform='rotate(180 120 90)'>$2</g>$3");
+const levelMap = () =>
+  turned(
+    sheet("", (a) => {
+      a.text(120, 24, "WORLD MAP", 14, YELLOW);
+      const rooms = [
+        [24, 34],
+        [76, 34],
+        [128, 34],
+        [128, 82],
+        [76, 82],
+        [24, 82],
+        [24, 130],
+        [76, 130],
+      ];
+      for (let i = 0; i + 1 < rooms.length; i += 1) {
+        const [x, y] = rooms[i];
+        const [nx, ny] = rooms[i + 1];
+        a.line(
+          [
+            [x + 20, y + 16],
+            [nx + 20, ny + 16],
+          ],
+          GREY,
+          8,
+        );
+      }
+      rooms.forEach(([x, y], i) => {
+        a.rect(x, y, 40, 32, i === 7 ? RED : BLUE);
+        a.text(x + 20, y + 24, String(i + 1), 16, PAPER);
+      });
+      a.line(
+        [
+          [116, 146],
+          [176, 146],
+        ],
+        GREEN,
+        8,
+      );
+      a.rect(176, 130, 36, 32, GREEN);
+      a.text(194, 154, "?", 16, INK);
+      // Scenery between the rooms: trees, water and a tiny hero at the start.
+      a.blob(
+        [
+          [176, 36],
+          [214, 40],
+          [218, 70],
+          [192, 80],
+          [172, 64],
+        ],
+        "#2f8f6b",
+      );
+      a.blob(
+        [
+          [184, 86],
+          [220, 90],
+          [214, 118],
+          [180, 112],
+        ],
+        "#9ad1f5",
+      );
+      sprite(a, SPRITES["first-hero"], 2, 4, 36);
+    }),
+  );
+
+const scores = sheet("", (a) => {
+  a.rect(18, 12, 204, 156, INK, { flat: true });
+  a.text(120, 36, "HIGH SCORES", 26, YELLOW);
+  [
+    ["1  TPE", "99990"],
+    ["2  PAR", "41200"],
+    ["3  HEX", "40960"],
+    ["4  DOT", "00500"],
+  ].forEach(([name, score], i) => {
+    const y = 66 + i * 24;
+    a.text(48, y, name, 16, i ? PAPER : RED, { anchor: "start" });
+    a.text(200, y, score, 16, i ? GREEN : RED, { anchor: "end" });
+  });
+  star(a, 32, 60, 10, YELLOW);
+  sprite(a, SPRITES["square-dragon"], 2, 24, 140);
+  sprite(a, SPRITES["debug-skull"], 2, 192, 140);
+});
+
+const memory = () =>
+  sheet("", (a) => {
+    a.rect(14, 10, 212, 160, PAPER);
+    a.text(120, 28, "MEMORY CHART", 14, INK);
+    for (let i = 0; i < 40; i += 1) {
+      const color =
+        i === 27 ? YELLOW : i === 26 ? RED : [BLUE, GREEN, PURPLE, GREY][Math.floor(i / 10)];
+      a.rect(24 + (i % 8) * 24, 34 + Math.floor(i / 8) * 20, 22, 18, color);
+    }
+    a.text(120, 148, "RED = MUSIC COUNT", 12, RED);
+    a.text(120, 164, "YELLOW = DO NOT", 12, INK);
+  });
 
 export const IMAGES = [
   {
     id: "logo",
     label: "Bitmap Basement",
-    svg: svg(
-      240,
-      240,
-      rect(0, 0, 240, 240, INK) +
-        pixels(SPRITES["square-dragon"], 16, 56, 40) +
-        text(120, 196, "BITMAP", 30, YELLOW) +
-        text(120, 224, "BASEMENT", 30, GREEN),
-    ),
+    svg: S.picture(240, 240, { frame: "full", bg: INK }, (a) => {
+      for (let i = 0; i < 12; i += 1)
+        for (let j = 0; j < 2; j += 1) a.rect(i * 20, 138 + j * 10, 18, 8, j ? "#4a3a66" : PURPLE);
+      sprite(a, SPRITES["square-dragon"], 8, 72, 40);
+      sprite(a, SPRITES["first-hero"], 4, 16, 90);
+      sprite(a, SPRITES["toothed-key"], 3, 186, 70);
+      for (const [x, y] of [
+        [30, 34],
+        [204, 30],
+        [52, 58],
+      ])
+        star(a, x, y, 8, YELLOW);
+      a.text(120, 190, "BITMAP", 30, YELLOW);
+      a.text(120, 222, "BASEMENT", 30, GREEN);
+    }),
   },
   {
     id: "logo-mark",
     label: "The square dragon, no background",
-    svg: svg(240, 240, pixels(SPRITES["square-dragon"], 26, 16, 16)),
+    svg: S.picture(240, 240, { frame: "bare" }, (a) =>
+      sprite(a, SPRITES["square-dragon"], 18, 12, 12),
+    ),
   },
   { id: "level-map", label: "The level map", svg: levelMap() },
   { id: "high-scores", label: "High scores", svg: scores },
@@ -210,93 +290,237 @@ export const IMAGES = [
   {
     id: "poster-hero",
     label: "The box art, draft",
-    svg: frame(
+    svg: sheet(
+      "SQUARE DRAGON",
+      (a) => {
+        a.rect(10, 10, 160, 206, BLUE, { flat: true });
+        a.dot(136, 44, 22, YELLOW);
+        a.poly(
+          [
+            [10, 180],
+            [50, 100],
+            [92, 180],
+          ],
+          PURPLE,
+        );
+        a.poly(
+          [
+            [60, 180],
+            [120, 86],
+            [170, 180],
+          ],
+          "#4a3a66",
+        );
+        a.rect(10, 180, 160, 36, "#2f8f6b");
+        sprite(a, SPRITES["square-dragon"], 4, 112, 90);
+        sprite(a, SPRITES["first-hero"], 8, 16, 100);
+        a.line(
+          [
+            [108, 156],
+            [128, 116],
+          ],
+          PAPER,
+          4,
+        );
+        for (const [x, y] of [
+          [30, 30],
+          [66, 52],
+          [100, 26],
+        ])
+          star(a, x, y, 6, PAPER);
+      },
+      NIGHT,
       180,
       240,
-      rect(14, 14, 152, 190, BLUE) +
-        pixels(SPRITES["first-hero"], 14, 34, 90) +
-        pixels(SPRITES["square-dragon"], 8, 96, 30) +
-        text(90, 228, "SQUARE DRAGON", 14),
     ),
   },
   {
     id: "rules",
     label: "Factory form 7-B",
-    svg: frame(
+    svg: sheet(
+      "",
+      (a) => {
+        paper(a, 14, 14, 152, 212, PAPER);
+        a.text(90, 38, "FORM 7-B", 28, INK);
+        a.text(90, 66, "TWO COPIES", 14, INK);
+        a.text(90, 90, "SIGN IN BLUE", 12, BLUE);
+        a.text(90, 112, "BY THURSDAY", 12, RED);
+        a.text(90, 134, "17:00", 12, RED);
+        for (const y of [144, 154])
+          a.line(
+            [
+              [26, y],
+              [152, y],
+            ],
+            GREY,
+            2,
+          );
+        a.line(
+          [
+            [34, 172],
+            [46, 160],
+            [54, 176],
+            [66, 162],
+            [78, 170],
+            [96, 166],
+          ],
+          BLUE,
+          3,
+        );
+        a.line(
+          [
+            [26, 182],
+            [110, 182],
+          ],
+          INK,
+          2,
+        );
+        a.dot(132, 190, 22, RED);
+        a.text(132, 196, "OK", 14, PAPER);
+        sprite(a, SPRITES["debug-skull"], 2, 30, 194);
+        a.rect(68, 8, 44, 14, GREY);
+      },
+      NIGHT,
       180,
       240,
-      text(90, 36, "FORM 7-B", 20) +
-        text(90, 66, "TWO COPIES", 14) +
-        text(90, 90, "SIGN IN BLUE", 14, BLUE) +
-        text(90, 114, "BY THURSDAY 17:00", 13, RED) +
-        [140, 158, 176, 194].map((y) => rect(24, y, 132, 4, GREY)).join(""),
     ),
   },
   {
     id: "sixteen",
     label: "Sixteen colors",
-    svg: frame(
-      240,
-      180,
-      text(120, 30, "THE SIXTEEN", 16) +
-        Array.from({ length: 16 }, (_, i) =>
-          rect(
-            28 + (i % 8) * 23,
-            46 + Math.floor(i / 8) * 40,
-            21,
-            34,
-            [
-              INK,
-              PAPER,
-              RED,
-              BLUE,
-              GREEN,
-              YELLOW,
-              PURPLE,
-              BROWN,
-              GREY,
-              "#F29AB2",
-              "#2F8F6B",
-              "#E07B39",
-              "#9AD1F5",
-              "#4A3A66",
-              "#C7D36F",
-              "#5A2F2F",
-            ][i],
-          ),
-        ).join("") +
-        text(120, 150, "NO SEVENTEENTH.  -L", 13, RED),
-    ),
+    svg: sheet("THE SIXTEEN", (a) => {
+      const colors = [
+        INK,
+        PAPER,
+        RED,
+        BLUE,
+        GREEN,
+        YELLOW,
+        PURPLE,
+        BROWN,
+        GREY,
+        "#f29ab2",
+        "#2f8f6b",
+        "#e07b39",
+        "#9ad1f5",
+        "#4a3a66",
+        "#c7d36f",
+        "#5a2f2f",
+      ];
+      a.rect(16, 14, 208, 96, PAPER);
+      colors.forEach((c, i) => {
+        const x = 26 + (i % 8) * 24;
+        const y = 24 + Math.floor(i / 8) * 40;
+        a.rect(x, y + 8, 20, 26, c);
+        a.rect(x + 4, y + 2, 12, 8, GREY);
+      });
+      a.text(120, 134, "NO SEVENTEENTH. -L", 12, RED);
+    }),
   },
   {
     id: "pizza",
     label: "Pizza rota",
-    svg: frame(
-      240,
-      180,
-      text(120, 34, "PIZZA ROTA", 18, RED) +
-        text(120, 68, "MON MARGHERITA", 14) +
-        text(120, 92, "TUE MUSHROOM", 14) +
-        text(120, 116, "WED EVERYTHING", 14) +
-        text(120, 140, "THU YOU DECIDE", 14),
-    ),
+    svg: sheet("PIZZA ROTA", (a) => {
+      paper(a, 10, 14, 182, 130, PAPER);
+      ["MON MARGHERITA", "TUE MUSHROOM", "WED EVERYTHING", "THU YOU DECIDE"].forEach((s, i) => {
+        a.text(16, 40 + i * 30, s, 12, INK, { anchor: "start" });
+        a.line(
+          [
+            [16, 48 + i * 30],
+            [184, 48 + i * 30],
+          ],
+          GREY,
+          2,
+        );
+      });
+      // A slice, still hot.
+      a.poly(
+        [
+          [196, 46],
+          [230, 46],
+          [213, 130],
+        ],
+        YELLOW,
+      );
+      a.poly(
+        [
+          [194, 36],
+          [232, 36],
+          [230, 50],
+          [196, 50],
+        ],
+        "#e07b39",
+      );
+      for (const [x, y] of [
+        [206, 62],
+        [219, 72],
+        [212, 96],
+      ])
+        a.dot(x, y, 7, RED);
+      for (const [x, y] of [
+        [219, 56],
+        [208, 80],
+      ])
+        a.dot(x, y, 4, "#2f8f6b");
+      for (const x of [202, 213, 224])
+        a.line(
+          [
+            [x, 28],
+            [x + 4, 20],
+            [x, 12],
+          ],
+          PAPER,
+          2,
+        );
+    }),
   },
   {
     id: "cables",
     label: "Cable sign",
-    svg: frame(
-      240,
-      180,
-      text(120, 44, "DO NOT PULL", 24, RED) +
-        text(120, 78, "THE GREY ONE", 20) +
-        rect(30, 108, 180, 10, GREY) +
-        rect(30, 130, 180, 10, RED) +
-        rect(30, 152, 180, 10, YELLOW),
-    ),
+    svg: sheet("THE GREY ONE", (a) => {
+      a.rect(16, 14, 208, 40, YELLOW);
+      for (let x = 16; x < 220; x += 24)
+        a.poly(
+          [
+            [x, 14],
+            [x + 10, 14],
+            [x + 2, 24],
+          ],
+          INK,
+          { flat: true },
+        );
+      a.text(120, 46, "DO NOT PULL", 26, INK);
+      a.rect(16, 64, 34, 84, GREY);
+      a.rect(190, 64, 34, 84, GREY);
+      [GREY, RED, YELLOW].forEach((c, i) => {
+        const y = 78 + i * 24;
+        a.curve(
+          [
+            [46, y],
+            [92, y + 22 - i * 16],
+            [148, y - 16 + i * 14],
+            [194, y],
+          ],
+          c,
+          6,
+        );
+        for (const x of [30, 208]) a.dot(x, y, 6, INK);
+      });
+      // A hand reaching, and thinking better of it.
+      a.blob(
+        [
+          [104, 148],
+          [110, 118],
+          [118, 112],
+          [122, 126],
+          [136, 124],
+          [140, 150],
+        ],
+        "#dfa97c",
+      );
+      a.rect(100, 146, 46, 12, BLUE);
+      a.text(168, 148, "!", 28, RED);
+    }),
   },
-  ...Object.entries(SPRITES).map(([id, rows]) => ({
-    id,
-    label: id.replace(/-/g, " "),
-    svg: printed(rows),
-  })),
+  ...Object.keys(SPRITES).map((id) => ({ id, label: id.replace(/-/g, " "), svg: printed(id) })),
 ];

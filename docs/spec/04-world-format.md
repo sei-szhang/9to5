@@ -307,13 +307,15 @@ with `"retryAfterAbandon": true` is offered again after **Abandon** (doc 05).
 
 A `trivia` or `minigame` task with `"placeKey"` (an `objectBindings` key of the setup) is played at
 that object. A scenario's `config.endings` names a `9to5-endings` file:
-`headlines` (`id`, `title`, `text?`, `when?`; the first match is shown, the last has no `when`) and
+`headlines` (`id`, `title`, `text?`, `when?`, `farewell?`; the first match is shown, the last has no
+`when`) and
 `lines` (`id`, `text`, `when?`; every match is shown). `when` lists conditions that must all hold:
 `choice` (`promptId`, `choiceId`), `task` (`taskId`), `epic` (`epicId`), `reputation` or `pp`
 (`min?`, `max?`; PP of the whole week), `social` (`axis`, `min?`, `max?`) and `collection` (`setId`: every
 item of the set found, in this run or an earlier one). The ending shows on the
 last day's scorecard when that day is passed. A headline may set `epMultiplier` and `ppMultiplier`
-(1 to 3, 1 when left out), which apply to the week reaching it (doc 05 §9).
+(1 to 3, 1 when left out), which apply to the week reaching it (doc 05 §9). Its `farewell`
+(`personId` of the people bank, 1 to 6 `lines`) is the goodbye chat said before the scorecard.
 
 ### Objects with games
 
@@ -329,6 +331,12 @@ world carries no file: `game-sudoku` (both sizes), `game-inbox-sort`, `game-cabl
 `game-coffee-run`, `game-spot-the-typo` and `game-calendar-tetris`
 (`tools/make-game-props.mjs`, `src/game/props/`). Any furnishing may hold a game, with or without
 one of these models.
+
+Everyday furniture comes from the **base library** the same way (SCR-2200): `"modelKey":
+"base-<name>"` shows `src/game/props/base/<name>.glb` (the names are in the furnishing bank's
+schema). An optional `tint` (`#rrggbb`) is mixed half and half into the model's colors, so the same
+desk suits different worlds. A world keeps GLB files of its own in `lib/assets/` only for what the
+base library does not have.
 
 ### Collectibles
 

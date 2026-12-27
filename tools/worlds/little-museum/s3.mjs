@@ -61,6 +61,23 @@ export const S3 = {
     },
   ],
   endings: {
+    farewells: {
+      "s-truth": [
+        "bruno",
+        "A very good copy. Nan Ashdown would like that. I mended one of hers once. Lovely glue.",
+        "The truth sits better than a crack you keep turning to the wall. Thank you, {first}.",
+      ],
+      "s-story-kept": [
+        "dov",
+        "The old story stays, then. I have told a few of those on night rounds myself.",
+        "Bruno will come round, or he won't. Mind the third floorboard on your way out.",
+      ],
+      "s-ask": [
+        "gilly",
+        "Everyone is asking about the vase! I have had to make up a whole new tour.",
+        "I tell them what we know and what we don't. You missed the meeting, but I think it turned out rather nicely.",
+      ],
+    },
     promptId: "vase-opinion",
     headlines: [
       [

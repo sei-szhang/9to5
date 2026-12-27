@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { WorldSummary } from "./analyze";
-import { DEFAULT_FILTER, filterRows, rowBadge, worldBadge } from "./badges";
+import { bundledSummaries } from "./bundled";
+import { DEFAULT_FILTER, easiestStoryFirst, filterRows, rowBadge, worldBadge } from "./badges";
 import { emptyProgress, markPlayed, parseProgress, resetPp } from "./progress";
 import { pickRandomPlay } from "../play/random-play";
 
@@ -74,4 +75,14 @@ describe("source filters and Random play", () => {
     }
     expect(pickRandomPlay([])).toBeUndefined();
   });
+});
+
+it("story worlds go from the lowest total difficulty up, others keeping their places", () => {
+  const order = easiestStoryFirst(bundledSummaries());
+  const story = order.filter((r) => r.shelf === "story");
+  expect(story[0]?.name).toBe("Topple & Co.");
+  const totals = story.map((r) => r.difficulty);
+  expect(totals).toEqual([...totals].sort((a, b) => a - b));
+  const others = (rows: typeof order) => rows.map((r) => (r.shelf === "story" ? "story" : r.id));
+  expect(others(order)).toEqual(others(bundledSummaries()));
 });

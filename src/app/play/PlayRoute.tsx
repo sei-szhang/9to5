@@ -45,6 +45,7 @@ import type { AppServices } from "../composition-root";
 import { navGuard } from "../leave-guard";
 import { hrefFor, playCharacterOf, playStartOf, playScenarioOf } from "../router";
 import { loadPlayable } from "./building-catalog";
+import { usePlayedTime } from "./played-time";
 import { runProgress } from "./run-progress";
 import type { TabSpec } from "../../ui";
 import { SettingsForm } from "../settings/SettingsScreen";
@@ -253,6 +254,7 @@ export function PlayRoute(props: {
     void loadState(services, buildingId, seed).then(setState);
   }, [buildingId]);
   const asking = useRunLeaveGuard(services, state.t === "ready" && state.world !== undefined);
+  usePlayedTime(state.t === "ready" ? state.progress?.onPlayed : undefined);
 
   if (state.t === "loading")
     return (

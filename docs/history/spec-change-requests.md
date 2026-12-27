@@ -4181,3 +4181,43 @@ Asked by the human on 2026-12-27. No format or rule change; only content and the
 ## SCR-2120: Skyport Nine built
 
 The eighth story world, from its approved design, with these differences: angled floors, a Monday meeting in each scenario, a late courier each day so that 100 % Completion needs perks, meeting times of 11:00 or later, goals retuned from simulated play, and no hint cooldown of its own. As the variety rules ask, Friday has a second bonus (one whole story cleared) and all furniture is the world's own models.
+
+## SCR-2140: Each story world ships its own song
+
+- Date / milestone: 2026-12-27.
+- Status: implemented-pending-spec
+- Spec sections affected: none of the formats; the story world designs' music.
+- Change: each story world plays its own song from its audio bank instead of a built-in menu track.
+  Topple & Co. keeps its two songs for Ep. 1 and 2 and gets a third for Ep. 3, so it alone has music
+  per scenario. The songs are credited to Claude.
+- Reason: human liked the eight sample clips and asked for full songs in the worlds.
+- Impact on other modules / phases: the world builder keeps `lib/audio/` and writes the audio bank.
+  The single file grows by about 9 MB.
+
+## SCR-2150: The audio preview is a media player
+
+- Date: 2026-12-27.
+- Status: implemented; spec updated.
+- Spec sections affected: doc 06 §5 (Audio preview).
+- Change: the World Editor's Audio preview lists every sound in one panel, filtered by kind and
+  search, and plays them from a second panel with a position slider, previous, play or pause, stop,
+  next, repeat, shuffle, mute and volume. Each sound says where the world uses it. The menu's little
+  player is hidden while the preview is open, instead of grayed out.
+- Reason: the human asked for a more robust audio editor, laid out as a media player, now that
+  there is much more media.
+- Impact: editor only. No data format changes.
+
+## SCR-2160: Credits that scroll, as a game's do
+
+- Date / milestone: 2026-12-27, human feedback.
+- Status: implemented-pending-spec
+- Spec sections affected: 06 §1 (About).
+- Change: About's "AI credits" list is replaced by a **Credits** button. It opens a dialog whose
+  credits climb by themselves, grouped by role: direction and design (the human, by name, as the
+  human asked), programming and content, music song by song with its maker (the menu tracks and each
+  world's audio bank), greeting voices with the elevenlabs.io link, playtesting, test data, fonts and
+  libraries. Holding it stops it, it can be scrolled by hand, and with reduced motion it stands
+  still.
+- Reason: human request.
+- Impact on other modules / phases: a world's music with a `credit` in its audio bank is listed with
+  no further change.

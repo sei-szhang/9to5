@@ -405,7 +405,7 @@ export const S3 = {
     {
       goals: [
         { kind: "pp", min: 56 },
-        { kind: "reputation", min: 37 },
+        { kind: "reputation", min: 36 },
         { kind: "social", axis: "power", min: 9 },
         { kind: "social", axis: "vibe", min: 9 },
       ],
@@ -541,7 +541,7 @@ export const S3 = {
     {
       goals: [
         { kind: "pp", min: 56 },
-        { kind: "reputation", min: 40 },
+        { kind: "reputation", min: 38 },
         { kind: "social", axis: "power", min: 12 },
         { kind: "social", axis: "vibe", min: 12 },
       ],
@@ -672,7 +672,7 @@ export const S3 = {
     {
       goals: [
         { kind: "pp", min: 56 },
-        { kind: "reputation", min: 43 },
+        { kind: "reputation", min: 40 },
         { kind: "social", axis: "power", min: 12 },
         { kind: "social", axis: "vibe", min: 12 },
         { kind: "task", taskId: "y-answer" },

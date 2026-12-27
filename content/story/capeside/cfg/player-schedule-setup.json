@@ -624,7 +624,7 @@
        "id": "s-records",
        "meetingId": "s-records",
        "start": "13:00",
-       "end": "16:15",
+       "end": "15:55",
        "roomKey": "desk"
       }
      ]
@@ -705,7 +705,7 @@
        "id": "s-cover",
        "meetingId": "s-cover",
        "start": "13:00",
-       "end": "16:15",
+       "end": "15:55",
        "roomKey": "lounge"
       }
      ]
@@ -816,7 +816,7 @@
        "id": "s-nearmiss",
        "meetingId": "s-nearmiss",
        "start": "11:00",
-       "end": "14:15",
+       "end": "13:55",
        "roomKey": "lounge"
       }
      ]
@@ -942,7 +942,7 @@
        "id": "s-damage",
        "meetingId": "s-damage",
        "start": "11:00",
-       "end": "14:15",
+       "end": "13:55",
        "roomKey": "desk"
       }
      ]
@@ -1128,7 +1128,7 @@
        "id": "s-sweep",
        "meetingId": "s-sweep",
        "start": "11:00",
-       "end": "14:15",
+       "end": "13:55",
        "roomKey": "desk"
       }
      ]

@@ -13,7 +13,6 @@
     "floorId": "f1-floor",
     "spaceId": "f1-shop"
    },
-   "helpCooldownHours": 4,
    "difficulty": "easy",
    "start": {
     "reputation": 45
@@ -139,7 +138,6 @@
     "floorId": "f1-floor",
     "spaceId": "f1-shop"
    },
-   "helpCooldownHours": 4,
    "difficulty": "easy",
    "start": {
     "reputation": 45
@@ -266,7 +264,6 @@
     "floorId": "f1-floor",
     "spaceId": "f1-shop"
    },
-   "helpCooldownHours": 4,
    "difficulty": "medium",
    "start": {
     "reputation": 40

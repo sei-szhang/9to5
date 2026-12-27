@@ -37,7 +37,7 @@ function idsOf(dir: string): Ids {
 
 /**
  * The world as played; `patch` replaces fields of the scenario (objectives, start,
- * helpCooldownHours), to try numbers before they go into a world.
+ * minReputation), to try numbers before they go into a world.
  */
 function load(
   dir: string,

@@ -6,7 +6,6 @@
   "scenarios": [
     {
       "id": "nia",
-      "helpCooldownHours": 4,
       "title": "New hire",
       "startRoom": {
         "floorId": "f1-floor",

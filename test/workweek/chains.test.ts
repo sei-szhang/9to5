@@ -39,8 +39,7 @@ const check = (f: WorldFiles): string[] =>
   checkAccess(f, PLAN, START).map((p) => `${p.id ?? ""}: ${p.message}`);
 const refs = (f: WorldFiles): string[] =>
   checkWorld(f, indexPlan(PLAN)).map((p) => `${p.id ?? ""}: ${p.message}`);
-const newRun = (): WorkWeekRun =>
-  new WorkWeekRun(FILES, 7, new Map(), undefined, accessNames(PLAN));
+const newRun = (): WorkWeekRun => new WorkWeekRun(FILES, 7, new Map(), accessNames(PLAN));
 
 /** Signs in (the NPC's quiz), then returns the run. */
 function signIn(run: WorkWeekRun): WorkWeekRun {
@@ -164,7 +163,7 @@ describe("a missed unlock (SCR-330)", () => {
     });
     const files = { ...FILES, taskBank: { ...FILES.taskBank, tasks } };
     const play = (right: boolean): WorkWeekRun => {
-      const run = new WorkWeekRun(files, 7, new Map(), undefined, accessNames(PLAN));
+      const run = new WorkWeekRun(files, 7, new Map(), accessNames(PLAN));
       run.advance(0, 540);
       const offer = run.view("devon-at-office")!.offer!;
       const a = run.accept(offer.id)!;

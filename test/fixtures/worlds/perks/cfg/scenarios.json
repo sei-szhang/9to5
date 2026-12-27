@@ -6,7 +6,6 @@
   "scenarios": [
     {
       "id": "alice",
-      "helpCooldownHours": 4,
       "title": "Analyst",
       "startRoom": {
         "floorId": "f1-floor",

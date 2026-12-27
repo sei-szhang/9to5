@@ -182,7 +182,6 @@ export function useWorkWeekRun(world: World | undefined, seed: number): WorkWeek
             world.files,
             seed,
             roomLabels(world),
-            world.scenario?.helpCooldownHours,
             accessNames(world.plan),
             world.scenario,
             world.rooms,

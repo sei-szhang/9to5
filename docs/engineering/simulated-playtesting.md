@@ -20,7 +20,7 @@ find out whether the week is fun: a person still has to play it.
 3. **Check that it can be won:** the perfect player passes every day, with every character.
 4. **Compare with the bands** below, for the whole week and for each day.
 5. **Change one thing and measure again.** A patch file tries numbers without editing the world.
-   It replaces the fields it names (`objectives`, `start`, `carryOver`, `helpCooldownHours`, `minReputation`) in every
+   It replaces the fields it names (`objectives`, `start`, `carryOver`, `minReputation`) in every
    scenario, so give each list in full.
 
    ```sh

@@ -366,7 +366,7 @@
    "choices": [
     {
      "id": "a",
-     "text": "Dot"
+     "text": "Speckle"
     },
     {
      "id": "b",
@@ -386,7 +386,7 @@
     }
    ],
    "correctChoiceId": "a",
-   "explanation": "Gilly said the children's name is Dot."
+   "explanation": "Gilly said the children's name is Speckle."
   },
   {
    "id": "naming-quiz-q2",
@@ -409,7 +409,7 @@
     },
     {
      "id": "d",
-     "text": "Dot"
+     "text": "Speckle"
     },
     {
      "id": "e",

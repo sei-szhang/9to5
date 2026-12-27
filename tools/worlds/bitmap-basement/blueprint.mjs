@@ -1,24 +1,12 @@
+import { between, polyOf, wallsOf } from "../geometry.mjs";
+
 // The blueprint of a building with two floors, stairs and tunnels that open into each other. The
 // kit draws one floor of rooms with doors, so this world brings its own.
 
 const round = (n) => Math.round(n * 100) / 100;
 
-/** Where an opening between two rooms goes: `at` meters along their shared edge, or the middle. */
-function between(room, other, along) {
-  const [x, y, w, h] = room.rect;
-  const [ox, oy, ow, oh] = other.rect;
-  if (y + h === oy || oy + oh === y) {
-    const from = Math.max(x, ox);
-    const to = Math.min(x + w, ox + ow);
-    return [from + (along ?? (to - from) / 2), y + h === oy ? oy : y].map(round);
-  }
-  const from = Math.max(y, oy);
-  const to = Math.min(y + h, oy + oh);
-  return [x + w === ox ? ox : x, from + (along ?? (to - from) / 2)].map(round);
-}
-
 /**
- * A floor of rectangular rooms. A room is `{ id, label, type, kind?, rect: [x, y, w, h], door?:
+ * A floor of rooms. A room is `{ id, label, type, kind?, rect: [x, y, w, h], poly?, door?:
  * { to, at?, width?, kind? } }`; `openings: [[room, room, width]]` joins corridor pieces.
  */
 function floorPlan(world, floor, index) {
@@ -26,51 +14,7 @@ function floorPlan(world, floor, index) {
   const id = (s) => `${prefix}-${s}`;
   const rooms = floor.rooms;
   const byId = new Map(rooms.map((r) => [r.id, r]));
-  const [bw, bh] = floor.size;
-  const walls = [
-    {
-      id: id("exterior"),
-      kind: "exterior",
-      thicknessM: 0.25,
-      points: [
-        [0, 0],
-        [bw, 0],
-        [bw, bh],
-        [0, bh],
-        [0, 0],
-      ],
-    },
-  ];
-  const edges = new Set();
-  for (const r of rooms) {
-    const [x, y, w, h] = r.rect;
-    for (const [a, b] of [
-      [
-        [x, y],
-        [x + w, y],
-      ],
-      [
-        [x, y + h],
-        [x + w, y + h],
-      ],
-      [
-        [x, y],
-        [x, y + h],
-      ],
-      [
-        [x + w, y],
-        [x + w, y + h],
-      ],
-    ]) {
-      const outer =
-        (a[0] === b[0] && (a[0] === 0 || a[0] === bw)) ||
-        (a[1] === b[1] && (a[1] === 0 || a[1] === bh));
-      const key = JSON.stringify([a, b]);
-      if (outer || edges.has(key)) continue;
-      edges.add(key);
-      walls.push({ id: id(`wall-${String(walls.length)}`), kind: "interior", points: [a, b] });
-    }
-  }
+  const walls = wallsOf(rooms, id);
   const connections = [];
   for (const r of rooms) {
     if (!r.door) continue;
@@ -116,21 +60,13 @@ function floorPlan(world, floor, index) {
     elevationM: round(3.6 * index),
     wallHeightM: 3,
     walls,
-    spaces: rooms.map((r) => {
-      const [x, y, w, h] = r.rect;
-      return {
-        id: id(r.id),
-        kind: r.kind ?? "room",
-        label: r.label,
-        type: r.type,
-        polygon: [
-          [x, y],
-          [x + w, y],
-          [x + w, y + h],
-          [x, y + h],
-        ],
-      };
-    }),
+    spaces: rooms.map((r) => ({
+      id: id(r.id),
+      kind: r.kind ?? "room",
+      label: r.label,
+      type: r.type,
+      polygon: polyOf(r),
+    })),
     connections,
     obstacles: [],
     voids: [],

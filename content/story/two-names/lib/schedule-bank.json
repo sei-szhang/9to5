@@ -6,31 +6,31 @@
  "emails": [
   {
    "id": "mail-k-meet-ambrose",
-   "sender": "Ambrose Pell",
+   "sender": "Ambrose Tull",
    "subject": "Welcome, both of you",
    "body": "There is only one of you, which is the point. Come and find me in the Commons, the room with the long table. Larkin's side is to the west and Odunsi's to the east. Please do not pick one yet."
   },
   {
    "id": "mail-k-lunch",
-   "sender": "Ambrose Pell",
+   "sender": "Ambrose Tull",
    "subject": "A note on lunch (read this)",
    "body": "Larkin's side call lunch the table. It starts at one, everyone together, and nobody may eat at a desk.\n\nOdunsi's side call it the interval. It starts at 12:30 sharp, it lasts thirty minutes, and people may sit wherever they like.\n\nDo not, this week, call it lunch."
   },
   {
    "id": "mail-k-card",
-   "sender": "Ambrose Pell",
+   "sender": "Ambrose Tull",
    "subject": "A card for Odunsi",
    "body": "Larkin's side drew a welcome card for Odunsi. They left it on the bookcase in the gallery because nobody dared carry it. You are not nobody."
   },
   {
    "id": "mail-k-mugs",
-   "sender": "Ambrose Pell",
+   "sender": "Ambrose Tull",
    "subject": "Mugs",
    "body": "I have guests and no mugs. Larkin's kitchen has forty. Bring me two from the shelf."
   },
   {
    "id": "mail-all-hands",
-   "sender": "Ambrose Pell",
+   "sender": "Ambrose Tull",
    "subject": "First all hands, 11:00",
    "body": "Everyone, both studios, in the Commons at eleven. There will be chairs for most of you."
   },
@@ -66,13 +66,13 @@
   },
   {
    "id": "mail-k-pin-up",
-   "sender": "Ambrose Pell",
+   "sender": "Ambrose Tull",
    "subject": "Desk plan",
    "body": "I have drawn a desk plan. Pascal has to agree before it goes on the wall. Ask in person; Pascal does not read me."
   },
   {
    "id": "mail-k-cook",
-   "sender": "Juniper Hart",
+   "sender": "Juniper Marr",
    "subject": "Cooking for both",
    "body": "I am cooking on Friday and I want their side to come. They like to eat where they like, so nothing that drips. I learned their rule too: whoever fills a jar labels it. I quite like it."
   },
@@ -84,13 +84,13 @@
   },
   {
    "id": "mail-chairs",
-   "sender": "Odunsi Bel",
+   "sender": "Odunsi Achebe",
    "subject": "Chairs, 10:30, the Agenda Room",
    "body": "Agenda attached. Item one: chairs. Items two to nine: also chairs."
   },
   {
    "id": "mail-k-ask-partners",
-   "sender": "Ambrose Pell",
+   "sender": "Ambrose Tull",
    "subject": "What they told me",
    "body": "Larkin says the name must make people want to walk in. Odunsi says it must be written down and agreed by both before anyone says it aloud. Please do not repeat either to the other with that face."
   },
@@ -102,7 +102,7 @@
   },
   {
    "id": "mail-k-chapel",
-   "sender": "Kit Solberg",
+   "sender": "Wynn Solberg",
    "subject": "The chapel",
    "body": "You should know how those two got through the chapel roof. Come and sit."
   },
@@ -120,31 +120,31 @@
   },
   {
    "id": "mail-k-plate",
-   "sender": "Ambrose Pell",
+   "sender": "Ambrose Tull",
    "subject": "The plate has arrived",
    "body": "It is on the sideboard. Bring it to me. I will not say what it reads until two o'clock."
   },
   {
    "id": "mail-k-hang",
-   "sender": "Ambrose Pell",
+   "sender": "Ambrose Tull",
    "subject": "Hanging",
    "body": "Somebody with no name on the plate should hang it. That is you. Once, straight."
   },
   {
    "id": "mail-k-seat-mixed",
-   "sender": "Juniper Hart",
+   "sender": "Juniper Marr",
    "subject": "Seating",
    "body": "Would Odunsi sit with our lot? I cannot ask. I would cry or bake."
   },
   {
    "id": "mail-k-explain",
-   "sender": "Ambrose Pell",
+   "sender": "Ambrose Tull",
    "subject": "Ren's line",
    "body": "The joined budget drops the line Ren called “checking time”. Ren should hear it from a friend."
   },
   {
    "id": "mail-k-retell",
-   "sender": "Kit Solberg",
+   "sender": "Wynn Solberg",
    "subject": "Your turn to tell it",
    "body": "Somebody young should tell the chapel story. It took three winters. I taught them both. Keep those two facts and invent nothing else."
   },
@@ -162,7 +162,7 @@
   },
   {
    "id": "mail-unveiling",
-   "sender": "Ambrose Pell",
+   "sender": "Ambrose Tull",
    "subject": "Unveiling, 14:00, Commons",
    "body": "Everyone. There is a cloth over something brass. There is also soup."
   },
@@ -174,7 +174,7 @@
   },
   {
    "id": "mail-p-take-brief",
-   "sender": "Odunsi Bel",
+   "sender": "Odunsi Achebe",
    "subject": "The brief, on paper",
    "body": "Please bring me a printed copy from the Agenda Room shelf. Larkin will have had the screen version with a roof drawn on it."
   },
@@ -192,7 +192,7 @@
   },
   {
    "id": "mail-p-binder",
-   "sender": "Odunsi Bel",
+   "sender": "Odunsi Achebe",
    "subject": "The binder",
    "body": "Ren will show you our scheme, tab by tab."
   },
@@ -216,13 +216,13 @@
   },
   {
    "id": "mail-p-calm",
-   "sender": "Juniper Hart",
+   "sender": "Juniper Marr",
    "subject": "Pascal",
    "body": "Pascal read the agenda for the review. It has nineteen items. Please go before he prints it out to tear it up."
   },
   {
    "id": "mail-p-lunch",
-   "sender": "Ambrose Pell",
+   "sender": "Ambrose Tull",
    "subject": "Lunch",
    "body": "Nobody has eaten. Please do the order."
   },
@@ -234,13 +234,13 @@
   },
   {
    "id": "mail-p-slope",
-   "sender": "Kit Solberg",
+   "sender": "Wynn Solberg",
    "subject": "Levels",
    "body": "A grid of levels with gaps in it. Every row and column takes each height once."
   },
   {
    "id": "mail-scheme-review",
-   "sender": "Odunsi Bel",
+   "sender": "Odunsi Achebe",
    "subject": "Scheme review, 11:00, Agenda Room",
    "body": "Nineteen items. We will reach at least four."
   },
@@ -252,13 +252,13 @@
   },
   {
    "id": "mail-p-form",
-   "sender": "Ambrose Pell",
+   "sender": "Ambrose Tull",
    "subject": "The form",
    "body": "Without the form the panel reads nothing. I put it somewhere safe, which is the problem. Try the sideboard."
   },
   {
    "id": "mail-p-playlist",
-   "sender": "Juniper Hart",
+   "sender": "Juniper Marr",
    "subject": "Songs",
    "body": "Everyone told me a song. I wrote them on sticky notes. Help."
   },
@@ -270,7 +270,7 @@
   },
   {
    "id": "mail-decide",
-   "sender": "Ambrose Pell",
+   "sender": "Ambrose Tull",
    "subject": "Decide, 15:00, Commons",
    "body": "One scheme leaves this room. Or one and a half. Not two."
   },
@@ -282,7 +282,7 @@
   },
   {
    "id": "mail-p-phone",
-   "sender": "Ambrose Pell",
+   "sender": "Ambrose Tull",
    "subject": "The jury's number",
    "body": "Somebody should ring the panel about the delivery time. Come to the Commons and we will ring together."
   },
@@ -294,19 +294,19 @@
   },
   {
    "id": "mail-p-fill",
-   "sender": "Ambrose Pell",
+   "sender": "Ambrose Tull",
    "subject": "The form, again",
    "body": "Filled in, please, by someone who spells both names right."
   },
   {
    "id": "mail-p-invite",
-   "sender": "Juniper Hart",
+   "sender": "Juniper Marr",
    "subject": "Tonight",
    "body": "Tell Larkin it is tonight. If Larkin comes, everyone comes."
   },
   {
    "id": "mail-p-report",
-   "sender": "Kit Solberg",
+   "sender": "Wynn Solberg",
    "subject": "For the team",
    "body": "Tell them: there is an old footpath down to the river, and the ramp should follow it. That is the whole report."
   },
@@ -318,7 +318,7 @@
   },
   {
    "id": "mail-y-walk",
-   "sender": "Ambrose Pell",
+   "sender": "Ambrose Tull",
    "subject": "Cold coffee",
    "body": "Two coffee machines are on again. Walk both kitchens and ask Juniper what happened. I am too old to hear it twice."
   },
@@ -330,7 +330,7 @@
   },
   {
    "id": "mail-y-changed",
-   "sender": "Ambrose Pell",
+   "sender": "Ambrose Tull",
    "subject": "Where we are",
    "body": "The Quillmere reading room is three months late. Councillor Bee Ashby will ring on Friday. The two sides have their own kitchens again. Also the plant is dying."
   },
@@ -342,13 +342,13 @@
   },
   {
    "id": "mail-y-plant-water",
-   "sender": "Kit Solberg",
+   "sender": "Wynn Solberg",
    "subject": "The plant",
    "body": "Ambrose's plant is dying and Ambrose has not noticed. A gentle word, please."
   },
   {
    "id": "mail-status",
-   "sender": "Ambrose Pell",
+   "sender": "Ambrose Tull",
    "subject": "Status, 11:00, Commons",
    "body": "All of us, one room. I have booked ninety minutes and two kettles."
   },
@@ -366,7 +366,7 @@
   },
   {
    "id": "mail-y-minutes",
-   "sender": "Ambrose Pell",
+   "sender": "Ambrose Tull",
    "subject": "The minutes of 3 June",
    "body": "Item 14 of 19: stair drawing sent for approval. Approver: (blank). Date needed: (blank). Biscuits: finished."
   },
@@ -378,13 +378,13 @@
   },
   {
    "id": "mail-y-courier-tue",
-   "sender": "Juniper Hart",
+   "sender": "Juniper Marr",
    "subject": "Before five: sample tile",
    "body": "Councillor Ashby wants the tile sample. It is on our kitchen shelf. Odunsi packs the parcel at five."
   },
   {
    "id": "mail-y-printer",
-   "sender": "Ambrose Pell",
+   "sender": "Ambrose Tull",
    "subject": "The printer",
    "body": "It has chosen today."
   },
@@ -396,19 +396,19 @@
   },
   {
    "id": "mail-y-find-file",
-   "sender": "Odunsi Bel",
+   "sender": "Odunsi Achebe",
    "subject": "A file",
    "body": "A client from before the merger has written. The file is in the studio binders, under the old name."
   },
   {
    "id": "mail-delay-review",
-   "sender": "Odunsi Bel",
+   "sender": "Odunsi Achebe",
    "subject": "Delay review, 14:00, Agenda Room",
    "body": "Facts, dates and no adjectives. Ninety minutes."
   },
   {
    "id": "mail-y-reply",
-   "sender": "Odunsi Bel",
+   "sender": "Odunsi Achebe",
    "subject": "My reply",
    "body": "It is on my shelf, in a sealed envelope. Please carry it. If I walk it over we will talk, and I am not ready."
   },
@@ -420,25 +420,25 @@
   },
   {
    "id": "mail-y-courier-wed",
-   "sender": "Odunsi Bel",
+   "sender": "Odunsi Achebe",
    "subject": "Before five: signed page",
    "body": "I have signed. The page is on my shelf. Larkin must countersign before five or it waits a week."
   },
   {
    "id": "mail-y-advice",
-   "sender": "Kit Solberg",
+   "sender": "Wynn Solberg",
    "subject": "If you want it",
    "body": "I have advice. It is short and you may ignore it."
   },
   {
    "id": "mail-y-cook-two",
-   "sender": "Juniper Hart",
+   "sender": "Juniper Marr",
    "subject": "Lunch again",
    "body": "Last year lidded mugs did it: eat where you like. And ask Ren before you put lentils in anything."
   },
   {
    "id": "mail-y-napkin",
-   "sender": "Kit Solberg",
+   "sender": "Wynn Solberg",
    "subject": "The napkin",
    "body": "The napkin they signed. It is in the library bookcase. Bring it to me."
   },
@@ -450,7 +450,7 @@
   },
   {
    "id": "mail-y-complaints",
-   "sender": "Ambrose Pell",
+   "sender": "Ambrose Tull",
    "subject": "The jar",
    "body": "The complaint jar is full. Sort it."
   },
@@ -462,7 +462,7 @@
   },
   {
    "id": "mail-partners",
-   "sender": "Ambrose Pell",
+   "sender": "Ambrose Tull",
    "subject": "Partners, 15:00, Larkin's Office",
    "body": "The two of them and you. I will guard the door."
   },
@@ -480,7 +480,7 @@
   },
   {
    "id": "mail-y-ask",
-   "sender": "Kit Solberg",
+   "sender": "Wynn Solberg",
    "subject": "Ask Larkin",
    "body": "Larkin has forgotten what they wrote. Ask anyway."
   },
@@ -492,13 +492,13 @@
   },
   {
    "id": "mail-y-draft",
-   "sender": "Ambrose Pell",
+   "sender": "Ambrose Tull",
    "subject": "Rules",
    "body": "Draft them. Spell kindly."
   },
   {
    "id": "mail-y-memory",
-   "sender": "Odunsi Bel",
+   "sender": "Odunsi Achebe",
    "subject": "They will ask",
    "body": "Our old client will ask after people by name. Refresh your memory."
   },
@@ -516,13 +516,13 @@
   },
   {
    "id": "mail-y-courier-fri",
-   "sender": "Ambrose Pell",
+   "sender": "Ambrose Tull",
    "subject": "Before five: last envelope",
    "body": "There is one envelope left on the Odunsi kitchen shelf. Larkin signs it before five. Run."
   },
   {
    "id": "mail-y-set-table",
-   "sender": "Juniper Hart",
+   "sender": "Juniper Marr",
    "subject": "One table",
    "body": "Fetch the cloth from their kitchen and bring it to me. One table today."
   },
@@ -534,7 +534,7 @@
   },
   {
    "id": "mail-y-read",
-   "sender": "Kit Solberg",
+   "sender": "Wynn Solberg",
    "subject": "Read it out",
    "body": "It says: we will say when something is unclear. Both signed. Read it to them."
   },
@@ -552,7 +552,7 @@
   },
   {
    "id": "mail-y-post",
-   "sender": "Ambrose Pell",
+   "sender": "Ambrose Tull",
    "subject": "Print's done",
    "body": "The rules are on the sideboard. I will do the pinning."
   },
@@ -564,7 +564,7 @@
   },
   {
    "id": "mail-y-card",
-   "sender": "Odunsi Bel",
+   "sender": "Odunsi Achebe",
    "subject": "A card",
    "body": "A card from the gallery bookcase, please, for me to sign."
   },
@@ -697,7 +697,7 @@
      "text": "Odunsi Larkin. It is alphabetical if you begin in the middle."
     },
     {
-     "speaker": "Kit",
+     "speaker": "Wynn",
      "text": "Or a word that is neither of you. I drew one once."
     },
     {
@@ -769,7 +769,7 @@
      "text": "A court. Quiet rooms around a tree. You hear it from inside."
     },
     {
-     "speaker": "Kit",
+     "speaker": "Wynn",
      "text": "Go and stand on the slope before either of you draws another line."
     },
     {
@@ -849,7 +849,7 @@
      "text": "That is not how buildings work."
     },
     {
-     "speaker": "Kit",
+     "speaker": "Wynn",
      "text": "It is sometimes how partners work."
     }
    ],
@@ -957,7 +957,7 @@
      "text": "It said sketch because ours all say sketch."
     },
     {
-     "speaker": "Kit",
+     "speaker": "Wynn",
      "text": "So the word means two things. That is the whole delay."
     }
    ],

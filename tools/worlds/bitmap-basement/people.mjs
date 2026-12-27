@@ -87,7 +87,7 @@ export const PEOPLE = [
         "The pizza bill is larger than the art budget. Well?",
         "Pay it. Art runs on pizza.",
         "Pizza on two nights only.",
-        "Ask Dot to find a cheaper place.",
+        "Ask Daisy to find a cheaper place.",
       ],
     ],
     social: [
@@ -171,7 +171,7 @@ export const PEOPLE = [
         "The booth door squeaks into every recording.",
         "Record the squeak into the game.",
         "Hang a sign and hope.",
-        "Ask Dot for oil and a quiet hour.",
+        "Ask Daisy for oil and a quiet hour.",
       ],
       [
         "Lumen wants the music to match the colors. What?",
@@ -345,7 +345,7 @@ export const PEOPLE = [
         "My squared paper is nearly gone.",
         "Draw on the walls.",
         "Use both sides from now on.",
-        "Ask Dot to order more today.",
+        "Ask Daisy to order more today.",
       ],
       [
         "Parity says the hero vanishes against level six.",
@@ -479,7 +479,7 @@ export const PEOPLE = [
   },
   {
     id: "dot",
-    name: "Dot Matrix",
+    name: "Daisy Wheel",
     title: "Office manager",
     type: "host",
     room: "front",
@@ -819,7 +819,7 @@ export const THOUGHTS = {
     0: ["Parity has filed me as a bug, {first}."],
     25: ["Even the phone hangs up on me."],
     40: ["New here. Do not pull any cables.", "They are not sure I can find anything."],
-    60: ["Someone asked me to check their fix.", "Dot saved me a slice."],
+    60: ["Someone asked me to check their fix.", "Daisy saved me a slice."],
     75: ["Hex let me near the second keyboard."],
     100: ["They would ship anything I signed."],
   },

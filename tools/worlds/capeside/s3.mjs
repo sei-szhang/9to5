@@ -4,7 +4,7 @@ import { courier } from "./courier.mjs";
 
 const NAN = "Nan Ledger";
 const MARIGOLD = "Marigold";
-const PIP = "Pip";
+const PIP = "Tuck";
 const STONE = "Stone";
 const FIZZ = "Dr. Fizz";
 const GUST = "The Gust";
@@ -59,9 +59,9 @@ export const S3 = {
     {
       id: "v-trust",
       name: "Trust Fall",
-      description: "Robin and Pip learn to work together.",
+      description: "Robin and Tuck learn to work together.",
       ending:
-        "Pip and Robin now share the van. Pip drives. Robin reads the map and, crucially, the manual.",
+        "Tuck and Robin now share the van. Tuck drives. Robin reads the map and, crucially, the manual.",
       tasks: ["v-course", "v-run", "v-debrief"],
     },
     {
@@ -146,11 +146,11 @@ export const S3 = {
           ),
         }),
         talk("v-welcome-plan", "Plan a Welcome", "pip", {
-          desc: "Ask Pip to help with a welcome.",
+          desc: "Ask Tuck to help with a welcome.",
           mail: mail(
             MARIGOLD,
             "A proper welcome",
-            "Ask Pip to help welcome Robin. Pip is the newest of us, so Pip remembers.",
+            "Ask Tuck to help welcome Robin. Tuck is the newest of us, so Tuck remembers.",
           ),
         }),
         game("v-shelves", "Audit the Shelves", "spreadsheet-sum", {
@@ -207,7 +207,7 @@ export const S3 = {
       optional: [
         talk("v-lunch", "Lunch With the Intern", "pip", {
           giver: "pip",
-          desc: "Pip is having lunch with Robin and needs a third.",
+          desc: "Tuck is having lunch with Robin and needs a third.",
         }),
         game("v-pattern", "Spot the Pattern", "sudoku-4x4", {
           desc: "Fit the misfires into a grid and see what repeats.",
@@ -218,7 +218,7 @@ export const S3 = {
           ),
         }),
         game("v-course", "Set the Course", "calendar-tetris", {
-          desc: "Plan a training course that Robin and Pip can share.",
+          desc: "Plan a training course that Robin and Tuck can share.",
           mail: mail(
             PIP,
             "Training!",
@@ -404,7 +404,7 @@ export const S3 = {
           ),
         }),
         game("v-run", "Run It", "stapler-timing", {
-          desc: "Run the course with Robin and Pip. Hit the buzzer.",
+          desc: "Run the course with Robin and Tuck. Hit the buzzer.",
           mail: mail(
             PIP,
             "Course time",
@@ -534,11 +534,11 @@ export const S3 = {
           ),
         }),
         talk("v-debrief", "Debrief", "pip", {
-          desc: "Debrief the course with Pip.",
+          desc: "Debrief the course with Tuck.",
           mail: mail(
             STONE,
             "Debrief",
-            "Pip will not stop talking about the course. Please be the one who hears it.",
+            "Tuck will not stop talking about the course. Please be the one who hears it.",
           ),
         }),
         talk("v-gustreport", "Report", "gust", {

@@ -1,12 +1,12 @@
 // Scenario 2, "The First Project" (medium): one library competition, two ways of drawing it.
 import { fetch, game, mail, quiz, talk } from "./tasks.mjs";
 
-const AMBROSE = "Ambrose Pell";
+const AMBROSE = "Ambrose Tull";
 const LARKIN = "Larkin Vale";
-const ODUNSI = "Odunsi Bel";
+const ODUNSI = "Odunsi Achebe";
 const REN = "Ren Okabe";
 const SADE = "Sade Umber";
-const KIT = "Kit Solberg";
+const KIT = "Wynn Solberg";
 
 export const S2 = {
   id: "first-project",
@@ -49,8 +49,8 @@ export const S2 = {
     {
       id: "site-visit",
       name: "Site Visit",
-      description: "Boots on the slope, with Kit.",
-      ending: "The ramp follows the old path down to the river, as Kit said it should.",
+      description: "Boots on the slope, with Wynn.",
+      ending: "The ramp follows the old path down to the river, as Wynn said it should.",
       tasks: ["p-boots", "p-slope", "p-report"],
     },
     {
@@ -159,7 +159,7 @@ export const S2 = {
         }),
         fetch("p-boots", "Pack the Boots", "gallery-cards", "kit", "Muddy boots", {
           giver: "kit",
-          desc: "Kit wants the site boots. They are under the gallery bookcase.",
+          desc: "Wynn wants the site boots. They are under the gallery bookcase.",
         }),
       ],
       meeting: {
@@ -177,15 +177,15 @@ export const S2 = {
         lines: [
           ["Larkin", "One roof. Big, warm, you can see it from the bridge."],
           ["Odunsi", "A court. Quiet rooms around a tree. You hear it from inside."],
-          ["Kit", "Go and stand on the slope before either of you draws another line."],
+          ["Wynn", "Go and stand on the slope before either of you draws another line."],
           ["Pascal", "Both sides sketch by Tuesday. Crit at two."],
           ["Ambrose", "And nobody staples anything yet."],
         ],
         quiz: [
           [
-            "What did Kit tell them to do first?",
+            "What did Wynn tell them to do first?",
             ["Stand on the slope", "Build a model", "Call the client", "Draw a roof", "Vote"],
-            "Kit wants boots on the slope.",
+            "Wynn wants boots on the slope.",
           ],
           [
             "What was at the middle of Odunsi's idea?",
@@ -228,7 +228,7 @@ export const S2 = {
           "What the Site Needs",
           [
             [
-              "Which way does Kit say the site falls?",
+              "Which way does Wynn say the site falls?",
               [
                 "Toward the river",
                 "Toward the road",
@@ -236,17 +236,17 @@ export const S2 = {
                 "It does not fall",
                 "Toward the church",
               ],
-              "Kit's note: it falls to the river.",
+              "Wynn's note: it falls to the river.",
             ],
             [
-              "What does Kit say is already on the site?",
+              "What does Wynn say is already on the site?",
               ["An old footpath", "A pond", "A chapel", "A car park", "A bus shelter"],
               "There is an old path.",
             ],
           ],
           {
             giver: "kit",
-            desc: "Kit has walked the site. Listen, then answer.",
+            desc: "Wynn has walked the site. Listen, then answer.",
           },
         ),
       ],
@@ -363,7 +363,7 @@ export const S2 = {
         talk("p-calm", "Calm Pascal", "pascal", {
           desc: "Pascal has seen the review agenda. Go and calm him down.",
           mail: mail(
-            "Juniper Hart",
+            "Juniper Marr",
             "Pascal",
             "Pascal read the agenda for the review. It has nineteen items. Please go before he prints it out to tear it up.",
           ),
@@ -372,7 +372,7 @@ export const S2 = {
       optional: [
         fetch("p-dig", "Plan Chest Dig", "os-binders", "kit", "Old survey", {
           giver: "kit",
-          desc: "Kit remembers a survey of the site from long ago, filed with Odunsi's binders.",
+          desc: "Wynn remembers a survey of the site from long ago, filed with Odunsi's binders.",
         }),
         game("p-lunch", "Lunch Run", "coffee-run", {
           desc: "Both teams are too busy to fetch lunch.",
@@ -412,7 +412,7 @@ export const S2 = {
           ["Ren", "The roof scheme is 30 square meters over. The court scheme is 18 under."],
           ["Larkin", "So together they are nearly perfect!"],
           ["Odunsi", "That is not how buildings work."],
-          ["Kit", "It is sometimes how partners work."],
+          ["Wynn", "It is sometimes how partners work."],
         ],
         quiz: [
           [
@@ -489,7 +489,7 @@ export const S2 = {
         game("p-playlist", "Make a Playlist", "meeting-memory", {
           desc: "Remember who asked for which song.",
           mail: mail(
-            "Juniper Hart",
+            "Juniper Marr",
             "Songs",
             "Everyone told me a song. I wrote them on sticky notes. Help.",
           ),
@@ -629,7 +629,7 @@ export const S2 = {
         talk("p-invite", "Invite Everyone", "larkin", {
           desc: "Ask Larkin to studio night, and to bring Odunsi.",
           mail: mail(
-            "Juniper Hart",
+            "Juniper Marr",
             "Tonight",
             "Tell Larkin it is tonight. If Larkin comes, everyone comes.",
           ),
@@ -639,12 +639,12 @@ export const S2 = {
           "Report Back",
           [
             [
-              "What did Kit find on the slope?",
+              "What did Wynn find on the slope?",
               ["An old footpath", "A spring", "A wall", "A bench", "Nothing"],
               "The old path to the river.",
             ],
             [
-              "What should the ramp follow, by Kit's note?",
+              "What should the ramp follow, by Wynn's note?",
               [
                 "The old path",
                 "The road",

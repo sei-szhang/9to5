@@ -502,6 +502,13 @@ const pictures = [
 ];
 
 export const world = {
+  // Newsprint grey-green on the shared desks and chairs.
+  tint: "#3f4a45",
+  // A story is not filed until its sources are in: the day's last main task waits for the others.
+  chain: "sign-off",
+  // The Friday edition pays for the leads that were followed to their end.
+  bonus: (s, d, n) =>
+    n === 4 ? s.epics.slice(0, 3).map((e) => ({ kind: "epic", epicId: e.id, ep: 1 })) : [],
   meta: {
     name: NAME,
     description:
@@ -642,14 +649,6 @@ world.blueprint = blueprint({
   exit: { room: "mail", at: [40, 6.5], sign: [39.3, 6.5] },
 });
 world.blueprint.connectors[0].name = "Stairs";
-
-// The second daily bonus of this world: lead type blocks found by the end of the day, to set the
-// masthead again.
-const BLOCKS = [1, 3, 4, 6, 8];
-for (const s of world.scenarios)
-  s.days.forEach((d, n) => {
-    d.extraBonus = [{ kind: "collectibles", min: BLOCKS[n], ep: 2 }];
-  });
 
 // A week's games follow its days, and a quiz asks as hard as its week.
 for (const s of world.scenarios)

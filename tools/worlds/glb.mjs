@@ -4,7 +4,7 @@
  */
 
 /** A color as linear RGBA, which glTF wants. */
-const linear = (hex) => [
+export const linear = (hex) => [
   ...[1, 3, 5].map((i) => {
     const c = parseInt(hex.slice(i, i + 2), 16) / 255;
     return Number((c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4).toFixed(5));

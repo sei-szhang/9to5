@@ -84,7 +84,7 @@
   },
   {
    "id": "mail-g-knot",
-   "sender": "Pip",
+   "sender": "Tuck",
    "subject": "The knot part",
    "body": "There is a KNOT on the exam and I keep tying myself to a chair. Practise with me?"
   },
@@ -162,7 +162,7 @@
   },
   {
    "id": "mail-g-recommend",
-   "sender": "Pip",
+   "sender": "Tuck",
    "subject": "Will you say something?",
    "body": "If the Captain asks, say I am very brave and also good with vans."
   },
@@ -342,7 +342,7 @@
   },
   {
    "id": "mail-s-errand",
-   "sender": "Pip",
+   "sender": "Tuck",
    "subject": "My parcel!",
    "body": "It has my REAL name on it. In big letters. Please get it from the post nook!"
   },
@@ -415,8 +415,8 @@
   {
    "id": "mail-s-secret",
    "sender": "Marigold",
-   "subject": "Pip",
-   "body": "Pip is practising a confession in the mirror. Please go."
+   "subject": "Tuck",
+   "body": "Tuck is practising a confession in the mirror. Please go."
   },
   {
    "id": "mail-s-courier-fri",
@@ -452,7 +452,7 @@
    "id": "mail-v-welcome-plan",
    "sender": "Marigold",
    "subject": "A proper welcome",
-   "body": "Ask Pip to help welcome Robin. Pip is the newest of us, so Pip remembers."
+   "body": "Ask Tuck to help welcome Robin. Tuck is the newest of us, so Tuck remembers."
   },
   {
    "id": "mail-v-shelves",
@@ -492,13 +492,13 @@
   },
   {
    "id": "mail-v-course",
-   "sender": "Pip",
+   "sender": "Tuck",
    "subject": "Training!",
    "body": "Robin and I want to train together. Can you fit it in? Not during cake."
   },
   {
    "id": "mail-v-courier-tue",
-   "sender": "Pip",
+   "sender": "Tuck",
    "subject": "Before five: spare fuse",
    "body": "The van needs the fuse from the cooling room before the garage shuts its power at five."
   },
@@ -582,7 +582,7 @@
   },
   {
    "id": "mail-v-run",
-   "sender": "Pip",
+   "sender": "Tuck",
    "subject": "Course time",
    "body": "We are running the course! Press the buzzer when we cross. Precisely!"
   },
@@ -644,7 +644,7 @@
    "id": "mail-v-debrief",
    "sender": "Stone",
    "subject": "Debrief",
-   "body": "Pip will not stop talking about the course. Please be the one who hears it."
+   "body": "Tuck will not stop talking about the course. Please be the one who hears it."
   },
   {
    "id": "mail-v-gustreport",
@@ -711,7 +711,7 @@
      "text": "Every opening is logged, and every log is priced."
     },
     {
-     "speaker": "Pip",
+     "speaker": "Tuck",
      "text": "Can I have a key? A small one?"
     },
     {
@@ -815,7 +815,7 @@
      "text": "The vault stays locked until the float is back."
     },
     {
-     "speaker": "Pip",
+     "speaker": "Tuck",
      "text": "I have practised my wave four hundred times."
     },
     {
@@ -851,7 +851,7 @@
      "text": "The reporter takes milk, no sugar. Be kind."
     },
     {
-     "speaker": "Pip",
+     "speaker": "Tuck",
      "text": "I have already forgotten my own surname."
     }
    ],
@@ -883,7 +883,7 @@
      "text": "Our cover invoices say catering. Please do not order capes."
     },
     {
-     "speaker": "Pip",
+     "speaker": "Tuck",
      "text": "I am a dog walker. I have no dog."
     },
     {
@@ -951,7 +951,7 @@
      "text": "The reporter files on Friday at noon."
     },
     {
-     "speaker": "Pip",
+     "speaker": "Tuck",
      "text": "It was me. I was making a birthday list."
     },
     {
@@ -1083,7 +1083,7 @@
      "text": "My bench log stops at one minute to midnight."
     },
     {
-     "speaker": "Pip",
+     "speaker": "Tuck",
      "text": "Robin was on the last bus. I waved."
     },
     {

@@ -83,7 +83,7 @@
    "categoryId": "capeside",
    "subcategoryId": "week",
    "difficulty": "medium",
-   "question": "What does Pip get?",
+   "question": "What does Tuck get?",
    "choices": [
     {
      "id": "a",
@@ -572,7 +572,7 @@
     }
    ],
    "correctChoiceId": "a",
-   "explanation": "Pip was making a birthday list."
+   "explanation": "Tuck was making a birthday list."
   },
   {
    "id": "s-sweep-quiz-q1",
@@ -804,7 +804,7 @@
     },
     {
      "id": "b",
-     "text": "Pip"
+     "text": "Tuck"
     },
     {
      "id": "c",
@@ -820,7 +820,7 @@
     }
    ],
    "correctChoiceId": "b",
-   "explanation": "Pip waved."
+   "explanation": "Tuck waved."
   },
   {
    "id": "v-hearing-quiz-q1",

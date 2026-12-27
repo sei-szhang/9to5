@@ -286,7 +286,7 @@ const collectibles = {
   items: [
     item(
       "idas-pinch",
-      "Gran Ida's Pinch",
+      "Gran Oona's Pinch",
       "Near the counter, where it was needed.",
       "“A pinch is what my fingers hold. Yours are smaller. Take two.”",
       "shop",
@@ -398,6 +398,16 @@ const pictures = [
 ];
 
 export const world = {
+  tint: "#d99a4e",
+  chain: "recipe",
+  odds: [
+    [8, 30, -3],
+    [5, 55, -2],
+    [3, 90, -1],
+  ],
+  // The bonus is the day's special order: one named job on top of the day's own.
+  bonus: (s, d) => [{ kind: "task", taskId: d.optional[0].id, ep: 1 }],
+
   meta: {
     name: NAME,
     description:

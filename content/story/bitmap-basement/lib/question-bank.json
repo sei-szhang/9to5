@@ -199,7 +199,7 @@
     },
     {
      "id": "careful",
-     "text": "“Ask Dot to find a cheaper place.”",
+     "text": "“Ask Daisy to find a cheaper place.”",
      "reward": {
       "reputation": 3,
       "percent": 90
@@ -387,7 +387,7 @@
     },
     {
      "id": "careful",
-     "text": "“Ask Dot for oil and a quiet hour.”",
+     "text": "“Ask Daisy for oil and a quiet hour.”",
      "reward": {
       "reputation": 3,
       "percent": 90
@@ -783,7 +783,7 @@
     },
     {
      "id": "careful",
-     "text": "“Ask Dot to order more today.”",
+     "text": "“Ask Daisy to order more today.”",
      "reward": {
       "reputation": 3,
       "percent": 90

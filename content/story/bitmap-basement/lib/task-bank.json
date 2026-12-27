@@ -7,7 +7,7 @@
   {
    "id": "manual",
    "name": "The Manual",
-   "description": "A booklet worth keeping, with Dot Matrix.",
+   "description": "A booklet worth keeping, with Daisy Wheel.",
    "reward": {
     "ep": 2,
     "pp": 0
@@ -70,7 +70,7 @@
   {
    "id": "peace-pizza",
    "name": "Peace Pizza",
-   "description": "One table, one order, with Dot Matrix.",
+   "description": "One table, one order, with Daisy Wheel.",
    "reward": {
     "ep": 2,
     "pp": 0
@@ -178,7 +178,7 @@
   {
    "id": "hardware",
    "name": "Old Hardware",
-   "description": "The machines that still remember, with Dot Matrix.",
+   "description": "The machines that still remember, with Daisy Wheel.",
    "reward": {
     "ep": 2,
     "pp": 0
@@ -287,7 +287,7 @@
   {
    "id": "g-pizza",
    "title": "Pizza Order",
-   "description": "Dot is taking the pizza and coffee order. Get it right.",
+   "description": "Daisy is taking the pizza and coffee order. Get it right.",
    "difficulty": "medium",
    "activity": {
     "type": "minigame",
@@ -1322,7 +1322,7 @@
   {
    "id": "b-chairs",
    "title": "Borrow Chairs",
-   "description": "The only spare stool is in the nap room. Take it up to Dot.",
+   "description": "The only spare stool is in the nap room. Take it up to Daisy.",
    "difficulty": "medium",
    "activity": {
     "type": "fetch",
@@ -2963,7 +2963,7 @@
   {
    "id": "c-dust",
    "title": "Dust the Kit",
-   "description": "Take the old kit to Dot.",
+   "description": "Take the old kit to Daisy.",
    "difficulty": "extreme",
    "activity": {
     "type": "fetch",
@@ -3141,7 +3141,7 @@
   {
    "id": "c-breathe",
    "title": "Breathe",
-   "description": "Take a minute with Dot.",
+   "description": "Take a minute with Daisy.",
    "difficulty": "extreme",
    "activity": {
     "type": "talk",

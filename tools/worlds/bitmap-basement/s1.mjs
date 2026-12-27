@@ -28,7 +28,7 @@ export const S1 = {
     epic(
       "manual",
       "The Manual",
-      "A booklet worth keeping, with Dot Matrix.",
+      "A booklet worth keeping, with Daisy Wheel.",
       "The booklet is stapled, straight and funny. Page four explains the dragon.",
       ["g-booklet", "g-fit-pictures", "g-print"],
     ),
@@ -159,7 +159,7 @@ export const S1 = {
       optional: [
         game("g-pizza", "Pizza Order", "coffee-run", {
           giver: "dot",
-          desc: "Dot is taking the pizza and coffee order. Get it right.",
+          desc: "Daisy is taking the pizza and coffee order. Get it right.",
         }),
         fetch("g-tapes", "Tapes to Hex", "backup-shelf", "hex", "Backup tapes", {
           giver: "tape",
@@ -710,7 +710,7 @@ export const S1 = {
           ["Vic", "Ten thousand cartridges. One master. Do not sneeze."],
           ["Parity", "Forty one loop reports closed. Retested twice."],
           ["Nova", "The theme stops when the dragon does. As it should."],
-          ["Dot Matrix", "Pizza is paid for. All of it."],
+          ["Daisy Wheel", "Pizza is paid for. All of it."],
           ["Vic", "The factory closes at five. We go at four."],
         ],
         quiz: [

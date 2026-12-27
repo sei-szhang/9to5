@@ -58,7 +58,7 @@ export const S1 = {
     question: "“The cake is nearly done. How do we finish it, {first}?”",
     answers: [
       ["height", "Build one more tier. The door can manage."],
-      ["old-way", "Exactly as Gran Ida wrote it."],
+      ["old-way", "Exactly as Gran Oona wrote it."],
       ["plain", "Make it a very good cake and stop there."],
     ],
   },
@@ -75,7 +75,7 @@ export const S1 = {
       ],
       [
         "a-old",
-        "Gran Ida Would Approve",
+        "Gran Oona Would Approve",
         "Made as the margin said, to the pinch. Old Mr. Crabbe tasted it and could not speak for a while.",
         1.2,
         1,
@@ -214,7 +214,7 @@ export const S1 = {
         [
           MABEL,
           "The 1978 page",
-          "Here is what I can read round the stain, in Gran Ida's hand:\n\n“Layers in the big oven. Hazel dowels, never metal. Put the top on where it will stand, not before. Do not let Pim drive it.”",
+          "Here is what I can read round the stain, in Gran Oona's hand:\n\n“Layers in the big oven. Hazel dowels, never metal. Put the top on where it will stand, not before. Do not let Pim drive it.”",
         ],
       ],
       main: [
@@ -237,7 +237,7 @@ export const S1 = {
             [
               "What holds the layers up?",
               ["Hazel dowels", "Metal pins", "Extra icing", "Drinking straws", "Nothing"],
-              "Gran Ida: hazel dowels, never metal.",
+              "Gran Oona: hazel dowels, never metal.",
               "easy",
             ],
             [
@@ -255,7 +255,7 @@ export const S1 = {
             [
               "Who must not drive it?",
               ["Pim", "Fennel", "Barnaby", "Hettie", "The vicar"],
-              "Gran Ida was clear about Pim.",
+              "Gran Oona was clear about Pim.",
               "easy",
             ],
           ],

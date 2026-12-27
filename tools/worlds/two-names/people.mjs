@@ -125,7 +125,7 @@ export const PEOPLE = [
   },
   {
     id: "juniper",
-    name: "Juniper Hart",
+    name: "Juniper Marr",
     title: "Designer, Larkin side",
     type: "host",
     room: "larkin-studio",
@@ -162,7 +162,7 @@ export const PEOPLE = [
         "Ask them what they like to do at lunch.",
       ],
       [
-        "Someone ate the soup I was saving for Kit.",
+        "Someone ate the soup I was saving for Wynn.",
         "Put up a sign with a very large skull.",
         "Ask at lunch, kindly, with everyone there.",
         "Make more and say nothing.",
@@ -206,9 +206,9 @@ export const PEOPLE = [
         ["Throw it out. Standards matter.", "That was two hours of my life."],
       ],
       [
-        "Kit says the old office had one kettle and no arguments. True?",
+        "Wynn says the old office had one kettle and no arguments. True?",
         ["One kettle means people wait together.", "I never thought of the waiting."],
-        ["Kit remembers the good parts.", "Probably. Kit is generous."],
+        ["Wynn remembers the good parts.", "Probably. Wynn is generous."],
         ["Two kettles is simply more efficient.", "Efficient and lonely."],
       ],
     ],
@@ -305,7 +305,7 @@ export const PEOPLE = [
   },
   {
     id: "odunsi",
-    name: "Odunsi Bel",
+    name: "Odunsi Achebe",
     title: "Partner, Odunsi side",
     type: "keeper",
     room: "odunsi-office",
@@ -575,7 +575,7 @@ export const PEOPLE = [
   },
   {
     id: "ambrose",
-    name: "Ambrose Pell",
+    name: "Ambrose Tull",
     title: "Office manager",
     type: "diplomat",
     room: "commons",
@@ -665,7 +665,7 @@ export const PEOPLE = [
   },
   {
     id: "kit",
-    name: "Kit Solberg",
+    name: "Wynn Solberg",
     title: "Semi-retired architect",
     type: "mentor",
     room: "library",

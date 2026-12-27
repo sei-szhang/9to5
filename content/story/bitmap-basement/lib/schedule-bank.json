@@ -24,7 +24,7 @@
   },
   {
    "id": "mail-g-booklet",
-   "sender": "Dot Matrix",
+   "sender": "Daisy Wheel",
    "subject": "The booklet",
    "body": "Somebody has to write the little book that goes in the box. It has typing in it. I do not type, love."
   },
@@ -102,13 +102,13 @@
   },
   {
    "id": "mail-g-snack",
-   "sender": "Dot Matrix",
+   "sender": "Daisy Wheel",
    "subject": "Snacks",
    "body": "Everyone has stopped eating. Get the order."
   },
   {
    "id": "mail-g-fit-pictures",
-   "sender": "Dot Matrix",
+   "sender": "Daisy Wheel",
    "subject": "Pictures in the booklet",
    "body": "Four pictures, two pages. Fit them in."
   },
@@ -174,13 +174,13 @@
   },
   {
    "id": "mail-g-label",
-   "sender": "Dot Matrix",
+   "sender": "Daisy Wheel",
    "subject": "Labels",
    "body": "Stick the labels on straight. One press each."
   },
   {
    "id": "mail-g-print",
-   "sender": "Dot Matrix",
+   "sender": "Daisy Wheel",
    "subject": "Print the booklet",
    "body": "The dot matrix has the booklet and it is chewing it."
   },
@@ -216,7 +216,7 @@
   },
   {
    "id": "mail-g-thanks",
-   "sender": "Dot Matrix",
+   "sender": "Daisy Wheel",
    "subject": "Manners",
    "body": "The voice on the phone has been patient. Say thank you."
   },
@@ -252,7 +252,7 @@
   },
   {
    "id": "mail-b-memos",
-   "sender": "Dot Matrix",
+   "sender": "Daisy Wheel",
    "subject": "Memos",
    "body": "Eleven memos about bytes since breakfast. Sort them before I use them for napkins."
   },
@@ -270,7 +270,7 @@
   },
   {
    "id": "mail-b-orders",
-   "sender": "Dot Matrix",
+   "sender": "Daisy Wheel",
    "subject": "A truce, with toppings",
    "body": "If they eat together they may forgive each other. Remember who wants what."
   },
@@ -312,7 +312,7 @@
   },
   {
    "id": "mail-b-tea",
-   "sender": "Dot Matrix",
+   "sender": "Daisy Wheel",
    "subject": "Tea",
    "body": "Before the fight, tea."
   },
@@ -366,7 +366,7 @@
   },
   {
    "id": "mail-b-plan-table",
-   "sender": "Dot Matrix",
+   "sender": "Daisy Wheel",
    "subject": "Seating",
    "body": "Who sits beside whom, and nobody beside the soup who argues."
   },
@@ -444,7 +444,7 @@
   },
   {
    "id": "mail-b-pizza-deliver",
-   "sender": "Dot Matrix",
+   "sender": "Daisy Wheel",
    "subject": "Lumen forgot to eat",
    "body": "Take Lumen a slice."
   },
@@ -570,7 +570,7 @@
   },
   {
    "id": "mail-c-pizza",
-   "sender": "Dot Matrix",
+   "sender": "Daisy Wheel",
    "subject": "Pizza",
    "body": "Nobody has left. Order."
   },
@@ -588,7 +588,7 @@
   },
   {
    "id": "mail-c-printer",
-   "sender": "Dot Matrix",
+   "sender": "Daisy Wheel",
    "subject": "Listing",
    "body": "The listing is stuck in the dot matrix."
   },
@@ -630,7 +630,7 @@
   },
   {
    "id": "mail-c-calm",
-   "sender": "Dot Matrix",
+   "sender": "Daisy Wheel",
    "subject": "Nova is upset",
    "body": "Nova thinks you will delete the fourth voice. Say something kind."
   },
@@ -666,7 +666,7 @@
   },
   {
    "id": "mail-c-dust",
-   "sender": "Dot Matrix",
+   "sender": "Daisy Wheel",
    "subject": "The old kit",
    "body": "The 1984 machine is under the nap room shelf. Bring it up."
   },
@@ -714,7 +714,7 @@
   },
   {
    "id": "mail-c-breathe",
-   "sender": "Dot Matrix",
+   "sender": "Daisy Wheel",
    "subject": "Sit",
    "body": "Sit with me a minute."
   },
@@ -750,7 +750,7 @@
   },
   {
    "id": "mail-c-power",
-   "sender": "Dot Matrix",
+   "sender": "Daisy Wheel",
    "subject": "Old kit",
    "body": "Plug the old thing in."
   },
@@ -869,7 +869,7 @@
      "text": "The theme stops when the dragon does. As it should."
     },
     {
-     "speaker": "Dot Matrix",
+     "speaker": "Daisy Wheel",
      "text": "Pizza is paid for. All of it."
     },
     {

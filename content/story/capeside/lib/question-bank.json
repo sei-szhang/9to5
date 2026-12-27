@@ -1019,11 +1019,11 @@
   {
    "id": "gust-talk-4",
    "personId": "gust",
-   "question": "Pip keeps asking to race me.",
+   "question": "Tuck keeps asking to race me.",
    "choices": [
     {
      "id": "bold",
-     "text": "“Let Pip race. Lose once on purpose.”",
+     "text": "“Let Tuck race. Lose once on purpose.”",
      "reward": {
       "reputation": 6,
       "percent": 40
@@ -1047,7 +1047,7 @@
     },
     {
      "id": "careful",
-     "text": "“Offer to teach Pip instead.”",
+     "text": "“Offer to teach Tuck instead.”",
      "reward": {
       "reputation": 3,
       "percent": 90
@@ -1415,7 +1415,7 @@
   {
    "id": "stone-talk-3",
    "personId": "stone",
-   "question": "Pip borrowed a key and returned it warm.",
+   "question": "Tuck borrowed a key and returned it warm.",
    "choices": [
     {
      "id": "middle",
@@ -1443,7 +1443,7 @@
     },
     {
      "id": "careful",
-     "text": "“Thank Pip and note the time.”",
+     "text": "“Thank Tuck and note the time.”",
      "reward": {
       "reputation": 3,
       "percent": 90
@@ -1595,7 +1595,7 @@
    "choices": [
     {
      "id": "bold",
-     "text": "“Hand it to Pip in front of everyone.”",
+     "text": "“Hand it to Tuck in front of everyone.”",
      "reward": {
       "reputation": 6,
       "percent": 40
@@ -1903,7 +1903,7 @@
    "choices": [
     {
      "id": "pip",
-     "text": "“Pip. That wave has been earned.”",
+     "text": "“Tuck. That wave has been earned.”",
      "reward": {
       "reputation": 3,
       "percent": 100
@@ -2079,7 +2079,7 @@
    "choices": [
     {
      "id": "bold",
-     "text": "“Pip's. Borrow a dog today.”",
+     "text": "“Tuck's. Borrow a dog today.”",
      "reward": {
       "reputation": 6,
       "percent": 40
@@ -2514,7 +2514,7 @@
     },
     {
      "id": "c",
-     "text": "Let Pip lead a small one, with you beside them.",
+     "text": "Let Tuck lead a small one, with you beside them.",
      "reply": "Beside them. Yes, I can do beside.",
      "result": "good"
     }

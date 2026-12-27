@@ -357,7 +357,7 @@ const collectibles = {
     ),
     figure(
       "fig-pip",
-      "Pip, No Mask",
+      "Tuck, No Mask",
       "Follow your nose, downstairs.",
       "A star birthmark, painted with great care.",
       "fuel",
@@ -442,6 +442,18 @@ const pictures = [
 ];
 
 export const world = {
+  tint: "#7f93ad",
+  // The parade is on Friday: the bonus that day is leaving every hero a little happier than asked.
+  bonus: (s, d, n) =>
+    n === 4
+      ? [
+          {
+            kind: "reputation",
+            min: d.goals.find((g) => g.kind === "reputation")?.min + 3 || 50,
+            ep: 1,
+          },
+        ]
+      : [],
   meta: {
     name: NAME,
     description:
@@ -560,7 +572,7 @@ export const world = {
       game: "sudoku-4x4",
       lines: [
         "State your business. Or your numbers.",
-        "I was built to keep out villains and Pip.",
+        "I was built to keep out villains and Tuck.",
         "The code changes when I feel like it.",
       ],
     },

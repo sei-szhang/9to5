@@ -31,11 +31,6 @@
       {
        "kind": "pp",
        "min": 30,
-       "ep": 3
-      },
-      {
-       "kind": "collectibles",
-       "min": 1,
        "ep": 2
       }
      ],
@@ -68,11 +63,6 @@
       {
        "kind": "pp",
        "min": 38,
-       "ep": 3
-      },
-      {
-       "kind": "collectibles",
-       "min": 3,
        "ep": 2
       }
      ],
@@ -115,11 +105,6 @@
       {
        "kind": "pp",
        "min": 36,
-       "ep": 3
-      },
-      {
-       "kind": "collectibles",
-       "min": 4,
        "ep": 2
       }
      ],
@@ -162,11 +147,6 @@
       {
        "kind": "pp",
        "min": 40,
-       "ep": 3
-      },
-      {
-       "kind": "collectibles",
-       "min": 6,
        "ep": 2
       }
      ],
@@ -213,12 +193,22 @@
       {
        "kind": "pp",
        "min": 46,
-       "ep": 3
+       "ep": 2
       },
       {
-       "kind": "collectibles",
-       "min": 8,
-       "ep": 2
+       "kind": "epic",
+       "epicId": "city-desk",
+       "ep": 1
+      },
+      {
+       "kind": "epic",
+       "epicId": "morgue",
+       "ep": 1
+      },
+      {
+       "kind": "epic",
+       "epicId": "newsstand",
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -286,11 +276,6 @@
       {
        "kind": "pp",
        "min": 46,
-       "ep": 3
-      },
-      {
-       "kind": "collectibles",
-       "min": 1,
        "ep": 2
       }
      ],
@@ -333,11 +318,6 @@
       {
        "kind": "pp",
        "min": 52,
-       "ep": 3
-      },
-      {
-       "kind": "collectibles",
-       "min": 3,
        "ep": 2
       }
      ],
@@ -380,11 +360,6 @@
       {
        "kind": "pp",
        "min": 62,
-       "ep": 3
-      },
-      {
-       "kind": "collectibles",
-       "min": 4,
        "ep": 2
       }
      ],
@@ -427,11 +402,6 @@
       {
        "kind": "pp",
        "min": 66,
-       "ep": 3
-      },
-      {
-       "kind": "collectibles",
-       "min": 6,
        "ep": 2
       }
      ],
@@ -478,12 +448,22 @@
       {
        "kind": "pp",
        "min": 72,
-       "ep": 3
+       "ep": 2
       },
       {
-       "kind": "collectibles",
-       "min": 8,
-       "ep": 2
+       "kind": "epic",
+       "epicId": "blogger",
+       "ep": 1
+      },
+      {
+       "kind": "epic",
+       "epicId": "old-debts",
+       "ep": 1
+      },
+      {
+       "kind": "epic",
+       "epicId": "glass-plates",
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -551,11 +531,6 @@
       {
        "kind": "pp",
        "min": 46,
-       "ep": 3
-      },
-      {
-       "kind": "collectibles",
-       "min": 1,
        "ep": 2
       }
      ],
@@ -598,11 +573,6 @@
       {
        "kind": "pp",
        "min": 56,
-       "ep": 3
-      },
-      {
-       "kind": "collectibles",
-       "min": 3,
        "ep": 2
       }
      ],
@@ -645,11 +615,6 @@
       {
        "kind": "pp",
        "min": 66,
-       "ep": 3
-      },
-      {
-       "kind": "collectibles",
-       "min": 4,
        "ep": 2
       }
      ],
@@ -692,11 +657,6 @@
       {
        "kind": "pp",
        "min": 72,
-       "ep": 3
-      },
-      {
-       "kind": "collectibles",
-       "min": 6,
        "ep": 2
       }
      ],
@@ -743,12 +703,22 @@
       {
        "kind": "pp",
        "min": 78,
-       "ep": 3
+       "ep": 2
       },
       {
-       "kind": "collectibles",
-       "min": 8,
-       "ep": 2
+       "kind": "epic",
+       "epicId": "readers",
+       "ep": 1
+      },
+      {
+       "kind": "epic",
+       "epicId": "archive",
+       "ep": 1
+      },
+      {
+       "kind": "epic",
+       "epicId": "staff",
+       "ep": 1
       }
      ],
      "checkIn": {

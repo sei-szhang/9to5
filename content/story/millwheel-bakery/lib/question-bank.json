@@ -13,24 +13,24 @@
      "id": "middle",
      "text": "“Bake one of each and taste them.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     },
     {
      "id": "bold",
      "text": "“Neither. Watch the crust and call it yourself.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     },
     {
@@ -69,24 +69,24 @@
      "id": "middle",
      "text": "“Change it once and write down why.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     },
     {
      "id": "bold",
      "text": "“Change it. She would have.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     }
    ],
@@ -101,12 +101,12 @@
      "id": "bold",
      "text": "“Use it and call the crumb rustic.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     },
     {
@@ -125,12 +125,12 @@
      "id": "middle",
      "text": "“Sieve half and see how it behaves.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     }
    ],
@@ -145,24 +145,24 @@
      "id": "middle",
      "text": "“I watched you, and I am still learning.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     },
     {
      "id": "bold",
      "text": "“Nobody. I find my way is faster.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     },
     {
@@ -189,24 +189,24 @@
      "id": "bold",
      "text": "“Sit. I will knead the whole batch.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     },
     {
      "id": "middle",
      "text": "“Sit on a stool and I will fetch.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     },
     {
@@ -233,24 +233,24 @@
      "id": "bold",
      "text": "“Turn the stones by hand, all night.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     },
     {
      "id": "middle",
      "text": "“Mill what we can and buy in the rest.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     },
     {
@@ -277,24 +277,24 @@
      "id": "bold",
      "text": "“Trust the scoop. It is quicker.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     },
     {
      "id": "middle",
      "text": "“Weigh the scoop once and mark it.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     },
     {
@@ -333,24 +333,24 @@
      "id": "bold",
      "text": "“Pull it free while the sails turn.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     },
     {
      "id": "middle",
      "text": "“Call everyone up and tell them off.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     }
    ],
@@ -377,24 +377,24 @@
      "id": "middle",
      "text": "“Spread it out and check it by noon.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     },
     {
      "id": "bold",
      "text": "“Mill it anyway. The oven dries it.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     }
    ],
@@ -409,24 +409,24 @@
      "id": "bold",
      "text": "“Bring them all up at once.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     },
     {
      "id": "middle",
      "text": "“Two at a time, if they touch nothing.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     },
     {
@@ -453,12 +453,12 @@
      "id": "bold",
      "text": "“Take the goat track. Both on time.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     },
     {
@@ -477,12 +477,12 @@
      "id": "middle",
      "text": "“Far one first, then coast back.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     }
    ],
@@ -497,24 +497,24 @@
      "id": "bold",
      "text": "“Ignore it. Speed hides squeaks.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     },
     {
      "id": "middle",
      "text": "“Grease it at lunch.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     },
     {
@@ -541,24 +541,24 @@
      "id": "middle",
      "text": "“Take her a fresh two and say sorry.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     },
     {
      "id": "bold",
      "text": "“Tell her they are a flatter style now.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     },
     {
@@ -585,12 +585,12 @@
      "id": "bold",
      "text": "“Do it, ringing the bell the whole way.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     },
     {
@@ -609,12 +609,12 @@
      "id": "middle",
      "text": "“Only when the stalls are not up.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     }
    ],
@@ -641,24 +641,24 @@
      "id": "middle",
      "text": "“Take half in eggs.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     },
     {
      "id": "bold",
      "text": "“Take every egg and ride home fast.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     }
    ],
@@ -673,24 +673,24 @@
      "id": "bold",
      "text": "“Auction it on the counter.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     },
     {
      "id": "middle",
      "text": "“Halve it and charge for three quarters.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     },
     {
@@ -717,24 +717,24 @@
      "id": "bold",
      "text": "“Sing for them until it is their turn.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     },
     {
      "id": "middle",
      "text": "“Hand out numbers.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     },
     {
@@ -761,12 +761,12 @@
      "id": "middle",
      "text": "“Ask at the counter who has chalk.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     },
     {
@@ -785,12 +785,12 @@
      "id": "bold",
      "text": "“Write a ruder thing under it.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     }
    ],
@@ -805,12 +805,12 @@
      "id": "middle",
      "text": "“Fix it and tell the regulars.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     },
     {
@@ -829,12 +829,12 @@
      "id": "bold",
      "text": "“Call it a fair week special.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     }
    ],
@@ -849,12 +849,12 @@
      "id": "bold",
      "text": "“Let it in. It is a customer.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     },
     {
@@ -873,12 +873,12 @@
      "id": "middle",
      "text": "“Shoo it with the broom.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     }
    ],
@@ -893,24 +893,24 @@
      "id": "middle",
      "text": "“Write what you remember and mark it as memory.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     },
     {
      "id": "bold",
      "text": "“Guess the numbers and fill it in.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     },
     {
@@ -949,24 +949,24 @@
      "id": "middle",
      "text": "“Turn the loaves halfway.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     },
     {
      "id": "bold",
      "text": "“Bake faster in it.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     }
    ],
@@ -981,12 +981,12 @@
      "id": "bold",
      "text": "“Let them look as long as they like.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     },
     {
@@ -1005,12 +1005,12 @@
      "id": "middle",
      "text": "“One look, when I say.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     }
    ],
@@ -1025,24 +1025,24 @@
      "id": "middle",
      "text": "“One extra tray in the good oven.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     },
     {
      "id": "bold",
      "text": "“Crowd both ovens to the walls.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     },
     {
@@ -1081,24 +1081,24 @@
      "id": "middle",
      "text": "“Ask around while you work.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     },
     {
      "id": "bold",
      "text": "“Use a shovel and carry on.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     }
    ],
@@ -1113,24 +1113,24 @@
      "id": "bold",
      "text": "“Do it, and make the sails actually turn.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     },
     {
      "id": "middle",
      "text": "“A still one first, then we see.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     },
     {
@@ -1169,24 +1169,24 @@
      "id": "bold",
      "text": "“Own it. Pinker is better.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     },
     {
      "id": "middle",
      "text": "“Tone it down with a little cream.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     }
    ],
@@ -1201,12 +1201,12 @@
      "id": "middle",
      "text": "“Go and look at theirs, politely.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     },
     {
@@ -1225,12 +1225,12 @@
      "id": "bold",
      "text": "“Add a tier. Tonight.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     }
    ],
@@ -1245,24 +1245,24 @@
      "id": "bold",
      "text": "“Call it a windy day design.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     },
     {
      "id": "middle",
      "text": "“Shim it and pipe over the gap.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     },
     {
@@ -1289,24 +1289,24 @@
      "id": "bold",
      "text": "“All of them, enormous.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     },
     {
      "id": "middle",
      "text": "“Gold for the first letter.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     },
     {
@@ -1333,12 +1333,12 @@
      "id": "middle",
      "text": "“Ask Mabel to look at them first.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     },
     {
@@ -1357,12 +1357,12 @@
      "id": "bold",
      "text": "“Put them in a pie today.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     }
    ],
@@ -1377,24 +1377,24 @@
      "id": "bold",
      "text": "“Wrestle it back.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     },
     {
      "id": "middle",
      "text": "“Swap it for a crust.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     },
     {
@@ -1421,12 +1421,12 @@
      "id": "bold",
      "text": "“Strip the whole hedge now.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     },
     {
@@ -1445,12 +1445,12 @@
      "id": "middle",
      "text": "“Pick the dark ones only.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     }
    ],
@@ -1465,12 +1465,12 @@
      "id": "bold",
      "text": "“Tell me everything.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     },
     {
@@ -1489,12 +1489,12 @@
      "id": "middle",
      "text": "“Is that our business?”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     }
    ],
@@ -1509,12 +1509,12 @@
      "id": "middle",
      "text": "“Put a note on it.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     },
     {
@@ -1533,12 +1533,12 @@
      "id": "bold",
      "text": "“Nail it shut.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     }
    ],
@@ -1563,7 +1563,7 @@
     },
     {
      "id": "old-way",
-     "text": "“Exactly as Gran Ida wrote it.”",
+     "text": "“Exactly as Gran Oona wrote it.”",
      "reward": {
       "reputation": 3,
       "percent": 100
@@ -1641,24 +1641,24 @@
      "id": "bold",
      "text": "“Bake in the order the couples shout.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     },
     {
      "id": "middle",
      "text": "“One cake at a time, finished.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     },
     {
@@ -1685,24 +1685,24 @@
      "id": "bold",
      "text": "“Seat them on both sides of a new one.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     },
     {
      "id": "middle",
      "text": "“Ban the word for the day.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     },
     {
@@ -1773,24 +1773,24 @@
      "id": "bold",
      "text": "“Speed. Load whatever is ready.”",
      "reward": {
-      "reputation": 6,
-      "percent": 40
+      "reputation": 8,
+      "percent": 30
      },
      "penalty": {
-      "reputation": -4,
-      "percent": 60
+      "reputation": -3,
+      "percent": 70
      }
     },
     {
      "id": "middle",
      "text": "“Looks. Finish every flower.”",
      "reward": {
-      "reputation": 4,
-      "percent": 65
+      "reputation": 5,
+      "percent": 55
      },
      "penalty": {
       "reputation": -2,
-      "percent": 35
+      "percent": 45
      }
     },
     {

@@ -1,0 +1,62 @@
+{
+ "format": "9to5-access",
+ "version": 1,
+ "simplename": "Access",
+ "id": "little-museum-access",
+ "buildingId": "fb-little-museum",
+ "doors": [
+  {
+   "state": "closed",
+   "access": "locked",
+   "connectionId": "f1-door-workshop",
+   "unlocksOnAccept": "d-meet-dov",
+   "unlocksAt": {
+    "day": "mon",
+    "at": "12:00"
+   }
+  },
+  {
+   "state": "closed",
+   "access": "locked",
+   "connectionId": "f1-door-clock-room",
+   "unlocksOnAccept": "d-plaque",
+   "unlocksAt": {
+    "day": "mon",
+    "at": "12:00"
+   }
+  }
+ ],
+ "floors": [],
+ "scenarios": {
+  "borrowed-collection": {
+   "doors": [
+    {
+     "state": "closed",
+     "access": "locked",
+     "connectionId": "f1-door-loading-dock",
+     "unlocksOnAccept": "b-mail",
+     "unlocksAt": {
+      "day": "mon",
+      "at": "11:00"
+     }
+    }
+   ],
+   "floors": []
+  },
+  "shuffled-labels": {
+   "doors": [
+    {
+     "state": "closed",
+     "access": "locked",
+     "connectionId": "f1-door-sea-gallery",
+     "unlocksOnAccept": "s-whale",
+     "unlocksAt": {
+      "day": "mon",
+      "at": "11:00"
+     }
+    }
+   ],
+   "floors": []
+  }
+ }
+}

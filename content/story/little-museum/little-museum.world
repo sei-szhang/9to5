@@ -1,0 +1,70 @@
+{
+ "format": "9to5-world",
+ "version": 3,
+ "simplename": "Package",
+ "name": "The Little Museum",
+ "description": "A town museum opens a new exhibition on Friday. Unpack crates, carry strange objects through quiet galleries and learn their stories.",
+ "author": "Claude",
+ "source": "Designed and written by Claude for 9to5; the design is docs/world-designs/story/little-museum.md.",
+ "created": "2026-12-27",
+ "modified": "2026-12-27T09:00:00.000Z",
+ "days": 5,
+ "style": "papercraft",
+ "startingPoint": {
+  "name": "catalogue desk",
+  "desktop": "The Drawers",
+  "mark": "🗃",
+  "apps": {
+   "inbox": {
+    "name": "Post Tray",
+    "icon": "📮"
+   },
+   "help": {
+    "name": "Visitor Guide",
+    "icon": "📖"
+   },
+   "ai": {
+    "name": "The Docent",
+    "icon": "🦉"
+   },
+   "map": {
+    "name": "Floor Plan",
+    "icon": "🗺️"
+   },
+   "tasks": {
+    "name": "Work Cards",
+    "icon": "📇"
+   },
+   "calendar": {
+    "name": "Exhibit Dates",
+    "icon": "🗓️"
+   },
+   "directory": {
+    "name": "Staff Cards",
+    "icon": "👥"
+   },
+   "me": {
+    "name": "My Badge",
+    "icon": "🎫"
+   },
+   "leaveWork": {
+    "name": "Lights Out",
+    "icon": "💡"
+   }
+  }
+ },
+ "blueprint": "bp/blueprint.json",
+ "library": {
+  "furnishingBank": "lib/furnishing-bank.json",
+  "decorationBank": "lib/decoration-bank.json",
+  "imageBank": "lib/image-bank.json",
+  "peopleBank": "lib/people-bank.json",
+  "dialogueBank": "lib/dialogue-bank.json",
+  "questionBank": "lib/question-bank.json",
+  "triviaBank": "lib/trivia-bank.json",
+  "taskBank": "lib/task-bank.json",
+  "scheduleBank": "lib/schedule-bank.json"
+ },
+ "characters": "cfg/characters.json",
+ "scenarios": "cfg/scenarios.json"
+}

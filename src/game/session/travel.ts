@@ -4,7 +4,6 @@ import { type Vec2 } from "../../core";
 import { roomAt, type ConnectorZone, type FloorModel } from "../../world";
 import { standSpot } from "../stand-spot";
 import { nextLeg, type RouteLeg } from "../floor-map";
-import { STATION_CLICK_M, STATION_USE_M } from "../computer";
 import { SessionState, type Route, type Thing } from "./state";
 import { type MapView } from "./types";
 
@@ -28,7 +27,9 @@ export abstract class SessionTravel extends SessionState {
   /** Implemented in the map layer. */
   protected abstract spotNear(p: Vec2, radius: number): Spot | undefined;
   /** Implemented in the loop layer. */
-  protected abstract nearStation(p: Vec2, radius: number): boolean;
+  protected abstract atStation(p: Vec2): boolean;
+  /** Implemented in the loop layer. */
+  protected abstract onStation(p: Vec2): boolean;
   /** Implemented in the map layer. */
   protected abstract pickupNear(p: Vec2, radius: number): Spot | undefined;
   /** Implemented in the input layer. */
@@ -238,9 +239,9 @@ export abstract class SessionTravel extends SessionState {
     if (!hit) return false;
     this.options.onManual?.();
     const computer = this.computer;
-    if (computer && picked.objectPoint && this.nearStation(picked.objectPoint, STATION_CLICK_M)) {
+    if (computer && picked.objectPoint && this.onStation(picked.objectPoint)) {
       // Only within reach (issue #2 feedback); from afar a click walks toward the desk.
-      if (this.nearStation(this.sim.playerTransform().pos, STATION_USE_M)) {
+      if (this.atStation(this.sim.playerTransform().pos)) {
         this.turnTo(computer);
         this.options.onComputer?.();
         return true;

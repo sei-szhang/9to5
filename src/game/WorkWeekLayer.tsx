@@ -1,3 +1,4 @@
+import { APP_NAMES, COMPUTER_WORDS } from "../workweek";
 import { closeLocked, overlayEsc } from "./close-lock";
 import { PeoplePanel } from "./PeoplePanel";
 import { QuestionHost } from "./QuestionDialog";
@@ -218,10 +219,11 @@ export function workWeekApps(
   onPlay: (attemptId: string) => void,
 ): ComputerApp[] {
   const blocked = leaveBlocked(run);
+  const words = run?.words ?? COMPUTER_WORDS;
   const leaveWork: ComputerApp = {
     id: "leave-work",
-    label: "Leave Work",
-    icon: "⌂",
+    label: words.apps.leaveWork,
+    icon: words.icons.leaveWork ?? "⌂",
     last: true,
     blocked,
     badge: blocked === undefined ? 1 : 0,
@@ -231,8 +233,8 @@ export function workWeekApps(
   return [
     {
       id: "inbox",
-      label: "Inbox",
-      icon: "✉",
+      label: words.apps.inbox,
+      icon: words.icons.inbox ?? "✉",
       badge: run.unread(),
       render: () => <InboxApp run={run} onPlay={onPlay} />,
     },
@@ -605,11 +607,12 @@ export function TaskListPanel(props: {
   readonly onClose: () => void;
   readonly onOpen: (id: string) => void;
 }): JSX.Element {
+  const { tasks } = props.run.words.apps;
   return (
-    <div class="computer" role="dialog" aria-modal="true" aria-label="Tasks">
+    <div class="computer" role="dialog" aria-modal="true" aria-label={tasks}>
       <div class="computer__screen computer__screen--task ww-panel">
         <div class="computer__bar">
-          <span>Tasks</span>
+          <span>{tasks}</span>
           <CloseButton onClose={props.onClose} />
         </div>
         <div class="ww-panel__body">
@@ -618,6 +621,13 @@ export function TaskListPanel(props: {
       </div>
     </div>
   );
+}
+
+/** "New mail: …", or the world's own name for its Inbox. */
+function mailNotice(run: WorkWeekRun, fresh: readonly { readonly subject: string }[]): string {
+  const { inbox } = run.words.apps;
+  const from = inbox === APP_NAMES.inbox ? "mail" : `in ${inbox}`;
+  return `New ${from}: ${fresh.map((m) => m.subject).join(", ")}`;
 }
 
 /** Says once a day that leaving work early is now possible (SCR-571). */
@@ -639,7 +649,7 @@ function useLeaveNotice(
       "info",
       run.goHome()?.auto
         ? "Objective met."
-        : "You're done for today. You can leave work early from your computer.",
+        : `You're done for today. You can leave work early from your ${run.words.name}.`,
     );
   }, [canLeave, day]);
 }
@@ -666,7 +676,7 @@ function useNotifications(
     if (hold || day === undefined || minute === undefined) return;
     const fresh = run.advance(day, minute);
     if (fresh.length === 0) return;
-    send.current("mail", `New mail: ${fresh.map((m) => m.subject).join(", ")}`);
+    send.current("mail", mailNotice(run, fresh));
   }, [day, minute, hold]);
   useLeaveNotice(run, hud?.clock?.day, send);
   useEffect(() => {

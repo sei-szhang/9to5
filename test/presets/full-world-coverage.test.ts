@@ -75,6 +75,12 @@ const EXEMPT: Readonly<Record<string, string>> = {
       "A world has one default style; Settings shows the others.",
     ]),
   ),
+  ...Object.fromEntries(
+    ["map", "tasks", "calendar", "directory", "me"].map((app) => [
+      `world/startingPoint/apps/${app}/icon`,
+      "These apps draw their icons; an icon here would replace the drawing in every picture.",
+    ]),
+  ),
   "player-schedule-setup/scenarios":
     "A scenario's own day list would repeat the whole week; Topple & Co. samples it.",
   "scenarios/scenarios[]/objectives[]/goHome/auto":

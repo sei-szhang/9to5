@@ -66,7 +66,7 @@ export const RULES: Readonly<Partial<Record<string, readonly string[]>>> = {
     "A locked door starts closed. Never put the only way to open a lock behind that same lock.",
   ],
   "9to5-scenarios": [
-    "Each start room has a computer a run can start at, placed by the Furnishings element of the Manifest.",
+    "Each start room has a starting point, placed by the Furnishings element of the Manifest.",
   ],
 };
 

@@ -68,7 +68,7 @@ Version 1, validated with Zod; unknown old keys are ignored and missing keys tak
 
 ## 5. Run state (in memory)
 
-The run holds: seed, day and minute, computer id, delivered and consumed mail and offer ids, task
+The run holds: seed, day and minute, starting point id, delivered and consumed mail and offer ids, task
 attempts with their drawn questions or levels and progress, carried items and inventory log,
 Reputation, social capital and awards per NPC, people seen, prompts frozen and answered, meetings with
 accepted/attended state, unlocked doors and floors, EP and PP per day, help cooldown, AI message

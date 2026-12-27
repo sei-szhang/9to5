@@ -124,6 +124,16 @@
   gap: 0.15rem;
   font-size: 0.85rem;
 }
+
+/* The starting point's words: folded away, and across the whole row when open. */
+.scn-worldfile__point {
+  grid-column: 1 / -1;
+  flex-basis: 100%;
+}
+
+.scn-worldfile__app {
+  display: contents;
+}
 .scn-worldfile__text {
   width: 100%;
   box-sizing: border-box;

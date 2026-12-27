@@ -1,4 +1,5 @@
 import { checkImages, imageUrl, type FolderAsset } from "./images";
+import { checkWording } from "./check/wording";
 import { checkAudio, clipBytes } from "./audio";
 import { compileBlueprint, formatProblem, validateBlueprint, type Blueprint } from "../plan";
 import type { WindowConfig } from "../world";
@@ -246,6 +247,8 @@ export function checkReferences(
     add(loaded.problems, v.id);
     const check = loaded.blueprint === undefined ? undefined : validateBlueprint(loaded.blueprint);
     if (!loaded.files) continue;
+    const popup = v.intro && { file: pkg.scenariosFile ?? packageFile, value: v.intro };
+    add(checkWording(loaded.files, popup), v.id);
     if (!check?.plan) {
       add(
         [
@@ -414,7 +417,7 @@ function checkStartRoom(
     {
       file: files.setup.files.furnishingLayout,
       id: scenario.id,
-      message: `The start room "${room.floorId}/${room.spaceId}" has no start computer (canStart).`,
+      message: `The start room "${room.floorId}/${room.spaceId}" has no starting point (canStart).`,
     },
   ];
 }

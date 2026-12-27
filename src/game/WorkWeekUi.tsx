@@ -738,7 +738,7 @@ function TaskRow(props: {
   const t = a.offer.task;
   const unlocks = run.access.rewardNames(t.reward.unlock);
   const desk = a.trivia !== undefined || a.sudoku !== undefined || a.game !== undefined;
-  const fallback = a.offer.source === "mail" ? "Inbox" : "An NPC";
+  const fallback = a.offer.source === "mail" ? run.words.apps.inbox : "An NPC";
   const from = a.offer.origin !== undefined && a.offer.origin !== "" ? a.offer.origin : fallback;
   const pp = rewardText(a).split(" · PP ")[1] ?? "";
   const color = (c: string): { color: string; borderColor: string } => {

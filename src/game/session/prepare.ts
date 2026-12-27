@@ -77,7 +77,9 @@ function computerUse(
     scene?.markers.find((m) => m.id === scene.startId)?.roomId ??
     roomAt(models.get(station.floorId), station.position)?.id ??
     "";
-  return [{ ...station, id: scene?.startId ?? "station", roomId: room, mark: "computer" }];
+  const glyph = scene?.words?.mark;
+  const own = glyph === undefined ? {} : { glyph };
+  return [{ ...station, ...own, id: scene?.startId ?? "station", roomId: room, mark: "computer" }];
 }
 
 /** What can carry an overhead mark: the computer, what fetch tasks search, and goal rooms. */

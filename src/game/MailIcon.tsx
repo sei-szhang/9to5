@@ -1,3 +1,5 @@
+import { useStationWords } from "./station-words";
+import { APP_NAMES, type StationWords } from "../workweek";
 import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { Button } from "../ui";
@@ -29,8 +31,9 @@ export function MailIcon(props: {
   useDismiss(open, box, () => {
     setOpen(false);
   });
-  const inbox = unread > 0 ? `${String(unread)} unread mail` : "Inbox read";
-  const label = onOpen ? `Open your computer (${inbox})` : inbox;
+  const words = useStationWords();
+  const inbox = mailLine(unread, words);
+  const label = onOpen ? `Open your ${words.name} (${inbox})` : inbox;
   return (
     <span class="mailbox" ref={box}>
       <button
@@ -48,20 +51,24 @@ export function MailIcon(props: {
           })
         }
       >
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-          <path
-            d={onOpen ? COMPUTER : ENVELOPE}
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linejoin="round"
-            stroke-linecap="round"
-          />
-        </svg>
+        {onOpen && words.mark !== undefined ? (
+          <span aria-hidden="true">{words.mark}</span>
+        ) : (
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path
+              d={onOpen ? COMPUTER : ENVELOPE}
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            />
+          </svg>
+        )}
         {unread > 0 ? <span class="mailicon__dot" /> : null}
       </button>
       {open && !onOpen ? (
-        <div class="mailpop" role="dialog" aria-label="Mail">
+        <div class="mailpop" role="dialog" aria-label={ownInbox(words) ? words.apps.inbox : "Mail"}>
           <p>{inbox}</p>
           <Button
             variant="secondary"
@@ -71,12 +78,21 @@ export function MailIcon(props: {
               props.teleport.go();
             }}
           >
-            Teleport to computer
+            {words.renamed ? `Teleport to the ${words.name}` : "Teleport to computer"}
           </Button>
         </div>
       ) : null}
     </span>
   );
+}
+
+/** The world calls its Inbox something else (SCR-2000). */
+const ownInbox = (words: StationWords): boolean => words.apps.inbox !== APP_NAMES.inbox;
+
+/** "2 unread mail" or "Inbox read", in the world's words. */
+function mailLine(unread: number, words: StationWords): string {
+  if (!ownInbox(words)) return unread > 0 ? `${String(unread)} unread mail` : "Inbox read";
+  return unread > 0 ? `${words.apps.inbox}: ${String(unread)} unread` : `${words.apps.inbox} read`;
 }
 
 /** Esc or a press elsewhere puts the popup away. */

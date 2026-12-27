@@ -91,6 +91,7 @@ export abstract class SessionMap extends SessionDay {
         ...treasureMarkers(this.options.perks, this.lyingCollectibles()),
       ],
       perks: this.options.perks,
+      words: scene?.words,
       day: this.day,
       goals: this.taskGoals(),
       person: (id) => scene?.decor.npcs.find((c) => c.id === id),

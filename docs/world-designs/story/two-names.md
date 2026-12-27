@@ -1,6 +1,7 @@
 # Two Names on the Door: world design
 
-- **Status:** design approved by the human on 2026-12-27. **Not built.**
+- **Status:** design approved by the human on 2026-12-27. **Built** the same day; see
+  [As built](#as-built). No person has played it yet.
 - **World folder:** `content/story/two-names/`. **Style:** `"style": "sketch"`. **Days:** `"days": 5` (Monday to Friday).
 - **Difficulty:** Medium, Medium, Hard.
 - **Shared rules:** [Story worlds](story-worlds.md): points, objectives, targets, perks and how to build. They are not repeated here.
@@ -189,6 +190,42 @@ Measure with `npm run difficulty` and tune the goals above until they fit. The g
 | Two Kitchens      | Medium | 146                           | 148                  | 50 to 57 %           | 80 to 95 % / 20 to 60 %               |
 | The First Project | Medium | 142                           | 158                  | 50 to 57 %           | 80 to 95 % / 20 to 60 %               |
 | One Year On       | Hard   | 180                           | 218                  | 36 to 43 %           | 50 to 80 % / under 20 %               |
+
+## As built
+
+Written by `node tools/build-world.mjs two-names` from `tools/worlds/two-names/`. The tables above
+are the design; where the built world differs, this section says so.
+
+### Differences
+
+- The drafting table stands in the Library. In week one the Commons opens with the first task and the
+  Model Shop on Monday at noon, because Monday has an errand for Sade.
+- "Phone the jury" and "Water the plant" arrive by mail. Week three's Thursday choice has a third
+  answer that leaves the office unnamed.
+- Meetings last 75 minutes in week one, 105 in week two and 120 in week three.
+- Daily goals are higher than in the tables:
+
+| Scenario          | PP goal, Mon to Fri | Reputation, Tue to Fri | Social goal, Tue to Fri |
+| ----------------- | ------------------- | ---------------------- | ----------------------- |
+| Two Kitchens      | 32, 38, 36, 44, 50  | 46, 50, 54, 54         | 6, 10, 14, 15           |
+| The First Project | 32, 38, 44, 46, 34  | 44, 47, 50, 48         | 5, 8, 11, 12            |
+| One Year On       | 46, 52, 56, 56, 56  | 34, 38, 42, 46         | 9, 12, 12 (from Wed)    |
+
+### Measured
+
+`npm run difficulty -- content/story/two-names --seeds 25`, 100 weeks per player, 2026-12-27.
+Idle time and passes are for a player who does what the objectives need.
+
+| Scenario          | Level  | Idle, average | Passes every day: perfect / average / careless | Completion, average |
+| ----------------- | ------ | ------------- | ---------------------------------------------- | ------------------- |
+| Two Kitchens      | Medium | 52 %          | 100 % / 79 % / 17 %                            | 88 %                |
+| The First Project | Medium | 55 %          | 100 % / 92 % / 28 %                            | 84 %                |
+| One Year On       | Hard   | 42 %          | 100 % / 55 % / 0 %                             | 84 %                |
+
+Taking up all work (`--all`, 3 seeds), a perfect player reaches 100 % Completion in every scenario
+without perks, and an average player 93, 90 and 83 %. With Brisk Walk, Back to Work and Room Hop
+(225 EP) the average player reaches 95, 90 and 82 %. So 100 % does not yet need perks on the hard
+week, which the [shared rules](story-worlds.md) ask for.
 
 ## Music brief
 

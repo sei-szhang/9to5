@@ -1,0 +1,150 @@
+{
+ "format": "9to5-picture-layout",
+ "version": 1,
+ "simplename": "Pictures",
+ "id": "two-names-picture-layout",
+ "buildingId": "fb-two-names",
+ "desktopImageId": "logo-mark",
+ "pictures": [
+  {
+   "id": "g-logo",
+   "imageId": "logo",
+   "floorId": "f1-floor",
+   "spaceId": "f1-gallery",
+   "on": "wall",
+   "side": "north",
+   "offsetM": 1.2,
+   "bottomM": 1,
+   "widthM": 1.3,
+   "heightM": 1.3
+  },
+  {
+   "id": "g-wall",
+   "imageId": "larkin-wall",
+   "floorId": "f1-floor",
+   "spaceId": "f1-gallery",
+   "on": "wall",
+   "side": "north",
+   "offsetM": 10,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "The wall of ideas",
+    "text": "Larkin's side pins it up first and names it later."
+   }
+  },
+  {
+   "id": "g-process",
+   "imageId": "odunsi-process",
+   "floorId": "f1-floor",
+   "spaceId": "f1-gallery",
+   "on": "wall",
+   "side": "north",
+   "offsetM": 32,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "Process, revision 14",
+    "text": "Every box has a signature. Box nine has two."
+   }
+  },
+  {
+   "id": "g-rota",
+   "imageId": "lunch-rota",
+   "floorId": "f1-floor",
+   "spaceId": "f1-gallery",
+   "on": "wall",
+   "side": "south",
+   "offsetM": 2,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "The lunch rota",
+    "text": "Somebody has written “everyone” across Friday."
+   }
+  },
+  {
+   "id": "g-jars",
+   "imageId": "jar-guide",
+   "floorId": "f1-floor",
+   "spaceId": "f1-gallery",
+   "on": "wall",
+   "side": "south",
+   "offsetM": 40,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "Labeling, a guide",
+    "text": "Name, date, owner. The guide is itself labeled."
+   }
+  },
+  {
+   "id": "g-town",
+   "imageId": "town-model",
+   "floorId": "f1-floor",
+   "spaceId": "f1-gallery",
+   "on": "wall",
+   "side": "south",
+   "offsetM": 11.5,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "Quillmere",
+    "text": "The library competition site, beside the river."
+   }
+  },
+  {
+   "id": "drawer",
+   "imageId": "nameplates",
+   "floorId": "f1-floor",
+   "spaceId": "f1-commons",
+   "on": "wall",
+   "side": "east",
+   "offsetM": 1.2,
+   "bottomM": 1,
+   "widthM": 1.3,
+   "heightM": 1,
+   "popup": {
+    "title": "The nameplate drawer",
+    "text": "Two brass plates with the letters unscrewed and moved about. Somebody has been trying out a word that belongs to neither."
+   }
+  },
+  {
+   "id": "students",
+   "imageId": "students",
+   "floorId": "f1-floor",
+   "spaceId": "f1-library",
+   "on": "wall",
+   "side": "west",
+   "offsetM": 1.5,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "Year two",
+    "text": "Larkin and Odunsi at one desk. Odunsi's half is squared off with tape. Larkin's napkins cross it, and nobody looks cross."
+   }
+  },
+  {
+   "id": "chart",
+   "imageId": "merger-chart",
+   "floorId": "f1-floor",
+   "spaceId": "f1-commons",
+   "on": "wall",
+   "side": "south",
+   "offsetM": 1.6,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "Ambrose's chart",
+    "text": "Merger one: forty-one days to share a kettle. Merger two: twelve, after they ate together first."
+   }
+  }
+ ]
+}

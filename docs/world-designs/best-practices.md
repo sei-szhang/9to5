@@ -302,3 +302,44 @@ Write the lesson, not the world's facts: counts, names and lists go out of date 
   twice.
 - Write the day table with the person who gives each task before any file. It shows at once when one
   person offers two things a day, or too few are left to talk to.
+
+### Two Names on the Door
+
+The first world built from a day table with the builder in `tools/worlds/` (needs the repository).
+
+**The steps that worked**
+
+1. Copy `tools/worlds/two-names/` to the new world's name. `world.mjs` holds the building,
+   furniture, pictures and collectibles, `people.mjs` the people, their lines and the characters,
+   `s1.mjs` to `s3.mjs` one scenario each, `models.mjs` the world's own models and `art.mjs` its
+   pictures.
+2. Write the day table first, as data: each task once, with its giver or its mail. The builder
+   writes the offers, gives everyone without one a work talk, and stops at two offers for one
+   person on a day.
+3. `node tools/build-world.mjs <name>`, then load it in a test and read the problem list. Never
+   edit `content/story/<name>/` by hand: the next build replaces it.
+4. Measure with 3 or 4 seeds while tuning and 25 for the numbers you record.
+5. Copy `test/e2e/two-names.test.ts`: it passes every week with every character, takes up every
+   task, and reaches every collectible and object game.
+
+**Tuning**
+
+- Set idle time first, with meeting length and PP goals; then pass rates, with the Reputation and
+  social goals, which do not change idle time. Medium took meetings of 75 to 105 minutes, hard 120.
+- A careless player earns less PP, so a PP goal near what the main work pays already separates
+  players. A day with no meeting is mostly idle.
+- Look at the perfect player on every seed and character, not at the rounded total. The last day
+  was the one that failed, because its Reputation and social goals were highest.
+- Print the values players reach on each day's goals before guessing new targets.
+
+**What the checks caught**
+
+- A solid plant or beanbag needs no approach point: give decoration none.
+- An object's approach point must have room: turn things by a side wall to face into the room.
+- Picture offsets measure to the middle of the picture.
+- A meeting's question takes no `scenarios`, and a meeting needs three answers.
+- Everyone needs an entry for every day, also the person who only sends the invitation.
+- Room types and the blueprint's one start point are required.
+
+**What took long:** the text. A week of three scenarios is about 130 tasks, their mails and 70
+quiz questions. Settle the people and the facts the quizzes ask about before writing days.

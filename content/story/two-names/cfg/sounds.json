@@ -1,0 +1,11 @@
+{
+ "format": "9to5-sound-layout",
+ "version": 1,
+ "simplename": "Sounds",
+ "id": "two-names-sound-layout",
+ "buildingId": "fb-two-names",
+ "mood": "A loose vibraphone line and a precise clavinet line that slowly agree, brushed drums and upright bass, relaxed and wry.",
+ "music": {
+  "default": "game-paper-trail"
+ }
+}

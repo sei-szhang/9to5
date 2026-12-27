@@ -1,0 +1,208 @@
+{
+ "format": "9to5-characters",
+ "version": 2,
+ "simplename": "Characters",
+ "id": "two-names-characters",
+ "characters": [
+  {
+   "id": "noa",
+   "firstName": "Noa",
+   "lastName": "Ferrell",
+   "person": {
+    "height": "medium",
+    "size": "medium",
+    "skinColor": "#d9a071",
+    "top": "long-shirt",
+    "clothingColor": "#7D828A",
+    "bottom": "pants",
+    "bottomColor": "#3a3f4a",
+    "hair": true,
+    "hairColor": "#2b1b12",
+    "gender": "neutral"
+   },
+   "thoughts": {
+    "break": [
+     "Both sides can wait five minutes.",
+     "A short walk. No side taken."
+    ]
+   }
+  },
+  {
+   "id": "priya",
+   "firstName": "Priya",
+   "lastName": "Lund",
+   "person": {
+    "height": "short",
+    "size": "medium",
+    "skinColor": "#c68642",
+    "top": "suit",
+    "clothingColor": "#A4532F",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": true,
+    "hairColor": "#14100e",
+    "gender": "female",
+    "voice": "game-hello-surprise-f"
+   },
+   "adjust": {
+    "social": {
+     "rules": 10,
+     "vibe": -5
+    }
+   },
+   "thoughts": {
+    "break": [
+     "I will note where I stopped.",
+     "Five minutes. Timed."
+    ]
+   }
+  },
+  {
+   "id": "marek",
+   "firstName": "Marek",
+   "lastName": "Ilves",
+   "person": {
+    "height": "tall",
+    "size": "medium",
+    "skinColor": "#f1c9a5",
+    "top": "hoodie",
+    "clothingColor": "#6F7F5A",
+    "bottom": "pants",
+    "bottomColor": "#4a3b30",
+    "hair": true,
+    "hairColor": "#B89058",
+    "gender": "male",
+    "voice": "game-hello-rough-m"
+   },
+   "adjust": {
+    "social": {
+     "vibe": 10,
+     "rules": -5
+    }
+   },
+   "thoughts": {
+    "break": [
+     "Snack. Then people.",
+     "I will finish it with a friend nearby."
+    ]
+   }
+  },
+  {
+   "id": "dee",
+   "firstName": "Dee",
+   "lastName": "Abara",
+   "person": {
+    "height": "medium",
+    "size": "large",
+    "skinColor": "#8d5524",
+    "top": "t-shirt",
+    "clothingColor": "#EFEBE2",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": true,
+    "hairColor": "#16110f",
+    "gender": "neutral"
+   },
+   "adjust": {
+    "social": {
+     "power": 10,
+     "vibe": -5
+    }
+   },
+   "thoughts": {
+    "break": [
+     "Regroup. Then decide.",
+     "Back in a minute, with a plan."
+    ]
+   }
+  }
+ ],
+ "thoughts": {
+  "break": [
+   "I need a breather between studios.",
+   "Back after one quiet minute."
+  ],
+  "reputation": {
+   "0": [
+    "Neither side will take my call, {first}."
+   ],
+   "25": [
+    "Two polite smiles and a closed door."
+   ],
+   "40": [
+    "New here. Listen first, {first}.",
+    "Both sides are still sizing me up."
+   ],
+   "60": [
+    "They are starting to ask me first.",
+    "Someone saved me a chair at lunch."
+   ],
+   "75": [
+    "Even the plan chest trusts me."
+   ],
+   "100": [
+    "One office, and they think I did it."
+   ]
+  },
+  "skill": {
+   "10": [
+    "I can read a section now.",
+    "That stair actually makes sense."
+   ],
+   "25": [
+    "Sade let me hold the model."
+   ],
+   "50": [
+    "I drew a detail and Ren found nothing."
+   ],
+   "-50": [
+    "Which way up does this drawing go?"
+   ]
+  },
+  "vibe": {
+   "10": [
+    "I know who takes milk.",
+    "Lunch has room for me."
+   ],
+   "25": [
+    "Juniper counts me in without asking."
+   ],
+   "50": [
+    "Both kitchens save me cake."
+   ],
+   "-50": [
+    "The kitchen goes quiet when I walk in."
+   ]
+  },
+  "power": {
+   "10": [
+    "People wait for my answer.",
+    "I said a date and it held."
+   ],
+   "25": [
+    "Pascal asked what I think."
+   ],
+   "50": [
+    "I ran the room and nobody minded."
+   ],
+   "-50": [
+    "I asked for a decision and got a shrug."
+   ]
+  },
+  "rules": {
+   "10": [
+    "Filed, dated, done.",
+    "I quite like a short agenda."
+   ],
+   "25": [
+    "Odunsi borrowed my checklist."
+   ],
+   "50": [
+    "The minutes are a pleasure to read."
+   ],
+   "-50": [
+    "I have lost the sign-off sheet. All of them."
+   ]
+  }
+ }
+}

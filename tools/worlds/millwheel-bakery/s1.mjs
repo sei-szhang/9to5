@@ -120,7 +120,13 @@ export const S1 = {
           [
             [
               "What goes in the bowl first?",
-              ["Flour, then water", "Water, then flour", "Salt, then starter", "Yeast, then sugar", "Whatever is nearest"],
+              [
+                "Flour, then water",
+                "Water, then flour",
+                "Salt, then starter",
+                "Yeast, then sugar",
+                "Whatever is nearest",
+              ],
               "Mabel's rule one: flour before water.",
               "easy",
             ],
@@ -132,7 +138,13 @@ export const S1 = {
             ],
             [
               "Who gets the first loaf?",
-              ["Whoever is hungriest", "The vicar", "The baker who made it", "The goose", "The oldest customer"],
+              [
+                "Whoever is hungriest",
+                "The vicar",
+                "The baker who made it",
+                "The goose",
+                "The oldest customer",
+              ],
               "The first loaf goes to whoever is hungriest.",
               "easy",
             ],
@@ -231,7 +243,13 @@ export const S1 = {
             ],
             [
               "Where should the top tier go on?",
-              ["Where the cake will stand", "In the big oven", "On the cart", "In the cellar", "Before it cools"],
+              [
+                "Where the cake will stand",
+                "In the big oven",
+                "On the cart",
+                "In the cellar",
+                "Before it cools",
+              ],
               "“Put the top on where it will stand, not before.”",
               "easy",
             ],
@@ -250,10 +268,17 @@ export const S1 = {
           giver: "pim",
           desc: "Every door gets the right bun. Pim will not wait.",
         }),
-        fetch("a-berries", "Berries from the Yard", "yard-crates", "hettie", "Crate of blackberries", {
-          giver: "fennel",
-          desc: "Fennel left a crate in the yard. Hettie wants it at the counter.",
-        }),
+        fetch(
+          "a-berries",
+          "Berries from the Yard",
+          "yard-crates",
+          "hettie",
+          "Crate of blackberries",
+          {
+            giver: "fennel",
+            desc: "Fennel left a crate in the yard. Hettie wants it at the counter.",
+          },
+        ),
         quiz(
           "a-read-around",
           "Read Around It",
@@ -282,11 +307,19 @@ export const S1 = {
         ),
         game("a-sails", "Set the Sails", "cable-connect", {
           desc: "The sail ropes are crossed. Put each on its own cleat.",
-          mail: mail(OSRIC, "Ropes", "Someone tied the sail ropes in the dark. Set them straight when you can."),
+          mail: mail(
+            OSRIC,
+            "Ropes",
+            "Someone tied the sail ropes in the dark. Set them straight when you can.",
+          ),
         }),
         fetch("a-sign", "Paint the Sign", "shed-shelf", "hettie", "Pot of red paint", {
           desc: "Take the paint from the oven shed to Hettie for the stall sign.",
-          mail: mail(HETTIE, "Our stall", "The sign says CAKE in faded letters. Fetch me the red paint from the shed."),
+          mail: mail(
+            HETTIE,
+            "Our stall",
+            "The sign says CAKE in faded letters. Fetch me the red paint from the shed.",
+          ),
         }),
       ],
     },
@@ -315,7 +348,11 @@ export const S1 = {
         }),
         talk("a-ride", "Ride Along", "pim", {
           desc: "The cake goes down the hill. Find Pim in the yard and ride with the cart.",
-          mail: mail(PIM, "Cart at the gate", "I am not driving it, I am told. I am pushing. Come and walk the hill with me."),
+          mail: mail(
+            PIM,
+            "Cart at the gate",
+            "I am not driving it, I am told. I am pushing. Come and walk the hill with me.",
+          ),
         }),
       ],
       optional: [
@@ -325,11 +362,19 @@ export const S1 = {
         }),
         talk("a-sweep", "Sweep the Loft", "fennel", {
           desc: "Fennel dropped leaves all over the loft. Sort out who sweeps with Fennel.",
-          mail: mail(OSRIC, "Leaves", "There are leaves in my loft. Fennel knows about it. Please settle it."),
+          mail: mail(
+            OSRIC,
+            "Leaves",
+            "There are leaves in my loft. Fennel knows about it. Please settle it.",
+          ),
         }),
         talk("a-restore", "Restore the Recipe", "mabel", {
           desc: "Sit with Mabel and write the page out fair.",
-          mail: mail(MABEL, "A clean copy", "Come to me when you have a minute. The page wants writing out again."),
+          mail: mail(
+            MABEL,
+            "A clean copy",
+            "Come to me when you have a minute. The page wants writing out again.",
+          ),
         }),
         talk("a-grind", "Grind a Sack", "osric", {
           giver: "osric",

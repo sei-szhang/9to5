@@ -110,15 +110,10 @@ const rooms = [
     ...door("hall", [12, HALL_S]),
     doorColor: "#4C7FB0",
   }),
-  room(
-    1,
-    "shed",
-    "Oven Shed",
-    "kitchen",
-    box(14.5, 0.5, 22.5, HALL_S),
-    "brick",
-    { ...door("hall", [14.5, 7.5]), doorColor: "#B4533A" },
-  ),
+  room(1, "shed", "Oven Shed", "kitchen", box(14.5, 0.5, 22.5, HALL_S), "brick", {
+    ...door("hall", [14.5, 7.5]),
+    doorColor: "#B4533A",
+  }),
   room(1, "yard", "Yard", "break", box(14.5, HALL_S, 22.5, 14.5), "yard", {
     ...door("shed", [18.5, HALL_S], { kind: "double-door", width: 1.8 }),
   }),
@@ -130,7 +125,14 @@ const rooms = [
   slice(3, "office", "Office", "office", 5, "sage", { doorColor: "#4C7FB0" }),
   slice(4, "tasting", "Tasting Nook", "break", 5, "butter", { doorColor: "#8E3F5C" }),
   // Top floor: the loft and the gallery under the sails.
-  room(3, "loft", "Sail Loft", "open-work", [at(7.5, 337.5), at(7.5, 0), at(7.5, 22.5), ...EIGHT], "loft"),
+  room(
+    3,
+    "loft",
+    "Sail Loft",
+    "open-work",
+    [at(7.5, 337.5), at(7.5, 0), at(7.5, 22.5), ...EIGHT],
+    "loft",
+  ),
   room(
     3,
     "gallery",
@@ -361,17 +363,9 @@ const wall = (id, image, roomId, side, offsetM, popup, widthM = 1.5, heightM = 1
   { ...(popup ? { popup: { title: popup[0], text: popup[1] } } : {}), ...more },
 ];
 const countdown = (day, n) =>
-  wall(
-    `countdown-${day}`,
-    `countdown-${String(n)}`,
-    "hall",
-    "south",
-    7.2,
-    undefined,
-    1.4,
-    0.93,
-    { days: [day] },
-  );
+  wall(`countdown-${day}`, `countdown-${String(n)}`, "hall", "south", 7.2, undefined, 1.4, 0.93, {
+    days: [day],
+  });
 
 const pictures = [
   wall("heights", "height-chart", "shop", "east", 2.0, [

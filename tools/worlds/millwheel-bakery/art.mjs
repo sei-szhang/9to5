@@ -23,7 +23,10 @@ const sheet = (title, body, w = 240, h = 180) =>
   svg(
     w,
     h,
-    rect(0, 0, w, h, "#8A5A34") + rect(8, 8, w - 16, h - 16, PAPER) + body + text(w / 2, h - 18, title),
+    rect(0, 0, w, h, "#8A5A34") +
+      rect(8, 8, w - 16, h - 16, PAPER) +
+      body +
+      text(w / 2, h - 18, title),
   );
 
 const mill =
@@ -46,12 +49,24 @@ const slip = (doodle) =>
 const SLIPS = {
   "idas-pinch": path("M70 130q30 26 60 0M84 118l12-40M116 118l-12-40") + dot(100, 68, 5, BERRY),
   "plum-1902": dot(100, 108, 30, BERRY) + path("M100 78q6-20 24-22") + text(100, 150, "1902", 20),
-  "goose-clause": path("M62 130q10-36 50-28q4-44 24-40q18 6 2 16q-10 8-4 34q-6 30-42 28z", "#fff") + path("M140 70l16 4-14 7", CRUST),
+  "goose-clause":
+    path("M62 130q10-36 50-28q4-44 24-40q18 6 2 16q-10 8-4 34q-6 30-42 28z", "#fff") +
+    path("M140 70l16 4-14 7", CRUST),
   "left-whisk": path("M100 150v-46M100 104q-34-20-20-50q22 4 20 50q-2-46 20-50q14 30-20 50"),
-  "winter-loaf": path("M52 132q4-52 48-52t48 52z", CRUST) + path("M78 98l10 16M100 92l8 18M120 98l6 16") + text(100, 66, "❄", 26),
-  "burnt-one": path("M56 134q6-46 44-46t44 46z", "#3b2a20") + path("M82 78q-10-14 0-26M112 76q10-14 0-28", "none", "#888"),
-  "secret-zest": dot(100, 106, 30, "#E9C13B") + path("M70 106h60M100 76v60M79 85l42 42M121 85l-42 42", "none", "#fff", 2),
-  "last-page": rect(62, 58, 76, 96, PAPER, INK) + path("M74 80h52M74 96h52M74 112h30") + path("M116 154l22-22v22z", "#C9AC74"),
+  "winter-loaf":
+    path("M52 132q4-52 48-52t48 52z", CRUST) +
+    path("M78 98l10 16M100 92l8 18M120 98l6 16") +
+    text(100, 66, "❄", 26),
+  "burnt-one":
+    path("M56 134q6-46 44-46t44 46z", "#3b2a20") +
+    path("M82 78q-10-14 0-26M112 76q10-14 0-28", "none", "#888"),
+  "secret-zest":
+    dot(100, 106, 30, "#E9C13B") +
+    path("M70 106h60M100 76v60M79 85l42 42M121 85l-42 42", "none", "#fff", 2),
+  "last-page":
+    rect(62, 58, 76, 96, PAPER, INK) +
+    path("M74 80h52M74 96h52M74 112h30") +
+    path("M116 154l22-22v22z", "#C9AC74"),
 };
 
 export const IMAGES = [
@@ -63,7 +78,12 @@ export const IMAGES = [
   {
     id: "mill-poster",
     label: "Valley fair poster",
-    svg: sheet("Valley Fair, Wednesday", rect(16, 16, 208, 130, SKY) + `<g transform='translate(52 4) scale(0.6)'>${mill}</g>` + path("M16 140q60-30 104 0t104 0v6H16z", LEAF, LEAF)),
+    svg: sheet(
+      "Valley Fair, Wednesday",
+      rect(16, 16, 208, 130, SKY) +
+        `<g transform='translate(52 4) scale(0.6)'>${mill}</g>` +
+        path("M16 140q60-30 104 0t104 0v6H16z", LEAF, LEAF),
+    ),
   },
   {
     id: "height-chart",
@@ -89,8 +109,11 @@ export const IMAGES = [
     svg: sheet(
       "Where Crumpet slept",
       path("M40 90a50 50 0 0 1 100 0a50 50 0 0 1-100 0zM140 50h70v80h-70") +
-        dot(64, 74, 7, BERRY) + dot(112, 116, 7, BERRY) + dot(180, 74, 12, BERRY) +
-        text(180, 108, "warmest", 13) + text(90, 94, "flour", 13),
+        dot(64, 74, 7, BERRY) +
+        dot(112, 116, 7, BERRY) +
+        dot(180, 74, 12, BERRY) +
+        text(180, 108, "warmest", 13) +
+        text(90, 94, "flour", 13),
     ),
   },
   {
@@ -99,24 +122,54 @@ export const IMAGES = [
     svg: sheet(
       "Four of us and the crock",
       [44, 92, 140, 188]
-        .map((x, i) => dot(x, 60 + i * 8, 13, "#E2B58C") + rect(x - 16, 74 + i * 8, 32, 50 - i * 4, [BERRY, SLATE, LEAF, CRUST][i], INK) + rect(x - 9, 108, 18, 22, "#E8DCC0", INK))
+        .map(
+          (x, i) =>
+            dot(x, 60 + i * 8, 13, "#E2B58C") +
+            rect(x - 16, 74 + i * 8, 32, 50 - i * 4, [BERRY, SLATE, LEAF, CRUST][i], INK) +
+            rect(x - 9, 108, 18, 22, "#E8DCC0", INK),
+        )
         .join(""),
     ),
   },
   ...["3 days to the fair", "2 days to the fair", "Fair day"].map((s, i) => ({
     id: `countdown-${String(i)}`,
     label: s,
-    svg: svg(240, 160, rect(0, 0, 240, 160, "#8A5A34") + rect(8, 8, 224, 144, SLATE) + text(120, 74, s, 24, PAPER) + text(120, 114, ["ovens: two. orders: many", "do not ask about the cake", "up the hill!"][i], 16, "#E9C13B")),
+    svg: svg(
+      240,
+      160,
+      rect(0, 0, 240, 160, "#8A5A34") +
+        rect(8, 8, 224, 144, SLATE) +
+        text(120, 74, s, 24, PAPER) +
+        text(
+          120,
+          114,
+          ["ovens: two. orders: many", "do not ask about the cake", "up the hill!"][i],
+          16,
+          "#E9C13B",
+        ),
+    ),
   })),
   {
     id: "goose-portrait",
     label: "The goose",
-    svg: sheet("Admiral, by appointment", dot(120, 80, 46, SKY) + path("M92 112q8-30 36-24q0-40 22-36q16 8 0 15q-10 6-2 28q-6 24-36 22z", "#fff") + path("M160 56l18 5-16 7", CRUST) + dot(146, 60, 3, INK)),
+    svg: sheet(
+      "Admiral, by appointment",
+      dot(120, 80, 46, SKY) +
+        path("M92 112q8-30 36-24q0-40 22-36q16 8 0 15q-10 6-2 28q-6 24-36 22z", "#fff") +
+        path("M160 56l18 5-16 7", CRUST) +
+        dot(146, 60, 3, INK),
+    ),
   },
   {
     id: "oven-rules",
     label: "Oven rules",
-    svg: sheet("Barnaby's oven rules", text(120, 50, "1. Write it in the log.") + text(120, 78, "2. Write the time.") + text(120, 106, "3. No geese.") + path("M60 120h120", "none", BERRY)),
+    svg: sheet(
+      "Barnaby's oven rules",
+      text(120, 50, "1. Write it in the log.") +
+        text(120, 78, "2. Write the time.") +
+        text(120, 106, "3. No geese.") +
+        path("M60 120h120", "none", BERRY),
+    ),
   },
   ...Object.entries(SLIPS).map(([id, doodle]) => ({ id, label: id, svg: slip(doodle) })),
 ];

@@ -581,8 +581,7 @@ export function buildWorld(name, world) {
     scenarios: Object.fromEntries(rest.map((s) => [s.id, { days: scheduleDays.get(s.id) }])),
   });
 
-  const floorLocks = (s) =>
-    (s.floorLocks ?? []).map((l) => ({ accessible: false, ...l }));
+  const floorLocks = (s) => (s.floorLocks ?? []).map((l) => ({ accessible: false, ...l }));
   write("cfg/access.json", {
     ...head("access", "Access"),
     buildingId,

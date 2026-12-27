@@ -116,7 +116,13 @@ export const S2 = {
             ],
             [
               "What did Barnaby do at ten?",
-              ["Banked the fire", "Went home early", "Opened the gate", "Fed the goose", "Iced a cake"],
+              [
+                "Banked the fire",
+                "Went home early",
+                "Opened the gate",
+                "Fed the goose",
+                "Iced a cake",
+              ],
               "Barnaby banked the fire at ten.",
               "easy",
             ],
@@ -138,11 +144,19 @@ export const S2 = {
         ),
         fetch("b-prints", "Follow the Prints", "yard-crates", "hettie", "White goose feather", {
           desc: "The floury prints lead to the yard. Bring Hettie whatever is at the end of them.",
-          mail: mail(HETTIE, "Prints!", "Floury prints run down the hall and out to the yard. Go and see what is at the end."),
+          mail: mail(
+            HETTIE,
+            "Prints!",
+            "Floury prints run down the hall and out to the yard. Go and see what is at the end.",
+          ),
         }),
         game("b-night-buns", "Night Buns", "stapler-timing", {
           desc: "Starter or no starter, the night buns go in.",
-          mail: mail(BARNABY, "Buns at dawn", "Yeast buns tonight, since we have no starter. Watch the peel."),
+          mail: mail(
+            BARNABY,
+            "Buns at dawn",
+            "Yeast buns tonight, since we have no starter. Watch the peel.",
+          ),
         }),
       ],
       optional: [
@@ -203,7 +217,11 @@ export const S2 = {
       main: [
         talk("b-miller", "Ask the Miller", "osric", {
           desc: "Osric was up with the sails. Ask what Osric heard.",
-          mail: mail(HETTIE, "Suspect one", "Osric works late when there is wind. Go up and ask him. Gently."),
+          mail: mail(
+            HETTIE,
+            "Suspect one",
+            "Osric works late when there is wind. Go up and ask him. Gently.",
+          ),
         }),
         quiz(
           "b-log",
@@ -217,7 +235,13 @@ export const S2 = {
             ],
             [
               "Who passed at 22:55?",
-              ["Someone marked M., in slippers", "Lark, in boots", "Pim, with a cart", "A goose", "Nobody"],
+              [
+                "Someone marked M., in slippers",
+                "Lark, in boots",
+                "Pim, with a cart",
+                "A goose",
+                "Nobody",
+              ],
               "M. passed in slippers, going upstairs.",
               "easy",
             ],
@@ -226,11 +250,19 @@ export const S2 = {
         ),
         fetch("b-ribbon", "Find the Blue Ribbon", "cellar-shelf", "hettie", "Blue apron ribbon", {
           desc: "A blue ribbon was seen in the cellar. Fetch it to Hettie.",
-          mail: mail(HETTIE, "A clue", "Osric says there is a blue ribbon by the far shelf in the cellar. Bring it to me."),
+          mail: mail(
+            HETTIE,
+            "A clue",
+            "Osric says there is a blue ribbon by the far shelf in the cellar. Bring it to me.",
+          ),
         }),
         game("b-whose", "Whose Order Was That", "meeting-memory", {
           desc: "Sort out which orders came in the night the crock went.",
-          mail: mail(HETTIE, "Late orders", "Some slips came in late. Match them up and we will know who was about."),
+          mail: mail(
+            HETTIE,
+            "Late orders",
+            "Some slips came in late. Match them up and we will know who was about.",
+          ),
         }),
       ],
       optional: [
@@ -261,16 +293,28 @@ export const S2 = {
           ],
           {
             desc: "Set each print against what could have made it.",
-            mail: mail(FENNEL, "Two kinds", "There are two kinds of print out there. Think about feet."),
+            mail: mail(
+              FENNEL,
+              "Two kinds",
+              "There are two kinds of print out there. Think about feet.",
+            ),
           },
         ),
         game("b-split", "Split the Starter", "spreadsheet-sum", {
           desc: "Work out how much starter two crocks need, for when it turns up.",
-          mail: mail("Lark Fennimore", "Two of them", "When it comes home we split it. Work out the weights now."),
+          mail: mail(
+            "Lark Fennimore",
+            "Two of them",
+            "When it comes home we split it. Work out the weights now.",
+          ),
         }),
         fetch("b-ash", "Sweep the Ash", "shed-shelf", "barnaby", "Ash brush", {
           desc: "Fetch the brush and hand it to Barnaby.",
-          mail: mail(BARNABY, "Ash", "Ash on the floor shows prints. Ash on the floor is also a mess. Brush, please."),
+          mail: mail(
+            BARNABY,
+            "Ash",
+            "Ash on the floor shows prints. Ash on the floor is also a mess. Brush, please.",
+          ),
         }),
       ],
     },
@@ -283,7 +327,11 @@ export const S2 = {
       main: [
         fetch("b-open", "Open the Proving Cupboard", "office-shelf", "mabel", "Cupboard key", {
           desc: "The slippers went upstairs to somewhere warm. Take the key from the office to Mabel.",
-          mail: mail(HETTIE, "Somewhere warm", "Cold cellar, slippers going up. Where is it warm? Get the key from the office and take Mabel with you."),
+          mail: mail(
+            HETTIE,
+            "Somewhere warm",
+            "Cold cellar, slippers going up. Where is it warm? Get the key from the office and take Mabel with you.",
+          ),
         }),
         game("b-feed", "Feed the Starter", "spreadsheet-sum", {
           giver: "mabel",
@@ -291,21 +339,37 @@ export const S2 = {
         }),
         game("b-loaf", "Bake the Morning Loaf", "stapler-timing", {
           desc: "The first sourdough loaf since Monday.",
-          mail: mail(BARNABY, "Real bread", "It has risen. Bake it. Do not look away from it once."),
+          mail: mail(
+            BARNABY,
+            "Real bread",
+            "It has risen. Bake it. Do not look away from it once.",
+          ),
         }),
         talk("b-tell", "Tell the Village", "hettie", {
           desc: "Hettie will pass it on. Decide with Hettie how it is told.",
-          mail: mail(MABEL, "Word will get out", "Go and see Hettie before the village makes up its own story."),
+          mail: mail(
+            MABEL,
+            "Word will get out",
+            "Go and see Hettie before the village makes up its own story.",
+          ),
         }),
       ],
       optional: [
         game("b-apology", "Ice an Apology", "meeting-memory", {
           desc: "Admiral was accused. An iced biscuit is owed.",
-          mail: mail(FENNEL, "Admiral is hurt", "You all looked at the goose. The goose noticed. Ice something."),
+          mail: mail(
+            FENNEL,
+            "Admiral is hurt",
+            "You all looked at the goose. The goose noticed. Ice something.",
+          ),
         }),
         talk("b-share", "Weigh a Share", "osric", {
           desc: "A share of starter for the mill. Agree the weight with Osric.",
-          mail: mail("Osric Vane", "A share", "If there is to be a second crock, I would like a third one. Come and discuss."),
+          mail: mail(
+            "Osric Vane",
+            "A share",
+            "If there is to be a second crock, I would like a third one. Come and discuss.",
+          ),
         }),
         talk("b-catch", "Catch the Walker", "fennel", {
           giver: "fennel",
@@ -317,7 +381,11 @@ export const S2 = {
         }),
         game("b-write-up", "Write It Up", "spot-the-typo", {
           desc: "The night's page for the log, without mistakes.",
-          mail: mail(BARNABY, "The page", "Write it up and check it. A log with mistakes is a rumor."),
+          mail: mail(
+            BARNABY,
+            "The page",
+            "Write it up and check it. A log with mistakes is a rumor.",
+          ),
         }),
       ],
     },

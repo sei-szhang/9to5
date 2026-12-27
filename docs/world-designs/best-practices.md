@@ -367,3 +367,22 @@ much work. Tasks also take no game time, so adding ordinary optional work change
 Measured on One Year On (perfect player, all work, 4 characters, 3 seeds): 91 to 94 % with no perks,
 100 % with Brisk Walk, Back to Work and Room Hop. Auto play walks and rarely meets people, so it
 does not show what other sets (Networker, Remote Work, Errand Runner) reach for a person.
+
+## The Millwheel Bakery
+
+The first world with round walls and several floors (`tools/worlds/millwheel-bakery/geometry.mjs`).
+
+- Describe rooms as polygons and derive the walls from their edges, cut at every corner that lies on
+  them and joined again where they run straight on. Curved rooms then need no wall list.
+- Start and end a straight room on a corner of the circle, and choose the hall's width to suit.
+- A landing with a door on each side is a polygon with one corner at each wall between rooms. A
+  small round landing has no side long enough for a door.
+- One counter can block a narrow neck of a room. Put furniture first where nobody has to pass, and
+  load the world after each move.
+- A room of type `stair` with a stairs stop gets solid treads. On a landing, place a stair model of
+  your own.
+- Without meetings an easy week's idle target is met, but goals do not bring a medium week near its
+  own.
+- Without meetings a careless player passes as often as an average one on Reputation and social
+  goals, because there is time for every talk. A PP goal well above what the main tasks pay is what
+  separates them.

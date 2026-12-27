@@ -2,7 +2,6 @@
 import { fetch, game, mail, quiz, talk } from "./tasks.mjs";
 
 const HETTIE = "Hettie Bramble";
-const BARNABY = "Barnaby Coil";
 const MABEL = "Mabel Thistle";
 const PIM = "Pim Hollow";
 const LARK = "Lark Fennimore";
@@ -108,7 +107,11 @@ export const S3 = {
       main: [
         game("c-mail", "Sort the Wedding Mail", "inbox-sort", {
           desc: "Three weddings' worth of slips. What bakes first?",
-          mail: mail(HETTIE, "So much mail", "Every aunt in the valley has written. Sort it before it sorts us."),
+          mail: mail(
+            HETTIE,
+            "So much mail",
+            "Every aunt in the valley has written. Sort it before it sorts us.",
+          ),
         }),
         fetch("c-tray", "Take the Tasting Tray", "tasting-cabinet", "mabel", "Tasting tray", {
           desc: "The tray lives in the tasting nook. Take it to Mabel.",
@@ -144,7 +147,11 @@ export const S3 = {
       optional: [
         fetch("c-ribbons", "Ribbons from the Yard", "yard-cart", "lark", "Roll of ribbon", {
           desc: "The ribbons came on the cart. Take them up to Lark.",
-          mail: mail(LARK, "Ribbons!", "Three colors, one for each couple, and they are on the cart. Please."),
+          mail: mail(
+            LARK,
+            "Ribbons!",
+            "Three colors, one for each couple, and they are on the cart. Please.",
+          ),
         }),
         talk("c-calm", "Calm the Decorator", "lark", {
           desc: "Lark has three designs and one pair of hands.",
@@ -207,7 +214,13 @@ export const S3 = {
           [
             [
               "Where will Nell Marsh's mother not sit?",
-              ["With their back to the barn", "Near the band", "In the sun", "By the cake", "On a bench"],
+              [
+                "With their back to the barn",
+                "Near the band",
+                "In the sun",
+                "By the cake",
+                "On a bench",
+              ],
               "Not with their back to the barn.",
             ],
             [
@@ -231,19 +244,35 @@ export const S3 = {
       optional: [
         game("c-board", "Fix the Order Board", "cable-connect", {
           desc: "The strings that hold the slips are in a knot.",
-          mail: mail(HETTIE, "My slips", "The strings on the slip board are crossed. I cannot find a single couple."),
+          mail: mail(
+            HETTIE,
+            "My slips",
+            "The strings on the slip board are crossed. I cannot find a single couple.",
+          ),
         }),
         game("c-said", "Which Couple Said What", "meeting-memory", {
           desc: "Match each wish to the couple who made it.",
-          mail: mail(MABEL, "Wishes", "They all told you things. Match them before you ice the wrong one."),
+          mail: mail(
+            MABEL,
+            "Wishes",
+            "They all told you things. Match them before you ice the wrong one.",
+          ),
         }),
         game("c-pie", "Bake a Peace Pie", "stapler-timing", {
           desc: "One pie, two households.",
-          mail: mail(HETTIE, "A pie", "Nobody can be cross with a mouthful. Bake one for both sides of the hedge."),
+          mail: mail(
+            HETTIE,
+            "A pie",
+            "Nobody can be cross with a mouthful. Bake one for both sides of the hedge.",
+          ),
         }),
         fetch("c-cool", "Keep It Cool", "cellar-crocks", "lark", "Crock of cold butter", {
           desc: "Take the cold butter from the cellar to Lark before it softens.",
-          mail: mail(LARK, "Warm!", "My buttercream is sliding. Cold butter, from the cellar, now."),
+          mail: mail(
+            LARK,
+            "Warm!",
+            "My buttercream is sliding. Cold butter, from the cellar, now.",
+          ),
         }),
         game("c-gifts", "Match the Gifts", "meeting-memory", {
           desc: "Gifts have come to the mill by mistake. Pair them with their couples.",
@@ -271,7 +300,11 @@ export const S3 = {
         }),
         fetch("c-tall", "Carry the Tall One Down", "fair-stand", "hettie", "The ginger tower", {
           desc: "The Hollis cake stands in the loft. Bring it down to Hettie, two floors, gently.",
-          mail: mail(HETTIE, "The tall one", "It is in the loft and it is time. Bring it down to me. Both hands."),
+          mail: mail(
+            HETTIE,
+            "The tall one",
+            "It is in the loft and it is time. Bring it down to me. Both hands.",
+          ),
         }),
         quiz(
           "c-toast",
@@ -279,7 +312,13 @@ export const S3 = {
           [
             [
               "Which couple's cake is honey?",
-              ["Sol and June Fairley", "Nell and Rafe Marsh", "Ivy and Tom Hollis", "None of them", "All of them"],
+              [
+                "Sol and June Fairley",
+                "Nell and Rafe Marsh",
+                "Ivy and Tom Hollis",
+                "None of them",
+                "All of them",
+              ],
               "The Fairleys want honey.",
             ],
             [
@@ -295,7 +334,11 @@ export const S3 = {
           ],
           {
             desc: "The head baker says a few words. Get them right.",
-            mail: mail(MABEL, "You will be asked to speak", "The head baker gives the toast. Names with the right cakes, and be short."),
+            mail: mail(
+              MABEL,
+              "You will be asked to speak",
+              "The head baker gives the toast. Names with the right cakes, and be short.",
+            ),
           },
         ),
       ],
@@ -314,7 +357,11 @@ export const S3 = {
         }),
         talk("c-save", "Save the Day", "barnaby", {
           desc: "A tier has a crack. Talk Barnaby into one more slot in the oven.",
-          mail: mail(LARK, "A CRACK", "There is a crack. Small. Enormous. Ask Barnaby for the oven."),
+          mail: mail(
+            LARK,
+            "A CRACK",
+            "There is a crack. Small. Enormous. Ask Barnaby for the oven.",
+          ),
         }),
         quiz(
           "c-cousin",
@@ -327,7 +374,13 @@ export const S3 = {
             ],
             [
               "Which table takes a cousin with a nut pie?",
-              ["Not June Fairley's", "June Fairley's", "Any at all", "The children's", "The cake table"],
+              [
+                "Not June Fairley's",
+                "June Fairley's",
+                "Any at all",
+                "The children's",
+                "The cake table",
+              ],
               "June must not have nuts.",
             ],
           ],

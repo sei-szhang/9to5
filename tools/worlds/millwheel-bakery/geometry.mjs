@@ -54,7 +54,7 @@ function joined(list) {
   for (let i = 0; i < out.length; i += 1) {
     for (let j = i + 1; j < out.length; j += 1) {
       const [s, t] = [out[i], out[j]];
-      if ((s.uses > 1) !== (t.uses > 1) || !straight(s, t)) continue;
+      if (s.uses > 1 !== t.uses > 1 || !straight(s, t)) continue;
       const ends = [s.a, s.b, t.a, t.b];
       const shared = [s.a, s.b].some((p) => [t.a, t.b].some((q) => key(p) === key(q)));
       if (!shared) continue;
@@ -124,7 +124,10 @@ export function blueprint({ name, building, floors, rooms, stair, start, exit })
         connections,
         obstacles: [],
         voids: [],
-        pois: level === 1 ? [{ id: "f1-poi-0", kind: "exit", at: exit.sign, space: id(exit.room) }] : [],
+        pois:
+          level === 1
+            ? [{ id: "f1-poi-0", kind: "exit", at: exit.sign, space: id(exit.room) }]
+            : [],
       };
     }),
     connectors: [

@@ -28,20 +28,48 @@ function shuffle(list, seed) {
 
 const round = (n) => Math.round(n * 100) / 100;
 
+/** A world's floors, lowest first: `floors`, or the one `floor`. Ids are f1-…, f2-…. */
+const floorsOf = (world) => world.floors ?? [world.floor];
+
+/** A room by id, wherever it is, with its floor's prefix. Room ids are unique in a world. */
+function roomOf(world, id) {
+  for (const [i, floor] of floorsOf(world).entries()) {
+    const room = floor.rooms.find((r) => r.id === id);
+    if (room) {
+      const prefix = `f${String(i + 1)}`;
+      return { room, floorId: `${prefix}-floor`, spaceId: `${prefix}-${id}` };
+    }
+  }
+  throw new Error(`no room ${id}`);
+}
+
+/** Where an opening between two rooms goes: `at` meters along their shared edge, or the middle. */
+function between(room, other, along) {
+  const [x, y, w, h] = room.rect;
+  const [ox, oy, ow, oh] = other.rect;
+  if (y + h === oy || oy + oh === y) {
+    const from = Math.max(x, ox);
+    const to = Math.min(x + w, ox + ow);
+    return [from + (along ?? (to - from) / 2), y + h === oy ? oy : y].map(round);
+  }
+  const from = Math.max(y, oy);
+  const to = Math.min(y + h, oy + oh);
+  return [x + w === ox ? ox : x, from + (along ?? (to - from) / 2)].map(round);
+}
+
 /**
- * One floor of rectangular rooms off corridors. A room is `{ id, label, type, kind?, rect:
- * [x, y, w, h], door?: { to, at?, width?, kind? } }`; `door.at` is meters along the shared edge
- * from its west or north end, the middle when left out.
+ * A floor of rectangular rooms. A room is `{ id, label, type, kind?, rect: [x, y, w, h], door?:
+ * { to, at?, width?, kind? } }`; `openings: [[room, room, width]]` joins corridor pieces.
  */
-function blueprint(world) {
-  const { building, floor } = world;
-  const id = (s) => `f1-${s}`;
+function floorPlan(world, floor, index) {
+  const prefix = `f${String(index + 1)}`;
+  const id = (s) => `${prefix}-${s}`;
   const rooms = floor.rooms;
   const byId = new Map(rooms.map((r) => [r.id, r]));
   const [bw, bh] = floor.size;
   const walls = [
     {
-      id: "f1-exterior",
+      id: id("exterior"),
       kind: "exterior",
       thicknessM: 0.25,
       points: [
@@ -80,33 +108,28 @@ function blueprint(world) {
       const key = JSON.stringify([a, b]);
       if (outer || edges.has(key)) continue;
       edges.add(key);
-      walls.push({ id: `f1-wall-${String(walls.length)}`, kind: "interior", points: [a, b] });
+      walls.push({ id: id(`wall-${String(walls.length)}`), kind: "interior", points: [a, b] });
     }
   }
   const connections = [];
   for (const r of rooms) {
     if (!r.door) continue;
-    const other = byId.get(r.door.to);
-    const [x, y, w, h] = r.rect;
-    const [ox, oy, ow, oh] = other.rect;
-    let at;
-    if (y + h === oy || oy + oh === y) {
-      const from = Math.max(x, ox);
-      const to = Math.min(x + w, ox + ow);
-      at = [from + (r.door.at ?? (to - from) / 2), y + h === oy ? oy : y];
-    } else {
-      const from = Math.max(y, oy);
-      const to = Math.min(y + h, oy + oh);
-      at = [x + w === ox ? ox : x, from + (r.door.at ?? (to - from) / 2)];
-    }
     connections.push({
       id: id(`door-${r.id}`),
       kind: r.door.kind ?? "door",
-      at: at.map(round),
+      at: between(r, byId.get(r.door.to), r.door.at),
       width: r.door.width ?? 1.1,
       connects: [id(r.id), id(r.door.to)],
     });
   }
+  for (const [a, b, width] of floor.openings ?? [])
+    connections.push({
+      id: id(`opening-${a}-${b}`),
+      kind: "opening",
+      at: between(byId.get(a), byId.get(b)),
+      width,
+      connects: [id(a), id(b)],
+    });
   for (const e of floor.exits ?? [])
     connections.push({
       id: id(e.id),
@@ -115,6 +138,55 @@ function blueprint(world) {
       width: 1.8,
       connects: [id(e.room), "outside"],
     });
+  const pois = (floor.pois ?? []).map((p) => ({ kind: p.kind, at: p.at, room: p.room }));
+  for (const c of world.connectors ?? []) {
+    const here = c.stops.find((s) => s.floor === index);
+    if (!here) continue;
+    const up = c.stops.some((s) => s.floor > index);
+    const down = c.stops.some((s) => s.floor < index);
+    if (up) pois.push({ kind: "stairs-up", at: here.at, room: here.room });
+    if (down)
+      pois.push({ kind: "stairs-down", at: [here.at[0], here.at[1] + 0.7], room: here.room });
+  }
+  return {
+    id: id("floor"),
+    label: floor.label,
+    description: floor.description,
+    level: index + 1,
+    elevationM: round(3.6 * index),
+    wallHeightM: 3,
+    walls,
+    spaces: rooms.map((r) => {
+      const [x, y, w, h] = r.rect;
+      return {
+        id: id(r.id),
+        kind: r.kind ?? "room",
+        label: r.label,
+        type: r.type,
+        polygon: [
+          [x, y],
+          [x + w, y],
+          [x + w, y + h],
+          [x, y + h],
+        ],
+      };
+    }),
+    connections,
+    obstacles: [],
+    voids: [],
+    pois: pois.map((p, i) => ({
+      id: id(`poi-${String(i)}`),
+      kind: p.kind,
+      at: p.at,
+      space: id(p.room),
+    })),
+  };
+}
+
+function blueprint(world) {
+  const { building } = world;
+  const floors = floorsOf(world);
+  const ground = floors.findIndex((f) => f.start);
   return {
     format: "9to5-blueprint",
     version: 3,
@@ -127,53 +199,29 @@ function blueprint(world) {
       wallHeightM: 3,
       floorToFloorM: 3.6,
     },
-    floors: [
-      {
-        id: "f1-floor",
-        label: floor.label,
-        description: floor.description,
-        level: 1,
-        elevationM: 0,
-        wallHeightM: 3,
-        walls,
-        spaces: rooms.map((r) => {
-          const [x, y, w, h] = r.rect;
-          return {
-            id: id(r.id),
-            kind: r.kind ?? "room",
-            label: r.label,
-            type: r.type,
-            polygon: [
-              [x, y],
-              [x + w, y],
-              [x + w, y + h],
-              [x, y + h],
-            ],
-          };
-        }),
-        connections,
-        obstacles: [],
-        voids: [],
-        pois: (floor.pois ?? []).map((p, i) => ({
-          id: id(`poi-${String(i)}`),
-          kind: p.kind,
-          at: p.at,
-          space: id(p.room),
-        })),
-      },
-    ],
-    connectors: [],
-    starts: [{ floor: "f1-floor", at: floor.start }],
+    floors: floors.map((f, i) => floorPlan(world, f, i)),
+    connectors: (world.connectors ?? []).map((c) => ({
+      id: `f1-connector-${c.kind}`,
+      kind: c.kind,
+      name: c.name,
+      stops: c.stops.map((s) => ({ floor: `f${String(s.floor + 1)}-floor`, at: s.at })),
+    })),
+    starts: [{ floor: `f${String(ground + 1)}-floor`, at: floors[ground].start }],
     uncertain: [],
   };
 }
 
 /** Meters from a room's top left corner to plan coordinates. */
 function place(world, room, [dx, dy]) {
-  const r = world.floor.rooms.find((x) => x.id === room);
-  if (!r) throw new Error(`no room ${room}`);
+  const r = roomOf(world, room).room;
   return [round(r.rect[0] + dx), round(r.rect[1] + dy)];
 }
+
+/** Where a thing is: its floor and space ids. */
+const locate = (world, room) => {
+  const { floorId, spaceId } = roomOf(world, room);
+  return { floorId, spaceId };
+};
 
 /**
  * Writes content/story/<name>/. `world` is what tools/worlds/<name>/world.mjs exports, with its
@@ -194,6 +242,8 @@ export function buildWorld(name, world) {
     ...extra,
   });
   const buildingId = world.building.id;
+  const rooms = floorsOf(world).flatMap((f) => f.rooms);
+  const doorId = (room) => `${roomOf(world, room).floorId.split("-")[0]}-door-${room}`;
   const { people, scenarios } = world;
   const sids = scenarios.map((s) => s.id);
 
@@ -222,8 +272,7 @@ export function buildWorld(name, world) {
     ([id, furnishingId, room, at, yawDeg = 0, extra = {}]) => ({
       id,
       furnishingId,
-      floorId: "f1-floor",
-      spaceId: `f1-${room}`,
+      ...locate(world, room),
       yawDeg,
       at: place(world, room, at),
       ...extra,
@@ -247,12 +296,12 @@ export function buildWorld(name, world) {
     buildingId,
     defaultPresetId: world.presets[0].id,
     proceduralWindows: true,
-    doorColors: world.floor.rooms
+    doorColors: rooms
       .filter((r) => r.door && r.doorColor)
-      .map((r) => ({ connectionId: `f1-door-${r.id}`, color: r.doorColor })),
-    roomOverrides: world.floor.rooms
+      .map((r) => ({ connectionId: doorId(r.id), color: r.doorColor })),
+    roomOverrides: rooms
       .filter((r) => r.preset)
-      .map((r) => ({ floorId: "f1-floor", spaceId: `f1-${r.id}`, presetId: r.preset })),
+      .map((r) => ({ ...locate(world, r.id), presetId: r.preset })),
   });
 
   // People, their lines and questions.
@@ -561,21 +610,19 @@ export function buildWorld(name, world) {
     npcPlacements: people.map((p) => ({
       id: npc(p.id),
       personId: p.id,
-      floorId: "f1-floor",
-      spaceId: `f1-${p.room}`,
+      ...locate(world, p.room),
       at: place(world, p.room, p.at),
       ambientPoolId: `${p.id}-ambient`,
       greets: true,
       ...(p.wander ? { wander: true } : {}),
       days: npcDays.get(p.id),
     })),
-    roomBindings: world.floor.rooms
+    roomBindings: rooms
       .filter((r) => r.door)
       .map((r) => ({
         key: r.id,
-        floorId: "f1-floor",
-        spaceId: `f1-${r.id}`,
-        entranceConnectionId: `f1-door-${r.id}`,
+        ...locate(world, r.id),
+        entranceConnectionId: doorId(r.id),
       })),
     personBindings: people.map((p) => ({ key: p.id, npcId: npc(p.id) })),
     minigameLogo: true,
@@ -590,7 +637,7 @@ export function buildWorld(name, world) {
       lines: o.lines,
       activity: { type: "minigame", gameType: o.game },
       days: scenarios.flatMap((s) =>
-        DAYS.map((day, n) => ({
+        DAYS.slice(0, world.meta.days ?? DAYS.length).map((day, n) => ({
           day,
           scenarios: [s.id],
           difficulty: s.objectDifficulty[n],
@@ -612,8 +659,7 @@ export function buildWorld(name, world) {
           hint,
           flavor,
           imageId: id,
-          floorId: "f1-floor",
-          spaceId: `f1-${room}`,
+          ...locate(world, room),
           atPct,
         })),
       },
@@ -627,8 +673,7 @@ export function buildWorld(name, world) {
     pictures: world.pictures.map(([id, imageId, room, side, offsetM, widthM, heightM, extra]) => ({
       id,
       imageId,
-      floorId: "f1-floor",
-      spaceId: `f1-${room}`,
+      ...locate(world, room),
       on: "wall",
       side,
       offsetM,
@@ -702,7 +747,7 @@ export function buildWorld(name, world) {
       episode: s.episode,
       ...(i > 0 ? { requires: scenarios[i - 1].id } : {}),
       character: world.characters[0].id,
-      startRoom: { floorId: "f1-floor", spaceId: `f1-${world.startRoom}` },
+      startRoom: locate(world, world.startRoom),
       helpCooldownHours: s.helpCooldownHours,
       difficulty: s.difficulty,
       start: s.start,

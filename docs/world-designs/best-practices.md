@@ -367,3 +367,16 @@ much work. Tasks also take no game time, so adding ordinary optional work change
 Measured on One Year On (perfect player, all work, 4 characters, 3 seeds): 91 to 94 % with no perks,
 100 % with Brisk Walk, Back to Work and Room Hop. Auto play walks and rarely meets people, so it
 does not show what other sets (Networker, Remote Work, Errand Runner) reach for a person.
+
+### Bitmap Basement
+
+- **More than one floor:** give the kit `floors` (lowest first), `connectors` and, for tunnels,
+  open joins between rooms. A one-floor world still uses `floor`.
+- **Keep stair rooms small** (6 m × 9 m) with the door at the landing. The stairs fill a `stair`
+  room, so a large one becomes a staircase nobody can cross.
+- **A small square `corridor` makes the game enlarge the whole plan.** Type a short spur as `lobby`.
+- **Walking across two floors costs meetings.** Auto play leaves 30 minutes ahead; if it misses one,
+  shorten the longest routes first.
+- **Raise PP goals before anything else.** Tasks take no game time, so starting goals from a design
+  table are usually far too low. Extreme social goals cannot exceed what the worst seed can reach,
+  because each person awards a social test at most three times a week.

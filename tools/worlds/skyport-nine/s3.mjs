@@ -71,10 +71,10 @@ export const S3 = {
       ],
     },
     {
-      goals: [pp(38), rep(34), ...social(RV, 8)],
+      goals: [pp(38), rep(34), ...social(RV, [8, 5])],
       bonus: 52,
-      meeting: meet("protocol", "Protocol", "office", "10:00", "11:15", "ora",
-        "Office at ten. Protocol, and the decoys.",
+      meeting: meet("protocol", "Protocol", "office", "11:00", "12:15", "ora",
+        "Office at eleven. Protocol, and the decoys.",
         [[ORA, "Three decoy passes, printed today."], [QUILL, "The boards will show Gate A. The real one is the deck."], [GEAR, "A decoy taxi needs fuel, or it looks fake."], [VESPER, "Nobody walks to the deck in a group."]],
         [
           q("What will the boards show?", ["Gate A", "Gate B", "The deck", "Gate C", "Pier three"], "Quill said Gate A."),
@@ -96,10 +96,10 @@ export const S3 = {
       ],
     },
     {
-      goals: [pp(38), rep(40), ...social(RV, 12)],
+      goals: [pp(38), rep(40), ...social(RV, [12, 7])],
       bonus: 52,
-      meeting: meet("press-line", "Press Line", "ghall", "13:00", "14:15", "quill",
-        "Gate hall at one. We agree what we say to the press, and then we say only that.",
+      meeting: meet("press-line", "Press Line", "ghall", "14:00", "15:15", "quill",
+        "Gate hall at two. We agree what we say to the press, and then we say only that.",
         [[QUILL, "The press asked which gate. We cannot lie and need not answer."], [LUMI, "They asked about the cake. I answered about the cake."], [ORA, "One wave from the pier would satisfy them. It is a choice."], [PORT, "Delivery departing Gate A. Correction: I was not meant to say that."]],
         [
           q("What did the announcer blurt?", ["Delivery departing Gate A", "Mayor on the deck", "Gate D open", "Cake at noon", "Flight cancelled"], "The announcer said delivery departing Gate A."),
@@ -125,7 +125,7 @@ export const S3 = {
       ],
     },
     {
-      goals: [pp(34), rep(47), ...social(RV, 18)],
+      goals: [pp(34), rep(47), ...social(RV, [18, 10])],
       bonus: 48,
       meeting: meet("change-plan", "Change of Plan", "tower", "15:00", "16:15", "ora",
         "Tower desk at three. Something has leaked.",
@@ -153,7 +153,7 @@ export const S3 = {
       ],
     },
     {
-      goals: [pp(38), rep(54), ...social(RV, 22), { kind: "task", taskId: "m-announce" }],
+      goals: [pp(38), rep(54), ...social(RV, [22, 13]), { kind: "task", taskId: "m-announce" }],
       bonus: 52,
       meeting: meet("wheels-up", "Wheels Up", "deck", "14:00", "15:15", "ora",
         "Deck at two. Quietly. Nobody waves early.",

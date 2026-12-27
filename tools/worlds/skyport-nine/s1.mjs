@@ -71,10 +71,10 @@ export const S1 = {
       ],
     },
     {
-      goals: [pp(38), rep(34), ...social(PR, 8)],
+      goals: [pp(38), rep(34), ...social(PR, [8, 8])],
       bonus: 52,
-      meeting: meet("surge-plan", "Surge Plan", "tower", "10:00", "11:15", "ora",
-        "Tower desk at ten. We decide where the overflow goes.",
+      meeting: meet("surge-plan", "Surge Plan", "tower", "11:00", "12:15", "ora",
+        "Tower desk at eleven. We decide where the overflow goes.",
         [[ORA, "Gate B takes the overflow from nine to noon."], [VESPER, "Gate B closes at noon on Wednesday for the swap."], [GEAR, "Pad two is fixed. Pad four hums."], [BO, "Bags for Gate A go up by hand."]],
         [
           q("When does Gate B close on Wednesday?", ["Noon", "Nine", "One", "Three", "Five"], "Vesper said noon."),
@@ -96,10 +96,10 @@ export const S1 = {
       ],
     },
     {
-      goals: [pp(38), rep(40), ...social(PR, 12)],
+      goals: [pp(38), rep(40), ...social(PR, [12, 12])],
       bonus: 52,
-      meeting: meet("pilots-call", "Pilots' Call", "ghall", "13:00", "14:15", "ora",
-        "Gate hall at one. Every pilot, or somebody who can speak for one.",
+      meeting: meet("pilots-call", "Pilots' Call", "ghall", "14:00", "15:15", "ora",
+        "Gate hall at two. Every pilot, or somebody who can speak for one.",
         [[ORA, "Gate B is closed. Gate C takes its passengers."], [ZIP, "Gate C is a mile. Pickle agrees."], [VESPER, "Boarding stays in order, wherever the gate is."], [PORT, "The next flight departs from Gate D. Correction. It does not."]],
         [
           q("Which gate takes Gate B's passengers?", ["Gate C", "Gate A", "Gate D", "Pad four", "The lounge"], "Ora said Gate C."),
@@ -124,7 +124,7 @@ export const S1 = {
       ],
     },
     {
-      goals: [pp(38), rep(47), ...social(PR, 18)],
+      goals: [pp(38), rep(49), ...social(PR, [15, 18])],
       bonus: 52,
       meeting: meet("city-link", "City Hall Link", "office", "15:00", "16:15", "quill",
         "Office at three. City hall on the screen. Bring your best sentences.",
@@ -153,7 +153,7 @@ export const S1 = {
       ],
     },
     {
-      goals: [pp(38), rep(54), ...social(PR, 22), { kind: "task", taskId: "f-night-report" }],
+      goals: [pp(38), rep(56), ...social(PR, [18, 22]), { kind: "task", taskId: "f-night-report" }],
       bonus: 52,
       meeting: meet("stand-down", "Stand Down", "tower", "14:00", "15:15", "ora",
         "Tower desk at two. We stand down one gate at a time.",

@@ -72,9 +72,9 @@ export const S2 = {
       ],
     },
     {
-      goals: [pp(38), rep(34), ...social(SV, 8)],
+      goals: [pp(38), rep(34), ...social(SV, [8, 4])],
       bonus: 52,
-      meeting: meet("claims-review", "Claims Review", "records", "11:00", "12:15", "quill",
+      meeting: meet("claims-review", "Claims Review", "records", "11:30", "12:45", "quill",
         "Records at eleven. Bring what you found.",
         [[QUILL, "The cello rode belt two on Sunday night."], [GEAR, "Belt two's sensor is mine. It saw a cello and called it a canoe."], [SABLE, "A canoe went to Gate B on Monday. Curious."], [VESPER, "A dress bag went into the cold store. Nobody signed."]],
         [
@@ -100,7 +100,7 @@ export const S2 = {
       ],
     },
     {
-      goals: [pp(38), rep(40), ...social(SV, 12)],
+      goals: [pp(38), rep(40), ...social(SV, [12, 6])],
       bonus: 52,
       meeting: meet("wedding-call", "Wedding Call", "lounge", "14:00", "15:15", "lumi",
         "Lounge at two. The bride on the line, and cake.",
@@ -128,7 +128,7 @@ export const S2 = {
       ],
     },
     {
-      goals: [pp(34), rep(47), ...social(SV, 18)],
+      goals: [pp(34), rep(47), ...social(SV, [18, 9])],
       bonus: 48,
       meeting: meet("liability", "Liability", "tower", "15:00", "16:15", "ora",
         "Tower desk at four. No. At three. We decide the last flight.",
@@ -157,7 +157,7 @@ export const S2 = {
       ],
     },
     {
-      goals: [pp(32), rep(54), ...social(SV, 22), { kind: "task", taskId: "l-close" }],
+      goals: [pp(32), rep(54), ...social(SV, [20, 11]), { kind: "task", taskId: "l-close" }],
       bonus: 46,
       meeting: meet("debrief", "Debrief", "records", "13:00", "14:15", "quill",
         "Records at one. What went right, what went to Gate D.",

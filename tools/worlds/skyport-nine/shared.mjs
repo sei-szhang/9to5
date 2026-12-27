@@ -60,6 +60,9 @@ export const PELL = "Mrs. Pell";
 export const VESPER = "Vesper";
 export const PORT = "The Announcer";
 
-export const social = (axes, n) => axes.map((axis) => ({ kind: "social", axis, min: n }));
+export const social = (axes, [a, b]) => [
+  { kind: "social", axis: axes[0], min: a },
+  { kind: "social", axis: axes[1], min: b },
+];
 export const pp = (min) => ({ kind: "pp", min });
 export const rep = (min) => ({ kind: "reputation", min });

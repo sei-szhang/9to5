@@ -175,8 +175,8 @@
     {
      "id": "surge-plan",
      "meetingId": "surge-plan",
-     "start": "10:00",
-     "end": "11:15",
+     "start": "11:00",
+     "end": "12:15",
      "roomKey": "tower"
     }
    ]
@@ -301,8 +301,8 @@
     {
      "id": "pilots-call",
      "meetingId": "pilots-call",
-     "start": "13:00",
-     "end": "14:15",
+     "start": "14:00",
+     "end": "15:15",
      "roomKey": "ghall"
     }
    ]
@@ -854,8 +854,8 @@
       {
        "id": "claims-review",
        "meetingId": "claims-review",
-       "start": "11:00",
-       "end": "12:15",
+       "start": "11:30",
+       "end": "12:45",
        "roomKey": "records"
       }
      ]
@@ -1488,8 +1488,8 @@
       {
        "id": "protocol",
        "meetingId": "protocol",
-       "start": "10:00",
-       "end": "11:15",
+       "start": "11:00",
+       "end": "12:15",
        "roomKey": "office"
       }
      ]
@@ -1599,8 +1599,8 @@
       {
        "id": "press-line",
        "meetingId": "press-line",
-       "start": "13:00",
-       "end": "14:15",
+       "start": "14:00",
+       "end": "15:15",
        "roomKey": "ghall"
       }
      ]

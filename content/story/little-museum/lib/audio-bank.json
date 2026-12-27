@@ -1,0 +1,16 @@
+{
+ "format": "9to5-audio-bank",
+ "version": 1,
+ "simplename": "Audio",
+ "id": "little-museum-audio-bank",
+ "clips": [
+  {
+   "id": "four-little-questions",
+   "label": "Four Little Questions",
+   "kind": "music",
+   "file": "audio/four-little-questions.mp3",
+   "credit": "Claude",
+   "mood": "Pizzicato strings, harpsichord and bassoon with a soft glockenspiel, light and curious, like a paper theater."
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "format": "9to5-audio-bank",
+ "version": 1,
+ "simplename": "Audio",
+ "id": "harbor-gazette-audio-bank",
+ "clips": [
+  {
+   "id": "late-edition",
+   "label": "Late Edition",
+   "kind": "music",
+   "file": "audio/late-edition.mp3",
+   "credit": "Claude",
+   "mood": "Muted trumpet, upright bass, brushed snare and rainy piano, slow film-noir jazz in a minor key that turns warm."
+  }
+ ]
+}

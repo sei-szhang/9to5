@@ -5,7 +5,7 @@
  *
  *   node tools/build-world.mjs two-names
  */
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { between, polyOf, wallsOf } from "./geometry.mjs";
 import { glb, linear } from "./glb.mjs";
 
@@ -176,7 +176,13 @@ function spots(world) {
  */
 export function buildWorld(name, world) {
   const out = new URL(`../../content/story/${name}/`, import.meta.url);
-  rmSync(out, { recursive: true, force: true });
+  // All is written again but the songs in lib/audio/, which tools/make-world-music.mjs makes.
+  for (const dir of ["", "lib/"]) {
+    const path = new URL(dir || ".", out);
+    for (const entry of existsSync(path) ? readdirSync(path) : [])
+      if (!["lib", "lib/audio"].includes(dir + entry))
+        rmSync(new URL(dir + entry, out), { recursive: true, force: true });
+  }
   for (const d of ["bp", "cfg", "lib/assets"])
     mkdirSync(new URL(`${d}/`, out), { recursive: true });
   const write = (path, data) =>
@@ -703,6 +709,19 @@ export function buildWorld(name, world) {
     meeting: { joinCutoffMinutes: 15, latestEnd: "16:30" },
   });
   write("cfg/perks.json", { ...head("perks", "Perks"), enabled: true, finishBonus: 0.2 });
+  write("lib/audio-bank.json", {
+    ...head("audio-bank", "Audio"),
+    clips: [
+      {
+        id: world.music.clip,
+        label: world.music.title,
+        kind: "music",
+        file: `audio/${world.music.clip}.mp3`,
+        credit: "Claude",
+        mood: world.music.mood,
+      },
+    ],
+  });
   write("cfg/sounds.json", {
     ...head("sound-layout", "Sounds"),
     buildingId,
@@ -777,6 +796,7 @@ export function buildWorld(name, world) {
       triviaBank: "lib/trivia-bank.json",
       taskBank: "lib/task-bank.json",
       scheduleBank: "lib/schedule-bank.json",
+      audioBank: "lib/audio-bank.json",
     },
     characters: "cfg/characters.json",
     scenarios: "cfg/scenarios.json",

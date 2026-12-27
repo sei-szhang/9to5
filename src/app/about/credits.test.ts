@@ -11,6 +11,12 @@ describe("the credits (SCR-2160)", () => {
     for (const line of worlds.flatMap((s) => s.lines)) expect(line.who).toBeTruthy();
   });
 
+  it("has the eight world songs", () => {
+    const titles = musicCredits().flatMap((s) => s.lines.map((l) => l.what));
+    for (const title of ["Tiptoe Toy Parade", "Departure Chime", "Late Edition"])
+      expect(titles).toContain(title);
+  });
+
   it("keeps the ElevenLabs credit and its link, which its free plan asks for", () => {
     expect(creditSections().flatMap((s) => s.lines)).toContainEqual({
       what: "ElevenLabs (elevenlabs.io)",

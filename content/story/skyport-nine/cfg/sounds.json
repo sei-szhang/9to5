@@ -1,0 +1,11 @@
+{
+ "format": "9to5-sound-layout",
+ "version": 1,
+ "simplename": "Sounds",
+ "id": "skyport-nine-sound-layout",
+ "buildingId": "fb-skyport-nine",
+ "mood": "Bright synthwave with a calm pulse: warm pads, a plucked arpeggio, a soft kick and a chime like a departure call.",
+ "music": {
+  "default": "game-arrival-at-desk-four"
+ }
+}

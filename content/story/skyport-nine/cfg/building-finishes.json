@@ -1,0 +1,224 @@
+{
+ "format": "9to5-building-finishes",
+ "version": 1,
+ "simplename": "Finishes",
+ "id": "skyport-nine-building-finishes",
+ "buildingId": "fb-skyport-nine",
+ "defaultPresetId": "arrivals",
+ "proceduralWindows": true,
+ "doorColors": [
+  {
+   "connectionId": "f1-door-belt",
+   "color": "#22A6C9"
+  },
+  {
+   "connectionId": "f1-door-cold",
+   "color": "#4B7BEC"
+  },
+  {
+   "connectionId": "f1-door-lost",
+   "color": "#B33DC6"
+  },
+  {
+   "connectionId": "f1-door-hangar",
+   "color": "#FF8A3D"
+  },
+  {
+   "connectionId": "f2-door-kiosk",
+   "color": "#FF3D9A"
+  },
+  {
+   "connectionId": "f2-door-lounge",
+   "color": "#E8B931"
+  },
+  {
+   "connectionId": "f2-door-records",
+   "color": "#7A5CFF"
+  },
+  {
+   "connectionId": "f2-door-office",
+   "color": "#2BD9A6"
+  },
+  {
+   "connectionId": "f2-door-clinic",
+   "color": "#F25F5C"
+  },
+  {
+   "connectionId": "f3-door-gatea",
+   "color": "#22A6C9"
+  },
+  {
+   "connectionId": "f3-door-gateb",
+   "color": "#2BD9A6"
+  },
+  {
+   "connectionId": "f3-door-gatec",
+   "color": "#E8B931"
+  },
+  {
+   "connectionId": "f4-door-tower",
+   "color": "#7A5CFF"
+  },
+  {
+   "connectionId": "f4-door-mast",
+   "color": "#22A6C9"
+  }
+ ],
+ "roomOverrides": [
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-arrivals",
+   "presetId": "arrivals"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-lift1",
+   "presetId": "arrivals"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-stair1",
+   "presetId": "arrivals"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-westaisle",
+   "presetId": "aisle"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-belt",
+   "presetId": "belt"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-cold",
+   "presetId": "cold"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-lost",
+   "presetId": "lost"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-hangar",
+   "presetId": "hangar"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-lift2",
+   "presetId": "ring"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-stair2",
+   "presetId": "ring"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-econc",
+   "presetId": "ring"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-wconc",
+   "presetId": "ring"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-kiosk",
+   "presetId": "kiosk"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-lounge",
+   "presetId": "lounge"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-records",
+   "presetId": "records"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-office",
+   "presetId": "office"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-clinic",
+   "presetId": "clinic"
+  },
+  {
+   "floorId": "f3-floor",
+   "spaceId": "f3-ghall",
+   "presetId": "gatehall"
+  },
+  {
+   "floorId": "f3-floor",
+   "spaceId": "f3-lift3",
+   "presetId": "gatehall"
+  },
+  {
+   "floorId": "f3-floor",
+   "spaceId": "f3-stair3",
+   "presetId": "gatehall"
+  },
+  {
+   "floorId": "f3-floor",
+   "spaceId": "f3-pier1",
+   "presetId": "pier"
+  },
+  {
+   "floorId": "f3-floor",
+   "spaceId": "f3-gatea",
+   "presetId": "gate"
+  },
+  {
+   "floorId": "f3-floor",
+   "spaceId": "f3-pier2",
+   "presetId": "pier"
+  },
+  {
+   "floorId": "f3-floor",
+   "spaceId": "f3-gateb",
+   "presetId": "gate"
+  },
+  {
+   "floorId": "f3-floor",
+   "spaceId": "f3-pier3",
+   "presetId": "pier"
+  },
+  {
+   "floorId": "f3-floor",
+   "spaceId": "f3-gatec",
+   "presetId": "vip"
+  },
+  {
+   "floorId": "f4-floor",
+   "spaceId": "f4-deck",
+   "presetId": "deck"
+  },
+  {
+   "floorId": "f4-floor",
+   "spaceId": "f4-lift4",
+   "presetId": "deck"
+  },
+  {
+   "floorId": "f4-floor",
+   "spaceId": "f4-stair4",
+   "presetId": "deck"
+  },
+  {
+   "floorId": "f4-floor",
+   "spaceId": "f4-tower",
+   "presetId": "tower"
+  },
+  {
+   "floorId": "f4-floor",
+   "spaceId": "f4-mast",
+   "presetId": "mast"
+  }
+ ]
+}

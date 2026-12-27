@@ -1,0 +1,70 @@
+{
+ "format": "9to5-world",
+ "version": 3,
+ "simplename": "Package",
+ "name": "Skyport Nine",
+ "description": "You keep people, bags and air taxis moving at a rooftop terminal in a neon city, on the busiest week of the year. The announcer is polite and wrong about once an hour.",
+ "author": "Claude",
+ "source": "Designed and written by Claude for 9to5; the design is docs/world-designs/story/skyport-nine.md.",
+ "created": "2026-12-27",
+ "modified": "2026-12-27T13:00:00.000Z",
+ "days": 5,
+ "style": "cyber",
+ "startingPoint": {
+  "name": "dispatch pylon",
+  "desktop": "Tower Console",
+  "mark": "◈",
+  "apps": {
+   "inbox": {
+    "name": "Calls",
+    "icon": "📡"
+   },
+   "help": {
+    "name": "Flight Rules",
+    "icon": "📘"
+   },
+   "ai": {
+    "name": "Co-pilot",
+    "icon": "🤖"
+   },
+   "map": {
+    "name": "Deck Chart",
+    "icon": "🗺️"
+   },
+   "tasks": {
+    "name": "Manifest",
+    "icon": "📋"
+   },
+   "calendar": {
+    "name": "Departures",
+    "icon": "🛫"
+   },
+   "directory": {
+    "name": "Crew",
+    "icon": "👥"
+   },
+   "me": {
+    "name": "Crew Pass",
+    "icon": "🎫"
+   },
+   "leaveWork": {
+    "name": "Clock Off",
+    "icon": "🌙"
+   }
+  }
+ },
+ "blueprint": "bp/blueprint.json",
+ "library": {
+  "furnishingBank": "lib/furnishing-bank.json",
+  "decorationBank": "lib/decoration-bank.json",
+  "imageBank": "lib/image-bank.json",
+  "peopleBank": "lib/people-bank.json",
+  "dialogueBank": "lib/dialogue-bank.json",
+  "questionBank": "lib/question-bank.json",
+  "triviaBank": "lib/trivia-bank.json",
+  "taskBank": "lib/task-bank.json",
+  "scheduleBank": "lib/schedule-bank.json"
+ },
+ "characters": "cfg/characters.json",
+ "scenarios": "cfg/scenarios.json"
+}

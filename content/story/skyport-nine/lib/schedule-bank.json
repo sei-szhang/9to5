@@ -1,0 +1,1210 @@
+{
+ "format": "9to5-schedule-bank",
+ "version": 1,
+ "simplename": "Events",
+ "id": "skyport-nine-schedule-bank",
+ "emails": [
+  {
+   "id": "mail-f-roster",
+   "sender": "Chief Ora",
+   "subject": "Read the Roster",
+   "body": "Today's roster came in as forty calls. Put the urgent ones on top before the first departure."
+  },
+  {
+   "id": "mail-f-tag-bags",
+   "sender": "Bo",
+   "subject": "Tag the Bags",
+   "body": "Out of tags! The spare roll is in the arrivals lockers. Belt hall, please."
+  },
+  {
+   "id": "mail-f-cushion",
+   "sender": "Mrs. Pell",
+   "subject": "Find Her Cushion",
+   "body": "My cushion went to lost property. It is blue and it is mine."
+  },
+  {
+   "id": "mail-f-windows",
+   "sender": "Lumi",
+   "subject": "Wash the Windows",
+   "body": "The school trip will want windows. The cloths are on the clinic bench, of all places."
+  },
+  {
+   "id": "mail-f-courier-mon",
+   "sender": "Quill",
+   "subject": "Before five: festival permit",
+   "body": "The festival permit is at Gate C and the city courier leaves at five. Without it the fireworks are unlicensed."
+  },
+  {
+   "id": "mail-shift-brief",
+   "sender": "Chief Ora",
+   "subject": "Surge Briefing, 11:00",
+   "body": "Tower desk at eleven. Bring the roster and a pencil."
+  },
+  {
+   "id": "mail-f-gate-a",
+   "sender": "Bo",
+   "subject": "Bags to Gate A",
+   "body": "Gate A bags are loaded on the belt cart. Zip is waiting at pier one and not patiently."
+  },
+  {
+   "id": "mail-f-charger",
+   "sender": "Gearhart",
+   "subject": "Charger Fault",
+   "body": "The charger on pad two is sulking again. Rewire it before the noon wave."
+  },
+  {
+   "id": "mail-f-parcel",
+   "sender": "Sable",
+   "subject": "Deliver a Parcel",
+   "body": "A small parcel on my kiosk shelf wants to be at the gate desk. Don't shake it."
+  },
+  {
+   "id": "mail-f-courier-tue",
+   "sender": "Mrs. Pell",
+   "subject": "Before five: hat box",
+   "body": "My hat box went up to the tower by mistake and the porter leaves at five."
+  },
+  {
+   "id": "mail-surge-plan",
+   "sender": "Chief Ora",
+   "subject": "Surge Plan, 10:00",
+   "body": "Tower desk at ten. We decide where the overflow goes."
+  },
+  {
+   "id": "mail-f-announcer",
+   "sender": "Chief Ora",
+   "subject": "Fix the Announcer",
+   "body": "The announcer's script has a typo and it is reading it aloud, with feeling. Fix it."
+  },
+  {
+   "id": "mail-f-orders",
+   "sender": "Lumi",
+   "subject": "Lounge Orders",
+   "body": "Everyone is delayed and everyone is thirsty. Take the orders."
+  },
+  {
+   "id": "mail-f-hold-seat",
+   "sender": "Lumi",
+   "subject": "Hold Her Seat",
+   "body": "Somebody is eyeing Mrs. Pell's seat. Go and tell her it is safe."
+  },
+  {
+   "id": "mail-f-sort-tags",
+   "sender": "Bo",
+   "subject": "Sort the Tags",
+   "body": "A bag of loose tags. Festival bags first, please, partner."
+  },
+  {
+   "id": "mail-f-school",
+   "sender": "Vesper",
+   "subject": "Seat the School Trip",
+   "body": "Thirty children, two taxis. Seat them in an order that does not end in tears."
+  },
+  {
+   "id": "mail-f-find-log",
+   "sender": "Zip",
+   "subject": "Find the Log",
+   "body": "I left my log at the weather mast. Don't read the Pickle page."
+  },
+  {
+   "id": "mail-f-courier-wed",
+   "sender": "Zip",
+   "subject": "Before five: spare battery",
+   "body": "My spare battery is up at the mast and the night flight leaves at five. Run!"
+  },
+  {
+   "id": "mail-pilots-call",
+   "sender": "Chief Ora",
+   "subject": "Pilots' Call, 13:00",
+   "body": "Gate hall at one. Every pilot, or somebody who can speak for one."
+  },
+  {
+   "id": "mail-f-stroller",
+   "sender": "Mrs. Pell",
+   "subject": "Lost Stroller",
+   "body": "A young family left a stroller at Gate A. Bring it to the lounge; I am holding the baby."
+  },
+  {
+   "id": "mail-f-priority",
+   "sender": "Chief Ora",
+   "subject": "Priority List",
+   "body": "Sort the priority list: medical, families, then everyone with strong opinions."
+  },
+  {
+   "id": "mail-f-delays",
+   "sender": "Quill",
+   "subject": "Sum the Delays",
+   "body": "City hall will ask for total delay minutes. Have them ready by three."
+  },
+  {
+   "id": "mail-f-no-questions",
+   "sender": "Sable",
+   "subject": "Ask No Questions",
+   "body": "Come by the kiosk. Ask nothing. I'll know why you didn't."
+  },
+  {
+   "id": "mail-f-rotor",
+   "sender": "Gearhart",
+   "subject": "Tune the Rotor",
+   "body": "Rotor on taxi two is half a note flat. Catch it on the beat."
+  },
+  {
+   "id": "mail-f-tables",
+   "sender": "Lumi",
+   "subject": "Set the Tables",
+   "body": "Fireworks tables: families, crews and Mrs. Pell, without anyone's elbow in the cake."
+  },
+  {
+   "id": "mail-f-stamps",
+   "sender": "Quill",
+   "subject": "Check the Stamps",
+   "body": "Every stamp since Monday. One of them says FESTIVLA."
+  },
+  {
+   "id": "mail-f-blink",
+   "sender": "Vesper",
+   "subject": "Note the Blink",
+   "body": "One lamp blinks out of turn. Watch and remember which."
+  },
+  {
+   "id": "mail-f-fill-gaps",
+   "sender": "Zip",
+   "subject": "Fill the Gaps",
+   "body": "My log has holes. Match who flew with what."
+  },
+  {
+   "id": "mail-f-courier-thu",
+   "sender": "Quill",
+   "subject": "Before five: signed order",
+   "body": "The signed order for the pads is in the deck locker. City hall's courier leaves at five."
+  },
+  {
+   "id": "mail-city-link",
+   "sender": "Quill",
+   "subject": "City Hall Link, 15:00",
+   "body": "Office at three. City hall on the screen. Bring your best sentences."
+  },
+  {
+   "id": "mail-f-last-wave",
+   "sender": "Chief Ora",
+   "subject": "The Last Wave",
+   "body": "Twelve flights, one hour. Fit them in and leave room for Zip being Zip."
+  },
+  {
+   "id": "mail-f-clear-roof",
+   "sender": "Gearhart",
+   "subject": "Clear the Roof",
+   "body": "Tarps and rockets do not mix. Bring them down to the hangar."
+  },
+  {
+   "id": "mail-f-final-manifest",
+   "sender": "Quill",
+   "subject": "Final Manifest",
+   "body": "Every seat this week, one total. Make it match."
+  },
+  {
+   "id": "mail-f-night-report",
+   "sender": "Chief Ora",
+   "subject": "Night Report",
+   "body": "The night report goes to city hall. No typos. None."
+  },
+  {
+   "id": "mail-f-cake",
+   "sender": "Lumi",
+   "subject": "Share the Cake",
+   "body": "Come and have cake before the crews finish it."
+  },
+  {
+   "id": "mail-f-walk-up",
+   "sender": "Mrs. Pell",
+   "subject": "Walk Her Up",
+   "body": "Bring my coat from the lounge cabinet and walk me up to see the lights."
+  },
+  {
+   "id": "mail-f-hum",
+   "sender": "Gearhart",
+   "subject": "Test the Hum",
+   "body": "One last check on the humming pad."
+  },
+  {
+   "id": "mail-f-greet",
+   "sender": "Vesper",
+   "subject": "Greet the Regulars",
+   "body": "Say a proper goodnight to the lounge."
+  },
+  {
+   "id": "mail-f-cushions",
+   "sender": "Lumi",
+   "subject": "Count the Cushions",
+   "body": "Forty-one cushions went out. Count how many came back."
+  },
+  {
+   "id": "mail-f-report-lamp",
+   "sender": "Vesper",
+   "subject": "Report the Lamp",
+   "body": "Write the fault report for the blinking lamp, properly."
+  },
+  {
+   "id": "mail-f-courier-fri",
+   "sender": "Gearhart",
+   "subject": "Before five: flight pass",
+   "body": "The last flight needs its pass from the gate hall. It departs on the dot of five."
+  },
+  {
+   "id": "mail-stand-down",
+   "sender": "Chief Ora",
+   "subject": "Stand Down, 14:00",
+   "body": "Tower desk at two. We stand down one gate at a time."
+  },
+  {
+   "id": "mail-l-claims",
+   "sender": "Quill",
+   "subject": "Take the Claims",
+   "body": "Three owners, forty calls. Put the three claims on top."
+  },
+  {
+   "id": "mail-l-search",
+   "sender": "Bo",
+   "subject": "Search Lost Property",
+   "body": "The tag stubs went to lost property. Bring them to the gate desk."
+  },
+  {
+   "id": "mail-l-umbrellas",
+   "sender": "Bo",
+   "subject": "Shelve Umbrellas",
+   "body": "The umbrellas on the belt cart need shelving. Start a list."
+  },
+  {
+   "id": "mail-l-courier-mon",
+   "sender": "Sable",
+   "subject": "Before five: customs slip",
+   "body": "A customs slip is in the case at Gate C. It expires when the courier does, at five."
+  },
+  {
+   "id": "mail-first-claims",
+   "sender": "Chief Ora",
+   "subject": "First Claims, 11:00",
+   "body": "Belt hall at eleven. Three claims, one table."
+  },
+  {
+   "id": "mail-l-gate-b",
+   "sender": "Zip",
+   "subject": "Fetch from Gate B",
+   "body": "There's a tag on the Gate B cart shaped like a cello. Bring it to me."
+  },
+  {
+   "id": "mail-l-reprint",
+   "sender": "Bo",
+   "subject": "Reprint Tags",
+   "body": "The tag printer ate the labels. Free it and print again."
+  },
+  {
+   "id": "mail-l-battery",
+   "sender": "Lumi",
+   "subject": "Find a Battery",
+   "body": "The little robot is at two percent. A very small battery is on the parts rack. Gearhart knows the fit."
+  },
+  {
+   "id": "mail-l-cart",
+   "sender": "Sable",
+   "subject": "Borrow a Cart",
+   "body": "Borrow the belt cart for me. Bring it to Bo, who will pretend not to know."
+  },
+  {
+   "id": "mail-l-rules",
+   "sender": "Quill",
+   "subject": "Read the Rules",
+   "body": "Before the claims review ends: section nine, part b covers instruments. Found items have twenty-one days."
+  },
+  {
+   "id": "mail-l-courier-tue",
+   "sender": "Mrs. Pell",
+   "subject": "Before five: ring box",
+   "body": "The wedding ring turned up on the clinic bench. The groom leaves town at five."
+  },
+  {
+   "id": "mail-claims-review",
+   "sender": "Quill",
+   "subject": "Claims Review, 11:00",
+   "body": "Records at eleven. Bring what you found."
+  },
+  {
+   "id": "mail-l-press",
+   "sender": "Vesper",
+   "subject": "Press the Dress",
+   "body": "The dress is wrinkled from the cold. Press it, gently, on the beat."
+  },
+  {
+   "id": "mail-l-flowers",
+   "sender": "Lumi",
+   "subject": "Flowers",
+   "body": "The florist left flowers in the arrivals lockers. Lounge, please, before they wilt."
+  },
+  {
+   "id": "mail-l-log-them",
+   "sender": "Bo",
+   "subject": "Log Them",
+   "body": "Log every found bag today, partner."
+  },
+  {
+   "id": "mail-l-add",
+   "sender": "Quill",
+   "subject": "Add Them",
+   "body": "Add the day's claim values. Two decimals."
+  },
+  {
+   "id": "mail-l-check-tag",
+   "sender": "Vesper",
+   "subject": "Check the Tag",
+   "body": "The hat box tag says MR and MRS. One of those is wrong."
+  },
+  {
+   "id": "mail-l-rescue-cake",
+   "sender": "Lumi",
+   "subject": "Rescue the Cake",
+   "body": "The cake went to Gate C. The VIP stand has no fridge. Hurry, but level."
+  },
+  {
+   "id": "mail-l-courier-wed",
+   "sender": "Mrs. Pell",
+   "subject": "Before five: sheet music",
+   "body": "My neighbor's sheet music blew into the mast box. The post goes at five."
+  },
+  {
+   "id": "mail-wedding-call",
+   "sender": "Lumi",
+   "subject": "Wedding Call, 14:00",
+   "body": "Lounge at two. The bride on the line, and cake."
+  },
+  {
+   "id": "mail-l-beeps",
+   "sender": "Gearhart",
+   "subject": "Follow the Beeps",
+   "body": "The robot beeps in patterns. Match them to where it has been."
+  },
+  {
+   "id": "mail-l-carry",
+   "sender": "Zip",
+   "subject": "Carry It Up",
+   "body": "The robot is in lost property, being brave. Carry it up. It likes to be held level."
+  },
+  {
+   "id": "mail-l-explain",
+   "sender": "Quill",
+   "subject": "Explain It to the Tower",
+   "body": "The tower needs telling that a robot is a passenger. Please go and say it to Chief Ora."
+  },
+  {
+   "id": "mail-l-gift",
+   "sender": "Lumi",
+   "subject": "Gift Wrap",
+   "body": "Wrap the wedding gifts so they fit one crate."
+  },
+  {
+   "id": "mail-l-fit",
+   "sender": "Gearhart",
+   "subject": "Fit It",
+   "body": "Clip the robot's new wheel on. One click, not two."
+  },
+  {
+   "id": "mail-l-return-it",
+   "sender": "Sable",
+   "subject": "Return It",
+   "body": "That cart. Return it to Bo and take the blame."
+  },
+  {
+   "id": "mail-l-forms",
+   "sender": "Quill",
+   "subject": "Sort the Forms",
+   "body": "Claim forms in date order. By section."
+  },
+  {
+   "id": "mail-l-time-it",
+   "sender": "Lumi",
+   "subject": "Time It",
+   "body": "Time the cake's trip to the lift. It must not exceed the melt."
+  },
+  {
+   "id": "mail-l-courier-thu",
+   "sender": "Quill",
+   "subject": "Before five: signed claim form",
+   "body": "The insurer's form is on the roof. Their office shuts at five."
+  },
+  {
+   "id": "mail-liability",
+   "sender": "Chief Ora",
+   "subject": "Liability, 15:00",
+   "body": "Tower desk at four. No. At three. We decide the last flight."
+  },
+  {
+   "id": "mail-l-cello-out",
+   "sender": "Zip",
+   "subject": "Cello to Pier One",
+   "body": "The cello slept in the hangar. Bring it to pier one. Pickle has room."
+  },
+  {
+   "id": "mail-l-dress-out",
+   "sender": "Vesper",
+   "subject": "Dress to Gate C",
+   "body": "The dress goes to the VIP stand. I will board it myself."
+  },
+  {
+   "id": "mail-l-robot-out",
+   "sender": "Chief Ora",
+   "subject": "Robot to Its Child",
+   "body": "The robot spent the night in the tower cabinet. Take it to the lounge."
+  },
+  {
+   "id": "mail-l-close",
+   "sender": "Quill",
+   "subject": "Close the Claims",
+   "body": "Add up the claims and close the book. Then, and only then, celebrate."
+  },
+  {
+   "id": "mail-l-teach",
+   "sender": "Gearhart",
+   "subject": "Teach It Hello",
+   "body": "Wire the robot's voice to the word hello."
+  },
+  {
+   "id": "mail-l-tune",
+   "sender": "Mrs. Pell",
+   "subject": "Remember the Tune",
+   "body": "The cellist's piece has a part that comes back. Find the pairs."
+  },
+  {
+   "id": "mail-l-file",
+   "sender": "Quill",
+   "subject": "File",
+   "body": "Proofread the closing file. It says CELLOO."
+  },
+  {
+   "id": "mail-l-deliver-hat",
+   "sender": "Vesper",
+   "subject": "Deliver It",
+   "body": "Take the hat to Mrs. Pell, who has volunteered to wear it to the church."
+  },
+  {
+   "id": "mail-l-stamp-one",
+   "sender": "Quill",
+   "subject": "Stamp One",
+   "body": "One claim needs a stamp and a witness. Be the witness."
+  },
+  {
+   "id": "mail-l-courier-fri",
+   "sender": "Gearhart",
+   "subject": "Before five: recital ticket",
+   "body": "The cellist's ticket is in the gate hall bin. The recital office closes at five."
+  },
+  {
+   "id": "mail-debrief",
+   "sender": "Quill",
+   "subject": "Debrief, 13:00",
+   "body": "Records at one. What went right, what went to Gate D."
+  },
+  {
+   "id": "mail-m-orders",
+   "sender": "Chief Ora",
+   "subject": "Sealed Orders",
+   "body": "Sealed orders, mixed with forty normal calls. Find them all and read none aloud."
+  },
+  {
+   "id": "mail-m-route",
+   "sender": "Chief Ora",
+   "subject": "Quiet Route",
+   "body": "Plan a route from the lobby to the deck that passes no window with a reporter."
+  },
+  {
+   "id": "mail-m-sweep",
+   "sender": "Vesper",
+   "subject": "Sweep Gate C",
+   "body": "Gate C is our decoy. Sweep it and bring me anything with a lens."
+  },
+  {
+   "id": "mail-m-beds",
+   "sender": "Lumi",
+   "subject": "Make Beds",
+   "body": "The night crew sleeps on the lounge pods. The blankets are on the clinic bench."
+  },
+  {
+   "id": "mail-m-courier-mon",
+   "sender": "Sable",
+   "subject": "Before five: sealed letter",
+   "body": "A sealed letter sits in the tower cabinet. City hall's courier takes it at five or not at all."
+  },
+  {
+   "id": "mail-sealed-brief",
+   "sender": "Chief Ora",
+   "subject": "Sealed Briefing, 11:00",
+   "body": "Office at eleven. Door closed, phones face down."
+  },
+  {
+   "id": "mail-m-decoy-passes",
+   "sender": "Chief Ora",
+   "subject": "Print Decoy Passes",
+   "body": "The pass printer chose today to chew. Three decoy passes, please."
+  },
+  {
+   "id": "mail-m-carry",
+   "sender": "Vesper",
+   "subject": "Carry the Passes",
+   "body": "The passes are in the tower cabinet. Carry them to the desk inside your coat."
+  },
+  {
+   "id": "mail-m-notes",
+   "sender": "Quill",
+   "subject": "Read Their Notes",
+   "body": "A reporter's notes, left on a table. Which gate do they think it is? Spot the slip."
+  },
+  {
+   "id": "mail-m-courier-tue",
+   "sender": "Mrs. Pell",
+   "subject": "Before five: gift box",
+   "body": "The gift for the sister city is at Gate A. The afternoon post shuts at five."
+  },
+  {
+   "id": "mail-protocol",
+   "sender": "Chief Ora",
+   "subject": "Protocol, 10:00",
+   "body": "Office at ten. Protocol, and the decoys."
+  },
+  {
+   "id": "mail-m-who-saw",
+   "sender": "Chief Ora",
+   "subject": "Recall Who Saw",
+   "body": "Three people saw the decoy. Which three?"
+  },
+  {
+   "id": "mail-m-proof",
+   "sender": "Quill",
+   "subject": "Proof the Statement",
+   "body": "The press statement must say nothing, spelled correctly."
+  },
+  {
+   "id": "mail-m-press-snacks",
+   "sender": "Sable",
+   "subject": "Snacks",
+   "body": "Keep the reporters' mouths full."
+  },
+  {
+   "id": "mail-m-meals",
+   "sender": "Lumi",
+   "subject": "Order Meals",
+   "body": "The night crew is working on biscuits. Order them a proper meal."
+  },
+  {
+   "id": "mail-m-gloves",
+   "sender": "Zip",
+   "subject": "Fetch Gloves",
+   "body": "My gloves are in lost property. I fly better with gloves."
+  },
+  {
+   "id": "mail-m-courier-wed",
+   "sender": "Quill",
+   "subject": "Before five: embargo form",
+   "body": "The embargo form is on the roof. The paper signs at five or prints what it has."
+  },
+  {
+   "id": "mail-press-line",
+   "sender": "Quill",
+   "subject": "Press Line, 13:00",
+   "body": "Gate hall at one. We agree what we say to the press, and then we say only that."
+  },
+  {
+   "id": "mail-m-announcer",
+   "sender": "Gearhart",
+   "subject": "Reset the Announcer",
+   "body": "Reset the announcer before it says the word."
+  },
+  {
+   "id": "mail-m-change-pad",
+   "sender": "Chief Ora",
+   "subject": "Change the Pad",
+   "body": "Tell Gearhart the delivery moves to pad two."
+  },
+  {
+   "id": "mail-m-polish",
+   "sender": "Bo",
+   "subject": "Polish",
+   "body": "Polish the rope posts. In rhythm."
+  },
+  {
+   "id": "mail-m-seat",
+   "sender": "Lumi",
+   "subject": "Seat Them",
+   "body": "Seat the reporters facing away from the lift."
+  },
+  {
+   "id": "mail-m-totals",
+   "sender": "Vesper",
+   "subject": "Total Seats",
+   "body": "The seats must total nobody. Check the numbers."
+  },
+  {
+   "id": "mail-m-checklist",
+   "sender": "Zip",
+   "subject": "Check the List",
+   "body": "My preflight list is out of order. Sort it."
+  },
+  {
+   "id": "mail-m-courier-thu",
+   "sender": "Gearhart",
+   "subject": "Before five: route permit",
+   "body": "The route permit is at the mast. Air control closes its desk at five."
+  },
+  {
+   "id": "mail-change-plan",
+   "sender": "Chief Ora",
+   "subject": "Change of Plan, 15:00",
+   "body": "Tower desk at three. Something has leaked."
+  },
+  {
+   "id": "mail-m-walk",
+   "sender": "Chief Ora",
+   "subject": "Walk the Mayor",
+   "body": "Collect the mayor's coat from the arrivals lockers, then walk it up the long way to the desk. The mayor follows the coat."
+  },
+  {
+   "id": "mail-m-announce",
+   "sender": "Quill",
+   "subject": "The Announcement",
+   "body": "After wheels up, the announcement. Proofread it. It must not name a gate."
+  },
+  {
+   "id": "mail-m-cheers",
+   "sender": "Bo",
+   "subject": "Cheers",
+   "body": "Quiet cheer by the belts when you have a minute. Quiet, I said."
+  },
+  {
+   "id": "mail-m-family",
+   "sender": "Mrs. Pell",
+   "subject": "Walk as Family",
+   "body": "Bring the basket from the gate hall. A family with a basket is invisible."
+  },
+  {
+   "id": "mail-m-feed",
+   "sender": "Quill",
+   "subject": "Feed Them",
+   "body": "One last round for the reporters. Make it long."
+  },
+  {
+   "id": "mail-m-sign-off",
+   "sender": "Gearhart",
+   "subject": "Sign It Off",
+   "body": "Pad four needs your signature next to mine. Come down."
+  },
+  {
+   "id": "mail-m-seal",
+   "sender": "Vesper",
+   "subject": "Seal It",
+   "body": "Come and witness the seal on the manifest."
+  },
+  {
+   "id": "mail-m-brush",
+   "sender": "Bo",
+   "subject": "Brush It",
+   "body": "Brush the red carpet, stroke by stroke."
+  },
+  {
+   "id": "mail-m-wave-in",
+   "sender": "Lumi",
+   "subject": "Wave Them In",
+   "body": "The school is at the door. Wave them in after wheels up."
+  },
+  {
+   "id": "mail-m-courier-fri",
+   "sender": "Mrs. Pell",
+   "subject": "Before five: signed card",
+   "body": "The sister city's card is at Gate C. It must go on the five o'clock flight."
+  },
+  {
+   "id": "mail-wheels-up",
+   "sender": "Chief Ora",
+   "subject": "Wheels Up, 14:00",
+   "body": "Deck at two. Quietly. Nobody waves early."
+  }
+ ],
+ "meetings": [
+  {
+   "id": "shift-brief",
+   "title": "Surge Briefing",
+   "dialogue": [
+    {
+     "speaker": "Chief Ora",
+     "text": "Three times the passengers, the same three gates."
+    },
+    {
+     "speaker": "Chief Ora",
+     "text": "Pier one is Zip's. Do not argue about it."
+    },
+    {
+     "speaker": "Bo",
+     "text": "Belt two is our slow one. Plan for it."
+    },
+    {
+     "speaker": "Vesper",
+     "text": "Group one boards first. Always."
+    }
+   ],
+   "taskIds": [
+    "shift-brief-quiz"
+   ],
+   "promptIds": [
+    "shift-brief-opinion"
+   ],
+   "briefing": {
+    "shift-brief-quiz": "A short check of what was said.",
+    "shift-brief-opinion": "Then your view."
+   }
+  },
+  {
+   "id": "surge-plan",
+   "title": "Surge Plan",
+   "dialogue": [
+    {
+     "speaker": "Chief Ora",
+     "text": "Gate B takes the overflow from nine to noon."
+    },
+    {
+     "speaker": "Vesper",
+     "text": "Gate B closes at noon on Wednesday for the swap."
+    },
+    {
+     "speaker": "Gearhart",
+     "text": "Pad two is fixed. Pad four hums."
+    },
+    {
+     "speaker": "Bo",
+     "text": "Bags for Gate A go up by hand."
+    }
+   ],
+   "taskIds": [
+    "surge-plan-quiz"
+   ],
+   "promptIds": [
+    "surge-plan-opinion"
+   ],
+   "briefing": {
+    "surge-plan-quiz": "A short check of what was said.",
+    "surge-plan-opinion": "Then your view."
+   }
+  },
+  {
+   "id": "pilots-call",
+   "title": "Pilots' Call",
+   "dialogue": [
+    {
+     "speaker": "Chief Ora",
+     "text": "Gate B is closed. Gate C takes its passengers."
+    },
+    {
+     "speaker": "Zip",
+     "text": "Gate C is a mile. Pickle agrees."
+    },
+    {
+     "speaker": "Vesper",
+     "text": "Boarding stays in order, wherever the gate is."
+    },
+    {
+     "speaker": "The Announcer",
+     "text": "The next flight departs from Gate D. Correction. It does not."
+    }
+   ],
+   "taskIds": [
+    "pilots-call-quiz"
+   ],
+   "promptIds": [
+    "pilots-call-opinion"
+   ],
+   "briefing": {
+    "pilots-call-quiz": "A short check of what was said.",
+    "pilots-call-opinion": "Then your view."
+   }
+  },
+  {
+   "id": "city-link",
+   "title": "City Hall Link",
+   "dialogue": [
+    {
+     "speaker": "The Announcer",
+     "text": "City hall is now on the line. Or a taxi. One of them."
+    },
+    {
+     "speaker": "Quill",
+     "text": "City hall asks for one pad kept free for emergencies, or they will count our receipts."
+    },
+    {
+     "speaker": "Sable",
+     "text": "Every free pad is money not made."
+    },
+    {
+     "speaker": "Chief Ora",
+     "text": "Pads are mine to assign. You advise. Today, I listen."
+    }
+   ],
+   "taskIds": [
+    "city-link-quiz"
+   ],
+   "promptIds": [
+    "city-link-opinion"
+   ],
+   "briefing": {
+    "city-link-quiz": "A short check of what was said.",
+    "city-link-opinion": "Then your view."
+   }
+  },
+  {
+   "id": "stand-down",
+   "title": "Stand Down",
+   "dialogue": [
+    {
+     "speaker": "Chief Ora",
+     "text": "Last wave at four. Roof clear before the fireworks."
+    },
+    {
+     "speaker": "Vesper",
+     "text": "The school trip boards first, then families."
+    },
+    {
+     "speaker": "Gearhart",
+     "text": "Pad four hummed once. Once is allowed."
+    },
+    {
+     "speaker": "Lumi",
+     "text": "There is cake. There is always cake."
+    }
+   ],
+   "taskIds": [
+    "stand-down-quiz"
+   ],
+   "promptIds": [
+    "stand-down-opinion"
+   ],
+   "briefing": {
+    "stand-down-quiz": "A short check of what was said.",
+    "stand-down-opinion": "Then your view."
+   }
+  },
+  {
+   "id": "first-claims",
+   "title": "First Claims",
+   "dialogue": [
+    {
+     "speaker": "Quill",
+     "text": "Claim one, a cello. Claim two, a dress. Claim three, a robot."
+    },
+    {
+     "speaker": "Bo",
+     "text": "The cello tag says Gate B. The dress is in the cold, somewhere."
+    },
+    {
+     "speaker": "Mrs. Pell",
+     "text": "That cello is my neighbor's. Mind the neck."
+    },
+    {
+     "speaker": "Lumi",
+     "text": "The robot's child is in the lounge, being very brave."
+    }
+   ],
+   "taskIds": [
+    "first-claims-quiz"
+   ],
+   "promptIds": [
+    "first-claims-opinion"
+   ],
+   "briefing": {
+    "first-claims-quiz": "A short check of what was said.",
+    "first-claims-opinion": "Then your view."
+   }
+  },
+  {
+   "id": "claims-review",
+   "title": "Claims Review",
+   "dialogue": [
+    {
+     "speaker": "Quill",
+     "text": "The cello rode belt two on Sunday night."
+    },
+    {
+     "speaker": "Gearhart",
+     "text": "Belt two's sensor is mine. It saw a cello and called it a canoe."
+    },
+    {
+     "speaker": "Sable",
+     "text": "A canoe went to Gate B on Monday. Curious."
+    },
+    {
+     "speaker": "Vesper",
+     "text": "A dress bag went into the cold store. Nobody signed."
+    }
+   ],
+   "taskIds": [
+    "claims-review-quiz"
+   ],
+   "promptIds": [
+    "claims-review-opinion"
+   ],
+   "briefing": {
+    "claims-review-quiz": "A short check of what was said.",
+    "claims-review-opinion": "Then your view."
+   }
+  },
+  {
+   "id": "wedding-call",
+   "title": "Wedding Call",
+   "dialogue": [
+    {
+     "speaker": "Lumi",
+     "text": "Say hello, everyone. She is nervous."
+    },
+    {
+     "speaker": "The Announcer",
+     "text": "The bride's flight departs at six. Correction: at four."
+    },
+    {
+     "speaker": "Vesper",
+     "text": "The dress is in the cold store, shelf three. It is very wrinkled."
+    },
+    {
+     "speaker": "Zip",
+     "text": "I can fly it to the church if the wind drops after three."
+    }
+   ],
+   "taskIds": [
+    "wedding-call-quiz"
+   ],
+   "promptIds": [
+    "wedding-call-opinion"
+   ],
+   "briefing": {
+    "wedding-call-quiz": "A short check of what was said.",
+    "wedding-call-opinion": "Then your view."
+   }
+  },
+  {
+   "id": "liability",
+   "title": "Liability",
+   "dialogue": [
+    {
+     "speaker": "Chief Ora",
+     "text": "One seat and one belt on Friday's last flight. Three items."
+    },
+    {
+     "speaker": "Quill",
+     "text": "The insurer covers instruments above garments."
+    },
+    {
+     "speaker": "Lumi",
+     "text": "The wedding is at two. The recital is at six."
+    },
+    {
+     "speaker": "Gearhart",
+     "text": "The robot needs no seat. It needs to be asked nicely."
+    }
+   ],
+   "taskIds": [
+    "liability-quiz"
+   ],
+   "promptIds": [
+    "liability-opinion"
+   ],
+   "briefing": {
+    "liability-quiz": "A short check of what was said.",
+    "liability-opinion": "Then your view."
+   }
+  },
+  {
+   "id": "debrief",
+   "title": "Debrief",
+   "dialogue": [
+    {
+     "speaker": "Quill",
+     "text": "Three claims. All dated. One has jam on it."
+    },
+    {
+     "speaker": "Bo",
+     "text": "Belt two is re-tagged and behaving."
+    },
+    {
+     "speaker": "Sable",
+     "text": "Somebody tipped a porter. It was not me."
+    },
+    {
+     "speaker": "Chief Ora",
+     "text": "Gate D does not exist. Nobody else is to look for it."
+    }
+   ],
+   "taskIds": [
+    "debrief-quiz"
+   ],
+   "promptIds": [
+    "debrief-opinion"
+   ],
+   "briefing": {
+    "debrief-quiz": "A short check of what was said.",
+    "debrief-opinion": "Then your view."
+   }
+  },
+  {
+   "id": "sealed-brief",
+   "title": "Sealed Briefing",
+   "dialogue": [
+    {
+     "speaker": "Chief Ora",
+     "text": "Friday, two o'clock. The deck. Nobody says the word."
+    },
+    {
+     "speaker": "Vesper",
+     "text": "The word for it is the delivery."
+    },
+    {
+     "speaker": "Sable",
+     "text": "Reporters pay for words. I'm not selling this one."
+    },
+    {
+     "speaker": "Lumi",
+     "text": "I will keep the lounge very interesting."
+    }
+   ],
+   "taskIds": [
+    "sealed-brief-quiz"
+   ],
+   "promptIds": [
+    "sealed-brief-opinion"
+   ],
+   "briefing": {
+    "sealed-brief-quiz": "A short check of what was said.",
+    "sealed-brief-opinion": "Then your view."
+   }
+  },
+  {
+   "id": "protocol",
+   "title": "Protocol",
+   "dialogue": [
+    {
+     "speaker": "Chief Ora",
+     "text": "Three decoy passes, printed today."
+    },
+    {
+     "speaker": "Quill",
+     "text": "The boards will show Gate A. The real one is the deck."
+    },
+    {
+     "speaker": "Gearhart",
+     "text": "A decoy taxi needs fuel, or it looks fake."
+    },
+    {
+     "speaker": "Vesper",
+     "text": "Nobody walks to the deck in a group."
+    }
+   ],
+   "taskIds": [
+    "protocol-quiz"
+   ],
+   "promptIds": [
+    "protocol-opinion"
+   ],
+   "briefing": {
+    "protocol-quiz": "A short check of what was said.",
+    "protocol-opinion": "Then your view."
+   }
+  },
+  {
+   "id": "press-line",
+   "title": "Press Line",
+   "dialogue": [
+    {
+     "speaker": "Quill",
+     "text": "The press asked which gate. We cannot lie and need not answer."
+    },
+    {
+     "speaker": "Lumi",
+     "text": "They asked about the cake. I answered about the cake."
+    },
+    {
+     "speaker": "Chief Ora",
+     "text": "One wave from the pier would satisfy them. It is a choice."
+    },
+    {
+     "speaker": "The Announcer",
+     "text": "Delivery departing Gate A. Correction: I was not meant to say that."
+    }
+   ],
+   "taskIds": [
+    "press-line-quiz"
+   ],
+   "promptIds": [
+    "press-line-opinion"
+   ],
+   "briefing": {
+    "press-line-quiz": "A short check of what was said.",
+    "press-line-opinion": "Then your view."
+   }
+  },
+  {
+   "id": "change-plan",
+   "title": "Change of Plan",
+   "dialogue": [
+    {
+     "speaker": "Chief Ora",
+     "text": "The reporters know it is a pad, not a gate."
+    },
+    {
+     "speaker": "Quill",
+     "text": "The leak is a bag tag with a crest on it."
+    },
+    {
+     "speaker": "Bo",
+     "text": "That tag was on belt two. I'll swallow it if I have to."
+    },
+    {
+     "speaker": "Gearhart",
+     "text": "Pad two, not pad four. Trust me."
+    }
+   ],
+   "taskIds": [
+    "change-plan-quiz"
+   ],
+   "promptIds": [
+    "change-plan-opinion"
+   ],
+   "briefing": {
+    "change-plan-quiz": "A short check of what was said.",
+    "change-plan-opinion": "Then your view."
+   }
+  },
+  {
+   "id": "wheels-up",
+   "title": "Wheels Up",
+   "dialogue": [
+    {
+     "speaker": "Chief Ora",
+     "text": "Pad two. Zip flies. Vesper counts."
+    },
+    {
+     "speaker": "Vesper",
+     "text": "Manifest: one passenger, listed as a delivery."
+    },
+    {
+     "speaker": "Zip",
+     "text": "Pickle is ready and wearing no ribbons."
+    },
+    {
+     "speaker": "Lumi",
+     "text": "The school is at the window on floor two. They think it's a taxi."
+    }
+   ],
+   "taskIds": [
+    "wheels-up-quiz"
+   ],
+   "promptIds": [
+    "wheels-up-opinion"
+   ],
+   "briefing": {
+    "wheels-up-quiz": "A short check of what was said.",
+    "wheels-up-opinion": "Then your view."
+   }
+  }
+ ]
+}

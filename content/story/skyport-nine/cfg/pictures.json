@@ -1,0 +1,151 @@
+{
+ "format": "9to5-picture-layout",
+ "version": 1,
+ "simplename": "Pictures",
+ "id": "skyport-nine-picture-layout",
+ "buildingId": "fb-skyport-nine",
+ "desktopImageId": "logo-mark",
+ "pictures": [
+  {
+   "id": "port-logo",
+   "imageId": "logo",
+   "floorId": "f1-floor",
+   "spaceId": "f1-arrivals",
+   "on": "wall",
+   "side": "north",
+   "offsetM": 9,
+   "bottomM": 1,
+   "widthM": 1.3,
+   "heightM": 1.3
+  },
+  {
+   "id": "festival",
+   "imageId": "festival",
+   "floorId": "f1-floor",
+   "spaceId": "f1-arrivals",
+   "on": "wall",
+   "side": "north",
+   "offsetM": 40,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "The festival",
+    "text": "Three nights of lights. Somebody has written under it: three nights of luggage."
+   }
+  },
+  {
+   "id": "old-board",
+   "imageId": "old-board",
+   "floorId": "f1-floor",
+   "spaceId": "f1-arrivals",
+   "on": "wall",
+   "side": "north",
+   "offsetM": 28,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "Opening week",
+    "text": "Four gates on the board. The port has three. Gate D has a little lamp drawn beside it."
+   }
+  },
+  {
+   "id": "seating",
+   "imageId": "seating",
+   "floorId": "f2-floor",
+   "spaceId": "f2-lounge",
+   "on": "wall",
+   "side": "north",
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "Who sits where",
+    "text": "One seat is colored in and labeled PELL, in three different inks."
+   }
+  },
+  {
+   "id": "pad-sketch",
+   "imageId": "pad-sketch",
+   "floorId": "f1-floor",
+   "spaceId": "f1-hangar",
+   "on": "wall",
+   "side": "south",
+   "offsetM": 12,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "Gearhart's sketch",
+    "text": "Four pads. Pad four is circled twice and says hmmm."
+   }
+  },
+  {
+   "id": "safety",
+   "imageId": "safety",
+   "floorId": "f1-floor",
+   "spaceId": "f1-westaisle",
+   "on": "wall",
+   "side": "west",
+   "offsetM": 14,
+   "bottomM": 1,
+   "widthM": 1.3,
+   "heightM": 1
+  },
+  {
+   "id": "routes",
+   "imageId": "routes",
+   "floorId": "f1-floor",
+   "spaceId": "f1-belt",
+   "on": "wall",
+   "side": "west",
+   "offsetM": 3.5,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "Routes from Nine",
+    "text": "Every line starts in the middle. Bo has added: and every bag."
+   }
+  },
+  {
+   "id": "night-crew",
+   "imageId": "staff",
+   "floorId": "f1-floor",
+   "spaceId": "f1-lost",
+   "on": "wall",
+   "side": "north",
+   "offsetM": 3,
+   "bottomM": 1,
+   "widthM": 1.3,
+   "heightM": 1,
+   "popup": {
+    "title": "The night crew",
+    "text": "Five people on the fog night. The one in white is holding a very young passenger's hand."
+   }
+  },
+  {
+   "id": "routes-office",
+   "imageId": "routes",
+   "floorId": "f2-floor",
+   "spaceId": "f2-office",
+   "on": "wall",
+   "side": "east",
+   "bottomM": 1,
+   "widthM": 1.3,
+   "heightM": 1
+  },
+  {
+   "id": "safety-tower",
+   "imageId": "safety",
+   "floorId": "f4-floor",
+   "spaceId": "f4-tower",
+   "on": "wall",
+   "side": "west",
+   "bottomM": 1,
+   "widthM": 1.3,
+   "heightM": 1
+  }
+ ]
+}

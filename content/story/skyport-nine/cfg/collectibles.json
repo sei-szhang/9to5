@@ -1,0 +1,118 @@
+{
+ "format": "9to5-collectibles",
+ "version": 1,
+ "simplename": "Collectibles",
+ "id": "skyport-nine-collectibles",
+ "sets": [
+  {
+   "id": "boarding-stubs",
+   "name": "The boarding stubs",
+   "items": [
+    {
+     "id": "stub-first",
+     "name": "The first flight",
+     "hint": "Where everyone comes in.",
+     "flavor": "Flight 001. The pilot signed it twice, to be sure.",
+     "imageId": "stub-first",
+     "floorId": "f1-floor",
+     "spaceId": "f1-arrivals",
+     "atPct": [
+      88,
+      50
+     ]
+    },
+    {
+     "id": "stub-dog",
+     "name": "The dog's ticket",
+     "hint": "Among things nobody came back for.",
+     "flavor": "One dog, window seat. The dog did not enjoy the window.",
+     "imageId": "stub-dog",
+     "floorId": "f1-floor",
+     "spaceId": "f1-lost",
+     "atPct": [
+      14,
+      81
+     ]
+    },
+    {
+     "id": "stub-zero",
+     "name": "Seat zero",
+     "hint": "Somewhere kept very cold.",
+     "flavor": "A misprint, framed by nobody. Somebody sat in it anyway.",
+     "imageId": "stub-zero",
+     "floorId": "f1-floor",
+     "spaceId": "f1-cold",
+     "atPct": [
+      73,
+      21
+     ]
+    },
+    {
+     "id": "stub-fog",
+     "name": "The fog night",
+     "hint": "Where the old paper is filed.",
+     "flavor": "Every flight that night is marked late, and then, gently, arrived.",
+     "imageId": "stub-fog",
+     "floorId": "f2-floor",
+     "spaceId": "f2-records",
+     "atPct": [
+      27,
+      53
+     ]
+    },
+    {
+     "id": "stub-wedding",
+     "name": "The wedding party",
+     "hint": "Past the shops.",
+     "flavor": "Twelve seats and one very large hat, booked as a thirteenth.",
+     "imageId": "stub-wedding",
+     "floorId": "f2-floor",
+     "spaceId": "f2-kiosk",
+     "atPct": [
+      74,
+      79
+     ]
+    },
+    {
+     "id": "stub-comet",
+     "name": "The cancelled comet tour",
+     "hint": "Out at the stand for special guests.",
+     "flavor": "The comet was on time. The clouds were not.",
+     "imageId": "stub-comet",
+     "floorId": "f3-floor",
+     "spaceId": "f3-gatec",
+     "atPct": [
+      13,
+      33
+     ]
+    },
+    {
+     "id": "stub-child",
+     "name": "A child's drawing pass",
+     "hint": "Where the first gate stands.",
+     "flavor": "Crayon, with a star for the pilot. It was honored.",
+     "imageId": "stub-child",
+     "floorId": "f3-floor",
+     "spaceId": "f3-gatea",
+     "atPct": [
+      83,
+      70
+     ]
+    },
+    {
+     "id": "stub-chief",
+     "name": "The chief's own first ride",
+     "hint": "As high as you can go.",
+     "flavor": "Seat 7, age nine. In the margin: I will run this.",
+     "imageId": "stub-chief",
+     "floorId": "f4-floor",
+     "spaceId": "f4-mast",
+     "atPct": [
+      69,
+      69
+     ]
+    }
+   ]
+  }
+ ]
+}

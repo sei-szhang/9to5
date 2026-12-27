@@ -140,7 +140,7 @@ The hero hotline stands where the computer would, and works the same way ([Story
 Friday is the city parade, and nothing with a plug is behaving.
 
 - **Role:** Support technician. **Open** from the start.
-- **Start:** Reputation 40, minimum Reputation 10, Help every 4 hours. Social goals use **skill** and **power**.
+- **Start:** Reputation 40, minimum Reputation 10. Social goals use **skill** and **power**.
 
 | Day               | Main tasks                                                                                                             | Meeting                                                           | Optional                                                                                                                                                                                                                                                      | Opens | To pass the day                                                                              |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | -------------------------------------------------------------------------------------------- |
@@ -165,7 +165,7 @@ Friday is the city parade, and nothing with a plug is behaving.
 A reporter is in the building all week. No hero may be seen out of costume by the wrong person.
 
 - **Role:** Records clerk. **Opens** after “Gadget Monday” is passed.
-- **Start:** Reputation 30, minimum Reputation 20, Help every 6 hours. Social goals use **rules** and **vibe**.
+- **Start:** Reputation 30, minimum Reputation 20. Social goals use **rules** and **vibe**.
 
 | Day                    | Main tasks                                                                                                                                                  | Meeting                                                             | Optional                                                                                                                                                                                                                                                     | Opens | To pass the day                                                                              |
 | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----- | -------------------------------------------------------------------------------------------- |
@@ -190,7 +190,7 @@ A reporter is in the building all week. No hero may be seen out of costume by th
 The new hire used to work for the other side, and somebody is meddling with the gadgets. It is not the obvious somebody.
 
 - **Role:** Onboarding lead. **Opens** after “Secret Identities” is passed.
-- **Start:** Reputation 30, minimum Reputation 20, Help every 6 hours. Social goals use **vibe** and **skill**.
+- **Start:** Reputation 30, minimum Reputation 20. Social goals use **vibe** and **skill**.
 
 | Day                | Main tasks                                                                                                                                                 | Meeting                                                       | Optional                                                                                                                                                                                                                                                     | Opens | To pass the day                                                                              |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----- | -------------------------------------------------------------------------------------------- |

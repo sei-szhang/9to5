@@ -13,7 +13,6 @@
     "floorId": "f2-floor",
     "spaceId": "f2-front"
    },
-   "helpCooldownHours": 6,
    "difficulty": "hard",
    "start": {
     "reputation": 30
@@ -203,7 +202,6 @@
     "floorId": "f2-floor",
     "spaceId": "f2-front"
    },
-   "helpCooldownHours": 6,
    "difficulty": "hard",
    "start": {
     "reputation": 30
@@ -394,7 +392,6 @@
     "floorId": "f2-floor",
     "spaceId": "f2-front"
    },
-   "helpCooldownHours": 8,
    "difficulty": "extreme",
    "start": {
     "reputation": 27

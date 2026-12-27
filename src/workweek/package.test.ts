@@ -94,23 +94,13 @@ describe("the .world package (SCR-050)", () => {
     expect(readPackage("a.world", doc(), withFile(none)).pkg).toBeUndefined();
   });
 
-  it("checks the scenario's help cooldown: 1 to 8 hours, default 2 (SCR-130)", () => {
-    const file = read("cfg/scenarios.json") as { scenarios: Record<string, unknown>[] };
-    const withHours = (h: unknown) => {
-      const v = structuredClone(file);
-      if (h === undefined) delete v.scenarios[0]!.helpCooldownHours;
-      else v.scenarios[0]!.helpCooldownHours = h;
-      return (p: string) => (p === "cfg/scenarios.json" ? v : read(p));
+  it("refuses a hint cooldown of a scenario's own: every scenario has the same (SCR-2090)", () => {
+    const file = structuredClone(read("cfg/scenarios.json")) as {
+      scenarios: Record<string, unknown>[];
     };
-    const hours = (h: unknown) =>
-      readPackage("a.world", doc(), withHours(h)).pkg?.scenarios[0]?.helpCooldownHours;
-    expect(hours(1)).toBe(1);
-    expect(hours(8)).toBe(8);
-    expect(hours(undefined)).toBe(2);
-    expect(hours(0.5)).toBeUndefined();
-    expect(hours(9)).toBeUndefined();
-    expect(hours("2")).toBeUndefined();
-    expect(readPackage("a.world", doc(), withHours(0)).problems.length).toBeGreaterThan(0);
+    file.scenarios[0]!.helpCooldownHours = 6;
+    const withFile = (p: string) => (p === "cfg/scenarios.json" ? file : read(p));
+    expect(readPackage("a.world", doc(), withFile).pkg).toBeUndefined();
   });
 
   it("lets a scenario require only one listed before it (SCR-1511)", () => {

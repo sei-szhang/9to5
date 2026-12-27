@@ -1,6 +1,6 @@
 /**
  * Upgrades a world folder of the older format to blueprint version 3 and the world files that go
- * with it (SCR-1740, SCR-1741, SCR-1830). Works on file texts, so the World Editor and
+ * with it (SCR-1740, SCR-1741, SCR-1830, SCR-2090). Works on file texts, so the World Editor and
  * `tools/upgrade-world.mjs` convert the same way.
  */
 
@@ -309,6 +309,9 @@ function upgradeWorld(io: Files, packageName: string): void {
       ? (io.read(world.scenarios) as Doc & { scenarios: readonly Scenario[] })
       : undefined;
   if (scenarios) mergeShared(io, scenarios.scenarios);
+  // The hint cooldown is one for every scenario (SCR-2090).
+  for (const s of scenarios?.scenarios ?? [])
+    delete (s as { helpCooldownHours?: unknown }).helpCooldownHours;
   mergeQuestions(io, world);
   const paths = new Set([
     world.characters as string | undefined,

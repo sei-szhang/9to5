@@ -13,7 +13,6 @@
     "floorId": "f1-floor",
     "spaceId": "f1-front-desk"
    },
-   "helpCooldownHours": 4,
    "difficulty": "easy",
    "start": {
     "reputation": 45
@@ -191,7 +190,6 @@
     "floorId": "f1-floor",
     "spaceId": "f1-front-desk"
    },
-   "helpCooldownHours": 4,
    "difficulty": "medium",
    "start": {
     "reputation": 40
@@ -410,7 +408,6 @@
     "floorId": "f1-floor",
     "spaceId": "f1-front-desk"
    },
-   "helpCooldownHours": 4,
    "difficulty": "medium",
    "start": {
     "reputation": 40

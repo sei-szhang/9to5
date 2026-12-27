@@ -54,7 +54,7 @@ const check = (f: WorldFiles): string[] =>
     (p) => `${p.severity ?? "error"} ${p.file} ${p.id ?? ""}: ${p.message}`,
   );
 const newRun = (files = FILES): WorkWeekRun =>
-  new WorkWeekRun(files, 7, new Map(), undefined, accessNames(PLAN));
+  new WorkWeekRun(files, 7, new Map(), accessNames(PLAN));
 
 describe("access state of a run (SCR-201, SCR-202)", () => {
   it("says what is locked, until when, and whether a task can open it", () => {

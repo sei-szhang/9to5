@@ -295,7 +295,7 @@ either, and its log says when and where it was picked up. Holding one unlocks no
 
 Every task panel has one hint button, a round lightbulb (data and code call it `help`), with a
 confirm popup naming the effect and cost (the one auto play uses). It starts one cooldown shared by all tasks and the task
-list: the scenario's `helpCooldownHours` (1–8, default 4), ready again each morning. A recharging
+list: 4 in-game hours in every scenario, ready again each morning. Only perks change it. A recharging
 button is gray with a ring for the time left; pressing it says how long that is. With two charges
 (Two in the Tank) there are two buttons. A hint that would change nothing is off: a quiz question
 with one wrong answer left (none, with Process of Elimination), a Sudoku with fewer than two cells

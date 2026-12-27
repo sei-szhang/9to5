@@ -33,14 +33,7 @@ describe("tutorial worlds (SCR-1974)", () => {
 
   it("ends once the three collectibles are found", () => {
     const world = testWorld("tutorial-collectibles");
-    const run = new WorkWeekRun(
-      world.files,
-      7,
-      new Map(),
-      undefined,
-      accessNames(world.plan),
-      world.scenario,
-    );
+    const run = new WorkWeekRun(world.files, 7, new Map(), accessNames(world.plan), world.scenario);
     run.advance(0, 9 * 60);
     expect(run.goHome()?.ready).toBe(false);
     for (const set of world.files.collectibles?.sets ?? [])

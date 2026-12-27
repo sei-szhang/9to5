@@ -92,7 +92,7 @@ The drafting table stands where the computer would, and works the same way ([Sto
 Software, chairs, kitchens, and on Friday the new name.
 
 - **Role:** Integration coordinator. **Open** from the start.
-- **Start:** Reputation 40, minimum Reputation 10, Help every 4 hours. Social goals use **vibe** and **rules**.
+- **Start:** Reputation 40, minimum Reputation 10. Social goals use **vibe** and **rules**.
 
 | Day                     | Main tasks                                                                                          | Meeting                                              | Optional                                                                                                                                                                                                                        | Opens      | To pass the day                                                                |
 | ----------------------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------ |
@@ -117,7 +117,7 @@ Software, chairs, kitchens, and on Friday the new name.
 One library competition, two ways of drawing it, one deadline on Friday.
 
 - **Role:** Project coordinator. **Opens** after “Two Kitchens” is passed.
-- **Start:** Reputation 40, minimum Reputation 10, Help every 4 hours. Social goals use **skill** and **power**.
+- **Start:** Reputation 40, minimum Reputation 10. Social goals use **skill** and **power**.
 
 | Day                  | Main tasks                                                                                                             | Meeting                                                   | Optional                                                                                                                                                                                                                          | Opens | To pass the day                                                             |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | --------------------------------------------------------------------------- |
@@ -142,7 +142,7 @@ One library competition, two ways of drawing it, one deadline on Friday.
 The first project is late and the two halves have quietly moved back to their own kitchens.
 
 - **Role:** Office lead. **Opens** after “The First Project” is passed.
-- **Start:** Reputation 30, minimum Reputation 20, Help every 6 hours. Social goals use **power** and **vibe**.
+- **Start:** Reputation 30, minimum Reputation 20. Social goals use **power** and **vibe**.
 
 | Day                  | Main tasks                                                                                                                  | Meeting                                                  | Optional                                                                                                                                                                                                                                                                                                                                                                   | Opens | To pass the day                                                              |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | ---------------------------------------------------------------------------- |

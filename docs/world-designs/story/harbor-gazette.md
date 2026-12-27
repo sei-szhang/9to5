@@ -231,9 +231,8 @@ The tables above are the design. These are the differences, and the numbers the 
 
 - **Late Wire:** every day of every week has one more optional errand of 20 PP that arrives at 16:38
   and is too far to walk, so 100 % Completion needs perks.
-- **Second bonus:** on Friday, 1 EP for each of three leads followed to its end (City Desk, Morgue
-  and Newsstand; Blogger, Old Debts and Glass Plates; Readers, Archive and Staff). The PP bonus pays
-  2 EP instead of 3.
+- **Second bonus, the byline:** each day, 1 EP for ending with a little more Reputation than the day
+  asks. The PP bonus pays 2 EP instead of 3.
 - **Furniture** shared with other worlds is tinted a newsprint grey-green.
 - **Social goals** can be skipped one at a time, also in the extreme weeks.
 - The starting point stands in the Mail Desk, the room upstairs is the Proof Room, the stairs have
@@ -245,19 +244,19 @@ ask for no Reputation on Monday, because Cal would start with it already met.
 | Scenario       | Mon   | Tue                                       | Wed                                       | Thu                                       | Fri                                                  |
 | -------------- | ----- | ----------------------------------------- | ----------------------------------------- | ----------------------------------------- | ---------------------------------------------------- |
 | Stop the Press | 17 PP | 25 PP, Rep 33 (any 2)                     | 16 PP, Rep 35, skill 8, rules 8 (any 3)   | 25 PP, Rep 42, skill 12, rules 12 (any 3) | 29 PP, Rep 46, skill 16, rules 16, last quiz (any 4) |
-| Extra! Extra!  | 34 PP | 40 PP, Rep 36, skill 11, power 11 (any 3) | 50 PP, Rep 37, skill 12, power 12 (any 3) | 54 PP, Rep 41, skill 15, power 15 (any 3) | 60 PP, Rep 46, skill 22, power 22, last quiz (any 4) |
-| Final Edition  | 34 PP | 44 PP, Rep 37, power 8, vibe 8 (any 3)    | 54 PP, Rep 37, power 11, vibe 11 (any 3)  | 60 PP, Rep 43, power 14, vibe 14 (any 3)  | 66 PP, Rep 44, power 17, vibe 17, last quiz (any 4)  |
+| Extra! Extra!  | 34 PP | 40 PP, Rep 37, skill 12, power 12 (any 3) | 50 PP, Rep 38, skill 13, power 13 (any 3) | 54 PP, Rep 42, skill 16, power 16 (any 3) | 60 PP, Rep 47, skill 23, power 23, last quiz (any 4) |
+| Final Edition  | 34 PP | 44 PP, Rep 40, power 10, vibe 10 (any 3)  | 54 PP, Rep 40, power 13, vibe 13 (any 3)  | 60 PP, Rep 46, power 16, vibe 16 (any 3)  | 66 PP, Rep 47, power 19, vibe 19, last quiz (any 4)  |
 
 **Measured** (25 seeds, four characters, auto play, no perks).
 
 | Scenario       | Idle, average player | Passes first time: perfect / average / careless | Completion, average (best) |
 | -------------- | -------------------- | ----------------------------------------------- | -------------------------- |
-| Stop the Press | 40 %                 | 96 % / 68 % / 17 %                              | 51 % (60 %)                |
-| Extra! Extra!  | 24 %                 | 89 % / 50 % / 1 %                               | 62 % (78 %)                |
-| Final Edition  | 24 %                 | 96 % / 53 % / 0 %                               | 57 % (76 %)                |
+| Stop the Press | 40 %                 | 96 % / 70 % / 17 %                              | 52 % (59 %)                |
+| Extra! Extra!  | 22 %                 | 93 % / 51 % / 3 %                               | 57 % (77 %)                |
+| Final Edition  | 23 %                 | 96 % / 52 % / 1 %                               | 58 % (75 %)                |
 
 A perfect player still misses a day in some runs, because what a social answer pays is drawn by
-chance. Final Edition is 3 points easier than its pass target.
+chance. The extreme weeks are within 2 points of their pass target.
 
 With Brisk Walk, Second Wind and Room Hop a perfect player reaches 100 % Completion in all three
 weeks. Without perks only the Late Wire errands are missed.

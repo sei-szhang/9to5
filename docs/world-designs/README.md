@@ -14,7 +14,7 @@ what the player does, meets and learns; the files in `content/story/<name>/` car
 | [Capeside Support](story/capeside.md)               | `content/story/capeside/`              | Built                      |
 | [Bitmap Basement](story/bitmap-basement.md)         | `content/story/bitmap-basement/`       | Approved, not built        |
 | [The Harbor Gazette](story/harbor-gazette.md)       | `content/story/harbor-gazette/`        | Built                      |
-| [Skyport Nine](story/skyport-nine.md)               | `content/story/skyport-nine/`          | Approved, not built        |
+| [Skyport Nine](story/skyport-nine.md)               | `content/story/skyport-nine/`          | Built                      |
 | [Night Shift at Tern Relay](story/night-shift.md)   | `content/story/night-shift/`           | Draft, needs new mechanics |
 | [Opening Night](story/opening-night.md)             | `content/story/opening-night/`         | Draft, needs new mechanics |
 | [Storm Lodge](story/storm-lodge.md)                 | `content/story/storm-lodge/`           | Draft, needs new mechanics |

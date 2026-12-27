@@ -109,7 +109,7 @@ export const S3 = {
   days: [
     {
       goals: [{ kind: "pp", min: 34 }],
-      bonus: 46,
+      bonus: 43,
       meeting: {
         id: "huddle",
         title: "Monday huddle",
@@ -220,12 +220,12 @@ export const S3 = {
     {
       goals: [
         { kind: "pp", min: 44 },
-        { kind: "reputation", min: 37 },
-        { kind: "social", axis: "power", min: 8 },
-        { kind: "social", axis: "vibe", min: 8 },
+        { kind: "reputation", min: 40 },
+        { kind: "social", axis: "power", min: 10 },
+        { kind: "social", axis: "vibe", min: 10 },
       ],
       pick: 3,
-      bonus: 56,
+      bonus: 53,
       meeting: {
         id: "staff-meeting",
         title: "Staff meeting",
@@ -318,12 +318,12 @@ export const S3 = {
     {
       goals: [
         { kind: "pp", min: 54 },
-        { kind: "reputation", min: 37 },
-        { kind: "social", axis: "power", min: 11 },
-        { kind: "social", axis: "vibe", min: 11 },
+        { kind: "reputation", min: 40 },
+        { kind: "social", axis: "power", min: 13 },
+        { kind: "social", axis: "vibe", min: 13 },
       ],
       pick: 3,
-      bonus: 66,
+      bonus: 63,
       meeting: {
         id: "buyer-visit",
         title: "Buyer's visit",
@@ -453,12 +453,12 @@ export const S3 = {
     {
       goals: [
         { kind: "pp", min: 60 },
-        { kind: "reputation", min: 43 },
-        { kind: "social", axis: "power", min: 14 },
-        { kind: "social", axis: "vibe", min: 14 },
+        { kind: "reputation", min: 46 },
+        { kind: "social", axis: "power", min: 16 },
+        { kind: "social", axis: "vibe", min: 16 },
       ],
       pick: 3,
-      bonus: 72,
+      bonus: 69,
       meeting: {
         id: "c-vote",
         title: "The vote",
@@ -580,13 +580,13 @@ export const S3 = {
     {
       goals: [
         { kind: "pp", min: 66 },
-        { kind: "reputation", min: 44 },
-        { kind: "social", axis: "power", min: 17 },
-        { kind: "social", axis: "vibe", min: 17 },
+        { kind: "reputation", min: 47 },
+        { kind: "social", axis: "power", min: 19 },
+        { kind: "social", axis: "vibe", min: 19 },
         { kind: "task", taskId: "c-last" },
       ],
       pick: 4,
-      bonus: 78,
+      bonus: 75,
       meeting: {
         id: "signing",
         title: "Signing",

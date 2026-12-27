@@ -454,7 +454,26 @@ A tower of five floors with a lift, one of them round (`tools/worlds/capeside/ge
   some seeds cannot be won. Use `pick`.
 - **Late errands across floors** need a recipient far from the item. Measure the path through the
   stairs, not the straight line.
-- **An epic bonus belongs on the last day**, when a path can be finished. Measure after adding it: auto
-  play treats bonus work as work to do.
+- **A `games` bonus costs walking time**, because auto play goes to the objects. It dropped extreme
+  weeks under their idle target. A Reputation bonus costs none.
 - **Ordering the main tasks (`chain`) moves idle time a lot.** `sign-off` pushed the extreme weeks
   under target, so this world keeps free paths.
+
+### Skyport Nine
+
+Four floors of angled rooms, one of them a ring, all three weeks extreme
+(`tools/worlds/skyport-nine/geometry.mjs`).
+
+- **A stair room of type `stair` gets solid treads**, and a player who arrives by a connector that
+  stands on them cannot walk away. Where the lift and stair are not exactly as the kit draws them,
+  type the stair room `lobby`.
+- **Type angled or bent passages `lobby`, not `corridor`.** A short diagonal corridor measures
+  narrow and the game enlarges the whole plan, which moves every distance and picture.
+- **A large building makes morning meetings impossible.** Start them at 11:00 or later.
+- **Check every courier with the perks on.** Back to Work and Room Hop reach some pickup and person
+  pairs and not others. Swap the pair, not the perks.
+- **Set social goals from the worst of 25 seeds, not a few.** With three or four sources of a
+  capital, one seed in a hundred stays near zero. Read each day's lowest value before choosing.
+- The "sign-off" task path is too harsh for an extreme week: it halved idle time and pass rates.
+  Keep tasks free there, or retune every goal for it.
+- A world tint only colors models copied from Topple; a world with all its own models needs none.

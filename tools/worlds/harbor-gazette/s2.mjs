@@ -109,7 +109,7 @@ export const S2 = {
   days: [
     {
       goals: [{ kind: "pp", min: 34 }],
-      bonus: 46,
+      bonus: 43,
       meeting: {
         id: "emergency",
         title: "Emergency meeting",
@@ -261,12 +261,12 @@ export const S2 = {
     {
       goals: [
         { kind: "pp", min: 40 },
-        { kind: "reputation", min: 36 },
-        { kind: "social", axis: "skill", min: 11 },
-        { kind: "social", axis: "power", min: 11 },
+        { kind: "reputation", min: 37 },
+        { kind: "social", axis: "skill", min: 12 },
+        { kind: "social", axis: "power", min: 12 },
       ],
       pick: 3,
-      bonus: 52,
+      bonus: 49,
       meeting: {
         id: "war-room",
         title: "War room",
@@ -411,12 +411,12 @@ export const S2 = {
     {
       goals: [
         { kind: "pp", min: 50 },
-        { kind: "reputation", min: 37 },
-        { kind: "social", axis: "skill", min: 12 },
-        { kind: "social", axis: "power", min: 12 },
+        { kind: "reputation", min: 38 },
+        { kind: "social", axis: "skill", min: 13 },
+        { kind: "social", axis: "power", min: 13 },
       ],
       pick: 3,
-      bonus: 62,
+      bonus: 59,
       meeting: {
         id: "legal",
         title: "Legal check",
@@ -550,12 +550,12 @@ export const S2 = {
     {
       goals: [
         { kind: "pp", min: 54 },
-        { kind: "reputation", min: 41 },
-        { kind: "social", axis: "skill", min: 15 },
-        { kind: "social", axis: "power", min: 15 },
+        { kind: "reputation", min: 42 },
+        { kind: "social", axis: "skill", min: 16 },
+        { kind: "social", axis: "power", min: 16 },
       ],
       pick: 3,
-      bonus: 66,
+      bonus: 63,
       meeting: {
         id: "b-stand",
         title: "Stand or retract",
@@ -661,13 +661,13 @@ export const S2 = {
     {
       goals: [
         { kind: "pp", min: 60 },
-        { kind: "reputation", min: 46 },
-        { kind: "social", axis: "skill", min: 22 },
-        { kind: "social", axis: "power", min: 22 },
+        { kind: "reputation", min: 47 },
+        { kind: "social", axis: "skill", min: 23 },
+        { kind: "social", axis: "power", min: 23 },
         { kind: "task", taskId: "b-face" },
       ],
       pick: 4,
-      bonus: 72,
+      bonus: 69,
       meeting: {
         id: "edition",
         title: "Edition night",

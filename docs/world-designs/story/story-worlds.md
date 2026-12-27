@@ -12,16 +12,16 @@ One world per rendering style, three scenarios each. A world's scenarios share o
 buildings differ between worlds. Each scenario opens once the one before it is passed. The world sets
 its style as the default, and the player can still change it.
 
-| World                                       | Style      | Levels | Days | State     |
-| ------------------------------------------- | ---------- | ------ | ---- | --------- |
-| [Topple & Co.](topple-and-co.md)            | Lifelike   | E E E  | 5    | Built     |
-| [The Millwheel Bakery](millwheel-bakery.md) | Storybook  | E E M  | 3    | Built     |
-| [The Little Museum](little-museum.md)       | Papercraft | E M M  | 5    | Built     |
-| [Two Names on the Door](two-names.md)       | Sketch     | M M H  | 5    | Built     |
-| [Capeside Support](capeside.md)             | Comic      | M H H  | 5    | Built     |
-| [Bitmap Basement](bitmap-basement.md)       | Pixel      | H H X  | 4    | Built     |
-| [The Harbor Gazette](harbor-gazette.md)     | Noir       | H X X  | 5    | Built     |
-| [Skyport Nine](skyport-nine.md)             | Cyber      | X X X  | 5    | Not built |
+| World                                       | Style      | Levels | Days | State |
+| ------------------------------------------- | ---------- | ------ | ---- | ----- |
+| [Topple & Co.](topple-and-co.md)            | Lifelike   | E E E  | 5    | Built |
+| [The Millwheel Bakery](millwheel-bakery.md) | Storybook  | E E M  | 3    | Built |
+| [The Little Museum](little-museum.md)       | Papercraft | E M M  | 5    | Built |
+| [Two Names on the Door](two-names.md)       | Sketch     | M M H  | 5    | Built |
+| [Capeside Support](capeside.md)             | Comic      | M H H  | 5    | Built |
+| [Bitmap Basement](bitmap-basement.md)       | Pixel      | H H X  | 4    | Built |
+| [The Harbor Gazette](harbor-gazette.md)     | Noir       | H X X  | 5    | Built |
+| [Skyport Nine](skyport-nine.md)             | Cyber      | X X X  | 5    | Built |
 
 [Night Shift](night-shift.md), [Opening Night](opening-night.md) and [Storm Lodge](storm-lodge.md)
 need new mechanics. They are not part of this set and are not approved for building.
@@ -104,7 +104,8 @@ seven, and give it its own:
 | Two Names on the Door | leaning on one side  | both social scales      | free                |
 | Capeside Support      | one round floor      | Friday: Reputation      | free                |
 | Bitmap Basement       | eight-sided, tunnels | Thursday: machine game  | free                |
-| The Harbor Gazette    | wedge, angled        | Friday: finished leads  | free                |
+| The Harbor Gazette    | wedge, angled        | byline Reputation daily | free                |
+| Skyport Nine          | angled, four floors  | Friday: a whole story   | free                |
 
 The kit's `chain`, `bonus`, `odds` and `tint` set these (`tools/worlds/kit.mjs`).
 

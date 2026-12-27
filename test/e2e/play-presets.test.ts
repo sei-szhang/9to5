@@ -97,6 +97,7 @@ describe("focused test presets (round-3c)", () => {
       "preset/harbor-gazette",
       "preset/little-museum",
       "preset/millwheel-bakery",
+      "preset/skyport-nine",
       "preset/topple-and-co",
       "preset/two-names",
     ]);

@@ -32,6 +32,11 @@
        "kind": "pp",
        "min": 30,
        "ep": 2
+      },
+      {
+       "kind": "reputation",
+       "min": 36,
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -64,6 +69,11 @@
        "kind": "pp",
        "min": 38,
        "ep": 2
+      },
+      {
+       "kind": "reputation",
+       "min": 37,
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -106,6 +116,11 @@
        "kind": "pp",
        "min": 36,
        "ep": 2
+      },
+      {
+       "kind": "reputation",
+       "min": 39,
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -148,6 +163,11 @@
        "kind": "pp",
        "min": 40,
        "ep": 2
+      },
+      {
+       "kind": "reputation",
+       "min": 46,
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -196,18 +216,8 @@
        "ep": 2
       },
       {
-       "kind": "epic",
-       "epicId": "city-desk",
-       "ep": 1
-      },
-      {
-       "kind": "epic",
-       "epicId": "morgue",
-       "ep": 1
-      },
-      {
-       "kind": "epic",
-       "epicId": "newsstand",
+       "kind": "reputation",
+       "min": 50,
        "ep": 1
       }
      ],
@@ -275,8 +285,13 @@
      "bonus": [
       {
        "kind": "pp",
-       "min": 46,
+       "min": 43,
        "ep": 2
+      },
+      {
+       "kind": "reputation",
+       "min": 36,
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -300,25 +315,30 @@
       },
       {
        "kind": "reputation",
-       "min": 36
+       "min": 37
       },
       {
        "kind": "social",
        "axis": "skill",
-       "min": 11
+       "min": 12
       },
       {
        "kind": "social",
        "axis": "power",
-       "min": 11
+       "min": 12
       }
      ],
      "pick": 3,
      "bonus": [
       {
        "kind": "pp",
-       "min": 52,
+       "min": 49,
        "ep": 2
+      },
+      {
+       "kind": "reputation",
+       "min": 41,
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -342,25 +362,30 @@
       },
       {
        "kind": "reputation",
-       "min": 37
+       "min": 38
       },
       {
        "kind": "social",
        "axis": "skill",
-       "min": 12
+       "min": 13
       },
       {
        "kind": "social",
        "axis": "power",
-       "min": 12
+       "min": 13
       }
      ],
      "pick": 3,
      "bonus": [
       {
        "kind": "pp",
-       "min": 62,
+       "min": 59,
        "ep": 2
+      },
+      {
+       "kind": "reputation",
+       "min": 42,
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -384,25 +409,30 @@
       },
       {
        "kind": "reputation",
-       "min": 41
+       "min": 42
       },
       {
        "kind": "social",
        "axis": "skill",
-       "min": 15
+       "min": 16
       },
       {
        "kind": "social",
        "axis": "power",
-       "min": 15
+       "min": 16
       }
      ],
      "pick": 3,
      "bonus": [
       {
        "kind": "pp",
-       "min": 66,
+       "min": 63,
        "ep": 2
+      },
+      {
+       "kind": "reputation",
+       "min": 46,
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -426,17 +456,17 @@
       },
       {
        "kind": "reputation",
-       "min": 46
+       "min": 47
       },
       {
        "kind": "social",
        "axis": "skill",
-       "min": 22
+       "min": 23
       },
       {
        "kind": "social",
        "axis": "power",
-       "min": 22
+       "min": 23
       },
       {
        "kind": "task",
@@ -447,22 +477,12 @@
      "bonus": [
       {
        "kind": "pp",
-       "min": 72,
+       "min": 69,
        "ep": 2
       },
       {
-       "kind": "epic",
-       "epicId": "blogger",
-       "ep": 1
-      },
-      {
-       "kind": "epic",
-       "epicId": "old-debts",
-       "ep": 1
-      },
-      {
-       "kind": "epic",
-       "epicId": "glass-plates",
+       "kind": "reputation",
+       "min": 51,
        "ep": 1
       }
      ],
@@ -530,8 +550,13 @@
      "bonus": [
       {
        "kind": "pp",
-       "min": 46,
+       "min": 43,
        "ep": 2
+      },
+      {
+       "kind": "reputation",
+       "min": 36,
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -555,25 +580,30 @@
       },
       {
        "kind": "reputation",
-       "min": 37
+       "min": 40
       },
       {
        "kind": "social",
        "axis": "power",
-       "min": 8
+       "min": 10
       },
       {
        "kind": "social",
        "axis": "vibe",
-       "min": 8
+       "min": 10
       }
      ],
      "pick": 3,
      "bonus": [
       {
        "kind": "pp",
-       "min": 56,
+       "min": 53,
        "ep": 2
+      },
+      {
+       "kind": "reputation",
+       "min": 44,
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -597,25 +627,30 @@
       },
       {
        "kind": "reputation",
-       "min": 37
+       "min": 40
       },
       {
        "kind": "social",
        "axis": "power",
-       "min": 11
+       "min": 13
       },
       {
        "kind": "social",
        "axis": "vibe",
-       "min": 11
+       "min": 13
       }
      ],
      "pick": 3,
      "bonus": [
       {
        "kind": "pp",
-       "min": 66,
+       "min": 63,
        "ep": 2
+      },
+      {
+       "kind": "reputation",
+       "min": 44,
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -639,25 +674,30 @@
       },
       {
        "kind": "reputation",
-       "min": 43
+       "min": 46
       },
       {
        "kind": "social",
        "axis": "power",
-       "min": 14
+       "min": 16
       },
       {
        "kind": "social",
        "axis": "vibe",
-       "min": 14
+       "min": 16
       }
      ],
      "pick": 3,
      "bonus": [
       {
        "kind": "pp",
-       "min": 72,
+       "min": 69,
        "ep": 2
+      },
+      {
+       "kind": "reputation",
+       "min": 50,
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -681,17 +721,17 @@
       },
       {
        "kind": "reputation",
-       "min": 44
+       "min": 47
       },
       {
        "kind": "social",
        "axis": "power",
-       "min": 17
+       "min": 19
       },
       {
        "kind": "social",
        "axis": "vibe",
-       "min": 17
+       "min": 19
       },
       {
        "kind": "task",
@@ -702,22 +742,12 @@
      "bonus": [
       {
        "kind": "pp",
-       "min": 78,
+       "min": 75,
        "ep": 2
       },
       {
-       "kind": "epic",
-       "epicId": "readers",
-       "ep": 1
-      },
-      {
-       "kind": "epic",
-       "epicId": "archive",
-       "ep": 1
-      },
-      {
-       "kind": "epic",
-       "epicId": "staff",
+       "kind": "reputation",
+       "min": 51,
        "ep": 1
       }
      ],

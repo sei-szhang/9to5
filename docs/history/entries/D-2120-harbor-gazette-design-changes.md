@@ -14,4 +14,4 @@
 - The upper floors widen faster from the tip than a straight wedge, so that their rooms keep their
   depth.
 - Cal starts with more Reputation, so the extreme weeks ask for none on Monday.
-- The second bonus is Friday's finished leads, and the PP bonus pays 2 EP.
+- The second bonus is the byline, a little more Reputation each day, and the PP bonus pays 2 EP.

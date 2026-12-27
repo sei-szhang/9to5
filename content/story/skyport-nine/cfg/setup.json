@@ -1,0 +1,2579 @@
+{
+ "format": "9to5-setup",
+ "version": 3,
+ "simplename": "NPCs",
+ "id": "skyport-nine-setup",
+ "buildingId": "fb-skyport-nine",
+ "npcPlacements": [
+  {
+   "id": "ora-at-work",
+   "personId": "ora",
+   "floorId": "f4-floor",
+   "spaceId": "f4-tower",
+   "at": [
+    43,
+    14
+   ],
+   "ambientPoolId": "ora-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "festival-rush"
+     ]
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "festival-rush"
+     ]
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "festival-rush"
+     ]
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "festival-rush"
+     ]
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "lost-luggage"
+     ]
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "lost-luggage"
+     ]
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "mayors-flight"
+     ]
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "mayors-flight"
+     ]
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "mayors-flight"
+     ]
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "mayors-flight"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zip-at-work",
+   "personId": "zip",
+   "floorId": "f3-floor",
+   "spaceId": "f3-pier1",
+   "at": [
+    14,
+    16
+   ],
+   "ambientPoolId": "zip-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "f-reroute",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "f-quick-turn",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "f-fly-it",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "l-reroute",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "l-wave",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "m-retime",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "m-start-up",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "lumi-at-work",
+   "personId": "lumi",
+   "floorId": "f2-floor",
+   "spaceId": "f2-lounge",
+   "at": [
+    39.5,
+    35
+   ],
+   "ambientPoolId": "lumi-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "f-snacks",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "f-cups",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "l-tea",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "lost-luggage"
+     ]
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "l-serve",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "m-gossip",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "m-tour",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "m-move-lounge",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "m-badges",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "m-wake",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "gearhart-at-work",
+   "personId": "gearhart",
+   "floorId": "f1-floor",
+   "spaceId": "f1-hangar",
+   "at": [
+    24,
+    24
+   ],
+   "ambientPoolId": "gearhart-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "f-pad-power",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "f-torque",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "f-four-pads",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "l-trace",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "l-charge",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "m-fuel",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "m-lamp",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "m-wire",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "m-power",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sable-at-work",
+   "personId": "sable",
+   "floorId": "f2-floor",
+   "spaceId": "f2-kiosk",
+   "at": [
+    44.5,
+    24
+   ],
+   "ambientPoolId": "sable-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "f-owe-sable",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "f-call-in",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "l-ask-sable",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "l-pay",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "m-price",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "m-errand",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "m-keep-quiet",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "m-collect",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tally-at-work",
+   "personId": "tally",
+   "floorId": "f2-floor",
+   "spaceId": "f2-records",
+   "at": [
+    22,
+    34
+   ],
+   "ambientPoolId": "tally-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "f-manifest",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "f-records",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "festival-rush"
+     ]
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "f-sign",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "l-stubs",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "lost-luggage"
+     ]
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "l-match",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "lost-luggage"
+     ]
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "m-swap-boards",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "mayors-flight"
+     ]
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "m-find-leak",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "bo-at-work",
+   "personId": "bo",
+   "floorId": "f1-floor",
+   "spaceId": "f1-belt",
+   "at": [
+    7,
+    15
+   ],
+   "ambientPoolId": "bo-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "f-fix-belt",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "f-rebalance",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "f-cheer",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "f-lunch",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "l-read-tags",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "l-cold",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "l-return-one",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "m-unroll",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "m-posts",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "m-bag",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "m-load",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "yarrow-at-work",
+   "personId": "yarrow",
+   "floorId": "f2-floor",
+   "spaceId": "f2-lounge",
+   "at": [
+    36,
+    37
+   ],
+   "ambientPoolId": "yarrow-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "f-seat-yarrow",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "l-cellist",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "l-chair",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "l-listen",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "m-hat",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "m-story",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "vesper-at-work",
+   "personId": "vesper",
+   "floorId": "f3-floor",
+   "spaceId": "f3-ghall",
+   "at": [
+    29.5,
+    17.5
+   ],
+   "ambientPoolId": "vesper-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "f-board-first",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "f-lamps",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "f-swap",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "l-hat",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "l-faces",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "l-lock-gates",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "l-alarms",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "l-report-belt",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "m-brief",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "m-names",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    }
+   ]
+  }
+ ],
+ "roomBindings": [
+  {
+   "key": "arrivals",
+   "floorId": "f1-floor",
+   "spaceId": "f1-arrivals",
+   "entranceConnectionId": "f1-door-lift1"
+  },
+  {
+   "key": "lift1",
+   "floorId": "f1-floor",
+   "spaceId": "f1-lift1",
+   "entranceConnectionId": "f1-door-lift1"
+  },
+  {
+   "key": "stair1",
+   "floorId": "f1-floor",
+   "spaceId": "f1-stair1",
+   "entranceConnectionId": "f1-door-stair1"
+  },
+  {
+   "key": "westaisle",
+   "floorId": "f1-floor",
+   "spaceId": "f1-westaisle",
+   "entranceConnectionId": "f1-door-westaisle"
+  },
+  {
+   "key": "belt",
+   "floorId": "f1-floor",
+   "spaceId": "f1-belt",
+   "entranceConnectionId": "f1-door-belt"
+  },
+  {
+   "key": "cold",
+   "floorId": "f1-floor",
+   "spaceId": "f1-cold",
+   "entranceConnectionId": "f1-door-cold"
+  },
+  {
+   "key": "lost",
+   "floorId": "f1-floor",
+   "spaceId": "f1-lost",
+   "entranceConnectionId": "f1-door-lost"
+  },
+  {
+   "key": "hangar",
+   "floorId": "f1-floor",
+   "spaceId": "f1-hangar",
+   "entranceConnectionId": "f1-door-hangar"
+  },
+  {
+   "key": "lift2",
+   "floorId": "f2-floor",
+   "spaceId": "f2-lift2",
+   "entranceConnectionId": "f2-door-lift2"
+  },
+  {
+   "key": "stair2",
+   "floorId": "f2-floor",
+   "spaceId": "f2-stair2",
+   "entranceConnectionId": "f2-door-stair2"
+  },
+  {
+   "key": "econc",
+   "floorId": "f2-floor",
+   "spaceId": "f2-econc",
+   "entranceConnectionId": "f2-door-lift2"
+  },
+  {
+   "key": "wconc",
+   "floorId": "f2-floor",
+   "spaceId": "f2-wconc",
+   "entranceConnectionId": "f2-door-wconc"
+  },
+  {
+   "key": "kiosk",
+   "floorId": "f2-floor",
+   "spaceId": "f2-kiosk",
+   "entranceConnectionId": "f2-door-kiosk"
+  },
+  {
+   "key": "lounge",
+   "floorId": "f2-floor",
+   "spaceId": "f2-lounge",
+   "entranceConnectionId": "f2-door-lounge"
+  },
+  {
+   "key": "records",
+   "floorId": "f2-floor",
+   "spaceId": "f2-records",
+   "entranceConnectionId": "f2-door-records"
+  },
+  {
+   "key": "office",
+   "floorId": "f2-floor",
+   "spaceId": "f2-office",
+   "entranceConnectionId": "f2-door-office"
+  },
+  {
+   "key": "clinic",
+   "floorId": "f2-floor",
+   "spaceId": "f2-clinic",
+   "entranceConnectionId": "f2-door-clinic"
+  },
+  {
+   "key": "ghall",
+   "floorId": "f3-floor",
+   "spaceId": "f3-ghall",
+   "entranceConnectionId": "f3-door-lift3"
+  },
+  {
+   "key": "lift3",
+   "floorId": "f3-floor",
+   "spaceId": "f3-lift3",
+   "entranceConnectionId": "f3-door-lift3"
+  },
+  {
+   "key": "stair3",
+   "floorId": "f3-floor",
+   "spaceId": "f3-stair3",
+   "entranceConnectionId": "f3-door-stair3"
+  },
+  {
+   "key": "pier1",
+   "floorId": "f3-floor",
+   "spaceId": "f3-pier1",
+   "entranceConnectionId": "f3-door-pier1"
+  },
+  {
+   "key": "gatea",
+   "floorId": "f3-floor",
+   "spaceId": "f3-gatea",
+   "entranceConnectionId": "f3-door-gatea"
+  },
+  {
+   "key": "pier2",
+   "floorId": "f3-floor",
+   "spaceId": "f3-pier2",
+   "entranceConnectionId": "f3-door-pier2"
+  },
+  {
+   "key": "gateb",
+   "floorId": "f3-floor",
+   "spaceId": "f3-gateb",
+   "entranceConnectionId": "f3-door-gateb"
+  },
+  {
+   "key": "pier3",
+   "floorId": "f3-floor",
+   "spaceId": "f3-pier3",
+   "entranceConnectionId": "f3-door-pier3"
+  },
+  {
+   "key": "gatec",
+   "floorId": "f3-floor",
+   "spaceId": "f3-gatec",
+   "entranceConnectionId": "f3-door-gatec"
+  },
+  {
+   "key": "deck",
+   "floorId": "f4-floor",
+   "spaceId": "f4-deck",
+   "entranceConnectionId": "f4-door-lift4"
+  },
+  {
+   "key": "lift4",
+   "floorId": "f4-floor",
+   "spaceId": "f4-lift4",
+   "entranceConnectionId": "f4-door-lift4"
+  },
+  {
+   "key": "stair4",
+   "floorId": "f4-floor",
+   "spaceId": "f4-stair4",
+   "entranceConnectionId": "f4-door-stair4"
+  },
+  {
+   "key": "tower",
+   "floorId": "f4-floor",
+   "spaceId": "f4-tower",
+   "entranceConnectionId": "f4-door-tower"
+  },
+  {
+   "key": "mast",
+   "floorId": "f4-floor",
+   "spaceId": "f4-mast",
+   "entranceConnectionId": "f4-door-mast"
+  }
+ ],
+ "personBindings": [
+  {
+   "key": "ora",
+   "npcId": "ora-at-work"
+  },
+  {
+   "key": "zip",
+   "npcId": "zip-at-work"
+  },
+  {
+   "key": "lumi",
+   "npcId": "lumi-at-work"
+  },
+  {
+   "key": "gearhart",
+   "npcId": "gearhart-at-work"
+  },
+  {
+   "key": "sable",
+   "npcId": "sable-at-work"
+  },
+  {
+   "key": "tally",
+   "npcId": "tally-at-work"
+  },
+  {
+   "key": "bo",
+   "npcId": "bo-at-work"
+  },
+  {
+   "key": "yarrow",
+   "npcId": "yarrow-at-work"
+  },
+  {
+   "key": "vesper",
+   "npcId": "vesper-at-work"
+  }
+ ],
+ "minigameLogo": true,
+ "minigameText": [
+  {
+   "gameType": "cable-connect",
+   "title": "Charge the pad",
+   "line": "Every lead to its own port, no crossings."
+  },
+  {
+   "gameType": "calendar-tetris",
+   "title": "Load the hold",
+   "line": "Everything aboard, nothing on top of the cake."
+  },
+  {
+   "gameType": "coffee-run",
+   "title": "Lounge orders",
+   "line": "Every cup right before the call."
+  },
+  {
+   "gameType": "spreadsheet-sum",
+   "title": "Balance the manifest",
+   "line": "Find the two numbers that make the total."
+  },
+  {
+   "gameType": "spot-the-typo",
+   "title": "Proofread the board",
+   "line": "One wrong letter sends people to the wrong pier."
+  },
+  {
+   "gameType": "inbox-sort",
+   "title": "Sort the calls",
+   "line": "Now, later, or never mind."
+  },
+  {
+   "gameType": "stapler-timing",
+   "title": "Quick turn",
+   "line": "Hit the window, not the door."
+  },
+  {
+   "gameType": "meeting-memory",
+   "title": "Faces and flights",
+   "line": "Pair each passenger with their seat."
+  },
+  {
+   "gameType": "copier-jam",
+   "title": "Belt jam",
+   "line": "Ease it out. Do not yank."
+  }
+ ],
+ "objectTasks": [
+  {
+   "placementId": "charging-bay",
+   "name": "The charging bay",
+   "lines": [
+    "I am at nine percent and I feel every one.",
+    "Plug me in. The other way up. The other other way.",
+    "Twelve taxis. Three leads. Good luck."
+   ],
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect"
+   },
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    }
+   ]
+  },
+  {
+   "placementId": "belt-planner",
+   "name": "The belt planner",
+   "lines": [
+    "Belt two has a tuba. Plan around the tuba.",
+    "I fit two hundred bags into one hour, on paper.",
+    "Move one block. I dare you."
+   ],
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris"
+   },
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    }
+   ]
+  },
+  {
+   "placementId": "lounge-snacks",
+   "name": "The snack counter",
+   "lines": [
+    "Welcome. I remember your order. I remember it wrong.",
+    "Today's special is whatever is warm.",
+    "Mrs. Yarrow takes hers with a sigh."
+   ],
+   "activity": {
+    "type": "minigame",
+    "gameType": "coffee-run"
+   },
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    }
+   ]
+  },
+  {
+   "placementId": "manifest-terminal",
+   "name": "The manifest terminal",
+   "lines": [
+    "Passengers boarded: 40. Passengers landed: 41. Discuss.",
+    "Tally checks my sums. I check Tally's.",
+    "One of these numbers is a phone number."
+   ],
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum"
+   },
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "festival-rush"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "lost-luggage"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "mayors-flight"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    }
+   ]
+  }
+ ],
+ "objectBindings": [
+  {
+   "key": "arrivals-locker",
+   "placementId": "arrivals-locker"
+  },
+  {
+   "key": "belt-cart",
+   "placementId": "belt-cart"
+  },
+  {
+   "key": "cold-rack",
+   "placementId": "cold-rack"
+  },
+  {
+   "key": "lost-shelf",
+   "placementId": "lost-shelf"
+  },
+  {
+   "key": "parts-rack",
+   "placementId": "parts-rack"
+  },
+  {
+   "key": "kiosk-shelf",
+   "placementId": "kiosk-shelf"
+  },
+  {
+   "key": "lounge-cabinet",
+   "placementId": "lounge-cabinet"
+  },
+  {
+   "key": "records-shelf",
+   "placementId": "records-shelf"
+  },
+  {
+   "key": "office-tray",
+   "placementId": "office-tray"
+  },
+  {
+   "key": "clinic-cabinet",
+   "placementId": "clinic-cabinet"
+  },
+  {
+   "key": "gatehall-bin",
+   "placementId": "gatehall-bin"
+  },
+  {
+   "key": "gatea-locker",
+   "placementId": "gatea-locker"
+  },
+  {
+   "key": "gateb-cart",
+   "placementId": "gateb-cart"
+  },
+  {
+   "key": "gatec-case",
+   "placementId": "gatec-case"
+  },
+  {
+   "key": "deck-locker",
+   "placementId": "deck-locker"
+  },
+  {
+   "key": "tower-cabinet",
+   "placementId": "tower-cabinet"
+  },
+  {
+   "key": "mast-box",
+   "placementId": "mast-box"
+  }
+ ]
+}

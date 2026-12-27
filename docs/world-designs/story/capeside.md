@@ -219,7 +219,8 @@ The new hire used to work for the other side, and somebody is meddling with the 
 ## Meetings, errands and locks
 
 - **A meeting every day.** Where the story has none, the day has a short briefing with its own two
-  quiz questions. Ep. 1's meetings take two and a half hours, those of Ep. 2 and 3 three and a quarter.
+  quiz questions. Ep. 1's meetings take two and a half hours, those of Ep. 2 just under three and those of Ep. 3 three and
+  a quarter.
   Without them the tower's short walks left a week far more idle than its level allows.
 - **Five o'clock couriers** (Ep. 2 and 3): a fetch worth 20 PP arrives by mail at 16:46 each day. It
   is too far to run without movement perks, so 100 % Completion needs them.
@@ -240,14 +241,14 @@ main tasks with meetings, and optional tasks with the couriers.
 
 | Scenario             | Level  | PP main / optional | Idle, average player | Passes every day first time: perfect / average / careless |
 | -------------------- | ------ | ------------------ | -------------------- | --------------------------------------------------------- |
-| Gadget Monday        | Medium | 186 / 194          | 51 %                 | 99 % / 92 % / 63 %                                        |
-| Secret Identities    | Hard   | 210 / 278          | 35 %                 | 99 % / 67 % / 15 %                                        |
-| The Villain's Intern | Hard   | 206 / 278          | 40 %                 | 99 % / 76 % / 18 %                                        |
+| Gadget Monday        | Medium | 186 / 194          | 50 %                 | 100 % / 94 % / 56 %                                       |
+| Secret Identities    | Hard   | 210 / 278          | 38 %                 | 100 % / 72 % / 14 %                                       |
+| The Villain's Intern | Hard   | 206 / 278          | 40 %                 | 100 % / 82 % / 26 %                                       |
 
-The targets of [Story worlds](story-worlds.md#difficulty-levels) are met, except two that are
-slightly off: careless players pass all of Ep. 1 63 % of the time (target 20 to 60 %), and an average
-player is idle 35 % of Ep. 2 (target 36 to 43 %). A perfect player misses a day in one or two weeks in
-a hundred, when the day's social questions fall badly.
+Idle time meets the targets of [Story worlds](story-worlds.md#difficulty-levels) in all three, and so do
+the passes of Ep. 1 and Ep. 2. Ep. 3 is a little easy to pass: an average player passes every day 82 % of
+the time (target 50 to 80 %) and a careless one 26 % (target under 20 %). A perfect player misses a day
+rarely, when the day's social questions fall badly.
 
 ## Music brief
 

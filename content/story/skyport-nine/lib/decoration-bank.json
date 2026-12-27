@@ -1,0 +1,122 @@
+{
+ "format": "9to5-decoration-bank",
+ "version": 2,
+ "simplename": "Decor",
+ "id": "skyport-nine-decoration-bank",
+ "presets": [
+  {
+   "id": "arrivals",
+   "label": "Arrivals: night blue",
+   "floorColor": "#2A3158",
+   "wallColor": "#5B6BC0"
+  },
+  {
+   "id": "aisle",
+   "label": "Aisle: hazard",
+   "floorColor": "#3B3F52",
+   "wallColor": "#FFD23F"
+  },
+  {
+   "id": "belt",
+   "label": "Belt hall: steel",
+   "floorColor": "#4A5170",
+   "wallColor": "#7FD8E0"
+  },
+  {
+   "id": "cold",
+   "label": "Cold store: frost",
+   "floorColor": "#7FA8C9",
+   "wallColor": "#D6F1FF"
+  },
+  {
+   "id": "lost",
+   "label": "Lost property: plum",
+   "floorColor": "#4B2E63",
+   "wallColor": "#C9A7E8"
+  },
+  {
+   "id": "hangar",
+   "label": "Hangar: tar and orange",
+   "floorColor": "#33363F",
+   "wallColor": "#E0793C"
+  },
+  {
+   "id": "ring",
+   "label": "Concourse: violet",
+   "floorColor": "#2F2860",
+   "wallColor": "#9F8CFF"
+  },
+  {
+   "id": "kiosk",
+   "label": "Kiosks: magenta",
+   "floorColor": "#4A2450",
+   "wallColor": "#FF7AB8"
+  },
+  {
+   "id": "lounge",
+   "label": "Lounge: amber",
+   "floorColor": "#5A3A24",
+   "wallColor": "#FFD591"
+  },
+  {
+   "id": "records",
+   "label": "Records: indigo",
+   "floorColor": "#242A55",
+   "wallColor": "#B5BBF0"
+  },
+  {
+   "id": "office",
+   "label": "Office: teal",
+   "floorColor": "#1F4A4A",
+   "wallColor": "#9FE8D4"
+  },
+  {
+   "id": "clinic",
+   "label": "Clinic bench: coral",
+   "floorColor": "#6A3440",
+   "wallColor": "#FFC4BD"
+  },
+  {
+   "id": "gatehall",
+   "label": "Gate hall: glass blue",
+   "floorColor": "#1F3560",
+   "wallColor": "#8FCBFF"
+  },
+  {
+   "id": "pier",
+   "label": "Piers: runway",
+   "floorColor": "#262B45",
+   "wallColor": "#21B8C4"
+  },
+  {
+   "id": "gate",
+   "label": "Gates: green lights",
+   "floorColor": "#2C4A48",
+   "wallColor": "#BDF5E0"
+  },
+  {
+   "id": "vip",
+   "label": "VIP stand: gold",
+   "floorColor": "#5A1F3A",
+   "wallColor": "#F2CF6B"
+  },
+  {
+   "id": "deck",
+   "label": "Deck: open sky",
+   "floorColor": "#22263A",
+   "wallColor": "#3D4C8A"
+  },
+  {
+   "id": "tower",
+   "label": "Tower: dusk",
+   "floorColor": "#3A2F63",
+   "wallColor": "#D9CCFF"
+  },
+  {
+   "id": "mast",
+   "label": "Mast: rain",
+   "floorColor": "#2E3D52",
+   "wallColor": "#A7C4D9"
+  }
+ ]
+}

@@ -220,7 +220,7 @@ are the design; where the built world differs, this section says so.
 | ----------------- | ------------------- | ---------------------- | ----------------------- |
 | Two Kitchens      | 32, 38, 36, 44, 50  | 44, 48, 52, 52         | 5, 9, 13, 14            |
 | The First Project | 32, 38, 44, 46, 34  | 44, 47, 50, 48         | 5, 8, 11, 12            |
-| One Year On       | 46, 52, 56, 56, 56  | 34, 38, 42, 46         | 9, 12, 12 (from Wed)    |
+| One Year On       | 46, 52, 56, 56, 56  | 34, 36, 38, 40         | 9, 12, 12 (from Wed)    |
 
 ### Measured
 
@@ -231,7 +231,7 @@ Idle time and passes are for a player who does what the objectives need.
 | ----------------- | ------ | ------------- | ---------------------------------------------- | ------------------- |
 | Two Kitchens      | Medium | 52 %          | 100 % / 93 % / 22 %                            | 89 %                |
 | The First Project | Medium | 55 %          | 100 % / 92 % / 28 %                            | 84 %                |
-| One Year On       | Hard   | 41 %          | 100 % / 55 % / 2 %                             | 68 %                |
+| One Year On       | Hard   | 41 %          | 100 % / 52 % / 0 %                             | 67 %                |
 
 Taking up all work (`--all`), a perfect player reaches 100 % Completion in weeks one and two without
 perks. In week three, without perks, a perfect player reaches 91 to 94 % (4 characters, 3 seeds),

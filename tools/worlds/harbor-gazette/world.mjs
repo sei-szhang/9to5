@@ -504,9 +504,11 @@ const pictures = [
 export const world = {
   // Newsprint grey-green on the shared desks and chairs.
   tint: "#3f4a45",
-  // The Friday edition pays for the leads that were followed to their end.
-  bonus: (s, d, n) =>
-    n === 4 ? s.epics.slice(0, 3).map((e) => ({ kind: "epic", epicId: e.id, ep: 1 })) : [],
+  // The byline: end each day with a little more Reputation than the day asks.
+  bonus: (s, d, n) => {
+    const asked = d.goals.find((g) => g.kind === "reputation")?.min ?? [32, 34, 36, 40, 42][n];
+    return [{ kind: "reputation", min: Math.max(asked + 4, n === 0 ? 36 : 0), ep: 1 }];
+  },
   meta: {
     name: NAME,
     description:

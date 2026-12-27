@@ -32,7 +32,8 @@ export function durationText(minutes: number): string {
 /** "Rewards: 8 EP, -5 to 20 PP". */
 export function rewardText(e: CalendarEntry): string {
   const r = e.meeting.reward;
-  return `${String(r.ep)} EP, ${String(r.ppMin)} to ${String(r.ppMax)} PP`;
+  const ep = e.paysEp ? `${String(r.ep)} EP, ` : "";
+  return `${ep}${String(r.ppMin)} to ${String(r.ppMax)} PP`;
 }
 
 /** How far down (percent of the day) of a time of day in minutes, clamped to the calendar. */
@@ -189,7 +190,8 @@ export function MeetingFacts(props: { readonly entry: CalendarEntry }): JSX.Elem
           <>
             <dt>Result</dt>
             <dd data-testid="meeting-result">
-              {entry.result.ep} EP, {entry.result.pp} PP
+              {entry.paysEp ? `${String(entry.result.ep)} EP, ` : ""}
+              {entry.result.pp} PP
             </dd>
           </>
         ) : null}

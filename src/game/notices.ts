@@ -20,7 +20,8 @@ export const MIN_NOTICE_WIDTH = 150;
 
 /**
  * Where the notices of the Play screen go (SCR-1460): the bottom right corner, level with the Menu
- * button. When the bars along the bottom (clock, auto play or hint banner) leave less than
+ * button. When what stands along the bottom (clock, auto play or hint banner, interaction panel)
+ * leaves less than
  * `minWidth` of that corner free, notices stand above them instead, clear of the joystick.
  */
 export function placeNotices(
@@ -144,7 +145,7 @@ export function useNoticePlacement(scales: string): void {
         if (standBeside(play, toasts, menu)) return;
         freeClock(play);
       }
-      const bars = [".play__clock", ".play__assist", ".play__hint"].flatMap((s) => {
+      const bars = [".play__clock", ".play__assist", ".play__hint", ".dock"].flatMap((s) => {
         const el = find(s);
         return el ? [el.getBoundingClientRect()] : [];
       });
@@ -161,7 +162,7 @@ export function useNoticePlacement(scales: string): void {
     const sizes = new ResizeObserver(place);
     const watch = (): void => {
       sizes.disconnect();
-      const parts = [".play__start", ".play__clock", ".play__assist", ".play__hint"];
+      const parts = [".play__start", ".play__clock", ".play__assist", ".play__hint", ".dock"];
       for (const s of [...parts, ".play__joystick"]) {
         const el = find(s);
         if (el) sizes.observe(el);

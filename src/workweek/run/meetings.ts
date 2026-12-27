@@ -69,6 +69,7 @@ export abstract class RunMeetings extends RunTasks {
     const over = state.attendance === "attended" || state.attendance === "abandoned";
     return {
       meeting: m,
+      paysEp: this.earnsEp,
       status: meetingStatus(m, this.now, this.joinMinutes),
       state,
       room: this.roomLabels.get(`${m.floorId}/${m.spaceId}`),

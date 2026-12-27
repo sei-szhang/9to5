@@ -7,6 +7,7 @@ import { MemoryStorage } from "../../src/platform/storage-memory";
 import { itemMarks, loadPackage } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
 import { fixtureAsset, fixtureWorld } from "../helpers/test-world";
+import { paying } from "../helpers/paying";
 
 const places = fixtureWorld("task-places");
 const home = fixtureWorld("going-home");
@@ -106,7 +107,7 @@ describe("ending multipliers and scenario unlocks (SCR-1510, SCR-1511)", () => {
   /** The Analyst's run, told to Devon boldly, with day ends banked as Play does. */
   async function bank(storage: MemoryStorage, auto = false): Promise<Playtest> {
     const progress = runProgress(storage, vi.fn(), { id: "endings", scenario: "alice" });
-    const g = new Playtest(endings, { progress });
+    const g = new Playtest(paying(endings), { progress });
     g.run.autoplayed = auto;
     g.walkToNpc("devon-by-desk");
     g.run.answerPrompt("devon-by-desk", "bold");

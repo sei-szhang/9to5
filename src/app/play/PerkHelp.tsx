@@ -11,8 +11,9 @@ function PerkHelp({ max }: { readonly max: number }): JSX.Element {
         </li>
         <li>
           You earn <strong>EP</strong> by playing. <strong>+</strong> enables a perk for its EP
-          price. On an enabled perk the button is <strong>−</strong>, which disables it and returns
-          the EP. <strong>+ All</strong> and <strong>- All</strong> do the same for every perk.
+          price, once the earlier tiers of its row are enabled. <strong>−</strong> disables it, and
+          any later tier that needs it, and returns the EP. <strong>+ All</strong> and{" "}
+          <strong>- All</strong> do the same for every perk.
         </li>
         <li>
           Tick the box to <strong>equip</strong> an enabled perk, untick it to unequip. A green

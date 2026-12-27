@@ -168,7 +168,8 @@ master's; "Auto" follows the master. Dialogs, menus and minigames follow the mas
 two blocks are held to what fits side by side.
 
 Notices start in the bottom right corner, level with the Menu button, and stack upward. Where the
-clock bar and the auto play or hint banner leave too little of that corner, they stand above them.
+clock bar, the auto play or hint banner and the interaction panel leave too little of that corner,
+they stand above them.
 
 At ≤ 640 px wide or ≤ 480 px high: one closer set of text sizes (about 11 px at the smallest, small
 headings), tight padding, small character and minimap, camera buttons in one row (two only when wider than the minimap), unlabeled social

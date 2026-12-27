@@ -314,7 +314,7 @@ export abstract class RunPeople extends RunClock {
     const before = this.reputation;
     this.changeReputation(raw);
     // A finished conversation earns its own EP and no PP (gameplay-design "Rewards").
-    this.earnings.push({ day: this.today().day, ep: conv.ep, pp: 0, source: `talk:${key}` });
+    const ep = this.earn({ day: this.today().day, ep: conv.ep, pp: 0, source: `talk:${key}` });
     const pool = this.files.dialogueBank.linePools.find((p) => p.id === conv.prompt.followUpPoolId);
     const line = this.lineOf(pool?.lines, `follow:${key}`);
     const who = this.files.peopleBank.people.find((p) => p.id === c.personId)?.name ?? c.id;
@@ -322,7 +322,7 @@ export abstract class RunPeople extends RunClock {
       fn({
         npcId: c.id,
         name: who,
-        ep: conv.ep,
+        ep,
         reputation: this.reputation - before,
         backfired: backfired(choice, won),
       });
@@ -361,8 +361,13 @@ export abstract class RunPeople extends RunClock {
     if (!c || this.met.has(c.personId)) return;
     this.met.add(c.personId);
     const name = this.personName(npcId);
-    this.earnings.push({ day: this.today().day, ep: MET_EP, pp: 0, source: `met:${c.personId}` });
-    for (const fn of this.metListeners) fn({ name, ep: MET_EP });
+    const ep = this.earn({
+      day: this.today().day,
+      ep: MET_EP,
+      pp: 0,
+      source: `met:${c.personId}`,
+    });
+    for (const fn of this.metListeners) fn({ name, ep });
     this.changed();
   }
 

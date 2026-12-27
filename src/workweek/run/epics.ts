@@ -159,7 +159,7 @@ export abstract class RunEpics extends RunItems {
     if (this.files.taskBank.tasks.some((t) => t.epicId === epic.id && !done.has(t.id)))
       return undefined;
     const { ep = 0, pp = 0, unlock = [] } = epic.reward ?? {};
-    this.earnings.push({ day: this.today().day, ep, pp, source });
+    this.earn({ day: this.today().day, ep, pp, source });
     const unlocked = this.access.unlock(unlock);
     return unlocked ? { epic, unlocked } : { epic };
   }

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { loadPackage, type World } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
 import { fixtureAsset, longer } from "../helpers/test-world";
+import { paying } from "../helpers/paying";
 
 const DIR = "test/fixtures/worlds/objectives/";
 const [MON, TUE] = [0, 1];
@@ -85,7 +86,7 @@ describe("Tutorial: Objectives (SCR-531)", () => {
   });
 
   it("pays a bonus goal's EP once, on a passed day only", () => {
-    const g = new Playtest(nia);
+    const g = new Playtest(paying(nia));
     meetDevon(g);
     const snapshot = g.run.snapshot();
     const earned = { day: MON, ep: 0, pp: 10, source: "test" };

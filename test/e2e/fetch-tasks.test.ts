@@ -4,6 +4,7 @@ import { loadPackage, type World } from "../../src/workweek";
 import { demoWorld } from "../helpers/demo-world";
 import { Playtest } from "../helpers/playtest";
 import { fixtureAsset } from "../helpers/test-world";
+import { paying } from "../helpers/paying";
 
 const DIR = "test/fixtures/worlds/fetch-tasks/";
 const PICKUP = "west-parcel";
@@ -52,7 +53,7 @@ describe("Fetch tasks", () => {
   });
 
   it("accept, pick up, carry and turn in to the recipient: reward paid, item gone", () => {
-    const g = new Playtest(s);
+    const g = new Playtest(paying(s));
     const id = acceptParcel(g);
     expect(g.pickUp(PICKUP)).toBeUndefined(); // out of reach from Devon
     expect(g.walkToPickup(PICKUP)).toBe(true);

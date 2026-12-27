@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { loadPackage, type World } from "../../src/workweek";
 
-/** A shipped test world (`content/test/<id>/`), loaded; throws on any problem. */
+/** A shipped test world (`content/tutorial/<id>/`), loaded; throws on any problem. */
 export function testWorld(id: string, scenarioId?: string): World {
-  const dir = `content/test/${id}/`;
+  const dir = `content/tutorial/${id}/`;
   const load = loadPackage(
     (n) => JSON.parse(readFileSync(dir + n, "utf8")) as unknown,
     `${id}.world`,

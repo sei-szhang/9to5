@@ -10,7 +10,7 @@ see [`world-map.md`](world-map.md) (the World Editor shows it behind its Help bu
 [Manifest elements](#manifest-elements) · [Library elements](#library-elements) ·
 [Rules across files](#rules-across-files) · [Writing a world](#how-to-write-a-world) ·
 [For an AI](#for-an-ai-writing-a-world) · [Coverage](#the-full-world-test-and-its-coverage) ·
-[Test worlds](#test-worlds)
+[Tutorial worlds](#tutorial-worlds)
 
 ## Words we use
 
@@ -248,12 +248,12 @@ not passed ends the run.
 | Field     | Meaning |
 | --------- | ------- |
 | `day`     | `mon` to `fri`. |
-| `goals`   | What the day asks for. `kind` is `pp` (`min`: PP earned that day), `task` (`taskId` finished by the end of the day), `epic` (`epicId`), `reputation` (`min` at the end of the day) or `social` (`axis`, `min`). |
+| `goals`   | What the day asks for. `kind` is `pp` (`min`: PP earned that day), `task` (`taskId` finished by the end of the day), `epic` (`epicId`), `reputation` (`min` at the end of the day) `social` (`axis`, `min`), `collectibles` (`min` picked up in this run) or `games` (`min` of today's object games won; practice does not count). |
 | `pick`    | Choose your path: how many of `goals` must be met. All of them when left out. |
 | `bonus`   | Optional goals (same kinds) that pay `ep` when met. Missing one never fails the day. |
 | `limits`  | Rules to keep all day: `reputation-floor` (`min`) or `help` (`max` hints; 0 forbids them). |
 | `checkIn` | `{ "at": "HH:MM" }`: a notice at that time if the day is not on track. |
-| `goHome`  | Leaving work early: `{ "tasks": [ids] }`. Once the objectives are met and those tasks finished, the computer offers to end the day. `tasks` may be left out. |
+| `goHome`  | Leaving work early: `{ "tasks": [ids] }`. Once the objectives are met and those tasks finished, the computer offers to end the day. `tasks` may be left out. With `"auto": true` the day ends by itself once the player has closed what was open; it needs a goal or a task. |
 
 ### Minimum Reputation
 
@@ -336,7 +336,8 @@ A scenario's `config.perks` names a `9to5-perks` file (`cfg/perks.json`): `enabl
 `"disabled"`, the default), `finishBonus` (share of a finished week's EP banked on top, 0.2 when
 left out) and `perks` (entries of `id`, and optionally `name` and `costEp`; every perk when left
 out). Without the file a scenario has no perks. A world can rename and reprice a perk; what it
-does is built in (doc 05 §2). The ids are in `docs/schemas/perks.v1.schema.json`.
+does is built in (doc 05 §2). The ids are in `docs/schemas/perks.v1.schema.json`. A scenario pays EP
+only with `enabled` true (doc 05 §2); there is no other setting for it.
 
 ### Things of one day, hints and insights
 
@@ -508,7 +509,7 @@ read.
 
 With `capital` or `capitals` the type is shown in those bars' colors (a pair in both, a neutral one in grey) and `color` is not used.
 
-The test worlds use these types (a convention, not a rule of the format):
+The tutorial worlds use these types (a convention, not a rule of the format):
 
 | Type       | Capitals                        |
 | ---------- | ------------------------------- |
@@ -557,7 +558,7 @@ is `scenariosMeta` in `src/workweek/package.ts`.
 | trivia-bank.json | Category/subcategory taxonomy, five-choice questions, answer IDs and explanations; a trivia question, a work prompt and a social question may each set `seconds`, its time to answer (doc 05 §4) | Local taxonomy and optional source URLs |
 | sudoku-puzzles-bank.json | Sudoku levels with givens and completed grids | Puzzle-bank envelope plus the Sudoku schema |
 | task-bank.json | Reusable task activities, difficulty, EP, PP range and trivia/puzzle selection rules | Logical setup aliases, question/puzzle IDs and pools |
-| schedule-bank.json | Reusable email text and meeting definitions, including ordered tasks | Task IDs for meeting activities |
+| schedule-bank.json | Reusable email text and meeting definitions, including ordered tasks. A meeting may hold `dialogue` (opening lines) and `briefing`: by task or prompt id of that meeting, what its sender says at the step (any other id is rejected) | Task IDs for meeting activities |
 | player-schedule-setup.json | Weekday email occurrences, task offer deadlines, meeting candidates and per-day counts | Schedule templates, task definitions, setup room aliases |
 | gameplay-rules.json | Shared system constants and tunable defaults | Engine rules described in the gameplay guide |
 | image-bank.json | Pictures, as SVG text (`svg`) or `.svg`/`.png`/`.jpg` files beside the bank (`file`, ≤ 2 MB; PNG and JPEG at most 4096 pixels a side) | None |
@@ -635,7 +636,7 @@ invalid GLB).
 
 ## The Full World Test and its coverage
 
-`content/test/full-world-test/` is the baseline for testing every schema and element. When a feature changes or adds a schema field or enum value, put a sample of it in this
+`content/tutorial/full-world-test/` is the baseline for testing every schema and element. When a feature changes or adds a schema field or enum value, put a sample of it in this
 world in the same change. `test/presets/full-world-coverage.test.ts` walks each schema
 against the world's files and fails for any property, enum value or `const` the schemas offer
 and the world does not use. It lists each exception with its reason (a building has one scale
@@ -668,6 +669,6 @@ reputation range; a furnishing placement uses an absolute `at`; definitions use 
 
 Check a package with the World Inspector, which lists every problem.
 
-## Test worlds
+## Tutorial worlds
 
-Besides the Full World Test, `content/test/` holds one small "Test: …" world per feature (`test-*/`). Each carries only what its feature needs, and all of it can be tried from the first morning; a timed unlock is on Monday morning, and its `days` ends on the last day with something new to try (most end on Monday). They ask for as little walking as possible: the people, objects and rewards a feature needs are in the starting room, unless leaving it is the feature itself (locked doors and floors, floor changes, walking NPCs, meetings). Where everything is in the starting room, its door is locked until 16:59 on the last day (a lock on a start room needs an unlock time). Perks and Collectibles stay open: exploring is part of what they test. They use the Full World Test building: its ground floor alone, or all floors where the feature needs them (`test/e2e/play-presets.test.ts` checks the walls and rooms match). The format asks for at least one NPC, work-talk prompt, task and quiz question, so a world that uses none of one keeps a single quiet one. A change to a built-in world sets `modified` in its `.world` to the current time (a full ISO timestamp), so the lobby shows "Updated" until it is played again.
+Besides the Full World Test, `content/tutorial/` holds one small "Tutorial: …" world per feature (`tutorial-*/`). Each carries only what its feature needs, and all of it can be tried from the first morning; a timed unlock is on Monday morning, and its `days` ends on the last day with something new to try (most end on Monday). They ask for as little walking as possible: the people, objects and rewards a feature needs are in the starting room, unless leaving it is the feature itself (locked doors and floors, floor changes, walking NPCs, meetings). Where everything is in the starting room, its door is locked until 16:59 on the last day (a lock on a start room needs an unlock time). Perks and Collectibles stay open: exploring is part of what they test. They use the Full World Test building: its ground floor alone, or all floors where the feature needs them (`test/e2e/play-presets.test.ts` checks the walls and rooms match). The format asks for at least one NPC, work-talk prompt, task and quiz question, so a world that uses none of one keeps a single quiet one. A change to a built-in world sets `modified` in its `.world` to the current time (a full ISO timestamp), so the lobby shows "Updated" until it is played again.

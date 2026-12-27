@@ -36,9 +36,11 @@ export function StatBar(props: StatBarProps): JSX.Element {
     left: `${String(Math.round(Math.min(f, zero) * 1000) / 10)}%`,
     width: `${String(Math.round(Math.abs(f - zero) * 1000) / 10)}%`,
   };
+  // Reputation as low as it may go: the next loss ends the run (SCR-1954).
+  const low = props.minimum !== undefined && props.value <= props.minimum;
   return (
     <div
-      class="statbar"
+      class={low ? "statbar statbar--low" : "statbar"}
       role="meter"
       aria-label={props.label}
       aria-valuemin={props.min}

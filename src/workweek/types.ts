@@ -670,6 +670,11 @@ export interface ScheduleBank {
     readonly dialogue?: readonly { readonly speaker: string; readonly text: string }[];
     /** Reputation questions (dialogue bank prompt ids) asked after the tasks (SCR-210). */
     readonly promptIds?: readonly string[];
+    /**
+     * What whoever sent the meeting says at a step, by its task or prompt id: the context, and why
+     * it has to be done (SCR-1941).
+     */
+    readonly briefing?: Readonly<Record<string, string>>;
   }[];
 }
 

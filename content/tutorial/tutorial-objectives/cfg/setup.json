@@ -1,0 +1,71 @@
+{
+  "format": "9to5-setup",
+  "version": 3,
+  "simplename": "NPCs",
+  "id": "tutorial-objectives-setup",
+  "buildingId": "fb-full-world-test",
+  "npcPlacements": [
+    {
+      "id": "devon-at-office",
+      "personId": "devon",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        2,
+        4.6
+      ],
+      "ambientPoolId": "office-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "conversation",
+            "ep": 2
+          }
+        },
+        {
+          "day": "tue",
+          "offer": {
+            "type": "conversation",
+            "ep": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "mira-at-office",
+      "personId": "mira",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        6,
+        4.6
+      ],
+      "ambientPoolId": "review-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "conversation",
+            "ep": 2
+          }
+        },
+        {
+          "day": "tue",
+          "offer": {
+            "type": "conversation",
+            "ep": 2
+          }
+        }
+      ]
+    }
+  ],
+  "roomBindings": [],
+  "personBindings": [
+    {
+      "key": "delivery-contact",
+      "npcId": "devon-at-office"
+    }
+  ],
+  "objectBindings": []
+}

@@ -95,7 +95,7 @@ export function PlayLobby({
     <RowCells row={row} storage={storage} modals={modals} onPlay={chooseScenario} />
   );
   return (
-    <div class="screen play-lobby">
+    <div class="screen play-lobby world-list">
       <p class="scn-actions">
         <a class="ui-button" href={hrefFor("plans")}>
           Switch to World Inspector
@@ -335,7 +335,7 @@ function RowCells(props: {
         <strong>{done === undefined ? "–" : `${String(done)}%`}</strong>
       </td>
       <td class="scn-ep scn-num" data-label="EP">
-        {scenarios.length > 0 ? String(capEp(progress, cap).ep) : "–"}
+        {cap === undefined ? "–" : String(capEp(progress, cap).ep)}
       </td>
       <td data-label="Perks">
         {perks ? (

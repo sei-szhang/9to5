@@ -1,0 +1,227 @@
+# Bitmap Basement: world design
+
+- **Status:** design approved by the human on 2026-12-27. **Not built.**
+- **World folder:** `content/story/bitmap-basement/`. **Style:** `"style": "pixel"`. **Days:** `"days": 4` (Monday to Thursday).
+- **Difficulty:** Hard, Hard, Extreme.
+- **Shared rules:** [Story worlds](story-worlds.md): points, objectives, targets, perks and how to build. They are not repeated here.
+
+## The idea
+
+It is 1987. A tiny game studio must send its cartridge to the factory on Thursday, and the last level does not end. You play, find what breaks and get each fix signed off.
+
+**Tone:** fond and nerdy without in-jokes that need the era. Everyone is tired and delighted.
+
+## Characters
+
+| Character   | Looks                               | `adjust`            |
+| ----------- | ----------------------------------- | ------------------- |
+| Kim Sato    | short, black bob, purple sweatshirt | none                |
+| Devi Rao    | medium, long braid, red flannel     | skill +10, vibe -5  |
+| Ollie Frost | tall, blond mop, green jacket       | vibe +10, rules -5  |
+| Max Ibarra  | broad, curls, orange tee            | power +10, skill -5 |
+
+## People
+
+The names below are the ones the tables use. All are invented.
+
+| Name        | Type       | Job                | Where            | What they care about      |
+| ----------- | ---------- | ------------------ | ---------------- | ------------------------- |
+| Vic         | Driver     | Founder            | Founder's office | Thursday                  |
+| Nova        | Champion   | Composer           | Sound booth      | The boss theme            |
+| Hex         | Expert     | Lead programmer    | Code pit         | Memory, counted in bytes  |
+| Lumen       | Strategist | Pixel artist       | Art corner       | Sixteen colors, used well |
+| Parity      | Auditor    | Tester lead        | Test arcade      | Steps to reproduce        |
+| Dot Matrix  | Host       | Office manager     | Front desk       | Pizza                     |
+| The Factory | Keeper     | Voice on the phone | Phone room       | The form, signed          |
+| Tape        | Regular    | Night intern       | Cable tunnels    | Where the backups are     |
+
+## Building
+
+Two large floors that play differently: a square grid above and twisting tunnels below. Plan coordinates: x to the right, y downwards, from the top left corner. Stairs and lift sit at the same place on every floor they serve. Corridors are 3 m wide where there are any, so that the game does not enlarge the plan.
+
+### Ground floor: the grid
+
+Three rows of rooms separated by two straight corridors, like a game map.
+
+Footprint 44 × 32 m.
+
+| Room             | x, y (m) | Width × depth (m) | Door to        | For              |
+| ---------------- | -------- | ----------------- | -------------- | ---------------- |
+| Front desk       | 0, 0     | 11 × 9            | North corridor | Start desk       |
+| Founder's office | 11, 0    | 11 × 9            | North corridor | Deals            |
+| Art corner       | 22, 0    | 11 × 9            | North corridor | Light tables     |
+| Sound booth      | 33, 0    | 11 × 9            | North corridor | Foam walls       |
+| North corridor   | 0, 9     | 44 × 3            |                | Corridor         |
+| Code pit         | 0, 12    | 22 × 8            | North corridor | Desks in rows    |
+| Phone room       | 22, 12   | 11 × 8            | North corridor | The factory line |
+| Kitchen          | 33, 12   | 11 × 8            | North corridor | Pizza            |
+| South corridor   | 0, 20    | 44 × 3            | Code pit       | Corridor         |
+| Meeting room     | 0, 23    | 15 × 9            | South corridor | Whiteboard       |
+| Manual room      | 15, 23   | 14 × 9            | South corridor | Box and booklet  |
+| Stair            | 29, 23   | 15 × 9            | South corridor | Down             |
+
+### Basement: the tunnels
+
+Narrow runs that double back, opening into one big arcade and a few hidden rooms.
+
+Footprint 44 × 32 m.
+
+| Room            | x, y (m) | Width × depth (m) | Door to      | For                  |
+| --------------- | -------- | ----------------- | ------------ | -------------------- |
+| Stair           | 29, 23   | 15 × 9            | East tunnel  | Up                   |
+| East tunnel     | 38, 3    | 3 × 20            |              | Cables               |
+| North tunnel    | 6, 3     | 32 × 3            | East tunnel  | Cables               |
+| West tunnel     | 6, 6     | 3 × 20            | North tunnel | Cables               |
+| South tunnel    | 9, 23    | 20 × 3            | West tunnel  | Cables               |
+| Test arcade     | 12, 9    | 20 × 11           | Spur         | Cabinets in a square |
+| Spur            | 20, 6    | 3 × 3             | North tunnel | Arcade door          |
+| Backup room     | 0, 9     | 6 × 8             | West tunnel  | Tapes                |
+| Server closet   | 41, 9    | 3 × 8             | East tunnel  | Humming              |
+| Nap room        | 9, 26    | 10 × 6            | South tunnel | A mattress           |
+| Prototype vault | 19, 26   | 10 × 6            | South tunnel | Locked cartridges    |
+
+## Starting point
+
+The terminal stands where the computer would, and works the same way ([Story worlds](story-worlds.md#starting-points)).
+
+- **Object:** terminal: a chunky beige computer of the 1980s with a green screen, floppy disks and a sticker on its side.
+- **Its desktop is called:** Main Menu.
+
+| Usual name | Name in this world |
+| ---------- | ------------------ |
+| Inbox      | Memos              |
+| Help!      | README             |
+| AI Chat    | Oracle             |
+| Map        | Level Map          |
+| Tasks      | Bug List           |
+| Calendar   | Ship Dates         |
+| Directory  | Credits            |
+| Me         | Player One         |
+| Leave Work | Power Off          |
+
+## Things to find and play
+
+- **Collectibles, "The lost sprites":** eight printed sprites: the first hero, the square dragon, the key with teeth, the cloud that was a bush, the unused boss, the two-frame cat, the debug skull, the ending star. One to a room, spread over every floor.
+- **Pictures with a clue:** a level map pinned upside down, the high score board with initials nobody admits to, and a memory chart with one block marked "do not".
+- **Objects with games:** the old arcade cabinet (Mini Sudoku, Test arcade); the dot-matrix printer (Copier Jam, Front desk); the tape shelf (Meeting Memory, Backup room); the patch panel (Cable Connect, Server closet).
+- **Minigame words:** Spot the Typo is "Find the bug", Calendar Tetris "Pack the memory", Stapler Timing "Frame perfect", Cable Connect "Patch the bus".
+
+## Scenario 1: Going Gold (Hard)
+
+The last level loops forever. Find why, fix everything else on the way and get the form to the factory.
+
+- **Role:** Playtester. **Open** from the start.
+- **Start:** Reputation 30, minimum Reputation 20, Help every 6 hours. Social goals use **skill** and **rules**.
+
+| Day                | Main tasks                                                                                                                                                                                 | Meeting                                     | Optional                                                                                                                                                                                                                                                                                                                                                | Opens | To pass the day                                                            |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | -------------------------------------------------------------------------- |
+| **Mon: Build one** | Read the bug mail (Inbox Sort)<br>Play level one (Stapler Timing, Parity)<br>Log the crash (Spot the Typo)<br>Patch the text (Spot the Typo)                                               |                                             | Pizza order (Coffee Run, Dot Matrix)<br>Tapes to Hex (fetch, Tape)<br>Sound check (Meeting Memory, Nova)<br>Draft the booklet (Spot the Typo) [The Manual]<br>Find the old disk (fetch) [Secret Level]<br>Measure it (Spreadsheet Sum, Hex) [Byte Diet]<br>Learn their form (quiz) [Factory Friends]                                                    |       | 26 PP                                                                      |
+| **Tue: Build two** | Pack the sprites (Calendar Tetris, Lumen)<br>Count the bytes (Spreadsheet Sum, Hex)<br>Jump test (Stapler Timing)<br>Fix the menu (Spot the Typo)<br>Phone the factory (talk, The Factory) | Triage, 11:00, Meeting room, Parity invites | Coffee for Hex (fetch, Dot Matrix)<br>Hear the takes (Meeting Memory) [Boss Theme]<br>Pick colors (Meeting Memory) [Box Art]<br>Set the cabinets (Cable Connect) [Arcade Night]                                                                                                                                                                         |       | 36 PP, Reputation 33                                                       |
+| **Wed: The loop**  | Trace the loop (Mini Sudoku, Hex)<br>Rewire the dev kit (Cable Connect, Tape)<br>Retest the boss (Stapler Timing)<br>Sign off art (Meeting Memory, Lumen)<br>Carry the build (fetch)       | Cut list, 15:00, Meeting room, Vic invites  | Snack run (Coffee Run)<br>Fit the pictures (Calendar Tetris) [The Manual]<br>Fit the loop (Calendar Tetris) [Boss Theme]<br>Restore it (Mini Sudoku) [Secret Level]<br>Fix the title (Spot the Typo) [Box Art]<br>Trim the text (Spot the Typo) [Byte Diet]<br>Beat the score (Stapler Timing) [Arcade Night]<br>Send samples (fetch) [Factory Friends] |       | 38 PP, Reputation 37, one of skill 8 or rules 8                            |
+| **Thu: Gold**      | Last pass (Spot the Typo, Parity)<br>Fill the form (Spreadsheet Sum, The Factory)<br>Burn the cartridge (Cable Connect)<br>Hand it to Vic (talk)                                           | Go gold, 13:00, Meeting room, Vic invites   | Label it (Stapler Timing)<br>Print it (Copier Jam) [The Manual]<br>Cue it in (talk) [Boss Theme]<br>Hide the door (Stapler Timing) [Secret Level]<br>Deliver it (fetch) [Box Art]<br>Report (talk) [Byte Diet]<br>Record it (Inbox Sort) [Arcade Night]<br>Say thanks (talk) [Factory Friends]                                                          |       | 30 PP, Reputation 42, one of skill 12 or rules 12, finish “Hand it to Vic” |
+
+**Paths** (each an epic of three steps; the marker in the table says which): The Manual, with Dot Matrix; Boss Theme, with Nova; Secret Level, with Tape; Box Art, with Lumen; Byte Diet, with Hex; Arcade Night, with Parity; Factory Friends, with The Factory.
+
+**The choice and the endings.** On Wednesday you say what gets cut.
+
+| Headline       | When                  | EP / PP multiplier |
+| -------------- | --------------------- | ------------------ |
+| Ships Complete | cut the extras        | 1.5 / 1.3          |
+| Ships Strange  | kept the secret level | 1.3 / 1.6          |
+| Ships Late     | missed the meeting    | 1.0 / 1.0          |
+
+## Scenario 2: The Box Art War (Hard)
+
+Art, music and code each want the last four kilobytes.
+
+- **Role:** Producer. **Opens** after “Going Gold” is passed.
+- **Start:** Reputation 30, minimum Reputation 20, Help every 6 hours. Social goals use **vibe** and **power**.
+
+| Day             | Main tasks                                                                                                                                                                                  | Meeting                                        | Optional                                                                                                                                                                                                                                                                                                                                             | Opens | To pass the day                                                             |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | --------------------------------------------------------------------------- |
+| **Mon: Claims** | Hear Nova (talk, Nova)<br>Hear Lumen (talk, Lumen)<br>Hear Hex (talk, Hex)<br>Sort the memos (Inbox Sort)<br>Chart the memory (Spreadsheet Sum)                                             |                                                | Lunch (Coffee Run, Dot Matrix)<br>Borrow chairs (fetch, Tape)<br>Count sprites (Meeting Memory)<br>Take orders (Meeting Memory) [Peace Pizza]<br>Pick sixteen (Mini Sudoku) [Palette]<br>Find three (Inbox Sort) [Bug Bounty]<br>Read the rules (quiz) [Fine Print]                                                                                  |       | 21 PP                                                                       |
+| **Tue: Trades** | Try the small font (Spot the Typo)<br>Compress the theme (Stapler Timing, Nova)<br>Repack the art (Calendar Tetris, Lumen)<br>Patch the loader (Cable Connect, Hex)<br>Carry proofs (fetch) | Budget fight, 11:00, Meeting room, Vic invites | Tea round (Coffee Run)<br>Record it (Stapler Timing) [Demo Tape]<br>Read the code (Spot the Typo) [Refactor]<br>Back it up (Copier Jam, Tape) [Night Shift]                                                                                                                                                                                          |       | 38 PP, Reputation 33                                                        |
+| **Wed: Deals**  | Offer a swap (talk, Lumen)<br>Verify the savings (Mini Sudoku)<br>Check the credits (Spot the Typo, Dot Matrix)<br>Fetch the mockup (fetch, Tape)<br>Build the demo (Cable Connect)         | Demo, 15:00, Test arcade, Parity invites       | Vote buttons (Stapler Timing)<br>Plan the table (Calendar Tetris) [Peace Pizza]<br>Label it (Spot the Typo) [Demo Tape]<br>Test them (Meeting Memory) [Palette]<br>Untangle it (Cable Connect) [Refactor]<br>Reproduce (Stapler Timing) [Bug Bounty]<br>Check the tapes (Meeting Memory) [Night Shift]<br>Fix the label (Spot the Typo) [Fine Print] |       | 34 PP, Reputation 37, one of vibe 8 or power 8                              |
+| **Thu: Ruling** | Final fit (Calendar Tetris, Hex)<br>Proof the box (Spot the Typo)<br>Ship the files (fetch)<br>Call the factory (talk, The Factory)                                                         | The ruling, 13:00, Meeting room, Vic invites   | Celebrate (talk, Nova)<br>Deliver (fetch) [Peace Pizza]<br>Send it (fetch) [Demo Tape]<br>Sign (talk) [Palette]<br>Show it off (talk) [Refactor]<br>File (Spreadsheet Sum) [Bug Bounty]<br>Shelve them (fetch) [Night Shift]<br>Confirm (talk) [Fine Print]                                                                                          |       | 27 PP, Reputation 42, one of vibe 12 or power 12, finish “Call the factory” |
+
+**Paths** (each an epic of three steps; the marker in the table says which): Peace Pizza, with Dot Matrix; Demo Tape, with Nova; Palette, with Lumen; Refactor, with Hex; Bug Bounty, with Parity; Night Shift, with Tape; Fine Print, with The Factory.
+
+**The choice and the endings.** On Wednesday you rule.
+
+| Headline                 | When               | EP / PP multiplier |
+| ------------------------ | ------------------ | ------------------ |
+| Everybody Gives a Little | split the bytes    | 1.5 / 1.5          |
+| One Great Thing          | backed one side    | 1.2 / 1.8          |
+| The Founder Decides      | missed the meeting | 1.0 / 1.0          |
+
+## Scenario 3: The Cursed Cartridge (Extreme)
+
+One bug appears only after three others are fixed, and the order you fix them in matters.
+
+- **Role:** Debugger. **Opens** after “The Box Art War” is passed.
+- **Start:** Reputation 27, minimum Reputation 22, Help every 8 hours. Social goals use **skill** and **rules**.
+
+| Day                 | Main tasks                                                                                                                                                                                   | Meeting                                         | Optional                                                                                                                                                                                                                                                                                                                                                                                         | Opens | To pass the day                                                       |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----- | --------------------------------------------------------------------- |
+| **Mon: Symptoms**   | Read the reports (Inbox Sort, Parity)<br>Reproduce the freeze (Stapler Timing)<br>Map the memory (Mini Sudoku, Hex)<br>Note the pattern (Spot the Typo)<br>Open the vault log (quiz)         |                                                 | Coffee (Coffee Run, Dot Matrix)<br>Find the beta (fetch, Tape)<br>Note the song glitch (Meeting Memory, Nova)<br>Spare joystick (fetch)<br>Find initials (fetch) [Who Wrote This]<br>Find the key (fetch) [The Vault]<br>Write steps (Spot the Typo) [Tester's Oath]<br>Read the terms (quiz) [Recall Plan]                                                                                      |       | 38 PP, Reputation 29                                                  |
+| **Tue: First fix**  | Patch the bus (Cable Connect, Tape)<br>Fix the palette (Meeting Memory, Lumen)<br>Retest all (Stapler Timing, Parity)<br>Rewrite the table (Spreadsheet Sum)<br>Fetch the schematics (fetch) | Theory, 10:00, Meeting room, Hex invites        | Call the factory (talk, The Factory)<br>Pizza (Coffee Run)<br>Isolate it (Stapler Timing) [Ghost Track]<br>Comment the code (Spot the Typo) [Clean Room]<br>Unjam the printer (Copier Jam) [Old Hardware]<br>Find the first build (fetch) [The Founder's Demo]                                                                                                                                   |       | 46 PP, Reputation 34, skill 8 and rules 8                             |
+| **Wed: Second fix** | Order the patches (Mini Sudoku, Hex)<br>Check the save file (Spot the Typo)<br>Time the frames (Stapler Timing)<br>Recover the tape (fetch, Tape)<br>Rebuild (Calendar Tetris)               | Risk review, 14:00, Meeting room, Vic invites   | Calm Nova (talk, Nova)<br>Match the style (Meeting Memory) [Who Wrote This]<br>Reverse it (Mini Sudoku) [Ghost Track]<br>Open it (Cable Connect) [The Vault]<br>Draw the flow (Calendar Tetris) [Clean Room]<br>Run them (Stapler Timing) [Tester's Oath]<br>Dust the kit (fetch) [Old Hardware]<br>Count stock (Spreadsheet Sum) [Recall Plan]<br>Play it (Stapler Timing) [The Founder's Demo] |       | 46 PP, Reputation 40, skill 12 and rules 12                           |
+| **Thu: Third fix**  | Final trace (Mini Sudoku)<br>Sign the checksum (Spreadsheet Sum, Parity)<br>Burn it (Cable Connect)<br>Play to the end (Stapler Timing)                                                      | Ship or scrap, 12:00, Meeting room, Vic invites | Breathe (talk, Dot Matrix)<br>Ask gently (talk) [Who Wrote This]<br>Credit it (talk) [Ghost Track]<br>Catalogue (Spreadsheet Sum) [The Vault]<br>Teach it (talk) [Clean Room]<br>Sign (Inbox Sort) [Tester's Oath]<br>Power on (Cable Connect) [Old Hardware]<br>Phone them (talk) [Recall Plan]<br>Say why it matters (talk) [The Founder's Demo]                                               |       | 42 PP, Reputation 47, skill 18 and rules 18, finish “Play to the end” |
+
+**Paths** (each an epic of three steps; the marker in the table says which): Who Wrote This, with Lumen; Ghost Track, with Nova; The Vault, with Tape; Clean Room, with Hex; Tester's Oath, with Parity; Old Hardware, with Dot Matrix; Recall Plan, with The Factory; The Founder's Demo, with Vic.
+
+**The choice and the endings.** On Thursday you say whether it ships.
+
+| Headline           | When                       | EP / PP multiplier |
+| ------------------ | -------------------------- | ------------------ |
+| No Known Bugs      | shipped after every fix    | 1.8 / 1.8          |
+| One Friendly Ghost | shipped and listed the bug | 2.0 / 1.5          |
+| Back in the Vault  | missed the meeting         | 1.0 / 1.0          |
+
+## Task mix
+
+The week is minigames against deadlines, many of them repeatable. There is little fetching. Counted over all three scenarios, without meetings and objects:
+
+| Kind            | Tasks |
+| --------------- | ----- |
+| talk            | 22    |
+| fetch           | 21    |
+| Stapler Timing  | 17    |
+| Spot the Typo   | 17    |
+| Meeting Memory  | 11    |
+| Cable Connect   | 10    |
+| Spreadsheet Sum | 9     |
+| Calendar Tetris | 8     |
+| Mini Sudoku     | 8     |
+| Inbox Sort      | 6     |
+| Coffee Run      | 6     |
+| quiz            | 4     |
+| Copier Jam      | 3     |
+
+## Target numbers
+
+Measure with `npm run difficulty` and tune the goals above until they fit. The goals are starting values.
+
+| Scenario             | Level   | PP in main tasks and meetings | PP in optional tasks | Idle, average player | Passes first time: average / careless |
+| -------------------- | ------- | ----------------------------- | -------------------- | -------------------- | ------------------------------------- |
+| Going Gold           | Hard    | 200                           | 230                  | 36 to 43 %           | 50 to 80 % / under 20 %               |
+| The Box Art War      | Hard    | 184                           | 228                  | 36 to 43 %           | 50 to 80 % / under 20 %               |
+| The Cursed Cartridge | Extreme | 216                           | 246                  | 22 to 29 %           | 25 to 50 % / near 0 %                 |
+
+**Needs first:** the `extreme` level in the format ([Story worlds](story-worlds.md#game-changes-needed)).
+
+## Music brief
+
+The human will generate the theme. Until the track arrives, use the built-in track “Clock In”. Paste everything between the two lines into an AI that makes audio.
+
+---
+
+Compose the theme of **Bitmap Basement**, a friendly video game about a week of work. It is 1987 and a tiny studio has four days to finish its game. You playtest, hunt bugs and race the factory's deadline.
+
+**Feeling and style:** Authentic-feeling 8-bit chiptune: square-wave lead, triangle bass, noise percussion, a hopeful adventure melody at about 130 BPM that stays soft enough to think over. Instrumental only: no vocals, spoken words, humming, whistling or sampled voices.
+
+**Shape:** start straight on the theme with no intro. A first part, a softer second part, then the first again with one new color. It must loop seamlessly: no fade, no final chord, no silence at either end. It plays for minutes while someone reads and thinks, so keep it gentle, with no loud hits or big build-ups.
+
+**File:** 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant, about -18 LUFS, peaks below -1 dBFS. File name: `bitmap-basement.mp3`
+
+---

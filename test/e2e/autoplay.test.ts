@@ -16,7 +16,7 @@ describe("auto play", () => {
     });
 
   it("turns to what it walked to before acting on it (SCR-1595)", () => {
-    const world = testWorld("test-objectives", "nia");
+    const world = testWorld("tutorial-objectives", "nia");
     const g = new Playtest(world);
     const turned = new Set<string>();
     const acts: string[] = [];
@@ -54,12 +54,12 @@ describe("auto play", () => {
   });
 
   it("passes days that ask for points, a task or an epic in the test world", () => {
-    const r = autoPlay(testWorld("test-objectives", "nia"));
+    const r = autoPlay(testWorld("tutorial-objectives", "nia"));
     expect(r.passed).toEqual(ALL_DAYS);
   });
 
   it("never plays the games of objects, which no objective asks for", () => {
-    const { g } = autoPlay(testWorld("test-object-games"));
+    const { g } = autoPlay(testWorld("tutorial-object-games"));
     expect([...(g.run.snapshot().objectGames?.keys() ?? [])]).toEqual([]);
   });
 });

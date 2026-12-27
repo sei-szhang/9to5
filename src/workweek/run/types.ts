@@ -96,6 +96,10 @@ export interface TalkReply {
 
 /** What the meeting dialog shows. */
 export interface MeetingView {
+  /** What whoever sent the meeting says at this step, when the meeting has words for it. */
+  readonly briefing:
+    | { readonly from: string; readonly npcId: string | undefined; readonly text: string }
+    | undefined;
   readonly meeting: Meeting;
   /** Meeting tasks and questions in the chain, and the 0-based one shown. */
   readonly total: number;
@@ -121,6 +125,8 @@ export interface CalendarEntry {
   /** Room number or name, when the plan has one. */
   readonly room: string | undefined;
   readonly taskCount: number;
+  /** The run pays EP, so the meeting's rewards name it. */
+  readonly paysEp: boolean;
   /** EP and PP the meeting's tasks paid, once the player attended or left it. */
   readonly result: { readonly ep: number; readonly pp: number } | undefined;
 }
@@ -273,6 +279,8 @@ export interface TalkDone {
   readonly ep: number;
   /** How far the answer moved Reputation, after clamping. */
   readonly reputation: number;
+  /** A talk with Reputation at stake that did not pay off. */
+  readonly backfired: boolean;
 }
 
 /** A Reputation requirement as the NPC dialog shows it (SCR-302). */
@@ -352,6 +360,8 @@ export interface RunSnapshot {
 /** Leaving work early (SCR-571). */
 export interface GoHome {
   readonly ready: boolean;
+  /** The day ends by itself once ready (SCR-1972). */
+  readonly auto: boolean;
   /** What still has to be done first. */
   readonly waiting: readonly string[];
   /** What leaving now would miss. */

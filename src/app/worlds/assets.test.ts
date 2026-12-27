@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { glbProblem } from "../../workweek";
 
-const GLB_DIR = "content/test/full-world-test/lib/assets/";
+const GLB_DIR = "content/tutorial/full-world-test/lib/assets/";
 
 describe("Library assets (SCR-102)", () => {
   it("accepts a real GLB and refuses other bytes", () => {

@@ -132,13 +132,13 @@ export abstract class RunHelp extends RunPeople {
     this.changed();
   }
 
-  /** Whether a hint would move any answer's odds on the NPC's question. */
+  /** Whether an answer of the NPC's question has a loss for a hint to turn. */
   canHelpSocial(npcId: string): boolean {
-    const n = this.socialColors(npcId).length;
-    return n > 0 && n < 4 && !this.socialHinted(npcId) && this.socialQuestion(npcId) !== undefined;
+    if (this.socialHinted(npcId)) return false;
+    return this.socialAnswerStakes(npcId)?.some((n) => n < 0) ?? false;
   }
 
-  /** Social hint: every answer leans further to the NPC's color (SCR-1830). Starts the cooldown. */
+  /** Social hint: the biggest loss becomes a gain (SCR-1940). Starts the cooldown. */
   helpSocial(npcId: string): boolean {
     if (!this.canHelpSocial(npcId) || !this.help.ready) return false;
     this.socialHints.add(this.socialKey(npcId));

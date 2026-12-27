@@ -6,7 +6,7 @@ import { openFolder } from "./open";
 
 const STAMP = { now: "2026-12-19T00:00:00.000Z", appVersion: "test" };
 const DEMO_ID = "preset/full-world-test";
-const DEMO = "content/test/full-world-test/";
+const DEMO = "content/tutorial/full-world-test/";
 const plan = (): unknown => JSON.parse(readFileSync(`${DEMO}bp/blueprint.json`, "utf8"));
 /** A `.world` with a blueprint only. */
 const soloPackage = (name: string, blueprint = "office.json"): unknown => ({
@@ -38,31 +38,31 @@ describe("world summaries (SCR-036, SCR-042)", () => {
       "preset/culinary-1",
       "preset/full-world-test",
       "preset/sports-1",
-      "preset/test-challenge",
-      "preset/test-characters",
-      "preset/test-collectibles",
-      "preset/test-endings",
-      "preset/test-epics",
-      "preset/test-fetch-tasks",
-      "preset/test-going-home",
-      "preset/test-locked-doors",
-      "preset/test-locked-floors",
-      "preset/test-meetings",
-      "preset/test-minigames",
-      "preset/test-minimum-reputation",
-      "preset/test-npc-floors",
-      "preset/test-npc-greetings",
-      "preset/test-npc-walking",
-      "preset/test-object-games",
-      "preset/test-objectives",
-      "preset/test-perks",
-      "preset/test-personality-types",
-      "preset/test-reputation",
-      "preset/test-social-capital",
-      "preset/test-style-gallery",
-      "preset/test-task-chains",
-      "preset/test-task-places",
       "preset/topple-and-co",
+      "preset/tutorial-challenge",
+      "preset/tutorial-characters",
+      "preset/tutorial-collectibles",
+      "preset/tutorial-endings",
+      "preset/tutorial-epics",
+      "preset/tutorial-fetch-tasks",
+      "preset/tutorial-going-home",
+      "preset/tutorial-locked-doors",
+      "preset/tutorial-locked-floors",
+      "preset/tutorial-meetings",
+      "preset/tutorial-minigames",
+      "preset/tutorial-minimum-reputation",
+      "preset/tutorial-npc-floors",
+      "preset/tutorial-npc-greetings",
+      "preset/tutorial-npc-walking",
+      "preset/tutorial-object-games",
+      "preset/tutorial-objectives",
+      "preset/tutorial-perks",
+      "preset/tutorial-personality-types",
+      "preset/tutorial-reputation",
+      "preset/tutorial-social-capital",
+      "preset/tutorial-style-gallery",
+      "preset/tutorial-task-chains",
+      "preset/tutorial-task-places",
       "preset/video-game-trivia",
     ]);
   });
@@ -122,7 +122,7 @@ describe("world summaries (SCR-036, SCR-042)", () => {
 describe("the content folder layout (SCR-042)", () => {
   it("has only challenge/, story/, test/ and user/ under content/, one per list filter", () => {
     const dirs = readdirSync("content", { withFileTypes: true }).filter((e) => e.isDirectory());
-    expect(dirs.map((d) => d.name).sort()).toEqual(["challenge", "story", "test", "user"]);
+    expect(dirs.map((d) => d.name).sort()).toEqual(["challenge", "story", "tutorial", "user"]);
   });
 
   it("holds one folder per world, each with a valid <folder>.world", () => {
@@ -136,7 +136,7 @@ describe("the content folder layout (SCR-042)", () => {
       expect(s.metaProblems, f.id).toEqual([]);
     }
     // Test and story share the `preset/<name>` id, so a name may be used in only one of them.
-    const names = ["test", "story", "challenge"].flatMap((list) =>
+    const names = ["tutorial", "story", "challenge"].flatMap((list) =>
       readdirSync(`content/${list}`, { withFileTypes: true })
         .filter((e) => e.isDirectory())
         .map((e) => e.name),

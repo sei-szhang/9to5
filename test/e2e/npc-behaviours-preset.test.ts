@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { Playtest } from "../helpers/playtest";
 import { testWorld } from "../helpers/test-world";
+import { paying } from "../helpers/paying";
 
-/** "Test: NPC walking" (SCR-111): every walker kind right next to Alice's desk. */
-describe("Test: NPC walking", () => {
-  const s = testWorld("test-npc-walking");
+/** "Tutorial: NPC walking" (SCR-111): every walker kind right next to Alice's desk. */
+describe("Tutorial: NPC walking", () => {
+  const s = testWorld("tutorial-npc-walking");
 
   it("has Alice only and one idle, random, route and scheduled NPC", () => {
     expect(s.scenario?.id).toBe("alice");
@@ -28,13 +29,13 @@ describe("Test: NPC walking", () => {
 });
 
 /** Mira's second task needs Reputation 45 or less, on Tuesday (SCR-302). */
-describe("Test: Reputation, Mira's gated task", () => {
-  const s = testWorld("test-reputation");
+describe("Tutorial: Reputation, Mira's gated task", () => {
+  const s = testWorld("tutorial-reputation");
 
   /** Takes the answer of Sam's work talk that lowers Reputation to 45 or less; true if one does. */
   function lower(seed: number): Playtest | undefined {
     for (let i = 0; i < 3; i += 1) {
-      const g = new Playtest(s, { seed });
+      const g = new Playtest(paying(s), { seed });
       const choice = g.run.view("sam-in-kitchen")?.prompt?.choices[i];
       if (choice) g.run.answerPrompt("sam-in-kitchen", choice.id);
       if (g.run.reputation <= 45) return g;
@@ -85,9 +86,9 @@ describe("Test: Reputation, Mira's gated task", () => {
   });
 });
 
-describe("Test: NPC greetings", () => {
+describe("Tutorial: NPC greetings", () => {
   it("has two NPCs who greet, one of them on a round", () => {
-    const s = testWorld("test-npc-greetings");
+    const s = testWorld("tutorial-npc-greetings");
     const greeters = s.files.setup.npcPlacements.filter((c) => c.greets);
     expect(greeters.map((c) => [c.id, c.walk?.where.type])).toEqual([
       ["devon-at-office", undefined],

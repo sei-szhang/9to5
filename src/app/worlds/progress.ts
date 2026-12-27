@@ -1,4 +1,5 @@
 import type { StoragePort } from "../../core";
+import { tierOpen } from "../../workweek";
 import { userRoot, type DirEntry } from "./user-folder";
 
 /**
@@ -183,7 +184,8 @@ function room(p: WorldProgress, cap: number | undefined): number {
 
 /**
  * Perks now priced below what was paid give the difference back, so that a perk moved to a
- * cheaper tier neither keeps the old price nor costs EP under the lower limit (SCR-1750).
+ * cheaper tier neither keeps the old price nor costs EP under the lower limit (SCR-1750). A perk
+ * without every earlier tier of its theme is given back too (SCR-1961).
  */
 export function reprice(
   p: WorldProgress,
@@ -198,7 +200,15 @@ export function reprice(
     back += paid - cost;
     owned[id] = cost;
   }
-  return back === 0 ? p : { ...p, ep: p.ep + back, perks: { ...p.perks, owned } };
+  const priced = back === 0 ? p : { ...p, ep: p.ep + back, perks: { ...p.perks, owned } };
+  return closeTiers(priced, offered);
+}
+
+/** Gives back every enabled perk that lacks a perk of an earlier tier in its theme. */
+function closeTiers(p: WorldProgress, offered: readonly { readonly id: string }[]): WorldProgress {
+  const open = ownedPerks(p);
+  const shut = [...open].find((id) => !tierOpen(offered, open, id));
+  return shut === undefined ? p : closeTiers(refundPerk(p, shut), offered);
 }
 
 /** Fills the pool to its limit (the tester code /epm). */

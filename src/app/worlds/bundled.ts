@@ -8,13 +8,13 @@ import {
 } from "./analyze";
 
 /**
- * Every JSON and `.world` file of a shipped world folder, as text (`content/test/<name>/**` and
+ * Every JSON and `.world` file of a shipped world folder, as text (`content/tutorial/<name>/**` and
  * `content/story/<name>/**`,
  * `content/challenge/<name>/**`). Only these are built in: your own worlds are read from `content/user/` through the folder
  * you connect, or from this browser (SCR-050).
  */
 const TEXT_FILES = import.meta.glob<string>(
-  "../../../content/{test,story,challenge}/*/**/*.{json,world}",
+  "../../../content/{tutorial,story,challenge}/*/**/*.{json,world}",
   {
     eager: true,
     import: "default",
@@ -24,7 +24,7 @@ const TEXT_FILES = import.meta.glob<string>(
 
 /** GLB and picture files of every preset, as data URLs. */
 const GLB_FILES = import.meta.glob<string>(
-  "../../../content/{test,story,challenge}/*/**/*.{glb,svg,png,jpg,jpeg,mp3,ogg,wav,m4a}",
+  "../../../content/{tutorial,story,challenge}/*/**/*.{glb,svg,png,jpg,jpeg,mp3,ogg,wav,m4a}",
   {
     eager: true,
     import: "default",
@@ -67,7 +67,7 @@ function split(path: string): { id: string; rel: string; shelf: Shelf } {
   return {
     id: `preset/${name ?? ""}`,
     rel: rest.join("/"),
-    shelf: SHELVES.find((s) => s === list) ?? "test",
+    shelf: SHELVES.find((s) => s === list) ?? "tutorial",
   };
 }
 
@@ -95,7 +95,7 @@ const songsOf = (songs: ReadonlyMap<string, string> | undefined) => (songs ? { s
 
 let cache: WorldFolder[] | undefined;
 
-/** The shipped world folders (`content/test/` and `content/story/`), by id. */
+/** The shipped world folders (`content/tutorial/` and `content/story/`), by id. */
 export function bundledFolders(): WorldFolder[] {
   if (cache) return cache;
   const files = new Map<string, Map<string, unknown>>();
@@ -134,7 +134,7 @@ export function bundledFolders(): WorldFolder[] {
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([id, docs]) => ({
       id,
-      shelf: shelves.get(id) ?? "test",
+      shelf: shelves.get(id) ?? "tutorial",
       files: docs,
       assets: assets.get(id) ?? new Map(),
       ...songsOf(songs.get(id)),

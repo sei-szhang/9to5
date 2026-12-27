@@ -1,27 +1,27 @@
 # content/
 
-Everything the game can load. `content/` has one folder for each list filter in the app (Test, Story, Challenge, User), and each holds one
+Everything the game can load. `content/` has one folder for each list filter in the app (Tutorial, Story, Challenge, User), and each holds one
 folder per world:
 
 | Folder     | What it is                                                                                |
 | ---------- | ----------------------------------------------------------------------------------------- |
-| `test/`    | Worlds that ship with the game to try and test features. Read-only in the app.         |
+| `test/`    | Worlds that ship with the game to teach and test features. Read-only in the app.         |
 | `story/` | Worlds that ship with the game and are made to be played. Read-only in the app.        |
 | `challenge/` | Worlds made as a pure test of skill or knowledge, not set up like a real office. None yet. Read-only in the app. |
 | `user/`    | Your own worlds, one folder each (`content/user/my-office/`). Git ignores this folder. |
 
-Shipped worlds (`test/`, `story/` and `challenge/`) use synthetic data only. Both have the id
+Shipped worlds (`tutorial/`, `story/` and `challenge/`) use synthetic data only. Both have the id
 `preset/<name>`, so a world can move between them without breaking its link or progress, and a
 name may be used in only one of them.
 
-Bundled into `9to5.html` at build time (`test/` and `story/`):
+Bundled into `9to5.html` at build time (`tutorial/` and `story/`):
 
-| Test folder             | What it is                                                                        |
+| Tutorial folder         | What it is                                                                        |
 | ----------------------- | --------------------------------------------------------------------------------- |
 | `full-world-test/`   | "Full World Test": the synthetic world with Blueprint, Library, Manifest, GLBs and two scenarios (Alice, Bob) |
-| `test-*/` | "Test: …" worlds, each holding only what one feature needs, all of it reachable from the first morning |
+| `test-*/` | "Tutorial: …" worlds, each holding only what one feature needs, all of it reachable from the first morning |
 
-The Play and World Inspector lists filter by All, Test, Story, Challenge and User, and start on Story.
+The Play and World Inspector lists filter by All, Tutorial, Story, Challenge and User, and start on Story.
 The folder decides which one a world is under.
 
 A **world** is one folder. It holds:

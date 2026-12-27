@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { loadPackage, WorkWeekRun } from "../workweek";
 import { RunStats, scorecardRows } from "./run-stats";
 
-const DIR = "content/test/full-world-test/";
+const DIR = "content/tutorial/full-world-test/";
 
 function demoRun(): WorkWeekRun {
   const r = loadPackage(

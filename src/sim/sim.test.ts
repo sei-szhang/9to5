@@ -179,6 +179,14 @@ describe("controls", () => {
     expect(sim.entities.path.has(sim.player)).toBe(false);
   });
 
+  it("shows a turn at once, without waiting for a tick (SCR-1957)", () => {
+    const sim = newSim(arrivalSpawn("f1", "stair-a"));
+    sim.step([]);
+    sim.setPlayerFacing(1.25);
+    const { previous, current } = sim.snapshots();
+    expect([previous[0]!.facing, current[0]!.facing]).toEqual([1.25, 1.25]);
+  });
+
   it("reports 'Can't go there.' for an unreachable target", () => {
     const sim = newSim(arrivalSpawn("f1", "stair-a"));
     const street: Vec2 = [-40, -40]; // far outside the building

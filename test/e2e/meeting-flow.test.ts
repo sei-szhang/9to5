@@ -2,16 +2,17 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadPackage, type World } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
+import { paying } from "../helpers/paying";
 
 // Building the demo office is slow on a busy CI runner (issue #112): allow 30 s a test.
 
 const MON = 0;
-const DIR = "content/test/test-meetings/";
+const DIR = "content/tutorial/tutorial-meetings/";
 
 function meetingsPreset(): World {
   const load = loadPackage(
     (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
-    "test-meetings.world",
+    "tutorial-meetings.world",
     {
       asset: (p) => new Uint8Array(readFileSync(DIR + p)),
       now: "2000-01-01T00:00:00.000Z",
@@ -24,7 +25,7 @@ function meetingsPreset(): World {
 
 /** A playthrough standing in the meeting room of `mon-sync` (9:10) at `minute`. */
 function inRoom(minute: number): Playtest {
-  const g = new Playtest(meetingsPreset(), { seed: 1 });
+  const g = new Playtest(paying(meetingsPreset()), { seed: 1 });
   const m = g.run.meeting("mon-sync");
   if (!m) throw new Error("no mon-sync");
   g.skipTo(MON, Math.min(minute, 9 * 60 + 2));
@@ -109,7 +110,7 @@ describe("Joining a meeting (round 3 items 28 and 29, #104, #105)", () => {
   });
 
   it("runs a minigame in the pop-up huddle", () => {
-    const g = new Playtest(meetingsPreset(), { seed: 1 });
+    const g = new Playtest(paying(meetingsPreset()), { seed: 1 });
     const m = g.run.meeting("mon-huddle");
     if (!m) throw new Error("no huddle");
     g.skipTo(MON, 9 * 60 + 21);

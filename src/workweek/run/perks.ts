@@ -5,8 +5,10 @@ import {
   type ChallengePath,
   type DayReport,
   type ScenarioRules,
+  withoutEp,
 } from "../objectives";
 import { minutesOf } from "../time";
+import { WEEKDAYS } from "../types";
 import { type PerkId } from "../perks";
 import { meetingStatus } from "../meetings";
 import { RunMeetings } from "./meetings";
@@ -36,14 +38,38 @@ export abstract class RunPerks extends RunMeetings {
         lowestReputation: (d) =>
           Math.min(this.lowReputation.get(d) ?? this.reputation, this.reputation),
         helpOn: (d) => this.helpByDay.get(d) ?? 0,
+        collected: this.picked.size,
+        gamesOn: (d) => this.gamesWon(d),
         reputationRange: this.files.rules.reputation,
         minimumReputation: this.minReputation,
       },
       day,
     );
-    if (report && this.cheats.has("win")) return { ...report, passed: true };
+    if (!report) return undefined;
+    // Where the run pays no EP, a bonus goal names none.
+    return this.judged(
+      day,
+      this.earnsEp ? report : { ...report, bonus: report.bonus.map(withoutEp) },
+    );
+  }
+
+  /** A day's report after what overrides its goals: a tester code, or a lost run. */
+  private judged(day: number, report: DayReport): DayReport {
+    if (this.cheats.has("win")) return { ...report, passed: true };
     // The day Reputation fell below the minimum is not passed, whatever its goals say (SCR-1450).
-    return report && this.lost && day === this.today().day ? { ...report, passed: false } : report;
+    return this.lost && day === this.today().day ? { ...report, passed: false } : report;
+  }
+
+  /** Games of objects finished on a 0-based weekday; practice does not count. */
+  private gamesWon(day: number): number {
+    const weekday = WEEKDAYS[day] ?? "fri";
+    return [...this.objectGames.values()].filter(
+      (a) =>
+        a.status === "completed" &&
+        a.outcome !== "failed" &&
+        a.id.startsWith("object:") &&
+        a.id.endsWith(`:${weekday}`),
+    ).length;
   }
 
   /**
@@ -56,7 +82,7 @@ export abstract class RunPerks extends RunMeetings {
     report.bonus.forEach((b, i) => {
       const source = `bonus:${String(day)}:${String(i)}`;
       if (!b.met || this.earnings.some((e) => e.source === source)) return;
-      this.earnings.push({ day, ep: b.ep ?? 0, pp: 0, source });
+      this.earn({ day, ep: b.ep ?? 0, pp: 0, source });
     });
     this.changed();
     return report;

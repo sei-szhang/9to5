@@ -122,7 +122,7 @@ ends above the clock bar at the latest. Its height follows its content up to tha
 scrolls inside. A day popup that scrolls keeps its button in view.
 
 Stat bars are a thin gray track with a colored marker. Social capital colors: skill `#3B82C4`,
-vibe `#E07A3F`, power `#B5418A`, rules `#4E9A5B`. Chat line colors: you
+vibe `#E07A3F`, power `#B5418A`, rules `#C7A008`. Chat line colors: you
 `#ffe08a`, NPC `#bfe6ff`, system `#ff9fb0` italic; Notifications blue, Updates green.
 
 ![Start menu](ui/start-menu.jpg)
@@ -168,7 +168,8 @@ master's; "Auto" follows the master. Dialogs, menus and minigames follow the mas
 two blocks are held to what fits side by side.
 
 Notices start in the bottom right corner, level with the Menu button, and stack upward. Where the
-clock bar and the auto play or hint banner leave too little of that corner, they stand above them.
+clock bar, the auto play or hint banner and the interaction panel leave too little of that corner,
+they stand above them.
 
 At ≤ 640 px wide or ≤ 480 px high: one closer set of text sizes (about 11 px at the smallest, small
 headings), tight padding, small character and minimap, camera buttons in one row (two only when wider than the minimap), unlabeled social
@@ -206,6 +207,6 @@ A white clock face with two hands on a rounded purple square.
 | Colors | purple `#6e44a6` (the light accent), white `#ffffff`; the same in both themes |
 | Smallest size | 16 px |
 | Backgrounds | light or dark; keep it whole, in these colors, with space of a quarter of its width around it |
-| Used | main menu (left of the wordmark, as tall as the letters), browser tab, phone home screen, About, README, the computer desktop of test worlds and of any world without its own picture |
+| Used | main menu (left of the wordmark, as tall as the letters), browser tab, phone home screen, About, README, the computer desktop of tutorial worlds and of any world without its own picture |
 
 A world's company logo (such as the Topple & Co. one) belongs to its story and is not this logo.

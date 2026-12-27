@@ -107,6 +107,10 @@ added. The results show earned, already banked and added. EP is spent on [perks]
 perks are on, the pool (spent and unspent together) holds at most the price of every offered perk;
 EP past that counts in the run but is not banked, and the day's results say the pool is full.
 
+**EP is paid only where perks are enabled with it** (the Perks element's `enabled`). Elsewhere no
+task, talk, discovery or goal pays any, and no EP is shown or banked: the HUD, rewards, notices and
+results name PP alone, and the Play list shows "–". PP does not change.
+
 ### Completion
 
 **Completion** shows how much of the PP there is has been earned. A scenario's **max** is every PP
@@ -127,7 +131,10 @@ gained above the start is slack, so 100 % does not ask for every last point.
 ### Perks
 
 A scenario's Perks element (doc 04) turns perks on and lists them. A perk is enabled with banked EP
-for the whole world (disabling it returns the full EP), and equipped one per tier, all on the
+for the whole world (disabling it returns the full EP), once every listed perk of an earlier tier in
+its theme is enabled; disabling one also disables the later ones that need it. While **+** is off it
+says why: "Not enough EP.", "Requires enabling of perks in earlier tiers.", or both, a line each.
+Perks are equipped one per tier, all on the
 Customize screen (doc 06); a run uses what was equipped when it started. The character sheet's
 **Perks** tab shows the tree with the run's perks bordered. Finishing Friday banks a bonus, 20 % of
 the run's EP unless the world says otherwise, counted only above the scenario's best bonus. With
@@ -153,11 +160,11 @@ perks off, a run has all of the listed perks or none, as the world says; none is
 | Focus | Mastermind (`better-hints`) | 3 | A hint on a quiz, Sudoku or minigame finishes it with a perfect score and shows the result |
 | People | First Impression | 1 | Starting Reputation +20 |
 | People | Social Butterfly (`projecting-voice`) | 1 | Social capital never drops: a loss counts as 0 |
-| People | People Greeter | 1 | The Directory lists everyone; **Walk there** walks to an NPC the player has met |
+| People | People Greeter | 1 | The Directory lists everyone; **Go here** walks to an NPC the player has met |
 | People | Thick Skin | 2 | Reputation losses are halved, rounded up |
 | People | Networker | 3 | **Teleport** in the Directory jumps to an NPC the player has met, unless a lock is in the way; four scored social questions per NPC instead of three |
 
-Default prices are 25, 50 and 100 EP for tiers 1 to 3. A replaced perk keeps its id, so world files still name it. An owned perk whose price has dropped since it was enabled gives back the difference.
+Default prices are 25, 50 and 100 EP for tiers 1 to 3. A replaced perk keeps its id, so world files still name it. An owned perk whose price has dropped since it was enabled gives back the difference, and one enabled without its earlier tiers is given back.
 
 **Teleports** are used from the map: the room with the starting computer (or its symbol) for Back to
 work or, on that floor, Room Hop (either one is enough; a ready one is used, Back to Work first),
@@ -165,7 +172,7 @@ another room for Room Hop, stairs or an elevator for Express Pass. Every telepor
 from the mail icon and the Directory, asks first and says how long the recharge is, with Quick
 Recharge counted. Each recharges for 4 game
 hours, shown on its **Teleport** button, and is ready again each morning. The legend marks what
-teleports. A teleport plays a short effect over the screen (none with reduced motion). A world with perks shows the Teleport and Walk there buttons without the perk
+teleports. A teleport plays a short effect over the screen (none with reduced motion). A world with perks shows the Teleport and Go here buttons without the perk
 too, disabled, with "Unlocks with perk: [perk name]"; perks that only change text or behavior add no
 hint.
 
@@ -267,6 +274,10 @@ answers still open is picked at random, and the window says so. Abandoning a qui
 work talk is over for the day with no EP and no Reputation change; a social question counts toward
 the NPC's limit and scores nothing; a meeting goes on to its next step.
 
+A finished quiz ends on the minigames' result screen (§7), after the last explanation: performance
+and the rewards. If the panel of the person who gave it is open, their line answers how it went,
+right, wrong or in part, from built-in lines.
+
 **Kept items.** A world may put things to take and keep on its objects (`keptItems`, doc 04). Using
 the object takes the item, once a run; it needs no task, carries a "!" until taken, and stays
 through the days. The Inventory lists it under **Carrying now** beside task items, with no limit on
@@ -275,7 +286,7 @@ either, and its log says when and where it was picked up. Holding one unlocks no
 ## 5. Hints
 
 Every task panel has one hint button, a round lightbulb (data and code call it `help`), with a
-confirm dialog naming the effect and cost. It starts one cooldown shared by all tasks and the task
+confirm popup naming the effect and cost (the one auto play uses). It starts one cooldown shared by all tasks and the task
 list: the scenario's `helpCooldownHours` (1–8, default 4), ready again each morning. A recharging
 button is gray with a ring for the time left; pressing it says how long that is. With two charges
 (Two in the Tank) there are two buttons. A hint that would change nothing is off: a quiz question
@@ -310,7 +321,8 @@ as done, not solved.
 
 **Result screen.** Every game, Sudoku included, ends on the same screen: how it went (Solved,
 Partly done, Not solved), **Performance** (the quality), **PP multiplier** (the score; left out
-where the play pays no PP and in a Challenge) and **Rewards**. A game that ends while its window is
+where the play pays no PP and in a Challenge), **EP Rewards** (only where EP is paid) and **PP
+Rewards** as what it paid over the most it could ("+7 / 10"). A game that ends while its window is
 open keeps its board up for about a second, taking no input, and the result screen then takes its
 place. A game opened after it ended, and one solved by Mastermind, shows the screen at once. In its own window, **Done** under it closes the window; a meeting goes on with **Next**. Timed games wait while the hint confirm is open, and show the time left in one shared timer
 bar at the bottom of the game, the seconds written inside it. Meeting Memory deals nothing until
@@ -406,7 +418,8 @@ with its EP) and **Practice**.
   lettered answers, each with a Reputation **reward** and **penalty** and their percent chances
   (summing to 100), shown before choosing. A prompt's `insight` (doc 04) adds a fourth answer once
   the player has looked at the picture it names; what they have seen is kept in save points. One seeded roll applies one. The conversation pays its
-  EP, shows a follow-up line and may unlock (§6). Each answer shows the stakes as one bar split by
+  EP, shows a follow-up line and may unlock (§6). Closing it sounds the points cue, or the
+  `minigame-miss` cue when Reputation was at stake and the answer backfired. Each answer shows the stakes as one bar split by
   chance: gain at the left ("▲"), loss at the right ("▼", striped part).
 - **Starting from the panel:** while a quiz or minigame task this NPC gave is active, their
   panel lists it with **Start now**, which opens the game, or asks the quiz right there. A placed task says where to go instead. A repeatable minigame offered there says **Play** and opens at once.
@@ -430,15 +443,20 @@ with its EP) and **Practice**.
   award moves each by −10…+10. There are two sources, counted apart.
   - **Get to know**, with or without an LLM: at most 3 per NPC per run, shown as
     gold circles under the NPC's portrait. It asks a three-answer timed question (§4), and the button goes once
-    the last is used. Under each answer a strip in the four colors shows its chance of landing on
-    each. The colors of the NPC's type together get 70 % from a good answer, 46 % from an okay one
-    and 19 % from a poor one (the answer's `result`; by chance on the run seed when the answers
-    name none), moved by up to 5 points per answer; the other colors share the rest. A neutral
-    type has 25 % each. A hint, before answering, moves 15 points to the NPC's colors on all three
-    (off for a neutral type). On a pick, a slider bounces along that strip, slows and stops within
-    1.8 s, with reduced motion too, since the bounce is how the roll is shown. The strip carries no
-    words or numbers (a screen reader hears them). Only the color it stops on gains, 3 to 8; then the gain
-    and the NPC's reply show, and the award counts.
+    Under each answer, always on a line of its
+    own, a strip in the four colors shows its chance of landing on each, and beside it the number at
+    stake: a green **+n** or a red **−n**. The colors of the NPC's type together get 70 % from a
+    good answer, 46 % from an okay one and 19 % from a poor one (the answer's `result`; by chance
+    on the run seed when the answers name none), moved by up to 5 points per answer; the other
+    colors share the rest. A neutral type has 25 % each. Each answer's number is drawn apart, a
+    whole number from −10 to +10 but never 0, on the run seed: how good the answer is has no part
+    in it, and all three may be losses. A legend of square color dots with the four names sits
+    between the answers and the hint button. A hint, before answering, turns the biggest loss into
+    a gain of the same size (off when there is no loss). On a pick, a slider bounces along that
+    strip, slows and stops within 1.8 s, with reduced motion too, since the bounce is how the roll
+    is shown. Only the color it stops on moves, by the answer's number, with the sound of a right
+    answer for a gain and of a wrong one for a loss; then the change and the NPC's reply show, and
+    the award counts. With Social Butterfly a loss shows as 0.
   - **AI chat**, with an LLM: one scored chat per NPC per day. A second call scores the
     player's last message as that NPC would and must return exactly four integers in JSON;
     repeats (word overlap ≥ 0.6) are not scored. An all-positive score has its smallest axis set to
@@ -519,6 +537,9 @@ and after closing a minigame midway. The lines come from the characters file
   with the reason if locked).
 - **Join** from inside the room while starting; a dialog offers it, "Not now" puts the player
   outside and walking in asks again. No late joining, no penalty for missing.
+- **Briefing:** a meeting may give words for any of its steps (`briefing`, doc 04). At that step
+  whoever sent the meeting (the email's sender or the NPC who offered it) says them, with their
+  portrait where they are an NPC: under a task's title and description, or above a question.
 - The meeting dialog cannot be closed, only **Abandon** (confirmed; keeps what was earned; no
   rejoin). It shows opening lines, then the tasks and reputation questions one at a time, each
   paying at once. Then the clock jumps to the scheduled end and the player stands outside the door.

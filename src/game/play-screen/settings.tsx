@@ -82,7 +82,7 @@ function ExitAsk(p: {
   if (!p.overlays.exitOpen) return null;
   return (
     <ExitDialog
-      ep={p.run?.ep ?? 0}
+      ep={p.run?.earnsEp === true ? p.run.ep : undefined}
       pp={p.run?.pp ?? 0}
       onExit={p.onExit}
       onStay={() => {
@@ -218,6 +218,7 @@ export const CONTROLS: readonly (readonly [string, string])[] = [
   ["WASD or arrows", "Move"],
   ["Q / E", "Sidestep (first person)"],
   ["Click or tap", "Walk or use"],
+  ["F", "Interact"],
   ["Right-drag or touch drag", "Turn view"],
   ["Wheel or pinch", "Zoom"],
   ["Joystick", "Move (first person)"],

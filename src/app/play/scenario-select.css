@@ -156,6 +156,31 @@
   height: 44px;
   font-size: 1.5rem;
 }
+.scenarios__title {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.scenarios__scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  background: var(--scrim);
+}
+.scenarios__about {
+  box-sizing: border-box;
+  width: min(30rem, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-overlay);
+}
 /* The Start button stays in view while a long description scrolls. */
 .scenarios__actions {
   position: sticky;

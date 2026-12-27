@@ -1,0 +1,15 @@
+{
+  "format": "9to5-schedule-bank",
+  "version": 1,
+  "simplename": "Events",
+  "id": "tutorial-task-places-schedule-bank",
+  "emails": [
+    {
+      "id": "welcome",
+      "sender": "Office coordinator",
+      "subject": "Three jobs, three places",
+      "body": "The copier is by your desk, the shelf next to it and the plan on the other desk."
+    }
+  ],
+  "meetings": []
+}

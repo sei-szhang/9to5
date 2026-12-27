@@ -3,14 +3,15 @@ import { describe, expect, it } from "vitest";
 import { loadPackage, type World } from "../../src/workweek";
 import { demoWorld } from "../helpers/demo-world";
 import { Playtest } from "../helpers/playtest";
+import { paying } from "../helpers/paying";
 
-const DIR = "content/test/test-fetch-tasks/";
+const DIR = "content/tutorial/tutorial-fetch-tasks/";
 const PICKUP = "west-parcel";
 
 function world(): World {
   const load = loadPackage(
     (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
-    "test-fetch-tasks.world",
+    "tutorial-fetch-tasks.world",
     {
       asset: (p) => new Uint8Array(readFileSync(DIR + p)),
       now: "2000-01-01T00:00:00.000Z",
@@ -51,7 +52,7 @@ describe("Fetch tasks", () => {
   });
 
   it("accept, pick up, carry and turn in to the recipient: reward paid, item gone", () => {
-    const g = new Playtest(s);
+    const g = new Playtest(paying(s));
     const id = acceptParcel(g);
     expect(g.pickUp(PICKUP)).toBeUndefined(); // out of reach from Devon
     expect(g.walkToPickup(PICKUP)).toBe(true);

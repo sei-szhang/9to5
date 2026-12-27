@@ -205,13 +205,34 @@ a.ui-button {
 }
 
 /* ---------- Play lobby ---------- */
-.play-lobby {
+/* Play and the World Inspector lay out their lists alike, so the two tables are level (SCR-1956). */
+.world-list {
   display: grid;
+  align-content: start;
   gap: var(--space-4);
 }
+.world-list > .play-lobby__filters {
+  align-content: center;
+  min-height: 3.25rem;
+}
+@media (max-width: 40rem) {
+  /* Room for the column switch, which Play wraps onto a line of its own. */
+  .world-list > .play-lobby__filters {
+    align-content: flex-start;
+    min-height: 5.875rem;
+  }
+}
 /* The whole width, so Random play ends up at the far right. */
-.play-lobby > .scn-actions {
+.world-list > .scn-actions {
   max-width: none;
+}
+
+/* The Settings screen's Save stays above the version bar while the page scrolls (SCR-1952). */
+.screen--narrow > .form-actions {
+  position: sticky;
+  bottom: 2rem;
+  padding-bottom: var(--space-3);
+  background: var(--color-paper);
 }
 
 .form-actions[hidden] {

@@ -2,6 +2,8 @@
 
 - **Status:** Ep. 1 approved by the human on 2026-12-22 and built as `content/story/topple-and-co/`.
   [Ep. 2](#ep-2-return-to-sender) was approved on 2026-12-23 and is built.
+  A [plan for three easy scenarios](#plan-three-easy-scenarios-not-built) was approved on 2026-12-27 and
+  is **not built**.
 - **Author shown in the game:** Claude.
 - **For:** new players. Difficulty Easy.
 
@@ -578,6 +580,57 @@ recall is pinned on you.
 
 Perfect play misses only Milo’s Wednesday, about one week in eight. A day can be retried, so every
 character can win every day. Weeks with perks were not measured.
+
+## Plan: three easy scenarios (not built)
+
+Approved by the human on 2026-12-27 as part of the [story worlds](story-worlds.md) (set: E E E). Ep. 1
+stays as built. Ep. 2 drops from Hard to Easy. Ep. 3 is new. Building and people stay as built. The
+rest of this file describes the world as it is today.
+
+### Ep. 2: Return to Sender, retuned to Easy
+
+Story, tasks, meetings, endings and multipliers stay. These change:
+
+- **Difficulty** `easy`. Every minigame and quiz task becomes Easy, the objects that play games too.
+- **No minimum Reputation.** Start at Reputation 40 (from 25). Social starts stay.
+- **Help** every 4 hours (from 5).
+- **Daily goals** (starting values, tune with `npm run difficulty` to the Easy targets):
+
+| Day       | To pass the day                                                         | Bonus            |
+| --------- | ----------------------------------------------------------------------- | ---------------- |
+| Monday    | 30 PP                                                                   | 70 PP            |
+| Tuesday   | Finish “Whose stitch?” and earn 40 PP                                   | 75 PP            |
+| Wednesday | 30 PP                                                                   | the ledger       |
+| Thursday  | Two of six: 40 PP, Reputation 45, Vibe 10, Skill -10, Power 28, Rules 8 | the card for Ada |
+| Friday    | The party plan, Ada’s penguin, both steps on stage and 35 PP            | Reputation 50    |
+
+### Ep. 3: The Secret Send-off (new, Easy)
+
+Winifred retires on Friday and must not find out. Gather memories and hide decorations in plain sight.
+
+- **Role:** Party Planner. **Opens** after “Return to Sender” is passed (`requires`).
+- **Start:** Reputation 45, no minimum Reputation, Help every 4 hours.
+
+| Day                    | Main tasks                                                                                                                                                          | Meeting                                      | Optional                                                                                                                                                                                                                                                                             | Opens | To pass the day                                 |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----- | ----------------------------------------------- |
+| **Mon: The secret**    | Hear the plan from Bea (talk, Bea)<br>The guest list at reception (fetch)<br>What does she love? (quiz)<br>Sort the replies (Inbox Sort)                            |                                              | Ask Gus to keep quiet (talk, Gus)<br>A banner from the stockroom (fetch)<br>Find the 1962 photo (fetch, Dot) [The Memory Book]<br>Write the invitations (Spot the Typo, Rosa) [Old Friends]                                                                                          |       | 10 PP; bonus 22 PP                              |
+| **Tue: Memories**      | Collect Otto's first stitch (fetch, Otto)<br>Dot's old photos (Meeting Memory, Dot)<br>Dates from the ledger (quiz, Felix)<br>Note from Rosa's letters (talk, Rosa) | Planning huddle, 11:00, Kitchen, Bea invites | Bunting disguised as stock (fetch)<br>Fetch the tins (fetch) [The Big Cake]<br>Agree the code word (talk, Nell) [Secret Signals]                                                                                                                                                     |       | 14 PP; bonus 32 PP                              |
+| **Wed: Plain sight**   | Hide the banner (fetch, Ines)<br>Fold it into the launch plan (Calendar Tetris)<br>A cover story (talk, Marcus)<br>Count the chairs (Spreadsheet Sum)               |                                              | Test the confetti (talk, Hana)<br>Fix the party lights (Cable Connect)<br>Sort the pages (Inbox Sort) [The Memory Book]<br>Wind the penguins (Cable Connect, Otto) [The Toy Parade]<br>Count the answers (Spreadsheet Sum) [Old Friends]<br>Gather the stories (talk) [The Speech]   |       | 10 PP; bonus 24 PP                              |
+| **Thu: Almost caught** | Steer Winifred away (talk, Winifred)<br>Move the cake (fetch, Sol)<br>Proof the memory book (Spot the Typo)<br>Who saw what (quiz)                                  | Last huddle, 14:00, Toy Box, Nell invites    | Stamp the invitations (Stapler Timing)<br>Order the tea (Coffee Run) [The Big Cake]<br>Line them up (Calendar Tetris) [The Toy Parade]<br>Watch the stairs (Meeting Memory) [Secret Signals]<br>Cut it short (Spot the Typo) [The Speech]                                            |       | 14 PP; bonus 32 PP                              |
+| **Fri: The send-off**  | Carry the cake to the terrace (fetch, Bea)<br>Set the chairs (Calendar Tetris)<br>Hand over the book (fetch)<br>Her favorite story (quiz)                           | The send-off, 15:00, Terrace, Nell invites   | Raise a toast (talk)<br>Bind it (talk) [The Memory Book]<br>Taste it (talk) [The Big Cake]<br>Rehearse (Stapler Timing) [The Toy Parade]<br>Set their places (Calendar Tetris) [Old Friends]<br>Ring the bell (Stapler Timing) [Secret Signals]<br>Time it (Coffee Run) [The Speech] |       | 15 PP, finish “Her favorite story”; bonus 34 PP |
+
+**Paths** (each an epic of three steps; the marker in the table says which): The Memory Book, with Dot; The Big Cake, with Bea; The Toy Parade, with Otto; Old Friends, with Rosa; Secret Signals, with Nell; The Speech, with Marcus.
+
+**The choice and the endings.** On Thursday you choose her present.
+
+| Headline                | When                  | EP / PP multiplier |
+| ----------------------- | --------------------- | ------------------ |
+| The Book of Falls       | chose the memory book | 1.2 / 1.0          |
+| A Parade on the Terrace | chose the toy parade  | 1.0 / 1.2          |
+| She Knew All Along      | missed the meeting    | 1.0 / 1.0          |
+
+Music: the tracks Topple already uses. Tasks use existing minigames and Topple’s rooms (Kitchen, Toy Box,
+Terrace, stockroom and floor 3 offices). The terrace opens on Friday afternoon, as in Ep. 1.
 
 ## The ending of Ep. 1
 

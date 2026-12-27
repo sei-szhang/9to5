@@ -1,7 +1,7 @@
 import type { JSX } from "preact";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import type { Vec2 } from "../core";
-import { Button, CloseButton } from "../ui";
+import { Button, CloseButton, dismissPopover } from "../ui";
 import { isKey } from "./keybindings";
 import type { MapCommand, MapInfo } from "./map-info";
 
@@ -47,7 +47,7 @@ export function MapPopup(props: {
     const onKey = (e: KeyboardEvent): void => {
       if (!isKey(e, "cancel")) return;
       e.stopPropagation();
-      close.current();
+      if (!dismissPopover()) close.current();
     };
     window.addEventListener("keydown", onKey, true);
     return () => {

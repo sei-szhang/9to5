@@ -659,6 +659,50 @@
         ],
         "additionalProperties": false
       }
+    },
+    "keptItems": {
+      "description": "Things the player takes from an object and keeps for the rest of the run, with no task: a key, a badge. Each is listed in the inventory. Nothing is unlocked by holding one.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "key": {
+            "description": "An objectBindings key: the object it is taken from.",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "imageId": {
+            "description": "A picture in the image bank.",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "scenarios": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+            },
+            "minItems": 1,
+            "uniqueItems": true,
+            "description": "The ids of the scenarios that use this entry. Left out, every scenario of the world does."
+          }
+        },
+        "required": [
+          "id",
+          "key",
+          "label"
+        ],
+        "additionalProperties": false
+      }
     }
   },
   "required": [

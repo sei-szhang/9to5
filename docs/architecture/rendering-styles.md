@@ -1,7 +1,7 @@
 # Rendering styles
 
 The **Style** setting (Settings > Display) chooses how the world and the play screen look. It can be
-changed in the middle of a run. This is the design as built (SCR-1840 to 1844, 2026-12-26). The
+changed in the middle of a run. This is the design as built (SCR-1840 to 1844, 1890 and 1891, 2026-12-26). The
 behavior is specified in [07 §10](../spec/07-world-rendering-camera.md).
 
 ## Decisions
@@ -17,7 +17,7 @@ behavior is specified in [07 §10](../spec/07-world-rendering-camera.md).
 
 ## The styles
 
-| Style      | People                     | Surfaces and light                           | Over heads and floor markers | Font                |
+| Style      | People                     | Surfaces and light                           | Over heads and floor markers | Label font          |
 | ---------- | -------------------------- | -------------------------------------------- | ---------------------------- | ------------------- |
 | Lifelike   | Adult proportions          | Planks, carpet, tiles, plaster; warm light   | Glass tags, fine rings       | Inter               |
 | Comic      | Chunky heroes              | Cel shading, halftone, inked outlines        | Speech balloons, fat wedges  | Bangers, Comic Neue |
@@ -45,6 +45,7 @@ Styles change drawing only; the simulation does not know which one is on. All of
 | Sky, lights, tone mapping, redressing     | `scene.ts`                                                                   |
 | Post-processing                           | `ink.ts` (outlines, pencil, noir, paper), `glow.ts` (bloom), `pass.ts` picks |
 | People                                    | one `*-figure.ts` per style, shared parts in `rig.ts`                        |
+| Walk and particles                        | `gait.ts`, `effects.ts`                                                      |
 | Fonts                                     | `fonts.ts`, open-license files built into the HTML (`NOTICE.md`)             |
 | Play screen                               | a `data-style` attribute on the document while playing                       |
 
@@ -64,15 +65,25 @@ style on another. Labels are drawn after any post-processing, so words stay shar
 Related: a frame rate limit (Off, 60, 30, Auto) and tiling of repeated built-in props, so that large
 floors only draw what is near the view.
 
+## Motion, effects and portraits
+
+| Style      | Walk                                       | In the air                        | Portrait                        |
+| ---------- | ------------------------------------------ | --------------------------------- | ------------------------------- |
+| Lifelike   | Short swings with bending knees and elbows | Dust motes                        | Small head, soft shade, no line |
+| Comic      | Big bouncy swings with squash              | Dust puffs                        | Thick ink, hard shade, dots     |
+| Pixel      | Two hops in four frames                    | Square dust                       | The sprite's head and shoulders |
+| Storybook  | A floating glide                           | Sparks around and behind; flicker | Pointed hat and robe            |
+| Sketch     | Redrawn eight times a second               | Scribbled loops                   | Pencil, hatching, a second line |
+| Noir       | Long slow strides, head down               | Falling dust and smoke            | Fedora, blind light, red tie    |
+| Papercraft | The card rocks from corner to corner       | Falling scraps                    | Cut paper sheets                |
+| Cyber      | A leaning skate                            | Rising bits and a neon trail      | Neon rim and visor              |
+
+The walk is `gait.ts` (the same walk phase, played differently; nobody moves faster), particles are
+a fixed pool of 48 sprites in `effects.ts`, and portraits are `game/StyledPortrait.tsx`. Particles
+are off on Low; they and the lantern flicker are off when the device asks for reduced motion.
+
 ## Not built
 
-The approved design also described these. They are left for later.
-
-- Motion per style (stepped pixel walk, squash, floating cloaks). All styles share one walk; sprite
-  and cut-out people bob.
-- Extra effects: speed lines, sparkles, dust motes, flame flicker.
-- Portraits redrawn per style. They are only tinted to match.
-- A light and a dark interface for each style. Each has one.
 - Screen-space ambient occlusion in Lifelike. It would ignore lowered and see-through walls, so the
   shade is painted on the walls.
 

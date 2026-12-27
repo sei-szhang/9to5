@@ -254,6 +254,34 @@ describe("Test: Perks", () => {
     });
   });
 
+  it("reaches the computer with Room Hop as well as Back to Work (SCR-1910)", () => {
+    const g = withPerks("room-hop");
+    const desk = g.roomId()!;
+    const start = g.position();
+    walk(g, otherRoom(g));
+    const button = teleportButton(g, "room", desk)!;
+    expect(button).toMatchObject({ id: "teleport:room-hop", disabled: false });
+    expect(g.teleportBy(button)).toBe(true);
+    expect(g.roomId()).toBe(desk);
+    expect(g.distanceTo(start)).toBeLessThan(4);
+    expect(teleportButton(g, "room", desk)).toMatchObject({ disabled: true });
+    expect(mapLegend(["computer"], g.run).notes.computer).toBe("(Teleport)");
+
+    // With both, the other one is ready while the first recharges.
+    const both = withPerks("back-to-work", "room-hop");
+    walk(both, otherRoom(both));
+    expect(both.teleportBy(teleportButton(both, "room", desk)!)).toBe(true);
+    walk(both, otherRoom(both));
+    expect(teleportButton(both, "room", desk)).toMatchObject({
+      id: "teleport:room-hop",
+      disabled: false,
+    });
+
+    expect(teleportButton(withPerks(), "room", desk)!.why).toBe(
+      "Needs the perk Back to Work or Room Hop.",
+    );
+  });
+
   it("takes the Express Pass to the stairs or elevator of a visited floor", () => {
     const g = playing(testWorld("test-locked-floors"), "express-pass");
     const zone = g.models.get(g.floorId()).connectors[0]!;

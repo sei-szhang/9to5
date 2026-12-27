@@ -24,6 +24,8 @@ export function CharacterHud(props: {
   readonly onComputer: () => void;
   /** Back to Work from the mail icon's popup (SCR-1782). */
   readonly onTeleport: () => void;
+  /** Why the computer cannot be teleported to now; undefined when it can. */
+  readonly teleportWhy: () => string | undefined;
 }): JSX.Element {
   const { run, player } = props;
   const [, tick] = useState(0);
@@ -48,7 +50,7 @@ export function CharacterHud(props: {
         <div class="characterhud__side">
           <MailIcon
             unread={run.unread()}
-            teleport={{ why: teleportBlocked(run), go: props.onTeleport }}
+            teleport={{ why: props.teleportWhy(), go: props.onTeleport }}
             onOpen={run.hasPerk("remote-work") ? props.onComputer : undefined}
           />
           {props.below}
@@ -95,12 +97,4 @@ export function CharacterHud(props: {
       ) : null}
     </div>
   );
-}
-
-/** Why Back to Work cannot be used now; undefined when it can. */
-function teleportBlocked(run: WorkWeekRun): string | undefined {
-  if (!run.hasPerk("back-to-work"))
-    return run.perkLock("back-to-work") ?? "Needs the perk Back to Work.";
-  const wait = Math.ceil(run.teleportWait("back-to-work"));
-  return wait > 0 ? `Teleport is ready in ${String(wait)} min.` : undefined;
 }

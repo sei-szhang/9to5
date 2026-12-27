@@ -243,7 +243,7 @@ function ChatBar(props: {
         title={props.pinned ? "Unpin: fades when quiet" : "Pin: stays on screen"}
         onClick={props.onPin}
       >
-        📌
+        <PinIcon />
       </button>
       <button
         type="button"
@@ -254,6 +254,24 @@ function ChatBar(props: {
         ×
       </button>
     </div>
+  );
+}
+
+/** A pushpin in the bar's own ink, filled while the window is pinned (SCR-1900). */
+function PinIcon(): JSX.Element {
+  return (
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+      <path
+        class="chatwin__pin-head"
+        d="M5 1.5h6M6 1.5v5L3.5 9.5h9L10 6.5v-5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path d="M8 9.5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+    </svg>
   );
 }
 

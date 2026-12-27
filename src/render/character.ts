@@ -1,5 +1,6 @@
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { skin, styleId } from "./styles/current";
+import { applyStride, GAITS } from "./styles/gait";
 import { buildLifelikeFigure } from "./styles/lifelike-figure";
 import * as THREE from "three";
 import { lookParams, resolveLook, type Mood, type PersonLookInput, type StyleId } from "../core";
@@ -214,6 +215,7 @@ export class Character {
   readonly root = new THREE.Group();
   /** Everything but the accent ring; scaled by the look's height and size. */
   private readonly body = new THREE.Group();
+  private readonly style = styleId();
   private readonly figure: Figure;
   private time = 0;
 
@@ -221,7 +223,8 @@ export class Character {
   constructor(look: PersonLookInput | undefined, accentColor: string, mood?: Mood) {
     const params = lookParams(resolveLook(look));
     this.body.scale.set(params.scaleXZ, params.scaleY, params.scaleXZ);
-    this.figure = FIGURES[styleId()](params, mood);
+    this.body.userData.size = this.body.scale.clone();
+    this.figure = FIGURES[this.style](params, mood);
     this.body.add(...this.figure.parts);
     this.body.add(tapTarget());
     this.root.add(this.body);
@@ -252,14 +255,14 @@ export class Character {
     this.root.position.set(x, y, z);
     this.root.rotation.y = -facing;
     const moving = pose.state !== "idle";
-    const swing = moving ? Math.sin(pose.phase) * (pose.state === "hurry" ? 0.75 : 0.55) : 0;
-    for (const l of this.figure.limbs) l.pivot.rotation.z = swing * l.sign * (l.arm ? 0.8 : 1);
+    const gait = GAITS[this.style];
+    const phase = pose.phase * gait.cadence;
+    const stride = moving ? gait.stride(phase, pose.state === "hurry", this.time) : undefined;
+    applyStride(this.figure, this.body, stride, phase);
     const breathe = 1 + Math.sin(this.time * 2 * Math.PI * 0.25) * 0.015;
     const torso = this.figure.torso;
     torso.scale.set(1, moving ? 1 : breathe, 1);
-    // The torso's origin is at the hips, where its rest height is.
-    torso.position.y =
-      (torso.userData.restY as number) + (moving ? Math.abs(Math.cos(pose.phase)) * 0.03 : 0);
+    torso.position.y = torso.userData.restY as number;
   }
 
   /** Frees GPU resources. */

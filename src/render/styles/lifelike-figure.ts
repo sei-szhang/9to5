@@ -131,27 +131,40 @@ function headMesh(look: LookParams, material: THREE.Material, mood: Mood | undef
   return head;
 }
 
-function buildArm(look: LookParams): Pieces {
-  const pieces = new Pieces();
-  const sleeve = SLEEVE[look.top];
-  const part = (length: number, radius: number, y: number, color: string): void => {
-    pieces.add(capsule(radius, length), color, { at: [0, y, 0] });
-  };
-  part(0.22, 0.048, -0.15, sleeve > 0 ? look.clothingColor : look.skinColor);
-  part(0.22, 0.038, -0.45, sleeve > 0.5 ? look.clothingColor : look.skinColor);
-  pieces.add(ball(0.043, 1), look.skinColor, { at: [0.01, -0.64, 0], scale: [0.7, 1.35, 1] });
-  return pieces;
+/** Heights of the knee and elbow below the hip and shoulder. */
+const KNEE = -0.44;
+const ELBOW = -0.3;
+
+/** A limb in two parts, the lower one hinged at the knee or elbow. */
+interface Jointed {
+  readonly upper: Pieces;
+  readonly lower: Pieces;
 }
 
-function buildLeg(look: LookParams): Pieces {
-  const pieces = new Pieces();
+function buildArm(look: LookParams): Jointed {
+  const upper = new Pieces();
+  const lower = new Pieces();
+  const sleeve = SLEEVE[look.top];
+  upper.add(capsule(0.048, 0.22), sleeve > 0 ? look.clothingColor : look.skinColor, {
+    at: [0, -0.15, 0],
+  });
+  lower.add(capsule(0.038, 0.22), sleeve > 0.5 ? look.clothingColor : look.skinColor, {
+    at: [0, -0.45, 0],
+  });
+  lower.add(ball(0.043, 1), look.skinColor, { at: [0.01, -0.64, 0], scale: [0.7, 1.35, 1] });
+  return { upper, lower };
+}
+
+function buildLeg(look: LookParams): Jointed {
+  const above = new Pieces();
+  const below = new Pieces();
   const bare = skirtOf(look) !== undefined;
   const upper = bare ? look.skinColor : look.bottomColor;
   const lower = bare || look.bottom === "shorts" ? look.skinColor : look.bottomColor;
-  pieces.add(capsule(0.073, 0.34), upper, { at: [0, -0.22, 0] });
-  pieces.add(capsule(0.054, 0.36), lower, { at: [0, -0.62, 0] });
-  pieces.add(capsule(0.052, 0.13), SHOE, { at: [0.05, -0.855, 0], turn: [0, 0, Math.PI / 2] });
-  return pieces;
+  above.add(capsule(0.073, 0.34), upper, { at: [0, -0.22, 0] });
+  below.add(capsule(0.054, 0.36), lower, { at: [0, -0.62, 0] });
+  below.add(capsule(0.052, 0.13), SHOE, { at: [0.05, -0.855, 0], turn: [0, 0, Math.PI / 2] });
+  return { upper: above, lower: below };
 }
 
 /** Builds the meshes of one look. They share one material. */
@@ -165,8 +178,16 @@ export function buildLifelikeFigure(look: LookParams, mood?: Mood): Figure {
       const pivot = new THREE.Group();
       pivot.position.set(0, arm ? SHOULDER_Y : HIP_Y, side * (arm ? SHOULDER_Z : LEG_Z));
       if (arm) pivot.rotation.x = -side * 0.07;
-      pivot.add((arm ? buildArm(look) : buildLeg(look)).mesh(material, arm ? "arm" : "leg"));
-      limbs.push({ pivot, sign: arm ? -side : side, arm });
+      const name = arm ? "arm" : "leg";
+      const { upper, lower } = arm ? buildArm(look) : buildLeg(look);
+      const bend = arm ? ELBOW : KNEE;
+      const joint = new THREE.Group();
+      joint.position.y = bend;
+      const shin = lower.mesh(material, name);
+      shin.position.y = -bend;
+      joint.add(shin);
+      pivot.add(upper.mesh(material, name), joint);
+      limbs.push({ pivot, joint, sign: arm ? -side : side, arm });
     }
   }
   let shown = mood;

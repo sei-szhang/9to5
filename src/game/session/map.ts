@@ -1,3 +1,4 @@
+import { computerTeleport, type ComputerTeleport } from "../computer-teleport";
 import { restoreWorld, treasureMarkers, useTeleportCommand } from "../perks-in-play";
 import { type MapMarker } from "../discovery";
 import {
@@ -130,11 +131,19 @@ export abstract class SessionMap extends SessionDay {
     this.facePoint(npc.position);
   }
 
-  /** Back to Work from the mail icon: jumps to the day's start, by the computer (SCR-1782). */
+  /** How the computer can be teleported to from where the player is (SCR-1910). */
+  computerTeleport(): ComputerTeleport | undefined {
+    const perks = this.options.perks;
+    return perks && computerTeleport(perks, this.sim.model.floorId === this.spawn.floorId);
+  }
+
+  /** From the mail icon: jumps to the day's start, by the computer (SCR-1782). */
   teleportToComputer(): void {
+    const teleport = this.computerTeleport()?.perk;
+    if (!teleport) return;
     this.options.onManual?.();
     const to = useTeleportCommand(
-      { teleport: "back-to-work", floorId: this.spawn.floorId, target: this.spawn.position },
+      { teleport, floorId: this.spawn.floorId, target: this.spawn.position },
       {
         perks: this.options.perks,
         models: this.models,

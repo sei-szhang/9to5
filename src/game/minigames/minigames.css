@@ -969,3 +969,10 @@
     --mg-fit: calc(100cqh - 5rem);
   }
 }
+
+/* The way out of an end screen (SCR-1901). */
+.mg__done {
+  display: flex;
+  justify-content: center;
+  margin: var(--space-3) 0 0;
+}

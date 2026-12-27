@@ -160,7 +160,10 @@ perks off, a run has all of the listed perks or none, as the world says; none is
 Default prices are 25, 50 and 100 EP for tiers 1 to 3. A replaced perk keeps its id, so world files still name it. An owned perk whose price has dropped since it was enabled gives back the difference.
 
 **Teleports** are used from the map: the room with the starting computer (or its symbol) for Back to
-work, another room for Room Hop, stairs or an elevator for Express Pass. Each recharges for 4 game
+work or, on that floor, Room Hop (either one is enough; a ready one is used, Back to Work first),
+another room for Room Hop, stairs or an elevator for Express Pass. Every teleport by a perk, also
+from the mail icon and the Directory, asks first and says how long the recharge is, with Quick
+Recharge counted. Each recharges for 4 game
 hours, shown on its **Teleport** button, and is ready again each morning. The legend marks what
 teleports. A teleport plays a short effect over the screen (none with reduced motion). A world with perks shows the Teleport and Walk there buttons without the perk
 too, disabled, with "Unlocks with perk: [perk name]"; perks that only change text or behavior add no
@@ -198,7 +201,7 @@ press (an offer to take or play, an unanswered invitation) has a **"!"** beside 
 
 A mail icon (a computer with Remote Work) sits left of the player's character, over the button that
 hides the tracker, with a dot while mail is unread. It opens a small popup with the unread count and
-**Teleport to computer** (the Back to Work perk, grayed with the reason without it). Mail is read at
+**Teleport to computer** (the Back to Work perk, or Room Hop on the computer's floor; grayed with the reason without them). Mail is read at
 the start computer; with Remote Work the icon opens the computer directly.
 
 ## 4. Tasks
@@ -248,6 +251,9 @@ setting; a long one scrolls inside the panel. A quiz, question or game started f
 in a window above it, and the panel shrinks to a strip with the picture, the line and
 **Abandon**; closing that window brings the panel back. On a screen 30rem high or lower a
 full-height game hides the strip and keeps **Abandon** in its own window.
+The task list on screen stays up above the panel. A task on offer shows its name and what it pays
+(EP, PP range, unlocks); its other facts are in the Inbox and the task list. All choices look
+alike.
 
 **Timed questions.** A quiz question, a work talk, a social question and a meeting's reputation
 question each sit behind a **Start** button, wherever they are offered, and open in a window of their
@@ -260,6 +266,11 @@ else 10 s plus 0.4 s a word of question and answers, held within 15–60 s. When
 answers still open is picked at random, and the window says so. Abandoning a quiz ends the task; a
 work talk is over for the day with no EP and no Reputation change; a social question counts toward
 the NPC's limit and scores nothing; a meeting goes on to its next step.
+
+**Kept items.** A world may put things to take and keep on its objects (`keptItems`, doc 04). Using
+the object takes the item, once a run; it needs no task, carries a "!" until taken, and stays
+through the days. The Inventory lists it under **Carrying now** beside task items, with no limit on
+either, and its log says when and where it was picked up. Holding one unlocks nothing yet.
 
 ## 5. Hints
 
@@ -301,7 +312,7 @@ as done, not solved.
 Partly done, Not solved), **Performance** (the quality), **PP multiplier** (the score; left out
 where the play pays no PP and in a Challenge) and **Rewards**. A game that ends while its window is
 open keeps its board up for about a second, taking no input, and the result screen then takes its
-place. A game opened after it ended, and one solved by Mastermind, shows the screen at once. Timed games wait while the hint confirm is open, and show the time left in one shared timer
+place. A game opened after it ended, and one solved by Mastermind, shows the screen at once. In its own window, **Done** under it closes the window; a meeting goes on with **Next**. Timed games wait while the hint confirm is open, and show the time left in one shared timer
 bar at the bottom of the game, the seconds written inside it. Meeting Memory deals nothing until
 **Start**, on every level.
 
@@ -423,7 +434,8 @@ with its EP) and **Practice**.
     name none), moved by up to 5 points per answer; the other colors share the rest. A neutral
     type has 25 % each. A hint, before answering, moves 15 points to the NPC's colors on all three
     (off for a neutral type). On a pick, a slider bounces along that strip, slows and stops within
-    1.8 s (at once with reduced motion). Only the color it stops on gains, 3 to 8; then the gain
+    1.8 s, with reduced motion too, since the bounce is how the roll is shown. The strip carries no
+    words or numbers (a screen reader hears them). Only the color it stops on gains, 3 to 8; then the gain
     and the NPC's reply show, and the award counts.
   - **AI chat**, with an LLM: one scored chat per NPC per day. A second call scores the
     player's last message as that NPC would and must return exactly four integers in JSON;

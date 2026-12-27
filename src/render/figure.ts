@@ -70,6 +70,8 @@ export interface Limb {
   readonly pivot: THREE.Group;
   readonly sign: number;
   readonly arm: boolean;
+  /** The knee or elbow, where the figure has one. */
+  readonly joint?: THREE.Object3D;
 }
 
 /** A built figure: `torso` breathes and bobs, the limbs swing. */

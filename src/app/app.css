@@ -393,7 +393,8 @@ a.ui-button {
 @media (max-width: 40rem), (max-height: 30rem), (hover: none) and (pointer: coarse) {
   .mini-player {
     position: static;
-    align-self: flex-end;
+    align-self: center;
+    transform: none;
   }
   .app:has(.mini-player) .app-main {
     padding-bottom: 0;
@@ -414,7 +415,8 @@ a.ui-button {
 @media (max-height: 36rem) {
   .app:has(.lobby) .mini-player {
     position: static;
-    align-self: flex-end;
+    align-self: center;
+    transform: none;
   }
   .app:has(.mini-player):has(.lobby) .app-main {
     padding-bottom: 0;

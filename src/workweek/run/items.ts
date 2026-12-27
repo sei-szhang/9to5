@@ -1,4 +1,4 @@
-import { type TaskDefinition } from "../types";
+import { type KeptItem, type TaskDefinition } from "../types";
 import { deadlineMinute, formatClock, minutesOf, weekMinute } from "../time";
 import { objectiveDay } from "../objectives";
 import { endingOf, type Ending } from "../endings";
@@ -100,10 +100,12 @@ export abstract class RunItems extends RunHelp {
    */
   useObject(placementId: string): {
     readonly got: readonly TaskAttempt[];
+    readonly kept: readonly KeptItem[];
     readonly task: TaskAttempt | undefined;
   } {
+    const before = this.kept.size;
     const got = this.pickUp(placementId);
-    return { got, task: this.tasksAt(placementId)[0] };
+    return { got, kept: this.keptItems().slice(before), task: this.tasksAt(placementId)[0] };
   }
 
   // --- Leaving work early (SCR-571) ---
@@ -170,11 +172,41 @@ export abstract class RunItems extends RunHelp {
     });
   }
 
+  // --- Kept items (SCR-1913) ---
+
+  /** The kept items the player holds, in the order taken. */
+  keptItems(): KeptItem[] {
+    const all = this.files.setup.keptItems ?? [];
+    return [...this.kept].flatMap((id) => all.filter((i) => i.id === id));
+  }
+
+  /** The kept items still lying somewhere, each with the placement it is taken from. */
+  keptLying(): { readonly item: KeptItem; readonly placementId: string }[] {
+    const { objectBindings, keptItems = [] } = this.files.setup;
+    return keptItems.flatMap((item) =>
+      this.kept.has(item.id)
+        ? []
+        : objectBindings
+            .filter((b) => b.key === item.key)
+            .map((b) => ({ item, placementId: b.placementId })),
+    );
+  }
+
+  /** Takes every kept item lying at placement `placementId`. */
+  private takeKept(placementId: string): KeptItem[] {
+    const got = this.keptLying().filter((k) => k.placementId === placementId);
+    for (const { item } of got) {
+      this.kept.add(item.id);
+      this.log("picked-up", item.label, item.imageId);
+    }
+    return got.map((k) => k.item);
+  }
+
   // --- Fetch tasks (SCR-190) ---
 
   /** Placement ids of the pickups some task of the world names (objects bound to a fetch). */
   pickupIds(): Set<string> {
-    const keys = new Set<string>();
+    const keys = new Set((this.files.setup.keptItems ?? []).map((i) => i.key));
     for (const t of this.tasks.values()) {
       if (t.activity.type === "fetch") keys.add(t.activity.pickupKey);
       else {
@@ -203,6 +235,7 @@ export abstract class RunItems extends RunHelp {
   /**
    * The player uses pickup `placementId`: every active fetch task bound to it that is not yet
    * carried now has its item in hand. Returns those attempts (none: nothing to pick up here).
+   * Kept items lying here are taken too.
    */
   pickUp(placementId: string): TaskAttempt[] {
     const got = this.waitingFor(placementId).filter((a) => this.canProgress(a));
@@ -210,9 +243,10 @@ export abstract class RunItems extends RunHelp {
       a.carrying = true;
       this.logItem("picked-up", a);
     }
-    if (got.length > 0) {
+    const kept = this.takeKept(placementId);
+    if (got.length > 0 || kept.length > 0) {
       this.changed();
-      for (const fn of this.pickedListeners) fn(got);
+      for (const fn of this.pickedListeners) fn(got, kept);
     }
     return got;
   }
@@ -269,12 +303,22 @@ export abstract class RunItems extends RunHelp {
   }
 
   private logItem(action: InventoryEntry["action"], a: TaskAttempt, to?: string): void {
+    this.log(action, this.itemLabel(a) ?? "item", this.itemImage(a), a.offer.task.title, to);
+  }
+
+  private log(
+    action: InventoryEntry["action"],
+    item: string,
+    imageId?: string,
+    task?: string,
+    to?: string,
+  ): void {
     this.inventory.push({
       action,
       minute: this.now,
-      item: this.itemLabel(a) ?? "item",
-      ...(this.itemImage(a) === undefined ? {} : { imageId: this.itemImage(a) }),
-      task: a.offer.task.title,
+      item,
+      ...(imageId === undefined ? {} : { imageId }),
+      ...(task === undefined ? {} : { task }),
       ...this.playerRoom,
       ...(to === undefined ? {} : { to }),
     });

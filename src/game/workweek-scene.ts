@@ -345,9 +345,10 @@ function boundFurnishings(world: World): PlacedFurnishing[] {
 /** One spot per placement an object binding names (SCR-190). */
 function pickupSpots(world: World): Spot[] {
   const { setup, taskBank } = world.files;
-  const pickups = new Set(
-    taskBank.tasks.flatMap((t) => (t.activity.type === "fetch" ? [t.activity.pickupKey] : [])),
-  );
+  const pickups = new Set([
+    ...taskBank.tasks.flatMap((t) => (t.activity.type === "fetch" ? [t.activity.pickupKey] : [])),
+    ...(setup.keptItems ?? []).map((i) => i.key),
+  ]);
   const searched = new Set(
     setup.objectBindings.filter((b) => pickups.has(b.key)).map((b) => b.placementId),
   );

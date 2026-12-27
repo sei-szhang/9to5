@@ -19,7 +19,7 @@ import { Character } from "../Character";
 import { talkStakes } from "../prompt-parts";
 import { signed } from "../words";
 import { UnlockLine } from "../WorkWeekPanels";
-import { offerChoice, offerTags } from "../WorkWeekUi";
+import { offerChoice, offerRewards } from "../WorkWeekUi";
 import { useRun } from "../ww-hooks";
 import { Dock, type DockOption } from "./Dock";
 import { ReputationBar } from "./ReputationBar";
@@ -229,7 +229,7 @@ function spoken(t: Talk, ambient: DialogueLine | undefined): string {
   return ambient ? `“${ambient.text}”` : "";
 }
 
-/** Under the line: the offer's facts, places to go, requirements and what was unlocked. */
+/** Under the line: the offered task and its rewards, places to go, requirements and what was unlocked. */
 function Details({ t }: { readonly t: Talk }): JSX.Element {
   const { run, view, npcId } = t;
   const offer = view.offer;
@@ -238,13 +238,11 @@ function Details({ t }: { readonly t: Talk }): JSX.Element {
   return (
     <>
       {offer && !run.challenge ? (
-        <p class="dock__chips" data-testid="offer-tags">
-          <span>{offer.task.title}</span>
-          {offerTags(run, offer).map((tag) => (
-            <span key={tag}>{tag}</span>
-          ))}
-          {choice && "status" in choice ? <span>{choice.status}</span> : null}
-        </p>
+        <div class="dock__task" data-testid="offer-task">
+          <strong>{offer.task.title}</strong>
+          <span>{offerRewards(run, offer)}</span>
+          {choice && "status" in choice ? <p class="ww-gatehint">{choice.status}</p> : null}
+        </div>
       ) : null}
       {view.meetingOffer ? (
         <div class="ww-cal__card" data-meeting={view.meetingOffer.meeting.id}>
@@ -255,7 +253,7 @@ function Details({ t }: { readonly t: Talk }): JSX.Element {
         const goTo = run.placeToGo(a);
         return goTo === undefined ? null : (
           <p key={a.id} class="ww-place" data-testid="accepted-task">
-            {a.offer.task.title}: this task is done {goTo}. Go there and use it (marked "?").
+            <strong>{a.offer.task.title}</strong>: go {goTo} (marked "?").
           </p>
         );
       })}

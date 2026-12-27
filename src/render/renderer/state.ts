@@ -1,3 +1,4 @@
+import type { Effects } from "../styles/effects";
 import { backgroundColor, dressSurfaces } from "../styles/scene";
 import type { FramePass } from "../styles/ink";
 import * as THREE from "three";
@@ -70,6 +71,8 @@ export abstract class RendererState {
   protected readonly sun: THREE.DirectionalLight;
   protected readonly hemi = new THREE.HemisphereLight();
   protected player = new Character({ clothingColor: "#3a4a5c" }, PALETTE.accent);
+  /** The style's particles around the player; none on Low. */
+  protected effects: Effects | undefined;
   protected playerBubble: THREE.Sprite | undefined;
   protected placedWindows: readonly WindowPlacement[] = [];
   protected coneMesh: THREE.Mesh | undefined;
@@ -210,6 +213,8 @@ export abstract class RendererState {
         (followed.current.position[1] - followed.previous.position[1]) * a;
       const facing = lerpAngle(followed.previous.facing, followed.current.facing, a);
       this.player.update(x, this.elevation, z, facing, followed.pose, frame.dt);
+      const walker = { x, y: this.elevation, z, moving: followed.pose.state !== "idle" };
+      this.effects?.tick(frame.dt, walker);
       this.playerXZ = [x, z];
       this.playerBubble?.position.set(
         x,

@@ -10,10 +10,6 @@ import { SOCIAL_AXES, SOCIAL_AXIS_INFO, type SocialAxis, type SocialOdds } from 
 export const SLIDE_MS = 1800;
 /** Full trips to the right end and back before it stops. */
 const BOUNCES = 2;
-/** From this share a segment has room for its color's name as well. */
-const NAMED_FROM = 34;
-/** And from this one for its number. */
-const NUMBERED_FROM = 9;
 
 /** Where the slider stops on the strip, in percent: inside the color landed on, by `spot` 0..1. */
 export function stopAt(odds: SocialOdds, landed: SocialAxis, spot: number): number {
@@ -33,16 +29,14 @@ export function slideAt(t: number, end: number): number {
   return along <= 100 ? along : 200 - along;
 }
 
-/** Runs the slider once to `end`, then calls `onStop`; with reduced motion it is there at once. */
+/**
+ * Runs the slider once to `end`, then calls `onStop`. It moves with reduced motion on too: the
+ * bounce is how the roll is shown (SCR-1902).
+ */
 function useSlide(end: number | undefined, onStop: (() => void) | undefined): number {
   const [at, setAt] = useState(0);
   useEffect(() => {
     if (end === undefined) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setAt(end);
-      onStop?.();
-      return;
-    }
     const start = performance.now();
     let frame = requestAnimationFrame(function step(now) {
       const t = (now - start) / SLIDE_MS;
@@ -76,10 +70,7 @@ export function SocialStrip(props: {
             key={a}
             class="ww-strip__part"
             style={{ width: `${String(odds[a])}%`, background: SOCIAL_AXIS_INFO[a].color }}
-          >
-            {odds[a] >= NAMED_FROM ? `${SOCIAL_AXIS_INFO[a].label} ` : ""}
-            {odds[a] >= NUMBERED_FROM ? `${String(odds[a])}%` : ""}
-          </span>
+          />
         ))}
       </span>
       {props.stop === undefined ? null : (

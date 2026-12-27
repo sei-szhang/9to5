@@ -157,10 +157,23 @@ export interface Setup {
   readonly objectBindings: readonly { readonly key: string; readonly placementId: string }[];
   /** Objects with a task of their own (SCR-1050). */
   readonly objectTasks?: readonly ObjectTask[];
+  /** Things to take and keep, with no task (SCR-1913). */
+  readonly keptItems?: readonly KeptItem[];
   /** Shows the desktop's picture faintly behind every minigame (SCR-1054). */
   readonly minigameLogo?: boolean;
   /** The world's own words inside minigames (SCR-1053). */
   readonly minigameText?: readonly MinigameText[];
+}
+
+/** A thing the player takes from a bound object and keeps for the rest of the run (SCR-1913). */
+export interface KeptItem {
+  readonly id: string;
+  /** An `objectBindings` key: where it is taken. */
+  readonly key: string;
+  readonly label: string;
+  /** A picture for the inventory, from the image bank. */
+  readonly imageId?: string;
+  readonly scenarios?: readonly string[];
 }
 
 /** A title and a flavor line for one game, shown above its board. */

@@ -163,11 +163,15 @@ export abstract class RunPerks extends RunMeetings {
     return Math.max(0, (this.teleportReady.get(id) ?? 0) - this.now);
   }
 
+  /** Game minutes a teleport takes to recharge with the run's perks. */
+  get teleportRecharge(): number {
+    return TELEPORT_COOLDOWN_MINUTES * (this.hasPerk("quick-recharge") ? 0.5 : 1);
+  }
+
   /** Starts a teleport's cooldown; false when the run lacks the perk or it is recharging. */
   useTeleport(id: PerkId): boolean {
     if (!this.hasPerk(id) || this.teleportWait(id) > 0) return false;
-    const share = this.hasPerk("quick-recharge") ? 0.5 : 1;
-    this.teleportReady.set(id, this.now + TELEPORT_COOLDOWN_MINUTES * share);
+    this.teleportReady.set(id, this.now + this.teleportRecharge);
     this.changed();
     return true;
   }

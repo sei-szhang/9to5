@@ -5,6 +5,7 @@ import type { AccessState, PerkId, WorkWeekRun } from "../workweek";
 import { Navigator, type FloorModelCache, type SpawnPoint } from "../world";
 import type { Discovery, DiscoveryState, MapMarker } from "./discovery";
 import type { MapCommand, SessionPerks } from "./map-info";
+import { COMPUTER_TELEPORTS } from "./computer-teleport";
 
 /** The map's legend with the run's perks: what teleports, and the mark Treasure Sense adds. */
 export function mapLegend(
@@ -16,7 +17,9 @@ export function mapLegend(
   return {
     symbols: perks?.hasPerk("treasure-sense") === true ? [...symbols, "treasure"] : symbols,
     notes: {
-      ...(perks?.hasPerk("back-to-work") === true ? { computer: teleport } : {}),
+      ...(COMPUTER_TELEPORTS.some((id) => perks?.hasPerk(id) === true)
+        ? { computer: teleport }
+        : {}),
       ...(stairs ? { stairs: teleport, elevator: teleport } : {}),
     },
   };

@@ -1,6 +1,6 @@
-// Game speed part of the smoke test (SCR-1230): picks Very fast on the main menu, starts a run and
-// reads how fast its clock goes, then picks Normal during the run and reads it again. It runs the
-// built game, so anything between the setting and the simulation is covered.
+// Game speed part of the smoke test (SCR-1230): starts a run, picks Very fast and reads how fast its
+// clock goes, then picks Normal and reads it again. It runs the built game, so anything between the
+// setting and the simulation is covered.
 
 /** How long each clock reading lasts, in milliseconds. */
 const SAMPLE_MS = 4000;
@@ -12,6 +12,15 @@ async function pickSpeed(settings, step) {
   await settings.getByRole("slider").fill(String(step));
   await settings.getByRole("button", { name: "Save settings" }).click();
   await settings.getByRole("button", { name: "Save settings", disabled: true }).waitFor();
+}
+
+/** Opens the run's Settings, saves the speed step and closes. */
+async function setSpeed(page, step) {
+  await page.keyboard.press("KeyG");
+  const settings = page.getByRole("dialog", { name: "Settings" });
+  await pickSpeed(settings, step);
+  await settings.getByRole("button", { name: "Close", exact: true }).click();
+  await settings.waitFor({ state: "detached" });
 }
 
 /** Game seconds the clock advances per real second. */
@@ -37,8 +46,6 @@ export async function smokeSpeed(browser, pageUrl, errors, timeout) {
   page.setDefaultTimeout(timeout);
   page.on("pageerror", (e) => errors.push(`speed: pageerror: ${e.message}`));
   try {
-    await page.goto(`${pageUrl}#/settings`);
-    await pickSpeed(page.locator("form"), 4);
     await page.goto(`${pageUrl}#/play`);
     await page.getByRole("button", { name: "Test", exact: true }).click();
     const row = page.locator("tr", { hasText: "Full World Test" }).first();
@@ -51,13 +58,10 @@ export async function smokeSpeed(browser, pageUrl, errors, timeout) {
     await intro.waitFor();
     await page.keyboard.press("Escape");
     await intro.waitFor({ state: "detached" });
+    await setSpeed(page, 4);
     const veryFast = await clockRate(page);
 
-    await page.keyboard.press("KeyG");
-    const settings = page.getByRole("dialog", { name: "Settings" });
-    await pickSpeed(settings, 2);
-    await settings.getByRole("button", { name: "Close", exact: true }).click();
-    await settings.waitFor({ state: "detached" });
+    await setSpeed(page, 2);
     const normal = await clockRate(page);
 
     const rates = `Very fast ${veryFast.toFixed(0)}, Normal ${normal.toFixed(0)} game s per s`;

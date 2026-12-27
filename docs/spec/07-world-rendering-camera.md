@@ -189,3 +189,10 @@ Every style's interface has a light and a dark palette (following the device), o
 panel border width, so changing style never moves or resizes anything; the chat window wears it too.
 World labels keep the style's own face, sized to the same width. Floors stay quieter and darker than
 what stands on them.
+
+Each style walks its own way from the same distance walked (Lifelike bends knees and elbows, Comic
+bounces and squashes, Pixel hops in four frames, Storybook glides, Sketch jitters, Noir takes long
+slow strides, Papercraft rocks, Cyber skates) and puts small particles in the air around the player
+(dust, sparks, scraps, trails). Lantern flames flicker. Particles stop on Low; particles and flicker
+stop when the device asks for reduced motion. On the play screen every portrait is drawn in the
+style; the main menu and editor keep the plain portrait.

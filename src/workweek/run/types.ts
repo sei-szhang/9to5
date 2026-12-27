@@ -227,8 +227,8 @@ export interface InventoryEntry {
   readonly minute: number;
   /** The task's item label ("Welcome parcel"). */
   readonly item: string;
-  /** Title of the task the item belongs to. */
-  readonly task: string;
+  /** Title of the task the item belongs to; none for a kept item. */
+  readonly task?: string;
   /** Where the player was: the last room they entered, if any. */
   readonly floorId?: string;
   readonly spaceId?: string;
@@ -308,6 +308,7 @@ export interface RunSnapshot {
   readonly helpFullAt?: number;
   readonly teleportReady?: Map<PerkId, number>;
   readonly picked?: Set<string>;
+  readonly kept?: Set<string>;
   readonly inbox: InboxMessage[];
   readonly offers: Map<string, Offer>;
   readonly attempts: Map<string, TaskAttempt>;

@@ -48,12 +48,18 @@ export function itemMarks(run: WorkWeekRun): Map<string, QuestMark> {
   for (const m of run.calendar()) {
     if (run.canJoin(m.meeting.id)) marks.set(roomMarkId(m.meeting.floorId, m.meeting.spaceId), "?");
   }
+  addKeptMarks(run, marks);
   addPictureMarks(run, marks);
   addObjectMarks(run, marks);
   // A trophy that can be taken (SCR-1670).
   for (const p of run.challenge?.paths ?? [])
     if (run.trophyReady(p.trophy)) marks.set(p.trophy, "!");
   return marks;
+}
+
+/** "!" on something to take and keep (SCR-1913); a goal there keeps its "?". */
+function addKeptMarks(run: WorkWeekRun, marks: Map<string, QuestMark>): void {
+  for (const k of run.keptLying()) if (!marks.has(k.placementId)) marks.set(k.placementId, "!");
 }
 
 /** "i" on an unread picture that is there today; one that is already a goal keeps its "?". */

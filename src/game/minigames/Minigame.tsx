@@ -1,6 +1,7 @@
 import "./minigames.css";
 import type { JSX } from "preact";
-import { useEffect, useRef, useState } from "preact/hooks";
+import { createContext } from "preact";
+import { useContext, useEffect, useRef, useState } from "preact/hooks";
 import { isPractice, rulesOf, type TaskAttempt, type WorkWeekRun } from "../../workweek";
 import { useRun } from "../ww-hooks";
 import { HintButton } from "../HintButton";
@@ -38,6 +39,31 @@ function AttemptResult({
   );
 }
 
+/** Leaves the window a game is played in; unset where the window has its own way on. */
+export const GameDone = createContext<(() => void) | undefined>(undefined);
+
+/** The end screen with its way out (SCR-1901). */
+function EndScreen({ children }: { readonly children: JSX.Element }): JSX.Element {
+  const done = useContext(GameDone);
+  return (
+    <>
+      {children}
+      {done ? (
+        <p class="mg__done">
+          <button
+            type="button"
+            class="computer__button ui-button--go mg__big"
+            data-testid="game-done"
+            onClick={done}
+          >
+            Done
+          </button>
+        </p>
+      ) : null}
+    </>
+  );
+}
+
 /**
  * What takes the board's place once a try has ended (a minigame's or a Sudoku's): the result
  * screen, or that it was given up; undefined while the board shows.
@@ -51,8 +77,12 @@ export function useEndScreen(run: WorkWeekRun, attempt: TaskAttempt): JSX.Elemen
     active,
     played.current && attempt.status === "completed" && !attempt.solvedByHint,
   );
-  if (attempt.gaveUp === true) return <GaveUp />;
-  return due ? <AttemptResult run={run} attempt={attempt} /> : undefined;
+  if (attempt.gaveUp !== true && !due) return undefined;
+  return (
+    <EndScreen>
+      {attempt.gaveUp === true ? <GaveUp /> : <AttemptResult run={run} attempt={attempt} />}
+    </EndScreen>
+  );
 }
 
 /**

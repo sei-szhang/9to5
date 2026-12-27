@@ -23,6 +23,24 @@
    "body": "Read my note about the crates and the plaques, then answer. Only two questions."
   },
   {
+   "id": "mail-d-stubs",
+   "sender": "Dov",
+   "subject": "Tickets",
+   "body": "The opening tickets were packed in crate C by mistake. Bring them to me at the front desk, all the way, please."
+  },
+  {
+   "id": "mail-d-napkins",
+   "sender": "Eira",
+   "subject": "Napkins",
+   "body": "The drivers are eating at the dock with no napkins. The cafe counter has a stack."
+  },
+  {
+   "id": "mail-d-coats",
+   "sender": "Dr. Amsel",
+   "subject": "My coats",
+   "body": "I left two coats on the front desk bookcase. The office is cold."
+  },
+  {
    "id": "dinosaur-room-mon-news-0",
    "sender": "Dr. Amsel",
    "subject": "The crates, and one rule",
@@ -39,6 +57,24 @@
    "sender": "Celeste",
    "subject": "An old promise!",
    "body": "Darling, I heard a card in the office bookcase promises money towards the dinosaur, from 1958. Bring it to me before someone tidies it."
+  },
+  {
+   "id": "mail-d-straw",
+   "sender": "Celeste",
+   "subject": "Straw!",
+   "body": "Darling, I want crate straw for the cafe display. Crate A has plenty."
+  },
+  {
+   "id": "mail-d-book",
+   "sender": "Dr. Amsel",
+   "subject": "The visitors' book",
+   "body": "It is in the front desk drawer. I should like to read last year's on my own desk."
+  },
+  {
+   "id": "mail-d-labels",
+   "sender": "Celeste",
+   "subject": "Place cards",
+   "body": "I need blank labels for place cards. The office bookcase has a box."
   },
   {
    "id": "dinosaur-room-tue-news-0",
@@ -77,6 +113,24 @@
    "body": "Soft brush, top of the workshop shelf. I can't put the pot down. Thank you."
   },
   {
+   "id": "mail-d-nightbook",
+   "sender": "Dov",
+   "subject": "The 1958 night book",
+   "body": "It's in the office cabinet. I want to see if anyone else saw the whale move."
+  },
+  {
+   "id": "mail-d-envelopes",
+   "sender": "Eira",
+   "subject": "Envelopes",
+   "body": "I am out of envelopes. The front desk bookcase has a box."
+  },
+  {
+   "id": "mail-d-sawdust",
+   "sender": "Dov",
+   "subject": "Wet step",
+   "body": "The front step is wet. There's sawdust in crate D, over at the dock."
+  },
+  {
    "id": "dinosaur-room-wed-news-0",
    "sender": "Dr. Amsel",
    "subject": "The odd bone",
@@ -105,6 +159,24 @@
    "sender": "Bruno",
    "subject": "Fern, in pieces",
    "body": "The fern fossil came apart into squares. Every row, column and block once, and I'll glue."
+  },
+  {
+   "id": "mail-d-tea",
+   "sender": "Celeste",
+   "subject": "Tea for Dr. Amsel",
+   "body": "The director has not had tea since Monday. Take a pot from the counter to the office."
+  },
+  {
+   "id": "mail-d-bunting",
+   "sender": "Celeste",
+   "subject": "Bunting",
+   "body": "The bunting is on the dock shelf. I need it over the cafe tables."
+  },
+  {
+   "id": "mail-d-cups",
+   "sender": "Eira",
+   "subject": "Cups",
+   "body": "Two vans at once. Bring cups from the cafe."
   },
   {
    "id": "dinosaur-room-thu-news-0",
@@ -147,6 +219,24 @@
    "sender": "Bruno",
    "subject": "Done and dry",
    "body": "The old plaque is mended and in the workshop cabinet. Put it where the director can frown at it."
+  },
+  {
+   "id": "mail-d-flowers",
+   "sender": "Celeste",
+   "subject": "Flowers",
+   "body": "The florist left the flowers with the crates. Crate B. Bring them before they wilt."
+  },
+  {
+   "id": "mail-d-guests",
+   "sender": "Eira",
+   "subject": "Guest list",
+   "body": "I need the guest list from the front desk drawer, to tick them off."
+  },
+  {
+   "id": "mail-d-programs",
+   "sender": "Dov",
+   "subject": "Programs",
+   "body": "The printed programs went to the office by mistake. I need them at the door."
   },
   {
    "id": "dinosaur-room-fri-news-0",

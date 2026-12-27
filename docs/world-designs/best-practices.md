@@ -399,3 +399,7 @@ The first world with round walls and several floors (`tools/worlds/millwheel-bak
 - Every quiz question needs five choices, and a personality without a capital needs a `color`.
 - Auto play's other seeds can lose a day the measured perfect player wins: run the end to end test
   again after every change of a goal.
+- To give an easy week “plenty to do”, add optional errands and let some arrive in the afternoon.
+  Errands in the morning mail are done on one round and add little time. One timed errand on three of
+  the five days made doing everything take about twice as long as passing; two a day made it three
+  times.

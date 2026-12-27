@@ -53,6 +53,51 @@
      ]
     },
     {
+     "id": "mon-mail-d-stubs",
+     "emailId": "mail-d-stubs",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "mon-d-stubs",
+       "taskId": "d-stubs",
+       "deadline": {
+        "day": "mon",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "mon-mail-d-napkins",
+     "emailId": "mail-d-napkins",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "mon-d-napkins",
+       "taskId": "d-napkins",
+       "deadline": {
+        "day": "mon",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "mon-mail-d-coats",
+     "emailId": "mail-d-coats",
+     "at": "15:00",
+     "offers": [
+      {
+       "id": "mon-d-coats",
+       "taskId": "d-coats",
+       "deadline": {
+        "day": "mon",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
      "id": "dinosaur-room-mon-news-0",
      "emailId": "dinosaur-room-mon-news-0",
      "at": "09:00"
@@ -87,6 +132,51 @@
       {
        "id": "tue-d-pledge",
        "taskId": "d-pledge",
+       "deadline": {
+        "day": "tue",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tue-mail-d-straw",
+     "emailId": "mail-d-straw",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "tue-d-straw",
+       "taskId": "d-straw",
+       "deadline": {
+        "day": "tue",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tue-mail-d-book",
+     "emailId": "mail-d-book",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "tue-d-book",
+       "taskId": "d-book",
+       "deadline": {
+        "day": "tue",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tue-mail-d-labels",
+     "emailId": "mail-d-labels",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "tue-d-labels",
+       "taskId": "d-labels",
        "deadline": {
         "day": "tue",
         "at": "17:00"
@@ -182,6 +272,51 @@
      ]
     },
     {
+     "id": "wed-mail-d-nightbook",
+     "emailId": "mail-d-nightbook",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "wed-d-nightbook",
+       "taskId": "d-nightbook",
+       "deadline": {
+        "day": "wed",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "wed-mail-d-envelopes",
+     "emailId": "mail-d-envelopes",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "wed-d-envelopes",
+       "taskId": "d-envelopes",
+       "deadline": {
+        "day": "wed",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "wed-mail-d-sawdust",
+     "emailId": "mail-d-sawdust",
+     "at": "15:00",
+     "offers": [
+      {
+       "id": "wed-d-sawdust",
+       "taskId": "d-sawdust",
+       "deadline": {
+        "day": "wed",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
      "id": "dinosaur-room-wed-news-0",
      "emailId": "dinosaur-room-wed-news-0",
      "at": "09:00"
@@ -246,6 +381,51 @@
       {
        "id": "thu-d-fern",
        "taskId": "d-fern",
+       "deadline": {
+        "day": "thu",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "thu-mail-d-tea",
+     "emailId": "mail-d-tea",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "thu-d-tea",
+       "taskId": "d-tea",
+       "deadline": {
+        "day": "thu",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "thu-mail-d-bunting",
+     "emailId": "mail-d-bunting",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "thu-d-bunting",
+       "taskId": "d-bunting",
+       "deadline": {
+        "day": "thu",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "thu-mail-d-cups",
+     "emailId": "mail-d-cups",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "thu-d-cups",
+       "taskId": "d-cups",
        "deadline": {
         "day": "thu",
         "at": "17:00"
@@ -347,6 +527,51 @@
       {
        "id": "fri-d-back",
        "taskId": "d-back",
+       "deadline": {
+        "day": "fri",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "fri-mail-d-flowers",
+     "emailId": "mail-d-flowers",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "fri-d-flowers",
+       "taskId": "d-flowers",
+       "deadline": {
+        "day": "fri",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "fri-mail-d-guests",
+     "emailId": "mail-d-guests",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "fri-d-guests",
+       "taskId": "d-guests",
+       "deadline": {
+        "day": "fri",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "fri-mail-d-programs",
+     "emailId": "mail-d-programs",
+     "at": "15:00",
+     "offers": [
+      {
+       "id": "fri-d-programs",
+       "taskId": "d-programs",
        "deadline": {
         "day": "fri",
         "at": "17:00"

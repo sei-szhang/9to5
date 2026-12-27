@@ -6,7 +6,7 @@
   "epics": [
     {
       "id": "room",
-      "name": "The office",
+      "name": "The Office",
       "description": "Answer everyone.",
       "reward": {
         "ep": 0,
@@ -20,7 +20,7 @@
   "tasks": [
     {
       "id": "quiz",
-      "title": "A sum",
+      "title": "A Sum",
       "description": "A sum.",
       "difficulty": "easy",
       "activity": {
@@ -41,7 +41,7 @@
     },
     {
       "id": "game",
-      "title": "Jam the copier free",
+      "title": "Jam the Copier Free",
       "description": "Clear the jam.",
       "difficulty": "easy",
       "activity": {
@@ -62,7 +62,7 @@
     },
     {
       "id": "boss",
-      "title": "Boss question",
+      "title": "Boss Question",
       "description": "Boss question.",
       "difficulty": "easy",
       "activity": {

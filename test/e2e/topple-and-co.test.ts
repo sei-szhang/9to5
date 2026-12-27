@@ -121,7 +121,7 @@ describe("Topple & Co.'s locks", () => {
     const g = new Playtest(toppleAndCo());
     const door = "f1-door-desk";
     expect(g.walkToRoom("f1-floor", "f1-corridor-north")).toBe(false);
-    expect(g.notices.at(-1)).toContain("Check your computer and accept “Say hello to Nell”");
+    expect(g.notices.at(-1)).toContain("Check your computer and accept “Say Hello to Nell”");
     expect(g.run.access.awaitsMail()).toBe(true);
     const morning = g.run.snapshot();
     expect(g.walkToComputer()).toBe(true);

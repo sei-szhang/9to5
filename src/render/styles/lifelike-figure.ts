@@ -60,7 +60,8 @@ function buildTorso(look: LookParams): Pieces {
     scale: [0.95, 1, 1],
     turn: [Math.PI / 2, 0, 0],
   });
-  pieces.add(capsule(0.138, 0.04), lower, { at: [0, 0.95, 0], scale: [0.72, 0.85, 1.12] });
+  // Just inside the torso's hem: wider hips cross it and leave a jagged waist.
+  pieces.add(capsule(0.136, 0.04), lower, { at: [0, 0.95, 0], scale: [0.62, 0.85, 1] });
   pieces.add(tube(0.042, 0.048, 0.1), look.skinColor, { at: [0, 1.5, 0] });
   const skirt = skirtOf(look);
   if (skirt) {

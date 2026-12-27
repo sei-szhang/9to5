@@ -24,12 +24,12 @@ export const HELP_PAGES: readonly HelpPage[] = [
   {
     id: "objective",
     title: "Objective and flow",
-    lead: "Work 9 to 5, Monday to Friday, and score as many points as you can.",
+    lead: "Work 9 to 5 for up to five days, and score as many points as you can.",
     points: [
       "Get tasks from your {inbox} and NPCs, and finish them on time.",
       "Talk to NPCs to build Reputation and social capital. Their types differ.",
       "At 5 PM you see how the day went, then a new day starts.",
-      "Some days have objectives: miss them and the run ends.",
+      "Miss a day's objectives and the run ends. Bonus goals are extra.",
     ],
     diagram: "flow",
   },
@@ -67,7 +67,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
     lead: "Quizzes, minigames and errands, each with a deadline.",
     points: [
       "Press T for your tasks. An NPC who gave one offers Start now.",
-      "Stuck? Press the lightbulb for a hint. It then recharges.",
+      "Stuck? Press the lightbulb for a hint. It is back in 4 hours.",
       "Auto play in {tasks} plays for the objectives. Nothing is recorded.",
       "Epics are task chains: finish one step to open the next.",
     ],

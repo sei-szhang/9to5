@@ -5,6 +5,43 @@ tables at the end of each version list every commit, oldest first. Behavior deta
 in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 [decisions-log.md](decisions-log.md) (D).
 
+## 2.5 (2026-12-27)
+
+The documents brought up to date with the eight story worlds.
+
+### Changes since 2.4
+
+- Eight story worlds, one per rendering style, each with three scenarios, its own building and
+  starting point (`87151e7` to `df15491`; SCR-2020 to 2120).
+- A fourth difficulty, extreme (`9bc92cc`; SCR-1990).
+- Walls may run at any angle, and stair treads are drawn in stairwells only (`9bc92cc`, `d7d57fc`;
+  SCR-1992, SCR-2050).
+- One hint cooldown in every scenario (`7a03ae5`; SCR-2090).
+
+### Commits after 2.4
+
+| Commit | Date | PR | Change | Log entries |
+|---|---|---|---|---|
+| 9bc92cc | 2026-12-27 | #405 | Curved and slanted walls, the extreme difficulty, perks in the difficulty check | SCR-1990 to 1992, D-2030, D-2031 |
+| 87151e7 | 2026-12-27 | #406 | Two Names on the Door and the story world builder | SCR-2030, D-2070, D-2071 |
+| ebaec62 | 2026-12-27 | #407 | Topple & Co. is three easy episodes | SCR-2020, D-2060 |
+| 5d9e572 | 2026-12-27 | #408 | Two Names: late errands make 100 % need perks | D-2072 |
+| d7d57fc | 2026-12-27 | #409 | The Millwheel Bakery; stair treads in stairwells only | SCR-2050, 2051, D-2090 |
+| bc234dc | 2026-12-27 | #410 | Millwheel Bakery: meetings in the medium week | D-2091, D-2092 |
+| bc40de7 | 2026-12-27 | #411 | The Little Museum | SCR-2040, D-2080 |
+| 1d1cd74 | 2026-12-27 | #412 | Bitmap Basement | SCR-2070, D-2110 to 2112 |
+| 98ade54 | 2026-12-27 | #413 | Capeside Support | SCR-2060, D-2100, D-2101 |
+| c3e8174 | 2026-12-27 | #414 | One design file per story world |  |
+| 6646132 | 2026-12-27 | #415 | Little Museum: more to do on easy | SCR-2041 |
+| d5fe307 | 2026-12-27 | #416 | A music prompt for each scenario | D-2150 |
+| 7a03ae5 | 2026-12-27 | #417 | One hint cooldown in every scenario | SCR-2090 |
+| 5951176 | 2026-12-27 | #418 | Bitmap Basement retune | D-2113 |
+| be2afea | 2026-12-27 | #419 | A music prompt for each story world | D-2150 |
+| afa6c10 | 2026-12-27 | #421 | The story worlds differ in bonus goals, task paths, talk and walls | SCR-2100, D-2140 |
+| 02bea45 | 2026-12-27 | #420 | Skyport Nine | SCR-2120, D-2160 |
+| 0111683 | 2026-12-27 | #422 | Two difficulty misses closed | D-2141 |
+| df15491 | 2026-12-27 | #423 | The Harbor Gazette | SCR-2080, D-2120 |
+
 ## 2.4 (2026-12-27)
 
 The spec, the READMEs, the manual, the Help! pages and every game picture brought up to date with

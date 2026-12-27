@@ -25,7 +25,7 @@ Click or tap any picture to see it larger.
 ## Choosing a world
 
 A **world** is an office with its people and work. A **scenario** is how the week plays there: your
-job, story and difficulty. A **character** is who you are. Any character goes with any scenario, and
+job, story and difficulty, from Easy to Extreme. A **character** is who you are. Any character goes with any scenario, and
 some suit a scenario better than others. **About** tells you the story and who you are.
 
 - The buttons above the list show **Story** worlds, **Challenge** worlds (pure tests of skill),
@@ -102,7 +102,7 @@ The day runs from 9 to 5, about 6 real minutes at normal **Game speed**. The clo
 starting point, in windows and in meetings.
 
 - **Objectives:** some days set goals. Meet them by 5 PM or play the day again. **Bonus** goals are
-  extra.
+  extra: miss them freely, meet them for more EP.
 - **Minimum Reputation:** where a red tick shows on your Reputation bar, falling below it ends the
   day at once.
 - **Leave Work** on your starting point ends the day early, on days that allow it. Some days end
@@ -121,7 +121,7 @@ The mail button can teleport you to your starting point, with a perk.
 - **Questions are timed.** Press **Start** when you are ready. If time runs out, an answer is
   picked for you.
 - The **hint** button (a lightbulb) removes wrong answers, helps with a minigame, improves your
-  odds or says what to do next. Then it recharges. If you have two, each has its own button.
+  odds or says what to do next. It is ready again 4 office hours later. If you have two, each has its own button.
 - **Auto play** (the robot in the task list) works toward the day's objectives until you take over.
   The run is then not recorded, and it finds no collectibles.
 - An **epic** is a chain of tasks: finish one to open the next.

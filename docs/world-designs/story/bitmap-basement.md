@@ -191,7 +191,7 @@ One bug appears only after three others are fixed, and the order you fix them in
 Every day of every scenario has one more optional task, sent by mail at 16:38 and worth 20 PP: a
 delivery to the night intern or the tester that is too far to run in the time left. No objective
 needs it. It is what makes 100 % Completion need perks (the recipe is in
-[best practices](../best-practices.md#two-names-on-the-door)).
+[best practices](../best-practices.md#hard-and-extreme-weeks-making-100--need-perks)).
 
 ## Built differently
 

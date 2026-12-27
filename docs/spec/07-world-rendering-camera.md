@@ -29,7 +29,7 @@ may pin `k`; furnishing sizes stay native and only their positions scale.
 | Walls | Boxes, 0.12–0.45 m thick, full wall height, split at doors and windows; corner ends extended by half a thickness, door ends not. Exterior walls 1.5× thicker with a darker cap. |
 | Doors | Lintel from 2.1 m; 4 cm leaves swinging up to 80°; double doors two half leaves; `opening` none. Locked doors stay shut. |
 | Elevator doors | Static frame with two panels parked open at the threshold; a locked one shows closed |
-| Stairs | 8 treads in the stairwell rising away from the stop (down treads darker), and a round "STAIRS" floor label |
+| Stairs | 8 treads in the stairwell (a room of type `stair`) rising away from the stop (down treads darker), and a round "STAIRS" floor label; a stop elsewhere gets the label alone (SCR-2050) |
 | Connector labels | "STAIRS" or "ELEVATOR", dark disc with white ring at each stop, turned upright to the camera; clicking it uses the connector |
 | Door knobs | On both faces of every leaf, 1 m up, 9 cm in from the free edge, turning with it; one instanced draw call per floor |
 | Room signs | One for each room with a `label`, beside each door on a flat wall piece that fits it, else none. 0.64 × 0.36 m. The label large, and the description small under it; long text wraps and shrinks, never cut. A building may set its sign colors (`signColors`) |

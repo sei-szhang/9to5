@@ -566,10 +566,24 @@
        "id": "three-weddings-mon-news-0",
        "emailId": "three-weddings-mon-news-0",
        "at": "09:00"
+      },
+      {
+       "id": "mon-mail-tasting-council",
+       "emailId": "mail-tasting-council",
+       "at": "09:00",
+       "meetingCandidateId": "tasting-council"
       }
      ],
-     "meetingsToSelect": 0,
-     "meetingCandidates": []
+     "meetingsToSelect": 1,
+     "meetingCandidates": [
+      {
+       "id": "tasting-council",
+       "meetingId": "tasting-council",
+       "start": "10:00",
+       "end": "11:45",
+       "roomKey": "shop"
+      }
+     ]
     },
     {
      "day": "tue",
@@ -653,10 +667,24 @@
        "id": "three-weddings-tue-news-0",
        "emailId": "three-weddings-tue-news-0",
        "at": "09:00"
+      },
+      {
+       "id": "tue-mail-hedge-summit",
+       "emailId": "mail-hedge-summit",
+       "at": "09:00",
+       "meetingCandidateId": "hedge-summit"
       }
      ],
-     "meetingsToSelect": 0,
-     "meetingCandidates": []
+     "meetingsToSelect": 1,
+     "meetingCandidates": [
+      {
+       "id": "hedge-summit",
+       "meetingId": "hedge-summit",
+       "start": "14:00",
+       "end": "15:45",
+       "roomKey": "tasting"
+      }
+     ]
     },
     {
      "day": "wed",
@@ -720,10 +748,24 @@
          }
         }
        ]
+      },
+      {
+       "id": "wed-mail-run-through",
+       "emailId": "mail-run-through",
+       "at": "09:00",
+       "meetingCandidateId": "run-through"
       }
      ],
-     "meetingsToSelect": 0,
-     "meetingCandidates": []
+     "meetingsToSelect": 1,
+     "meetingCandidates": [
+      {
+       "id": "run-through",
+       "meetingId": "run-through",
+       "start": "09:30",
+       "end": "11:00",
+       "roomKey": "shed"
+      }
+     ]
     }
    ]
   }

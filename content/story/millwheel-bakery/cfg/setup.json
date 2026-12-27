@@ -112,11 +112,7 @@
      "day": "tue",
      "scenarios": [
       "three-weddings"
-     ],
-     "offer": {
-      "type": "conversation",
-      "ep": 2
-     }
+     ]
     },
     {
      "day": "wed",

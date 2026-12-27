@@ -37,6 +37,8 @@ function offered(world: World): number {
   let n = 0;
   for (const day of files.playerSchedule.days)
     for (const e of day.emails) n += e.offers?.length ?? 0;
+  // Each meeting has one quiz step, which counts as a task.
+  for (const day of files.playerSchedule.days) n += day.meetingCandidates.length;
   for (const person of files.setup.npcPlacements)
     n += person.days.filter((d) => d.offer?.type === "task").length;
   return n;

@@ -1,0 +1,210 @@
+{
+ "format": "9to5-characters",
+ "version": 2,
+ "simplename": "Characters",
+ "id": "skyport-nine-characters",
+ "characters": [
+  {
+   "id": "ari",
+   "firstName": "Ari",
+   "lastName": "Tan",
+   "person": {
+    "height": "medium",
+    "size": "medium",
+    "skinColor": "#e0ac69",
+    "top": "suit",
+    "clothingColor": "#14152B",
+    "bottom": "pants",
+    "bottomColor": "#14152B",
+    "hair": true,
+    "hairColor": "#21E6F0",
+    "gender": "neutral",
+    "voice": "game-hello-mid"
+   },
+   "thoughts": {
+    "break": [
+     "Two minutes. No calls.",
+     "Feet up on the rail."
+    ]
+   }
+  },
+  {
+   "id": "mika",
+   "firstName": "Mika",
+   "lastName": "Oren",
+   "person": {
+    "height": "tall",
+    "size": "medium",
+    "skinColor": "#8d5524",
+    "top": "long-shirt",
+    "clothingColor": "#C9CDD3",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": true,
+    "hairColor": "#F4F7FF",
+    "gender": "female",
+    "voice": "game-hello-low"
+   },
+   "adjust": {
+    "social": {
+     "power": 10,
+     "vibe": -5
+    }
+   },
+   "thoughts": {
+    "break": [
+     "Even the tower rests.",
+     "I'll call it a strategy pause."
+    ]
+   }
+  },
+  {
+   "id": "nika",
+   "firstName": "Nika",
+   "lastName": "Ferro",
+   "person": {
+    "height": "short",
+    "size": "medium",
+    "skinColor": "#f1c9a5",
+    "top": "hoodie",
+    "clothingColor": "#FF3D9A",
+    "bottom": "shorts",
+    "bottomColor": "#2b2f36",
+    "hair": true,
+    "hairColor": "#3b2a1a",
+    "gender": "female",
+    "voice": "game-hello-energy-f"
+   },
+   "adjust": {
+    "social": {
+     "vibe": 10,
+     "rules": -5
+    }
+   },
+   "thoughts": {
+    "break": [
+     "Snack time, obviously.",
+     "Who's got gossip?"
+    ]
+   }
+  },
+  {
+   "id": "rafi",
+   "firstName": "Rafi",
+   "lastName": "Khan",
+   "person": {
+    "height": "medium",
+    "size": "large",
+    "skinColor": "#c68642",
+    "top": "t-shirt",
+    "clothingColor": "#FF8A3D",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": true,
+    "hairColor": "#14100e",
+    "gender": "male",
+    "voice": "game-hello-rough-m"
+   },
+   "adjust": {
+    "social": {
+     "rules": 10,
+     "skill": -5
+    }
+   },
+   "thoughts": {
+    "break": [
+     "Sit. Sip. Sign back in.",
+     "Break, logged and dated."
+    ]
+   }
+  }
+ ],
+ "thoughts": {
+  "break": [
+   "The sky can hold a minute.",
+   "Sit between two departures."
+  ],
+  "reputation": {
+   "0": [
+    "Even the announcer corrects me, {first}."
+   ],
+   "25": [
+    "Vesper made me queue twice. On purpose."
+   ],
+   "40": [
+    "New on the deck. Which way is pier three?",
+    "I still confuse the lift and the stair."
+   ],
+   "60": [
+    "Pilots wave before they land.",
+    "Lumi saved me the warm seat."
+   ],
+   "75": [
+    "The board stays green when I look at it."
+   ],
+   "100": [
+    "They named a pad after me. The hummy one."
+   ]
+  },
+  "skill": {
+   "10": [
+    "I balanced a manifest. First try.",
+    "I know which lead goes where."
+   ],
+   "25": [
+    "Gearhart let me hold the torque wrench."
+   ],
+   "50": [
+    "I could rewire a rotor in the dark."
+   ],
+   "-50": [
+    "Is the charger the blue one or the sparky one?"
+   ]
+  },
+  "vibe": {
+   "10": [
+    "Bo gave me a nickname. A nice one.",
+    "Mrs. Yarrow said good morning."
+   ],
+   "25": [
+    "Someone brought me soup."
+   ],
+   "50": [
+    "The whole port cheers my clock-off."
+   ],
+   "-50": [
+    "The lounge goes quiet when I arrive."
+   ]
+  },
+  "power": {
+   "10": [
+    "Zip waited. A whole minute.",
+    "People check with me first now."
+   ],
+   "25": [
+    "Chief Ora asked what I'd do."
+   ],
+   "50": [
+    "The sky runs on my say-so."
+   ],
+   "-50": [
+    "I said wait. Zip did not."
+   ]
+  },
+  "rules": {
+   "10": [
+    "Signed, scanned, filed.",
+    "I enjoy a clean queue."
+   ],
+   "25": [
+    "Tally smiled. Small, but real."
+   ],
+   "50": [
+    "The manifests match themselves around me."
+   ],
+   "-50": [
+    "My pass is in the snack counter."
+   ]
+  }
+ }
+}

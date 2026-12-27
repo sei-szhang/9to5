@@ -9,4 +9,5 @@
   shorten or double up the cooldown are unchanged.
 - Reason: the cooldown for a hint should be the same at every difficulty.
 - Impact: difficulty now comes from goals, minimum Reputation, game difficulty, meetings and
-  timers. Weeks that had 6 or 8 hours offer more hints.
+  timers. Weeks that had 6 or 8 hours offer more hints. The simulated players take no hints without
+  Mastermind, so the measured idle and pass numbers do not change.

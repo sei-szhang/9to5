@@ -17,14 +17,7 @@
       "ambientPoolId": "office-ambient",
       "days": [
         {
-          "day": "mon",
-          "offer": {
-            "type": "conversation",
-            "ep": 2,
-            "reputation": {
-              "min": 55
-            }
-          }
+          "day": "mon"
         }
       ]
     },
@@ -74,16 +67,6 @@
     }
   ],
   "roomBindings": [],
-  "personBindings": [
-    {
-      "key": "quality-contact",
-      "npcId": "mira-at-office"
-    }
-  ],
-  "objectBindings": [
-    {
-      "key": "notebook-source",
-      "placementId": "break-shelf"
-    }
-  ]
+  "personBindings": [],
+  "objectBindings": []
 }

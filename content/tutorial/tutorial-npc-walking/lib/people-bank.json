@@ -42,8 +42,8 @@
   "people": [
     {
       "id": "devon",
-      "name": "Devon Hale",
-      "title": "Delivery lead",
+      "name": "Bob",
+      "title": "Coworker",
       "personalityId": "driver",
       "person": {
         "top": "sleeveless",
@@ -59,8 +59,8 @@
     },
     {
       "id": "priya",
-      "name": "Priya Nair",
-      "title": "Office manager",
+      "name": "Frank",
+      "title": "Coworker",
       "personalityId": "diplomat",
       "person": {
         "top": "long-shirt",
@@ -76,8 +76,8 @@
     },
     {
       "id": "theo",
-      "name": "Theo Brandt",
-      "title": "Mail clerk",
+      "name": "Erin",
+      "title": "Coworker",
       "personalityId": "keeper",
       "person": {
         "top": "suit",
@@ -92,8 +92,8 @@
     },
     {
       "id": "lena",
-      "name": "Lena Fischer",
-      "title": "Program manager",
+      "name": "Grace",
+      "title": "Coworker",
       "personalityId": "champion",
       "person": {
         "top": "hoodie",

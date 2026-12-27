@@ -7,26 +7,28 @@
     {
       "id": "alice",
       "helpCooldownHours": 4,
-      "title": "Visitor",
+      "title": "New hire",
       "startRoom": {
         "floorId": "f1-floor",
         "spaceId": "f1-showroom"
       },
       "character": "alice",
       "intro": {
-        "role": "You are {player}, visiting the showroom.",
-        "goal": "Look around."
+        "role": "You are {player}.",
+        "goal": "Open Settings (G), try the styles on the Display tab, then answer the question."
       },
       "objectives": [
         {
           "day": "mon",
-          "limits": [
+          "goals": [
             {
-              "kind": "reputation-floor",
-              "min": 0
+              "kind": "task",
+              "taskId": "look-around"
             }
           ],
-          "goHome": {}
+          "goHome": {
+            "auto": true
+          }
         }
       ],
       "config": {
@@ -35,9 +37,7 @@
         "playerSchedule": "cfg/player-schedule-setup.json",
         "rules": "cfg/gameplay-rules.json",
         "finishes": "cfg/building-finishes.json",
-        "endings": "cfg/endings.json",
         "sounds": "cfg/sounds.json",
-        "collectibles": "cfg/collectibles.json",
         "pictures": "cfg/pictures.json",
         "access": "cfg/access.json"
       }

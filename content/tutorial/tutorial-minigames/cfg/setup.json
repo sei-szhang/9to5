@@ -6,268 +6,205 @@
   "buildingId": "fb-full-world-test",
   "npcPlacements": [
     {
-      "id": "sam-sudoku",
-      "personId": "sam",
+      "id": "devon-at-office",
+      "personId": "devon",
       "floorId": "f1-floor",
       "spaceId": "f1-office-west",
       "at": [
-        1.0,
-        1.0
+        2,
+        4.6
       ],
       "ambientPoolId": "office-ambient",
       "days": [
         {
-          "day": "mon",
-          "offer": {
-            "type": "task",
-            "taskId": "game-sudoku",
-            "deadline": {
-              "day": "mon",
-              "at": "17:00"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "ivy-inbox-sort",
-      "personId": "ivy",
-      "floorId": "f1-floor",
-      "spaceId": "f1-office-west",
-      "at": [
-        2.6,
-        2.0
-      ],
-      "ambientPoolId": "review-ambient",
-      "days": [
-        {
-          "day": "mon",
-          "offer": {
-            "type": "task",
-            "taskId": "game-inbox-sort",
-            "deadline": {
-              "day": "mon",
-              "at": "17:00"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "cal-cable-connect",
-      "personId": "cal",
-      "floorId": "f1-floor",
-      "spaceId": "f1-office-west",
-      "at": [
-        1.0,
-        3.0
-      ],
-      "ambientPoolId": "office-ambient",
-      "days": [
-        {
-          "day": "mon",
-          "offer": {
-            "type": "task",
-            "taskId": "game-cable-connect",
-            "deadline": {
-              "day": "mon",
-              "at": "17:00"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "stan-stapler-timing",
-      "personId": "stan",
-      "floorId": "f1-floor",
-      "spaceId": "f1-office-west",
-      "at": [
-        2.6,
-        4.0
-      ],
-      "ambientPoolId": "review-ambient",
-      "days": [
-        {
-          "day": "mon",
-          "offer": {
-            "type": "task",
-            "taskId": "game-stapler-timing",
-            "deadline": {
-              "day": "mon",
-              "at": "17:00"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "shay-spreadsheet-sum",
-      "personId": "shay",
-      "floorId": "f1-floor",
-      "spaceId": "f1-office-west",
-      "at": [
-        1.0,
-        5.0
-      ],
-      "ambientPoolId": "office-ambient",
-      "days": [
-        {
-          "day": "mon",
-          "offer": {
-            "type": "task",
-            "taskId": "game-spreadsheet-sum",
-            "deadline": {
-              "day": "mon",
-              "at": "17:00"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "mel-meeting-memory",
-      "personId": "mel",
-      "floorId": "f1-floor",
-      "spaceId": "f1-office-west",
-      "at": [
-        7.0,
-        1.0
-      ],
-      "ambientPoolId": "review-ambient",
-      "days": [
-        {
-          "day": "mon",
-          "offer": {
-            "type": "task",
-            "taskId": "game-meeting-memory",
-            "deadline": {
-              "day": "mon",
-              "at": "17:00"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "kit-copier-jam",
-      "personId": "kit",
-      "floorId": "f1-floor",
-      "spaceId": "f1-office-west",
-      "at": [
-        5.4,
-        2.0
-      ],
-      "ambientPoolId": "office-ambient",
-      "days": [
-        {
-          "day": "mon",
-          "offer": {
-            "type": "task",
-            "taskId": "game-copier-jam",
-            "deadline": {
-              "day": "mon",
-              "at": "17:00"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "cody-coffee-run",
-      "personId": "cody",
-      "floorId": "f1-floor",
-      "spaceId": "f1-office-west",
-      "at": [
-        7.0,
-        3.0
-      ],
-      "ambientPoolId": "review-ambient",
-      "days": [
-        {
-          "day": "mon",
-          "offer": {
-            "type": "task",
-            "taskId": "game-coffee-run",
-            "deadline": {
-              "day": "mon",
-              "at": "17:00"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "tess-spot-the-typo",
-      "personId": "tess",
-      "floorId": "f1-floor",
-      "spaceId": "f1-office-west",
-      "at": [
-        5.4,
-        4.0
-      ],
-      "ambientPoolId": "office-ambient",
-      "days": [
-        {
-          "day": "mon",
-          "offer": {
-            "type": "task",
-            "taskId": "game-spot-the-typo",
-            "deadline": {
-              "day": "mon",
-              "at": "17:00"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "cam-calendar-tetris",
-      "personId": "cam",
-      "floorId": "f1-floor",
-      "spaceId": "f1-office-west",
-      "at": [
-        7.0,
-        5.0
-      ],
-      "ambientPoolId": "review-ambient",
-      "days": [
-        {
-          "day": "mon",
-          "offer": {
-            "type": "task",
-            "taskId": "game-calendar-tetris",
-            "deadline": {
-              "day": "mon",
-              "at": "17:00"
-            }
-          }
+          "day": "mon"
         }
       ]
     }
   ],
-  "roomBindings": [
+  "roomBindings": [],
+  "personBindings": [],
+  "objectBindings": [],
+  "objectTasks": [
     {
-      "key": "meeting-room",
-      "floorId": "f1-floor",
-      "spaceId": "f1-conference",
-      "entranceConnectionId": "f1-door-conference"
-    }
-  ],
-  "personBindings": [
-    {
-      "key": "delivery-contact",
-      "npcId": "sam-sudoku"
+      "placementId": "obj-sudoku",
+      "name": "Sudoku",
+      "lines": [
+        "Play or practice me."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        }
+      ]
     },
     {
-      "key": "quality-contact",
-      "npcId": "ivy-inbox-sort"
-    }
-  ],
-  "objectBindings": [
+      "placementId": "obj-inbox-sort",
+      "name": "Inbox Sort",
+      "lines": [
+        "Play or practice me."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "inbox-sort"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        }
+      ]
+    },
     {
-      "key": "notebook-source",
-      "placementId": "break-shelf"
+      "placementId": "obj-cable-connect",
+      "name": "Cable Connect",
+      "lines": [
+        "Play or practice me."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "cable-connect"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        }
+      ]
+    },
+    {
+      "placementId": "obj-stapler-timing",
+      "name": "Stapler Timing",
+      "lines": [
+        "Play or practice me."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        }
+      ]
+    },
+    {
+      "placementId": "obj-spreadsheet-sum",
+      "name": "Spreadsheet Sum",
+      "lines": [
+        "Play or practice me."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "spreadsheet-sum"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        }
+      ]
+    },
+    {
+      "placementId": "obj-meeting-memory",
+      "name": "Meeting Memory",
+      "lines": [
+        "Play or practice me."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "meeting-memory"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        }
+      ]
+    },
+    {
+      "placementId": "obj-copier-jam",
+      "name": "Copier Jam",
+      "lines": [
+        "Play or practice me."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "copier-jam"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        }
+      ]
+    },
+    {
+      "placementId": "obj-coffee-run",
+      "name": "Coffee Run",
+      "lines": [
+        "Play or practice me."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "coffee-run"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        }
+      ]
+    },
+    {
+      "placementId": "obj-spot-the-typo",
+      "name": "Spot the Typo",
+      "lines": [
+        "Play or practice me."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "spot-the-typo"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        }
+      ]
+    },
+    {
+      "placementId": "obj-calendar-tetris",
+      "name": "Calendar Tetris",
+      "lines": [
+        "Play or practice me."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "calendar-tetris"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        }
+      ]
     }
   ]
 }

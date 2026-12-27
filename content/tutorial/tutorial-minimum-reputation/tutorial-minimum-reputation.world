@@ -3,11 +3,11 @@
   "version": 3,
   "simplename": "Package",
   "name": "Tutorial: Minimum Reputation",
-  "description": "Fall below 30 Reputation and the day fails. Talk to Sam to risk it.",
+  "description": "If Reputation falls below the minimum, the run is over.",
   "author": "9to5 project",
   "source": "Written by hand for 9to5 (synthetic; reuses Tutorial: Reputation).",
   "created": "2026-12-23",
-  "modified": "2026-12-24T03:46:00.000Z",
+  "modified": "2026-12-27T06:00:00.000Z",
   "days": 1,
   "blueprint": "bp/blueprint.json",
   "library": {

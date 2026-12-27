@@ -6,8 +6,8 @@
   "tasks": [
     {
       "id": "shelf-check",
-      "title": "Check the Supply Shelf",
-      "description": "Answer the question taped to the supply shelf in your office.",
+      "title": "Check the Shelf",
+      "description": "Answer the question at the shelf.",
       "difficulty": "easy",
       "activity": {
         "type": "trivia",

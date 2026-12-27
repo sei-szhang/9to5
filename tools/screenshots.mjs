@@ -213,14 +213,6 @@ async function talkTo(page, id) {
   await page.getByTestId("person-header").waitFor();
 }
 
-async function computer(page) {
-  const at = await page.evaluate(() => globalThis.__nineToFiveE2E.stationScreen());
-  await page.mouse.click(at[0], at[1]);
-  const dialog = page.getByRole("dialog", { name: "Computer" });
-  await dialog.waitFor();
-  return dialog;
-}
-
 const esc = async (page) => {
   await page.keyboard.press("Escape");
   await page.waitForTimeout(400);
@@ -290,24 +282,9 @@ try {
   await esc(page);
   await page.context().close();
 
-  // A minigame.
+  // An object that offers a game, then the game itself.
   page = await open();
   await start(page, "Tutorial: Minigames", "Alice");
-  const pc = await computer(page);
-  await pc.getByRole("button", { name: /Inbox/ }).click();
-  await pc.getByText(/games/i).first().click();
-  const plays = pc.getByRole("button", { name: "Play", exact: true });
-  await plays.nth(2).click();
-  await page.locator(".mg").first().waitFor();
-  // The "New mail" notice would cover the game: wait for it to go.
-  await page.getByText(/^New mail:/).waitFor({ state: "hidden" });
-  await page.getByTestId("game-start").click();
-  await shot(page, "minigame", { of: page.locator(".computer__screen--task"), width: 700 });
-  await page.context().close();
-
-  // An object that offers a game.
-  page = await open();
-  await start(page, "Tutorial: Object games", "Alice");
   const object = await page.evaluate(() => globalThis.__nineToFiveE2E.pickup("obj-copier-jam"));
   await page.evaluate((p) => globalThis.__nineToFiveE2E.walkTo(p), object.approach);
   await page.waitForFunction((a) => {
@@ -325,6 +302,10 @@ try {
     of: page.getByTestId("dock"),
     width: 600,
   });
+  await play.click();
+  await page.locator(".mg").first().waitFor();
+  await page.getByTestId("game-start").click();
+  await shot(page, "minigame", { of: page.locator(".computer__screen--task"), width: 700 });
   await page.context().close();
 
   if (only.size === 0 || [...only].some((n) => n.startsWith("ui/"))) await styleGuide();

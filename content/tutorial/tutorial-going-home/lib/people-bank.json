@@ -13,8 +13,8 @@
   "people": [
     {
       "id": "devon",
-      "name": "Devon Hale",
-      "title": "Delivery lead",
+      "name": "Bob",
+      "title": "Coworker",
       "personalityId": "driver",
       "person": {
         "top": "t-shirt",

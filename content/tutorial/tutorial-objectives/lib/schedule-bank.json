@@ -7,8 +7,8 @@
     {
       "id": "welcome",
       "sender": "Office coordinator",
-      "subject": "Welcome to the office",
-      "body": "Start with a quick desk activity or talk to Devon next to your desk."
+      "subject": "Today's goals",
+      "body": "Check in with Bob and answer the question. The Sudoku is a bonus."
     },
     {
       "id": "puzzle-note",

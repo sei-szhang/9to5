@@ -6,8 +6,8 @@
   "tasks": [
     {
       "id": "planning-check",
-      "title": "Planning Warm-Up",
-      "description": "Answer one question about Sprint Planning.",
+      "title": "Answer a Question",
+      "description": "Answer one question.",
       "difficulty": "easy",
       "activity": {
         "type": "trivia",

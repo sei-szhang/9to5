@@ -3,6 +3,13 @@
   "version": 1,
   "simplename": "Events",
   "id": "style-gallery-events",
-  "emails": [],
+  "emails": [
+    {
+      "id": "welcome",
+      "sender": "Office coordinator",
+      "subject": "Try the styles",
+      "body": "Open Settings (G), try the styles, then answer the question below."
+    }
+  ],
   "meetings": []
 }

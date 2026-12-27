@@ -9,7 +9,7 @@
       "epMultiplier": 2,
       "ppMultiplier": 1.5,
       "title": "The one who ships",
-      "text": "You told Devon to share the small change today. By evening the whole floor says it that way.",
+      "text": "You told Bob to share the small change today. By evening the whole floor says it that way.",
       "when": [
         {
           "kind": "choice",
@@ -23,7 +23,7 @@
       "epMultiplier": 1.5,
       "ppMultiplier": 1.2,
       "title": "The careful one",
-      "text": "You told Devon to wait for the coordinated update, and nothing broke.",
+      "text": "You told Bob to wait for the coordinated update, and nothing broke.",
       "when": [
         {
           "kind": "choice",
@@ -36,7 +36,7 @@
       "id": "steady",
       "epMultiplier": 1.2,
       "title": "Steady as she goes",
-      "text": "You found the middle road with Devon.",
+      "text": "You found the middle road with Bob.",
       "when": [
         {
           "kind": "choice",
@@ -64,7 +64,7 @@
     },
     {
       "id": "asked-to-stay",
-      "text": "Devon asks whether you would like to stay on.",
+      "text": "Bob asks whether you would like to stay on.",
       "when": [
         {
           "kind": "reputation",
@@ -74,7 +74,7 @@
     },
     {
       "id": "still-new",
-      "text": "Devon says the second day is usually easier.",
+      "text": "Bob says the second day is usually easier.",
       "when": [
         {
           "kind": "reputation",

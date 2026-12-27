@@ -7,15 +7,15 @@
     {
       "id": "alice",
       "helpCooldownHours": 4,
-      "title": "Analyst",
+      "title": "New hire",
       "startRoom": {
         "floorId": "f1-floor",
         "spaceId": "f1-office-west"
       },
       "character": "alice",
       "intro": {
-        "role": "You are {player}, an Analyst in the west office.",
-        "goal": "Talk to your neighbors and watch the four bars."
+        "role": "You are {player}.",
+        "goal": "Talk with someone and gain any social capital."
       },
       "config": {
         "access": "cfg/access.json",
@@ -25,7 +25,38 @@
         "rules": "cfg/gameplay-rules.json",
         "finishes": "cfg/building-finishes.json",
         "sounds": "cfg/sounds.json"
-      }
+      },
+      "objectives": [
+        {
+          "day": "mon",
+          "goals": [
+            {
+              "kind": "social",
+              "axis": "skill",
+              "min": 1
+            },
+            {
+              "kind": "social",
+              "axis": "vibe",
+              "min": 1
+            },
+            {
+              "kind": "social",
+              "axis": "power",
+              "min": 1
+            },
+            {
+              "kind": "social",
+              "axis": "rules",
+              "min": 1
+            }
+          ],
+          "pick": 1,
+          "goHome": {
+            "auto": true
+          }
+        }
+      ]
     }
   ]
 }

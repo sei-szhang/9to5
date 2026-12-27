@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { knownFloorAccess } from "../../src/game/access-map";
 import { Discovery } from "../../src/game/discovery";
 import { Playtest } from "../helpers/playtest";
-import { testWorld } from "../helpers/test-world";
+import { fixtureWorld } from "../helpers/test-world";
 
 const F1 = "f1-floor";
 const EAST = "f1-door-office-east";
@@ -10,8 +10,8 @@ const STORAGE = "f1-door-storage";
 
 /** Locked doors and floors, played (SCR-201 to SCR-204). */
 describe("Tutorial: Locked doors and Tutorial: Locked floors", () => {
-  const doors = testWorld("tutorial-locked-doors");
-  const floors = testWorld("tutorial-locked-floors");
+  const doors = fixtureWorld("locked-doors");
+  const floors = fixtureWorld("locked-floors");
   // A slow clock, so the walks of a test stay well before the 9:20 unlock.
   const game = (s = doors): Playtest => new Playtest(s, { dayLengthMinutes: 60 });
 

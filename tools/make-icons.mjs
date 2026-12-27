@@ -8,7 +8,7 @@ import sharp from "sharp";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const BRAND = join(ROOT, "src/ui/brand");
 const SOURCE = join(BRAND, "logo.svg");
-const WORLDS = ["full-world-test", "tutorial-object-games"];
+const WORLDS = ["full-world-test", "tutorial-minigames"];
 
 const svg = await readFile(SOURCE);
 const render = (size) => sharp(svg, { density: (72 * size) / 64 }).resize(size, size);

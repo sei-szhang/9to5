@@ -34,8 +34,8 @@
   "people": [
     {
       "id": "omar",
-      "name": "Omar Haddad",
-      "title": "Systems analyst",
+      "name": "Mike",
+      "title": "Coworker",
       "personalityId": "regular",
       "person": {
         "top": "sleeveless",
@@ -51,8 +51,8 @@
     },
     {
       "id": "nia",
-      "name": "Nia Okafor",
-      "title": "IT technician",
+      "name": "Nancy",
+      "title": "Coworker",
       "personalityId": "captain",
       "person": {
         "top": "dress",

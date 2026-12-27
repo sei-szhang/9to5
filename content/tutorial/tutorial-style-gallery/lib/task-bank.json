@@ -6,8 +6,8 @@
   "tasks": [
     {
       "id": "look-around",
-      "title": "Look Around",
-      "description": "Answer one question.",
+      "title": "Try the Styles",
+      "description": "Open Settings (G) and try a few styles. Then answer.",
       "difficulty": "easy",
       "activity": {
         "type": "trivia",

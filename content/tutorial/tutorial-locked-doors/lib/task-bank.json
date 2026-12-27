@@ -6,8 +6,8 @@
   "tasks": [
     {
       "id": "fetch-parcel",
-      "title": "Bring the Parcel to Mira",
-      "description": "Pick up the parcel from the shelf in the west office and take it to Mira in the team room. Mira has the key to the supply storage.",
+      "title": "Bring the Parcel to Carol",
+      "description": "Accepting this opens the team room. Take the parcel to Carol there.",
       "difficulty": "easy",
       "activity": {
         "type": "fetch",

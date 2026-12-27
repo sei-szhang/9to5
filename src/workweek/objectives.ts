@@ -336,6 +336,12 @@ function limitStatus(l: Limit, state: ObjectiveState, day: number): GoalStatus {
   };
 }
 
+/** A goal without the EP it pays, for a world that pays none (SCR-1962). */
+export function withoutEp<T extends { readonly ep?: number }>(goal: T): Omit<T, "ep"> {
+  const { ep: _ep, ...rest } = goal;
+  return rest;
+}
+
 /** Where the player stands on `day`'s objectives; undefined when the day asks for nothing. */
 export function dayReport(
   rules: ScenarioRules,

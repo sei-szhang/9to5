@@ -4,6 +4,7 @@ import { mapInfo, mapPoiAt, type MapInfo, type MapPoi } from "../../src/game/map
 import { demoWorld } from "../helpers/demo-world";
 import { Playtest } from "../helpers/playtest";
 import { testWorld } from "../helpers/test-world";
+import { paying } from "../helpers/paying";
 
 const F1 = "f1-floor";
 const F2 = "f2-floor";
@@ -93,7 +94,7 @@ describe("map info popups", () => {
   });
 
   it("shows a floor's map only once the player has been on it", () => {
-    const g = new Playtest(testWorld("test-locked-floors"), { dayLengthMinutes: 60 });
+    const g = new Playtest(paying(testWorld("test-locked-floors")), { dayLengthMinutes: 60 });
     g.walkToRoom(F1, "f1-corridor");
     // Nothing on a floor not been to can be tapped.
     const room = g.models.get(F2).rooms.find((r) => r.interiorPoint)!;

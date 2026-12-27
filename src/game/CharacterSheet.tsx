@@ -154,9 +154,11 @@ function IdentityTab(props: {
       {run && rep ? (
         <section class="charsheet__bars" aria-label="Reputation">
           <p class="charsheet__pts">
-            <span>
-              EP <strong data-testid="sheet-ep">{String(run.ep)}</strong>
-            </span>
+            {run.earnsEp ? (
+              <span>
+                EP <strong data-testid="sheet-ep">{String(run.ep)}</strong>
+              </span>
+            ) : null}
             <span>
               PP <strong data-testid="sheet-pp">{String(run.pp)}</strong>
             </span>

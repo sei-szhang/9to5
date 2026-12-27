@@ -55,7 +55,7 @@ export function offerRewards(run: WorkWeekRun, offer: Offer): string {
   const t = offer.task;
   const unlocks = run.access.rewardNames(t.reward.unlock);
   return [
-    `${String(t.reward.ep)} EP`,
+    ...(run.earnsEp ? [`${String(t.reward.ep)} EP`] : []),
     `PP ${String(t.reward.ppMin)} to ${String(t.reward.ppMax)}`,
     ...(unlocks.length > 0
       ? [`Unlocks ${unlocks.join(", ")}${UNLOCK_NEEDS[t.activity.type] ?? ""}`]
@@ -86,8 +86,12 @@ export function OfferCard(props: {
       {epic ? <p class="ww-offer__epic">Part of {epic.name}</p> : null}
       <p class="ww-offer__desc">{t.description}</p>
       <dl class="ww-offer__facts">
-        <dt>EP</dt>
-        <dd>{t.reward.ep}</dd>
+        {run.earnsEp ? (
+          <>
+            <dt>EP</dt>
+            <dd>{t.reward.ep}</dd>
+          </>
+        ) : null}
         <dt>PP</dt>
         <dd>
           {t.reward.ppMin} to {t.reward.ppMax}
@@ -340,6 +344,10 @@ const COLUMNS: readonly [TaskSort, string][] = [
   ["due", "Due"],
 ];
 
+/** The task table's columns: EP only where the run pays it (SCR-1962). */
+const columns = (paysEp: boolean): readonly [TaskSort, string][] =>
+  paysEp ? COLUMNS : COLUMNS.filter(([key]) => key !== "ep");
+
 /**
  * Above the task table: the day's objectives, with auto play and Hint at the right of their
  * heading (SCR-1783).
@@ -438,7 +446,7 @@ function TaskTable(props: {
     <table class="ww-table">
       <thead>
         <tr>
-          {COLUMNS.map(([key, label]) => {
+          {columns(run.earnsEp).map(([key, label]) => {
             const on = sort.key === key;
             return (
               <th
@@ -535,7 +543,12 @@ function EpicRows(props: {
         : null}
       {open
         ? g.upcoming.map((t) => (
-            <UpcomingRow key={t.task.id} item={t} hinted={hinted.has(t.task.id)} />
+            <UpcomingRow
+              key={t.task.id}
+              item={t}
+              hinted={hinted.has(t.task.id)}
+              paysEp={run.earnsEp}
+            />
           ))
         : null}
     </tbody>
@@ -555,7 +568,7 @@ function EpicHeader(props: {
   const complete = done === tasks.length;
   return (
     <tr class="ww-epic__head">
-      <th scope="rowgroup" colSpan={COLUMNS.length}>
+      <th scope="rowgroup" colSpan={columns(props.run.earnsEp).length}>
         <div class="ww-table__task">
           <button
             type="button"
@@ -573,7 +586,8 @@ function EpicHeader(props: {
           <span class="ww-tasks__meta">{epic.description}</span>
           {reward ? (
             <span class="ww-tasks__meta">
-              {complete ? "Epic reward earned" : "Epic reward"}: EP {reward.ep} · PP {reward.pp}
+              {complete ? "Epic reward earned" : "Epic reward"}:{" "}
+              {props.run.earnsEp ? `EP ${String(reward.ep)} · ` : ""}PP {reward.pp}
               {unlocks.length > 0 ? ` · unlocks ${unlocks.join(", ")}` : ""}
             </span>
           ) : null}
@@ -590,7 +604,11 @@ function EpicHeader(props: {
 }
 
 /** A task of a started epic that the player has not accepted yet. */
-function UpcomingRow(props: { readonly item: EpicTask; readonly hinted: boolean }): JSX.Element {
+function UpcomingRow(props: {
+  readonly item: EpicTask;
+  readonly hinted: boolean;
+  readonly paysEp: boolean;
+}): JSX.Element {
   const { task: t, state, waitingFor, next } = props.item;
   return (
     <tr
@@ -610,7 +628,7 @@ function UpcomingRow(props: { readonly item: EpicTask; readonly hinted: boolean 
       <td>
         <span class="ww-tasks__diff">{t.difficulty}</span>
       </td>
-      <td class="ww-table__num">{t.reward.ep}</td>
+      {props.paysEp ? <td class="ww-table__num">{t.reward.ep}</td> : null}
       <td class="ww-table__num">{t.reward.ppMax}</td>
       <td>Open</td>
       <td />
@@ -757,7 +775,7 @@ function TaskRow(props: {
           {t.difficulty}
         </span>
       </td>
-      <td class="ww-table__num">{t.reward.ep}</td>
+      {run.earnsEp ? <td class="ww-table__num">{t.reward.ep}</td> : null}
       <td class="ww-table__num">{pp}</td>
       <td>
         <span class="ww-label" style={color(STATUS_COLORS[a.status])}>

@@ -17,6 +17,7 @@ import {
   type WorldFiles,
   type TaskDefinition,
 } from "../../src/workweek";
+import { payingFiles } from "../helpers/paying";
 
 const DIR = "test/fixtures/worlds/chains/";
 /** The fixture has no blueprint or GLBs of its own: they are the Full World Test's. */
@@ -25,7 +26,7 @@ const PACKAGE = "test-epics.world";
 const readFile = (n: string): unknown =>
   JSON.parse(readFileSync((n.startsWith("bp/") ? SHARED : DIR) + n, "utf8"));
 const pkg = readPackage(PACKAGE, readFile(PACKAGE), readFile).pkg!;
-const FILES = loadWorldFiles(readFile, loadListOf(pkg, pkg.scenarios[0]!)!).files!;
+const FILES = payingFiles(loadWorldFiles(readFile, loadListOf(pkg, pkg.scenarios[0]!)!).files!);
 const PLAN = validateBlueprint(readFile("bp/blueprint.json")).plan!;
 const START = { floorId: "f1-floor", spaceId: "f1-office-west" };
 const STORAGE = "f1-door-storage";

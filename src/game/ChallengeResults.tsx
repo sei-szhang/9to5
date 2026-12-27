@@ -38,7 +38,7 @@ export function ChallengeResults(props: {
     ["Right", String(right)],
     ["Misses", String(run.misses)],
     ["PP", String(run.pp)],
-    ...(banking && banking.forfeited === undefined
+    ...(run.earnsEp && banking && banking.forfeited === undefined
       ? [["EP banked", `+${String(banking.added)}`] as const]
       : []),
   ];

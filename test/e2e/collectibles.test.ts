@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { itemMarks, DISCOVERY_EP } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
 import { testWorld } from "../helpers/test-world";
+import { paying } from "../helpers/paying";
 
 const world = testWorld("test-collectibles");
 
@@ -61,7 +62,7 @@ describe("Test: Collectibles and discovery (SCR-1070 to 1076)", () => {
   });
 
   it("pays a little for each new room and a bonus for the whole floor, once", () => {
-    const g = new Playtest(world);
+    const g = new Playtest(paying(world));
     const floor = "f1-floor";
     // The start room is known from the start and pays nothing.
     g.walkToComputer();

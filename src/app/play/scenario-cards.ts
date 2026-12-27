@@ -15,6 +15,9 @@ import {
   type WorldPackage,
   type WorldScenario,
   type SocialAxis,
+  paysEp,
+  withoutEp,
+  type PerksConfig,
 } from "../../workweek";
 import { roomLine } from "../../world";
 
@@ -214,7 +217,12 @@ export function scenarioCards(
     goal: v.intro?.goal,
     difficulty: v.difficulty && v.difficulty.charAt(0).toUpperCase() + v.difficulty.slice(1),
     start: (by) => startOf(v, read(v.config.rules), by),
-    days: (by) => daysOf(v, startOf(v, read(v.config.rules), by), names, bank),
+    days: (by) => {
+      const days = daysOf(v, startOf(v, read(v.config.rules), by), names, bank);
+      const perks = v.config.perks === undefined ? undefined : read(v.config.perks);
+      if (paysEp(perks as PerksConfig | undefined)) return days;
+      return days.map((d) => ({ ...d, bonus: d.bonus.map(withoutEp) }));
+    },
     carryOver: carry(v),
   }));
 }

@@ -5,6 +5,7 @@ import type { WorkWeekRun } from "../workweek";
 import { overlayEsc } from "./close-lock";
 import { HintButton } from "./HintButton";
 import { RobotIcon } from "./RobotIcon";
+import { gainsWords } from "./words";
 
 /** What the Play screen lets the task list ask for. */
 export interface Assist {
@@ -56,6 +57,7 @@ function AutoPlayButton(props: {
       </button>
       {asking ? (
         <AutoPlayConfirm
+          gains={gainsWords(run)}
           onStart={() => {
             setAsking(false);
             assist.toggle();
@@ -71,6 +73,8 @@ function AutoPlayButton(props: {
 
 /** The popup that asks before the first auto play of a run; Esc cancels (SCR-1783). */
 function AutoPlayConfirm(props: {
+  /** What the run would stop recording. */
+  readonly gains: string;
   readonly onStart: () => void;
   readonly onCancel: () => void;
 }): JSX.Element {
@@ -91,7 +95,7 @@ function AutoPlayConfirm(props: {
     <div class="ww-hintpop">
       <div class="ww-hintpop__card" role="alertdialog" aria-label="Confirm auto play">
         <p>
-          <strong>Use auto play?</strong> Any further EP and PP from this run, today's included,
+          <strong>Use auto play?</strong> Any further {props.gains} from this run, today's included,
           will not be recorded.
         </p>
         <button

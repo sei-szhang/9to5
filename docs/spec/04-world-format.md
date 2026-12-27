@@ -86,6 +86,7 @@ it; a test fails when they differ).
 | `created`     | no       | `YYYY-MM-DD`                                                               |
 | `modified`    | no       | ISO timestamp (set by the Editor on save)                           |
 | `days`        | no       | Days played from Monday, 1 to 5; 5 when left out                   |
+| `style`       | no       | Default rendering style (07 §10); `lifelike` when left out         |
 | `blueprint`   | yes      | Path of the blueprint (`bp/blueprint.json`)                                 |
 | `library`     | with scenarios | Paths of the banks (below)                                            |
 | `scenarios`    | with library | Path of the scenarios file (`cfg/scenarios.json`, below); none means blueprint only |

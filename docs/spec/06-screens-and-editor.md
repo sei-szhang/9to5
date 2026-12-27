@@ -27,7 +27,7 @@ shorter one, a phone or a touch screen the player sits in the page.
 Edits are a draft until **Save settings**; **Discard changes** and a confirmed **Restore defaults**
 (open tab). The running game shows the draft's display settings at once; closing the dialog without
 saving goes back to the saved ones. Tabs, in order: **Saves** and **Controls** (in a run),
-**Display** (in a run only: quality with a line describing each preset, style one of eight with Lifelike, the default, in color, low walls, camera turn speed,
+**Display** (in a run only: quality with a line describing each preset, style one of eight with the world's default in color, low walls, camera turn speed,
 frame rate limit Off, 60, 30 or Auto, performance stats), **UI** (in a run only: the master UI scale and one per area of the screen), **Audio** (mute and volumes), **LLM API** (endpoint, key masked, model dropdown from
 **Get models** or typed, timeout, enable, Test connection), **Game** (in a run only: game speed slider with
 five steps from Very slow to Very fast, default Normal), **Log** (in a run; level filter, Copy, Export) and
@@ -115,7 +115,8 @@ scenario: "World Tester" shows under "You".
 - A user world of the older format (blueprint version 2 and the files that went with it) says so
   under the header, with **Upgrade a copy** (off while anything is unsaved). It opens a new world,
   "... (upgraded)", with the records; the original is not changed. A missing file or bad JSON is
-  named, and nothing is made.
+  named, and nothing is made. A version 2 blueprint is offered the upgrade also when the folder
+  has no `.world`, or one that does not name it; the version message points to the button.
 - A box above the tabs shows the `.world`; name, description, author and source are editable.
 - Tabs **Blueprint**, **Manifest**, **Library**, **Create from AI**. The three section tabs carry
   the section colors (doc 09). Every manifest and library

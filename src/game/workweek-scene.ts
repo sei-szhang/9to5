@@ -1,3 +1,4 @@
+import { stationWords, type StationWords } from "../workweek";
 import { Rng, type Vec2, type WeekdayKey } from "../core";
 import type {
   CollectibleVisual,
@@ -64,6 +65,8 @@ export interface SessionScene {
   readonly walkers: Walkers;
   /** The start computer's placement id. */
   readonly startId?: string | undefined;
+  /** What the world calls its starting point (SCR-2000). */
+  readonly words?: StationWords;
   /** The model shown in an object's dialog (SCR-1052). */
   readonly objectModel?: (placementId: string) => ArrayBuffer | undefined;
   /** NPCs flagged `greets` (SCR-170). */
@@ -206,14 +209,15 @@ function greeterIds(world: World): ReadonlySet<string> {
 }
 
 /** The map symbol of the start computer. */
-function startMarker(start: PlacedFurnishing): MapMarker {
+function startMarker(start: PlacedFurnishing, words: StationWords): MapMarker {
   return {
     id: start.id,
     floorId: start.floorId,
     roomId: start.spaceId,
     position: start.position,
     kind: "computer",
-    label: "Your computer",
+    label: `Your ${words.name}`,
+    ...(words.mark !== undefined ? { glyph: words.mark } : {}),
   };
 }
 
@@ -387,12 +391,13 @@ export function sessionScene(
   if (!start && !world.scenario?.challenge) return undefined;
   const walkers = new Walkers(world.office.npcs, seed);
   const { files } = world;
+  const words = stationWords(files.startingPoint);
   const people = new Map(files.peopleBank.people.map((p) => [p.id, p]));
   const personalities = new Map(files.peopleBank.personalities.map((p) => [p.id, p]));
   const furnishings = world.office.furnishings.map(furnishingVisual);
   const npcs: NpcVisual[] = [];
   const spots: Spot[] = [];
-  const markers: MapMarker[] = start ? [startMarker(start)] : [];
+  const markers: MapMarker[] = start ? [startMarker(start, words)] : [];
   for (const c of world.office.npcs) {
     const pose = walkers.pose(c.placement.id);
     if (!pose) continue;
@@ -443,7 +448,13 @@ export function sessionScene(
       playerLook: world.scenario?.player.person,
     },
     spawn: start ? startSpawn(start) : entrySpawn(world, seed),
-    station: start && { floorId: start.floorId, position: start.position },
+    station: start && {
+      floorId: start.floorId,
+      position: start.position,
+      approach: start.approach,
+      reach: Math.hypot(start.size[0], start.size[2]) * start.scale * 0.5,
+    },
+    words,
     spots,
     pickups: pickupSpots(world),
     readables,

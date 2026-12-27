@@ -21,7 +21,7 @@ export const AUTOPLAY_THOUGHTS: readonly string[] = [
   "Walking briskly, so nobody asks me anything.",
   "Note to self: I did not decide any of this.",
   "If anyone asks, this was all my idea.",
-  "Inbox zero. Who am I?",
+  "{inbox} zero. Who am I?",
   "I could get used to being carried by destiny.",
   "My calendar and I are finally on speaking terms.",
   "Somewhere, a coffee machine misses me.",

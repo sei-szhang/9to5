@@ -1,4 +1,5 @@
 import { upgradeAxisNames } from "./axis-names";
+import { STATION_APPS, type StartingPoint } from "./starting-point";
 import { z } from "zod";
 import { BOTTOMS, GENDERS, HEIGHTS, SIZES, STYLE_IDS, TOPS } from "../core";
 import { objectiveDays, startValues, carryOver, DIFFICULTIES } from "./objective-schema";
@@ -432,6 +433,40 @@ export function splitCharacters(
   };
 }
 
+const stationText = (max: number): z.ZodString => z.string().trim().min(1).max(max);
+const stationApp = z.strictObject({
+  name: stationText(24).optional().describe("The app's name."),
+  icon: stationText(8).optional().describe("The app's icon: one character or emoji."),
+});
+const startingPoint = z
+  .strictObject({
+    name: stationText(30)
+      .optional()
+      .describe(
+        'What the thing is called: a singular noun that reads well after "your" and "the", such as "order board". "computer" when left out.',
+      ),
+    desktop: stationText(30)
+      .optional()
+      .describe('The title of its main screen; "Desktop" when left out.'),
+    mark: stationText(8)
+      .optional()
+      .describe("One character or emoji shown over it and on the maps in place of the computer's."),
+    apps: z
+      .strictObject(
+        Object.fromEntries(STATION_APPS.map((id) => [id, stationApp.optional()])) as Record<
+          (typeof STATION_APPS)[number],
+          z.ZodOptional<typeof stationApp>
+        >,
+      )
+      .optional()
+      .describe(
+        'Names and icons of its apps ("ai" is the AI chat); an app left out keeps its usual ones.',
+      ),
+  })
+  .describe(
+    "The starting point a run starts beside, when it is not an ordinary computer. It changes words, icons and marks only; the object itself is the canStart workstation of the furnishing bank. The world's own texts should use the same words.",
+  );
+
 /** The zod schema of a `.world` file, version 3. */
 export const packageSchema = z.strictObject({
   format: z.literal(PACKAGE_FORMAT),
@@ -458,6 +493,7 @@ export const packageSchema = z.strictObject({
     .describe(
       'The rendering style this world is drawn in unless the player picks another in Settings; "lifelike" when left out. It changes looks only.',
     ),
+  startingPoint: startingPoint.optional(),
   blueprint: path,
   library: library.optional(),
   /** Path of the scenarios file (`cfg/scenarios.json`); needed with a library. */
@@ -825,6 +861,8 @@ export interface LoadList {
   readonly scenarioId?: string | undefined;
   /** The package's `days`. */
   readonly days?: number | undefined;
+  /** The package's `startingPoint`. */
+  readonly startingPoint?: StartingPoint | undefined;
   readonly puzzleBanks: readonly { readonly gameType: string; readonly file: string }[];
 }
 
@@ -861,6 +899,7 @@ export function loadListOf(pkg: WorldPackage, v: WorldScenario): LoadList | unde
     scenarioId: v.id,
     puzzleBanks: lib.puzzleBanks,
     ...(pkg.days ? { days: pkg.days } : {}),
+    ...(pkg.startingPoint ? { startingPoint: pkg.startingPoint } : {}),
   };
 }
 

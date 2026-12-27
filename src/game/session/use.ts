@@ -1,5 +1,5 @@
+import { type Vec2 } from "../../core";
 import { type ConnectorZone } from "../../world";
-import { STATION_USE_M } from "../computer";
 import { SPOT_USE_M } from "../workweek-scene";
 import { SessionWalkers } from "./walkers";
 import { type HudState } from "./types";
@@ -15,6 +15,8 @@ const HUD_INTERVAL_MS = 100;
 /** The use prompt and floor checks. */
 export abstract class SessionUse extends SessionWalkers {
   /** Implemented in the loop layer. */
+  protected abstract atStation(p: Vec2): boolean;
+  /** Implemented in the loop layer. */
   protected abstract hud(near: ConnectorZone | undefined): HudState;
 
   /**
@@ -24,9 +26,9 @@ export abstract class SessionUse extends SessionWalkers {
   protected hintTarget(near: ConnectorZone | undefined): HintTarget | undefined {
     const pos = this.sim.playerTransform().pos;
     const computer = this.computer;
-    if (computer && this.nearStation(pos, STATION_USE_M)) {
+    if (computer && this.atStation(pos)) {
       return {
-        label: "Use the computer",
+        label: `Use the ${this.options.scene?.words?.name ?? "computer"}`,
         run: () => {
           this.turnTo(computer);
           this.options.onComputer?.();

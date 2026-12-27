@@ -178,7 +178,7 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
   const entries: readonly StartMenuEntry[] = [
     {
       id: "map",
-      label: "Map",
+      label: words.apps.map,
       key: "M",
       code: codeOf("map"),
       run: () => {
@@ -187,7 +187,9 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
     },
     {
       id: "tasks",
-      label: ww.run ? `Tasks (${String(openTaskCount(ww.run.attempts.values()))})` : "Tasks",
+      label: ww.run
+        ? `${words.apps.tasks} (${String(openTaskCount(ww.run.attempts.values()))})`
+        : words.apps.tasks,
       key: "T",
       enabled: ww.run !== undefined,
       run: () => {
@@ -196,7 +198,7 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
     },
     {
       id: "calendar",
-      label: "Calendar",
+      label: words.apps.calendar,
       key: "C",
       mark: d.newMeeting ? "New meeting" : undefined,
       enabled: ww.run !== undefined,
@@ -206,7 +208,7 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
     },
     {
       id: "people",
-      label: "Directory",
+      label: words.apps.directory,
       key: "R",
       enabled: ww.run !== undefined,
       run: () => {
@@ -215,7 +217,7 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
     },
     {
       id: "sheet",
-      label: "Me",
+      label: words.apps.me,
       key: "H",
       code: codeOf("sheet"),
       run: () => {

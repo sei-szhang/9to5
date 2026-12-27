@@ -1,3 +1,5 @@
+import { useStationWords } from "./station-words";
+import { fillStation } from "../workweek";
 import { useStartPopupKeys } from "./start-popup";
 import type { JSX } from "preact";
 import { Button } from "../ui";
@@ -42,7 +44,7 @@ export function IntroPopup(props: {
         ) : null}
         {props.lives === undefined ? (
           <p class="intro__hint" data-testid="intro-hint">
-            {FIRST_TIME_HINT}
+            {fillStation(FIRST_TIME_HINT, words)}
           </p>
         ) : null}
         <div class="play__pause-actions">

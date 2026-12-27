@@ -1,3 +1,5 @@
+import { useStationWords } from "./station-words";
+import { calendarWord } from "../workweek";
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import {
@@ -236,7 +238,7 @@ export function InviteCard(props: {
       ) : (
         <p class="ww-offer__status">
           {entry.state.rsvp === "accepted"
-            ? "On your calendar."
+            ? `On your ${calendarWord(words)}.`
             : entry.state.rsvp === "declined"
               ? "Declined."
               : "This meeting can no longer be accepted."}
@@ -287,6 +289,7 @@ function CalendarBar(props: {
   readonly setView: (v: "day" | "week") => void;
   readonly onClose: () => void;
 }): JSX.Element {
+  const words = useStationWords();
   const viewButton = (v: "day" | "week", label: string): JSX.Element => (
     <button
       type="button"
@@ -301,7 +304,7 @@ function CalendarBar(props: {
   );
   return (
     <div class="computer__bar">
-      <span>Calendar</span>
+      <span>{words.apps.calendar}</span>
       <span class="computer__bar-actions">
         {viewButton("day", "Day")}
         {viewButton("week", "Week")}
@@ -411,7 +414,7 @@ export function CalendarPanel(props: {
   const [selected, setPicked] = useSelection(shown, focused);
   const selectedIds = new Set(selected.map((e) => e.meeting.id));
   return (
-    <div class="computer" role="dialog" aria-modal="true" aria-label="Calendar">
+    <div class="computer" role="dialog" aria-modal="true" aria-label={run.words.apps.calendar}>
       <div class="computer__screen computer__screen--task ww-panel ww-cal">
         <CalendarBar view={view} setView={setView} onClose={props.onClose} />
         <div class="ww-panel__body">
@@ -431,8 +434,8 @@ export function CalendarPanel(props: {
               {shown.length === 0 ? (
                 <p class="computer__note">
                   {view === "day"
-                    ? "No meetings on your calendar for this day."
-                    : "No meetings on your calendar yet. Accept invitations in your Inbox or from NPCs."}
+                    ? `No meetings on your ${calendarWord(run.words)} for this day.`
+                    : `No meetings on your ${calendarWord(run.words)} yet. Accept invitations in your ${run.words.apps.inbox} or from NPCs.`}
                 </p>
               ) : null}
               {selected.map((e) => (

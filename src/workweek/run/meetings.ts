@@ -128,7 +128,7 @@ export abstract class RunMeetings extends RunTasks {
   respondToInvitation(id: string, accept: boolean): boolean {
     const m = this.meeting(id);
     if (!m || !this.invited(m)) return false;
-    const from = this.inbox.find((x) => x.meetingId === id)?.sender ?? "Calendar";
+    const from = this.inbox.find((x) => x.meetingId === id)?.sender ?? this.words.apps.calendar;
     return this.respond(id, accept, from);
   }
 
@@ -259,7 +259,7 @@ export abstract class RunMeetings extends RunTasks {
     const id = m.taskIds[step] ?? m.promptIds[step - m.taskIds.length] ?? "";
     const text = m.briefing[id];
     if (text === undefined) return undefined;
-    const from = st.acceptedFrom ?? "Calendar";
+    const from = st.acceptedFrom ?? this.words.apps.calendar;
     const person = this.files.peopleBank.people.find((p) => p.name === from);
     const npc = this.files.setup.npcPlacements.find((c) => c.personId === person?.id);
     return { from, npcId: npc?.id, text };

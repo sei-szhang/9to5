@@ -1,3 +1,4 @@
+import { APP_NAMES, COMPUTER_WORDS } from "../workweek";
 import { closeLocked, overlayEsc } from "./close-lock";
 import { PeoplePanel } from "./PeoplePanel";
 import { QuestionHost } from "./QuestionDialog";
@@ -212,10 +213,11 @@ export function workWeekApps(
   onPlay: (attemptId: string) => void,
 ): ComputerApp[] {
   const blocked = leaveBlocked(run);
+  const words = run?.words ?? COMPUTER_WORDS;
   const leaveWork: ComputerApp = {
     id: "leave-work",
-    label: "Leave Work",
-    icon: "⌂",
+    label: words.apps.leaveWork,
+    icon: words.icons.leaveWork ?? "⌂",
     last: true,
     blocked,
     badge: blocked === undefined ? 1 : 0,
@@ -225,8 +227,8 @@ export function workWeekApps(
   return [
     {
       id: "inbox",
-      label: "Inbox",
-      icon: "✉",
+      label: words.apps.inbox,
+      icon: words.icons.inbox ?? "✉",
       badge: run.unread(),
       render: () => <InboxApp run={run} onPlay={onPlay} />,
     },
@@ -572,11 +574,12 @@ export function TaskListPanel(props: {
   readonly onClose: () => void;
   readonly onOpen: (id: string) => void;
 }): JSX.Element {
+  const { tasks } = props.run.words.apps;
   return (
-    <div class="computer" role="dialog" aria-modal="true" aria-label="Tasks">
+    <div class="computer" role="dialog" aria-modal="true" aria-label={tasks}>
       <div class="computer__screen computer__screen--task ww-panel">
         <div class="computer__bar">
-          <span>Tasks</span>
+          <span>{tasks}</span>
           <CloseButton onClose={props.onClose} />
         </div>
         <div class="ww-panel__body">
@@ -612,7 +615,8 @@ function useNotifications(
     if (hold || day === undefined || minute === undefined) return;
     const fresh = run.advance(day, minute);
     if (fresh.length === 0) return;
-    send.current("mail", `New mail: ${fresh.map((m) => m.subject).join(", ")}`);
+    const from = run.words.apps.inbox === APP_NAMES.inbox ? "mail" : `in ${run.words.apps.inbox}`;
+      send.current("mail", `New ${from}: ${fresh.map((m) => m.subject).join(", ")}`);
   }, [day, minute, hold]);
   useEffect(() => {
     // Forgotten whenever it stops being true, so a reloaded day says it again.
@@ -621,7 +625,7 @@ function useNotifications(
     // A reload moves the run before the clock: say nothing while they are on different days.
     if (Math.floor(run.now / 1440) !== day) return;
     told.current = day;
-    send.current("info", "You're done for today. You can leave work early from your computer.");
+    send.current("info", `You're done for today. You can leave work early from your ${run.words.name}.`);
   }, [canLeave, day]);
   useEffect(() => {
     const offs = [

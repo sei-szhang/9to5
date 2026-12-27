@@ -6,6 +6,7 @@ export { maxPp, scenarioMaxPp } from "./max-pp";
 export * from "./package";
 export * from "./thoughts";
 export * from "./perks";
+export * from "./starting-point";
 export * from "./access";
 export { checkAccess, type RoomRef } from "./access-check";
 export { collectiblesOf, collectibleSpot } from "./collectibles";

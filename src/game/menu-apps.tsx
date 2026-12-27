@@ -1,3 +1,4 @@
+import { COMPUTER_WORDS } from "../workweek";
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import type { BuildingSpec } from "../core";
@@ -82,24 +83,27 @@ function TasksApp(props: { readonly run: WorkWeekRun; readonly onClose: () => vo
  * so every one can be read without the clock running again.
  */
 export function menuApps(d: MenuAppDeps): ComputerApp[] {
+  const words = d.run?.words ?? COMPUTER_WORDS;
   const app = (
     id: keyof typeof ICONS,
-    label: string,
     color: string,
     window: (back: () => void) => JSX.Element,
-  ): ComputerApp => ({
+  ): ComputerApp => {
+    const own = id === "people" ? "directory" : id;
+    return {
     id,
-    label,
+    label: words.apps[own],
     color,
-    icon: <Icon path={ICONS[id]} />,
+    icon: words.icons[own] ?? <Icon path={ICONS[id]} />,
     menu: true,
     window,
-  });
+    };
+  };
   const { run, session } = d;
   return [
     ...(session
       ? [
-          app("map", "Map", "#2e7d32", (back) => (
+          app("map", "#2e7d32", (back) => (
             <AppKeys onClose={back}>
               <FloorMap spec={d.spec} session={session} onClose={back} onWalk={d.onWalk} />
             </AppKeys>
@@ -108,20 +112,20 @@ export function menuApps(d: MenuAppDeps): ComputerApp[] {
       : []),
     ...(run
       ? [
-          app("tasks", "Tasks", "#b45309", (back) => <TasksApp run={run} onClose={back} />),
-          app("calendar", "Calendar", "#c0392b", (back) => (
+          app("tasks", "#b45309", (back) => <TasksApp run={run} onClose={back} />),
+          app("calendar", "#c0392b", (back) => (
             <AppKeys onClose={back}>
               <CalendarPanel run={run} onClose={back} onTeleport={d.onTeleport} />
             </AppKeys>
           )),
-          app("people", "Directory", "#00796b", (back) => (
+          app("people", "#00796b", (back) => (
             <AppKeys onClose={back}>
               <PeoplePanel run={run} {...d.directory} onClose={back} />
             </AppKeys>
           )),
         ]
       : []),
-    app("me", "Me", "#8d5a44", (back) => (
+    app("me", "#8d5a44", (back) => (
       <AppKeys onClose={back}>
         <CharacterSheet
           player={d.player}

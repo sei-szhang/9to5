@@ -1,3 +1,4 @@
+import { stationWords } from "../../workweek";
 import { editorHashFor } from "../plans/test-return";
 import { DAY_MINUTES } from "./day-length";
 import type { JSX } from "preact";
@@ -146,7 +147,7 @@ function withPerks(opened: OpenedFolder, progress: WorldProgress): OpenedFolder 
 function perkNames(opened: OpenedFolder): string[] {
   if (opened.kind !== "world") return [];
   const has: readonly string[] = opened.world.scenario?.perks ?? [];
-  return offeredPerks(opened.world.files.perks)
+  return offeredPerks(opened.world.files.perks, stationWords(opened.world.files.startingPoint))
     .filter((p) => has.includes(p.id))
     .map((p) => p.name);
 }
@@ -167,7 +168,9 @@ function withProgress(
   const perks = perkNames(opened);
   const cap = opened.kind === "world" ? epCap(opened.world.files.perks) : undefined;
   const character = opened.kind === "world" ? opened.world.scenario?.player.name : undefined;
-  const offered = opened.kind === "world" ? offeredPerks(opened.world.files.perks) : [];
+  const offered = opened.kind === "world"
+      ? offeredPerks(opened.world.files.perks, stationWords(opened.world.files.startingPoint))
+      : [];
   const run = { id, scenario, perks, offered, cap, character };
   return { ...state, progress: runProgress(services.storage, warn, run, found) };
 }

@@ -1,3 +1,4 @@
+import { COMPUTER_WORDS, type StationWords } from "./starting-point";
 import type { Blueprint } from "../plan";
 import { roomLine } from "../world";
 import { deadlineMinute, formatDeadline } from "./time";
@@ -89,6 +90,8 @@ export class AccessState {
     private readonly names: ReadonlyMap<string, string> = new Map(),
     prompts: WorldFiles["questionBank"]["reputation"] = [],
     private readonly offers: ReadonlyMap<string, FirstOffer> = new Map(),
+    /** What a mail lock tells the player to check (SCR-2000). */
+    private readonly words: StationWords = COMPUTER_WORDS,
   ) {
     for (const d of config?.doors ?? [])
       if (d.access === "locked")
@@ -147,7 +150,7 @@ export class AccessState {
     if (lock.onAccept !== undefined) {
       const title = `“${this.titles.get(lock.onAccept) ?? lock.onAccept}”`;
       const mail = this.offers.get(lock.onAccept)?.mail === true;
-      const what = mail ? `Check your computer and accept ${title}` : `Accept ${title}`;
+      const what = mail ? `Check your ${this.words.name} and accept ${title}` : `Accept ${title}`;
       const when = lock.at ? "to open it sooner" : "first";
       return `${this.nameOf(id)} is locked${until}. ${what} ${when}.`;
     }

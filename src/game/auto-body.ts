@@ -3,7 +3,7 @@ import type { Vec2 } from "../core";
 import type { PlanStep, RoomRef, World, WorkWeekRun } from "../workweek";
 import { entranceSpot, reachability } from "../workweek";
 import type { AutoBody } from "./autopilot";
-import { STATION_USE_M } from "./computer";
+import { APPROACH_M, STATION_USE_M } from "./computer";
 import type { GameSession } from "./session";
 import type { Thing } from "./session/state";
 import { SPOT_USE_M, type SessionScene, type Spot } from "./workweek-scene";
@@ -33,7 +33,10 @@ function target(session: GameSession, scene: SessionScene, step: PlanStep): Targ
       if (!s) return undefined;
       const at = scene.spawn.position;
       const thing = { floorId: s.floorId, position: s.position, approach: at };
-      return { floorId: s.floorId, walkTo: at, near: s.position, reach: STATION_USE_M, thing };
+      // A big object's approach can lie beyond reach of its middle: standing there counts.
+      const far = Math.hypot(at[0] - s.position[0], at[1] - s.position[1]) > STATION_USE_M - 0.2;
+      const near = far ? at : s.position;
+      return { floorId: s.floorId, walkTo: at, near, reach: far ? APPROACH_M : STATION_USE_M, thing };
     }
     case "npc": {
       const s = scene.spots.find((x) => x.id === step.npcId);

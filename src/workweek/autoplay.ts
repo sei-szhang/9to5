@@ -3,6 +3,7 @@
  * Auto play does the step; a hint only says it. It needs nothing from the world's author and
  * never looks at the outcome of a roll that has not happened yet. Pure: no DOM, no movement.
  */
+import { fillStation } from "./starting-point";
 import { aimsOf, type Aims } from "./aims";
 import { objectiveDay } from "./objectives";
 import { deadlineMinute, formatClock, minutesOf, weekMinute } from "./time";
@@ -612,9 +613,9 @@ function npcName(run: WorkWeekRun, id: string): string {
 }
 
 function computerText(run: WorkWeekRun, a: Of<"computer">["action"]): string {
-  if (a.type === "accept") return `Accept "${offerTitle(run, a.offerId)}" in your Inbox.`;
+  if (a.type === "accept") return `Accept "${offerTitle(run, a.offerId)}" in your ${run.words.apps.inbox}.`;
   if (a.type === "invite") return `Accept the invitation to ${meetingName(run, a.meetingId)}.`;
-  return "Leave Work at your computer: today's work is done.";
+  return fillStation("{leaveWork} at your {station}: today's work is done.", run.words);
 }
 
 function npcText(run: WorkWeekRun, id: string, a: Of<"npc">["action"]): string {

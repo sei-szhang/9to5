@@ -5,7 +5,8 @@
   "x-uses": [
     "9to5-task-bank",
     "9to5-question-bank",
-    "9to5-collectibles"
+    "9to5-collectibles",
+    "9to5-people-bank"
   ],
   "properties": {
     "format": {
@@ -59,6 +60,33 @@
             "minimum": 1,
             "maximum": 3,
             "description": "The week's PP is multiplied by this when the week ends this way; 1 when left out."
+          },
+          "farewell": {
+            "type": "object",
+            "description": "The goodbye chat that opens when the week ends this way, before the results. Left out, the results open at once.",
+            "properties": {
+              "personId": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Who speaks: a person of the people bank who fits this ending."
+              },
+              "lines": {
+                "type": "array",
+                "description": "What they say to the player, one line at a time; {first}, {last} and {player} are the character's names.",
+                "minItems": 1,
+                "maxItems": 6,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                }
+              }
+            },
+            "required": [
+              "personId",
+              "lines"
+            ],
+            "additionalProperties": false
           },
           "scenarios": {
             "type": "array",

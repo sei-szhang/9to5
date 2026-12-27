@@ -57,6 +57,23 @@ export const S1 = {
     },
   ],
   endings: {
+    farewells: {
+      "d-dot": [
+        "gilly",
+        "Speckle! Did you hear them? My ears are still ringing and I love it.",
+        "I may have to share my fish tours with a dinosaur now. The fish understands. Goodbye, {first}!",
+      ],
+      "d-longneck": [
+        "amsel",
+        "Professor Longneck. Catalogue number one, new series. The scholars have already written.",
+        "The children say Prof, and I have decided not to hear it. You carried that room well, {first}.",
+      ],
+      "d-plain": [
+        "fitch",
+        "Plaque says The Dinosaur. Took one nail less than the others would have.",
+        "Eleven crates, no instructions, and it is standing. That's the bit I care about. Off you go.",
+      ],
+    },
     promptId: "naming-opinion",
     headlines: [
       [

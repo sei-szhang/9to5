@@ -496,6 +496,10 @@ with its EP) and **Practice**.
 - **Endings:** on passing the last day, the first matching headline and every matching line show on
   the scorecard. Conditions: a reputation answer chosen (whatever the roll), a task, an epic,
   Reputation, week PP, social capital.
+- **Goodbye chat:** a headline may name a person and up to six lines (`farewell`). On passing the
+  last day that person speaks them in the interaction panel, one at a time, and the scorecard shows
+  after **Goodbye**, which can be pressed at any line. Auto play reads the chat through by itself. A
+  headline without one, a day not passed and a Challenge go straight to the scorecard.
 - **Reputation and ending bonuses:** passing the last day adds the final Reputation, as a bonus,
   to the week's EP and to its PP (bonus objective EP included), and the shown headline may then
   multiply each sum:

@@ -80,6 +80,23 @@ export const S1 = {
     },
   ],
   endings: {
+    farewells: {
+      "g-pip": [
+        "pip",
+        "Did you see me? Did you SEE me? I did the practised wave and only dropped it once!",
+        "Nobody has ever let me go first before. I'm putting you in my origin story, {first}!",
+      ],
+      "g-meridian": [
+        "meridian",
+        "My left side, my right side, every corner of Capeside. Magnificent, was I not?",
+        "And not one gadget exploded near my cape. I salute you, {first}. Hold the salute. There. Lovely.",
+      ],
+      "g-everyone": [
+        "fizz",
+        "Both lanes! The traffic office has called. I have never cared so little.",
+        "All of us walked, and all of my gadgets came too. You kept them working. Precisely. Mostly. Thank you!",
+      ],
+    },
     promptId: "g-lead",
     headlines: [
       [

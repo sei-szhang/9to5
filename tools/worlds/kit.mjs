@@ -668,6 +668,12 @@ export function buildWorld(name, world) {
     })),
   });
 
+  const farewellOf = (s, hid) => {
+    const said = s.endings.farewells[hid];
+    if (!said) throw new Error(`${s.id}: the ending ${hid} has no farewell`);
+    const [personId, ...lines] = said;
+    return { personId, lines };
+  };
   write("cfg/endings.json", {
     ...head("endings", "Endings"),
     headlines: [
@@ -679,6 +685,7 @@ export function buildWorld(name, world) {
           text,
           epMultiplier: epM,
           ppMultiplier: ppM,
+          farewell: farewellOf(s, hid),
           ...(choice
             ? { when: [{ kind: "choice", promptId: s.endings.promptId, choiceId: choice }] }
             : {}),

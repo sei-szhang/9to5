@@ -16,7 +16,14 @@
           "promptId": "release-choice",
           "choiceId": "bold"
         }
-      ]
+      ],
+      "farewell": {
+        "personId": "devon",
+        "lines": [
+          "So it went out today.",
+          "Thanks for the push, {first}."
+        ]
+      }
     },
     {
       "id": "planner",
@@ -48,7 +55,13 @@
     {
       "id": "default",
       "title": "A day done",
-      "text": "You got through the day without saying much."
+      "text": "You got through the day without saying much.",
+      "farewell": {
+        "personId": "devon",
+        "lines": [
+          "See you around, {first}."
+        ]
+      }
     }
   ],
   "lines": [

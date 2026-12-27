@@ -77,6 +77,23 @@ export const S2 = {
     },
   ],
   endings: {
+    farewells: {
+      "b-proof": [
+        "mina",
+        "The Tidewire wrote two words. All right. I have checked, and they did write them.",
+        "Every source, down to the plate number. I would work a hard week with you again, {first}.",
+      ],
+      "b-correct": [
+        "lil",
+        "Sold out by ten, pet. They liked that you said you got a date wrong.",
+        "Folk trust a paper that owns up. I heard it from all my regulars. Off you pop.",
+      ],
+      "b-point": [
+        "ida",
+        "They had one thing right. We were late saying so.",
+        "I've been late on worse. Learn it, file it, come back. Good night, reporter.",
+      ],
+    },
     promptId: "b-stand-opinion",
     headlines: [
       [

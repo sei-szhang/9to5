@@ -71,6 +71,23 @@ export const S1 = {
     },
   ],
   endings: {
+    farewells: {
+      "a-gift": [
+        "ida",
+        "Tobias Sell. Thirty-one years. Name spelled right.",
+        "Best thing this paper has printed since I got here. Don't let it go to your head, {first}. Go home.",
+      ],
+      "a-question": [
+        "mina",
+        "Sixteen letters so far. Two of them have a second source.",
+        "You printed what we could stand behind and said what we couldn't. I have no correction. Savor that.",
+      ],
+      "a-yesterday": [
+        "joe",
+        "Run started on time. Nothing in it anybody will mind. Or keep.",
+        "There's other editions, kid. Press'll be here. Wash that ink off.",
+      ],
+    },
     promptId: "print-or-hold-opinion",
     headlines: [
       [

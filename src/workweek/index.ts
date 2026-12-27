@@ -41,7 +41,7 @@ export * from "./object-tasks";
 export * from "./sudoku";
 export * from "./minigames";
 export * from "./time";
-export { type Ending } from "./endings";
+export { type Ending, type Farewell } from "./endings";
 export { glbProblem, MAX_GLB_BYTES, glbVariants } from "./glb";
 export * from "./images";
 export * from "./audio";

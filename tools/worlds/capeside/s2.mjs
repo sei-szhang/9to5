@@ -73,6 +73,23 @@ export const S2 = {
     },
   ],
   endings: {
+    farewells: {
+      "s-decoy-won": [
+        "nan",
+        "A cardboard hero on the front of the Courant. I have entered it under expenses.",
+        "Cheapest week of security we ever had. Hand your receipts in before you go, {first}.",
+      ],
+      "s-profile": [
+        "marigold",
+        "They printed the birthday cakes! No names, no masks, and a lovely bit about the icing.",
+        "You let people see we're nice without seeing who we are. Take a slice, sunshine.",
+      ],
+      "s-frontpage": [
+        "stone",
+        "Front page. There is an arrow. The arrow is large.",
+        "Badges were worn where they could be seen. Masks too, mostly. You may go. Return the pass.",
+      ],
+    },
     promptId: "s-damage-opinion",
     headlines: [
       [

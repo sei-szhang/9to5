@@ -73,6 +73,23 @@ export const S3 = {
     },
   ],
   endings: {
+    farewells: {
+      "v-one-of-us": [
+        "mothwing",
+        "Did you see Robin with that mug? Held it like it might be taken back.",
+        "Somebody did that for me once, long ago. You did it for them, {first}. Fly safe.",
+      ],
+      "v-probation": [
+        "marigold",
+        "A month of Friday cakes! I've started a list, and Robin gets to choose the first.",
+        "That's not a punishment and they know it. You've got a kind streak. See you, sunshine.",
+      ],
+      "v-lair": [
+        "gust",
+        "Robin's gone. Filing again. Somebody slow did that, and it was all of us.",
+        "Next time, speak up before the meeting ends. You're quick enough. I've seen. Bye.",
+      ],
+    },
     promptId: "v-hearing-opinion",
     headlines: [
       [

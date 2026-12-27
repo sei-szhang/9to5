@@ -107,6 +107,23 @@ export const S3 = {
     ),
   ],
   endings: {
+    farewells: {
+      "m-no-word": [
+        "vesper",
+        "The mayor boarded at a gate I will not name, even now.",
+        "A quiet queue of one. I have never enjoyed one more. Thank you, {first}, and safe home.",
+      ],
+      "m-little-wave": [
+        "sable",
+        "One wave, from the pier. The reporters think they earned it. Lovely.",
+        "Everybody got something and nobody got everything. I am writing you down as a favor owed.",
+      ],
+      "m-front-page": [
+        "tally",
+        "The headline says GATE REVEALED. It reveals the wrong gate. I have checked section four.",
+        "So nothing secret was disclosed. Technically a clean manifest. Do go home, {first}.",
+      ],
+    },
     promptId: "press-line-opinion",
     headlines: [
       [

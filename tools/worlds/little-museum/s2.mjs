@@ -60,6 +60,23 @@ export const S2 = {
     },
   ],
   endings: {
+    farewells: {
+      "b-lenders": [
+        "eira",
+        "Five loans in, five receipts signed, and four lenders asking about next year.",
+        "I have never had a lender write back for pleasure. Sign here to say you are going home, {first}. That was a joke.",
+      ],
+      "b-own": [
+        "celeste",
+        "Three people stopped me on the steps with teapots. Teapots, {first}! That is three new friends of the museum.",
+        "I counted in cakes, and it is a very good cake. You started something. Go and rest before the next teapot.",
+      ],
+      "b-middle": [
+        "eira",
+        "You were not at the meeting, so the fern was entered as item one. It has a form now.",
+        "Nothing was lost, broken or unsigned. From where I sit that is a splendid week. Good night.",
+      ],
+    },
     promptId: "inspection-opinion",
     headlines: [
       [

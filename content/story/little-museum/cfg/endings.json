@@ -13,6 +13,13 @@
    "text": "The plaque says Speckle. Three hundred children say it at once, very loudly.",
    "epMultiplier": 1,
    "ppMultiplier": 1.2,
+   "farewell": {
+    "personId": "gilly",
+    "lines": [
+     "Speckle! Did you hear them? My ears are still ringing and I love it.",
+     "I may have to share my fish tours with a dinosaur now. The fish understands. Goodbye, {first}!"
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -30,6 +37,13 @@
    "text": "The plaque says Professor Longneck. The scholars are pleased and the children shorten it to Prof.",
    "epMultiplier": 1.2,
    "ppMultiplier": 1,
+   "farewell": {
+    "personId": "amsel",
+    "lines": [
+     "Professor Longneck. Catalogue number one, new series. The scholars have already written.",
+     "The children say Prof, and I have decided not to hear it. You carried that room well, {first}."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -46,7 +60,14 @@
    "title": "The Dinosaur",
    "text": "No vote was counted. The plaque says The Dinosaur, which is true, and the children call it Speckle anyway.",
    "epMultiplier": 1,
-   "ppMultiplier": 1
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "fitch",
+    "lines": [
+     "Plaque says The Dinosaur. Took one nail less than the others would have.",
+     "Eleven crates, no instructions, and it is standing. That's the bit I care about. Off you go."
+    ]
+   }
   },
   {
    "id": "b-lenders",
@@ -57,6 +78,13 @@
    "text": "Ashby's silver ship sails in the middle of the hall. The other four lenders write to ask about next year.",
    "epMultiplier": 1,
    "ppMultiplier": 1.3,
+   "farewell": {
+    "personId": "eira",
+    "lines": [
+     "Five loans in, five receipts signed, and four lenders asking about next year.",
+     "I have never had a lender write back for pleasure. Sign here to say you are going home, {first}. That was a joke."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -74,6 +102,13 @@
    "text": "The mill lamp stands in the middle. Half the town has an old thing it now wants you to see.",
    "epMultiplier": 1.3,
    "ppMultiplier": 1,
+   "farewell": {
+    "personId": "celeste",
+    "lines": [
+     "Three people stopped me on the steps with teapots. Teapots, {first}! That is three new friends of the museum.",
+     "I counted in cakes, and it is a very good cake. You started something. Go and rest before the next teapot."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -90,7 +125,14 @@
    "title": "Something in the Middle",
    "text": "You missed the meeting. A potted fern holds the center of the hall, and is admired politely.",
    "epMultiplier": 1,
-   "ppMultiplier": 1
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "eira",
+    "lines": [
+     "You were not at the meeting, so the fern was entered as item one. It has a form now.",
+     "Nothing was lost, broken or unsigned. From where I sit that is a splendid week. Good night."
+    ]
+   }
   },
   {
    "id": "s-truth",
@@ -101,6 +143,13 @@
    "text": "The label says: made in 1911 by Nan Ashdown, a very good copy. People queue to see it.",
    "epMultiplier": 1.3,
    "ppMultiplier": 1,
+   "farewell": {
+    "personId": "bruno",
+    "lines": [
+     "A very good copy. Nan Ashdown would like that. I mended one of hers once. Lovely glue.",
+     "The truth sits better than a crack you keep turning to the wall. Thank you, {first}."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -118,6 +167,13 @@
    "text": "The label says what it always said. Visitors love it, and you avoid Bruno's eye.",
    "epMultiplier": 1,
    "ppMultiplier": 1.3,
+   "farewell": {
+    "personId": "dov",
+    "lines": [
+     "The old story stays, then. I have told a few of those on night rounds myself.",
+     "Bruno will come round, or he won't. Mind the third floorboard on your way out."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -134,7 +190,14 @@
    "title": "Ask Us About the Vase",
    "text": "You missed the meeting. The label says Ask Us About the Vase, and everyone does.",
    "epMultiplier": 1.1,
-   "ppMultiplier": 1.1
+   "ppMultiplier": 1.1,
+   "farewell": {
+    "personId": "gilly",
+    "lines": [
+     "Everyone is asking about the vase! I have had to make up a whole new tour.",
+     "I tell them what we know and what we don't. You missed the meeting, but I think it turned out rather nicely."
+    ]
+   }
   }
  ],
  "lines": [

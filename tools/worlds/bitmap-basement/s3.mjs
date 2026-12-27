@@ -85,6 +85,23 @@ export const S3 = {
     ),
   ],
   endings: {
+    farewells: {
+      "c-clean": [
+        "parity",
+        "Steps to reproduce the freeze: none found. Known bugs: none.",
+        "I have rewritten that sentence nine times and I still believe it. That was your work, {first}.",
+      ],
+      "c-ghost": [
+        "tape",
+        "The ghost is in the booklet now. Page six. I drew it on the night shift.",
+        "I'm sort of glad it stays. Somebody to talk to at four in the morning. Get home safe.",
+      ],
+      "c-vault": [
+        "hex",
+        "Cartridge in vault. Backups: three. Labels: correct.",
+        "Nobody said never. When we open it again, I would like you at the next desk, {first}.",
+      ],
+    },
     promptId: "ship-or-scrap-opinion",
     headlines: [
       [

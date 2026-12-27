@@ -63,6 +63,23 @@ export const S3 = {
     ],
   },
   endings: {
+    farewells: {
+      "c-together": [
+        "hettie",
+        "Did you see them, love? A Marsh, fast asleep on a Fairley. I could have cried into the icing.",
+        "One table did that, and you laid it. Now sit down before someone plans the fourth wedding.",
+      ],
+      "c-apart": [
+        "lark",
+        "Three cakes, not one crack. I want those photographs on my wall forever.",
+        "I did wish they would talk. But they will remember the cakes, and you made that happen, head baker.",
+      ],
+      "c-none": [
+        "barnaby",
+        "Three couples married. One oven. Nothing burnt and nobody fainted.",
+        "That was the job and you did the job. Banking the fire now. Go on, off to bed.",
+      ],
+    },
     promptId: "c-seating",
     headlines: [
       [

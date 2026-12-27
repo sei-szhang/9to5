@@ -61,6 +61,23 @@ export const S2 = {
     ],
   },
   endings: {
+    farewells: {
+      "b-goose": [
+        "fennel",
+        "Admiral has heard the story and is not pleased. He says he was framed, mostly by flour.",
+        "I speak for the goose, but I will not speak too loudly. Sleep well, night baker.",
+      ],
+      "b-truth": [
+        "mabel",
+        "I laughed so much I had to sit on the flour. A warm spot. All that fuss for a warm spot.",
+        "You told it straight, {first}. The crock is yours to mind now, and the thermometer.",
+      ],
+      "b-quiet": [
+        "barnaby",
+        "Bread is back. Tastes the same. Logged it: nobody asked.",
+        "You kept the oven going through three nights of nonsense. I don't say well done often. Well done.",
+      ],
+    },
     promptId: "b-village",
     headlines: [
       [

@@ -13,6 +13,13 @@
    "text": "It went out through the loft hatch on two ropes and a prayer. The valley still talks about the look on the judge's face.",
    "epMultiplier": 1,
    "ppMultiplier": 1.2,
+   "farewell": {
+    "personId": "lark",
+    "lines": [
+     "Out through the loft hatch. On ropes. {first}, I have never been so frightened or so happy.",
+     "I asked for tiers and you did not tell me to be sensible. Next fair, we measure the door first."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -30,6 +37,13 @@
    "text": "Made as the margin said, to the pinch. Old Mr. Crabbe tasted it and could not speak for a while.",
    "epMultiplier": 1.2,
    "ppMultiplier": 1,
+   "farewell": {
+    "personId": "mabel",
+    "lines": [
+     "Sit a moment. Old Crabbe could not talk. I have waited forty years for that.",
+     "You read the margin, pup. Most never do. Gran Oona would have given you the spoon to lick."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -46,7 +60,14 @@
    "title": "A Very Good Cake",
    "text": "Not the tallest and not the oldest. Every crumb was gone by four.",
    "epMultiplier": 1,
-   "ppMultiplier": 1
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "hettie",
+    "lines": [
+     "Every crumb gone by four, love. I saw a man lift the plate to check underneath.",
+     "Not the tallest, not the oldest, just eaten. Have you eaten? Take this home with you."
+    ]
+   }
   },
   {
    "id": "b-goose",
@@ -57,6 +78,13 @@
    "text": "The village believes every word. Admiral has been banned from the shop twice since and has been in both times.",
    "epMultiplier": 1,
    "ppMultiplier": 1.2,
+   "farewell": {
+    "personId": "fennel",
+    "lines": [
+     "Admiral has heard the story and is not pleased. He says he was framed, mostly by flour.",
+     "I speak for the goose, but I will not speak too loudly. Sleep well, night baker."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -74,6 +102,13 @@
    "text": "Mabel laughed until they had to sit down. A thermometer now hangs in the cellar.",
    "epMultiplier": 1.2,
    "ppMultiplier": 1,
+   "farewell": {
+    "personId": "mabel",
+    "lines": [
+     "I laughed so much I had to sit on the flour. A warm spot. All that fuss for a warm spot.",
+     "You told it straight, {first}. The crock is yours to mind now, and the thermometer."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -90,7 +125,14 @@
    "title": "Nobody Asks About Sourdough",
    "text": "The bread is back and tastes the same. Questions stopped at about the second bite.",
    "epMultiplier": 1,
-   "ppMultiplier": 1
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "barnaby",
+    "lines": [
+     "Bread is back. Tastes the same. Logged it: nobody asked.",
+     "You kept the oven going through three nights of nonsense. I don't say well done often. Well done."
+    ]
+   }
   },
   {
    "id": "c-together",
@@ -101,6 +143,13 @@
    "text": "It began stiffly and ended with a Marsh asleep on a Fairley. Somebody is already talking about a fourth wedding.",
    "epMultiplier": 1.3,
    "ppMultiplier": 1,
+   "farewell": {
+    "personId": "hettie",
+    "lines": [
+     "Did you see them, love? A Marsh, fast asleep on a Fairley. I could have cried into the icing.",
+     "One table did that, and you laid it. Now sit down before someone plans the fourth wedding."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -118,6 +167,13 @@
    "text": "Three tables, three cakes, not one crack and not one word across the grass. The photographs are superb.",
    "epMultiplier": 1,
    "ppMultiplier": 1.3,
+   "farewell": {
+    "personId": "lark",
+    "lines": [
+     "Three cakes, not one crack. I want those photographs on my wall forever.",
+     "I did wish they would talk. But they will remember the cakes, and you made that happen, head baker."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -134,7 +190,14 @@
    "title": "Nobody Fainted",
    "text": "The chairs went where the chairs went. All three couples are married, which was the point.",
    "epMultiplier": 1,
-   "ppMultiplier": 1
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "barnaby",
+    "lines": [
+     "Three couples married. One oven. Nothing burnt and nobody fainted.",
+     "That was the job and you did the job. Banking the fire now. Go on, off to bed."
+    ]
+   }
   }
  ],
  "lines": [

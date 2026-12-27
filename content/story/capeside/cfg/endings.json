@@ -13,6 +13,13 @@
    "text": "Tuck led the parade, waving the practised wave. Meridian walked behind and briefed nobody, happily.",
    "epMultiplier": 1.2,
    "ppMultiplier": 1.2,
+   "farewell": {
+    "personId": "pip",
+    "lines": [
+     "Did you see me? Did you SEE me? I did the practised wave and only dropped it once!",
+     "Nobody has ever let me go first before. I'm putting you in my origin story, {first}!"
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -30,6 +37,13 @@
    "text": "Captain Meridian led the parade and posed at every corner. The photographs are excellent.",
    "epMultiplier": 1,
    "ppMultiplier": 1.3,
+   "farewell": {
+    "personId": "meridian",
+    "lines": [
+     "My left side, my right side, every corner of Capeside. Magnificent, was I not?",
+     "And not one gadget exploded near my cape. I salute you, {first}. Hold the salute. There. Lovely."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -46,7 +60,14 @@
    "title": "Everyone Walks",
    "text": "Nobody was picked to lead, so everyone walked together. It took up both lanes.",
    "epMultiplier": 1,
-   "ppMultiplier": 1
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "fizz",
+    "lines": [
+     "Both lanes! The traffic office has called. I have never cared so little.",
+     "All of us walked, and all of my gadgets came too. You kept them working. Precisely. Mostly. Thank you!"
+    ]
+   }
   },
   {
    "id": "s-decoy-won",
@@ -57,6 +78,13 @@
    "text": "The Courant ran a large photo of a cardboard hero and a smaller one of a pigeon.",
    "epMultiplier": 1.5,
    "ppMultiplier": 1.2,
+   "farewell": {
+    "personId": "nan",
+    "lines": [
+     "A cardboard hero on the front of the Courant. I have entered it under expenses.",
+     "Cheapest week of security we ever had. Hand your receipts in before you go, {first}."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -74,6 +102,13 @@
    "text": "The Courant ran a warm piece about a tower that bakes on birthdays. No names, no masks.",
    "epMultiplier": 1.2,
    "ppMultiplier": 1.5,
+   "farewell": {
+    "personId": "marigold",
+    "lines": [
+     "They printed the birthday cakes! No names, no masks, and a lovely bit about the icing.",
+     "You let people see we're nice without seeing who we are. Take a slice, sunshine."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -90,7 +125,14 @@
    "title": "Front Page",
    "text": "The story ran on the front page, with a lot of guessing and one very large arrow.",
    "epMultiplier": 1,
-   "ppMultiplier": 1
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "stone",
+    "lines": [
+     "Front page. There is an arrow. The arrow is large.",
+     "Badges were worn where they could be seen. Masks too, mostly. You may go. Return the pass."
+    ]
+   }
   },
   {
    "id": "v-one-of-us",
@@ -101,6 +143,13 @@
    "text": "Robin was voted onto the team, got a mug with their name on it and cried only a little.",
    "epMultiplier": 1.5,
    "ppMultiplier": 1.5,
+   "farewell": {
+    "personId": "mothwing",
+    "lines": [
+     "Did you see Robin with that mug? Held it like it might be taken back.",
+     "Somebody did that for me once, long ago. You did it for them, {first}. Fly safe."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -118,6 +167,13 @@
    "text": "Robin is on probation for a month, which at Capeside means a cake every Friday.",
    "epMultiplier": 1.3,
    "ppMultiplier": 1.3,
+   "farewell": {
+    "personId": "marigold",
+    "lines": [
+     "A month of Friday cakes! I've started a list, and Robin gets to choose the first.",
+     "That's not a punishment and they know it. You've got a kind streak. See you, sunshine."
+    ]
+   },
    "when": [
     {
      "kind": "choice",
@@ -134,7 +190,14 @@
    "title": "Back to the Lair",
    "text": "Nobody spoke up in time. Robin went back to filing for a villain, who says they are very good at it.",
    "epMultiplier": 1,
-   "ppMultiplier": 1
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "gust",
+    "lines": [
+     "Robin's gone. Filing again. Somebody slow did that, and it was all of us.",
+     "Next time, speak up before the meeting ends. You're quick enough. I've seen. Bye."
+    ]
+   }
   }
  ],
  "lines": [

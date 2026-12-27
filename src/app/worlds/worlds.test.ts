@@ -29,12 +29,11 @@ describe("world summaries (SCR-036, SCR-042)", () => {
     expect(demo?.floors).toBe(3);
   });
 
-  it("bundles the blueprint schema example, the full world test and the focused test presets", () => {
+  it("bundles the full world test and the focused test presets", () => {
     const ids = bundledSummaries()
       .filter((s) => s.source === "preset")
       .map((s) => s.id);
     expect(ids.sort()).toEqual([
-      "preset/blueprint-schema",
       "preset/cinema-1",
       "preset/culinary-1",
       "preset/full-world-test",
@@ -128,7 +127,7 @@ describe("the content folder layout (SCR-042)", () => {
 
   it("holds one folder per world, each with a valid <folder>.world", () => {
     const folders = bundledFolders();
-    expect(folders.length).toBe(31);
+    expect(folders.length).toBe(30);
     for (const f of folders) {
       expect(sourceOf(f.id), f.id).toBeDefined();
       const s = summarizeWorld({ id: f.id, source: "preset", files: f.files });
@@ -144,15 +143,6 @@ describe("the content folder layout (SCR-042)", () => {
     );
     expect(new Set(names).size).toBe(names.length);
     expect(names.length).toBe(folders.length);
-  });
-
-  it("keeps the content copy of the schema example identical to the docs copy", () => {
-    expect(readFileSync("content/test/blueprint-schema/bp/blueprint.json", "utf8")).toBe(
-      readFileSync("docs/blueprint-spec/schema-example.json", "utf8"),
-    );
-    const row = bundledSummaries().find((s) => s.id === "preset/blueprint-schema");
-    expect(row?.floors).toBe(2);
-    expect(ELEMENTS.filter((e) => row?.elements[e.id].present)).toHaveLength(1);
   });
 });
 

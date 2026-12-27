@@ -104,7 +104,7 @@
   "tasks": [
     {
       "id": "arcade-classics-quiz",
-      "title": "Arcade classics",
+      "title": "Arcade Classics",
       "description": "One question on arcade classics.",
       "difficulty": "easy",
       "activity": {
@@ -125,7 +125,7 @@
     },
     {
       "id": "early-consoles-quiz",
-      "title": "Early consoles",
+      "title": "Early Consoles",
       "description": "One question on early consoles.",
       "difficulty": "easy",
       "activity": {
@@ -167,7 +167,7 @@
     },
     {
       "id": "arcade-boss",
-      "title": "Boss: Arcade and retro",
+      "title": "Boss: Arcade and Retro",
       "description": "The boss question of arcade and retro.",
       "difficulty": "hard",
       "activity": {
@@ -197,7 +197,7 @@
     },
     {
       "id": "rpg-quiz",
-      "title": "Role-playing games",
+      "title": "Role-Playing Games",
       "description": "One question on role-playing games.",
       "difficulty": "easy",
       "activity": {
@@ -218,7 +218,7 @@
     },
     {
       "id": "online-quiz",
-      "title": "Online worlds",
+      "title": "Online Worlds",
       "description": "One question on online worlds.",
       "difficulty": "easy",
       "activity": {
@@ -239,7 +239,7 @@
     },
     {
       "id": "adventure-quiz",
-      "title": "Adventure games",
+      "title": "Adventure Games",
       "description": "One question on adventure games.",
       "difficulty": "easy",
       "activity": {
@@ -260,7 +260,7 @@
     },
     {
       "id": "quest-boss",
-      "title": "Boss: Role-playing and adventure",
+      "title": "Boss: Role-Playing and Adventure",
       "description": "The boss question of role-playing and adventure.",
       "difficulty": "hard",
       "activity": {
@@ -311,7 +311,7 @@
     },
     {
       "id": "action-quiz",
-      "title": "Action games",
+      "title": "Action Games",
       "description": "One question on action games.",
       "difficulty": "easy",
       "activity": {
@@ -353,7 +353,7 @@
     },
     {
       "id": "action-boss",
-      "title": "Boss: Action and shooters",
+      "title": "Boss: Action and Shooters",
       "description": "The boss question of action and shooters.",
       "difficulty": "hard",
       "activity": {
@@ -383,7 +383,7 @@
     },
     {
       "id": "indie-quiz",
-      "title": "Indie games",
+      "title": "Indie Games",
       "description": "One question on indie games.",
       "difficulty": "easy",
       "activity": {
@@ -404,7 +404,7 @@
     },
     {
       "id": "puzzle-quiz",
-      "title": "Puzzle games",
+      "title": "Puzzle Games",
       "description": "One question on puzzle games.",
       "difficulty": "easy",
       "activity": {
@@ -446,7 +446,7 @@
     },
     {
       "id": "studio-boss",
-      "title": "Boss: Indie, puzzle and simulation",
+      "title": "Boss: Indie, Puzzle and Simulation",
       "description": "The boss question of indie, puzzle and simulation.",
       "difficulty": "hard",
       "activity": {
@@ -476,7 +476,7 @@
     },
     {
       "id": "home-computers-quiz",
-      "title": "Home computers",
+      "title": "Home Computers",
       "description": "One question on home computers.",
       "difficulty": "medium",
       "activity": {
@@ -497,7 +497,7 @@
     },
     {
       "id": "sixteen-bit-quiz",
-      "title": "16-bit consoles",
+      "title": "16-Bit Consoles",
       "description": "One question on 16-bit consoles.",
       "difficulty": "medium",
       "activity": {
@@ -518,7 +518,7 @@
     },
     {
       "id": "controllers-quiz",
-      "title": "Controllers and add-ons",
+      "title": "Controllers and Add-Ons",
       "description": "One question on controllers and add-ons.",
       "difficulty": "medium",
       "activity": {
@@ -539,7 +539,7 @@
     },
     {
       "id": "golden-age-quiz",
-      "title": "Golden age hits",
+      "title": "Golden Age Hits",
       "description": "One question on golden age hits.",
       "difficulty": "hard",
       "activity": {
@@ -559,7 +559,7 @@
     },
     {
       "id": "arcade-sports-quiz",
-      "title": "Arcade racing and sports",
+      "title": "Arcade Racing and Sports",
       "description": "One question on arcade racing and sports.",
       "difficulty": "hard",
       "activity": {
@@ -579,7 +579,7 @@
     },
     {
       "id": "jrpg-quiz",
-      "title": "Japanese role-playing",
+      "title": "Japanese Role-Playing",
       "description": "One question on Japanese role-playing.",
       "difficulty": "medium",
       "activity": {
@@ -600,7 +600,7 @@
     },
     {
       "id": "western-rpg-quiz",
-      "title": "Western role-playing",
+      "title": "Western Role-Playing",
       "description": "One question on Western role-playing.",
       "difficulty": "medium",
       "activity": {
@@ -621,7 +621,7 @@
     },
     {
       "id": "point-click-quiz",
-      "title": "Point-and-click adventures",
+      "title": "Point-and-Click Adventures",
       "description": "One question on point-and-click adventures.",
       "difficulty": "medium",
       "activity": {
@@ -642,7 +642,7 @@
     },
     {
       "id": "monsters-quiz",
-      "title": "Monsters and companions",
+      "title": "Monsters and Companions",
       "description": "One question on monsters and companions.",
       "difficulty": "hard",
       "activity": {
@@ -662,7 +662,7 @@
     },
     {
       "id": "open-worlds-quiz",
-      "title": "Open worlds",
+      "title": "Open Worlds",
       "description": "One question on open worlds.",
       "difficulty": "hard",
       "activity": {
@@ -682,7 +682,7 @@
     },
     {
       "id": "fighting-quiz",
-      "title": "Fighting games",
+      "title": "Fighting Games",
       "description": "One question on fighting games.",
       "difficulty": "medium",
       "activity": {
@@ -703,7 +703,7 @@
     },
     {
       "id": "racing-quiz",
-      "title": "Racing games",
+      "title": "Racing Games",
       "description": "One question on racing games.",
       "difficulty": "medium",
       "activity": {
@@ -724,7 +724,7 @@
     },
     {
       "id": "horror-quiz",
-      "title": "Survival horror",
+      "title": "Survival Horror",
       "description": "One question on survival horror.",
       "difficulty": "medium",
       "activity": {
@@ -745,7 +745,7 @@
     },
     {
       "id": "sports-games-quiz",
-      "title": "Sports games",
+      "title": "Sports Games",
       "description": "One question on sports games.",
       "difficulty": "hard",
       "activity": {
@@ -765,7 +765,7 @@
     },
     {
       "id": "stealth-quiz",
-      "title": "Stealth games",
+      "title": "Stealth Games",
       "description": "One question on stealth games.",
       "difficulty": "hard",
       "activity": {
@@ -785,7 +785,7 @@
     },
     {
       "id": "strategy-quiz",
-      "title": "Strategy games",
+      "title": "Strategy Games",
       "description": "One question on strategy games.",
       "difficulty": "medium",
       "activity": {
@@ -806,7 +806,7 @@
     },
     {
       "id": "rhythm-quiz",
-      "title": "Rhythm and music games",
+      "title": "Rhythm and Music Games",
       "description": "One question on rhythm and music games.",
       "difficulty": "medium",
       "activity": {
@@ -827,7 +827,7 @@
     },
     {
       "id": "mobile-quiz",
-      "title": "Mobile hits",
+      "title": "Mobile Hits",
       "description": "One question on mobile hits.",
       "difficulty": "medium",
       "activity": {
@@ -848,7 +848,7 @@
     },
     {
       "id": "sandbox-quiz",
-      "title": "Building and survival",
+      "title": "Building and Survival",
       "description": "One question on building and survival.",
       "difficulty": "hard",
       "activity": {
@@ -868,7 +868,7 @@
     },
     {
       "id": "story-quiz",
-      "title": "Story games",
+      "title": "Story Games",
       "description": "One question on story games.",
       "difficulty": "hard",
       "activity": {

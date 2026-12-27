@@ -104,7 +104,7 @@
   "tasks": [
     {
       "id": "family-quiz",
-      "title": "Family films",
+      "title": "Family Films",
       "description": "One question: Family films.",
       "difficulty": "easy",
       "activity": {
@@ -125,7 +125,7 @@
     },
     {
       "id": "animated-quiz",
-      "title": "Animated features",
+      "title": "Animated Features",
       "description": "One question: Animated features.",
       "difficulty": "easy",
       "activity": {
@@ -146,7 +146,7 @@
     },
     {
       "id": "adventure-sf-quiz",
-      "title": "Adventure and science fiction",
+      "title": "Adventure and Science Fiction",
       "description": "One question: Adventure and science fiction.",
       "difficulty": "easy",
       "activity": {
@@ -209,7 +209,7 @@
     },
     {
       "id": "old-films-quiz",
-      "title": "Films from before 1990",
+      "title": "Films from Before 1990",
       "description": "One question: Films from before 1990.",
       "difficulty": "medium",
       "activity": {
@@ -250,7 +250,7 @@
     },
     {
       "id": "mysteries-quiz",
-      "title": "Mysteries and thrillers",
+      "title": "Mysteries and Thrillers",
       "description": "One question: Mysteries and thrillers.",
       "difficulty": "hard",
       "activity": {
@@ -300,7 +300,7 @@
     },
     {
       "id": "stars-today-quiz",
-      "title": "Stars of today",
+      "title": "Stars of Today",
       "description": "One question: Stars of today.",
       "difficulty": "easy",
       "activity": {
@@ -321,7 +321,7 @@
     },
     {
       "id": "studio-stars-quiz",
-      "title": "Stars of the studio years",
+      "title": "Stars of the Studio Years",
       "description": "One question: Stars of the studio years.",
       "difficulty": "easy",
       "activity": {
@@ -342,7 +342,7 @@
     },
     {
       "id": "voices-quiz",
-      "title": "Voices in animation",
+      "title": "Voices in Animation",
       "description": "One question: Voices in animation.",
       "difficulty": "easy",
       "activity": {
@@ -363,7 +363,7 @@
     },
     {
       "id": "comedy-stars-quiz",
-      "title": "Comedy stars",
+      "title": "Comedy Stars",
       "description": "One question: Comedy stars.",
       "difficulty": "medium",
       "activity": {
@@ -384,7 +384,7 @@
     },
     {
       "id": "action-stars-quiz",
-      "title": "Action stars",
+      "title": "Action Stars",
       "description": "One question: Action stars.",
       "difficulty": "medium",
       "activity": {
@@ -405,7 +405,7 @@
     },
     {
       "id": "world-cinema-quiz",
-      "title": "Stars of cinema outside Hollywood",
+      "title": "Stars of Cinema Outside Hollywood",
       "description": "One question: Stars of cinema outside Hollywood.",
       "difficulty": "medium",
       "activity": {
@@ -426,7 +426,7 @@
     },
     {
       "id": "directors-quiz",
-      "title": "Stars who also direct",
+      "title": "Stars Who Also Direct",
       "description": "One question: Stars who also direct.",
       "difficulty": "hard",
       "activity": {
@@ -446,7 +446,7 @@
     },
     {
       "id": "singers-quiz",
-      "title": "Stars who also sing",
+      "title": "Stars Who Also Sing",
       "description": "One question: Stars who also sing.",
       "difficulty": "hard",
       "activity": {
@@ -496,7 +496,7 @@
     },
     {
       "id": "animated-heroes-quiz",
-      "title": "Animated heroes",
+      "title": "Animated Heroes",
       "description": "One question: Animated heroes.",
       "difficulty": "easy",
       "activity": {
@@ -538,7 +538,7 @@
     },
     {
       "id": "sidekicks-quiz",
-      "title": "Sidekicks, animals and robots",
+      "title": "Sidekicks, Animals and Robots",
       "description": "One question: Sidekicks, animals and robots.",
       "difficulty": "easy",
       "activity": {
@@ -559,7 +559,7 @@
     },
     {
       "id": "adventure-heroes-quiz",
-      "title": "Adventure heroes",
+      "title": "Adventure Heroes",
       "description": "One question: Adventure heroes.",
       "difficulty": "medium",
       "activity": {
@@ -580,7 +580,7 @@
     },
     {
       "id": "older-characters-quiz",
-      "title": "Characters from older films",
+      "title": "Characters from Older Films",
       "description": "One question: Characters from older films.",
       "difficulty": "medium",
       "activity": {
@@ -601,7 +601,7 @@
     },
     {
       "id": "jobs-quiz",
-      "title": "Characters' jobs",
+      "title": "Characters' Jobs",
       "description": "One question: Characters' jobs.",
       "difficulty": "medium",
       "activity": {
@@ -622,7 +622,7 @@
     },
     {
       "id": "who-played-quiz",
-      "title": "Who played whom",
+      "title": "Who Played Whom",
       "description": "One question: Who played whom.",
       "difficulty": "hard",
       "activity": {
@@ -642,7 +642,7 @@
     },
     {
       "id": "families-quiz",
-      "title": "Families and friends on screen",
+      "title": "Families and Friends on Screen",
       "description": "One question: Families and friends on screen.",
       "difficulty": "hard",
       "activity": {
@@ -692,7 +692,7 @@
     },
     {
       "id": "objects-quiz",
-      "title": "Famous objects",
+      "title": "Famous Objects",
       "description": "One question: Famous objects.",
       "difficulty": "easy",
       "activity": {
@@ -734,7 +734,7 @@
     },
     {
       "id": "costumes-quiz",
-      "title": "Costumes and masks",
+      "title": "Costumes and Masks",
       "description": "One question: Costumes and masks.",
       "difficulty": "easy",
       "activity": {
@@ -755,7 +755,7 @@
     },
     {
       "id": "made-up-places-quiz",
-      "title": "Made-up places",
+      "title": "Made-Up Places",
       "description": "One question: Made-up places.",
       "difficulty": "medium",
       "activity": {
@@ -776,7 +776,7 @@
     },
     {
       "id": "animated-worlds-quiz",
-      "title": "Animated worlds",
+      "title": "Animated Worlds",
       "description": "One question: Animated worlds.",
       "difficulty": "medium",
       "activity": {
@@ -797,7 +797,7 @@
     },
     {
       "id": "homes-quiz",
-      "title": "Homes and buildings on screen",
+      "title": "Homes and Buildings on Screen",
       "description": "One question: Homes and buildings on screen.",
       "difficulty": "medium",
       "activity": {
@@ -818,7 +818,7 @@
     },
     {
       "id": "filming-quiz",
-      "title": "Real filming locations",
+      "title": "Real Filming Locations",
       "description": "One question: Real filming locations.",
       "difficulty": "hard",
       "activity": {
@@ -838,7 +838,7 @@
     },
     {
       "id": "effects-quiz",
-      "title": "How sets and effects were made",
+      "title": "How Sets and Effects Were Made",
       "description": "One question: How sets and effects were made.",
       "difficulty": "hard",
       "activity": {

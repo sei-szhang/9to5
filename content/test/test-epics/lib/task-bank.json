@@ -6,7 +6,7 @@
   "epics": [
     {
       "id": "first-day",
-      "name": "First day setup",
+      "name": "First Day Setup",
       "description": "Badge, parcel and stock count: everything your first morning needs.",
       "reward": {
         "ep": 5,
@@ -17,7 +17,7 @@
   "tasks": [
     {
       "id": "setup-sign-in",
-      "title": "Sign in",
+      "title": "Sign In",
       "description": "Answer one question so Devon can activate your badge.",
       "difficulty": "easy",
       "activity": {
@@ -38,7 +38,7 @@
     },
     {
       "id": "setup-parcel",
-      "title": "Collect your welcome parcel",
+      "title": "Collect Your Welcome Parcel",
       "description": "Pick up the parcel from the shelf in the west office and take it to Mira, who is in your office.",
       "difficulty": "easy",
       "activity": {
@@ -56,7 +56,7 @@
     },
     {
       "id": "setup-stock",
-      "title": "Count the stock with Sam",
+      "title": "Count the Stock with Sam",
       "description": "Sam is in your office. Talk to them and confirm the count.",
       "difficulty": "easy",
       "activity": {

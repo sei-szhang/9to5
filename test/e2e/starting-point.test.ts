@@ -14,12 +14,11 @@ import {
   loadPackage,
   offeredPerks,
   stationWords,
-  type FileReader,
   type StartingPoint,
   type World,
 } from "../../src/workweek";
 
-const DIR = "content/test/full-world-test/";
+const DIR = "content/tutorial/full-world-test/";
 const PACKAGE = "full-world-test.world";
 
 /** A bakery's order board, as its design names it. */
@@ -36,6 +35,8 @@ const BOARD: StartingPoint = {
     leaveWork: { name: "Hang Apron" },
   },
 };
+
+type FileReader = Parameters<typeof loadPackage>[0];
 
 const json = (name: string): unknown => JSON.parse(readFileSync(DIR + name, "utf8")) as unknown;
 const reader =

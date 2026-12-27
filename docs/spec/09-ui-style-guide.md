@@ -206,6 +206,6 @@ A white clock face with two hands on a rounded purple square.
 | Colors | purple `#6e44a6` (the light accent), white `#ffffff`; the same in both themes |
 | Smallest size | 16 px |
 | Backgrounds | light or dark; keep it whole, in these colors, with space of a quarter of its width around it |
-| Used | main menu (left of the wordmark, as tall as the letters), browser tab, phone home screen, About, README, the starting point desktop of test worlds and of any world without its own picture |
+| Used | main menu (left of the wordmark, as tall as the letters), browser tab, phone home screen, About, README, the starting point desktop of tutorial worlds and of any world without its own picture |
 
 A world's company logo (such as the Topple & Co. one) belongs to its story and is not this logo.

@@ -233,6 +233,10 @@ export function DayAndComputer(props: {
             setModal(undefined);
             props.session.current?.endDayNow();
           }}
+          onAutoEnd={() => {
+            if (!run.leaveForToday()) return;
+            props.session.current?.advanceClockTo(minutesOf("17:00"));
+          }}
           onDeclineMeeting={(id) => {
             stepOut(run.meeting(id), props.session.current);
             setModal(undefined);

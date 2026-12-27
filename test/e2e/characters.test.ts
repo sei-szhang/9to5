@@ -35,7 +35,7 @@ describe("characters are separate from scenarios (SCR-620)", () => {
 
   it("starts a run with the character's strengths and weaknesses", () => {
     const run = (character: string) =>
-      new Playtest(play("preset/test-characters", "nia", character)).run;
+      new Playtest(play("preset/tutorial-characters", "nia", character)).run;
     expect(run("nia").reputation).toBe(25);
     expect(run("joy").reputation).toBe(29);
     expect(run("joy").social.vibe).toBe(5);
@@ -61,7 +61,7 @@ describe("characters are separate from scenarios (SCR-620)", () => {
   });
 
   it("warns about a character that does", () => {
-    const f = folder("preset/test-characters");
+    const f = folder("preset/tutorial-characters");
     const cast = structuredClone(f.files.get("cfg/characters.json")) as {
       characters: { id: string; adjust?: unknown }[];
     };
@@ -75,14 +75,14 @@ describe("characters are separate from scenarios (SCR-620)", () => {
       "cfg/scenarios.json": doc,
     };
     const problems = checkReferences(
-      "test-characters.world",
+      "tutorial-characters.world",
       (n) => changed[n] ?? f.files.get(n),
       (p) => f.assets.get(p),
     );
     expect(problems.map((p) => p.message).join()).toContain('Character "nia" meets');
   });
 
-  const dir = "content/test/full-world-test/";
+  const dir = "content/tutorial/full-world-test/";
   const read = (n: string) => JSON.parse(readFileSync(dir + n, "utf8")) as unknown;
   const PKG = "full-world-test.world";
   /** The Full World Test as an older world: no characters file, `scenarios` as given. */

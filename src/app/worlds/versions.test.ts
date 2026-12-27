@@ -63,7 +63,7 @@ describe("presets", () => {
         else if (/\.(json|world)$/.test(n)) files.set(p, readFileSync(p, "utf8"));
       }
     };
-    walk("content/test");
+    walk("content/tutorial");
     walk("content/story");
     expect(files.size).toBeGreaterThan(10);
     expect(checkVersions(files)).toEqual([]);

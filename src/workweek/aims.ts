@@ -19,6 +19,8 @@ export interface Aims {
   readonly reputation: boolean;
   /** Social capital still missing, by axis. */
   readonly social: Partial<Record<SocialAxis, number>>;
+  /** Games of objects today's objectives still ask to be won. */
+  readonly games: number;
 }
 
 /** How much work a goal takes, to choose among a day's "any N of these": routine work first. */
@@ -63,6 +65,7 @@ interface Asked {
   readonly pp: Map<number, number>;
   readonly social: Partial<Record<SocialAxis, number>>;
   reputation: boolean;
+  games: number;
 }
 
 /** Notes what one open goal of `day` asks for. */
@@ -81,6 +84,12 @@ function note(run: WorkWeekRun, asked: Asked, day: number, [g, s]: [Goal, GoalSt
     case "reputation":
       asked.reputation = true;
       break;
+    case "games":
+      if (day === Math.floor(run.now / 1440)) asked.games = missing;
+      break;
+    // Auto play finds no collectibles (SCR-1783).
+    case "collectibles":
+      break;
     case "social":
       asked.social[g.axis] = Math.max(asked.social[g.axis] ?? 0, missing);
   }
@@ -88,7 +97,7 @@ function note(run: WorkWeekRun, asked: Asked, day: number, [g, s]: [Goal, GoalSt
 
 /** What the run's objectives still ask for, from today to the last day. */
 export function aimsOf(run: WorkWeekRun): Aims {
-  const asked: Asked = { tasks: new Set(), pp: new Map(), social: {}, reputation: false };
+  const asked: Asked = { tasks: new Set(), pp: new Map(), social: {}, reputation: false, games: 0 };
   for (let day = Math.floor(run.now / 1440); day < run.dayCount; day += 1) {
     const main = objectiveDay(run.scenarioRules, day)?.goHome?.tasks ?? [];
     for (const id of main) asked.tasks.add(id);
@@ -100,5 +109,6 @@ export function aimsOf(run: WorkWeekRun): Aims {
     pp: (day) => asked.pp.get(day) ?? 0,
     reputation: asked.reputation,
     social: asked.social,
+    games: asked.games,
   };
 }

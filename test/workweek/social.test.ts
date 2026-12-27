@@ -313,7 +313,7 @@ describe("Social question pool (SCR-160)", () => {
 
   it("checks the bank schema: exactly three answers", () => {
     const bank = JSON.parse(
-      readFileSync("content/test/full-world-test/lib/question-bank.json", "utf8"),
+      readFileSync("content/tutorial/full-world-test/lib/question-bank.json", "utf8"),
     ) as { social: { answers: unknown[] }[] };
     expect(checkDocument("q.json", bank, "9to5-question-bank")).toEqual([]);
     const bad = structuredClone(bank);

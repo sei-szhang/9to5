@@ -6,7 +6,7 @@ import { testWorld } from "../helpers/test-world";
 import { Playtest } from "../helpers/playtest";
 import { readFileSync } from "node:fs";
 
-const ID = "test-minimum-reputation";
+const ID = "tutorial-minimum-reputation";
 const SAM = "sam-in-kitchen";
 
 /** Sam's riskiest answer: the one that loses the most Reputation when it backfires. */
@@ -27,7 +27,7 @@ function failRun(): Playtest {
   throw new Error("No seed backfires.");
 }
 
-describe("Test: Minimum Reputation (SCR-1450)", () => {
+describe("Tutorial: Minimum Reputation (SCR-1450)", () => {
   it("starts above the minimum and is not lost", () => {
     const g = new Playtest(testWorld(ID));
     expect(g.run.minReputation).toBe(30);
@@ -81,7 +81,7 @@ describe("Test: Minimum Reputation (SCR-1450)", () => {
   });
 
   it("reports a character that would start below the minimum", () => {
-    const dir = `content/test/${ID}/`;
+    const dir = `content/tutorial/${ID}/`;
     const load = loadPackage(
       (n) => {
         const doc = JSON.parse(readFileSync(dir + n, "utf8")) as Record<string, unknown>;

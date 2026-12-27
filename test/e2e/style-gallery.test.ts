@@ -2,13 +2,13 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadPackage } from "../../src/workweek";
 
-const DIR = "content/test/test-style-gallery/";
+const DIR = "content/tutorial/tutorial-style-gallery/";
 const read = (n: string): unknown => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown;
 
 /** The world used to compare rendering styles: it has to keep one of everything on show. */
 describe("style gallery test world", () => {
   it("loads cleanly", () => {
-    const load = loadPackage((n) => read(n), "test-style-gallery.world", {
+    const load = loadPackage((n) => read(n), "tutorial-style-gallery.world", {
       asset: (p) => new Uint8Array(readFileSync(DIR + p)),
       now: "2000-01-01T00:00:00.000Z",
       appVersion: "test",

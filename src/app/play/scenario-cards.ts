@@ -102,6 +102,8 @@ function daysOf(
         epicTasks: (id) => tasks.filter((t) => t.epicId === id).map((t) => t.id),
         lowestReputation: () => reputation,
         helpOn: () => 0,
+        collected: 0,
+        gamesOn: () => 0,
         reputationRange: start.reputation,
         minimumReputation: v.minReputation,
       },

@@ -6,12 +6,12 @@ import { Playtest } from "../helpers/playtest";
 // Building the demo office is slow on a busy CI runner (issue #112): allow 30 s a test.
 
 const MON = 0;
-const DIR = "content/test/test-meetings/";
+const DIR = "content/tutorial/tutorial-meetings/";
 
 function meetingsPreset(): World {
   const load = loadPackage(
     (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
-    "test-meetings.world",
+    "tutorial-meetings.world",
     {
       asset: (p) => new Uint8Array(readFileSync(DIR + p)),
       now: "2000-01-01T00:00:00.000Z",

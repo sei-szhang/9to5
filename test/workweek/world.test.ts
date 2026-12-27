@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { formatWorldProblem, isSolved, loadPackage, type WorldLoad } from "../../src/workweek";
 
-const DIR = "content/test/full-world-test/";
+const DIR = "content/tutorial/full-world-test/";
 type Doc = Record<string, any>;
 
 function readJson(name: string): Doc | undefined {

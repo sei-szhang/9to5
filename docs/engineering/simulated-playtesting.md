@@ -32,6 +32,31 @@ find out whether the week is fun: a person still has to play it.
 7. **Measure again** after a change to the objectives, tasks, schedule, locks or to a game rule. Then
    let a person play it.
 
+### All the work, and perks
+
+By default auto play does only what the objectives need. Two options measure what a player after
+100 % Completion can reach:
+
+```sh
+npm run difficulty -- content/story/<name> --all --perks brisk-walk,back-to-work,room-hop
+```
+
+- `--all` takes up every task and meeting on offer, so **Completion** says how close the week gets to
+  the scenario's max PP (doc 05, Completion). Games at objects and collectibles pay no PP and are left
+  out.
+- `--perks` equips perks, one per tier with every lower tier: one perk, two or three. Ids are those in
+  `src/workweek/perks.ts`; the world's `perks.json` must offer them.
+
+The line under each player gives the idle share of the week, the weeks passed and the Completion, so
+it can be set against the ranges of the [story world designs](../world-designs/README.md).
+
+What the players do with perks: they walk at the perks' pace, take Back to Work, Room Hop and
+Networker teleports for long walks, use the computer from anywhere with Remote Work, spend Mastermind
+when a game is going badly, lose less to Process of Elimination and Extra Seconds, and the run's rules
+do the rest (Grace Period, Thick Skin, Social Butterfly, First Impression, extra social questions).
+Express Pass, Insider's Map, Treasure Sense, People Greeter and Future Sight change nothing here.
+Teleports are used greedily, so a person who plans them can do a little better.
+
 Other options: `--players average,careless` to measure some players only. With no folder, Topple & Co.
 is measured. Each player and character takes `--seeds` weeks, 20 by default, and a week takes a few
 seconds. Run at least 100 weeks per player (25 seeds with four characters) before you record a number.
@@ -103,9 +128,8 @@ average player with under an hour idle on a day has little room for the extras.
 - **Getting lost.** Every player knows where to go and what to do next, so real new players walk more
   and wait less.
 - **Minigame and quiz difficulty.** The chance of losing is the same for an easy and a hard game.
-- **Help, replays, perks and extras.** No player asks for Help, replays a game, buys a perk, or does
-  work the objectives do not need. A limit on Help therefore changes nothing here. A perk that changes
-  a starting value can be tried with a patch.
+- **Help, replays and extras.** No player asks for Help (except Mastermind), replays a game or
+  takes the games at objects and collectibles. A limit on Help therefore changes little here.
 - **The best possible play.** Auto play is greedy. A day it cannot pass may still be possible.
 - **Real time.** Tasks take no game time, so the numbers say nothing about how long a sitting lasts.
 

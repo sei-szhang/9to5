@@ -1,0 +1,11 @@
+{
+ "format": "9to5-sound-layout",
+ "version": 1,
+ "simplename": "Sounds",
+ "id": "little-museum-sound-layout",
+ "buildingId": "fb-little-museum",
+ "mood": "Pizzicato strings, harpsichord and bassoon with a soft glockenspiel, light and curious, like a paper theater.",
+ "music": {
+  "default": "game-window-seat"
+ }
+}

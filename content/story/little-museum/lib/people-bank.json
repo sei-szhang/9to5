@@ -1,0 +1,191 @@
+{
+ "format": "9to5-people-bank",
+ "version": 1,
+ "simplename": "People",
+ "id": "little-museum-people-bank",
+ "personalities": [
+  {
+   "id": "keeper",
+   "label": "Keeper",
+   "capital": "rules"
+  },
+  {
+   "id": "expert",
+   "label": "Expert",
+   "capital": "skill"
+  },
+  {
+   "id": "champion",
+   "label": "Champion",
+   "capitals": [
+    "vibe",
+    "power"
+   ]
+  },
+  {
+   "id": "host",
+   "label": "Host",
+   "capital": "vibe"
+  },
+  {
+   "id": "auditor",
+   "label": "Auditor",
+   "capitals": [
+    "skill",
+    "rules"
+   ]
+  },
+  {
+   "id": "driver",
+   "label": "Driver",
+   "capital": "power"
+  },
+  {
+   "id": "regular",
+   "label": "Regular",
+   "color": "#7A8B8C"
+  }
+ ],
+ "people": [
+  {
+   "id": "amsel",
+   "name": "Dr. Amsel",
+   "title": "Director",
+   "personalityId": "keeper",
+   "person": {
+    "height": "tall",
+    "size": "medium",
+    "skinColor": "#f1c9a5",
+    "top": "suit",
+    "clothingColor": "#5B5F73",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": true,
+    "hairColor": "#C9C9C9",
+    "gender": "male",
+    "voice": "game-hello-profound-m"
+   },
+   "manner": "Precise, gentle, quotes the catalogue number of everything"
+  },
+  {
+   "id": "bruno",
+   "name": "Bruno",
+   "title": "Restorer",
+   "personalityId": "expert",
+   "person": {
+    "height": "medium",
+    "size": "large",
+    "skinColor": "#c68642",
+    "top": "long-shirt",
+    "clothingColor": "#8C6A4A",
+    "bottom": "pants",
+    "bottomColor": "#3a3f4a",
+    "hair": true,
+    "hairColor": "#3B2A20",
+    "gender": "male",
+    "voice": "game-hello-rough-m"
+   },
+   "manner": "Slow, careful, talks about glue as if it were a friend"
+  },
+  {
+   "id": "celeste",
+   "name": "Celeste",
+   "title": "Fundraiser",
+   "personalityId": "champion",
+   "person": {
+    "height": "tall",
+    "size": "medium",
+    "skinColor": "#8d5524",
+    "top": "dress",
+    "clothingColor": "#B2447A",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": true,
+    "hairColor": "#1d1512",
+    "gender": "female",
+    "voice": "game-hello-surprise-f"
+   },
+   "manner": "Bright, fast, counts in cakes and donors"
+  },
+  {
+   "id": "dov",
+   "name": "Dov",
+   "title": "Night guard",
+   "personalityId": "host",
+   "person": {
+    "height": "medium",
+    "size": "large",
+    "skinColor": "#e0ac69",
+    "top": "t-shirt",
+    "clothingColor": "#2F4F5F",
+    "bottom": "pants",
+    "bottomColor": "#1f2430",
+    "hair": true,
+    "hairColor": "#5a5a5a",
+    "gender": "male",
+    "voice": "game-hello-cheery-m"
+   },
+   "manner": "Easygoing storyteller, knows which floorboard creaks"
+  },
+  {
+   "id": "eira",
+   "name": "Eira",
+   "title": "Registrar",
+   "personalityId": "auditor",
+   "person": {
+    "height": "short",
+    "size": "small",
+    "skinColor": "#f1c9a5",
+    "top": "hoodie",
+    "clothingColor": "#6B7B4F",
+    "bottom": "pants",
+    "bottomColor": "#33363f",
+    "hair": true,
+    "hairColor": "#B45A2E",
+    "gender": "female",
+    "voice": "game-hello-energy-f"
+   },
+   "manner": "Brisk, ticks boxes, never loses a form"
+  },
+  {
+   "id": "fitch",
+   "name": "Fitch",
+   "title": "Exhibit builder",
+   "personalityId": "driver",
+   "person": {
+    "height": "tall",
+    "size": "large",
+    "skinColor": "#a1665e",
+    "top": "t-shirt",
+    "clothingColor": "#C9772E",
+    "bottom": "pants",
+    "bottomColor": "#3a3f4a",
+    "hair": true,
+    "hairColor": "#14100e",
+    "gender": "male",
+    "voice": "game-hello-vibrant-m"
+   },
+   "manner": "Blunt and quick, wants nails in before noon"
+  },
+  {
+   "id": "gilly",
+   "name": "Gilly",
+   "title": "Volunteer guide",
+   "personalityId": "regular",
+   "person": {
+    "height": "short",
+    "size": "medium",
+    "skinColor": "#e0ac69",
+    "top": "long-shirt",
+    "clothingColor": "#3F8E8A",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": true,
+    "hairColor": "#D8D3C8",
+    "gender": "female",
+    "voice": "game-hello-surprise-f"
+   },
+   "manner": "Cheerful, devoted to one particular fish"
+  }
+ ]
+}

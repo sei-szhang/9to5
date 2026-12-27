@@ -1,6 +1,7 @@
 # The Millwheel Bakery: world design
 
-- **Status:** design approved by the human on 2026-12-27. **Not built.**
+- **Status:** design approved by the human on 2026-12-27. **Built** on 2026-12-27 from
+  `tools/worlds/millwheel-bakery/`.
 - **World folder:** `content/story/millwheel-bakery/`. **Style:** `"style": "storybook"`. **Days:** `"days": 3` (Monday to Wednesday).
 - **Difficulty:** Easy, Easy, Medium.
 - **Shared rules:** [Story worlds](story-worlds.md): points, objectives, targets, perks and how to build. They are not repeated here.
@@ -173,7 +174,8 @@ Three couples, three cakes, one good oven, and two of the couples are not speaki
 
 ## Task mix
 
-The week is fetching, quizzes on the book and timing. There are no meetings. Counted over all three scenarios, without meetings and objects:
+The week is fetching, quizzes on the book and timing. Only Three Weddings has meetings, one a day.
+Counted over all three scenarios, without meetings and objects:
 
 | Kind            | Tasks |
 | --------------- | ----- |
@@ -198,6 +200,35 @@ Measure with `npm run difficulty` and tune the goals above until they fit. The g
 | Fair Week           | Easy   | 82                            | 98                   | 65 % or more         | 95 % or more / 60 % or more           |
 | The Runaway Starter | Easy   | 86                            | 106                  | 65 % or more         | 95 % or more / 60 % or more           |
 | Three Weddings      | Medium | 102                           | 116                  | 50 to 57 %           | 80 to 95 % / 20 to 60 %               |
+
+## As built
+
+Where the built world differs from the tables above (decisions log D-2090, D-2091):
+
+- The round floors are centred over the round mill base. The shop wraps round the ground floor's
+  stairwell, the landing has a radius of 3 m, and a spiral stair model stands on the upper floors.
+- The gallery is a ring open to the north, where the loft has a bay for the fair cake.
+- The icing room opens at 11:00 on Monday of Fair Week, because Lark offers a task that day.
+- Three Weddings has a meeting a day, so that a medium week is not mostly idle: The Tasting (Monday
+  10:00 to 11:45, the shop), The Seating Summit (Tuesday 14:00 to 15:45, the tasting nook) and The Run
+  Through (Wednesday 09:30 to 11:00, the oven shed).
+- Three Weddings asks for 56 PP each day, then Reputation 43 (Tuesday) and 45 (Wednesday) or vibe 8,
+  with a bonus at 64 PP.
+
+## Measured
+
+`npm run difficulty`, 25 seeds with each of the four characters, 2026-12-27. Idle and pass rate do
+objectives only; Completion does all the work, without perks (10 seeds).
+
+| Scenario            | Idle: perfect / average / careless | Weeks passed: perfect / average / careless | Completion with all work: perfect / average |
+| ------------------- | ---------------------------------- | ------------------------------------------ | ------------------------------------------- |
+| Fair Week           | 93 / 89 / 83 %                     | 100 / 100 / 100 %                          | 100 / 88 %                                  |
+| The Runaway Starter | 93 / 90 / 84 %                     | 100 / 100 / 100 %                          | 100 / 92 %                                  |
+| Three Weddings      | 65 / 51 / 42 %                     | 100 / 89 / 24 %                            | 82 / 75 %                                   |
+
+Every target is met. In Three Weddings the simulated perfect player takes the first answer at the
+choice, which pays EP. With the answer that pays PP (Three Perfect Cakes) the same week reaches 100 %
+Completion without perks; the simulation shows no further gain from perks.
 
 ## Music brief
 

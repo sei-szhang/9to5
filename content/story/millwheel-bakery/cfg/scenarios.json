@@ -1,0 +1,407 @@
+{
+ "format": "9to5-scenarios",
+ "version": 3,
+ "simplename": "Scenarios",
+ "id": "millwheel-bakery-scenarios",
+ "scenarios": [
+  {
+   "id": "fair-week",
+   "title": "New Apprentice",
+   "episode": "Ep. 1: Fair Week",
+   "character": "robin",
+   "startRoom": {
+    "floorId": "f1-floor",
+    "spaceId": "f1-shop"
+   },
+   "helpCooldownHours": 4,
+   "difficulty": "easy",
+   "start": {
+    "reputation": 45
+   },
+   "minReputation": 0,
+   "objectives": [
+    {
+     "day": "mon",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 10
+      }
+     ],
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 22,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "a-meet-hettie",
+       "a-flour",
+       "a-rules",
+       "a-loaf"
+      ]
+     }
+    },
+    {
+     "day": "tue",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 8
+      }
+     ],
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 19,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "a-weigh",
+       "a-tin",
+       "a-margin"
+      ]
+     }
+    },
+    {
+     "day": "wed",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 10
+      },
+      {
+       "kind": "task",
+       "taskId": "a-ride"
+      }
+     ],
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 24,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "a-last-layer",
+       "a-ice",
+       "a-cake-up",
+       "a-ride"
+      ]
+     }
+    }
+   ],
+   "carryOver": {
+    "percent": 25,
+    "max": 5
+   },
+   "intro": {
+    "background": "The valley fair is on Wednesday and it wants a cake taller than the door. Nobody has made one since 1978, and the note about it is stained.",
+    "level": "Fair Week: three days in the mill.",
+    "role": "You are {player}, the new apprentice at The Millwheel Bakery.",
+    "goal": "Learn the recipe book, feed the ovens and get the cake up into the loft and down the hill. Start at your order board."
+   },
+   "config": {
+    "setup": "cfg/setup.json",
+    "furnishingLayout": "cfg/furnishings.json",
+    "playerSchedule": "cfg/player-schedule-setup.json",
+    "rules": "cfg/gameplay-rules.json",
+    "finishes": "cfg/building-finishes.json",
+    "access": "cfg/access.json",
+    "pictures": "cfg/pictures.json",
+    "endings": "cfg/endings.json",
+    "sounds": "cfg/sounds.json",
+    "collectibles": "cfg/collectibles.json",
+    "perks": "cfg/perks.json"
+   }
+  },
+  {
+   "id": "runaway-starter",
+   "title": "Night Baker",
+   "episode": "Ep. 2: The Runaway Starter",
+   "requires": "fair-week",
+   "character": "robin",
+   "startRoom": {
+    "floorId": "f1-floor",
+    "spaceId": "f1-shop"
+   },
+   "helpCooldownHours": 4,
+   "difficulty": "easy",
+   "start": {
+    "reputation": 45
+   },
+   "minReputation": 0,
+   "objectives": [
+    {
+     "day": "mon",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 10
+      }
+     ],
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 22,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "b-crock",
+       "b-last-night",
+       "b-prints",
+       "b-night-buns"
+      ]
+     }
+    },
+    {
+     "day": "tue",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 10
+      }
+     ],
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 22,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "b-miller",
+       "b-log",
+       "b-ribbon",
+       "b-whose"
+      ]
+     }
+    },
+    {
+     "day": "wed",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 10
+      },
+      {
+       "kind": "task",
+       "taskId": "b-tell"
+      }
+     ],
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 24,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "b-open",
+       "b-feed",
+       "b-loaf",
+       "b-tell"
+      ]
+     }
+    }
+   ],
+   "carryOver": {
+    "percent": 25,
+    "max": 5
+   },
+   "intro": {
+    "background": "The crock with the hundred-year-old sourdough starter is empty. Floury prints go everywhere, and not all of them are human.",
+    "level": "The Runaway Starter: three nights and mornings.",
+    "role": "You are {player}, the night baker.",
+    "goal": "Find the starter before the village runs out of bread. Start at your order board."
+   },
+   "config": {
+    "setup": "cfg/setup.json",
+    "furnishingLayout": "cfg/furnishings.json",
+    "playerSchedule": "cfg/player-schedule-setup.json",
+    "rules": "cfg/gameplay-rules.json",
+    "finishes": "cfg/building-finishes.json",
+    "access": "cfg/access.json",
+    "pictures": "cfg/pictures.json",
+    "endings": "cfg/endings.json",
+    "sounds": "cfg/sounds.json",
+    "collectibles": "cfg/collectibles.json",
+    "perks": "cfg/perks.json"
+   }
+  },
+  {
+   "id": "three-weddings",
+   "title": "Head Baker",
+   "episode": "Ep. 3: Three Weddings",
+   "requires": "runaway-starter",
+   "character": "robin",
+   "startRoom": {
+    "floorId": "f1-floor",
+    "spaceId": "f1-shop"
+   },
+   "helpCooldownHours": 4,
+   "difficulty": "medium",
+   "start": {
+    "reputation": 40
+   },
+   "minReputation": 10,
+   "objectives": [
+    {
+     "day": "mon",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 56
+      }
+     ],
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 64,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "c-mail",
+       "c-tray",
+       "c-nuts",
+       "c-hours"
+      ]
+     }
+    },
+    {
+     "day": "tue",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 56
+      },
+      {
+       "kind": "reputation",
+       "min": 43
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 8
+      }
+     ],
+     "pick": 2,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 64,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "c-lemon",
+       "c-flour",
+       "c-feud",
+       "c-sample"
+      ]
+     }
+    },
+    {
+     "day": "wed",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 56
+      },
+      {
+       "kind": "reputation",
+       "min": 45
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 8
+      },
+      {
+       "kind": "task",
+       "taskId": "c-toast"
+      }
+     ],
+     "pick": 3,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 64,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "c-ice",
+       "c-load",
+       "c-tall",
+       "c-toast"
+      ]
+     }
+    }
+   ],
+   "carryOver": {
+    "percent": 25,
+    "max": 5
+   },
+   "intro": {
+    "background": "Three couples marry at noon on Wednesday: three cakes, one good oven, and two of the couples are not speaking to each other.",
+    "level": "Three Weddings: a week as head baker.",
+    "role": "You are {player}, head baker for the week.",
+    "goal": "Get three cakes to the green by noon and keep the peace. Start at your order board."
+   },
+   "config": {
+    "setup": "cfg/setup.json",
+    "furnishingLayout": "cfg/furnishings.json",
+    "playerSchedule": "cfg/player-schedule-setup.json",
+    "rules": "cfg/gameplay-rules.json",
+    "finishes": "cfg/building-finishes.json",
+    "access": "cfg/access.json",
+    "pictures": "cfg/pictures.json",
+    "endings": "cfg/endings.json",
+    "sounds": "cfg/sounds.json",
+    "collectibles": "cfg/collectibles.json",
+    "perks": "cfg/perks.json"
+   }
+  }
+ ]
+}

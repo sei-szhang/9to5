@@ -368,10 +368,43 @@ Measured on One Year On (perfect player, all work, 4 characters, 3 seeds): 91 to
 100 % with Brisk Walk, Back to Work and Room Hop. Auto play walks and rarely meets people, so it
 does not show what other sets (Networker, Remote Work, Errand Runner) reach for a person.
 
+## The Millwheel Bakery
+
+The first world with round walls and several floors (`tools/worlds/millwheel-bakery/geometry.mjs`).
+
+- Describe rooms as polygons and derive the walls from their edges, cut at every corner that lies on
+  them and joined again where they run straight on. Curved rooms then need no wall list.
+- Start and end a straight room on a corner of the circle, and choose the hall's width to suit.
+- A landing with a door on each side is a polygon with one corner at each wall between rooms. A
+  small round landing has no side long enough for a door.
+- One counter can block a narrow neck of a room. Put furniture first where nobody has to pass, and
+  load the world after each move.
+- A room of type `stair` with a stairs stop gets solid treads. On a landing, place a stair model of
+  your own.
+- Without meetings an easy week's idle target is met, but goals do not bring a medium week near its
+  own. One meeting of 90 to 105 minutes a day took this medium week from 79 % idle to 51 %. A
+  meeting pays PP, so raise the PP goals with it (46 became 56).
+- Completion is measured against the ending with the highest PP multiplier. Check 100 % with that
+  answer: the simulated perfect player takes the first one.
+- Without meetings a careless player passes as often as an average one on Reputation and social
+  goals, because there is time for every talk. A PP goal well above what the main tasks pay is what
+  separates them.
+
+### The Little Museum
+
+- A small building cannot reach medium's idle time by walking. With one meeting a week a medium
+  scenario was 82 % idle; a two hour meeting on every day brought it to about 52 %. Decide the
+  meetings of every day while designing, not while tuning.
+- A room behind a locked room is locked too. Check each day's givers against the whole path to them.
+- Every quiz question needs five choices, and a personality without a capital needs a `color`.
+- Auto play's other seeds can lose a day the measured perfect player wins: run the end to end test
+  again after every change of a goal.
+
 ### Bitmap Basement
 
-- **More than one floor:** give the kit `floors` (lowest first), `connectors` and, for tunnels,
-  open joins between rooms. A one-floor world still uses `floor`.
+- **More than one floor, or tunnels:** the kit draws one floor of rooms with doors. This world
+  brings its own blueprint (`tools/worlds/bitmap-basement/blueprint.mjs`) with stairs and open
+  joins, and gives each room a `level`.
 - **Keep stair rooms small** (6 m × 9 m) with the door at the landing. The stairs fill a `stair`
   room, so a large one becomes a staircase nobody can cross.
 - **A small square `corridor` makes the game enlarge the whole plan.** Type a short spur as `lobby`.

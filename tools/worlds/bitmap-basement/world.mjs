@@ -3,6 +3,7 @@
 //
 //   node tools/build-world.mjs bitmap-basement
 import { IMAGES } from "./art.mjs";
+import { blueprint } from "./blueprint.mjs";
 import * as models from "./models.mjs";
 import { CHARACTERS, PEOPLE, THOUGHTS } from "./people.mjs";
 import { S1 } from "./s1.mjs";
@@ -416,6 +417,23 @@ const pictures = [
   ]),
 ];
 
+const building = {
+  id: "fb-bitmap-basement",
+  notes:
+    "A made-up game studio of 1987 on two floors, 44 m by 32 m: a grid of rooms above, tunnels and an arcade below.",
+};
+
+const connectors = [
+  {
+    kind: "stairs",
+    name: "Stairs",
+    stops: [
+      { floor: 0, room: "cellar-stair", at: [39.5, 24.2] },
+      { floor: 1, room: "stair", at: [39.5, 24.2] },
+    ],
+  },
+];
+
 export const world = {
   meta: {
     name: "Bitmap Basement",
@@ -445,22 +463,16 @@ export const world = {
       },
     },
   },
-  building: {
-    id: "fb-bitmap-basement",
-    notes:
-      "A made-up game studio of 1987 on two floors, 44 m by 32 m: a grid of rooms above, tunnels and an arcade below.",
+  building,
+  blueprint: blueprint({
+    meta: { name: "Bitmap Basement" },
+    building,
+    floors: [basement, ground],
+    connectors,
+  }),
+  floor: {
+    rooms: [basement, ground].flatMap((f, i) => f.rooms.map((r) => ({ ...r, level: i + 1 }))),
   },
-  floors: [basement, ground],
-  connectors: [
-    {
-      kind: "stairs",
-      name: "Stairs",
-      stops: [
-        { floor: 0, room: "cellar-stair", at: [39.5, 24.2] },
-        { floor: 1, room: "stair", at: [39.5, 24.2] },
-      ],
-    },
-  ],
   startRoom: "front",
   presets: [
     { id: "front", label: "Front desk: red", floorColor: "#5A3A3A", wallColor: "#F0D8C8" },

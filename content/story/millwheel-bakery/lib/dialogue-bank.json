@@ -1,0 +1,434 @@
+{
+ "format": "9to5-dialogue-bank",
+ "version": 1,
+ "simplename": "Dialogue",
+ "id": "millwheel-bakery-dialogue-bank",
+ "linePools": [
+  {
+   "id": "mabel-greeting",
+   "personId": "mabel",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Flour your hands first, {first}."
+    },
+    {
+     "id": "line-2",
+     "text": "There you are. The book is open."
+    },
+    {
+     "id": "line-3",
+     "text": "Read before you argue. Then argue."
+    },
+    {
+     "id": "line-4",
+     "text": "A crock and four faces. Look on my wall.",
+     "days": [
+      "mon",
+      "tue"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mabel-ambient",
+   "personId": "mabel",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "My grandmother wrote in the margins so she could not be overruled."
+    },
+    {
+     "id": "line-2",
+     "text": "Dough knows when you are in a hurry."
+    },
+    {
+     "id": "line-3",
+     "text": "I have been baking for fifty-one fairs. Fifty, if you ask Barnaby."
+    }
+   ]
+  },
+  {
+   "id": "mabel-follow-up",
+   "personId": "mabel",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "That will do."
+    },
+    {
+     "id": "line-2",
+     "text": "Write it in the margin, then."
+    }
+   ]
+  },
+  {
+   "id": "osric-greeting",
+   "personId": "osric",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Wind is from the west, nine miles an hour."
+    },
+    {
+     "id": "line-2",
+     "text": "Careful of the shaft. It is turning."
+    },
+    {
+     "id": "line-3",
+     "text": "If you have come to weigh, weigh twice."
+    },
+    {
+     "id": "line-4",
+     "text": "The old scales are honest. Try them.",
+     "days": [
+      "mon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "osric-ambient",
+   "personId": "osric",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "A stone dressed badly makes warm flour. Warm flour sulks."
+    },
+    {
+     "id": "line-2",
+     "text": "Sixteen ounces. Not fifteen and a smile."
+    },
+    {
+     "id": "line-3",
+     "text": "The sails hum in a north wind. I like a north wind."
+    }
+   ]
+  },
+  {
+   "id": "osric-follow-up",
+   "personId": "osric",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Correct, within an ounce."
+    },
+    {
+     "id": "line-2",
+     "text": "I will note that."
+    }
+   ]
+  },
+  {
+   "id": "pim-greeting",
+   "personId": "pim",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Quick one, {first}. Go."
+    },
+    {
+     "id": "line-2",
+     "text": "Can't stop. Well, stopping."
+    },
+    {
+     "id": "line-3",
+     "text": "Cart's loaded. Are you?"
+    },
+    {
+     "id": "line-4",
+     "text": "The morning round's on the chalk. Go see.",
+     "days": [
+      "mon",
+      "tue",
+      "wed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pim-ambient",
+   "personId": "pim",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Down the hill is four minutes. With a cake, nine."
+    },
+    {
+     "id": "line-2",
+     "text": "Brakes are a suggestion on Fridays."
+    },
+    {
+     "id": "line-3",
+     "text": "If it is late it is a different order."
+    }
+   ]
+  },
+  {
+   "id": "pim-follow-up",
+   "personId": "pim",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Done. Next."
+    },
+    {
+     "id": "line-2",
+     "text": "Right. Off I go."
+    }
+   ]
+  },
+  {
+   "id": "hettie-greeting",
+   "personId": "hettie",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! Have you had breakfast?"
+    },
+    {
+     "id": "line-2",
+     "text": "Sit, there is a bun with your name. Nearly."
+    },
+    {
+     "id": "line-3",
+     "text": "You will never guess who was in."
+    },
+    {
+     "id": "line-4",
+     "text": "The 1978 chart by me. Read the pencil.",
+     "days": [
+      "mon",
+      "tue"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hettie-ambient",
+   "personId": "hettie",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "A bun left on the counter is a bun with a story."
+    },
+    {
+     "id": "line-2",
+     "text": "Everyone in the valley buys bread and sells gossip."
+    },
+    {
+     "id": "line-3",
+     "text": "Half past nine and nobody has had a proper breakfast."
+    }
+   ]
+  },
+  {
+   "id": "hettie-follow-up",
+   "personId": "hettie",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Lovely. Take a bun."
+    },
+    {
+     "id": "line-2",
+     "text": "I shall tell everybody."
+    }
+   ]
+  },
+  {
+   "id": "barnaby-greeting",
+   "personId": "barnaby",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Wipe your feet, then speak."
+    },
+    {
+     "id": "line-2",
+     "text": "Door shut, please. You are losing my heat."
+    },
+    {
+     "id": "line-3",
+     "text": "It is in the log."
+    },
+    {
+     "id": "line-4",
+     "text": "Rules are on the wall. All three.",
+     "days": [
+      "mon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "barnaby-ambient",
+   "personId": "barnaby",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Left oven runs hot. Right oven runs honest."
+    },
+    {
+     "id": "line-2",
+     "text": "Time, temperature, initials. Then you may talk."
+    },
+    {
+     "id": "line-3",
+     "text": "Big Berta is longer than the doorway. We turn her sideways."
+    }
+   ]
+  },
+  {
+   "id": "barnaby-follow-up",
+   "personId": "barnaby",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Noted. In ink."
+    },
+    {
+     "id": "line-2",
+     "text": "Hmph. Fair."
+    }
+   ]
+  },
+  {
+   "id": "lark-greeting",
+   "personId": "lark",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! Taller or shinier? Quick!"
+    },
+    {
+     "id": "line-2",
+     "text": "Do not breathe on the sugar rose."
+    },
+    {
+     "id": "line-3",
+     "text": "I have had an idea and it is very high."
+    },
+    {
+     "id": "line-4",
+     "text": "Icing's set up. Come and see the tiers.",
+     "days": [
+      "tue",
+      "wed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lark-ambient",
+   "personId": "lark",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "A cake should make people tip their heads back."
+    },
+    {
+     "id": "line-2",
+     "text": "Piping is handwriting you can eat."
+    },
+    {
+     "id": "line-3",
+     "text": "Three tiers is a cake. Four is a statement."
+    }
+   ]
+  },
+  {
+   "id": "lark-follow-up",
+   "personId": "lark",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Oh, brilliant!"
+    },
+    {
+     "id": "line-2",
+     "text": "Fine. But taller."
+    }
+   ]
+  },
+  {
+   "id": "fennel-greeting",
+   "personId": "fennel",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Admiral says good morning. Probably."
+    },
+    {
+     "id": "line-2",
+     "text": "Want a blackberry? Do not ask where."
+    },
+    {
+     "id": "line-3",
+     "text": "I heard something. You did not hear it from me."
+    },
+    {
+     "id": "line-4",
+     "text": "Big flour footprints out here lately.",
+     "days": [
+      "tue",
+      "wed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fennel-ambient",
+   "personId": "fennel",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Admiral does not care for Mondays."
+    },
+    {
+     "id": "line-2",
+     "text": "The best berries are behind the mill, where no one looks."
+    },
+    {
+     "id": "line-3",
+     "text": "A goose remembers who fed it and who did not."
+    }
+   ]
+  },
+  {
+   "id": "fennel-follow-up",
+   "personId": "fennel",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Admiral agrees."
+    },
+    {
+     "id": "line-2",
+     "text": "Hm. The goose has doubts."
+    }
+   ]
+  }
+ ]
+}

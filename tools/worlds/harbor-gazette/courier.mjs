@@ -7,7 +7,7 @@ export const courier = (id, title, from, to, item, sender, body) =>
     pp: 20,
     sentAt: "16:38",
     desc: "The courier leaves at five. Fetch it and get it there first.",
-    mail: mail(sender, `Before five: ${item.toLowerCase()}`, body),
+    mail: mail(sender, `Late wire: ${item.toLowerCase()}`, body),
   });
 
 /** Appends the five couriers to a week. */
@@ -15,7 +15,7 @@ export function addCouriers(scenario, prefix, list) {
   const days = ["mon", "tue", "wed", "thu", "fri"];
   list.forEach(([from, to, item, sender, body], n) =>
     scenario.days[n].optional.push(
-      courier(`${prefix}-courier-${days[n]}`, "Before Five", from, to, item, sender, body),
+      courier(`${prefix}-courier-${days[n]}`, "Late Wire", from, to, item, sender, body),
     ),
   );
 }

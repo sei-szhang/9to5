@@ -16,7 +16,7 @@ export const S2 = {
   difficulty: "extreme",
   gameDifficulty: "extreme",
   objectDifficulty: ["hard", "hard", "hard", "hard", "hard"],
-  helpCooldownHours: 8,
+  helpCooldownHours: 4,
   minReputation: 22,
   start: { reputation: 27 },
   intro: {
@@ -49,10 +49,10 @@ export const S2 = {
   days: [
     {
       goals: [
-        { kind: "pp", min: 21 },
+        { kind: "pp", min: 34 },
         { kind: "reputation", min: 29 },
       ],
-      bonus: 34,
+      bonus: 46,
       meeting: {
         id: "emergency",
         title: "Emergency meeting",
@@ -97,13 +97,13 @@ export const S2 = {
     },
     {
       goals: [
-        { kind: "pp", min: 30 },
+        { kind: "pp", min: 40 },
         { kind: "reputation", min: 35 },
-        { kind: "social", axis: "skill", min: 6 },
-        { kind: "social", axis: "power", min: 6 },
+        { kind: "social", axis: "skill", min: 8 },
+        { kind: "social", axis: "power", min: 8 },
       ],
       pick: 3,
-      bonus: 46,
+      bonus: 52,
       meeting: {
         id: "war-room",
         title: "War room",
@@ -148,13 +148,13 @@ export const S2 = {
     },
     {
       goals: [
-        { kind: "pp", min: 32 },
+        { kind: "pp", min: 50 },
         { kind: "reputation", min: 39 },
-        { kind: "social", axis: "skill", min: 9 },
-        { kind: "social", axis: "power", min: 9 },
+        { kind: "social", axis: "skill", min: 12 },
+        { kind: "social", axis: "power", min: 12 },
       ],
       pick: 3,
-      bonus: 50,
+      bonus: 62,
       meeting: {
         id: "legal",
         title: "Legal check",
@@ -199,13 +199,13 @@ export const S2 = {
     },
     {
       goals: [
-        { kind: "pp", min: 32 },
-        { kind: "reputation", min: 44 },
-        { kind: "social", axis: "skill", min: 11 },
-        { kind: "social", axis: "power", min: 11 },
+        { kind: "pp", min: 54 },
+        { kind: "reputation", min: 43 },
+        { kind: "social", axis: "skill", min: 15 },
+        { kind: "social", axis: "power", min: 15 },
       ],
       pick: 3,
-      bonus: 50,
+      bonus: 66,
       meeting: {
         id: "b-stand",
         title: "Stand or retract",
@@ -248,14 +248,14 @@ export const S2 = {
     },
     {
       goals: [
-        { kind: "pp", min: 35 },
-        { kind: "reputation", min: 49 },
-        { kind: "social", axis: "skill", min: 13 },
-        { kind: "social", axis: "power", min: 13 },
+        { kind: "pp", min: 60 },
+        { kind: "reputation", min: 46 },
+        { kind: "social", axis: "skill", min: 18 },
+        { kind: "social", axis: "power", min: 18 },
         { kind: "task", taskId: "b-face" },
       ],
       pick: 4,
-      bonus: 60,
+      bonus: 72,
       meeting: {
         id: "edition",
         title: "Edition night",

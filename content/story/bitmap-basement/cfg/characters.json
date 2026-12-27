@@ -1,0 +1,209 @@
+{
+ "format": "9to5-characters",
+ "version": 2,
+ "simplename": "Characters",
+ "id": "bitmap-basement-characters",
+ "characters": [
+  {
+   "id": "kim",
+   "firstName": "Kim",
+   "lastName": "Sato",
+   "person": {
+    "height": "short",
+    "size": "medium",
+    "skinColor": "#e0ac69",
+    "top": "hoodie",
+    "clothingColor": "#7A4FB0",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": true,
+    "hairColor": "#14100e",
+    "gender": "neutral"
+   },
+   "thoughts": {
+    "break": [
+     "Eyes off the screen for a minute.",
+     "One lap of the tunnels."
+    ]
+   }
+  },
+  {
+   "id": "devi",
+   "firstName": "Devi",
+   "lastName": "Rao",
+   "person": {
+    "height": "medium",
+    "size": "medium",
+    "skinColor": "#8d5524",
+    "top": "long-shirt",
+    "clothingColor": "#B4332F",
+    "bottom": "pants",
+    "bottomColor": "#2F3A55",
+    "hair": true,
+    "hairColor": "#16110f",
+    "gender": "female",
+    "voice": "game-hello-surprise-f"
+   },
+   "adjust": {
+    "social": {
+     "skill": 10,
+     "vibe": -5
+    }
+   },
+   "thoughts": {
+    "break": [
+     "I will note the line number first.",
+     "Back in five. Counted."
+    ]
+   }
+  },
+  {
+   "id": "ollie",
+   "firstName": "Ollie",
+   "lastName": "Frost",
+   "person": {
+    "height": "tall",
+    "size": "medium",
+    "skinColor": "#f1c9a5",
+    "top": "long-shirt",
+    "clothingColor": "#3F7F4F",
+    "bottom": "pants",
+    "bottomColor": "#4a3b30",
+    "hair": true,
+    "hairColor": "#E5C469",
+    "gender": "male",
+    "voice": "game-hello-rough-m"
+   },
+   "adjust": {
+    "social": {
+     "vibe": 10,
+     "rules": -5
+    }
+   },
+   "thoughts": {
+    "break": [
+     "Slice first. Bug second.",
+     "Who else wants a break?"
+    ]
+   }
+  },
+  {
+   "id": "max",
+   "firstName": "Max",
+   "lastName": "Ibarra",
+   "person": {
+    "height": "medium",
+    "size": "large",
+    "skinColor": "#c68642",
+    "top": "t-shirt",
+    "clothingColor": "#E07B39",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": true,
+    "hairColor": "#3a2616",
+    "gender": "male",
+    "voice": "game-hello-profound-m"
+   },
+   "adjust": {
+    "social": {
+     "power": 10,
+     "skill": -5
+    }
+   },
+   "thoughts": {
+    "break": [
+     "Regroup, then ship.",
+     "Back with a plan."
+    ]
+   }
+  }
+ ],
+ "thoughts": {
+  "break": [
+   "I need to stop staring at pixels.",
+   "Pause. Like the button."
+  ],
+  "reputation": {
+   "0": [
+    "Parity has filed me as a bug, {first}."
+   ],
+   "25": [
+    "Even the phone hangs up on me."
+   ],
+   "40": [
+    "New here. Do not pull any cables.",
+    "They are not sure I can find anything."
+   ],
+   "60": [
+    "Someone asked me to check their fix.",
+    "Dot saved me a slice."
+   ],
+   "75": [
+    "Hex let me near the second keyboard."
+   ],
+   "100": [
+    "They would ship anything I signed."
+   ]
+  },
+  "skill": {
+   "10": [
+    "I can read a memory chart now.",
+    "That loop almost makes sense."
+   ],
+   "25": [
+    "I fixed one without breaking two."
+   ],
+   "50": [
+    "I dream in hexadecimal and it is correct."
+   ],
+   "-50": [
+    "Which end of the disk goes in?"
+   ]
+  },
+  "vibe": {
+   "10": [
+    "I know who takes mushrooms.",
+    "Nova hummed at me. Nicely."
+   ],
+   "25": [
+    "The arcade saves me a stool."
+   ],
+   "50": [
+    "Even the intern waves in daylight."
+   ],
+   "-50": [
+    "The music stops when I walk in."
+   ]
+  },
+  "power": {
+   "10": [
+    "People wait for my verdict.",
+    "I said Thursday and they nodded."
+   ],
+   "25": [
+    "Vic asked what I think."
+   ],
+   "50": [
+    "I ran the meeting and it ended early."
+   ],
+   "-50": [
+    "I asked for a fix and got a shrug."
+   ]
+  },
+  "rules": {
+   "10": [
+    "Steps numbered. Boxes ticked.",
+    "I quite like a form."
+   ],
+   "25": [
+    "Parity borrowed my checklist."
+   ],
+   "50": [
+    "The Factory wants to frame my signature."
+   ],
+   "-50": [
+    "I have signed in black ink. Again."
+   ]
+  }
+ }
+}

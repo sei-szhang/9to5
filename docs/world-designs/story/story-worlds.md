@@ -16,8 +16,8 @@ its style as the default, and the player can still change it.
 | [The Little Museum](little-museum.md)       | Papercraft | E M M  | 5    | Built     |
 | [Two Names on the Door](two-names.md)       | Sketch     | M M H  | 5    | Built     |
 | [Capeside Support](capeside.md)             | Comic      | M H H  | 5    | Not built |
-| [Bitmap Basement](bitmap-basement.md)       | Pixel      | H H X  | 4    | Not built |
-| [The Harbor Gazette](harbor-gazette.md)     | Noir       | H X X  | 5    | Not built |
+| [Bitmap Basement](bitmap-basement.md)       | Pixel      | H H X  | 4    | Built     |
+| [The Harbor Gazette](harbor-gazette.md)     | Noir       | H X X  | 5    | Built     |
 | [Skyport Nine](skyport-nine.md)             | Cyber      | X X X  | 5    | Not built |
 
 [Night Shift](night-shift.md), [Opening Night](opening-night.md) and [Storm Lodge](storm-lodge.md)

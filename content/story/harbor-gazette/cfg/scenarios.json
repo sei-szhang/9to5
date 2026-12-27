@@ -13,7 +13,7 @@
     "floorId": "f1-floor",
     "spaceId": "f1-mail"
    },
-   "helpCooldownHours": 6,
+   "helpCooldownHours": 4,
    "difficulty": "hard",
    "start": {
     "reputation": 30
@@ -93,12 +93,12 @@
       {
        "kind": "social",
        "axis": "skill",
-       "min": 8
+       "min": 11
       },
       {
        "kind": "social",
        "axis": "rules",
-       "min": 8
+       "min": 11
       }
      ],
      "pick": 3,
@@ -135,12 +135,12 @@
       {
        "kind": "social",
        "axis": "skill",
-       "min": 10
+       "min": 13
       },
       {
        "kind": "social",
        "axis": "rules",
-       "min": 10
+       "min": 13
       }
      ],
      "pick": 3,
@@ -172,17 +172,17 @@
       },
       {
        "kind": "reputation",
-       "min": 45
+       "min": 43
       },
       {
        "kind": "social",
        "axis": "skill",
-       "min": 14
+       "min": 16
       },
       {
        "kind": "social",
        "axis": "rules",
-       "min": 14
+       "min": 16
       },
       {
        "kind": "task",
@@ -244,7 +244,7 @@
     "floorId": "f1-floor",
     "spaceId": "f1-mail"
    },
-   "helpCooldownHours": 8,
+   "helpCooldownHours": 4,
    "difficulty": "extreme",
    "start": {
     "reputation": 27
@@ -256,7 +256,7 @@
      "goals": [
       {
        "kind": "pp",
-       "min": 21
+       "min": 34
       },
       {
        "kind": "reputation",
@@ -266,7 +266,7 @@
      "bonus": [
       {
        "kind": "pp",
-       "min": 34,
+       "min": 46,
        "ep": 3
       }
      ],
@@ -287,7 +287,7 @@
      "goals": [
       {
        "kind": "pp",
-       "min": 30
+       "min": 40
       },
       {
        "kind": "reputation",
@@ -296,19 +296,19 @@
       {
        "kind": "social",
        "axis": "skill",
-       "min": 6
+       "min": 8
       },
       {
        "kind": "social",
        "axis": "power",
-       "min": 6
+       "min": 8
       }
      ],
      "pick": 3,
      "bonus": [
       {
        "kind": "pp",
-       "min": 46,
+       "min": 52,
        "ep": 3
       }
      ],
@@ -329,7 +329,7 @@
      "goals": [
       {
        "kind": "pp",
-       "min": 32
+       "min": 50
       },
       {
        "kind": "reputation",
@@ -338,19 +338,19 @@
       {
        "kind": "social",
        "axis": "skill",
-       "min": 9
+       "min": 12
       },
       {
        "kind": "social",
        "axis": "power",
-       "min": 9
+       "min": 12
       }
      ],
      "pick": 3,
      "bonus": [
       {
        "kind": "pp",
-       "min": 50,
+       "min": 62,
        "ep": 3
       }
      ],
@@ -371,28 +371,28 @@
      "goals": [
       {
        "kind": "pp",
-       "min": 32
+       "min": 54
       },
       {
        "kind": "reputation",
-       "min": 44
+       "min": 43
       },
       {
        "kind": "social",
        "axis": "skill",
-       "min": 11
+       "min": 15
       },
       {
        "kind": "social",
        "axis": "power",
-       "min": 11
+       "min": 15
       }
      ],
      "pick": 3,
      "bonus": [
       {
        "kind": "pp",
-       "min": 50,
+       "min": 66,
        "ep": 3
       }
      ],
@@ -413,21 +413,21 @@
      "goals": [
       {
        "kind": "pp",
-       "min": 35
+       "min": 60
       },
       {
        "kind": "reputation",
-       "min": 49
+       "min": 46
       },
       {
        "kind": "social",
        "axis": "skill",
-       "min": 13
+       "min": 18
       },
       {
        "kind": "social",
        "axis": "power",
-       "min": 13
+       "min": 18
       },
       {
        "kind": "task",
@@ -438,7 +438,7 @@
      "bonus": [
       {
        "kind": "pp",
-       "min": 60,
+       "min": 72,
        "ep": 3
       }
      ],
@@ -489,7 +489,7 @@
     "floorId": "f1-floor",
     "spaceId": "f1-mail"
    },
-   "helpCooldownHours": 8,
+   "helpCooldownHours": 4,
    "difficulty": "extreme",
    "start": {
     "reputation": 27
@@ -501,7 +501,7 @@
      "goals": [
       {
        "kind": "pp",
-       "min": 22
+       "min": 34
       },
       {
        "kind": "reputation",
@@ -511,7 +511,7 @@
      "bonus": [
       {
        "kind": "pp",
-       "min": 36,
+       "min": 46,
        "ep": 3
       }
      ],
@@ -532,7 +532,7 @@
      "goals": [
       {
        "kind": "pp",
-       "min": 32
+       "min": 44
       },
       {
        "kind": "reputation",
@@ -541,19 +541,19 @@
       {
        "kind": "social",
        "axis": "power",
-       "min": 6
+       "min": 8
       },
       {
        "kind": "social",
        "axis": "vibe",
-       "min": 6
+       "min": 8
       }
      ],
      "pick": 3,
      "bonus": [
       {
        "kind": "pp",
-       "min": 48,
+       "min": 56,
        "ep": 3
       }
      ],
@@ -574,7 +574,7 @@
      "goals": [
       {
        "kind": "pp",
-       "min": 32
+       "min": 54
       },
       {
        "kind": "reputation",
@@ -583,19 +583,19 @@
       {
        "kind": "social",
        "axis": "power",
-       "min": 9
+       "min": 11
       },
       {
        "kind": "social",
        "axis": "vibe",
-       "min": 9
+       "min": 11
       }
      ],
      "pick": 3,
      "bonus": [
       {
        "kind": "pp",
-       "min": 50,
+       "min": 66,
        "ep": 3
       }
      ],
@@ -616,28 +616,28 @@
      "goals": [
       {
        "kind": "pp",
-       "min": 35
+       "min": 60
       },
       {
        "kind": "reputation",
-       "min": 44
+       "min": 43
       },
       {
        "kind": "social",
        "axis": "power",
-       "min": 11
+       "min": 14
       },
       {
        "kind": "social",
        "axis": "vibe",
-       "min": 11
+       "min": 14
       }
      ],
      "pick": 3,
      "bonus": [
       {
        "kind": "pp",
-       "min": 54,
+       "min": 72,
        "ep": 3
       }
      ],
@@ -658,21 +658,21 @@
      "goals": [
       {
        "kind": "pp",
-       "min": 37
+       "min": 66
       },
       {
        "kind": "reputation",
-       "min": 49
+       "min": 45
       },
       {
        "kind": "social",
        "axis": "power",
-       "min": 13
+       "min": 17
       },
       {
        "kind": "social",
        "axis": "vibe",
-       "min": 13
+       "min": 17
       },
       {
        "kind": "task",
@@ -683,7 +683,7 @@
      "bonus": [
       {
        "kind": "pp",
-       "min": 62,
+       "min": 78,
        "ep": 3
       }
      ],

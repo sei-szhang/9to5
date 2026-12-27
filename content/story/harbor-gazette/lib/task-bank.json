@@ -350,7 +350,7 @@
   },
   {
    "id": "a-courier-mon",
-   "title": "Before Five",
+   "title": "Late Wire",
    "description": "The courier leaves at five. Fetch it and get it there first.",
    "difficulty": "medium",
    "activity": {
@@ -524,7 +524,7 @@
   },
   {
    "id": "a-courier-tue",
-   "title": "Before Five",
+   "title": "Late Wire",
    "description": "The courier leaves at five. Fetch it and get it there first.",
    "difficulty": "medium",
    "activity": {
@@ -749,7 +749,7 @@
   },
   {
    "id": "a-courier-wed",
-   "title": "Before Five",
+   "title": "Late Wire",
    "description": "The courier leaves at five. Fetch it and get it there first.",
    "difficulty": "medium",
    "activity": {
@@ -958,7 +958,7 @@
   },
   {
    "id": "a-courier-thu",
-   "title": "Before Five",
+   "title": "Late Wire",
    "description": "The courier leaves at five. Fetch it and get it there first.",
    "difficulty": "medium",
    "activity": {
@@ -1075,7 +1075,7 @@
   },
   {
    "id": "a-celebrate",
-   "title": "Celebrate",
+   "title": "Cut the Cake",
    "description": "The widow has made a cake. Sit down.",
    "difficulty": "medium",
    "activity": {
@@ -1090,7 +1090,7 @@
   },
   {
    "id": "a-deliver",
-   "title": "Deliver It",
+   "title": "Run the Proof Over",
    "description": "Vance wants the ad proof from the layout shelf.",
    "difficulty": "medium",
    "activity": {
@@ -1205,7 +1205,7 @@
   },
   {
    "id": "a-courier-fri",
-   "title": "Before Five",
+   "title": "Late Wire",
    "description": "The courier leaves at five. Fetch it and get it there first.",
    "difficulty": "medium",
    "activity": {
@@ -1404,7 +1404,7 @@
   },
   {
    "id": "b-courier-mon",
-   "title": "Before Five",
+   "title": "Late Wire",
    "description": "The courier leaves at five. Fetch it and get it there first.",
    "difficulty": "extreme",
    "activity": {
@@ -1570,7 +1570,7 @@
   },
   {
    "id": "b-courier-tue",
-   "title": "Before Five",
+   "title": "Late Wire",
    "description": "The courier leaves at five. Fetch it and get it there first.",
    "difficulty": "extreme",
    "activity": {
@@ -1795,7 +1795,7 @@
   },
   {
    "id": "b-courier-wed",
-   "title": "Before Five",
+   "title": "Late Wire",
    "description": "The courier leaves at five. Fetch it and get it there first.",
    "difficulty": "extreme",
    "activity": {
@@ -2010,7 +2010,7 @@
   },
   {
    "id": "b-courier-thu",
-   "title": "Before Five",
+   "title": "Late Wire",
    "description": "The courier leaves at five. Fetch it and get it there first.",
    "difficulty": "extreme",
    "activity": {
@@ -2278,7 +2278,7 @@
   },
   {
    "id": "b-courier-fri",
-   "title": "Before Five",
+   "title": "Late Wire",
    "description": "The courier leaves at five. Fetch it and get it there first.",
    "difficulty": "extreme",
    "activity": {
@@ -2316,7 +2316,7 @@
   },
   {
    "id": "c-memos",
-   "title": "Sort the Memos",
+   "title": "Sift the Copy",
    "description": "A week of memos, and one is not like the others.",
    "difficulty": "extreme",
    "activity": {
@@ -2467,7 +2467,7 @@
   },
   {
    "id": "c-courier-mon",
-   "title": "Before Five",
+   "title": "Late Wire",
    "description": "The courier leaves at five. Fetch it and get it there first.",
    "difficulty": "extreme",
    "activity": {
@@ -2577,7 +2577,7 @@
   },
   {
    "id": "c-lunch",
-   "title": "Lunch Run",
+   "title": "Sandwiches",
    "description": "Lunch for a newsroom that cannot leave.",
    "difficulty": "extreme",
    "activity": {
@@ -2633,7 +2633,7 @@
   },
   {
    "id": "c-courier-tue",
-   "title": "Before Five",
+   "title": "Late Wire",
    "description": "The courier leaves at five. Fetch it and get it there first.",
    "difficulty": "extreme",
    "activity": {
@@ -2855,7 +2855,7 @@
   },
   {
    "id": "c-courier-wed",
-   "title": "Before Five",
+   "title": "Late Wire",
    "description": "The courier leaves at five. Fetch it and get it there first.",
    "difficulty": "extreme",
    "activity": {
@@ -3069,7 +3069,7 @@
   },
   {
    "id": "c-courier-thu",
-   "title": "Before Five",
+   "title": "Late Wire",
    "description": "The courier leaves at five. Fetch it and get it there first.",
    "difficulty": "extreme",
    "activity": {
@@ -3322,7 +3322,7 @@
   },
   {
    "id": "c-send",
-   "title": "Send It",
+   "title": "Post the Release",
    "description": "The release is in the mail sacks. Ida sends it.",
    "difficulty": "extreme",
    "activity": {
@@ -3340,7 +3340,7 @@
   },
   {
    "id": "c-courier-fri",
-   "title": "Before Five",
+   "title": "Late Wire",
    "description": "The courier leaves at five. Fetch it and get it there first.",
    "difficulty": "extreme",
    "activity": {

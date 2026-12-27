@@ -1,0 +1,70 @@
+{
+ "format": "9to5-world",
+ "version": 3,
+ "simplename": "Package",
+ "name": "Bitmap Basement",
+ "description": "It is 1987. A tiny game studio must send its cartridge to the factory on Thursday, and the last level does not end.",
+ "author": "Claude",
+ "source": "Designed and written by Claude for 9to5; the design is docs/world-designs/story/bitmap-basement.md.",
+ "created": "2026-12-27",
+ "modified": "2026-12-27T11:00:00.000Z",
+ "days": 4,
+ "style": "pixel",
+ "startingPoint": {
+  "name": "terminal",
+  "desktop": "Main Menu",
+  "mark": "▶",
+  "apps": {
+   "inbox": {
+    "name": "Memos",
+    "icon": "💾"
+   },
+   "help": {
+    "name": "README",
+    "icon": "📄"
+   },
+   "ai": {
+    "name": "Oracle",
+    "icon": "🔮"
+   },
+   "map": {
+    "name": "Level Map",
+    "icon": "🗺️"
+   },
+   "tasks": {
+    "name": "Bug List",
+    "icon": "🐛"
+   },
+   "calendar": {
+    "name": "Ship Dates",
+    "icon": "📅"
+   },
+   "directory": {
+    "name": "Credits",
+    "icon": "⭐"
+   },
+   "me": {
+    "name": "Player One",
+    "icon": "🕹️"
+   },
+   "leaveWork": {
+    "name": "Power Off",
+    "icon": "⏻"
+   }
+  }
+ },
+ "blueprint": "bp/blueprint.json",
+ "library": {
+  "furnishingBank": "lib/furnishing-bank.json",
+  "decorationBank": "lib/decoration-bank.json",
+  "imageBank": "lib/image-bank.json",
+  "peopleBank": "lib/people-bank.json",
+  "dialogueBank": "lib/dialogue-bank.json",
+  "questionBank": "lib/question-bank.json",
+  "triviaBank": "lib/trivia-bank.json",
+  "taskBank": "lib/task-bank.json",
+  "scheduleBank": "lib/schedule-bank.json"
+ },
+ "characters": "cfg/characters.json",
+ "scenarios": "cfg/scenarios.json"
+}

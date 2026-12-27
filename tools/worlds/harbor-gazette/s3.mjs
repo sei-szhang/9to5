@@ -15,7 +15,7 @@ export const S3 = {
   difficulty: "extreme",
   gameDifficulty: "extreme",
   objectDifficulty: ["hard", "hard", "hard", "hard", "hard"],
-  helpCooldownHours: 8,
+  helpCooldownHours: 4,
   minReputation: 22,
   start: { reputation: 27 },
   intro: {
@@ -47,10 +47,10 @@ export const S3 = {
   days: [
     {
       goals: [
-        { kind: "pp", min: 22 },
+        { kind: "pp", min: 34 },
         { kind: "reputation", min: 29 },
       ],
-      bonus: 36,
+      bonus: 46,
       meeting: {
         id: "huddle",
         title: "Monday huddle",
@@ -74,7 +74,7 @@ export const S3 = {
         briefing: ["The rumor, then.", "Where we start."],
       },
       main: [
-        game("c-memos", "Sort the Memos", "inbox-sort", { desc: "A week of memos, and one is not like the others.", mail: mail(IDA, "Memos", "Somewhere in this pile is a memo about a sale. Sort it.") }),
+        game("c-memos", "Sift the Copy", "inbox-sort", { desc: "A week of memos, and one is not like the others.", mail: mail(IDA, "Memos", "Somewhere in this pile is a memo about a sale. Sort it.") }),
         talk("c-publisher", "Ask the Publisher", "harlan", { giver: "harlan", desc: "Harlan will not say much. Ask anyway." }),
         quiz("c-notice", "Read the Notice", [
           ["How long is the offer open?", ["Thirty days", "Three days", "A year", "Sixty days", "Until Friday only"], "Thirty days."],
@@ -93,13 +93,13 @@ export const S3 = {
     },
     {
       goals: [
-        { kind: "pp", min: 32 },
+        { kind: "pp", min: 44 },
         { kind: "reputation", min: 35 },
-        { kind: "social", axis: "power", min: 6 },
-        { kind: "social", axis: "vibe", min: 6 },
+        { kind: "social", axis: "power", min: 8 },
+        { kind: "social", axis: "vibe", min: 8 },
       ],
       pick: 3,
-      bonus: 48,
+      bonus: 56,
       meeting: {
         id: "staff-meeting",
         title: "Staff meeting",
@@ -131,20 +131,20 @@ export const S3 = {
         talk("c-vance", "Sound Out Vance", "vance", { giver: "vance", desc: "Vance has a view on the offer." }),
       ],
       optional: [
-        game("c-lunch", "Lunch Run", "coffee-run", { desc: "Lunch for a newsroom that cannot leave.", mail: mail(IDA, "Lunch", "Nobody is leaving. Someone must fetch lunch.") }),
+        game("c-lunch", "Sandwiches", "coffee-run", { desc: "Lunch for a newsroom that cannot leave.", mail: mail(IDA, "Lunch", "Nobody is leaving. Someone must fetch lunch.") }),
         fetch("c-box", "Box the Years", "morgue-stacks", "osei", "Box of back issues", { giver: "osei", desc: "Box the oldest years so they can be counted." }),
         fetch("c-rulebook", "Find the Rulebook", "clip-shelf", "joe", "Union rulebook", { giver: "joe", desc: "The printers' rulebook was last seen on the newsroom shelf." }),
       ],
     },
     {
       goals: [
-        { kind: "pp", min: 32 },
+        { kind: "pp", min: 54 },
         { kind: "reputation", min: 39 },
-        { kind: "social", axis: "power", min: 9 },
-        { kind: "social", axis: "vibe", min: 9 },
+        { kind: "social", axis: "power", min: 11 },
+        { kind: "social", axis: "vibe", min: 11 },
       ],
       pick: 3,
-      bonus: 50,
+      bonus: 66,
       meeting: {
         id: "buyer-visit",
         title: "Buyer's visit",
@@ -189,13 +189,13 @@ export const S3 = {
     },
     {
       goals: [
-        { kind: "pp", min: 35 },
-        { kind: "reputation", min: 44 },
-        { kind: "social", axis: "power", min: 11 },
-        { kind: "social", axis: "vibe", min: 11 },
+        { kind: "pp", min: 60 },
+        { kind: "reputation", min: 43 },
+        { kind: "social", axis: "power", min: 14 },
+        { kind: "social", axis: "vibe", min: 14 },
       ],
       pick: 3,
-      bonus: 54,
+      bonus: 72,
       meeting: {
         id: "c-vote",
         title: "The vote",
@@ -239,14 +239,14 @@ export const S3 = {
     },
     {
       goals: [
-        { kind: "pp", min: 37 },
-        { kind: "reputation", min: 49 },
-        { kind: "social", axis: "power", min: 13 },
-        { kind: "social", axis: "vibe", min: 13 },
+        { kind: "pp", min: 66 },
+        { kind: "reputation", min: 45 },
+        { kind: "social", axis: "power", min: 17 },
+        { kind: "social", axis: "vibe", min: 17 },
         { kind: "task", taskId: "c-last" },
       ],
       pick: 4,
-      bonus: 62,
+      bonus: 78,
       meeting: {
         id: "signing",
         title: "Signing",
@@ -287,7 +287,7 @@ export const S3 = {
         game("c-file", "Write the File", "spot-the-typo", { desc: "Mina's file on the buyer.", mail: mail(MINA, "The file", "Write what you know about Meridian Lane. Only what you know.") }),
         game("c-stamp", "Stamp It", "stapler-timing", { giver: "joe", desc: "Stamp the union book, once, hard." }),
         game("c-sign", "Sign It", "spot-the-typo", { giver: "widow", desc: "The widow wants her name spelled right." }),
-        fetch("c-send", "Send It", "mail-sacks", "ida", "Press release", { giver: "ida", desc: "The release is in the mail sacks. Ida sends it." }),
+        fetch("c-send", "Post the Release", "mail-sacks", "ida", "Press release", { giver: "ida", desc: "The release is in the mail sacks. Ida sends it." }),
       ],
     },
   ],

@@ -16,7 +16,7 @@ export const S1 = {
   gameDifficulty: "medium",
   dayDifficulty: ["medium", "medium", "medium", "hard", "hard"],
   objectDifficulty: ["medium", "medium", "medium", "hard", "hard"],
-  helpCooldownHours: 6,
+  helpCooldownHours: 4,
   minReputation: 20,
   start: { reputation: 30 },
   intro: {
@@ -139,8 +139,8 @@ export const S1 = {
       goals: [
         { kind: "pp", min: 16 },
         { kind: "reputation", min: 35 },
-        { kind: "social", axis: "skill", min: 8 },
-        { kind: "social", axis: "rules", min: 8 },
+        { kind: "social", axis: "skill", min: 11 },
+        { kind: "social", axis: "rules", min: 11 },
       ],
       pick: 3,
       bonus: 36,
@@ -191,8 +191,8 @@ export const S1 = {
       goals: [
         { kind: "pp", min: 25 },
         { kind: "reputation", min: 40 },
-        { kind: "social", axis: "skill", min: 10 },
-        { kind: "social", axis: "rules", min: 10 },
+        { kind: "social", axis: "skill", min: 13 },
+        { kind: "social", axis: "rules", min: 13 },
       ],
       pick: 3,
       bonus: 40,
@@ -245,9 +245,9 @@ export const S1 = {
     {
       goals: [
         { kind: "pp", min: 29 },
-        { kind: "reputation", min: 45 },
-        { kind: "social", axis: "skill", min: 14 },
-        { kind: "social", axis: "rules", min: 14 },
+        { kind: "reputation", min: 43 },
+        { kind: "social", axis: "skill", min: 16 },
+        { kind: "social", axis: "rules", min: 16 },
         { kind: "task", taskId: "a-answer" },
       ],
       pick: 4,
@@ -287,8 +287,8 @@ export const S1 = {
         ], { desc: "Harlan wants it straight.", mail: mail(HARLAN, "Before it prints", "Come and tell me in one breath who paid and who said otherwise. Or answer this.") }),
       ],
       optional: [
-        talk("a-celebrate", "Celebrate", "widow", { giver: "widow", desc: "The widow has made a cake. Sit down." }),
-        fetch("a-deliver", "Deliver It", "layout-shelf", "vance", "Proof sheet", { giver: "vance", desc: "Vance wants the ad proof from the layout shelf." }),
+        talk("a-celebrate", "Cut the Cake", "widow", { giver: "widow", desc: "The widow has made a cake. Sit down." }),
+        fetch("a-deliver", "Run the Proof Over", "layout-shelf", "vance", "Proof sheet", { giver: "vance", desc: "Vance wants the ad proof from the layout shelf." }),
         fetch("a-folder", "Return the Folder", "card-cabinet", "osei", "Archive folder", { giver: "osei", desc: "Return the folder to Osei with the cards." }),
         game("a-remember", "Remember Them", "meeting-memory", { giver: "lil", desc: "Match the regulars to what they bought." }),
         game("a-caption", "Caption It", "spot-the-typo", { desc: "The harbor photo needs a caption without a slip.", mail: mail(MINA, "Caption", "The caption for the harbor photo. Date and place, no adjectives.") }),

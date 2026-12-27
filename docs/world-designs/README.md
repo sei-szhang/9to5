@@ -8,12 +8,12 @@ what the player does, meets and learns; the files in `content/story/<name>/` car
 | --------------------------------------------------- | -------------------------------------- | -------------------------- |
 | [Story worlds: shared rules](story/story-worlds.md) | all eight                              | Approved                   |
 | [Topple & Co.](story/topple-and-co.md)              | `content/story/topple-and-co/`         | Ep. 1 to 3 built, all easy |
-| [The Millwheel Bakery](story/millwheel-bakery.md)   | `content/story/millwheel-bakery/`      | Approved, not built        |
+| [The Millwheel Bakery](story/millwheel-bakery.md)   | `content/story/millwheel-bakery/`      | Built                      |
 | [The Little Museum](story/little-museum.md)         | `content/story/little-museum/`         | Built                      |
 | [Two Names on the Door](story/two-names.md)         | `content/story/two-names/`             | Built                      |
 | [Capeside Support](story/capeside.md)               | `content/story/capeside/`              | Approved, not built        |
 | [Bitmap Basement](story/bitmap-basement.md)         | `content/story/bitmap-basement/`       | Approved, not built        |
-| [The Harbor Gazette](story/harbor-gazette.md)       | `content/story/harbor-gazette/`        | Approved, not built        |
+| [The Harbor Gazette](story/harbor-gazette.md)       | `content/story/harbor-gazette/`        | Built                      |
 | [Skyport Nine](story/skyport-nine.md)               | `content/story/skyport-nine/`          | Approved, not built        |
 | [Night Shift at Tern Relay](story/night-shift.md)   | `content/story/night-shift/`           | Draft, needs new mechanics |
 | [Opening Night](story/opening-night.md)             | `content/story/opening-night/`         | Draft, needs new mechanics |

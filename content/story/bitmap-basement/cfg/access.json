@@ -1,0 +1,67 @@
+{
+ "format": "9to5-access",
+ "version": 1,
+ "simplename": "Access",
+ "id": "bitmap-basement-access",
+ "buildingId": "fb-bitmap-basement",
+ "doors": [
+  {
+   "state": "closed",
+   "access": "locked",
+   "connectionId": "f2-door-front",
+   "unlocksOnAccept": "g-bug-mail"
+  },
+  {
+   "state": "closed",
+   "access": "locked",
+   "connectionId": "f1-door-vault",
+   "unlocksAt": {
+    "day": "mon",
+    "at": "11:00"
+   }
+  }
+ ],
+ "floors": [],
+ "scenarios": {
+  "box-art-war": {
+   "doors": [
+    {
+     "state": "closed",
+     "access": "locked",
+     "connectionId": "f2-door-front",
+     "unlocksOnAccept": "b-hear-nova"
+    },
+    {
+     "state": "closed",
+     "access": "locked",
+     "connectionId": "f1-door-vault",
+     "unlocksAt": {
+      "day": "mon",
+      "at": "11:00"
+     }
+    }
+   ],
+   "floors": []
+  },
+  "cursed-cartridge": {
+   "doors": [
+    {
+     "state": "closed",
+     "access": "locked",
+     "connectionId": "f2-door-front",
+     "unlocksOnAccept": "c-freeze"
+    },
+    {
+     "state": "closed",
+     "access": "locked",
+     "connectionId": "f1-door-vault",
+     "unlocksAt": {
+      "day": "mon",
+      "at": "11:00"
+     }
+    }
+   ],
+   "floors": []
+  }
+ }
+}

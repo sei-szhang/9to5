@@ -24,7 +24,7 @@ shorter one, a phone or a touch screen the player sits in the page.
 
 ## 2. Settings
 
-Edits are a draft until **Save settings**; **Discard changes** and a confirmed **Restore defaults**
+Buttons at the foot of any dialog stay in view while the rest scrolls. Edits are a draft until **Save settings**; **Discard changes** and a confirmed **Restore defaults**
 (open tab). The running game shows the draft's display settings at once; closing the dialog without
 saving goes back to the saved ones. Tabs, in order: **Saves** and **Controls** (in a run),
 **Display** (in a run only: quality with a line describing each preset, style one of eight with the world's default in color, low walls, camera turn speed,
@@ -41,7 +41,7 @@ place while the tabs change its height.
 Requirements FR-PLY-01–05. The start popup has a small character picker across the
 top, a divider, then the scenarios at the left and
 the selected scenario at the right (stacked on phones), showing what the two start with together (totals only, never the
-character's adjustments). The scenario's texts read Background, Your goal, Who you are. A chosen character
+character's adjustments). An **About** button beside the scenario's name opens a popup with its Background, Your goal and Who you are. A chosen character
 is pictured beside "Random scenario"; "?" stands only for both left to chance. "Random" (character) and "Random scenario" show only when there is more than one to pick from; a locked scenario does not count. A lone character or open scenario is already chosen.
 Starting Reputation and all four social capitals are drawn as the bars of the character sheet.
 Daily objectives have one tab per day, the first day open, as bars from the character's start.
@@ -72,7 +72,7 @@ Disabled perks are grayed out; an equipped one has a green border. The character
 shows the same tree and widens the sheet to the popup's width, so a tier's perks share a line. The start popup has no tree: at
 the top right, beside the characters (which scroll sideways when there are many), it shows the three
 equipped perks, one place per tier, empty places dashed; pointing at or pressing one tells what it
-does. Progress is wiped only in Settings > Data. In a run, perks add **Teleport** buttons to the map's popups, **Walk there** to the Directory, a
+does. Progress is wiped only in Settings > Data. In a run, perks add **Teleport** buttons to the map's popups, **Go here** to the Directory, a
 Collectible star to the map and its legend, and a second color to a minigame's time bar (doc 05 §2).
 
 ## 4. World Inspector

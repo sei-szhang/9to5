@@ -1,0 +1,254 @@
+# Capeside Support: world design
+
+- **Status:** design approved by the human on 2026-12-27. **Not built.**
+- **World folder:** `content/story/capeside/`. **Style:** `"style": "comic"`. **Days:** `"days": 5` (Monday to Friday).
+- **Difficulty:** Medium, Hard, Hard.
+- **Shared rules:** [Story worlds](story-worlds.md): points, objectives, targets, perks and how to build. They are not repeated here.
+
+## The idea
+
+Somebody has to run the help desk at a superhero headquarters. Capes snag in the printer, the shrink ray is stuck on small and the heroes are very sensitive about it. You fix the gear where it breaks and keep its owners calm.
+
+**Tone:** bright, silly and affectionate. Nobody gets hurt: the worst a gadget does is turn something purple.
+
+## Characters
+
+| Character   | Looks                            | `adjust`            |
+| ----------- | -------------------------------- | ------------------- |
+| Sam Kestrel | medium, black quiff, blue hoodie | none                |
+| Ola Bright  | short, red bob, yellow shirt     | vibe +10, skill -5  |
+| Jun Mirelle | tall, silver streak, grey suit   | rules +10, vibe -5  |
+| Bas Okoro   | broad, shaved, green tee         | skill +10, power -5 |
+
+## People
+
+The names below are the ones the tables use. All are invented.
+
+| Name             | Type     | Job             | Where       | What they care about       |
+| ---------------- | -------- | --------------- | ----------- | -------------------------- |
+| Captain Meridian | Captain  | Team leader     | Hero lounge | Posing while being briefed |
+| Dr. Fizz         | Expert   | Gadget inventor | Lab         | The gadget, not the user   |
+| Pip              | Champion | Sidekick        | Vehicle bay | Promotion                  |
+| Nan Ledger       | Auditor  | Accounts        | Call desk   | Who pays for the wall      |
+| The Gust         | Driver   | Fastest hero    | Rooftop     | Why is this not done       |
+| Marigold         | Host     | Reception       | Call desk   | Everyone's birthday        |
+| Stone            | Keeper   | Security        | Vault       | Badges, worn visibly       |
+| Mothwing         | Diplomat | Retired hero    | Hero lounge | How it was in the old days |
+
+## Building
+
+A narrow tower on one lift and one stair, with a different plan on every floor. Plan coordinates: x to the right, y downwards, from the top left corner. Stairs and lift sit at the same place on every floor they serve. Corridors are 3 m wide where there are any, so that the game does not enlarge the plan.
+
+### 1. Vehicle bay
+
+One open garage with two small rooms.
+
+Footprint 16 × 12 m.
+
+| Room           | x, y (m) | Width × depth (m) | Door to     | For                         |
+| -------------- | -------- | ----------------- | ----------- | --------------------------- |
+| Vehicle bay    | 0, 0     | 11 × 12           |             | The hero van and a jet bike |
+| Lift and stair | 11, 0    | 5 × 4             | Vehicle bay | Up                          |
+| Tool store     | 11, 4    | 5 × 4             | Vehicle bay | Spares                      |
+| Fuel cupboard  | 11, 8    | 5 × 4             | Vehicle bay | Odd smells                  |
+
+### 2. Call desk
+
+A front desk and a row of little booths.
+
+Footprint 16 × 12 m.
+
+| Room           | x, y (m) | Width × depth (m) | Door to   | For                      |
+| -------------- | -------- | ----------------- | --------- | ------------------------ |
+| Call desk      | 0, 0     | 11 × 8            |           | Your start desk and mail |
+| Lift and stair | 11, 0    | 5 × 4             | Call desk | Up and down              |
+| Booth one      | 0, 8     | 4 × 4             | Call desk | Private complaints       |
+| Booth two      | 4, 8     | 4 × 4             | Call desk | Accounts                 |
+| Booth three    | 8, 8     | 4 × 4             | Call desk | Phone                    |
+| Post nook      | 11, 4    | 5 × 4             | Call desk | Fan mail                 |
+
+### 3. Lab maze
+
+Small rooms that open into one another, with no corridor.
+
+Footprint 16 × 12 m.
+
+| Room           | x, y (m) | Width × depth (m) | Door to   | For              |
+| -------------- | -------- | ----------------- | --------- | ---------------- |
+| Lift and stair | 11, 0    | 5 × 4             | Lab       | Up and down      |
+| Lab            | 6, 0     | 5 × 7             |           | Dr. Fizz's bench |
+| Test cell      | 0, 0     | 6 × 5             | Lab       | Scorch marks     |
+| Parts maze     | 0, 5     | 6 × 7             | Test cell | Shelves          |
+| Vault          | 6, 7     | 5 × 5             | Lab       | Locked gadgets   |
+| Cooling room   | 11, 4    | 5 × 8             | Vault     | The shrink ray   |
+
+### 4. Hero lounge
+
+One round lounge, radius 6 m, with a ring of small rooms inside its wall. Angles run clockwise from north.
+
+| Room           | Ring (inner to outer radius, m) | Angles (degrees) | Door to | For                       |
+| -------------- | ------------------------------- | ---------------- | ------- | ------------------------- |
+| Lounge         | 0 to 3.5                        | 0 to 360         |         | Sofas and the trophy wall |
+| Lift and stair | 3.5 to 6                        | 30 to 90         | Lounge  | Up and down               |
+| Costume room   | 3.5 to 6                        | 90 to 180        | Lounge  | Capes                     |
+| Kitchenette    | 3.5 to 6                        | 180 to 260       | Lounge  | Protein shakes            |
+| Memorial hall  | 3.5 to 6                        | 260 to 30        | Lounge  | Old posters               |
+
+### 5. Rooftop
+
+An open deck with two huts and the signal lamp.
+
+Footprint 16 × 12 m.
+
+| Room           | x, y (m) | Width × depth (m) | Door to | For                              |
+| -------------- | -------- | ----------------- | ------- | -------------------------------- |
+| Deck           | 0, 0     | 11 × 12           |         | Landing spot and the signal lamp |
+| Lift and stair | 11, 0    | 5 × 4             | Deck    | Down                             |
+| Radio hut      | 11, 4    | 5 × 4             | Deck    | Weather and radio                |
+| Pigeon loft    | 11, 8    | 5 × 4             | Deck    | A backup messenger               |
+
+## Starting point
+
+The hero hotline stands where the computer would, and works the same way ([Story worlds](story-worlds.md#starting-points)).
+
+- **Object:** hero hotline: a domed console with a big red handset, blinking lamps and a little cape on its hook.
+- **Its desktop is called:** The Switchboard.
+
+| Usual name | Name in this world |
+| ---------- | ------------------ |
+| Inbox      | Distress Calls     |
+| Help!      | Hero Manual        |
+| AI Chat    | Sidekick           |
+| Map        | Base Map           |
+| Tasks      | Missions           |
+| Calendar   | Patrols            |
+| Directory  | Hero Files         |
+| Me         | Alter Ego          |
+| Leave Work | Hang Cape          |
+
+## Things to find and play
+
+- **Collectibles, "The action figures":** eight one-of-a-kind figures: Meridian with the wrong cape, Gust mid-blur, baby Stone, Mothwing 1971, Pip with no mask, the recalled Dr. Fizz, the villain nobody remembers, Marigold at her desk. One to a room, spread over every floor.
+- **Pictures with a clue:** a costume sketch showing Pip's birthmark, a staff photo with one hero too many, and the damage map on the accounts wall.
+- **Objects with games:** the fuse panel (Cable Connect, Tool store); the fan mail bin (Inbox Sort, Post nook); the vault lock (Mini Sudoku, Vault); the soup of the day (Coffee Run, Kitchenette).
+- **Minigame words:** Cable Connect is "Rewire the ray", Copier Jam "Cape in the works", Mini Sudoku "Vault code", Stapler Timing "Percussive repair".
+
+## Scenario 1: Gadget Monday (Medium)
+
+Friday is the city parade, and nothing with a plug is behaving.
+
+- **Role:** Support technician. **Open** from the start.
+- **Start:** Reputation 40, minimum Reputation 10, Help every 4 hours. Social goals use **skill** and **power**.
+
+| Day               | Main tasks                                                                                                             | Meeting                                                  | Optional                                                                                                                                                                                                              | Opens | To pass the day                                                                 |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | ------------------------------------------------------------------------------- |
+| **Mon: Tickets**  | The ticket pile (Inbox Sort)<br>Fix the signal lamp (Cable Connect, The Gust)<br>Unjam the cape (Copier Jam)           |                                                          | Shakes for Meridian (fetch, Captain Meridian)<br>Fan mail (fetch)<br>Charge the radios (fetch)<br>Borrow the manual (fetch, Pip) [Sidekick Exam]<br>New bulb (fetch) [Lamp Duty]                                      | Lab   | 15 PP; bonus 24 PP                                                              |
+| **Tue: Shrink**   | Find the small wrench (fetch)<br>Unshrink it (Cable Connect, Dr. Fizz)<br>Log the damage (Spreadsheet Sum, Nan Ledger) |                                                          | Polish the van (Stapler Timing, Pip)<br>Count the bricks (Spreadsheet Sum) [The Invoice]<br>Print the badges (Copier Jam, Marigold) [Visitor Day]                                                                     | Vault | 13 PP, one of Reputation 42 or skill 4; bonus 21 PP                             |
+| **Wed: Purple**   | Carry the dye tank (fetch)<br>Reset the sprayer (Stapler Timing, Stone)<br>Calm the Gust (talk, The Gust)              | Parade planning, 11:00, Lounge, Captain Meridian invites | Birthday cake (fetch, Marigold)<br>Badge audit (Spot the Typo)<br>Practice the knot (Stapler Timing) [Sidekick Exam]<br>Find the old cape (fetch, Mothwing) [Old Glory]<br>Aim the beam (Cable Connect) [Lamp Duty]   |       | 16 PP, one of Reputation 45 or skill 8; bonus 26 PP                             |
+| **Thu: Blackout** | Trace the fault (Cable Connect, Dr. Fizz)<br>The fuse code (Mini Sudoku, Stone)<br>Reassure Meridian (talk)            |                                                          | Van keys (fetch, Pip)<br>Find the receipt (fetch) [The Invoice]<br>Stitch it (Stapler Timing) [Old Glory]<br>Lay the chairs (fetch) [Visitor Day]                                                                     |       | 12 PP, one of Reputation 48 or skill 12; bonus 19 PP                            |
+| **Fri: Parade**   | Last cape (Copier Jam)<br>Hand out radios (fetch, Marigold)<br>Light the signal (Cable Connect)                        | Go or no go, 10:00, Call desk, Nan Ledger invites        | Wave (talk, Mothwing)<br>Recommend them (talk) [Sidekick Exam]<br>Argue it down (talk) [The Invoice]<br>Hear the story (talk) [Old Glory]<br>Test at noon (talk) [Lamp Duty]<br>Greet the school (talk) [Visitor Day] |       | 19 PP, one of Reputation 50 or skill 15, finish “Light the signal”; bonus 30 PP |
+
+**Paths** (each an epic of three steps; the marker in the table says which): Sidekick Exam, with Pip; The Invoice, with Nan Ledger; Old Glory, with Mothwing; Lamp Duty, with The Gust; Visitor Day, with Marigold.
+
+**The choice and the endings.** On Thursday you decide who leads the parade.
+
+| Headline             | When               | EP / PP multiplier |
+| -------------------- | ------------------ | ------------------ |
+| The Sidekick Leads   | chose Pip          | 1.2 / 1.2          |
+| A Very Shiny Captain | chose Meridian     | 1.0 / 1.3          |
+| Everyone Walks       | missed the meeting | 1.0 / 1.0          |
+
+## Scenario 2: Secret Identities (Hard)
+
+A reporter is in the building all week. No hero may be seen out of costume by the wrong person.
+
+- **Role:** Records clerk. **Opens** after “Gadget Monday” is passed.
+- **Start:** Reputation 30, minimum Reputation 20, Help every 6 hours. Social goals use **rules** and **vibe**.
+
+| Day                    | Main tasks                                                                                                                                                  | Meeting                                                    | Optional                                                                                                                                                                                                                                                     | Opens | To pass the day                                                                        |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----- | -------------------------------------------------------------------------------------- |
+| **Mon: Visitor**       | Sort the clearance mail (Inbox Sort)<br>Hide the photo album (fetch)<br>Warn Meridian (talk, Captain Meridian)<br>Redact the roster (Spot the Typo)         |                                                            | Guest badge (fetch, Stone)<br>Tea for the visitor (Coffee Run, Marigold)<br>Collect the stories (talk) [Alibis]<br>Pull the invoices (fetch, Nan Ledger) [Paper Trail]                                                                                       |       | 20 PP                                                                                  |
+| **Tue: Cover stories** | Carry the civvies (fetch, Pip)<br>Match names to masks (Meeting Memory, Nan Ledger)<br>Prep the Gust (talk, The Gust)<br>Blur the footage (Cable Connect)   | Cover briefing, 14:00, Lounge, Stone invites               | Lost glasses (fetch, Dr. Fizz)<br>Build a decoy (fetch) [Decoy]<br>Set the camera (Cable Connect) [Lookout]                                                                                                                                                  |       | 27 PP, Reputation 33                                                                   |
+| **Wed: Near miss**     | Move the trophy (fetch, Mothwing)<br>Fix the door lock (Mini Sudoku, Stone)<br>Rewrite the plaque (Spot the Typo)<br>Distract at reception (talk, Marigold) |                                                            | Shred day (Stapler Timing)<br>Make them agree (Mini Sudoku) [Alibis]<br>Find the diary (fetch) [Mothwing's Secret]<br>Rename the rows (Spreadsheet Sum) [Paper Trail]<br>Cover the desk (Inbox Sort, Pip) [Sidekick Shift]                                   |       | 20 PP, Reputation 37, one of rules 8 or vibe 8                                         |
+| **Thu: Leak**          | Find who printed it (Copier Jam)<br>Check the logs (Spreadsheet Sum, Nan Ledger)<br>Ask Pip gently (talk, Pip)<br>Fetch the page (fetch)                    | Damage control, 11:00, Call desk, Captain Meridian invites | Feed the pigeons (fetch, The Gust)<br>Wire its voice (Cable Connect) [Decoy]<br>Keep it closed (talk) [Mothwing's Secret]<br>Note the hours (Calendar Tetris) [Lookout]<br>Run the errand (fetch) [Sidekick Shift]                                           |       | 27 PP, Reputation 42, one of rules 12 or vibe 12                                       |
+| **Fri: Deadline**      | Final redaction (Spot the Typo)<br>Swap the files (fetch)<br>Schedule the exits (Calendar Tetris)<br>Say goodbye to the reporter (talk)                     |                                                            | Cape check (Copier Jam)<br>Deliver them (fetch) [Alibis]<br>Walk it past (talk) [Decoy]<br>Lock it away (Mini Sudoku) [Mothwing's Secret]<br>File deep (Inbox Sort) [Paper Trail]<br>Report back (talk) [Lookout]<br>Keep the secret (talk) [Sidekick Shift] |       | 20 PP, Reputation 46, one of rules 18 or vibe 18, finish “Say goodbye to the reporter” |
+
+**Paths** (each an epic of three steps; the marker in the table says which): Alibis, with Marigold; Decoy, with Dr. Fizz; Mothwing's Secret, with Mothwing; Paper Trail, with Nan Ledger; Lookout, with Stone; Sidekick Shift, with Pip.
+
+**The choice and the endings.** On Thursday you choose what the reporter gets.
+
+| Headline           | When                     | EP / PP multiplier |
+| ------------------ | ------------------------ | ------------------ |
+| Nobody Saw a Thing | gave a decoy story       | 1.5 / 1.2          |
+| A Friendly Profile | told a true, small story | 1.2 / 1.5          |
+| Front Page         | missed the meeting       | 1.0 / 1.0          |
+
+## Scenario 3: The Villain's Intern (Hard)
+
+The new hire used to work for the other side, and somebody is meddling with the gadgets. It is not the obvious somebody.
+
+- **Role:** Onboarding lead. **Opens** after “Secret Identities” is passed.
+- **Start:** Reputation 30, minimum Reputation 20, Help every 6 hours. Social goals use **vibe** and **skill**.
+
+| Day                | Main tasks                                                                                                                                                 | Meeting                                              | Optional                                                                                                                                                                                                                                                     | Opens | To pass the day                                                                       |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----- | ------------------------------------------------------------------------------------- |
+| **Mon: Day one**   | Welcome the intern (talk, Marigold)<br>Issue the badge (fetch, Stone)<br>Teach the ticket system (Inbox Sort)<br>Fix the toaster ray (Copier Jam)          |                                                      | Desk plant (fetch, Mothwing)<br>Who sits where (Meeting Memory)<br>Plan a welcome (talk) [Fair Chance]<br>Audit the shelves (Spreadsheet Sum, Nan Ledger) [Parts]                                                                                            |       | 20 PP                                                                                 |
+| **Tue: Suspicion** | Hear Stone out (talk)<br>Test the lamp (Cable Connect, The Gust)<br>Check the parts count (Spreadsheet Sum, Dr. Fizz)<br>Fetch the log (fetch)             | Security concerns, 11:00, Call desk, Stone invites   | Lunch with the intern (talk, Pip)<br>Spot the pattern (Mini Sudoku) [The Real Culprit]<br>Set the course (Calendar Tetris) [Trust Fall]                                                                                                                      |       | 27 PP, Reputation 33                                                                  |
+| **Wed: Sabotage**  | Mend the van (Stapler Timing, Pip)<br>Rewire the lab (Cable Connect, Dr. Fizz)<br>Crack the locker (Mini Sudoku)<br>Carry the evidence (fetch, Nan Ledger) |                                                      | Soothe Meridian (talk, Captain Meridian)<br>Find a cake (fetch) [Fair Chance]<br>Read the file (Spot the Typo, Mothwing) [Old Rivals]<br>Order spares (Inbox Sort) [Parts]<br>Take the binoculars (fetch) [Rooftop Watch]                                    |       | 23 PP, Reputation 37, one of vibe 8 or skill 8                                        |
+| **Thu: Truth**     | Compare the badge times (Calendar Tetris)<br>Ask the retired hero (talk, Mothwing)<br>Recover the remote (fetch)<br>Spot the forged note (Spot the Typo)   | The hearing, 14:00, Lounge, Captain Meridian invites | Patch the cape (Copier Jam)<br>Catch the timer (Stapler Timing) [The Real Culprit]<br>Call the villain (talk) [Old Rivals]<br>Run it (Stapler Timing) [Trust Fall]<br>Log the lights (Meeting Memory) [Rooftop Watch]                                        |       | 27 PP, Reputation 42, one of vibe 12 or skill 12                                      |
+| **Fri: Trust**     | Hand back the keys (fetch, Stone)<br>Parade wiring (Cable Connect)<br>Introduce them to everyone (talk)                                                    |                                                      | Group photo (Meeting Memory)<br>Gather signatures (Inbox Sort) [Fair Chance]<br>Own up kindly (talk) [The Real Culprit]<br>Return the hat (fetch) [Old Rivals]<br>Stock them (fetch) [Parts]<br>Debrief (talk) [Trust Fall]<br>Report (talk) [Rooftop Watch] |       | 13 PP, Reputation 46, one of vibe 18 or skill 18, finish “Introduce them to everyone” |
+
+**Paths** (each an epic of three steps; the marker in the table says which): Fair Chance, with Marigold; The Real Culprit, with Dr. Fizz; Old Rivals, with Mothwing; Parts, with Nan Ledger; Trust Fall, with Pip; Rooftop Watch, with The Gust.
+
+**The choice and the endings.** On Thursday the team votes on the intern, and you speak first.
+
+| Headline             | When                 | EP / PP multiplier |
+| -------------------- | -------------------- | ------------------ |
+| One of Us            | spoke for the intern | 1.5 / 1.5          |
+| Probation, With Cake | asked for more time  | 1.3 / 1.3          |
+| Back to the Lair     | missed the meeting   | 1.0 / 1.0          |
+
+## Task mix
+
+The week is games played at the broken gadget, and tense work talks. There are no quizzes in the main tasks. Counted over all three scenarios, without meetings and objects:
+
+| Kind            | Tasks |
+| --------------- | ----- |
+| fetch           | 36    |
+| talk            | 29    |
+| Cable Connect   | 11    |
+| Stapler Timing  | 8     |
+| Inbox Sort      | 7     |
+| Copier Jam      | 7     |
+| Spreadsheet Sum | 6     |
+| Spot the Typo   | 6     |
+| Mini Sudoku     | 6     |
+| Meeting Memory  | 4     |
+| Calendar Tetris | 4     |
+| Coffee Run      | 1     |
+
+## Target numbers
+
+Measure with `npm run difficulty` and tune the goals above until they fit. The goals are starting values.
+
+| Scenario             | Level  | PP in main tasks and meetings | PP in optional tasks | Idle, average player | Passes first time: average / careless |
+| -------------------- | ------ | ----------------------------- | -------------------- | -------------------- | ------------------------------------- |
+| Gadget Monday        | Medium | 150                           | 154                  | 50 to 57 %           | 80 to 95 % / 20 to 60 %               |
+| Secret Identities    | Hard   | 174                           | 178                  | 36 to 43 %           | 50 to 80 % / under 20 %               |
+| The Villain's Intern | Hard   | 170                           | 178                  | 36 to 43 %           | 50 to 80 % / under 20 %               |
+
+## Music brief
+
+The human will generate the theme. Until the track arrives, use the built-in track “Coffee Before the Elevator”. Paste everything between the two lines into an AI that makes audio.
+
+---
+
+Compose the theme of **Capeside Support**, a friendly video game about a week of work. You run the help desk of a superhero headquarters, fixing absurd gadgets and soothing touchy heroes.
+
+**Feeling and style:** Comic-book swagger at desk size: muted brass stabs, surf guitar, finger snaps and a bouncy electric bass, about 112 BPM, heroic but small and cheeky. Instrumental only: no vocals, spoken words, humming, whistling or sampled voices.
+
+**Shape:** start straight on the theme with no intro. A first part, a softer second part, then the first again with one new color. It must loop seamlessly: no fade, no final chord, no silence at either end. It plays for minutes while someone reads and thinks, so keep it gentle, with no loud hits or big build-ups.
+
+**File:** 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant, about -18 LUFS, peaks below -1 dBFS. File name: `capeside.mp3`
+
+---

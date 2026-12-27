@@ -101,14 +101,14 @@ function GoToPerson(props: {
     );
   };
   return (
-    <>
-      {button("people-greeter", "Walk there", source.walkTo, () => false)}
+    <div class="ww-people__go">
+      {button("people-greeter", "Go here", source.walkTo, () => false)}
       {button("networker", "Teleport", source.teleportTo, () => {
         const wait = Math.ceil(run.teleportWait("networker"));
         if (wait > 0) return `Teleport is ready in ${String(wait)} min.`;
         return source.canReach?.(id) === false && "A lock is in the way.";
       })}
-    </>
+    </div>
   );
 }
 
@@ -143,8 +143,8 @@ function PersonRow(props: {
             <li key={a}>{a}</li>
           ))}
         </ul>
-        <GoToPerson run={props.run} id={p.id} met={p.met} source={props} onClose={props.onClose} />
       </div>
+      <GoToPerson run={props.run} id={p.id} met={p.met} source={props} onClose={props.onClose} />
     </li>
   );
 }

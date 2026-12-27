@@ -163,7 +163,7 @@ function IdentityTab(props: {
               PP <strong data-testid="sheet-pp">{String(run.pp)}</strong>
             </span>
             <span>
-              Speed: <strong data-testid="sheet-speed">{Math.round(run.walkPace() * 100)}</strong>
+              Speed <strong data-testid="sheet-speed">{Math.round(run.walkPace() * 100)}</strong>
             </span>
           </p>
           <StatBar

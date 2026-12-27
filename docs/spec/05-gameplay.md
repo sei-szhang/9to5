@@ -160,7 +160,7 @@ perks off, a run has all of the listed perks or none, as the world says; none is
 | Focus | Mastermind (`better-hints`) | 3 | A hint on a quiz, Sudoku or minigame finishes it with a perfect score and shows the result |
 | People | First Impression | 1 | Starting Reputation +20 |
 | People | Social Butterfly (`projecting-voice`) | 1 | Social capital never drops: a loss counts as 0 |
-| People | People Greeter | 1 | The Directory lists everyone; **Walk there** walks to an NPC the player has met |
+| People | People Greeter | 1 | The Directory lists everyone; **Go here** walks to an NPC the player has met |
 | People | Thick Skin | 2 | Reputation losses are halved, rounded up |
 | People | Networker | 3 | **Teleport** in the Directory jumps to an NPC the player has met, unless a lock is in the way; four scored social questions per NPC instead of three |
 
@@ -172,7 +172,7 @@ another room for Room Hop, stairs or an elevator for Express Pass. Every telepor
 from the mail icon and the Directory, asks first and says how long the recharge is, with Quick
 Recharge counted. Each recharges for 4 game
 hours, shown on its **Teleport** button, and is ready again each morning. The legend marks what
-teleports. A teleport plays a short effect over the screen (none with reduced motion). A world with perks shows the Teleport and Walk there buttons without the perk
+teleports. A teleport plays a short effect over the screen (none with reduced motion). A world with perks shows the Teleport and Go here buttons without the perk
 too, disabled, with "Unlocks with perk: [perk name]"; perks that only change text or behavior add no
 hint.
 
@@ -286,7 +286,7 @@ either, and its log says when and where it was picked up. Holding one unlocks no
 ## 5. Hints
 
 Every task panel has one hint button, a round lightbulb (data and code call it `help`), with a
-confirm dialog naming the effect and cost. It starts one cooldown shared by all tasks and the task
+confirm popup naming the effect and cost (the one auto play uses). It starts one cooldown shared by all tasks and the task
 list: the scenario's `helpCooldownHours` (1–8, default 4), ready again each morning. A recharging
 button is gray with a ring for the time left; pressing it says how long that is. With two charges
 (Two in the Tank) there are two buttons. A hint that would change nothing is off: a quiz question

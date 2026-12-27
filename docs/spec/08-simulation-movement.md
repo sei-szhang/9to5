@@ -51,6 +51,7 @@ smoothed by line of sight and recomputed when stuck (15 ticks, at most 3 times).
 | Input | Action |
 |---|---|
 | Click / tap | Walk there; on a computer, NPC, item, picture or connector within 1.8 m, use it (else walk to it) |
+| F, or the Interact button | Use what is in reach, as the prompt above the clock does |
 | Hold mouse | Keep walking toward the cursor |
 | W A S D, arrows | Walk relative to the camera; cancels a path |
 | Right-drag / press-drag (touch) | Turn the camera |
@@ -61,7 +62,7 @@ smoothed by line of sight and recomputed when stuck (15 ticks, at most 3 times).
 | Enter | Chat |
 | Esc | Close the top dialog, else open or close the Menu |
 
-First person: W/S or ↑/↓ forward and back, A/D or ←/→ turn, Q/E strafe, right-drag looks, a
+First person: W/S or ↑/↓ forward and back, A/D or ←/→ turn, Q/E strafe (strafing and backing up keep the facing), right-drag looks, a
 joystick on touch screens. Bindings live in `src/game/keybindings.ts`. Open panels swallow keys.
 
 A walk to something that can be used (by a click, the Directory, a map popup or auto play) ends

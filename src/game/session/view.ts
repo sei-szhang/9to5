@@ -158,8 +158,10 @@ export abstract class SessionView extends SessionInput {
     const t = this.sim.playerTransform();
     const moving = this.sim.entities.motion.get(this.sim.player);
     const speed = moving ? Math.hypot(moving.vel[0], moving.vel[1]) : 0;
-    this.fp.update(dt, this.fpInput(), { moving: speed > 0.05, facing: t.facing });
-    if (speed <= 0.05) this.sim.setPlayerFacing(this.fp.heading);
+    const walking = this.sim.entities.path.has(this.sim.player);
+    this.fp.update(dt, this.fpInput(), { moving: speed > 0.05, facing: t.facing, walking });
+    // Strafing and backing up move the body without turning it (SCR-1958).
+    if (speed <= 0.05 || this.fp.driven) this.sim.setPlayerFacing(this.fp.heading);
     this.renderer.setFirstPerson(this.fpCamera());
   }
 

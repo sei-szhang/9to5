@@ -83,7 +83,7 @@ export function OfferCard(props: {
         <strong>{t.title}</strong>
         <span class="ww-offer__difficulty">{t.difficulty}</span>
       </div>
-      {epic ? <p class="ww-offer__epic">Part of {epic.name}</p> : null}
+      {epic ? <p class="ww-offer__epic">Part of "{epic.name}"</p> : null}
       <p class="ww-offer__desc">{t.description}</p>
       <dl class="ww-offer__facts">
         {run.earnsEp ? (

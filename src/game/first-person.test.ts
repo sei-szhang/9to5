@@ -31,6 +31,16 @@ describe("first-person view (SCR-049)", () => {
     expect(new FirstPersonView(0).moveDir(NO_INPUT)).toEqual([0, 0]);
   });
 
+  it("keeps facing the heading while coasting to a stop after a strafe (SCR-1958)", () => {
+    const v = new FirstPersonView(0);
+    v.update(0.1, { forward: 0, strafe: 1, turn: 0 }, { moving: true, facing: Math.PI / 2 });
+    v.update(0.1, NO_INPUT, { moving: true, facing: Math.PI / 2 });
+    expect(v.heading).toBe(0);
+    // A clicked walk started meanwhile is followed again.
+    v.update(1, NO_INPUT, { moving: true, facing: 1, walking: true });
+    expect(v.heading).toBeGreaterThan(0.9);
+  });
+
   it("turns the body when looking sideways, and eases the pitch back while moving", () => {
     const v = new FirstPersonView(0);
     v.look(100, -50);

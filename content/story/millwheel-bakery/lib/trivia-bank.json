@@ -761,6 +761,68 @@
    "explanation": "The Hollises only want ginger."
   },
   {
+   "id": "tasting-council-quiz-q1",
+   "categoryId": "millwheel-bakery",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What did Nell Marsh's gran say about sweet cake?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "It brings rain"
+    },
+    {
+     "id": "b",
+     "text": "It keeps for a year"
+    },
+    {
+     "id": "c",
+     "text": "It costs too much"
+    },
+    {
+     "id": "d",
+     "text": "It makes a soft marriage"
+    },
+    {
+     "id": "e",
+     "text": "It upsets the goose"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Sweet cake makes a soft marriage."
+  },
+  {
+   "id": "tasting-council-quiz-q2",
+   "categoryId": "millwheel-bakery",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "By which day must the couples stop changing their minds?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Tuesday"
+    },
+    {
+     "id": "b",
+     "text": "Monday"
+    },
+    {
+     "id": "c",
+     "text": "Never"
+    },
+    {
+     "id": "d",
+     "text": "The fair"
+    },
+    {
+     "id": "e",
+     "text": "Wednesday"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Lark can ice three if nothing changes after Tuesday."
+  },
+  {
    "id": "c-feud-q1",
    "categoryId": "millwheel-bakery",
    "subcategoryId": "week",
@@ -852,6 +914,68 @@
    ],
    "correctChoiceId": "d",
    "explanation": "Anywhere, if there is ginger."
+  },
+  {
+   "id": "hedge-summit-quiz-q1",
+   "categoryId": "millwheel-bakery",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "How many chairs has Fennel got?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Twenty"
+    },
+    {
+     "id": "b",
+     "text": "Forty-two"
+    },
+    {
+     "id": "c",
+     "text": "Forty-one"
+    },
+    {
+     "id": "d",
+     "text": "Six"
+    },
+    {
+     "id": "e",
+     "text": "Fifty-one"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Forty-one chairs, forty-two cousins."
+  },
+  {
+   "id": "hedge-summit-quiz-q2",
+   "categoryId": "millwheel-bakery",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Who can bring benches from the chapel?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Fennel"
+    },
+    {
+     "id": "b",
+     "text": "Pim, with the cart"
+    },
+    {
+     "id": "c",
+     "text": "Barnaby"
+    },
+    {
+     "id": "d",
+     "text": "The uncle"
+    },
+    {
+     "id": "e",
+     "text": "Lark"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Pim's cart, if someone asks the vicar."
   },
   {
    "id": "c-toast-q1",
@@ -1007,6 +1131,68 @@
    ],
    "correctChoiceId": "a",
    "explanation": "June must not have nuts."
+  },
+  {
+   "id": "run-through-quiz-q1",
+   "categoryId": "millwheel-bakery",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Where is the bump on the hill?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "At the bridge"
+    },
+    {
+     "id": "b",
+     "text": "At the mill door"
+    },
+    {
+     "id": "c",
+     "text": "At the third gate"
+    },
+    {
+     "id": "d",
+     "text": "At the hedge"
+    },
+    {
+     "id": "e",
+     "text": "By the green"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "The third gate."
+  },
+  {
+   "id": "run-through-quiz-q2",
+   "categoryId": "millwheel-bakery",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Which cake is flowered last?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Lemon"
+    },
+    {
+     "id": "b",
+     "text": "Ginger"
+    },
+    {
+     "id": "c",
+     "text": "Honey"
+    },
+    {
+     "id": "d",
+     "text": "The spare"
+    },
+    {
+     "id": "e",
+     "text": "None"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Lemon, or the flowers droop."
   }
  ]
 }

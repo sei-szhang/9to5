@@ -1239,6 +1239,27 @@
    "epicId": "guest-list"
   },
   {
+   "id": "tasting-council-quiz",
+   "title": "Tasting Notes",
+   "description": "The Tasting: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "tasting-council-quiz-q1",
+      "tasting-council-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
    "id": "c-lemon",
    "title": "Lemon Layers",
    "description": "The Marshes' layers. Pull them pale gold.",
@@ -1418,6 +1439,27 @@
    "epicId": "guest-list"
   },
   {
+   "id": "hedge-summit-quiz",
+   "title": "Summit Notes",
+   "description": "The Seating Summit: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "hedge-summit-quiz-q1",
+      "hedge-summit-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
    "id": "c-ice",
    "title": "Ice All Three",
    "description": "Three patterns, and no mixing them up.",
@@ -1586,6 +1628,27 @@
     "ppMax": 8
    },
    "epicId": "guest-list"
+  },
+  {
+   "id": "run-through-quiz",
+   "title": "Run Through Notes",
+   "description": "The Run Through: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "run-through-quiz-q1",
+      "run-through-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
   }
  ]
 }

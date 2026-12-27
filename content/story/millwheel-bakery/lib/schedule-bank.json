@@ -221,6 +221,12 @@
    "body": "So you have them straight:\n\nIvy and Tom Hollis want ginger, three tiers, the tall one.\nNell and Rafe Marsh want lemon.\nSol and June Fairley want honey. June must not have nuts, not a crumb.\n\nThe Marshes and the Fairleys are not speaking. It is about a hedge."
   },
   {
+   "id": "mail-tasting-council",
+   "sender": "Hettie Bramble",
+   "subject": "Tasting, 10:00, the shop",
+   "body": "All three couples, their mothers and one uncle. Bring a chair and a calm face."
+  },
+  {
    "id": "mail-c-board",
    "sender": "Hettie Bramble",
    "subject": "My slips",
@@ -257,6 +263,12 @@
    "body": "Word from the mothers: Nell Marsh's mother will not sit with their back to the barn. Sol Fairley's uncle will not sit near anyone called Marsh. The Hollises will sit anywhere if there is ginger."
   },
   {
+   "id": "mail-hedge-summit",
+   "sender": "Mabel Thistle",
+   "subject": "Seating, 14:00, the tasting nook",
+   "body": "The mothers are coming about the chairs. I will not do this alone."
+  },
+  {
    "id": "mail-c-tall",
    "sender": "Hettie Bramble",
    "subject": "The tall one",
@@ -279,7 +291,146 @@
    "sender": "Lark Fennimore",
    "subject": "A CRACK",
    "body": "There is a crack. Small. Enormous. Ask Barnaby for the oven."
+  },
+  {
+   "id": "mail-run-through",
+   "sender": "Hettie Bramble",
+   "subject": "Run through, 09:30, the oven shed",
+   "body": "Noon is noon. Everyone who carries, ices or bakes, come and hear the order."
   }
  ],
- "meetings": []
+ "meetings": [
+  {
+   "id": "tasting-council",
+   "title": "The Tasting",
+   "dialogue": [
+    {
+     "speaker": "Hettie",
+     "text": "Sit, everyone. Not there. There. Cake comes first and hedges come never."
+    },
+    {
+     "speaker": "Ivy Hollis",
+     "text": "Ginger. Tall. We have said it since we were nine."
+    },
+    {
+     "speaker": "Nell Marsh",
+     "text": "Lemon, and sharp. My gran said sweet cake makes a soft marriage."
+    },
+    {
+     "speaker": "June Fairley",
+     "text": "Honey, and I swell up like a loaf if a nut so much as looks at it."
+    },
+    {
+     "speaker": "Lark",
+     "text": "I can ice three designs if nobody changes a mind after Tuesday."
+    },
+    {
+     "speaker": "Barnaby",
+     "text": "One good oven. The other one burns. Write that down."
+    },
+    {
+     "speaker": "Mabel",
+     "text": "Fifty-one fairs and I have never seen a tasting end on time."
+    }
+   ],
+   "taskIds": [
+    "tasting-council-quiz"
+   ],
+   "promptIds": [
+    "tasting-council-opinion"
+   ],
+   "briefing": {
+    "tasting-council-quiz": "Quick one: were you listening?",
+    "tasting-council-opinion": "Your say on how we bake."
+   }
+  },
+  {
+   "id": "hedge-summit",
+   "title": "The Seating Summit",
+   "dialogue": [
+    {
+     "speaker": "Mabel",
+     "text": "Two households, one green. Speak one at a time."
+    },
+    {
+     "speaker": "Mrs Marsh",
+     "text": "The hedge was planted by my husband's father, on our side."
+    },
+    {
+     "speaker": "Uncle Fairley",
+     "text": "It was planted on the line, and it leans our way out of good sense."
+    },
+    {
+     "speaker": "Fennel",
+     "text": "I have forty-one chairs and forty-two cousins."
+    },
+    {
+     "speaker": "Pim",
+     "text": "The cart can bring benches from the chapel, if someone asks the vicar."
+    },
+    {
+     "speaker": "Mrs Marsh",
+     "text": "I will sit on a bench. I will not sit on a chapel bench."
+    },
+    {
+     "speaker": "Mabel",
+     "text": "Then you will stand by the lemon cake and look pleased."
+    }
+   ],
+   "taskIds": [
+    "hedge-summit-quiz"
+   ],
+   "promptIds": [
+    "hedge-summit-opinion"
+   ],
+   "briefing": {
+    "hedge-summit-quiz": "One from the chairs, please.",
+    "hedge-summit-opinion": "And the hedge?"
+   }
+  },
+  {
+   "id": "run-through",
+   "title": "The Run Through",
+   "dialogue": [
+    {
+     "speaker": "Hettie",
+     "text": "Listen once, because I will say it once and then shout it."
+    },
+    {
+     "speaker": "Barnaby",
+     "text": "Ginger comes out first and cools longest. It is the tall one."
+    },
+    {
+     "speaker": "Lark",
+     "text": "Lemon gets its flowers last, or they droop."
+    },
+    {
+     "speaker": "Pim",
+     "text": "Cart leaves at half past eleven. The goose does not ride."
+    },
+    {
+     "speaker": "Osric",
+     "text": "Tie the tiers. The hill has a bump at the third gate."
+    },
+    {
+     "speaker": "Fennel",
+     "text": "And the nut pies go on the far table, away from June."
+    },
+    {
+     "speaker": "Mabel",
+     "text": "Breathe. A late cake is worse than a plain one."
+    }
+   ],
+   "taskIds": [
+    "run-through-quiz"
+   ],
+   "promptIds": [
+    "run-through-opinion"
+   ],
+   "briefing": {
+    "run-through-quiz": "Before we load: the order?",
+    "run-through-opinion": "Your word on the morning."
+   }
+  }
+ ]
 }

@@ -174,7 +174,8 @@ Three couples, three cakes, one good oven, and two of the couples are not speaki
 
 ## Task mix
 
-The week is fetching, quizzes on the book and timing. There are no meetings. Counted over all three scenarios, without meetings and objects:
+The week is fetching, quizzes on the book and timing. Only Three Weddings has meetings, one a day.
+Counted over all three scenarios, without meetings and objects:
 
 | Kind            | Tasks |
 | --------------- | ----- |
@@ -208,8 +209,11 @@ Where the built world differs from the tables above (decisions log D-2090, D-209
   stairwell, the landing has a radius of 3 m, and a spiral stair model stands on the upper floors.
 - The gallery is a ring open to the north, where the loft has a bay for the fair cake.
 - The icing room opens at 11:00 on Monday of Fair Week, because Lark offers a task that day.
-- Three Weddings asks for 46 PP each day, then Reputation 43 (Tuesday) and 45 (Wednesday) or vibe 8,
-  with a bonus at 54 PP.
+- Three Weddings has a meeting a day, so that a medium week is not mostly idle: The Tasting (Monday
+  10:00 to 11:45, the shop), The Seating Summit (Tuesday 14:00 to 15:45, the tasting nook) and The Run
+  Through (Wednesday 09:30 to 11:00, the oven shed).
+- Three Weddings asks for 56 PP each day, then Reputation 43 (Tuesday) and 45 (Wednesday) or vibe 8,
+  with a bonus at 64 PP.
 
 ## Measured
 
@@ -220,11 +224,11 @@ objectives only; Completion does all the work, without perks (10 seeds).
 | ------------------- | ---------------------------------- | ------------------------------------------ | ------------------------------------------- |
 | Fair Week           | 93 / 89 / 83 %                     | 100 / 100 / 100 %                          | 100 / 88 %                                  |
 | The Runaway Starter | 93 / 90 / 84 %                     | 100 / 100 / 100 %                          | 100 / 92 %                                  |
-| Three Weddings      | 89 / 79 / 69 %                     | 100 / 90 / 27 %                            | 81 / 76 %                                   |
+| Three Weddings      | 65 / 51 / 42 %                     | 100 / 89 / 24 %                            | 82 / 75 %                                   |
 
-Every target is met but one: **Three Weddings is idle 79 % of the week for an average player, not 50
-to 57 %.** Tasks take no game time, the mill is small and the design has no meetings. One or two long
-meetings a day would close the gap; that changes the world's task mix, so it is the human's choice.
+Every target is met. In Three Weddings the simulated perfect player takes the first answer at the
+choice, which pays EP. With the answer that pays PP (Three Perfect Cakes) the same week reaches 100 %
+Completion without perks; the simulation shows no further gain from perks.
 
 ## Music brief
 

@@ -210,6 +210,6 @@ day in a few weeks out of a hundred on an unlucky run of social answers.
 
 ## Music brief
 
-The human will generate one track for each scenario from the
-[music prompts](../../prompts/scenario-music.md#skyport-nine). Until they arrive,
+The human will generate the music from the
+[music prompts](../../prompts/scenario-music.md#skyport-nine): one for the world, or one per scenario. Until it arrives,
 use the built-in track “Arrival at Desk Four”.

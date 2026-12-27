@@ -17,7 +17,7 @@ They are written for the human first; the best practices page is what the next A
 
 ## Music briefs
 
-To be made: [one prompt for each story world scenario](scenario-music.md), 24 in all.
+To be made: [a prompt for each story world and each of its scenarios](scenario-music.md).
 
 Kept as they were sent. The tracks in the repository are compressed further than the briefs ask.
 

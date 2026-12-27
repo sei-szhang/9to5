@@ -219,6 +219,6 @@ far too much (3.3 times).
 
 ## Music brief
 
-The human will generate one track for each scenario from the
-[music prompts](../../prompts/scenario-music.md#the-little-museum). Until they arrive,
+The human will generate the music from the
+[music prompts](../../prompts/scenario-music.md#the-little-museum): one for the world, or one per scenario. Until it arrives,
 use the built-in track “Window Seat”.

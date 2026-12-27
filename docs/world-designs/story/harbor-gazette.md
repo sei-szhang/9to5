@@ -217,6 +217,6 @@ Measure with `npm run difficulty` and tune the goals above until they fit. The g
 
 ## Music brief
 
-The human will generate one track for each scenario from the
-[music prompts](../../prompts/scenario-music.md#the-harbor-gazette). Until they arrive,
+The human will generate the music from the
+[music prompts](../../prompts/scenario-music.md#the-harbor-gazette): one for the world, or one per scenario. Until it arrives,
 use the built-in track “The Door Ajar”.

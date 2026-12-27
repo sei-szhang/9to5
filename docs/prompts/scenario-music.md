@@ -15,8 +15,8 @@ The whole-world prompts already describe only the sound.
 
 ## Topple & Co.
 
-Ep. 1 and Ep. 2 already play Wind-up Waltz and Friday's Final Penguin. Their prompts are here in
-case you want replacements.
+Every world now has a song. Topple's three episodes each play their own (Wind-up Waltz, Friday's
+Final Penguin, Tiptoe Toy Parade). The prompts are here in case you want replacements.
 
 ### Topple & Co.: whole world
 

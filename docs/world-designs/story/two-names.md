@@ -240,6 +240,6 @@ and 100 % with Brisk Walk, Back to Work and Room Hop (225 EP to enable), as the
 
 ## Music brief
 
-The human will generate the music from the
-[music prompts](../../prompts/scenario-music.md#two-names-on-the-door): one for the world, or one per scenario. Until it arrives,
-use the built-in track “Paper Trail”.
+The world plays its own song, “Strictly Speaking”, made by Claude in code
+(`tools/make-world-music.mjs`). Tracks made from the
+[music prompts](../../prompts/scenario-music.md#two-names-on-the-door) can replace it.

@@ -229,6 +229,6 @@ far too much (3.3 times).
 
 ## Music brief
 
-The human will generate the music from the
-[music prompts](../../prompts/scenario-music.md#the-little-museum): one for the world, or one per scenario. Until it arrives,
-use the built-in track “Window Seat”.
+The world plays its own song, “Four Little Questions”, made by Claude in code
+(`tools/make-world-music.mjs`). Tracks made from the
+[music prompts](../../prompts/scenario-music.md#the-little-museum) can replace it.

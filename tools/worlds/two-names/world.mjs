@@ -529,7 +529,8 @@ export const world = {
   images: IMAGES,
   pictures,
   music: {
-    clip: "game-paper-trail",
+    clip: "strictly-speaking",
+    title: "Strictly Speaking",
     mood: "A loose vibraphone line and a precise clavinet line that slowly agree, brushed drums and upright bass, relaxed and wry.",
   },
   scenarios: [S1, S2, S3],

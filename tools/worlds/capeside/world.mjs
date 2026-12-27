@@ -591,7 +591,8 @@ export const world = {
   images: IMAGES,
   pictures,
   music: {
-    clip: "game-coffee-before-the-elevator",
+    clip: "heroic-mostly",
+    title: "Heroic, Mostly",
     mood: "Comic book swagger at desk size: muted brass, surf guitar, finger snaps and a bouncy bass, heroic but small and cheeky.",
   },
   scenarios: [S1, S2, S3].map(withBriefings),

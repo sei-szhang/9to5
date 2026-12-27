@@ -335,6 +335,12 @@
    "body": "The Quillmere reading room is three months late. Councillor Bee Ashby will ring on Friday. The two sides have their own kitchens again. Also the plant is dying."
   },
   {
+   "id": "mail-y-courier-mon",
+   "sender": "Pascal Reyl",
+   "subject": "Before five: stamped permit",
+   "body": "The stamped permit is in Larkin's cabinet. Odunsi must have it before the courier goes at five."
+  },
+  {
    "id": "mail-y-plant-water",
    "sender": "Kit Solberg",
    "subject": "The plant",
@@ -371,6 +377,12 @@
    "body": "There was a corrected stair drawing. Larkin's cabinet is where things go to be loved and lost."
   },
   {
+   "id": "mail-y-courier-tue",
+   "sender": "Juniper Hart",
+   "subject": "Before five: sample tile",
+   "body": "Councillor Ashby wants the tile sample. It is on our kitchen shelf. Odunsi packs the parcel at five."
+  },
+  {
    "id": "mail-y-printer",
    "sender": "Ambrose Pell",
    "subject": "The printer",
@@ -405,6 +417,12 @@
    "sender": "Pascal Reyl",
    "subject": "Schedule",
    "body": "Twelve weeks of work, nine weeks. Make it fit."
+  },
+  {
+   "id": "mail-y-courier-wed",
+   "sender": "Odunsi Bel",
+   "subject": "Before five: signed page",
+   "body": "I have signed. The page is on my shelf. Larkin must countersign before five or it waits a week."
   },
   {
    "id": "mail-y-advice",
@@ -455,6 +473,12 @@
    "body": "Everyone promised something on Tuesday. Nobody wrote it down. You were there."
   },
   {
+   "id": "mail-y-courier-thu",
+   "sender": "Sade Umber",
+   "subject": "Before five: window schedule",
+   "body": "The window schedule was filed with Larkin's treasures. Ren sends the set at five."
+  },
+  {
    "id": "mail-y-ask",
    "sender": "Kit Solberg",
    "subject": "Ask Larkin",
@@ -489,6 +513,12 @@
    "sender": "Councillor Bee Ashby",
    "subject": "Before Friday's call",
    "body": "I will ask two things: why it is late, and who approves your drawings now. Please have plain answers."
+  },
+  {
+   "id": "mail-y-courier-fri",
+   "sender": "Ambrose Pell",
+   "subject": "Before five: last envelope",
+   "body": "There is one envelope left on the Odunsi kitchen shelf. Larkin signs it before five. Run."
   },
   {
    "id": "mail-y-set-table",

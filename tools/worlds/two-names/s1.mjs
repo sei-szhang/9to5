@@ -220,8 +220,8 @@ export const S1 = {
     {
       goals: [
         { kind: "pp", min: 38 },
-        { kind: "reputation", min: 46 },
-        { kind: "social", axis: "vibe", min: 6 },
+        { kind: "reputation", min: 44 },
+        { kind: "social", axis: "vibe", min: 5 },
       ],
       pick: 2,
       bonus: 52,
@@ -330,8 +330,8 @@ export const S1 = {
     {
       goals: [
         { kind: "pp", min: 36 },
-        { kind: "reputation", min: 50 },
-        { kind: "social", axis: "vibe", min: 10 },
+        { kind: "reputation", min: 48 },
+        { kind: "social", axis: "vibe", min: 9 },
       ],
       pick: 2,
       bonus: 56,
@@ -451,8 +451,8 @@ export const S1 = {
     {
       goals: [
         { kind: "pp", min: 44 },
-        { kind: "reputation", min: 54 },
-        { kind: "social", axis: "vibe", min: 14 },
+        { kind: "reputation", min: 52 },
+        { kind: "social", axis: "vibe", min: 13 },
       ],
       pick: 2,
       bonus: 58,
@@ -579,8 +579,8 @@ export const S1 = {
     {
       goals: [
         { kind: "pp", min: 50 },
-        { kind: "reputation", min: 54 },
-        { kind: "social", axis: "vibe", min: 15 },
+        { kind: "reputation", min: 52 },
+        { kind: "social", axis: "vibe", min: 14 },
         { kind: "task", taskId: "k-hang" },
       ],
       pick: 3,

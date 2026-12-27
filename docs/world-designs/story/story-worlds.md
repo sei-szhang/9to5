@@ -12,7 +12,7 @@ its style as the default, and the player can still change it.
 | World                                       | Style      | Levels | Days | State     |
 | ------------------------------------------- | ---------- | ------ | ---- | --------- |
 | [Topple & Co.](topple-and-co.md)            | Lifelike   | E E E  | 5    | Built     |
-| [The Millwheel Bakery](millwheel-bakery.md) | Storybook  | E E M  | 3    | Not built |
+| [The Millwheel Bakery](millwheel-bakery.md) | Storybook  | E E M  | 3    | Built     |
 | [The Little Museum](little-museum.md)       | Papercraft | E M M  | 5    | Built     |
 | [Two Names on the Door](two-names.md)       | Sketch     | M M H  | 5    | Built     |
 | [Capeside Support](capeside.md)             | Comic      | M H H  | 5    | Not built |

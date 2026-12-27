@@ -1,0 +1,151 @@
+{
+ "format": "9to5-picture-layout",
+ "version": 1,
+ "simplename": "Pictures",
+ "id": "millwheel-bakery-picture-layout",
+ "buildingId": "fb-millwheel",
+ "desktopImageId": "logo-mark",
+ "pictures": [
+  {
+   "id": "heights",
+   "imageId": "height-chart",
+   "floorId": "f1-floor",
+   "spaceId": "f1-shop",
+   "on": "wall",
+   "side": "east",
+   "offsetM": 2,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "Fair cakes, by height",
+    "text": "The record was set in 1978. The pencil line beside it reads: exactly one door."
+   }
+  },
+  {
+   "id": "poster",
+   "imageId": "mill-poster",
+   "floorId": "f1-floor",
+   "spaceId": "f1-hall",
+   "on": "wall",
+   "side": "north",
+   "offsetM": 2.6,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "The valley fair",
+    "text": "Wednesday, on the green below the hill. Cakes arrive whole or not at all."
+   }
+  },
+  {
+   "id": "countdown-mon",
+   "imageId": "countdown-0",
+   "floorId": "f1-floor",
+   "spaceId": "f1-hall",
+   "on": "wall",
+   "side": "south",
+   "offsetM": 7.2,
+   "bottomM": 1,
+   "widthM": 1.4,
+   "heightM": 0.93,
+   "days": [
+    "mon"
+   ]
+  },
+  {
+   "id": "countdown-tue",
+   "imageId": "countdown-1",
+   "floorId": "f1-floor",
+   "spaceId": "f1-hall",
+   "on": "wall",
+   "side": "south",
+   "offsetM": 7.2,
+   "bottomM": 1,
+   "widthM": 1.4,
+   "heightM": 0.93,
+   "days": [
+    "tue"
+   ]
+  },
+  {
+   "id": "countdown-wed",
+   "imageId": "countdown-2",
+   "floorId": "f1-floor",
+   "spaceId": "f1-hall",
+   "on": "wall",
+   "side": "south",
+   "offsetM": 7.2,
+   "bottomM": 1,
+   "widthM": 1.4,
+   "heightM": 0.93,
+   "days": [
+    "wed"
+   ]
+  },
+  {
+   "id": "cat",
+   "imageId": "cat-plan",
+   "floorId": "f1-floor",
+   "spaceId": "f1-pantry",
+   "on": "wall",
+   "side": "east",
+   "offsetM": 2.6,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "Where Crumpet slept",
+    "text": "A floor plan drawn in spilt flour. The deepest dent is wherever it was warmest."
+   }
+  },
+  {
+   "id": "oven-rules",
+   "imageId": "oven-rules",
+   "floorId": "f1-floor",
+   "spaceId": "f1-shed",
+   "on": "wall",
+   "side": "west",
+   "offsetM": 3.3,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "The oven rules",
+    "text": "Barnaby's rules. Rule one is the log. Rule two is also the log."
+   }
+  },
+  {
+   "id": "goose-frame",
+   "imageId": "goose-portrait",
+   "floorId": "f1-floor",
+   "spaceId": "f1-yard",
+   "on": "wall",
+   "side": "south",
+   "offsetM": 1.6,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "The Admiral",
+    "text": "Painted from memory, at a safe distance."
+   }
+  },
+  {
+   "id": "four",
+   "imageId": "four-generations",
+   "floorId": "f2-floor",
+   "spaceId": "f2-mixing",
+   "on": "wall",
+   "side": "west",
+   "offsetM": 2,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "Four generations",
+    "text": "Great-grandmother to Mabel, all holding the same crock. It has a chip on the left."
+   }
+  }
+ ]
+}

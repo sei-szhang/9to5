@@ -1,0 +1,124 @@
+{
+ "format": "9to5-building-finishes",
+ "version": 1,
+ "simplename": "Finishes",
+ "id": "millwheel-bakery-building-finishes",
+ "buildingId": "fb-millwheel",
+ "defaultPresetId": "shop",
+ "proceduralWindows": true,
+ "doorColors": [
+  {
+   "connectionId": "f1-door-shop",
+   "color": "#8E3F5C"
+  },
+  {
+   "connectionId": "f1-door-pantry",
+   "color": "#B98252"
+  },
+  {
+   "connectionId": "f1-door-cellar",
+   "color": "#4C7FB0"
+  },
+  {
+   "connectionId": "f1-door-shed",
+   "color": "#B4533A"
+  },
+  {
+   "connectionId": "f2-door-mixing",
+   "color": "#6E9A57"
+  },
+  {
+   "connectionId": "f2-door-icing",
+   "color": "#C96A8B"
+  },
+  {
+   "connectionId": "f2-door-proving",
+   "color": "#D8913F"
+  },
+  {
+   "connectionId": "f2-door-office",
+   "color": "#4C7FB0"
+  },
+  {
+   "connectionId": "f2-door-tasting",
+   "color": "#8E3F5C"
+  }
+ ],
+ "roomOverrides": [
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-shop",
+   "presetId": "shop"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-stair",
+   "presetId": "stone"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-hall",
+   "presetId": "hall"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-pantry",
+   "presetId": "pantry"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-cellar",
+   "presetId": "stone"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-shed",
+   "presetId": "brick"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-yard",
+   "presetId": "yard"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-landing",
+   "presetId": "hall"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-mixing",
+   "presetId": "cream"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-icing",
+   "presetId": "rose"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-proving",
+   "presetId": "warm"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-office",
+   "presetId": "sage"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-tasting",
+   "presetId": "butter"
+  },
+  {
+   "floorId": "f3-floor",
+   "spaceId": "f3-loft",
+   "presetId": "loft"
+  },
+  {
+   "floorId": "f3-floor",
+   "spaceId": "f3-gallery",
+   "presetId": "sky"
+  }
+ ]
+}

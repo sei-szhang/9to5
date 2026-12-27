@@ -1,0 +1,188 @@
+{
+ "format": "9to5-people-bank",
+ "version": 1,
+ "simplename": "People",
+ "id": "millwheel-bakery-people-bank",
+ "personalities": [
+  {
+   "id": "mentor",
+   "label": "Mentor",
+   "capitals": [
+    "skill",
+    "vibe"
+   ]
+  },
+  {
+   "id": "expert",
+   "label": "Expert",
+   "capital": "skill"
+  },
+  {
+   "id": "driver",
+   "label": "Driver",
+   "capital": "power"
+  },
+  {
+   "id": "host",
+   "label": "Host",
+   "capital": "vibe"
+  },
+  {
+   "id": "keeper",
+   "label": "Keeper",
+   "capital": "rules"
+  },
+  {
+   "id": "champion",
+   "label": "Champion",
+   "capitals": [
+    "vibe",
+    "power"
+   ]
+  },
+  {
+   "id": "regular",
+   "label": "Regular",
+   "capitals": []
+  }
+ ],
+ "people": [
+  {
+   "id": "mabel",
+   "name": "Mabel Thistle",
+   "title": "Old baker",
+   "personalityId": "mentor",
+   "person": {
+    "height": "short",
+    "size": "large",
+    "skinColor": "#e8b68f",
+    "top": "long-shirt",
+    "clothingColor": "#6E9A57",
+    "bottom": "long-skirt",
+    "bottomColor": "#5a4632",
+    "hair": true,
+    "hairColor": "#e8e4dc",
+    "gender": "female",
+    "voice": "game-hello-soft-f"
+   },
+   "manner": "Slow, dry and fond; quotes the margin of the recipe book and expects you to have read it"
+  },
+  {
+   "id": "osric",
+   "name": "Osric Vane",
+   "title": "Miller",
+   "personalityId": "expert",
+   "person": {
+    "height": "tall",
+    "size": "small",
+    "skinColor": "#f1c9a5",
+    "top": "long-shirt",
+    "clothingColor": "#8C7B5A",
+    "bottom": "pants",
+    "bottomColor": "#3d4450",
+    "hair": true,
+    "hairColor": "#9a9690",
+    "gender": "male",
+    "voice": "game-hello-profound-m"
+   },
+   "manner": "Precise and quiet, talks in weights and wind speeds, softens over a good question"
+  },
+  {
+   "id": "pim",
+   "name": "Pim Hollow",
+   "title": "Delivery rider",
+   "personalityId": "driver",
+   "person": {
+    "height": "medium",
+    "size": "small",
+    "skinColor": "#c68642",
+    "top": "hoodie",
+    "clothingColor": "#4C7FB0",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": true,
+    "hairColor": "#1c120c",
+    "gender": "neutral"
+   },
+   "manner": "Always half gone already, counts minutes, says everything while lacing a boot"
+  },
+  {
+   "id": "hettie",
+   "name": "Hettie Bramble",
+   "title": "Counter keeper",
+   "personalityId": "host",
+   "person": {
+    "height": "medium",
+    "size": "large",
+    "skinColor": "#a76d45",
+    "top": "dress",
+    "clothingColor": "#C96A8B",
+    "bottom": "pants",
+    "bottomColor": "#4a3b30",
+    "hair": true,
+    "hairColor": "#2b1b12",
+    "gender": "female",
+    "voice": "game-hello-energy-f"
+   },
+   "manner": "Warm and chatty, knows who has not eaten, feeds the news to anyone who stands still"
+  },
+  {
+   "id": "barnaby",
+   "name": "Barnaby Coil",
+   "title": "Oven master",
+   "personalityId": "keeper",
+   "person": {
+    "height": "tall",
+    "size": "large",
+    "skinColor": "#8d5524",
+    "top": "t-shirt",
+    "clothingColor": "#D9D2C2",
+    "bottom": "pants",
+    "bottomColor": "#4a4038",
+    "hair": false,
+    "gender": "male",
+    "voice": "game-hello-rough-m"
+   },
+   "manner": "Grumbles kindly, logs every temperature and will not be hurried"
+  },
+  {
+   "id": "lark",
+   "name": "Lark Fennimore",
+   "title": "Cake decorator",
+   "personalityId": "champion",
+   "person": {
+    "height": "medium",
+    "size": "small",
+    "skinColor": "#f3d0b4",
+    "top": "sleeveless",
+    "clothingColor": "#E9C13B",
+    "bottom": "skirt",
+    "bottomColor": "#7A3D63",
+    "hair": true,
+    "hairColor": "#d9582e",
+    "gender": "female",
+    "voice": "game-hello-surprise-f"
+   },
+   "manner": "Bright and ambitious, thinks in tiers, asks what you think and means it"
+  },
+  {
+   "id": "fennel",
+   "name": "Fennel Ashdown",
+   "title": "Forager",
+   "personalityId": "regular",
+   "person": {
+    "height": "medium",
+    "size": "medium",
+    "skinColor": "#d9a071",
+    "top": "long-shirt",
+    "clothingColor": "#5E8C4A",
+    "bottom": "pants",
+    "bottomColor": "#6B4A33",
+    "hair": true,
+    "hairColor": "#7a5a32",
+    "gender": "neutral"
+   },
+   "manner": "Unhurried, full of berries and rumors, speaks for the goose"
+  }
+ ]
+}

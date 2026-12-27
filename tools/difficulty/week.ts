@@ -134,6 +134,11 @@ function senses(g: Playtest): { at: AutoBody["at"]; distance: (s: PlanStep) => n
 /** A walk this far (meters, another floor counts as 1000) is worth a teleport. */
 const TELEPORT_FROM_M = 12;
 
+/** Mail this late in the day leaves little time to act on it. */
+const LATE_MAIL = minutesOf("16:00");
+/** How long a teleport takes to recharge, in game minutes. */
+const COOLDOWN = 240;
+
 /**
  * Takes a teleport the run's perks allow instead of walking to `step`, when the walk is long:
  * Back to Work to the computer, Room Hop to a room already visited, Networker to a person met.
@@ -167,6 +172,17 @@ function stepSpot(g: Playtest, step: PlanStep): Spot | undefined {
   return undefined;
 }
 
+/** A player after 100 % keeps teleports ready for an errand that arrives late in the day. */
+function saving(g: Playtest, world: World): boolean {
+  const { day, minute } = g.state();
+  const mail = world.files.playerSchedule.days[day]?.emails ?? [];
+  return mail.some((e) => {
+    const at = minutesOf(e.at);
+    const offers = e.offers?.length ?? 0;
+    return offers > 0 && at >= LATE_MAIL && minute < at && minute >= at - COOLDOWN;
+  });
+}
+
 /**
  * Plays the week once. With `all`, auto play also takes up the work the objectives do not need, as a
  * player after 100 % Completion does.
@@ -191,7 +207,7 @@ export function playWeek(world: World, seed: number, player: Player, all = false
   const { at, distance } = senses(g);
 
   const walk = (s: PlanStep): void => {
-    teleport(g, s, distance(s));
+    if (!(all && saving(g, world))) teleport(g, s, distance(s));
     const from = g.sim.gameSeconds;
     if (s.kind === "computer") g.walkToComputer();
     else if (s.kind === "npc") {

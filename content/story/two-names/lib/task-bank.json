@@ -1709,6 +1709,23 @@
    }
   },
   {
+   "id": "y-courier-mon",
+   "title": "The Stamped Permit",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lo-cabinet",
+    "recipientKey": "odunsi",
+    "itemLabel": "Stamped permit"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
    "id": "y-plant-water",
    "title": "Water the Plant",
    "description": "Ambrose's plant is dying. Remind Ambrose, gently.",
@@ -1866,6 +1883,23 @@
    }
   },
   {
+   "id": "y-courier-tue",
+   "title": "The Sample Tile",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lk-shelf",
+    "recipientKey": "odunsi",
+    "itemLabel": "Sample tile"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
    "id": "y-printer",
    "title": "Fix the Printer",
    "description": "The shared printer has jammed again, on both studios' paper.",
@@ -2012,6 +2046,23 @@
     "ep": 4,
     "ppMin": 0,
     "ppMax": 10
+   }
+  },
+  {
+   "id": "y-courier-wed",
+   "title": "The Signed Page",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "oo-shelf",
+    "recipientKey": "larkin",
+    "itemLabel": "Signed page"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
    }
   },
   {
@@ -2231,6 +2282,23 @@
    }
   },
   {
+   "id": "y-courier-thu",
+   "title": "The Window Schedule",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lo-cabinet",
+    "recipientKey": "ren",
+    "itemLabel": "Window schedule"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
    "id": "y-dinner",
    "title": "Dinner Order",
    "description": "A late night. Get the order right for both sides.",
@@ -2428,6 +2496,23 @@
     "ep": 4,
     "ppMin": 0,
     "ppMax": 8
+   }
+  },
+  {
+   "id": "y-courier-fri",
+   "title": "The Last Envelope",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "ok-shelf-2",
+    "recipientKey": "larkin",
+    "itemLabel": "Last envelope"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
    }
   },
   {

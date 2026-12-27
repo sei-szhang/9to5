@@ -242,7 +242,8 @@ function stairParts(
     const [clo, chi] = alongX ? [y0, y1] : [x0, x1];
     const landingAtHigh = hi - at <= at - lo;
     const run = hi - lo - STAIR_LANDING_M - STAIR_MARGIN_M;
-    if (run >= 1 && chi - clo - 2 * STAIR_MARGIN_M >= 0.8) {
+    // Only a stairwell is filled with treads: a stop on a landing or in a room keeps its floor.
+    if (space.type === "stair" && run >= 1 && chi - clo - 2 * STAIR_MARGIN_M >= 0.8) {
       const [a, b] = landingAtHigh
         ? [lo + STAIR_MARGIN_M, lo + STAIR_MARGIN_M + run]
         : [hi - STAIR_MARGIN_M - run, hi - STAIR_MARGIN_M];

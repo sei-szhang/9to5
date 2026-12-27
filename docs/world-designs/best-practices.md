@@ -347,6 +347,46 @@ The first world built from a day table with the builder in `tools/worlds/` (need
 **What took long:** the text. A week of three scenarios is about 130 tasks, their mails and 70
 quiz questions. Settle the people and the facts the quizzes ask about before writing days.
 
+**Hard and extreme weeks: making 100 % need perks**
+
+Completion counts the week's PP, Reputation included, against every PP the tasks can pay plus only
+the starting Reputation. So Reputation earned during the week is slack: in Two Names a perfect
+player ends 40 to 60 PP above what 100 % needs before the ending's multiplier, and may skip that
+much work. Tasks also take no game time, so adding ordinary optional work changes nothing.
+
+1. Add one errand a day that arrives by mail shortly before 17:00: in the builder a `fetch` with its own
+   send time and PP. Two Names uses 16:38 and 20 PP, 100 PP in the week. No objective uses it.
+2. Make each one too far to run: the way from the starting point to the item and on to the person,
+   less 5 m, must be longer than the time left at the hurry speed (3.3 m/s; one game minute is
+   0.75 real seconds). At 16:38 that is 54 m; Two Names uses ways of 66 to 78 m.
+3. Together they must be worth more than the slack: at least the most Reputation can rise from the
+   start, 70 in One Year On.
+4. Test it: copy the courier tests in `test/e2e/two-names.test.ts`, then measure with
+   `--all --perks`.
+
+Measured on One Year On (perfect player, all work, 4 characters, 3 seeds): 91 to 94 % with no perks,
+100 % with Brisk Walk, Back to Work and Room Hop. Auto play walks and rarely meets people, so it
+does not show what other sets (Networker, Remote Work, Errand Runner) reach for a person.
+
+## The Millwheel Bakery
+
+The first world with round walls and several floors (`tools/worlds/millwheel-bakery/geometry.mjs`).
+
+- Describe rooms as polygons and derive the walls from their edges, cut at every corner that lies on
+  them and joined again where they run straight on. Curved rooms then need no wall list.
+- Start and end a straight room on a corner of the circle, and choose the hall's width to suit.
+- A landing with a door on each side is a polygon with one corner at each wall between rooms. A
+  small round landing has no side long enough for a door.
+- One counter can block a narrow neck of a room. Put furniture first where nobody has to pass, and
+  load the world after each move.
+- A room of type `stair` with a stairs stop gets solid treads. On a landing, place a stair model of
+  your own.
+- Without meetings an easy week's idle target is met, but goals do not bring a medium week near its
+  own.
+- Without meetings a careless player passes as often as an average one on Reputation and social
+  goals, because there is time for every talk. A PP goal well above what the main tasks pay is what
+  separates them.
+
 ### The Little Museum
 
 - A small building cannot reach medium's idle time by walking. With one meeting a week a medium

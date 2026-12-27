@@ -361,7 +361,7 @@ This needs the 9to5 source repository.
 1. Copy `tools/worlds/two-names/` to the new world's name. `world.mjs` holds the building,
    furniture, pictures and collectibles, `people.mjs` the people, their lines and the characters,
    `s1.mjs` to `s3.mjs` one scenario each, `models.mjs` the world's own models and `art.mjs` its
-   pictures.
+   pictures, drawn with `tools/worlds/studio.mjs` in the world's own style (D-2250).
 2. Write the day table first, as data: each task once, with its giver or its mail. The builder
    writes the offers, gives everyone without one a work talk, and stops at two offers for one
    person on a day.

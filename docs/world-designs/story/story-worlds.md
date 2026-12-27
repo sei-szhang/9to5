@@ -3,6 +3,9 @@
 What the eight story worlds have in common. Each world's own file holds its cast, building, days,
 endings, targets and music, and relies on the rules here. Approved by the human on 2026-12-27.
 
+**Keep this folder tidy:** one Markdown file per story, plus this page. No drawings, images or other
+loose files: put a plan in its story's file as text or a table, and update that file in place.
+
 ## The set
 
 One world per rendering style, three scenarios each. A world's scenarios share one building, so
@@ -15,7 +18,7 @@ its style as the default, and the player can still change it.
 | [The Millwheel Bakery](millwheel-bakery.md) | Storybook  | E E M  | 3    | Built     |
 | [The Little Museum](little-museum.md)       | Papercraft | E M M  | 5    | Built     |
 | [Two Names on the Door](two-names.md)       | Sketch     | M M H  | 5    | Built     |
-| [Capeside Support](capeside.md)             | Comic      | M H H  | 5    | Not built |
+| [Capeside Support](capeside.md)             | Comic      | M H H  | 5    | Built     |
 | [Bitmap Basement](bitmap-basement.md)       | Pixel      | H H X  | 4    | Built     |
 | [The Harbor Gazette](harbor-gazette.md)     | Noir       | H X X  | 5    | Built     |
 | [Skyport Nine](skyport-nine.md)             | Cyber      | X X X  | 5    | Not built |

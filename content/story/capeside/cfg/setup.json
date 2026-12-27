@@ -1,0 +1,2307 @@
+{
+ "format": "9to5-setup",
+ "version": 3,
+ "simplename": "NPCs",
+ "id": "capeside-setup",
+ "buildingId": "fb-capeside",
+ "npcPlacements": [
+  {
+   "id": "meridian-at-work",
+   "personId": "meridian",
+   "floorId": "f4-floor",
+   "spaceId": "f4-lounge",
+   "at": [
+    10.21,
+    5.73
+   ],
+   "ambientPoolId": "meridian-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "g-shakes",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "gadget-monday"
+     ]
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2,
+      "promptId": "g-lead"
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-warn",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "secret-identities"
+     ]
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "v-soothe",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "villains-intern"
+     ]
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "fizz-at-work",
+   "personId": "fizz",
+   "floorId": "f3-floor",
+   "spaceId": "f3-lab",
+   "at": [
+    8.6,
+    7.4
+   ],
+   "ambientPoolId": "fizz-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "g-unshrink",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "g-fault",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-glasses",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "secret-identities"
+     ]
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "v-count",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "v-rewire",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "pip-at-work",
+   "personId": "pip",
+   "floorId": "f1-floor",
+   "spaceId": "f1-bay",
+   "at": [
+    3,
+    12
+   ],
+   "ambientPoolId": "pip-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "g-manual",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "g-polish",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "g-keys",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-civvies",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-cover-desk",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-ask-pip",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "v-lunch",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "v-van",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "nan-at-work",
+   "personId": "nan",
+   "floorId": "f2-floor",
+   "spaceId": "f2-desk",
+   "at": [
+    7.2,
+    6.6
+   ],
+   "ambientPoolId": "nan-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "g-damage",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "gadget-monday"
+     ]
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "secret-identities"
+     ]
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-faces",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-logs",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "villains-intern"
+     ]
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "v-evidence",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "gust-at-work",
+   "personId": "gust",
+   "floorId": "f5-floor",
+   "spaceId": "f5-deck",
+   "at": [
+    4,
+    8
+   ],
+   "ambientPoolId": "gust-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "g-lamp-fix",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "g-calm",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-prep",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-pigeons",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "v-lamp",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "marigold-at-work",
+   "personId": "marigold",
+   "floorId": "f2-floor",
+   "spaceId": "f2-desk",
+   "at": [
+    2.6,
+    9.6
+   ],
+   "ambientPoolId": "marigold-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "gadget-monday"
+     ]
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "g-badges",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "g-cake",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "gadget-monday"
+     ]
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "g-handout",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-tea",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-distract",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-goodbye",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "v-welcome",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "v-introduce",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "stone-at-work",
+   "personId": "stone",
+   "floorId": "f3-floor",
+   "spaceId": "f3-vault",
+   "at": [
+    8.4,
+    13.4
+   ],
+   "ambientPoolId": "stone-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "gadget-monday"
+     ]
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "g-sprayer",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "g-fuse",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-badge",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "secret-identities"
+     ]
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-lockfix",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "secret-identities"
+     ]
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "v-badge",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "villains-intern"
+     ]
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "villains-intern"
+     ]
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "v-keys",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mothwing-at-work",
+   "personId": "mothwing",
+   "floorId": "f4-floor",
+   "spaceId": "f4-lounge",
+   "at": [
+    7.41,
+    7.33
+   ],
+   "ambientPoolId": "mothwing-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "g-oldcape",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-trophy",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "v-plant",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "v-file",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "v-ask-old",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "villains-intern"
+     ]
+    }
+   ]
+  }
+ ],
+ "roomBindings": [
+  {
+   "key": "bay",
+   "floorId": "f1-floor",
+   "spaceId": "f1-bay",
+   "entranceConnectionId": "f1-door-stair1"
+  },
+  {
+   "key": "lift1",
+   "floorId": "f1-floor",
+   "spaceId": "f1-lift1",
+   "entranceConnectionId": "f1-door-lift1"
+  },
+  {
+   "key": "stair1",
+   "floorId": "f1-floor",
+   "spaceId": "f1-stair1",
+   "entranceConnectionId": "f1-door-stair1"
+  },
+  {
+   "key": "tools",
+   "floorId": "f1-floor",
+   "spaceId": "f1-tools",
+   "entranceConnectionId": "f1-door-tools"
+  },
+  {
+   "key": "fuel",
+   "floorId": "f1-floor",
+   "spaceId": "f1-fuel",
+   "entranceConnectionId": "f1-door-fuel"
+  },
+  {
+   "key": "desk",
+   "floorId": "f2-floor",
+   "spaceId": "f2-desk",
+   "entranceConnectionId": "f2-door-stair2"
+  },
+  {
+   "key": "lift2",
+   "floorId": "f2-floor",
+   "spaceId": "f2-lift2",
+   "entranceConnectionId": "f2-door-lift2"
+  },
+  {
+   "key": "stair2",
+   "floorId": "f2-floor",
+   "spaceId": "f2-stair2",
+   "entranceConnectionId": "f2-door-stair2"
+  },
+  {
+   "key": "booth1",
+   "floorId": "f2-floor",
+   "spaceId": "f2-booth1",
+   "entranceConnectionId": "f2-door-booth1"
+  },
+  {
+   "key": "booth2",
+   "floorId": "f2-floor",
+   "spaceId": "f2-booth2",
+   "entranceConnectionId": "f2-door-booth2"
+  },
+  {
+   "key": "booth3",
+   "floorId": "f2-floor",
+   "spaceId": "f2-booth3",
+   "entranceConnectionId": "f2-door-booth3"
+  },
+  {
+   "key": "post",
+   "floorId": "f2-floor",
+   "spaceId": "f2-post",
+   "entranceConnectionId": "f2-door-post"
+  },
+  {
+   "key": "lift3",
+   "floorId": "f3-floor",
+   "spaceId": "f3-lift3",
+   "entranceConnectionId": "f3-door-lift3"
+  },
+  {
+   "key": "stair3",
+   "floorId": "f3-floor",
+   "spaceId": "f3-stair3",
+   "entranceConnectionId": "f3-door-stair3"
+  },
+  {
+   "key": "lab",
+   "floorId": "f3-floor",
+   "spaceId": "f3-lab",
+   "entranceConnectionId": "f3-door-stair3"
+  },
+  {
+   "key": "testcell",
+   "floorId": "f3-floor",
+   "spaceId": "f3-testcell",
+   "entranceConnectionId": "f3-door-testcell"
+  },
+  {
+   "key": "parts",
+   "floorId": "f3-floor",
+   "spaceId": "f3-parts",
+   "entranceConnectionId": "f3-door-parts"
+  },
+  {
+   "key": "vault",
+   "floorId": "f3-floor",
+   "spaceId": "f3-vault",
+   "entranceConnectionId": "f3-door-vault"
+  },
+  {
+   "key": "cooling",
+   "floorId": "f3-floor",
+   "spaceId": "f3-cooling",
+   "entranceConnectionId": "f3-door-cooling"
+  },
+  {
+   "key": "lounge",
+   "floorId": "f4-floor",
+   "spaceId": "f4-lounge",
+   "entranceConnectionId": "f4-door-lift4"
+  },
+  {
+   "key": "stair4",
+   "floorId": "f4-floor",
+   "spaceId": "f4-stair4",
+   "entranceConnectionId": "f4-door-stair4"
+  },
+  {
+   "key": "lift4",
+   "floorId": "f4-floor",
+   "spaceId": "f4-lift4",
+   "entranceConnectionId": "f4-door-lift4"
+  },
+  {
+   "key": "costume",
+   "floorId": "f4-floor",
+   "spaceId": "f4-costume",
+   "entranceConnectionId": "f4-door-costume"
+  },
+  {
+   "key": "kitchen",
+   "floorId": "f4-floor",
+   "spaceId": "f4-kitchen",
+   "entranceConnectionId": "f4-door-kitchen"
+  },
+  {
+   "key": "memorial",
+   "floorId": "f4-floor",
+   "spaceId": "f4-memorial",
+   "entranceConnectionId": "f4-door-memorial"
+  },
+  {
+   "key": "deck",
+   "floorId": "f5-floor",
+   "spaceId": "f5-deck",
+   "entranceConnectionId": "f5-door-stair5"
+  },
+  {
+   "key": "lift5",
+   "floorId": "f5-floor",
+   "spaceId": "f5-lift5",
+   "entranceConnectionId": "f5-door-lift5"
+  },
+  {
+   "key": "stair5",
+   "floorId": "f5-floor",
+   "spaceId": "f5-stair5",
+   "entranceConnectionId": "f5-door-stair5"
+  },
+  {
+   "key": "radio",
+   "floorId": "f5-floor",
+   "spaceId": "f5-radio",
+   "entranceConnectionId": "f5-door-radio"
+  },
+  {
+   "key": "loft",
+   "floorId": "f5-floor",
+   "spaceId": "f5-loft",
+   "entranceConnectionId": "f5-door-loft"
+  }
+ ],
+ "personBindings": [
+  {
+   "key": "meridian",
+   "npcId": "meridian-at-work"
+  },
+  {
+   "key": "fizz",
+   "npcId": "fizz-at-work"
+  },
+  {
+   "key": "pip",
+   "npcId": "pip-at-work"
+  },
+  {
+   "key": "nan",
+   "npcId": "nan-at-work"
+  },
+  {
+   "key": "gust",
+   "npcId": "gust-at-work"
+  },
+  {
+   "key": "marigold",
+   "npcId": "marigold-at-work"
+  },
+  {
+   "key": "stone",
+   "npcId": "stone-at-work"
+  },
+  {
+   "key": "mothwing",
+   "npcId": "mothwing-at-work"
+  }
+ ],
+ "minigameLogo": true,
+ "minigameText": [
+  {
+   "gameType": "cable-connect",
+   "title": "Rewire the ray",
+   "line": "Every colour to its twin, no crossings."
+  },
+  {
+   "gameType": "copier-jam",
+   "title": "Cape in the works",
+   "line": "Heroes and paper feeders never mix."
+  },
+  {
+   "gameType": "sudoku-4x4",
+   "title": "Vault code",
+   "line": "Every row, column and block once."
+  },
+  {
+   "gameType": "stapler-timing",
+   "title": "Percussive repair",
+   "line": "Hit it once, at exactly the right moment."
+  },
+  {
+   "gameType": "inbox-sort",
+   "title": "Triage the calls",
+   "line": "What is on fire, and what only smells of it."
+  },
+  {
+   "gameType": "spreadsheet-sum",
+   "title": "Damage total",
+   "line": "Find the two numbers that make the total."
+  },
+  {
+   "gameType": "spot-the-typo",
+   "title": "Proofread",
+   "line": "One wrong letter can unmask a hero."
+  },
+  {
+   "gameType": "meeting-memory",
+   "title": "Who is who",
+   "line": "Masks and faces, in pairs."
+  },
+  {
+   "gameType": "calendar-tetris",
+   "title": "Patrol rota",
+   "line": "Everyone on, nobody twice."
+  },
+  {
+   "gameType": "coffee-run",
+   "title": "The order",
+   "line": "Every cup right, or there will be speeches."
+  }
+ ],
+ "objectTasks": [
+  {
+   "placementId": "fuse-panel",
+   "name": "The fuse panel",
+   "lines": [
+    "I have twelve fuses and one opinion.",
+    "Somebody plugged a freeze ray into me. Again.",
+    "Connect me. Gently. I am ticklish."
+   ],
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect"
+   },
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    }
+   ]
+  },
+  {
+   "placementId": "mail-bin",
+   "name": "The fan mail bin",
+   "lines": [
+    "Three hundred letters. Two hundred are for Meridian, from Meridian.",
+    "I smell glitter. There is always glitter.",
+    "Sort me before I overflow."
+   ],
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort"
+   },
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    }
+   ]
+  },
+  {
+   "placementId": "vault-safe",
+   "name": "The vault lock",
+   "lines": [
+    "State your business. Or your numbers.",
+    "I was built to keep out villains and Pip.",
+    "The code changes when I feel like it."
+   ],
+   "activity": {
+    "type": "minigame",
+    "gameType": "sudoku-4x4"
+   },
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    }
+   ]
+  },
+  {
+   "placementId": "soup-pot",
+   "name": "The soup of the day",
+   "lines": [
+    "Today: soup. Yesterday: also soup, but braver.",
+    "Stone takes his without surprises.",
+    "Ladle carefully. I am mostly hot."
+   ],
+   "activity": {
+    "type": "minigame",
+    "gameType": "coffee-run"
+   },
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "gadget-monday"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "secret-identities"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "villains-intern"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    }
+   ]
+  }
+ ],
+ "objectBindings": [
+  {
+   "key": "bay-rack",
+   "placementId": "bay-rack"
+  },
+  {
+   "key": "tool-shelf",
+   "placementId": "tool-shelf"
+  },
+  {
+   "key": "fuel-shelf",
+   "placementId": "fuel-shelf"
+  },
+  {
+   "key": "desk-cabinet",
+   "placementId": "desk-cabinet"
+  },
+  {
+   "key": "booth2-files",
+   "placementId": "booth2-files"
+  },
+  {
+   "key": "post-shelf",
+   "placementId": "post-shelf"
+  },
+  {
+   "key": "lab-shelf",
+   "placementId": "lab-shelf"
+  },
+  {
+   "key": "parts-shelf",
+   "placementId": "parts-shelf"
+  },
+  {
+   "key": "cool-shelf",
+   "placementId": "cool-shelf"
+  },
+  {
+   "key": "costume-rack",
+   "placementId": "costume-rack"
+  },
+  {
+   "key": "kitchen-shelf",
+   "placementId": "kitchen-shelf"
+  },
+  {
+   "key": "memorial-case",
+   "placementId": "memorial-case"
+  },
+  {
+   "key": "radio-shelf",
+   "placementId": "radio-shelf"
+  },
+  {
+   "key": "loft-shelf",
+   "placementId": "loft-shelf"
+  }
+ ]
+}

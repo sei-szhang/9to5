@@ -1,0 +1,118 @@
+{
+ "format": "9to5-collectibles",
+ "version": 1,
+ "simplename": "Collectibles",
+ "id": "capeside-collectibles",
+ "sets": [
+  {
+   "id": "action-figures",
+   "name": "The action figures",
+   "items": [
+    {
+     "id": "fig-meridian",
+     "name": "Meridian, Wrong Cape",
+     "hint": "Among the capes.",
+     "flavor": "A pink cape. It was recalled within the hour.",
+     "imageId": "fig-meridian",
+     "floorId": "f4-floor",
+     "spaceId": "f4-costume",
+     "atPct": [
+      27,
+      82
+     ]
+    },
+    {
+     "id": "fig-gust",
+     "name": "Gust Mid-Blur",
+     "hint": "Where the spares live.",
+     "flavor": "Mostly a streak. The box says collectors love the streak.",
+     "imageId": "fig-gust",
+     "floorId": "f1-floor",
+     "spaceId": "f1-tools",
+     "atPct": [
+      20,
+      75
+     ]
+    },
+    {
+     "id": "fig-stone",
+     "name": "Baby Stone",
+     "hint": "Somewhere for private complaints.",
+     "flavor": "Already checking badges.",
+     "imageId": "fig-stone",
+     "floorId": "f2-floor",
+     "spaceId": "f2-booth1",
+     "atPct": [
+      82,
+      80
+     ]
+    },
+    {
+     "id": "fig-mothwing",
+     "name": "Mothwing 1971",
+     "hint": "Among old posters.",
+     "flavor": "Wings and all, from the year of the tram.",
+     "imageId": "fig-mothwing",
+     "floorId": "f4-floor",
+     "spaceId": "f4-memorial",
+     "atPct": [
+      12,
+      60
+     ]
+    },
+    {
+     "id": "fig-pip",
+     "name": "Pip, No Mask",
+     "hint": "Follow your nose, downstairs.",
+     "flavor": "A star birthmark, painted with great care.",
+     "imageId": "fig-pip",
+     "floorId": "f1-floor",
+     "spaceId": "f1-fuel",
+     "atPct": [
+      20,
+      30
+     ]
+    },
+    {
+     "id": "fig-fizz",
+     "name": "The Recalled Dr. Fizz",
+     "hint": "Where the scorch marks are.",
+     "flavor": "The original had a working spark. Briefly.",
+     "imageId": "fig-fizz",
+     "floorId": "f3-floor",
+     "spaceId": "f3-testcell",
+     "atPct": [
+      85,
+      82
+     ]
+    },
+    {
+     "id": "fig-villain",
+     "name": "The Villain Nobody Remembers",
+     "hint": "Lost among the shelves.",
+     "flavor": "Tall hat, big plans, no name on the base.",
+     "imageId": "fig-villain",
+     "floorId": "f3-floor",
+     "spaceId": "f3-parts",
+     "atPct": [
+      82,
+      80
+     ]
+    },
+    {
+     "id": "fig-marigold",
+     "name": "Marigold at Her Desk",
+     "hint": "Where the letters pile up.",
+     "flavor": "Comes with three tiny birthday cakes.",
+     "imageId": "fig-marigold",
+     "floorId": "f2-floor",
+     "spaceId": "f2-post",
+     "atPct": [
+      20,
+      80
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -35,6 +35,7 @@ describe("world summaries (SCR-036, SCR-042)", () => {
       .map((s) => s.id);
     expect(ids.sort()).toEqual([
       "preset/bitmap-basement",
+      "preset/capeside",
       "preset/cinema-1",
       "preset/culinary-1",
       "preset/full-world-test",
@@ -131,7 +132,7 @@ describe("the content folder layout (SCR-042)", () => {
 
   it("holds one folder per world, each with a valid <folder>.world", () => {
     const folders = bundledFolders();
-    expect(folders.length).toBe(34);
+    expect(folders.length).toBe(35);
     for (const f of folders) {
       expect(sourceOf(f.id), f.id).toBeDefined();
       const s = summarizeWorld({ id: f.id, source: "preset", files: f.files });

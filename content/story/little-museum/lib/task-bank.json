@@ -226,6 +226,57 @@
    "epicId": "d-night-rounds"
   },
   {
+   "id": "d-stubs",
+   "title": "Tickets for the Door",
+   "description": "An errand across the museum: roll of tickets.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "crate-c",
+    "recipientKey": "dov",
+    "itemLabel": "Roll of tickets"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-napkins",
+   "title": "Napkins for the Dock",
+   "description": "An errand across the museum: stack of napkins.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "cafe-counter",
+    "recipientKey": "eira",
+    "itemLabel": "Stack of napkins"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-coats",
+   "title": "Coats for the Office",
+   "description": "An errand across the museum: armful of coats.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "front-shelf",
+    "recipientKey": "amsel",
+    "itemLabel": "Armful of coats"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
    "id": "d-ribs",
    "title": "Ribs to the Hall",
    "description": "Fitch wants the ribs before noon. They are in crate C in the loading dock.",
@@ -333,6 +384,57 @@
     "ppMax": 6
    },
    "epicId": "d-donor"
+  },
+  {
+   "id": "d-straw",
+   "title": "Straw for the Cafe",
+   "description": "An errand across the museum: bundle of straw.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "crate-a",
+    "recipientKey": "celeste",
+    "itemLabel": "Bundle of straw"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-book",
+   "title": "The Visitors' Book",
+   "description": "An errand across the museum: visitors' book.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "front-drawer",
+    "recipientKey": "amsel",
+    "itemLabel": "Visitors' book"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-labels",
+   "title": "Blank Labels to the Cafe",
+   "description": "An errand across the museum: box of blank labels.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "office-shelf",
+    "recipientKey": "celeste",
+    "itemLabel": "Box of blank labels"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
   },
   {
    "id": "d-extra",
@@ -462,6 +564,57 @@
     "ppMax": 6
    },
    "epicId": "d-repairs"
+  },
+  {
+   "id": "d-nightbook",
+   "title": "The Old Night Book",
+   "description": "An errand across the museum: night book.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "office-cabinet",
+    "recipientKey": "dov",
+    "itemLabel": "Night book"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-envelopes",
+   "title": "Envelopes for Eira",
+   "description": "An errand across the museum: box of envelopes.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "front-shelf",
+    "recipientKey": "eira",
+    "itemLabel": "Box of envelopes"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-sawdust",
+   "title": "Sawdust for the Desk",
+   "description": "An errand across the museum: bag of sawdust.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "crate-d",
+    "recipientKey": "dov",
+    "itemLabel": "Bag of sawdust"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
   },
   {
    "id": "d-rib",
@@ -600,6 +753,57 @@
     "ppMax": 10
    },
    "epicId": "d-repairs"
+  },
+  {
+   "id": "d-tea",
+   "title": "Tea for the Director",
+   "description": "An errand across the museum: pot of tea.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "cafe-counter",
+    "recipientKey": "amsel",
+    "itemLabel": "Pot of tea"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-bunting",
+   "title": "Bunting for the Cafe",
+   "description": "An errand across the museum: string of bunting.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "dock-shelf",
+    "recipientKey": "celeste",
+    "itemLabel": "String of bunting"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-cups",
+   "title": "Cups to the Dock",
+   "description": "An errand across the museum: tray of cups.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "cafe-counter",
+    "recipientKey": "eira",
+    "itemLabel": "Tray of cups"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
   },
   {
    "id": "naming-quiz",
@@ -762,6 +966,57 @@
     "ppMax": 6
    },
    "epicId": "d-repairs"
+  },
+  {
+   "id": "d-flowers",
+   "title": "Flowers from the Van",
+   "description": "An errand across the museum: bunch of flowers.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "crate-b",
+    "recipientKey": "celeste",
+    "itemLabel": "Bunch of flowers"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-guests",
+   "title": "The Guest List",
+   "description": "An errand across the museum: guest list.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "front-drawer",
+    "recipientKey": "eira",
+    "itemLabel": "Guest list"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-programs",
+   "title": "Programs for the Door",
+   "description": "An errand across the museum: bundle of programs.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "office-cabinet",
+    "recipientKey": "dov",
+    "itemLabel": "Bundle of programs"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
   },
   {
    "id": "b-mail",

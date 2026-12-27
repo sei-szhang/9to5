@@ -1,0 +1,1758 @@
+{
+ "format": "9to5-player-schedule-setup",
+ "version": 1,
+ "simplename": "Schedule",
+ "id": "capeside-player-schedule-setup",
+ "days": [
+  {
+   "day": "mon",
+   "emails": [
+    {
+     "id": "mon-mail-g-tickets",
+     "emailId": "mail-g-tickets",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "mon-g-tickets",
+       "taskId": "g-tickets",
+       "deadline": {
+        "day": "mon",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "mon-mail-g-jam",
+     "emailId": "mail-g-jam",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "mon-g-jam",
+       "taskId": "g-jam",
+       "deadline": {
+        "day": "mon",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "mon-mail-g-toolbox",
+     "emailId": "mail-g-toolbox",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "mon-g-toolbox",
+       "taskId": "g-toolbox",
+       "deadline": {
+        "day": "mon",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "mon-mail-g-fanmail",
+     "emailId": "mail-g-fanmail",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "mon-g-fanmail",
+       "taskId": "g-fanmail",
+       "deadline": {
+        "day": "mon",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "mon-mail-g-radios",
+     "emailId": "mail-g-radios",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "mon-g-radios",
+       "taskId": "g-radios",
+       "deadline": {
+        "day": "mon",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "mon-mail-g-bulb",
+     "emailId": "mail-g-bulb",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "mon-g-bulb",
+       "taskId": "g-bulb",
+       "deadline": {
+        "day": "mon",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "mon-mail-g-welcome",
+     "emailId": "mail-g-welcome",
+     "at": "09:00",
+     "meetingCandidateId": "g-welcome"
+    }
+   ],
+   "meetingsToSelect": 1,
+   "meetingCandidates": [
+    {
+     "id": "g-welcome",
+     "meetingId": "g-welcome",
+     "start": "14:00",
+     "end": "16:30",
+     "roomKey": "lounge"
+    }
+   ]
+  },
+  {
+   "day": "tue",
+   "emails": [
+    {
+     "id": "tue-mail-g-wrench",
+     "emailId": "mail-g-wrench",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "tue-g-wrench",
+       "taskId": "g-wrench",
+       "deadline": {
+        "day": "tue",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tue-mail-g-rota",
+     "emailId": "mail-g-rota",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "tue-g-rota",
+       "taskId": "g-rota",
+       "deadline": {
+        "day": "tue",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tue-mail-g-bricks",
+     "emailId": "mail-g-bricks",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "tue-g-bricks",
+       "taskId": "g-bricks",
+       "deadline": {
+        "day": "tue",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "tue-mail-g-keysbrief",
+     "emailId": "mail-g-keysbrief",
+     "at": "09:00",
+     "meetingCandidateId": "g-keysbrief"
+    }
+   ],
+   "meetingsToSelect": 1,
+   "meetingCandidates": [
+    {
+     "id": "g-keysbrief",
+     "meetingId": "g-keysbrief",
+     "start": "13:30",
+     "end": "16:00",
+     "roomKey": "desk"
+    }
+   ]
+  },
+  {
+   "day": "wed",
+   "emails": [
+    {
+     "id": "wed-mail-g-dye",
+     "emailId": "mail-g-dye",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "wed-g-dye",
+       "taskId": "g-dye",
+       "deadline": {
+        "day": "wed",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "wed-mail-g-audit",
+     "emailId": "mail-g-audit",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "wed-g-audit",
+       "taskId": "g-audit",
+       "deadline": {
+        "day": "wed",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "wed-mail-g-knot",
+     "emailId": "mail-g-knot",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "wed-g-knot",
+       "taskId": "g-knot",
+       "deadline": {
+        "day": "wed",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "wed-mail-g-aim",
+     "emailId": "mail-g-aim",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "wed-g-aim",
+       "taskId": "g-aim",
+       "deadline": {
+        "day": "wed",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "wed-mail-g-parade",
+     "emailId": "mail-g-parade",
+     "at": "09:00",
+     "meetingCandidateId": "g-parade"
+    }
+   ],
+   "meetingsToSelect": 1,
+   "meetingCandidates": [
+    {
+     "id": "g-parade",
+     "meetingId": "g-parade",
+     "start": "11:00",
+     "end": "13:30",
+     "roomKey": "lounge"
+    }
+   ]
+  },
+  {
+   "day": "thu",
+   "emails": [
+    {
+     "id": "thu-mail-g-reassure",
+     "emailId": "mail-g-reassure",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "thu-g-reassure",
+       "taskId": "g-reassure",
+       "deadline": {
+        "day": "thu",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "thu-mail-g-blackjam",
+     "emailId": "mail-g-blackjam",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "thu-g-blackjam",
+       "taskId": "g-blackjam",
+       "deadline": {
+        "day": "thu",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "thu-mail-g-receipt",
+     "emailId": "mail-g-receipt",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "thu-g-receipt",
+       "taskId": "g-receipt",
+       "deadline": {
+        "day": "thu",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "thu-mail-g-stitch",
+     "emailId": "mail-g-stitch",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "thu-g-stitch",
+       "taskId": "g-stitch",
+       "deadline": {
+        "day": "thu",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "thu-mail-g-chairs",
+     "emailId": "mail-g-chairs",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "thu-g-chairs",
+       "taskId": "g-chairs",
+       "deadline": {
+        "day": "thu",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "thu-mail-g-blackout",
+     "emailId": "mail-g-blackout",
+     "at": "09:00",
+     "meetingCandidateId": "g-blackout"
+    }
+   ],
+   "meetingsToSelect": 1,
+   "meetingCandidates": [
+    {
+     "id": "g-blackout",
+     "meetingId": "g-blackout",
+     "start": "11:00",
+     "end": "13:30",
+     "roomKey": "lounge"
+    }
+   ]
+  },
+  {
+   "day": "fri",
+   "emails": [
+    {
+     "id": "fri-mail-g-lastcape",
+     "emailId": "mail-g-lastcape",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "fri-g-lastcape",
+       "taskId": "g-lastcape",
+       "deadline": {
+        "day": "fri",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "fri-mail-g-signal",
+     "emailId": "mail-g-signal",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "fri-g-signal",
+       "taskId": "g-signal",
+       "deadline": {
+        "day": "fri",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "fri-mail-g-confetti",
+     "emailId": "mail-g-confetti",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "fri-g-confetti",
+       "taskId": "g-confetti",
+       "deadline": {
+        "day": "fri",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "fri-mail-g-wave",
+     "emailId": "mail-g-wave",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "fri-g-wave",
+       "taskId": "g-wave",
+       "deadline": {
+        "day": "fri",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "fri-mail-g-recommend",
+     "emailId": "mail-g-recommend",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "fri-g-recommend",
+       "taskId": "g-recommend",
+       "deadline": {
+        "day": "fri",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "fri-mail-g-argue",
+     "emailId": "mail-g-argue",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "fri-g-argue",
+       "taskId": "g-argue",
+       "deadline": {
+        "day": "fri",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "fri-mail-g-story",
+     "emailId": "mail-g-story",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "fri-g-story",
+       "taskId": "g-story",
+       "deadline": {
+        "day": "fri",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "fri-mail-g-noon",
+     "emailId": "mail-g-noon",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "fri-g-noon",
+       "taskId": "g-noon",
+       "deadline": {
+        "day": "fri",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "fri-mail-g-greet",
+     "emailId": "mail-g-greet",
+     "at": "09:00",
+     "offers": [
+      {
+       "id": "fri-g-greet",
+       "taskId": "g-greet",
+       "deadline": {
+        "day": "fri",
+        "at": "17:00"
+       }
+      }
+     ]
+    },
+    {
+     "id": "fri-mail-g-gonogo",
+     "emailId": "mail-g-gonogo",
+     "at": "09:00",
+     "meetingCandidateId": "g-gonogo"
+    }
+   ],
+   "meetingsToSelect": 1,
+   "meetingCandidates": [
+    {
+     "id": "g-gonogo",
+     "meetingId": "g-gonogo",
+     "start": "10:00",
+     "end": "12:30",
+     "roomKey": "desk"
+    }
+   ]
+  }
+ ],
+ "scenarios": {
+  "secret-identities": {
+   "days": [
+    {
+     "day": "mon",
+     "emails": [
+      {
+       "id": "mon-mail-s-mail",
+       "emailId": "mail-s-mail",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "mon-s-mail",
+         "taskId": "s-mail",
+         "deadline": {
+          "day": "mon",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "mon-mail-s-album",
+       "emailId": "mail-s-album",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "mon-s-album",
+         "taskId": "s-album",
+         "deadline": {
+          "day": "mon",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "mon-mail-s-roster",
+       "emailId": "mail-s-roster",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "mon-s-roster",
+         "taskId": "s-roster",
+         "deadline": {
+          "day": "mon",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "mon-mail-s-stories",
+       "emailId": "mail-s-stories",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "mon-s-stories",
+         "taskId": "s-stories",
+         "deadline": {
+          "day": "mon",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "mon-mail-s-invoices",
+       "emailId": "mail-s-invoices",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "mon-s-invoices",
+         "taskId": "s-invoices",
+         "deadline": {
+          "day": "mon",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "mon-mail-s-courier-mon",
+       "emailId": "mail-s-courier-mon",
+       "at": "16:46",
+       "offers": [
+        {
+         "id": "mon-s-courier-mon",
+         "taskId": "s-courier-mon",
+         "deadline": {
+          "day": "mon",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "mon-mail-s-records",
+       "emailId": "mail-s-records",
+       "at": "09:00",
+       "meetingCandidateId": "s-records"
+      }
+     ],
+     "meetingsToSelect": 1,
+     "meetingCandidates": [
+      {
+       "id": "s-records",
+       "meetingId": "s-records",
+       "start": "13:00",
+       "end": "16:15",
+       "roomKey": "desk"
+      }
+     ]
+    },
+    {
+     "day": "tue",
+     "emails": [
+      {
+       "id": "tue-mail-s-blur",
+       "emailId": "mail-s-blur",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "tue-s-blur",
+         "taskId": "s-blur",
+         "deadline": {
+          "day": "tue",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "tue-mail-s-build",
+       "emailId": "mail-s-build",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "tue-s-build",
+         "taskId": "s-build",
+         "deadline": {
+          "day": "tue",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "tue-mail-s-camera",
+       "emailId": "mail-s-camera",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "tue-s-camera",
+         "taskId": "s-camera",
+         "deadline": {
+          "day": "tue",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "tue-mail-s-courier-tue",
+       "emailId": "mail-s-courier-tue",
+       "at": "16:46",
+       "offers": [
+        {
+         "id": "tue-s-courier-tue",
+         "taskId": "s-courier-tue",
+         "deadline": {
+          "day": "tue",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "tue-mail-s-cover",
+       "emailId": "mail-s-cover",
+       "at": "09:00",
+       "meetingCandidateId": "s-cover"
+      }
+     ],
+     "meetingsToSelect": 1,
+     "meetingCandidates": [
+      {
+       "id": "s-cover",
+       "meetingId": "s-cover",
+       "start": "13:00",
+       "end": "16:15",
+       "roomKey": "lounge"
+      }
+     ]
+    },
+    {
+     "day": "wed",
+     "emails": [
+      {
+       "id": "wed-mail-s-plaque",
+       "emailId": "mail-s-plaque",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "wed-s-plaque",
+         "taskId": "s-plaque",
+         "deadline": {
+          "day": "wed",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "wed-mail-s-shred",
+       "emailId": "mail-s-shred",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "wed-s-shred",
+         "taskId": "s-shred",
+         "deadline": {
+          "day": "wed",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "wed-mail-s-agree",
+       "emailId": "mail-s-agree",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "wed-s-agree",
+         "taskId": "s-agree",
+         "deadline": {
+          "day": "wed",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "wed-mail-s-diary-find",
+       "emailId": "mail-s-diary-find",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "wed-s-diary-find",
+         "taskId": "s-diary-find",
+         "deadline": {
+          "day": "wed",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "wed-mail-s-rows",
+       "emailId": "mail-s-rows",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "wed-s-rows",
+         "taskId": "s-rows",
+         "deadline": {
+          "day": "wed",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "wed-mail-s-courier-wed",
+       "emailId": "mail-s-courier-wed",
+       "at": "16:46",
+       "offers": [
+        {
+         "id": "wed-s-courier-wed",
+         "taskId": "s-courier-wed",
+         "deadline": {
+          "day": "wed",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "wed-mail-s-nearmiss",
+       "emailId": "mail-s-nearmiss",
+       "at": "09:00",
+       "meetingCandidateId": "s-nearmiss"
+      }
+     ],
+     "meetingsToSelect": 1,
+     "meetingCandidates": [
+      {
+       "id": "s-nearmiss",
+       "meetingId": "s-nearmiss",
+       "start": "11:00",
+       "end": "14:15",
+       "roomKey": "lounge"
+      }
+     ]
+    },
+    {
+     "day": "thu",
+     "emails": [
+      {
+       "id": "thu-mail-s-printer",
+       "emailId": "mail-s-printer",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "thu-s-printer",
+         "taskId": "s-printer",
+         "deadline": {
+          "day": "thu",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "thu-mail-s-page",
+       "emailId": "mail-s-page",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "thu-s-page",
+         "taskId": "s-page",
+         "deadline": {
+          "day": "thu",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "thu-mail-s-voice",
+       "emailId": "mail-s-voice",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "thu-s-voice",
+         "taskId": "s-voice",
+         "deadline": {
+          "day": "thu",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "thu-mail-s-closed",
+       "emailId": "mail-s-closed",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "thu-s-closed",
+         "taskId": "s-closed",
+         "deadline": {
+          "day": "thu",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "thu-mail-s-hours",
+       "emailId": "mail-s-hours",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "thu-s-hours",
+         "taskId": "s-hours",
+         "deadline": {
+          "day": "thu",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "thu-mail-s-errand",
+       "emailId": "mail-s-errand",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "thu-s-errand",
+         "taskId": "s-errand",
+         "deadline": {
+          "day": "thu",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "thu-mail-s-courier-thu",
+       "emailId": "mail-s-courier-thu",
+       "at": "16:46",
+       "offers": [
+        {
+         "id": "thu-s-courier-thu",
+         "taskId": "s-courier-thu",
+         "deadline": {
+          "day": "thu",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "thu-mail-s-damage",
+       "emailId": "mail-s-damage",
+       "at": "09:00",
+       "meetingCandidateId": "s-damage"
+      }
+     ],
+     "meetingsToSelect": 1,
+     "meetingCandidates": [
+      {
+       "id": "s-damage",
+       "meetingId": "s-damage",
+       "start": "11:00",
+       "end": "14:15",
+       "roomKey": "desk"
+      }
+     ]
+    },
+    {
+     "day": "fri",
+     "emails": [
+      {
+       "id": "fri-mail-s-redact",
+       "emailId": "mail-s-redact",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "fri-s-redact",
+         "taskId": "s-redact",
+         "deadline": {
+          "day": "fri",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "fri-mail-s-swap",
+       "emailId": "mail-s-swap",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "fri-s-swap",
+         "taskId": "s-swap",
+         "deadline": {
+          "day": "fri",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "fri-mail-s-exits",
+       "emailId": "mail-s-exits",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "fri-s-exits",
+         "taskId": "s-exits",
+         "deadline": {
+          "day": "fri",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "fri-mail-s-cape",
+       "emailId": "mail-s-cape",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "fri-s-cape",
+         "taskId": "s-cape",
+         "deadline": {
+          "day": "fri",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "fri-mail-s-deliver",
+       "emailId": "mail-s-deliver",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "fri-s-deliver",
+         "taskId": "s-deliver",
+         "deadline": {
+          "day": "fri",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "fri-mail-s-walk",
+       "emailId": "mail-s-walk",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "fri-s-walk",
+         "taskId": "s-walk",
+         "deadline": {
+          "day": "fri",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "fri-mail-s-lock",
+       "emailId": "mail-s-lock",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "fri-s-lock",
+         "taskId": "s-lock",
+         "deadline": {
+          "day": "fri",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "fri-mail-s-file",
+       "emailId": "mail-s-file",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "fri-s-file",
+         "taskId": "s-file",
+         "deadline": {
+          "day": "fri",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "fri-mail-s-report",
+       "emailId": "mail-s-report",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "fri-s-report",
+         "taskId": "s-report",
+         "deadline": {
+          "day": "fri",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "fri-mail-s-secret",
+       "emailId": "mail-s-secret",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "fri-s-secret",
+         "taskId": "s-secret",
+         "deadline": {
+          "day": "fri",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "fri-mail-s-courier-fri",
+       "emailId": "mail-s-courier-fri",
+       "at": "16:46",
+       "offers": [
+        {
+         "id": "fri-s-courier-fri",
+         "taskId": "s-courier-fri",
+         "deadline": {
+          "day": "fri",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "fri-mail-s-sweep",
+       "emailId": "mail-s-sweep",
+       "at": "09:00",
+       "meetingCandidateId": "s-sweep"
+      }
+     ],
+     "meetingsToSelect": 1,
+     "meetingCandidates": [
+      {
+       "id": "s-sweep",
+       "meetingId": "s-sweep",
+       "start": "11:00",
+       "end": "14:15",
+       "roomKey": "desk"
+      }
+     ]
+    }
+   ]
+  },
+  "villains-intern": {
+   "days": [
+    {
+     "day": "mon",
+     "emails": [
+      {
+       "id": "mon-mail-v-tickets",
+       "emailId": "mail-v-tickets",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "mon-v-tickets",
+         "taskId": "v-tickets",
+         "deadline": {
+          "day": "mon",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "mon-mail-v-toaster",
+       "emailId": "mail-v-toaster",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "mon-v-toaster",
+         "taskId": "v-toaster",
+         "deadline": {
+          "day": "mon",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "mon-mail-v-seats",
+       "emailId": "mail-v-seats",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "mon-v-seats",
+         "taskId": "v-seats",
+         "deadline": {
+          "day": "mon",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "mon-mail-v-welcome-plan",
+       "emailId": "mail-v-welcome-plan",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "mon-v-welcome-plan",
+         "taskId": "v-welcome-plan",
+         "deadline": {
+          "day": "mon",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "mon-mail-v-shelves",
+       "emailId": "mail-v-shelves",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "mon-v-shelves",
+         "taskId": "v-shelves",
+         "deadline": {
+          "day": "mon",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "mon-mail-v-courier-mon",
+       "emailId": "mail-v-courier-mon",
+       "at": "16:46",
+       "offers": [
+        {
+         "id": "mon-v-courier-mon",
+         "taskId": "v-courier-mon",
+         "deadline": {
+          "day": "mon",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "mon-mail-v-onboard",
+       "emailId": "mail-v-onboard",
+       "at": "09:00",
+       "meetingCandidateId": "v-onboard"
+      }
+     ],
+     "meetingsToSelect": 1,
+     "meetingCandidates": [
+      {
+       "id": "v-onboard",
+       "meetingId": "v-onboard",
+       "start": "13:00",
+       "end": "16:15",
+       "roomKey": "lounge"
+      }
+     ]
+    },
+    {
+     "day": "tue",
+     "emails": [
+      {
+       "id": "tue-mail-v-hear",
+       "emailId": "mail-v-hear",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "tue-v-hear",
+         "taskId": "v-hear",
+         "deadline": {
+          "day": "tue",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "tue-mail-v-log",
+       "emailId": "mail-v-log",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "tue-v-log",
+         "taskId": "v-log",
+         "deadline": {
+          "day": "tue",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "tue-mail-v-pattern",
+       "emailId": "mail-v-pattern",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "tue-v-pattern",
+         "taskId": "v-pattern",
+         "deadline": {
+          "day": "tue",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "tue-mail-v-course",
+       "emailId": "mail-v-course",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "tue-v-course",
+         "taskId": "v-course",
+         "deadline": {
+          "day": "tue",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "tue-mail-v-courier-tue",
+       "emailId": "mail-v-courier-tue",
+       "at": "16:46",
+       "offers": [
+        {
+         "id": "tue-v-courier-tue",
+         "taskId": "v-courier-tue",
+         "deadline": {
+          "day": "tue",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "tue-mail-v-concerns",
+       "emailId": "mail-v-concerns",
+       "at": "09:00",
+       "meetingCandidateId": "v-concerns"
+      }
+     ],
+     "meetingsToSelect": 1,
+     "meetingCandidates": [
+      {
+       "id": "v-concerns",
+       "meetingId": "v-concerns",
+       "start": "11:00",
+       "end": "14:15",
+       "roomKey": "desk"
+      }
+     ]
+    },
+    {
+     "day": "wed",
+     "emails": [
+      {
+       "id": "wed-mail-v-locker",
+       "emailId": "mail-v-locker",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "wed-v-locker",
+         "taskId": "v-locker",
+         "deadline": {
+          "day": "wed",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "wed-mail-v-findcake",
+       "emailId": "mail-v-findcake",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "wed-v-findcake",
+         "taskId": "v-findcake",
+         "deadline": {
+          "day": "wed",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "wed-mail-v-spares",
+       "emailId": "mail-v-spares",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "wed-v-spares",
+         "taskId": "v-spares",
+         "deadline": {
+          "day": "wed",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "wed-mail-v-binoculars",
+       "emailId": "mail-v-binoculars",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "wed-v-binoculars",
+         "taskId": "v-binoculars",
+         "deadline": {
+          "day": "wed",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "wed-mail-v-courier-wed",
+       "emailId": "mail-v-courier-wed",
+       "at": "16:46",
+       "offers": [
+        {
+         "id": "wed-v-courier-wed",
+         "taskId": "v-courier-wed",
+         "deadline": {
+          "day": "wed",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "wed-mail-v-night",
+       "emailId": "mail-v-night",
+       "at": "09:00",
+       "meetingCandidateId": "v-night"
+      }
+     ],
+     "meetingsToSelect": 1,
+     "meetingCandidates": [
+      {
+       "id": "v-night",
+       "meetingId": "v-night",
+       "start": "11:00",
+       "end": "14:15",
+       "roomKey": "desk"
+      }
+     ]
+    },
+    {
+     "day": "thu",
+     "emails": [
+      {
+       "id": "thu-mail-v-times",
+       "emailId": "mail-v-times",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "thu-v-times",
+         "taskId": "v-times",
+         "deadline": {
+          "day": "thu",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "thu-mail-v-remote",
+       "emailId": "mail-v-remote",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "thu-v-remote",
+         "taskId": "v-remote",
+         "deadline": {
+          "day": "thu",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "thu-mail-v-note",
+       "emailId": "mail-v-note",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "thu-v-note",
+         "taskId": "v-note",
+         "deadline": {
+          "day": "thu",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "thu-mail-v-patch",
+       "emailId": "mail-v-patch",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "thu-v-patch",
+         "taskId": "v-patch",
+         "deadline": {
+          "day": "thu",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "thu-mail-v-timer",
+       "emailId": "mail-v-timer",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "thu-v-timer",
+         "taskId": "v-timer",
+         "deadline": {
+          "day": "thu",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "thu-mail-v-call",
+       "emailId": "mail-v-call",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "thu-v-call",
+         "taskId": "v-call",
+         "deadline": {
+          "day": "thu",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "thu-mail-v-run",
+       "emailId": "mail-v-run",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "thu-v-run",
+         "taskId": "v-run",
+         "deadline": {
+          "day": "thu",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "thu-mail-v-lights",
+       "emailId": "mail-v-lights",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "thu-v-lights",
+         "taskId": "v-lights",
+         "deadline": {
+          "day": "thu",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "thu-mail-v-courier-thu",
+       "emailId": "mail-v-courier-thu",
+       "at": "16:46",
+       "offers": [
+        {
+         "id": "thu-v-courier-thu",
+         "taskId": "v-courier-thu",
+         "deadline": {
+          "day": "thu",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "thu-mail-v-hearing",
+       "emailId": "mail-v-hearing",
+       "at": "09:00",
+       "meetingCandidateId": "v-hearing"
+      }
+     ],
+     "meetingsToSelect": 1,
+     "meetingCandidates": [
+      {
+       "id": "v-hearing",
+       "meetingId": "v-hearing",
+       "start": "13:00",
+       "end": "16:15",
+       "roomKey": "lounge"
+      }
+     ]
+    },
+    {
+     "day": "fri",
+     "emails": [
+      {
+       "id": "fri-mail-v-parade",
+       "emailId": "mail-v-parade",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "fri-v-parade",
+         "taskId": "v-parade",
+         "deadline": {
+          "day": "fri",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "fri-mail-v-photo",
+       "emailId": "mail-v-photo",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "fri-v-photo",
+         "taskId": "v-photo",
+         "deadline": {
+          "day": "fri",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "fri-mail-v-signatures",
+       "emailId": "mail-v-signatures",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "fri-v-signatures",
+         "taskId": "v-signatures",
+         "deadline": {
+          "day": "fri",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "fri-mail-v-own",
+       "emailId": "mail-v-own",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "fri-v-own",
+         "taskId": "v-own",
+         "deadline": {
+          "day": "fri",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "fri-mail-v-hat",
+       "emailId": "mail-v-hat",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "fri-v-hat",
+         "taskId": "v-hat",
+         "deadline": {
+          "day": "fri",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "fri-mail-v-stock",
+       "emailId": "mail-v-stock",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "fri-v-stock",
+         "taskId": "v-stock",
+         "deadline": {
+          "day": "fri",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "fri-mail-v-debrief",
+       "emailId": "mail-v-debrief",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "fri-v-debrief",
+         "taskId": "v-debrief",
+         "deadline": {
+          "day": "fri",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "fri-mail-v-gustreport",
+       "emailId": "mail-v-gustreport",
+       "at": "09:00",
+       "offers": [
+        {
+         "id": "fri-v-gustreport",
+         "taskId": "v-gustreport",
+         "deadline": {
+          "day": "fri",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "fri-mail-v-courier-fri",
+       "emailId": "mail-v-courier-fri",
+       "at": "16:46",
+       "offers": [
+        {
+         "id": "fri-v-courier-fri",
+         "taskId": "v-courier-fri",
+         "deadline": {
+          "day": "fri",
+          "at": "17:00"
+         }
+        }
+       ]
+      },
+      {
+       "id": "fri-mail-v-team",
+       "emailId": "mail-v-team",
+       "at": "09:00",
+       "meetingCandidateId": "v-team"
+      }
+     ],
+     "meetingsToSelect": 1,
+     "meetingCandidates": [
+      {
+       "id": "v-team",
+       "meetingId": "v-team",
+       "start": "11:00",
+       "end": "14:15",
+       "roomKey": "lounge"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

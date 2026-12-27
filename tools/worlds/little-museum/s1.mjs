@@ -164,6 +164,31 @@ export const S1 = {
           giver: "dov",
           desc: "Dov's torch is in the front desk drawer. It is three steps away and Dov is very comfortable.",
         }),
+        fetch("d-stubs", "Tickets for the Door", "crate-c", "dov", "Roll of tickets", {
+          desc: "An errand across the museum: roll of tickets.",
+          mail: mail(
+            "Dov",
+            "Tickets",
+            "The opening tickets were packed in crate C by mistake. Bring them to me at the front desk, all the way, please.",
+          ),
+        }),
+        fetch("d-napkins", "Napkins for the Dock", "cafe-counter", "eira", "Stack of napkins", {
+          desc: "An errand across the museum: stack of napkins.",
+          mail: mail(
+            EIRA,
+            "Napkins",
+            "The drivers are eating at the dock with no napkins. The cafe counter has a stack.",
+          ),
+        }),
+        fetch("d-coats", "Coats for the Office", "front-shelf", "amsel", "Armful of coats", {
+          desc: "An errand across the museum: armful of coats.",
+          sentAt: "15:00",
+          mail: mail(
+            AMSEL,
+            "My coats",
+            "I left two coats on the front desk bookcase. The office is cold.",
+          ),
+        }),
       ],
     },
     {
@@ -241,6 +266,37 @@ export const S1 = {
             "Darling, I heard a card in the office bookcase promises money towards the dinosaur, from 1958. Bring it to me before someone tidies it.",
           ),
         }),
+        fetch("d-straw", "Straw for the Cafe", "crate-a", "celeste", "Bundle of straw", {
+          desc: "An errand across the museum: bundle of straw.",
+          mail: mail(
+            CELESTE,
+            "Straw!",
+            "Darling, I want crate straw for the cafe display. Crate A has plenty.",
+          ),
+        }),
+        fetch("d-book", "The Visitors' Book", "front-drawer", "amsel", "Visitors' book", {
+          desc: "An errand across the museum: visitors' book.",
+          mail: mail(
+            AMSEL,
+            "The visitors' book",
+            "It is in the front desk drawer. I should like to read last year's on my own desk.",
+          ),
+        }),
+        fetch(
+          "d-labels",
+          "Blank Labels to the Cafe",
+          "office-shelf",
+          "celeste",
+          "Box of blank labels",
+          {
+            desc: "An errand across the museum: box of blank labels.",
+            mail: mail(
+              CELESTE,
+              "Place cards",
+              "I need blank labels for place cards. The office bookcase has a box.",
+            ),
+          },
+        ),
       ],
     },
     {
@@ -326,6 +382,31 @@ export const S1 = {
             "Bruno",
             "My brush",
             "Soft brush, top of the workshop shelf. I can't put the pot down. Thank you.",
+          ),
+        }),
+        fetch("d-nightbook", "The Old Night Book", "office-cabinet", "dov", "Night book", {
+          desc: "An errand across the museum: night book.",
+          mail: mail(
+            "Dov",
+            "The 1958 night book",
+            "It's in the office cabinet. I want to see if anyone else saw the whale move.",
+          ),
+        }),
+        fetch("d-envelopes", "Envelopes for Eira", "front-shelf", "eira", "Box of envelopes", {
+          desc: "An errand across the museum: box of envelopes.",
+          mail: mail(
+            EIRA,
+            "Envelopes",
+            "I am out of envelopes. The front desk bookcase has a box.",
+          ),
+        }),
+        fetch("d-sawdust", "Sawdust for the Desk", "crate-d", "dov", "Bag of sawdust", {
+          desc: "An errand across the museum: bag of sawdust.",
+          sentAt: "15:00",
+          mail: mail(
+            "Dov",
+            "Wet step",
+            "The front step is wet. There's sawdust in crate D, over at the dock.",
           ),
         }),
       ],
@@ -434,6 +515,26 @@ export const S1 = {
             "Fern, in pieces",
             "The fern fossil came apart into squares. Every row, column and block once, and I'll glue.",
           ),
+        }),
+        fetch("d-tea", "Tea for the Director", "cafe-counter", "amsel", "Pot of tea", {
+          desc: "An errand across the museum: pot of tea.",
+          mail: mail(
+            CELESTE,
+            "Tea for Dr. Amsel",
+            "The director has not had tea since Monday. Take a pot from the counter to the office.",
+          ),
+        }),
+        fetch("d-bunting", "Bunting for the Cafe", "dock-shelf", "celeste", "String of bunting", {
+          desc: "An errand across the museum: string of bunting.",
+          mail: mail(
+            CELESTE,
+            "Bunting",
+            "The bunting is on the dock shelf. I need it over the cafe tables.",
+          ),
+        }),
+        fetch("d-cups", "Cups to the Dock", "cafe-counter", "eira", "Tray of cups", {
+          desc: "An errand across the museum: tray of cups.",
+          mail: mail(EIRA, "Cups", "Two vans at once. Bring cups from the cafe."),
         }),
       ],
       meeting: {
@@ -592,6 +693,38 @@ export const S1 = {
             "The old plaque is mended and in the workshop cabinet. Put it where the director can frown at it.",
           ),
         }),
+        fetch("d-flowers", "Flowers from the Van", "crate-b", "celeste", "Bunch of flowers", {
+          desc: "An errand across the museum: bunch of flowers.",
+          mail: mail(
+            CELESTE,
+            "Flowers",
+            "The florist left the flowers with the crates. Crate B. Bring them before they wilt.",
+          ),
+        }),
+        fetch("d-guests", "The Guest List", "front-drawer", "eira", "Guest list", {
+          desc: "An errand across the museum: guest list.",
+          mail: mail(
+            EIRA,
+            "Guest list",
+            "I need the guest list from the front desk drawer, to tick them off.",
+          ),
+        }),
+        fetch(
+          "d-programs",
+          "Programs for the Door",
+          "office-cabinet",
+          "dov",
+          "Bundle of programs",
+          {
+            desc: "An errand across the museum: bundle of programs.",
+            sentAt: "15:00",
+            mail: mail(
+              "Dov",
+              "Programs",
+              "The printed programs went to the office by mistake. I need them at the door.",
+            ),
+          },
+        ),
       ],
     },
   ],

@@ -379,7 +379,7 @@ export const S2 = {
     {
       goals: [
         { kind: "pp", min: 34 },
-        { kind: "reputation", min: 55 },
+        { kind: "reputation", min: 56 },
         { kind: "social", axis: "rules", min: 14 },
       ],
       pick: 2,

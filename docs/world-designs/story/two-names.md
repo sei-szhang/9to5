@@ -232,16 +232,6 @@ and 100 % with Brisk Walk, Back to Work and Room Hop (225 EP to enable), as the
 
 ## Music brief
 
-The human will generate the theme. Until the track arrives, use the built-in track “Paper Trail”. Paste everything between the two lines into an AI that makes audio.
-
----
-
-Compose the theme of **Two Names on the Door**, a friendly video game about a week of work. Two architecture studios, one playful and one orderly, are merging onto one floor. You sit in meetings and try to get both sides to like each other.
-
-**Feeling and style:** A duet that slowly agrees: a loose vibraphone line and a precise clavinet line taking turns and then playing together, brushed drums and upright bass, about 96 BPM, relaxed and wry. Instrumental only: no vocals, spoken words, humming, whistling or sampled voices.
-
-**Shape:** start straight on the theme with no intro. A first part, a softer second part, then the first again with one new color. It must loop seamlessly: no fade, no final chord, no silence at either end. It plays for minutes while someone reads and thinks, so keep it gentle, with no loud hits or big build-ups.
-
-**File:** 60 to 90 seconds, MP3, 44.1 kHz, stereo, 128 kbps constant, about -18 LUFS, peaks below -1 dBFS. File name: `two-names.mp3`
-
----
+The human will generate one track for each scenario from the
+[music prompts](../../prompts/scenario-music.md#two-names-on-the-door). Until they arrive,
+use the built-in track “Paper Trail”.

@@ -609,11 +609,12 @@ export function buildWorld(name, world) {
       days: npcDays.get(p.id),
     })),
     roomBindings: world.floor.rooms
-      .filter((r) => r.door)
+      .filter((r) => r.door || r.entrance)
       .map((r) => ({
         key: r.id,
         ...spot.at(r.id),
-        entranceConnectionId: spot.door(r.id),
+        // An open hub has no door of its own: it names the room whose door leads into it.
+        entranceConnectionId: spot.door(r.entrance ?? r.id),
       })),
     personBindings: people.map((p) => ({ key: p.id, npcId: npc(p.id) })),
     minigameLogo: true,
@@ -721,6 +722,8 @@ export function buildWorld(name, world) {
     buildingId,
     mood: world.music.mood,
     music: { default: world.music.clip },
+    // Per scenario id: what that scenario plays instead (see the sound layout schema).
+    scenarios: world.music.scenarios,
   });
   write("cfg/characters.json", {
     ...head("characters", "Characters"),

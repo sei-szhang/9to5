@@ -642,7 +642,7 @@
       17,
       28
      ],
-     "width": 2.4,
+     "width": 2,
      "connects": [
       "f1-hangar",
       "f1-lost"
@@ -4573,7 +4573,7 @@
       6,
       10
      ],
-     "width": 2.4,
+     "width": 2,
      "connects": [
       "f3-gatea",
       "f3-pier1"
@@ -4599,7 +4599,7 @@
       32,
       3
      ],
-     "width": 2.4,
+     "width": 2,
      "connects": [
       "f3-gateb",
       "f3-pier2"
@@ -4625,7 +4625,7 @@
       34,
       32
      ],
-     "width": 2.4,
+     "width": 2,
      "connects": [
       "f3-gatec",
       "f3-pier3"

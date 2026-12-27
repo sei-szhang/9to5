@@ -170,7 +170,7 @@ const baggage = [
       [17, 36],
     ],
     "hangar",
-    ["lost", [17, 28], 2.4, "double-door"],
+    ["lost", [17, 28], 2, "double-door"],
     { doorColor: "#FF8A3D" },
   ),
 ];
@@ -317,7 +317,7 @@ const gates = [
       [0, 3],
     ],
     "gate",
-    ["pier1", [6, 10], 2.4, "double-door"],
+    ["pier1", [6, 10], 2, "double-door"],
     { doorColor: "#22A6C9" },
   ),
   room(
@@ -356,7 +356,7 @@ const gates = [
       [32, 1],
     ],
     "gate",
-    ["pier2", [32, 3], 2.4, "double-door"],
+    ["pier2", [32, 3], 2, "double-door"],
     { doorColor: "#2BD9A6" },
   ),
   room(
@@ -392,7 +392,7 @@ const gates = [
       [27, 35],
     ],
     "vip",
-    ["pier3", [34, 32], 2.4, "double-door"],
+    ["pier3", [34, 32], 2, "double-door"],
     { doorColor: "#E8B931" },
   ),
 ];

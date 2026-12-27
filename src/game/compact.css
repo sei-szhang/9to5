@@ -312,6 +312,8 @@
     height: min(12rem, 35%);
   }
   .play__hint {
+    /* The middle of the screen: the clock bar it stands over is off center here (SCR-1959). */
+    left: 50%;
     bottom: calc(1.75rem + var(--space-2) + var(--space-1));
     width: max-content;
     max-width: 90%;
@@ -329,7 +331,7 @@
   /* In first person the chat window and the hint keep clear of the joystick. */
   .play:has(.play__joystick) .play__hint {
     left: max(
-      var(--clock-left) + var(--clock-width) / 2,
+      50%,
       112px * var(--ui-joystick, 1) / var(--ui-scale, 1) + 2 * var(--space-2) + 4.5rem
     );
   }

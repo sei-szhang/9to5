@@ -176,6 +176,18 @@ function place(world, room, [dx, dy]) {
 }
 
 /**
+ * Where a room is. A room of a building with several floors says its `level` (1 when left out);
+ * such a world brings its own `blueprint` with the same ids.
+ */
+function spots(world) {
+  const level = (room) => world.floor.rooms.find((r) => r.id === room)?.level ?? 1;
+  return {
+    at: (room) => ({ floorId: `f${level(room)}-floor`, spaceId: `f${level(room)}-${room}` }),
+    door: (room) => `f${level(room)}-door-${room}`,
+  };
+}
+
+/**
  * Writes content/story/<name>/. `world` is what tools/worlds/<name>/world.mjs exports, with its
  * scenarios.
  */
@@ -197,7 +209,8 @@ export function buildWorld(name, world) {
   const { people, scenarios } = world;
   const sids = scenarios.map((s) => s.id);
 
-  write("bp/blueprint.json", blueprint(world));
+  write("bp/blueprint.json", world.blueprint ?? blueprint(world));
+  const spot = spots(world);
 
   // Furnishings: copied and drawn models, then placements.
   const definitions = world.furnishings.map(({ copy, model, ...def }) => {
@@ -222,8 +235,7 @@ export function buildWorld(name, world) {
     ([id, furnishingId, room, at, yawDeg = 0, extra = {}]) => ({
       id,
       furnishingId,
-      floorId: "f1-floor",
-      spaceId: `f1-${room}`,
+      ...spot.at(room),
       yawDeg,
       at: place(world, room, at),
       ...extra,
@@ -249,10 +261,10 @@ export function buildWorld(name, world) {
     proceduralWindows: true,
     doorColors: world.floor.rooms
       .filter((r) => r.door && r.doorColor)
-      .map((r) => ({ connectionId: `f1-door-${r.id}`, color: r.doorColor })),
+      .map((r) => ({ connectionId: spot.door(r.id), color: r.doorColor })),
     roomOverrides: world.floor.rooms
       .filter((r) => r.preset)
-      .map((r) => ({ floorId: "f1-floor", spaceId: `f1-${r.id}`, presetId: r.preset })),
+      .map((r) => ({ ...spot.at(r.id), presetId: r.preset })),
   });
 
   // People, their lines and questions.
@@ -417,6 +429,23 @@ export function buildWorld(name, world) {
         emails.push({ id: emailId, sender, subject, body });
         mail.push({ id: emailId, emailId, at });
       }
+      // The week's choice, made in a talk on one day, for a world whose week has no meeting.
+      const choice = s.choice?.day === day ? s.choice : undefined;
+      if (choice) {
+        if (busy.has(choice.person)) throw new Error(`${s.id} ${day}: the choice needs its person`);
+        meetingPrompts.push({
+          id: choice.id,
+          personId: choice.person,
+          question: choice.question,
+          choices: choice.answers.map(([cid, text]) => ({
+            id: cid,
+            text: `“${text}”`,
+            reward: { reputation: 3, percent: 100 },
+            penalty: { reputation: -1, percent: 0 },
+          })),
+          followUpPoolId: `${choice.person}-follow-up`,
+        });
+      }
       const candidates = [];
       const m = d.meeting;
       if (m) {
@@ -485,7 +514,15 @@ export function buildWorld(name, world) {
         list.push({
           day,
           scenarios: [s.id],
-          ...(busy.has(p.id) ? {} : { offer: { type: "conversation", ep: 2 } }),
+          ...(busy.has(p.id)
+            ? {}
+            : {
+                offer: {
+                  type: "conversation",
+                  ep: 2,
+                  ...(choice?.person === p.id ? { promptId: choice.id } : {}),
+                },
+              }),
         });
       }
     });
@@ -540,12 +577,16 @@ export function buildWorld(name, world) {
     scenarios: Object.fromEntries(rest.map((s) => [s.id, { days: scheduleDays.get(s.id) }])),
   });
 
+  const floorLocks = (s) =>
+    (s.floorLocks ?? []).map((l) => ({ accessible: false, ...l }));
   write("cfg/access.json", {
     ...head("access", "Access"),
     buildingId,
     doors: access.get(first.id),
-    floors: [],
-    scenarios: Object.fromEntries(rest.map((s) => [s.id, { doors: access.get(s.id), floors: [] }])),
+    floors: floorLocks(first),
+    scenarios: Object.fromEntries(
+      rest.map((s) => [s.id, { doors: access.get(s.id), floors: floorLocks(s) }]),
+    ),
   });
 
   // The setup: who stands where, what can be picked up, and the objects with games.
@@ -557,8 +598,7 @@ export function buildWorld(name, world) {
     npcPlacements: people.map((p) => ({
       id: npc(p.id),
       personId: p.id,
-      floorId: "f1-floor",
-      spaceId: `f1-${p.room}`,
+      ...spot.at(p.room),
       at: place(world, p.room, p.at),
       ambientPoolId: `${p.id}-ambient`,
       greets: true,
@@ -569,9 +609,8 @@ export function buildWorld(name, world) {
       .filter((r) => r.door)
       .map((r) => ({
         key: r.id,
-        floorId: "f1-floor",
-        spaceId: `f1-${r.id}`,
-        entranceConnectionId: `f1-door-${r.id}`,
+        ...spot.at(r.id),
+        entranceConnectionId: spot.door(r.id),
       })),
     personBindings: people.map((p) => ({ key: p.id, npcId: npc(p.id) })),
     minigameLogo: true,
@@ -586,7 +625,7 @@ export function buildWorld(name, world) {
       lines: o.lines,
       activity: { type: "minigame", gameType: o.game },
       days: scenarios.flatMap((s) =>
-        DAYS.map((day, n) => ({
+        DAYS.slice(0, world.meta.days ?? DAYS.length).map((day, n) => ({
           day,
           scenarios: [s.id],
           difficulty: s.objectDifficulty[n],
@@ -608,8 +647,7 @@ export function buildWorld(name, world) {
           hint,
           flavor,
           imageId: id,
-          floorId: "f1-floor",
-          spaceId: `f1-${room}`,
+          ...spot.at(room),
           atPct,
         })),
       },
@@ -623,8 +661,7 @@ export function buildWorld(name, world) {
     pictures: world.pictures.map(([id, imageId, room, side, offsetM, widthM, heightM, extra]) => ({
       id,
       imageId,
-      floorId: "f1-floor",
-      spaceId: `f1-${room}`,
+      ...spot.at(room),
       on: "wall",
       side,
       offsetM,
@@ -698,7 +735,7 @@ export function buildWorld(name, world) {
       episode: s.episode,
       ...(i > 0 ? { requires: scenarios[i - 1].id } : {}),
       character: world.characters[0].id,
-      startRoom: { floorId: "f1-floor", spaceId: `f1-${world.startRoom}` },
+      startRoom: spot.at(world.startRoom),
       helpCooldownHours: s.helpCooldownHours,
       difficulty: s.difficulty,
       start: s.start,

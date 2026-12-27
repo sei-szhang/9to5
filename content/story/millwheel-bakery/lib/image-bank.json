@@ -1,0 +1,98 @@
+{
+ "format": "9to5-image-bank",
+ "version": 1,
+ "simplename": "Images",
+ "id": "millwheel-bakery-image-bank",
+ "images": [
+  {
+   "id": "logo-mark",
+   "label": "The mill",
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 220'><path d='M80 190L92 90h56l12 100z' fill='#C9724F' stroke='#4A3426' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><path d='M88 92l32-34 32 34z' fill='#3A4550' stroke='#4A3426' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><path d='M120 80L62 30M120 80L180 34M120 80L66 134M120 80L178 130' fill='none' stroke='#4A3426' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/><rect x='108' y='150' width='24' height='40' fill='#8A5A34' stroke='#4A3426' stroke-width='3' /><circle cx='120' cy='80' r='9' fill='#D8913F'/></svg>"
+  },
+  {
+   "id": "mill-poster",
+   "label": "Valley fair poster",
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 180'><rect x='0' y='0' width='240' height='180' fill='#8A5A34' stroke='none' stroke-width='3' /><rect x='8' y='8' width='224' height='164' fill='#FDF4E0' stroke='none' stroke-width='3' /><rect x='16' y='16' width='208' height='130' fill='#BFDCEB' stroke='none' stroke-width='3' /><g transform='translate(52 4) scale(0.6)'><path d='M80 190L92 90h56l12 100z' fill='#C9724F' stroke='#4A3426' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><path d='M88 92l32-34 32 34z' fill='#3A4550' stroke='#4A3426' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><path d='M120 80L62 30M120 80L180 34M120 80L66 134M120 80L178 130' fill='none' stroke='#4A3426' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/><rect x='108' y='150' width='24' height='40' fill='#8A5A34' stroke='#4A3426' stroke-width='3' /><circle cx='120' cy='80' r='9' fill='#D8913F'/></g><path d='M16 140q60-30 104 0t104 0v6H16z' fill='#6E9A57' stroke='#6E9A57' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><text x='120' y='162' font-family='serif' font-size='16' fill='#4A3426' text-anchor='middle'>Valley Fair, Wednesday</text></svg>"
+  },
+  {
+   "id": "height-chart",
+   "label": "Fair cakes by height",
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 180'><rect x='0' y='0' width='240' height='180' fill='#8A5A34' stroke='none' stroke-width='3' /><rect x='8' y='8' width='224' height='164' fill='#FDF4E0' stroke='none' stroke-width='3' /><rect x='178' y='26' width='34' height='120' fill='#8A5A34' stroke='#4A3426' stroke-width='3' /><circle cx='186' cy='88' r='3' fill='#D8913F'/><rect x='30' y='100' width='28' height='46' fill='#D8913F' stroke='#4A3426' stroke-width='3' /><text x='44' y='158' font-family='serif' font-size='11' fill='#4A3426' text-anchor='middle'>'61</text><rect x='66' y='76' width='28' height='70' fill='#D8913F' stroke='#4A3426' stroke-width='3' /><text x='80' y='158' font-family='serif' font-size='11' fill='#4A3426' text-anchor='middle'>'69</text><rect x='102' y='26' width='28' height='120' fill='#D8913F' stroke='#4A3426' stroke-width='3' /><text x='116' y='158' font-family='serif' font-size='11' fill='#4A3426' text-anchor='middle'>'78</text><rect x='138' y='84' width='28' height='62' fill='#D8913F' stroke='#4A3426' stroke-width='3' /><text x='152' y='158' font-family='serif' font-size='11' fill='#4A3426' text-anchor='middle'>'84</text><path d='M24 26h188' fill='none' stroke='#8E3F5C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><text x='120' y='162' font-family='serif' font-size='16' fill='#4A3426' text-anchor='middle'>Fair cakes, by height</text></svg>"
+  },
+  {
+   "id": "cat-plan",
+   "label": "Where the cat slept",
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 180'><rect x='0' y='0' width='240' height='180' fill='#8A5A34' stroke='none' stroke-width='3' /><rect x='8' y='8' width='224' height='164' fill='#FDF4E0' stroke='none' stroke-width='3' /><path d='M40 90a50 50 0 0 1 100 0a50 50 0 0 1-100 0zM140 50h70v80h-70' fill='none' stroke='#4A3426' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><circle cx='64' cy='74' r='7' fill='#8E3F5C'/><circle cx='112' cy='116' r='7' fill='#8E3F5C'/><circle cx='180' cy='74' r='12' fill='#8E3F5C'/><text x='180' y='108' font-family='serif' font-size='13' fill='#4A3426' text-anchor='middle'>warmest</text><text x='90' y='94' font-family='serif' font-size='13' fill='#4A3426' text-anchor='middle'>flour</text><text x='120' y='162' font-family='serif' font-size='16' fill='#4A3426' text-anchor='middle'>Where Crumpet slept</text></svg>"
+  },
+  {
+   "id": "four-generations",
+   "label": "Four generations and a crock",
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 180'><rect x='0' y='0' width='240' height='180' fill='#8A5A34' stroke='none' stroke-width='3' /><rect x='8' y='8' width='224' height='164' fill='#FDF4E0' stroke='none' stroke-width='3' /><circle cx='44' cy='60' r='13' fill='#E2B58C'/><rect x='28' y='74' width='32' height='50' fill='#8E3F5C' stroke='#4A3426' stroke-width='3' /><rect x='35' y='108' width='18' height='22' fill='#E8DCC0' stroke='#4A3426' stroke-width='3' /><circle cx='92' cy='68' r='13' fill='#E2B58C'/><rect x='76' y='82' width='32' height='46' fill='#3A4550' stroke='#4A3426' stroke-width='3' /><rect x='83' y='108' width='18' height='22' fill='#E8DCC0' stroke='#4A3426' stroke-width='3' /><circle cx='140' cy='76' r='13' fill='#E2B58C'/><rect x='124' y='90' width='32' height='42' fill='#6E9A57' stroke='#4A3426' stroke-width='3' /><rect x='131' y='108' width='18' height='22' fill='#E8DCC0' stroke='#4A3426' stroke-width='3' /><circle cx='188' cy='84' r='13' fill='#E2B58C'/><rect x='172' y='98' width='32' height='38' fill='#D8913F' stroke='#4A3426' stroke-width='3' /><rect x='179' y='108' width='18' height='22' fill='#E8DCC0' stroke='#4A3426' stroke-width='3' /><text x='120' y='162' font-family='serif' font-size='16' fill='#4A3426' text-anchor='middle'>Four of us and the crock</text></svg>"
+  },
+  {
+   "id": "countdown-0",
+   "label": "3 days to the fair",
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 160'><rect x='0' y='0' width='240' height='160' fill='#8A5A34' stroke='none' stroke-width='3' /><rect x='8' y='8' width='224' height='144' fill='#3A4550' stroke='none' stroke-width='3' /><text x='120' y='74' font-family='serif' font-size='24' fill='#FDF4E0' text-anchor='middle'>3 days to the fair</text><text x='120' y='114' font-family='serif' font-size='16' fill='#E9C13B' text-anchor='middle'>ovens: two. orders: many</text></svg>"
+  },
+  {
+   "id": "countdown-1",
+   "label": "2 days to the fair",
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 160'><rect x='0' y='0' width='240' height='160' fill='#8A5A34' stroke='none' stroke-width='3' /><rect x='8' y='8' width='224' height='144' fill='#3A4550' stroke='none' stroke-width='3' /><text x='120' y='74' font-family='serif' font-size='24' fill='#FDF4E0' text-anchor='middle'>2 days to the fair</text><text x='120' y='114' font-family='serif' font-size='16' fill='#E9C13B' text-anchor='middle'>do not ask about the cake</text></svg>"
+  },
+  {
+   "id": "countdown-2",
+   "label": "Fair day",
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 160'><rect x='0' y='0' width='240' height='160' fill='#8A5A34' stroke='none' stroke-width='3' /><rect x='8' y='8' width='224' height='144' fill='#3A4550' stroke='none' stroke-width='3' /><text x='120' y='74' font-family='serif' font-size='24' fill='#FDF4E0' text-anchor='middle'>Fair day</text><text x='120' y='114' font-family='serif' font-size='16' fill='#E9C13B' text-anchor='middle'>up the hill!</text></svg>"
+  },
+  {
+   "id": "goose-portrait",
+   "label": "The goose",
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 180'><rect x='0' y='0' width='240' height='180' fill='#8A5A34' stroke='none' stroke-width='3' /><rect x='8' y='8' width='224' height='164' fill='#FDF4E0' stroke='none' stroke-width='3' /><circle cx='120' cy='80' r='46' fill='#BFDCEB'/><path d='M92 112q8-30 36-24q0-40 22-36q16 8 0 15q-10 6-2 28q-6 24-36 22z' fill='#fff' stroke='#4A3426' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><path d='M160 56l18 5-16 7' fill='#D8913F' stroke='#4A3426' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><circle cx='146' cy='60' r='3' fill='#4A3426'/><text x='120' y='162' font-family='serif' font-size='16' fill='#4A3426' text-anchor='middle'>Admiral, by appointment</text></svg>"
+  },
+  {
+   "id": "oven-rules",
+   "label": "Oven rules",
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 180'><rect x='0' y='0' width='240' height='180' fill='#8A5A34' stroke='none' stroke-width='3' /><rect x='8' y='8' width='224' height='164' fill='#FDF4E0' stroke='none' stroke-width='3' /><text x='120' y='50' font-family='serif' font-size='16' fill='#4A3426' text-anchor='middle'>1. Write it in the log.</text><text x='120' y='78' font-family='serif' font-size='16' fill='#4A3426' text-anchor='middle'>2. Write the time.</text><text x='120' y='106' font-family='serif' font-size='16' fill='#4A3426' text-anchor='middle'>3. No geese.</text><path d='M60 120h120' fill='none' stroke='#8E3F5C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><text x='120' y='162' font-family='serif' font-size='16' fill='#4A3426' text-anchor='middle'>Barnaby's oven rules</text></svg>"
+  },
+  {
+   "id": "idas-pinch",
+   "label": "idas-pinch",
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect x='22' y='14' width='156' height='172' fill='#F4E3BC' stroke='#B89A66' stroke-width='3' transform='rotate(3 100 100)'/><path d='M40 44h120M40 160h120' fill='none' stroke='#C9AC74' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><path d='M70 130q30 26 60 0M84 118l12-40M116 118l-12-40' fill='none' stroke='#4A3426' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><circle cx='100' cy='68' r='5' fill='#8E3F5C'/></svg>"
+  },
+  {
+   "id": "plum-1902",
+   "label": "plum-1902",
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect x='22' y='14' width='156' height='172' fill='#F4E3BC' stroke='#B89A66' stroke-width='3' transform='rotate(3 100 100)'/><path d='M40 44h120M40 160h120' fill='none' stroke='#C9AC74' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='100' cy='108' r='30' fill='#8E3F5C'/><path d='M100 78q6-20 24-22' fill='none' stroke='#4A3426' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><text x='100' y='150' font-family='serif' font-size='20' fill='#4A3426' text-anchor='middle'>1902</text></svg>"
+  },
+  {
+   "id": "goose-clause",
+   "label": "goose-clause",
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect x='22' y='14' width='156' height='172' fill='#F4E3BC' stroke='#B89A66' stroke-width='3' transform='rotate(3 100 100)'/><path d='M40 44h120M40 160h120' fill='none' stroke='#C9AC74' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><path d='M62 130q10-36 50-28q4-44 24-40q18 6 2 16q-10 8-4 34q-6 30-42 28z' fill='#fff' stroke='#4A3426' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><path d='M140 70l16 4-14 7' fill='#D8913F' stroke='#4A3426' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+  },
+  {
+   "id": "left-whisk",
+   "label": "left-whisk",
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect x='22' y='14' width='156' height='172' fill='#F4E3BC' stroke='#B89A66' stroke-width='3' transform='rotate(3 100 100)'/><path d='M40 44h120M40 160h120' fill='none' stroke='#C9AC74' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><path d='M100 150v-46M100 104q-34-20-20-50q22 4 20 50q-2-46 20-50q14 30-20 50' fill='none' stroke='#4A3426' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+  },
+  {
+   "id": "winter-loaf",
+   "label": "winter-loaf",
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect x='22' y='14' width='156' height='172' fill='#F4E3BC' stroke='#B89A66' stroke-width='3' transform='rotate(3 100 100)'/><path d='M40 44h120M40 160h120' fill='none' stroke='#C9AC74' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><path d='M52 132q4-52 48-52t48 52z' fill='#D8913F' stroke='#4A3426' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><path d='M78 98l10 16M100 92l8 18M120 98l6 16' fill='none' stroke='#4A3426' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><text x='100' y='66' font-family='serif' font-size='26' fill='#4A3426' text-anchor='middle'>❄</text></svg>"
+  },
+  {
+   "id": "burnt-one",
+   "label": "burnt-one",
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect x='22' y='14' width='156' height='172' fill='#F4E3BC' stroke='#B89A66' stroke-width='3' transform='rotate(3 100 100)'/><path d='M40 44h120M40 160h120' fill='none' stroke='#C9AC74' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><path d='M56 134q6-46 44-46t44 46z' fill='#3b2a20' stroke='#4A3426' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><path d='M82 78q-10-14 0-26M112 76q10-14 0-28' fill='none' stroke='#888' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+  },
+  {
+   "id": "secret-zest",
+   "label": "secret-zest",
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect x='22' y='14' width='156' height='172' fill='#F4E3BC' stroke='#B89A66' stroke-width='3' transform='rotate(3 100 100)'/><path d='M40 44h120M40 160h120' fill='none' stroke='#C9AC74' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='100' cy='106' r='30' fill='#E9C13B'/><path d='M70 106h60M100 76v60M79 85l42 42M121 85l-42 42' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+  },
+  {
+   "id": "last-page",
+   "label": "last-page",
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect x='22' y='14' width='156' height='172' fill='#F4E3BC' stroke='#B89A66' stroke-width='3' transform='rotate(3 100 100)'/><path d='M40 44h120M40 160h120' fill='none' stroke='#C9AC74' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><rect x='62' y='58' width='76' height='96' fill='#FDF4E0' stroke='#4A3426' stroke-width='3' /><path d='M74 80h52M74 96h52M74 112h30' fill='none' stroke='#4A3426' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><path d='M116 154l22-22v22z' fill='#C9AC74' stroke='#4A3426' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+  }
+ ]
+}

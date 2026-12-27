@@ -1,0 +1,285 @@
+{
+ "format": "9to5-schedule-bank",
+ "version": 1,
+ "simplename": "Events",
+ "id": "millwheel-bakery-schedule-bank",
+ "emails": [
+  {
+   "id": "mail-a-meet-hettie",
+   "sender": "Mabel Thistle",
+   "subject": "Welcome to the mill",
+   "body": "You are the new apprentice, so the first job is manners. Hettie is at the counter. Say good morning before Hettie says it for you."
+  },
+  {
+   "id": "mail-a-flour",
+   "sender": "Mabel Thistle",
+   "subject": "Flour, please",
+   "body": "The pantry is off the hall. Bring one sack up to the mixing room. Lift with your knees and not your pride."
+  },
+  {
+   "id": "mail-a-rules",
+   "sender": "Mabel Thistle",
+   "subject": "Three rules for a first loaf",
+   "body": "One: flour before water. Two: salt never touches the starter. Three: the first loaf goes to whoever is hungriest.\n\nKnow them before you knead. I will know if you have not."
+  },
+  {
+   "id": "mail-a-likes",
+   "sender": "Hettie Bramble",
+   "subject": "Who likes what",
+   "body": "Mabel likes the book read. Osric likes exact weights. Pim likes being gone. I like knowing who has had breakfast. Barnaby likes the oven log, Lark likes height and Fennel likes berries."
+  },
+  {
+   "id": "mail-a-tin",
+   "sender": "Mabel Thistle",
+   "subject": "The deep tin",
+   "body": "The 1978 tin is on the cellar shelf, the one by the far wall. It is dented. That dent has a history. Bring it up."
+  },
+  {
+   "id": "mail-a-read-around",
+   "sender": "Mabel Thistle",
+   "subject": "Under the stain",
+   "body": "You have the glass now, or you do not. Either way, read around it. The words next to a stain usually give it away."
+  },
+  {
+   "id": "mail-a-sails",
+   "sender": "Osric Vane",
+   "subject": "Ropes",
+   "body": "Someone tied the sail ropes in the dark. Set them straight when you can."
+  },
+  {
+   "id": "mail-a-sign",
+   "sender": "Hettie Bramble",
+   "subject": "Our stall",
+   "body": "The sign says CAKE in faded letters. Fetch me the red paint from the shed."
+  },
+  {
+   "id": "fair-week-tue-news-0",
+   "sender": "Mabel Thistle",
+   "subject": "The 1978 page",
+   "body": "Here is what I can read round the stain, in Gran Ida's hand:\n\n“Layers in the big oven. Hazel dowels, never metal. Put the top on where it will stand, not before. Do not let Pim drive it.”"
+  },
+  {
+   "id": "mail-a-cake-up",
+   "sender": "Mabel Thistle",
+   "subject": "Up it goes",
+   "body": "The top goes on in the loft, where the cake will stand. Take it from the icing room to Osric. Do not hurry and do not talk."
+  },
+  {
+   "id": "mail-a-ride",
+   "sender": "Pim Hollow",
+   "subject": "Cart at the gate",
+   "body": "I am not driving it, I am told. I am pushing. Come and walk the hill with me."
+  },
+  {
+   "id": "mail-a-sweep",
+   "sender": "Osric Vane",
+   "subject": "Leaves",
+   "body": "There are leaves in my loft. Fennel knows about it. Please settle it."
+  },
+  {
+   "id": "mail-a-restore",
+   "sender": "Mabel Thistle",
+   "subject": "A clean copy",
+   "body": "Come to me when you have a minute. The page wants writing out again."
+  },
+  {
+   "id": "mail-b-crock",
+   "sender": "Mabel Thistle",
+   "subject": "THE CROCK",
+   "body": "It is empty. A hundred years, and empty. I cannot talk about it yet. Hettie found it. Ask Hettie."
+  },
+  {
+   "id": "mail-b-last-night",
+   "sender": "Hettie Bramble",
+   "subject": "Last night, as I heard it",
+   "body": "Lark went home at eight. At nine Mabel said, “That crock feels cold to me.” At ten Barnaby banked the fire and said goodnight to it. That is all I heard, and I hear most things."
+  },
+  {
+   "id": "mail-b-prints",
+   "sender": "Hettie Bramble",
+   "subject": "Prints!",
+   "body": "Floury prints run down the hall and out to the yard. Go and see what is at the end."
+  },
+  {
+   "id": "mail-b-night-buns",
+   "sender": "Barnaby Coil",
+   "subject": "Buns at dawn",
+   "body": "Yeast buns tonight, since we have no starter. Watch the peel."
+  },
+  {
+   "id": "mail-b-lockup",
+   "sender": "Barnaby Coil",
+   "subject": "Lock-up",
+   "body": "Count the till. Shut the windows. Bank the fire. Cover the dough. Latch the front door. Then, last of all, the yard gate."
+  },
+  {
+   "id": "mail-b-miller",
+   "sender": "Hettie Bramble",
+   "subject": "Suspect one",
+   "body": "Osric works late when there is wind. Go up and ask him. Gently."
+  },
+  {
+   "id": "mail-b-ribbon",
+   "sender": "Hettie Bramble",
+   "subject": "A clue",
+   "body": "Osric says there is a blue ribbon by the far shelf in the cellar. Bring it to me."
+  },
+  {
+   "id": "mail-b-whose",
+   "sender": "Hettie Bramble",
+   "subject": "Late orders",
+   "body": "Some slips came in late. Match them up and we will know who was about."
+  },
+  {
+   "id": "mail-b-match",
+   "sender": "Fennel Ashdown",
+   "subject": "Two kinds",
+   "body": "There are two kinds of print out there. Think about feet."
+  },
+  {
+   "id": "mail-b-split",
+   "sender": "Lark Fennimore",
+   "subject": "Two of them",
+   "body": "When it comes home we split it. Work out the weights now."
+  },
+  {
+   "id": "mail-b-ash",
+   "sender": "Barnaby Coil",
+   "subject": "Ash",
+   "body": "Ash on the floor shows prints. Ash on the floor is also a mess. Brush, please."
+  },
+  {
+   "id": "runaway-starter-tue-news-0",
+   "sender": "Barnaby Coil",
+   "subject": "From the oven log",
+   "body": "Monday night, copied exactly:\n\n22:00 fire banked.\n22:40 cellar 4 degrees. Very cold.\n22:55 M. passed in slippers with something under their shawl. Went upstairs.\n23:10 goose."
+  },
+  {
+   "id": "mail-b-open",
+   "sender": "Hettie Bramble",
+   "subject": "Somewhere warm",
+   "body": "Cold cellar, slippers going up. Where is it warm? Get the key from the office and take Mabel with you."
+  },
+  {
+   "id": "mail-b-loaf",
+   "sender": "Barnaby Coil",
+   "subject": "Real bread",
+   "body": "It has risen. Bake it. Do not look away from it once."
+  },
+  {
+   "id": "mail-b-tell",
+   "sender": "Mabel Thistle",
+   "subject": "Word will get out",
+   "body": "Go and see Hettie before the village makes up its own story."
+  },
+  {
+   "id": "mail-b-apology",
+   "sender": "Fennel Ashdown",
+   "subject": "Admiral is hurt",
+   "body": "You all looked at the goose. The goose noticed. Ice something."
+  },
+  {
+   "id": "mail-b-share",
+   "sender": "Osric Vane",
+   "subject": "A share",
+   "body": "If there is to be a second crock, I would like a third one. Come and discuss."
+  },
+  {
+   "id": "mail-b-write-up",
+   "sender": "Barnaby Coil",
+   "subject": "The page",
+   "body": "Write it up and check it. A log with mistakes is a rumor."
+  },
+  {
+   "id": "mail-c-mail",
+   "sender": "Hettie Bramble",
+   "subject": "So much mail",
+   "body": "Every aunt in the valley has written. Sort it before it sorts us."
+  },
+  {
+   "id": "mail-c-tray",
+   "sender": "Mabel Thistle",
+   "subject": "Tasting",
+   "body": "The couples taste today. Bring me the tray from the nook."
+  },
+  {
+   "id": "mail-c-ribbons",
+   "sender": "Lark Fennimore",
+   "subject": "Ribbons!",
+   "body": "Three colors, one for each couple, and they are on the cart. Please."
+  },
+  {
+   "id": "mail-c-calm",
+   "sender": "Hettie Bramble",
+   "subject": "Lark",
+   "body": "Lark is talking to the icing. Go and be a person at Lark."
+  },
+  {
+   "id": "three-weddings-mon-news-0",
+   "sender": "Hettie Bramble",
+   "subject": "The three couples",
+   "body": "So you have them straight:\n\nIvy and Tom Hollis want ginger, three tiers, the tall one.\nNell and Rafe Marsh want lemon.\nSol and June Fairley want honey. June must not have nuts, not a crumb.\n\nThe Marshes and the Fairleys are not speaking. It is about a hedge."
+  },
+  {
+   "id": "mail-c-board",
+   "sender": "Hettie Bramble",
+   "subject": "My slips",
+   "body": "The strings on the slip board are crossed. I cannot find a single couple."
+  },
+  {
+   "id": "mail-c-said",
+   "sender": "Mabel Thistle",
+   "subject": "Wishes",
+   "body": "They all told you things. Match them before you ice the wrong one."
+  },
+  {
+   "id": "mail-c-pie",
+   "sender": "Hettie Bramble",
+   "subject": "A pie",
+   "body": "Nobody can be cross with a mouthful. Bake one for both sides of the hedge."
+  },
+  {
+   "id": "mail-c-cool",
+   "sender": "Lark Fennimore",
+   "subject": "Warm!",
+   "body": "My buttercream is sliding. Cold butter, from the cellar, now."
+  },
+  {
+   "id": "mail-c-gifts",
+   "sender": "Fennel Ashdown",
+   "subject": "Parcels",
+   "body": "Six parcels in the yard, no labels. Admiral has had one."
+  },
+  {
+   "id": "three-weddings-tue-news-0",
+   "sender": "Hettie Bramble",
+   "subject": "About the seating",
+   "body": "Word from the mothers: Nell Marsh's mother will not sit with their back to the barn. Sol Fairley's uncle will not sit near anyone called Marsh. The Hollises will sit anywhere if there is ginger."
+  },
+  {
+   "id": "mail-c-tall",
+   "sender": "Hettie Bramble",
+   "subject": "The tall one",
+   "body": "It is in the loft and it is time. Bring it down to me. Both hands."
+  },
+  {
+   "id": "mail-c-toast",
+   "sender": "Mabel Thistle",
+   "subject": "You will be asked to speak",
+   "body": "The head baker gives the toast. Names with the right cakes, and be short."
+  },
+  {
+   "id": "mail-c-buns",
+   "sender": "Pim Hollow",
+   "subject": "Early birds",
+   "body": "Half the valley is on the green already. Buns, quick."
+  },
+  {
+   "id": "mail-c-save",
+   "sender": "Lark Fennimore",
+   "subject": "A CRACK",
+   "body": "There is a crack. Small. Enormous. Ask Barnaby for the oven."
+  }
+ ],
+ "meetings": []
+}

@@ -1,0 +1,86 @@
+{
+ "format": "9to5-decoration-bank",
+ "version": 2,
+ "simplename": "Decor",
+ "id": "millwheel-bakery-decoration-bank",
+ "presets": [
+  {
+   "id": "shop",
+   "label": "Shop: honey boards",
+   "floorColor": "#B9844F",
+   "wallColor": "#FBEBC8"
+  },
+  {
+   "id": "hall",
+   "label": "Hall: floury boards",
+   "floorColor": "#C9A97A",
+   "wallColor": "#F6F0DF"
+  },
+  {
+   "id": "stone",
+   "label": "Cellar: cool stone",
+   "floorColor": "#8C8A86",
+   "wallColor": "#D9E2E0"
+  },
+  {
+   "id": "pantry",
+   "label": "Pantry: sackcloth",
+   "floorColor": "#A98A63",
+   "wallColor": "#EBDDBA"
+  },
+  {
+   "id": "brick",
+   "label": "Oven shed: brick",
+   "floorColor": "#A4553C",
+   "wallColor": "#F2D6B8"
+  },
+  {
+   "id": "yard",
+   "label": "Yard: cobbles",
+   "floorColor": "#97A27C",
+   "wallColor": "#D7E6C4"
+  },
+  {
+   "id": "cream",
+   "label": "Mixing: cream",
+   "floorColor": "#B9966A",
+   "wallColor": "#FFF4DA"
+  },
+  {
+   "id": "rose",
+   "label": "Icing: rose",
+   "floorColor": "#B98A7A",
+   "wallColor": "#F8DCE2"
+  },
+  {
+   "id": "warm",
+   "label": "Proving: toast",
+   "floorColor": "#9C6B45",
+   "wallColor": "#F6D9A8"
+  },
+  {
+   "id": "sage",
+   "label": "Office: sage",
+   "floorColor": "#8F7A58",
+   "wallColor": "#DCE8D2"
+  },
+  {
+   "id": "butter",
+   "label": "Tasting: butter",
+   "floorColor": "#B07D4F",
+   "wallColor": "#FCE9A8"
+  },
+  {
+   "id": "loft",
+   "label": "Loft: bare oak",
+   "floorColor": "#8F6440",
+   "wallColor": "#E9D6B4"
+  },
+  {
+   "id": "sky",
+   "label": "Gallery: open sky",
+   "floorColor": "#A8855C",
+   "wallColor": "#CDE6F2"
+  }
+ ]
+}

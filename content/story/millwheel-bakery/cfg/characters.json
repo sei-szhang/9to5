@@ -1,0 +1,205 @@
+{
+ "format": "9to5-characters",
+ "version": 2,
+ "simplename": "Characters",
+ "id": "millwheel-bakery-characters",
+ "characters": [
+  {
+   "id": "robin",
+   "firstName": "Robin",
+   "lastName": "Vale",
+   "person": {
+    "height": "short",
+    "size": "medium",
+    "skinColor": "#f1c9a5",
+    "top": "long-shirt",
+    "clothingColor": "#4F8F4A",
+    "bottom": "pants",
+    "bottomColor": "#5a4632",
+    "hair": true,
+    "hairColor": "#c2591f",
+    "gender": "neutral"
+   },
+   "thoughts": {
+    "break": [
+     "I shall sit on a flour sack.",
+     "One bun, then back."
+    ]
+   }
+  },
+  {
+   "id": "tamsin",
+   "firstName": "Tamsin",
+   "lastName": "Brook",
+   "person": {
+    "height": "tall",
+    "size": "medium",
+    "skinColor": "#c68642",
+    "top": "long-shirt",
+    "clothingColor": "#D4A017",
+    "bottom": "pants",
+    "bottomColor": "#3a3f4a",
+    "hair": true,
+    "hairColor": "#14100e",
+    "gender": "female",
+    "voice": "game-hello-flat-f"
+   },
+   "adjust": {
+    "social": {
+     "skill": 10,
+     "vibe": -5
+    }
+   },
+   "thoughts": {
+    "break": [
+     "Note the time. Five minutes.",
+     "A clear head bakes better."
+    ]
+   }
+  },
+  {
+   "id": "jory",
+   "firstName": "Jory",
+   "lastName": "Penn",
+   "person": {
+    "height": "medium",
+    "size": "large",
+    "skinColor": "#e0ac69",
+    "top": "t-shirt",
+    "clothingColor": "#3F6EA8",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": false,
+    "gender": "male",
+    "voice": "game-hello-cheery-m"
+   },
+   "adjust": {
+    "social": {
+     "vibe": 10,
+     "skill": -5
+    }
+   },
+   "thoughts": {
+    "break": [
+     "Tea first. Then everyone.",
+     "Back with a biscuit."
+    ]
+   }
+  },
+  {
+   "id": "wren",
+   "firstName": "Wren",
+   "lastName": "Ashby",
+   "person": {
+    "height": "medium",
+    "size": "medium",
+    "skinColor": "#f6dcc5",
+    "top": "dress",
+    "clothingColor": "#B23A48",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": true,
+    "hairColor": "#efe3bd",
+    "gender": "female",
+    "voice": "game-hello-surprise-f"
+   },
+   "adjust": {
+    "reputation": 5,
+    "social": {
+     "rules": -10
+    }
+   },
+   "thoughts": {
+    "break": [
+     "Rules say no breaks. Rules are wrong.",
+     "A turn round the yard."
+    ]
+   }
+  }
+ ],
+ "thoughts": {
+  "break": [
+   "The oven can manage without me.",
+   "Back after a breath of flour-free air."
+  ],
+  "reputation": {
+   "0": [
+    "Even the goose has stopped taking my side."
+   ],
+   "25": [
+    "Barnaby checks everything I touch."
+   ],
+   "40": [
+    "New apron. Stiff strings.",
+    "They are still learning my name, {first}."
+   ],
+   "60": [
+    "Hettie saves me the end of the loaf.",
+    "Mabel let me fold without watching."
+   ],
+   "75": [
+    "They ask where the flour is. I know!"
+   ],
+   "100": [
+    "Somebody wrote my name in the margin."
+   ]
+  },
+  "skill": {
+   "10": [
+    "I can tell dough by feel now.",
+    "That loaf sang when I tapped it."
+   ],
+   "25": [
+    "I weighed it right the first time."
+   ],
+   "50": [
+    "Barnaby asked my opinion. On the ovens."
+   ],
+   "-50": [
+    "Is that salt or sugar? Both?"
+   ]
+  },
+  "vibe": {
+   "10": [
+    "Someone made me tea without asking."
+   ],
+   "25": [
+    "The shop says hello first."
+   ],
+   "50": [
+    "I have been invited to three fairs."
+   ],
+   "-50": [
+    "The kettle goes off when I come in."
+   ]
+  },
+  "power": {
+   "10": [
+    "I said “now” and they did."
+   ],
+   "25": [
+    "The cart waits for my word."
+   ],
+   "50": [
+    "I run the morning. Nobody minds."
+   ],
+   "-50": [
+    "Pim left without me. Twice."
+   ]
+  },
+  "rules": {
+   "10": [
+    "Time, temperature, initials."
+   ],
+   "25": [
+    "Barnaby nodded at my entry."
+   ],
+   "50": [
+    "My margin notes are very neat."
+   ],
+   "-50": [
+    "I have lost the oven log. Under a pie?"
+   ]
+  }
+ }
+}

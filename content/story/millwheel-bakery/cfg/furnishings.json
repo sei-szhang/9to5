@@ -1,0 +1,428 @@
+{
+ "format": "9to5-furnishing-layout",
+ "version": 2,
+ "simplename": "Furnishings",
+ "id": "millwheel-bakery-furnishing-layout",
+ "buildingId": "fb-millwheel",
+ "placements": [
+  {
+   "id": "order-board",
+   "furnishingId": "order-board",
+   "floorId": "f1-floor",
+   "spaceId": "f1-shop",
+   "yawDeg": 0,
+   "at": [
+    12.9,
+    1.2
+   ],
+   "canStart": true
+  },
+  {
+   "id": "counter",
+   "furnishingId": "counter",
+   "floorId": "f1-floor",
+   "spaceId": "f1-shop",
+   "yawDeg": 180,
+   "at": [
+    3.1,
+    4.5
+   ]
+  },
+  {
+   "id": "shop-bench",
+   "furnishingId": "bench",
+   "floorId": "f1-floor",
+   "spaceId": "f1-shop",
+   "yawDeg": 90,
+   "at": [
+    14.05,
+    4.4
+   ]
+  },
+  {
+   "id": "shop-planter",
+   "furnishingId": "planter",
+   "floorId": "f1-floor",
+   "spaceId": "f1-shop",
+   "yawDeg": 0,
+   "at": [
+    7.3,
+    1
+   ]
+  },
+  {
+   "id": "flour-sacks",
+   "furnishingId": "sacks",
+   "floorId": "f1-floor",
+   "spaceId": "f1-pantry",
+   "yawDeg": 180,
+   "at": [
+    5.1,
+    13.15
+   ]
+  },
+  {
+   "id": "pantry-shelf",
+   "furnishingId": "goods-shelf",
+   "floorId": "f1-floor",
+   "spaceId": "f1-pantry",
+   "yawDeg": 180,
+   "at": [
+    7.9,
+    14.1
+   ]
+  },
+  {
+   "id": "cellar-crocks",
+   "furnishingId": "crock-shelf",
+   "floorId": "f1-floor",
+   "spaceId": "f1-cellar",
+   "yawDeg": 180,
+   "at": [
+    12,
+    14.1
+   ]
+  },
+  {
+   "id": "cellar-shelf",
+   "furnishingId": "crock-shelf",
+   "floorId": "f1-floor",
+   "spaceId": "f1-cellar",
+   "yawDeg": 90,
+   "at": [
+    14.1,
+    11.6
+   ]
+  },
+  {
+   "id": "oven-one",
+   "furnishingId": "oven",
+   "floorId": "f1-floor",
+   "spaceId": "f1-shed",
+   "yawDeg": 0,
+   "at": [
+    17.4,
+    1.45
+   ]
+  },
+  {
+   "id": "oven-two",
+   "furnishingId": "oven",
+   "floorId": "f1-floor",
+   "spaceId": "f1-shed",
+   "yawDeg": 0,
+   "at": [
+    20.4,
+    1.45
+   ]
+  },
+  {
+   "id": "big-berta",
+   "furnishingId": "peel",
+   "floorId": "f1-floor",
+   "spaceId": "f1-shed",
+   "yawDeg": 90,
+   "at": [
+    22.1,
+    4.6
+   ]
+  },
+  {
+   "id": "shed-shelf",
+   "furnishingId": "goods-shelf",
+   "floorId": "f1-floor",
+   "spaceId": "f1-shed",
+   "yawDeg": 0,
+   "at": [
+    15.35,
+    0.85
+   ]
+  },
+  {
+   "id": "shed-bench",
+   "furnishingId": "workbench",
+   "floorId": "f1-floor",
+   "spaceId": "f1-shed",
+   "yawDeg": 180,
+   "at": [
+    21.2,
+    8.6
+   ]
+  },
+  {
+   "id": "round-board",
+   "furnishingId": "chalkboard",
+   "floorId": "f1-floor",
+   "spaceId": "f1-yard",
+   "yawDeg": 0,
+   "at": [
+    16.1,
+    9.75
+   ]
+  },
+  {
+   "id": "yard-cart",
+   "furnishingId": "cart",
+   "floorId": "f1-floor",
+   "spaceId": "f1-yard",
+   "yawDeg": 180,
+   "at": [
+    20.9,
+    13.7
+   ]
+  },
+  {
+   "id": "yard-crates",
+   "furnishingId": "crates",
+   "floorId": "f1-floor",
+   "spaceId": "f1-yard",
+   "yawDeg": 270,
+   "at": [
+    15.3,
+    13.8
+   ]
+  },
+  {
+   "id": "goose",
+   "furnishingId": "goose",
+   "floorId": "f1-floor",
+   "spaceId": "f1-yard",
+   "yawDeg": 300,
+   "at": [
+    18.6,
+    12.4
+   ]
+  },
+  {
+   "id": "yard-planter",
+   "furnishingId": "planter",
+   "floorId": "f1-floor",
+   "spaceId": "f1-yard",
+   "yawDeg": 90,
+   "at": [
+    22.1,
+    10.9
+   ]
+  },
+  {
+   "id": "spiral-one",
+   "furnishingId": "spiral",
+   "floorId": "f2-floor",
+   "spaceId": "f2-landing",
+   "yawDeg": 0,
+   "at": [
+    7.5,
+    7.5
+   ]
+  },
+  {
+   "id": "mixing-table",
+   "furnishingId": "mixing-table",
+   "floorId": "f2-floor",
+   "spaceId": "f2-mixing",
+   "yawDeg": 0,
+   "at": [
+    11.2,
+    4.5
+   ]
+  },
+  {
+   "id": "recipe-shelf",
+   "furnishingId": "bookcase",
+   "floorId": "f2-floor",
+   "spaceId": "f2-mixing",
+   "yawDeg": 90,
+   "at": [
+    13.7,
+    6.41
+   ]
+  },
+  {
+   "id": "mixing-plant",
+   "furnishingId": "plant",
+   "floorId": "f2-floor",
+   "spaceId": "f2-mixing",
+   "yawDeg": 0,
+   "at": [
+    8.81,
+    1.34
+   ]
+  },
+  {
+   "id": "icing-stand",
+   "furnishingId": "cake-stand",
+   "floorId": "f2-floor",
+   "spaceId": "f2-icing",
+   "yawDeg": 0,
+   "at": [
+    11.1,
+    11.1
+   ]
+  },
+  {
+   "id": "icing-shelf",
+   "furnishingId": "goods-shelf",
+   "floorId": "f2-floor",
+   "spaceId": "f2-icing",
+   "yawDeg": 180,
+   "at": [
+    10.41,
+    12.97
+   ]
+  },
+  {
+   "id": "proof-rack",
+   "furnishingId": "proof-rack",
+   "floorId": "f2-floor",
+   "spaceId": "f2-proving",
+   "yawDeg": 180,
+   "at": [
+    5.9,
+    13.49
+   ]
+  },
+  {
+   "id": "order-spike",
+   "furnishingId": "order-spike",
+   "floorId": "f2-floor",
+   "spaceId": "f2-office",
+   "yawDeg": 270,
+   "at": [
+    2.41,
+    7.86
+   ]
+  },
+  {
+   "id": "office-shelf",
+   "furnishingId": "goods-shelf",
+   "floorId": "f2-floor",
+   "spaceId": "f2-office",
+   "yawDeg": 270,
+   "at": [
+    2.61,
+    10.8
+   ]
+  },
+  {
+   "id": "tasting-table",
+   "furnishingId": "desk",
+   "floorId": "f2-floor",
+   "spaceId": "f2-tasting",
+   "yawDeg": 0,
+   "at": [
+    4.69,
+    3.49
+   ]
+  },
+  {
+   "id": "tasting-chair-1",
+   "furnishingId": "chair",
+   "floorId": "f2-floor",
+   "spaceId": "f2-tasting",
+   "yawDeg": 0,
+   "at": [
+    4.17,
+    2.75
+   ]
+  },
+  {
+   "id": "tasting-chair-2",
+   "furnishingId": "chair",
+   "floorId": "f2-floor",
+   "spaceId": "f2-tasting",
+   "yawDeg": 180,
+   "at": [
+    5.21,
+    4.22
+   ]
+  },
+  {
+   "id": "tasting-cabinet",
+   "furnishingId": "cabinet",
+   "floorId": "f2-floor",
+   "spaceId": "f2-tasting",
+   "yawDeg": 270,
+   "at": [
+    2.38,
+    4.18
+   ]
+  },
+  {
+   "id": "spiral-top",
+   "furnishingId": "spiral",
+   "floorId": "f3-floor",
+   "spaceId": "f3-loft",
+   "yawDeg": 0,
+   "at": [
+    7.5,
+    7.5
+   ]
+  },
+  {
+   "id": "millstones",
+   "furnishingId": "millstone",
+   "floorId": "f3-floor",
+   "spaceId": "f3-loft",
+   "yawDeg": 0,
+   "at": [
+    3.6,
+    7.5
+   ]
+  },
+  {
+   "id": "old-scales",
+   "furnishingId": "scales",
+   "floorId": "f3-floor",
+   "spaceId": "f3-loft",
+   "yawDeg": 90,
+   "at": [
+    11.6,
+    7.5
+   ]
+  },
+  {
+   "id": "fair-stand",
+   "furnishingId": "cake-stand",
+   "floorId": "f3-floor",
+   "spaceId": "f3-loft",
+   "yawDeg": 0,
+   "at": [
+    7.5,
+    1.6
+   ]
+  },
+  {
+   "id": "loft-shelf",
+   "furnishingId": "goods-shelf",
+   "floorId": "f3-floor",
+   "spaceId": "f3-loft",
+   "yawDeg": 180,
+   "at": [
+    10.1,
+    11.1
+   ]
+  },
+  {
+   "id": "gallery-bench",
+   "furnishingId": "bench",
+   "floorId": "f3-floor",
+   "spaceId": "f3-gallery",
+   "yawDeg": 90,
+   "at": [
+    14.25,
+    7.5
+   ]
+  },
+  {
+   "id": "gallery-planter",
+   "furnishingId": "planter",
+   "floorId": "f3-floor",
+   "spaceId": "f3-gallery",
+   "yawDeg": 270,
+   "at": [
+    0.75,
+    7.5
+   ]
+  }
+ ]
+}

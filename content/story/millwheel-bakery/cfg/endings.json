@@ -1,0 +1,319 @@
+{
+ "format": "9to5-endings",
+ "version": 1,
+ "simplename": "Endings",
+ "id": "millwheel-bakery-endings",
+ "headlines": [
+  {
+   "id": "a-height",
+   "scenarios": [
+    "fair-week"
+   ],
+   "title": "The Door Was Not Tall Enough",
+   "text": "It went out through the loft hatch on two ropes and a prayer. The valley still talks about the look on the judge's face.",
+   "epMultiplier": 1,
+   "ppMultiplier": 1.2,
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "a-finish",
+     "choiceId": "height"
+    }
+   ]
+  },
+  {
+   "id": "a-old",
+   "scenarios": [
+    "fair-week"
+   ],
+   "title": "Gran Ida Would Approve",
+   "text": "Made as the margin said, to the pinch. Old Mr. Crabbe tasted it and could not speak for a while.",
+   "epMultiplier": 1.2,
+   "ppMultiplier": 1,
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "a-finish",
+     "choiceId": "old-way"
+    }
+   ]
+  },
+  {
+   "id": "a-good",
+   "scenarios": [
+    "fair-week"
+   ],
+   "title": "A Very Good Cake",
+   "text": "Not the tallest and not the oldest. Every crumb was gone by four.",
+   "epMultiplier": 1,
+   "ppMultiplier": 1
+  },
+  {
+   "id": "b-goose",
+   "scenarios": [
+    "runaway-starter"
+   ],
+   "title": "The Goose Did It",
+   "text": "The village believes every word. Admiral has been banned from the shop twice since and has been in both times.",
+   "epMultiplier": 1,
+   "ppMultiplier": 1.2,
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "b-village",
+     "choiceId": "goose"
+    }
+   ]
+  },
+  {
+   "id": "b-truth",
+   "scenarios": [
+    "runaway-starter"
+   ],
+   "title": "It Was Only Warm Up There",
+   "text": "Mabel laughed until they had to sit down. A thermometer now hangs in the cellar.",
+   "epMultiplier": 1.2,
+   "ppMultiplier": 1,
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "b-village",
+     "choiceId": "truth"
+    }
+   ]
+  },
+  {
+   "id": "b-quiet",
+   "scenarios": [
+    "runaway-starter"
+   ],
+   "title": "Nobody Asks About Sourdough",
+   "text": "The bread is back and tastes the same. Questions stopped at about the second bite.",
+   "epMultiplier": 1,
+   "ppMultiplier": 1
+  },
+  {
+   "id": "c-together",
+   "scenarios": [
+    "three-weddings"
+   ],
+   "title": "One Table for Everyone",
+   "text": "It began stiffly and ended with a Marsh asleep on a Fairley. Somebody is already talking about a fourth wedding.",
+   "epMultiplier": 1.3,
+   "ppMultiplier": 1,
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "c-seating",
+     "choiceId": "together"
+    }
+   ]
+  },
+  {
+   "id": "c-apart",
+   "scenarios": [
+    "three-weddings"
+   ],
+   "title": "Three Perfect Cakes",
+   "text": "Three tables, three cakes, not one crack and not one word across the grass. The photographs are superb.",
+   "epMultiplier": 1,
+   "ppMultiplier": 1.3,
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "c-seating",
+     "choiceId": "apart"
+    }
+   ]
+  },
+  {
+   "id": "c-none",
+   "scenarios": [
+    "three-weddings"
+   ],
+   "title": "Nobody Fainted",
+   "text": "The chairs went where the chairs went. All three couples are married, which was the point.",
+   "epMultiplier": 1,
+   "ppMultiplier": 1
+  }
+ ],
+ "lines": [
+  {
+   "id": "line-stained-page",
+   "scenarios": [
+    "fair-week"
+   ],
+   "text": "The page is copied out fair, stain and all. Mabel added a line and dated it.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "stained-page"
+    }
+   ]
+  },
+  {
+   "id": "line-mill-turns",
+   "scenarios": [
+    "fair-week"
+   ],
+   "text": "The sails ran all fair week without a squeak. Osric pretends not to be delighted.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "mill-turns"
+    }
+   ]
+  },
+  {
+   "id": "line-fair-stall",
+   "scenarios": [
+    "fair-week"
+   ],
+   "text": "The stall sold out by three and the sign is still up in the shop window.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "fair-stall"
+    }
+   ]
+  },
+  {
+   "id": "fair-week-high",
+   "scenarios": [
+    "fair-week"
+   ],
+   "text": "Hettie has put your name on a peg by the aprons.",
+   "when": [
+    {
+     "kind": "reputation",
+     "min": 70
+    }
+   ]
+  },
+  {
+   "id": "fair-week-last",
+   "scenarios": [
+    "fair-week"
+   ],
+   "text": "Flour on your nose on Monday, a cake down the hill on Wednesday."
+  },
+  {
+   "id": "line-footprints",
+   "scenarios": [
+    "runaway-starter"
+   ],
+   "text": "The prints were one slipper and two webbed feet. Fennel framed a tracing.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "footprints"
+    }
+   ]
+  },
+  {
+   "id": "line-second-crock",
+   "scenarios": [
+    "runaway-starter"
+   ],
+   "text": "There are two crocks now. Lark's has a painted label with a heart on it.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "second-crock"
+    }
+   ]
+  },
+  {
+   "id": "line-night-shift",
+   "scenarios": [
+    "runaway-starter"
+   ],
+   "text": "Barnaby let you write the night page of the log. In ink.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "night-shift"
+    }
+   ]
+  },
+  {
+   "id": "runaway-starter-high",
+   "scenarios": [
+    "runaway-starter"
+   ],
+   "text": "Mabel says the crock can live in your charge.",
+   "when": [
+    {
+     "kind": "reputation",
+     "min": 70
+    }
+   ]
+  },
+  {
+   "id": "runaway-starter-last",
+   "scenarios": [
+    "runaway-starter"
+   ],
+   "text": "An empty crock on Monday, a full one on Wednesday."
+  },
+  {
+   "id": "line-make-peace",
+   "scenarios": [
+    "three-weddings"
+   ],
+   "text": "The Marshes and the Fairleys now share the hedge, and argue about it together.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "make-peace"
+    }
+   ]
+  },
+  {
+   "id": "line-spare-tier",
+   "scenarios": [
+    "three-weddings"
+   ],
+   "text": "A tier did crack. Nobody noticed, because the spare was already under the icing.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "spare-tier"
+    }
+   ]
+  },
+  {
+   "id": "line-guest-list",
+   "scenarios": [
+    "three-weddings"
+   ],
+   "text": "Every name card was spelled right, including all four cousins called Jo.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "guest-list"
+    }
+   ]
+  },
+  {
+   "id": "three-weddings-high",
+   "scenarios": [
+    "three-weddings"
+   ],
+   "text": "Three couples have asked who the head baker was.",
+   "when": [
+    {
+     "kind": "reputation",
+     "min": 70
+    }
+   ]
+  },
+  {
+   "id": "three-weddings-last",
+   "scenarios": [
+    "three-weddings"
+   ],
+   "text": "Three cakes at noon, out of one good oven."
+  }
+ ]
+}

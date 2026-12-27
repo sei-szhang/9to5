@@ -1,0 +1,91 @@
+{
+ "format": "9to5-access",
+ "version": 1,
+ "simplename": "Access",
+ "id": "millwheel-bakery-access",
+ "buildingId": "fb-millwheel",
+ "doors": [
+  {
+   "state": "closed",
+   "access": "locked",
+   "connectionId": "f1-door-shop",
+   "unlocksOnAccept": "a-meet-hettie"
+  },
+  {
+   "state": "closed",
+   "access": "locked",
+   "connectionId": "f2-door-icing",
+   "unlocksAt": {
+    "day": "mon",
+    "at": "11:00"
+   }
+  },
+  {
+   "state": "closed",
+   "access": "locked",
+   "connectionId": "f3-door-gallery",
+   "unlocksAt": {
+    "day": "wed",
+    "at": "09:00"
+   }
+  }
+ ],
+ "floors": [
+  {
+   "accessible": false,
+   "floorId": "f3-floor",
+   "unlocksAt": {
+    "day": "mon",
+    "at": "12:00"
+   }
+  }
+ ],
+ "scenarios": {
+  "runaway-starter": {
+   "doors": [
+    {
+     "state": "closed",
+     "access": "locked",
+     "connectionId": "f1-door-shop",
+     "unlocksOnAccept": "b-crock"
+    },
+    {
+     "state": "closed",
+     "access": "locked",
+     "connectionId": "f2-door-proving",
+     "unlocksAt": {
+      "day": "tue",
+      "at": "09:00"
+     }
+    }
+   ],
+   "floors": []
+  },
+  "three-weddings": {
+   "doors": [
+    {
+     "state": "closed",
+     "access": "locked",
+     "connectionId": "f1-door-shop",
+     "unlocksOnAccept": "c-mail"
+    },
+    {
+     "state": "closed",
+     "access": "locked",
+     "connectionId": "f2-door-tasting",
+     "unlocksOnAccept": "c-tray"
+    }
+   ],
+   "floors": [
+    {
+     "accessible": false,
+     "floorId": "f3-floor",
+     "unlocksAt": {
+      "day": "tue",
+      "at": "09:00"
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,115 @@
+{
+  "format": "9to5-scenarios",
+  "version": 3,
+  "simplename": "Scenarios",
+  "id": "sports-1-scenarios",
+  "scenarios": [
+    {
+      "id": "three-lives",
+      "title": "Three Lives",
+      "difficulty": "medium",
+      "startRoom": {
+        "floorId": "f1-hall",
+        "spaceId": "f1-crossroads"
+      },
+      "minReputation": 30,
+      "challenge": {
+        "missCost": 10,
+        "seconds": 30,
+        "ppPerRight": 1,
+        "paths": [
+          {
+            "finalTask": "sport-boss",
+            "trophy": "sport-trophy",
+            "collectible": "mystery-medal"
+          },
+          {
+            "finalTask": "athletes-boss",
+            "trophy": "athletes-trophy",
+            "collectible": "club-pennant"
+          },
+          {
+            "finalTask": "rules-boss",
+            "trophy": "rules-trophy",
+            "collectible": "silver-whistle"
+          },
+          {
+            "finalTask": "gear-boss",
+            "trophy": "gear-trophy",
+            "collectible": "tiny-skate"
+          }
+        ]
+      },
+      "intro": {
+        "background": "Four halls of sports trivia, one through each door. Each ends in a master's boss question and a trophy.",
+        "role": "You are {player}, the challenger.",
+        "goal": "Take a trophy to win; every right answer is 1 PP. 30 seconds a question, and the third miss ends the run."
+      },
+      "config": {
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "access": "cfg/access.json",
+        "pictures": "cfg/pictures.json",
+        "sounds": "cfg/sounds.json",
+        "collectibles": "cfg/collectibles.json"
+      }
+    },
+    {
+      "id": "sudden-death",
+      "title": "Sudden Death",
+      "difficulty": "hard",
+      "startRoom": {
+        "floorId": "f1-hall",
+        "spaceId": "f1-crossroads"
+      },
+      "minReputation": 50,
+      "challenge": {
+        "missCost": 10,
+        "seconds": 30,
+        "ppPerRight": 1,
+        "paths": [
+          {
+            "finalTask": "sport-boss",
+            "trophy": "sport-trophy",
+            "collectible": "mystery-medal"
+          },
+          {
+            "finalTask": "athletes-boss",
+            "trophy": "athletes-trophy",
+            "collectible": "club-pennant"
+          },
+          {
+            "finalTask": "rules-boss",
+            "trophy": "rules-trophy",
+            "collectible": "silver-whistle"
+          },
+          {
+            "finalTask": "gear-boss",
+            "trophy": "gear-trophy",
+            "collectible": "tiny-skate"
+          }
+        ]
+      },
+      "intro": {
+        "background": "Four halls of sports trivia, one through each door. Each ends in a master's boss question and a trophy.",
+        "role": "You are {player}, the challenger.",
+        "goal": "Take a trophy to win; every right answer is 1 PP. 30 seconds a question, and one miss ends the run."
+      },
+      "config": {
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "access": "cfg/access.json",
+        "pictures": "cfg/pictures.json",
+        "sounds": "cfg/sounds.json",
+        "collectibles": "cfg/collectibles.json"
+      },
+      "requires": "three-lives"
+    }
+  ]
+}

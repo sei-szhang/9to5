@@ -1,0 +1,554 @@
+{
+  "format": "9to5-people-bank",
+  "version": 1,
+  "simplename": "People",
+  "id": "culinary-1-people",
+  "personalities": [
+    {
+      "id": "regular",
+      "label": "Regular",
+      "capitals": []
+    }
+  ],
+  "people": [
+    {
+      "id": "marisol",
+      "name": "Marisol Vega",
+      "title": "Early bird",
+      "personalityId": "regular",
+      "person": {
+        "top": "hoodie",
+        "height": "short",
+        "size": "medium",
+        "skinColor": "#8d5524",
+        "clothingColor": "#4F7F4A",
+        "hair": true,
+        "hairColor": "#2b1b12"
+      }
+    },
+    {
+      "id": "ned",
+      "name": "Ned Okafor",
+      "title": "Ladle keeper",
+      "personalityId": "regular",
+      "person": {
+        "top": "t-shirt",
+        "height": "tall",
+        "size": "medium",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#7A4FA3",
+        "hair": true,
+        "hairColor": "#6b3e26"
+      }
+    },
+    {
+      "id": "paula",
+      "name": "Paula Brandt",
+      "title": "Sweet tooth",
+      "personalityId": "regular",
+      "person": {
+        "top": "hoodie",
+        "height": "medium",
+        "size": "small",
+        "skinColor": "#c68642",
+        "clothingColor": "#B83B3B",
+        "hair": true,
+        "hairColor": "#2b1b12"
+      }
+    },
+    {
+      "id": "luca",
+      "name": "Luca Ferri",
+      "title": "Trattoria fan",
+      "personalityId": "regular",
+      "person": {
+        "top": "hoodie",
+        "height": "short",
+        "size": "medium",
+        "skinColor": "#c68642",
+        "clothingColor": "#2F6F8F",
+        "hair": true,
+        "hairColor": "#6b3e26"
+      }
+    },
+    {
+      "id": "mei",
+      "name": "Mei Zhou",
+      "title": "Noodle puller",
+      "personalityId": "regular",
+      "person": {
+        "top": "t-shirt",
+        "height": "medium",
+        "size": "large",
+        "skinColor": "#8d5524",
+        "clothingColor": "#8A6D2F",
+        "hair": true,
+        "hairColor": "#1a1a1a"
+      }
+    },
+    {
+      "id": "diego",
+      "name": "Diego Salas",
+      "title": "Food truck driver",
+      "personalityId": "regular",
+      "person": {
+        "top": "long-shirt",
+        "height": "tall",
+        "size": "small",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#5C6470",
+        "hair": true,
+        "hairColor": "#d9b36c"
+      }
+    },
+    {
+      "id": "amina",
+      "name": "Amina Yusuf",
+      "title": "Spice host",
+      "personalityId": "regular",
+      "person": {
+        "top": "hoodie",
+        "height": "medium",
+        "size": "medium",
+        "skinColor": "#e0ac69",
+        "clothingColor": "#C46A39",
+        "hair": true,
+        "hairColor": "#2b1b12"
+      }
+    },
+    {
+      "id": "buck",
+      "name": "Buck Haney",
+      "title": "Counter cook",
+      "personalityId": "regular",
+      "person": {
+        "top": "t-shirt",
+        "height": "tall",
+        "size": "large",
+        "skinColor": "#5c3a21",
+        "clothingColor": "#4C78B8",
+        "hair": true,
+        "hairColor": "#a0522d"
+      }
+    },
+    {
+      "id": "odile",
+      "name": "Odile Marchand",
+      "title": "Master of the table",
+      "personalityId": "regular",
+      "person": {
+        "top": "suit",
+        "height": "tall",
+        "size": "large",
+        "skinColor": "#c68642",
+        "clothingColor": "#4F7F4A",
+        "hair": false
+      }
+    },
+    {
+      "id": "ollie",
+      "name": "Ollie Greene",
+      "title": "Greengrocer",
+      "personalityId": "regular",
+      "person": {
+        "top": "long-shirt",
+        "height": "medium",
+        "size": "large",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#2F6F8F",
+        "hair": true,
+        "hairColor": "#a0522d"
+      }
+    },
+    {
+      "id": "saffi",
+      "name": "Saffi Rahman",
+      "title": "Herb gardener",
+      "personalityId": "regular",
+      "person": {
+        "top": "hoodie",
+        "height": "short",
+        "size": "small",
+        "skinColor": "#c68642",
+        "clothingColor": "#8A6D2F",
+        "hair": true,
+        "hairColor": "#1a1a1a"
+      }
+    },
+    {
+      "id": "hank",
+      "name": "Hank Dairy",
+      "title": "Cheesemonger",
+      "personalityId": "regular",
+      "person": {
+        "top": "long-shirt",
+        "height": "medium",
+        "size": "medium",
+        "skinColor": "#f1c27d",
+        "clothingColor": "#5C6470",
+        "hair": true,
+        "hairColor": "#8b2f1c"
+      }
+    },
+    {
+      "id": "nonna",
+      "name": "Nonna Bia",
+      "title": "Grain seller",
+      "personalityId": "regular",
+      "person": {
+        "top": "long-shirt",
+        "height": "short",
+        "size": "small",
+        "skinColor": "#f1c27d",
+        "clothingColor": "#C46A39",
+        "hair": true,
+        "hairColor": "#8b2f1c"
+      }
+    },
+    {
+      "id": "tom",
+      "name": "Tom Mercer",
+      "title": "Butcher",
+      "personalityId": "regular",
+      "person": {
+        "top": "hoodie",
+        "height": "tall",
+        "size": "medium",
+        "skinColor": "#c68642",
+        "clothingColor": "#4C78B8",
+        "hair": true,
+        "hairColor": "#8a8a8a"
+      }
+    },
+    {
+      "id": "ines",
+      "name": "Ines Duarte",
+      "title": "Fishmonger",
+      "personalityId": "regular",
+      "person": {
+        "top": "t-shirt",
+        "height": "short",
+        "size": "large",
+        "skinColor": "#8d5524",
+        "clothingColor": "#4F7F4A",
+        "hair": false,
+        "hairColor": "#6b3e26"
+      }
+    },
+    {
+      "id": "kofi",
+      "name": "Kofi Lane",
+      "title": "Bottle shelver",
+      "personalityId": "regular",
+      "person": {
+        "top": "long-shirt",
+        "height": "medium",
+        "size": "small",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#7A4FA3",
+        "hair": true,
+        "hairColor": "#1a1a1a"
+      }
+    },
+    {
+      "id": "pam",
+      "name": "Pam Dough",
+      "title": "Flour keeper",
+      "personalityId": "regular",
+      "person": {
+        "top": "hoodie",
+        "height": "short",
+        "size": "medium",
+        "skinColor": "#e0ac69",
+        "clothingColor": "#B83B3B",
+        "hair": true,
+        "hairColor": "#d9b36c"
+      }
+    },
+    {
+      "id": "wilhelm",
+      "name": "Wilhelm Roth",
+      "title": "Master of the cold store",
+      "personalityId": "regular",
+      "person": {
+        "top": "suit",
+        "height": "tall",
+        "size": "medium",
+        "skinColor": "#f1c27d",
+        "clothingColor": "#2F6F8F",
+        "hair": true,
+        "hairColor": "#cccccc"
+      }
+    },
+    {
+      "id": "kenji",
+      "name": "Kenji Mori",
+      "title": "Knife sharpener",
+      "personalityId": "regular",
+      "person": {
+        "top": "long-shirt",
+        "height": "medium",
+        "size": "small",
+        "skinColor": "#f1c27d",
+        "clothingColor": "#C46A39",
+        "hair": true,
+        "hairColor": "#d9b45a"
+      }
+    },
+    {
+      "id": "rita",
+      "name": "Rita Solano",
+      "title": "Pan tosser",
+      "personalityId": "regular",
+      "person": {
+        "top": "t-shirt",
+        "height": "medium",
+        "size": "medium",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#4C78B8",
+        "hair": true,
+        "hairColor": "#111111"
+      }
+    },
+    {
+      "id": "olu",
+      "name": "Olu Banjo",
+      "title": "Steam watcher",
+      "personalityId": "regular",
+      "person": {
+        "top": "t-shirt",
+        "height": "tall",
+        "size": "large",
+        "skinColor": "#8d5524",
+        "clothingColor": "#4F7F4A",
+        "hair": true,
+        "hairColor": "#111111"
+      }
+    },
+    {
+      "id": "freya",
+      "name": "Freya Lund",
+      "title": "Oven minder",
+      "personalityId": "regular",
+      "person": {
+        "top": "t-shirt",
+        "height": "medium",
+        "size": "large",
+        "skinColor": "#5c3a21",
+        "clothingColor": "#7A4FA3",
+        "hair": true,
+        "hairColor": "#2b1b12"
+      }
+    },
+    {
+      "id": "cal",
+      "name": "Cal Rivers",
+      "title": "Pit keeper",
+      "personalityId": "regular",
+      "person": {
+        "top": "long-shirt",
+        "height": "tall",
+        "size": "small",
+        "skinColor": "#f1c27d",
+        "clothingColor": "#B83B3B",
+        "hair": true,
+        "hairColor": "#a0522d"
+      }
+    },
+    {
+      "id": "yvette",
+      "name": "Yvette Roux",
+      "title": "Saucier",
+      "personalityId": "regular",
+      "person": {
+        "top": "hoodie",
+        "height": "medium",
+        "size": "medium",
+        "skinColor": "#c68642",
+        "clothingColor": "#2F6F8F",
+        "hair": true,
+        "hairColor": "#8b2f1c"
+      }
+    },
+    {
+      "id": "peg",
+      "name": "Peg Hollis",
+      "title": "Early baker",
+      "personalityId": "regular",
+      "person": {
+        "top": "t-shirt",
+        "height": "tall",
+        "size": "large",
+        "skinColor": "#8d5524",
+        "clothingColor": "#8A6D2F",
+        "hair": true,
+        "hairColor": "#8a8a8a"
+      }
+    },
+    {
+      "id": "anton",
+      "name": "Anton Kraus",
+      "title": "Jar labeler",
+      "personalityId": "regular",
+      "person": {
+        "top": "long-shirt",
+        "height": "short",
+        "size": "small",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#5C6470",
+        "hair": true,
+        "hairColor": "#6b3e26"
+      }
+    },
+    {
+      "id": "ilse",
+      "name": "Dr. Ilse Varga",
+      "title": "Master of the lab",
+      "personalityId": "regular",
+      "person": {
+        "top": "dress",
+        "height": "tall",
+        "size": "medium",
+        "skinColor": "#8d5524",
+        "clothingColor": "#C46A39",
+        "hair": true,
+        "hairColor": "#3b2a1a"
+      }
+    },
+    {
+      "id": "lily",
+      "name": "Lily Shore",
+      "title": "Juice presser",
+      "personalityId": "regular",
+      "person": {
+        "top": "dress",
+        "height": "short",
+        "size": "small",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#7A4FA3",
+        "hair": true,
+        "hairColor": "#1a1a1a"
+      }
+    },
+    {
+      "id": "max",
+      "name": "Max Verne",
+      "title": "Glass polisher",
+      "personalityId": "regular",
+      "person": {
+        "top": "long-shirt",
+        "height": "medium",
+        "size": "medium",
+        "skinColor": "#c68642",
+        "clothingColor": "#B83B3B",
+        "hair": true,
+        "hairColor": "#6b3e26"
+      }
+    },
+    {
+      "id": "jade",
+      "name": "Jade Ortiz",
+      "title": "Tool keeper",
+      "personalityId": "regular",
+      "person": {
+        "top": "suit",
+        "height": "tall",
+        "size": "medium",
+        "skinColor": "#e0ac69",
+        "clothingColor": "#2F6F8F",
+        "hair": true,
+        "hairColor": "#3b2a1a"
+      }
+    },
+    {
+      "id": "rocco",
+      "name": "Rocco Blum",
+      "title": "Shaker hand",
+      "personalityId": "regular",
+      "person": {
+        "top": "hoodie",
+        "height": "tall",
+        "size": "medium",
+        "skinColor": "#e0ac69",
+        "clothingColor": "#8A6D2F",
+        "hair": true,
+        "hairColor": "#1a1a1a"
+      }
+    },
+    {
+      "id": "kai",
+      "name": "Kai Lani",
+      "title": "Beach bartender",
+      "personalityId": "regular",
+      "person": {
+        "top": "t-shirt",
+        "height": "short",
+        "size": "large",
+        "skinColor": "#5c3a21",
+        "clothingColor": "#5C6470",
+        "hair": false,
+        "hairColor": "#d9b36c"
+      }
+    },
+    {
+      "id": "edith",
+      "name": "Edith Crane",
+      "title": "Classics keeper",
+      "personalityId": "regular",
+      "person": {
+        "top": "long-shirt",
+        "height": "medium",
+        "size": "small",
+        "skinColor": "#f1c27d",
+        "clothingColor": "#C46A39",
+        "hair": true,
+        "hairColor": "#2b1b12"
+      }
+    },
+    {
+      "id": "pablo",
+      "name": "Pablo Reis",
+      "title": "Globe sipper",
+      "personalityId": "regular",
+      "person": {
+        "top": "hoodie",
+        "height": "short",
+        "size": "medium",
+        "skinColor": "#c68642",
+        "clothingColor": "#4C78B8",
+        "hair": true,
+        "hairColor": "#a0522d"
+      }
+    },
+    {
+      "id": "fen",
+      "name": "Fen Adair",
+      "title": "Still tender",
+      "personalityId": "regular",
+      "person": {
+        "top": "t-shirt",
+        "height": "medium",
+        "size": "large",
+        "skinColor": "#8d5524",
+        "clothingColor": "#4F7F4A",
+        "hair": true,
+        "hairColor": "#8b2f1c"
+      }
+    },
+    {
+      "id": "augustin",
+      "name": "Augustin Bell",
+      "title": "Master of the top shelf",
+      "personalityId": "regular",
+      "person": {
+        "top": "suit",
+        "height": "tall",
+        "size": "large",
+        "skinColor": "#f1c9a5",
+        "clothingColor": "#7A4FA3",
+        "hair": true,
+        "hairColor": "#cccccc"
+      }
+    }
+  ]
+}

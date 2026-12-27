@@ -1,0 +1,890 @@
+{
+  "format": "9to5-task-bank",
+  "version": 1,
+  "simplename": "Tasks",
+  "id": "sports-1-tasks",
+  "epics": [
+    {
+      "id": "sport-hall",
+      "name": "The Warm-Up",
+      "description": "Answer all three players in The Warm-Up.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-practice-field"
+        ]
+      }
+    },
+    {
+      "id": "athletes-hall",
+      "name": "The Locker Room",
+      "description": "Answer all three players in The Locker Room.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-team-bench"
+        ]
+      }
+    },
+    {
+      "id": "rules-hall",
+      "name": "The Rule Room",
+      "description": "Answer all three players in The Rule Room.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-scorers-table"
+        ]
+      }
+    },
+    {
+      "id": "gear-hall",
+      "name": "The Equipment Closet",
+      "description": "Answer all three players in The Equipment Closet.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-pro-shop"
+        ]
+      }
+    },
+    {
+      "id": "sport-middle",
+      "name": "The Practice Field",
+      "description": "Answer all three players in The Practice Field.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-mystery-arena"
+        ]
+      }
+    },
+    {
+      "id": "athletes-middle",
+      "name": "The Team Bench",
+      "description": "Answer all three players in The Team Bench.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-hall-of-fame"
+        ]
+      }
+    },
+    {
+      "id": "rules-middle",
+      "name": "The Scorer's Table",
+      "description": "Answer all three players in The Scorer's Table.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-replay-booth"
+        ]
+      }
+    },
+    {
+      "id": "gear-middle",
+      "name": "The Pro Shop",
+      "description": "Answer all three players in The Pro Shop.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-workshop"
+        ]
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ball-games-quiz",
+      "title": "Ball games",
+      "description": "One question: Ball games.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "sport",
+          "subcategoryId": "ball-games",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "sport-hall"
+    },
+    {
+      "id": "racket-games-quiz",
+      "title": "Racket and paddle games",
+      "description": "One question: Racket and paddle games.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "sport",
+          "subcategoryId": "racket-games",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "sport-hall"
+    },
+    {
+      "id": "water-sports-quiz",
+      "title": "Water sports",
+      "description": "One question: Water sports.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "sport",
+          "subcategoryId": "water-sports",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "sport-hall"
+    },
+    {
+      "id": "winter-sports-quiz",
+      "title": "Winter sports",
+      "description": "One question: Winter sports.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "sport",
+          "subcategoryId": "winter-sports",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "sport-middle"
+    },
+    {
+      "id": "combat-sports-quiz",
+      "title": "Combat sports",
+      "description": "One question: Combat sports.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "sport",
+          "subcategoryId": "combat-sports",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "sport-middle"
+    },
+    {
+      "id": "target-sports-quiz",
+      "title": "Target and precision sports",
+      "description": "One question: Target and precision sports.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "sport",
+          "subcategoryId": "target-sports",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "sport-middle"
+    },
+    {
+      "id": "regional-sports-quiz",
+      "title": "Sports found mostly in one part of the world",
+      "description": "One question: Sports found mostly in one part of the world.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "sport",
+          "subcategoryId": "regional-sports",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "athletics-events-quiz",
+      "title": "Athletics and gymnastics events",
+      "description": "One question: Athletics and gymnastics events.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "sport",
+          "subcategoryId": "athletics-events",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "sport-boss",
+      "title": "Boss: Name That Sport",
+      "description": "The boss question of Name That Sport.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "sport",
+          "subcategoryId": "olympic-changes",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 2,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "requires": [
+        "ball-games-quiz",
+        "racket-games-quiz",
+        "water-sports-quiz",
+        "winter-sports-quiz",
+        "combat-sports-quiz",
+        "target-sports-quiz",
+        "regional-sports-quiz",
+        "athletics-events-quiz"
+      ]
+    },
+    {
+      "id": "summer-olympians-quiz",
+      "title": "Summer Olympians",
+      "description": "One question: Summer Olympians.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "athletes",
+          "subcategoryId": "summer-olympians",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "athletes-hall"
+    },
+    {
+      "id": "winter-olympians-quiz",
+      "title": "Winter Olympians",
+      "description": "One question: Winter Olympians.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "athletes",
+          "subcategoryId": "winter-olympians",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "athletes-hall"
+    },
+    {
+      "id": "tennis-golf-quiz",
+      "title": "Tennis and golf players",
+      "description": "One question: Tennis and golf players.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "athletes",
+          "subcategoryId": "tennis-golf",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "athletes-hall"
+    },
+    {
+      "id": "soccer-quiz",
+      "title": "Football (soccer)",
+      "description": "One question: Football (soccer).",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "athletes",
+          "subcategoryId": "soccer",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "athletes-middle"
+    },
+    {
+      "id": "basketball-quiz",
+      "title": "Basketball",
+      "description": "One question: Basketball.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "athletes",
+          "subcategoryId": "basketball",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "athletes-middle"
+    },
+    {
+      "id": "other-team-quiz",
+      "title": "Baseball, gridiron football and ice hockey",
+      "description": "One question: Baseball, gridiron football and ice hockey.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "athletes",
+          "subcategoryId": "other-team",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "athletes-middle"
+    },
+    {
+      "id": "nicknames-quiz",
+      "title": "Team nicknames and home cities",
+      "description": "One question: Team nicknames and home cities.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "athletes",
+          "subcategoryId": "nicknames",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "motor-cycling-quiz",
+      "title": "Motor racing and cycling",
+      "description": "One question: Motor racing and cycling.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "athletes",
+          "subcategoryId": "motor-cycling",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "athletes-boss",
+      "title": "Boss: Athletes & Teams",
+      "description": "The boss question of Athletes & Teams.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "athletes",
+          "subcategoryId": "firsts",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 2,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "requires": [
+        "summer-olympians-quiz",
+        "winter-olympians-quiz",
+        "tennis-golf-quiz",
+        "soccer-quiz",
+        "basketball-quiz",
+        "other-team-quiz",
+        "nicknames-quiz",
+        "motor-cycling-quiz"
+      ]
+    },
+    {
+      "id": "ball-points-quiz",
+      "title": "Points in ball games",
+      "description": "One question: Points in ball games.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "rules",
+          "subcategoryId": "ball-points",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "rules-hall"
+    },
+    {
+      "id": "racket-scoring-quiz",
+      "title": "Scoring in racket sports",
+      "description": "One question: Scoring in racket sports.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "rules",
+          "subcategoryId": "racket-scoring",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "rules-hall"
+    },
+    {
+      "id": "team-sizes-quiz",
+      "title": "Team sizes and playing areas",
+      "description": "One question: Team sizes and playing areas.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "rules",
+          "subcategoryId": "team-sizes",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "rules-hall"
+    },
+    {
+      "id": "fouls-quiz",
+      "title": "Fouls and penalties",
+      "description": "One question: Fouls and penalties.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "rules",
+          "subcategoryId": "fouls",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "rules-middle"
+    },
+    {
+      "id": "judged-quiz",
+      "title": "Judged sports",
+      "description": "One question: Judged sports.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "rules",
+          "subcategoryId": "judged",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "rules-middle"
+    },
+    {
+      "id": "timed-quiz",
+      "title": "Timed and measured events",
+      "description": "One question: Timed and measured events.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "rules",
+          "subcategoryId": "timed",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "rules-middle"
+    },
+    {
+      "id": "golf-bowling-quiz",
+      "title": "Golf and bowling scores",
+      "description": "One question: Golf and bowling scores.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "rules",
+          "subcategoryId": "golf-bowling",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "cricket-baseball-quiz",
+      "title": "Cricket and baseball terms",
+      "description": "One question: Cricket and baseball terms.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "rules",
+          "subcategoryId": "cricket-baseball",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "rules-boss",
+      "title": "Boss: Rules & Scoring",
+      "description": "The boss question of Rules & Scoring.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "rules",
+          "subcategoryId": "calls",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 2,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "requires": [
+        "ball-points-quiz",
+        "racket-scoring-quiz",
+        "team-sizes-quiz",
+        "fouls-quiz",
+        "judged-quiz",
+        "timed-quiz",
+        "golf-bowling-quiz",
+        "cricket-baseball-quiz"
+      ]
+    },
+    {
+      "id": "balls-quiz",
+      "title": "Balls, pucks and shuttles",
+      "description": "One question: Balls, pucks and shuttles.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "gear",
+          "subcategoryId": "balls",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "gear-hall"
+    },
+    {
+      "id": "protective-quiz",
+      "title": "Protective gear",
+      "description": "One question: Protective gear.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "gear",
+          "subcategoryId": "protective",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "gear-hall"
+    },
+    {
+      "id": "footwear-quiz",
+      "title": "Footwear",
+      "description": "One question: Footwear.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "gear",
+          "subcategoryId": "footwear",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "gear-hall"
+    },
+    {
+      "id": "snow-ice-quiz",
+      "title": "Snow and ice gear",
+      "description": "One question: Snow and ice gear.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "gear",
+          "subcategoryId": "snow-ice",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "gear-middle"
+    },
+    {
+      "id": "water-gear-quiz",
+      "title": "Water sports gear",
+      "description": "One question: Water sports gear.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "gear",
+          "subcategoryId": "water-gear",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "gear-middle"
+    },
+    {
+      "id": "clubs-bats-quiz",
+      "title": "Rackets, clubs and bats",
+      "description": "One question: Rackets, clubs and bats.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "gear",
+          "subcategoryId": "clubs-bats",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "gear-middle"
+    },
+    {
+      "id": "climb-cycle-quiz",
+      "title": "Climbing and cycling gear",
+      "description": "One question: Climbing and cycling gear.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "gear",
+          "subcategoryId": "climb-cycle",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "riding-archery-quiz",
+      "title": "Riding and archery gear",
+      "description": "One question: Riding and archery gear.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "gear",
+          "subcategoryId": "riding-archery",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "gear-boss",
+      "title": "Boss: Sports Gear",
+      "description": "The boss question of Sports Gear.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "gear",
+          "subcategoryId": "materials",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 2,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "requires": [
+        "balls-quiz",
+        "protective-quiz",
+        "footwear-quiz",
+        "snow-ice-quiz",
+        "water-gear-quiz",
+        "clubs-bats-quiz",
+        "climb-cycle-quiz",
+        "riding-archery-quiz"
+      ]
+    }
+  ]
+}

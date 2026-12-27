@@ -1,13 +1,11 @@
 # Cinema 1: design
 
-> This draft is under review elsewhere. This copy is brought up to date once the design is settled.
-
-- **Status:** draft for review. Nothing is built.
+- **Status:** built (SCR-1930).
 - **Class:** Challenge. It plays as [Challenge worlds](challenge-worlds.md) describes, with the
-  [longer trivia paths](challenge-worlds.md#proposed-longer-trivia-paths).
+  [shape of a trivia path](challenge-worlds.md#the-shape-of-a-trivia-path).
 - **Folder:** `content/challenge/cinema-1/`
 - **Description in the game:** "Four halls of movie questions around one crossroads."
-- **Scenarios:** Steady, Quick and Lightning, with the same seconds a question as the first world.
+- **Scenarios:** Three Lives and Sudden Death, 30 seconds a question.
 
 ## The idea
 
@@ -67,6 +65,8 @@ Painted backdrops, crates of props and studio lights.
 
 ## Questions
 
+Six for each NPC, 216 in all: easy in a path's first room, medium in its second, hard in its third.
+
 - **Name That Movie** uses text clues. A clue never gives away a twist or an ending.
 - Every path mixes older and recent films, live action and animation.
 - Ask about films a wide audience has heard of. No question turns on a release in only one country.
@@ -76,14 +76,3 @@ Painted backdrops, crates of props and studio lights.
 - Good places for a `sourceUrl`: the American Film Institute Catalog, the Academy Awards database, studios' own pages and
   established encyclopedias.
 - Every question is checked as [Checking facts](challenge-worlds.md#checking-facts) says.
-
-## What has to be made
-
-- People, decor and one keepsake for each path, all original. No logos, likenesses or artwork from
-  real teams, films or brands.
-- A question pool for each NPC. It is not written until this design is approved.
-- The trophy is the one the first world uses, unless review asks for one of this world's own.
-
-## To decide in review
-
-- Which paths should lean toward films before 1990, or whether the mix above is enough.

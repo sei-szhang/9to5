@@ -1,0 +1,415 @@
+{
+  "format": "9to5-dialogue-bank",
+  "version": 1,
+  "simplename": "Dialogue",
+  "id": "culinary-1-dialogue",
+  "linePools": [
+    {
+      "id": "marisol-ambient",
+      "personId": "marisol",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Breakfast is served."
+        }
+      ]
+    },
+    {
+      "id": "ned-ambient",
+      "personId": "ned",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Careful, it's hot."
+        }
+      ]
+    },
+    {
+      "id": "paula-ambient",
+      "personId": "paula",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Save room."
+        }
+      ]
+    },
+    {
+      "id": "luca-ambient",
+      "personId": "luca",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Sit, eat."
+        }
+      ]
+    },
+    {
+      "id": "mei-ambient",
+      "personId": "mei",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Slurping is fine."
+        }
+      ]
+    },
+    {
+      "id": "diego-ambient",
+      "personId": "diego",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Extra lime?"
+        }
+      ]
+    },
+    {
+      "id": "amina-ambient",
+      "personId": "amina",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Share the plate."
+        }
+      ]
+    },
+    {
+      "id": "buck-ambient",
+      "personId": "buck",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Order up."
+        }
+      ]
+    },
+    {
+      "id": "odile-ambient",
+      "personId": "odile",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Tell me the method, I'll name the dish."
+        }
+      ]
+    },
+    {
+      "id": "ollie-ambient",
+      "personId": "ollie",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Squeeze gently."
+        }
+      ]
+    },
+    {
+      "id": "saffi-ambient",
+      "personId": "saffi",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Smell this."
+        }
+      ]
+    },
+    {
+      "id": "hank-ambient",
+      "personId": "hank",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Room temperature, please."
+        }
+      ]
+    },
+    {
+      "id": "nonna-ambient",
+      "personId": "nonna",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "A handful each."
+        }
+      ]
+    },
+    {
+      "id": "tom-ambient",
+      "personId": "tom",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Which cut?"
+        }
+      ]
+    },
+    {
+      "id": "ines-ambient",
+      "personId": "ines",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Caught this morning."
+        }
+      ]
+    },
+    {
+      "id": "kofi-ambient",
+      "personId": "kofi",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Shake before pouring."
+        }
+      ]
+    },
+    {
+      "id": "pam-ambient",
+      "personId": "pam",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Weigh it."
+        }
+      ]
+    },
+    {
+      "id": "wilhelm-ambient",
+      "personId": "wilhelm",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Everything comes from somewhere."
+        }
+      ]
+    },
+    {
+      "id": "kenji-ambient",
+      "personId": "kenji",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Claw grip."
+        }
+      ]
+    },
+    {
+      "id": "rita-ambient",
+      "personId": "rita",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Listen for the sizzle."
+        }
+      ]
+    },
+    {
+      "id": "olu-ambient",
+      "personId": "olu",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Lid on."
+        }
+      ]
+    },
+    {
+      "id": "freya-ambient",
+      "personId": "freya",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Don't open the door."
+        }
+      ]
+    },
+    {
+      "id": "cal-ambient",
+      "personId": "cal",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Low and slow."
+        }
+      ]
+    },
+    {
+      "id": "yvette-ambient",
+      "personId": "yvette",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Taste as you go."
+        }
+      ]
+    },
+    {
+      "id": "peg-ambient",
+      "personId": "peg",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Flour your hands."
+        }
+      ]
+    },
+    {
+      "id": "anton-ambient",
+      "personId": "anton",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Give it a week."
+        }
+      ]
+    },
+    {
+      "id": "ilse-ambient",
+      "personId": "ilse",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "There is always a reason."
+        }
+      ]
+    },
+    {
+      "id": "lily-ambient",
+      "personId": "lily",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Fresh squeezed."
+        }
+      ]
+    },
+    {
+      "id": "max-ambient",
+      "personId": "max",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "No fingerprints."
+        }
+      ]
+    },
+    {
+      "id": "jade-ambient",
+      "personId": "jade",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Measure twice."
+        }
+      ]
+    },
+    {
+      "id": "rocco-ambient",
+      "personId": "rocco",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Hear that ice?"
+        }
+      ]
+    },
+    {
+      "id": "kai-ambient",
+      "personId": "kai",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Umbrella?"
+        }
+      ]
+    },
+    {
+      "id": "edith-ambient",
+      "personId": "edith",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Stirred, naturally."
+        }
+      ]
+    },
+    {
+      "id": "pablo-ambient",
+      "personId": "pablo",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Cheers, in any language."
+        }
+      ]
+    },
+    {
+      "id": "fen-ambient",
+      "personId": "fen",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Slow drips."
+        }
+      ]
+    },
+    {
+      "id": "augustin-ambient",
+      "personId": "augustin",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Recite me the recipe."
+        }
+      ]
+    },
+    {
+      "id": "follow-up",
+      "personalityId": "regular",
+      "use": "follow-up",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Good to know."
+        }
+      ]
+    }
+  ]
+}

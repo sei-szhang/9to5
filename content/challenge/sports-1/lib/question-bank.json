@@ -1,0 +1,53 @@
+{
+  "format": "9to5-question-bank",
+  "version": 1,
+  "simplename": "Questions",
+  "id": "sports-1-question",
+  "reputation": [
+    {
+      "id": "quiet",
+      "personalityId": "regular",
+      "question": "Ready for the next room?",
+      "followUpPoolId": "follow-up",
+      "choices": [
+        {
+          "id": "yes",
+          "text": "Yes.",
+          "reward": {
+            "reputation": 1,
+            "percent": 100
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 0
+          }
+        },
+        {
+          "id": "soon",
+          "text": "Almost.",
+          "reward": {
+            "reputation": 1,
+            "percent": 100
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 0
+          }
+        },
+        {
+          "id": "no",
+          "text": "Not yet.",
+          "reward": {
+            "reputation": 1,
+            "percent": 100
+          },
+          "penalty": {
+            "reputation": -1,
+            "percent": 0
+          }
+        }
+      ]
+    }
+  ],
+  "social": []
+}

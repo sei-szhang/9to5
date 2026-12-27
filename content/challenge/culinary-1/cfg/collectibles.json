@@ -1,0 +1,66 @@
+{
+  "format": "9to5-collectibles",
+  "version": 1,
+  "simplename": "Collectibles",
+  "id": "culinary-1-collectibles",
+  "sets": [
+    {
+      "id": "path-keepsakes",
+      "name": "Path keepsakes",
+      "items": [
+        {
+          "id": "silver-cloche",
+          "name": "Little silver cloche",
+          "hint": "At the end of the name-that-dish path.",
+          "flavor": "Lift it. Go on.",
+          "imageId": "silver-cloche",
+          "floorId": "f1-hall",
+          "spaceId": "f1-chefs-table",
+          "at": [
+            23.6,
+            1.6
+          ]
+        },
+        {
+          "id": "spice-jar",
+          "name": "Jar of spice",
+          "hint": "At the end of the ingredients path.",
+          "flavor": "The label has worn off.",
+          "imageId": "spice-jar",
+          "floorId": "f1-hall",
+          "spaceId": "f1-cold-store",
+          "at": [
+            48.4,
+            23.6
+          ]
+        },
+        {
+          "id": "balloon-whisk",
+          "name": "Balloon whisk",
+          "hint": "At the end of the techniques path.",
+          "flavor": "Still a little meringue on it.",
+          "imageId": "balloon-whisk",
+          "floorId": "f1-hall",
+          "spaceId": "f1-pastry-lab",
+          "at": [
+            26.4,
+            48.4
+          ]
+        },
+        {
+          "id": "paper-umbrella",
+          "name": "Paper drink umbrella",
+          "hint": "At the end of the drinks path.",
+          "flavor": "Survived every glass.",
+          "imageId": "paper-umbrella",
+          "floorId": "f1-hall",
+          "spaceId": "f1-top-shelf",
+          "at": [
+            1.6,
+            26.4
+          ]
+        }
+      ]
+    }
+  ]
+}

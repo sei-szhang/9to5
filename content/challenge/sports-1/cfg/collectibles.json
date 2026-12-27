@@ -1,0 +1,66 @@
+{
+  "format": "9to5-collectibles",
+  "version": 1,
+  "simplename": "Collectibles",
+  "id": "sports-1-collectibles",
+  "sets": [
+    {
+      "id": "path-keepsakes",
+      "name": "Path keepsakes",
+      "items": [
+        {
+          "id": "mystery-medal",
+          "name": "Mystery medal",
+          "hint": "At the end of the name-that-sport path.",
+          "flavor": "It won't say what it was for.",
+          "imageId": "mystery-medal",
+          "floorId": "f1-hall",
+          "spaceId": "f1-mystery-arena",
+          "at": [
+            23.6,
+            1.6
+          ]
+        },
+        {
+          "id": "club-pennant",
+          "name": "Club pennant",
+          "hint": "At the end of the athletes path.",
+          "flavor": "Still smells of the trophy cabinet.",
+          "imageId": "club-pennant",
+          "floorId": "f1-hall",
+          "spaceId": "f1-hall-of-fame",
+          "at": [
+            48.4,
+            23.6
+          ]
+        },
+        {
+          "id": "silver-whistle",
+          "name": "Silver whistle",
+          "hint": "At the end of the rules path.",
+          "flavor": "One blast and everyone looks guilty.",
+          "imageId": "silver-whistle",
+          "floorId": "f1-hall",
+          "spaceId": "f1-replay-booth",
+          "at": [
+            26.4,
+            48.4
+          ]
+        },
+        {
+          "id": "tiny-skate",
+          "name": "Tiny skate",
+          "hint": "At the end of the gear path.",
+          "flavor": "Fits a very small champion.",
+          "imageId": "tiny-skate",
+          "floorId": "f1-hall",
+          "spaceId": "f1-workshop",
+          "at": [
+            1.6,
+            26.4
+          ]
+        }
+      ]
+    }
+  ]
+}

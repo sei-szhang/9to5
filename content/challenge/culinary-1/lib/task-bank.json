@@ -1,0 +1,890 @@
+{
+  "format": "9to5-task-bank",
+  "version": 1,
+  "simplename": "Tasks",
+  "id": "culinary-1-tasks",
+  "epics": [
+    {
+      "id": "dish-hall",
+      "name": "The Tasting Counter",
+      "description": "Answer all three players in The Tasting Counter.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-dining-room"
+        ]
+      }
+    },
+    {
+      "id": "ingredients-hall",
+      "name": "The Pantry",
+      "description": "Answer all three players in The Pantry.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-market-stall"
+        ]
+      }
+    },
+    {
+      "id": "technique-hall",
+      "name": "The Prep Station",
+      "description": "Answer all three players in The Prep Station.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-hot-line"
+        ]
+      }
+    },
+    {
+      "id": "drinks-hall",
+      "name": "The Juice Bar",
+      "description": "Answer all three players in The Juice Bar.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-shaker-room"
+        ]
+      }
+    },
+    {
+      "id": "dish-middle",
+      "name": "The Dining Room",
+      "description": "Answer all three players in The Dining Room.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-chefs-table"
+        ]
+      }
+    },
+    {
+      "id": "ingredients-middle",
+      "name": "The Market Stall",
+      "description": "Answer all three players in The Market Stall.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-cold-store"
+        ]
+      }
+    },
+    {
+      "id": "technique-middle",
+      "name": "The Hot Line",
+      "description": "Answer all three players in The Hot Line.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-pastry-lab"
+        ]
+      }
+    },
+    {
+      "id": "drinks-middle",
+      "name": "The Shaker Room",
+      "description": "Answer all three players in The Shaker Room.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-top-shelf"
+        ]
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "breakfast-street-quiz",
+      "title": "Breakfast and street food",
+      "description": "One question: Breakfast and street food.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "dish",
+          "subcategoryId": "breakfast-street",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "dish-hall"
+    },
+    {
+      "id": "soups-quiz",
+      "title": "Soups and stews",
+      "description": "One question: Soups and stews.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "dish",
+          "subcategoryId": "soups",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "dish-hall"
+    },
+    {
+      "id": "desserts-quiz",
+      "title": "Desserts and pastry",
+      "description": "One question: Desserts and pastry.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "dish",
+          "subcategoryId": "desserts",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "dish-hall"
+    },
+    {
+      "id": "europe-quiz",
+      "title": "Dishes of Europe",
+      "description": "One question: Dishes of Europe.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "dish",
+          "subcategoryId": "europe",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "dish-middle"
+    },
+    {
+      "id": "asia-quiz",
+      "title": "Dishes of Asia",
+      "description": "One question: Dishes of Asia.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "dish",
+          "subcategoryId": "asia",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "dish-middle"
+    },
+    {
+      "id": "americas-quiz",
+      "title": "Dishes of the Americas",
+      "description": "One question: Dishes of the Americas.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "dish",
+          "subcategoryId": "americas",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "dish-middle"
+    },
+    {
+      "id": "africa-mideast-quiz",
+      "title": "Dishes of Africa and the Middle East",
+      "description": "One question: Dishes of Africa and the Middle East.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "dish",
+          "subcategoryId": "africa-mideast",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "diner-quiz",
+      "title": "Fast food and diner classics",
+      "description": "One question: Fast food and diner classics.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "dish",
+          "subcategoryId": "diner",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "dish-boss",
+      "title": "Boss: Name That Dish",
+      "description": "The boss question of Name That Dish.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "dish",
+          "subcategoryId": "method-master",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 2,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "requires": [
+        "breakfast-street-quiz",
+        "soups-quiz",
+        "desserts-quiz",
+        "europe-quiz",
+        "asia-quiz",
+        "americas-quiz",
+        "africa-mideast-quiz",
+        "diner-quiz"
+      ]
+    },
+    {
+      "id": "fruit-veg-quiz",
+      "title": "Fruit and vegetables",
+      "description": "One question: Fruit and vegetables.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "ingredients",
+          "subcategoryId": "fruit-veg",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "ingredients-hall"
+    },
+    {
+      "id": "herbs-spices-quiz",
+      "title": "Herbs and spices",
+      "description": "One question: Herbs and spices.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "ingredients",
+          "subcategoryId": "herbs-spices",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "ingredients-hall"
+    },
+    {
+      "id": "dairy-eggs-quiz",
+      "title": "Dairy and eggs",
+      "description": "One question: Dairy and eggs.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "ingredients",
+          "subcategoryId": "dairy-eggs",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "ingredients-hall"
+    },
+    {
+      "id": "grains-beans-quiz",
+      "title": "Grains, beans and pasta",
+      "description": "One question: Grains, beans and pasta.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "ingredients",
+          "subcategoryId": "grains-beans",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "ingredients-middle"
+    },
+    {
+      "id": "meat-cuts-quiz",
+      "title": "Cuts of meat",
+      "description": "One question: Cuts of meat.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "ingredients",
+          "subcategoryId": "meat-cuts",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "ingredients-middle"
+    },
+    {
+      "id": "fish-shellfish-quiz",
+      "title": "Fish and shellfish",
+      "description": "One question: Fish and shellfish.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "ingredients",
+          "subcategoryId": "fish-shellfish",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "ingredients-middle"
+    },
+    {
+      "id": "oils-sauces-quiz",
+      "title": "Oils, vinegars and sauces",
+      "description": "One question: Oils, vinegars and sauces.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "ingredients",
+          "subcategoryId": "oils-sauces",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "baking-quiz",
+      "title": "Baking ingredients",
+      "description": "One question: Baking ingredients.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "ingredients",
+          "subcategoryId": "baking",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "ingredients-boss",
+      "title": "Boss: Ingredients",
+      "description": "The boss question of Ingredients.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "ingredients",
+          "subcategoryId": "origin-master",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 2,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "requires": [
+        "fruit-veg-quiz",
+        "herbs-spices-quiz",
+        "dairy-eggs-quiz",
+        "grains-beans-quiz",
+        "meat-cuts-quiz",
+        "fish-shellfish-quiz",
+        "oils-sauces-quiz",
+        "baking-quiz"
+      ]
+    },
+    {
+      "id": "knife-cuts-quiz",
+      "title": "Knife cuts",
+      "description": "One question: Knife cuts.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "technique",
+          "subcategoryId": "knife-cuts",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "technique-hall"
+    },
+    {
+      "id": "pan-quiz",
+      "title": "Cooking in a pan",
+      "description": "One question: Cooking in a pan.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "technique",
+          "subcategoryId": "pan",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "technique-hall"
+    },
+    {
+      "id": "water-steam-quiz",
+      "title": "Cooking in water and steam",
+      "description": "One question: Cooking in water and steam.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "technique",
+          "subcategoryId": "water-steam",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "technique-hall"
+    },
+    {
+      "id": "roasting-baking-quiz",
+      "title": "Roasting and baking",
+      "description": "One question: Roasting and baking.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "technique",
+          "subcategoryId": "roasting-baking",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "technique-middle"
+    },
+    {
+      "id": "grill-smoke-quiz",
+      "title": "Grilling and smoking",
+      "description": "One question: Grilling and smoking.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "technique",
+          "subcategoryId": "grill-smoke",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "technique-middle"
+    },
+    {
+      "id": "sauces-quiz",
+      "title": "Making sauces",
+      "description": "One question: Making sauces.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "technique",
+          "subcategoryId": "sauces",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "technique-middle"
+    },
+    {
+      "id": "doughs-batters-quiz",
+      "title": "Doughs and batters",
+      "description": "One question: Doughs and batters.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "technique",
+          "subcategoryId": "doughs-batters",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "preserving-quiz",
+      "title": "Preserving and fermenting",
+      "description": "One question: Preserving and fermenting.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "technique",
+          "subcategoryId": "preserving",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "technique-boss",
+      "title": "Boss: Cooking Techniques",
+      "description": "The boss question of Cooking Techniques.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "technique",
+          "subcategoryId": "science",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 2,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "requires": [
+        "knife-cuts-quiz",
+        "pan-quiz",
+        "water-steam-quiz",
+        "roasting-baking-quiz",
+        "grill-smoke-quiz",
+        "sauces-quiz",
+        "doughs-batters-quiz",
+        "preserving-quiz"
+      ]
+    },
+    {
+      "id": "mocktails-quiz",
+      "title": "Mocktails",
+      "description": "One question: Mocktails.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "drinks",
+          "subcategoryId": "mocktails",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "drinks-hall"
+    },
+    {
+      "id": "glasses-quiz",
+      "title": "Glasses and garnishes",
+      "description": "One question: Glasses and garnishes.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "drinks",
+          "subcategoryId": "glasses",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "drinks-hall"
+    },
+    {
+      "id": "tools-quiz",
+      "title": "Bar tools",
+      "description": "One question: Bar tools.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "drinks",
+          "subcategoryId": "tools",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "drinks-hall"
+    },
+    {
+      "id": "mixing-quiz",
+      "title": "Shaking, stirring and layering",
+      "description": "One question: Shaking, stirring and layering.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "drinks",
+          "subcategoryId": "mixing",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "drinks-middle"
+    },
+    {
+      "id": "tropical-quiz",
+      "title": "Tropical drinks",
+      "description": "One question: Tropical drinks.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "drinks",
+          "subcategoryId": "tropical",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "drinks-middle"
+    },
+    {
+      "id": "classics-ingredients-quiz",
+      "title": "Classic cocktails from their ingredients",
+      "description": "One question: Classic cocktails from their ingredients.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "drinks",
+          "subcategoryId": "classics-ingredients",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "drinks-middle"
+    },
+    {
+      "id": "countries-quiz",
+      "title": "Drinks of different countries",
+      "description": "One question: Drinks of different countries.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "drinks",
+          "subcategoryId": "countries",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "production-quiz",
+      "title": "How juices, syrups and spirits are made",
+      "description": "One question: How juices, syrups and spirits are made.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "drinks",
+          "subcategoryId": "production",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "drinks-boss",
+      "title": "Boss: Cocktails & Mocktails",
+      "description": "The boss question of Cocktails & Mocktails.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "drinks",
+          "subcategoryId": "recipe-master",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 2,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "requires": [
+        "mocktails-quiz",
+        "glasses-quiz",
+        "tools-quiz",
+        "mixing-quiz",
+        "tropical-quiz",
+        "classics-ingredients-quiz",
+        "countries-quiz",
+        "production-quiz"
+      ]
+    }
+  ]
+}

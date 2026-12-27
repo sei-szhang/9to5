@@ -1,0 +1,603 @@
+{
+  "format": "9to5-furnishing-layout",
+  "version": 2,
+  "simplename": "Furnishings",
+  "id": "sports-1-layout",
+  "buildingId": "fb-sports-1",
+  "placements": [
+    {
+      "id": "crossroads-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-crossroads",
+      "yawDeg": 0,
+      "at": [
+        21.6,
+        21.6
+      ]
+    },
+    {
+      "id": "crossroads-plant-2",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-crossroads",
+      "yawDeg": 0,
+      "at": [
+        28.4,
+        21.6
+      ]
+    },
+    {
+      "id": "crossroads-plant-3",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-crossroads",
+      "yawDeg": 0,
+      "at": [
+        28.4,
+        28.4
+      ]
+    },
+    {
+      "id": "crossroads-plant-4",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-crossroads",
+      "yawDeg": 0,
+      "at": [
+        21.6,
+        28.4
+      ]
+    },
+    {
+      "id": "warm-up-cab-0a",
+      "furnishingId": "game-stapler-timing",
+      "floorId": "f1-hall",
+      "spaceId": "f1-warm-up",
+      "yawDeg": 270,
+      "at": [
+        21.6,
+        19.8
+      ]
+    },
+    {
+      "id": "warm-up-cab-0b",
+      "furnishingId": "game-stapler-timing",
+      "floorId": "f1-hall",
+      "spaceId": "f1-warm-up",
+      "yawDeg": 90,
+      "at": [
+        28.4,
+        19.8
+      ]
+    },
+    {
+      "id": "warm-up-cab-1a",
+      "furnishingId": "game-meeting-memory",
+      "floorId": "f1-hall",
+      "spaceId": "f1-warm-up",
+      "yawDeg": 270,
+      "at": [
+        21.6,
+        17.4
+      ]
+    },
+    {
+      "id": "warm-up-cab-1b",
+      "furnishingId": "game-meeting-memory",
+      "floorId": "f1-hall",
+      "spaceId": "f1-warm-up",
+      "yawDeg": 90,
+      "at": [
+        28.4,
+        17.4
+      ]
+    },
+    {
+      "id": "warm-up-cab-2a",
+      "furnishingId": "game-calendar-tetris",
+      "floorId": "f1-hall",
+      "spaceId": "f1-warm-up",
+      "yawDeg": 270,
+      "at": [
+        21.6,
+        15.2
+      ]
+    },
+    {
+      "id": "warm-up-cab-2b",
+      "furnishingId": "game-calendar-tetris",
+      "floorId": "f1-hall",
+      "spaceId": "f1-warm-up",
+      "yawDeg": 90,
+      "at": [
+        28.4,
+        15.2
+      ]
+    },
+    {
+      "id": "mystery-arena-cab-a",
+      "furnishingId": "game-copier-jam",
+      "floorId": "f1-hall",
+      "spaceId": "f1-mystery-arena",
+      "yawDeg": 270,
+      "at": [
+        21.6,
+        3.5
+      ]
+    },
+    {
+      "id": "mystery-arena-cab-b",
+      "furnishingId": "game-copier-jam",
+      "floorId": "f1-hall",
+      "spaceId": "f1-mystery-arena",
+      "yawDeg": 90,
+      "at": [
+        28.4,
+        3.5
+      ]
+    },
+    {
+      "id": "sport-trophy",
+      "furnishingId": "trophy",
+      "floorId": "f1-hall",
+      "spaceId": "f1-mystery-arena",
+      "yawDeg": 0,
+      "at": [
+        25,
+        1
+      ]
+    },
+    {
+      "id": "locker-room-table-a",
+      "furnishingId": "conference-table",
+      "floorId": "f1-hall",
+      "spaceId": "f1-locker-room",
+      "yawDeg": 90,
+      "at": [
+        34.6,
+        22.7
+      ]
+    },
+    {
+      "id": "locker-room-table-b",
+      "furnishingId": "conference-table",
+      "floorId": "f1-hall",
+      "spaceId": "f1-locker-room",
+      "yawDeg": 90,
+      "at": [
+        34.6,
+        27.3
+      ]
+    },
+    {
+      "id": "locker-room-cart",
+      "furnishingId": "game-coffee-run",
+      "floorId": "f1-hall",
+      "spaceId": "f1-locker-room",
+      "yawDeg": 180,
+      "at": [
+        30.2,
+        28.3
+      ]
+    },
+    {
+      "id": "locker-room-ledger",
+      "furnishingId": "game-inbox-sort",
+      "floorId": "f1-hall",
+      "spaceId": "f1-locker-room",
+      "yawDeg": 0,
+      "at": [
+        30.2,
+        21.7
+      ]
+    },
+    {
+      "id": "hall-of-fame-table",
+      "furnishingId": "conference-table",
+      "floorId": "f1-hall",
+      "spaceId": "f1-hall-of-fame",
+      "yawDeg": 90,
+      "at": [
+        49,
+        27.3
+      ]
+    },
+    {
+      "id": "hall-of-fame-plant-a",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-hall-of-fame",
+      "yawDeg": 90,
+      "at": [
+        49.4,
+        21.6
+      ]
+    },
+    {
+      "id": "athletes-trophy",
+      "furnishingId": "trophy",
+      "floorId": "f1-hall",
+      "spaceId": "f1-hall-of-fame",
+      "yawDeg": 90,
+      "at": [
+        49,
+        25
+      ]
+    },
+    {
+      "id": "level-bunting-a",
+      "furnishingId": "bunting",
+      "floorId": "f1-hall",
+      "spaceId": "f1-rule-room",
+      "yawDeg": 180,
+      "at": [
+        27.25,
+        34.6
+      ]
+    },
+    {
+      "id": "level-bunting-b",
+      "furnishingId": "bunting",
+      "floorId": "f1-hall",
+      "spaceId": "f1-rule-room",
+      "yawDeg": 180,
+      "at": [
+        22.75,
+        34.6
+      ]
+    },
+    {
+      "id": "level-plant-a",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-rule-room",
+      "yawDeg": 180,
+      "at": [
+        28.4,
+        29.8
+      ]
+    },
+    {
+      "id": "level-plant-b",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-rule-room",
+      "yawDeg": 180,
+      "at": [
+        21.6,
+        29.8
+      ]
+    },
+    {
+      "id": "replay-booth-bunting-a",
+      "furnishingId": "bunting",
+      "floorId": "f1-hall",
+      "spaceId": "f1-replay-booth",
+      "yawDeg": 180,
+      "at": [
+        27,
+        49.6
+      ]
+    },
+    {
+      "id": "replay-booth-bunting-b",
+      "furnishingId": "bunting",
+      "floorId": "f1-hall",
+      "spaceId": "f1-replay-booth",
+      "yawDeg": 180,
+      "at": [
+        23,
+        49.6
+      ]
+    },
+    {
+      "id": "replay-booth-rack-a",
+      "furnishingId": "game-cable-connect",
+      "floorId": "f1-hall",
+      "spaceId": "f1-replay-booth",
+      "yawDeg": 90,
+      "at": [
+        28.4,
+        44.2
+      ]
+    },
+    {
+      "id": "replay-booth-rack-b",
+      "furnishingId": "game-cable-connect",
+      "floorId": "f1-hall",
+      "spaceId": "f1-replay-booth",
+      "yawDeg": 270,
+      "at": [
+        21.6,
+        44.2
+      ]
+    },
+    {
+      "id": "rules-trophy",
+      "furnishingId": "trophy",
+      "floorId": "f1-hall",
+      "spaceId": "f1-replay-booth",
+      "yawDeg": 180,
+      "at": [
+        25,
+        49
+      ]
+    },
+    {
+      "id": "equipment-closet-board-a",
+      "furnishingId": "game-sudoku",
+      "floorId": "f1-hall",
+      "spaceId": "f1-equipment-closet",
+      "yawDeg": 180,
+      "at": [
+        17.5,
+        28.4
+      ]
+    },
+    {
+      "id": "equipment-closet-board-b",
+      "furnishingId": "game-sudoku",
+      "floorId": "f1-hall",
+      "spaceId": "f1-equipment-closet",
+      "yawDeg": 0,
+      "at": [
+        17.5,
+        21.6
+      ]
+    },
+    {
+      "id": "equipment-closet-desk",
+      "furnishingId": "desk",
+      "floorId": "f1-hall",
+      "spaceId": "f1-equipment-closet",
+      "yawDeg": 270,
+      "at": [
+        15.2,
+        27.6
+      ]
+    },
+    {
+      "id": "equipment-closet-plant",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-equipment-closet",
+      "yawDeg": 270,
+      "at": [
+        14.8,
+        21.6
+      ]
+    },
+    {
+      "id": "workshop-desk-a",
+      "furnishingId": "game-spot-the-typo",
+      "floorId": "f1-hall",
+      "spaceId": "f1-workshop",
+      "yawDeg": 180,
+      "at": [
+        5,
+        28.3
+      ]
+    },
+    {
+      "id": "workshop-desk-b",
+      "furnishingId": "desk",
+      "floorId": "f1-hall",
+      "spaceId": "f1-workshop",
+      "yawDeg": 270,
+      "at": [
+        1.4,
+        22
+      ]
+    },
+    {
+      "id": "workshop-fridge",
+      "furnishingId": "refrigerator",
+      "floorId": "f1-hall",
+      "spaceId": "f1-workshop",
+      "yawDeg": 270,
+      "at": [
+        0.8,
+        28.3
+      ]
+    },
+    {
+      "id": "workshop-plant",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-workshop",
+      "yawDeg": 270,
+      "at": [
+        6,
+        21.6
+      ]
+    },
+    {
+      "id": "gear-trophy",
+      "furnishingId": "trophy",
+      "floorId": "f1-hall",
+      "spaceId": "f1-workshop",
+      "yawDeg": 270,
+      "at": [
+        1,
+        25
+      ]
+    },
+    {
+      "id": "practice-field-cab-0",
+      "furnishingId": "game-stapler-timing",
+      "floorId": "f1-hall",
+      "spaceId": "f1-practice-field",
+      "yawDeg": 270,
+      "at": [
+        21.6,
+        12.4
+      ]
+    },
+    {
+      "id": "practice-field-plant-0",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-practice-field",
+      "yawDeg": 0,
+      "at": [
+        21.6,
+        7.7
+      ]
+    },
+    {
+      "id": "team-bench-plant-0",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-team-bench",
+      "yawDeg": 0,
+      "at": [
+        42.3,
+        21.6
+      ]
+    },
+    {
+      "id": "scorers-table-plant-0",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-scorers-table",
+      "yawDeg": 0,
+      "at": [
+        28.4,
+        42.3
+      ]
+    },
+    {
+      "id": "pro-shop-plant-0",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-pro-shop",
+      "yawDeg": 0,
+      "at": [
+        7.7,
+        28.4
+      ]
+    },
+    {
+      "id": "practice-field-cab-1",
+      "furnishingId": "game-stapler-timing",
+      "floorId": "f1-hall",
+      "spaceId": "f1-practice-field",
+      "yawDeg": 90,
+      "at": [
+        28.4,
+        12.4
+      ]
+    },
+    {
+      "id": "practice-field-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-practice-field",
+      "yawDeg": 0,
+      "at": [
+        28.4,
+        7.7
+      ]
+    },
+    {
+      "id": "team-bench-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-team-bench",
+      "yawDeg": 0,
+      "at": [
+        42.3,
+        28.4
+      ]
+    },
+    {
+      "id": "scorers-table-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-scorers-table",
+      "yawDeg": 0,
+      "at": [
+        21.6,
+        42.3
+      ]
+    },
+    {
+      "id": "pro-shop-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-pro-shop",
+      "yawDeg": 0,
+      "at": [
+        7.7,
+        21.6
+      ]
+    },
+    {
+      "id": "team-bench-table-a",
+      "furnishingId": "conference-table",
+      "floorId": "f1-hall",
+      "spaceId": "f1-team-bench",
+      "yawDeg": 90,
+      "at": [
+        41.2,
+        22.7
+      ]
+    },
+    {
+      "id": "team-bench-table-b",
+      "furnishingId": "conference-table",
+      "floorId": "f1-hall",
+      "spaceId": "f1-team-bench",
+      "yawDeg": 90,
+      "at": [
+        41.2,
+        27.3
+      ]
+    },
+    {
+      "id": "scorers-table-bunting-a",
+      "furnishingId": "bunting",
+      "floorId": "f1-hall",
+      "spaceId": "f1-scorers-table",
+      "yawDeg": 180,
+      "at": [
+        27.25,
+        41.6
+      ]
+    },
+    {
+      "id": "scorers-table-bunting-b",
+      "furnishingId": "bunting",
+      "floorId": "f1-hall",
+      "spaceId": "f1-scorers-table",
+      "yawDeg": 180,
+      "at": [
+        22.75,
+        41.6
+      ]
+    },
+    {
+      "id": "pro-shop-desk-a",
+      "furnishingId": "desk",
+      "floorId": "f1-hall",
+      "spaceId": "f1-pro-shop",
+      "yawDeg": 270,
+      "at": [
+        12.2,
+        28.2
+      ]
+    },
+    {
+      "id": "pro-shop-desk-b",
+      "furnishingId": "desk",
+      "floorId": "f1-hall",
+      "spaceId": "f1-pro-shop",
+      "yawDeg": 90,
+      "at": [
+        12.2,
+        21.8
+      ]
+    }
+  ]
+}

@@ -1,0 +1,742 @@
+{
+  "format": "9to5-blueprint",
+  "version": 3,
+  "simplename": "Blueprint",
+  "building": {
+    "id": "fb-sports-1",
+    "name": "Trivia Hall",
+    "units": "m",
+    "scale": {
+      "method": "dimension",
+      "estimated": false,
+      "notes": "Synthetic 50 m by 50 m \"+\": a start room with a path of three rooms on each side."
+    },
+    "wallHeightM": 3,
+    "floorToFloorM": 3.6
+  },
+  "floors": [
+    {
+      "id": "f1-hall",
+      "label": "Trivia Hall",
+      "level": 1,
+      "elevationM": 0,
+      "wallHeightM": 3,
+      "walls": [
+        {
+          "id": "f1-outer",
+          "kind": "exterior",
+          "thicknessM": 0.25,
+          "points": [
+            [
+              21,
+              0
+            ],
+            [
+              29,
+              0
+            ],
+            [
+              29,
+              21
+            ],
+            [
+              50,
+              21
+            ],
+            [
+              50,
+              29
+            ],
+            [
+              29,
+              29
+            ],
+            [
+              29,
+              50
+            ],
+            [
+              21,
+              50
+            ],
+            [
+              21,
+              29
+            ],
+            [
+              0,
+              29
+            ],
+            [
+              0,
+              21
+            ],
+            [
+              21,
+              21
+            ],
+            [
+              21,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-arcade-entry",
+          "kind": "interior",
+          "points": [
+            [
+              21,
+              21
+            ],
+            [
+              29,
+              21
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-arcade-mid",
+          "kind": "interior",
+          "points": [
+            [
+              21,
+              14
+            ],
+            [
+              29,
+              14
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-arcade-far",
+          "kind": "interior",
+          "points": [
+            [
+              21,
+              7
+            ],
+            [
+              29,
+              7
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-quest-entry",
+          "kind": "interior",
+          "points": [
+            [
+              29,
+              21
+            ],
+            [
+              29,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-quest-mid",
+          "kind": "interior",
+          "points": [
+            [
+              36,
+              21
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-quest-far",
+          "kind": "interior",
+          "points": [
+            [
+              43,
+              21
+            ],
+            [
+              43,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-action-entry",
+          "kind": "interior",
+          "points": [
+            [
+              29,
+              29
+            ],
+            [
+              21,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-action-mid",
+          "kind": "interior",
+          "points": [
+            [
+              29,
+              36
+            ],
+            [
+              21,
+              36
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-action-far",
+          "kind": "interior",
+          "points": [
+            [
+              29,
+              43
+            ],
+            [
+              21,
+              43
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-studio-entry",
+          "kind": "interior",
+          "points": [
+            [
+              21,
+              29
+            ],
+            [
+              21,
+              21
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-studio-mid",
+          "kind": "interior",
+          "points": [
+            [
+              14,
+              29
+            ],
+            [
+              14,
+              21
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-studio-far",
+          "kind": "interior",
+          "points": [
+            [
+              7,
+              29
+            ],
+            [
+              7,
+              21
+            ]
+          ]
+        }
+      ],
+      "spaces": [
+        {
+          "id": "f1-crossroads",
+          "kind": "room",
+          "label": "The Crossroads",
+          "type": "office",
+          "polygon": [
+            [
+              21,
+              21
+            ],
+            [
+              29,
+              21
+            ],
+            [
+              29,
+              29
+            ],
+            [
+              21,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-warm-up",
+          "kind": "room",
+          "label": "The Warm-Up",
+          "type": "office",
+          "polygon": [
+            [
+              21,
+              14
+            ],
+            [
+              29,
+              14
+            ],
+            [
+              29,
+              21
+            ],
+            [
+              21,
+              21
+            ]
+          ]
+        },
+        {
+          "id": "f1-practice-field",
+          "kind": "room",
+          "label": "The Practice Field",
+          "type": "office",
+          "polygon": [
+            [
+              21,
+              7
+            ],
+            [
+              29,
+              7
+            ],
+            [
+              29,
+              14
+            ],
+            [
+              21,
+              14
+            ]
+          ]
+        },
+        {
+          "id": "f1-mystery-arena",
+          "kind": "room",
+          "label": "The Mystery Arena",
+          "type": "office",
+          "polygon": [
+            [
+              21,
+              0
+            ],
+            [
+              29,
+              0
+            ],
+            [
+              29,
+              7
+            ],
+            [
+              21,
+              7
+            ]
+          ]
+        },
+        {
+          "id": "f1-locker-room",
+          "kind": "room",
+          "label": "The Locker Room",
+          "type": "office",
+          "polygon": [
+            [
+              29,
+              21
+            ],
+            [
+              36,
+              21
+            ],
+            [
+              36,
+              29
+            ],
+            [
+              29,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-team-bench",
+          "kind": "room",
+          "label": "The Team Bench",
+          "type": "office",
+          "polygon": [
+            [
+              36,
+              21
+            ],
+            [
+              43,
+              21
+            ],
+            [
+              43,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-hall-of-fame",
+          "kind": "room",
+          "label": "The Hall of Fame",
+          "type": "office",
+          "polygon": [
+            [
+              43,
+              21
+            ],
+            [
+              50,
+              21
+            ],
+            [
+              50,
+              29
+            ],
+            [
+              43,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-rule-room",
+          "kind": "room",
+          "label": "The Rule Room",
+          "type": "office",
+          "polygon": [
+            [
+              21,
+              29
+            ],
+            [
+              29,
+              29
+            ],
+            [
+              29,
+              36
+            ],
+            [
+              21,
+              36
+            ]
+          ]
+        },
+        {
+          "id": "f1-scorers-table",
+          "kind": "room",
+          "label": "The Scorer's Table",
+          "type": "office",
+          "polygon": [
+            [
+              21,
+              36
+            ],
+            [
+              29,
+              36
+            ],
+            [
+              29,
+              43
+            ],
+            [
+              21,
+              43
+            ]
+          ]
+        },
+        {
+          "id": "f1-replay-booth",
+          "kind": "room",
+          "label": "The Replay Booth",
+          "type": "office",
+          "polygon": [
+            [
+              21,
+              43
+            ],
+            [
+              29,
+              43
+            ],
+            [
+              29,
+              50
+            ],
+            [
+              21,
+              50
+            ]
+          ]
+        },
+        {
+          "id": "f1-equipment-closet",
+          "kind": "room",
+          "label": "The Equipment Closet",
+          "type": "office",
+          "polygon": [
+            [
+              14,
+              21
+            ],
+            [
+              21,
+              21
+            ],
+            [
+              21,
+              29
+            ],
+            [
+              14,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-pro-shop",
+          "kind": "room",
+          "label": "The Pro Shop",
+          "type": "office",
+          "polygon": [
+            [
+              7,
+              21
+            ],
+            [
+              14,
+              21
+            ],
+            [
+              14,
+              29
+            ],
+            [
+              7,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-workshop",
+          "kind": "room",
+          "label": "The Workshop",
+          "type": "office",
+          "polygon": [
+            [
+              0,
+              21
+            ],
+            [
+              7,
+              21
+            ],
+            [
+              7,
+              29
+            ],
+            [
+              0,
+              29
+            ]
+          ]
+        }
+      ],
+      "connections": [
+        {
+          "id": "f1-door-warm-up",
+          "kind": "door",
+          "at": [
+            25,
+            21
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-crossroads",
+            "f1-warm-up"
+          ]
+        },
+        {
+          "id": "f1-door-practice-field",
+          "kind": "door",
+          "at": [
+            25,
+            14
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-warm-up",
+            "f1-practice-field"
+          ]
+        },
+        {
+          "id": "f1-door-mystery-arena",
+          "kind": "door",
+          "at": [
+            25,
+            7
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-practice-field",
+            "f1-mystery-arena"
+          ]
+        },
+        {
+          "id": "f1-door-locker-room",
+          "kind": "door",
+          "at": [
+            29,
+            25
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-crossroads",
+            "f1-locker-room"
+          ]
+        },
+        {
+          "id": "f1-door-team-bench",
+          "kind": "door",
+          "at": [
+            36,
+            25
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-locker-room",
+            "f1-team-bench"
+          ]
+        },
+        {
+          "id": "f1-door-hall-of-fame",
+          "kind": "door",
+          "at": [
+            43,
+            25
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-team-bench",
+            "f1-hall-of-fame"
+          ]
+        },
+        {
+          "id": "f1-door-rule-room",
+          "kind": "door",
+          "at": [
+            25,
+            29
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-crossroads",
+            "f1-rule-room"
+          ]
+        },
+        {
+          "id": "f1-door-scorers-table",
+          "kind": "door",
+          "at": [
+            25,
+            36
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-rule-room",
+            "f1-scorers-table"
+          ]
+        },
+        {
+          "id": "f1-door-replay-booth",
+          "kind": "door",
+          "at": [
+            25,
+            43
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-scorers-table",
+            "f1-replay-booth"
+          ]
+        },
+        {
+          "id": "f1-door-equipment-closet",
+          "kind": "door",
+          "at": [
+            21,
+            25
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-crossroads",
+            "f1-equipment-closet"
+          ]
+        },
+        {
+          "id": "f1-door-pro-shop",
+          "kind": "door",
+          "at": [
+            14,
+            25
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-equipment-closet",
+            "f1-pro-shop"
+          ]
+        },
+        {
+          "id": "f1-door-workshop",
+          "kind": "door",
+          "at": [
+            7,
+            25
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-pro-shop",
+            "f1-workshop"
+          ]
+        }
+      ],
+      "obstacles": [],
+      "voids": [],
+      "pois": []
+    }
+  ],
+  "connectors": [],
+  "starts": [
+    {
+      "floor": "f1-hall",
+      "at": [
+        25,
+        25
+      ],
+      "name": "The Crossroads"
+    }
+  ],
+  "uncertain": []
+}

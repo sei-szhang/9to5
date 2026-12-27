@@ -1,0 +1,16 @@
+{
+  "format": "9to5-sound-layout",
+  "version": 1,
+  "simplename": "Sounds",
+  "id": "sports-1-sounds",
+  "buildingId": "fb-sports-1",
+  "music": {
+    "default": "game-the-door-ajar",
+    "floors": [
+      {
+        "floorId": "f1-hall",
+        "clipId": "game-the-door-ajar"
+      }
+    ]
+  }
+}

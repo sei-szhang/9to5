@@ -1,0 +1,70 @@
+{
+  "format": "9to5-access",
+  "version": 1,
+  "simplename": "Access",
+  "id": "sports-1-access",
+  "buildingId": "fb-sports-1",
+  "doors": [
+    {
+      "connectionId": "f1-door-warm-up",
+      "state": "open",
+      "access": "unlocked"
+    },
+    {
+      "connectionId": "f1-door-mystery-arena",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-locker-room",
+      "state": "open",
+      "access": "unlocked"
+    },
+    {
+      "connectionId": "f1-door-hall-of-fame",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-rule-room",
+      "state": "open",
+      "access": "unlocked"
+    },
+    {
+      "connectionId": "f1-door-replay-booth",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-equipment-closet",
+      "state": "open",
+      "access": "unlocked"
+    },
+    {
+      "connectionId": "f1-door-workshop",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-practice-field",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-team-bench",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-scorers-table",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-pro-shop",
+      "state": "closed",
+      "access": "locked"
+    }
+  ],
+  "floors": []
+}

@@ -1,0 +1,86 @@
+{
+  "format": "9to5-decoration-bank",
+  "version": 2,
+  "simplename": "Decor",
+  "id": "sports-1-finishes",
+  "presets": [
+    {
+      "id": "hall-gray",
+      "label": "Hall gray",
+      "floorColor": "#8C8C8C",
+      "wallColor": "#F4F4F4"
+    },
+    {
+      "id": "warm-up",
+      "label": "The Warm-Up",
+      "floorColor": "#2F6B4F",
+      "wallColor": "#DCEFE3"
+    },
+    {
+      "id": "mystery-arena",
+      "label": "The Mystery Arena",
+      "floorColor": "#24485E",
+      "wallColor": "#D3E3EE"
+    },
+    {
+      "id": "locker-room",
+      "label": "The Locker Room",
+      "floorColor": "#5C6470",
+      "wallColor": "#E3E7ED"
+    },
+    {
+      "id": "hall-of-fame",
+      "label": "The Hall of Fame",
+      "floorColor": "#8A6D2F",
+      "wallColor": "#F6EAC6"
+    },
+    {
+      "id": "rule-room",
+      "label": "The Rule Room",
+      "floorColor": "#3C5A7D",
+      "wallColor": "#DDE7F3"
+    },
+    {
+      "id": "replay-booth",
+      "label": "The Replay Booth",
+      "floorColor": "#2E2E38",
+      "wallColor": "#D8D8E2"
+    },
+    {
+      "id": "equipment-closet",
+      "label": "The Equipment Closet",
+      "floorColor": "#70503A",
+      "wallColor": "#EADBC4"
+    },
+    {
+      "id": "workshop",
+      "label": "The Workshop",
+      "floorColor": "#6B6460",
+      "wallColor": "#D9CFC4"
+    },
+    {
+      "id": "practice-field",
+      "label": "The Practice Field",
+      "floorColor": "#3E7D3A",
+      "wallColor": "#E4F0D8"
+    },
+    {
+      "id": "team-bench",
+      "label": "The Team Bench",
+      "floorColor": "#7A5537",
+      "wallColor": "#F1E3CB"
+    },
+    {
+      "id": "scorers-table",
+      "label": "The Scorer's Table",
+      "floorColor": "#4E7A70",
+      "wallColor": "#DDEFEA"
+    },
+    {
+      "id": "pro-shop",
+      "label": "The Pro Shop",
+      "floorColor": "#3D7A8A",
+      "wallColor": "#D8EEF3"
+    }
+  ]
+}

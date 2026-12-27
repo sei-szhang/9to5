@@ -1,0 +1,71 @@
+{
+  "format": "9to5-building-finishes",
+  "version": 1,
+  "simplename": "Finishes",
+  "id": "cinema-1-finishes-layout",
+  "buildingId": "fb-cinema-1",
+  "defaultPresetId": "hall-gray",
+  "proceduralWindows": false,
+  "roomOverrides": [
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-ticket-lobby",
+      "presetId": "ticket-lobby"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-projection-booth",
+      "presetId": "projection-booth"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-red-carpet",
+      "presetId": "red-carpet"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-awards-hall",
+      "presetId": "awards-hall"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-casting-office",
+      "presetId": "casting-office"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-writers-room",
+      "presetId": "writers-room"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-prop-store",
+      "presetId": "prop-store"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-soundstage",
+      "presetId": "soundstage"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-screening-room",
+      "presetId": "screening-room"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-dressing-room",
+      "presetId": "dressing-room"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-costume-shop",
+      "presetId": "costume-shop"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-backlot",
+      "presetId": "backlot"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "format": "9to5-image-bank",
+  "version": 1,
+  "simplename": "Images",
+  "id": "cinema-1-images",
+  "images": [
+    {
+      "id": "sign-movie",
+      "label": "Name That Movie",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 100\"><rect width=\"320\" height=\"100\" rx=\"12\" fill=\"#201a40\"/><rect x=\"8\" y=\"8\" width=\"304\" height=\"84\" rx=\"8\" fill=\"none\" stroke=\"#ffd23f\" stroke-width=\"4\"/><text x=\"160\" y=\"60\" font-family=\"monospace\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffd23f\">NAME THAT MOVIE</text></svg>"
+    },
+    {
+      "id": "art-movie",
+      "label": "Name That Movie art",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 160\"><rect width=\"200\" height=\"160\" rx=\"10\" fill=\"#2a0d12\"/><rect x=\"28\" y=\"30\" width=\"144\" height=\"86\" rx=\"6\" fill=\"#f4f4f4\"/><path d=\"M84 52v42l40-21z\" fill=\"#a8323e\"/><g fill=\"#a8323e\"><rect x=\"30\" y=\"126\" width=\"36\" height=\"22\" rx=\"8\"/><rect x=\"82\" y=\"126\" width=\"36\" height=\"22\" rx=\"8\"/><rect x=\"134\" y=\"126\" width=\"36\" height=\"22\" rx=\"8\"/></g></svg>"
+    },
+    {
+      "id": "sign-stars",
+      "label": "Movie Stars",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 100\"><rect width=\"320\" height=\"100\" rx=\"12\" fill=\"#201a40\"/><rect x=\"8\" y=\"8\" width=\"304\" height=\"84\" rx=\"8\" fill=\"none\" stroke=\"#ffd23f\" stroke-width=\"4\"/><text x=\"160\" y=\"60\" font-family=\"monospace\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffd23f\">MOVIE STARS</text></svg>"
+    },
+    {
+      "id": "art-stars",
+      "label": "Movie Stars art",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 160\"><rect width=\"200\" height=\"160\" rx=\"10\" fill=\"#1c1830\"/><path d=\"M70 160l18-78h24l18 78z\" fill=\"#a8323e\"/><path d=\"M100 14l9 22 24 2-18 16 6 23-21-12-21 12 6-23-18-16 24-2z\" fill=\"#f2b632\"/></svg>"
+    },
+    {
+      "id": "sign-characters",
+      "label": "Movie Characters",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 100\"><rect width=\"320\" height=\"100\" rx=\"12\" fill=\"#201a40\"/><rect x=\"8\" y=\"8\" width=\"304\" height=\"84\" rx=\"8\" fill=\"none\" stroke=\"#ffd23f\" stroke-width=\"4\"/><text x=\"160\" y=\"60\" font-family=\"monospace\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffd23f\">MOVIE CHARACTERS</text></svg>"
+    },
+    {
+      "id": "art-characters",
+      "label": "Movie Characters art",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 160\"><rect width=\"200\" height=\"160\" rx=\"10\" fill=\"#1d2b3a\"/><path d=\"M58 40c28 8 56 8 84 0 0 56-16 92-42 92S58 96 58 40z\" fill=\"#f4ecd8\"/><ellipse cx=\"82\" cy=\"70\" rx=\"10\" ry=\"7\" fill=\"#1d2b3a\"/><ellipse cx=\"118\" cy=\"70\" rx=\"10\" ry=\"7\" fill=\"#1d2b3a\"/><path d=\"M80 100q20 16 40 0\" stroke=\"#1d2b3a\" stroke-width=\"6\" fill=\"none\"/></svg>"
+    },
+    {
+      "id": "sign-places",
+      "label": "Movie Places & Props",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 100\"><rect width=\"320\" height=\"100\" rx=\"12\" fill=\"#201a40\"/><rect x=\"8\" y=\"8\" width=\"304\" height=\"84\" rx=\"8\" fill=\"none\" stroke=\"#ffd23f\" stroke-width=\"4\"/><text x=\"160\" y=\"60\" font-family=\"monospace\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffd23f\">PLACES &amp; PROPS</text></svg>"
+    },
+    {
+      "id": "art-places",
+      "label": "Movie Places & Props art",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 160\"><rect width=\"200\" height=\"160\" rx=\"10\" fill=\"#243a52\"/><path d=\"M10 140l50-80 34 50 30-40 66 70z\" fill=\"#4E7A70\"/><circle cx=\"150\" cy=\"42\" r=\"18\" fill=\"#ffd23f\"/><rect x=\"40\" y=\"112\" width=\"36\" height=\"28\" fill=\"#c57b45\"/><path d=\"M36 112l22-18 22 18z\" fill=\"#a8323e\"/></svg>"
+    },
+    {
+      "id": "small-reel",
+      "label": "Small film reel",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 160\"><circle cx=\"80\" cy=\"80\" r=\"62\" fill=\"#c9c9d6\" stroke=\"#55556a\" stroke-width=\"8\"/><g fill=\"#2e2e38\"><circle cx=\"80\" cy=\"44\" r=\"15\"/><circle cx=\"114\" cy=\"69\" r=\"15\"/><circle cx=\"101\" cy=\"110\" r=\"15\"/><circle cx=\"59\" cy=\"110\" r=\"15\"/><circle cx=\"46\" cy=\"69\" r=\"15\"/><circle cx=\"80\" cy=\"80\" r=\"8\"/></g></svg>"
+    },
+    {
+      "id": "star-badge",
+      "label": "Gold star badge",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 160\"><path d=\"M80 12l19 44 48 4-37 32 11 47-41-25-41 25 11-47-37-32 48-4z\" fill=\"#f2b632\" stroke=\"#a9761b\" stroke-width=\"6\"/></svg>"
+    },
+    {
+      "id": "blank-tag",
+      "label": "Blank name tag",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 160\"><path d=\"M26 56l30-30h78v108H26z\" fill=\"#f4ecd8\" stroke=\"#7a5537\" stroke-width=\"7\"/><circle cx=\"56\" cy=\"52\" r=\"8\" fill=\"#7a5537\"/><path d=\"M46 90h68M46 110h50\" stroke=\"#b8a88a\" stroke-width=\"8\"/></svg>"
+    },
+    {
+      "id": "tiny-clapper",
+      "label": "Tiny clapperboard",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 160\"><rect x=\"22\" y=\"62\" width=\"116\" height=\"80\" rx=\"8\" fill=\"#2e2e38\"/><path d=\"M22 36l112-22 6 26-112 22z\" fill=\"#f4f4f4\" stroke=\"#2e2e38\" stroke-width=\"6\"/><path d=\"M44 34l16 24M78 28l16 24M112 22l16 24\" stroke=\"#2e2e38\" stroke-width=\"9\"/><path d=\"M36 90h88M36 112h60\" stroke=\"#c9c9d6\" stroke-width=\"7\"/></svg>"
+    }
+  ]
+}

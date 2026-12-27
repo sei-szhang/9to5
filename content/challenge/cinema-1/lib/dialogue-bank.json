@@ -1,0 +1,415 @@
+{
+  "format": "9to5-dialogue-bank",
+  "version": 1,
+  "simplename": "Dialogue",
+  "id": "cinema-1-dialogue",
+  "linePools": [
+    {
+      "id": "pia-ambient",
+      "personId": "pia",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Two for the late show?"
+        }
+      ]
+    },
+    {
+      "id": "omar-ambient",
+      "personId": "omar",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Mind the step."
+        }
+      ]
+    },
+    {
+      "id": "lena-ambient",
+      "personId": "lena",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Salted or sweet?"
+        }
+      ]
+    },
+    {
+      "id": "theo-ambient",
+      "personId": "theo",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I laughed so hard."
+        }
+      ]
+    },
+    {
+      "id": "ruth-ambient",
+      "personId": "ruth",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Bring tissues."
+        }
+      ]
+    },
+    {
+      "id": "vic-ambient",
+      "personId": "vic",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "They don't make them like that."
+        }
+      ]
+    },
+    {
+      "id": "juno-ambient",
+      "personId": "juno",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Back row is taken."
+        }
+      ]
+    },
+    {
+      "id": "felix-ambient",
+      "personId": "felix",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Don't look behind you."
+        }
+      ]
+    },
+    {
+      "id": "ada-ambient",
+      "personId": "ada",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I have threaded them all."
+        }
+      ]
+    },
+    {
+      "id": "coco-ambient",
+      "personId": "coco",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Look this way!"
+        }
+      ]
+    },
+    {
+      "id": "bruno-ambient",
+      "personId": "bruno",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Got a pen?"
+        }
+      ]
+    },
+    {
+      "id": "mina-ambient",
+      "personId": "mina",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Quiet, we're rolling."
+        }
+      ]
+    },
+    {
+      "id": "hal-ambient",
+      "personId": "hal",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Stop me if you've heard it."
+        }
+      ]
+    },
+    {
+      "id": "kit-ambient",
+      "personId": "kit",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Did that hurt? Yes."
+        }
+      ]
+    },
+    {
+      "id": "sofia-ambient",
+      "personId": "sofia",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Read along."
+        }
+      ]
+    },
+    {
+      "id": "abel-ambient",
+      "personId": "abel",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Places, please."
+        }
+      ]
+    },
+    {
+      "id": "nina-ambient",
+      "personId": "nina",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "From the top."
+        }
+      ]
+    },
+    {
+      "id": "orson-ambient",
+      "personId": "orson",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "The envelope, please."
+        }
+      ]
+    },
+    {
+      "id": "dot-ambient",
+      "personId": "dot",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Next, please."
+        }
+      ]
+    },
+    {
+      "id": "igor-ambient",
+      "personId": "igor",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Laugh for me."
+        }
+      ]
+    },
+    {
+      "id": "fern-ambient",
+      "personId": "fern",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Careful, it bites."
+        }
+      ]
+    },
+    {
+      "id": "rex-ambient",
+      "personId": "rex",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Does the hat work?"
+        }
+      ]
+    },
+    {
+      "id": "mabel-ambient",
+      "personId": "mabel",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I hemmed that one."
+        }
+      ]
+    },
+    {
+      "id": "toby-ambient",
+      "personId": "toby",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I had one line once."
+        }
+      ]
+    },
+    {
+      "id": "iris-ambient",
+      "personId": "iris",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Who says what?"
+        }
+      ]
+    },
+    {
+      "id": "sal-ambient",
+      "personId": "sal",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Family is everything."
+        }
+      ]
+    },
+    {
+      "id": "vera-ambient",
+      "personId": "vera",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Everyone has a past."
+        }
+      ]
+    },
+    {
+      "id": "gil-ambient",
+      "personId": "gil",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Put it back where it was."
+        }
+      ]
+    },
+    {
+      "id": "zuri-ambient",
+      "personId": "zuri",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Keys are in it."
+        }
+      ]
+    },
+    {
+      "id": "clem-ambient",
+      "personId": "clem",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Hold still."
+        }
+      ]
+    },
+    {
+      "id": "pax-ambient",
+      "personId": "pax",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "You won't find it on a globe."
+        }
+      ]
+    },
+    {
+      "id": "lulu-ambient",
+      "personId": "lulu",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Twenty-four a second."
+        }
+      ]
+    },
+    {
+      "id": "bram-ambient",
+      "personId": "bram",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Every chair has a story."
+        }
+      ]
+    },
+    {
+      "id": "elke-ambient",
+      "personId": "elke",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I've been there."
+        }
+      ]
+    },
+    {
+      "id": "nico-ambient",
+      "personId": "nico",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Stand well clear."
+        }
+      ]
+    },
+    {
+      "id": "hester-ambient",
+      "personId": "hester",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Old props remember."
+        }
+      ]
+    },
+    {
+      "id": "follow-up",
+      "personalityId": "regular",
+      "use": "follow-up",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Good to know."
+        }
+      ]
+    }
+  ]
+}

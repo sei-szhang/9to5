@@ -1,0 +1,742 @@
+{
+  "format": "9to5-blueprint",
+  "version": 3,
+  "simplename": "Blueprint",
+  "building": {
+    "id": "fb-cinema-1",
+    "name": "Trivia Hall",
+    "units": "m",
+    "scale": {
+      "method": "dimension",
+      "estimated": false,
+      "notes": "Synthetic 50 m by 50 m \"+\": a start room with a path of three rooms on each side."
+    },
+    "wallHeightM": 3,
+    "floorToFloorM": 3.6
+  },
+  "floors": [
+    {
+      "id": "f1-hall",
+      "label": "Trivia Hall",
+      "level": 1,
+      "elevationM": 0,
+      "wallHeightM": 3,
+      "walls": [
+        {
+          "id": "f1-outer",
+          "kind": "exterior",
+          "thicknessM": 0.25,
+          "points": [
+            [
+              21,
+              0
+            ],
+            [
+              29,
+              0
+            ],
+            [
+              29,
+              21
+            ],
+            [
+              50,
+              21
+            ],
+            [
+              50,
+              29
+            ],
+            [
+              29,
+              29
+            ],
+            [
+              29,
+              50
+            ],
+            [
+              21,
+              50
+            ],
+            [
+              21,
+              29
+            ],
+            [
+              0,
+              29
+            ],
+            [
+              0,
+              21
+            ],
+            [
+              21,
+              21
+            ],
+            [
+              21,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-arcade-entry",
+          "kind": "interior",
+          "points": [
+            [
+              21,
+              21
+            ],
+            [
+              29,
+              21
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-arcade-mid",
+          "kind": "interior",
+          "points": [
+            [
+              21,
+              14
+            ],
+            [
+              29,
+              14
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-arcade-far",
+          "kind": "interior",
+          "points": [
+            [
+              21,
+              7
+            ],
+            [
+              29,
+              7
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-quest-entry",
+          "kind": "interior",
+          "points": [
+            [
+              29,
+              21
+            ],
+            [
+              29,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-quest-mid",
+          "kind": "interior",
+          "points": [
+            [
+              36,
+              21
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-quest-far",
+          "kind": "interior",
+          "points": [
+            [
+              43,
+              21
+            ],
+            [
+              43,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-action-entry",
+          "kind": "interior",
+          "points": [
+            [
+              29,
+              29
+            ],
+            [
+              21,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-action-mid",
+          "kind": "interior",
+          "points": [
+            [
+              29,
+              36
+            ],
+            [
+              21,
+              36
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-action-far",
+          "kind": "interior",
+          "points": [
+            [
+              29,
+              43
+            ],
+            [
+              21,
+              43
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-studio-entry",
+          "kind": "interior",
+          "points": [
+            [
+              21,
+              29
+            ],
+            [
+              21,
+              21
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-studio-mid",
+          "kind": "interior",
+          "points": [
+            [
+              14,
+              29
+            ],
+            [
+              14,
+              21
+            ]
+          ]
+        },
+        {
+          "id": "f1-wall-studio-far",
+          "kind": "interior",
+          "points": [
+            [
+              7,
+              29
+            ],
+            [
+              7,
+              21
+            ]
+          ]
+        }
+      ],
+      "spaces": [
+        {
+          "id": "f1-crossroads",
+          "kind": "room",
+          "label": "The Crossroads",
+          "type": "office",
+          "polygon": [
+            [
+              21,
+              21
+            ],
+            [
+              29,
+              21
+            ],
+            [
+              29,
+              29
+            ],
+            [
+              21,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-ticket-lobby",
+          "kind": "room",
+          "label": "The Ticket Lobby",
+          "type": "office",
+          "polygon": [
+            [
+              21,
+              14
+            ],
+            [
+              29,
+              14
+            ],
+            [
+              29,
+              21
+            ],
+            [
+              21,
+              21
+            ]
+          ]
+        },
+        {
+          "id": "f1-screening-room",
+          "kind": "room",
+          "label": "The Screening Room",
+          "type": "office",
+          "polygon": [
+            [
+              21,
+              7
+            ],
+            [
+              29,
+              7
+            ],
+            [
+              29,
+              14
+            ],
+            [
+              21,
+              14
+            ]
+          ]
+        },
+        {
+          "id": "f1-projection-booth",
+          "kind": "room",
+          "label": "The Projection Booth",
+          "type": "office",
+          "polygon": [
+            [
+              21,
+              0
+            ],
+            [
+              29,
+              0
+            ],
+            [
+              29,
+              7
+            ],
+            [
+              21,
+              7
+            ]
+          ]
+        },
+        {
+          "id": "f1-red-carpet",
+          "kind": "room",
+          "label": "The Red Carpet",
+          "type": "office",
+          "polygon": [
+            [
+              29,
+              21
+            ],
+            [
+              36,
+              21
+            ],
+            [
+              36,
+              29
+            ],
+            [
+              29,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-dressing-room",
+          "kind": "room",
+          "label": "The Dressing Room",
+          "type": "office",
+          "polygon": [
+            [
+              36,
+              21
+            ],
+            [
+              43,
+              21
+            ],
+            [
+              43,
+              29
+            ],
+            [
+              36,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-awards-hall",
+          "kind": "room",
+          "label": "The Awards Hall",
+          "type": "office",
+          "polygon": [
+            [
+              43,
+              21
+            ],
+            [
+              50,
+              21
+            ],
+            [
+              50,
+              29
+            ],
+            [
+              43,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-casting-office",
+          "kind": "room",
+          "label": "The Casting Office",
+          "type": "office",
+          "polygon": [
+            [
+              21,
+              29
+            ],
+            [
+              29,
+              29
+            ],
+            [
+              29,
+              36
+            ],
+            [
+              21,
+              36
+            ]
+          ]
+        },
+        {
+          "id": "f1-costume-shop",
+          "kind": "room",
+          "label": "The Costume Shop",
+          "type": "office",
+          "polygon": [
+            [
+              21,
+              36
+            ],
+            [
+              29,
+              36
+            ],
+            [
+              29,
+              43
+            ],
+            [
+              21,
+              43
+            ]
+          ]
+        },
+        {
+          "id": "f1-writers-room",
+          "kind": "room",
+          "label": "The Writers' Room",
+          "type": "office",
+          "polygon": [
+            [
+              21,
+              43
+            ],
+            [
+              29,
+              43
+            ],
+            [
+              29,
+              50
+            ],
+            [
+              21,
+              50
+            ]
+          ]
+        },
+        {
+          "id": "f1-prop-store",
+          "kind": "room",
+          "label": "The Prop Store",
+          "type": "office",
+          "polygon": [
+            [
+              14,
+              21
+            ],
+            [
+              21,
+              21
+            ],
+            [
+              21,
+              29
+            ],
+            [
+              14,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-backlot",
+          "kind": "room",
+          "label": "The Backlot",
+          "type": "office",
+          "polygon": [
+            [
+              7,
+              21
+            ],
+            [
+              14,
+              21
+            ],
+            [
+              14,
+              29
+            ],
+            [
+              7,
+              29
+            ]
+          ]
+        },
+        {
+          "id": "f1-soundstage",
+          "kind": "room",
+          "label": "The Soundstage",
+          "type": "office",
+          "polygon": [
+            [
+              0,
+              21
+            ],
+            [
+              7,
+              21
+            ],
+            [
+              7,
+              29
+            ],
+            [
+              0,
+              29
+            ]
+          ]
+        }
+      ],
+      "connections": [
+        {
+          "id": "f1-door-ticket-lobby",
+          "kind": "door",
+          "at": [
+            25,
+            21
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-crossroads",
+            "f1-ticket-lobby"
+          ]
+        },
+        {
+          "id": "f1-door-screening-room",
+          "kind": "door",
+          "at": [
+            25,
+            14
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-ticket-lobby",
+            "f1-screening-room"
+          ]
+        },
+        {
+          "id": "f1-door-projection-booth",
+          "kind": "door",
+          "at": [
+            25,
+            7
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-screening-room",
+            "f1-projection-booth"
+          ]
+        },
+        {
+          "id": "f1-door-red-carpet",
+          "kind": "door",
+          "at": [
+            29,
+            25
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-crossroads",
+            "f1-red-carpet"
+          ]
+        },
+        {
+          "id": "f1-door-dressing-room",
+          "kind": "door",
+          "at": [
+            36,
+            25
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-red-carpet",
+            "f1-dressing-room"
+          ]
+        },
+        {
+          "id": "f1-door-awards-hall",
+          "kind": "door",
+          "at": [
+            43,
+            25
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-dressing-room",
+            "f1-awards-hall"
+          ]
+        },
+        {
+          "id": "f1-door-casting-office",
+          "kind": "door",
+          "at": [
+            25,
+            29
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-crossroads",
+            "f1-casting-office"
+          ]
+        },
+        {
+          "id": "f1-door-costume-shop",
+          "kind": "door",
+          "at": [
+            25,
+            36
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-casting-office",
+            "f1-costume-shop"
+          ]
+        },
+        {
+          "id": "f1-door-writers-room",
+          "kind": "door",
+          "at": [
+            25,
+            43
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-costume-shop",
+            "f1-writers-room"
+          ]
+        },
+        {
+          "id": "f1-door-prop-store",
+          "kind": "door",
+          "at": [
+            21,
+            25
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-crossroads",
+            "f1-prop-store"
+          ]
+        },
+        {
+          "id": "f1-door-backlot",
+          "kind": "door",
+          "at": [
+            14,
+            25
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-prop-store",
+            "f1-backlot"
+          ]
+        },
+        {
+          "id": "f1-door-soundstage",
+          "kind": "door",
+          "at": [
+            7,
+            25
+          ],
+          "width": 1.2,
+          "connects": [
+            "f1-backlot",
+            "f1-soundstage"
+          ]
+        }
+      ],
+      "obstacles": [],
+      "voids": [],
+      "pois": []
+    }
+  ],
+  "connectors": [],
+  "starts": [
+    {
+      "floor": "f1-hall",
+      "at": [
+        25,
+        25
+      ],
+      "name": "The Crossroads"
+    }
+  ],
+  "uncertain": []
+}

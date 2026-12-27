@@ -1,0 +1,890 @@
+{
+  "format": "9to5-task-bank",
+  "version": 1,
+  "simplename": "Tasks",
+  "id": "cinema-1-tasks",
+  "epics": [
+    {
+      "id": "movie-hall",
+      "name": "The Ticket Lobby",
+      "description": "Answer all three players in The Ticket Lobby.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-screening-room"
+        ]
+      }
+    },
+    {
+      "id": "stars-hall",
+      "name": "The Red Carpet",
+      "description": "Answer all three players in The Red Carpet.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-dressing-room"
+        ]
+      }
+    },
+    {
+      "id": "characters-hall",
+      "name": "The Casting Office",
+      "description": "Answer all three players in The Casting Office.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-costume-shop"
+        ]
+      }
+    },
+    {
+      "id": "places-hall",
+      "name": "The Prop Store",
+      "description": "Answer all three players in The Prop Store.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-backlot"
+        ]
+      }
+    },
+    {
+      "id": "movie-middle",
+      "name": "The Screening Room",
+      "description": "Answer all three players in The Screening Room.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-projection-booth"
+        ]
+      }
+    },
+    {
+      "id": "stars-middle",
+      "name": "The Dressing Room",
+      "description": "Answer all three players in The Dressing Room.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-awards-hall"
+        ]
+      }
+    },
+    {
+      "id": "characters-middle",
+      "name": "The Costume Shop",
+      "description": "Answer all three players in The Costume Shop.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-writers-room"
+        ]
+      }
+    },
+    {
+      "id": "places-middle",
+      "name": "The Backlot",
+      "description": "Answer all three players in The Backlot.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-soundstage"
+        ]
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "family-quiz",
+      "title": "Family films",
+      "description": "One question: Family films.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "movie",
+          "subcategoryId": "family",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "movie-hall"
+    },
+    {
+      "id": "animated-quiz",
+      "title": "Animated features",
+      "description": "One question: Animated features.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "movie",
+          "subcategoryId": "animated",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "movie-hall"
+    },
+    {
+      "id": "adventure-sf-quiz",
+      "title": "Adventure and science fiction",
+      "description": "One question: Adventure and science fiction.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "movie",
+          "subcategoryId": "adventure-sf",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "movie-hall"
+    },
+    {
+      "id": "comedies-quiz",
+      "title": "Comedies",
+      "description": "One question: Comedies.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "movie",
+          "subcategoryId": "comedies",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "movie-middle"
+    },
+    {
+      "id": "dramas-quiz",
+      "title": "Dramas",
+      "description": "One question: Dramas.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "movie",
+          "subcategoryId": "dramas",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "movie-middle"
+    },
+    {
+      "id": "old-films-quiz",
+      "title": "Films from before 1990",
+      "description": "One question: Films from before 1990.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "movie",
+          "subcategoryId": "old-films",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "movie-middle"
+    },
+    {
+      "id": "romances-quiz",
+      "title": "Romances",
+      "description": "One question: Romances.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "movie",
+          "subcategoryId": "romances",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "mysteries-quiz",
+      "title": "Mysteries and thrillers",
+      "description": "One question: Mysteries and thrillers.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "movie",
+          "subcategoryId": "mysteries",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "movie-boss",
+      "title": "Boss: Name That Movie",
+      "description": "The boss question of Name That Movie.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "movie",
+          "subcategoryId": "movie-master",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 2,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "requires": [
+        "family-quiz",
+        "animated-quiz",
+        "adventure-sf-quiz",
+        "comedies-quiz",
+        "dramas-quiz",
+        "old-films-quiz",
+        "romances-quiz",
+        "mysteries-quiz"
+      ]
+    },
+    {
+      "id": "stars-today-quiz",
+      "title": "Stars of today",
+      "description": "One question: Stars of today.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "stars",
+          "subcategoryId": "stars-today",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "stars-hall"
+    },
+    {
+      "id": "studio-stars-quiz",
+      "title": "Stars of the studio years",
+      "description": "One question: Stars of the studio years.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "stars",
+          "subcategoryId": "studio-stars",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "stars-hall"
+    },
+    {
+      "id": "voices-quiz",
+      "title": "Voices in animation",
+      "description": "One question: Voices in animation.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "stars",
+          "subcategoryId": "voices",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "stars-hall"
+    },
+    {
+      "id": "comedy-stars-quiz",
+      "title": "Comedy stars",
+      "description": "One question: Comedy stars.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "stars",
+          "subcategoryId": "comedy-stars",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "stars-middle"
+    },
+    {
+      "id": "action-stars-quiz",
+      "title": "Action stars",
+      "description": "One question: Action stars.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "stars",
+          "subcategoryId": "action-stars",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "stars-middle"
+    },
+    {
+      "id": "world-cinema-quiz",
+      "title": "Stars of cinema outside Hollywood",
+      "description": "One question: Stars of cinema outside Hollywood.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "stars",
+          "subcategoryId": "world-cinema",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "stars-middle"
+    },
+    {
+      "id": "directors-quiz",
+      "title": "Stars who also direct",
+      "description": "One question: Stars who also direct.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "stars",
+          "subcategoryId": "directors",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "singers-quiz",
+      "title": "Stars who also sing",
+      "description": "One question: Stars who also sing.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "stars",
+          "subcategoryId": "singers",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "stars-boss",
+      "title": "Boss: Movie Stars",
+      "description": "The boss question of Movie Stars.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "stars",
+          "subcategoryId": "award-winners",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 2,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "requires": [
+        "stars-today-quiz",
+        "studio-stars-quiz",
+        "voices-quiz",
+        "comedy-stars-quiz",
+        "action-stars-quiz",
+        "world-cinema-quiz",
+        "directors-quiz",
+        "singers-quiz"
+      ]
+    },
+    {
+      "id": "animated-heroes-quiz",
+      "title": "Animated heroes",
+      "description": "One question: Animated heroes.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "characters",
+          "subcategoryId": "animated-heroes",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "characters-hall"
+    },
+    {
+      "id": "villains-quiz",
+      "title": "Villains",
+      "description": "One question: Villains.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "characters",
+          "subcategoryId": "villains",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "characters-hall"
+    },
+    {
+      "id": "sidekicks-quiz",
+      "title": "Sidekicks, animals and robots",
+      "description": "One question: Sidekicks, animals and robots.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "characters",
+          "subcategoryId": "sidekicks",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "characters-hall"
+    },
+    {
+      "id": "adventure-heroes-quiz",
+      "title": "Adventure heroes",
+      "description": "One question: Adventure heroes.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "characters",
+          "subcategoryId": "adventure-heroes",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "characters-middle"
+    },
+    {
+      "id": "older-characters-quiz",
+      "title": "Characters from older films",
+      "description": "One question: Characters from older films.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "characters",
+          "subcategoryId": "older-characters",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "characters-middle"
+    },
+    {
+      "id": "jobs-quiz",
+      "title": "Characters' jobs",
+      "description": "One question: Characters' jobs.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "characters",
+          "subcategoryId": "jobs",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "characters-middle"
+    },
+    {
+      "id": "who-played-quiz",
+      "title": "Who played whom",
+      "description": "One question: Who played whom.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "characters",
+          "subcategoryId": "who-played",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "families-quiz",
+      "title": "Families and friends on screen",
+      "description": "One question: Families and friends on screen.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "characters",
+          "subcategoryId": "families",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "characters-boss",
+      "title": "Boss: Movie Characters",
+      "description": "The boss question of Movie Characters.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "characters",
+          "subcategoryId": "back-story",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 2,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "requires": [
+        "animated-heroes-quiz",
+        "villains-quiz",
+        "sidekicks-quiz",
+        "adventure-heroes-quiz",
+        "older-characters-quiz",
+        "jobs-quiz",
+        "who-played-quiz",
+        "families-quiz"
+      ]
+    },
+    {
+      "id": "objects-quiz",
+      "title": "Famous objects",
+      "description": "One question: Famous objects.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "places",
+          "subcategoryId": "objects",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "places-hall"
+    },
+    {
+      "id": "vehicles-quiz",
+      "title": "Vehicles",
+      "description": "One question: Vehicles.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "places",
+          "subcategoryId": "vehicles",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "places-hall"
+    },
+    {
+      "id": "costumes-quiz",
+      "title": "Costumes and masks",
+      "description": "One question: Costumes and masks.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "places",
+          "subcategoryId": "costumes",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "places-hall"
+    },
+    {
+      "id": "made-up-places-quiz",
+      "title": "Made-up places",
+      "description": "One question: Made-up places.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "places",
+          "subcategoryId": "made-up-places",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "places-middle"
+    },
+    {
+      "id": "animated-worlds-quiz",
+      "title": "Animated worlds",
+      "description": "One question: Animated worlds.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "places",
+          "subcategoryId": "animated-worlds",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "places-middle"
+    },
+    {
+      "id": "homes-quiz",
+      "title": "Homes and buildings on screen",
+      "description": "One question: Homes and buildings on screen.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "places",
+          "subcategoryId": "homes",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "places-middle"
+    },
+    {
+      "id": "filming-quiz",
+      "title": "Real filming locations",
+      "description": "One question: Real filming locations.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "places",
+          "subcategoryId": "filming",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "effects-quiz",
+      "title": "How sets and effects were made",
+      "description": "One question: How sets and effects were made.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "places",
+          "subcategoryId": "effects",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      }
+    },
+    {
+      "id": "places-boss",
+      "title": "Boss: Movie Places & Props",
+      "description": "The boss question of Movie Places & Props.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "draw",
+          "categoryId": "places",
+          "subcategoryId": "prop-master",
+          "count": 1
+        }
+      },
+      "reward": {
+        "ep": 2,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "requires": [
+        "objects-quiz",
+        "vehicles-quiz",
+        "costumes-quiz",
+        "made-up-places-quiz",
+        "animated-worlds-quiz",
+        "homes-quiz",
+        "filming-quiz",
+        "effects-quiz"
+      ]
+    }
+  ]
+}

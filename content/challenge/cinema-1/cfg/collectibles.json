@@ -1,0 +1,66 @@
+{
+  "format": "9to5-collectibles",
+  "version": 1,
+  "simplename": "Collectibles",
+  "id": "cinema-1-collectibles",
+  "sets": [
+    {
+      "id": "path-keepsakes",
+      "name": "Path keepsakes",
+      "items": [
+        {
+          "id": "small-reel",
+          "name": "Small film reel",
+          "hint": "At the end of the name-that-movie path.",
+          "flavor": "The last frame says The End.",
+          "imageId": "small-reel",
+          "floorId": "f1-hall",
+          "spaceId": "f1-projection-booth",
+          "at": [
+            23.6,
+            1.6
+          ]
+        },
+        {
+          "id": "star-badge",
+          "name": "Gold star badge",
+          "hint": "At the end of the stars path.",
+          "flavor": "Pinned by nobody in particular.",
+          "imageId": "star-badge",
+          "floorId": "f1-hall",
+          "spaceId": "f1-awards-hall",
+          "at": [
+            48.4,
+            23.6
+          ]
+        },
+        {
+          "id": "blank-tag",
+          "name": "Blank name tag",
+          "hint": "At the end of the characters path.",
+          "flavor": "Who were you meant to be?",
+          "imageId": "blank-tag",
+          "floorId": "f1-hall",
+          "spaceId": "f1-writers-room",
+          "at": [
+            26.4,
+            48.4
+          ]
+        },
+        {
+          "id": "tiny-clapper",
+          "name": "Tiny clapperboard",
+          "hint": "At the end of the places and props path.",
+          "flavor": "Take one. Only one.",
+          "imageId": "tiny-clapper",
+          "floorId": "f1-hall",
+          "spaceId": "f1-soundstage",
+          "at": [
+            1.6,
+            26.4
+          ]
+        }
+      ]
+    }
+  ]
+}

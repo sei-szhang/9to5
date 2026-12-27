@@ -1,0 +1,71 @@
+{
+  "format": "9to5-building-finishes",
+  "version": 1,
+  "simplename": "Finishes",
+  "id": "sports-1-finishes-layout",
+  "buildingId": "fb-sports-1",
+  "defaultPresetId": "hall-gray",
+  "proceduralWindows": false,
+  "roomOverrides": [
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-warm-up",
+      "presetId": "warm-up"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-mystery-arena",
+      "presetId": "mystery-arena"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-locker-room",
+      "presetId": "locker-room"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-hall-of-fame",
+      "presetId": "hall-of-fame"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-rule-room",
+      "presetId": "rule-room"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-replay-booth",
+      "presetId": "replay-booth"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-equipment-closet",
+      "presetId": "equipment-closet"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-workshop",
+      "presetId": "workshop"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-practice-field",
+      "presetId": "practice-field"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-team-bench",
+      "presetId": "team-bench"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-scorers-table",
+      "presetId": "scorers-table"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-pro-shop",
+      "presetId": "pro-shop"
+    }
+  ]
+}

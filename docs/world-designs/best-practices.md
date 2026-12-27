@@ -136,6 +136,9 @@ with how and when each opens; the points per day; the ending.
 
 ## Thoughts and music
 
+- **A story world uses the built-in music** (`game-…` clips) and ships no audio files of its own
+  (decisions log D-2031).
+
 - **Write thoughts in the world of the world.** In a toy company a bad day is a loose spring, not a
   bad day. Fill every mark, make lines stronger toward the ends, and give the marks players reach most
   (Reputation 40 and 60, capitals 10 and 25) more than one line.

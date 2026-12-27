@@ -18,7 +18,10 @@ const COURIER_PERKS: readonly PerkId[] = ["brisk-walk", "second-wind", "room-hop
 
 /** Where the stairs are, on every floor. */
 const STAIRS = [32, 11] as const;
-type Point = { readonly floorId: string; readonly position: readonly [number, number] };
+interface Point {
+  readonly floorId: string;
+  readonly position: readonly [number, number];
+}
 const metres = (a: readonly [number, number], b: readonly [number, number]): number =>
   Math.hypot(a[0] - b[0], a[1] - b[1]);
 

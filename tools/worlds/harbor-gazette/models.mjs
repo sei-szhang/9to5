@@ -59,7 +59,8 @@ export const press = () => {
 export const stall = () => {
   const p = prop();
   p.box(OAK, 0, 0, 0, 1.6, 0.9, 0.55);
-  for (let i = 0; i < 4; i += 1) p.box(PAPER, -0.57 + i * 0.38, 0.9, 0.02, 0.3, 0.06 + (i % 2) * 0.05, 0.4);
+  for (let i = 0; i < 4; i += 1)
+    p.box(PAPER, -0.57 + i * 0.38, 0.9, 0.02, 0.3, 0.06 + (i % 2) * 0.05, 0.4);
   for (const x of [-0.78, 0.78]) p.box(DARK, x, 0, -0.25, 0.05, 2.05, 0.05);
   for (let i = 0; i < 6; i += 1)
     p.box(i % 2 ? PAPER : RED, -0.675 + i * 0.27, 2.0, 0.0, 0.27, 0.05, 0.75, 8);
@@ -102,7 +103,15 @@ export const stacks = () => {
   for (let s = 0; s < 4; s += 1) {
     p.box(OAK, 0, 0.1 + s * 0.45, 0, 1.44, 0.04, 0.42);
     for (let i = 0; i < 9; i += 1)
-      p.box([RED, GREEN, PAPER, IRON][(i + s) % 4], -0.6 + i * 0.15, 0.14 + s * 0.45, 0, 0.11, 0.26 + ((i * 7 + s) % 3) * 0.04, 0.34);
+      p.box(
+        [RED, GREEN, PAPER, IRON][(i + s) % 4],
+        -0.6 + i * 0.15,
+        0.14 + s * 0.45,
+        0,
+        0.11,
+        0.26 + ((i * 7 + s) % 3) * 0.04,
+        0.34,
+      );
   }
   return p;
 };
@@ -122,7 +131,11 @@ export const lightTable = () => {
   legs(p, 1.6, 0.9, 0.85, IRON);
   p.box(IRON, 0, 0.85, 0, 1.6, 0.12, 0.9);
   p.box(LAMP, 0, 0.97, 0, 1.45, 0.01, 0.76);
-  for (const [x, z] of [[-0.4, 0.1], [0.25, -0.12]]) p.box(PAPER, x, 0.98, z, 0.42, 0.006, 0.3);
+  for (const [x, z] of [
+    [-0.4, 0.1],
+    [0.25, -0.12],
+  ])
+    p.box(PAPER, x, 0.98, z, 0.42, 0.006, 0.3);
   return p;
 };
 
@@ -166,6 +179,7 @@ export const coffeeCart = () => {
 export const flight = () => {
   const p = prop();
   for (let i = 0; i < 7; i += 1) p.box(OAK, -1.05 + i * 0.35, 0, 0, 0.35, 0.18 * (i + 1), 0.9);
-  for (let i = 0; i < 4; i += 1) p.box(BRASS, -0.9 + i * 0.6, 0.18 * (i + 1), 0.45, 0.04, 0.9, 0.04);
+  for (let i = 0; i < 4; i += 1)
+    p.box(BRASS, -0.9 + i * 0.6, 0.18 * (i + 1), 0.45, 0.04, 0.9, 0.04);
   return p;
 };

@@ -191,7 +191,7 @@
       },
       {
        "kind": "reputation",
-       "min": 44
+       "min": 46
       },
       {
        "kind": "social",
@@ -280,10 +280,6 @@
       {
        "kind": "pp",
        "min": 34
-      },
-      {
-       "kind": "reputation",
-       "min": 29
       }
      ],
      "bonus": [
@@ -319,7 +315,7 @@
       },
       {
        "kind": "reputation",
-       "min": 35
+       "min": 36
       },
       {
        "kind": "social",
@@ -549,10 +545,6 @@
       {
        "kind": "pp",
        "min": 34
-      },
-      {
-       "kind": "reputation",
-       "min": 29
       }
      ],
      "bonus": [
@@ -588,7 +580,7 @@
       },
       {
        "kind": "reputation",
-       "min": 35
+       "min": 37
       },
       {
        "kind": "social",

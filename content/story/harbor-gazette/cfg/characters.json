@@ -1,0 +1,205 @@
+{
+ "format": "9to5-characters",
+ "version": 2,
+ "simplename": "Characters",
+ "id": "harbor-gazette-characters",
+ "characters": [
+  {
+   "id": "frankie",
+   "firstName": "Frankie",
+   "lastName": "Dane",
+   "person": {
+    "height": "medium",
+    "size": "medium",
+    "skinColor": "#e8b68f",
+    "top": "long-shirt",
+    "clothingColor": "#7d7d86",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": true,
+    "hairColor": "#4a3426",
+    "gender": "neutral"
+   },
+   "thoughts": {
+    "break": [
+     "Five minutes and a window.",
+     "Ink can wait."
+    ]
+   }
+  },
+  {
+   "id": "lou",
+   "firstName": "Lou",
+   "lastName": "Varga",
+   "person": {
+    "height": "tall",
+    "size": "small",
+    "skinColor": "#c68642",
+    "top": "long-shirt",
+    "clothingColor": "#1a1a1e",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": true,
+    "hairColor": "#b9bcc4",
+    "gender": "neutral",
+    "voice": "game-hello-flat-f"
+   },
+   "adjust": {
+    "social": {
+     "skill": 10,
+     "vibe": -5
+    }
+   },
+   "thoughts": {
+    "break": [
+     "Break. Logged.",
+     "Out for air, back with a fact."
+    ]
+   }
+  },
+  {
+   "id": "sasha",
+   "firstName": "Sasha",
+   "lastName": "Moreau",
+   "person": {
+    "height": "short",
+    "size": "medium",
+    "skinColor": "#8d5524",
+    "top": "long-shirt",
+    "clothingColor": "#c8a02a",
+    "bottom": "pants",
+    "bottomColor": "#3a3a40",
+    "hair": true,
+    "hairColor": "#2f1f14",
+    "gender": "female",
+    "voice": "game-hello-cheery-m"
+   },
+   "adjust": {
+    "social": {
+     "vibe": 10,
+     "power": -5
+    }
+   },
+   "thoughts": {
+    "break": [
+     "A biscuit with Lil.",
+     "Back in a tick."
+    ]
+   }
+  },
+  {
+   "id": "cal",
+   "firstName": "Cal",
+   "lastName": "Brandt",
+   "person": {
+    "height": "medium",
+    "size": "large",
+    "skinColor": "#f1c9a5",
+    "top": "long-shirt",
+    "clothingColor": "#f2efe8",
+    "bottom": "pants",
+    "bottomColor": "#3a3a40",
+    "hair": true,
+    "hairColor": "#6b4a33",
+    "gender": "male",
+    "voice": "game-hello-rough-m"
+   },
+   "adjust": {
+    "reputation": 5,
+    "social": {
+     "skill": -5
+    }
+   },
+   "thoughts": {
+    "break": [
+     "Coffee. Strong.",
+     "The paper will keep."
+    ]
+   }
+  }
+ ],
+ "thoughts": {
+  "break": [
+   "The presses can manage without me.",
+   "A breath, then the next fact."
+  ],
+  "reputation": {
+   "0": [
+    "Even the copy spike avoids my eye."
+   ],
+   "25": [
+    "Mina checks my initials."
+   ],
+   "40": [
+    "New desk. Old stains.",
+    "They are still learning my name, {first}."
+   ],
+   "60": [
+    "Ida let my sentence stand.",
+    "Joe nodded. I saw it."
+   ],
+   "75": [
+    "They ask me who the second source is. I have one."
+   ],
+   "100": [
+    "My name is in the Centennial credits."
+   ]
+  },
+  "skill": {
+   "10": [
+    "I can tell a good quote from a tidy one."
+   ],
+   "25": [
+    "I found it before Osei did. Once."
+   ],
+   "50": [
+    "Ida sends me the hard proofs."
+   ],
+   "-50": [
+    "Was that 1926 or 1962?"
+   ]
+  },
+  "vibe": {
+   "10": [
+    "Lil saves me a paper."
+   ],
+   "25": [
+    "The newsroom says hello first."
+   ],
+   "50": [
+    "Someone brought me soup on deadline."
+   ],
+   "-50": [
+    "The kettle goes off when I come in."
+   ]
+  },
+  "power": {
+   "10": [
+    "I said hold it, and they held."
+   ],
+   "25": [
+    "The desk asks what I think."
+   ],
+   "50": [
+    "I run the night. Nobody argues."
+   ],
+   "-50": [
+    "Nobody waits for my copy."
+   ]
+  },
+  "rules": {
+   "10": [
+    "Date, name, page."
+   ],
+   "25": [
+    "Joe likes my log."
+   ],
+   "50": [
+    "My margin notes are immaculate."
+   ],
+   "-50": [
+    "I lost a source card. Under a sandwich?"
+   ]
+  }
+ }
+}

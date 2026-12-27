@@ -1,0 +1,462 @@
+{
+ "format": "9to5-dialogue-bank",
+ "version": 1,
+ "simplename": "Dialogue",
+ "id": "harbor-gazette-dialogue-bank",
+ "linePools": [
+  {
+   "id": "ida-greeting",
+   "personId": "ida",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Sit, or stand and be brief."
+    },
+    {
+     "id": "line-2",
+     "text": "Is it true, or is it good?"
+    },
+    {
+     "id": "line-3",
+     "text": "The clock is not on our side."
+    },
+    {
+     "id": "line-4",
+     "text": "The front page on the wall has a slip.",
+     "days": [
+      "mon",
+      "tue"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ida-ambient",
+   "personId": "ida",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "A hundred years and we still cannot spell the masthead on the first try."
+    },
+    {
+     "id": "line-2",
+     "text": "Print what you can stand behind."
+    },
+    {
+     "id": "line-3",
+     "text": "My coffee has been cold since the war on commas."
+    }
+   ]
+  },
+  {
+   "id": "ida-follow-up",
+   "personId": "ida",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Good. Next."
+    },
+    {
+     "id": "line-2",
+     "text": "I will hold you to that."
+    }
+   ]
+  },
+  {
+   "id": "osei-greeting",
+   "personId": "osei",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. It is the {first} I hoped for."
+    },
+    {
+     "id": "line-2",
+     "text": "Gloves, please."
+    },
+    {
+     "id": "line-3",
+     "text": "Dates first. Names after."
+    },
+    {
+     "id": "line-4",
+     "text": "Look at the old photo downstairs. Read its corner.",
+     "days": [
+      "tue"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "osei-ambient",
+   "personId": "osei",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "A paper file remembers the coffee it met."
+    },
+    {
+     "id": "line-2",
+     "text": "Nineteen twenty-six was a wet year. You can see it in the edges."
+    },
+    {
+     "id": "line-3",
+     "text": "Nobody files under R for rumor. They should."
+    }
+   ]
+  },
+  {
+   "id": "osei-follow-up",
+   "personId": "osei",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Noted, and dated."
+    },
+    {
+     "id": "line-2",
+     "text": "That will go in the index."
+    }
+   ]
+  },
+  {
+   "id": "vance-greeting",
+   "personId": "vance",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! The left corner is mine."
+    },
+    {
+     "id": "line-2",
+     "text": "Buy a column, make a friend."
+    },
+    {
+     "id": "line-3",
+     "text": "Is that news? Can it be sponsored?"
+    }
+   ]
+  },
+  {
+   "id": "vance-ambient",
+   "personId": "vance",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "A front page without an ad is a front page without rent."
+    },
+    {
+     "id": "line-2",
+     "text": "I sold the weather once."
+    },
+    {
+     "id": "line-3",
+     "text": "Harlan owes me a lunch and I owe Harlan two."
+    }
+   ]
+  },
+  {
+   "id": "vance-follow-up",
+   "personId": "vance",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Deal."
+    },
+    {
+     "id": "line-2",
+     "text": "I can sell that."
+    }
+   ]
+  },
+  {
+   "id": "mina-greeting",
+   "personId": "mina",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Who says so?"
+    },
+    {
+     "id": "line-2",
+     "text": "Second source?"
+    },
+    {
+     "id": "line-3",
+     "text": "Show me the page number."
+    }
+   ]
+  },
+  {
+   "id": "mina-ambient",
+   "personId": "mina",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "I once corrected a date in a love letter. We are fine."
+    },
+    {
+     "id": "line-2",
+     "text": "Almost right is the worst kind of wrong."
+    },
+    {
+     "id": "line-3",
+     "text": "A pencil. Always a pencil."
+    }
+   ]
+  },
+  {
+   "id": "mina-follow-up",
+   "personId": "mina",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Checked."
+    },
+    {
+     "id": "line-2",
+     "text": "Now it holds."
+    }
+   ]
+  },
+  {
+   "id": "joe-greeting",
+   "personId": "joe",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Sleeves up, near the rollers."
+    },
+    {
+     "id": "line-2",
+     "text": "Run is at ten. Ten."
+    },
+    {
+     "id": "line-3",
+     "text": "Mind the ink."
+    },
+    {
+     "id": "line-4",
+     "text": "Old type case upstairs. Do not drop it.",
+     "days": [
+      "wed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "joe-ambient",
+   "personId": "joe",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "This press has outlived six editors."
+    },
+    {
+     "id": "line-2",
+     "text": "You can hear when the paper is damp."
+    },
+    {
+     "id": "line-3",
+     "text": "Black under my nails since before you."
+    }
+   ]
+  },
+  {
+   "id": "joe-follow-up",
+   "personId": "joe",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Right you are."
+    },
+    {
+     "id": "line-2",
+     "text": "I will set it."
+    }
+   ]
+  },
+  {
+   "id": "lil-greeting",
+   "personId": "lil",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "There is my favorite {first}."
+    },
+    {
+     "id": "line-2",
+     "text": "Sit a minute, the kettle is on."
+    },
+    {
+     "id": "line-3",
+     "text": "Heard anything good? I have."
+    },
+    {
+     "id": "line-4",
+     "text": "That ledger picture here. Read it.",
+     "days": [
+      "wed",
+      "thu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lil-ambient",
+   "personId": "lil",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "The man at seven buys two and reads neither."
+    },
+    {
+     "id": "line-2",
+     "text": "Regulars are better than sales."
+    },
+    {
+     "id": "line-3",
+     "text": "My mother sold this paper. So did hers."
+    }
+   ]
+  },
+  {
+   "id": "lil-follow-up",
+   "personId": "lil",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Bless you."
+    },
+    {
+     "id": "line-2",
+     "text": "I will tell the others."
+    }
+   ]
+  },
+  {
+   "id": "harlan-greeting",
+   "personId": "harlan",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Close the door."
+    },
+    {
+     "id": "line-2",
+     "text": "Who is owed, and what?"
+    },
+    {
+     "id": "line-3",
+     "text": "I never ask twice."
+    }
+   ]
+  },
+  {
+   "id": "harlan-ambient",
+   "personId": "harlan",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Every subscription is a promise somebody made."
+    },
+    {
+     "id": "line-2",
+     "text": "My grandfather paid his debts in lunches."
+    },
+    {
+     "id": "line-3",
+     "text": "The roof leaks on the side we owe money to."
+    }
+   ]
+  },
+  {
+   "id": "harlan-follow-up",
+   "personId": "harlan",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Very well."
+    },
+    {
+     "id": "line-2",
+     "text": "That will be remembered."
+    }
+   ]
+  },
+  {
+   "id": "widow-greeting",
+   "personId": "widow",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Trust me first."
+    },
+    {
+     "id": "line-2",
+     "text": "Sit where I can see you."
+    },
+    {
+     "id": "line-3",
+     "text": "You ask like somebody who listens."
+    }
+   ]
+  },
+  {
+   "id": "widow-ambient",
+   "personId": "widow",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Tea goes cold while young people hurry."
+    },
+    {
+     "id": "line-2",
+     "text": "My husband's family kept one secret for eighty years. Badly."
+    },
+    {
+     "id": "line-3",
+     "text": "A booth is where a town says what it means."
+    }
+   ]
+  },
+  {
+   "id": "widow-follow-up",
+   "personId": "widow",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "We shall see."
+    },
+    {
+     "id": "line-2",
+     "text": "That was well said."
+    }
+   ]
+  }
+ ]
+}

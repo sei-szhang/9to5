@@ -1,0 +1,40 @@
+{
+ "format": "9to5-access",
+ "version": 1,
+ "simplename": "Access",
+ "id": "harbor-gazette-access",
+ "buildingId": "fb-gazette",
+ "doors": [
+  {
+   "state": "closed",
+   "access": "locked",
+   "connectionId": "f1-door-mail",
+   "unlocksOnAccept": "a-draft"
+  }
+ ],
+ "floors": [],
+ "scenarios": {
+  "extra-extra": {
+   "doors": [
+    {
+     "state": "closed",
+     "access": "locked",
+     "connectionId": "f1-door-mail",
+     "unlocksOnAccept": "b-blog"
+    }
+   ],
+   "floors": []
+  },
+  "final-edition": {
+   "doors": [
+    {
+     "state": "closed",
+     "access": "locked",
+     "connectionId": "f1-door-mail",
+     "unlocksOnAccept": "c-memos"
+    }
+   ],
+   "floors": []
+  }
+ }
+}

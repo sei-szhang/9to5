@@ -1,0 +1,2717 @@
+{
+ "format": "9to5-trivia-bank",
+ "version": 1,
+ "simplename": "Trivia",
+ "id": "harbor-gazette-trivia-bank",
+ "categories": [
+  {
+   "id": "harbor-gazette",
+   "label": "The Harbor Gazette",
+   "subcategories": [
+    {
+     "id": "week",
+     "label": "This week"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "a-draft-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Who does the draft say saved the paper?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Nobody"
+    },
+    {
+     "id": "b",
+     "text": "Tobias Sell"
+    },
+    {
+     "id": "c",
+     "text": "Commodore Vell"
+    },
+    {
+     "id": "d",
+     "text": "Vance's grandfather"
+    },
+    {
+     "id": "e",
+     "text": "The Widow Crane"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "The draft names a Commodore Vell."
+  },
+  {
+   "id": "a-draft-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "When does the draft say it happened?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "1952"
+    },
+    {
+     "id": "b",
+     "text": "1926"
+    },
+    {
+     "id": "c",
+     "text": "1899"
+    },
+    {
+     "id": "d",
+     "text": "1967"
+    },
+    {
+     "id": "e",
+     "text": "Last week"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "The draft says 1926."
+  },
+  {
+   "id": "a-first-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Which column first told the Commodore story?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Harbor Whispers"
+    },
+    {
+     "id": "b",
+     "text": "Lost and Found"
+    },
+    {
+     "id": "c",
+     "text": "Obituaries"
+    },
+    {
+     "id": "d",
+     "text": "The Tide Table"
+    },
+    {
+     "id": "e",
+     "text": "Dear Editor"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "It was Harbor Whispers."
+  },
+  {
+   "id": "a-first-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Who wrote it, and when?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Ida Kroll, 1967"
+    },
+    {
+     "id": "b",
+     "text": "Osei, 1926"
+    },
+    {
+     "id": "c",
+     "text": "Vance, 1990"
+    },
+    {
+     "id": "d",
+     "text": "Dorrie Pane, 1967"
+    },
+    {
+     "id": "e",
+     "text": "Tobias Sell, 1927"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Dorrie Pane, in 1967, forty years after the event."
+  },
+  {
+   "id": "morning-quiz-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What did Mina ask for?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A photograph"
+    },
+    {
+     "id": "b",
+     "text": "The ledger only"
+    },
+    {
+     "id": "c",
+     "text": "A bigger desk"
+    },
+    {
+     "id": "d",
+     "text": "Two sources"
+    },
+    {
+     "id": "e",
+     "text": "A longer deadline"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Mina wants two sources for whatever he turns out to be."
+  },
+  {
+   "id": "morning-quiz-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Who wants the benefactor to be a shipping man?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Lil"
+    },
+    {
+     "id": "b",
+     "text": "Osei"
+    },
+    {
+     "id": "c",
+     "text": "Nobody"
+    },
+    {
+     "id": "d",
+     "text": "Joe"
+    },
+    {
+     "id": "e",
+     "text": "Vance's advertisers"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Vance has three advertisers who want it."
+  },
+  {
+   "id": "a-dates-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What is wrong between the photo and the masthead?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The photo is a year older than the paper says it is"
+    },
+    {
+     "id": "b",
+     "text": "The masthead has two dates"
+    },
+    {
+     "id": "c",
+     "text": "Nothing"
+    },
+    {
+     "id": "d",
+     "text": "The photo is in color"
+    },
+    {
+     "id": "e",
+     "text": "The photo is upside down"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "The Gazette's sign is on a 1926 photo, a year before the first issue."
+  },
+  {
+   "id": "a-dates-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What would settle it?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A vote"
+    },
+    {
+     "id": "b",
+     "text": "Something else that is dated"
+    },
+    {
+     "id": "c",
+     "text": "A new photo"
+    },
+    {
+     "id": "d",
+     "text": "Vance's opinion"
+    },
+    {
+     "id": "e",
+     "text": "The column again"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Another dated record."
+  },
+  {
+   "id": "a-discrepancy-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "The photo shows the Gazette sign. What year is on it?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "1936"
+    },
+    {
+     "id": "b",
+     "text": "1962"
+    },
+    {
+     "id": "c",
+     "text": "1927"
+    },
+    {
+     "id": "d",
+     "text": "1926"
+    },
+    {
+     "id": "e",
+     "text": "1967"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "The photo is dated 1926."
+  },
+  {
+   "id": "a-discrepancy-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Why does it matter?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The paper existed before it says it did"
+    },
+    {
+     "id": "b",
+     "text": "It is not the harbor"
+    },
+    {
+     "id": "c",
+     "text": "It proves the Commodore"
+    },
+    {
+     "id": "d",
+     "text": "The sign was misspelled"
+    },
+    {
+     "id": "e",
+     "text": "It does not"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "A sign in 1926 means the paper existed before 1927."
+  },
+  {
+   "id": "conference-quiz-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Which year is on the first issue?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "1930"
+    },
+    {
+     "id": "b",
+     "text": "1927"
+    },
+    {
+     "id": "c",
+     "text": "1926"
+    },
+    {
+     "id": "d",
+     "text": "1925"
+    },
+    {
+     "id": "e",
+     "text": "1967"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Osei: the first issue is dated 1927."
+  },
+  {
+   "id": "conference-quiz-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What is the old press called?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The Baron"
+    },
+    {
+     "id": "b",
+     "text": "Long Tom"
+    },
+    {
+     "id": "c",
+     "text": "Mabel"
+    },
+    {
+     "id": "d",
+     "text": "Iron Annie"
+    },
+    {
+     "id": "e",
+     "text": "Old Bess"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Joe's master called it Old Bess."
+  },
+  {
+   "id": "a-paid-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "How much does the ledger say T.S. paid?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "400 pounds"
+    },
+    {
+     "id": "b",
+     "text": "41 dollars"
+    },
+    {
+     "id": "c",
+     "text": "Nothing"
+    },
+    {
+     "id": "d",
+     "text": "4,120 dollars"
+    },
+    {
+     "id": "e",
+     "text": "412 dollars"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "14 March 1926: T.S., 412 dollars, debt cleared."
+  },
+  {
+   "id": "a-paid-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "On what date?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "14 March 1926"
+    },
+    {
+     "id": "b",
+     "text": "14 May 1967"
+    },
+    {
+     "id": "c",
+     "text": "3 April 1925"
+    },
+    {
+     "id": "d",
+     "text": "1 January 1927"
+    },
+    {
+     "id": "e",
+     "text": "Never dated"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "The entry is dated 14 March 1926."
+  },
+  {
+   "id": "a-paid-q3",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "And what else is in that entry?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A boat"
+    },
+    {
+     "id": "b",
+     "text": "A raise"
+    },
+    {
+     "id": "c",
+     "text": "A bill for ink"
+    },
+    {
+     "id": "d",
+     "text": "Lunch, paid"
+    },
+    {
+     "id": "e",
+     "text": "A ticket to sea"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "“T.S., lunch, paid”: the paper bought T.S. lunch."
+  },
+  {
+   "id": "a-print-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What does the print show on the door?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Commodore Vell"
+    },
+    {
+     "id": "b",
+     "text": "Closed for repairs"
+    },
+    {
+     "id": "c",
+     "text": "Gazette, set by T. Sell"
+    },
+    {
+     "id": "d",
+     "text": "Vance & Son"
+    },
+    {
+     "id": "e",
+     "text": "Fish"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "The door reads “Gazette” with a small card: set by T. Sell."
+  },
+  {
+   "id": "budget-quiz-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "How many columns does a proven benefactor get?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "One"
+    },
+    {
+     "id": "b",
+     "text": "Six"
+    },
+    {
+     "id": "c",
+     "text": "Four"
+    },
+    {
+     "id": "d",
+     "text": "Two"
+    },
+    {
+     "id": "e",
+     "text": "None"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Two if proven, one if not."
+  },
+  {
+   "id": "budget-quiz-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What should say who paid the debts?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The photo"
+    },
+    {
+     "id": "b",
+     "text": "The stand"
+    },
+    {
+     "id": "c",
+     "text": "The ledger"
+    },
+    {
+     "id": "d",
+     "text": "The column"
+    },
+    {
+     "id": "e",
+     "text": "The masthead"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Ida: the ledger."
+  },
+  {
+   "id": "a-test-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What did Tobias Sell write in the letter?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Burn this"
+    },
+    {
+     "id": "b",
+     "text": "I am the Commodore"
+    },
+    {
+     "id": "c",
+     "text": "I am leaving the sea"
+    },
+    {
+     "id": "d",
+     "text": "Pay me back in May"
+    },
+    {
+     "id": "e",
+     "text": "Do not print my name while I set the type"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "He asked not to be named while he set the type."
+  },
+  {
+   "id": "a-test-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Who was Tobias Sell to the widow's family?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A stranger"
+    },
+    {
+     "id": "b",
+     "text": "A customer"
+    },
+    {
+     "id": "c",
+     "text": "A ship's cook"
+    },
+    {
+     "id": "d",
+     "text": "The father of the widow's mother-in-law"
+    },
+    {
+     "id": "e",
+     "text": "A rival"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Her mother-in-law was Sell's daughter."
+  },
+  {
+   "id": "a-week-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "How much did T.S. pay?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Nothing"
+    },
+    {
+     "id": "b",
+     "text": "214 dollars"
+    },
+    {
+     "id": "c",
+     "text": "Ten dollars"
+    },
+    {
+     "id": "d",
+     "text": "1,926 dollars"
+    },
+    {
+     "id": "e",
+     "text": "412 dollars"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "412 dollars, 14 March 1926."
+  },
+  {
+   "id": "a-week-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Who wrote Harbor Whispers?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Lil"
+    },
+    {
+     "id": "b",
+     "text": "Harlan"
+    },
+    {
+     "id": "c",
+     "text": "Joe"
+    },
+    {
+     "id": "d",
+     "text": "Dorrie Pane"
+    },
+    {
+     "id": "e",
+     "text": "Osei"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Dorrie Pane, 1967."
+  },
+  {
+   "id": "a-week-q3",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What date is on the harbor photo?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "1906"
+    },
+    {
+     "id": "b",
+     "text": "1967"
+    },
+    {
+     "id": "c",
+     "text": "2000"
+    },
+    {
+     "id": "d",
+     "text": "1926"
+    },
+    {
+     "id": "e",
+     "text": "1927"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "1926."
+  },
+  {
+   "id": "a-gap-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Which year is missing from the morgue index?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "1967"
+    },
+    {
+     "id": "b",
+     "text": "1927"
+    },
+    {
+     "id": "c",
+     "text": "1926"
+    },
+    {
+     "id": "d",
+     "text": "1984"
+    },
+    {
+     "id": "e",
+     "text": "1950"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "The index skips 1926, which is why nobody checked."
+  },
+  {
+   "id": "print-or-hold-quiz-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Why did the family say Commodore?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "They forgot"
+    },
+    {
+     "id": "b",
+     "text": "To sell ads"
+    },
+    {
+     "id": "c",
+     "text": "The column made them"
+    },
+    {
+     "id": "d",
+     "text": "They liked ships"
+    },
+    {
+     "id": "e",
+     "text": "The real man asked not to be named"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "The Widow Crane: the man asked them not to say his name."
+  },
+  {
+   "id": "print-or-hold-quiz-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What three things do we have?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Nothing"
+    },
+    {
+     "id": "b",
+     "text": "Ledger, ticket and song"
+    },
+    {
+     "id": "c",
+     "text": "Ledger, door card and letter"
+    },
+    {
+     "id": "d",
+     "text": "Column, rumor and guess"
+    },
+    {
+     "id": "e",
+     "text": "Photo, map and hat"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Mina listed them."
+  },
+  {
+   "id": "a-facts-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Which of these is wrong?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The debt was cleared in March 1926"
+    },
+    {
+     "id": "b",
+     "text": "The first issue is dated 1927"
+    },
+    {
+     "id": "c",
+     "text": "The Commodore owned the paper in 1927"
+    },
+    {
+     "id": "d",
+     "text": "The column was printed in 1967"
+    },
+    {
+     "id": "e",
+     "text": "Sell set type for thirty-one years"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Nothing shows a Commodore owned anything."
+  },
+  {
+   "id": "a-facts-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Who asked not to be named?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Harlan"
+    },
+    {
+     "id": "b",
+     "text": "Lil"
+    },
+    {
+     "id": "c",
+     "text": "Dorrie Pane"
+    },
+    {
+     "id": "d",
+     "text": "Tobias Sell"
+    },
+    {
+     "id": "e",
+     "text": "Commodore Vell"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Sell's letter."
+  },
+  {
+   "id": "a-answer-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Harlan asks who paid the debts. What do you say?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Tobias Sell, and here is the ledger"
+    },
+    {
+     "id": "b",
+     "text": "Commodore Vell"
+    },
+    {
+     "id": "c",
+     "text": "Nobody knows"
+    },
+    {
+     "id": "d",
+     "text": "Your grandfather"
+    },
+    {
+     "id": "e",
+     "text": "The town"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "The ledger entry of March 1926."
+  },
+  {
+   "id": "a-answer-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "He asks who first said Commodore.",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Sell himself"
+    },
+    {
+     "id": "b",
+     "text": "Your grandfather in 1926"
+    },
+    {
+     "id": "c",
+     "text": "Dorrie Pane, in 1967"
+    },
+    {
+     "id": "d",
+     "text": "Lil's mother"
+    },
+    {
+     "id": "e",
+     "text": "A sailor"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Harbor Whispers, 1967."
+  },
+  {
+   "id": "last-call-quiz-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "How long did Tobias Sell set type here?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Thirty-one years"
+    },
+    {
+     "id": "b",
+     "text": "Ten years"
+    },
+    {
+     "id": "c",
+     "text": "Sixty years"
+    },
+    {
+     "id": "d",
+     "text": "One week"
+    },
+    {
+     "id": "e",
+     "text": "Three years"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Osei: thirty-one years."
+  },
+  {
+   "id": "last-call-quiz-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "How many copies does Lil want?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "One"
+    },
+    {
+     "id": "b",
+     "text": "Ten"
+    },
+    {
+     "id": "c",
+     "text": "Twenty"
+    },
+    {
+     "id": "d",
+     "text": "Two hundred"
+    },
+    {
+     "id": "e",
+     "text": "Two thousand"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Two hundred."
+  },
+  {
+   "id": "b-blog-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What does the Tidewire say about Sell?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "He was rich"
+    },
+    {
+     "id": "b",
+     "text": "He wrote the column"
+    },
+    {
+     "id": "c",
+     "text": "He owned a ship"
+    },
+    {
+     "id": "d",
+     "text": "He never paid rent"
+    },
+    {
+     "id": "e",
+     "text": "He had no children"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "The blog says he had no children."
+  },
+  {
+   "id": "b-blog-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "And about the loan?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "It was a gift of fish"
+    },
+    {
+     "id": "b",
+     "text": "It was a sale, not a loan"
+    },
+    {
+     "id": "c",
+     "text": "It was double"
+    },
+    {
+     "id": "d",
+     "text": "It was never made"
+    },
+    {
+     "id": "e",
+     "text": "It was in pounds"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "The blog swapped “lent” for “sold”."
+  },
+  {
+   "id": "b-claims-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "How many main claims are there?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Three"
+    },
+    {
+     "id": "b",
+     "text": "One"
+    },
+    {
+     "id": "c",
+     "text": "Two"
+    },
+    {
+     "id": "d",
+     "text": "Ten"
+    },
+    {
+     "id": "e",
+     "text": "Six"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Deed, photo, man."
+  },
+  {
+   "id": "b-claims-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Which word did the blog change?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Paper became boat"
+    },
+    {
+     "id": "b",
+     "text": "Lent became sold"
+    },
+    {
+     "id": "c",
+     "text": "Paid became lost"
+    },
+    {
+     "id": "d",
+     "text": "Friday became Monday"
+    },
+    {
+     "id": "e",
+     "text": "Set became stole"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Lent, sold."
+  },
+  {
+   "id": "emergency-quiz-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Which three things does the blog attack?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The deed, the photo and the man"
+    },
+    {
+     "id": "b",
+     "text": "Nothing"
+    },
+    {
+     "id": "c",
+     "text": "The ink, the paper and the press"
+    },
+    {
+     "id": "d",
+     "text": "The roof, the stair and the door"
+    },
+    {
+     "id": "e",
+     "text": "The ads, the price and the stand"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Ida: the deed, the photo, the man."
+  },
+  {
+   "id": "emergency-quiz-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "How many sources does each need?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "One"
+    },
+    {
+     "id": "b",
+     "text": "None"
+    },
+    {
+     "id": "c",
+     "text": "Five"
+    },
+    {
+     "id": "d",
+     "text": "Two"
+    },
+    {
+     "id": "e",
+     "text": "A dozen"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Mina: each with two."
+  },
+  {
+   "id": "b-read-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "In what capacity did T. Sell sign?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "As a clerk"
+    },
+    {
+     "id": "b",
+     "text": "As a witness"
+    },
+    {
+     "id": "c",
+     "text": "As owner"
+    },
+    {
+     "id": "d",
+     "text": "As guarantor"
+    },
+    {
+     "id": "e",
+     "text": "As buyer"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "He guaranteed the loan."
+  },
+  {
+   "id": "b-read-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What date is on it?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "14 March 1926"
+    },
+    {
+     "id": "b",
+     "text": "9 May 1927"
+    },
+    {
+     "id": "c",
+     "text": "9 May 1926"
+    },
+    {
+     "id": "d",
+     "text": "2 October 1926"
+    },
+    {
+     "id": "e",
+     "text": "1 June 1931"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "9 May 1926."
+  },
+  {
+   "id": "b-cross-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Which two records agree the loan was in 1926?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The ledger and the deed"
+    },
+    {
+     "id": "b",
+     "text": "None"
+    },
+    {
+     "id": "c",
+     "text": "The column and the blog"
+    },
+    {
+     "id": "d",
+     "text": "The ads and the ledger"
+    },
+    {
+     "id": "e",
+     "text": "The masthead and the blog"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Ledger in March, deed in May."
+  },
+  {
+   "id": "b-cross-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Was the press sold or lent?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Sold"
+    },
+    {
+     "id": "b",
+     "text": "Given to a museum"
+    },
+    {
+     "id": "c",
+     "text": "Borrowed by the blog"
+    },
+    {
+     "id": "d",
+     "text": "Lost"
+    },
+    {
+     "id": "e",
+     "text": "Lent"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "The deed says lent."
+  },
+  {
+   "id": "b-quote-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Which quote came from the deed?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "“burned”"
+    },
+    {
+     "id": "b",
+     "text": "“given away”"
+    },
+    {
+     "id": "c",
+     "text": "“lent to the Gazette”"
+    },
+    {
+     "id": "d",
+     "text": "“sold to the Gazette”"
+    },
+    {
+     "id": "e",
+     "text": "“lost at sea”"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "The deed's word is lent."
+  },
+  {
+   "id": "war-room-quiz-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "When was the deed signed?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "9 March 1927"
+    },
+    {
+     "id": "b",
+     "text": "9 May 1926"
+    },
+    {
+     "id": "c",
+     "text": "14 June 1931"
+    },
+    {
+     "id": "d",
+     "text": "5 May 1967"
+    },
+    {
+     "id": "e",
+     "text": "1 April 1925"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "9 May 1926."
+  },
+  {
+   "id": "war-room-quiz-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Who witnessed it?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Vance"
+    },
+    {
+     "id": "b",
+     "text": "Dorrie Pane"
+    },
+    {
+     "id": "c",
+     "text": "Harlan's grandfather"
+    },
+    {
+     "id": "d",
+     "text": "Commodore Vell"
+    },
+    {
+     "id": "e",
+     "text": "Nan Ferrell, Lil's great aunt"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Nan Ferrell."
+  },
+  {
+   "id": "b-dates-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "When was the photo taken?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "2 October 1926"
+    },
+    {
+     "id": "b",
+     "text": "14 March 1926"
+    },
+    {
+     "id": "c",
+     "text": "2 October 1927"
+    },
+    {
+     "id": "d",
+     "text": "9 May 1926"
+    },
+    {
+     "id": "e",
+     "text": "1967"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "2 October 1926."
+  },
+  {
+   "id": "b-dates-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Why does the blog think it is doctored?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "It is in color"
+    },
+    {
+     "id": "b",
+     "text": "Nobody knows"
+    },
+    {
+     "id": "c",
+     "text": "It shows a plane"
+    },
+    {
+     "id": "d",
+     "text": "The sign was older than the first issue"
+    },
+    {
+     "id": "e",
+     "text": "It has no sky"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "A sign before the first issue looked wrong to them."
+  },
+  {
+   "id": "b-handle-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What is the blog's name?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The Harbor Gazette"
+    },
+    {
+     "id": "b",
+     "text": "The Salt Line"
+    },
+    {
+     "id": "c",
+     "text": "Harbor Whispers"
+    },
+    {
+     "id": "d",
+     "text": "The Tidewire"
+    },
+    {
+     "id": "e",
+     "text": "The Pier Post"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "The Tidewire."
+  },
+  {
+   "id": "legal-quiz-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Which plate number is the harbor photo?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "1967"
+    },
+    {
+     "id": "b",
+     "text": "117"
+    },
+    {
+     "id": "c",
+     "text": "711"
+    },
+    {
+     "id": "d",
+     "text": "17"
+    },
+    {
+     "id": "e",
+     "text": "400"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Osei: plate 117."
+  },
+  {
+   "id": "legal-quiz-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Who took it, and when?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Aldous Bree, 2 October 1926"
+    },
+    {
+     "id": "b",
+     "text": "Unknown"
+    },
+    {
+     "id": "c",
+     "text": "Nan Ferrell, 9 May 1926"
+    },
+    {
+     "id": "d",
+     "text": "Sell, 1927"
+    },
+    {
+     "id": "e",
+     "text": "Dorrie Pane, 1967"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Bree, 2 October 1926."
+  },
+  {
+   "id": "b-verify-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "When was Ada born?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "1931"
+    },
+    {
+     "id": "b",
+     "text": "1926"
+    },
+    {
+     "id": "c",
+     "text": "1951"
+    },
+    {
+     "id": "d",
+     "text": "1967"
+    },
+    {
+     "id": "e",
+     "text": "1913"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "1931."
+  },
+  {
+   "id": "b-verify-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Where is it recorded?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The blog"
+    },
+    {
+     "id": "b",
+     "text": "A newspaper in Spain"
+    },
+    {
+     "id": "c",
+     "text": "Nowhere"
+    },
+    {
+     "id": "d",
+     "text": "The ad file"
+    },
+    {
+     "id": "e",
+     "text": "The parish book"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "The parish book."
+  },
+  {
+   "id": "b-stand-quiz-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What was Tobias Sell's daughter called?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Lil"
+    },
+    {
+     "id": "b",
+     "text": "Nan"
+    },
+    {
+     "id": "c",
+     "text": "Ida"
+    },
+    {
+     "id": "d",
+     "text": "Ada"
+    },
+    {
+     "id": "e",
+     "text": "Dorrie"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Ada, born 1931."
+  },
+  {
+   "id": "b-stand-quiz-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What was our own slip?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "We lost the deed"
+    },
+    {
+     "id": "b",
+     "text": "We misspelled Sell"
+    },
+    {
+     "id": "c",
+     "text": "Nothing"
+    },
+    {
+     "id": "d",
+     "text": "We wrote the wrong year"
+    },
+    {
+     "id": "e",
+     "text": "We wrote April, not March, for the loan"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Mina: April instead of March."
+  },
+  {
+   "id": "b-again-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What supports the loan?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A rumor"
+    },
+    {
+     "id": "b",
+     "text": "The ledger and the deed"
+    },
+    {
+     "id": "c",
+     "text": "The column only"
+    },
+    {
+     "id": "d",
+     "text": "The blog"
+    },
+    {
+     "id": "e",
+     "text": "Vance"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Two records."
+  },
+  {
+   "id": "b-again-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What supports the photo?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Color tests"
+    },
+    {
+     "id": "b",
+     "text": "The blog"
+    },
+    {
+     "id": "c",
+     "text": "A postcard from 1967"
+    },
+    {
+     "id": "d",
+     "text": "Nothing"
+    },
+    {
+     "id": "e",
+     "text": "Plate 117 and the photographer's note"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "The plate and Bree."
+  },
+  {
+   "id": "b-again-q3",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What supports the daughter?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The masthead"
+    },
+    {
+     "id": "b",
+     "text": "The parish book and the widow"
+    },
+    {
+     "id": "c",
+     "text": "Vance's ads"
+    },
+    {
+     "id": "d",
+     "text": "The stand"
+    },
+    {
+     "id": "e",
+     "text": "The blog"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Two records."
+  },
+  {
+   "id": "b-face-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "A reader asks who witnessed the deed.",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Ada Sell"
+    },
+    {
+     "id": "b",
+     "text": "Aldous Bree"
+    },
+    {
+     "id": "c",
+     "text": "Vance"
+    },
+    {
+     "id": "d",
+     "text": "Dorrie Pane"
+    },
+    {
+     "id": "e",
+     "text": "Nan Ferrell"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Nan Ferrell."
+  },
+  {
+   "id": "b-face-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Another asks who took the harbor photo.",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Lil"
+    },
+    {
+     "id": "b",
+     "text": "Osei"
+    },
+    {
+     "id": "c",
+     "text": "Aldous Bree"
+    },
+    {
+     "id": "d",
+     "text": "Nan Ferrell"
+    },
+    {
+     "id": "e",
+     "text": "Tobias Sell"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Bree."
+  },
+  {
+   "id": "b-face-q3",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "And whether Sell had children.",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A son, Harlan"
+    },
+    {
+     "id": "b",
+     "text": "No"
+    },
+    {
+     "id": "c",
+     "text": "Nobody knows"
+    },
+    {
+     "id": "d",
+     "text": "Yes, a daughter, Ada"
+    },
+    {
+     "id": "e",
+     "text": "Seven sons"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Ada."
+  },
+  {
+   "id": "b-date-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Which came first?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The ledger entry, March 1926"
+    },
+    {
+     "id": "b",
+     "text": "The column, 1967"
+    },
+    {
+     "id": "c",
+     "text": "The photo, October 1926"
+    },
+    {
+     "id": "d",
+     "text": "The first issue, 1927"
+    },
+    {
+     "id": "e",
+     "text": "The deed, May 1926"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "The ledger entry."
+  },
+  {
+   "id": "b-memory-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Who was Ada's mother's family?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The Brees"
+    },
+    {
+     "id": "b",
+     "text": "The Panes"
+    },
+    {
+     "id": "c",
+     "text": "The widow's line, through Ada"
+    },
+    {
+     "id": "d",
+     "text": "The Vells"
+    },
+    {
+     "id": "e",
+     "text": "The Ferrells"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "The widow descends from Sell through Ada."
+  },
+  {
+   "id": "edition-quiz-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Who bought a paper this morning?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A banker"
+    },
+    {
+     "id": "b",
+     "text": "Commodore Vell"
+    },
+    {
+     "id": "c",
+     "text": "The Tidewire's writer"
+    },
+    {
+     "id": "d",
+     "text": "The widow"
+    },
+    {
+     "id": "e",
+     "text": "Nobody"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Lil saw him."
+  },
+  {
+   "id": "edition-quiz-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "When are the plates made?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "At two"
+    },
+    {
+     "id": "b",
+     "text": "At four"
+    },
+    {
+     "id": "c",
+     "text": "At noon"
+    },
+    {
+     "id": "d",
+     "text": "At midnight"
+    },
+    {
+     "id": "e",
+     "text": "Friday next"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Joe: plates at four."
+  },
+  {
+   "id": "c-notice-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "How long is the offer open?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Sixty days"
+    },
+    {
+     "id": "b",
+     "text": "Three days"
+    },
+    {
+     "id": "c",
+     "text": "A year"
+    },
+    {
+     "id": "d",
+     "text": "Until Friday only"
+    },
+    {
+     "id": "e",
+     "text": "Thirty days"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Thirty days."
+  },
+  {
+   "id": "c-notice-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Who sent it?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Lil"
+    },
+    {
+     "id": "b",
+     "text": "The union"
+    },
+    {
+     "id": "c",
+     "text": "Meridian Lane"
+    },
+    {
+     "id": "d",
+     "text": "The Tidewire"
+    },
+    {
+     "id": "e",
+     "text": "The bank"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Meridian Lane."
+  },
+  {
+   "id": "c-lookup-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What does Meridian Lane own?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Trains"
+    },
+    {
+     "id": "b",
+     "text": "Ships"
+    },
+    {
+     "id": "c",
+     "text": "Farms"
+    },
+    {
+     "id": "d",
+     "text": "Newspapers"
+    },
+    {
+     "id": "e",
+     "text": "Flats"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Harlan said they own flats."
+  },
+  {
+   "id": "huddle-quiz-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What is the buyer called?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The Tidewire"
+    },
+    {
+     "id": "b",
+     "text": "Vell & Sons"
+    },
+    {
+     "id": "c",
+     "text": "Harbor Lights"
+    },
+    {
+     "id": "d",
+     "text": "Crane Holdings"
+    },
+    {
+     "id": "e",
+     "text": "Meridian Lane"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Harlan: Meridian Lane."
+  },
+  {
+   "id": "huddle-quiz-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What does Osei ask about?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The morgue"
+    },
+    {
+     "id": "b",
+     "text": "The pay"
+    },
+    {
+     "id": "c",
+     "text": "The roof"
+    },
+    {
+     "id": "d",
+     "text": "The ads"
+    },
+    {
+     "id": "e",
+     "text": "The stand"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "The morgue."
+  },
+  {
+   "id": "c-clause-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What does clause seven allow?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Free coffee"
+    },
+    {
+     "id": "b",
+     "text": "Nothing"
+    },
+    {
+     "id": "c",
+     "text": "A pay raise"
+    },
+    {
+     "id": "d",
+     "text": "The paper to move house"
+    },
+    {
+     "id": "e",
+     "text": "The buyer to dispose of the archive as they choose"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Archive at the buyer's discretion."
+  },
+  {
+   "id": "staff-meeting-quiz-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "How much is the shortfall?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A million"
+    },
+    {
+     "id": "b",
+     "text": "Three thousand"
+    },
+    {
+     "id": "c",
+     "text": "Thirty"
+    },
+    {
+     "id": "d",
+     "text": "Nothing"
+    },
+    {
+     "id": "e",
+     "text": "Thirty-eight thousand"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Ida: thirty-eight thousand."
+  },
+  {
+   "id": "staff-meeting-quiz-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Which clause deals with the archive?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Clause one"
+    },
+    {
+     "id": "b",
+     "text": "Clause two"
+    },
+    {
+     "id": "c",
+     "text": "Clause twelve"
+    },
+    {
+     "id": "d",
+     "text": "Clause seven"
+    },
+    {
+     "id": "e",
+     "text": "There is none"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Clause seven."
+  },
+  {
+   "id": "c-founder-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Who owns the Gazette, the charter says?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The city"
+    },
+    {
+     "id": "b",
+     "text": "The publisher's family"
+    },
+    {
+     "id": "c",
+     "text": "Whoever pays most"
+    },
+    {
+     "id": "d",
+     "text": "Those who read it and set it"
+    },
+    {
+     "id": "e",
+     "text": "The editor"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "The charter's first line."
+  },
+  {
+   "id": "c-founder-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "When can it not be sold?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "While it is raining"
+    },
+    {
+     "id": "b",
+     "text": "While a third of them say no"
+    },
+    {
+     "id": "c",
+     "text": "Never on Fridays"
+    },
+    {
+     "id": "d",
+     "text": "Before noon"
+    },
+    {
+     "id": "e",
+     "text": "Ever"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "“While a third of them say no.”"
+  },
+  {
+   "id": "c-claims-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What does the buyer's letter say about staff?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "They will be heard first"
+    },
+    {
+     "id": "b",
+     "text": "All will be fired"
+    },
+    {
+     "id": "c",
+     "text": "They move to flats"
+    },
+    {
+     "id": "d",
+     "text": "Nothing"
+    },
+    {
+     "id": "e",
+     "text": "All will be paid double"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Harlan's notice: staff heard first."
+  },
+  {
+   "id": "buyer-visit-quiz-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What does Ms. Hale like?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The ink"
+    },
+    {
+     "id": "b",
+     "text": "The building"
+    },
+    {
+     "id": "c",
+     "text": "The stand"
+    },
+    {
+     "id": "d",
+     "text": "The news"
+    },
+    {
+     "id": "e",
+     "text": "The type"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "“We like the building.”"
+  },
+  {
+   "id": "buyer-visit-quiz-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What could the archive go to, she says?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A library or a skip"
+    },
+    {
+     "id": "b",
+     "text": "A school"
+    },
+    {
+     "id": "c",
+     "text": "The sea"
+    },
+    {
+     "id": "d",
+     "text": "A bank"
+    },
+    {
+     "id": "e",
+     "text": "A museum or a ship"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "“A library. Or a skip.”"
+  },
+  {
+   "id": "c-promises-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What did Ms. Hale say about the archive?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Nothing"
+    },
+    {
+     "id": "b",
+     "text": "She will read it"
+    },
+    {
+     "id": "c",
+     "text": "It will be sold at auction"
+    },
+    {
+     "id": "d",
+     "text": "A library, or a skip"
+    },
+    {
+     "id": "e",
+     "text": "It stays for ever"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Buyer's visit."
+  },
+  {
+   "id": "c-promises-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What is the offer's deadline?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Friday noon"
+    },
+    {
+     "id": "b",
+     "text": "Thirty days"
+    },
+    {
+     "id": "c",
+     "text": "A week"
+    },
+    {
+     "id": "d",
+     "text": "A year"
+    },
+    {
+     "id": "e",
+     "text": "None"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Thirty days."
+  },
+  {
+   "id": "c-promises-q3",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What did the founder write?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "It belongs to those who read and set it"
+    },
+    {
+     "id": "b",
+     "text": "It belongs to the rich"
+    },
+    {
+     "id": "c",
+     "text": "It is nobody's"
+    },
+    {
+     "id": "d",
+     "text": "It is for sale"
+    },
+    {
+     "id": "e",
+     "text": "It is Harlan's"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "The charter."
+  },
+  {
+   "id": "c-vote-quiz-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "How much does the widow pledge?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Nothing"
+    },
+    {
+     "id": "b",
+     "text": "One thousand"
+    },
+    {
+     "id": "c",
+     "text": "Thirty-eight thousand"
+    },
+    {
+     "id": "d",
+     "text": "Twelve"
+    },
+    {
+     "id": "e",
+     "text": "Twelve thousand"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Twelve thousand, into a trust."
+  },
+  {
+   "id": "c-vote-quiz-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "How many must say no to stop a sale?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "All"
+    },
+    {
+     "id": "b",
+     "text": "Half"
+    },
+    {
+     "id": "c",
+     "text": "One"
+    },
+    {
+     "id": "d",
+     "text": "A third"
+    },
+    {
+     "id": "e",
+     "text": "Two thirds"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "A third, from the charter."
+  },
+  {
+   "id": "c-last-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Who owns the Gazette, in the founder's words?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Nobody"
+    },
+    {
+     "id": "b",
+     "text": "The city"
+    },
+    {
+     "id": "c",
+     "text": "Those who read it and set it"
+    },
+    {
+     "id": "d",
+     "text": "Meridian Lane"
+    },
+    {
+     "id": "e",
+     "text": "Harlan"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "The charter."
+  },
+  {
+   "id": "c-last-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "How short were the accounts?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Nothing"
+    },
+    {
+     "id": "b",
+     "text": "Ten"
+    },
+    {
+     "id": "c",
+     "text": "Four hundred"
+    },
+    {
+     "id": "d",
+     "text": "Thirty-eight thousand"
+    },
+    {
+     "id": "e",
+     "text": "Twelve thousand"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Thirty-eight thousand."
+  },
+  {
+   "id": "c-last-q3",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What did Ms. Hale want most?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The stand"
+    },
+    {
+     "id": "b",
+     "text": "The masthead"
+    },
+    {
+     "id": "c",
+     "text": "The dog"
+    },
+    {
+     "id": "d",
+     "text": "The ink"
+    },
+    {
+     "id": "e",
+     "text": "The building"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "The building."
+  },
+  {
+   "id": "signing-quiz-q1",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What does Mina ask to check?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The price of stamps"
+    },
+    {
+     "id": "b",
+     "text": "The date"
+    },
+    {
+     "id": "c",
+     "text": "Nothing"
+    },
+    {
+     "id": "d",
+     "text": "The ink color"
+    },
+    {
+     "id": "e",
+     "text": "The roof"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "“Check the date first.”"
+  },
+  {
+   "id": "signing-quiz-q2",
+   "categoryId": "harbor-gazette",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "When is the run?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Never"
+    },
+    {
+     "id": "b",
+     "text": "At noon"
+    },
+    {
+     "id": "c",
+     "text": "At ten"
+    },
+    {
+     "id": "d",
+     "text": "At four"
+    },
+    {
+     "id": "e",
+     "text": "At midnight"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Joe: ten."
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "format": "9to5-sound-layout",
+ "version": 1,
+ "simplename": "Sounds",
+ "id": "harbor-gazette-sound-layout",
+ "buildingId": "fb-gazette",
+ "mood": "Muted trumpet, upright bass, brushed snare and rainy piano, slow film-noir jazz in a minor key that turns warm.",
+ "music": {
+  "default": "game-the-door-ajar"
+ }
+}

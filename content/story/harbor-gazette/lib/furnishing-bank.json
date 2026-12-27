@@ -1,0 +1,356 @@
+{
+ "format": "9to5-furnishing-bank",
+ "version": 2,
+ "simplename": "Objects",
+ "id": "harbor-gazette-furnishing-bank",
+ "definitions": [
+  {
+   "id": "copy-desk",
+   "label": "Copy desk",
+   "kind": "workstation",
+   "sizeM": [
+    1.5,
+    0.8
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.9500000000000001
+   ],
+   "assetPath": "assets/copy-desk.glb"
+  },
+  {
+   "id": "press",
+   "label": "Printing press",
+   "kind": "furniture",
+   "sizeM": [
+    3,
+    1.4
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    1.25
+   ],
+   "assetPath": "assets/press.glb"
+  },
+  {
+   "id": "stall",
+   "label": "News stall",
+   "kind": "furniture",
+   "sizeM": [
+    1.6,
+    0.75
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.925
+   ],
+   "assetPath": "assets/stall.glb"
+  },
+  {
+   "id": "bales",
+   "label": "Paper bales",
+   "kind": "pickup",
+   "sizeM": [
+    1.5,
+    0.55
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.8250000000000001
+   ],
+   "assetPath": "assets/bales.glb"
+  },
+  {
+   "id": "pigeonholes",
+   "label": "Pigeonholes",
+   "kind": "pickup",
+   "sizeM": [
+    1.3,
+    0.45
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.775
+   ],
+   "assetPath": "assets/pigeonholes.glb"
+  },
+  {
+   "id": "card-cabinet",
+   "label": "Card cabinet",
+   "kind": "pickup",
+   "sizeM": [
+    1.3,
+    0.45
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.775
+   ],
+   "assetPath": "assets/card-cabinet.glb"
+  },
+  {
+   "id": "map-rack",
+   "label": "Map rack",
+   "kind": "pickup",
+   "sizeM": [
+    1.3,
+    0.45
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.775
+   ],
+   "assetPath": "assets/map-rack.glb"
+  },
+  {
+   "id": "type-case",
+   "label": "Type case",
+   "kind": "pickup",
+   "sizeM": [
+    1.3,
+    0.45
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.775
+   ],
+   "assetPath": "assets/type-case.glb"
+  },
+  {
+   "id": "stacks",
+   "label": "Shelves",
+   "kind": "pickup",
+   "sizeM": [
+    1.5,
+    0.45
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.775
+   ],
+   "assetPath": "assets/stacks.glb"
+  },
+  {
+   "id": "safe",
+   "label": "Safe",
+   "kind": "pickup",
+   "sizeM": [
+    0.8,
+    0.65
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.875
+   ],
+   "assetPath": "assets/safe.glb"
+  },
+  {
+   "id": "light-table",
+   "label": "Light table",
+   "kind": "furniture",
+   "sizeM": [
+    1.6,
+    0.9
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    1
+   ],
+   "assetPath": "assets/light-table.glb"
+  },
+  {
+   "id": "dark-bench",
+   "label": "Darkroom bench",
+   "kind": "furniture",
+   "sizeM": [
+    1.8,
+    0.7
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.9
+   ],
+   "assetPath": "assets/dark-bench.glb"
+  },
+  {
+   "id": "typing-desk",
+   "label": "Typewriter",
+   "kind": "furniture",
+   "sizeM": [
+    1.4,
+    0.7
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.9
+   ],
+   "assetPath": "assets/typing-desk.glb"
+  },
+  {
+   "id": "flight",
+   "label": "Stairs",
+   "kind": "decor",
+   "sizeM": [
+    2.4,
+    1
+   ],
+   "solid": false,
+   "assetPath": "assets/flight.glb"
+  },
+  {
+   "id": "coffee-cart",
+   "label": "Coffee cart",
+   "kind": "pickup",
+   "sizeM": [
+    0.9,
+    0.55
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.8250000000000001
+   ],
+   "assetPath": "assets/coffee-cart.glb"
+  },
+  {
+   "id": "cabinet",
+   "label": "Cabinet",
+   "kind": "pickup",
+   "sizeM": [
+    1.46,
+    0.62
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.8600000000000001
+   ],
+   "assetPath": "assets/cabinet.glb"
+  },
+  {
+   "id": "bookcase",
+   "label": "Bookcase",
+   "kind": "pickup",
+   "sizeM": [
+    1.2,
+    0.38
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.74
+   ],
+   "assetPath": "assets/bookcase.glb"
+  },
+  {
+   "id": "crates",
+   "label": "Crates",
+   "kind": "pickup",
+   "sizeM": [
+    0.85,
+    0.85
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.9750000000000001
+   ],
+   "assetPath": "assets/crates.glb"
+  },
+  {
+   "id": "desk",
+   "label": "Desk",
+   "kind": "furniture",
+   "sizeM": [
+    1.5,
+    0.8
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.9500000000000001
+   ],
+   "assetPath": "assets/desk.glb"
+  },
+  {
+   "id": "table",
+   "label": "Table",
+   "kind": "furniture",
+   "sizeM": [
+    2.8,
+    1.1
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    1.1
+   ],
+   "assetPath": "assets/table.glb"
+  },
+  {
+   "id": "chair",
+   "label": "Chair",
+   "kind": "seat",
+   "sizeM": [
+    0.54,
+    0.54
+   ],
+   "solid": false,
+   "assetPath": "assets/chair.glb"
+  },
+  {
+   "id": "sofa",
+   "label": "Booth seat",
+   "kind": "furniture",
+   "sizeM": [
+    1.91,
+    0.86
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.98
+   ],
+   "assetPath": "assets/sofa.glb"
+  },
+  {
+   "id": "bench",
+   "label": "Bench",
+   "kind": "furniture",
+   "sizeM": [
+    1.6,
+    0.55
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.8250000000000001
+   ],
+   "assetPath": "assets/bench.glb"
+  },
+  {
+   "id": "plant",
+   "label": "Plant",
+   "kind": "decor",
+   "sizeM": [
+    0.45,
+    0.45
+   ],
+   "solid": true,
+   "modelKey": "plant"
+  }
+ ]
+}

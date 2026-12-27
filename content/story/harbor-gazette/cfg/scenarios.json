@@ -1,0 +1,728 @@
+{
+ "format": "9to5-scenarios",
+ "version": 3,
+ "simplename": "Scenarios",
+ "id": "harbor-gazette-scenarios",
+ "scenarios": [
+  {
+   "id": "stop-the-press",
+   "title": "Temporary Copy Editor",
+   "episode": "Ep. 1: Stop the Press",
+   "character": "frankie",
+   "startRoom": {
+    "floorId": "f1-floor",
+    "spaceId": "f1-mail"
+   },
+   "helpCooldownHours": 6,
+   "difficulty": "hard",
+   "start": {
+    "reputation": 30
+   },
+   "minReputation": 20,
+   "objectives": [
+    {
+     "day": "mon",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 17
+      }
+     ],
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 30,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "a-draft",
+       "a-archivist",
+       "a-clipping",
+       "a-first"
+      ]
+     }
+    },
+    {
+     "day": "tue",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 25
+      },
+      {
+       "kind": "reputation",
+       "min": 32
+      }
+     ],
+     "pick": 2,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 38,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "a-stand",
+       "a-dates",
+       "a-photo",
+       "a-discrepancy"
+      ]
+     }
+    },
+    {
+     "day": "wed",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 16
+      },
+      {
+       "kind": "reputation",
+       "min": 35
+      },
+      {
+       "kind": "social",
+       "axis": "skill",
+       "min": 8
+      },
+      {
+       "kind": "social",
+       "axis": "rules",
+       "min": 8
+      }
+     ],
+     "pick": 3,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 36,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "a-ledger",
+       "a-paid",
+       "a-printer",
+       "a-develop"
+      ]
+     }
+    },
+    {
+     "day": "thu",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 25
+      },
+      {
+       "kind": "reputation",
+       "min": 40
+      },
+      {
+       "kind": "social",
+       "axis": "skill",
+       "min": 10
+      },
+      {
+       "kind": "social",
+       "axis": "rules",
+       "min": 10
+      }
+     ],
+     "pick": 3,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 40,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "a-trust",
+       "a-letter",
+       "a-test",
+       "a-week"
+      ]
+     }
+    },
+    {
+     "day": "fri",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 29
+      },
+      {
+       "kind": "reputation",
+       "min": 45
+      },
+      {
+       "kind": "social",
+       "axis": "skill",
+       "min": 14
+      },
+      {
+       "kind": "social",
+       "axis": "rules",
+       "min": 14
+      },
+      {
+       "kind": "task",
+       "taskId": "a-answer"
+      }
+     ],
+     "pick": 4,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 46,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "a-facts",
+       "a-proof",
+       "a-plate",
+       "a-answer"
+      ]
+     }
+    }
+   ],
+   "carryOver": {
+    "percent": 25,
+    "max": 5
+   },
+   "intro": {
+    "background": "The Harbor Gazette is a hundred years old on Friday. The lead story, about the benefactor who once saved it, turns out to be a rumor.",
+    "level": "Stop the Press: five days in the newsroom.",
+    "role": "You are {player}, a temporary copy editor.",
+    "goal": "Find out what is true before the run. Start at the copy desk in the mail room."
+   },
+   "config": {
+    "setup": "cfg/setup.json",
+    "furnishingLayout": "cfg/furnishings.json",
+    "playerSchedule": "cfg/player-schedule-setup.json",
+    "rules": "cfg/gameplay-rules.json",
+    "finishes": "cfg/building-finishes.json",
+    "access": "cfg/access.json",
+    "pictures": "cfg/pictures.json",
+    "endings": "cfg/endings.json",
+    "sounds": "cfg/sounds.json",
+    "collectibles": "cfg/collectibles.json",
+    "perks": "cfg/perks.json"
+   }
+  },
+  {
+   "id": "extra-extra",
+   "title": "Lead Reporter",
+   "episode": "Ep. 2: Extra! Extra!",
+   "requires": "stop-the-press",
+   "character": "frankie",
+   "startRoom": {
+    "floorId": "f1-floor",
+    "spaceId": "f1-mail"
+   },
+   "helpCooldownHours": 8,
+   "difficulty": "extreme",
+   "start": {
+    "reputation": 27
+   },
+   "minReputation": 22,
+   "objectives": [
+    {
+     "day": "mon",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 21
+      },
+      {
+       "kind": "reputation",
+       "min": 29
+      }
+     ],
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 34,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "b-blog",
+       "b-claims",
+       "b-warn",
+       "b-originals"
+      ]
+     }
+    },
+    {
+     "day": "tue",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 30
+      },
+      {
+       "kind": "reputation",
+       "min": 35
+      },
+      {
+       "kind": "social",
+       "axis": "skill",
+       "min": 6
+      },
+      {
+       "kind": "social",
+       "axis": "power",
+       "min": 6
+      }
+     ],
+     "pick": 3,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 46,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "b-deed",
+       "b-read",
+       "b-lil",
+       "b-cross"
+      ]
+     }
+    },
+    {
+     "day": "wed",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 32
+      },
+      {
+       "kind": "reputation",
+       "min": 39
+      },
+      {
+       "kind": "social",
+       "axis": "skill",
+       "min": 9
+      },
+      {
+       "kind": "social",
+       "axis": "power",
+       "min": 9
+      }
+     ],
+     "pick": 3,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 50,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "b-dates",
+       "b-photo",
+       "b-memory-joe",
+       "b-doctored"
+      ]
+     }
+    },
+    {
+     "day": "thu",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 32
+      },
+      {
+       "kind": "reputation",
+       "min": 44
+      },
+      {
+       "kind": "social",
+       "axis": "skill",
+       "min": 11
+      },
+      {
+       "kind": "social",
+       "axis": "power",
+       "min": 11
+      }
+     ],
+     "pick": 3,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 50,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "b-widow",
+       "b-verify",
+       "b-proof",
+       "b-layout"
+      ]
+     }
+    },
+    {
+     "day": "fri",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 35
+      },
+      {
+       "kind": "reputation",
+       "min": 49
+      },
+      {
+       "kind": "social",
+       "axis": "skill",
+       "min": 13
+      },
+      {
+       "kind": "social",
+       "axis": "power",
+       "min": 13
+      },
+      {
+       "kind": "task",
+       "taskId": "b-face"
+      }
+     ],
+     "pick": 4,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 60,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "b-again",
+       "b-reply",
+       "b-press",
+       "b-face"
+      ]
+     }
+    }
+   ],
+   "carryOver": {
+    "percent": 25,
+    "max": 5
+   },
+   "intro": {
+    "background": "The Tidewire, a blog run from somebody's spare room, says your Centennial Edition is invented. Three claims: the deed, the photo and the man.",
+    "level": "Extra! Extra!: five hard days.",
+    "role": "You are {player}, now lead reporter.",
+    "goal": "Give every claim a second source by Friday."
+   },
+   "config": {
+    "setup": "cfg/setup.json",
+    "furnishingLayout": "cfg/furnishings.json",
+    "playerSchedule": "cfg/player-schedule-setup.json",
+    "rules": "cfg/gameplay-rules.json",
+    "finishes": "cfg/building-finishes.json",
+    "access": "cfg/access.json",
+    "pictures": "cfg/pictures.json",
+    "endings": "cfg/endings.json",
+    "sounds": "cfg/sounds.json",
+    "collectibles": "cfg/collectibles.json",
+    "perks": "cfg/perks.json"
+   }
+  },
+  {
+   "id": "final-edition",
+   "title": "Night Editor",
+   "episode": "Ep. 3: Final Edition",
+   "requires": "extra-extra",
+   "character": "frankie",
+   "startRoom": {
+    "floorId": "f1-floor",
+    "spaceId": "f1-mail"
+   },
+   "helpCooldownHours": 8,
+   "difficulty": "extreme",
+   "start": {
+    "reputation": 27
+   },
+   "minReputation": 22,
+   "objectives": [
+    {
+     "day": "mon",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 22
+      },
+      {
+       "kind": "reputation",
+       "min": 29
+      }
+     ],
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 36,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "c-memos",
+       "c-publisher",
+       "c-notice",
+       "c-charter"
+      ]
+     }
+    },
+    {
+     "day": "tue",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 32
+      },
+      {
+       "kind": "reputation",
+       "min": 35
+      },
+      {
+       "kind": "social",
+       "axis": "power",
+       "min": 6
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 6
+      }
+     ],
+     "pick": 3,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 48,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "c-accounts",
+       "c-offer",
+       "c-clause",
+       "c-vance"
+      ]
+     }
+    },
+    {
+     "day": "wed",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 32
+      },
+      {
+       "kind": "reputation",
+       "min": 39
+      },
+      {
+       "kind": "social",
+       "axis": "power",
+       "min": 9
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 9
+      }
+     ],
+     "pick": 3,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 50,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "c-founder",
+       "c-case",
+       "c-page",
+       "c-tell"
+      ]
+     }
+    },
+    {
+     "day": "thu",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 35
+      },
+      {
+       "kind": "reputation",
+       "min": 44
+      },
+      {
+       "kind": "social",
+       "axis": "power",
+       "min": 11
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 11
+      }
+     ],
+     "pick": 3,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 54,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "c-printer",
+       "c-signatures",
+       "c-trust",
+       "c-promises"
+      ]
+     }
+    },
+    {
+     "day": "fri",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 37
+      },
+      {
+       "kind": "reputation",
+       "min": 49
+      },
+      {
+       "kind": "social",
+       "axis": "power",
+       "min": 13
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 13
+      },
+      {
+       "kind": "task",
+       "taskId": "c-last"
+      }
+     ],
+     "pick": 4,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 62,
+       "ep": 3
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "c-front",
+       "c-layout",
+       "c-down",
+       "c-last"
+      ]
+     }
+    }
+   ],
+   "carryOver": {
+    "percent": 25,
+    "max": 5
+   },
+   "intro": {
+    "background": "Somebody is buying the Gazette. The morgue, a hundred years of it, is in the small print.",
+    "level": "Final Edition: the hardest week.",
+    "role": "You are {player}, the night editor.",
+    "goal": "Find out who is buying, what it costs the archive, and speak up before the last page closes."
+   },
+   "config": {
+    "setup": "cfg/setup.json",
+    "furnishingLayout": "cfg/furnishings.json",
+    "playerSchedule": "cfg/player-schedule-setup.json",
+    "rules": "cfg/gameplay-rules.json",
+    "finishes": "cfg/building-finishes.json",
+    "access": "cfg/access.json",
+    "pictures": "cfg/pictures.json",
+    "endings": "cfg/endings.json",
+    "sounds": "cfg/sounds.json",
+    "collectibles": "cfg/collectibles.json",
+    "perks": "cfg/perks.json"
+   }
+  }
+ ]
+}

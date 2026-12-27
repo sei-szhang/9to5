@@ -1,0 +1,98 @@
+{
+ "format": "9to5-decoration-bank",
+ "version": 2,
+ "simplename": "Decor",
+ "id": "harbor-gazette-decoration-bank",
+ "presets": [
+  {
+   "id": "press",
+   "label": "Pressroom: oiled concrete",
+   "floorColor": "#55565a",
+   "wallColor": "#b9b6ae"
+  },
+  {
+   "id": "stand",
+   "label": "Newsstand: wet boards",
+   "floorColor": "#6a5a46",
+   "wallColor": "#c9c4b4"
+  },
+  {
+   "id": "stair",
+   "label": "Stair: stone",
+   "floorColor": "#6f6e6a",
+   "wallColor": "#a9a7a0"
+  },
+  {
+   "id": "mail",
+   "label": "Mail desk: oak",
+   "floorColor": "#7a5a3a",
+   "wallColor": "#d8d0ba"
+  },
+  {
+   "id": "booth",
+   "label": "Booth: oxblood",
+   "floorColor": "#4a2a2a",
+   "wallColor": "#b9a48c"
+  },
+  {
+   "id": "news",
+   "label": "Newsroom: lino",
+   "floorColor": "#4f5a54",
+   "wallColor": "#cfccc2"
+  },
+  {
+   "id": "editor",
+   "label": "Editor: smoke",
+   "floorColor": "#5a4632",
+   "wallColor": "#b8b8b4"
+  },
+  {
+   "id": "proof",
+   "label": "Proof room: green shade",
+   "floorColor": "#5f5a46",
+   "wallColor": "#c4cbb8"
+  },
+  {
+   "id": "layout",
+   "label": "Layout: white light",
+   "floorColor": "#6a6a72",
+   "wallColor": "#e4e2da"
+  },
+  {
+   "id": "dark",
+   "label": "Darkroom: red",
+   "floorColor": "#1f1a1c",
+   "wallColor": "#6a2a2a"
+  },
+  {
+   "id": "passage",
+   "label": "Passage: bare boards",
+   "floorColor": "#6b5038",
+   "wallColor": "#aaa294"
+  },
+  {
+   "id": "morgue",
+   "label": "Morgue: foxed paper",
+   "floorColor": "#5a4a36",
+   "wallColor": "#d2c4a4"
+  },
+  {
+   "id": "maps",
+   "label": "Maps: slate blue",
+   "floorColor": "#4a4640",
+   "wallColor": "#a8b4bc"
+  },
+  {
+   "id": "publisher",
+   "label": "Publisher: walnut",
+   "floorColor": "#3a2a1e",
+   "wallColor": "#8a8f9a"
+  },
+  {
+   "id": "sky",
+   "label": "Roof door: harbor light",
+   "floorColor": "#5f6a6c",
+   "wallColor": "#b4ccd4"
+  }
+ ]
+}

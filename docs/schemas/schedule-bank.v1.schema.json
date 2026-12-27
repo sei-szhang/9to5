@@ -106,6 +106,18 @@
             "minItems": 1,
             "maxItems": 12
           },
+          "briefing": {
+            "type": "object",
+            "description": "What the person who sent the meeting says at a step, keyed by one of its taskIds or promptIds: the context and why it has to be done.",
+            "propertyNames": {
+              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+            },
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400
+            }
+          },
           "promptIds": {
             "type": "array",
             "items": {

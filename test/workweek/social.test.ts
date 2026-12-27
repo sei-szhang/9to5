@@ -15,7 +15,9 @@ import {
   SOCIAL_AWARD_CAP,
   SOCIAL_AXES,
   chatSpan,
-  hintedOdds,
+  drawStakes,
+  hintedStakes,
+  STAKE_MAX,
   rollSocial,
   socialOdds,
   WorkWeekRun,
@@ -82,28 +84,42 @@ describe("Social capital model (SCR-090)", () => {
     expect(pair).toEqual({ skill: 35, vibe: 35, power: 15, rules: 15 });
     const even = { skill: 25, vibe: 25, power: 25, rules: 25 };
     expect(socialOdds([], "good", 3)).toEqual(even);
-    expect(hintedOdds(even, [])).toBe(even);
     for (const jitter of [-5, 0, 5])
       for (const result of ["good", "okay", "poor"] as const)
-        for (const colors of [["vibe"], ["skill", "rules"]] as const) {
-          const odds = socialOdds(colors, result, jitter);
-          const hinted = hintedOdds(odds, colors);
-          expect(sum(odds)).toBe(100);
-          expect(sum(hinted)).toBe(100);
-          expect(colors.reduce((n, a) => n + hinted[a] - odds[a], 0)).toBe(15);
-          expect(Math.min(...Object.values(hinted))).toBeGreaterThanOrEqual(0);
-        }
+        for (const colors of [["vibe"], ["skill", "rules"]] as const)
+          expect(sum(socialOdds(colors, result, jitter))).toBe(100);
   });
 
-  it("lands on one color as often as its odds say, and only that one gains", () => {
+  it("puts a gain or loss from -10 to 10, never 0, on each answer (SCR-1940)", () => {
+    const rng = new Rng(3);
+    const seen = new Set<number>();
+    let allLose = 0;
+    for (let i = 0; i < 2000; i += 1) {
+      const stakes = drawStakes(rng);
+      expect(stakes).toHaveLength(3);
+      stakes.forEach((n) => seen.add(n));
+      if (stakes.every((n) => n < 0)) allLose += 1;
+    }
+    expect([...seen].sort((a, b) => a - b)).toEqual(
+      Array.from({ length: 2 * STAKE_MAX + 1 }, (_, i) => i - STAKE_MAX).filter((n) => n !== 0),
+    );
+    // Fully random: now and then every answer can only lose.
+    expect(allLose).toBeGreaterThan(0);
+  });
+
+  it("turns the biggest loss into a gain on a hint", () => {
+    expect(hintedStakes([3, -8, -2])).toEqual([3, 8, -2]);
+    expect(hintedStakes([1, 2, 3])).toEqual([1, 2, 3]);
+  });
+
+  it("lands on one color as often as its odds say, and only that one moves, by the stake", () => {
     const rng = new Rng(1);
     const odds = socialOdds(["power"], "good", 0);
     let own = 0;
     for (let i = 0; i < 2000; i += 1) {
-      const { landed, scores } = rollSocial(odds, rng);
+      const { landed, scores } = rollSocial(odds, -4, rng);
       own += landed === "power" ? 1 : 0;
-      expect(scores[landed]).toBeGreaterThanOrEqual(3);
-      expect(scores[landed]).toBeLessThanOrEqual(8);
+      expect(scores[landed]).toBe(-4);
       for (const a of SOCIAL_AXES) if (a !== landed) expect(scores[a]).toBe(0);
     }
     expect(own / 2000).toBeGreaterThan(0.65);
@@ -123,12 +139,13 @@ describe("Social capital model (SCR-090)", () => {
 });
 
 describe("Social capital in a run", () => {
-  it("asks seeded questions; each answer rolls a color by its odds, then stops", () => {
+  it("asks seeded questions; each answer rolls a color by its odds and moves it by its stake, then stops", () => {
     const run = new WorkWeekRun(files(), 7);
     const awards = [0, 1, 2].map((i) => {
       const asked = run.socialQuestion(DEVON);
       expect(asked?.landsAs.slice().sort()).toEqual(["good", "okay", "poor"]);
       const odds = run.socialAnswerOdds(DEVON)?.[i];
+      const stake = run.socialAnswerStakes(DEVON)?.[i];
       // What the dialog shows before it counts is what counts.
       const rolled = run.rollSocialAnswer(DEVON, i);
       const a = run.testSocial(DEVON, i);
@@ -140,7 +157,7 @@ describe("Social capital in a run", () => {
       });
       expect(a?.odds).toEqual(odds);
       for (const axis of SOCIAL_AXES)
-        if (axis === a?.landed) expect(a.scores[axis]).toBeGreaterThanOrEqual(3);
+        if (axis === a?.landed) expect(a.scores[axis]).toBe(stake);
         else expect(a?.scores[axis]).toBe(0);
       return a;
     });
@@ -268,19 +285,20 @@ describe("Social question pool (SCR-160)", () => {
     expect(ids("cat", "expert")).toEqual(["any"]);
   });
 
-  it("shows the reply, and a hint leans the odds to the person's color", () => {
-    const run = new WorkWeekRun(files(), 7);
+  it("shows the reply, and a hint turns the biggest loss into a gain", () => {
     const mira = "mira-at-office";
+    // The first run whose question has a loss to turn.
+    const run = [...Array(20).keys()]
+      .map((seed) => new WorkWeekRun(files(), seed))
+      .find((r) => r.canHelpSocial(mira))!;
     const asked = run.socialQuestion(mira)!.question;
     expect(asked.personId).toBe("mira");
-    const colors = run.socialColors(mira);
-    const own = (o: Record<string, number>) => colors.reduce((n, a) => n + o[a]!, 0);
-    const before = run.socialAnswerOdds(mira)!;
+    const before = run.socialAnswerStakes(mira)!;
+    const odds = run.socialAnswerOdds(mira);
     expect(run.helpSocial(mira)).toBe(true);
     expect(run.helpSocial(mira)).toBe(false);
-    run.socialAnswerOdds(mira)!.forEach((o, i) => {
-      expect(own(o)).toBe(own(before[i]!) + 15);
-    });
+    expect(run.socialAnswerStakes(mira)).toEqual(hintedStakes(before));
+    expect(run.socialAnswerOdds(mira)).toEqual(odds);
     const poor = asked.answers.find((x) => x.result === "poor");
     run.testSocial(mira, asked.answers.indexOf(poor!));
     expect(run.socialReply(mira)).toBe(poor?.reply);

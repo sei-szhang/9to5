@@ -256,7 +256,11 @@
       ],
       "promptIds": [
         "sample-opinion"
-      ]
+      ],
+      "briefing": {
+        "sample-quiz": "Before anybody says a word to anybody, I need to know you saw what I saw. The box first, then the bird.",
+        "sample-opinion": "Marcus will ask what we tell people, and he will ask loudly. Better we have an answer before he does."
+      }
     },
     {
       "id": "wobble-huddle",
@@ -280,7 +284,11 @@
       ],
       "promptIds": [
         "huddle-opinion"
-      ]
+      ],
+      "briefing": {
+        "old-leaflet": "If it goes out with mistakes, everyone reads the mistakes and nobody reads the penguin. Clean it up, then we can print.",
+        "huddle-opinion": "I want to chase that button, but only if somebody besides me thinks it matters. So, what do you think?"
+      }
     },
     {
       "id": "paint-review",
@@ -293,7 +301,10 @@
       ],
       "taskIds": [
         "paint-mix"
-      ]
+      ],
+      "briefing": {
+        "paint-mix": "The beak on every box has to match the beak in the shop window. If the pots are wrong, we repaint two thousand birds."
+      }
     },
     {
       "id": "sales-rehearsal",
@@ -306,7 +317,10 @@
       ],
       "taskIds": [
         "applause"
-      ]
+      ],
+      "briefing": {
+        "applause": "Buyers order when the room claps. If the clap comes late, so does the order. So we rehearse the clap."
+      }
     },
     {
       "id": "the-decision",
@@ -338,7 +352,11 @@
       ],
       "promptIds": [
         "decision-vote"
-      ]
+      ],
+      "briefing": {
+        "decision-quiz": "I do not decide on rumors. Show me what you actually found, and then we shall talk about what to do.",
+        "decision-vote": "Everyone at this table has something to lose. You have been here four days, so you may see it most clearly."
+      }
     },
     {
       "id": "launch",
@@ -364,7 +382,11 @@
       "taskIds": [
         "cut-the-ribbon",
         "childrens-questions"
-      ]
+      ],
+      "briefing": {
+        "cut-the-ribbon": "Forty children are watching that ribbon! One clean snip. No sawing.",
+        "childrens-questions": "The buyers listen to how we answer the children. So answer the children properly!"
+      }
     },
     {
       "id": "r-recall",
@@ -396,7 +418,11 @@
       ],
       "promptIds": [
         "r-recall-vote"
-      ]
+      ],
+      "briefing": {
+        "r-recall-quiz": "Before we call anything back, we must be sure what broke it. Guessing is how we got here.",
+        "r-recall-vote": "A recall costs money, and not recalling costs something else. Tell me which penguins, and why."
+      }
     },
     {
       "id": "r-relaunch",
@@ -420,7 +446,11 @@
       ],
       "promptIds": [
         "r-relaunch-vote"
-      ]
+      ],
+      "briefing": {
+        "r-new-box": "This card is the first thing a worried parent reads. One typo and they think we were careless twice.",
+        "r-relaunch-vote": "We only get to come back once. Say how you would do it, and I will stand beside you."
+      }
     },
     {
       "id": "r-mending",
@@ -442,7 +472,11 @@
       "taskIds": [
         "r-mend-on-stage",
         "r-kids-questions"
-      ]
+      ],
+      "briefing": {
+        "r-mend-on-stage": "People trust what they can watch. Mend him slowly enough to see, and neatly enough to believe.",
+        "r-kids-questions": "They found the fault before some of us did. They have earned straight answers."
+      }
     }
   ]
 }

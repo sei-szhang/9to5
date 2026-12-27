@@ -15,9 +15,9 @@ describe("Topple & Co., played from Monday to Friday", () => {
     expect(bot.week()).toEqual(ALL_DAYS);
     expect(bot.trouble).toEqual([]);
     expect(Math.max(...bot.finished)).toBeLessThan(FIVE_PM);
-    // Without a path: the lines everyone gets, and one for the capital the chats raised most.
+    // Without a path: the lines everyone gets, and one for each capital the chats raised high.
     expect(bot.g.run.ending()?.title).toBe("An honest penguin");
-    expect(bot.g.run.ending()?.lines).toHaveLength(3);
+    expect(bot.g.run.ending()?.lines).toHaveLength(4);
   });
 
   it("fits every task, path and extra in the week, for all its points", () => {
@@ -61,16 +61,18 @@ describe("Topple & Co.'s objectives", () => {
   });
 
   it.each(CHARACTERS)(
-    "lets %s pass Thursday by reading what Hosts and Experts ask",
+    "lets %s build Vibe and Skill by reading what Hosts and Experts ask",
     (character) => {
       for (let seed = 1; seed <= 4; seed += 1) {
         const { run } = new Playtest(toppleAndCo(character), { seed });
+        const skill = run.social.skill;
         for (const person of ["nell", "bea", "rosa", "otto", "hana", "felix"])
           for (let talk = 0; talk < 3; talk += 1) {
-            answerSocial(run, `${person}-at-work`, "good");
+            answerSocial(run, `${person}-at-work`);
           }
         expect(run.social.vibe).toBeGreaterThanOrEqual(15);
-        expect(run.social.skill).toBeGreaterThanOrEqual(5);
+        // Vibe and Reputation make two goals; Skill climbs too, if not always to its own.
+        expect(run.social.skill - skill).toBeGreaterThanOrEqual(15);
       }
     },
   );
@@ -109,7 +111,7 @@ describe("Topple & Co.'s social questions", () => {
       return own;
     };
     const reading = total((run, id) => {
-      answerSocial(run, id, "good");
+      answerSocial(run, id);
     });
     for (const button of [0, 1, 2])
       expect(total((run, id) => void run.testSocial(id, button))).toBeLessThan(reading * 0.8);

@@ -883,7 +883,7 @@
       "categoryId": "movie",
       "subcategoryId": "comedies",
       "difficulty": "medium",
-      "question": "A boy wakes up in the body of a 30-year-old man after making a wish at a carnival machine. Which film?",
+      "question": "A boy wakes up in the body of a grown man after making a wish at a carnival machine. Which film?",
       "choices": [
         {
           "id": "a",
@@ -1651,7 +1651,7 @@
       "categoryId": "movie",
       "subcategoryId": "mysteries",
       "difficulty": "hard",
-      "question": "Which 1995 film's twist turns on a lineup of five and a coffee mug?",
+      "question": "In which 1995 film does a con man called Verbal tell police the story behind a lineup of five criminals?",
       "choices": [
         {
           "id": "a",
@@ -2579,7 +2579,7 @@
       "categoryId": "stars",
       "subcategoryId": "comedy-stars",
       "difficulty": "medium",
-      "question": "Which actor co-wrote and starred as Austin Powers?",
+      "question": "Which actor wrote and starred as Austin Powers?",
       "choices": [
         {
           "id": "a",
@@ -2707,7 +2707,7 @@
       "categoryId": "stars",
       "subcategoryId": "action-stars",
       "difficulty": "medium",
-      "question": "Which martial artist starred in Enter the Dragon?",
+      "question": "Which martial artist was the lead star of Enter the Dragon?",
       "choices": [
         {
           "id": "a",
@@ -2715,7 +2715,7 @@
         },
         {
           "id": "b",
-          "text": "Jackie Chan"
+          "text": "Donnie Yen"
         },
         {
           "id": "c",
@@ -2727,7 +2727,7 @@
         },
         {
           "id": "e",
-          "text": "Sammo Hung"
+          "text": "Tony Jaa"
         }
       ],
       "correctChoiceId": "a",
@@ -2899,7 +2899,7 @@
       "categoryId": "stars",
       "subcategoryId": "world-cinema",
       "difficulty": "medium",
-      "question": "Which Japanese actor starred in many of Kurosawa's films, including Yojimbo?",
+      "question": "Which Japanese actor played the wandering samurai lead in Kurosawa's Yojimbo?",
       "choices": [
         {
           "id": "a",
@@ -3251,11 +3251,11 @@
       "categoryId": "stars",
       "subcategoryId": "singers",
       "difficulty": "hard",
-      "question": "Who sang \"Moon River\" on screen in Breakfast at Tiffany's?",
+      "question": "Which actress voices Mrs. Potts and sings in Disney's Beauty and the Beast (1991)?",
       "choices": [
         {
           "id": "a",
-          "text": "Audrey Hepburn"
+          "text": "Angela Lansbury"
         },
         {
           "id": "b",
@@ -3263,20 +3263,20 @@
         },
         {
           "id": "c",
-          "text": "Andy Williams"
+          "text": "Paige O'Hara"
         },
         {
           "id": "d",
-          "text": "Doris Day"
+          "text": "Jo Anne Worley"
         },
         {
           "id": "e",
-          "text": "Marni Nixon"
+          "text": "Bernadette Peters"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Hepburn sings it.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Moon_River"
+      "explanation": "Angela Lansbury.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Beauty_and_the_Beast_(1991_film)"
     },
     {
       "id": "singers-2",
@@ -3411,32 +3411,32 @@
       "categoryId": "stars",
       "subcategoryId": "singers",
       "difficulty": "hard",
-      "question": "Which rapper starred in 8 Mile?",
+      "question": "Who provides Aladdin's singing voice in Disney's 1992 film?",
       "choices": [
         {
           "id": "a",
-          "text": "Eminem"
+          "text": "Brad Kane"
         },
         {
           "id": "b",
-          "text": "50 Cent"
+          "text": "Scott Weinger"
         },
         {
           "id": "c",
-          "text": "Ice Cube"
+          "text": "Jonathan Freeman"
         },
         {
           "id": "d",
-          "text": "Ludacris"
+          "text": "Donny Osmond"
         },
         {
           "id": "e",
-          "text": "Mos Def"
+          "text": "Jason Weaver"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Eminem.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/8_Mile"
+      "explanation": "Brad Kane.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Aladdin_(1992_Disney_film)"
     },
     {
       "id": "award-winners-1",
@@ -3643,7 +3643,7 @@
         },
         {
           "id": "b",
-          "text": "Fiona's father"
+          "text": "Hulk"
         },
         {
           "id": "c",
@@ -3820,7 +3820,7 @@
       ],
       "correctChoiceId": "a",
       "explanation": "Hiccup.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/How_to_Train_Your_Dragon_(film)"
+      "sourceUrl": "https://en.wikipedia.org/wiki/How_to_Train_Your_Dragon_(2010_film)"
     },
     {
       "id": "villains-1",
@@ -3891,32 +3891,32 @@
       "categoryId": "characters",
       "subcategoryId": "villains",
       "difficulty": "easy",
-      "question": "In The Dark Knight, who is the Joker's great adversary?",
+      "question": "Which vizier and sorcerer plots to steal the magic lamp in Aladdin?",
       "choices": [
         {
           "id": "a",
-          "text": "Batman"
+          "text": "Jafar"
         },
         {
           "id": "b",
-          "text": "Superman"
+          "text": "Iago"
         },
         {
           "id": "c",
-          "text": "Penguin"
+          "text": "Scar"
         },
         {
           "id": "d",
-          "text": "Two-Face"
+          "text": "Hades"
         },
         {
           "id": "e",
-          "text": "Riddler"
+          "text": "Rasputin"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "The Joker's nemesis is Batman.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/The_Dark_Knight"
+      "explanation": "Jafar.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Aladdin_(1992_Disney_film)"
     },
     {
       "id": "villains-4",
@@ -4051,32 +4051,32 @@
       "categoryId": "characters",
       "subcategoryId": "sidekicks",
       "difficulty": "easy",
-      "question": "Which donkey accompanies Shrek?",
+      "question": "Which enchanted snowman joins the search for Elsa in Frozen?",
       "choices": [
         {
           "id": "a",
-          "text": "Donkey"
+          "text": "Olaf"
         },
         {
           "id": "b",
-          "text": "Puss"
-        },
-        {
-          "id": "c",
           "text": "Sven"
         },
         {
+          "id": "c",
+          "text": "Marshmallow"
+        },
+        {
           "id": "d",
-          "text": "Pascal"
+          "text": "Frosty"
         },
         {
           "id": "e",
-          "text": "Mushu"
+          "text": "Kristoff"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Donkey.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Shrek"
+      "explanation": "Olaf, voiced by Josh Gad.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Frozen_(2013_film)"
     },
     {
       "id": "sidekicks-3",
@@ -4236,7 +4236,7 @@
       ],
       "correctChoiceId": "a",
       "explanation": "Jones, in Raiders.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Indiana_Jones"
+      "sourceUrl": "https://www.lucasfilm.com/news/indiana-jones-quotes/"
     },
     {
       "id": "adventure-heroes-2",
@@ -4275,32 +4275,32 @@
       "categoryId": "characters",
       "subcategoryId": "adventure-heroes",
       "difficulty": "medium",
-      "question": "Which British secret agent is code-named 007?",
+      "question": "Which hobbit is Frodo's gardener and most loyal companion on the road to Mordor?",
       "choices": [
         {
           "id": "a",
-          "text": "James Bond"
+          "text": "Samwise Gamgee"
         },
         {
           "id": "b",
-          "text": "Jason Bourne"
+          "text": "Peregrin Took"
         },
         {
           "id": "c",
-          "text": "Ethan Hunt"
+          "text": "Meriadoc Brandybuck"
         },
         {
           "id": "d",
-          "text": "Harry Palmer"
+          "text": "Bilbo Baggins"
         },
         {
           "id": "e",
-          "text": "Kingsman"
+          "text": "Fredegar Bolger"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Bond.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/James_Bond"
+      "explanation": "Sam.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Frodo_Baggins"
     },
     {
       "id": "adventure-heroes-4",
@@ -4339,32 +4339,32 @@
       "categoryId": "characters",
       "subcategoryId": "adventure-heroes",
       "difficulty": "medium",
-      "question": "Which hero wears a green hat and lives in Sherwood Forest?",
+      "question": "Which old flame joins Indiana Jones in Raiders of the Lost Ark?",
       "choices": [
         {
           "id": "a",
-          "text": "Robin Hood"
+          "text": "Marion Ravenwood"
         },
         {
           "id": "b",
-          "text": "William Tell"
+          "text": "Willie Scott"
         },
         {
           "id": "c",
-          "text": "Zorro"
+          "text": "Elsa Schneider"
         },
         {
           "id": "d",
-          "text": "Peter Pan"
+          "text": "Evelyn Carnahan"
         },
         {
           "id": "e",
-          "text": "Ivanhoe"
+          "text": "Joan Wilder"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Robin Hood.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Robin_Hood"
+      "explanation": "Marion Ravenwood.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Indiana_Jones"
     },
     {
       "id": "adventure-heroes-6",
@@ -4403,32 +4403,32 @@
       "categoryId": "characters",
       "subcategoryId": "older-characters",
       "difficulty": "medium",
-      "question": "Which motel owner is at the center of Psycho?",
+      "question": "Which silent film star does Gene Kelly play in Singin' in the Rain?",
       "choices": [
         {
           "id": "a",
-          "text": "Norman Bates"
+          "text": "Don Lockwood"
         },
         {
           "id": "b",
-          "text": "Norman Osborn"
+          "text": "Cosmo Brown"
         },
         {
           "id": "c",
-          "text": "Mitch Brenner"
+          "text": "George Valentin"
         },
         {
           "id": "d",
-          "text": "Scottie Ferguson"
+          "text": "Norman Maine"
         },
         {
           "id": "e",
-          "text": "Sam Loomis"
+          "text": "Tony Hunter"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Norman Bates.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Norman_Bates"
+      "explanation": "Don Lockwood.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Singin'_in_the_Rain"
     },
     {
       "id": "older-characters-2",
@@ -4492,7 +4492,7 @@
       ],
       "correctChoiceId": "a",
       "explanation": "HAL.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/HAL_9000"
+      "sourceUrl": "https://www.acmi.net.au/stories-and-ideas/2001-a-space-odyssey-cant/"
     },
     {
       "id": "older-characters-4",
@@ -4588,7 +4588,7 @@
       ],
       "correctChoiceId": "a",
       "explanation": "Rhett Butler.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Rhett_Butler"
+      "sourceUrl": "https://en.wikipedia.org/wiki/Frankly,_my_dear,_I_don%27t_give_a_damn"
     },
     {
       "id": "jobs-1",
@@ -4659,32 +4659,32 @@
       "categoryId": "characters",
       "subcategoryId": "jobs",
       "difficulty": "medium",
-      "question": "What job does Travis Bickle take in Taxi Driver?",
+      "question": "After their army service, what business do Bubba and Forrest Gump plan to go into?",
       "choices": [
         {
           "id": "a",
-          "text": "Taxi driver"
+          "text": "Shrimping"
         },
         {
           "id": "b",
-          "text": "Bus driver"
+          "text": "Cattle ranching"
         },
         {
           "id": "c",
-          "text": "Courier"
+          "text": "Running a diner"
         },
         {
           "id": "d",
-          "text": "Security guard"
+          "text": "Trucking"
         },
         {
           "id": "e",
-          "text": "Mechanic"
+          "text": "House painting"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "He drives a cab.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Taxi_Driver"
+      "explanation": "The shrimping business.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Forrest_Gump"
     },
     {
       "id": "jobs-4",
@@ -4748,7 +4748,7 @@
       ],
       "correctChoiceId": "a",
       "explanation": "He sells insurance.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/The_Truman_Show"
+      "sourceUrl": "https://tvtropes.org/pmwiki/pmwiki.php/Film/TheTrumanShow"
     },
     {
       "id": "jobs-6",
@@ -5043,64 +5043,64 @@
       "categoryId": "characters",
       "subcategoryId": "families",
       "difficulty": "hard",
-      "question": "In Pixar's Up, what was the name of Carl's late wife?",
+      "question": "In Citizen Kane, what is the name of Kane's second wife?",
       "choices": [
         {
           "id": "a",
-          "text": "Ellie"
+          "text": "Susan Alexander"
         },
         {
           "id": "b",
-          "text": "Edna"
+          "text": "Emily Norton"
         },
         {
           "id": "c",
-          "text": "Bonnie"
+          "text": "Bertha Anderson"
         },
         {
           "id": "d",
-          "text": "Sally"
+          "text": "Martha Ivers"
         },
         {
           "id": "e",
-          "text": "Anna"
+          "text": "Rose Sayer"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Ellie.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Up_(2009_film)"
+      "explanation": "Susan Alexander.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Citizen_Kane"
     },
     {
       "id": "families-4",
       "categoryId": "characters",
       "subcategoryId": "families",
       "difficulty": "hard",
-      "question": "In The Royal Tenenbaums, what is the first name of the family patriarch?",
+      "question": "In The Godfather, what is the name of the abusive man Connie Corleone marries?",
       "choices": [
         {
           "id": "a",
-          "text": "Royal"
+          "text": "Carlo Rizzi"
         },
         {
           "id": "b",
-          "text": "Chas"
+          "text": "Luca Brasi"
         },
         {
           "id": "c",
-          "text": "Richie"
+          "text": "Salvatore Tessio"
         },
         {
           "id": "d",
-          "text": "Eli"
+          "text": "Moe Greene"
         },
         {
           "id": "e",
-          "text": "Raleigh"
+          "text": "Peter Clemenza"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Royal Tenenbaum.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/The_Royal_Tenenbaums"
+      "explanation": "Carlo Rizzi.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/List_of_The_Godfather_characters"
     },
     {
       "id": "families-5",
@@ -5164,71 +5164,71 @@
       ],
       "correctChoiceId": "a",
       "explanation": "Chris.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Stand_by_Me_(film)"
+      "sourceUrl": "https://www.filmsite.org/standbyme.html"
     },
     {
       "id": "back-story-1",
       "categoryId": "characters",
       "subcategoryId": "back-story",
       "difficulty": "hard",
-      "question": "Which motel keeper preserved his mother's body and spoke in her voice?",
+      "question": "Which character ran guns to Ethiopia and fought in the Spanish Civil War before opening a nightclub?",
       "choices": [
         {
           "id": "a",
-          "text": "Norman Bates"
+          "text": "Rick Blaine"
         },
         {
           "id": "b",
-          "text": "Buffalo Bill"
+          "text": "Victor Laszlo"
         },
         {
           "id": "c",
-          "text": "Mark Lewis"
+          "text": "Harry Morgan"
         },
         {
           "id": "d",
-          "text": "Frank Zito"
+          "text": "Robert Jordan"
         },
         {
           "id": "e",
-          "text": "Leatherface"
+          "text": "Sam Spade"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Psycho.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Psycho_(1960_film)"
+      "explanation": "Rick, in Casablanca.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Casablanca_(film)"
     },
     {
       "id": "back-story-2",
       "categoryId": "characters",
       "subcategoryId": "back-story",
       "difficulty": "hard",
-      "question": "Which character was a Vietnam veteran working nights as a cabbie, keeping a diary?",
+      "question": "Which young fan manoeuvres herself into the life of the ageing Broadway star Margo Channing?",
       "choices": [
         {
           "id": "a",
-          "text": "Travis Bickle"
+          "text": "Eve Harrington"
         },
         {
           "id": "b",
-          "text": "John Rambo"
+          "text": "Karen Richards"
         },
         {
           "id": "c",
-          "text": "Nick Chevotarevich"
+          "text": "Birdie Coonan"
         },
         {
           "id": "d",
-          "text": "Captain Willard"
+          "text": "Phoebe"
         },
         {
           "id": "e",
-          "text": "Frank Serpico"
+          "text": "Norma Desmond"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Travis.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Taxi_Driver"
+      "explanation": "Eve, in All About Eve.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/All_About_Eve"
     },
     {
       "id": "back-story-3",
@@ -5331,64 +5331,64 @@
       "categoryId": "characters",
       "subcategoryId": "back-story",
       "difficulty": "hard",
-      "question": "Which character was once Tom Marvolo Riddle?",
+      "question": "Which character spent his early childhood in a Colorado boarding house before his guardian, a banker, took charge of him?",
       "choices": [
         {
           "id": "a",
-          "text": "Voldemort"
+          "text": "Charles Foster Kane"
         },
         {
           "id": "b",
-          "text": "Grindelwald"
+          "text": "Jay Gatsby"
         },
         {
           "id": "c",
-          "text": "Snape"
+          "text": "George Bailey"
         },
         {
           "id": "d",
-          "text": "Sirius Black"
+          "text": "Jedediah Leland"
         },
         {
           "id": "e",
-          "text": "Peter Pettigrew"
+          "text": "Daniel Plainview"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Voldemort.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Lord_Voldemort"
+      "explanation": "Kane, in Citizen Kane.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Citizen_Kane"
     },
     {
       "id": "objects-1",
       "categoryId": "places",
       "subcategoryId": "objects",
       "difficulty": "easy",
-      "question": "What glowing object does the plot of Raiders of the Lost Ark chase?",
+      "question": "In Beauty and the Beast (1991), which flower's falling petals count down the curse?",
       "choices": [
         {
           "id": "a",
-          "text": "Ark of the Covenant"
+          "text": "A rose"
         },
         {
           "id": "b",
-          "text": "Holy Grail"
+          "text": "A lily"
         },
         {
           "id": "c",
-          "text": "Sankara stones"
+          "text": "A tulip"
         },
         {
           "id": "d",
-          "text": "Crystal skull"
+          "text": "An orchid"
         },
         {
           "id": "e",
-          "text": "Staff of Ra"
+          "text": "A daisy"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "The Ark.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Raiders_of_the_Lost_Ark"
+      "explanation": "The enchanted rose.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Beauty_and_the_Beast_(1991_film)"
     },
     {
       "id": "objects-2",
@@ -5459,64 +5459,64 @@
       "categoryId": "places",
       "subcategoryId": "objects",
       "difficulty": "easy",
-      "question": "What is the sought-after statuette in The Maltese Falcon?",
+      "question": "In Disney's Aladdin, what does the Genie live in?",
       "choices": [
         {
           "id": "a",
-          "text": "A falcon"
+          "text": "A lamp"
         },
         {
           "id": "b",
-          "text": "An eagle"
+          "text": "A ring"
         },
         {
           "id": "c",
-          "text": "A raven"
+          "text": "A bottle"
         },
         {
           "id": "d",
-          "text": "An owl"
+          "text": "A teapot"
         },
         {
           "id": "e",
-          "text": "A cat"
+          "text": "A chest"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "A bird statuette.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/The_Maltese_Falcon_(1941_film)"
+      "explanation": "The magic lamp.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Aladdin_(1992_Disney_film)"
     },
     {
       "id": "objects-5",
       "categoryId": "places",
       "subcategoryId": "objects",
       "difficulty": "easy",
-      "question": "What is the name of the child's sled in Citizen Kane?",
+      "question": "In Forrest Gump, what does Forrest's mother compare life to?",
       "choices": [
         {
           "id": "a",
-          "text": "Rosebud"
+          "text": "A box of chocolates"
         },
         {
           "id": "b",
-          "text": "Snowbird"
+          "text": "A game of chess"
         },
         {
           "id": "c",
-          "text": "Lucky"
+          "text": "A long road"
         },
         {
           "id": "d",
-          "text": "Silver Streak"
+          "text": "A bowl of cherries"
         },
         {
           "id": "e",
-          "text": "Junior"
+          "text": "A ping-pong match"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Rosebud.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Citizen_Kane"
+      "explanation": "\"Life is like a box of chocolates.\"",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Forrest_Gump"
     },
     {
       "id": "objects-6",
@@ -5843,96 +5843,96 @@
       "categoryId": "places",
       "subcategoryId": "costumes",
       "difficulty": "easy",
-      "question": "Who wears a black helmet and breathing suit in Star Wars?",
+      "question": "What magical item places new Hogwarts pupils into their houses?",
       "choices": [
         {
           "id": "a",
-          "text": "Darth Vader"
+          "text": "The Sorting Hat"
         },
         {
           "id": "b",
-          "text": "Boba Fett"
+          "text": "The Goblet of Fire"
         },
         {
           "id": "c",
-          "text": "Kylo Ren"
+          "text": "The Mirror of Erised"
         },
         {
           "id": "d",
-          "text": "Captain Phasma"
+          "text": "The Marauder's Map"
         },
         {
           "id": "e",
-          "text": "Emperor Palpatine"
+          "text": "The Invisibility Cloak"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Vader.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Darth_Vader"
+      "explanation": "The Sorting Hat.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hogwarts"
     },
     {
       "id": "costumes-5",
       "categoryId": "places",
       "subcategoryId": "costumes",
       "difficulty": "easy",
-      "question": "Which slasher in Scream wears a ghost-faced mask?",
+      "question": "What do the Ghostbusters wear on their backs to fire energy streams?",
       "choices": [
         {
           "id": "a",
-          "text": "Ghostface"
+          "text": "Proton packs"
         },
         {
           "id": "b",
-          "text": "Jason"
+          "text": "Jet packs"
         },
         {
           "id": "c",
-          "text": "Michael Myers"
+          "text": "Flux capacitors"
         },
         {
           "id": "d",
-          "text": "Leatherface"
+          "text": "Neutralizer wands"
         },
         {
           "id": "e",
-          "text": "Jigsaw"
+          "text": "Plasma shields"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Ghostface.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Ghostface_(identity)"
+      "explanation": "Proton packs.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ghostbusters"
     },
     {
       "id": "costumes-6",
       "categoryId": "places",
       "subcategoryId": "costumes",
       "difficulty": "easy",
-      "question": "Which hero wears a fedora and leather jacket with a bullwhip?",
+      "question": "Frodo's coat of Dwarf mail is made of which precious metal?",
       "choices": [
         {
           "id": "a",
-          "text": "Indiana Jones"
+          "text": "Mithril"
         },
         {
           "id": "b",
-          "text": "Zorro"
+          "text": "Adamantium"
         },
         {
           "id": "c",
-          "text": "Allan Quatermain"
+          "text": "Vibranium"
         },
         {
           "id": "d",
-          "text": "The Rocketeer"
+          "text": "Gold"
         },
         {
           "id": "e",
-          "text": "Dick Tracy"
+          "text": "Valyrian steel"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Jones.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Indiana_Jones"
+      "explanation": "Bilbo gives him mithril mail.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Frodo_Baggins"
     },
     {
       "id": "made-up-places-1",
@@ -5971,32 +5971,32 @@
       "categoryId": "places",
       "subcategoryId": "made-up-places",
       "difficulty": "medium",
-      "question": "What is the home of the hobbits in Middle-earth called?",
+      "question": "What is the name of Marty McFly's home town in Back to the Future?",
       "choices": [
         {
           "id": "a",
-          "text": "The Shire"
+          "text": "Hill Valley"
         },
         {
           "id": "b",
-          "text": "Rohan"
+          "text": "Twin Pines"
         },
         {
           "id": "c",
-          "text": "Gondor"
+          "text": "Pleasantville"
         },
         {
           "id": "d",
-          "text": "Rivendell"
+          "text": "Kingston Falls"
         },
         {
           "id": "e",
-          "text": "Mordor"
+          "text": "Haddonfield"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "The Shire.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Shire_(Middle-earth)"
+      "explanation": "Hill Valley, California.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Back_to_the_Future"
     },
     {
       "id": "made-up-places-3",
@@ -6067,7 +6067,7 @@
       "categoryId": "places",
       "subcategoryId": "made-up-places",
       "difficulty": "medium",
-      "question": "What small principality do the Princess Diaries films take place in?",
+      "question": "What small European kingdom do the Princess Diaries films take place in?",
       "choices": [
         {
           "id": "a",
@@ -6355,32 +6355,32 @@
       "categoryId": "places",
       "subcategoryId": "homes",
       "difficulty": "medium",
-      "question": "What is the school Harry Potter attends?",
+      "question": "What is the name of Rick's nightclub in Casablanca?",
       "choices": [
         {
           "id": "a",
-          "text": "Hogwarts"
+          "text": "Rick's Café Américain"
         },
         {
           "id": "b",
-          "text": "Beauxbatons"
+          "text": "The Blue Parrot"
         },
         {
           "id": "c",
-          "text": "Durmstrang"
+          "text": "Club Obi-Wan"
         },
         {
           "id": "d",
-          "text": "Ilvermorny"
+          "text": "The Kit Kat Club"
         },
         {
           "id": "e",
-          "text": "Brakebills"
+          "text": "Harry's New York Bar"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Hogwarts.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Hogwarts"
+      "explanation": "Rick's Café Américain.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Casablanca_(film)"
     },
     {
       "id": "homes-3",
@@ -6515,7 +6515,7 @@
       "categoryId": "places",
       "subcategoryId": "filming",
       "difficulty": "hard",
-      "question": "Which Northern Irish landmark of basalt columns featured in the Hellboy II film?",
+      "question": "Which Northern Irish landmark of basalt columns is a setting in Hellboy II?",
       "choices": [
         {
           "id": "a",
@@ -6540,7 +6540,7 @@
       ],
       "correctChoiceId": "a",
       "explanation": "Giant's Causeway.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Giant's_Causeway"
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hellboy_II:_The_Golden_Army"
     },
     {
       "id": "filming-2",
@@ -6668,7 +6668,7 @@
       ],
       "correctChoiceId": "a",
       "explanation": "Dubrovnik.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/Star_Wars:_The_Last_Jedi"
+      "sourceUrl": "https://havc.hr/eng/info-centre/news/dubrovnik-in-star-wars-the-last-jedi"
     },
     {
       "id": "filming-6",
@@ -6739,7 +6739,7 @@
       "categoryId": "places",
       "subcategoryId": "effects",
       "difficulty": "hard",
-      "question": "What name is given to the in-camera process of filming actors with a reflective screen and projected background used in 2001?",
+      "question": "Which in-camera technique, used for the Dawn of Man scenes in 2001, put a photographed African landscape behind actors on a studio stage?",
       "choices": [
         {
           "id": "a",
@@ -6899,32 +6899,32 @@
       "categoryId": "places",
       "subcategoryId": "prop-master",
       "difficulty": "hard",
-      "question": "In which 1946 film does a bell ringing mean an angel has got its wings?",
+      "question": "Which film opens at the Sarah Siddons Award ceremony?",
       "choices": [
         {
           "id": "a",
-          "text": "It's a Wonderful Life"
+          "text": "All About Eve"
         },
         {
           "id": "b",
-          "text": "Miracle on 34th Street"
+          "text": "Sunset Boulevard"
         },
         {
           "id": "c",
-          "text": "A Christmas Carol"
+          "text": "A Star Is Born"
         },
         {
           "id": "d",
-          "text": "The Bishop's Wife"
+          "text": "The Bad and the Beautiful"
         },
         {
           "id": "e",
-          "text": "Holiday Inn"
+          "text": "Stage Door"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "Clarence's bell.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/It's_a_Wonderful_Life"
+      "explanation": "All About Eve.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/All_About_Eve"
     },
     {
       "id": "prop-master-2",
@@ -6995,32 +6995,32 @@
       "categoryId": "places",
       "subcategoryId": "prop-master",
       "difficulty": "hard",
-      "question": "Which 1968 film has a black monolith?",
+      "question": "In which 1942 film does everyone want stolen \"letters of transit\"?",
       "choices": [
         {
           "id": "a",
-          "text": "2001: A Space Odyssey"
+          "text": "Casablanca"
         },
         {
           "id": "b",
-          "text": "Planet of the Apes"
+          "text": "To Have and Have Not"
         },
         {
           "id": "c",
-          "text": "Solaris"
+          "text": "Saboteur"
         },
         {
           "id": "d",
-          "text": "Silent Running"
+          "text": "Notorious"
         },
         {
           "id": "e",
-          "text": "Barbarella"
+          "text": "Across the Pacific"
         }
       ],
       "correctChoiceId": "a",
-      "explanation": "The monolith.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/2001:_A_Space_Odyssey"
+      "explanation": "Casablanca.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Casablanca_(film)"
     },
     {
       "id": "prop-master-5",

@@ -125,6 +125,8 @@ export interface CalendarEntry {
   /** Room number or name, when the plan has one. */
   readonly room: string | undefined;
   readonly taskCount: number;
+  /** The run pays EP, so the meeting's rewards name it. */
+  readonly paysEp: boolean;
   /** EP and PP the meeting's tasks paid, once the player attended or left it. */
   readonly result: { readonly ep: number; readonly pp: number } | undefined;
 }

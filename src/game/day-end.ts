@@ -169,7 +169,10 @@ export function weekTotals(run: WorkWeekRun): WeekTotals {
   const reputation = run.challenge ? 0 : Math.round(run.reputation);
   const epMultiplier = ending?.epMultiplier ?? 1;
   const ppMultiplier = ending?.ppMultiplier ?? 1;
-  const before = { ep: weekEp(run) + reputation, pp: run.pp + reputation };
+  const before = {
+    ep: run.earnsEp ? weekEp(run) + reputation : 0,
+    pp: run.pp + reputation,
+  };
   const ep = Math.round(before.ep * epMultiplier);
   const pp = Math.round(before.pp * ppMultiplier);
   return {

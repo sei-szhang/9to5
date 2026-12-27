@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { Playtest } from "../helpers/playtest";
 import { testWorld } from "../helpers/test-world";
+import { paying } from "../helpers/paying";
 
 /** "Tutorial: NPC walking" (SCR-111): every walker kind right next to Alice's desk. */
 describe("Tutorial: NPC walking", () => {
@@ -34,7 +35,7 @@ describe("Tutorial: Reputation, Mira's gated task", () => {
   /** Takes the answer of Sam's work talk that lowers Reputation to 45 or less; true if one does. */
   function lower(seed: number): Playtest | undefined {
     for (let i = 0; i < 3; i += 1) {
-      const g = new Playtest(s, { seed });
+      const g = new Playtest(paying(s), { seed });
       const choice = g.run.view("sam-in-kitchen")?.prompt?.choices[i];
       if (choice) g.run.answerPrompt("sam-in-kitchen", choice.id);
       if (g.run.reputation <= 45) return g;

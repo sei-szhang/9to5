@@ -58,7 +58,7 @@ function ObjectActions(props: {
             play(run.playObject(id));
           }}
         >
-          Play (+{ep} EP)
+          {run.earnsEp ? `Play (+${String(ep)} EP)` : "Play"}
         </button>
       ) : null}
       {game?.status === "active" ? (
@@ -70,7 +70,7 @@ function ObjectActions(props: {
             play(game);
           }}
         >
-          Resume (+{game.offer.task.reward.ep} EP)
+          {run.earnsEp ? `Resume (+${String(game.offer.task.reward.ep)} EP)` : "Resume"}
         </button>
       ) : null}
       <button
@@ -116,7 +116,7 @@ function objectOptions(
   if (offer.fresh && ep !== undefined) {
     options.push({
       label: "Play",
-      tag: `+${String(ep)} EP`,
+      ...(run.earnsEp ? { tag: `+${String(ep)} EP` } : {}),
       testId: "object-play",
       onPick: () => {
         play(run.playObject(id));
@@ -126,7 +126,7 @@ function objectOptions(
   if (game?.status === "active") {
     options.push({
       label: "Resume",
-      tag: `+${String(game.offer.task.reward.ep)} EP`,
+      ...(run.earnsEp ? { tag: `+${String(game.offer.task.reward.ep)} EP` } : {}),
       testId: "object-resume",
       onPick: () => {
         play(game);

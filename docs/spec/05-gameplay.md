@@ -107,6 +107,10 @@ added. The results show earned, already banked and added. EP is spent on [perks]
 perks are on, the pool (spent and unspent together) holds at most the price of every offered perk;
 EP past that counts in the run but is not banked, and the day's results say the pool is full.
 
+**EP is paid only where perks are enabled with it** (the Perks element's `enabled`). Elsewhere no
+task, talk, discovery or goal pays any, and no EP is shown or banked: the HUD, rewards, notices and
+results name PP alone, and the Play list shows "–". PP does not change.
+
 ### Completion
 
 **Completion** shows how much of the PP there is has been earned. A scenario's **max** is every PP
@@ -127,7 +131,10 @@ gained above the start is slack, so 100 % does not ask for every last point.
 ### Perks
 
 A scenario's Perks element (doc 04) turns perks on and lists them. A perk is enabled with banked EP
-for the whole world (disabling it returns the full EP), and equipped one per tier, all on the
+for the whole world (disabling it returns the full EP), once every listed perk of an earlier tier in
+its theme is enabled; disabling one also disables the later ones that need it. While **+** is off it
+says why: "Not enough EP.", "Requires enabling of perks in earlier tiers.", or both, a line each.
+Perks are equipped one per tier, all on the
 Customize screen (doc 06); a run uses what was equipped when it started. The character sheet's
 **Perks** tab shows the tree with the run's perks bordered. Finishing Friday banks a bonus, 20 % of
 the run's EP unless the world says otherwise, counted only above the scenario's best bonus. With
@@ -157,7 +164,7 @@ perks off, a run has all of the listed perks or none, as the world says; none is
 | People | Thick Skin | 2 | Reputation losses are halved, rounded up |
 | People | Networker | 3 | **Teleport** in the Directory jumps to an NPC the player has met, unless a lock is in the way; four scored social questions per NPC instead of three |
 
-Default prices are 25, 50 and 100 EP for tiers 1 to 3. A replaced perk keeps its id, so world files still name it. An owned perk whose price has dropped since it was enabled gives back the difference.
+Default prices are 25, 50 and 100 EP for tiers 1 to 3. A replaced perk keeps its id, so world files still name it. An owned perk whose price has dropped since it was enabled gives back the difference, and one enabled without its earlier tiers is given back.
 
 **Teleports** are used from the map: the room with the starting point (or its symbol) for Back to
 work or, on that floor, Room Hop (either one is enough; a ready one is used, Back to Work first),
@@ -274,6 +281,10 @@ answers still open is picked at random, and the window says so. Abandoning a qui
 work talk is over for the day with no EP and no Reputation change; a social question counts toward
 the NPC's limit and scores nothing; a meeting goes on to its next step.
 
+A finished quiz ends on the minigames' result screen (§7), after the last explanation: performance
+and the rewards. If the panel of the person who gave it is open, their line answers how it went,
+right, wrong or in part, from built-in lines.
+
 **Kept items.** A world may put things to take and keep on its objects (`keptItems`, doc 04). Using
 the object takes the item, once a run; it needs no task, carries a "!" until taken, and stays
 through the days. The Inventory lists it under **Carrying now** beside task items, with no limit on
@@ -317,7 +328,8 @@ as done, not solved.
 
 **Result screen.** Every game, Sudoku included, ends on the same screen: how it went (Solved,
 Partly done, Not solved), **Performance** (the quality), **PP multiplier** (the score; left out
-where the play pays no PP and in a Challenge) and **Rewards**. A game that ends while its window is
+where the play pays no PP and in a Challenge), **EP Rewards** (only where EP is paid) and **PP
+Rewards** as what it paid over the most it could ("+7 / 10"). A game that ends while its window is
 open keeps its board up for about a second, taking no input, and the result screen then takes its
 place. A game opened after it ended, and one solved by Mastermind, shows the screen at once. In its own window, **Done** under it closes the window; a meeting goes on with **Next**. Timed games wait while the hint confirm is open, and show the time left in one shared timer
 bar at the bottom of the game, the seconds written inside it. Meeting Memory deals nothing until

@@ -15,6 +15,7 @@ import {
   weekTotals,
   type WeekTotals,
 } from "./day-end";
+import { gainsWords } from "./words";
 export type { RunSave } from "./day-end";
 import { InteractionLog } from "./InteractionLog";
 import { useGameSound } from "./sound/context";
@@ -134,7 +135,7 @@ export function Scorecard(props: {
         </h2>
         <p class="play__dialog-sub">{summaryText(day, run, objectives)}</p>
         {isLastDay(day, run?.dayCount) && !failed ? <EndingText run={run} /> : null}
-        {props.banking ? (
+        {props.banking && run?.earnsEp === true ? (
           <p class="scorecard__banked" role="status">
             {bankingText(props.banking, weekdayName(day))}
           </p>
@@ -162,7 +163,7 @@ function allRows(
 ): ScoreRow[] {
   const rows = scorecardRows(stats, day, run);
   if (failed || !run || run.gainsOff || run.challenge || !isLastDay(day, run.dayCount)) return rows;
-  return [...rows, ...bonusRows(run.dayCount, weekTotals(run))];
+  return [...rows, ...bonusRows(run.dayCount, weekTotals(run), run.earnsEp)];
 }
 
 /** The sound a day's results come up with (SCR-1782). A component, so the card itself has no hooks. */
@@ -262,21 +263,32 @@ function EndingText(props: { readonly run: WorkWeekRun | undefined }): JSX.Eleme
       {ending?.lines.map((l, i) => (
         <p key={i}>{l}</p>
       ))}
-      {props.run.gainsOff ? null : <Bonuses totals={weekTotals(props.run)} />}
+      {props.run.gainsOff ? null : (
+        <Bonuses totals={weekTotals(props.run)} paysEp={props.run.earnsEp} />
+      )}
     </section>
   );
 }
 
 /** What the end of the week adds to EP and PP (SCR-1510, SCR-1781). */
-function Bonuses({ totals }: { readonly totals: WeekTotals }): JSX.Element {
+function Bonuses({
+  totals,
+  paysEp,
+}: {
+  readonly totals: WeekTotals;
+  readonly paysEp: boolean;
+}): JSX.Element {
   const { epMultiplier: ep, ppMultiplier: pp, reputation } = totals;
+  const epPart = paysEp ? `EP ×${String(ep)}, ` : "";
   return (
     <p class="scorecard__multipliers">
-      <strong>Reputation bonus: +{String(reputation)} EP and PP.</strong>
-      {ep === 1 && pp === 1 ? null : (
+      <strong>
+        Reputation bonus: +{String(reputation)} {paysEp ? "EP and PP" : "PP"}.
+      </strong>
+      {(paysEp ? ep : 1) === 1 && pp === 1 ? null : (
         <strong>
           {" "}
-          Ending bonus: EP ×{String(ep)}, PP ×{String(pp)}.
+          Ending bonus: {epPart}PP ×{String(pp)}.
         </strong>
       )}
     </p>
@@ -397,7 +409,7 @@ function ScoreTable(props: {
 function AutoPlayNote({ run }: { readonly run: WorkWeekRun | undefined }): JSX.Element | null {
   return run?.gainsOff ? (
     <p class="scorecard__banked" role="status">
-      Auto play was used: EP and PP from this run are not recorded.
+      Auto play was used: {gainsWords(run)} from this run are not recorded.
     </p>
   ) : null;
 }

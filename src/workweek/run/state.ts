@@ -1,5 +1,5 @@
 import { fillStation, stationWords, type StationWords } from "../starting-point";
-import { type PerkId } from "../perks";
+import { paysEp, type PerkId } from "../perks";
 import type { Rng } from "../../core";
 import { weekMinute } from "../time";
 import {
@@ -191,6 +191,21 @@ export abstract class RunState {
     this.meetingPromptIds = new Set(files.scheduleBank.meetings.flatMap((m) => m.promptIds ?? []));
     this.pinnedPrompts = pinnedPromptIds(files.setup.npcPlacements);
     this.syncMeetings(false);
+  }
+
+  /**
+   * Whether this run pays EP: only where the world lets perks be enabled with it (SCR-1962).
+   * Elsewhere nothing is earned, shown or banked.
+   */
+  get earnsEp(): boolean {
+    return paysEp(this.files.perks);
+  }
+
+  /** Records an earning, without its EP where the run pays none; returns the EP recorded. */
+  protected earn(e: Earning): number {
+    const ep = this.earnsEp ? e.ep : 0;
+    this.earnings.push({ ...e, ep });
+    return ep;
   }
 
   /** How many days the run has, Monday first (SCR-1585). */

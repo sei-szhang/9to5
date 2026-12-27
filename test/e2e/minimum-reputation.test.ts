@@ -5,6 +5,7 @@ import { bestChoice, loadPackage, nextStep, type WorkWeekRun } from "../../src/w
 import { testWorld } from "../helpers/test-world";
 import { Playtest } from "../helpers/playtest";
 import { readFileSync } from "node:fs";
+import { paying } from "../helpers/paying";
 
 const ID = "tutorial-minimum-reputation";
 const SAM = "sam-in-kitchen";
@@ -20,7 +21,7 @@ function riskiest(g: Playtest): string {
 /** A run on the first seed where Sam's riskiest answer backfires. */
 function failRun(): Playtest {
   for (let seed = 1; seed < 50; seed += 1) {
-    const g = new Playtest(testWorld(ID), { seed });
+    const g = new Playtest(paying(testWorld(ID)), { seed });
     expect(g.walkToNpc(SAM)).toBe(true);
     if (g.run.answerPrompt(SAM, riskiest(g))?.won === false) return g;
   }

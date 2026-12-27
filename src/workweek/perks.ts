@@ -174,6 +174,25 @@ export function offeredPerks(
 }
 
 /**
+ * True when every offered perk of an earlier tier in `id`'s theme is enabled, which enabling `id`
+ * asks for (SCR-1961).
+ */
+export function tierOpen(
+  offered: readonly { readonly id: string }[],
+  owned: ReadonlySet<string>,
+  id: string,
+): boolean {
+  // A world file may name an id this build does not know.
+  const known = PERKS as Readonly<Record<string, { theme: PerkTheme; tier: PerkTier } | undefined>>;
+  const perk = known[id];
+  if (!perk) return true;
+  return offered.every((o) => {
+    const other = known[o.id];
+    return other?.theme !== perk.theme || other.tier >= perk.tier || owned.has(o.id);
+  });
+}
+
+/**
  * The perks a run has: with perks on, the equipped ones that are owned and offered, one per tier;
  * with perks off, all of the offered ones or none, as the config says.
  */
@@ -188,6 +207,7 @@ export function activePerks(
   const tiers = new Set<PerkTier>();
   return offered.flatMap((p) => {
     if (!equipped.includes(p.id) || !owned.has(p.id) || tiers.has(p.tier)) return [];
+    if (!tierOpen(offered, owned, p.id)) return [];
     tiers.add(p.tier);
     return [p.id];
   });
@@ -199,6 +219,14 @@ export function activePerks(
  */
 export function epCap(config: PerksConfig | undefined): number | undefined {
   return config?.enabled ? offeredPerks(config).reduce((sum, p) => sum + p.cost, 0) : undefined;
+}
+
+/**
+ * Whether a world pays EP at all: only where players enable perks with it (SCR-1962). Elsewhere
+ * none is earned, shown or banked.
+ */
+export function paysEp(config: PerksConfig | undefined): boolean {
+  return config?.enabled === true;
 }
 
 /** The names of the offered perks a run could have bought and does not have; none with perks off. */

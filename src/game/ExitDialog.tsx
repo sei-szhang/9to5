@@ -8,7 +8,8 @@ import { isKey } from "./keybindings";
  * the menus. Esc stays.
  */
 export function ExitDialog(props: {
-  readonly ep: number;
+  /** Unset where the run pays no EP. */
+  readonly ep: number | undefined;
   readonly pp: number;
   readonly onExit: () => void;
   readonly onStay: () => void;
@@ -29,8 +30,9 @@ export function ExitDialog(props: {
       <div class="play__dialog" role="alertdialog" aria-modal="true" aria-label="Exit?">
         <h2>Exit?</h2>
         <p>
-          This run has {String(props.ep)} EP and {String(props.pp)} PP. The run is not saved: EP and
-          PP are banked when a day ends, so leaving now drops what you earned since.
+          This run has {props.ep === undefined ? "" : `${String(props.ep)} EP and `}
+          {String(props.pp)} PP. The run is not saved: a day's rewards are banked when it ends, so
+          leaving now drops what you earned since.
         </p>
         <div class="play__pause-actions">
           <Button variant="danger" onClick={props.onExit} autoFocus>

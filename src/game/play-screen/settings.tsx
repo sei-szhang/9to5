@@ -84,7 +84,7 @@ function ExitAsk(p: {
   if (!p.overlays.exitOpen) return null;
   return (
     <ExitDialog
-      ep={p.run?.ep ?? 0}
+      ep={p.run?.earnsEp === true ? p.run.ep : undefined}
       pp={p.run?.pp ?? 0}
       onExit={p.onExit}
       onStay={() => {

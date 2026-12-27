@@ -85,25 +85,30 @@ const BADGE_LABEL: Readonly<Record<BadgeKind, string>> = {
 /** What the Work Week layer tells the player through the shared notification stack. */
 export type WorkWeekNotify = (kind: EventKind, text: string, action?: NotifyAction) => void;
 
+/** "+8 EP, +5 PP": the EP only where the run pays it (SCR-1962). */
+function earned(ep: number | undefined, ...rest: string[]): string {
+  return [...(ep === undefined ? [] : [`+${String(ep)} EP`]), ...rest].join(", ");
+}
+
 /** The text of a task-completion notification: outcome and the EP and PP it earned (SCR-039). */
-export function rewardNotice(a: TaskAttempt, challengePp?: number): string {
+export function rewardNotice(a: TaskAttempt, challengePp?: number, pays = true): string {
   const { title, reward } = a.offer.task;
-  if (a.offer.source === "object") return `${title}: +${String(reward.ep)} EP.`;
+  const ep = pays ? reward.ep : undefined;
+  const paid = (words: string): string => (words === "" ? `${title}.` : `${title}: ${words}.`);
+  if (a.offer.source === "object") return paid(earned(ep));
   // A Challenge pays PP for a right answer (SCR-1670).
-  if (challengePp !== undefined) {
-    const pp = a.quality === 1 ? `, +${String(challengePp)} PP` : "";
-    return `${title}: +${String(reward.ep)} EP${pp}.`;
-  }
-  const pp = basePp(reward, a.score ?? a.quality ?? 0);
-  const earned = `+${String(reward.ep)} EP, ${signed(pp)} PP`;
-  if (a.outcome === "failed") return `${title}: submitted, not solved. Earned ${earned}.`;
-  return `Task complete: ${title}. Rewards: ${earned}.`;
+  if (challengePp !== undefined)
+    return paid(earned(ep, ...(a.quality === 1 ? [`+${String(challengePp)} PP`] : [])));
+  const rewards = earned(ep, `${signed(basePp(reward, a.score ?? a.quality ?? 0))} PP`);
+  if (a.outcome === "failed") return `${title}: submitted, not solved. Earned ${rewards}.`;
+  return `Task complete: ${title}. Rewards: ${rewards}.`;
 }
 
 /** The text of the notification for a finished work talk (it earned EP, no PP). */
-export function talkNotice(t: TalkDone): string {
-  const rep = t.reputation === 0 ? "" : `, Reputation ${signed(t.reputation)}`;
-  return `Work talk done with ${t.name}. Rewards: +${String(t.ep)} EP${rep}.`;
+export function talkNotice(t: TalkDone, pays = true): string {
+  const rep = t.reputation === 0 ? [] : [`Reputation ${signed(t.reputation)}`];
+  const rewards = earned(pays ? t.ep : undefined, ...rep);
+  return `Work talk done with ${t.name}.${rewards === "" ? "" : ` Rewards: ${rewards}.`}`;
 }
 
 /** The text of the notification when a meeting question moves Reputation. */
@@ -112,11 +117,11 @@ export function meetingAnswerNotice(change: number): string {
 }
 
 /** The text of the notification when a meeting is over, with its total rewards. */
-export function meetingDoneNotice(d: MeetingDone): string {
+export function meetingDoneNotice(d: MeetingDone, pays = true): string {
   const head = d.attended ? "Meeting complete" : "Meeting left early";
-  const moved = d.reputation === 0 ? "" : `, Reputation ${signed(d.reputation)}`;
-  const earned = `+${String(d.ep)} EP, ${signed(d.pp)} PP${moved}`;
-  return `${head}: ${d.meeting.title}. Rewards: ${earned}.`;
+  const moved = d.reputation === 0 ? [] : [`Reputation ${signed(d.reputation)}`];
+  const rewards = earned(pays ? d.ep : undefined, `${signed(d.pp)} PP`, ...moved);
+  return `${head}: ${d.meeting.title}. Rewards: ${rewards}.`;
 }
 
 /** The text of the notification for social capital gained or lost with an NPC. */
@@ -137,7 +142,7 @@ export function discoveryNotice(d: Discovered): string {
     floor: `Discovered ${d.name ?? "a floor"}`,
     all: `All of ${d.name ?? "the floor"} discovered`,
   }[d.kind];
-  return `${what}: +${String(d.ep)} EP.`;
+  return d.ep > 0 ? `${what}: +${String(d.ep)} EP.` : `${what}.`;
 }
 
 /** The text of the notification when doors or floors unlock, by time or as a reward. */
@@ -153,11 +158,12 @@ export function openedNotice(t: TaskDefinition, where: string): string {
 }
 
 /** The text of the notification when the last task of an epic is finished (SCR-242). */
-export function epicNotice(e: EpicDefinition): string {
+export function epicNotice(e: EpicDefinition, pays = true): string {
   // An epic may only open a door: then there is no reward to name.
+  const ep = pays ? e.reward?.ep : undefined;
   const reward =
-    e.reward && (e.reward.ep > 0 || e.reward.pp > 0)
-      ? ` Epic reward: +${String(e.reward.ep)} EP, ${signed(e.reward.pp)} PP.`
+    e.reward && ((ep ?? 0) > 0 || e.reward.pp > 0)
+      ? ` Epic reward: ${earned(ep, `${signed(e.reward.pp)} PP`)}.`
       : "";
   return `Epic complete: ${e.name}.${reward}`;
 }
@@ -679,29 +685,29 @@ function useNotifications(
         send.current("info", checkInNotice(report));
       }),
       run.onCompleted((a) => {
-        send.current("reward", rewardNotice(a, run.challenge?.ppPerRight));
+        send.current("reward", rewardNotice(a, run.challenge?.ppPerRight, run.earnsEp));
       }),
       run.onTaskOpened((t) => {
         send.current("reward", openedNotice(t, run.whereToGet(t)));
       }),
       run.onEpicCompleted((e) => {
-        send.current("reward", epicNotice(e));
+        send.current("reward", epicNotice(e, run.earnsEp));
       }),
       run.onTalkDone((t) => {
-        send.current("reward", talkNotice(t));
+        send.current("reward", talkNotice(t, run.earnsEp));
       }),
       run.onMeetingAnswer((change) => {
         if (change !== 0) send.current("reward", meetingAnswerNotice(change));
       }),
       run.onMeetingDone((d) => {
-        send.current("reward", meetingDoneNotice(d));
+        send.current("reward", meetingDoneNotice(d, run.earnsEp));
       }),
       run.onSocialAward((a) => {
         const text = socialAwardNotice(run, a);
         if (text) send.current("reward", text);
       }),
       run.onMet(({ name, ep }) => {
-        send.current("reward", `Met ${name}: +${String(ep)} EP.`);
+        send.current("reward", ep > 0 ? `Met ${name}: +${String(ep)} EP.` : `Met ${name}.`);
       }),
       run.onDiscovered((d) => {
         send.current("reward", discoveryNotice(d));

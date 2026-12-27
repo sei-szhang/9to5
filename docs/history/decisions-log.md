@@ -1017,3 +1017,34 @@ Stair rooms and bent passages are typed `lobby`: a `stair` room lays treads over
 - Repeat, shuffle and volume belong to the editor's player and are not saved in Settings, so
   listening there does not change how the menus sound.
 - The position slider and volume are native range inputs, which work with a keyboard and by touch.
+
+## D-2220: What counts as time played
+
+- Date: 2026-12-27.
+- The column is one number per world: its scenarios' times added up, each still kept by itself.
+- Menus and pauses count, a hidden tab does not. The time is saved every 15 seconds and on leaving.
+- Resetting scores keeps the time played.
+
+## D-2240: A world without its own minigame levels is not missing a file
+
+The World Editor counted the puzzle bank as a missing Library file and opened an empty
+`sudoku-puzzles-bank.json` tab, although minigame levels are built in. The Library count now includes
+it, and the Minigames tab shows only the built-in games (and a world's own banks, if it has any).
+
+## D-2250: story world pictures are drawn in their world's art style
+
+- The wall, floor and collectible pictures of the eight story worlds were redrawn (human feedback:
+  too simple). Ids, sizes, placements and every word a player can read in them stay.
+- The seven built worlds describe each picture once, as shapes, lines and words;
+  `tools/worlds/studio.mjs` (and `pixel.mjs`) paints it in the world's default style: sketch, pixel,
+  comic, noir, papercraft, storybook or cyber. `tools/worlds/props.mjs` holds what they share.
+- Topple & Co. is written by hand, so `tools/worlds/topple-finish.mjs` gives its pictures a
+  Lifelike finish (lit and shaded colors, soft shadows, paper grain). Running it again changes
+  nothing.
+- A picture keeps its world's style when the player picks another style: it is the world's own art.
+
+## D-2260: The goodbye belongs to the headline
+
+The speaker and lines sit on each endings headline, so they follow the ending reached with no new
+conditions. The ending's text and added lines stay on the scorecard. A world without `farewell`
+behaves as before.

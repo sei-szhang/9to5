@@ -4221,3 +4221,88 @@ The eighth story world, from its approved design, with these differences: angled
 - Reason: human request.
 - Impact on other modules / phases: a world's music with a `credit` in its audio bank is listed with
   no further change.
+
+## SCR-2180: Story worlds in order of difficulty, each with its style's icon
+
+- Date: 2026-12-27.
+- Status: implemented.
+- Spec sections affected: doc 06 §3.
+- Change: story worlds are listed by total difficulty (their scenarios' ratings added up), lowest
+  first. In Play each shows an icon of its own rendering style beside its name.
+- Reason: human feedback.
+- Impact: a new story world takes its place from its ratings; there is no list to keep.
+
+## SCR-2181: Real time played, shown in Play
+
+- Date: 2026-12-27.
+- Status: implemented.
+- Spec sections affected: doc 03 §6, doc 06 §3.
+- Change: progress keeps the real time spent playing each scenario, and the Play table has a Played
+  column with each world's total.
+- Reason: human feedback.
+- Impact: a new optional `playedMs` field in the progress file. Older files read as never timed.
+
+## SCR-2182: No Interact button; the joystick gives way to menus
+
+- Date: 2026-12-27.
+- Status: implemented.
+- Spec sections affected: doc 08 (keys).
+- Change: the Interact button at the top right is gone (F and the prompt above the clock stay). On
+  touch screens the first-person joystick is hidden while the Menu or a window is open.
+- Reason: human feedback.
+- Impact: none elsewhere.
+
+## SCR-2190: High graphics by default, and a local frame record
+
+- Date / milestone: 2026-12-27, human feedback.
+- Status: implemented-pending-spec
+- Spec sections affected: 03 §4; 07 §9.
+- Change: Graphics quality starts on High. Settings are version 2; a version 1 store with Medium moves to High, since it cannot be told from the old default. The game keeps a local tally of frame times per style and quality, which nothing shows or sends.
+- Reason: human request.
+- Impact on other modules / phases: None.
+
+## SCR-2191: Ceilings with color and decor
+
+- Date / milestone: 2026-12-27, human feedback.
+- Status: implemented-pending-spec
+- Spec sections affected: 07 §5.
+- Change: First-person ceilings take each room's wall and floor colors, with beams, tiles or coffers, lamps and an occasional fan or vent.
+- Reason: human feedback: ceilings were plain white.
+- Impact on other modules / phases: None.
+
+## SCR-2192: Stair treads stay inside their stairwell; Capeside grows
+
+- Date / milestone: 2026-12-27, human feedback.
+- Status: implemented-pending-spec
+- Spec sections affected: 03 §2.
+- Change: Treads are trimmed to fit a stairwell with slanted or curved walls. Capeside's floors grow from 16 × 12 m to 20 × 15 m and its round lounge from a 3.5 m to a 4.75 m radius.
+- Reason: human feedback: Capeside was cramped and stairs poked through a wall.
+- Impact on other modules / phases: Capeside's generated files change; its difficulty was measured again, with meetings 15 minutes shorter in Ep. 1 and 2 and higher Reputation goals in Ep. 1. The bakery's spiral stair is lowered to fit under its ceiling.
+
+## SCR-2200: A base library of models that worlds reference
+
+Asked by human: are assets copied into every world, and can a world bring its own and reference a
+base library for the rest.
+
+- Twenty everyday models (desk, chair, table, sofa and so on) were copied into up to 36 worlds. They
+  are now in `src/game/props/base/`, once each. A furnishing names one with
+  `"modelKey": "base-<name>"`, as minigame objects already name `game-<name>`.
+- New optional field `tint` on a furnishing definition: a color mixed half and half into a base
+  model's colors. The story world builder writes it in place of a tinted copy of the file.
+- A world keeps its own GLB files (`lib/assets/`) for what only it has. A test fails if a shipped
+  world copies a base model or repeats another world's model.
+- GLB files under `content/` went from 7.9 MB to 2.8 MB, plus 0.7 MB for the base library.
+- Library > Objects > Preview lists the base models a world uses after its own.
+- A world with its own copies still loads as before.
+
+## SCR-2220: A goodbye chat before the week's results
+
+- Date / milestone: 2026-12-27, human feedback.
+- Status: implemented-pending-spec
+- Spec sections affected: 04 (endings file), 05 §9.
+- Change: an endings headline may carry `farewell` (a `personId` of the people bank and 1 to 6
+  lines). Passing the last day opens a chat with that person in the interaction panel; the scorecard
+  shows after Goodbye. Every story world's headlines have one.
+- Reason: human request: the results popped up too suddenly.
+- Impact on other modules / phases: the endings schema gains an optional field and now uses the
+  people bank. Auto play stays on until the chat has ended.

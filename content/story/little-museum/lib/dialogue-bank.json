@@ -1,0 +1,394 @@
+{
+ "format": "9to5-dialogue-bank",
+ "version": 1,
+ "simplename": "Dialogue",
+ "id": "little-museum-dialogue-bank",
+ "linePools": [
+  {
+   "id": "amsel-greeting",
+   "personId": "amsel",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Ah, {first}. Is the catalogue matching the room?"
+    },
+    {
+     "id": "line-2",
+     "text": "Come in. Mind the coffee ring on the floor plan."
+    },
+    {
+     "id": "line-3",
+     "text": "Every object has a number. Even the kettle."
+    },
+    {
+     "id": "line-4",
+     "text": "Friday. I have said it. Now we may begin.",
+     "days": [
+      "mon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "amsel-ambient",
+   "personId": "amsel",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Item 14 is a spoon. Item 15 is why the spoon matters."
+    },
+    {
+     "id": "line-2",
+     "text": "A label is a promise to the next person."
+    },
+    {
+     "id": "line-3",
+     "text": "I have catalogued my own desk. It did not help."
+    }
+   ]
+  },
+  {
+   "id": "amsel-follow-up",
+   "personId": "amsel",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Very good. I will write that down."
+    },
+    {
+     "id": "line-2",
+     "text": "Hm. Let me check the file."
+    }
+   ]
+  },
+  {
+   "id": "bruno-greeting",
+   "personId": "bruno",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Careful where you step, {first}. It's drying."
+    },
+    {
+     "id": "line-2",
+     "text": "If it can't be undone, don't do it."
+    },
+    {
+     "id": "line-3",
+     "text": "Smell that? Rabbit-skin glue. Lovely stuff."
+    }
+   ]
+  },
+  {
+   "id": "bruno-ambient",
+   "personId": "bruno",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Every repair should admit it happened."
+    },
+    {
+     "id": "line-2",
+     "text": "I once spent a week on one teacup handle."
+    },
+    {
+     "id": "line-3",
+     "text": "Good glue lets go when you ask nicely."
+    }
+   ]
+  },
+  {
+   "id": "bruno-follow-up",
+   "personId": "bruno",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Mm. Patient. Good."
+    },
+    {
+     "id": "line-2",
+     "text": "Right. I'll warm the glue."
+    }
+   ]
+  },
+  {
+   "id": "celeste-greeting",
+   "personId": "celeste",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! Smile, a donor might be watching."
+    },
+    {
+     "id": "line-2",
+     "text": "Darling, have a scone, they're sponsored."
+    },
+    {
+     "id": "line-3",
+     "text": "Friday will be glorious. It has to be."
+    },
+    {
+     "id": "line-4",
+     "text": "Three donors confirmed. Two are lovely.",
+     "days": [
+      "tue",
+      "wed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "celeste-ambient",
+   "personId": "celeste",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "A donor who is fed is a donor who returns."
+    },
+    {
+     "id": "line-2",
+     "text": "I never say money before the second cup."
+    },
+    {
+     "id": "line-3",
+     "text": "Put the best thing where people walk in."
+    }
+   ]
+  },
+  {
+   "id": "celeste-follow-up",
+   "personId": "celeste",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Marvellous! Yes!"
+    },
+    {
+     "id": "line-2",
+     "text": "Mm. We'll see how that plays."
+    }
+   ]
+  },
+  {
+   "id": "dov-greeting",
+   "personId": "dov",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Evening, {first}. I know it's morning."
+    },
+    {
+     "id": "line-2",
+     "text": "Pull up a stool. You've a face for a story."
+    },
+    {
+     "id": "line-3",
+     "text": "All quiet. The whale didn't move. Much."
+    }
+   ]
+  },
+  {
+   "id": "dov-ambient",
+   "personId": "dov",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Every object here has a story, and I've checked about half."
+    },
+    {
+     "id": "line-2",
+     "text": "Night shift is when the clocks talk loudest."
+    },
+    {
+     "id": "line-3",
+     "text": "Never trust a museum with no creaking floor."
+    }
+   ]
+  },
+  {
+   "id": "dov-follow-up",
+   "personId": "dov",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Ha! Fair enough."
+    },
+    {
+     "id": "line-2",
+     "text": "I'll keep that in mind on the night round."
+    }
+   ]
+  },
+  {
+   "id": "eira-greeting",
+   "personId": "eira",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Sign here, {first}. And here."
+    },
+    {
+     "id": "line-2",
+     "text": "Crate count is good. So far."
+    },
+    {
+     "id": "line-3",
+     "text": "If it isn't written down, it didn't arrive."
+    }
+   ]
+  },
+  {
+   "id": "eira-ambient",
+   "personId": "eira",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Loan forms come in threes for a reason."
+    },
+    {
+     "id": "line-2",
+     "text": "I label the labels."
+    },
+    {
+     "id": "line-3",
+     "text": "A missing signature is a missing object."
+    }
+   ]
+  },
+  {
+   "id": "eira-follow-up",
+   "personId": "eira",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Noted. Initials, please."
+    },
+    {
+     "id": "line-2",
+     "text": "I'll check that against the list."
+    }
+   ]
+  },
+  {
+   "id": "fitch-greeting",
+   "personId": "fitch",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}, hold this. Good."
+    },
+    {
+     "id": "line-2",
+     "text": "Noon. Everything by noon."
+    },
+    {
+     "id": "line-3",
+     "text": "No time, plenty of nails."
+    }
+   ]
+  },
+  {
+   "id": "fitch-ambient",
+   "personId": "fitch",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "If it wobbles, it isn't done."
+    },
+    {
+     "id": "line-2",
+     "text": "Measure twice, then stop measuring."
+    },
+    {
+     "id": "line-3",
+     "text": "A good plinth is a quiet plinth."
+    }
+   ]
+  },
+  {
+   "id": "fitch-follow-up",
+   "personId": "fitch",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Right. Moving."
+    },
+    {
+     "id": "line-2",
+     "text": "Fine. But quick."
+    }
+   ]
+  },
+  {
+   "id": "gilly-greeting",
+   "personId": "gilly",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! Have you met the gurnard?"
+    },
+    {
+     "id": "line-2",
+     "text": "Oh good, someone to tell about fish."
+    },
+    {
+     "id": "line-3",
+     "text": "The herring wants you to know it's fine."
+    }
+   ]
+  },
+  {
+   "id": "gilly-ambient",
+   "personId": "gilly",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "That one with the sad mouth is my favorite."
+    },
+    {
+     "id": "line-2",
+     "text": "Whales are just very large good news."
+    },
+    {
+     "id": "line-3",
+     "text": "I volunteer on the days the fish need me."
+    }
+   ]
+  },
+  {
+   "id": "gilly-follow-up",
+   "personId": "gilly",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Lovely, lovely."
+    },
+    {
+     "id": "line-2",
+     "text": "I'll tell the gurnard."
+    }
+   ]
+  }
+ ]
+}

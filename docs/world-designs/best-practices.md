@@ -389,3 +389,13 @@ The first world with round walls and several floors (`tools/worlds/millwheel-bak
 - Without meetings a careless player passes as often as an average one on Reputation and social
   goals, because there is time for every talk. A PP goal well above what the main tasks pay is what
   separates them.
+
+### The Little Museum
+
+- A small building cannot reach medium's idle time by walking. With one meeting a week a medium
+  scenario was 82 % idle; a two hour meeting on every day brought it to about 52 %. Decide the
+  meetings of every day while designing, not while tuning.
+- A room behind a locked room is locked too. Check each day's givers against the whole path to them.
+- Every quiz question needs five choices, and a personality without a capital needs a `color`.
+- Auto play's other seeds can lose a day the measured perfect player wins: run the end to end test
+  again after every change of a goal.

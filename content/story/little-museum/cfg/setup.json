@@ -1,0 +1,2037 @@
+{
+ "format": "9to5-setup",
+ "version": 3,
+ "simplename": "NPCs",
+ "id": "little-museum-setup",
+ "buildingId": "fb-little-museum",
+ "npcPlacements": [
+  {
+   "id": "amsel-at-work",
+   "personId": "amsel",
+   "floorId": "f1-floor",
+   "spaceId": "f1-office",
+   "at": [
+    30.6,
+    3
+   ],
+   "ambientPoolId": "amsel-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "d-whose",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "d-nameplaque",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "borrowed-collection"
+     ]
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-times",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "borrowed-collection"
+     ]
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-proof",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-box",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-reprint",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "shuffled-labels"
+     ]
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "shuffled-labels"
+     ]
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "bruno-at-work",
+   "personId": "bruno",
+   "floorId": "f1-floor",
+   "spaceId": "f1-workshop",
+   "at": [
+    23.4,
+    2.4
+   ],
+   "ambientPoolId": "bruno-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "d-diary",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "d-crest",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "d-lastbone",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-check",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-frame",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-date",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-lens",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-marks",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "celeste-at-work",
+   "personId": "celeste",
+   "floorId": "f1-floor",
+   "spaceId": "f1-cafe",
+   "at": [
+    2.6,
+    3.4
+   ],
+   "ambientPoolId": "celeste-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "d-letters",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "dinosaur-room"
+     ]
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "d-choir",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-calm",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "borrowed-collection"
+     ]
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-walk",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "borrowed-collection"
+     ]
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-visitors",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-tour",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-orders",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-donors",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "shuffled-labels"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dov-at-work",
+   "personId": "dov",
+   "floorId": "f1-floor",
+   "spaceId": "f1-front-desk",
+   "at": [
+    3.3,
+    8.6
+   ],
+   "ambientPoolId": "dov-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "d-torch",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "d-story",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-who",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "shuffled-labels"
+     ]
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-ask",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "eira-at-work",
+   "personId": "eira",
+   "floorId": "f1-floor",
+   "spaceId": "f1-loading-dock",
+   "at": [
+    28.6,
+    10
+   ],
+   "ambientPoolId": "eira-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "d-left-leg",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "d-tail",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-slips",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-clock",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-rules",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-drivers",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "shuffled-labels"
+     ]
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-three",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitch-at-work",
+   "personId": "fitch",
+   "floorId": "f1-floor",
+   "spaceId": "f1-great-hall",
+   "at": [
+    21.2,
+    9.4
+   ],
+   "ambientPoolId": "fitch-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "d-coffee",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "d-ribs",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "d-rib",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-chairs",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-rehang",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-lastcase",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-tacks",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-place",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "gilly-at-work",
+   "personId": "gilly",
+   "floorId": "f1-floor",
+   "spaceId": "f1-sea-gallery",
+   "at": [
+    16.4,
+    3.6
+   ],
+   "ambientPoolId": "gilly-ambient",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "d-dust",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "d-fish",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "borrowed-collection"
+     ]
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-list",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-eye",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "s-visitor",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "roomBindings": [
+  {
+   "key": "cafe",
+   "floorId": "f1-floor",
+   "spaceId": "f1-cafe",
+   "entranceConnectionId": "f1-door-cafe"
+  },
+  {
+   "key": "dinosaur-hall",
+   "floorId": "f1-floor",
+   "spaceId": "f1-dinosaur-hall",
+   "entranceConnectionId": "f1-door-dinosaur-hall"
+  },
+  {
+   "key": "clock-room",
+   "floorId": "f1-floor",
+   "spaceId": "f1-clock-room",
+   "entranceConnectionId": "f1-door-clock-room"
+  },
+  {
+   "key": "sea-gallery",
+   "floorId": "f1-floor",
+   "spaceId": "f1-sea-gallery",
+   "entranceConnectionId": "f1-door-sea-gallery"
+  },
+  {
+   "key": "great-hall",
+   "floorId": "f1-floor",
+   "spaceId": "f1-great-hall",
+   "entranceConnectionId": "f1-door-great-hall"
+  },
+  {
+   "key": "workshop",
+   "floorId": "f1-floor",
+   "spaceId": "f1-workshop",
+   "entranceConnectionId": "f1-door-workshop"
+  },
+  {
+   "key": "office",
+   "floorId": "f1-floor",
+   "spaceId": "f1-office",
+   "entranceConnectionId": "f1-door-office"
+  },
+  {
+   "key": "loading-dock",
+   "floorId": "f1-floor",
+   "spaceId": "f1-loading-dock",
+   "entranceConnectionId": "f1-door-loading-dock"
+  }
+ ],
+ "personBindings": [
+  {
+   "key": "amsel",
+   "npcId": "amsel-at-work"
+  },
+  {
+   "key": "bruno",
+   "npcId": "bruno-at-work"
+  },
+  {
+   "key": "celeste",
+   "npcId": "celeste-at-work"
+  },
+  {
+   "key": "dov",
+   "npcId": "dov-at-work"
+  },
+  {
+   "key": "eira",
+   "npcId": "eira-at-work"
+  },
+  {
+   "key": "fitch",
+   "npcId": "fitch-at-work"
+  },
+  {
+   "key": "gilly",
+   "npcId": "gilly-at-work"
+  }
+ ],
+ "minigameLogo": true,
+ "minigameText": [
+  {
+   "gameType": "calendar-tetris",
+   "title": "Hang the wall",
+   "line": "Fit every frame on the wall, none overlapping."
+  },
+  {
+   "gameType": "spot-the-typo",
+   "title": "Read the label",
+   "line": "One wrong letter and visitors write in."
+  },
+  {
+   "gameType": "meeting-memory",
+   "title": "Which drawer",
+   "line": "Small things live in pairs of drawers."
+  },
+  {
+   "gameType": "cable-connect",
+   "title": "Light the case",
+   "line": "Lamps to sockets, no crossed wires."
+  },
+  {
+   "gameType": "inbox-sort",
+   "title": "Sort the post",
+   "line": "What needs a signature today, and what can wait."
+  },
+  {
+   "gameType": "spreadsheet-sum",
+   "title": "Count the tickets",
+   "line": "Find the two numbers that make the total."
+  },
+  {
+   "gameType": "stapler-timing",
+   "title": "One clean press",
+   "line": "Glue, pin or seat it: once."
+  },
+  {
+   "gameType": "coffee-run",
+   "title": "The order",
+   "line": "Cups for drivers and donors, all correct."
+  },
+  {
+   "gameType": "sudoku-4x4",
+   "title": "Fit the pieces",
+   "line": "Every row, column and block once."
+  }
+ ],
+ "objectTasks": [
+  {
+   "placementId": "label-press",
+   "name": "The label press",
+   "lines": [
+    "I have printed “dinosore” exactly once.",
+    "Pull the lever. Then read it, please.",
+    "My ink remembers every typo."
+   ],
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo"
+   },
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    }
+   ]
+  },
+  {
+   "placementId": "crate-puzzle",
+   "name": "The crate puzzle",
+   "lines": [
+    "Six frames, one wall, no overlaps.",
+    "I am the wall before the wall.",
+    "Turn a frame before you give up."
+   ],
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris"
+   },
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    }
+   ]
+  },
+  {
+   "placementId": "drawer-cabinet",
+   "name": "The cabinet of small drawers",
+   "lines": [
+    "Forty drawers. Each holds one small thing.",
+    "Which drawer was the thimble?",
+    "Open carefully. The moth is asleep."
+   ],
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory"
+   },
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    }
+   ]
+  },
+  {
+   "placementId": "lighting-board",
+   "name": "The lighting board",
+   "lines": [
+    "Red to red, and no crossing.",
+    "Somebody plugged the whale into the clock.",
+    "Lights out is not a job title."
+   ],
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect"
+   },
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "dinosaur-room"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "borrowed-collection"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "shuffled-labels"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    }
+   ]
+  }
+ ],
+ "objectBindings": [
+  {
+   "key": "front-drawer",
+   "placementId": "front-drawer"
+  },
+  {
+   "key": "front-shelf",
+   "placementId": "front-shelf"
+  },
+  {
+   "key": "desk-tray",
+   "placementId": "desk-tray"
+  },
+  {
+   "key": "cafe-counter",
+   "placementId": "cafe-counter"
+  },
+  {
+   "key": "dino-case",
+   "placementId": "dino-case"
+  },
+  {
+   "key": "clock-shelf",
+   "placementId": "clock-shelf"
+  },
+  {
+   "key": "sea-case",
+   "placementId": "sea-case"
+  },
+  {
+   "key": "hall-cabinet",
+   "placementId": "hall-cabinet"
+  },
+  {
+   "key": "workshop-shelf",
+   "placementId": "workshop-shelf"
+  },
+  {
+   "key": "workshop-cabinet",
+   "placementId": "workshop-cabinet"
+  },
+  {
+   "key": "office-shelf",
+   "placementId": "office-shelf"
+  },
+  {
+   "key": "office-cabinet",
+   "placementId": "office-cabinet"
+  },
+  {
+   "key": "crate-a",
+   "placementId": "crate-a"
+  },
+  {
+   "key": "crate-b",
+   "placementId": "crate-b"
+  },
+  {
+   "key": "crate-c",
+   "placementId": "crate-c"
+  },
+  {
+   "key": "crate-d",
+   "placementId": "crate-d"
+  },
+  {
+   "key": "dock-shelf",
+   "placementId": "dock-shelf"
+  }
+ ]
+}

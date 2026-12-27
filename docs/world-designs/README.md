@@ -9,7 +9,7 @@ what the player does, meets and learns; the files in `content/story/<name>/` car
 | [Story worlds: shared rules](story/story-worlds.md) | all eight                              | Approved                   |
 | [Topple & Co.](story/topple-and-co.md)              | `content/story/topple-and-co/`         | Ep. 1 to 3 built, all easy |
 | [The Millwheel Bakery](story/millwheel-bakery.md)   | `content/story/millwheel-bakery/`      | Approved, not built        |
-| [The Little Museum](story/little-museum.md)         | `content/story/little-museum/`         | Approved, not built        |
+| [The Little Museum](story/little-museum.md)         | `content/story/little-museum/`         | Built                      |
 | [Two Names on the Door](story/two-names.md)         | `content/story/two-names/`             | Built                      |
 | [Capeside Support](story/capeside.md)               | `content/story/capeside/`              | Built                      |
 | [Bitmap Basement](story/bitmap-basement.md)         | `content/story/bitmap-basement/`       | Approved, not built        |

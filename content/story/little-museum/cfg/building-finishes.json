@@ -1,0 +1,90 @@
+{
+ "format": "9to5-building-finishes",
+ "version": 1,
+ "simplename": "Finishes",
+ "id": "little-museum-building-finishes",
+ "buildingId": "fb-little-museum",
+ "defaultPresetId": "paper",
+ "proceduralWindows": true,
+ "doorColors": [
+  {
+   "connectionId": "f1-door-cafe",
+   "color": "#A8453B"
+  },
+  {
+   "connectionId": "f1-door-dinosaur-hall",
+   "color": "#2F6B55"
+  },
+  {
+   "connectionId": "f1-door-clock-room",
+   "color": "#5C3D28"
+  },
+  {
+   "connectionId": "f1-door-sea-gallery",
+   "color": "#3F8E8A"
+  },
+  {
+   "connectionId": "f1-door-great-hall",
+   "color": "#C9A24B"
+  },
+  {
+   "connectionId": "f1-door-workshop",
+   "color": "#8C6A4A"
+  },
+  {
+   "connectionId": "f1-door-office",
+   "color": "#5B5F73"
+  },
+  {
+   "connectionId": "f1-door-loading-dock",
+   "color": "#6B7B4F"
+  }
+ ],
+ "roomOverrides": [
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-front-desk",
+   "presetId": "paper"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-cafe",
+   "presetId": "cafe"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-dinosaur-hall",
+   "presetId": "bone"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-clock-room",
+   "presetId": "clock"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-sea-gallery",
+   "presetId": "sea"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-great-hall",
+   "presetId": "hall"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-workshop",
+   "presetId": "workshop"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-office",
+   "presetId": "office"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-loading-dock",
+   "presetId": "dock"
+  }
+ ]
+}

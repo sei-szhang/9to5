@@ -1,0 +1,118 @@
+{
+ "format": "9to5-collectibles",
+ "version": 1,
+ "simplename": "Collectibles",
+ "id": "little-museum-collectibles",
+ "sets": [
+  {
+   "id": "ticket-stubs",
+   "name": "The ticket stubs",
+   "items": [
+    {
+     "id": "moon-rock",
+     "name": "1911 Moon Rock",
+     "hint": "Near the front desk's first drawer.",
+     "flavor": "The first ticket ever torn: a rock from the moon, or from the yard.",
+     "imageId": "moon-rock",
+     "floorId": "f1-floor",
+     "spaceId": "f1-front-desk",
+     "atPct": [
+      20,
+      30
+     ]
+    },
+    {
+     "id": "spoon",
+     "name": "The Two-Headed Spoon",
+     "hint": "Where the cake is.",
+     "flavor": "Catalogue number 15. Nobody has explained it.",
+     "imageId": "spoon",
+     "floorId": "f1-floor",
+     "spaceId": "f1-cafe",
+     "atPct": [
+      80,
+      70
+     ]
+    },
+    {
+     "id": "flood",
+     "name": "The Year of the Flood",
+     "hint": "Where the crates arrive.",
+     "flavor": "The museum opened anyway. Visitors wore boots.",
+     "imageId": "flood",
+     "floorId": "f1-floor",
+     "spaceId": "f1-loading-dock",
+     "atPct": [
+      20,
+      75
+     ]
+    },
+    {
+     "id": "first-whale",
+     "name": "The First Whale",
+     "hint": "Under a large pair of bones.",
+     "flavor": "A crowd of four hundred and one very small dog.",
+     "imageId": "first-whale",
+     "floorId": "f1-floor",
+     "spaceId": "f1-sea-gallery",
+     "atPct": [
+      20,
+      25
+     ]
+    },
+    {
+     "id": "clock-week",
+     "name": "The Clock Week",
+     "hint": "Somewhere that ticks.",
+     "flavor": "Every clock struck at once. Once.",
+     "imageId": "clock-week",
+     "floorId": "f1-floor",
+     "spaceId": "f1-clock-room",
+     "atPct": [
+      80,
+      75
+     ]
+    },
+    {
+     "id": "mummy",
+     "name": "The Cancelled Mummy",
+     "hint": "In the director's room.",
+     "flavor": "It never arrived. The tickets were already printed.",
+     "imageId": "mummy",
+     "floorId": "f1-floor",
+     "spaceId": "f1-office",
+     "atPct": [
+      80,
+      40
+     ]
+    },
+    {
+     "id": "choir",
+     "name": "The School Choir Night",
+     "hint": "Where the hall is biggest.",
+     "flavor": "Forty children sang the whale a lullaby.",
+     "imageId": "choir",
+     "floorId": "f1-floor",
+     "spaceId": "f1-great-hall",
+     "atPct": [
+      85,
+      30
+     ]
+    },
+    {
+     "id": "very-first",
+     "name": "The Very First One",
+     "hint": "Where the old glue pot is.",
+     "flavor": "A ticket with no number, only a star.",
+     "imageId": "very-first",
+     "floorId": "f1-floor",
+     "spaceId": "f1-workshop",
+     "atPct": [
+      50,
+      75
+     ]
+    }
+   ]
+  }
+ ]
+}

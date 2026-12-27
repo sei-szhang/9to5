@@ -278,13 +278,13 @@
      "goals": [
       {
        "kind": "pp",
-       "min": 46
+       "min": 56
       }
      ],
      "bonus": [
       {
        "kind": "pp",
-       "min": 54,
+       "min": 64,
        "ep": 3
       }
      ],
@@ -305,7 +305,7 @@
      "goals": [
       {
        "kind": "pp",
-       "min": 46
+       "min": 56
       },
       {
        "kind": "reputation",
@@ -321,7 +321,7 @@
      "bonus": [
       {
        "kind": "pp",
-       "min": 54,
+       "min": 64,
        "ep": 3
       }
      ],
@@ -342,7 +342,7 @@
      "goals": [
       {
        "kind": "pp",
-       "min": 46
+       "min": 56
       },
       {
        "kind": "reputation",
@@ -362,7 +362,7 @@
      "bonus": [
       {
        "kind": "pp",
-       "min": 54,
+       "min": 64,
        "ep": 3
       }
      ],

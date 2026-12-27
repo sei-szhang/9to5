@@ -1,0 +1,345 @@
+{
+ "format": "9to5-endings",
+ "version": 1,
+ "simplename": "Endings",
+ "id": "little-museum-endings",
+ "headlines": [
+  {
+   "id": "d-dot",
+   "scenarios": [
+    "dinosaur-room"
+   ],
+   "title": "Everybody Meet Dot",
+   "text": "The plaque says Dot. Three hundred children say it at once, very loudly.",
+   "epMultiplier": 1,
+   "ppMultiplier": 1.2,
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "naming-opinion",
+     "choiceId": "childrens"
+    }
+   ]
+  },
+  {
+   "id": "d-longneck",
+   "scenarios": [
+    "dinosaur-room"
+   ],
+   "title": "Professor Longneck",
+   "text": "The plaque says Professor Longneck. The scholars are pleased and the children shorten it to Prof.",
+   "epMultiplier": 1.2,
+   "ppMultiplier": 1,
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "naming-opinion",
+     "choiceId": "scholars"
+    }
+   ]
+  },
+  {
+   "id": "d-plain",
+   "scenarios": [
+    "dinosaur-room"
+   ],
+   "title": "The Dinosaur",
+   "text": "No vote was counted. The plaque says The Dinosaur, which is true, and the children call it Dot anyway.",
+   "epMultiplier": 1,
+   "ppMultiplier": 1
+  },
+  {
+   "id": "b-lenders",
+   "scenarios": [
+    "borrowed-collection"
+   ],
+   "title": "The Lenders Return",
+   "text": "Ashby's silver ship sails in the middle of the hall. The other four lenders write to ask about next year.",
+   "epMultiplier": 1,
+   "ppMultiplier": 1.3,
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "inspection-opinion",
+     "choiceId": "lent"
+    }
+   ]
+  },
+  {
+   "id": "b-own",
+   "scenarios": [
+    "borrowed-collection"
+   ],
+   "title": "A Town's Own Things",
+   "text": "The mill lamp stands in the middle. Half the town has an old thing it now wants you to see.",
+   "epMultiplier": 1.3,
+   "ppMultiplier": 1,
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "inspection-opinion",
+     "choiceId": "local"
+    }
+   ]
+  },
+  {
+   "id": "b-middle",
+   "scenarios": [
+    "borrowed-collection"
+   ],
+   "title": "Something in the Middle",
+   "text": "You missed the meeting. A potted fern holds the center of the hall, and is admired politely.",
+   "epMultiplier": 1,
+   "ppMultiplier": 1
+  },
+  {
+   "id": "s-truth",
+   "scenarios": [
+    "shuffled-labels"
+   ],
+   "title": "A Very Good Copy",
+   "text": "The label says: made in 1911 by Nan Ashdown, a very good copy. People queue to see it.",
+   "epMultiplier": 1.3,
+   "ppMultiplier": 1,
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "vase-opinion",
+     "choiceId": "truth"
+    }
+   ]
+  },
+  {
+   "id": "s-story-kept",
+   "scenarios": [
+    "shuffled-labels"
+   ],
+   "title": "The Founder's Favorite",
+   "text": "The label says what it always said. Visitors love it, and you avoid Bruno's eye.",
+   "epMultiplier": 1,
+   "ppMultiplier": 1.3,
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "vase-opinion",
+     "choiceId": "story"
+    }
+   ]
+  },
+  {
+   "id": "s-ask",
+   "scenarios": [
+    "shuffled-labels"
+   ],
+   "title": "Ask Us About the Vase",
+   "text": "You missed the meeting. The label says Ask Us About the Vase, and everyone does.",
+   "epMultiplier": 1.1,
+   "ppMultiplier": 1.1
+  }
+ ],
+ "lines": [
+  {
+   "id": "line-d-night-rounds",
+   "scenarios": [
+    "dinosaur-room"
+   ],
+   "text": "Dov signs you into the night book. Under “seen anything?” you write “the whale”.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "d-night-rounds"
+    }
+   ]
+  },
+  {
+   "id": "line-d-donor",
+   "scenarios": [
+    "dinosaur-room"
+   ],
+   "text": "The old pledge is honored at last. The donor's granddaughter cries in a good way.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "d-donor"
+    }
+   ]
+  },
+  {
+   "id": "line-d-repairs",
+   "scenarios": [
+    "dinosaur-room"
+   ],
+   "text": "Every small repair is written down, with what was done and how to undo it.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "d-repairs"
+    }
+   ]
+  },
+  {
+   "id": "dinosaur-room-high",
+   "scenarios": [
+    "dinosaur-room"
+   ],
+   "text": "Dr. Amsel gives you the key to the second drawer.",
+   "when": [
+    {
+     "kind": "reputation",
+     "min": 70
+    }
+   ]
+  },
+  {
+   "id": "dinosaur-room-last",
+   "scenarios": [
+    "dinosaur-room"
+   ],
+   "text": "The doors open. A very old animal looks out at a very small town."
+  },
+  {
+   "id": "line-b-custody",
+   "scenarios": [
+    "borrowed-collection"
+   ],
+   "text": "Every object's journey is on one page, from the lender's door to your case. Eira frames it.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "b-custody"
+    }
+   ]
+  },
+  {
+   "id": "line-b-jealous",
+   "scenarios": [
+    "borrowed-collection"
+   ],
+   "text": "The lender goes home happy with a second-best spot that faces the window.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "b-jealous"
+    }
+   ]
+  },
+  {
+   "id": "line-b-night",
+   "scenarios": [
+    "borrowed-collection"
+   ],
+   "text": "Nothing has gone off all night, which Dov says is suspicious and wonderful.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "b-night"
+    }
+   ]
+  },
+  {
+   "id": "line-b-cafe",
+   "scenarios": [
+    "borrowed-collection"
+   ],
+   "text": "The drivers ask to lend something next year, mostly for the scones.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "b-cafe"
+    }
+   ]
+  },
+  {
+   "id": "borrowed-collection-high",
+   "scenarios": [
+    "borrowed-collection"
+   ],
+   "text": "Eira lends you the good pen.",
+   "when": [
+    {
+     "kind": "reputation",
+     "min": 70
+    }
+   ]
+  },
+  {
+   "id": "borrowed-collection-last",
+   "scenarios": [
+    "borrowed-collection"
+   ],
+   "text": "Five museums' things under one roof, every one of them signed for."
+  },
+  {
+   "id": "line-s-founder",
+   "scenarios": [
+    "shuffled-labels"
+   ],
+   "text": "The founder's story is in the guide now, with the parts that are only probably true marked.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "s-founder"
+    }
+   ]
+  },
+  {
+   "id": "line-s-fish",
+   "scenarios": [
+    "shuffled-labels"
+   ],
+   "text": "The gurnard has both eyes again and a name. Gilly will not say it out loud, out of modesty.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "s-fish"
+    }
+   ]
+  },
+  {
+   "id": "line-s-guard",
+   "scenarios": [
+    "shuffled-labels"
+   ],
+   "text": "Dov's stories are written down. Most of them have dates.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "s-guard"
+    }
+   ]
+  },
+  {
+   "id": "line-s-workshop",
+   "scenarios": [
+    "shuffled-labels"
+   ],
+   "text": "The new plinth does not wobble. Fitch has told everyone.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "s-workshop"
+    }
+   ]
+  },
+  {
+   "id": "shuffled-labels-high",
+   "scenarios": [
+    "shuffled-labels"
+   ],
+   "text": "Dr. Amsel lets you write the next label alone.",
+   "when": [
+    {
+     "kind": "reputation",
+     "min": 70
+    }
+   ]
+  },
+  {
+   "id": "shuffled-labels-last",
+   "scenarios": [
+    "shuffled-labels"
+   ],
+   "text": "Every case has its own name back, and one old potter gets hers for the first time."
+  }
+ ]
+}

@@ -95,8 +95,55 @@ export const S3 = {
   },
   days: [
     {
-      goals: [{ kind: "pp", min: 46 }],
-      bonus: 54,
+      meeting: {
+        id: "tasting-council",
+        title: "The Tasting",
+        from: "hettie",
+        room: "shop",
+        start: "10:00",
+        end: "11:45",
+        quizTitle: "Tasting Notes",
+        invite: [
+          "Tasting, 10:00, the shop",
+          "All three couples, their mothers and one uncle. Bring a chair and a calm face.",
+        ],
+        lines: [
+          ["Hettie", "Sit, everyone. Not there. There. Cake comes first and hedges come never."],
+          ["Ivy Hollis", "Ginger. Tall. We have said it since we were nine."],
+          ["Nell Marsh", "Lemon, and sharp. My gran said sweet cake makes a soft marriage."],
+          ["June Fairley", "Honey, and I swell up like a loaf if a nut so much as looks at it."],
+          ["Lark", "I can ice three designs if nobody changes a mind after Tuesday."],
+          ["Barnaby", "One good oven. The other one burns. Write that down."],
+          ["Mabel", "Fifty-one fairs and I have never seen a tasting end on time."],
+        ],
+        quiz: [
+          [
+            "What did Nell Marsh's gran say about sweet cake?",
+            [
+              "It makes a soft marriage",
+              "It brings rain",
+              "It keeps for a year",
+              "It upsets the goose",
+              "It costs too much",
+            ],
+            "Sweet cake makes a soft marriage.",
+          ],
+          [
+            "By which day must the couples stop changing their minds?",
+            ["Tuesday", "Monday", "Wednesday", "The fair", "Never"],
+            "Lark can ice three if nothing changes after Tuesday.",
+          ],
+        ],
+        opinion: [
+          "How should the bakery run these three days?",
+          "Bake in the order the couples shout.",
+          "One cake at a time, finished.",
+          "Make a board with every hour on it.",
+        ],
+        briefing: ["Quick one: were you listening?", "Your say on how we bake."],
+      },
+      goals: [{ kind: "pp", min: 56 }],
+      bonus: 64,
       news: [
         [
           HETTIE,
@@ -185,13 +232,54 @@ export const S3 = {
       ],
     },
     {
+      meeting: {
+        id: "hedge-summit",
+        title: "The Seating Summit",
+        from: "mabel",
+        room: "tasting",
+        start: "14:00",
+        end: "15:45",
+        quizTitle: "Summit Notes",
+        invite: [
+          "Seating, 14:00, the tasting nook",
+          "The mothers are coming about the chairs. I will not do this alone.",
+        ],
+        lines: [
+          ["Mabel", "Two households, one green. Speak one at a time."],
+          ["Mrs Marsh", "The hedge was planted by my husband's father, on our side."],
+          ["Uncle Fairley", "It was planted on the line, and it leans our way out of good sense."],
+          ["Fennel", "I have forty-one chairs and forty-two cousins."],
+          ["Pim", "The cart can bring benches from the chapel, if someone asks the vicar."],
+          ["Mrs Marsh", "I will sit on a bench. I will not sit on a chapel bench."],
+          ["Mabel", "Then you will stand by the lemon cake and look pleased."],
+        ],
+        quiz: [
+          [
+            "How many chairs has Fennel got?",
+            ["Forty-one", "Forty-two", "Fifty-one", "Twenty", "Six"],
+            "Forty-one chairs, forty-two cousins.",
+          ],
+          [
+            "Who can bring benches from the chapel?",
+            ["Pim, with the cart", "Barnaby", "Fennel", "The uncle", "Lark"],
+            "Pim's cart, if someone asks the vicar.",
+          ],
+        ],
+        opinion: [
+          "What should be done about the hedge?",
+          "Seat them on both sides of a new one.",
+          "Ban the word for the day.",
+          "Ask each side what it wants, then tell the other.",
+        ],
+        briefing: ["One from the chairs, please.", "And the hedge?"],
+      },
       goals: [
-        { kind: "pp", min: 46 },
+        { kind: "pp", min: 56 },
         { kind: "reputation", min: 43 },
         { kind: "social", axis: "vibe", min: 8 },
       ],
       pick: 2,
-      bonus: 54,
+      bonus: 64,
       news: [
         [
           HETTIE,
@@ -281,14 +369,61 @@ export const S3 = {
       ],
     },
     {
+      meeting: {
+        id: "run-through",
+        title: "The Run Through",
+        from: "hettie",
+        room: "shed",
+        start: "09:30",
+        end: "11:00",
+        quizTitle: "Run Through Notes",
+        invite: [
+          "Run through, 09:30, the oven shed",
+          "Noon is noon. Everyone who carries, ices or bakes, come and hear the order.",
+        ],
+        lines: [
+          ["Hettie", "Listen once, because I will say it once and then shout it."],
+          ["Barnaby", "Ginger comes out first and cools longest. It is the tall one."],
+          ["Lark", "Lemon gets its flowers last, or they droop."],
+          ["Pim", "Cart leaves at half past eleven. The goose does not ride."],
+          ["Osric", "Tie the tiers. The hill has a bump at the third gate."],
+          ["Fennel", "And the nut pies go on the far table, away from June."],
+          ["Mabel", "Breathe. A late cake is worse than a plain one."],
+        ],
+        quiz: [
+          [
+            "Where is the bump on the hill?",
+            [
+              "At the third gate",
+              "At the bridge",
+              "By the green",
+              "At the mill door",
+              "At the hedge",
+            ],
+            "The third gate.",
+          ],
+          [
+            "Which cake is flowered last?",
+            ["Lemon", "Ginger", "Honey", "The spare", "None"],
+            "Lemon, or the flowers droop.",
+          ],
+        ],
+        opinion: [
+          "What matters most before noon?",
+          "Speed. Load whatever is ready.",
+          "Looks. Finish every flower.",
+          "Safety. Tie each tier and check the list.",
+        ],
+        briefing: ["Before we load: the order?", "Your word on the morning."],
+      },
       goals: [
-        { kind: "pp", min: 46 },
+        { kind: "pp", min: 56 },
         { kind: "reputation", min: 45 },
         { kind: "social", axis: "vibe", min: 8 },
         { kind: "task", taskId: "c-toast" },
       ],
       pick: 3,
-      bonus: 54,
+      bonus: 64,
       main: [
         game("c-ice", "Ice All Three", "meeting-memory", {
           giver: "lark",

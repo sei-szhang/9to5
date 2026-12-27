@@ -14,6 +14,7 @@ import type { AppServices } from "../composition-root";
 import { downloadText } from "../download";
 import { hrefFor } from "../router";
 import { BUILD } from "../build-info";
+import { CreditsRoll } from "./CreditsRoll";
 
 /** Number of log lines shown on screen; the export contains the whole buffer. */
 const VISIBLE_LOG_LINES = 40;
@@ -32,20 +33,6 @@ const STATE_LABEL: Record<CapabilityState, string> = {
 const ABOUT =
   "Turns office floor plan screenshots into a building you can walk through. Everything runs " +
   "in this browser; floor plans never leave this computer.";
-
-/** Which AI made which assets (also in the README). */
-const AI_CREDITS: readonly (readonly [string, string])[] = [
-  ["Claude", "Code, worlds, 3D models, pictures, sound effects; Paper Trail and Window Seat"],
-  [
-    "ChatGPT",
-    "Clock In, First Light, Coffee Before the Elevator and The Door Ajar; synthetic test floor plans",
-  ],
-  [
-    "Gemini",
-    "Desk Bell Routine, Before the First Cup, Ink and Morning Light, Arrival at Desk Four and Wind-up Waltz",
-  ],
-  ["ElevenLabs (elevenlabs.io)", "Greeting voices"],
-];
 
 /** Props for {@link AboutScreen}. */
 export interface AboutScreenProps {
@@ -75,6 +62,7 @@ export function AboutScreen({ services }: AboutScreenProps): JSX.Element {
         <img src={logo} alt="Nine to Five logo" width="64" height="64" />
         <p>{ABOUT}</p>
         <ManualLink />
+        <CreditsButton services={services} />
         <KeyValue
           items={[
             ["Version", BUILD.version],
@@ -85,7 +73,6 @@ export function AboutScreen({ services }: AboutScreenProps): JSX.Element {
           ]}
         />
       </Section>
-      <Credits />
       <Section
         title="Browser capabilities"
         description="Checked at startup. Limited items have a fallback, listed with them."
@@ -130,14 +117,6 @@ export function AboutScreen({ services }: AboutScreenProps): JSX.Element {
       </Section>
       <LogSection services={services} />
     </div>
-  );
-}
-
-function Credits(): JSX.Element {
-  return (
-    <Section title="AI credits">
-      <KeyValue items={AI_CREDITS} />
-    </Section>
   );
 }
 
@@ -186,6 +165,17 @@ function describeProtocol(protocol: CapabilityReport["protocol"]): string {
 /** The build hash, or a note when the file was built without git (D-080). */
 function buildCell(): JSX.Element | string {
   return BUILD.hash === "dev" ? "Development build (no git)" : <code>{BUILD.hash}</code>;
+}
+
+function CreditsButton({ services }: { readonly services: AppServices }): JSX.Element {
+  const open = (): void => {
+    void services.modals.open({ title: "Credits", render: () => <CreditsRoll /> });
+  };
+  return (
+    <div class="button-row">
+      <Button onClick={open}>Credits</Button>
+    </div>
+  );
 }
 
 /** The About screen's way into the manual (doc 11). */

@@ -98,7 +98,13 @@
       ],
       "promptIds": [
         "meeting-priorities"
-      ]
+      ],
+      "briefing": {
+        "meeting-purpose": "We start with why we meet at all. If we cannot say it, we should not be here.",
+        "sudoku-break": "A short puzzle before planning. It gets everybody off their email.",
+        "planning-medium": "Next week fills up whether we plan it or not. Better we fill it.",
+        "meeting-priorities": "Two things want doing first and there is time for one. Make the call."
+      }
     }
   ]
 }

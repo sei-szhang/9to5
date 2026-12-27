@@ -122,7 +122,7 @@ ends above the clock bar at the latest. Its height follows its content up to tha
 scrolls inside. A day popup that scrolls keeps its button in view.
 
 Stat bars are a thin gray track with a colored marker. Social capital colors: skill `#3B82C4`,
-vibe `#E07A3F`, power `#B5418A`, rules `#4E9A5B`. Chat line colors: you
+vibe `#E07A3F`, power `#B5418A`, rules `#C7A008`. Chat line colors: you
 `#ffe08a`, NPC `#bfe6ff`, system `#ff9fb0` italic; Notifications blue, Updates green.
 
 ![Start menu](ui/start-menu.jpg)

@@ -404,7 +404,8 @@ with its EP) and **Practice**.
   lettered answers, each with a Reputation **reward** and **penalty** and their percent chances
   (summing to 100), shown before choosing. A prompt's `insight` (doc 04) adds a fourth answer once
   the player has looked at the picture it names; what they have seen is kept in save points. One seeded roll applies one. The conversation pays its
-  EP, shows a follow-up line and may unlock (§6). Each answer shows the stakes as one bar split by
+  EP, shows a follow-up line and may unlock (§6). Closing it sounds the points cue, or the
+  `minigame-miss` cue when Reputation was at stake and the answer backfired. Each answer shows the stakes as one bar split by
   chance: gain at the left ("▲"), loss at the right ("▼", striped part).
 - **Starting from the panel:** while a quiz or minigame task this NPC gave is active, their
   panel lists it with **Start now**, which opens the game, or asks the quiz right there. A placed task says where to go instead. A repeatable minigame offered there says **Play** and opens at once.
@@ -428,15 +429,20 @@ with its EP) and **Practice**.
   award moves each by −10…+10. There are two sources, counted apart.
   - **Get to know**, with or without an LLM: at most 3 per NPC per run, shown as
     gold circles under the NPC's portrait. It asks a three-answer timed question (§4), and the button goes once
-    the last is used. Under each answer a strip in the four colors shows its chance of landing on
-    each. The colors of the NPC's type together get 70 % from a good answer, 46 % from an okay one
-    and 19 % from a poor one (the answer's `result`; by chance on the run seed when the answers
-    name none), moved by up to 5 points per answer; the other colors share the rest. A neutral
-    type has 25 % each. A hint, before answering, moves 15 points to the NPC's colors on all three
-    (off for a neutral type). On a pick, a slider bounces along that strip, slows and stops within
-    1.8 s, with reduced motion too, since the bounce is how the roll is shown. The strip carries no
-    words or numbers (a screen reader hears them). Only the color it stops on gains, 3 to 8; then the gain
-    and the NPC's reply show, and the award counts.
+    Under each answer, always on a line of its
+    own, a strip in the four colors shows its chance of landing on each, and beside it the number at
+    stake: a green **+n** or a red **−n**. The colors of the NPC's type together get 70 % from a
+    good answer, 46 % from an okay one and 19 % from a poor one (the answer's `result`; by chance
+    on the run seed when the answers name none), moved by up to 5 points per answer; the other
+    colors share the rest. A neutral type has 25 % each. Each answer's number is drawn apart, a
+    whole number from −10 to +10 but never 0, on the run seed: how good the answer is has no part
+    in it, and all three may be losses. A legend of square color dots with the four names sits
+    between the answers and the hint button. A hint, before answering, turns the biggest loss into
+    a gain of the same size (off when there is no loss). On a pick, a slider bounces along that
+    strip, slows and stops within 1.8 s, with reduced motion too, since the bounce is how the roll
+    is shown. Only the color it stops on moves, by the answer's number, with the sound of a right
+    answer for a gain and of a wrong one for a loss; then the change and the NPC's reply show, and
+    the award counts. With Social Butterfly a loss shows as 0.
   - **AI chat**, with an LLM: one scored chat per NPC per day. A second call scores the
     player's last message as that NPC would and must return exactly four integers in JSON;
     repeats (word overlap ≥ 0.6) are not scored. An all-positive score has its smallest axis set to
@@ -517,6 +523,9 @@ and after closing a minigame midway. The lines come from the characters file
   with the reason if locked).
 - **Join** from inside the room while starting; a dialog offers it, "Not now" puts the player
   outside and walking in asks again. No late joining, no penalty for missing.
+- **Briefing:** a meeting may give words for any of its steps (`briefing`, doc 04). At that step
+  whoever sent the meeting (the email's sender or the NPC who offered it) says them, with their
+  portrait where they are an NPC: under a task's title and description, or above a question.
 - The meeting dialog cannot be closed, only **Abandon** (confirmed; keeps what was earned; no
   rejoin). It shows opening lines, then the tasks and reputation questions one at a time, each
   paying at once. Then the clock jumps to the scheduled end and the player stands outside the door.

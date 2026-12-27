@@ -74,6 +74,17 @@ columns.
 - **Text** (dialogue, mails, quiz questions, endings) is written at build time, from the idea, tone and
   people in the world file. Everything is invented: no real people or places.
 
+## Starting points
+
+Each new world has its own starting point in place of the computer: its own object, a name for its
+desktop and a name for every app, the AI one included. Each world file lists them. The player uses it
+exactly as the computer, so the rules are unchanged. Topple & Co. keeps its computer.
+
+- Text in a world uses its own names: mails, hints, tips and dialogue never say computer, desktop,
+  inbox or app where the world has another word.
+- Manuals and shared docs, which speak of all worlds, say **starting point**.
+- App names stay short enough to fit under an icon on a phone.
+
 ## Building a world
 
 1. Read the world's file, this page, [best practices](../best-practices.md) and

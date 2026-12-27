@@ -76,6 +76,25 @@ One open eight-sided room 12 m across, with a gallery ring outside it under the 
 | Sail loft | 0 to 6                          | 0 to 360         |           | Millstones, grain and the finished fair cake |
 | Gallery   | 6 to 7.5                        | 0 to 360         | Sail loft | The view and the sails                       |
 
+## Starting point
+
+The order board stands where the computer would, and works the same way ([Story worlds](story-worlds.md#starting-points)).
+
+- **Object:** order board: a flour-dusted slate on an oak easel, with a brass order bell and paper slips on a spike.
+- **Its desktop is called:** The Slate.
+
+| Usual name | Name in this world |
+| ---------- | ------------------ |
+| Inbox      | Order Slips        |
+| Help!      | Kitchen Notes      |
+| AI Chat    | Ask Nutmeg         |
+| Map        | Mill Plan          |
+| Tasks      | To Bake            |
+| Calendar   | Bake Days          |
+| Directory  | Regulars           |
+| Me         | My Apron           |
+| Leave Work | Hang Apron         |
+
 ## Things to find and play
 
 - **Collectibles, "The margin notes":** eight slips in old handwriting: Gran Ida's pinch, the 1902 plum, the goose clause, the left-handed whisk, the winter loaf, the burnt one, the secret zest, the last page. One to a room, spread over every floor.

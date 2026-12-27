@@ -101,6 +101,25 @@ Footprint 50 × 36 m.
 | Tower desk     | 36, 8    | 10 × 10           | Lift and stair | The tower         |
 | Weather mast   | 36, 18   | 10 × 10           | Lift and stair | Instruments       |
 
+## Starting point
+
+The dispatch pylon stands where the computer would, and works the same way ([Story worlds](story-worlds.md#starting-points)).
+
+- **Object:** dispatch pylon: a slim glowing post that throws a holographic board above a ring-shaped counter.
+- **Its desktop is called:** Tower Console.
+
+| Usual name | Name in this world |
+| ---------- | ------------------ |
+| Inbox      | Calls              |
+| Help!      | Flight Rules       |
+| AI Chat    | Co-pilot           |
+| Map        | Deck Chart         |
+| Tasks      | Manifest           |
+| Calendar   | Departures         |
+| Directory  | Crew               |
+| Me         | Crew Pass          |
+| Leave Work | Clock Off          |
+
 ## Things to find and play
 
 - **Collectibles, "The boarding stubs":** eight stubs: the first flight, the dog's ticket, seat zero, the fog night, the wedding party, the cancelled comet tour, a child's drawing pass, the chief's own first ride. One to a room, spread over every floor.

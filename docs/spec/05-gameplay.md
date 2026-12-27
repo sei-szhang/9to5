@@ -322,7 +322,9 @@ bar at the bottom of the game, the seconds written inside it. Meeting Memory dea
 both. A task names a game and a difficulty. It draws from the world's own levels of that game and
 difficulty when there are any, else from the built-in ones; a task may also name one level (its own
 first), and may set `seconds`, a shorter time limit (it never lengthens; Inbox Sort divides it over
-its emails). A game without a clock of its own that has a time limit hides its board until **Start**;
+its emails). `extreme` is the fourth difficulty of tasks, questions and
+levels (SCR-1990). There are no built-in extreme levels: unless the world has its own, an extreme
+task plays a hard one with 80 % of its time. A game without a clock of its own that has a time limit hides its board until **Start**;
 when the time runs out, what is on the board is submitted. A level without `seconds` (a world's
 own) gets 30. Every level must be winnable (schema
 `schemas/<game>-puzzles-bank.v1.schema.json`).

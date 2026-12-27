@@ -150,7 +150,7 @@ Scenario fields:
 | `character`                | Optional id of the character picked when none is chosen; else the first        |
 | `startRoom`             | `{ "floorId", "spaceId" }`: the run starts at a start computer (`canStart`) in this room every morning. Without it the run seed picks among all start computers. |
 | `intro`                 | Optional text of the scenario popup shown before a run (SCR-120): `background` (the story), `level` (accepted, not shown), `role` (who you are; defaults to the character name and job title) and `goal` (what to do). Keep each under about 600 characters. Put a start computer (`canStart`) in `startRoom`, close to where the player stands, because the start-of-run popup tells new players to click it. |
-| `difficulty`            | Optional author's rating: `easy`, `medium` or `hard`. |
+| `difficulty`            | Optional author's rating: `easy`, `medium`, `hard` or `extreme` (SCR-1990). |
 | `start`                 | Optional starting values: `reputation` (in place of the gameplay rules' start) and `social` (any of the four axes, -100 to 100). |
 | `objectives`            | Optional daily objectives, see "Daily objectives" below. |
 | `carryOver`             | Optional `{ percent, max }`: that share of a day's PP above its PP goal, at most `max`, comes off the next day's PP goal. |
@@ -303,7 +303,7 @@ The setup's optional `objectTasks` gives placed furnishings a minigame (doc 05 ย
 `placementId` of the furnishing layout (one task per placement), a `name`, one to six flavor
 `lines`, an `activity` (`minigame` and a `gameType`; the only activity for now) and `days`: for
 each rewarded weekday a `difficulty` and `ep` (1 to 10). Levels are the world's own of that game
-and difficulty, else the built-in ones.
+and difficulty, else the built-in ones (`extreme` as in doc 05 ยง7).
 
 A furnishing definition with `"modelKey": "game-<name>"` shows a model built into the game, so the
 world carries no file: `game-sudoku` (both sizes), `game-inbox-sort`, `game-cable-connect`,
@@ -662,7 +662,7 @@ rooms use slightly different presets (conference blue, warm kitchen, stone lobby
 the IT room); the restroom and the second-floor conference room have their windows off.
 `proceduralWindows` is on: each room with an exterior wall gets one window per exterior side, except the two opted-out rooms. Four manual `windows` cover every `side` and each optional field: the west office's north wall (offset 3 m, 2.4 m wide, 1.2 m high, sill 0.8 m), the conference room's south wall and west wall (offset 2 m) and the copy room's east wall. A manual window replaces the procedural one on that side. Windows are glass and frame only: no collision, no effect on navigation, hidden with their wall when the wall fades or lowers, shown in first person. The World Inspector reports a manual window on an interior wall, over a door or past the end of its wall.
 
-**Content**: every difficulty (easy, medium, hard) has a trivia question, a Sudoku and a task; a
+**Content**: every difficulty (easy, medium, hard, extreme) has a trivia question, a Sudoku and a task; a
 task offer or schedule email deadline falls on each weekday; a conversation offer carries a
 reputation range; a furnishing placement uses an absolute `at`; definitions use `color` and `modelKey`.
 

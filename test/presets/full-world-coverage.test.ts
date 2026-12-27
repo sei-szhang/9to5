@@ -53,7 +53,8 @@ const EXEMPT: Readonly<Record<string, string>> = {
   "access/floors[]/unlocksAt/day = tue": FLOOR_DAYS,
   "access/floors[]/unlocksAt/day = thu": FLOOR_DAYS,
   "access/floors[]/unlocksAt/day = fri": FLOOR_DAYS,
-  "scenarios/scenarios[]/difficulty = medium": "Two scenarios cannot show all three ratings.",
+  "scenarios/scenarios[]/difficulty = medium": "Two scenarios cannot show all four ratings.",
+  "scenarios/scenarios[]/difficulty = extreme": "Two scenarios cannot show all four ratings.",
   ...Object.fromEntries(
     [
       "",

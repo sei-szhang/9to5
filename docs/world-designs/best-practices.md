@@ -12,7 +12,8 @@ Players remember the story, the people and the moments that surprised them. Spen
 there: who works here, what is going wrong this week, what the player finds out, and what the quizzes
 ask about it.
 
-Do not spend it on minigame puzzles. For a minigame task, choose the game and the difficulty that
+Do not spend it on minigame puzzles. An `extreme` task needs no puzzles either: it plays a
+hard level with less time. For a minigame task, choose the game and the difficulty that
 suit the moment. Write a level of your own only when its text is part of the story, such as a memo
 with a clue in it.
 

@@ -508,7 +508,10 @@
       "key": "spare-key-hook",
       "label": "Spare key",
       "imageId": "toy-key",
-      "scenarios": ["alice", "bob"]
+      "scenarios": [
+        "alice",
+        "bob"
+      ]
     }
   ],
   "objectTasks": [
@@ -545,12 +548,12 @@
         },
         {
           "day": "thu",
-          "difficulty": "medium",
+          "difficulty": "hard",
           "ep": 3
         },
         {
           "day": "fri",
-          "difficulty": "hard",
+          "difficulty": "extreme",
           "ep": 4
         }
       ]

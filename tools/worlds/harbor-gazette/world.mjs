@@ -302,6 +302,14 @@ world.blueprint = blueprint({
 });
 world.blueprint.connectors[0].name = "Stairs";
 
+// The second daily bonus of this world: lead type blocks found by the end of the day, to set the
+// masthead again.
+const BLOCKS = [1, 3, 4, 6, 8];
+for (const s of world.scenarios)
+  s.days.forEach((d, n) => {
+    d.extraBonus = [{ kind: "collectibles", min: BLOCKS[n], ep: 2 }];
+  });
+
 // A week's games follow its days, and a quiz asks as hard as its week.
 for (const s of world.scenarios)
   s.days.forEach((d, n) => {

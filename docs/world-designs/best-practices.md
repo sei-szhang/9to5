@@ -433,3 +433,17 @@ A tower of five floors with a lift, one of them round (`tools/worlds/capeside/ge
 - **Raise PP goals before anything else.** Tasks take no game time, so starting goals from a design
   table are usually far too low. Extreme social goals cannot exceed what the worst seed can reach,
   because each person awards a social test at most three times a week.
+
+### The Harbor Gazette
+
+- **Stairs are a `lobby` with a drawn flight.** A `stair` room fills with treads and blocks
+  everything behind it.
+- **Task and meeting ids share the mail ids.** A meeting `a-print` clashed with a task `a-print`.
+- **A meeting every day** was what brought idle time into range: quizzes, talks and fetches take no
+  game time.
+- **Do not require both social goals, even in extreme.** What an answer pays is drawn by chance, and
+  some seeds cannot be won. Use `pick`.
+- **Late errands across floors** need a recipient far from the item. Measure the path through the
+  stairs, not the straight line.
+- **A second daily bonus can use `collectibles`**, which counts the whole week, so ask for more each
+  day. Auto play finds none, so measured numbers do not move.

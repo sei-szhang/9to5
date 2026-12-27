@@ -139,7 +139,7 @@ export const S3 = {
     {
       goals: [
         { kind: "pp", min: 54 },
-        { kind: "reputation", min: 39 },
+        { kind: "reputation", min: 37 },
         { kind: "social", axis: "power", min: 11 },
         { kind: "social", axis: "vibe", min: 11 },
       ],
@@ -240,7 +240,7 @@ export const S3 = {
     {
       goals: [
         { kind: "pp", min: 66 },
-        { kind: "reputation", min: 45 },
+        { kind: "reputation", min: 43 },
         { kind: "social", axis: "power", min: 17 },
         { kind: "social", axis: "vibe", min: 17 },
         { kind: "task", taskId: "c-last" },

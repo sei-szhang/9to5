@@ -750,7 +750,7 @@ export function buildWorld(name, world) {
         day: DAYS[n],
         goals: d.goals,
         ...(d.pick ? { pick: d.pick } : {}),
-        bonus: [{ kind: "pp", min: d.bonus, ep: 3 }],
+        bonus: [{ kind: "pp", min: d.bonus, ep: 3 }, ...(d.extraBonus ?? [])],
         checkIn: { at: "14:00" },
         goHome: { tasks: d.main.map((t) => t.id) },
       })),

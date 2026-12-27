@@ -92,7 +92,7 @@ export const S1 = {
       ],
     },
     {
-      goals: [{ kind: "pp", min: 25 }, { kind: "reputation", min: 32 }],
+      goals: [{ kind: "pp", min: 25 }, { kind: "reputation", min: 33 }],
       pick: 2,
       bonus: 38,
       meeting: {
@@ -139,8 +139,8 @@ export const S1 = {
       goals: [
         { kind: "pp", min: 16 },
         { kind: "reputation", min: 35 },
-        { kind: "social", axis: "skill", min: 11 },
-        { kind: "social", axis: "rules", min: 11 },
+        { kind: "social", axis: "skill", min: 8 },
+        { kind: "social", axis: "rules", min: 8 },
       ],
       pick: 3,
       bonus: 36,
@@ -191,8 +191,8 @@ export const S1 = {
       goals: [
         { kind: "pp", min: 25 },
         { kind: "reputation", min: 40 },
-        { kind: "social", axis: "skill", min: 13 },
-        { kind: "social", axis: "rules", min: 13 },
+        { kind: "social", axis: "skill", min: 12 },
+        { kind: "social", axis: "rules", min: 12 },
       ],
       pick: 3,
       bonus: 40,
@@ -245,7 +245,7 @@ export const S1 = {
     {
       goals: [
         { kind: "pp", min: 29 },
-        { kind: "reputation", min: 43 },
+        { kind: "reputation", min: 44 },
         { kind: "social", axis: "skill", min: 16 },
         { kind: "social", axis: "rules", min: 16 },
         { kind: "task", taskId: "a-answer" },

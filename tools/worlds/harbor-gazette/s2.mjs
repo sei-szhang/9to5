@@ -99,8 +99,8 @@ export const S2 = {
       goals: [
         { kind: "pp", min: 40 },
         { kind: "reputation", min: 35 },
-        { kind: "social", axis: "skill", min: 8 },
-        { kind: "social", axis: "power", min: 8 },
+        { kind: "social", axis: "skill", min: 11 },
+        { kind: "social", axis: "power", min: 11 },
       ],
       pick: 3,
       bonus: 52,
@@ -149,7 +149,7 @@ export const S2 = {
     {
       goals: [
         { kind: "pp", min: 50 },
-        { kind: "reputation", min: 39 },
+        { kind: "reputation", min: 37 },
         { kind: "social", axis: "skill", min: 12 },
         { kind: "social", axis: "power", min: 12 },
       ],
@@ -200,7 +200,7 @@ export const S2 = {
     {
       goals: [
         { kind: "pp", min: 54 },
-        { kind: "reputation", min: 43 },
+        { kind: "reputation", min: 41 },
         { kind: "social", axis: "skill", min: 15 },
         { kind: "social", axis: "power", min: 15 },
       ],
@@ -250,8 +250,8 @@ export const S2 = {
       goals: [
         { kind: "pp", min: 60 },
         { kind: "reputation", min: 46 },
-        { kind: "social", axis: "skill", min: 18 },
-        { kind: "social", axis: "power", min: 18 },
+        { kind: "social", axis: "skill", min: 22 },
+        { kind: "social", axis: "power", min: 22 },
         { kind: "task", taskId: "b-face" },
       ],
       pick: 4,

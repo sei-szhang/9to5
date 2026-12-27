@@ -17,6 +17,7 @@ The documents and pictures brought up to date with the feedback wave after 2.6.
 - A base library of models that worlds reference (`5e8c242`; SCR-2200).
 - Story world pictures drawn in their world's style (`ef0c049`; D-2250).
 - Ceilings, High graphics by default, a roomier Capeside (`807e890`; SCR-2190 to 2192).
+- Reputation answers look and roll like social ones (`c7349f3`; SCR-2240).
 
 ### Commits after 2.6
 
@@ -28,6 +29,7 @@ The documents and pictures brought up to date with the feedback wave after 2.6.
 | 11be677 | 2026-12-27 | #432 | Say goodbye before the week's results | SCR-2220, D-2260 |
 | 5e8c242 | 2026-12-27 | #431 | A base library of models that worlds reference | SCR-2200, D-2240 |
 | 807e890 | 2026-12-27 | #433 | Ceilings, High graphics by default, a roomier Capeside | SCR-2190 to 2192 |
+| c7349f3 | 2026-12-27 | #435 | Match Reputation bars to social answers | SCR-2240 |
 
 ## 2.6 (2026-12-27)
 

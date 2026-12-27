@@ -112,7 +112,7 @@ describe("Test: Locked doors and Test: Locked floors", () => {
     const team = "f1-door-team-room";
     expect(g.walkToRoom(F1, "f1-team-room")).toBe(false);
     expect(g.notices).toEqual([
-      "103 · Team Office is locked. Accept “Bring the parcel to Mira” first.",
+      "103 · Team Office is locked. Accept “Bring the Parcel to Mira” first.",
     ]);
     expect(g.walkToNpc("devon-at-office")).toBe(true);
     g.accept(g.talkTo("devon-at-office")?.offer?.id ?? "");

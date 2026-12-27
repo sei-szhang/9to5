@@ -20,7 +20,6 @@ Bundled into `9to5.html` at build time (`test/` and `story/`):
 | ----------------------- | --------------------------------------------------------------------------------- |
 | `full-world-test/`   | "Full World Test": the synthetic world with Blueprint, Library, Manifest, GLBs and two scenarios (Alice, Bob) |
 | `test-*/` | "Test: …" worlds, each holding only what one feature needs, all of it reachable from the first morning |
-| `blueprint-schema/`    | "Blueprint Schema": the blueprint schema example (blueprint only; uses every kind and type the schema allows; copy of `docs/blueprint-spec/schema-example.json`) |
 
 The Play and World Inspector lists filter by All, Test, Story, Challenge and User, and start on Story.
 The folder decides which one a world is under.

@@ -6,7 +6,7 @@
   "epics": [
     {
       "id": "puzzle-streak",
-      "name": "Puzzle streak",
+      "name": "Puzzle Streak",
       "description": "Two Sudoku in a row: the follow-up opens after the first one.",
       "reward": {
         "ep": 2,
@@ -32,7 +32,7 @@
     },
     {
       "id": "planning-check",
-      "title": "Planning warm-up",
+      "title": "Planning Warm-Up",
       "description": "Answer one question about Sprint Planning.",
       "difficulty": "easy",
       "activity": {
@@ -52,7 +52,7 @@
     },
     {
       "id": "sudoku-break",
-      "title": "Sudoku break",
+      "title": "Sudoku Break",
       "description": "Solve a small Sudoku grid.",
       "difficulty": "easy",
       "activity": {
@@ -74,7 +74,7 @@
     },
     {
       "id": "sudoku-random",
-      "title": "Sudoku practice",
+      "title": "Sudoku Practice",
       "description": "Play an eligible level from the Sudoku bank.",
       "difficulty": "easy",
       "activity": {
@@ -94,7 +94,7 @@
     },
     {
       "id": "sudoku-second",
-      "title": "Sudoku follow-up",
+      "title": "Sudoku Follow-Up",
       "description": "Solve a different small Sudoku grid.",
       "difficulty": "easy",
       "activity": {
@@ -119,7 +119,7 @@
     },
     {
       "id": "sudoku-medium",
-      "title": "Sudoku, medium",
+      "title": "Sudoku, Medium",
       "description": "Play a medium level from the Sudoku bank.",
       "difficulty": "medium",
       "activity": {

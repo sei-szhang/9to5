@@ -6,7 +6,7 @@
   "tasks": [
     {
       "id": "shelf-check",
-      "title": "Check the supply shelf",
+      "title": "Check the Supply Shelf",
       "description": "Answer the question taped to the supply shelf in your office.",
       "difficulty": "easy",
       "activity": {

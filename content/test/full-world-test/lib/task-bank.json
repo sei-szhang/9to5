@@ -6,7 +6,7 @@
   "epics": [
     {
       "id": "puzzle-streak",
-      "name": "Puzzle streak",
+      "name": "Puzzle Streak",
       "description": "Two Sudoku in a row: the follow-up opens after the first one.",
       "reward": {
         "ep": 2,
@@ -35,7 +35,7 @@
     },
     {
       "id": "planning-check",
-      "title": "Planning warm-up",
+      "title": "Planning Warm-Up",
       "description": "Answer one question about Sprint Planning.",
       "difficulty": "easy",
       "activity": {
@@ -55,7 +55,7 @@
     },
     {
       "id": "planning-draw",
-      "title": "Planning practice",
+      "title": "Planning Practice",
       "description": "Answer one question from the Sprint Planning pool.",
       "difficulty": "easy",
       "activity": {
@@ -76,7 +76,7 @@
     },
     {
       "id": "sudoku-break",
-      "title": "Sudoku break",
+      "title": "Sudoku Break",
       "description": "Solve a small Sudoku grid.",
       "difficulty": "easy",
       "activity": {
@@ -98,7 +98,7 @@
     },
     {
       "id": "sudoku-random",
-      "title": "Sudoku practice",
+      "title": "Sudoku Practice",
       "description": "Play an eligible level from the Sudoku bank.",
       "difficulty": "easy",
       "activity": {
@@ -118,7 +118,7 @@
     },
     {
       "id": "sudoku-second",
-      "title": "Sudoku follow-up",
+      "title": "Sudoku Follow-Up",
       "description": "Solve a different small Sudoku grid.",
       "difficulty": "easy",
       "activity": {
@@ -143,7 +143,7 @@
     },
     {
       "id": "deliver-notebook",
-      "title": "Deliver the handoff notebook",
+      "title": "Deliver the Handoff Notebook",
       "description": "Collect a notebook from the break room shelf and take it to Mira.",
       "difficulty": "easy",
       "activity": {
@@ -164,7 +164,7 @@
     },
     {
       "id": "meeting-purpose",
-      "title": "Planning discussion",
+      "title": "Planning Discussion",
       "description": "Answer questions on the Sprint Goal and the selection of work.",
       "difficulty": "easy",
       "activity": {
@@ -185,7 +185,7 @@
     },
     {
       "id": "meeting-delivery",
-      "title": "Delivery discussion",
+      "title": "Delivery Discussion",
       "description": "Answer questions on delivery planning and the Sprint Backlog.",
       "difficulty": "medium",
       "activity": {
@@ -206,7 +206,7 @@
     },
     {
       "id": "planning-medium",
-      "title": "Planning deep dive",
+      "title": "Planning Deep Dive",
       "description": "Answer one medium question from the Sprint Planning pool.",
       "difficulty": "medium",
       "activity": {
@@ -227,7 +227,7 @@
     },
     {
       "id": "review-hard",
-      "title": "Review versus retrospective",
+      "title": "Review Versus Retrospective",
       "description": "Answer one hard question from the Sprint Planning pool.",
       "difficulty": "hard",
       "activity": {
@@ -248,7 +248,7 @@
     },
     {
       "id": "sudoku-medium",
-      "title": "Sudoku, medium",
+      "title": "Sudoku, Medium",
       "description": "Play a medium level from the Sudoku bank.",
       "difficulty": "medium",
       "activity": {
@@ -268,7 +268,7 @@
     },
     {
       "id": "sudoku-hard",
-      "title": "Sudoku, hard",
+      "title": "Sudoku, Hard",
       "description": "Play a hard level from the Sudoku bank.",
       "difficulty": "hard",
       "activity": {
@@ -288,7 +288,7 @@
     },
     {
       "id": "game-inbox-sort",
-      "title": "Triage the inbox",
+      "title": "Triage the Inbox",
       "description": "File eight emails before they slip past.",
       "difficulty": "easy",
       "activity": {
@@ -309,7 +309,7 @@
     },
     {
       "id": "game-cable-connect",
-      "title": "Untangle the cables",
+      "title": "Untangle the Cables",
       "description": "Plug three cables in without crossing them.",
       "difficulty": "easy",
       "activity": {
@@ -330,7 +330,7 @@
     },
     {
       "id": "game-stapler-timing",
-      "title": "Staple the handouts",
+      "title": "Staple the Handouts",
       "description": "Staple on the beat three times.",
       "difficulty": "easy",
       "activity": {
@@ -353,7 +353,7 @@
     },
     {
       "id": "game-spreadsheet-sum",
-      "title": "Balance the budget sheet",
+      "title": "Balance the Budget Sheet",
       "description": "Find the two cells that add up.",
       "difficulty": "easy",
       "activity": {
@@ -374,7 +374,7 @@
     },
     {
       "id": "game-meeting-memory",
-      "title": "Remember the faces",
+      "title": "Remember the Faces",
       "description": "Match the pairs of colleagues.",
       "difficulty": "easy",
       "activity": {
@@ -395,7 +395,7 @@
     },
     {
       "id": "game-copier-jam",
-      "title": "Clear the copier jam",
+      "title": "Clear the Copier Jam",
       "description": "Slide the sheets back into order.",
       "difficulty": "easy",
       "activity": {
@@ -416,7 +416,7 @@
     },
     {
       "id": "game-coffee-run",
-      "title": "Coffee run",
+      "title": "Coffee Run",
       "description": "Carry a full cup down the hallway.",
       "difficulty": "easy",
       "activity": {
@@ -437,7 +437,7 @@
     },
     {
       "id": "game-spot-the-typo",
-      "title": "Proofread the memo",
+      "title": "Proofread the Memo",
       "description": "Find the three typos.",
       "difficulty": "easy",
       "activity": {
@@ -458,7 +458,7 @@
     },
     {
       "id": "game-calendar-tetris",
-      "title": "Book the day",
+      "title": "Book the Day",
       "description": "Fit four meetings into the calendar.",
       "difficulty": "easy",
       "activity": {
@@ -479,7 +479,7 @@
     },
     {
       "id": "bench-quiz",
-      "title": "Check the plan at the bench",
+      "title": "Check the Plan at the Bench",
       "description": "Answer one question at the desk in the team office.",
       "difficulty": "easy",
       "activity": {
@@ -500,7 +500,7 @@
     },
     {
       "id": "bench-puzzle",
-      "title": "Unjam the bench printer",
+      "title": "Unjam the Bench Printer",
       "description": "Fix the jam at the desk in the team office.",
       "difficulty": "easy",
       "activity": {

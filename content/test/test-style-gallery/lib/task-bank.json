@@ -6,7 +6,7 @@
   "tasks": [
     {
       "id": "look-around",
-      "title": "Look around",
+      "title": "Look Around",
       "description": "Answer one question.",
       "difficulty": "easy",
       "activity": {

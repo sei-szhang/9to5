@@ -125,6 +125,11 @@ const EFFECTS: Readonly<Record<SoundCue, { label: string; sound: string; seconds
   },
 };
 
+/** What an event is called, where a clip's use is shown (SCR-2150). */
+export const CUE_LABEL = Object.fromEntries(
+  Object.entries(EFFECTS).map(([cue, e]) => [cue, e.label]),
+) as Readonly<Record<SoundCue, string>>;
+
 const VOICES = [
   ["hello-low", "Greeting, low voice", "in a relaxed low voice"],
   ["hello-mid", "Greeting, middle voice", "in a warm middle voice"],

@@ -169,11 +169,17 @@ scenario: "World Tester" shows under "You".
     returns here with the room still picked.
 - **Objects** adds **Preview**: the GLB models, one turning, with size and palettes. **Images** and
   **Pictures** have a Preview.
-- **Audio** has a Preview that lists music and sounds apart, the world's and the built-in ones,
-  each with Play first in its row and its length and size; **Add found sounds to the list** names
-  the files in `lib/audio/` that the world can use and does not list yet. Its Create from AI gives a prompt per file, not a schema. While
-  the Preview is open the menu music waits and its player is grayed out; leaving the tab resumes it,
-  unless it was paused.
+- **Audio** has a Preview that is a media player (SCR-2150). One panel lists the world's music and
+  sounds, then the built-in music, effects, greetings and game sounds, each with its maker, where
+  the world uses it, its length and size. **All**, **Music**, **Effects**, **Greetings** and a search
+  field cut the list down; **Add found sounds to the list** names the files in `lib/audio/` that the
+  world can use and does not list yet. The other panel is the player: the chosen sound, a position
+  slider and its times, previous, play or pause, stop, next, repeat, shuffle, mute and volume.
+  Pressing a row plays or pauses it. Music goes on to the next track shown; other sounds play once.
+  Previous and next go through the sounds shown. On a narrow screen the player stays at the bottom,
+  without the volume slider. While the Preview is open the menu music waits and its player is hidden;
+  leaving the tab stops the sound and resumes the menu music, unless it was paused. Its Create from
+  AI gives a prompt per file, not a schema.
 - **Minigames** adds **Preview**: pick a level in one dropdown and play it on the game's own screen, with the hint button
   (no cost) and **Restart**. It lists the world's own levels, then the built-in ones. It plays the
   edited text, saved or not, and lists the problems instead

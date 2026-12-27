@@ -623,13 +623,191 @@
   background: var(--vis-color);
 }
 
-/* Library → Audio → Preview: one row per clip, Play first (SCR-820, SCR-910). */
-/* The file name beside a sound's name is not part of the heading's weight. */
-.scn-sounds th {
-  font-weight: 400;
+/* Library → Audio → Preview (SCR-2150): the sounds in one panel, the player in another. */
+.audio-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: var(--space-4);
+  align-items: start;
 }
-.scn-sounds td .ui-button {
-  min-width: 4.5rem;
+.audio-library,
+.audio-deck {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  padding: var(--space-3);
+}
+.audio-library h3 {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+.audio-tools,
+.audio-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.audio-kinds [aria-pressed="true"],
+.audio-key[aria-pressed="true"] {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+.audio-search {
+  flex: 1;
+  min-width: 8rem;
+  min-height: 1.75rem;
+}
+.audio-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.audio-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-2);
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--text-sm);
+  text-align: left;
+  cursor: pointer;
+}
+.audio-row:hover:not(:disabled) {
+  background: var(--color-surface-sunken);
+}
+.audio-row:disabled {
+  cursor: not-allowed;
+}
+.audio-row[aria-current="true"] {
+  background: var(--color-accent-soft);
+}
+.audio-row svg {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.audio-row__name,
+.audio-row__size,
+.audio-now {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.audio-row__name {
+  flex: 1;
+}
+.audio-row__size {
+  flex: none;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.audio-deck {
+  position: sticky;
+  top: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.audio-now {
+  font-size: var(--text-sm);
+}
+.audio-now__title {
+  font-size: 1.15rem;
+}
+.audio-seek {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.audio-seek input {
+  flex: 1;
+  min-width: 0;
+}
+.audio-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.audio-keys {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+}
+.audio-key {
+  width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+}
+.audio-key svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+.audio-key--main {
+  width: 3.5rem;
+}
+.audio-volume {
+  flex: 1;
+  min-width: 4rem;
+}
+/* The menu's little player steps aside: this tab has its own. */
+:root:has(.audio-desk) [data-menu-player] {
+  display: none;
+}
+/* On a narrow screen the player stays at the bottom, over the list and above the version bar. */
+@media (max-width: 56rem) {
+  .audio-desk {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .audio-deck {
+    position: sticky;
+    top: auto;
+    bottom: calc(2rem + 1px);
+    z-index: 2;
+    gap: var(--space-2);
+    padding: var(--space-2);
+    box-shadow: 0 -4px 14px rgb(0 0 0 / 0.2);
+  }
+  .audio-now {
+    max-height: 4.25rem;
+    overflow-y: auto;
+  }
+  .audio-now__title {
+    font-size: 1rem;
+  }
+  .audio-now code {
+    display: none;
+  }
+  /* All seven keys in one row; a phone has its own volume buttons. */
+  .audio-controls {
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--space-1);
+  }
+  .audio-keys {
+    gap: var(--space-1);
+  }
+  .audio-key,
+  .audio-key--main {
+    width: 2.6rem;
+  }
+  .audio-volume {
+    display: none;
+  }
 }
 /* Fields of a read-only world stay easy to read (iOS grays them out on its own). */
 .scn-viewer input:disabled,

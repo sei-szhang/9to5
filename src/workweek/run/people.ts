@@ -14,6 +14,7 @@ import {
   type BadgeKind,
   type NpcView,
   type Offer,
+  type PromptRoll,
   type ReputationGate,
   type TalkReply,
   type TaskAttempt,
@@ -303,9 +304,8 @@ export abstract class RunPeople extends RunClock {
     const choice = conv?.prompt.choices.find((x) => x.id === choiceId);
     if (!conv || !choice) return undefined;
     const { key } = this.slot(c);
-    // Roll the reward chance (raised by help) on a stream of the run seed: reward, else penalty.
-    const percent = this.oddsOf(c, conv.prompt)[choice.id] ?? choice.reward.percent;
-    const won = this.rng(`roll:${key}:${choice.id}`).next() * 100 < percent;
+    // Reward on a roll under the chance, else penalty.
+    const { percent, won } = this.promptRoll(key, c, conv.prompt, choice);
     const raw = won ? choice.reward.reputation : choice.penalty.reputation;
     const delta = this.softened(raw);
     this.talked.add(key);
@@ -332,6 +332,30 @@ export abstract class RunPeople extends RunClock {
     this.announce(unlocked);
     const access = this.access.resultText(ids, won);
     return { line, delta, won, percent, ...(access ? { access } : {}) };
+  }
+
+  /**
+   * The roll {@link answerPrompt} would make for this answer, without applying it: the dialog
+   * shows the roll before it counts (SCR-2240).
+   */
+  rollPrompt(npcId: string, choiceId: string): PromptRoll | undefined {
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
+    if (!c || this.talkingIsOver()) return undefined;
+    const conv = this.conversation(c);
+    const choice = conv?.prompt.choices.find((x) => x.id === choiceId);
+    return conv && choice && this.promptRoll(this.slot(c).key, c, conv.prompt, choice);
+  }
+
+  /** Rolls the reward chance (raised by help) on a stream of the run seed. */
+  private promptRoll(
+    key: string,
+    c: NpcPlacement,
+    prompt: DialoguePrompt,
+    choice: DialoguePrompt["choices"][number],
+  ): PromptRoll {
+    const percent = this.oddsOf(c, prompt)[choice.id] ?? choice.reward.percent;
+    const roll = this.rng(`roll:${key}:${choice.id}`).next() * 100;
+    return { roll, percent, won: roll < percent };
   }
 
   /** No work talk is answered after 17:00, or once the run is lost (SCR-1450). */

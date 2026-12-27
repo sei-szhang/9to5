@@ -67,6 +67,7 @@ export {
   type InventoryEntry,
   type ReputationGate,
   type MeetingDone,
+  type PromptRoll,
   type TaskAttempt,
   type CheatCode,
 } from "./run/types";

@@ -431,3 +431,11 @@ export interface CollectibleFind {
 
 /** A tester code typed in chat (SCR-1751). */
 export type CheatCode = "epm" | "win" | "unl" | "auto";
+
+/** The roll of a reputation answer: under `percent` it pays off. */
+export interface PromptRoll {
+  /** 0 up to 100. */
+  readonly roll: number;
+  readonly percent: number;
+  readonly won: boolean;
+}

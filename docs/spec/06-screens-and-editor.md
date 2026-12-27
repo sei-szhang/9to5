@@ -16,6 +16,8 @@ pull in the in-game Help! pages and the controls table so text is written once. 
 player's guide in the style of a video game manual: what a player needs in order to play, with no
 list of worlds or other content. `manual/world-making.md` holds the pages for world makers and is
 not shown in the app. Diagrams are Mermaid sources committed as SVG.
+**Credits** opens a dialog where the credits scroll by themselves, as a game's do (SCR-2160): roles,
+then every song with its maker (the menu's and each world's), voices, fonts and libraries.
 
 Every screen but a run plays the built-in tracks, with a small player at the bottom center: previous, play or
 pause, next, repeat, shuffle and mute, the title and maker, and a line that fills as the song plays

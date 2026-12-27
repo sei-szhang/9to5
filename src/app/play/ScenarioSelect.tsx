@@ -1,5 +1,5 @@
 import type { JSX } from "preact";
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useLayoutEffect, useState } from "preact/hooks";
 import { Character, ObjectiveBar, PerkIcon, SocialBars, StatBar } from "../../game";
 import { PERK_TIERS, type OfferedPerk } from "../../workweek";
 import { isUnlocked, randomScenario, type BestScore, type WorldProgress } from "../worlds";
@@ -10,7 +10,7 @@ import {
   type ScenarioCard,
 } from "./scenario-cards";
 import "./scenario-select.css";
-import { InfoTip, off } from "../../ui";
+import { CloseButton, holdPopover, InfoTip, off } from "../../ui";
 import { scenarioCompletion } from "./completion";
 
 /** The picker's choice for "Random scenario". */
@@ -318,7 +318,10 @@ function Detail(props: {
   return (
     <>
       <header>
-        <h3>{card.title}</h3>
+        <div class="scenarios__title">
+          <h3>{card.title}</h3>
+          <About key={card.id} card={card} />
+        </div>
         {needs === undefined ? null : (
           <p class="scenarios__locked">
             <strong>🔒 Locked.</strong> First finish {needs}, without auto play.
@@ -332,9 +335,6 @@ function Detail(props: {
         {card.startsIn ? <p class="muted">Starts in {card.startsIn}</p> : null}
         <Best best={best} max={props.max} />
       </header>
-      <Block heading="Background" text={card.background} />
-      <Block heading="Your goal" text={card.goal} />
-      <Block heading="Who you are" text={card.role} />
       <Start values={props.start} />
       <Objectives
         key={card.id}
@@ -426,6 +426,55 @@ function Objectives(props: {
         </div>
       </div>
       {props.carryOver ? <p class="muted">{props.carryOver}</p> : null}
+    </>
+  );
+}
+
+/**
+ * The About button beside the scenario's name: its Background, Your goal and Who you are, in a
+ * popup over the picker, which keeps what was picked (SCR-1955). Nothing when it says none of them.
+ */
+function About({ card }: { readonly card: ScenarioCard }): JSX.Element | null {
+  const [open, setOpen] = useState(false);
+  useLayoutEffect(() => {
+    if (!open) return undefined;
+    return holdPopover(() => {
+      setOpen(false);
+    });
+  }, [open]);
+  if (!card.background && !card.goal && !card.role) return null;
+  const close = (): void => {
+    setOpen(false);
+  };
+  return (
+    <>
+      <button
+        type="button"
+        class="ui-button"
+        onClick={() => {
+          setOpen(true);
+        }}
+      >
+        About
+      </button>
+      {open ? (
+        <div
+          class="scenarios__scrim"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) close();
+          }}
+        >
+          <div class="scenarios__about" role="dialog" aria-label={`About ${card.title}`}>
+            <div class="dialog-head">
+              <h3>About</h3>
+              <CloseButton onClose={close} autoFocus />
+            </div>
+            <Block heading="Background" text={card.background} />
+            <Block heading="Your goal" text={card.goal} />
+            <Block heading="Who you are" text={card.role} />
+          </div>
+        </div>
+      ) : null}
     </>
   );
 }

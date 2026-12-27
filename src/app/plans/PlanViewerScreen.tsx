@@ -49,20 +49,22 @@ export function PlanViewerScreen(props: {
     );
   }
   return (
-    <div class="screen fp-screen">
+    <div class="screen fp-screen world-list">
       <NewWorld services={services} onChanged={bump} />
       {note ? (
         <p class="muted" aria-live="polite">
           {note}
         </p>
       ) : null}
-      <SourceFilterButtons
-        filter={filter}
-        onChange={(f) => {
-          worldFilter.value = f;
-          setNote("");
-        }}
-      />
+      <div class="play-lobby__filters">
+        <SourceFilterButtons
+          filter={filter}
+          onChange={(f) => {
+            worldFilter.value = f;
+            setNote("");
+          }}
+        />
+      </div>
       {shown.length === 0 && rows.length > 0 ? (
         <p class="muted">{EMPTY_TEXT[filter]}</p>
       ) : (

@@ -95,7 +95,7 @@ export function PlayLobby({
     <RowCells row={row} storage={storage} modals={modals} onPlay={chooseScenario} />
   );
   return (
-    <div class="screen play-lobby">
+    <div class="screen play-lobby world-list">
       <p class="scn-actions">
         <a class="ui-button" href={hrefFor("plans")}>
           Switch to World Inspector

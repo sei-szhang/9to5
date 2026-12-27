@@ -74,13 +74,35 @@
 .play .play__dialog > * {
   max-width: 100%;
 }
-/* A day popup that has to scroll keeps its button in view. */
-.play .play__dialog:is(.intro, .scorecard) .play__pause-actions {
+/* A popup that has to scroll keeps its buttons in view (SCR-1952). */
+.play .play__dialog .play__pause-actions {
   position: sticky;
   bottom: calc(-1 * var(--dialog-pad, 0px));
   margin-bottom: calc(-1 * var(--dialog-pad, 0px));
   padding: var(--space-2) 0 var(--dialog-pad, 0px);
   background: var(--color-surface);
+}
+/*
+ * Settings: only the open tab scrolls; the title, the tabs and Save stay where they are (SCR-1952).
+ */
+.play .play__scrim--top .play__dialog--pause {
+  display: flex;
+  flex-direction: column;
+}
+.play__scrim--top :is(.play__pause-body, .play-settings, .ui-tabs) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.play__scrim--top .ui-tabs__list {
+  flex: none;
+}
+.play__scrim--top .ui-tabs__panel:not([hidden]) {
+  min-height: 4rem;
+  overflow: auto;
+}
+.play__scrim--top .form-actions {
+  flex: none;
 }
 /* Long option rows (UI scale) wrap instead of making a narrow dialog scroll sideways. */
 .play .play__dialog .ui-segmented {

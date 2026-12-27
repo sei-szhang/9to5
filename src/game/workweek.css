@@ -1138,6 +1138,9 @@
   padding: 0.15em 0.5em;
   background: var(--color-surface);
 }
+.ww-odds > .ww-stake--gain {
+  text-align: left;
+}
 .ww-odds__track {
   position: relative;
   flex: 1;

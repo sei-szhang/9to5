@@ -11,7 +11,6 @@ export const S1 = {
   difficulty: "hard",
   gameDifficulty: "medium",
   objectDifficulty: ["medium", "medium", "hard", "hard"],
-  helpCooldownHours: 6,
   minReputation: 20,
   start: { reputation: 30 },
   intro: {
@@ -117,7 +116,7 @@ export const S1 = {
   days: [
     {
       goals: [{ kind: "pp", min: 36 }],
-      bonus: 48,
+      bonus: 40,
       main: [
         game(
           "g-bug-mail",
@@ -235,10 +234,10 @@ export const S1 = {
     },
     {
       goals: [
-        { kind: "pp", min: 48 },
-        { kind: "reputation", min: 36 },
+        { kind: "pp", min: 40 },
+        { kind: "reputation", min: 38 },
       ],
-      bonus: 62,
+      bonus: 44,
       main: [
         game("g-sprites", "Pack the Sprites", "calendar-tetris", {
           giver: "lumen",
@@ -366,13 +365,13 @@ export const S1 = {
     },
     {
       goals: [
-        { kind: "pp", min: 58 },
+        { kind: "pp", min: 46 },
         { kind: "reputation", min: 40 },
         { kind: "social", axis: "skill", min: 8 },
         { kind: "social", axis: "rules", min: 8 },
       ],
       pick: 3,
-      bonus: 70,
+      bonus: 50,
       main: [
         game("g-trace", "Trace the Loop", "sudoku-4x4", {
           giver: "hex",
@@ -564,14 +563,14 @@ export const S1 = {
     },
     {
       goals: [
-        { kind: "pp", min: 56 },
+        { kind: "pp", min: 40 },
         { kind: "reputation", min: 43 },
         { kind: "social", axis: "skill", min: 12 },
         { kind: "social", axis: "rules", min: 12 },
         { kind: "task", taskId: "g-hand" },
       ],
       pick: 4,
-      bonus: 68,
+      bonus: 46,
       main: [
         game("g-last", "Last Pass", "spot-the-typo", {
           giver: "parity",

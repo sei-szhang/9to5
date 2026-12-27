@@ -76,8 +76,6 @@ export interface PlayedScenario extends ScenarioRules {
   /** The character's adjustments to the starting values; already in `start` once loaded. */
   readonly adjust?: CharacterAdjust | undefined;
   readonly player: PlayerIdentity;
-  /** Help cooldown in in-game hours (1 to 8). */
-  readonly helpCooldownHours?: number;
   readonly intro?: ScenarioIntro | undefined;
   /** The scenario to beat before this one can be started (SCR-1511). */
   readonly requires?: string | undefined;
@@ -459,7 +457,6 @@ export function loadPackage(
       characterId: who.id,
       adjust: who.adjust,
       player: playerOf(v, who),
-      helpCooldownHours: v.helpCooldownHours,
       intro: v.intro,
       requires: v.requires,
       start: v.start,

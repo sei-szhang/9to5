@@ -13,7 +13,6 @@
     "floorId": "f1-floor",
     "spaceId": "f1-mail"
    },
-   "helpCooldownHours": 4,
    "difficulty": "hard",
    "start": {
     "reputation": 30
@@ -145,7 +144,7 @@
       },
       {
        "kind": "reputation",
-       "min": 40
+       "min": 42
       },
       {
        "kind": "social",
@@ -269,7 +268,6 @@
     "floorId": "f1-floor",
     "spaceId": "f1-mail"
    },
-   "helpCooldownHours": 4,
    "difficulty": "extreme",
    "start": {
     "reputation": 27
@@ -539,7 +537,6 @@
     "floorId": "f1-floor",
     "spaceId": "f1-mail"
    },
-   "helpCooldownHours": 4,
    "difficulty": "extreme",
    "start": {
     "reputation": 27

@@ -16,7 +16,6 @@ export const S1 = {
   gameDifficulty: "medium",
   dayDifficulty: ["medium", "medium", "medium", "hard", "hard"],
   objectDifficulty: ["medium", "medium", "medium", "hard", "hard"],
-  helpCooldownHours: 4,
   minReputation: 20,
   start: { reputation: 30 },
   intro: {
@@ -190,7 +189,7 @@ export const S1 = {
     {
       goals: [
         { kind: "pp", min: 25 },
-        { kind: "reputation", min: 40 },
+        { kind: "reputation", min: 42 },
         { kind: "social", axis: "skill", min: 12 },
         { kind: "social", axis: "rules", min: 12 },
       ],

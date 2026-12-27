@@ -89,9 +89,6 @@ export const personLookSchema = z.strictObject({
     .optional(),
 });
 
-/** The range of a scenario's `helpCooldownHours` (SCR-130). */
-export const HELP_COOLDOWN_HOURS = { min: 1, max: 8, default: 2 } as const;
-
 const startRoom = z.strictObject({ floorId: z.string().min(1), spaceId: z.string().min(1) });
 
 /** How far one character adjustment can move a starting value. */
@@ -243,12 +240,6 @@ const scenario = z.strictObject({
     .describe(
       "The id of a scenario listed before this one. This scenario is locked until that one's week has been finished, with any ending and without auto play. Never on the first scenario.",
     ),
-  /** Hint cooldown in in-game hours, 1 to 8 (difficulty); hints are ready again every morning. */
-  helpCooldownHours: z
-    .number()
-    .min(HELP_COOLDOWN_HOURS.min)
-    .max(HELP_COOLDOWN_HOURS.max)
-    .default(HELP_COOLDOWN_HOURS.default),
   /** The job title; what the scenario is called in lists when it has no episode name. */
   title: z.string().max(80).default(""),
   /** The episode name, when a world's scenarios are episodes of one story (SCR-1520). */

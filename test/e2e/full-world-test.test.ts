@@ -224,7 +224,7 @@ describe("Task board world", () => {
   });
 });
 
-describe("per-scenario help cooldown (SCR-130)", () => {
+describe("the hint cooldown (SCR-2090)", () => {
   /** Accepts Mira's quiz and uses help once; returns the run and the minutes it was locked for. */
   function useHelp(scenario: string): Playtest {
     const g = new Playtest(demoWorld(scenario));
@@ -234,17 +234,13 @@ describe("per-scenario help cooldown (SCR-130)", () => {
     return g;
   }
 
-  it("Alice waits 4 h and Bob 5 h", () => {
-    const alice = useHelp("alice");
-    const bob = useHelp("bob");
-    expect(alice.run.helpCooldownMinutes).toBe(240);
-    expect(bob.run.helpCooldownMinutes).toBe(300);
-    expect(alice.run.help.minutesLeft).toBe(240);
-    expect(bob.run.help.minutesLeft).toBe(300);
-    alice.wait(250);
-    bob.wait(250);
-    expect(alice.run.help.ready).toBe(true);
-    expect(bob.run.help.ready).toBe(false);
+  it("is 4 h in every scenario", () => {
+    for (const scenario of ["alice", "bob"]) {
+      const g = useHelp(scenario);
+      expect(g.run.help.minutesLeft).toBe(240);
+      g.wait(250);
+      expect(g.run.help.ready).toBe(true);
+    }
   });
 
   it("is ready again at the start of the next day, whatever is left", () => {

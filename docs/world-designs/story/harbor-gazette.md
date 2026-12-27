@@ -116,7 +116,7 @@ The copy desk stands where the computer would, and works the same way ([Story wo
 The lead story is rumor. You have until Friday's run to find out what is true.
 
 - **Role:** Temporary copy editor. **Open** from the start.
-- **Start:** Reputation 30, minimum Reputation 20, Hint every 4 hours. Social goals use **skill** and **rules**.
+- **Start:** Reputation 30, minimum Reputation 20. Social goals use **skill** and **rules**.
 
 | Day                 | Main tasks                                                                                                                          | Meeting                                                     | Optional                                                                                                                                                                                                                                                             | Opens | To pass the day                                                                  |
 | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | -------------------------------------------------------------------------------- |
@@ -141,7 +141,7 @@ The lead story is rumor. You have until Friday's run to find out what is true.
 A rival blog disputes the edition. Every claim needs a second source by Friday.
 
 - **Role:** Lead reporter. **Opens** after “Stop the Press” is passed.
-- **Start:** Reputation 27, minimum Reputation 22, Hint every 4 hours. Social goals use **skill** and **power**.
+- **Start:** Reputation 27, minimum Reputation 22. Social goals use **skill** and **power**.
 
 | Day                  | Main tasks                                                                                                                                      | Meeting                                                     | Optional                                                                                                                                                                                                                                                                               | Opens | To pass the day                                                       |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | --------------------------------------------------------------------- |
@@ -166,7 +166,7 @@ A rival blog disputes the edition. Every claim needs a second source by Friday.
 The paper is being sold. Find out to whom, and what it costs the archive, before the last page closes.
 
 - **Role:** Night editor. **Opens** after “Extra! Extra!” is passed.
-- **Start:** Reputation 27, minimum Reputation 22, Hint every 4 hours. Social goals use **power** and **vibe**.
+- **Start:** Reputation 27, minimum Reputation 22. Social goals use **power** and **vibe**.
 
 | Day                  | Main tasks                                                                                                                                     | Meeting                                                | Optional                                                                                                                                                                                                                                                                                                             | Opens | To pass the day                                                        |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | ---------------------------------------------------------------------- |
@@ -220,7 +220,7 @@ Measure with `npm run difficulty` and tune the goals above until they fit. The g
 The tables above are the design. These are the differences, and the numbers the build ended with
 (sources in `tools/worlds/harbor-gazette/`, record in SCR-2080 and D-2120).
 
-- **Hint** waits 4 game hours in all three weeks.
+- **Hint** waits the game's default 4 hours in all three weeks.
 - **Meetings** happen every day: 105 minutes in the hard week, 150 in the extreme ones.
 
 | Scenario       | Mon                  | Tue                    | Wed                  | Thu                     | Fri                  |

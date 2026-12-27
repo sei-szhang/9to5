@@ -1,8 +1,8 @@
 import type { Rng } from "../core";
 import type { Board } from "./sudoku";
 
-/** Cooldown after any hint, in in-game minutes, when the scenario sets none (4 h). */
-export const DEFAULT_HELP_COOLDOWN_MINUTES = 240;
+/** Cooldown after any hint, in in-game minutes: 4 h in every scenario (SCR-2090). */
+export const HINT_COOLDOWN_MINUTES = 240;
 
 /** Share of the empty cells a Sudoku help fills in ("most of the board"). */
 const SUDOKU_HELP_SHARE = 0.75;

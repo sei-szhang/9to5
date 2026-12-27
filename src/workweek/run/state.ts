@@ -19,7 +19,7 @@ import {
 import { AccessState, firstOffers, type Unlocked } from "../access";
 import { resolveMeetings, type Meeting, type MeetingStatus } from "../meetings";
 import { type DayReport, type ScenarioRules } from "../objectives";
-import { DEFAULT_HELP_COOLDOWN_MINUTES } from "../help";
+import { HINT_COOLDOWN_MINUTES } from "../help";
 import { pinnedPromptIds } from "../personality";
 import { AUTOPLAY_THOUGHTS, BREAK_THOUGHT, type Mark } from "../thoughts";
 import {
@@ -153,8 +153,6 @@ export abstract class RunState {
     readonly seed: number,
     /** Room number or name by `floorId/spaceId`, for "where is it" texts. */
     protected readonly roomLabels: ReadonlyMap<string, string> = new Map(),
-    /** The scenario's Task Help Request cooldown in in-game hours (1 to 8, default 4). */
-    helpCooldownHours?: number,
     /** Names of the blueprint's doors and floors by id ({@link accessNames}). */
     names?: ReadonlyMap<string, string>,
     /** The scenario's starting values and daily objectives (SCR-530). */
@@ -164,10 +162,7 @@ export abstract class RunState {
   ) {
     this.words = stationWords(files.startingPoint);
     this.placeNames = names ?? new Map();
-    this.helpCooldownMinutes =
-      helpCooldownHours === undefined
-        ? DEFAULT_HELP_COOLDOWN_MINUTES
-        : Math.round(Math.min(8, Math.max(1, helpCooldownHours)) * 60);
+    this.helpCooldownMinutes = HINT_COOLDOWN_MINUTES;
     if (this.hasPerk("quick-recharge")) this.helpCooldownMinutes /= 2;
     this.reputation = scenarioRules.start?.reputation ?? files.rules.reputation.start;
     if (this.hasPerk("first-impression"))
@@ -282,7 +277,7 @@ export abstract class RunState {
   /** Times help was used in this run. */
   helpUses = 0;
 
-  /** Help cooldown in in-game minutes (the scenario's `helpCooldownHours`, default 4 h). */
+  /** Hint cooldown in in-game minutes: 4 h, halved by Quick Recharge. */
   readonly helpCooldownMinutes: number;
 
   // --- Objects with a task (SCR-1050) ---

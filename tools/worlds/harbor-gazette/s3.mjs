@@ -15,7 +15,6 @@ export const S3 = {
   difficulty: "extreme",
   gameDifficulty: "extreme",
   objectDifficulty: ["hard", "hard", "hard", "hard", "hard"],
-  helpCooldownHours: 4,
   minReputation: 22,
   start: { reputation: 27 },
   intro: {

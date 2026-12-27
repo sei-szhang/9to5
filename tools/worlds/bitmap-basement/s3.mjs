@@ -65,8 +65,8 @@ export const S3 = {
     epic(
       "hardware",
       "Old Hardware",
-      "The machines that still remember, with Dot Matrix.",
-      "The old kit boots. It greets Dot by name, which nobody can explain.",
+      "The machines that still remember, with Daisy Wheel.",
+      "The old kit boots. It greets Daisy by name, which nobody can explain.",
       ["c-printer", "c-dust", "c-power"],
     ),
     epic(
@@ -542,7 +542,7 @@ export const S3 = {
             DOT,
             "The old kit",
             "The 1984 machine is under the nap room shelf. Bring it up.",
-            "Take the old kit to Dot.",
+            "Take the old kit to Daisy.",
           ),
         ),
         game(
@@ -653,7 +653,7 @@ export const S3 = {
           "c-breathe",
           "Breathe",
           "dot",
-          m(DOT, "Sit", "Sit with me a minute.", "Take a minute with Dot."),
+          m(DOT, "Sit", "Sit with me a minute.", "Take a minute with Daisy."),
         ),
         talk(
           "c-ask",

@@ -79,6 +79,34 @@ columns.
 - **Text** (dialogue, mails, quiz questions, endings) is written at build time, from the idea, tone and
   people in the world file. Everything is invented: no real people or places.
 
+## Keep the worlds different
+
+Each world has to feel like its own week. Before building or changing one, compare it with the other
+seven, and give it its own:
+
+- **Names.** No first name or surname used in another world, players' characters and people in quizzes
+  and meetings included.
+- **Building.** A plan of its own, floors that differ from each other, and angled or round walls
+  somewhere: not every room is a box.
+- **Bonus goal.** One thing of its own each day besides the extra PP.
+- **Task paths.** How tasks hang together: free, paths taken in order, main tasks taken in order, or a
+  last task that waits for the others.
+- **Talk.** How much the bold and middle answers of a work talk win and lose, where the balance allows.
+- **Looks and things.** Its own models for what the story is about, and its own color of furniture for
+  the desks and chairs that worlds share.
+- **Words.** Greetings, questions, meetings, mails and endings that only this world's people would say.
+
+| World                 | Walls                | Bonus of its own        | Task paths          |
+| --------------------- | -------------------- | ----------------------- | ------------------- |
+| Topple & Co.          | square, three floors | none                    | free                |
+| The Millwheel Bakery  | round, eight-sided   | the day's special order | main tasks in order |
+| The Little Museum     | leaning, cut corners | ticket stubs found      | paths in order      |
+| Two Names on the Door | leaning on one side  | both social scales      | free                |
+| Capeside Support      | one round floor      | Friday: Reputation      | free                |
+| Bitmap Basement       | eight-sided, tunnels | Thursday: machine game  | free                |
+
+The kit's `chain`, `bonus`, `odds` and `tint` set these (`tools/worlds/kit.mjs`).
+
 ## Starting points
 
 Each new world has its own starting point in place of the computer: its own object, a name for its

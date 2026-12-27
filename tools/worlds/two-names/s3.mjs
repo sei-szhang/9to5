@@ -2,13 +2,13 @@
 // moved back to their own kitchens.
 import { fetch, game, mail, quiz, talk } from "./tasks.mjs";
 
-const AMBROSE = "Ambrose Pell";
-const ODUNSI = "Odunsi Bel";
+const AMBROSE = "Ambrose Tull";
+const ODUNSI = "Odunsi Achebe";
 const REN = "Ren Okabe";
 const PASCAL = "Pascal Reyl";
-const JUNIPER = "Juniper Hart";
+const JUNIPER = "Juniper Marr";
 const SADE = "Sade Umber";
-const KIT = "Kit Solberg";
+const KIT = "Wynn Solberg";
 
 // The five o'clock courier: one errand a day that arrives at 16:38, too far to walk in time. Taking
 // them all needs perks, so 100 % Completion on this week does too. Nothing else depends on them.
@@ -54,7 +54,7 @@ export const S3 = {
     {
       id: "old-napkins",
       name: "Old Napkins",
-      description: "What the partners first promised, with Kit.",
+      description: "What the partners first promised, with Wynn.",
       ending: "The first napkin hangs by the door. It promises to be kind. It is being honored.",
       tasks: ["y-napkin", "y-ask", "y-read"],
     },
@@ -158,7 +158,7 @@ export const S3 = {
               "Who is the client's person on the project?",
               [
                 "Councillor Bee Ashby",
-                "Councillor Kit Solberg",
+                "Councillor Wynn Solberg",
                 "The mayor",
                 "The librarian",
                 "Nobody",
@@ -367,7 +367,7 @@ export const S3 = {
           ["Pascal", "I thought Ren was approving it."],
           ["Ren", "I thought it was a sketch. It said sketch."],
           ["Juniper", "It said sketch because ours all say sketch."],
-          ["Kit", "So the word means two things. That is the whole delay."],
+          ["Wynn", "So the word means two things. That is the whole delay."],
         ],
         quiz: [
           [
@@ -382,7 +382,7 @@ export const S3 = {
             "Juniper: ours all say sketch.",
           ],
           [
-            "What did Kit say was the whole delay?",
+            "What did Wynn say was the whole delay?",
             [
               "One word that means two things",
               "The weather",
@@ -405,7 +405,7 @@ export const S3 = {
     {
       goals: [
         { kind: "pp", min: 56 },
-        { kind: "reputation", min: 38 },
+        { kind: "reputation", min: 37 },
         { kind: "social", axis: "power", min: 9 },
         { kind: "social", axis: "vibe", min: 9 },
       ],
@@ -439,8 +439,8 @@ export const S3 = {
           ODUNSI,
           "I have signed. The page is on my shelf. Larkin must countersign before five or it waits a week.",
         ),
-        talk("y-advice", "Kit's Advice", "kit", {
-          desc: "Ask Kit what Kit would do.",
+        talk("y-advice", "Wynn's Advice", "kit", {
+          desc: "Ask Wynn what Wynn would do.",
           mail: mail(KIT, "If you want it", "I have advice. It is short and you may ignore it."),
         }),
         fetch("y-glue", "Glue Run", "ms-cabinet", "sade", "Glue", {
@@ -525,7 +525,7 @@ export const S3 = {
           ],
           [
             "What does Larkin miss?",
-            ["A loud kitchen", "The old sign", "Kit", "The model shop", "Quiet"],
+            ["A loud kitchen", "The old sign", "Wynn", "The model shop", "Quiet"],
             "A loud kitchen.",
           ],
         ],
@@ -541,7 +541,7 @@ export const S3 = {
     {
       goals: [
         { kind: "pp", min: 56 },
-        { kind: "reputation", min: 42 },
+        { kind: "reputation", min: 40 },
         { kind: "social", axis: "power", min: 12 },
         { kind: "social", axis: "vibe", min: 12 },
       ],
@@ -672,7 +672,7 @@ export const S3 = {
     {
       goals: [
         { kind: "pp", min: 56 },
-        { kind: "reputation", min: 46 },
+        { kind: "reputation", min: 43 },
         { kind: "social", axis: "power", min: 12 },
         { kind: "social", axis: "vibe", min: 12 },
         { kind: "task", taskId: "y-answer" },
@@ -765,11 +765,11 @@ export const S3 = {
                 "To build only roofs",
                 "To keep two kitchens",
               ],
-              "Kit's note: say when something is unclear.",
+              "Wynn's note: say when something is unclear.",
             ],
             [
               "Who signed it?",
-              ["Both partners", "Kit", "Only Larkin", "Ambrose", "The client"],
+              ["Both partners", "Wynn", "Only Larkin", "Ambrose", "The client"],
               "Both signed.",
             ],
           ],

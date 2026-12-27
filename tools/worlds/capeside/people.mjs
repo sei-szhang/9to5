@@ -99,7 +99,7 @@ export const PEOPLE = [
       ],
       [
         "The sidekick wants to lead a mission. Your view?",
-        ["Let Pip lead a small one, with you beside them.", "Beside them. Yes, I can do beside."],
+        ["Let Tuck lead a small one, with you beside them.", "Beside them. Yes, I can do beside."],
         ["Perhaps next season.", "Next season. Very diplomatic."],
         ["Sidekicks carry bags.", "Hm. That is what I was told, once."],
       ],
@@ -203,7 +203,7 @@ export const PEOPLE = [
   },
   {
     id: "pip",
-    name: "Pip",
+    name: "Tuck",
     title: "Sidekick",
     type: "champion",
     room: "bay",
@@ -420,10 +420,10 @@ export const PEOPLE = [
         "Say after lunch and stick to it.",
       ],
       [
-        "Pip keeps asking to race me.",
-        "Let Pip race. Lose once on purpose.",
+        "Tuck keeps asking to race me.",
+        "Let Tuck race. Lose once on purpose.",
         "Race to the lift, no further.",
-        "Offer to teach Pip instead.",
+        "Offer to teach Tuck instead.",
       ],
       [
         "Three calls at once. Which first?",
@@ -582,10 +582,10 @@ export const PEOPLE = [
         "Sign for it and ask Nan to match the order.",
       ],
       [
-        "Pip borrowed a key and returned it warm.",
+        "Tuck borrowed a key and returned it warm.",
         "Change every lock.",
         "Log it and ask what it was near.",
-        "Thank Pip and note the time.",
+        "Thank Tuck and note the time.",
       ],
       [
         "The sign-in book is full.",
@@ -661,7 +661,7 @@ export const PEOPLE = [
       ],
       [
         "I want to give my old suit away. To whom?",
-        "Hand it to Pip in front of everyone.",
+        "Hand it to Tuck in front of everyone.",
         "Offer it to the display case.",
         "Ask the team whether anyone would treasure it.",
       ],
@@ -764,7 +764,7 @@ export const CHARACTERS = [
   {
     id: "bas",
     firstName: "Bas",
-    lastName: "Okoro",
+    lastName: "Herrera",
     person: look(
       "medium",
       "large",

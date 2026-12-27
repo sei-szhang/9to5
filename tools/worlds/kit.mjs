@@ -5,8 +5,9 @@
  *
  *   node tools/build-world.mjs two-names
  */
-import { copyFileSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { glb } from "./glb.mjs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { between, polyOf, wallsOf } from "./geometry.mjs";
+import { glb, linear } from "./glb.mjs";
 
 /** PP each kind of work pays (docs/world-designs/story/story-worlds.md). */
 const PP = { talk: 4, fetch: 6, quiz: 8, game: 10, meeting: 12 };
@@ -29,80 +30,23 @@ function shuffle(list, seed) {
 const round = (n) => Math.round(n * 100) / 100;
 
 /**
- * One floor of rectangular rooms off corridors. A room is `{ id, label, type, kind?, rect:
- * [x, y, w, h], door?: { to, at?, width?, kind? } }`; `door.at` is meters along the shared edge
- * from its west or north end, the middle when left out.
+ * One floor of rooms off corridors. A room is `{ id, label, type, kind?, rect: [x, y, w, h], poly?,
+ * door?: { to, at?, width?, kind? } }`; `rect` places its furniture, `poly` gives it angled walls.
+ * `door.at` is meters along the shared wall from its west or north end, the middle when left out.
  */
 function blueprint(world) {
   const { building, floor } = world;
   const id = (s) => `f1-${s}`;
   const rooms = floor.rooms;
   const byId = new Map(rooms.map((r) => [r.id, r]));
-  const [bw, bh] = floor.size;
-  const walls = [
-    {
-      id: "f1-exterior",
-      kind: "exterior",
-      thicknessM: 0.25,
-      points: [
-        [0, 0],
-        [bw, 0],
-        [bw, bh],
-        [0, bh],
-        [0, 0],
-      ],
-    },
-  ];
-  const edges = new Set();
-  for (const r of rooms) {
-    const [x, y, w, h] = r.rect;
-    for (const [a, b] of [
-      [
-        [x, y],
-        [x + w, y],
-      ],
-      [
-        [x, y + h],
-        [x + w, y + h],
-      ],
-      [
-        [x, y],
-        [x, y + h],
-      ],
-      [
-        [x + w, y],
-        [x + w, y + h],
-      ],
-    ]) {
-      const outer =
-        (a[0] === b[0] && (a[0] === 0 || a[0] === bw)) ||
-        (a[1] === b[1] && (a[1] === 0 || a[1] === bh));
-      const key = JSON.stringify([a, b]);
-      if (outer || edges.has(key)) continue;
-      edges.add(key);
-      walls.push({ id: `f1-wall-${String(walls.length)}`, kind: "interior", points: [a, b] });
-    }
-  }
+  const walls = wallsOf(rooms, id);
   const connections = [];
   for (const r of rooms) {
     if (!r.door) continue;
-    const other = byId.get(r.door.to);
-    const [x, y, w, h] = r.rect;
-    const [ox, oy, ow, oh] = other.rect;
-    let at;
-    if (y + h === oy || oy + oh === y) {
-      const from = Math.max(x, ox);
-      const to = Math.min(x + w, ox + ow);
-      at = [from + (r.door.at ?? (to - from) / 2), y + h === oy ? oy : y];
-    } else {
-      const from = Math.max(y, oy);
-      const to = Math.min(y + h, oy + oh);
-      at = [x + w === ox ? ox : x, from + (r.door.at ?? (to - from) / 2)];
-    }
     connections.push({
       id: id(`door-${r.id}`),
       kind: r.door.kind ?? "door",
-      at: at.map(round),
+      at: between(r, byId.get(r.door.to), r.door.at),
       width: r.door.width ?? 1.1,
       connects: [id(r.id), id(r.door.to)],
     });
@@ -136,21 +80,13 @@ function blueprint(world) {
         elevationM: 0,
         wallHeightM: 3,
         walls,
-        spaces: rooms.map((r) => {
-          const [x, y, w, h] = r.rect;
-          return {
-            id: id(r.id),
-            kind: r.kind ?? "room",
-            label: r.label,
-            type: r.type,
-            polygon: [
-              [x, y],
-              [x + w, y],
-              [x + w, y + h],
-              [x, y + h],
-            ],
-          };
-        }),
+        spaces: rooms.map((r) => ({
+          id: id(r.id),
+          kind: r.kind ?? "room",
+          label: r.label,
+          type: r.type,
+          polygon: polyOf(r),
+        })),
         connections,
         obstacles: [],
         voids: [],
@@ -166,6 +102,53 @@ function blueprint(world) {
     starts: [{ floor: "f1-floor", at: floor.start }],
     uncertain: [],
   };
+}
+
+/**
+ * Which tasks of a week must wait for which, by the world's way of working: "epics" takes a path's
+ * steps in order, "recipe" a day's main tasks in order, and "sign-off" keeps a day's last main task
+ * until the others are done.
+ */
+function chained(chain, s) {
+  const after = new Map();
+  const dayOf = new Map();
+  s.days.forEach((d, n) => [...d.main, ...d.optional].forEach((t) => dayOf.set(t.id, n)));
+  const link = (id, before) => {
+    for (const b of before)
+      if (dayOf.get(b) > dayOf.get(id)) throw new Error(`${s.id}: ${id} waits for a later ${b}`);
+    after.set(id, before);
+  };
+  if (chain === "epics")
+    for (const e of s.epics) e.tasks.slice(1).forEach((t, i) => link(t, [e.tasks[i]]));
+  for (const d of s.days) {
+    const main = d.main.map((t) => t.id);
+    if (chain === "recipe") main.slice(1).forEach((t, i) => link(t, [main[i]]));
+    if (chain === "sign-off" && main.length > 1) link(main.at(-1), main.slice(0, -1));
+  }
+  return after;
+}
+
+/**
+ * A model borrowed from Topple, with a part of the world's own wood mixed into every color, so the
+ * shared desks and chairs belong where they stand.
+ */
+function tinted(file, tint) {
+  const bytes = readFileSync(file);
+  if (!tint) return bytes;
+  const length = bytes.readUInt32LE(12);
+  const json = JSON.parse(bytes.subarray(20, 20 + length).toString("utf8"));
+  const mix = linear(tint);
+  for (const m of json.materials) {
+    const c = m.pbrMetallicRoughness.baseColorFactor;
+    for (let i = 0; i < 3; i += 1) c[i] = Number((c[i] * 0.5 + mix[i] * 0.5).toFixed(5));
+  }
+  let text = Buffer.from(JSON.stringify(json), "utf8");
+  text = Buffer.concat([text, Buffer.alloc((4 - (text.length % 4)) % 4, " ")]);
+  const rest = bytes.subarray(20 + length);
+  const head = Buffer.from(bytes.subarray(0, 20));
+  head.writeUInt32LE(20 + text.length + rest.length, 8);
+  head.writeUInt32LE(text.length, 12);
+  return Buffer.concat([head, text, rest]);
 }
 
 /** Meters from a room's top left corner to plan coordinates. */
@@ -215,10 +198,11 @@ export function buildWorld(name, world) {
   // Furnishings: copied and drawn models, then placements.
   const definitions = world.furnishings.map(({ copy, model, ...def }) => {
     if (copy) {
-      copyFileSync(
-        new URL(`../../content/story/topple-and-co/lib/assets/${copy}.glb`, import.meta.url),
-        new URL(`lib/assets/${def.id}.glb`, out),
+      const source = new URL(
+        `../../content/story/topple-and-co/lib/assets/${copy}.glb`,
+        import.meta.url,
       );
+      writeFileSync(new URL(`lib/assets/${def.id}.glb`, out), tinted(source, world.tint));
       def.assetPath = `assets/${def.id}.glb`;
     } else if (model) {
       writeFileSync(new URL(`lib/assets/${def.id}.glb`, out), glb(def.id, model().tris));
@@ -299,7 +283,8 @@ export function buildWorld(name, world) {
   });
 
   // A work talk: bold, middle and careful answers.
-  const odds = [
+  // [Reputation gained, chance in %, Reputation lost]. A world sets how bold its talk can be.
+  const odds = world.odds ?? [
     [6, 40, -4],
     [4, 65, -2],
     [3, 90, -1],
@@ -390,6 +375,7 @@ export function buildWorld(name, world) {
   const access = new Map();
 
   for (const s of scenarios) {
+    const after = chained(world.chain, s);
     const epicOf = new Map();
     for (const e of s.epics) {
       epics.push({
@@ -407,7 +393,7 @@ export function buildWorld(name, world) {
       const mail = [];
       const due = { day, at: "17:00" };
       for (const t of [...d.main, ...d.optional]) {
-        task(t, s.gameDifficulty, epicOf.get(t.id));
+        task({ ...t, requires: after.get(t.id) ?? t.requires }, s.gameDifficulty, epicOf.get(t.id));
         if (t.giver) {
           if (busy.has(t.giver)) throw new Error(`${s.id} ${day}: two offers for ${t.giver}`);
           busy.add(t.giver);
@@ -749,7 +735,11 @@ export function buildWorld(name, world) {
         day: DAYS[n],
         goals: d.goals,
         ...(d.pick ? { pick: d.pick } : {}),
-        bonus: [{ kind: "pp", min: d.bonus, ep: 3 }],
+        // Every world asks for more work as a bonus, and for one thing that is its own.
+        bonus: [
+          { kind: "pp", min: d.bonus, ep: world.bonus ? 2 : 3 },
+          ...(world.bonus?.(s, d, n) ?? []),
+        ],
         checkIn: { at: "14:00" },
         goHome: { tasks: d.main.map((t) => t.id) },
       })),

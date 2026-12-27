@@ -4,7 +4,7 @@ import { courier } from "./courier.mjs";
 
 const NAN = "Nan Ledger";
 const MARIGOLD = "Marigold";
-const PIP = "Pip";
+const PIP = "Tuck";
 const STONE = "Stone";
 const FIZZ = "Dr. Fizz";
 const GUST = "The Gust";
@@ -67,8 +67,8 @@ export const S2 = {
     {
       id: "s-shift",
       name: "Sidekick Shift",
-      description: "Cover for Pip.",
-      ending: "Pip got a whole day off and spent it at the tower.",
+      description: "Cover for Tuck.",
+      ending: "Tuck got a whole day off and spent it at the tower.",
       tasks: ["s-cover", "s-errand", "s-secret"],
     },
   ],
@@ -181,7 +181,7 @@ export const S2 = {
       main: [
         fetch("s-civvies", "Carry the Civvies", "costume-rack", "pip", "Bag of ordinary clothes", {
           giver: "pip",
-          desc: "Pip needs the everyday clothes from the costume room. Quietly.",
+          desc: "Tuck needs the everyday clothes from the costume room. Quietly.",
         }),
         game("s-faces", "Match Names to Masks", "meeting-memory", {
           giver: "nan",
@@ -244,7 +244,7 @@ export const S2 = {
           ["Stone", "The reporter may see the lounge, the desk and the roof. Not the vault."],
           ["Marigold", "If asked, we are a catering company."],
           ["Nan Ledger", "Our cover invoices say catering. Please do not order capes."],
-          ["Pip", "I am a dog walker. I have no dog."],
+          ["Tuck", "I am a dog walker. I have no dog."],
           ["The Gust", "I deliver things. Fast. Keep it short."],
         ],
         quiz: [
@@ -261,7 +261,7 @@ export const S2 = {
         ],
         opinion: [
           "The weakest story in the room. Whose?",
-          "Pip's. Borrow a dog today.",
+          "Tuck's. Borrow a dog today.",
           "The Gust's. Nobody is that quick.",
           "All of them. Rehearse again.",
         ],
@@ -341,7 +341,7 @@ export const S2 = {
         }),
         game("s-cover-desk", "Cover the Desk", "inbox-sort", {
           giver: "pip",
-          desc: "Pip is rehearsing a cover job. Take Pip's pile.",
+          desc: "Tuck is rehearsing a cover job. Take Tuck's pile.",
         }),
         courier(
           "s-courier-wed",
@@ -376,9 +376,9 @@ export const S2 = {
           giver: "nan",
           desc: "Add up the print counts and find the extra page.",
         }),
-        talk("s-ask-pip", "Ask Pip Gently", "pip", {
+        talk("s-ask-pip", "Ask Tuck Gently", "pip", {
           giver: "pip",
-          desc: "Pip printed something yesterday. Ask without frightening Pip.",
+          desc: "Tuck printed something yesterday. Ask without frightening Tuck.",
         }),
         fetch("s-page", "Fetch the Page", "radio-shelf", "stone", "The printed page", {
           desc: "The missing page blew up to the roof. Take it to Stone.",
@@ -414,8 +414,8 @@ export const S2 = {
             "The roof must be watched every hour. Fit the shifts. No gaps, no overlaps.",
           ),
         }),
-        fetch("s-errand", "Run the Errand", "post-shelf", "pip", "A parcel for Pip", {
-          desc: "Collect Pip's parcel before the reporter reads the label.",
+        fetch("s-errand", "Run the Errand", "post-shelf", "pip", "A parcel for Tuck", {
+          desc: "Collect Tuck's parcel before the reporter reads the label.",
           mail: mail(
             PIP,
             "My parcel!",
@@ -451,7 +451,7 @@ export const S2 = {
           ],
           ["Nan Ledger", "Printed on Wednesday, at five past four."],
           ["Stone", "The reporter files on Friday at noon."],
-          ["Pip", "It was me. I was making a birthday list."],
+          ["Tuck", "It was me. I was making a birthday list."],
           ["Marigold", "Nobody shout. There is lemon cake."],
         ],
         quiz: [
@@ -463,7 +463,7 @@ export const S2 = {
           [
             "Why was the list printed?",
             ["For birthdays", "For payroll", "For the reporter", "For the badges", "For a parade"],
-            "Pip was making a birthday list.",
+            "Tuck was making a birthday list.",
           ],
         ],
         opinion: [
@@ -546,8 +546,8 @@ export const S2 = {
           mail: mail(GUST, "Lookout", "All clear from the roof. Tell Stone. I am busy."),
         }),
         talk("s-secret", "Keep the Secret", "pip", {
-          desc: "Pip wants to confess to the reporter. Talk Pip out of it.",
-          mail: mail(MARIGOLD, "Pip", "Pip is practising a confession in the mirror. Please go."),
+          desc: "Tuck wants to confess to the reporter. Talk Tuck out of it.",
+          mail: mail(MARIGOLD, "Tuck", "Tuck is practising a confession in the mirror. Please go."),
         }),
         courier(
           "s-courier-fri",

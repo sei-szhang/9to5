@@ -188,7 +188,7 @@
    "id": "mail-naming",
    "sender": "Celeste",
    "subject": "Naming the dinosaur, 14:00, Great hall",
-   "body": "The town votes today. The children say Dot. The scholars say Professor Longneck. You get a vote too, so think."
+   "body": "The town votes today. The children say Speckle. The scholars say Professor Longneck. You get a vote too, so think."
   },
   {
    "id": "mail-d-seat",
@@ -652,7 +652,7 @@
     },
     {
      "speaker": "Gilly",
-     "text": "The children's name is Dot. Dot has a spotted coat in every drawing."
+     "text": "The children's name is Speckle. Speckle has a spotted coat in every drawing."
     },
     {
      "speaker": "Dr. Amsel",

@@ -109,7 +109,7 @@ export const S3 = {
         lines: [
           ["Hettie", "Sit, everyone. Not there. There. Cake comes first and hedges come never."],
           ["Ivy Hollis", "Ginger. Tall. We have said it since we were nine."],
-          ["Nell Marsh", "Lemon, and sharp. My gran said sweet cake makes a soft marriage."],
+          ["Bess Marsh", "Lemon, and sharp. My gran said sweet cake makes a soft marriage."],
           ["June Fairley", "Honey, and I swell up like a loaf if a nut so much as looks at it."],
           ["Lark", "I can ice three designs if nobody changes a mind after Tuesday."],
           ["Barnaby", "One good oven. The other one burns. Write that down."],
@@ -117,7 +117,7 @@ export const S3 = {
         ],
         quiz: [
           [
-            "What did Nell Marsh's gran say about sweet cake?",
+            "What did Bess Marsh's gran say about sweet cake?",
             [
               "It makes a soft marriage",
               "It brings rain",
@@ -169,7 +169,7 @@ export const S3 = {
           [
             [
               "Who must not have nuts?",
-              ["June Fairley", "Nell Marsh", "Ivy Hollis", "Tom Hollis", "Rafe Marsh"],
+              ["June Fairley", "Bess Marsh", "Ivy Hollis", "Tom Hollis", "Rafe Marsh"],
               "June Fairley, not a crumb.",
             ],
             [
@@ -283,7 +283,7 @@ export const S3 = {
         [
           HETTIE,
           "About the seating",
-          "Word from the mothers: Nell Marsh's mother will not sit with their back to the barn. Sol Fairley's uncle will not sit near anyone called Marsh. The Hollises will sit anywhere if there is ginger.",
+          "Word from the mothers: Bess Marsh's mother will not sit with their back to the barn. Sol Fairley's uncle will not sit near anyone called Marsh. The Hollises will sit anywhere if there is ginger.",
         ],
       ],
       main: [
@@ -300,7 +300,7 @@ export const S3 = {
           "The Seating Feud",
           [
             [
-              "Where will Nell Marsh's mother not sit?",
+              "Where will Bess Marsh's mother not sit?",
               [
                 "With their back to the barn",
                 "Near the band",
@@ -448,7 +448,7 @@ export const S3 = {
               "Which couple's cake is honey?",
               [
                 "Sol and June Fairley",
-                "Nell and Rafe Marsh",
+                "Bess and Rafe Marsh",
                 "Ivy and Tom Hollis",
                 "None of them",
                 "All of them",
@@ -458,7 +458,7 @@ export const S3 = {
             [
               "Which flavor do you raise to the Marshes?",
               ["Lemon", "Ginger", "Honey", "Berry", "Cocoa"],
-              "Nell and Rafe want lemon.",
+              "Bess and Rafe want lemon.",
             ],
             [
               "What lay between two of the couples?",

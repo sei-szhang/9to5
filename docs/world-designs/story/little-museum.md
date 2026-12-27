@@ -13,12 +13,12 @@ A town museum opens a new exhibition on Friday. Half the crates are unopened, th
 
 ## Characters
 
-| Character    | Looks                            | `adjust`            |
-| ------------ | -------------------------------- | ------------------- |
-| Alex Marlow  | medium, brown bob, teal cardigan | none                |
-| Sunny Okafor | short, shaved head, yellow shirt | vibe +10, skill -5  |
-| Ingrid Sole  | tall, grey plait, navy smock     | skill +10, power -5 |
-| Theo Quill   | slim, round face, burgundy vest  | rules +10, vibe -5  |
+| Character     | Looks                            | `adjust`            |
+| ------------- | -------------------------------- | ------------------- |
+| Alex Marlow   | medium, brown bob, teal cardigan | none                |
+| Sunny Adewale | short, shaved head, yellow shirt | vibe +10, skill -5  |
+| Ingrid Sole   | tall, grey plait, navy smock     | skill +10, power -5 |
+| Theo Quill    | slim, round face, burgundy vest  | rules +10, vibe -5  |
 
 ## People
 
@@ -55,6 +55,16 @@ Footprint 34 × 14 m.
 | Workshop      | 20, 0    | 7 × 7             | Great hall    | Restoring               |
 | Office        | 27, 0    | 7 × 7             | Workshop      | Mail and records        |
 | Loading dock  | 26, 7    | 8 × 7             | Great hall    | Crates arrive           |
+
+## What sets it apart
+
+- **Building:** a row of merchants' houses knocked together. The walls between galleries lean and
+  the corners of the building are cut. The building table gives the rectangle each room is furnished
+  in.
+- **Paths:** a chain of custody. The steps of a path are taken in order.
+- **Talk:** careful. Every answer wins little and loses little.
+- **Bonus:** besides the extra PP, have 1, 2, 4, 5 and 7 ticket stubs by the end of Monday to Friday.
+- **Furniture:** dark mahogany.
 
 ## Starting point
 
@@ -112,11 +122,11 @@ Wednesday and Friday the third one only arrives at 15:00, so doing everything me
 
 **The choice and the endings.** On Thursday the town votes on the dinosaur's name.
 
-| Headline           | When                     | EP / PP multiplier |
-| ------------------ | ------------------------ | ------------------ |
-| Everybody Meet Dot | took the children's name | 1.0 / 1.2          |
-| Professor Longneck | took the scholars' name  | 1.2 / 1.0          |
-| The Dinosaur       | no vote                  | 1.0 / 1.0          |
+| Headline               | When                     | EP / PP multiplier |
+| ---------------------- | ------------------------ | ------------------ |
+| Everybody Meet Speckle | took the children's name | 1.0 / 1.2          |
+| Professor Longneck     | took the scholars' name  | 1.2 / 1.0          |
+| The Dinosaur           | no vote                  | 1.0 / 1.0          |
 
 ## Scenario 2: The Borrowed Collection (Medium)
 

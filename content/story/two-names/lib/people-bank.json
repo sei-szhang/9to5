@@ -80,7 +80,7 @@
   },
   {
    "id": "juniper",
-   "name": "Juniper Hart",
+   "name": "Juniper Marr",
    "title": "Designer, Larkin side",
    "personalityId": "host",
    "person": {
@@ -120,7 +120,7 @@
   },
   {
    "id": "odunsi",
-   "name": "Odunsi Bel",
+   "name": "Odunsi Achebe",
    "title": "Partner, Odunsi side",
    "personalityId": "keeper",
    "person": {
@@ -179,7 +179,7 @@
   },
   {
    "id": "ambrose",
-   "name": "Ambrose Pell",
+   "name": "Ambrose Tull",
    "title": "Office manager",
    "personalityId": "diplomat",
    "person": {
@@ -199,7 +199,7 @@
   },
   {
    "id": "kit",
-   "name": "Kit Solberg",
+   "name": "Wynn Solberg",
    "title": "Semi-retired architect",
    "personalityId": "mentor",
    "person": {

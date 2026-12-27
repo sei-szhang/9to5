@@ -1,10 +1,10 @@
 // Scenario 1, "Two Kitchens" (medium): software, chairs, kitchens, and on Friday the new name.
 import { fetch, game, mail, quiz, talk } from "./tasks.mjs";
 
-const AMBROSE = "Ambrose Pell";
+const AMBROSE = "Ambrose Tull";
 const PASCAL = "Pascal Reyl";
-const JUNIPER = "Juniper Hart";
-const KIT = "Kit Solberg";
+const JUNIPER = "Juniper Marr";
+const KIT = "Wynn Solberg";
 
 export const S1 = {
   id: "two-kitchens",
@@ -44,10 +44,10 @@ export const S1 = {
     },
     {
       id: "kits-stories",
-      name: "Kit's Stories",
-      description: "What the two partners were like, with Kit.",
+      name: "Wynn's Stories",
+      description: "What the two partners were like, with Wynn.",
       ending:
-        "Kit's stories are now told to new people, with Kit's permission and a few corrections.",
+        "Wynn's stories are now told to new people, with Wynn's permission and a few corrections.",
       tasks: ["k-album", "k-chapel", "k-retell"],
     },
     {
@@ -394,7 +394,7 @@ export const S1 = {
         ),
         fetch("k-album", "Fetch the Album", "lib-bookcase", "kit", "Photo album", {
           giver: "kit",
-          desc: "Kit's album of the two partners as students is in the library bookcase.",
+          desc: "Wynn's album of the two partners as students is in the library bookcase.",
         }),
         game("k-trim", "Trim the Roof", "stapler-timing", {
           desc: "Sade needs one clean cut on the model roof.",
@@ -492,9 +492,9 @@ export const S1 = {
             ),
           },
         ),
-        fetch("k-drawing", "Bring Kit's Old Drawing", "lm-shelf", "kit", "Old drawing", {
+        fetch("k-drawing", "Bring Wynn's Old Drawing", "lm-shelf", "kit", "Old drawing", {
           giver: "kit",
-          desc: "Kit drew a door once with both names on it. It is on the Beanbag Room bookcase.",
+          desc: "Wynn drew a door once with both names on it. It is on the Beanbag Room bookcase.",
         }),
       ],
       optional: [
@@ -515,7 +515,7 @@ export const S1 = {
           ),
         }),
         talk("k-chapel", "Hear the Chapel Story", "kit", {
-          desc: "Kit has a story about a chapel roof and the two partners. Go and hear it.",
+          desc: "Wynn has a story about a chapel roof and the two partners. Go and hear it.",
           mail: mail(
             KIT,
             "The chapel",
@@ -546,15 +546,15 @@ export const S1 = {
         lines: [
           ["Larkin", "Larkin Odunsi. It rolls. Say it."],
           ["Odunsi", "Odunsi Larkin. It is alphabetical if you begin in the middle."],
-          ["Kit", "Or a word that is neither of you. I drew one once."],
+          ["Wynn", "Or a word that is neither of you. I drew one once."],
           ["Juniper", "As long as it fits on the soup pot."],
           ["Ambrose", "Then we ask the one person who has no name in it."],
         ],
         quiz: [
           [
             "Who suggested a word that is neither name?",
-            ["Kit", "Juniper", "Ren", "Ambrose", "Pascal"],
-            "Kit drew one once.",
+            ["Wynn", "Juniper", "Ren", "Ambrose", "Pascal"],
+            "Wynn drew one once.",
           ],
           [
             "Where did Juniper want the name to fit?",
@@ -599,23 +599,23 @@ export const S1 = {
           [
             [
               "Who said that a beanbag is a chair that trusts you?",
-              ["Larkin", "Odunsi", "Ren", "Juniper", "Kit"],
+              ["Larkin", "Odunsi", "Ren", "Juniper", "Wynn"],
               "Larkin, at the chair meeting.",
             ],
             [
               "What did Pascal want on every file?",
-              ["A date", "A signature", "A color code", "Kit's initials", "A sketch"],
+              ["A date", "A signature", "A color code", "Wynn's initials", "A sketch"],
               "A date on every file.",
             ],
             [
               "Whose back voted?",
-              ["Ren's", "Sade's", "Kit's", "Ambrose's", "Pascal's"],
+              ["Ren's", "Sade's", "Wynn's", "Ambrose's", "Pascal's"],
               "Ren's back voted.",
             ],
           ],
           {
             giver: "kit",
-            desc: "Kit wants the week told back, properly.",
+            desc: "Wynn wants the week told back, properly.",
           },
         ),
         game("k-hang", "Hang It Straight", "stapler-timing", {
@@ -653,14 +653,14 @@ export const S1 = {
           "Retell It",
           [
             [
-              "In Kit's story, what did the chapel roof take?",
+              "In Wynn's story, what did the chapel roof take?",
               ["Three winters", "One week", "Ten years", "A single night", "Two summers"],
-              "Kit said three winters.",
+              "Wynn said three winters.",
             ],
             [
-              "Who did Kit teach?",
+              "Who did Wynn teach?",
               ["Both partners", "Only Larkin", "Only Odunsi", "Sade", "Nobody"],
-              "Kit taught both.",
+              "Wynn taught both.",
             ],
           ],
           {
@@ -738,7 +738,7 @@ export const S1 = {
           ],
           [
             "Who had already read the plate?",
-            ["Odunsi", "Larkin", "Kit", "Juniper", "Sade"],
+            ["Odunsi", "Larkin", "Wynn", "Juniper", "Sade"],
             "Odunsi had checked it.",
           ],
         ],

@@ -7,7 +7,7 @@
   {
    "id": "g-exam",
    "name": "Sidekick Exam",
-   "description": "Help Pip pass, with Pip.",
+   "description": "Help Tuck pass, with Tuck.",
    "reward": {
     "ep": 2,
     "pp": 0
@@ -97,7 +97,7 @@
   {
    "id": "s-shift",
    "name": "Sidekick Shift",
-   "description": "Cover for Pip.",
+   "description": "Cover for Tuck.",
    "reward": {
     "ep": 2,
     "pp": 0
@@ -142,7 +142,7 @@
   {
    "id": "v-trust",
    "name": "Trust Fall",
-   "description": "Robin and Pip learn to work together.",
+   "description": "Robin and Tuck learn to work together.",
    "reward": {
     "ep": 2,
     "pp": 0
@@ -293,7 +293,7 @@
   {
    "id": "g-manual",
    "title": "Borrow the Manual",
-   "description": "Pip needs the gadget manual to study. Dr. Fizz keeps it on the lab shelf.",
+   "description": "Tuck needs the gadget manual to study. Dr. Fizz keeps it on the lab shelf.",
    "difficulty": "medium",
    "activity": {
     "type": "fetch",
@@ -427,7 +427,7 @@
   {
    "id": "g-polish",
    "title": "Polish the Van",
-   "description": "Pip wants the hero van gleaming. One clean pass at the right moment.",
+   "description": "Tuck wants the hero van gleaming. One clean pass at the right moment.",
    "difficulty": "medium",
    "activity": {
     "type": "minigame",
@@ -599,7 +599,7 @@
   {
    "id": "g-knot",
    "title": "Practice the Knot",
-   "description": "Pip's exam has a knot in it. Practise together.",
+   "description": "Tuck's exam has a knot in it. Practise together.",
    "difficulty": "medium",
    "activity": {
     "type": "minigame",
@@ -755,7 +755,7 @@
   {
    "id": "g-keys",
    "title": "Van Keys",
-   "description": "The van keys are on the rack in the bay. Pip has lost them before.",
+   "description": "The van keys are on the rack in the bay. Tuck has lost them before.",
    "difficulty": "medium",
    "activity": {
     "type": "fetch",
@@ -942,7 +942,7 @@
   {
    "id": "g-recommend",
    "title": "Recommend Them",
-   "description": "Put in a word for Pip with the Captain.",
+   "description": "Put in a word for Tuck with the Captain.",
    "difficulty": "medium",
    "activity": {
     "type": "talk",
@@ -1224,7 +1224,7 @@
   {
    "id": "s-civvies",
    "title": "Carry the Civvies",
-   "description": "Pip needs the everyday clothes from the costume room. Quietly.",
+   "description": "Tuck needs the everyday clothes from the costume room. Quietly.",
    "difficulty": "medium",
    "activity": {
     "type": "fetch",
@@ -1542,7 +1542,7 @@
   {
    "id": "s-cover-desk",
    "title": "Cover the Desk",
-   "description": "Pip is rehearsing a cover job. Take Pip's pile.",
+   "description": "Tuck is rehearsing a cover job. Take Tuck's pile.",
    "difficulty": "medium",
    "activity": {
     "type": "minigame",
@@ -1639,8 +1639,8 @@
   },
   {
    "id": "s-ask-pip",
-   "title": "Ask Pip Gently",
-   "description": "Pip printed something yesterday. Ask without frightening Pip.",
+   "title": "Ask Tuck Gently",
+   "description": "Tuck printed something yesterday. Ask without frightening Tuck.",
    "difficulty": "medium",
    "activity": {
     "type": "talk",
@@ -1747,13 +1747,13 @@
   {
    "id": "s-errand",
    "title": "Run the Errand",
-   "description": "Collect Pip's parcel before the reporter reads the label.",
+   "description": "Collect Tuck's parcel before the reporter reads the label.",
    "difficulty": "medium",
    "activity": {
     "type": "fetch",
     "pickupKey": "post-shelf",
     "recipientKey": "pip",
-    "itemLabel": "A parcel for Pip"
+    "itemLabel": "A parcel for Tuck"
    },
    "reward": {
     "ep": 3,
@@ -1987,7 +1987,7 @@
   {
    "id": "s-secret",
    "title": "Keep the Secret",
-   "description": "Pip wants to confess to the reporter. Talk Pip out of it.",
+   "description": "Tuck wants to confess to the reporter. Talk Tuck out of it.",
    "difficulty": "medium",
    "activity": {
     "type": "talk",
@@ -2150,7 +2150,7 @@
   {
    "id": "v-welcome-plan",
    "title": "Plan a Welcome",
-   "description": "Ask Pip to help with a welcome.",
+   "description": "Ask Tuck to help with a welcome.",
    "difficulty": "medium",
    "activity": {
     "type": "talk",
@@ -2297,7 +2297,7 @@
   {
    "id": "v-lunch",
    "title": "Lunch With the Intern",
-   "description": "Pip is having lunch with Robin and needs a third.",
+   "description": "Tuck is having lunch with Robin and needs a third.",
    "difficulty": "medium",
    "activity": {
     "type": "talk",
@@ -2333,7 +2333,7 @@
   {
    "id": "v-course",
    "title": "Set the Course",
-   "description": "Plan a training course that Robin and Pip can share.",
+   "description": "Plan a training course that Robin and Tuck can share.",
    "difficulty": "medium",
    "activity": {
     "type": "minigame",
@@ -2729,7 +2729,7 @@
   {
    "id": "v-run",
    "title": "Run It",
-   "description": "Run the course with Robin and Pip. Hit the buzzer.",
+   "description": "Run the course with Robin and Tuck. Hit the buzzer.",
    "difficulty": "medium",
    "activity": {
     "type": "minigame",
@@ -2954,7 +2954,7 @@
   {
    "id": "v-debrief",
    "title": "Debrief",
-   "description": "Debrief the course with Pip.",
+   "description": "Debrief the course with Tuck.",
    "difficulty": "medium",
    "activity": {
     "type": "talk",

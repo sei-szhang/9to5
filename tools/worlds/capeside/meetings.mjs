@@ -67,12 +67,12 @@ export const BRIEFINGS = {
       [
         ["Stone", "The vault is open from today. Open does not mean careless."],
         ["Nan Ledger", "Every opening is logged, and every log is priced."],
-        ["Pip", "Can I have a key? A small one?"],
+        ["Tuck", "Can I have a key? A small one?"],
         ["Stone", "You may have a key ring. Empty."],
       ],
       [
         q(
-          "What does Pip get?",
+          "What does Tuck get?",
           ["An empty key ring", "A small key", "A badge", "A torch", "Nothing at all"],
           "Stone offered an empty key ring.",
         ),
@@ -136,7 +136,7 @@ export const BRIEFINGS = {
         ["Nan Ledger", "A record with a real name goes in the red folder."],
         ["Stone", "The red folder goes in the vault at five."],
         ["Marigold", "The reporter takes milk, no sugar. Be kind."],
-        ["Pip", "I have already forgotten my own surname."],
+        ["Tuck", "I have already forgotten my own surname."],
       ],
       [
         q(
@@ -269,7 +269,7 @@ export const BRIEFINGS = {
       [
         ["Stone", "Last night: the van horn, then every breaker."],
         ["Dr. Fizz", "My bench log stops at one minute to midnight."],
-        ["Pip", "Robin was on the last bus. I waved."],
+        ["Tuck", "Robin was on the last bus. I waved."],
         ["The Gust", "I saw a light in the cooling room. Blue."],
       ],
       [
@@ -280,8 +280,8 @@ export const BRIEFINGS = {
         ),
         q(
           "Who saw Robin on the last bus?",
-          ["Pip", "Stone", "Nan Ledger", "Marigold", "Mothwing"],
-          "Pip waved.",
+          ["Tuck", "Stone", "Nan Ledger", "Marigold", "Mothwing"],
+          "Tuck waved.",
         ),
       ],
       [

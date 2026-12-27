@@ -203,7 +203,7 @@
    "scenarios": [
     "two-kitchens"
    ],
-   "text": "Kit's stories are now told to new people, with Kit's permission and a few corrections.",
+   "text": "Wynn's stories are now told to new people, with Wynn's permission and a few corrections.",
    "when": [
     {
      "kind": "epic",
@@ -301,7 +301,7 @@
    "scenarios": [
     "first-project"
    ],
-   "text": "The ramp follows the old path down to the river, as Kit said it should.",
+   "text": "The ramp follows the old path down to the river, as Wynn said it should.",
    "when": [
     {
      "kind": "epic",

@@ -31,7 +31,12 @@
       {
        "kind": "pp",
        "min": 22,
-       "ep": 3
+       "ep": 2
+      },
+      {
+       "kind": "task",
+       "taskId": "a-eggs",
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -58,7 +63,12 @@
       {
        "kind": "pp",
        "min": 19,
-       "ep": 3
+       "ep": 2
+      },
+      {
+       "kind": "task",
+       "taskId": "a-buns",
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -88,7 +98,12 @@
       {
        "kind": "pp",
        "min": 24,
-       "ep": 3
+       "ep": 2
+      },
+      {
+       "kind": "task",
+       "taskId": "a-goose",
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -156,7 +171,12 @@
       {
        "kind": "pp",
        "min": 22,
-       "ep": 3
+       "ep": 2
+      },
+      {
+       "kind": "task",
+       "taskId": "b-cocoa",
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -183,7 +203,12 @@
       {
        "kind": "pp",
        "min": 22,
-       "ep": 3
+       "ep": 2
+      },
+      {
+       "kind": "task",
+       "taskId": "b-round",
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -214,7 +239,12 @@
       {
        "kind": "pp",
        "min": 24,
-       "ep": 3
+       "ep": 2
+      },
+      {
+       "kind": "task",
+       "taskId": "b-apology",
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -282,7 +312,12 @@
       {
        "kind": "pp",
        "min": 64,
-       "ep": 3
+       "ep": 2
+      },
+      {
+       "kind": "task",
+       "taskId": "c-ribbons",
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -319,7 +354,12 @@
       {
        "kind": "pp",
        "min": 64,
-       "ep": 3
+       "ep": 2
+      },
+      {
+       "kind": "task",
+       "taskId": "c-board",
+       "ep": 1
       }
      ],
      "checkIn": {
@@ -360,7 +400,12 @@
       {
        "kind": "pp",
        "min": 64,
-       "ep": 3
+       "ep": 2
+      },
+      {
+       "kind": "task",
+       "taskId": "c-buns",
+       "ep": 1
       }
      ],
      "checkIn": {

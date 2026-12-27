@@ -156,7 +156,6 @@ with how and when each opens; the points per day; the ending.
 - **A story world has its own song**: written in `tools/music/songs/<name>.mjs`, made by
   `node tools/make-world-music.mjs <name>` into `lib/audio/`, and named in `world.music`. The
   builder keeps `lib/audio/` and writes the audio bank.
-
 - **Write thoughts in the world of the world.** In a toy company a bad day is a loose spring, not a
   bad day. Fill every mark, make lines stronger toward the ends, and give the marks players reach most
   (Reputation 40 and 60, capitals 10 and 25) more than one line.

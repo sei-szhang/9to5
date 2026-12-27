@@ -229,7 +229,7 @@
     "floorId": "f2-floor",
     "spaceId": "f2-desk"
    },
-   "helpCooldownHours": 6,
+   "helpCooldownHours": 4,
    "difficulty": "hard",
    "start": {
     "reputation": 30
@@ -459,7 +459,7 @@
     "floorId": "f2-floor",
     "spaceId": "f2-desk"
    },
-   "helpCooldownHours": 6,
+   "helpCooldownHours": 4,
    "difficulty": "hard",
    "start": {
     "reputation": 30

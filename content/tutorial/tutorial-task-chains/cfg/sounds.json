@@ -1,0 +1,16 @@
+{
+  "format": "9to5-sound-layout",
+  "version": 1,
+  "simplename": "Sounds",
+  "id": "tutorial-task-chains-sounds",
+  "buildingId": "fb-full-world-test",
+  "music": {
+    "default": "game-first-light",
+    "floors": [
+      {
+        "floorId": "f1-floor",
+        "clipId": "game-first-light"
+      }
+    ]
+  }
+}

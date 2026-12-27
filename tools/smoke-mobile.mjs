@@ -147,9 +147,9 @@ export async function smokeMobile(browser, url, out, errors, timeout) {
     };
     try {
       await page.goto(`${url}#/play`);
-      await page.getByRole("button", { name: "Test", exact: true }).click({ timeout });
+      await page.getByRole("button", { name: "Tutorial", exact: true }).click({ timeout });
       // A tap on a perk pops its text up on screen; a tap elsewhere closes it (SCR-1660).
-      await page.getByRole("button", { name: "Customize perks of Test: Perks" }).tap({ timeout });
+      await page.getByRole("button", { name: "Customize perks of Tutorial: Perks" }).tap({ timeout });
       await page.locator(".perk__app").first().tap({ timeout });
       const tip = page.getByTestId("perk-info");
       await tip.waitFor({ timeout });

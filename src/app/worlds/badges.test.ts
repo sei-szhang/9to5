@@ -8,7 +8,7 @@ const row = (
   id: string,
   source: WorldSummary["source"],
   modified?: string,
-  shelf: "test" | "story" | "challenge" = "test",
+  shelf: "tutorial" | "story" | "challenge" = "tutorial",
 ): WorldSummary =>
   ({
     id,
@@ -61,7 +61,7 @@ describe("source filters and Random play", () => {
     filterRows(rows, f).map((r) => r.id);
   it("splits built-in worlds into test and story; everything else is yours", () => {
     expect(ids("all")).toHaveLength(5);
-    expect(ids("test")).toEqual(["preset/a"]);
+    expect(ids("tutorial")).toEqual(["preset/a"]);
     expect(ids("story")).toEqual(["preset/b"]);
     expect(ids("challenge")).toEqual(["preset/c"]);
     expect(ids("user")).toEqual(["user/c", "user/d"]);

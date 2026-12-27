@@ -123,7 +123,7 @@ async function ui(page, name) {
 /** Opens a list on its Test filter and follows a row's link for the Full World Test. */
 async function fromList(page, hash, action) {
   await page.goto(`${PAGE_URL}#/${hash}`);
-  await page.getByRole("button", { name: "Test", exact: true }).click();
+  await page.getByRole("button", { name: "Tutorial", exact: true }).click();
   await page
     .locator("tr", { hasText: "Full World Test" })
     .first()
@@ -137,14 +137,14 @@ async function styleGuide() {
   let page = await open(desk);
   await ui(page, "ui/main-menu");
   await page.goto(`${PAGE_URL}#/play`);
-  await page.getByRole("button", { name: "Test", exact: true }).click();
+  await page.getByRole("button", { name: "Tutorial", exact: true }).click();
   await ui(page, "ui/play-lobby");
   await fromList(page, "play", "Play");
   await page.getByRole("dialog", { name: "Full World Test" }).waitFor();
   await ui(page, "ui/scenario-popup");
   await esc(page);
   await page.goto(`${PAGE_URL}#/plans`);
-  await page.getByRole("button", { name: "Test", exact: true }).click();
+  await page.getByRole("button", { name: "Tutorial", exact: true }).click();
   await ui(page, "ui/world-inspector");
   await fromList(page, "plans", "Inspect");
   await page.getByRole("tab", { name: "Manifest" }).click();
@@ -182,7 +182,7 @@ async function styleGuide() {
 async function start(page, world, character) {
   await page.goto("about:blank");
   await page.goto(`${PAGE_URL}#/play`);
-  await page.getByRole("button", { name: "Test", exact: true }).click();
+  await page.getByRole("button", { name: "Tutorial", exact: true }).click();
   await page.locator("tr", { hasText: world }).first().getByRole("link", { name: "Play" }).click();
   const picker = page.getByRole("dialog", { name: world });
   await picker.locator("label", { hasText: character }).first().click();
@@ -230,7 +230,7 @@ try {
   // Menu, start popup and the Full World Test.
   let page = await open();
   await page.goto(`${PAGE_URL}#/play`);
-  await page.getByRole("button", { name: "Test", exact: true }).click();
+  await page.getByRole("button", { name: "Tutorial", exact: true }).click();
   await page
     .locator("tr", { hasText: "Full World Test" })
     .first()
@@ -292,7 +292,7 @@ try {
 
   // A minigame.
   page = await open();
-  await start(page, "Test: Minigames", "Alice");
+  await start(page, "Tutorial: Minigames", "Alice");
   const pc = await computer(page);
   await pc.getByRole("button", { name: /Inbox/ }).click();
   await pc.getByText(/games/i).first().click();
@@ -307,7 +307,7 @@ try {
 
   // An object that offers a game.
   page = await open();
-  await start(page, "Test: Object games", "Alice");
+  await start(page, "Tutorial: Object games", "Alice");
   const object = await page.evaluate(() => globalThis.__nineToFiveE2E.pickup("obj-copier-jam"));
   await page.evaluate((p) => globalThis.__nineToFiveE2E.walkTo(p), object.approach);
   await page.waitForFunction((a) => {

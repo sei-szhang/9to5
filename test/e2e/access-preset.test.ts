@@ -9,9 +9,9 @@ const EAST = "f1-door-office-east";
 const STORAGE = "f1-door-storage";
 
 /** Locked doors and floors, played (SCR-201 to SCR-204). */
-describe("Test: Locked doors and Test: Locked floors", () => {
-  const doors = testWorld("test-locked-doors");
-  const floors = testWorld("test-locked-floors");
+describe("Tutorial: Locked doors and Tutorial: Locked floors", () => {
+  const doors = testWorld("tutorial-locked-doors");
+  const floors = testWorld("tutorial-locked-floors");
   // A slow clock, so the walks of a test stay well before the 9:20 unlock.
   const game = (s = doors): Playtest => new Playtest(s, { dayLengthMinutes: 60 });
 

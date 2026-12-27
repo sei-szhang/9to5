@@ -9,7 +9,7 @@ import { testWorld } from "../helpers/test-world";
 
 describe("wandering NPCs (SCR-976)", () => {
   it("strolls about their own room and never leaves it", () => {
-    const { office } = testWorld("test-npc-walking");
+    const { office } = testWorld("tutorial-npc-walking");
     const walkers = new Walkers(office.npcs, 5);
     const models = new FloorModelCache(office.spec);
     const pose = walkers.pose("devon-at-office")!;
@@ -30,7 +30,7 @@ describe("wandering NPCs (SCR-976)", () => {
 });
 
 describe("doors the player knows about (SCR-971, SCR-974, SCR-975)", () => {
-  const world = testWorld("test-locked-doors");
+  const world = testWorld("tutorial-locked-doors");
   const model = buildFloorModel(world.office.spec, "f1-floor");
   const access = () => new AccessState(world.files.access, world.files.taskBank, new Map());
 
@@ -70,7 +70,7 @@ describe("doors the player knows about (SCR-971, SCR-974, SCR-975)", () => {
 
 describe("stairs icons (SCR-972)", () => {
   it("colors a ring only after the player reached the landing", () => {
-    const { office } = testWorld("test-locked-floors");
+    const { office } = testWorld("tutorial-locked-floors");
     const model = buildFloorModel(office.spec, "f1-floor");
     const discovery = new Discovery();
     expect(connectorStates(discovery, undefined, office.spec, model).size).toBe(0);

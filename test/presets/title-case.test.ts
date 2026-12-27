@@ -24,7 +24,7 @@ interface Bank {
 }
 
 describe("task and epic names (SCR-1970)", () => {
-  const banks = ["test", "story", "challenge"].flatMap((shelf) =>
+  const banks = ["tutorial", "story", "challenge"].flatMap((shelf) =>
     readdirSync(`content/${shelf}`, { withFileTypes: true })
       .filter((e) => e.isDirectory())
       .map((e) => `content/${shelf}/${e.name}/lib/task-bank.json`),

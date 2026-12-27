@@ -1,0 +1,15 @@
+{
+  "format": "9to5-schedule-bank",
+  "version": 1,
+  "simplename": "Events",
+  "id": "tutorial-task-chains-schedule-bank",
+  "emails": [
+    {
+      "id": "welcome",
+      "sender": "Office coordinator",
+      "subject": "Two errands, in order",
+      "body": "Sign in with Devon first. Then collect your parcel, then count the stock with Sam."
+    }
+  ],
+  "meetings": []
+}

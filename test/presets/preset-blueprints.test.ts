@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { validateBlueprintText } from "../../src/plan";
 
 /** Preset blueprints must be spotless: no errors and no warnings (round 3b, 17). */
-const PRESETS = ["content/test", "content/story"].flatMap((list) =>
+const PRESETS = ["content/tutorial", "content/story"].flatMap((list) =>
   readdirSync(list, { withFileTypes: true })
     .filter((e) => e.isDirectory())
     .map((e) => ({ name: e.name, dir: `${list}/${e.name}` })),
@@ -26,7 +26,7 @@ describe("preset blueprints", () => {
 
   it("the Full World Test has stairs that go both up and down (round 3b, 17)", () => {
     const plan = JSON.parse(
-      readFileSync("content/test/full-world-test/bp/blueprint.json", "utf8"),
+      readFileSync("content/tutorial/full-world-test/bp/blueprint.json", "utf8"),
     ) as {
       floors: { id: string; pois: { kind: string }[] }[];
       connectors: { kind: string; stops: { floor: string }[] }[];

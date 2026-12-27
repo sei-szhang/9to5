@@ -21,7 +21,7 @@ import {
   type World,
 } from "../../src/workweek";
 
-const DIR = "content/test/full-world-test/";
+const DIR = "content/tutorial/full-world-test/";
 function world(): World {
   const r = loadPackage(
     (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,

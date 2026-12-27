@@ -273,6 +273,8 @@ export function WorkWeekLayer(props: {
   readonly onLeaveMeeting: (id: string) => void;
   /** Reputation fell below the minimum and its result has been seen: end the day (SCR-1450). */
   readonly onBelowMinimum: () => void;
+  /** A day that ends by itself is ready to (SCR-1972). */
+  readonly onAutoEnd: () => void;
   readonly dayOver: boolean;
 }): JSX.Element {
   const { run, hud, modal, setModal } = props;
@@ -336,6 +338,31 @@ function useFeedback(props: Parameters<typeof WorkWeekLayer>[0]): void {
   useNotifications(run, hud, props.notify, props.onShowMeeting, props.holdDay);
   useBadges(run, hud, props.setBadges, props.hintMark);
   useBelowMinimum(run, props.modal, props.dayOver, props.onBelowMinimum);
+  const busy = props.paused || props.keysBusy || props.holdDay || props.dayOver;
+  useAutoEnd(run, busy || props.modal !== undefined, props.onAutoEnd);
+}
+
+/** How long the last reward stays on screen before a day that ends by itself does, in ms. */
+const AUTO_END_MS = 2500;
+
+/**
+ * Ends a day whose `goHome` is `auto` once it is ready and nothing is open, so that a talk, a
+ * result or the computer is closed by the player first (SCR-1972).
+ */
+function useAutoEnd(run: WorkWeekRun, busy: boolean, onAutoEnd: () => void): void {
+  const home = run.goHome();
+  const due = !busy && home?.ready === true && home.auto;
+  const end = useRef(onAutoEnd);
+  end.current = onAutoEnd;
+  useEffect(() => {
+    if (!due) return undefined;
+    const timer = setTimeout(() => {
+      end.current();
+    }, AUTO_END_MS);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [due]);
 }
 
 /**
@@ -587,6 +614,30 @@ export function TaskListPanel(props: {
   );
 }
 
+/** Says once a day that leaving work early is now possible (SCR-571). */
+function useLeaveNotice(
+  run: WorkWeekRun,
+  day: number | undefined,
+  send: { readonly current: WorkWeekNotify },
+): void {
+  const told = useRef<number | undefined>(undefined);
+  const canLeave = run.goHome()?.ready === true;
+  useEffect(() => {
+    // Forgotten whenever it stops being true, so a reloaded day says it again.
+    if (!canLeave) told.current = undefined;
+    if (!canLeave || day === undefined || told.current === day) return;
+    // A reload moves the run before the clock: say nothing while they are on different days.
+    if (Math.floor(run.now / 1440) !== day) return;
+    told.current = day;
+    send.current(
+      "info",
+      run.goHome()?.auto
+        ? "Objective met."
+        : "You're done for today. You can leave work early from your computer.",
+    );
+  }, [canLeave, day]);
+}
+
 /**
  * Advances the run with the clock; raises a mail notification per delivered batch and a reward
  * notification for every task completed (WW1.1 playtest 19, 21).
@@ -601,9 +652,6 @@ function useNotifications(
 ): void {
   const send = useRef(notify);
   send.current = notify;
-  // Says once a day that leaving work early is now possible (SCR-571).
-  const told = useRef<number | undefined>(undefined);
-  const canLeave = run.goHome()?.ready === true;
   const show = useRef(showMeeting);
   show.current = showMeeting;
   const day = hud?.clock?.day;
@@ -614,15 +662,7 @@ function useNotifications(
     if (fresh.length === 0) return;
     send.current("mail", `New mail: ${fresh.map((m) => m.subject).join(", ")}`);
   }, [day, minute, hold]);
-  useEffect(() => {
-    // Forgotten whenever it stops being true, so a reloaded day says it again.
-    if (!canLeave) told.current = undefined;
-    if (!canLeave || day === undefined || told.current === day) return;
-    // A reload moves the run before the clock: say nothing while they are on different days.
-    if (Math.floor(run.now / 1440) !== day) return;
-    told.current = day;
-    send.current("info", "You're done for today. You can leave work early from your computer.");
-  }, [canLeave, day]);
+  useLeaveNotice(run, hud?.clock?.day, send);
   useEffect(() => {
     const offs = [
       run.onCheckIn((report) => {

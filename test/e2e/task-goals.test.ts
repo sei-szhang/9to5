@@ -12,7 +12,7 @@ const DEVON = "devon-at-office";
 
 /** Task goals on the maps (SCR-1040, SCR-1041). */
 describe("task goals on the map", () => {
-  const floors = testWorld("test-locked-floors");
+  const floors = testWorld("tutorial-locked-floors");
   const game = (): Playtest => new Playtest(floors, { dayLengthMinutes: 60 });
 
   it("shows a goal on a locked, unvisited floor, and unlocking the floor leads there", () => {
@@ -41,7 +41,7 @@ describe("task goals on the map", () => {
   });
 
   it("draws a goal in a room not explored yet in place of the usual symbol", () => {
-    const g = new Playtest(testWorld("test-fetch-tasks"));
+    const g = new Playtest(testWorld("tutorial-fetch-tasks"));
     expect(g.walkToNpc(DEVON)).toBe(true);
     g.accept(g.talkTo(DEVON)?.offer?.id ?? "");
     const [goal] = g.taskGoals();

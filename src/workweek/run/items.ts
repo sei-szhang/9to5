@@ -144,7 +144,8 @@ export abstract class RunItems extends RunHelp {
         .map((e) => `Meeting at ${formatClock(minutesOf(e.meeting.start))}: ${e.meeting.title}`),
       ...(report?.bonus ?? []).filter((b) => !b.met).map((b) => `Bonus goal: ${b.text}`),
     ];
-    return { ready: once.length === 0 && minute < DAY_END, waiting: once, missed };
+    const ready = once.length === 0 && minute < DAY_END;
+    return { ready, auto: entry.goHome.auto === true, waiting: once, missed };
   }
 
   /** Ends the workday early: time moves to 17:00 as usual. False when leaving early is not offered. */

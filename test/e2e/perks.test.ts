@@ -31,9 +31,9 @@ import {
 import { Playtest } from "../helpers/playtest";
 import { longer, testWorld } from "../helpers/test-world";
 
-const world = testWorld("test-perks");
+const world = testWorld("tutorial-perks");
 const never = (): Promise<never> => new Promise(() => undefined);
-const collectibles = testWorld("test-collectibles");
+const collectibles = testWorld("tutorial-collectibles");
 
 /** The test world played with `perks` equipped. */
 const withPerks = (...perks: PerkId[]): Playtest => playing(world, ...perks);
@@ -53,7 +53,7 @@ const commands = (g: Playtest, kind: MapPoi["kind"], id: string): readonly MapCo
 const teleportButton = (g: Playtest, kind: MapPoi["kind"], id: string): MapCommand | undefined =>
   commands(g, kind, id).find((c) => c.teleport !== undefined);
 
-describe("Test: Perks", () => {
+describe("Tutorial: Perks", () => {
   it("banks enough on the first morning to buy a perk of every tier", () => {
     const g = new Playtest(world, { seed: 3 });
     expect(g.walkToComputer()).toBe(true);
@@ -109,7 +109,7 @@ describe("Test: Perks", () => {
     );
   });
 
-  it("Test: Perks pays enough for every perk in one task", () => {
+  it("Tutorial: Perks pays enough for every perk in one task", () => {
     const reward = world.files.taskBank.tasks[0]!.reward;
     expect(reward.ep).toBe(epCap(world.files.perks));
   });
@@ -283,7 +283,7 @@ describe("Test: Perks", () => {
   });
 
   it("takes the Express Pass to the stairs or elevator of a visited floor", () => {
-    const g = playing(testWorld("test-locked-floors"), "express-pass");
+    const g = playing(testWorld("tutorial-locked-floors"), "express-pass");
     const zone = g.models.get(g.floorId()).connectors[0]!;
     expect(g.teleportBy(teleportButton(g, "link", zone.connectorId)!)).toBe(true);
     expect(g.distanceTo(zone.arrival)).toBeLessThan(4);

@@ -26,12 +26,12 @@ export type ElementId =
   | "audio";
 
 /** The classes of built-in worlds, each a folder under `content/`. */
-export const SHELVES = ["test", "story", "challenge"] as const;
+export const SHELVES = ["tutorial", "story", "challenge"] as const;
 /** One class of built-in world. */
 export type Shelf = (typeof SHELVES)[number];
 
 /**
- * Where a world comes from: `preset` (shipped in `content/test/` or `content/story/`,
+ * Where a world comes from: `preset` (shipped in `content/tutorial/` or `content/story/`,
  * read-only) or `user` (yours).
  */
 export type WorldSource = "preset" | "user";
@@ -413,7 +413,7 @@ export function summarizeWorld(args: {
     name: args.name ?? meta.name ?? prettyName(args.id),
     description: args.description ?? meta.description ?? title ?? "",
     source: args.source,
-    shelf: args.shelf ?? "test",
+    shelf: args.shelf ?? "tutorial",
     floors,
     days: playedDays(pkg),
     ...building,

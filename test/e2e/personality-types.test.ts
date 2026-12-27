@@ -12,7 +12,7 @@ import { Playtest } from "../helpers/playtest";
 
 /** Personality types (SCR-670) in the test worlds. */
 function preset(id: string): World {
-  const dir = `content/test/${id}/`;
+  const dir = `content/tutorial/${id}/`;
   const load = loadPackage(
     (n) => JSON.parse(readFileSync(dir + n, "utf8")) as unknown,
     `${id}.world`,
@@ -31,7 +31,7 @@ const entry = (g: Playtest, id: string) =>
 
 describe("Personality types", () => {
   it("stay unknown in the directory until the player shares a room with the person", () => {
-    const g = new Playtest(preset("test-social-capital"));
+    const g = new Playtest(preset("tutorial-social-capital"));
     g.run.see([]);
     g.run.meet("sam-in-kitchen");
     expect(entry(g, "sam-in-kitchen")?.type).toBeUndefined();
@@ -43,13 +43,13 @@ describe("Personality types", () => {
     });
     // It stays known, and a day's save point keeps it.
     const save = g.run.snapshot();
-    const again = new Playtest(preset("test-social-capital"));
+    const again = new Playtest(preset("tutorial-social-capital"));
     again.run.restore(save);
     expect(again.run.knownPersonality("sam-in-kitchen")?.label).toBe("Regular");
   });
 
   it("filter by capital, leaving out neutral types and people not met yet (SCR-872)", () => {
-    const g = new Playtest(preset("test-social-capital"));
+    const g = new Playtest(preset("tutorial-social-capital"));
     g.run.see([]);
     for (const c of g.run.files.setup.npcPlacements) g.run.meet(c.id);
     const rows = () => directory(g.run, g.scene.decor.npcs, String);
@@ -65,7 +65,7 @@ describe("Personality types", () => {
   });
 
   it("shows a pair type in both colors, in the order of the bars", () => {
-    const g = new Playtest(preset("test-social-capital"));
+    const g = new Playtest(preset("tutorial-social-capital"));
     expect(g.walkToNpc("mira-at-office")).toBe(true);
     g.run.meet("mira-at-office");
     expect(entry(g, "mira-at-office")?.type).toEqual({
@@ -77,7 +77,7 @@ describe("Personality types", () => {
   });
 
   it("gain most in their capitals: big for one, medium for two, small in all for neutral", () => {
-    const g = new Playtest(preset("test-social-capital"));
+    const g = new Playtest(preset("tutorial-social-capital"));
     // A scored chat spans what the type allows (SCR-873).
     expect(g.run.socialSpan("devon-at-office").power).toEqual({ min: -6, max: 10 });
     expect(g.run.socialSpan("mira-at-office").skill.max).toBeGreaterThanOrEqual(6);
@@ -105,8 +105,8 @@ describe("Personality types", () => {
     });
   });
 
-  it("are all met in Test: Personality types", () => {
-    const g = new Playtest(preset("test-personality-types"));
+  it("are all met in Tutorial: Personality types", () => {
+    const g = new Playtest(preset("tutorial-personality-types"));
     const met = g.scene.decor.npcs.map((c) => {
       expect(g.walkToNpc(c.id), c.id).toBe(true);
       g.run.meet(c.id);

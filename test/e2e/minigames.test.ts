@@ -19,12 +19,12 @@ import { Playtest } from "../helpers/playtest";
 
 const FRI = 4;
 
-/** Test: Minigames, where NPCs hand out games and quizzes. */
+/** Tutorial: Minigames, where NPCs hand out games and quizzes. */
 function testMinigames(): World {
-  const dir = "content/test/test-minigames/";
+  const dir = "content/tutorial/tutorial-minigames/";
   const loaded = loadPackage(
     (n) => JSON.parse(readFileSync(dir + n, "utf8")) as unknown,
-    "test-minigames.world",
+    "tutorial-minigames.world",
     {
       asset: (p) => new Uint8Array(readFileSync(dir + p)),
       now: "2000-01-01T00:00:00.000Z",
@@ -235,7 +235,7 @@ describe("minigames (SCR-500)", () => {
 
 const GAME_TYPES = ["sudoku-4x4", ...MINIGAME_TYPES];
 
-/** The one NPC of Test: Minigames who hands out this game. */
+/** The one NPC of Tutorial: Minigames who hands out this game. */
 function npcFor(world: World, gameType: string): string {
   const game = gameType === "sudoku-4x4" ? "sudoku" : gameType;
   const found = world.files.setup.npcPlacements.find((c) => c.id.endsWith(`-${game}`));
@@ -253,7 +253,7 @@ function win(g: Playtest, world: World, id: string): string | undefined {
   return g.run.submitSudoku(id);
 }
 
-describe("Test: Minigames", () => {
+describe("Tutorial: Minigames", () => {
   const world = testMinigames();
 
   it("has one NPC per game, all in the room where the player starts", () => {

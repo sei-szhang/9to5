@@ -87,7 +87,7 @@ try {
   await begin("play lobby");
   await page.locator('a[href="#/play"]').first().click();
   // The list starts on Story; the worlds used here are test ones.
-  await page.getByRole("button", { name: "Test", exact: true }).click();
+  await page.getByRole("button", { name: "Tutorial", exact: true }).click();
   await page.getByText("Full World Test").first().waitFor({ timeout: TIMEOUT });
   await shot("2-play-lobby");
 
@@ -641,7 +641,7 @@ try {
 
   await begin("world editor");
   await page.goto(`${PAGE_URL}#/plans`);
-  await page.getByRole("button", { name: "Test", exact: true }).click();
+  await page.getByRole("button", { name: "Tutorial", exact: true }).click();
   await page.getByText("Full World Test").first().waitFor({ timeout: TIMEOUT });
   await shot("4-world-editor");
 
@@ -653,7 +653,7 @@ try {
     .click();
   await page.getByRole("tab", { name: "Blueprint" }).waitFor({ timeout: TIMEOUT });
   // Tabs with a previewer say so, and the header says what kind of world this is (SCR-1311).
-  await page.getByTestId("world-kind").getByText("Test world").waitFor({ timeout: TIMEOUT });
+  await page.getByTestId("world-kind").getByText("Tutorial world").waitFor({ timeout: TIMEOUT });
   await page
     .locator('[role="tab"][title^="Has a previewer"]')
     .first()
@@ -810,7 +810,7 @@ try {
   await begin("world editor objects");
   // A world with models: the built-in Full World Test's Objects preview (SCR-1790).
   await page.getByRole("link", { name: /World Inspector/ }).click();
-  await page.getByRole("button", { name: "Test", exact: true }).click();
+  await page.getByRole("button", { name: "Tutorial", exact: true }).click();
   await page
     .locator("tr", { hasText: "Full World Test" })
     .first()

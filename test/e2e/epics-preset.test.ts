@@ -25,9 +25,9 @@ function stock(g: Playtest): void {
 }
 
 /** Task chains and epics, each in its own test world (SCR-240 to SCR-242). */
-describe("Test: Task chains", () => {
+describe("Tutorial: Task chains", () => {
   it("opens each task after the one before", () => {
-    const g = new Playtest(testWorld("test-task-chains"), { dayLengthMinutes: 60 });
+    const g = new Playtest(testWorld("tutorial-task-chains"), { dayLengthMinutes: 60 });
     expect(g.run.canAccept("mon-parcel")).toBe(false);
     signIn(g);
     expect(g.run.canAccept("mon-parcel")).toBe(true);
@@ -40,9 +40,9 @@ describe("Test: Task chains", () => {
   });
 });
 
-describe("Test: Epics", () => {
+describe("Tutorial: Epics", () => {
   it("takes the tasks in any order and pays the epic's reward", () => {
-    const g = new Playtest(testWorld("test-epics"), { dayLengthMinutes: 60 });
+    const g = new Playtest(testWorld("tutorial-epics"), { dayLengthMinutes: 60 });
     expect(g.run.canAccept("mon-stock")).toBe(true);
     stock(g);
     parcel(g);

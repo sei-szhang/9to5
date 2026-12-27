@@ -3,7 +3,7 @@ import { WorkWeekRun, type World } from "../../src/workweek";
 import { testWorld } from "../helpers/test-world";
 
 /** A run of the Challenge test world: start 50, 10 a miss, minimum 30. */
-function start(seed = 1, world: World = testWorld("test-challenge")) {
+function start(seed = 1, world: World = testWorld("tutorial-challenge")) {
   const run = new WorkWeekRun(
     world.files,
     seed,

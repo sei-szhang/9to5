@@ -5,29 +5,29 @@ import { bundledFolders, filterRows, summarizeFolder } from "../../src/app/world
 import { loadPackage } from "../../src/workweek";
 
 const FOCUSED = [
-  "test-challenge",
-  "test-characters",
-  "test-endings",
-  "test-epics",
-  "test-fetch-tasks",
-  "test-going-home",
-  "test-locked-doors",
-  "test-locked-floors",
-  "test-meetings",
-  "test-minigames",
-  "test-npc-floors",
-  "test-npc-greetings",
-  "test-npc-walking",
-  "test-object-games",
-  "test-objectives",
-  "test-personality-types",
-  "test-reputation",
-  "test-minimum-reputation",
-  "test-social-capital",
-  "test-task-chains",
-  "test-task-places",
+  "tutorial-challenge",
+  "tutorial-characters",
+  "tutorial-endings",
+  "tutorial-epics",
+  "tutorial-fetch-tasks",
+  "tutorial-going-home",
+  "tutorial-locked-doors",
+  "tutorial-locked-floors",
+  "tutorial-meetings",
+  "tutorial-minigames",
+  "tutorial-npc-floors",
+  "tutorial-npc-greetings",
+  "tutorial-npc-walking",
+  "tutorial-object-games",
+  "tutorial-objectives",
+  "tutorial-personality-types",
+  "tutorial-reputation",
+  "tutorial-minimum-reputation",
+  "tutorial-social-capital",
+  "tutorial-task-chains",
+  "tutorial-task-places",
 ];
-const dir = (id: string): string => `content/test/${id}/`;
+const dir = (id: string): string => `content/tutorial/${id}/`;
 
 describe("focused test presets (round-3c)", () => {
   it.each(FOCUSED)("%s loads cleanly on the Full World Test building", (id) => {
@@ -56,13 +56,13 @@ describe("focused test presets (round-3c)", () => {
 
   it("lock the start room's door where everything happens in that room (SCR-1683)", () => {
     const open = [
-      "test-challenge",
-      "test-locked-doors",
-      "test-locked-floors",
-      "test-meetings",
-      "test-npc-floors",
-      "test-npc-greetings",
-      "test-npc-walking",
+      "tutorial-challenge",
+      "tutorial-locked-doors",
+      "tutorial-locked-floors",
+      "tutorial-meetings",
+      "tutorial-npc-floors",
+      "tutorial-npc-greetings",
+      "tutorial-npc-walking",
     ];
     for (const id of FOCUSED.filter((w) => !open.includes(w))) {
       const read = (n: string) => JSON.parse(readFileSync(dir(id) + n, "utf8")) as unknown;
@@ -83,13 +83,13 @@ describe("focused test presets (round-3c)", () => {
     const rows = bundledFolders().map(summarizeFolder);
     for (const id of FOCUSED) {
       const r = rows.find((x) => x.id === `preset/${id}`);
-      expect(r?.name).toMatch(/^Test: /);
+      expect(r?.name).toMatch(/^Tutorial: /);
       expect(r?.description.length).toBeGreaterThan(20);
       expect(r?.meta.modified).toMatch(/^\d{4}-\d{2}-\d{2}(T[\d:.]+Z)?$/);
     }
   });
 
-  it("lists content/test/ under Test and content/story/ under Story; User starts empty", () => {
+  it("lists content/tutorial/ under Tutorial and content/story/ under Story; User starts empty", () => {
     const rows = bundledFolders().map(summarizeFolder);
     expect(filterRows(rows, "user")).toHaveLength(0);
     expect(filterRows(rows, "story").map((r) => r.id)).toEqual(["preset/topple-and-co"]);
@@ -99,11 +99,11 @@ describe("focused test presets (round-3c)", () => {
       "preset/sports-1",
       "preset/video-game-trivia",
     ]);
-    expect(filterRows(rows, "test")).toHaveLength(rows.length - 5);
+    expect(filterRows(rows, "tutorial")).toHaveLength(rows.length - 5);
     expect(pickRandomPlay(filterRows(rows, "user"))).toBeUndefined();
     const ids = new Set<string>();
     for (let i = 0; i < 40; i += 1) {
-      const pick = pickRandomPlay(filterRows(rows, "test"), () => i / 40);
+      const pick = pickRandomPlay(filterRows(rows, "tutorial"), () => i / 40);
       expect(pick?.row.source).toBe("preset");
       ids.add(pick?.row.id ?? "");
     }

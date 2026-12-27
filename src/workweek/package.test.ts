@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadListOf, packageFiles, packageName, pickScenario, readPackage } from "./package";
 
-const DIR = "content/test/full-world-test/";
+const DIR = "content/tutorial/full-world-test/";
 const doc = (): Record<string, unknown> =>
   JSON.parse(readFileSync(`${DIR}full-world-test.world`, "utf8")) as Record<string, unknown>;
 /** Reads a file of the preset folder, as a world reader does. */

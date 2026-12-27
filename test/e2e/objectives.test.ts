@@ -4,13 +4,13 @@ import { loadPackage, type World } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
 import { longer } from "../helpers/test-world";
 
-const DIR = "content/test/test-objectives/";
+const DIR = "content/tutorial/tutorial-objectives/";
 const [MON, TUE] = [0, 1];
 
 function load(scenarioId: string): World {
   const loaded = loadPackage(
     (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
-    "test-objectives.world",
+    "tutorial-objectives.world",
     {
       asset: (p) => new Uint8Array(readFileSync(DIR + p)),
       now: "2000-01-01T00:00:00.000Z",
@@ -34,7 +34,7 @@ function meetDevon(g: Playtest): void {
   expect(g.run.confirmTalk("mon-talk")).toBe(true);
 }
 
-describe("Test: Objectives (SCR-531)", () => {
+describe("Tutorial: Objectives (SCR-531)", () => {
   it("starts each scenario with its own Reputation and social capital", () => {
     expect(new Playtest(nia).run.reputation).toBe(25);
     const v = new Playtest(vic).run;
@@ -118,10 +118,10 @@ describe("Test: Objectives (SCR-531)", () => {
 
   it("leaves a world without objectives as it was", () => {
     const load = loadPackage(
-      (n) => JSON.parse(readFileSync(`content/test/test-epics/${n}`, "utf8")) as unknown,
-      "test-epics.world",
+      (n) => JSON.parse(readFileSync(`content/tutorial/tutorial-epics/${n}`, "utf8")) as unknown,
+      "tutorial-epics.world",
       {
-        asset: (p) => new Uint8Array(readFileSync(`content/test/test-epics/${p}`)),
+        asset: (p) => new Uint8Array(readFileSync(`content/tutorial/tutorial-epics/${p}`)),
         now: "2000-01-01T00:00:00.000Z",
         appVersion: "test",
       },

@@ -189,7 +189,7 @@ export async function userDirOf(picked: DirEntry): Promise<DirEntry> {
   const content = picked.name === "content" ? picked : await child(picked, "content");
   if (
     content &&
-    ((await child(content, "test")) ||
+    ((await child(content, "tutorial")) ||
       (await child(content, "story")) ||
       (await child(content, "challenge")))
   ) {

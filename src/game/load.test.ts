@@ -10,7 +10,7 @@ import { placeStation } from "./computer";
 const preset = (id: string): BuildingSpec =>
   JSON.parse(readFileSync(presetPath(id), "utf8")) as BuildingSpec;
 
-const DIR = "content/test/full-world-test/";
+const DIR = "content/tutorial/full-world-test/";
 function demo(lazyFloors: boolean) {
   return loadPackage(
     (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,

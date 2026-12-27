@@ -240,6 +240,44 @@
                           "min"
                         ],
                         "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "collectibles"
+                          },
+                          "min": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "min"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "games"
+                          },
+                          "min": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "min"
+                        ],
+                        "additionalProperties": false
                       }
                     ]
                   }
@@ -386,6 +424,56 @@
                           "ep"
                         ],
                         "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "collectibles"
+                          },
+                          "min": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "ep": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "min",
+                          "ep"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "games"
+                          },
+                          "min": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "ep": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "min",
+                          "ep"
+                        ],
+                        "additionalProperties": false
                       }
                     ]
                   }
@@ -459,6 +547,9 @@
                         "type": "string",
                         "minLength": 1
                       }
+                    },
+                    "auto": {
+                      "type": "boolean"
                     }
                   },
                   "additionalProperties": false

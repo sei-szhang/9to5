@@ -468,6 +468,21 @@ function unlockTimes(run: WorkWeekRun, day: number): number[] {
   );
 }
 
+/** The objects whose game of today is still to be played, when the objectives ask for games. */
+function gameSteps(run: WorkWeekRun, ctx: PlanContext, goals: Goals): Candidate[] {
+  if (goals.games <= 0) return [];
+  const by = weekMinute(today(run).day, DAY_END);
+  const weekday = WEEKDAYS[today(run).day] ?? "fri";
+  return (run.files.setup.objectTasks ?? []).flatMap((t) => {
+    const room = roomOfPlacement(run, t.placementId);
+    if (!room || !ctx.reachable.has(nodeOf(room))) return [];
+    if (!run.objectOffer(t.placementId)?.fresh) return [];
+    const attemptId = `object:${t.placementId}:${weekday}`;
+    const step: PlanStep = { kind: "object", placementId: t.placementId, attemptId };
+    return [{ step, by }];
+  });
+}
+
 /** The best thing to do now. */
 export function nextStep(run: WorkWeekRun, ctx: PlanContext): PlanStep {
   if (run.belowMinimum) return { kind: "day-over" };
@@ -479,6 +494,7 @@ export function nextStep(run: WorkWeekRun, ctx: PlanContext): PlanStep {
   const aims = aimsOf(run);
   const goals: Goals = { ...aims, stuck: stuck(run, ctx, aims) };
   const all = [
+    ...gameSteps(run, ctx, goals),
     ...attemptSteps(run, ctx, goals),
     ...computerSteps(run, ctx, goals),
     ...npcSteps(run, ctx, goals),
@@ -545,6 +561,12 @@ function withNpc(run: WorkWeekRun, id: string, a: Of<"npc">["action"]): boolean 
 }
 
 function atObject(run: WorkWeekRun, step: Of<"object">): boolean {
+  if (step.attemptId.startsWith("object:")) {
+    const game = run.playObject(step.placementId);
+    if (!game || !playable(game)) return false;
+    solve(run, game);
+    return true;
+  }
   const got = run.useObject(step.placementId).got.length > 0;
   const a = run.attempts.get(step.attemptId);
   if (!a || !playable(a)) return got;
@@ -645,6 +667,8 @@ function objectText(run: WorkWeekRun, step: Of<"object">): string {
   const a = run.attempts.get(step.attemptId);
   const at = roomOfPlacement(run, step.placementId);
   const where = at ? roomText(run, at) : "";
+  const game = step.attemptId.startsWith("object:") && run.objectTask(step.placementId);
+  if (game) return `Play "${game.name}"${where}.`;
   if (a && playable(a))
     return `Do "${a.offer.task.title}" ${run.placeText(a.offer.task) ?? where.trim()}.`;
   const item = a ? run.itemLabel(a) : undefined;

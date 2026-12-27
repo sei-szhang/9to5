@@ -61,7 +61,7 @@ describe("map info popups", () => {
   });
 
   it("shows a locked door's state once the player has met it", () => {
-    const g = new Playtest(testWorld("test-locked-doors"), { dayLengthMinutes: 60 });
+    const g = new Playtest(testWorld("tutorial-locked-doors"), { dayLengthMinutes: 60 });
     const door = g.models.get(F1).doors.find((d) => d.id === "f1-door-office-east")!;
     const locked = "102 · East Office is locked until Mon 9:20 AM.";
     expect(tap(g, F1, door.position)!.lines).not.toContain(locked);
@@ -72,7 +72,7 @@ describe("map info popups", () => {
   });
 
   it("switches floors with a Go to floor command, disabled while the floor is locked", () => {
-    const g = new Playtest(testWorld("test-locked-floors"), { dayLengthMinutes: 60 });
+    const g = new Playtest(testWorld("tutorial-locked-floors"), { dayLengthMinutes: 60 });
     const stairs = g.models.get(F1).connectors.find((c) => c.kind === "stairs")!;
     const toFloor2 = () => tap(g, F1, stairs.position)!.commands.find((c) => c.floorId === F2)!;
     // Not met yet, so nothing gives the lock away.
@@ -93,7 +93,7 @@ describe("map info popups", () => {
   });
 
   it("shows a floor's map only once the player has been on it", () => {
-    const g = new Playtest(testWorld("test-locked-floors"), { dayLengthMinutes: 60 });
+    const g = new Playtest(testWorld("tutorial-locked-floors"), { dayLengthMinutes: 60 });
     g.walkToRoom(F1, "f1-corridor");
     // Nothing on a floor not been to can be tapped.
     const room = g.models.get(F2).rooms.find((r) => r.interiorPoint)!;

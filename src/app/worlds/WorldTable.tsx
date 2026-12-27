@@ -4,7 +4,7 @@ import type { CountGroup, WorldSource, WorldSummary } from "./analyze";
 
 /** Labels of the world sources. */
 export const SOURCE_LABEL: Readonly<Record<WorldSource, string>> = {
-  preset: "Test",
+  preset: "Tutorial",
   user: "User",
 };
 
@@ -15,8 +15,8 @@ export function formatKB(bytes: number): string {
   return (bytes > 0 ? Math.max(1, Math.round(bytes / 1000)) : 0).toLocaleString("en-US");
 }
 
-/** A built-in world made to be played is not labelled as a test. */
-const SHELF_LABEL = { test: SOURCE_LABEL.preset, story: "Story", challenge: "Challenge" };
+/** A built-in world made to be played is not labelled as a tutorial. */
+const SHELF_LABEL = { tutorial: SOURCE_LABEL.preset, story: "Story", challenge: "Challenge" };
 
 const COUNTED: readonly { readonly id: CountGroup; readonly label: string }[] = [
   { id: "manifest", label: "Manifest" },

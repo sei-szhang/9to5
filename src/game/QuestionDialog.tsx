@@ -11,6 +11,7 @@ import {
   STAKE_MAX,
   questionSeconds,
   type DialoguePrompt,
+  type PromptRoll,
   type SocialOdds,
   type TaskAttempt,
   type TriviaQuestion,
@@ -26,7 +27,7 @@ import { HintButton } from "./HintButton";
 import { runPay } from "./minigames/Minigame";
 import { GameResult } from "./minigames/Result";
 import { useTicker } from "./minigames/shared";
-import { SocialStrip, stopAt } from "./SocialStrip";
+import { SocialStrip, stopAt, stopWithin } from "./SocialStrip";
 import { useGameSound } from "./sound/context";
 import { TimerBar } from "./minigames/TimerBar";
 import { InsightHint, NoticedNote, OddsBar, talkStakes } from "./prompt-parts";
@@ -215,39 +216,78 @@ function Continue(props: { readonly onClick: () => void; readonly label?: string
 const promptSeconds = (p: DialoguePrompt): number =>
   questionSeconds({ ...p, answers: p.choices.map((c) => c.text) });
 
+/** The answer picked and its roll, which counts once the slider has stopped on it. */
+interface Rolled {
+  readonly answerId: string;
+  readonly stop: number | undefined;
+}
+
+/**
+ * Holds a picked answer back until its slider stops (or the window goes first), so no bar or
+ * notice gives the outcome away while it moves. `apply` makes it count.
+ */
+function useRolled() {
+  const [rolled, setRolled] = useState<Rolled>();
+  const owed = useRef<(() => void) | undefined>(undefined);
+  const commit = (): void => {
+    const apply = owed.current;
+    owed.current = undefined;
+    apply?.();
+  };
+  useEffect(() => commit, []);
+  /** With no `stop` there is nothing to show, and it counts at once. */
+  const roll = (answerId: string, stop: number | undefined, apply: () => void): void => {
+    owed.current = apply;
+    setRolled({ answerId, stop });
+    if (stop === undefined) commit();
+  };
+  return { rolled, roll, commit };
+}
+
+/** Where the slider stops on a reputation bar: in the part rolled, as far in as the roll was. */
+const reputationStop = ({ roll, percent, won }: PromptRoll): number =>
+  won
+    ? stopWithin(0, percent, roll / percent)
+    : stopWithin(percent, 100 - percent, (roll - percent) / (100 - percent));
+
 /** The answers of a reputation question: each with what it can gain and lose. */
 function reputationChoices(
   prompt: DialoguePrompt,
   odds: Readonly<Record<string, number>>,
-  picked: { readonly id: string; readonly won: boolean } | undefined,
+  { rolled, commit }: Pick<ReturnType<typeof useRolled>, "rolled" | "commit">,
+  /** Whether the picked answer paid off, once it counts. */
+  won: boolean | undefined,
 ): Choice[] {
-  return prompt.choices.map((c) => ({
-    id: c.id,
-    text: c.text,
-    testId: `prompt-choice-${c.id}`,
-    mark: picked?.id === c.id ? (picked.won ? "is-right" : "is-wrong") : "",
-    extra: (
-      <>
-        <NoticedNote choice={c} />
-        <OddsBar
-          gain={c.reward.reputation}
-          loss={c.penalty.reputation}
-          win={odds[c.id] ?? c.reward.percent}
-        />
-      </>
-    ),
-  }));
+  return prompt.choices.map((c) => {
+    const chosen = rolled?.answerId === c.id;
+    const landed = won === undefined ? "is-chosen" : won ? "is-right" : "is-wrong";
+    return {
+      id: c.id,
+      text: c.text,
+      testId: `prompt-choice-${c.id}`,
+      mark: chosen ? landed : "",
+      extra: (
+        <>
+          <NoticedNote choice={c} />
+          <OddsBar
+            gain={c.reward.reputation}
+            loss={c.penalty.reputation}
+            win={odds[c.id] ?? c.reward.percent}
+            stop={chosen ? rolled.stop : undefined}
+            onStop={commit}
+          />
+        </>
+      ),
+    };
+  });
 }
 
-interface Answered {
-  readonly pick: string;
-  readonly r: NonNullable<ReturnType<WorkWeekRun["answerPrompt"]>>;
-}
+type TalkReplyShown = NonNullable<ReturnType<WorkWeekRun["answerPrompt"]>>;
 
 /** How a work talk went: the NPC's line, Reputation, EP and what it unlocked. */
 function TalkResult(props: {
   readonly run: WorkWeekRun;
-  readonly reply: Answered["r"];
+  readonly reply: TalkReplyShown;
   readonly ep: number;
   readonly onClose: () => void;
 }): JSX.Element {
@@ -257,7 +297,7 @@ function TalkResult(props: {
       <p class="ww-line">
         “{r.line?.text ?? "Thanks."}”{" "}
         <span class="ww-delta" data-testid="prompt-result">
-          {r.won ? "Paid off" : "Backfired"}: Reputation {signed(r.delta)} ({r.percent}% chance)
+          {r.won ? "Paid off" : "Backfired"}: Reputation {signed(r.delta)}
         </span>
         {props.run.earnsEp ? (
           <>
@@ -283,16 +323,24 @@ function TalkResult(props: {
 function TalkQuestion({ run, id, onClose }: ViewProps): JSX.Element | null {
   useRun(run);
   const [start] = useState(() => run.view(id));
-  const [reply, setReply] = useState<Answered>();
+  const [reply, setReply] = useState<TalkReplyShown>();
+  const slide = useRolled();
   const odds = useRef<Readonly<Record<string, number>>>({});
   const live = run.view(id);
   if (live?.prompt && !reply) odds.current = live.promptOdds;
   const prompt = start?.prompt;
   if (!start || !prompt) return null;
   const pick = (choiceId: string): void => {
-    const r = run.answerPrompt(id, choiceId);
-    if (r) setReply({ pick: choiceId, r });
-    else onClose();
+    const rolled = run.rollPrompt(id, choiceId);
+    if (!rolled) {
+      onClose();
+      return;
+    }
+    slide.roll(choiceId, reputationStop(rolled), () => {
+      const r = run.answerPrompt(id, choiceId);
+      if (r) setReply(r);
+      else onClose();
+    });
   };
   return (
     <Frame
@@ -302,7 +350,7 @@ function TalkQuestion({ run, id, onClose }: ViewProps): JSX.Element | null {
       theme="person"
       onClose={reply ? onClose : undefined}
       onAbandon={
-        reply
+        slide.rolled
           ? undefined
           : () => {
               run.abandonPrompt(id);
@@ -317,21 +365,17 @@ function TalkQuestion({ run, id, onClose }: ViewProps): JSX.Element | null {
       <Asked
         question={prompt.question}
         seconds={promptSeconds(prompt)}
-        answered={reply !== undefined}
+        answered={slide.rolled !== undefined}
         onPick={pick}
         onTimeUp={() => {
           const ids = prompt.choices.map((c) => c.id);
           pick(run.timeoutChoice(`talk:${id}:${prompt.id}`, ids) ?? "");
         }}
-        choices={reputationChoices(
-          prompt,
-          odds.current,
-          reply && { id: reply.pick, won: reply.r.won },
-        )}
+        choices={reputationChoices(prompt, odds.current, slide, reply?.won)}
       >
         {reply ? (
-          <TalkResult run={run} reply={reply.r} ep={start.conversationEp ?? 0} onClose={onClose} />
-        ) : (
+          <TalkResult run={run} reply={reply} ep={start.conversationEp ?? 0} onClose={onClose} />
+        ) : slide.rolled ? null : (
           <>
             <InsightHint prompt={prompt} />
             <HintButton
@@ -355,44 +399,26 @@ function useAnswerSound(): (right: boolean) => void {
   };
 }
 
-/** The answer picked and its roll, which counts once the slider has stopped on it. */
-interface Rolled {
-  readonly answerId: string;
-  readonly index: number;
-  readonly stop: number | undefined;
-}
-
-/**
- * Rolls a social answer, and applies it when the slider stops (or the window goes first), so no
- * bar or notice gives the color away while it moves.
- */
+/** Rolls a social answer, and applies it when the slider stops. */
 function useSocialRoll(run: WorkWeekRun, id: string) {
-  const [rolled, setRolled] = useState<Rolled>();
+  const slide = useRolled();
   const [done, setDone] = useState(false);
-  const owed = useRef<number | undefined>(undefined);
   const answerSound = useAnswerSound();
-  const commit = (): void => {
-    const index = owed.current;
-    owed.current = undefined;
-    if (index === undefined) return;
-    const award = run.testSocial(id, index);
-    // Right for a gain, wrong for a loss.
-    if (award?.landed) answerSound(award.scores[award.landed] >= 0);
-    setDone(true);
-  };
-  useEffect(() => commit, []);
   const roll = (answerId: string, index: number): void => {
     const award = run.rollSocialAnswer(id, index);
-    owed.current = index;
     // Where inside the color it stops follows the gain, so no other draw is needed.
     const stop =
       award?.odds && award.landed
         ? stopAt(award.odds, award.landed, spotOf(award.scores[award.landed]))
         : undefined;
-    setRolled({ answerId, index, stop });
-    if (stop === undefined) commit();
+    slide.roll(answerId, stop, () => {
+      const counted = run.testSocial(id, index);
+      // Right for a gain, wrong for a loss.
+      if (counted?.landed) answerSound(counted.scores[counted.landed] >= 0);
+      setDone(true);
+    });
   };
-  return { rolled, done, roll, commit };
+  return { rolled: slide.rolled, done, roll, commit: slide.commit };
 }
 
 /** A gain or loss as a spot from 0 to 1 within its color. */
@@ -678,11 +704,19 @@ function MeetingQuestion({ run, id, onClose }: ViewProps): JSX.Element | null {
   useRun(run);
   const [start] = useState(() => run.meetingView(id));
   const live = run.meetingView(id);
+  const slide = useRolled();
   if (start?.step.kind !== "prompt" || live?.step.kind !== "prompt") return null;
   const { prompt } = start.step;
   const { odds, result } = live.step;
   const pick = (choiceId: string): void => {
-    if (!run.answerMeetingPrompt(id, choiceId)) onClose();
+    const rolled = run.rollMeetingPrompt(id, choiceId);
+    if (!rolled) {
+      onClose();
+      return;
+    }
+    slide.roll(choiceId, reputationStop(rolled), () => {
+      if (!run.answerMeetingPrompt(id, choiceId)) onClose();
+    });
   };
   return (
     <Frame
@@ -690,7 +724,7 @@ function MeetingQuestion({ run, id, onClose }: ViewProps): JSX.Element | null {
       theme="task"
       onClose={result ? onClose : undefined}
       onAbandon={
-        result
+        slide.rolled
           ? undefined
           : () => {
               run.abandonMeetingPrompt(id);
@@ -701,27 +735,22 @@ function MeetingQuestion({ run, id, onClose }: ViewProps): JSX.Element | null {
       <Asked
         question={prompt.question}
         seconds={promptSeconds(prompt)}
-        answered={result !== undefined}
+        answered={slide.rolled !== undefined}
         onPick={pick}
         onTimeUp={() => {
           const ids = prompt.choices.map((c) => c.id);
           pick(run.timeoutChoice(`meeting:${id}:${prompt.id}`, ids) ?? "");
         }}
-        choices={reputationChoices(
-          prompt,
-          odds,
-          result && { id: result.choiceId, won: result.won },
-        )}
+        choices={reputationChoices(prompt, odds, slide, result?.won)}
       >
         {result ? (
           <>
             <p class="ww-line" data-testid="prompt-result">
-              {result.won ? "Paid off" : "Backfired"}: Reputation {signed(result.delta)} (
-              {result.percent}% chance)
+              {result.won ? "Paid off" : "Backfired"}: Reputation {signed(result.delta)}
             </p>
             <Continue onClick={onClose} />
           </>
-        ) : (
+        ) : slide.rolled ? null : (
           <>
             <InsightHint prompt={prompt} />
             <HintButton

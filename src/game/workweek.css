@@ -669,50 +669,6 @@
   background: var(--color-surface-sunken);
 }
 
-/* Work talk odds (SCR-640): gain on the left, loss on the right, one bar split by chance. */
-.ww-odds {
-  display: flex;
-  align-items: center;
-  gap: 0.4em;
-  max-width: 22rem;
-  margin-top: 0.3em;
-  padding: 0.15em 0.4em;
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  font-size: 0.85em;
-}
-.ww-odds__amt {
-  flex: none;
-  min-width: 3.3em;
-  white-space: nowrap;
-}
-.ww-odds__win {
-  color: var(--color-ok);
-}
-.ww-odds__lose {
-  color: var(--color-danger);
-  text-align: right;
-}
-.ww-odds__bar {
-  display: flex;
-  flex: 1;
-  height: 1.35em;
-  overflow: hidden;
-  border-radius: 999px;
-  color: #fff;
-  font-weight: 700;
-  line-height: 1.35em;
-  text-align: center;
-  white-space: nowrap;
-}
-.ww-odds__chance--win {
-  background: #1f7a3d;
-}
-/* Stripes, so the loss part does not rely on color. */
-.ww-odds__chance--lose {
-  flex: 1;
-  background: repeating-linear-gradient(135deg, #b3261e 0 4px, #8c1a14 4px 8px);
-}
 .ww-objectives__rule {
   margin: var(--space-3) 0;
   border: 0;
@@ -1135,11 +1091,12 @@
 
 /* A social answer's odds in the four colors, and the slider over the picked one (SCR-1830):
    always on a line of their own under the answer, with its gain or loss beside them. */
-.computer__button.ww-choice:has(.ww-strip) {
+.computer__button.ww-choice:has(.ww-strip, .ww-odds) {
   flex-direction: column;
   align-items: stretch;
 }
-.ww-stakes {
+.ww-stakes,
+.ww-odds {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -1169,6 +1126,30 @@
   border: 1px solid #fff;
   border-radius: 3px;
   background: #111;
+}
+
+/* A reputation answer's bar, as wide as the chances, between its gain and its loss (SCR-2240). */
+.ww-odds {
+  border-radius: 999px;
+}
+/* A picked answer turns green or red, which the numbers and bar must stand out from. */
+.ww-choice.is-right .ww-odds,
+.ww-choice.is-wrong .ww-odds {
+  padding: 0.15em 0.5em;
+  background: var(--color-surface);
+}
+.ww-odds > .ww-stake--gain {
+  text-align: left;
+}
+.ww-odds__track {
+  position: relative;
+  flex: 1;
+}
+.ww-odds__chance--win {
+  background: #1f7a3d;
+}
+.ww-odds__chance--lose {
+  background: #b3261e;
 }
 
 /* What a social answer puts at stake (SCR-1940), on the button and in the result. */

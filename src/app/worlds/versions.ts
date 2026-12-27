@@ -16,7 +16,7 @@ const UPGRADE_HINTS: Readonly<Record<string, string>> = {
   "9to5-scenarios":
     'Version 3 keeps the characters in their own file: open Characters in the Manifest and press "Move the characters to their own file". ',
   "9to5-blueprint":
-    'Version 3 gives every floor and space a "label" and an optional "description" in place of "name", and the file a "simplename": set "version" to 3. ',
+    'For a world of yours, press "Upgrade a copy" at the top of the World Editor; the original is not changed. Version 3 gives every floor and space a "label" and an optional "description" in place of "name", and the file a "simplename": set "version" to 3. ',
 };
 
 const FIX = "Fix it by hand, or give it to an AI with the zip from its Create from AI tab.";

@@ -206,7 +206,7 @@ function SubBody(
   return (
     <>
       {sub === "preview" && models ? (
-        <AssetsTab assets={models.files} />
+        <AssetsTab assets={models.files} bank={text} />
       ) : sub === "visual" && format === PEOPLE_BANK ? (
         <PeopleViewer key={current} {...props} file={current} />
       ) : sub === "visual" ? (

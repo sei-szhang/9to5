@@ -30,7 +30,9 @@ A **world** is one folder. It holds:
 - `<folder>.world`: the package (format `9to5-world` version 3): metadata and the path of every file of the
   world, including `cfg/scenarios.json`. Every world has one; `docs/spec/04-world-format.md` describes it.
 - The blueprint (`9to5-blueprint`) in `bp/blueprint.json`. A folder with only the `.world` and a blueprint is playable.
-- `lib/`: the banks and `lib/assets/*.glb`, shared by every scenario.
+- `lib/`: the banks, shared by every scenario, and the world's own models (`lib/assets/*.glb`) and songs
+  (`lib/audio/`). Everyday furniture and sounds come from the game's base library and are not copied
+  into a world (`src/game/props/`, `src/game/sound/builtin/`).
 - `cfg/`: the Manifest, each scenario's elements (setup v3, furnishing layout, player schedule, rules, finishes).
 
 The Play screen and the World Inspector show which of these elements each world has (this is

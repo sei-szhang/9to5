@@ -177,6 +177,8 @@ export function prettyName(id: string): string {
     .join(" ");
 }
 
+const PUZZLE_FORMAT = "9to5-puzzle-bank";
+
 type LibKey =
   | "furnishingBank"
   | "decorationBank"
@@ -299,7 +301,9 @@ function countGroup(
     if (format === CHARACTERS_FORMAT && pkg.charactersFile === undefined)
       return pkg.characters.length > 0;
     const named = filesOfFormat(pkg, format);
-    return named.length > 0 && named.every((n) => files.has(n));
+    // Minigame levels are built in, so a world with none of its own lacks nothing (SCR-2200).
+    if (named.length === 0) return format === PUZZLE_FORMAT;
+    return named.every((n) => files.has(n));
   };
   const missing = formats.filter((f) => !has(f.format)).map((f) => f.label);
   return { have: formats.length - missing.length, total: formats.length, missing };
@@ -485,7 +489,10 @@ function blankFiles(
   const found = new Set([...docs.values()].map(formatOf));
   return new Map(
     Object.entries(SLOTS)
-      .filter(([format, slot]) => !found.has(format) && !names.has(slot.path))
+      // The built-in minigame levels stand in for a puzzle bank, so no empty one is offered.
+      .filter(
+        ([format, slot]) => format !== PUZZLE_FORMAT && !found.has(format) && !names.has(slot.path),
+      )
       .filter(([format]) => !pkg || filesOfFormat(pkg, format).length === 0)
       .map(([format, slot]) => [slot.path, format]),
   );

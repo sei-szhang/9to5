@@ -211,6 +211,8 @@ export interface FurnishingDefinition {
   readonly solid: boolean;
   readonly color?: string;
   readonly modelKey?: string;
+  /** A color mixed into every color of a base library model (SCR-2200). */
+  readonly tint?: string;
   readonly assetPath?: string;
   readonly interactionOffsetM?: Pt;
 }

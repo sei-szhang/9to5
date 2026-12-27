@@ -238,7 +238,8 @@
     0,
     0.8600000000000001
    ],
-   "assetPath": "assets/cabinet.glb"
+   "modelKey": "base-wall-cabinet",
+   "tint": "#3f4a45"
   },
   {
    "id": "bookcase",
@@ -253,7 +254,8 @@
     0,
     0.74
    ],
-   "assetPath": "assets/bookcase.glb"
+   "modelKey": "base-bookcase",
+   "tint": "#3f4a45"
   },
   {
    "id": "crates",
@@ -268,7 +270,8 @@
     0,
     0.9750000000000001
    ],
-   "assetPath": "assets/crates.glb"
+   "modelKey": "base-crates",
+   "tint": "#3f4a45"
   },
   {
    "id": "desk",
@@ -283,7 +286,8 @@
     0,
     0.9500000000000001
    ],
-   "assetPath": "assets/desk.glb"
+   "modelKey": "base-desk",
+   "tint": "#3f4a45"
   },
   {
    "id": "table",
@@ -298,7 +302,8 @@
     0,
     1.1
    ],
-   "assetPath": "assets/table.glb"
+   "modelKey": "base-conference-table",
+   "tint": "#3f4a45"
   },
   {
    "id": "chair",
@@ -309,7 +314,8 @@
     0.54
    ],
    "solid": false,
-   "assetPath": "assets/chair.glb"
+   "modelKey": "base-chair",
+   "tint": "#3f4a45"
   },
   {
    "id": "sofa",
@@ -324,7 +330,8 @@
     0,
     0.98
    ],
-   "assetPath": "assets/sofa.glb"
+   "modelKey": "base-sofa",
+   "tint": "#3f4a45"
   },
   {
    "id": "bench",
@@ -339,7 +346,8 @@
     0,
     0.8250000000000001
    ],
-   "assetPath": "assets/bench.glb"
+   "modelKey": "base-bench",
+   "tint": "#3f4a45"
   },
   {
    "id": "plant",

@@ -330,6 +330,12 @@ world carries no file: `game-sudoku` (both sizes), `game-inbox-sort`, `game-cabl
 (`tools/make-game-props.mjs`, `src/game/props/`). Any furnishing may hold a game, with or without
 one of these models.
 
+Everyday furniture comes from the **base library** the same way (SCR-2200): `"modelKey":
+"base-<name>"` shows `src/game/props/base/<name>.glb` (the names are in the furnishing bank's
+schema). An optional `tint` (`#rrggbb`) is mixed half and half into the model's colors, so the same
+desk suits different worlds. A world keeps GLB files of its own in `lib/assets/` only for what the
+base library does not have.
+
 ### Collectibles
 
 A scenario's `config.collectibles` names a `9to5-collectibles` file: `sets` (`id`, `name`, `items`).

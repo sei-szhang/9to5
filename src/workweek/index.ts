@@ -43,6 +43,7 @@ export * from "./minigames";
 export * from "./time";
 export { type Ending } from "./endings";
 export { glbProblem, MAX_GLB_BYTES, glbVariants } from "./glb";
+export { BASE_MODELS } from "./base-models";
 export * from "./images";
 export * from "./audio";
 export { basePp } from "./run/tasks";

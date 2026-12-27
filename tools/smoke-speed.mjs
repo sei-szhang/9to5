@@ -47,7 +47,7 @@ export async function smokeSpeed(browser, pageUrl, errors, timeout) {
   page.on("pageerror", (e) => errors.push(`speed: pageerror: ${e.message}`));
   try {
     await page.goto(`${pageUrl}#/play`);
-    await page.getByRole("button", { name: "Test", exact: true }).click();
+    await page.getByRole("button", { name: "Tutorial", exact: true }).click();
     const row = page.locator("tr", { hasText: "Full World Test" }).first();
     await row.getByRole("link", { name: "Play" }).click();
     const picker = page.getByRole("dialog", { name: "Full World Test" });

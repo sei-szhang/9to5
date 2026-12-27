@@ -35,7 +35,8 @@
             "enum": [
               "easy",
               "medium",
-              "hard"
+              "hard",
+              "extreme"
             ]
           },
           "tiles": {

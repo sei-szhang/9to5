@@ -20,7 +20,7 @@ interacting, **XL** several L pieces.
 | ---- | ------------------------------------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------ |
 | 1    | **Map view:** furniture, NPCs, collectibles and pictures on the floor plan, problems in red | M      | Hand-typed coordinates become visible. Every later map editor builds on it.    |
 | 2    | **Week view:** emails, meetings, offers and NPC days on a Monday to Friday grid             | M      | The hardest thing to check in JSON, since it spans four files.                 |
-| 3    | **Drag and drop on the map** for Furnishings, then NPCs and Collectibles                    | L      | The biggest saving: a themed world has a couple of hundred placements.         |
+| 3    | **Drag and drop on the map** for Furnishings, then NPCs and Collectibles                    | L      | The biggest saving: a story world has a couple of hundred placements.          |
 | 4    | **Quick wins:** Finishes and Decor swatches, Access timeline, Trivia and Social cards       | S each | Cheap, and can fill gaps between bigger steps.                                 |
 | 5    | **Story views:** task chains and dialogue                                                   | M to L | Finds dead ends and missing lines.                                             |
 | 6    | **3D furnishing editor**                                                                    | XL     | The best showcase. It reuses the editing rules of step 3, so those come first. |

@@ -1,3 +1,4 @@
+import { APP_NAMES } from "../workweek";
 import { SOCIAL_AXES, SOCIAL_AXIS_INFO, type WorkWeekRun } from "../workweek";
 
 /** Days in the run: Monday to Friday (docs/spec/05-gameplay.md). */
@@ -157,7 +158,7 @@ export function scorecardRows(
     const attempts = [...run.attempts.values()];
     const dayOf = (weekMinute: number): number => Math.floor(weekMinute / 1440);
     rows.push(
-      row("ep", "EP earned", (d) => earned(d, "ep"), { highlight: true }),
+      ...(run.earnsEp ? [row("ep", "EP earned", (d) => earned(d, "ep"), { highlight: true })] : []),
       row("pp", "PP earned", (d) => earned(d, "pp"), { highlight: true }),
       row(
         "completed",
@@ -170,7 +171,13 @@ export function scorecardRows(
         "Tasks accepted",
         (d) => attempts.filter((a) => dayOf(a.acceptedAt) === d).length,
       ),
-      row("mail", "Emails received", (d) => run.inbox.filter((m) => m.day === d).length),
+      row(
+        "mail",
+        run.words.apps.inbox === APP_NAMES.inbox
+          ? "Emails received"
+          : `${run.words.apps.inbox} received`,
+        (d) => run.inbox.filter((m) => m.day === d).length,
+      ),
       row("people", "People talked to", (d) => stats.of(d).people.length),
     );
   }
@@ -178,7 +185,11 @@ export function scorecardRows(
     row("distance", "Distance walked", (d) => Math.round(stats.of(d).distanceM), { unit: "m" }),
     row("rooms", "Rooms visited", (d) => stats.of(d).rooms.length),
     row("floors", "Floor changes", (d) => stats.of(d).floorChanges),
-    row("ai", "AI messages", (d) => stats.of(d).aiMessages),
+    row(
+      "ai",
+      run && run.words.apps.ai !== APP_NAMES.ai ? `${run.words.apps.ai} messages` : "AI messages",
+      (d) => stats.of(d).aiMessages,
+    ),
   );
   if (run) {
     for (const axis of SOCIAL_AXES)
@@ -204,6 +215,8 @@ export function bonusRows(
     readonly ep: number;
     readonly pp: number;
   },
+  /** The run pays EP (SCR-1962). */
+  paysEp = true,
 ): ScoreRow[] {
   const values = Array.from({ length: days }, () => undefined);
   const row = (id: string, label: string, total: number, highlight = false): ScoreRow => ({
@@ -213,11 +226,12 @@ export function bonusRows(
     total,
     highlight,
   });
-  return [
-    row("bonus-reputation", "Reputation bonus (EP and PP)", t.reputation),
+  const rows = [
+    row("bonus-reputation", `Reputation bonus (${paysEp ? "EP and PP" : "PP"})`, t.reputation),
     row("bonus-ending-ep", "Ending bonus EP", t.endingEp),
     row("bonus-ending-pp", "Ending bonus PP", t.endingPp),
     row("final-ep", "Final EP", t.ep, true),
     row("final-pp", "Final PP", t.pp, true),
   ];
+  return paysEp ? rows : rows.filter((r) => !r.id.endsWith("-ep"));
 }

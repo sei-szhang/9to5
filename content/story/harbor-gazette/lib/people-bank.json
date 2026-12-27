@@ -1,0 +1,221 @@
+{
+ "format": "9to5-people-bank",
+ "version": 1,
+ "simplename": "People",
+ "id": "harbor-gazette-people-bank",
+ "personalities": [
+  {
+   "id": "captain",
+   "label": "Captain",
+   "capitals": [
+    "power",
+    "rules"
+   ]
+  },
+  {
+   "id": "expert",
+   "label": "Expert",
+   "capital": "skill"
+  },
+  {
+   "id": "driver",
+   "label": "Driver",
+   "capital": "power"
+  },
+  {
+   "id": "auditor",
+   "label": "Auditor",
+   "capitals": [
+    "skill",
+    "rules"
+   ]
+  },
+  {
+   "id": "keeper",
+   "label": "Keeper",
+   "capital": "rules"
+  },
+  {
+   "id": "host",
+   "label": "Host",
+   "capital": "vibe"
+  },
+  {
+   "id": "strategist",
+   "label": "Strategist",
+   "capitals": [
+    "skill",
+    "power"
+   ]
+  },
+  {
+   "id": "mentor",
+   "label": "Mentor",
+   "capitals": [
+    "skill",
+    "vibe"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "id": "ida",
+   "name": "Ida Kroll",
+   "title": "Editor in chief",
+   "personalityId": "captain",
+   "person": {
+    "height": "medium",
+    "size": "medium",
+    "skinColor": "#e8b68f",
+    "top": "suit",
+    "clothingColor": "#3a3a40",
+    "bottom": "long-skirt",
+    "bottomColor": "#222226",
+    "hair": true,
+    "hairColor": "#8a8a90",
+    "gender": "female",
+    "voice": "game-hello-flat-f"
+   },
+   "manner": "Short sentences, dry wit; wants the truth and wants it by five"
+  },
+  {
+   "id": "osei",
+   "name": "Osei",
+   "title": "Archivist",
+   "personalityId": "expert",
+   "person": {
+    "height": "tall",
+    "size": "small",
+    "skinColor": "#8d5524",
+    "top": "long-shirt",
+    "clothingColor": "#6b5a3a",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": true,
+    "hairColor": "#d8d4cc",
+    "gender": "male",
+    "voice": "game-hello-profound-m"
+   },
+   "manner": "Soft, exact, dates everything; likes a good question more than a good answer"
+  },
+  {
+   "id": "vance",
+   "name": "Vance",
+   "title": "Ad sales",
+   "personalityId": "driver",
+   "person": {
+    "height": "medium",
+    "size": "large",
+    "skinColor": "#f1c9a5",
+    "top": "suit",
+    "clothingColor": "#8a2f2a",
+    "bottom": "pants",
+    "bottomColor": "#3a3a40",
+    "hair": true,
+    "hairColor": "#2f241d",
+    "gender": "male",
+    "voice": "game-hello-cheery-m"
+   },
+   "manner": "Loud, hopeful, sells everything; means well more often than it sounds"
+  },
+  {
+   "id": "mina",
+   "name": "Mina",
+   "title": "Fact checker",
+   "personalityId": "auditor",
+   "person": {
+    "height": "short",
+    "size": "small",
+    "skinColor": "#c68642",
+    "top": "long-shirt",
+    "clothingColor": "#2f4f5f",
+    "bottom": "long-skirt",
+    "bottomColor": "#222226",
+    "hair": true,
+    "hairColor": "#14100e",
+    "gender": "female",
+    "voice": "game-hello-soft-f"
+   },
+   "manner": "Calm and pointed; asks for the second source before the first is done"
+  },
+  {
+   "id": "joe",
+   "name": "Pressman Joe",
+   "title": "Night printer",
+   "personalityId": "keeper",
+   "person": {
+    "height": "tall",
+    "size": "large",
+    "skinColor": "#e0ac69",
+    "top": "t-shirt",
+    "clothingColor": "#3a4a5a",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": false,
+    "gender": "male",
+    "voice": "game-hello-rough-m"
+   },
+   "manner": "Gruff and steady; the run starts on time or it does not start"
+  },
+  {
+   "id": "lil",
+   "name": "Lil",
+   "title": "Newsstand owner",
+   "personalityId": "host",
+   "person": {
+    "height": "short",
+    "size": "large",
+    "skinColor": "#f6dcc5",
+    "top": "dress",
+    "clothingColor": "#4f7f5a",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": true,
+    "hairColor": "#c2591f",
+    "gender": "female",
+    "voice": "game-hello-surprise-f"
+   },
+   "manner": "Warm, chatty, knows every regular; hears things before they happen"
+  },
+  {
+   "id": "harlan",
+   "name": "Harlan",
+   "title": "Publisher",
+   "personalityId": "strategist",
+   "person": {
+    "height": "medium",
+    "size": "large",
+    "skinColor": "#e8b68f",
+    "top": "suit",
+    "clothingColor": "#1f2a3a",
+    "bottom": "pants",
+    "bottomColor": "#1a1a1e",
+    "hair": true,
+    "hairColor": "#c9c4ba",
+    "gender": "male",
+    "voice": "game-hello-profound-m"
+   },
+   "manner": "Courteous, measured, keeps a tally of favors and debts"
+  },
+  {
+   "id": "widow",
+   "name": "The Widow Crane",
+   "title": "A source",
+   "personalityId": "mentor",
+   "person": {
+    "height": "medium",
+    "size": "small",
+    "skinColor": "#f1c9a5",
+    "top": "dress",
+    "clothingColor": "#2a1f2f",
+    "bottom": "long-skirt",
+    "bottomColor": "#2a1f2f",
+    "hair": true,
+    "hairColor": "#e8e4dc",
+    "gender": "female",
+    "voice": "game-hello-soft-f"
+   },
+   "manner": "Slow, teasing, tests you before she trusts you"
+  }
+ ]
+}

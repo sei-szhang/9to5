@@ -780,3 +780,240 @@ Where the design left something open, or did not say:
 found sounds to the list": the AI prompts are built from the full list without saving it, and the
 button adds the clips whose files are in `lib/audio/`. The web build's songs, downloaded when
 needed, count as there when a built-in world is loaded.
+
+## D-1860: the main menu on short windows
+
+So that the floating music player covers none of the menu, the menu closes up when the window is
+688 px high or lower, and at 576 px or lower the player sits in the page under it, as on phones.
+
+## D-1920: choices made building the interaction panel
+
+- The word limit asked for is a speech box about three lines high that scrolls, not a cut.
+- On screens 30rem high or lower, a full-height game hides the strip; Abandon stays in its window.
+- Not built: moving the camera or turning the person toward the player (the panel does not cover
+  them), and a panel for meetings.
+- The pin is not saved; a new run starts unpinned.
+
+## D-1980: A backfired work talk sounds like a miss
+
+A work talk that had Reputation at stake and backfired plays the `minigame-miss` cue in place of
+`points`, though it still pays its EP. Asked by the human.
+
+## D-2010: Copying a world reads and writes its files at once
+
+- A world copied, saved or moved into the connected `content/user/` folder has its files written
+  together instead of one after another, and the folder is read the same way.
+- After a write, only the world written is read again, so the time no longer grows with the number
+  of worlds in the folder.
+- In a browser without a connected folder the copy was already fast (under 0.1 s for a test world).
+  The number of built-in test worlds does not enter into a copy.
+
+## D-2040: "Starting point" is the neutral word
+
+The spec and pages about the game in general (the Help! pages in the main menu's Manual included)
+say "starting point", as the story worlds' design does. It is not the blueprint's "start points".
+In play, the Help! pages use the world's own word. Code keeps its names (`station`, `computer`).
+
+## D-2030: Hard and extreme idle times need no new rule
+
+- Question: the Story worlds design asks for 36 to 43 % idle (hard) and 22 to 29 % (extreme), tasks
+  take no clock time, and no measured world was that low.
+- Probe (2026-12-27, average player, 12 weeks each): Topple & Co. Ep. 1 with two to four extra
+  meetings a day. A meeting's own length is busy time, so the existing schedule settings are enough.
+
+| Extra meetings a day | Objectives                            | Idle | Every day passed           |
+| -------------------- | ------------------------------------- | ---- | -------------------------- |
+| 4 × 90 min           | as authored, all work taken (`--all`) | 21 % | 100 %                      |
+| 2 × 60 min           | PP 35 and Reputation 45 a day         | 39 % | not the point of the probe |
+| 2 × 60 min           | PP 80 and Reputation 45 a day         | 31 % | not the point of the probe |
+| 3 × 60 min           | PP 60 and Reputation 45 a day         | 29 % | not the point of the probe |
+| 3 × 60 min           | PP 80 and Reputation 45 a day         | 20 % | not the point of the probe |
+
+- Decision: no rule change. A hard or extreme world fills its days with long meetings (60 to 105 game
+  minutes), a large building and goals that need most of the work. Meetings clicked through take
+  little real time, so each world still needs a person's playtest.
+
+## D-2031: Eight story worlds need no speed or size work, and reuse built-in music
+
+- Probe (2026-12-27): seven copies of Topple & Co. without their own music beside it, about 1.8 MB
+  each.
+- The single file grew from 29 MB to 45 MB, of a 100 MB budget. The page opened in 1.4 s, the Play
+  list with eight story worlds in 0.5 s and the World Inspector list in 0.3 s, with no GPU.
+- A floor of 50 × 36 m with six 32-sided rings builds in under 30 ms.
+- Decision: nothing to speed up. A story world names built-in music (`game-…` clips) in its sound
+  layout and ships no audio files: a world with its own two songs is 4 MB larger.
+
+## D-2060: Where Ep. 3 of Topple & Co. differs from its plan
+
+- Gus and Sol walk, and a walking NPC cannot be bound as a task's target. They offer deliveries
+  instead of being talked to. Raise a Toast is a talk with Nell.
+- The present vote has a third answer (her first stitch), because a prompt needs three.
+- The terrace opens at 1:00 PM on Friday, two hours before the send-off.
+- Ep. 2's Friday no longer requires the two steps on stage (they still pay PP): with them, a careless
+  player passed the week 55 % of the time, under the 60 % Easy asks for. Without them it is 66 %.
+
+## D-2070: Two Names on the Door's goals and meetings are tuned from the design's starting values
+
+- Question: with the design's PP, Reputation and social goals and hour-long meetings, weeks were
+  too idle and nearly nobody failed a day.
+- Decision: raise the daily goals and lengthen meetings (75 to 105 minutes on medium, 120 on hard),
+  as the design allows ("the goals are starting values"). The measured numbers are in the design.
+
+## D-2071: Where Two Names on the Door differs from its design
+
+- The drafting table stands in the Library, the one room that belongs to neither side.
+- In the first week the Commons opens with the first task, and the Model Shop at noon on Monday,
+  not Tuesday, because Monday has an errand for its model maker.
+- "Phone the jury" and "Water the plant" arrive by mail, since the person named is the one to talk to.
+- Thursday's choice in the third week has a third answer, leaving it unnamed, because a meeting
+  question needs three.
+
+## D-2072: The hard week needs perks for 100 % Completion through late errands
+
+- Tasks take no game time, so more work alone always fits. What does not fit is a long errand that
+  arrives just before 17:00. One Year On has one a day: mail at 16:38, 20 PP, a fetch and delivery
+  of 66 m or more, needed by no objective. No rule changed.
+- The difficulty tool's player who takes up all work now keeps teleports ready for offers that
+  arrive after 16:00, as a person who knows the week would.
+- Week one's Reputation targets are 2 lower and its Vibe targets 1 lower, so careless players pass
+  it more than 20 % of the time.
+
+## D-2080: What The Little Museum changes from its design
+
+- Ep. 2 and Ep. 3 have a two hour sit-down on Monday, Tuesday, Wednesday and Friday, and longer
+  Thursday meetings. With the one meeting a week of the design, a medium week was about 82 % idle
+  (target 50 to 57): in a 34 m building the walks are short and tasks take no game time. The goals
+  were raised to match.
+- In Ep. 1 the clock room opens on Monday, not Tuesday: the sea gallery and Gilly, who offers a
+  Monday task, lie behind it.
+- "Return it" in Ep. 3 returns the whale's own label, and the family box of The Founder path is
+  collected from crate A.
+
+## D-2090: The Millwheel Bakery's building differs from its table where the stair needed it
+
+- Question: the design puts the stair in the north of the ground floor and at the middle of the round
+  floors, and asks that it sit at the same place on every floor.
+- Decision: the round floors are centred over the round mill base, the stair stop is a little off
+  their axis, the landing has a radius of 3 m and five straight sides (each long enough for a door),
+  the shop wraps round the ground floor's stairwell, and a spiral stair model stands on the upper
+  floors.
+
+## D-2091: The Millwheel Bakery's medium week asks for more points and the easy ones open a room early
+
+- Question: with the design's goals nobody failed a day of Three Weddings, and Lark offers a task on
+  Monday in a room the design opens on Tuesday.
+- Decision: Three Weddings asks for 46 PP a day, Reputation 43 then 45 or vibe 8, with a 54 PP bonus
+  (the goals were starting values). The icing room opens at 11:00 on Monday. Medium's idle target is
+  not met: the design has no meetings, and only meetings and long walks take clock time.
+
+## D-2092: Three Weddings has a meeting a day
+
+- Question: without meetings the medium week was idle 79 % for an average player, against 50 to 57 %
+  (D-2091).
+- Decision: one meeting each day, 90 to 105 minutes, and PP goals of 56 with a bonus at 64. Idle is
+  51 % and an average player passes 89 % of weeks, a careless one 24 %.
+
+## D-2100: Capeside's building and the builder
+
+- The builder's `blueprint` hook (from the Millwheel Bakery) carries the five floors, the round
+  lounge, the stair and the lift: `tools/worlds/capeside/geometry.mjs`.
+- One small kit change: a room with no door of its own may name an `entrance`, the room whose door
+  leads into it, so that a meeting can be held in an open hub.
+- The round floor is centered so that its lift stacks over the lift of the other floors (a lift's
+  stops must align); its stairs sit inside the ring.
+
+## D-2101: Capeside's tuning
+
+- Couriers arrive at 16:46, later than Two Names' 16:38: with a lift the ways are short. Each takes
+  more than the time left even when run, and the test walks it, stairs and lift included.
+- Meeting length set the idle time, the goals the pass rates.
+
+## D-2110: Bitmap Basement's plan differs from the design table
+
+- The stair room is 6 m wide, not 15: the stairs fill a stair room. The manual room takes the space.
+- The basement door to the stairs opens from the south tunnel, which makes the tunnels a loop.
+- The spur to the arcade is a lobby, so that the game does not enlarge the plan.
+
+## D-2111: Bitmap Basement's goals are raised from the design's starting values
+
+PP and Reputation goals are higher, and the Extreme week asks for less skill than planned. The
+design file holds the final goals and the measured idle time and pass rates.
+
+## D-2112: One late delivery a day makes 100 % Completion need perks
+
+Every day has an optional task mailed at 16:38, worth 20 PP, that is too far to run. The recipe is
+the same as Two Names on the Door's.
+
+## D-2113: Bitmap Basement is retuned into its idle and pass targets
+
+- Bonus PP is lower in the first and third weeks, which leaves more idle time; some Reputation and
+  social goals are higher, which keeps the pass rates in range. This replaces the numbers behind
+  D-2111.
+- Hints cool down for the standard 4 hours in all three weeks, the same at every difficulty (human
+  feedback), so the scenarios no longer set it.
+
+## D-2120: What The Harbor Gazette changes from its design
+
+- The Hint cooldown is 4 game hours in all three weeks, not 6 or 8 (human, 2026-12-27: the same
+  everywhere).
+- Days without a meeting left the weeks far too idle, so every day has one, 105 minutes in the hard
+  week and 150 in the extreme ones.
+- Each day has a five o'clock errand (16:38, 20 PP, too far to run), so that 100 % Completion needs
+  perks.
+- Social goals in all weeks can be skipped one at a time (a `pick`), also in the extreme ones: what a
+  social answer pays is drawn by chance, and requiring both would make some runs unwinnable.
+- The copy desk, the starting point, stands in the Mail Desk. The room upstairs called "Copy desk"
+  in the design is the Proof Room. The stair rooms are landings with a short flight drawn in them,
+  because treads filling the room would block the way through it, and there is no lift.
+- The upper floors widen faster from the tip than a straight wedge, so that their rooms keep their
+  depth.
+- Cal starts with more Reputation, so the extreme weeks ask for none on Monday.
+- The second bonus is the byline, a little more Reputation each day, and the PP bonus pays 2 EP.
+
+## D-2140: One wall builder for story worlds
+
+`tools/worlds/geometry.mjs` builds walls and doors from room polygons for the kit, the Bakery and
+Bitmap Basement, so a room is angled by giving it a `poly` while its `rect` still places its
+furniture. A story world's bonus, chain, odds and tint are fields of the world, read by the kit.
+
+## D-2141: Two Names week 3 and Capeside week 2 retuned
+
+Made 2026-12-27, after SCR-2100.
+
+- Two Names' third week asks 36, 38 and 40 Reputation from Wednesday to Friday (was 37, 40, 43), so an
+  average player passes it about half the time.
+- Capeside's second week has meetings of 175 minutes (was 195), which brings its idle time on target.
+
+## D-2150: One music prompt per scenario, in one page
+
+`docs/prompts/scenario-music.md` holds a prompt for each of the 24 story world scenarios, and the
+world design files link to it instead of holding their own brief. The human asked for wordless
+chants, crescendos and other musical ideas, so only sung or spoken words stay ruled out.
+
+Each world also has a prompt for one track that fits all its scenarios, because the human found a
+distinct song per scenario hard to generate.
+
+The game needed no change: `cfg/sounds.json` already takes music per scenario (`scenarios`, as
+Topple & Co. uses). The world builder now passes `music.scenarios` through, so a built world can
+name its new tracks in its `world.mjs`.
+
+## D-2160: Skyport Nine stair rooms and passages
+
+Stair rooms and bent passages are typed `lobby`: a `stair` room lays treads over the connector, and a diagonal `corridor` makes the game enlarge the plan. Social goals are set from the lowest values over 25 seeds, below the design table.
+
+## D-2180: World songs are written as code
+
+- `tools/music/songs/<world>.mjs` holds each song: the picked sample clip as its opening, then more
+  sections after the shape in the world's music prompt, about 90 seconds, wrapping round as a loop.
+  The instruments moved from `tools/make-music.mjs` to `tools/music/synth.mjs`, shared with it.
+- `node tools/make-world-music.mjs` writes 80 kbps MP3s at -18 LUFS into each world's `lib/audio/`.
+- They are world clips, not built-in ones, so the main menu's track list does not change.
+
+## D-2190: How the editor's audio player steps through sounds
+
+- Date: 2026-12-27.
+- Music goes on to the next track of the list shown; an effect or a greeting plays once, so that
+  one press does not play sixty sounds.
+- Repeat, shuffle and volume belong to the editor's player and are not saved in Settings, so
+  listening there does not change how the menus sound.
+- The position slider and volume are native range inputs, which work with a keyboard and by touch.

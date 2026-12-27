@@ -19,7 +19,14 @@
           "promptId": "r-relaunch-vote",
           "choiceId": "party"
         }
-      ]
+      ],
+      "farewell": {
+        "personId": "otto",
+        "lines": [
+          "I held a boot for a five year old today. Steadiest hands I have had on the bench.",
+          "She sewed it tighter than we did. Do not tell the testing room. Good night, {first}."
+        ]
+      }
     },
     {
       "id": "with-a-pocket",
@@ -36,7 +43,14 @@
           "promptId": "r-relaunch-vote",
           "choiceId": "pocket"
         }
-      ]
+      ],
+      "farewell": {
+        "personId": "otto",
+        "lines": [
+          "Three shops asked how the flap is sewn. I told them. It takes a while, and they listened.",
+          "A thing that can be opened can be mended. That is good work, {first}. Go home."
+        ]
+      }
     },
     {
       "id": "we-come-round",
@@ -53,7 +67,14 @@
           "promptId": "r-relaunch-vote",
           "choiceId": "promise"
         }
-      ]
+      ],
+      "farewell": {
+        "personId": "gus",
+        "lines": [
+          "I have the new Friday round right here, {first}. Twelve doors, and I have timed every one.",
+          "Printed on the lid, so now we have to mean it. I do not mind. I like a promise with a timetable."
+        ]
+      }
     },
     {
       "id": "winifred-again",
@@ -63,7 +84,14 @@
       "title": "Winifred’s way, once more",
       "text": "You were not there when it was settled, so Winifred wrote to every parent by hand. She says it took her back to 1962.",
       "epMultiplier": 1.2,
-      "ppMultiplier": 1.2
+      "ppMultiplier": 1.2,
+      "farewell": {
+        "personId": "winifred",
+        "lines": [
+          "My wrist is cross with me. All those letters, and each one needed its own beginning.",
+          "You were not there, and that is all right. I left you the last envelope. Lick it for me, would you?"
+        ]
+      }
     },
     {
       "id": "gets-up",
@@ -80,7 +108,15 @@
         }
       ],
       "epMultiplier": 1,
-      "ppMultiplier": 1.2
+      "ppMultiplier": 1.2,
+      "farewell": {
+        "personId": "winifred",
+        "lines": [
+          "Midnight, dear, and you were still threading needles. Nobody asked you to stay that late.",
+          "Two thousand penguins fell over, and two thousand got up. I have waited since 1962 to hear a room cheer like that.",
+          "Off home with you, {first}. Take your button finger with you."
+        ]
+      }
     },
     {
       "id": "one-button",
@@ -97,7 +133,14 @@
         }
       ],
       "epMultiplier": 1.1,
-      "ppMultiplier": 1.1
+      "ppMultiplier": 1.1,
+      "farewell": {
+        "personId": "rosa",
+        "lines": [
+          "{first}, the letters have started. One child says she is a doctor now, because she sewed him herself.",
+          "We sold a toy and somehow sent out four thousand little jobs. I am keeping every letter. Thank you."
+        ]
+      }
     },
     {
       "id": "honest-penguin",
@@ -114,7 +157,14 @@
         }
       ],
       "epMultiplier": 1.2,
-      "ppMultiplier": 1
+      "ppMultiplier": 1,
+      "farewell": {
+        "personId": "rosa",
+        "lines": [
+          "Before you go: three hundred letters, {first}, and I have answered every one by hand.",
+          "People do not mind that we got it wrong. They mind being told we did not. You helped us tell them."
+        ]
+      }
     },
     {
       "id": "winifred-decides",
@@ -124,7 +174,103 @@
       "title": "Winifred’s way",
       "text": "You were not in the room when it was decided, so Winifred did it alone, with a needle, a lamp and one button at a time. She says she enjoyed it. She has done it before.",
       "epMultiplier": 1,
-      "ppMultiplier": 1
+      "ppMultiplier": 1,
+      "farewell": {
+        "personId": "winifred",
+        "lines": [
+          "You missed all the arguing, dear. Very sensible. So I took my needle and got on with it.",
+          "Next time come and sit by me. I like company when I sew, though I shall deny it."
+        ]
+      }
+    },
+    {
+      "id": "book-of-falls",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "title": "The Book of Falls",
+      "text": "She read it from the back, where the newest wobbles are. At 1962 she stopped, borrowed a handkerchief from Gus and said the glue was excellent.",
+      "epMultiplier": 1.2,
+      "ppMultiplier": 1,
+      "when": [
+        {
+          "kind": "choice",
+          "promptId": "s-present-vote",
+          "choiceId": "book"
+        }
+      ],
+      "farewell": {
+        "personId": "winifred",
+        "lines": [
+          "You put the newest wobbles at the back, where an old woman starts reading. That was not an accident.",
+          "Sixty years, and I had forgotten half of them. Thank you for remembering for me, {first}."
+        ]
+      }
+    },
+    {
+      "id": "terrace-parade",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "title": "A Parade on the Terrace",
+      "text": "Twelve penguins crossed the terrace in a row. Four fell. All four got up, and Winifred applauded each one by name.",
+      "epMultiplier": 1,
+      "ppMultiplier": 1.2,
+      "when": [
+        {
+          "kind": "choice",
+          "promptId": "s-present-vote",
+          "choiceId": "parade"
+        }
+      ],
+      "farewell": {
+        "personId": "winifred",
+        "lines": [
+          "Four fell. Did you see their little boots going? I have never been so proud of a failure.",
+          "Come and visit, dear. Bring one that falls badly, and we will argue about why."
+        ]
+      }
+    },
+    {
+      "id": "framed-stitch",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "title": "One Stitch, Framed",
+      "text": "She looked at the square of felt for a long while. Then she told the whole terrace who had held her hand to make it, which nobody had ever heard.",
+      "epMultiplier": 1.1,
+      "ppMultiplier": 1.1,
+      "when": [
+        {
+          "kind": "choice",
+          "promptId": "s-present-vote",
+          "choiceId": "stitch"
+        }
+      ],
+      "farewell": {
+        "personId": "winifred",
+        "lines": [
+          "I had not told a soul whose hand held mine. It seems a square of felt can get it out of me.",
+          "You chose something very small. The small ones are the hardest to choose. Goodbye for now, {first}."
+        ]
+      }
+    },
+    {
+      "id": "she-knew",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "title": "She Knew All Along",
+      "text": "You missed the choosing, so Winifred unwrapped a tin of ginger biscuits and said it was exactly what she had guessed. She had guessed on Monday.",
+      "epMultiplier": 1,
+      "ppMultiplier": 1,
+      "farewell": {
+        "personId": "winifred",
+        "lines": [
+          "Have a ginger biscuit. Yes, I knew. Nell cannot whisper and Marcus cannot try.",
+          "I let you all carry on because you were enjoying yourselves. So was I, dear."
+        ]
+      }
     }
   ],
   "lines": [
@@ -367,6 +513,117 @@
         "return-to-sender"
       ],
       "text": "Ada wrote again. “He fell down. He got up. I did not help.”"
+    },
+    {
+      "id": "with-memory-book",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "text": "The last page of the book is blank. Dot says that one is for next week.",
+      "when": [
+        {
+          "kind": "epic",
+          "epicId": "s-memory-book"
+        }
+      ]
+    },
+    {
+      "id": "with-big-cake",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "text": "Bea’s cake fed forty and one dog. There were no slices left to count.",
+      "when": [
+        {
+          "kind": "epic",
+          "epicId": "s-big-cake"
+        }
+      ]
+    },
+    {
+      "id": "with-toy-parade",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "text": "Otto wound every penguin twice, and did not make a speech. Then he made a short one.",
+      "when": [
+        {
+          "kind": "epic",
+          "epicId": "s-toy-parade"
+        }
+      ]
+    },
+    {
+      "id": "with-old-friends",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "text": "A man with a wooden duck from 1968 came. The duck still quacks, a little.",
+      "when": [
+        {
+          "kind": "epic",
+          "epicId": "s-old-friends"
+        }
+      ]
+    },
+    {
+      "id": "with-secret-signals",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "text": "Nell said “marmalade” all afternoon, long after there was any need.",
+      "when": [
+        {
+          "kind": "epic",
+          "epicId": "s-secret-signals"
+        }
+      ]
+    },
+    {
+      "id": "with-the-speech",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "text": "Marcus spoke for two minutes. It is the shortest thing he has ever sold.",
+      "when": [
+        {
+          "kind": "epic",
+          "epicId": "s-the-speech"
+        }
+      ]
+    },
+    {
+      "id": "offer",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "text": "“Somebody has to plan the next one,” says Winifred, and gives you her own pencil.",
+      "when": [
+        {
+          "kind": "reputation",
+          "min": 65
+        }
+      ]
+    },
+    {
+      "id": "open-door",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "text": "Nell has kept your name on the desk calendar, in ink.",
+      "when": [
+        {
+          "kind": "reputation",
+          "max": 64
+        }
+      ]
+    },
+    {
+      "id": "last-line",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "text": "On her way out she knocked over the first Wobbert, on purpose, to watch him get up."
     }
   ]
 }

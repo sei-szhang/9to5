@@ -1,0 +1,13 @@
+{
+  "format": "9to5-image-bank",
+  "version": 1,
+  "simplename": "Images",
+  "id": "tutorial-minigames-images",
+  "images": [
+    {
+      "id": "company-logo",
+      "label": "Company logo",
+      "file": "images/company-logo.svg"
+    }
+  ]
+}

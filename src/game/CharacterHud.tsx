@@ -6,6 +6,7 @@ import type { PlayerCard } from "./CharacterSheet";
 import { MailIcon } from "./MailIcon";
 import { RobotIcon } from "./RobotIcon";
 import { playerMood } from "./mood";
+import { gainsWords } from "./words";
 import { SocialBars } from "./SocialBars";
 import { StatBar } from "./StatBar";
 
@@ -75,11 +76,13 @@ export function CharacterHud(props: {
           <div class="characterhud__main">
             <p class="characterhud__pts">
               {run.gainsOff ? (
-                <RobotIcon label="Auto play used: EP and PP are not recorded" />
+                <RobotIcon label={`Auto play used: ${gainsWords(run)} are not recorded`} />
               ) : null}
-              <span>
-                EP <strong data-testid="hud-ep">{String(run.ep)}</strong>
-              </span>
+              {run.earnsEp ? (
+                <span>
+                  EP <strong data-testid="hud-ep">{String(run.ep)}</strong>
+                </span>
+              ) : null}
               <span>
                 PP <strong data-testid="hud-pp">{String(run.pp)}</strong>
               </span>

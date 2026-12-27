@@ -28,7 +28,7 @@
         0.9
       ],
       "solid": true,
-      "assetPath": "assets/workbench.glb",
+      "modelKey": "base-workbench",
       "interactionOffsetM": [
         0,
         1.05
@@ -58,7 +58,7 @@
         0.7
       ],
       "solid": true,
-      "assetPath": "assets/copier.glb",
+      "modelKey": "base-copier",
       "interactionOffsetM": [
         0,
         0.95
@@ -73,7 +73,7 @@
         1.04
       ],
       "solid": true,
-      "assetPath": "assets/glass-case.glb",
+      "modelKey": "base-glass-case",
       "interactionOffsetM": [
         0,
         1.12
@@ -103,7 +103,7 @@
         0.885
       ],
       "solid": true,
-      "assetPath": "assets/drawing-table.glb",
+      "modelKey": "base-drawing-table",
       "interactionOffsetM": [
         0,
         1.04
@@ -118,7 +118,7 @@
         0.86
       ],
       "solid": true,
-      "assetPath": "assets/sofa.glb",
+      "modelKey": "base-sofa",
       "interactionOffsetM": [
         0,
         1.03
@@ -133,7 +133,7 @@
         0.19
       ],
       "solid": false,
-      "assetPath": "assets/bunting.glb"
+      "modelKey": "base-bunting"
     },
     {
       "id": "play-mat",
@@ -155,7 +155,7 @@
         0.74
       ],
       "solid": true,
-      "assetPath": "assets/reception-desk.glb",
+      "modelKey": "base-reception-desk",
       "interactionOffsetM": [
         0,
         0.97
@@ -170,7 +170,7 @@
         0.5
       ],
       "solid": true,
-      "assetPath": "assets/parcel-shelf.glb",
+      "modelKey": "base-parcel-shelf",
       "interactionOffsetM": [
         0,
         0.85
@@ -185,7 +185,7 @@
         0.7
       ],
       "solid": true,
-      "assetPath": "assets/toy-crates.glb",
+      "modelKey": "base-crates",
       "interactionOffsetM": [
         0,
         0.95
@@ -215,7 +215,7 @@
         0.38
       ],
       "solid": true,
-      "assetPath": "assets/bookcase.glb",
+      "modelKey": "base-bookcase",
       "interactionOffsetM": [
         0,
         0.79
@@ -245,7 +245,7 @@
         0.62
       ],
       "solid": true,
-      "assetPath": "assets/wall-cabinet.glb",
+      "modelKey": "base-wall-cabinet",
       "interactionOffsetM": [
         0,
         0.91
@@ -260,7 +260,7 @@
         0.55
       ],
       "solid": true,
-      "assetPath": "assets/bench.glb",
+      "modelKey": "base-bench",
       "interactionOffsetM": [
         0,
         0.88
@@ -275,7 +275,7 @@
         0.45
       ],
       "solid": true,
-      "assetPath": "assets/planter.glb",
+      "modelKey": "base-planter",
       "interactionOffsetM": [
         0,
         0.82
@@ -290,7 +290,7 @@
         0.8
       ],
       "solid": true,
-      "assetPath": "assets/desk-computer.glb",
+      "modelKey": "base-desk-computer",
       "interactionOffsetM": [
         0,
         1
@@ -305,7 +305,7 @@
         0.54
       ],
       "solid": true,
-      "assetPath": "assets/chair.glb"
+      "modelKey": "base-chair"
     },
     {
       "id": "water-fountain",
@@ -316,7 +316,7 @@
         0.54
       ],
       "solid": true,
-      "assetPath": "assets/water-fountain.glb",
+      "modelKey": "base-water-fountain",
       "interactionOffsetM": [
         0,
         0.9
@@ -331,7 +331,7 @@
         0.76
       ],
       "solid": true,
-      "assetPath": "assets/toilet.glb",
+      "modelKey": "base-toilet",
       "interactionOffsetM": [
         0,
         1
@@ -354,7 +354,7 @@
       "kind": "furniture",
       "solid": true,
       "label": "Desk",
-      "assetPath": "assets/desk.glb",
+      "modelKey": "base-desk",
       "sizeM": [
         1.5,
         0.8
@@ -365,7 +365,7 @@
       "kind": "furniture",
       "solid": true,
       "label": "Refrigerator",
-      "assetPath": "assets/refrigerator.glb",
+      "modelKey": "base-refrigerator",
       "sizeM": [
         0.67,
         0.74
@@ -380,7 +380,7 @@
       "kind": "furniture",
       "solid": true,
       "label": "Conference room table",
-      "assetPath": "assets/conference-table.glb",
+      "modelKey": "base-conference-table",
       "sizeM": [
         2.8,
         1.1

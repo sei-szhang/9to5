@@ -228,10 +228,19 @@ export class Simulation {
     if (motion) motion.vel = [0, 0];
   }
 
-  /** Turns the player's body to `facing` (plan angle), e.g. first-person looking around. */
+  /**
+   * Turns the player's body to `facing` (plan angle), e.g. to whom they talk. It shows at once,
+   * also while time stands still: a turn left out of the snapshots would be seen only after the
+   * dialog had closed (SCR-1957).
+   */
   setPlayerFacing(facing: number): void {
     const t = this.entities.transform.get(this.player);
-    if (t) t.facing = facing;
+    if (!t) return;
+    t.facing = facing;
+    const turned = (list: EntitySnapshot[]): EntitySnapshot[] =>
+      list.map((s) => (s.id === this.player ? { ...s, facing } : s));
+    this.previous = turned(this.previous);
+    this.current = turned(this.current);
   }
 
   /** The room under the player. */

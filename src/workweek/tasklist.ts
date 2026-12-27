@@ -69,6 +69,7 @@ export const DIFFICULTY_COLORS: Readonly<Record<Difficulty, string>> = {
   easy: "#2e7d32",
   medium: "#8a6100",
   hard: "#c62828",
+  extreme: "#6a1b9a",
 };
 
 /** "open" covers active tasks; an expired task counts as abandoned (it was never finished). */
@@ -94,7 +95,12 @@ export function minutesLeft(a: TaskAttempt, now: number): number {
   return Math.max(0, deadlineMinute(a.offer.deadline) - now);
 }
 
-const DIFFICULTY_RANK: Readonly<Record<Difficulty, number>> = { easy: 0, medium: 1, hard: 2 };
+const DIFFICULTY_RANK: Readonly<Record<Difficulty, number>> = {
+  easy: 0,
+  medium: 1,
+  hard: 2,
+  extreme: 3,
+};
 const STATUS_RANK: Readonly<Record<TaskAttempt["status"], number>> = {
   active: 0,
   completed: 1,

@@ -7,6 +7,7 @@ import { pickEliminations } from "../help";
 import {
   GAME_SECONDS,
   capSeconds,
+  extremeSeconds,
   findLevel,
   gameScore,
   isMinigameType,
@@ -168,7 +169,12 @@ export abstract class RunTasks extends RunObjects {
     const id = a.selection.mode === "draw" ? sample(pool, 1, rng)[0] : pool[0];
     const found = id === undefined ? undefined : findLevel(this.files, a.gameType, id);
     if (!found) return {};
-    const level = capSeconds(a.gameType, found, a.seconds);
+    const asked =
+      a.selection.mode === "draw" && a.selection.difficulty === "extreme"
+        ? a.selection.difficulty
+        : task.difficulty;
+    const cap = extremeSeconds(a.gameType, found, asked, a.seconds);
+    const level = capSeconds(a.gameType, found, cap);
     if (isMinigameType(a.gameType)) {
       const seed = this.rng(`game:${attemptId}`).int(0, 1_000_000);
       return {
@@ -212,7 +218,7 @@ export abstract class RunTasks extends RunObjects {
     }
     // Every submitted result earns the full EP; PP scales with quality (gameplay-design "Rewards").
     const reward = a.offer.task.reward;
-    this.earnings.push({
+    this.earn({
       day: this.today().day,
       ep: reward.ep,
       pp: this.challenge ? this.rightPp(a) : basePp(reward, score ?? quality),
@@ -233,6 +239,13 @@ export abstract class RunTasks extends RunObjects {
   /** What the latest finish of an attempt paid, if it paid anything. */
   paidFor(attemptId: string): { readonly ep: number; readonly pp: number } | undefined {
     return this.earnings.findLast((e) => e.source === attemptId);
+  }
+
+  /** The most PP a try can pay, which its result screen shows beside what it paid (SCR-1963). */
+  maxPpFor(a: TaskAttempt): number {
+    if (a.offer.source === "object") return 0;
+    if (!this.challenge) return a.offer.task.reward.ppMax;
+    return this.challenge.ppPerRight * (a.trivia?.questions.length ?? 1);
   }
 
   /** A Challenge pays for each right answer, or a solved game. */

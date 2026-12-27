@@ -1,3 +1,4 @@
+import { fillStation } from "../../src/workweek";
 import { describe, expect, it } from "vitest";
 import { HELP_PAGES, pageAfter } from "../../src/game/help-pages";
 import { FIRST_TIME_HINT } from "../../src/game/intro";
@@ -6,7 +7,7 @@ import { Playtest } from "../helpers/playtest";
 
 describe("Start-of-run popup and Help! app (round 3b item 7)", () => {
   it("tells a new player to use the computer", () => {
-    expect(FIRST_TIME_HINT).toMatch(/click the computer/i);
+    expect(fillStation(FIRST_TIME_HINT)).toMatch(/click the computer/i);
   });
 
   it("starts each scenario within reach of its computer", () => {

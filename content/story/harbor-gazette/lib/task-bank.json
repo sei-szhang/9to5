@@ -1,0 +1,3380 @@
+{
+ "format": "9to5-task-bank",
+ "version": 1,
+ "simplename": "Tasks",
+ "id": "harbor-gazette-task-bank",
+ "epics": [
+  {
+   "id": "city-desk",
+   "name": "City Desk",
+   "description": "Sell the Centennial space, with Vance.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "morgue",
+   "name": "The Morgue",
+   "description": "Put the archive in order, with Osei.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "newsstand",
+   "name": "The Newsstand",
+   "description": "Keep the regulars, with Lil.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "darkroom",
+   "name": "Darkroom",
+   "description": "Print what the old plates hold, with Mina.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "night-run",
+   "name": "Night Run",
+   "description": "Keep the press turning, with Pressman Joe.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "tip-line",
+   "name": "The Tip Line",
+   "description": "Answer what people send in, with Harlan.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "blogger",
+   "name": "The Blogger",
+   "description": "Who writes the Tidewire, with Lil.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "old-debts",
+   "name": "Old Debts",
+   "description": "What is owed and to whom, with Harlan.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "glass-plates",
+   "name": "Glass Plates",
+   "description": "Date the negatives, with Osei.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "advertiser",
+   "name": "The Advertiser",
+   "description": "Keep the sponsors calm, with Vance.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "second-sight",
+   "name": "Second Sight",
+   "description": "Check what you already know, with Mina.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "ink",
+   "name": "Ink",
+   "description": "Keep the press fed, with Pressman Joe.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "booth-talk",
+   "name": "Booth Talk",
+   "description": "Keep the widow's trust, with The Widow Crane.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "readers",
+   "name": "Readers",
+   "description": "Ask the readers to help, with Lil.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "archive",
+   "name": "The Archive",
+   "description": "Save the morgue, with Osei.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "staff",
+   "name": "Staff",
+   "description": "Hear every desk, with Vance.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "buyer",
+   "name": "The Buyer",
+   "description": "Find out who is buying, with Mina.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "union",
+   "name": "Printer's Union",
+   "description": "Keep the printers together, with Pressman Joe.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "friend",
+   "name": "Old Friend",
+   "description": "A quiet backer, with The Widow Crane.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "release",
+   "name": "Press Release",
+   "description": "Say it in public, with Ida Kroll.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "id": "a-draft",
+   "title": "Read the Draft",
+   "description": "Ida's lead story, as it stands. Read it, then be asked about it.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "a-draft-q1",
+      "a-draft-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "a-archivist",
+   "title": "Meet the Archivist",
+   "description": "Osei keeps the morgue on the top floor. Introduce yourself.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "osei"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "a-clipping",
+   "title": "Fetch the Clipping",
+   "description": "Bring the old Harbor Whispers column from the morgue stacks to Ida.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "morgue-stacks",
+    "recipientKey": "ida",
+    "itemLabel": "Old clipping"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "a-first",
+   "title": "Who First Said It",
+   "description": "The clipping names its writer and its year.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "a-first-q1",
+      "a-first-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "a-coffee",
+   "title": "Coffee for Ida",
+   "description": "Ida's cup is empty. The cart is in the newsroom.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "coffee-cart",
+    "recipientKey": "ida",
+    "itemLabel": "Cup of black coffee"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "a-adcopy",
+   "title": "Check the Ad Copy",
+   "description": "The fishmonger's ad has a slip in it.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "a-papers",
+   "title": "Papers to Lil",
+   "description": "Lil is short of copies. Take a bundle from the pressroom to the newsstand.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "bundle-rack",
+    "recipientKey": "lil",
+    "itemLabel": "Bundle of papers"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "a-sell",
+   "title": "Sell the Space",
+   "description": "Vance has a corner of the front to sell. Talk it through.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "vance"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "city-desk"
+  },
+  {
+   "id": "a-tray",
+   "title": "Fix the Tray",
+   "description": "The darkroom tray is cracked. Fetch the spare from the darkroom shelf.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "dark-shelf",
+    "recipientKey": "mina",
+    "itemLabel": "Developing tray"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "darkroom"
+  },
+  {
+   "id": "a-courier-mon",
+   "title": "Late Wire",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "publisher-safe",
+    "recipientKey": "joe",
+    "itemLabel": "Sealed envelope"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "morning-quiz",
+   "title": "Conference Notes",
+   "description": "Morning conference: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "morning-quiz-q1",
+      "morning-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "a-stand",
+   "title": "Visit the Newsstand",
+   "description": "Lil hears everything. Ask what the town says about the benefactor.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "lil"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "a-dates",
+   "title": "Compare Two Dates",
+   "description": "Mina lays the photo and the first issue side by side.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "a-dates-q1",
+      "a-dates-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "a-photo",
+   "title": "Find the Harbor Photo",
+   "description": "The harbor photo is in the map cupboard, top floor. Bring it to Mina.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "map-rack",
+    "recipientKey": "mina",
+    "itemLabel": "Harbor photograph"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "a-discrepancy",
+   "title": "Note the Discrepancy",
+   "description": "Write down what does not add up.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "a-discrepancy-q1",
+      "a-discrepancy-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "a-proof2",
+   "title": "Proof Page Two",
+   "description": "Page two is full of tides and typos.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "a-cards",
+   "title": "File the Cards",
+   "description": "Osei's cards are out of order.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "morgue"
+  },
+  {
+   "id": "a-oil",
+   "title": "Oil the Press",
+   "description": "Old Bess squeals. Clear her and oil her with Joe.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "copier-jam",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "night-run"
+  },
+  {
+   "id": "a-courier-tue",
+   "title": "Late Wire",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "morgue-stacks",
+    "recipientKey": "joe",
+    "itemLabel": "Old front page"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "conference-quiz",
+   "title": "Conference Questions",
+   "description": "Story conference: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "conference-quiz-q1",
+      "conference-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "a-ledger",
+   "title": "Pull the Ledger",
+   "description": "Bring Osei the 1926 ledger from the morgue shelf.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "morgue-shelf",
+    "recipientKey": "osei",
+    "itemLabel": "1926 ledger"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "a-paid",
+   "title": "What T.S. Paid",
+   "description": "Read the entry and remember it.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "a-paid-q1",
+      "a-paid-q2",
+      "a-paid-q3"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "a-printer",
+   "title": "Ask the Printer",
+   "description": "Joe's master printed here in 1926. Ask who T.S. might be.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "joe"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "a-develop",
+   "title": "Develop the Print",
+   "description": "A print is drying in the darkroom. Take it to Mina when it is ready.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "dark-shelf",
+    "recipientKey": "mina",
+    "itemLabel": "Developed print"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "a-corner",
+   "title": "The Ad Corner",
+   "description": "Vance wants to talk about the corner again.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "vance"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "a-faces",
+   "title": "Recall the Faces",
+   "description": "Match the old staff photos.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "a-layout",
+   "title": "Fit the Layout",
+   "description": "Fit the columns so that nothing overlaps.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "city-desk"
+  },
+  {
+   "id": "a-bundle",
+   "title": "Carry the Bundle",
+   "description": "Lil wants the extras from the pressroom rack.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "plate-rack",
+    "recipientKey": "lil",
+    "itemLabel": "Bundle of extras"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "newsstand"
+  },
+  {
+   "id": "a-print",
+   "title": "Read the Print",
+   "description": "Look closely at the small card on the door.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "a-print-q1"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "epicId": "darkroom"
+  },
+  {
+   "id": "a-letters",
+   "title": "Sort the Letters",
+   "description": "Readers wrote in about the benefactor. Sort the letters.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "tip-line"
+  },
+  {
+   "id": "a-courier-wed",
+   "title": "Late Wire",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "publisher-safe",
+    "recipientKey": "mina",
+    "itemLabel": "Signed receipt"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "budget-quiz",
+   "title": "Page Budget Notes",
+   "description": "Page budget: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "budget-quiz-q1",
+      "budget-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "a-trust",
+   "title": "Win Her Trust",
+   "description": "The Widow Crane sits in the back booth. She only talks to people who listen.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "widow"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "a-letter",
+   "title": "Carry Her Letter",
+   "description": "Take the widow's letter from the booth shelf to Ida.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "booth-shelf",
+    "recipientKey": "ida",
+    "itemLabel": "Old letter"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "a-test",
+   "title": "Test Her Story",
+   "description": "Check the letter against the dates with Mina.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "a-test-q1",
+      "a-test-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "a-week",
+   "title": "Quiz on the Week",
+   "description": "Before you vote, check your own memory.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "a-week-q1",
+      "a-week-q2",
+      "a-week-q3"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "a-headline",
+   "title": "Set the Headline",
+   "description": "Set the type for the headline.",
+   "difficulty": "hard",
+   "activity": {
+    "type": "minigame",
+    "gameType": "sudoku-4x4",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "hard"
+    }
+   },
+   "reward": {
+    "ep": 5,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "a-gap",
+   "title": "Find the Gap",
+   "description": "The index has a gap. Where?",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "a-gap-q1"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "epicId": "morgue"
+  },
+  {
+   "id": "a-regulars",
+   "title": "Ask the Regulars",
+   "description": "Ask Lil's regulars what they heard at home.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "lil"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "newsstand"
+  },
+  {
+   "id": "a-load",
+   "title": "Load the Paper",
+   "description": "Fetch a roll from the pressroom shelf for Joe.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "ink-shelf",
+    "recipientKey": "joe",
+    "itemLabel": "Roll of newsprint"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "night-run"
+  },
+  {
+   "id": "a-fake",
+   "title": "Spot the Fake",
+   "description": "A tip arrived with a forged cutting.",
+   "difficulty": "hard",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "hard"
+    }
+   },
+   "reward": {
+    "ep": 5,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "tip-line"
+  },
+  {
+   "id": "a-courier-thu",
+   "title": "Late Wire",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "morgue-stacks",
+    "recipientKey": "vance",
+    "itemLabel": "Old ad plate"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "print-or-hold-quiz",
+   "title": "What the Widow Holds",
+   "description": "Print or hold: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "print-or-hold-quiz-q1",
+      "print-or-hold-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "a-facts",
+   "title": "Final Facts",
+   "description": "Mina reads the front back to you one fact at a time.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "a-facts-q1",
+      "a-facts-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "a-proof",
+   "title": "Proof the Front",
+   "description": "The front page, once more, out loud.",
+   "difficulty": "hard",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "hard"
+    }
+   },
+   "reward": {
+    "ep": 5,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "a-plate",
+   "title": "Carry the Plate",
+   "description": "The plate is waiting in the proof room. Take it down to Joe.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "proof-shelf",
+    "recipientKey": "joe",
+    "itemLabel": "Printing plate"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "a-answer",
+   "title": "Answer the Publisher",
+   "description": "Harlan wants it straight.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "a-answer-q1",
+      "a-answer-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "a-celebrate",
+   "title": "Cut the Cake",
+   "description": "The widow has made a cake. Sit down.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "widow"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "a-deliver",
+   "title": "Run the Proof Over",
+   "description": "Vance wants the ad proof from the layout shelf.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "layout-shelf",
+    "recipientKey": "vance",
+    "itemLabel": "Proof sheet"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "city-desk"
+  },
+  {
+   "id": "a-folder",
+   "title": "Return the Folder",
+   "description": "Return the folder to Osei with the cards.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "card-cabinet",
+    "recipientKey": "osei",
+    "itemLabel": "Archive folder"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "morgue"
+  },
+  {
+   "id": "a-remember",
+   "title": "Remember Them",
+   "description": "Match the regulars to what they bought.",
+   "difficulty": "hard",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "hard"
+    }
+   },
+   "reward": {
+    "ep": 5,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "newsstand"
+  },
+  {
+   "id": "a-caption",
+   "title": "Caption It",
+   "description": "The harbor photo needs a caption without a slip.",
+   "difficulty": "hard",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "hard"
+    }
+   },
+   "reward": {
+    "ep": 5,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "darkroom"
+  },
+  {
+   "id": "a-start",
+   "title": "Start the Run",
+   "description": "One clean pull starts the press.",
+   "difficulty": "hard",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "hard"
+    }
+   },
+   "reward": {
+    "ep": 5,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "night-run"
+  },
+  {
+   "id": "a-report",
+   "title": "Report It",
+   "description": "Tell Harlan how the tip line did this week.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "harlan"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "tip-line"
+  },
+  {
+   "id": "a-courier-fri",
+   "title": "Late Wire",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "publisher-safe",
+    "recipientKey": "ida",
+    "itemLabel": "Sealed copy"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "last-call-quiz",
+   "title": "Last Call Notes",
+   "description": "Last call: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "last-call-quiz-q1",
+      "last-call-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "b-blog",
+   "title": "Read the Blog",
+   "description": "The blog, printed out. Read the claims before you answer.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "b-blog-q1",
+      "b-blog-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "b-claims",
+   "title": "List Every Claim",
+   "description": "Mina wants each claim on its own line.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "b-claims-q1",
+      "b-claims-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "b-warn",
+   "title": "Warn the Editor",
+   "description": "Ida should hear the worst of it from you, not from a reader.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "ida"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "b-originals",
+   "title": "Fetch the Originals",
+   "description": "The original ledger pages are in the publisher's safe. Bring them to Ida.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "publisher-safe",
+    "recipientKey": "ida",
+    "itemLabel": "Sealed originals"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "b-tea",
+   "title": "Tea",
+   "description": "The widow's kettle is on the booth shelf.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "booth-shelf",
+    "recipientKey": "widow",
+    "itemLabel": "Pot of tea"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "b-captions",
+   "title": "Check Captions",
+   "description": "Old captions, checked again.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-buys",
+   "title": "Learn Who Buys",
+   "description": "Lil knows who buys the Gazette and who reads the blog.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "lil"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "blogger"
+  },
+  {
+   "id": "b-threat",
+   "title": "Hear the Threat",
+   "description": "Vance has a sponsor on the telephone.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "vance"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "advertiser"
+  },
+  {
+   "id": "b-flowers",
+   "title": "Bring the Flowers",
+   "description": "Somebody left flowers by the press for the widow.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "bundle-rack",
+    "recipientKey": "widow",
+    "itemLabel": "Bunch of flowers"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "booth-talk"
+  },
+  {
+   "id": "b-courier-mon",
+   "title": "Late Wire",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "publisher-safe",
+    "recipientKey": "joe",
+    "itemLabel": "Blue envelope"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "emergency-quiz",
+   "title": "Emergency Notes",
+   "description": "Emergency meeting: what was said.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "emergency-quiz-q1",
+      "emergency-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "b-deed",
+   "title": "Find the Deed",
+   "description": "The deed box is on the morgue shelf.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "morgue-shelf",
+    "recipientKey": "osei",
+    "itemLabel": "Deed box"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "b-read",
+   "title": "Read the Deed",
+   "description": "Read the deed closely.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "b-read-q1",
+      "b-read-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "b-lil",
+   "title": "Ask Lil Again",
+   "description": "Lil thinks her family kept something from Nan.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "lil"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "b-cross",
+   "title": "Cross-check",
+   "description": "Set the ledger against the deed.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "b-cross-q1",
+      "b-cross-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "b-calm",
+   "title": "Calm Vance",
+   "description": "Vance's sponsor has phoned again.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "vance"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "b-note",
+   "title": "Find the Note",
+   "description": "An old note may sit in the advertising files.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "ad-file",
+    "recipientKey": "harlan",
+    "itemLabel": "Old promissory note"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "old-debts"
+  },
+  {
+   "id": "b-quote",
+   "title": "Test a Quote",
+   "description": "Test one quote against the paper itself.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "b-quote-q1"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "epicId": "second-sight"
+  },
+  {
+   "id": "b-courier-tue",
+   "title": "Late Wire",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "morgue-stacks",
+    "recipientKey": "joe",
+    "itemLabel": "Back issue"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "war-room-quiz",
+   "title": "War Room Notes",
+   "description": "War room: what was said.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "war-room-quiz-q1",
+      "war-room-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "b-dates",
+   "title": "Chase the Dates",
+   "description": "Osei has the plate index open.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "b-dates-q1",
+      "b-dates-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "b-photo",
+   "title": "Fetch the Photo",
+   "description": "The print from plate 117 is with the maps.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "map-rack",
+    "recipientKey": "mina",
+    "itemLabel": "Glass plate print"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "b-memory-joe",
+   "title": "The Printer's Memory",
+   "description": "Joe remembers what his master said about that autumn.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "joe"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "b-doctored",
+   "title": "Spot the Doctored Line",
+   "description": "One line of the blog's copy of our text is not ours.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-sheets",
+   "title": "Contact Sheets",
+   "description": "Mina's contact sheets, matched by face.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-handle",
+   "title": "Find the Handle",
+   "description": "Lil has heard who signs as the Tidewire.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "b-handle-q1"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "epicId": "blogger"
+  },
+  {
+   "id": "b-crate",
+   "title": "Lift the Crate",
+   "description": "A crate of glass plates sits by the roof door.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "roof-crate",
+    "recipientKey": "osei",
+    "itemLabel": "Crate of plates"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "glass-plates"
+  },
+  {
+   "id": "b-rework",
+   "title": "Rework the Page",
+   "description": "Make room for a sponsor without losing a claim.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "advertiser"
+  },
+  {
+   "id": "b-ink",
+   "title": "Mix the Ink",
+   "description": "Joe needs black from the pressroom shelf.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "ink-shelf",
+    "recipientKey": "joe",
+    "itemLabel": "Tin of black ink"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "ink"
+  },
+  {
+   "id": "b-listen",
+   "title": "Listen",
+   "description": "The widow wants to talk about her grandfather.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "widow"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "booth-talk"
+  },
+  {
+   "id": "b-courier-wed",
+   "title": "Late Wire",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "publisher-safe",
+    "recipientKey": "mina",
+    "itemLabel": "Affidavit"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "legal-quiz",
+   "title": "Legal Notes",
+   "description": "Legal check: what was said.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "legal-quiz-q1",
+      "legal-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "b-widow",
+   "title": "Return to the Widow",
+   "description": "She has something about Sell's children.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "widow"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "b-verify",
+   "title": "Verify Her Dates",
+   "description": "Check the widow's dates.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "b-verify-q1",
+      "b-verify-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "b-proof",
+   "title": "Carry the Proof",
+   "description": "The sealed proofs are in the editor's cabinet. Take them to Harlan.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "editor-cabinet",
+    "recipientKey": "harlan",
+    "itemLabel": "Proof envelope"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "b-layout",
+   "title": "Lay Out the Answer",
+   "description": "Every source, side by side, nothing overlapping.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-type",
+   "title": "Type Case",
+   "description": "Set the type for the answer.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "sudoku-4x4",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-total",
+   "title": "Total It",
+   "description": "Harlan wants every debt added up.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "old-debts"
+  },
+  {
+   "id": "b-plates",
+   "title": "Sort Plates",
+   "description": "Sort the glass plates by month.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "glass-plates"
+  },
+  {
+   "id": "b-hands",
+   "title": "Compare Hands",
+   "description": "Match the handwriting to the writer.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "second-sight"
+  },
+  {
+   "id": "b-folder",
+   "title": "Unjam the Folder",
+   "description": "The folder has eaten a page.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "copier-jam",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "ink"
+  },
+  {
+   "id": "b-courier-thu",
+   "title": "Late Wire",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "morgue-stacks",
+    "recipientKey": "vance",
+    "itemLabel": "Old circular"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "b-stand-quiz",
+   "title": "Stand or Retract Notes",
+   "description": "Stand or retract: what was said.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "b-stand-quiz-q1",
+      "b-stand-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "b-again",
+   "title": "Every Source Again",
+   "description": "Recite every source once more.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "b-again-q1",
+      "b-again-q2",
+      "b-again-q3"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "b-reply",
+   "title": "Proof the Reply",
+   "description": "One slip and they will say we cannot spell.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-press",
+   "title": "To the Press",
+   "description": "The reply plate is in the proof room. Take it down.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "proof-shelf",
+    "recipientKey": "joe",
+    "itemLabel": "Reply plate"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "b-face",
+   "title": "Face the Public",
+   "description": "Readers are at the door with questions.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "b-face-q1",
+      "b-face-q2",
+      "b-face-q3"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "b-bow",
+   "title": "Bow",
+   "description": "Ida wants a word at the end.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "ida"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "b-invite",
+   "title": "Invite Them In",
+   "description": "Lil will hand the Tidewire man an invitation.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "stand-rack",
+    "recipientKey": "lil",
+    "itemLabel": "Invitation card"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "blogger"
+  },
+  {
+   "id": "b-settle",
+   "title": "Settle It",
+   "description": "Harlan's old lunch debt.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "harlan"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "old-debts"
+  },
+  {
+   "id": "b-date",
+   "title": "Date Them",
+   "description": "Put the plates in date order.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "b-date-q1"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "epicId": "glass-plates"
+  },
+  {
+   "id": "b-account",
+   "title": "Keep the Account",
+   "description": "Vance's sponsor wants to be sure.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "vance"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "advertiser"
+  },
+  {
+   "id": "b-signoff",
+   "title": "Sign Off",
+   "description": "Sign off the last proof.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "second-sight"
+  },
+  {
+   "id": "b-pull",
+   "title": "Pull a Proof",
+   "description": "Pull one proof by hand.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "ink"
+  },
+  {
+   "id": "b-memory",
+   "title": "Remember It",
+   "description": "The widow asks whether you were listening.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "b-memory-q1"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "epicId": "booth-talk"
+  },
+  {
+   "id": "b-courier-fri",
+   "title": "Late Wire",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "publisher-safe",
+    "recipientKey": "ida",
+    "itemLabel": "Statement"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "edition-quiz",
+   "title": "Edition Night Notes",
+   "description": "Edition night: what was said.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "edition-quiz-q1",
+      "edition-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "c-memos",
+   "title": "Sift the Copy",
+   "description": "A week of memos, and one is not like the others.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-publisher",
+   "title": "Ask the Publisher",
+   "description": "Harlan will not say much. Ask anyway.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "harlan"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "c-notice",
+   "title": "Read the Notice",
+   "description": "The notice on the board, word for word.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "c-notice-q1",
+      "c-notice-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "c-charter",
+   "title": "Fetch the Old Charter",
+   "description": "The founder's charter is in the publisher's safe.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "publisher-safe",
+    "recipientKey": "ida",
+    "itemLabel": "Founder's charter"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "c-cheer",
+   "title": "Cheer Lil",
+   "description": "Lil is worried about the stand.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "lil"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "c-leaflets",
+   "title": "Print Leaflets",
+   "description": "Leaflets for the stand, if the copier agrees.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "copier-jam",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "readers"
+  },
+  {
+   "id": "c-lookup",
+   "title": "Look Them Up",
+   "description": "Mina looks up the company with you.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "c-lookup-q1"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "epicId": "buyer"
+  },
+  {
+   "id": "c-draft",
+   "title": "Draft It",
+   "description": "A first draft of the notice to readers.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "release"
+  },
+  {
+   "id": "c-courier-mon",
+   "title": "Late Wire",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "publisher-safe",
+    "recipientKey": "joe",
+    "itemLabel": "Share envelope"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "huddle-quiz",
+   "title": "Huddle Notes",
+   "description": "Monday huddle: what was said.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "huddle-quiz-q1",
+      "huddle-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "c-accounts",
+   "title": "Total the Accounts",
+   "description": "Harlan wants to see the shortfall for yourself.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-offer",
+   "title": "Find the Offer Letter",
+   "description": "The offer letter is in the editor's cabinet. Take it to Mina.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "editor-cabinet",
+    "recipientKey": "mina",
+    "itemLabel": "Offer letter"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "c-clause",
+   "title": "Read the Clause",
+   "description": "Mina reads clause seven with you.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "c-clause-q1"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "c-vance",
+   "title": "Sound Out Vance",
+   "description": "Vance has a view on the offer.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "vance"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "c-lunch",
+   "title": "Sandwiches",
+   "description": "Lunch for a newsroom that cannot leave.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "coffee-run",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-box",
+   "title": "Box the Years",
+   "description": "Box the oldest years so they can be counted.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "morgue-stacks",
+    "recipientKey": "osei",
+    "itemLabel": "Box of back issues"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "archive"
+  },
+  {
+   "id": "c-rulebook",
+   "title": "Find the Rulebook",
+   "description": "The printers' rulebook was last seen on the newsroom shelf.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "clip-shelf",
+    "recipientKey": "joe",
+    "itemLabel": "Union rulebook"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "union"
+  },
+  {
+   "id": "c-courier-tue",
+   "title": "Late Wire",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "morgue-stacks",
+    "recipientKey": "joe",
+    "itemLabel": "Pledge forms"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "staff-meeting-quiz",
+   "title": "Staff Meeting Notes",
+   "description": "Staff meeting: what was said.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "staff-meeting-quiz-q1",
+      "staff-meeting-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "c-founder",
+   "title": "What the Founder Wrote",
+   "description": "Osei reads the charter aloud.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "c-founder-q1",
+      "c-founder-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "c-case",
+   "title": "Unlock the Type Case",
+   "description": "The founder's page is in the type case, behind a puzzle of letters.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "sudoku-4x4",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-page",
+   "title": "Carry the Page",
+   "description": "Carry the founder's page down to Ida.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "type-shelf",
+    "recipientKey": "ida",
+    "itemLabel": "Founder's page"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "c-tell",
+   "title": "Tell the Widow",
+   "description": "The widow should know before the town does.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "widow"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "c-glass",
+   "title": "Clean the Glass",
+   "description": "The glass office is smeared with fingerprints.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "layout-shelf",
+    "recipientKey": "ida",
+    "itemLabel": "Window cloth"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "c-hand",
+   "title": "Hand Them Out",
+   "description": "The leaflets are by the press. Take them to the stand.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "bundle-rack",
+    "recipientKey": "lil",
+    "itemLabel": "Stack of leaflets"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "readers"
+  },
+  {
+   "id": "c-desks",
+   "title": "Hear Each Desk",
+   "description": "Vance walks you round every desk.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "vance"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "staff"
+  },
+  {
+   "id": "c-claims",
+   "title": "Test the Claims",
+   "description": "Mina reads the buyer's promises.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "c-claims-q1"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "epicId": "buyer"
+  },
+  {
+   "id": "c-car",
+   "title": "Send a Car",
+   "description": "The widow wants a ride in for the vote.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "mail-pigeonholes",
+    "recipientKey": "widow",
+    "itemLabel": "Cab fare"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "friend"
+  },
+  {
+   "id": "c-fit",
+   "title": "Fit the Page",
+   "description": "Fit the release onto one page.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "release"
+  },
+  {
+   "id": "c-courier-wed",
+   "title": "Late Wire",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "publisher-safe",
+    "recipientKey": "mina",
+    "itemLabel": "Company papers"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "buyer-visit-quiz",
+   "title": "Buyer's Visit Notes",
+   "description": "Buyer's visit: what was said.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "buyer-visit-quiz-q1",
+      "buyer-visit-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "c-printer",
+   "title": "Win the Printer",
+   "description": "Joe will carry the floor if he hears you out.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "joe"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "c-signatures",
+   "title": "Gather Signatures",
+   "description": "Sort the signature sheets from the stand.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-trust",
+   "title": "Draft the Trust",
+   "description": "The trust deed, without a slip.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-promises",
+   "title": "Recall Every Promise",
+   "description": "Before the vote, recall every promise.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "c-promises-q1",
+      "c-promises-q2",
+      "c-promises-q3"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "c-posters",
+   "title": "Posters",
+   "description": "Posters for the pressroom.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "copier-jam",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-index",
+   "title": "Index Them",
+   "description": "Index the boxed years.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "archive"
+  },
+  {
+   "id": "c-price",
+   "title": "Price the Plan",
+   "description": "Add up what a trust costs in its first year.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "staff"
+  },
+  {
+   "id": "c-votes",
+   "title": "Count Votes",
+   "description": "Remember who said what on the floor.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "union"
+  },
+  {
+   "id": "c-pledge",
+   "title": "Hear the Pledge",
+   "description": "The widow wants to say the figure to you first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "widow"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "friend"
+  },
+  {
+   "id": "c-courier-thu",
+   "title": "Late Wire",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "morgue-stacks",
+    "recipientKey": "vance",
+    "itemLabel": "Survey map"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "c-vote-quiz",
+   "title": "Vote Notes",
+   "description": "The vote: what was said.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "c-vote-quiz-q1",
+      "c-vote-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "c-front",
+   "title": "Write the Front",
+   "description": "The front page, the hardest proof of the week.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-layout",
+   "title": "Lay It Out",
+   "description": "Lay the last page with Mina.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-down",
+   "title": "Send It Down",
+   "description": "The last plate waits in the proof room.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "proof-shelf",
+    "recipientKey": "joe",
+    "itemLabel": "Last plate"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "c-last",
+   "title": "The Last Question",
+   "description": "One last question from a reader at the door.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "c-last-q1",
+      "c-last-q2",
+      "c-last-q3"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "c-lock",
+   "title": "Lock Up",
+   "description": "Lock up with Joe when all is done.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "joe"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "c-collect",
+   "title": "Collect Pledges",
+   "description": "Count what the readers pledged.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "readers"
+  },
+  {
+   "id": "c-first",
+   "title": "Save the First",
+   "description": "Osei has the first issue out. Put it somewhere safe.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "osei"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "archive"
+  },
+  {
+   "id": "c-present",
+   "title": "Present It",
+   "description": "Arrange the staff's evening.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "staff"
+  },
+  {
+   "id": "c-file",
+   "title": "Write the File",
+   "description": "Mina's file on the buyer.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "buyer"
+  },
+  {
+   "id": "c-stamp",
+   "title": "Stamp It",
+   "description": "Stamp the union book, once, hard.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "union"
+  },
+  {
+   "id": "c-sign",
+   "title": "Sign It",
+   "description": "The widow wants her name spelled right.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "friend"
+  },
+  {
+   "id": "c-send",
+   "title": "Post the Release",
+   "description": "The release is in the mail sacks. Ida sends it.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "mail-sacks",
+    "recipientKey": "ida",
+    "itemLabel": "Press release"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "release"
+  },
+  {
+   "id": "c-courier-fri",
+   "title": "Late Wire",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "publisher-safe",
+    "recipientKey": "ida",
+    "itemLabel": "Sealed pledge"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "signing-quiz",
+   "title": "Signing Notes",
+   "description": "Signing: what was said.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "signing-quiz-q1",
+      "signing-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  }
+ ]
+}

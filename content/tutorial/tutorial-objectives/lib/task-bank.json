@@ -1,0 +1,76 @@
+{
+  "format": "9to5-task-bank",
+  "version": 1,
+  "simplename": "Tasks",
+  "id": "tutorial-objectives-tasks",
+  "epics": [
+    {
+      "id": "puzzle-streak",
+      "name": "Puzzle Streak",
+      "description": "Two Sudoku in a row: the follow-up opens after the first one.",
+      "reward": {
+        "ep": 2,
+        "pp": 4
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "meet-devon",
+      "title": "Check In with Bob",
+      "description": "Talk to Bob.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "talk",
+        "personKey": "delivery-contact"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "planning-check",
+      "title": "Answer a Question",
+      "description": "Answer one question.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "fixed",
+          "questionIds": [
+            "sprint-goal-purpose"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 6
+      }
+    },
+    {
+      "id": "sudoku-break",
+      "title": "Sudoku",
+      "description": "Solve a small grid.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "sudoku-a"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      },
+      "epicId": "puzzle-streak"
+    }
+  ]
+}

@@ -3,6 +3,7 @@
  * Auto play does the step; a hint only says it. It needs nothing from the world's author and
  * never looks at the outcome of a roll that has not happened yet. Pure: no DOM, no movement.
  */
+import { APP_NAMES, fillStation } from "./starting-point";
 import { aimsOf, type Aims } from "./aims";
 import { objectiveDay } from "./objectives";
 import { deadlineMinute, formatClock, minutesOf, weekMinute } from "./time";
@@ -10,7 +11,7 @@ import { findLevel, rulesOf } from "./minigames";
 import type { TaskAttempt } from "./run/types";
 import type { WorkWeekRun } from "./run";
 import type { RoomRef } from "./access-check";
-import { SOCIAL_AXES, SOCIAL_AXIS_INFO, SOCIAL_GAIN, type SocialAxis } from "./social";
+import { SOCIAL_AXES, SOCIAL_AXIS_INFO, type SocialAxis } from "./social";
 import {
   WEEKDAYS,
   type NpcPlacement,
@@ -78,6 +79,8 @@ export interface PlanContext {
   readonly plan?: WeekPlan | undefined;
   /** Steps that were tried and did not work ({@link stepKey}). */
   readonly skip?: ReadonlySet<string> | undefined;
+  /** Takes up every task and meeting on offer, not only what the objectives need (SCR-1991). */
+  readonly all?: boolean | undefined;
 }
 
 /** What was worked out ahead for a whole week. */
@@ -128,14 +131,15 @@ function roomOfPlacement(run: WorkWeekRun, placementId: string): RoomRef | undef
 /** The answer to an NPC's social question that helps the goals most, when one helps at all. */
 function socialAnswer(run: WorkWeekRun, npcId: string, needs: Aims["social"]): number | undefined {
   if (Object.keys(needs).length === 0) return undefined;
-  // The odds are on the screen, so auto play reads them too.
-  const mean = (SOCIAL_GAIN.min + SOCIAL_GAIN.max) / 2;
-  const gains = (run.socialAnswerOdds(npcId) ?? []).map((odds) =>
-    SOCIAL_AXES.reduce((sum, a) => {
+  // Odds and stakes are on the screen, so auto play reads them too.
+  const stakes = run.socialAnswerStakes(npcId) ?? [];
+  const gains = (run.socialAnswerOdds(npcId) ?? []).map((odds, i) => {
+    const stake = stakes[i] ?? 0;
+    return SOCIAL_AXES.reduce((sum, a) => {
       const need = needs[a];
-      return need === undefined ? sum : sum + (odds[a] / 100) * Math.min(need, mean);
-    }, 0),
-  );
+      return need === undefined ? sum : sum + (odds[a] / 100) * Math.min(need, stake);
+    }, 0);
+  });
   const best = Math.max(0, ...gains);
   return best > 0 ? gains.indexOf(best) : undefined;
 }
@@ -448,7 +452,9 @@ function nextEvent(run: WorkWeekRun, ctx: PlanContext): { until: number; for: st
   const at = (time: number, what: string): void => {
     if (time > minute && time < best.until) best = { until: time, for: what };
   };
-  for (const e of run.files.playerSchedule.days[day]?.emails ?? []) at(minutesOf(e.at), "new mail");
+  const { inbox } = run.words.apps;
+  const newMail = inbox === APP_NAMES.inbox ? "new mail" : `news in ${inbox}`;
+  for (const e of run.files.playerSchedule.days[day]?.emails ?? []) at(minutesOf(e.at), newMail);
   for (const m of run.meetings) {
     if (m.day !== day) continue;
     if (m.automatic) at(m.invitationAt % 1440, "a meeting invitation");
@@ -467,6 +473,21 @@ function unlockTimes(run: WorkWeekRun, day: number): number[] {
   );
 }
 
+/** The objects whose game of today is still to be played, when the objectives ask for games. */
+function gameSteps(run: WorkWeekRun, ctx: PlanContext, goals: Goals): Candidate[] {
+  if (goals.games <= 0) return [];
+  const by = weekMinute(today(run).day, DAY_END);
+  const weekday = WEEKDAYS[today(run).day] ?? "fri";
+  return (run.files.setup.objectTasks ?? []).flatMap((t) => {
+    const room = roomOfPlacement(run, t.placementId);
+    if (!room || !ctx.reachable.has(nodeOf(room))) return [];
+    if (!run.objectOffer(t.placementId)?.fresh) return [];
+    const attemptId = `object:${t.placementId}:${weekday}`;
+    const step: PlanStep = { kind: "object", placementId: t.placementId, attemptId };
+    return [{ step, by }];
+  });
+}
+
 /** The best thing to do now. */
 export function nextStep(run: WorkWeekRun, ctx: PlanContext): PlanStep {
   if (run.belowMinimum) return { kind: "day-over" };
@@ -476,8 +497,13 @@ export function nextStep(run: WorkWeekRun, ctx: PlanContext): PlanStep {
   const { minute } = today(run);
   if (minute >= DAY_END) return { kind: "day-over" };
   const aims = aimsOf(run);
-  const goals: Goals = { ...aims, stuck: stuck(run, ctx, aims) };
+  const goals: Goals = {
+    ...aims,
+    everything: ctx.all === true || aims.everything,
+    stuck: stuck(run, ctx, aims),
+  };
   const all = [
+    ...gameSteps(run, ctx, goals),
     ...attemptSteps(run, ctx, goals),
     ...computerSteps(run, ctx, goals),
     ...npcSteps(run, ctx, goals),
@@ -544,6 +570,12 @@ function withNpc(run: WorkWeekRun, id: string, a: Of<"npc">["action"]): boolean 
 }
 
 function atObject(run: WorkWeekRun, step: Of<"object">): boolean {
+  if (step.attemptId.startsWith("object:")) {
+    const game = run.playObject(step.placementId);
+    if (!game || !playable(game)) return false;
+    solve(run, game);
+    return true;
+  }
   const got = run.useObject(step.placementId).got.length > 0;
   const a = run.attempts.get(step.attemptId);
   if (!a || !playable(a)) return got;
@@ -611,9 +643,10 @@ function npcName(run: WorkWeekRun, id: string): string {
 }
 
 function computerText(run: WorkWeekRun, a: Of<"computer">["action"]): string {
-  if (a.type === "accept") return `Accept "${offerTitle(run, a.offerId)}" in your Inbox.`;
+  if (a.type === "accept")
+    return `Accept "${offerTitle(run, a.offerId)}" in your ${run.words.apps.inbox}.`;
   if (a.type === "invite") return `Accept the invitation to ${meetingName(run, a.meetingId)}.`;
-  return "Leave Work at your computer: today's work is done.";
+  return fillStation("{leaveWork} at your {station}: today's work is done.", run.words);
 }
 
 function npcText(run: WorkWeekRun, id: string, a: Of<"npc">["action"]): string {
@@ -644,6 +677,8 @@ function objectText(run: WorkWeekRun, step: Of<"object">): string {
   const a = run.attempts.get(step.attemptId);
   const at = roomOfPlacement(run, step.placementId);
   const where = at ? roomText(run, at) : "";
+  const game = step.attemptId.startsWith("object:") && run.objectTask(step.placementId);
+  if (game) return `Play "${game.name}"${where}.`;
   if (a && playable(a))
     return `Do "${a.offer.task.title}" ${run.placeText(a.offer.task) ?? where.trim()}.`;
   const item = a ? run.itemLabel(a) : undefined;

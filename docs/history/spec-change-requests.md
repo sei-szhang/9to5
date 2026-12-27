@@ -3532,3 +3532,692 @@ and a room without a label gets no sign. The test worlds had signs, but small, w
 - Reason: human feedback.
 - Impact on other modules / phases: in Ep. 2, losing bold answers with both can now take Reputation
   below the minimum of 17.
+
+## SCR-1820: The built file may be up to 100 MB
+
+The size budget of `9to5.html` goes from 35 MB to 100 MB (human, 2026-12-26), to leave room for
+the art of selectable rendering styles. `npm run size-budget`, the GitLab pipeline, the
+requirements and ADR-002 follow. A file near the new limit would be slow to open on a phone.
+
+## SCR-1830: The social test shows odds and rolls one color
+
+- Date / milestone: 2026-12-26, feedback round, game rules
+- Status: implemented
+- Spec sections affected: 04 (people bank, social questions), 05 §8
+- Change: each answer shows its chance of landing on each of the four colors, the NPC's color
+  favored by how good the answer is; a slider rolls one color, which alone gains 3 to 8. A hint
+  leans the odds. Personality types no longer carry `socialCapital`, and an AI chat's range comes
+  from the type. Topple & Co.'s social goals and ending lines are lowered to match.
+- Reason: human's feedback.
+- Impact: a world file that still has `socialCapital` fails validation;
+  `tools/upgrade-world.mjs` removes it.
+
+## SCR-1831: The World Editor upgrades worlds of the older format
+
+- Date / milestone: 2026-12-26, feedback round, World Editor
+- Status: implemented
+- Spec sections affected: 06 §5
+- Change: a user world of the older format shows **Upgrade a copy** in the World Editor. It makes a
+  new world named "... (upgraded)", with the records, and never writes to the original. The
+  converter moved to `src/workweek/upgrade.ts`; `tools/upgrade-world.mjs` uses the same one.
+- Reason: human's feedback, so worlds saved in a browser, or by someone without the tools, can be
+  upgraded.
+- Impact: none on formats. Changes older than blueprint version 2 are still not converted.
+
+## SCR-1840: Frame rate limit and tiled props on big floors
+
+Settings > Display gets a frame rate limit: Off (the default), 60, 30 or Auto. Auto drops to 30
+while frames keep coming late and lifts the limit once drawing is light again. A kind of built-in
+prop with many copies is drawn as one instanced mesh per 16 m tile, so only the tiles in view cost
+drawing time (human, 2026-12-26: huge floors, unsteady performance). Walls, floors and doors stay
+whole: they are few triangles, and splitting them would add draw calls.
+
+## SCR-1841: Rendering styles, and Lifelike as the default
+
+Settings > Display gets a **Style**, switchable while playing. **Lifelike** is the new default;
+**Toybox**, the first look, stays selectable until Lifelike has been checked on a phone (spec 07
+§10). The settings gain `graphics.style`; world files gain nothing (human, 2026-12-26).
+
+The built file's policy now allows fonts from data URLs (`font-src data:`), for the style's
+embedded Inter font (SIL OFL, `src/render/styles/NOTICE.md`). Ambient occlusion is painted into
+the wall shader rather than computed after drawing: a screen-space pass does not see lowered or
+see-through walls and would darken the floor behind them.
+
+## SCR-1842: Comic and Pixel styles
+
+**Style** also offers Comic (cel shading with inked outlines) and Pixel (a small dithered picture
+with sprite people), each with its own labels, marks, floor markers, fonts and interface skin
+(spec 07 §10; human, 2026-12-26).
+
+## SCR-1843: Storybook style
+
+**Style** also offers Storybook, a fantasy retelling of the floor with robed people, door lanterns,
+parchment labels and the Cinzel font; flames glow on Medium and High (spec 07 §10; human,
+2026-12-26).
+
+## SCR-1844: Sketch, Noir, Papercraft and Cyber styles
+
+**Style** also offers Sketch, Noir, Papercraft and Cyber, each with its own surfaces, people, labels,
+marks, floor markers, fonts and interface skin. Lock and connector colors stay readable in every
+style, and switching styles redresses every surface from the world's own color (spec 07 §10; human,
+2026-12-26).
+
+## SCR-1870: Completion replaces the PP record
+
+- Date / milestone: 2026-12-26, feedback round, Play
+- Status: implemented
+- Spec sections affected: 01 §4.2 (FR-PLY-01), 05 §2, 06 (Play lobby and start popup)
+- Change: the lobby's **PP Record** column is now **Completion**, a percent of the world's max PP.
+  The start popup shows a scenario's best PP and percent, with an info button. The max is worked
+  out from the world's files (`src/workweek/max-pp.ts`) and is never shown.
+- Reason: human's design, to encourage exploring and to show how much is left.
+- Impact: none on formats or saved progress.
+
+## SCR-1880: a bottom-center panel for people and objects
+
+- **Date / milestone:** 2026-12-26
+- **Status:** done
+- **Spec sections affected:** 05 §4, §8
+- **Change:** the large dialog windows for people, objects, pictures and finds are one panel above
+  the time bar: picture, line, choices. Quizzes, questions and games open above it while it shrinks
+  to a strip. "Test social interaction" is "Get to know". Social gains float up briefly instead of
+  standing as bars.
+- **Reason:** the old windows showed too much text at once and hid the world (human, 2026-12-26).
+- **Impact:** game UI only. The computer and meetings are unchanged.
+
+## SCR-1881: interaction text speed
+
+- **Date / milestone:** 2026-12-26
+- **Status:** done
+- **Spec sections affected:** 03 (settings), 05 §4
+- **Change:** what a person or object says appears one word at a time. A new setting,
+  `game.textSpeed` (slow, normal, fast, instant; default normal), sets the pace. A long line
+  scrolls inside the panel.
+- **Reason:** asked by the human (2026-12-26).
+- **Impact:** settings schema gains one field with a default.
+
+## SCR-1882: the chat window fades unless pinned
+
+- **Date / milestone:** 2026-12-26
+- **Status:** done
+- **Spec sections affected:** 05 §10
+- **Change:** a pin button beside close. Unpinned (the default), the window fades after 6 seconds
+  without activity and returns with a new line or when opened.
+- **Reason:** asked by the human (2026-12-26).
+- **Impact:** game UI only.
+
+## SCR-1890: Style feedback: Toybox removed, one typeface, light and dark
+
+The first look (**Toybox**) is gone; a saved setting that names it becomes Lifelike. Every style's
+interface uses one typeface and one panel border width, has a light and a dark palette, and dresses
+the chat window. Sketch and Noir floors are quieter, Cyber glows less, and Settings colors the
+default style's button (spec 07 §10; human, 2026-12-26).
+
+## SCR-1891: A walk, particles and a portrait for every style
+
+Each style now walks its own way (Lifelike with knees and elbows), puts its own particles around
+the player, and draws the play screen's portraits in its manner. Lantern flames flicker. Particles
+are off on Low and, with the flicker, under reduced motion (spec 07 §10; human, 2026-12-26).
+
+## SCR-1900: pin, buttons and task facts after the first look
+
+- **Date / milestone:** 2026-12-26
+- **Status:** done
+- **Spec sections affected:** 05 §4, §10
+- **Change:** the chat pin is a drawn pushpin in the close button's ink, filled when pinned. The
+  panel's way out looks like every other choice. A task on offer shows only its name and rewards,
+  and the on-screen task list stays up while the panel is open.
+- **Reason:** asked by the human (2026-12-26).
+- **Impact:** game UI only.
+
+## SCR-1901: a Done button on a minigame's result screen
+
+- **Date / milestone:** 2026-12-26
+- **Status:** done
+- **Spec sections affected:** 05 §6
+- **Change:** the result screen (and "Abandoned.") of a minigame or Sudoku in its own window has a
+  **Done** button that closes the window. A meeting keeps its **Next**.
+- **Reason:** asked by the human (2026-12-26).
+- **Impact:** game UI only.
+
+## SCR-1902: a bare social strip that always bounces
+
+- **Date / milestone:** 2026-12-26
+- **Status:** done
+- **Spec sections affected:** 05 §9
+- **Change:** a social answer's strip shows colors and widths only. The slider bounces with reduced
+  motion on too; before, it appeared in its final place, which is how an iPhone with Reduce Motion
+  showed it.
+- **Reason:** asked by the human (2026-12-26).
+- **Impact:** game UI only.
+
+## SCR-1910: either teleport perk reaches the computer
+
+- **Date / milestone:** 2026-12-26
+- **Status:** done
+- **Spec sections affected:** 05 §2, §3
+- **Change:** the room with the starting computer, its map symbol and the mail icon's **Teleport to
+  computer** work with Back to Work or, on the computer's floor, Room Hop. A ready one is used, Back
+  to Work first; without either, the reason names both.
+- **Reason:** a player with only Room Hop saw the button off in that room (human, 2026-12-26).
+- **Impact:** map popup, mail popup, map legend. No data format change.
+
+## SCR-1911: a perk's teleport asks first
+
+- **Date / milestone:** 2026-12-26
+- **Status:** done
+- **Spec sections affected:** 05 §2
+- **Change:** every teleport by a perk (map, mail icon, Directory) opens a confirmation with the
+  recharge time, Quick Recharge counted. The calendar's meeting teleport is not a perk's and is
+  unchanged.
+- **Reason:** human feedback, 2026-12-26.
+- **Impact:** game UI only.
+
+## SCR-1912: Display and Game settings in a run only; performance stats under the minimap
+
+- **Date / milestone:** 2026-12-26
+- **Status:** done
+- **Spec sections affected:** 06 §2
+- **Change:** the main menu's Settings have no Display or Game tab. The performance stats sit under
+  the minimap at the top right, at that area's UI scale, and move up when the minimap is hidden.
+- **Reason:** human feedback, 2026-12-26.
+- **Impact:** game UI only.
+
+## SCR-1913: items to take and keep, with no task
+
+- **Date / milestone:** 2026-12-26
+- **Status:** done
+- **Spec sections affected:** 04 (setup), 05 §4, §7
+- **Change:** the setup gains optional `keptItems` (`id`, `key` of an object binding, `label`,
+  `imageId?`, `scenarios?`). Using the object takes the item for the rest of the run; the Inventory
+  lists it. A task no longer has to own an item.
+- **Reason:** human, 2026-12-26: future scenarios need keys, badges and the like.
+- **Impact:** setup schema, run state, inventory, overhead marks. Full World Test has a spare key.
+  Nothing is unlocked by holding one.
+
+## SCR-1920: Themed worlds are now Story worlds
+
+- Date / milestone: 2026-12-26
+- Status: implemented-pending-spec
+- Spec sections affected: 01 (FR-PLY-02, FR-SCN-07), 04 (content folders), 06 (Source column)
+- Change: the **Themed** world list and filter are **Story**, `content/themed/` is `content/story/`
+  and `docs/world-designs/themed/` is `docs/world-designs/story/`. The folder alone says what a world
+  is, so no world file stores it: world formats, ids and saved progress are unchanged, and no world
+  needs upgrading.
+- Reason: human asked, to keep world types apart from rendering styles.
+- Impact on other modules / phases: branches that add a world or design under the old folders move it.
+
+## SCR-1930: Three more trivia worlds; two scenarios a world
+
+- Date / milestone: 2026-12-26
+- Status: implemented-pending-spec
+- Spec sections affected: Challenge world designs and brief
+- Change: Sports 1, Cinema 1 and Culinary 1 are built in `content/challenge/`. Every trivia world,
+  Video Game 1 included, has 216 questions, six for each asker, easy in a path's first room, medium
+  in its second and hard in its third. Each world has two scenarios, Three Lives (the third miss ends
+  the run) and Sudden Death (the first), 30 seconds a question; Steady, Quick and Lightning are gone,
+  and best scores kept under them no longer show. PP and Completion needed no change: a Challenge
+  already pays one PP a right answer and nothing else, and a test now holds that only a perfect run
+  is 100%.
+- Reason: human asked.
+- Impact on other modules / phases: none; configuration, docs and tests only.
+
+## SCR-1940: A social answer can gain or lose
+
+- Date / milestone: 2026-12-26, feedback round, game rules
+- Status: implemented
+- Spec sections affected: 05 §8, 09
+- Change: each answer of a social question shows one number from −10 to +10 (never 0), drawn at
+  random; the color the answer lands on moves by it. The strip sits under the answer, a color
+  legend sits above the hint button, a hint turns the biggest loss into a gain, and Rules is
+  gold instead of green. Auto play answers only where the expected change helps a goal.
+- Reason: human's feedback.
+- Impact: replaces the 3 to 8 gain and the hint that leaned the odds (SCR-1830). No data change.
+
+## SCR-1941: The sender briefs each meeting step
+
+- Date / milestone: 2026-12-26, feedback round, worlds
+- Status: implemented
+- Spec sections affected: 04 (schedule bank), 05 §11; `schedule-bank.v1.schema.json`
+- Change: a meeting may hold `briefing`, words by task or prompt id, said at that step by whoever
+  sent the meeting. Optional, so older worlds load. Topple & Co. has a line for every step.
+- Reason: human's feedback: a meeting's task had no context and nobody talking.
+- Impact: Create from AI asks for briefings.
+
+## SCR-1950: A world names its default rendering style
+
+- Date / milestone: 2026-12-27
+- Status: implemented
+- Spec sections affected: 04 (`.world` fields), 06 (Settings, character select), 07 §10
+- Change: the `.world` takes an optional `style`, one of the eight rendering styles; left out means
+  Lifelike. Settings stores only a style the player picked (`graphics.styleChoice`); picking the
+  world's own style clears it. The colored button is the world's default. Character select portraits
+  are drawn in the style in force for that world. The World Editor edits the field.
+- Reason: feedback; the human expected the default style to be in the world file.
+- Impact on other modules / phases: the old `graphics.style` setting is not read any more, so a
+  stored pick is dropped once. Tutorial worlds may set `style`.
+
+## SCR-1951: The hint button asks in the same popup as auto play
+
+- Date / milestone: 2026-12-27
+- Status: implemented
+- Spec sections affected: 05, autoplay.md (Hint)
+- Change: pressing a hint button opens a confirmation popup over the screen, the one auto play uses,
+  instead of a box inside the window. Esc cancels it.
+- Reason: feedback.
+- Impact on other modules / phases: `game/ConfirmPopup.tsx` is shared by both.
+
+## SCR-1952: Buttons at the foot of a dialog stay in view
+
+- Date / milestone: 2026-12-27
+- Status: implemented
+- Spec sections affected: 06, 09
+- Change: in every dialog with buttons at its foot, the rest scrolls and the buttons stay. In a run's
+  Settings only the open tab scrolls, between the tab strip and Save; the Settings screen's Save
+  stays above the version bar.
+- Reason: feedback.
+- Impact on other modules / phases: none.
+
+## SCR-1953: Directory travel buttons, About in character select, small wording
+
+- Date / milestone: 2026-12-27
+- Status: implemented
+- Spec sections affected: 05, 06
+- Change: the Directory's travel buttons are **Go here** (was Walk there) over **Teleport**, in a
+  column at the right of each row. Character select shows Background, Your goal and Who you are in a
+  popup behind an **About** button beside the scenario's name. The character sheet writes Speed
+  without a colon; a task offer quotes its epic's name; the hidden minimap's room name is centered.
+- Reason: feedback.
+- Impact on other modules / phases: the manual still says Walk there; it is refreshed after the wave.
+
+## SCR-1954: Reputation at its minimum flashes
+
+- Date / milestone: 2026-12-27
+- Status: implemented
+- Spec sections affected: 05, 09
+- Change: while Reputation is at or below the scenario's minimum, the solid part of its bar is in the
+  danger color and flashes, on the HUD and the character sheet. With reduced motion it does not
+  flash.
+- Reason: feedback.
+- Impact on other modules / phases: none.
+
+## SCR-1956: Play's and the World Inspector's tables are level
+
+- Date / milestone: 2026-12-27
+- Status: implemented
+- Spec sections affected: 06
+- Change: both lists have the same spacing above the table, so switching between them does not move
+  it. On phones the World Inspector's list is shown at Play's UI scale; one world opened in the
+  Inspector keeps its size.
+- Reason: feedback.
+- Impact on other modules / phases: none.
+
+## SCR-1957: Turning to someone happens once; strafing never turns
+
+- Date / milestone: 2026-12-27
+- Status: implemented
+- Spec sections affected: 07, 08
+- Change: the turn to what is used is drawn at once, while its dialog holds time, and nothing turns
+  after the dialog closes. In first person, strafing and backing up never change the facing, also
+  while coming to a stop.
+- Reason: feedback (two bugs).
+- Impact on other modules / phases: `Simulation.setPlayerFacing` also updates the snapshots.
+
+## SCR-1959: An Interact button and the F key
+
+- Date / milestone: 2026-12-27
+- Status: implemented
+- Spec sections affected: 06, 08
+- Change: F, and an Interact button in the top right row, do what the prompt above the clock does.
+  The prompt ends with "(F)" and, on phones, stands in the middle of the screen. The button is off when nothing is in reach, and the key does nothing
+  while a window is open.
+- Reason: feedback.
+- Impact on other modules / phases: Settings > Controls lists F.
+
+## SCR-1960: Upgrade a copy wherever an old blueprint is
+
+- Date / milestone: 2026-12-26
+- Status: implemented
+- Spec sections affected: 06-screens-and-editor.md (World Editor)
+- Change: a user world holding a version 2 blueprint offers **Upgrade a copy** also when it has no
+  `.world` file, or one that does not name the blueprint. Only the blueprint is upgraded then; the
+  copy gets a `.world` like any copy. The version message names the button.
+- Reason: human saw the version message and no button.
+- Impact on other modules / phases: none.
+
+## SCR-1961: a perk needs the earlier tiers of its theme
+
+- Date / milestone: 2026-12-26
+- Status: implemented
+- Spec sections affected: 05-gameplay.md (Perks)
+- Change: a perk is enabled only when every listed perk of an earlier tier in its theme is enabled.
+  Disabling one also disables the later ones that need it. A saved pool that breaks the rule gets
+  those perks' EP back.
+- Reason: human's feedback.
+- Impact on other modules / phases: none.
+
+## SCR-1962: EP only where perks are enabled with it
+
+- Date / milestone: 2026-12-26
+- Status: implemented
+- Spec sections affected: 04-world-format.md (Perks), 05-gameplay.md (EP bank)
+- Change: a scenario whose Perks element does not have `enabled` true (or that has none) pays no EP:
+  none from discovery, people, talks, tasks, epics, goals or the Reputation and ending bonuses, and
+  no EP is shown or banked. No new setting; PP is unchanged.
+- Reason: human's feedback: EP cannot be spent where there is no perk tree to customize.
+- Impact on other modules / phases: test worlds without a Perks element no longer show EP.
+
+## SCR-1963: quizzes end on a result screen; EP and PP reward lines
+
+- Date / milestone: 2026-12-26
+- Status: implemented
+- Spec sections affected: 05-gameplay.md (quizzes, minigame results)
+- Change: a finished quiz shows the minigames' result screen. Both show **EP Rewards** (only where
+  EP is paid) and **PP Rewards** as "+n / max", the max being the task's `ppMax`, or in a Challenge
+  `ppPerRight` for each question or game.
+- Reason: human's feedback.
+- Impact on other modules / phases: none.
+
+## SCR-1964: people answer how their quiz went
+
+- Date / milestone: 2026-12-26
+- Status: implemented
+- Spec sections affected: 05-gameplay.md (quizzes)
+- Change: after a person's quiz, their line in the interaction panel is one of a few built-in lines
+  for right, wrong or partly right. No world field. Notices also move to the bottom right corner
+  beside the panel where there is room (09-ui-style-guide.md).
+- Reason: human's feedback.
+- Impact on other modules / phases: none.
+
+## SCR-1970: Title-case task and epic names; no blueprint schema world
+
+- Date / milestone: 2026-12-27
+- Status: implemented
+- Spec sections affected: docs/spec/04-world-format.md (shipped worlds)
+- Change: every task title and epic name of a shipped world is title case, and a test holds it. The
+  "Blueprint Schema" world is no longer shipped or listed. The blueprint schema example stays in
+  `docs/blueprint-spec/`, which Create from AI and the schema tests use.
+- Reason: human feedback.
+- Impact on other modules / phases: none.
+
+## SCR-1972: A day can end by itself; collectible and game goals
+
+- Date / milestone: 2026-12-27
+- Status: implemented
+- Spec sections affected: docs/spec/04-world-format.md (objectives), scenarios v3 schema
+- Change: `goHome.auto` ends the day once it could be left, after the player has closed what was
+  open (on the last day the week ends with it). It needs a goal or a main task. Two new kinds of
+  goal and bonus goal: `collectibles` (picked up in this run) and `games` (today's object games
+  won, practice aside). Auto play plays object games for a `games` goal and leaves collectibles to
+  the player.
+- Reason: tutorial worlds end when their one objective is met.
+- Impact on other modules / phases: optional fields; existing worlds are unchanged.
+
+## SCR-1973: The Test worlds are Tutorial worlds
+
+- Date / milestone: 2026-12-27
+- Status: implemented
+- Spec sections affected: docs/spec/01-requirements.md (FR-PLY-02), 04-world-format.md (tutorial worlds)
+- Change: the list filter **Test** is **Tutorial**, `content/test/` is `content/tutorial/`, and each
+  small world `test-<feature>` is `tutorial-<feature>`, named "Tutorial: …". Full World Test keeps
+  its name under the new filter. Records kept under the old ids no longer show.
+- Reason: human asked.
+- Impact on other modules / phases: links to `preset/test-*` no longer resolve.
+
+## SCR-1974: Each tutorial world teaches one mechanic
+
+- Date / milestone: 2026-12-27
+- Status: implemented
+- Spec sections affected: docs/spec/04-world-format.md (tutorial worlds)
+- Change: every "Tutorial: …" world is one day with one mechanic and one simple objective, and ends
+  once it is met (Leaving Work Early and Endings end with Leave Work). Names, tasks and descriptions
+  are plain. Work talks remain only in Social Capital, Reputation and Minimum Reputation. The
+  Minigames tutorial is now objects with repeatable games and practice, and the separate Object
+  games tutorial is gone. Engine tests that need richer worlds use `test/fixtures/worlds/`.
+- Reason: human asked.
+- Impact on other modules / phases: `preset/tutorial-object-games` no longer exists.
+
+## SCR-1980: Welcome picture in Lifelike
+
+- Date / milestone: 2026-12-26
+- Status: implemented-pending-spec
+- Spec sections affected: 06 (welcome screen)
+- Change: the two welcome screen pictures are retaken in the Lifelike style on High graphics quality,
+  with the same team and poses. The wall and floor colors behind them follow the new pictures, and a
+  soft shade behind the title keeps the words readable on the lighter wall. In Lifelike, the hips of
+  a figure now stay inside the torso's hem, which removes a jagged line at the waist.
+- Reason: human asked for the new pictures.
+- Impact on other modules / phases: none.
+
+## SCR-1981: Lifelike portraits with a larger head
+
+The Lifelike portrait now uses the plain portrait's head size and framing, with soft light, a fine
+line, a nose and a shine on the hair, in place of the small head on a long neck (human, 2026-12-27).
+
+## SCR-2000: A world's own starting point
+
+- Date / milestone: 2026-12-27
+- Status: implemented
+- Spec sections affected: 04, 05 §3
+- Change: an optional `startingPoint` in `.world` names what stands where the computer does: the
+  object, its desktop, its mark, and the name and icon of each app, the AI chat included. Every
+  text that named the computer or an app uses these words; what is left out keeps the computer's.
+  The World Editor edits them, its checks warn about world texts that keep a replaced word, and a
+  renamed mark also replaces the computer icon of Back to Work, Remote Work and the mail button.
+- Reason: feedback; each new world should feel like its own place. Tied to the world, not the
+  rendering style, because a player can switch styles in Settings.
+- Impact on other modules / phases: the seven new story worlds use it. Pictures in the Help! pages
+  still show a computer.
+
+## SCR-2001: The starting point may be any shape
+
+- Date / milestone: 2026-12-27
+- Status: implemented
+- Spec sections affected: 05 §3, 08
+- Change: besides being within 1.8 m of the object's middle, standing at its approach point uses
+  it, and a click anywhere within its footprint's radius counts.
+- Reason: a wide or deep object would otherwise be out of its own reach.
+- Impact on other modules / phases: auto play walks to the approach point of such an object.
+
+## SCR-1990: A fourth difficulty, extreme
+
+- Date / milestone: 2026-12-27, groundwork for the story worlds.
+- Status: implemented-pending-spec (docs 04 and 05 updated).
+- Spec sections affected: doc 04 (scenario rating, task, trivia, puzzle and object-task schemas), doc 05 §7.
+- Change: `extreme` joins `easy`, `medium` and `hard` wherever a difficulty is named: the scenario
+  rating, tasks, trivia questions, puzzle levels, draw selections and object tasks.
+- No built-in extreme minigame levels were added. An extreme task draws the world's own extreme
+  levels when it has any, else the built-in hard ones with 80 % of their time (rounded to whole
+  seconds; Inbox Sort divides it over its emails). Extreme trivia has no fallback: a world writes it.
+- Reason: the Story worlds design has hard and extreme scenarios, and the hard levels with less time
+  are all still winnable (tested), so 330 more levels would add work and little else.
+
+## SCR-1991: The difficulty check plays with perks and reports Completion
+
+- Date / milestone: 2026-12-27, groundwork for the story worlds.
+- Status: implemented (docs/engineering/simulated-playtesting.md updated).
+- Spec sections affected: none of the game's; the measuring tool only.
+- Change: `npm run difficulty` takes `--all` (auto play takes up all work) and `--perks <ids>`, and
+  prints the idle share of the week and Completion. It also stops after the world's last day.
+- Reason: hard and extreme scenarios must need well-chosen perks to reach 100 % Completion.
+- Impact: the planner has an `all` option that only the tool sets.
+
+## SCR-1992: Walls at a slant can be slid along, and pictures hang on curves
+
+- Date / milestone: 2026-12-27, groundwork for the story worlds.
+- Status: implemented-pending-spec (docs 04, 07 and 08 updated).
+- Spec sections affected: doc 08 §2 (collision), doc 07 §6 (pictures and windows), doc 04.
+- Change: walking into a slanted wall slides along it instead of stopping. A wall picture follows
+  its wall's angle, and may cross the pieces of a gentle curve.
+- Reason: the story worlds have curved and angled walls. Walking with the keyboard stuck at every
+  slanted wall, and a picture on one cut into it.
+- Impact: none on formats. Axis-aligned walls behave as before. Windows on curves still need one
+  straight piece.
+
+## SCR-2020: Topple & Co. is three easy scenarios
+
+- Date / milestone: 2026-12-27, story worlds.
+- Status: implemented (world content; the design is docs/world-designs/story/topple-and-co.md).
+- Spec sections affected: none.
+- Change: Ep. 2 drops from Hard to Easy (every task and game easy, no minimum Reputation, lower daily
+  goals, Help every 4 hours). Ep. 3, The Secret Send-off, is new and opens after Ep. 2.
+- Reason: the approved story world set is E E E.
+- Impact: records and EP of Ep. 2 are kept under the same id. No format or code change.
+
+## SCR-2030: Two Names on the Door is built, from a world builder
+
+- Date / milestone: 2026-12-27, the first of the seven new story worlds.
+- Status: implemented.
+- Spec sections affected: none. Formats and rules are unchanged.
+- Change: the shipped world `content/story/two-names/` (three weeks, one floor, its own starting
+  point). Its files are written by `node tools/build-world.mjs two-names` from
+  `tools/worlds/two-names/`; the low-poly model writer moved to `tools/worlds/glb.mjs`, shared with
+  `tools/make-game-props.mjs`.
+- Reason: the approved story world designs. Writing a world once, as rooms, people and a day table,
+  keeps its many files consistent and gives the next worlds a pattern.
+- Impact: none on the app. Shared furniture models are copied from Topple & Co. at build time.
+
+## SCR-2040: The Little Museum is built
+
+- Date / milestone: 2026-12-27, the third of the new story worlds.
+- Status: implemented.
+- Spec sections affected: none. Formats and rules are unchanged.
+- Change: the shipped world `content/story/little-museum/` (three weeks, one floor of galleries, the
+  catalogue desk as its starting point, Papercraft style), written by
+  `node tools/build-world.mjs little-museum` from `tools/worlds/little-museum/`.
+- Reason: the approved story world designs.
+- Impact: none on the app or on `tools/worlds/kit.mjs`.
+
+## SCR-2041: The Little Museum has more to do on easy
+
+- Date / milestone: 2026-12-27.
+- Status: implemented.
+- Spec sections affected: none. Formats and rules are unchanged.
+- Change: “The Dinosaur Room” gets three optional errands a day; “The Borrowed Collection” asks for
+  Reputation 56 instead of 55 on Thursday.
+- Reason: human asked for both misses to be closed: doing everything on easy should take about twice
+  as long as passing, and careless play on medium should pass under 60 %.
+- Impact: none on the app.
+
+## SCR-2050: Stair treads are drawn in stairwells only
+
+- Date / milestone: 2026-12-27, The Millwheel Bakery
+- Status: implemented
+- Spec sections affected: blueprint spec (stairs connectors)
+- Change: a stairs stop draws treads only when it lies in a space of type `stair`. A stop on a
+  landing or in a room gets the up or down badge and keeps its floor free.
+- Reason: treads fill the space they are in and are solid. On a round landing or in an open loft they
+  blocked the doors. A world there places its own stair model.
+- Impact: none on existing buildings, whose stops all lie in stairwells.
+
+## SCR-2051: The world builder takes several floors, odd shapes and a choice without a meeting
+
+- Date / milestone: 2026-12-27, The Millwheel Bakery
+- Status: implemented
+- Spec sections affected: none (tooling, `tools/worlds/kit.mjs`)
+- Change: a room may say its `level`, and a world may bring its own `blueprint`. A scenario may lock
+  floors (`floorLocks`) and ask its week's choice in a work talk on one day (`choice`). Object games
+  are offered on the world's own days only.
+- Reason: the Millwheel Bakery has three floors, round walls, three days and no meetings.
+- Impact: Two Names on the Door builds unchanged.
+
+## SCR-2060: Capeside Support is built, with changes to its design
+
+- The world is `content/story/capeside/`, written by `node tools/build-world.mjs capeside`.
+- **A meeting every day** in all three scenarios, two and a half hours in Ep. 1 and three and a
+  quarter in Ep. 2 and 3. The design had one or two a week. In a small tower with a lift that left
+  an average player idle 75 to 81 % of the week.
+- **Five o'clock couriers** in Ep. 2 and 3, as in Two Names, so that 100 % Completion needs perks.
+- "Lift and stair" is two rooms. Every goal and bonus was retuned by measurement; the design's
+  tables hold the built numbers.
+
+## SCR-2070: Bitmap Basement, the second story world
+
+The approved design is built: a game studio of 1987 on two floors with three scenarios (Hard, Hard,
+Extreme), pixel style. Sources are in `tools/worlds/bitmap-basement/`; the shared kit now builds
+worlds with several floors, stairs and open tunnel joins. No format or rule change.
+
+## SCR-2080: The Harbor Gazette is built
+
+- Date / milestone: 2026-12-27, the fifth of the new story worlds.
+- Status: implemented.
+- Spec sections affected: none. Formats and rules are unchanged.
+- Change: the shipped world `content/story/harbor-gazette/` (three weeks, three floors, a wedge-shaped
+  newspaper building, the copy desk as its starting point, Noir style), written by
+  `node tools/build-world.mjs harbor-gazette` from `tools/worlds/harbor-gazette/`.
+- Reason: the approved story world designs.
+- Impact: none on the app or on `tools/worlds/kit.mjs`. The building uses the polygon floor writer in
+  `tools/worlds/millwheel-bakery/geometry.mjs`.
+
+## SCR-2090: One hint cooldown in every scenario
+
+- Date / milestone: 2026-12-27, human feedback.
+- Status: implemented.
+- Spec sections affected: 04 (scenario fields), 05 §5.
+- Change: a hint is ready again 4 in-game hours after it is used, in every scenario, and every
+  morning. The scenario field `helpCooldownHours` (SCR-130) is removed; a scenarios file that still
+  has it no longer loads. "Upgrade a copy" and `tools/upgrade-world.mjs` delete it. Perks that
+  shorten or double up the cooldown are unchanged.
+- Reason: the cooldown for a hint should be the same at every difficulty.
+- Impact: difficulty now comes from goals, minimum Reputation, game difficulty, meetings and
+  timers. Weeks that had 6 or 8 hours offer more hints. The simulated players take no hints without
+  Mastermind, so the measured idle and pass numbers do not change.
+
+## SCR-2100: The story worlds differ in bonus goals, task paths, talk, walls and names
+
+Asked by the human on 2026-12-27. No format or rule change; only content and the story world builder.
+
+- Built worlds but Topple ask for a second bonus of their own: social scales, ticket stubs or a named
+  job daily, spare Reputation on Capeside's Friday, a machine game on Bitmap's Thursday. The PP
+  bonus pays 2 EP instead of 3 and the second 1.
+- Tasks use `requires`, which no story world did: paths in order (Museum), main tasks in order
+  (Bakery).
+- The Museum and the Bakery have their own work talk odds.
+- Capeside's first week asks a little more on Friday, and Two Names' third week a little less Reputation.
+- Angled walls in Two Names, the Museum and Bitmap Basement's basement. Some furniture moved to fit.
+- Shared Topple models are tinted per world.
+- Names used by more than one world were changed.
+
+## SCR-2120: Skyport Nine built
+
+The eighth story world, from its approved design, with these differences: angled floors, a Monday meeting in each scenario, a late courier each day so that 100 % Completion needs perks, meeting times of 11:00 or later, goals retuned from simulated play, and no hint cooldown of its own. As the variety rules ask, Friday has a second bonus (one whole story cleared) and all furniture is the world's own models.
+
+## SCR-2140: Each story world ships its own song
+
+- Date / milestone: 2026-12-27.
+- Status: implemented-pending-spec
+- Spec sections affected: none of the formats; the story world designs' music.
+- Change: each story world plays its own song from its audio bank instead of a built-in menu track.
+  Topple & Co. keeps its two songs for Ep. 1 and 2 and gets a third for Ep. 3, so it alone has music
+  per scenario. The songs are credited to Claude.
+- Reason: human liked the eight sample clips and asked for full songs in the worlds.
+- Impact on other modules / phases: the world builder keeps `lib/audio/` and writes the audio bank.
+  The single file grows by about 9 MB.
+
+## SCR-2150: The audio preview is a media player
+
+- Date: 2026-12-27.
+- Status: implemented; spec updated.
+- Spec sections affected: doc 06 §5 (Audio preview).
+- Change: the World Editor's Audio preview lists every sound in one panel, filtered by kind and
+  search, and plays them from a second panel with a position slider, previous, play or pause, stop,
+  next, repeat, shuffle, mute and volume. Each sound says where the world uses it. The menu's little
+  player is hidden while the preview is open, instead of grayed out.
+- Reason: the human asked for a more robust audio editor, laid out as a media player, now that
+  there is much more media.
+- Impact: editor only. No data format changes.
+
+## SCR-2160: Credits that scroll, as a game's do
+
+- Date / milestone: 2026-12-27, human feedback.
+- Status: implemented-pending-spec
+- Spec sections affected: 06 §1 (About).
+- Change: About's "AI credits" list is replaced by a **Credits** button. It opens a dialog whose
+  credits climb by themselves, grouped by role: direction and design (the human, by name, as the
+  human asked), programming and content, music song by song with its maker (the menu tracks and each
+  world's audio bank), greeting voices with the elevenlabs.io link, playtesting, test data, fonts and
+  libraries. Holding it stops it, it can be scrolled by hand, and with reduced motion it stands
+  still.
+- Reason: human request.
+- Impact on other modules / phases: a world's music with a `credit` in its audio bank is listed with
+  no further change.

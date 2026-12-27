@@ -1,3 +1,4 @@
+import { stationWords, type StartingPoint, type StationWords } from "../workweek";
 import { Rng, type Vec2, type WeekdayKey } from "../core";
 import type {
   CollectibleVisual,
@@ -64,6 +65,8 @@ export interface SessionScene {
   readonly walkers: Walkers;
   /** The start computer's placement id. */
   readonly startId?: string | undefined;
+  /** What the world calls its starting point (SCR-2000). */
+  readonly words?: StationWords;
   /** The model shown in an object's dialog (SCR-1052). */
   readonly objectModel?: (placementId: string) => ArrayBuffer | undefined;
   /** NPCs flagged `greets` (SCR-170). */
@@ -95,7 +98,7 @@ export function pickStart(world: World, seed: number): PlacedFurnishing | undefi
 function assetKeyOf(def: PlacedFurnishing["def"]): string | undefined {
   if (def.assetPath !== undefined) return def.assetPath;
   return def.modelKey !== undefined && builtinProp(def.modelKey)
-    ? builtinAssetKey(def.modelKey)
+    ? builtinAssetKey(def.modelKey, def.tint)
     : undefined;
 }
 
@@ -106,8 +109,10 @@ function withBuiltins(
 ): ReadonlyMap<string, ArrayBuffer> {
   const out = new Map(assets);
   for (const { def } of world.office.furnishings) {
-    const glb = def.assetPath === undefined ? builtinProp(def.modelKey) : undefined;
-    if (glb && def.modelKey !== undefined) out.set(builtinAssetKey(def.modelKey), glb);
+    const key = def.assetPath === undefined ? assetKeyOf(def) : undefined;
+    if (key === undefined || out.has(key)) continue;
+    const glb = builtinProp(def.modelKey, def.tint);
+    if (glb) out.set(key, glb);
   }
   return out;
 }
@@ -205,15 +210,31 @@ function greeterIds(world: World): ReadonlySet<string> {
   return new Set(world.office.npcs.filter((c) => c.placement.greets).map((c) => c.placement.id));
 }
 
+/**
+ * The scene's starting point: where it stands and how far a click on its object reaches, its
+ * placement and the world's words for it.
+ */
+function startingPointOf(
+  start: PlacedFurnishing | undefined,
+  config: StartingPoint | undefined,
+): Pick<SessionScene, "station" | "startId" | "words"> {
+  const words = stationWords(config);
+  if (!start) return { words };
+  const { id, floorId, position, approach, size } = start;
+  const station = { floorId, position, approach, reach: Math.hypot(...size) * 0.5 };
+  return { words, startId: id, station };
+}
+
 /** The map symbol of the start computer. */
-function startMarker(start: PlacedFurnishing): MapMarker {
+function startMarker(start: PlacedFurnishing, words: StationWords): MapMarker {
   return {
     id: start.id,
     floorId: start.floorId,
     roomId: start.spaceId,
     position: start.position,
     kind: "computer",
-    label: "Your computer",
+    label: `Your ${words.name}`,
+    ...(words.mark !== undefined ? { glyph: words.mark } : {}),
   };
 }
 
@@ -392,7 +413,7 @@ export function sessionScene(
   const furnishings = world.office.furnishings.map(furnishingVisual);
   const npcs: NpcVisual[] = [];
   const spots: Spot[] = [];
-  const markers: MapMarker[] = start ? [startMarker(start)] : [];
+  const markers: MapMarker[] = start ? [startMarker(start, stationWords(files.startingPoint))] : [];
   for (const c of world.office.npcs) {
     const pose = walkers.pose(c.placement.id);
     if (!pose) continue;
@@ -443,7 +464,7 @@ export function sessionScene(
       playerLook: world.scenario?.player.person,
     },
     spawn: start ? startSpawn(start) : entrySpawn(world, seed),
-    station: start && { floorId: start.floorId, position: start.position },
+    ...startingPointOf(start, files.startingPoint),
     spots,
     pickups: pickupSpots(world),
     readables,
@@ -453,7 +474,6 @@ export function sessionScene(
     walkers,
     greeters: greeterIds(world),
     peers: peerVoices(world, seed),
-    startId: start?.id,
     markers,
     models: world.office.models,
     checkFloor: (floorId) => world.office.checkFloor(floorId).map(formatWorldProblem),

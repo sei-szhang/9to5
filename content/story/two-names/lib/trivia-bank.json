@@ -1,0 +1,2128 @@
+{
+ "format": "9to5-trivia-bank",
+ "version": 1,
+ "simplename": "Trivia",
+ "id": "two-names-trivia-bank",
+ "categories": [
+  {
+   "id": "two-names",
+   "label": "Two Names on the Door",
+   "subcategories": [
+    {
+     "id": "week",
+     "label": "This week"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "k-lunch-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What does Larkin's side call lunch?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The break"
+    },
+    {
+     "id": "b",
+     "text": "The table"
+    },
+    {
+     "id": "c",
+     "text": "The second breakfast"
+    },
+    {
+     "id": "d",
+     "text": "The huddle"
+    },
+    {
+     "id": "e",
+     "text": "The interval"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Ambrose's note on lunch says Larkin's side call it the table."
+  },
+  {
+   "id": "k-lunch-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "When is Odunsi's interval?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "12:00"
+    },
+    {
+     "id": "b",
+     "text": "13:00"
+    },
+    {
+     "id": "c",
+     "text": "Whenever the work allows"
+    },
+    {
+     "id": "d",
+     "text": "12:30 sharp"
+    },
+    {
+     "id": "e",
+     "text": "14:00"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Odunsi's interval starts at 12:30 sharp."
+  },
+  {
+   "id": "all-hands-quiz-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What did Larkin want to start with?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Item one"
+    },
+    {
+     "id": "b",
+     "text": "The kettle"
+    },
+    {
+     "id": "c",
+     "text": "The new name"
+    },
+    {
+     "id": "d",
+     "text": "The chairs"
+    },
+    {
+     "id": "e",
+     "text": "The big idea"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Larkin said it first."
+  },
+  {
+   "id": "all-hands-quiz-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Which merger is this for Ambrose?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The third"
+    },
+    {
+     "id": "b",
+     "text": "The second"
+    },
+    {
+     "id": "c",
+     "text": "The tenth"
+    },
+    {
+     "id": "d",
+     "text": "The first"
+    },
+    {
+     "id": "e",
+     "text": "The fifth"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Ambrose said: third merger of my life."
+  },
+  {
+   "id": "k-tools-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Which program does Larkin's side sketch in?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Gridwright"
+    },
+    {
+     "id": "b",
+     "text": "Doodlebase"
+    },
+    {
+     "id": "c",
+     "text": "Ledgerline"
+    },
+    {
+     "id": "d",
+     "text": "Wallpaint"
+    },
+    {
+     "id": "e",
+     "text": "The plan chest"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Pascal's mail says Larkin sketches in Doodlebase."
+  },
+  {
+   "id": "k-tools-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Which program does Odunsi's side draw in, with layers?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Snapline"
+    },
+    {
+     "id": "b",
+     "text": "Sketchpad Nine"
+    },
+    {
+     "id": "c",
+     "text": "Ledgerline"
+    },
+    {
+     "id": "d",
+     "text": "Doodlebase"
+    },
+    {
+     "id": "e",
+     "text": "Gridwright"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Odunsi's side draws in Gridwright."
+  },
+  {
+   "id": "software-quiz-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What did Ren say about using both programs?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The server would fill up"
+    },
+    {
+     "id": "b",
+     "text": "It saves time"
+    },
+    {
+     "id": "c",
+     "text": "Every drawing is drawn twice"
+    },
+    {
+     "id": "d",
+     "text": "Juniper would leave"
+    },
+    {
+     "id": "e",
+     "text": "Nobody would mind"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Ren said both means drawing twice."
+  },
+  {
+   "id": "software-quiz-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What did Pascal ask for on every file?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A name"
+    },
+    {
+     "id": "b",
+     "text": "Two signatures"
+    },
+    {
+     "id": "c",
+     "text": "A color"
+    },
+    {
+     "id": "d",
+     "text": "A date"
+    },
+    {
+     "id": "e",
+     "text": "A sketch"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Pascal wanted a date on every file."
+  },
+  {
+   "id": "k-cook-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "easy",
+   "question": "The table wants soup and the interval wants food without crumbs. What do you cook?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A flaky pastry"
+    },
+    {
+     "id": "b",
+     "text": "Nothing at all"
+    },
+    {
+     "id": "c",
+     "text": "A large watermelon"
+    },
+    {
+     "id": "d",
+     "text": "A bowl of crisps"
+    },
+    {
+     "id": "e",
+     "text": "Soup in mugs, with lids"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Soup in a lidded mug suits a table and a desk."
+  },
+  {
+   "id": "k-cook-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Who labels the jars in Odunsi's kitchen, by Juniper's note?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Whoever fills them"
+    },
+    {
+     "id": "b",
+     "text": "Odunsi alone"
+    },
+    {
+     "id": "c",
+     "text": "Nobody"
+    },
+    {
+     "id": "d",
+     "text": "Ambrose"
+    },
+    {
+     "id": "e",
+     "text": "The newest person"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Juniper's note: whoever fills a jar labels it."
+  },
+  {
+   "id": "chairs-quiz-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "How many beanbags do they own?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Thirty-four"
+    },
+    {
+     "id": "b",
+     "text": "Four"
+    },
+    {
+     "id": "c",
+     "text": "Thirty"
+    },
+    {
+     "id": "d",
+     "text": "Fourteen"
+    },
+    {
+     "id": "e",
+     "text": "Forty"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Odunsi read it out: fourteen."
+  },
+  {
+   "id": "chairs-quiz-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What did Ren want on the record?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The date"
+    },
+    {
+     "id": "b",
+     "text": "The price of chairs"
+    },
+    {
+     "id": "c",
+     "text": "That Ren's back had voted"
+    },
+    {
+     "id": "d",
+     "text": "A new item two"
+    },
+    {
+     "id": "e",
+     "text": "Larkin's napkin"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Ren's back voted."
+  },
+  {
+   "id": "k-ask-partners-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What does Larkin want the name to do?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Make people want to walk in"
+    },
+    {
+     "id": "b",
+     "text": "Fit on a mug"
+    },
+    {
+     "id": "c",
+     "text": "Stay the same"
+    },
+    {
+     "id": "d",
+     "text": "Sound expensive"
+    },
+    {
+     "id": "e",
+     "text": "Come first in the alphabet"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Larkin wants a name you want to walk through."
+  },
+  {
+   "id": "k-ask-partners-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What does Odunsi want before the name is chosen?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A public vote"
+    },
+    {
+     "id": "b",
+     "text": "Larkin's napkin"
+    },
+    {
+     "id": "c",
+     "text": "A logo"
+    },
+    {
+     "id": "d",
+     "text": "It written down and agreed by both"
+    },
+    {
+     "id": "e",
+     "text": "A year to think"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Odunsi wants it written and agreed."
+  },
+  {
+   "id": "name-meeting-quiz-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Who suggested a word that is neither name?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Ren"
+    },
+    {
+     "id": "b",
+     "text": "Wynn"
+    },
+    {
+     "id": "c",
+     "text": "Pascal"
+    },
+    {
+     "id": "d",
+     "text": "Ambrose"
+    },
+    {
+     "id": "e",
+     "text": "Juniper"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Wynn drew one once."
+  },
+  {
+   "id": "name-meeting-quiz-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Where did Juniper want the name to fit?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "On the letterhead"
+    },
+    {
+     "id": "b",
+     "text": "On the door"
+    },
+    {
+     "id": "c",
+     "text": "On the roof"
+    },
+    {
+     "id": "d",
+     "text": "On the soup pot"
+    },
+    {
+     "id": "e",
+     "text": "On a mug"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "On the soup pot."
+  },
+  {
+   "id": "k-recap-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Who said that a beanbag is a chair that trusts you?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Ren"
+    },
+    {
+     "id": "b",
+     "text": "Odunsi"
+    },
+    {
+     "id": "c",
+     "text": "Larkin"
+    },
+    {
+     "id": "d",
+     "text": "Juniper"
+    },
+    {
+     "id": "e",
+     "text": "Wynn"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Larkin, at the chair meeting."
+  },
+  {
+   "id": "k-recap-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What did Pascal want on every file?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A color code"
+    },
+    {
+     "id": "b",
+     "text": "Wynn's initials"
+    },
+    {
+     "id": "c",
+     "text": "A sketch"
+    },
+    {
+     "id": "d",
+     "text": "A date"
+    },
+    {
+     "id": "e",
+     "text": "A signature"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "A date on every file."
+  },
+  {
+   "id": "k-recap-q3",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Whose back voted?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Ren's"
+    },
+    {
+     "id": "b",
+     "text": "Ambrose's"
+    },
+    {
+     "id": "c",
+     "text": "Pascal's"
+    },
+    {
+     "id": "d",
+     "text": "Sade's"
+    },
+    {
+     "id": "e",
+     "text": "Wynn's"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Ren's back voted."
+  },
+  {
+   "id": "k-retell-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "In Wynn's story, what did the chapel roof take?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Two summers"
+    },
+    {
+     "id": "b",
+     "text": "Ten years"
+    },
+    {
+     "id": "c",
+     "text": "A single night"
+    },
+    {
+     "id": "d",
+     "text": "Three winters"
+    },
+    {
+     "id": "e",
+     "text": "One week"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Wynn said three winters."
+  },
+  {
+   "id": "k-retell-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Who did Wynn teach?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Both partners"
+    },
+    {
+     "id": "b",
+     "text": "Only Larkin"
+    },
+    {
+     "id": "c",
+     "text": "Only Odunsi"
+    },
+    {
+     "id": "d",
+     "text": "Sade"
+    },
+    {
+     "id": "e",
+     "text": "Nobody"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Wynn taught both."
+  },
+  {
+   "id": "k-gap-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Ren found a gap between the two budgets. Where did it come from?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Larkin's napkins"
+    },
+    {
+     "id": "b",
+     "text": "A missing chair"
+    },
+    {
+     "id": "c",
+     "text": "The kettle was counted twice"
+    },
+    {
+     "id": "d",
+     "text": "A theft"
+    },
+    {
+     "id": "e",
+     "text": "The door plate"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Ren's note: the kettle was bought twice."
+  },
+  {
+   "id": "k-gap-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Who should hear about it first, by Ren's note?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Only Odunsi"
+    },
+    {
+     "id": "b",
+     "text": "Both partners together"
+    },
+    {
+     "id": "c",
+     "text": "The client"
+    },
+    {
+     "id": "d",
+     "text": "Nobody"
+    },
+    {
+     "id": "e",
+     "text": "Only Larkin"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Both partners, together."
+  },
+  {
+   "id": "unveiling-quiz-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "How is the soup served?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "In jars"
+    },
+    {
+     "id": "b",
+     "text": "From the pot"
+    },
+    {
+     "id": "c",
+     "text": "In bowls"
+    },
+    {
+     "id": "d",
+     "text": "On plates"
+    },
+    {
+     "id": "e",
+     "text": "In lidded mugs"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Juniper said lidded mugs."
+  },
+  {
+   "id": "unveiling-quiz-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Who had already read the plate?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Larkin"
+    },
+    {
+     "id": "b",
+     "text": "Sade"
+    },
+    {
+     "id": "c",
+     "text": "Juniper"
+    },
+    {
+     "id": "d",
+     "text": "Odunsi"
+    },
+    {
+     "id": "e",
+     "text": "Wynn"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Odunsi had checked it."
+  },
+  {
+   "id": "p-brief-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "How large is the reading room in the brief?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "90 square meters"
+    },
+    {
+     "id": "b",
+     "text": "900 square meters"
+    },
+    {
+     "id": "c",
+     "text": "240 square meters"
+    },
+    {
+     "id": "d",
+     "text": "400 square meters"
+    },
+    {
+     "id": "e",
+     "text": "24 square meters"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "The brief asks for 240 m² of reading room."
+  },
+  {
+   "id": "p-brief-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "How far does the site fall toward the river?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "It is flat"
+    },
+    {
+     "id": "b",
+     "text": "5 meters"
+    },
+    {
+     "id": "c",
+     "text": "20 meters"
+    },
+    {
+     "id": "d",
+     "text": "2 meters"
+    },
+    {
+     "id": "e",
+     "text": "Half a meter"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "The site falls 2 m."
+  },
+  {
+   "id": "p-brief-q3",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "When is the entry due?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Wednesday"
+    },
+    {
+     "id": "b",
+     "text": "Next month"
+    },
+    {
+     "id": "c",
+     "text": "Thursday"
+    },
+    {
+     "id": "d",
+     "text": "Monday"
+    },
+    {
+     "id": "e",
+     "text": "Friday"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Friday."
+  },
+  {
+   "id": "kickoff-quiz-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What did Wynn tell them to do first?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Build a model"
+    },
+    {
+     "id": "b",
+     "text": "Stand on the slope"
+    },
+    {
+     "id": "c",
+     "text": "Call the client"
+    },
+    {
+     "id": "d",
+     "text": "Vote"
+    },
+    {
+     "id": "e",
+     "text": "Draw a roof"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Wynn wants boots on the slope."
+  },
+  {
+   "id": "kickoff-quiz-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What was at the middle of Odunsi's idea?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A roof light"
+    },
+    {
+     "id": "b",
+     "text": "A fountain"
+    },
+    {
+     "id": "c",
+     "text": "A stair"
+    },
+    {
+     "id": "d",
+     "text": "A tree"
+    },
+    {
+     "id": "e",
+     "text": "A kettle"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Quiet rooms around a tree."
+  },
+  {
+   "id": "p-needs-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Which way does Wynn say the site falls?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Toward the river"
+    },
+    {
+     "id": "b",
+     "text": "Toward the school"
+    },
+    {
+     "id": "c",
+     "text": "Toward the church"
+    },
+    {
+     "id": "d",
+     "text": "Toward the road"
+    },
+    {
+     "id": "e",
+     "text": "It does not fall"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Wynn's note: it falls to the river."
+  },
+  {
+   "id": "p-needs-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What does Wynn say is already on the site?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A bus shelter"
+    },
+    {
+     "id": "b",
+     "text": "A chapel"
+    },
+    {
+     "id": "c",
+     "text": "A car park"
+    },
+    {
+     "id": "d",
+     "text": "An old footpath"
+    },
+    {
+     "id": "e",
+     "text": "A pond"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "There is an old path."
+  },
+  {
+   "id": "p-winners-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What did last year's Quillmere winner have?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A glass tower"
+    },
+    {
+     "id": "b",
+     "text": "No windows"
+    },
+    {
+     "id": "c",
+     "text": "A long bench by the door"
+    },
+    {
+     "id": "d",
+     "text": "A roof garden"
+    },
+    {
+     "id": "e",
+     "text": "A fountain"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Ambrose's cutting: a long bench by the door."
+  },
+  {
+   "id": "p-winners-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What did the panel dislike last year?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Sketches"
+    },
+    {
+     "id": "b",
+     "text": "Courtyards"
+    },
+    {
+     "id": "c",
+     "text": "Wooden buildings"
+    },
+    {
+     "id": "d",
+     "text": "Models"
+    },
+    {
+     "id": "e",
+     "text": "Entries that arrived without the form"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Two entries had no form."
+  },
+  {
+   "id": "crit-quiz-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What worried Ren about the big roof?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The color"
+    },
+    {
+     "id": "b",
+     "text": "The door"
+    },
+    {
+     "id": "c",
+     "text": "The cost of card"
+    },
+    {
+     "id": "d",
+     "text": "The gutter"
+    },
+    {
+     "id": "e",
+     "text": "The tree"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "One big gutter."
+  },
+  {
+   "id": "crit-quiz-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What did Pascal say the court costs?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The path"
+    },
+    {
+     "id": "b",
+     "text": "Two weeks"
+    },
+    {
+     "id": "c",
+     "text": "Sixty square meters of reading room"
+    },
+    {
+     "id": "d",
+     "text": "The roof"
+    },
+    {
+     "id": "e",
+     "text": "The budget"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Sixty square meters."
+  },
+  {
+   "id": "scheme-review-quiz-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "By how much is the roof scheme over?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "240 square meters"
+    },
+    {
+     "id": "b",
+     "text": "60 square meters"
+    },
+    {
+     "id": "c",
+     "text": "30 square meters"
+    },
+    {
+     "id": "d",
+     "text": "3 square meters"
+    },
+    {
+     "id": "e",
+     "text": "18 square meters"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Ren said 30 over."
+  },
+  {
+   "id": "scheme-review-quiz-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "By how much is the court scheme under?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "2 square meters"
+    },
+    {
+     "id": "b",
+     "text": "It is over"
+    },
+    {
+     "id": "c",
+     "text": "30 square meters"
+    },
+    {
+     "id": "d",
+     "text": "60 square meters"
+    },
+    {
+     "id": "e",
+     "text": "18 square meters"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "18 under."
+  },
+  {
+   "id": "decide-quiz-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What did Sade try at lunch?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Gluing the form"
+    },
+    {
+     "id": "b",
+     "text": "A third scheme"
+    },
+    {
+     "id": "c",
+     "text": "Putting the roof over the court"
+    },
+    {
+     "id": "d",
+     "text": "Painting the models"
+    },
+    {
+     "id": "e",
+     "text": "Moving the tree"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Sade fitted the roof over the court."
+  },
+  {
+   "id": "decide-quiz-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What did Odunsi say the court was?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "What a reader feels"
+    },
+    {
+     "id": "b",
+     "text": "Cheaper"
+    },
+    {
+     "id": "c",
+     "text": "Faster to build"
+    },
+    {
+     "id": "d",
+     "text": "Bigger"
+    },
+    {
+     "id": "e",
+     "text": "What a town remembers"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "What a reader feels."
+  },
+  {
+   "id": "p-final-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "How large is the reading room on the final sheet?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "270 square meters"
+    },
+    {
+     "id": "b",
+     "text": "900 square meters"
+    },
+    {
+     "id": "c",
+     "text": "180 square meters"
+    },
+    {
+     "id": "d",
+     "text": "240 square meters"
+    },
+    {
+     "id": "e",
+     "text": "222 square meters"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Back to the brief: 240."
+  },
+  {
+   "id": "p-final-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "How far does the ramp have to fall?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "2 meters"
+    },
+    {
+     "id": "b",
+     "text": "1 meter"
+    },
+    {
+     "id": "c",
+     "text": "5 meters"
+    },
+    {
+     "id": "d",
+     "text": "7 meters"
+    },
+    {
+     "id": "e",
+     "text": "It is level"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "The site falls 2 m."
+  },
+  {
+   "id": "p-report-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What did Wynn find on the slope?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A spring"
+    },
+    {
+     "id": "b",
+     "text": "Nothing"
+    },
+    {
+     "id": "c",
+     "text": "A bench"
+    },
+    {
+     "id": "d",
+     "text": "A wall"
+    },
+    {
+     "id": "e",
+     "text": "An old footpath"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "The old path to the river."
+  },
+  {
+   "id": "p-report-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What should the ramp follow, by Wynn's note?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The contour of the hill"
+    },
+    {
+     "id": "b",
+     "text": "The road"
+    },
+    {
+     "id": "c",
+     "text": "The old path"
+    },
+    {
+     "id": "d",
+     "text": "The boundary"
+    },
+    {
+     "id": "e",
+     "text": "The roof line"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Follow the old path."
+  },
+  {
+   "id": "y-changed-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "How late is the Quillmere reading room?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A year"
+    },
+    {
+     "id": "b",
+     "text": "Six months"
+    },
+    {
+     "id": "c",
+     "text": "Three months"
+    },
+    {
+     "id": "d",
+     "text": "Three weeks"
+    },
+    {
+     "id": "e",
+     "text": "Two days"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Ambrose's summary: three months."
+  },
+  {
+   "id": "y-changed-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Who is the client's person on the project?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Nobody"
+    },
+    {
+     "id": "b",
+     "text": "The librarian"
+    },
+    {
+     "id": "c",
+     "text": "Councillor Wynn Solberg"
+    },
+    {
+     "id": "d",
+     "text": "Councillor Bee Ashby"
+    },
+    {
+     "id": "e",
+     "text": "The mayor"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Councillor Bee Ashby."
+  },
+  {
+   "id": "y-changed-q3",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Which day does the client call?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Tuesday"
+    },
+    {
+     "id": "b",
+     "text": "Thursday"
+    },
+    {
+     "id": "c",
+     "text": "Wednesday"
+    },
+    {
+     "id": "d",
+     "text": "Friday"
+    },
+    {
+     "id": "e",
+     "text": "Monday"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "The call is on Friday."
+  },
+  {
+   "id": "status-quiz-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What did Pascal wait eight weeks for?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The permit"
+    },
+    {
+     "id": "b",
+     "text": "The model"
+    },
+    {
+     "id": "c",
+     "text": "Approval of the stair"
+    },
+    {
+     "id": "d",
+     "text": "The roof"
+    },
+    {
+     "id": "e",
+     "text": "Payment"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "The stair approval."
+  },
+  {
+   "id": "status-quiz-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What was wrong with the stair, by Ren?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "No rail"
+    },
+    {
+     "id": "b",
+     "text": "Wrong color"
+    },
+    {
+     "id": "c",
+     "text": "Too wide"
+    },
+    {
+     "id": "d",
+     "text": "30 centimeters short"
+    },
+    {
+     "id": "e",
+     "text": "Too steep"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "30 cm short."
+  },
+  {
+   "id": "y-minutes-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "By the minutes, when was the stair sent for approval?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "It was never sent"
+    },
+    {
+     "id": "b",
+     "text": "The third of April"
+    },
+    {
+     "id": "c",
+     "text": "New Year"
+    },
+    {
+     "id": "d",
+     "text": "Last Friday"
+    },
+    {
+     "id": "e",
+     "text": "The third of June"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "The minutes say 3 June."
+  },
+  {
+   "id": "y-minutes-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Who did the minutes say was to approve it?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Odunsi"
+    },
+    {
+     "id": "b",
+     "text": "Larkin"
+    },
+    {
+     "id": "c",
+     "text": "The client"
+    },
+    {
+     "id": "d",
+     "text": "Nobody was named"
+    },
+    {
+     "id": "e",
+     "text": "Ren"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "No name was written down."
+  },
+  {
+   "id": "y-minutes-q3",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "How many items did that meeting's agenda have?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Nine"
+    },
+    {
+     "id": "b",
+     "text": "Thirty"
+    },
+    {
+     "id": "c",
+     "text": "Nineteen"
+    },
+    {
+     "id": "d",
+     "text": "Three"
+    },
+    {
+     "id": "e",
+     "text": "One"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Nineteen items."
+  },
+  {
+   "id": "delay-review-quiz-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Why did the drawing say sketch?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A printer fault"
+    },
+    {
+     "id": "b",
+     "text": "It was unfinished"
+    },
+    {
+     "id": "c",
+     "text": "The client asked"
+    },
+    {
+     "id": "d",
+     "text": "All of Larkin's side's drawings say sketch"
+    },
+    {
+     "id": "e",
+     "text": "Ren wrote it"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Juniper: ours all say sketch."
+  },
+  {
+   "id": "delay-review-quiz-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What did Wynn say was the whole delay?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The weather"
+    },
+    {
+     "id": "b",
+     "text": "Too few people"
+    },
+    {
+     "id": "c",
+     "text": "A lost key"
+    },
+    {
+     "id": "d",
+     "text": "The budget"
+    },
+    {
+     "id": "e",
+     "text": "One word that means two things"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "The word means two things."
+  },
+  {
+   "id": "y-cook-two-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Juniper says what brought people back last time?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Moving the table"
+    },
+    {
+     "id": "b",
+     "text": "Lidded mugs, eaten anywhere"
+    },
+    {
+     "id": "c",
+     "text": "Free cake only"
+    },
+    {
+     "id": "d",
+     "text": "A compulsory lunch"
+    },
+    {
+     "id": "e",
+     "text": "A bell"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Lidded mugs, eat anywhere."
+  },
+  {
+   "id": "y-cook-two-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What should not go in the soup, by Juniper's note?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Carrots"
+    },
+    {
+     "id": "b",
+     "text": "Salt"
+    },
+    {
+     "id": "c",
+     "text": "Ren's lentils without asking"
+    },
+    {
+     "id": "d",
+     "text": "Water"
+    },
+    {
+     "id": "e",
+     "text": "Pepper"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Ask Ren before lentils."
+  },
+  {
+   "id": "partners-quiz-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What does Odunsi say Odunsi wants back?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The old studio"
+    },
+    {
+     "id": "b",
+     "text": "The name"
+    },
+    {
+     "id": "c",
+     "text": "The office"
+    },
+    {
+     "id": "d",
+     "text": "Evenings"
+    },
+    {
+     "id": "e",
+     "text": "Money"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Evenings."
+  },
+  {
+   "id": "partners-quiz-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What does Larkin miss?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A loud kitchen"
+    },
+    {
+     "id": "b",
+     "text": "The model shop"
+    },
+    {
+     "id": "c",
+     "text": "Quiet"
+    },
+    {
+     "id": "d",
+     "text": "Wynn"
+    },
+    {
+     "id": "e",
+     "text": "The old sign"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "A loud kitchen."
+  },
+  {
+   "id": "y-template-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What must every issued sheet now name?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The client's cousin"
+    },
+    {
+     "id": "b",
+     "text": "A kitchen"
+    },
+    {
+     "id": "c",
+     "text": "A color"
+    },
+    {
+     "id": "d",
+     "text": "An approver"
+    },
+    {
+     "id": "e",
+     "text": "The weather"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "The review agreed an approver."
+  },
+  {
+   "id": "y-template-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What word may only go on a drawing that is not issued?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Sketch"
+    },
+    {
+     "id": "b",
+     "text": "Final"
+    },
+    {
+     "id": "c",
+     "text": "Stair"
+    },
+    {
+     "id": "d",
+     "text": "Draft two"
+    },
+    {
+     "id": "e",
+     "text": "Plan"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Sketch means not issued."
+  },
+  {
+   "id": "all-hands-year-quiz-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "On what condition would Pascal stay?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A loud kitchen"
+    },
+    {
+     "id": "b",
+     "text": "A new roof"
+    },
+    {
+     "id": "c",
+     "text": "More pay"
+    },
+    {
+     "id": "d",
+     "text": "Decisions take a day"
+    },
+    {
+     "id": "e",
+     "text": "A named approver"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "A day, not a month."
+  },
+  {
+   "id": "all-hands-year-quiz-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What did Juniper ask for?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Two kettles"
+    },
+    {
+     "id": "b",
+     "text": "One kitchen on Fridays"
+    },
+    {
+     "id": "c",
+     "text": "Quieter lunches"
+    },
+    {
+     "id": "d",
+     "text": "A new table"
+    },
+    {
+     "id": "e",
+     "text": "A garden"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "One kitchen on Fridays."
+  },
+  {
+   "id": "y-answer-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "The councillor asks why it is late. What is the honest answer?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The client changed the brief"
+    },
+    {
+     "id": "b",
+     "text": "A printer"
+    },
+    {
+     "id": "c",
+     "text": "It is not late"
+    },
+    {
+     "id": "d",
+     "text": "One word meant two things, and it is fixed"
+    },
+    {
+     "id": "e",
+     "text": "The weather"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "The delay was the word sketch."
+  },
+  {
+   "id": "y-answer-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "The councillor asks who approves drawings now.",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A named person on every sheet"
+    },
+    {
+     "id": "b",
+     "text": "Whoever is free"
+    },
+    {
+     "id": "c",
+     "text": "Both partners for everything"
+    },
+    {
+     "id": "d",
+     "text": "Nobody"
+    },
+    {
+     "id": "e",
+     "text": "The client"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "A named approver on each sheet."
+  },
+  {
+   "id": "y-read-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What did the first napkin promise?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "To build only roofs"
+    },
+    {
+     "id": "b",
+     "text": "To keep two kitchens"
+    },
+    {
+     "id": "c",
+     "text": "To share the money equally"
+    },
+    {
+     "id": "d",
+     "text": "To say when something is unclear"
+    },
+    {
+     "id": "e",
+     "text": "Never to argue"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Wynn's note: say when something is unclear."
+  },
+  {
+   "id": "y-read-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Who signed it?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Only Larkin"
+    },
+    {
+     "id": "b",
+     "text": "Both partners"
+    },
+    {
+     "id": "c",
+     "text": "Wynn"
+    },
+    {
+     "id": "d",
+     "text": "Ambrose"
+    },
+    {
+     "id": "e",
+     "text": "The client"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Both signed."
+  },
+  {
+   "id": "client-call-quiz-q1",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What are the readers sitting on?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Beanbags"
+    },
+    {
+     "id": "b",
+     "text": "Boxes of books"
+    },
+    {
+     "id": "c",
+     "text": "Benches"
+    },
+    {
+     "id": "d",
+     "text": "The floor"
+    },
+    {
+     "id": "e",
+     "text": "Crates"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Crates."
+  },
+  {
+   "id": "client-call-quiz-q2",
+   "categoryId": "two-names",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What did Odunsi promise the councillor?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "One email instead of two"
+    },
+    {
+     "id": "b",
+     "text": "A new roof"
+    },
+    {
+     "id": "c",
+     "text": "A visit"
+    },
+    {
+     "id": "d",
+     "text": "A discount"
+    },
+    {
+     "id": "e",
+     "text": "A model"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "You will get one."
+  }
+ ]
+}

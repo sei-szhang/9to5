@@ -1,0 +1,23 @@
+{
+  "format": "9to5-task-bank",
+  "version": 1,
+  "simplename": "Tasks",
+  "id": "tutorial-personality-types-tasks",
+  "tasks": [
+    {
+      "id": "say-hello",
+      "title": "Say Hello to Judy",
+      "description": "Find Judy and talk to them.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "talk",
+        "personKey": "hello-contact"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    }
+  ]
+}

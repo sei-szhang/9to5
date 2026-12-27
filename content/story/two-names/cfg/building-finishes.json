@@ -1,0 +1,117 @@
+{
+ "format": "9to5-building-finishes",
+ "version": 1,
+ "simplename": "Finishes",
+ "id": "two-names-building-finishes",
+ "buildingId": "fb-two-names",
+ "defaultPresetId": "gallery",
+ "proceduralWindows": true,
+ "doorColors": [
+  {
+   "connectionId": "f1-door-larkin-office",
+   "color": "#4C6FA8"
+  },
+  {
+   "connectionId": "f1-door-larkin-studio",
+   "color": "#4C6FA8"
+  },
+  {
+   "connectionId": "f1-door-commons",
+   "color": "#6F7F5A"
+  },
+  {
+   "connectionId": "f1-door-odunsi-studio",
+   "color": "#A4532F"
+  },
+  {
+   "connectionId": "f1-door-odunsi-office",
+   "color": "#A4532F"
+  },
+  {
+   "connectionId": "f1-door-larkin-kitchen",
+   "color": "#4C6FA8"
+  },
+  {
+   "connectionId": "f1-door-larkin-meeting",
+   "color": "#4C6FA8"
+  },
+  {
+   "connectionId": "f1-door-model-shop",
+   "color": "#6F7F5A"
+  },
+  {
+   "connectionId": "f1-door-library",
+   "color": "#6F7F5A"
+  },
+  {
+   "connectionId": "f1-door-odunsi-meeting",
+   "color": "#A4532F"
+  },
+  {
+   "connectionId": "f1-door-odunsi-kitchen",
+   "color": "#A4532F"
+  }
+ ],
+ "roomOverrides": [
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-gallery",
+   "presetId": "gallery"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-larkin-office",
+   "presetId": "larkin"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-larkin-studio",
+   "presetId": "larkin"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-commons",
+   "presetId": "commons"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-odunsi-studio",
+   "presetId": "odunsi"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-odunsi-office",
+   "presetId": "odunsi"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-larkin-kitchen",
+   "presetId": "larkin-warm"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-larkin-meeting",
+   "presetId": "larkin"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-model-shop",
+   "presetId": "commons"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-library",
+   "presetId": "library"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-odunsi-meeting",
+   "presetId": "odunsi"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-odunsi-kitchen",
+   "presetId": "odunsi-cool"
+  }
+ ]
+}

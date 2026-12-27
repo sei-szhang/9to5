@@ -1,3 +1,4 @@
+import { stationWords, type StartingPoint } from "../../workweek";
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 import { PerkTree } from "../../game";
@@ -16,6 +17,7 @@ import {
   ownedPerks,
   refundAllPerks,
   refundPerk,
+  reprice,
   toggleEquip,
   type WorldProgress,
 } from "../worlds";
@@ -53,16 +55,19 @@ export function equip(
 export function PerkShop(props: {
   readonly config: PerksConfig;
   readonly progress: WorldProgress;
+  /** The world's starting point, for perk texts (SCR-2000). */
+  readonly startingPoint?: StartingPoint | undefined;
   readonly onChange: (next: WorldProgress) => void;
   /** Opens the help page; it gets the most EP the pool holds. */
   readonly onHelp: (max: number) => void;
 }): JSX.Element {
-  const [progress, setProgress] = useState(props.progress);
+  const offered = offeredPerks(props.config, stationWords(props.startingPoint));
+  // A pool saved before tiers asked for the earlier ones gives those perks back (SCR-1961).
+  const [progress, setProgress] = useState(() => reprice(props.progress, offered));
   const apply = (next: WorldProgress): void => {
     setProgress(next);
     props.onChange(next);
   };
-  const offered = offeredPerks(props.config);
   const max = epCap(props.config) ?? 0;
   const owned = ownedPerks(progress);
   return (
@@ -112,7 +117,8 @@ export function PerkShop(props: {
             apply(buyPerk(progress, p.id, p.cost));
           },
           onRefund: (p) => {
-            apply(refundPerk(progress, p.id));
+            // The later tiers that needed it go with it.
+            apply(reprice(refundPerk(progress, p.id), offered));
           },
           onEquip: (p) => {
             apply(equip(progress, p, offered));

@@ -230,12 +230,6 @@
 .app:has(.dock) .play .computer {
   background: transparent;
 }
-/* Notices stack above the panel, not over its choices. */
-.app:has(.play):has(.dock) .ui-toasts {
-  bottom: calc(var(--popup-bottom) / var(--ui-scale, 1));
-  max-height: calc((100dvh - var(--popup-top) - var(--popup-bottom)) / var(--ui-scale, 1));
-}
-
 /* A question stands right on the strip, only as tall as it needs, without the picture again. */
 .app:has(.dock) .play .computer:not(:has(.ww-panel--full)) {
   align-items: end;

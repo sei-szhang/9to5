@@ -1,3 +1,4 @@
+import { fillStation, GENERAL_WORDS } from "../../workweek";
 import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { CONTROLS, HELP_DIAGRAMS, HELP_PAGES, Points } from "../../game";
@@ -59,7 +60,7 @@ function controlsTable(): JSX.Element {
           {CONTROLS.map(([keys, what]) => (
             <tr key={keys}>
               <td>{keys}</td>
-              <td>{what}</td>
+              <td>{fillStation(what, GENERAL_WORDS)}</td>
             </tr>
           ))}
         </tbody>

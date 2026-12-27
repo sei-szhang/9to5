@@ -1,0 +1,695 @@
+{
+ "format": "9to5-scenarios",
+ "version": 3,
+ "simplename": "Scenarios",
+ "id": "little-museum-scenarios",
+ "scenarios": [
+  {
+   "id": "dinosaur-room",
+   "title": "Junior Curator",
+   "episode": "Ep. 1: The Dinosaur Room",
+   "character": "alex",
+   "startRoom": {
+    "floorId": "f1-floor",
+    "spaceId": "f1-front-desk"
+   },
+   "difficulty": "easy",
+   "start": {
+    "reputation": 45
+   },
+   "minReputation": 0,
+   "objectives": [
+    {
+     "day": "mon",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 8
+      }
+     ],
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 19,
+       "ep": 2
+      },
+      {
+       "kind": "collectibles",
+       "min": 1,
+       "ep": 1
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "d-meet-dov",
+       "d-skull",
+       "d-left-leg",
+       "d-plaque"
+      ]
+     }
+    },
+    {
+     "day": "tue",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 7
+      }
+     ],
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 16,
+       "ep": 2
+      },
+      {
+       "kind": "collectibles",
+       "min": 2,
+       "ep": 1
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "d-ribs",
+       "d-tail",
+       "d-diary"
+      ]
+     }
+    },
+    {
+     "day": "wed",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 7
+      }
+     ],
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 16,
+       "ep": 2
+      },
+      {
+       "kind": "collectibles",
+       "min": 4,
+       "ep": 1
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "d-extra",
+       "d-whose",
+       "d-notes"
+      ]
+     }
+    },
+    {
+     "day": "thu",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 13
+      }
+     ],
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 29,
+       "ep": 2
+      },
+      {
+       "kind": "collectibles",
+       "min": 5,
+       "ep": 1
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "d-rib",
+       "d-nameplaque",
+       "d-light"
+      ]
+     }
+    },
+    {
+     "day": "fri",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 8
+      },
+      {
+       "kind": "task",
+       "taskId": "d-open"
+      }
+     ],
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 18,
+       "ep": 2
+      },
+      {
+       "kind": "collectibles",
+       "min": 7,
+       "ep": 1
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "d-seat",
+       "d-lastbone",
+       "d-story",
+       "d-open"
+      ]
+     }
+    }
+   ],
+   "carryOver": {
+    "percent": 25,
+    "max": 5
+   },
+   "intro": {
+    "background": "The town's one dinosaur has arrived in eleven crates and no instructions. The new room opens on Friday.",
+    "level": "The Dinosaur Room: your first week at the museum.",
+    "role": "You are {player}, the Junior Curator: you carry things to where they belong and learn what they are on the way.",
+    "goal": "Put the skeleton together, help the town name it and open the doors on Friday. Start at your catalogue desk."
+   },
+   "config": {
+    "setup": "cfg/setup.json",
+    "furnishingLayout": "cfg/furnishings.json",
+    "playerSchedule": "cfg/player-schedule-setup.json",
+    "rules": "cfg/gameplay-rules.json",
+    "finishes": "cfg/building-finishes.json",
+    "access": "cfg/access.json",
+    "pictures": "cfg/pictures.json",
+    "endings": "cfg/endings.json",
+    "sounds": "cfg/sounds.json",
+    "collectibles": "cfg/collectibles.json",
+    "perks": "cfg/perks.json"
+   }
+  },
+  {
+   "id": "borrowed-collection",
+   "title": "Registrar for the Week",
+   "episode": "Ep. 2: The Borrowed Collection",
+   "requires": "dinosaur-room",
+   "character": "alex",
+   "startRoom": {
+    "floorId": "f1-floor",
+    "spaceId": "f1-front-desk"
+   },
+   "difficulty": "medium",
+   "start": {
+    "reputation": 40
+   },
+   "minReputation": 10,
+   "objectives": [
+    {
+     "day": "mon",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 28
+      }
+     ],
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 40,
+       "ep": 2
+      },
+      {
+       "kind": "collectibles",
+       "min": 1,
+       "ep": 1
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "b-mail",
+       "b-van",
+       "b-check",
+       "b-silver"
+      ]
+     }
+    },
+    {
+     "day": "tue",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 32
+      },
+      {
+       "kind": "reputation",
+       "min": 49
+      },
+      {
+       "kind": "social",
+       "axis": "rules",
+       "min": 8
+      }
+     ],
+     "pick": 2,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 44,
+       "ep": 2
+      },
+      {
+       "kind": "collectibles",
+       "min": 2,
+       "ep": 1
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "b-clock",
+       "b-seals",
+       "b-times",
+       "b-sun"
+      ]
+     }
+    },
+    {
+     "day": "wed",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 30
+      },
+      {
+       "kind": "reputation",
+       "min": 50
+      },
+      {
+       "kind": "social",
+       "axis": "rules",
+       "min": 12
+      }
+     ],
+     "pick": 2,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 40,
+       "ep": 2
+      },
+      {
+       "kind": "collectibles",
+       "min": 4,
+       "ep": 1
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "b-form",
+       "b-who",
+       "b-rules",
+       "b-rehang"
+      ]
+     }
+    },
+    {
+     "day": "thu",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 34
+      },
+      {
+       "kind": "reputation",
+       "min": 56
+      },
+      {
+       "kind": "social",
+       "axis": "rules",
+       "min": 14
+      }
+     ],
+     "pick": 2,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 46,
+       "ep": 2
+      },
+      {
+       "kind": "collectibles",
+       "min": 5,
+       "ep": 1
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "b-walk",
+       "b-frame",
+       "b-inspect"
+      ]
+     }
+    },
+    {
+     "day": "fri",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 28
+      },
+      {
+       "kind": "reputation",
+       "min": 58
+      },
+      {
+       "kind": "social",
+       "axis": "rules",
+       "min": 16
+      },
+      {
+       "kind": "task",
+       "taskId": "b-sign"
+      }
+     ],
+     "pick": 3,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 36,
+       "ep": 2
+      },
+      {
+       "kind": "collectibles",
+       "min": 7,
+       "ep": 1
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "b-lastcase",
+       "b-proof",
+       "b-sign"
+      ]
+     }
+    }
+   ],
+   "carryOver": {
+    "percent": 25,
+    "max": 5
+   },
+   "intro": {
+    "background": "Five museums are lending their treasures, each with its own delivery hour and its own forms. The case room opens on Friday.",
+    "level": "The Borrowed Collection: a week of other people's precious things.",
+    "role": "You are {player}, Registrar for the week: every loan arrives, is checked, is signed and goes where it belongs.",
+    "goal": "Get every loan in safely and choose what hangs in the middle of the hall. Start at your catalogue desk."
+   },
+   "config": {
+    "setup": "cfg/setup.json",
+    "furnishingLayout": "cfg/furnishings.json",
+    "playerSchedule": "cfg/player-schedule-setup.json",
+    "rules": "cfg/gameplay-rules.json",
+    "finishes": "cfg/building-finishes.json",
+    "access": "cfg/access.json",
+    "pictures": "cfg/pictures.json",
+    "endings": "cfg/endings.json",
+    "sounds": "cfg/sounds.json",
+    "collectibles": "cfg/collectibles.json",
+    "perks": "cfg/perks.json"
+   }
+  },
+  {
+   "id": "shuffled-labels",
+   "title": "Gallery Guide",
+   "episode": "Ep. 3: The Shuffled Labels",
+   "requires": "borrowed-collection",
+   "character": "alex",
+   "startRoom": {
+    "floorId": "f1-floor",
+    "spaceId": "f1-front-desk"
+   },
+   "difficulty": "medium",
+   "start": {
+    "reputation": 40
+   },
+   "minReputation": 10,
+   "objectives": [
+    {
+     "day": "mon",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 26
+      }
+     ],
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 36,
+       "ep": 2
+      },
+      {
+       "kind": "collectibles",
+       "min": 1,
+       "ep": 1
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "s-whale",
+       "s-whaleback",
+       "s-clocklabel"
+      ]
+     }
+    },
+    {
+     "day": "tue",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 34
+      },
+      {
+       "kind": "reputation",
+       "min": 47
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 8
+      }
+     ],
+     "pick": 2,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 44,
+       "ep": 2
+      },
+      {
+       "kind": "collectibles",
+       "min": 2,
+       "ep": 1
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "s-three",
+       "s-date",
+       "s-reprint",
+       "s-tour"
+      ]
+     }
+    },
+    {
+     "day": "wed",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 32
+      },
+      {
+       "kind": "reputation",
+       "min": 51
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 10
+      }
+     ],
+     "pick": 2,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 42,
+       "ep": 2
+      },
+      {
+       "kind": "collectibles",
+       "min": 4,
+       "ep": 1
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "s-lens",
+       "s-photo",
+       "s-ask",
+       "s-receipt"
+      ]
+     }
+    },
+    {
+     "day": "thu",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 38
+      },
+      {
+       "kind": "reputation",
+       "min": 48
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 13
+      }
+     ],
+     "pick": 2,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 48,
+       "ep": 2
+      },
+      {
+       "kind": "collectibles",
+       "min": 5,
+       "ep": 1
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "s-marks",
+       "s-proof",
+       "s-show"
+      ]
+     }
+    },
+    {
+     "day": "fri",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 30
+      },
+      {
+       "kind": "reputation",
+       "min": 54
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 15
+      },
+      {
+       "kind": "task",
+       "taskId": "s-give"
+      }
+     ],
+     "pick": 3,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 40,
+       "ep": 2
+      },
+      {
+       "kind": "collectibles",
+       "min": 7,
+       "ep": 1
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "s-label",
+       "s-place",
+       "s-visitor",
+       "s-give"
+      ]
+     }
+    }
+   ],
+   "carryOver": {
+    "percent": 25,
+    "max": 5
+   },
+   "intro": {
+    "background": "Somebody has shuffled every label. And the founder's vase, the pride of the museum, may not be what it says it is.",
+    "level": "The Shuffled Labels: a week of putting names back.",
+    "role": "You are {player}, a Gallery Guide: you put the labels right and tell visitors the truth about what they see.",
+    "goal": "Sort the labels, find out about the vase and give the tour on Friday. Start at your catalogue desk."
+   },
+   "config": {
+    "setup": "cfg/setup.json",
+    "furnishingLayout": "cfg/furnishings.json",
+    "playerSchedule": "cfg/player-schedule-setup.json",
+    "rules": "cfg/gameplay-rules.json",
+    "finishes": "cfg/building-finishes.json",
+    "access": "cfg/access.json",
+    "pictures": "cfg/pictures.json",
+    "endings": "cfg/endings.json",
+    "sounds": "cfg/sounds.json",
+    "collectibles": "cfg/collectibles.json",
+    "perks": "cfg/perks.json"
+   }
+  }
+ ]
+}

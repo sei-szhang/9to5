@@ -27,7 +27,7 @@ you do not, in one short sitting.
 - A path is a few quiz NPCs, a locked door, more quiz NPCs and a **master**, whose boss question
   comes last. Its **trophy** stands behind the master.
 - Every path is open from the start, in any order, and a run may play them all.
-- There is no start computer: the run starts in the middle of the first room.
+- There is no starting point: the run starts in the middle of the first room.
 
 ### Misses
 
@@ -122,5 +122,5 @@ One sitting is a world with one day (`days` in the `.world`). A scenario becomes
 its `challenge` field (`missCost`, `seconds`, `ppPerRight`, `paths`;
 [world format](../../spec/04-world-format.md)); the rules it switches on are in
 [gameplay](../../spec/05-gameplay.md). Another Challenge reuses all of it: a path is named by its last
-task and its trophy, and a layout without a start computer starts at the blueprint's start point.
+task and its trophy, and a layout without a starting point starts at the blueprint's start point.
 The world itself is configuration only ([how a world gets made](../README.md#how-a-world-gets-made)).

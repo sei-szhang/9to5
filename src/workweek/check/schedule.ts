@@ -55,6 +55,21 @@ export function checkSchedule(f: WorldFiles, out: Out): void {
     checkCandidates(f, d.day, d.meetingCandidates, d.meetingsToSelect, out);
   }
   duplicates(file, ids, "occurrence", out);
+  briefingCheck(f, out);
+}
+
+/** A meeting's briefing speaks only of the meeting's own steps (SCR-1941). */
+function briefingCheck(f: WorldFiles, out: Out): void {
+  for (const m of f.scheduleBank.meetings) {
+    const steps = new Set([...m.taskIds, ...(m.promptIds ?? [])]);
+    for (const id of Object.keys(m.briefing ?? {}))
+      if (!steps.has(id))
+        out.push({
+          file: f.setup.files.scheduleBank,
+          id: m.id,
+          message: `Briefing for "${id}", which is not a step of this meeting.`,
+        });
+  }
 }
 
 /** `appearsAt` is in the workday, before the start, and only on a meeting nothing offers. */

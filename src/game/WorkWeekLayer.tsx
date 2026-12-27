@@ -1,3 +1,4 @@
+import { APP_NAMES, COMPUTER_WORDS } from "../workweek";
 import { closeLocked, overlayEsc } from "./close-lock";
 import { PeoplePanel } from "./PeoplePanel";
 import { QuestionHost } from "./QuestionDialog";
@@ -84,25 +85,30 @@ const BADGE_LABEL: Readonly<Record<BadgeKind, string>> = {
 /** What the Work Week layer tells the player through the shared notification stack. */
 export type WorkWeekNotify = (kind: EventKind, text: string, action?: NotifyAction) => void;
 
+/** "+8 EP, +5 PP": the EP only where the run pays it (SCR-1962). */
+function earned(ep: number | undefined, ...rest: string[]): string {
+  return [...(ep === undefined ? [] : [`+${String(ep)} EP`]), ...rest].join(", ");
+}
+
 /** The text of a task-completion notification: outcome and the EP and PP it earned (SCR-039). */
-export function rewardNotice(a: TaskAttempt, challengePp?: number): string {
+export function rewardNotice(a: TaskAttempt, challengePp?: number, pays = true): string {
   const { title, reward } = a.offer.task;
-  if (a.offer.source === "object") return `${title}: +${String(reward.ep)} EP.`;
+  const ep = pays ? reward.ep : undefined;
+  const paid = (words: string): string => (words === "" ? `${title}.` : `${title}: ${words}.`);
+  if (a.offer.source === "object") return paid(earned(ep));
   // A Challenge pays PP for a right answer (SCR-1670).
-  if (challengePp !== undefined) {
-    const pp = a.quality === 1 ? `, +${String(challengePp)} PP` : "";
-    return `${title}: +${String(reward.ep)} EP${pp}.`;
-  }
-  const pp = basePp(reward, a.score ?? a.quality ?? 0);
-  const earned = `+${String(reward.ep)} EP, ${signed(pp)} PP`;
-  if (a.outcome === "failed") return `${title}: submitted, not solved. Earned ${earned}.`;
-  return `Task complete: ${title}. Rewards: ${earned}.`;
+  if (challengePp !== undefined)
+    return paid(earned(ep, ...(a.quality === 1 ? [`+${String(challengePp)} PP`] : [])));
+  const rewards = earned(ep, `${signed(basePp(reward, a.score ?? a.quality ?? 0))} PP`);
+  if (a.outcome === "failed") return `${title}: submitted, not solved. Earned ${rewards}.`;
+  return `Task complete: ${title}. Rewards: ${rewards}.`;
 }
 
 /** The text of the notification for a finished work talk (it earned EP, no PP). */
-export function talkNotice(t: TalkDone): string {
-  const rep = t.reputation === 0 ? "" : `, Reputation ${signed(t.reputation)}`;
-  return `Work talk done with ${t.name}. Rewards: +${String(t.ep)} EP${rep}.`;
+export function talkNotice(t: TalkDone, pays = true): string {
+  const rep = t.reputation === 0 ? [] : [`Reputation ${signed(t.reputation)}`];
+  const rewards = earned(pays ? t.ep : undefined, ...rep);
+  return `Work talk done with ${t.name}.${rewards === "" ? "" : ` Rewards: ${rewards}.`}`;
 }
 
 /** The text of the notification when a meeting question moves Reputation. */
@@ -111,11 +117,11 @@ export function meetingAnswerNotice(change: number): string {
 }
 
 /** The text of the notification when a meeting is over, with its total rewards. */
-export function meetingDoneNotice(d: MeetingDone): string {
+export function meetingDoneNotice(d: MeetingDone, pays = true): string {
   const head = d.attended ? "Meeting complete" : "Meeting left early";
-  const moved = d.reputation === 0 ? "" : `, Reputation ${signed(d.reputation)}`;
-  const earned = `+${String(d.ep)} EP, ${signed(d.pp)} PP${moved}`;
-  return `${head}: ${d.meeting.title}. Rewards: ${earned}.`;
+  const moved = d.reputation === 0 ? [] : [`Reputation ${signed(d.reputation)}`];
+  const rewards = earned(pays ? d.ep : undefined, `${signed(d.pp)} PP`, ...moved);
+  return `${head}: ${d.meeting.title}. Rewards: ${rewards}.`;
 }
 
 /** The text of the notification for social capital gained or lost with an NPC. */
@@ -136,7 +142,7 @@ export function discoveryNotice(d: Discovered): string {
     floor: `Discovered ${d.name ?? "a floor"}`,
     all: `All of ${d.name ?? "the floor"} discovered`,
   }[d.kind];
-  return `${what}: +${String(d.ep)} EP.`;
+  return d.ep > 0 ? `${what}: +${String(d.ep)} EP.` : `${what}.`;
 }
 
 /** The text of the notification when doors or floors unlock, by time or as a reward. */
@@ -152,11 +158,12 @@ export function openedNotice(t: TaskDefinition, where: string): string {
 }
 
 /** The text of the notification when the last task of an epic is finished (SCR-242). */
-export function epicNotice(e: EpicDefinition): string {
+export function epicNotice(e: EpicDefinition, pays = true): string {
   // An epic may only open a door: then there is no reward to name.
+  const ep = pays ? e.reward?.ep : undefined;
   const reward =
-    e.reward && (e.reward.ep > 0 || e.reward.pp > 0)
-      ? ` Epic reward: +${String(e.reward.ep)} EP, ${signed(e.reward.pp)} PP.`
+    e.reward && ((ep ?? 0) > 0 || e.reward.pp > 0)
+      ? ` Epic reward: ${earned(ep, `${signed(e.reward.pp)} PP`)}.`
       : "";
   return `Epic complete: ${e.name}.${reward}`;
 }
@@ -175,7 +182,6 @@ export function useWorkWeekRun(world: World | undefined, seed: number): WorkWeek
             world.files,
             seed,
             roomLabels(world),
-            world.scenario?.helpCooldownHours,
             accessNames(world.plan),
             world.scenario,
             world.rooms,
@@ -212,10 +218,11 @@ export function workWeekApps(
   onPlay: (attemptId: string) => void,
 ): ComputerApp[] {
   const blocked = leaveBlocked(run);
+  const words = run?.words ?? COMPUTER_WORDS;
   const leaveWork: ComputerApp = {
     id: "leave-work",
-    label: "Leave Work",
-    icon: "⌂",
+    label: words.apps.leaveWork,
+    icon: words.icons.leaveWork ?? "⌂",
     last: true,
     blocked,
     badge: blocked === undefined ? 1 : 0,
@@ -225,8 +232,8 @@ export function workWeekApps(
   return [
     {
       id: "inbox",
-      label: "Inbox",
-      icon: "✉",
+      label: words.apps.inbox,
+      icon: words.icons.inbox ?? "✉",
       badge: run.unread(),
       render: () => <InboxApp run={run} onPlay={onPlay} />,
     },
@@ -273,6 +280,8 @@ export function WorkWeekLayer(props: {
   readonly onLeaveMeeting: (id: string) => void;
   /** Reputation fell below the minimum and its result has been seen: end the day (SCR-1450). */
   readonly onBelowMinimum: () => void;
+  /** A day that ends by itself is ready to (SCR-1972). */
+  readonly onAutoEnd: () => void;
   readonly dayOver: boolean;
 }): JSX.Element {
   const { run, hud, modal, setModal } = props;
@@ -336,6 +345,31 @@ function useFeedback(props: Parameters<typeof WorkWeekLayer>[0]): void {
   useNotifications(run, hud, props.notify, props.onShowMeeting, props.holdDay);
   useBadges(run, hud, props.setBadges, props.hintMark);
   useBelowMinimum(run, props.modal, props.dayOver, props.onBelowMinimum);
+  const busy = props.paused || props.keysBusy || props.holdDay || props.dayOver;
+  useAutoEnd(run, busy || props.modal !== undefined, props.onAutoEnd);
+}
+
+/** How long the last reward stays on screen before a day that ends by itself does, in ms. */
+const AUTO_END_MS = 2500;
+
+/**
+ * Ends a day whose `goHome` is `auto` once it is ready and nothing is open, so that a talk, a
+ * result or the computer is closed by the player first (SCR-1972).
+ */
+function useAutoEnd(run: WorkWeekRun, busy: boolean, onAutoEnd: () => void): void {
+  const home = run.goHome();
+  const due = !busy && home?.ready === true && home.auto;
+  const end = useRef(onAutoEnd);
+  end.current = onAutoEnd;
+  useEffect(() => {
+    if (!due) return undefined;
+    const timer = setTimeout(() => {
+      end.current();
+    }, AUTO_END_MS);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [due]);
 }
 
 /**
@@ -572,11 +606,12 @@ export function TaskListPanel(props: {
   readonly onClose: () => void;
   readonly onOpen: (id: string) => void;
 }): JSX.Element {
+  const { tasks } = props.run.words.apps;
   return (
-    <div class="computer" role="dialog" aria-modal="true" aria-label="Tasks">
+    <div class="computer" role="dialog" aria-modal="true" aria-label={tasks}>
       <div class="computer__screen computer__screen--task ww-panel">
         <div class="computer__bar">
-          <span>Tasks</span>
+          <span>{tasks}</span>
           <CloseButton onClose={props.onClose} />
         </div>
         <div class="ww-panel__body">
@@ -585,6 +620,37 @@ export function TaskListPanel(props: {
       </div>
     </div>
   );
+}
+
+/** "New mail: …", or the world's own name for its Inbox. */
+function mailNotice(run: WorkWeekRun, fresh: readonly { readonly subject: string }[]): string {
+  const { inbox } = run.words.apps;
+  const from = inbox === APP_NAMES.inbox ? "mail" : `in ${inbox}`;
+  return `New ${from}: ${fresh.map((m) => m.subject).join(", ")}`;
+}
+
+/** Says once a day that leaving work early is now possible (SCR-571). */
+function useLeaveNotice(
+  run: WorkWeekRun,
+  day: number | undefined,
+  send: { readonly current: WorkWeekNotify },
+): void {
+  const told = useRef<number | undefined>(undefined);
+  const canLeave = run.goHome()?.ready === true;
+  useEffect(() => {
+    // Forgotten whenever it stops being true, so a reloaded day says it again.
+    if (!canLeave) told.current = undefined;
+    if (!canLeave || day === undefined || told.current === day) return;
+    // A reload moves the run before the clock: say nothing while they are on different days.
+    if (Math.floor(run.now / 1440) !== day) return;
+    told.current = day;
+    send.current(
+      "info",
+      run.goHome()?.auto
+        ? "Objective met."
+        : `You're done for today. You can leave work early from your ${run.words.name}.`,
+    );
+  }, [canLeave, day]);
 }
 
 /**
@@ -601,9 +667,6 @@ function useNotifications(
 ): void {
   const send = useRef(notify);
   send.current = notify;
-  // Says once a day that leaving work early is now possible (SCR-571).
-  const told = useRef<number | undefined>(undefined);
-  const canLeave = run.goHome()?.ready === true;
   const show = useRef(showMeeting);
   show.current = showMeeting;
   const day = hud?.clock?.day;
@@ -612,46 +675,38 @@ function useNotifications(
     if (hold || day === undefined || minute === undefined) return;
     const fresh = run.advance(day, minute);
     if (fresh.length === 0) return;
-    send.current("mail", `New mail: ${fresh.map((m) => m.subject).join(", ")}`);
+    send.current("mail", mailNotice(run, fresh));
   }, [day, minute, hold]);
-  useEffect(() => {
-    // Forgotten whenever it stops being true, so a reloaded day says it again.
-    if (!canLeave) told.current = undefined;
-    if (!canLeave || day === undefined || told.current === day) return;
-    // A reload moves the run before the clock: say nothing while they are on different days.
-    if (Math.floor(run.now / 1440) !== day) return;
-    told.current = day;
-    send.current("info", "You're done for today. You can leave work early from your computer.");
-  }, [canLeave, day]);
+  useLeaveNotice(run, hud?.clock?.day, send);
   useEffect(() => {
     const offs = [
       run.onCheckIn((report) => {
         send.current("info", checkInNotice(report));
       }),
       run.onCompleted((a) => {
-        send.current("reward", rewardNotice(a, run.challenge?.ppPerRight));
+        send.current("reward", rewardNotice(a, run.challenge?.ppPerRight, run.earnsEp));
       }),
       run.onTaskOpened((t) => {
         send.current("reward", openedNotice(t, run.whereToGet(t)));
       }),
       run.onEpicCompleted((e) => {
-        send.current("reward", epicNotice(e));
+        send.current("reward", epicNotice(e, run.earnsEp));
       }),
       run.onTalkDone((t) => {
-        send.current("reward", talkNotice(t));
+        send.current("reward", talkNotice(t, run.earnsEp));
       }),
       run.onMeetingAnswer((change) => {
         if (change !== 0) send.current("reward", meetingAnswerNotice(change));
       }),
       run.onMeetingDone((d) => {
-        send.current("reward", meetingDoneNotice(d));
+        send.current("reward", meetingDoneNotice(d, run.earnsEp));
       }),
       run.onSocialAward((a) => {
         const text = socialAwardNotice(run, a);
         if (text) send.current("reward", text);
       }),
       run.onMet(({ name, ep }) => {
-        send.current("reward", `Met ${name}: +${String(ep)} EP.`);
+        send.current("reward", ep > 0 ? `Met ${name}: +${String(ep)} EP.` : `Met ${name}.`);
       }),
       run.onDiscovered((d) => {
         send.current("reward", discoveryNotice(d));

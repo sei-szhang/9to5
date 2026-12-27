@@ -35,12 +35,6 @@
             "type": "string",
             "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
           },
-          "helpCooldownHours": {
-            "default": 2,
-            "type": "number",
-            "minimum": 1,
-            "maximum": 8
-          },
           "title": {
             "default": "",
             "type": "string",
@@ -79,7 +73,8 @@
             "enum": [
               "easy",
               "medium",
-              "hard"
+              "hard",
+              "extreme"
             ]
           },
           "start": {
@@ -240,6 +235,44 @@
                           "min"
                         ],
                         "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "collectibles"
+                          },
+                          "min": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "min"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "games"
+                          },
+                          "min": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "min"
+                        ],
+                        "additionalProperties": false
                       }
                     ]
                   }
@@ -386,6 +419,56 @@
                           "ep"
                         ],
                         "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "collectibles"
+                          },
+                          "min": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "ep": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "min",
+                          "ep"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "games"
+                          },
+                          "min": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "ep": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "min",
+                          "ep"
+                        ],
+                        "additionalProperties": false
                       }
                     ]
                   }
@@ -459,6 +542,9 @@
                         "type": "string",
                         "minLength": 1
                       }
+                    },
+                    "auto": {
+                      "type": "boolean"
                     }
                   },
                   "additionalProperties": false
@@ -476,7 +562,7 @@
             "minimum": 0
           },
           "challenge": {
-            "description": "Makes the scenario a Challenge: each miss costs Reputation (start and minReputation set the misses allowed in the run), quiz NPCs are asked with Start, there is no hint, auto play, social test or day clock, each attempt draws new questions with the answers shuffled, each right answer pays PP, and the trophy of a finished path ends and wins the run. Such a scenario has no perks, and its world may have no start computer.",
+            "description": "Makes the scenario a Challenge: each miss costs Reputation (start and minReputation set the misses allowed in the run), quiz NPCs are asked with Start, there is no hint, auto play, social test or day clock, each attempt draws new questions with the answers shuffled, each right answer pays PP, and the trophy of a finished path ends and wins the run. Such a scenario has no perks, and its world may have no starting point.",
             "type": "object",
             "properties": {
               "missCost": {

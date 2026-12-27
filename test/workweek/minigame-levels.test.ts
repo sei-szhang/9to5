@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { validateFile } from "../../src/app/worlds/validate-file";
 import {
+  capSeconds,
   drawLevels,
+  extremeSeconds,
   GAMES,
   givensMatch,
   isMinigameType,
@@ -177,5 +179,30 @@ describe("the shared minigame levels (SCR-760)", () => {
     const none = { ...files, puzzleBanks: [] };
     expect(drawLevels(none, "inbox-sort", "hard")).toHaveLength(10);
     expect(drawLevels(none, "inbox-sort")).toHaveLength(30);
+  });
+
+  it("stand in for extreme levels with less time, and can still be won (SCR-1990)", () => {
+    const none = { ...demoWorld().files, puzzleBanks: [] };
+    for (const bank of SHARED_BANKS) {
+      const game = bank.gameType;
+      const hard = drawLevels(none, game, "extreme");
+      expect(hard, game).toEqual(drawLevels(none, game, "hard"));
+      for (const level of hard) {
+        const short = capSeconds(game, level, extremeSeconds(game, level, "extreme", undefined));
+        expect(demand(game, short), level.id).toBeGreaterThan(demand(game, level) * 0.999);
+        if (isMinigameType(game)) {
+          const rules = GAMES[game];
+          expect(rules.check(short as never), level.id).toBeUndefined();
+          const answer = rules.solve(short as never);
+          expect(rules.score(short as never, answer as never, false), level.id).toBe(1);
+        }
+      }
+    }
+    const level = drawLevels(none, "cable-connect", "hard")[0]!;
+    const own = (level as { seconds: number }).seconds;
+    expect(extremeSeconds("cable-connect", level, "extreme", undefined)).toBe(
+      Math.round(own * 0.8),
+    );
+    expect(extremeSeconds("cable-connect", level, "hard", undefined)).toBeUndefined();
   });
 });

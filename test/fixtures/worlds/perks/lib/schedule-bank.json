@@ -1,0 +1,15 @@
+{
+  "format": "9to5-schedule-bank",
+  "version": 1,
+  "simplename": "Events",
+  "id": "tutorial-perks-schedule-bank",
+  "emails": [
+    {
+      "id": "welcome",
+      "sender": "Office coordinator",
+      "subject": "A quick question",
+      "body": "There is a question taped to the supply shelf in your office. It pays well."
+    }
+  ],
+  "meetings": []
+}

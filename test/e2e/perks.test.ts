@@ -29,11 +29,11 @@ import {
   toggleEquip,
 } from "../../src/app/worlds/progress";
 import { Playtest } from "../helpers/playtest";
-import { longer, testWorld } from "../helpers/test-world";
+import { fixtureWorld, longer } from "../helpers/test-world";
 
-const world = testWorld("test-perks");
+const world = fixtureWorld("perks");
 const never = (): Promise<never> => new Promise(() => undefined);
-const collectibles = testWorld("test-collectibles");
+const collectibles = fixtureWorld("collectibles");
 
 /** The test world played with `perks` equipped. */
 const withPerks = (...perks: PerkId[]): Playtest => playing(world, ...perks);
@@ -53,7 +53,7 @@ const commands = (g: Playtest, kind: MapPoi["kind"], id: string): readonly MapCo
 const teleportButton = (g: Playtest, kind: MapPoi["kind"], id: string): MapCommand | undefined =>
   commands(g, kind, id).find((c) => c.teleport !== undefined);
 
-describe("Test: Perks", () => {
+describe("Tutorial: Perks", () => {
   it("banks enough on the first morning to buy a perk of every tier", () => {
     const g = new Playtest(world, { seed: 3 });
     expect(g.walkToComputer()).toBe(true);
@@ -71,8 +71,12 @@ describe("Test: Perks", () => {
       at: "2026-12-23T00:00:00Z",
       day: 1,
     });
-    for (const id of ["first-impression", "quick-recharge", "networker"]) {
+    // A perk asks for every earlier tier of its theme (SCR-1961).
+    const earlier = ["projecting-voice", "people-greeter", "grace-period", "two-in-the-tank"];
+    const picked = ["first-impression", "quick-recharge", "networker"];
+    for (const id of ["first-impression", ...earlier, "quick-recharge", "thick-skin", "networker"])
       p = buyPerk(p, id, offered.find((x) => x.id === id)!.cost);
+    for (const id of picked) {
       const tier = offered.find((x) => x.id === id)!.tier;
       p = toggleEquip(
         p,
@@ -80,7 +84,7 @@ describe("Test: Perks", () => {
         offered.filter((x) => x.tier === tier).map((x) => x.id),
       );
     }
-    expect(p.ep).toBe(g.run.ep - 175);
+    expect(p.ep).toBe(g.run.ep - 325);
     expect(parseProgress(JSON.stringify(p))).toEqual(p);
     expect(activePerks(world.files.perks, ownedPerks(p), p.perks!.equipped)).toEqual([
       "quick-recharge",
@@ -109,7 +113,7 @@ describe("Test: Perks", () => {
     );
   });
 
-  it("Test: Perks pays enough for every perk in one task", () => {
+  it("Tutorial: Perks pays enough for every perk in one task", () => {
     const reward = world.files.taskBank.tasks[0]!.reward;
     expect(reward.ep).toBe(epCap(world.files.perks));
   });
@@ -283,7 +287,7 @@ describe("Test: Perks", () => {
   });
 
   it("takes the Express Pass to the stairs or elevator of a visited floor", () => {
-    const g = playing(testWorld("test-locked-floors"), "express-pass");
+    const g = playing(fixtureWorld("locked-floors"), "express-pass");
     const zone = g.models.get(g.floorId()).connectors[0]!;
     expect(g.teleportBy(teleportButton(g, "link", zone.connectorId)!)).toBe(true);
     expect(g.distanceTo(zone.arrival)).toBeLessThan(4);
@@ -378,7 +382,13 @@ describe("Test: Perks", () => {
 
   it("gives back what a perk now costs less than was paid", () => {
     const offered = offeredPerks(world.files.perks);
-    const old = buyPerk({ ...emptyProgress(), ep: 100 }, "thick-skin", 100);
+    let old = { ...emptyProgress(), ep: 175 };
+    for (const id of ["first-impression", "projecting-voice", "people-greeter"])
+      old = buyPerk(old, id, 25);
+    old = buyPerk(old, "thick-skin", 100);
+    // Thick Skin without the tier below it is given back whole (SCR-1961).
+    const alone = buyPerk({ ...emptyProgress(), ep: 100 }, "thick-skin", 100);
+    expect(reprice(alone, offered)).toMatchObject({ ep: 100 });
     expect(reprice(old, offered)).toMatchObject({ ep: 50, perks: { owned: { "thick-skin": 50 } } });
   });
 

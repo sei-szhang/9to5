@@ -1,0 +1,42 @@
+{
+  "format": "9to5-scenarios",
+  "version": 3,
+  "simplename": "Scenarios",
+  "id": "tutorial-perks-scenarios",
+  "scenarios": [
+    {
+      "id": "alice",
+      "title": "Analyst",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-office-west"
+      },
+      "character": "alice",
+      "intro": {
+        "role": "You are {player}, an Analyst in the west office.",
+        "goal": "Earn EP, then enable perks."
+      },
+      "objectives": [
+        {
+          "day": "mon",
+          "limits": [
+            {
+              "kind": "reputation-floor",
+              "min": 0
+            }
+          ],
+          "goHome": {}
+        }
+      ],
+      "config": {
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "sounds": "cfg/sounds.json",
+        "perks": "cfg/perks.json"
+      }
+    }
+  ]
+}

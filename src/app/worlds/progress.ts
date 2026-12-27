@@ -1,4 +1,6 @@
+import { signal } from "@preact/signals";
 import type { StoragePort } from "../../core";
+import { tierOpen } from "../../workweek";
 import { userRoot, type DirEntry } from "./user-folder";
 
 /**
@@ -9,6 +11,9 @@ import { userRoot, type DirEntry } from "./user-folder";
  */
 
 export const PROGRESS_FILE = ".progress.json";
+
+/** Counts the saves, so that a list showing progress reads it again after a late one. */
+export const progressSaved = signal(0);
 
 /**
  * The best PP of a scenario and when it was reached (ISO date and time), with the furthest
@@ -49,6 +54,8 @@ export interface WorldProgress {
   readonly perks?: PerkRecord | undefined;
   /** When a run of the world last started (ISO time); absent when it was never played. */
   readonly lastPlayed?: string;
+  /** Scenario id → real time spent playing it, in milliseconds. */
+  readonly playedMs?: Readonly<Record<string, number>>;
 }
 
 /** Nothing earned. */
@@ -98,6 +105,35 @@ function parsePerks(raw: Partial<PerkRecord> | undefined): PerkRecord | undefine
   return { owned, equipped };
 }
 
+/** The played times of a progress file, leaving out anything that is not a time. */
+function playedOf(raw: unknown): { playedMs?: Record<string, number> } {
+  const kept = Object.entries((raw ?? {}) as Record<string, unknown>).filter(
+    (e): e is [string, number] => typeof e[1] === "number" && e[1] > 0,
+  );
+  return kept.length > 0 ? { playedMs: Object.fromEntries(kept) } : {};
+}
+
+/** `ms` more of real time spent playing a scenario. */
+export function addPlayed(p: WorldProgress, scenario: string, ms: number): WorldProgress {
+  if (!(ms > 0)) return p;
+  const before = p.playedMs?.[scenario] ?? 0;
+  return { ...p, playedMs: { ...p.playedMs, [scenario]: before + Math.round(ms) } };
+}
+
+/** The real time spent in a world, all scenarios together. */
+export function totalPlayedMs(p: WorldProgress): number {
+  return Object.values(p.playedMs ?? {}).reduce((sum, ms) => sum + ms, 0);
+}
+
+/** A played time as `5h39m`, `39m` under an hour, and a dash for none. */
+export function playedText(ms: number): string {
+  if (ms <= 0) return "–";
+  const minutes = Math.floor(ms / 60_000);
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return h > 0 ? `${String(h)}h${String(m).padStart(2, "0")}m` : `${String(m)}m`;
+}
+
 /** Reads progress text; anything unusable gives an empty progress. */
 export function parseProgress(text: string | undefined): WorldProgress {
   if (!text) return emptyProgress();
@@ -111,6 +147,7 @@ export function parseProgress(text: string | undefined): WorldProgress {
     const beaten = Array.isArray(d.beaten) ? d.beaten.filter((x) => typeof x === "string") : [];
     return {
       version: 1,
+      ...playedOf(d.playedMs),
       ...(perks ? { perks } : {}),
       ep: typeof d.ep === "number" && d.ep > 0 ? d.ep : 0,
       best,
@@ -183,7 +220,8 @@ function room(p: WorldProgress, cap: number | undefined): number {
 
 /**
  * Perks now priced below what was paid give the difference back, so that a perk moved to a
- * cheaper tier neither keeps the old price nor costs EP under the lower limit (SCR-1750).
+ * cheaper tier neither keeps the old price nor costs EP under the lower limit (SCR-1750). A perk
+ * without every earlier tier of its theme is given back too (SCR-1961).
  */
 export function reprice(
   p: WorldProgress,
@@ -198,7 +236,15 @@ export function reprice(
     back += paid - cost;
     owned[id] = cost;
   }
-  return back === 0 ? p : { ...p, ep: p.ep + back, perks: { ...p.perks, owned } };
+  const priced = back === 0 ? p : { ...p, ep: p.ep + back, perks: { ...p.perks, owned } };
+  return closeTiers(priced, offered);
+}
+
+/** Gives back every enabled perk that lacks a perk of an earlier tier in its theme. */
+function closeTiers(p: WorldProgress, offered: readonly { readonly id: string }[]): WorldProgress {
+  const open = ownedPerks(p);
+  const shut = [...open].find((id) => !tierOpen(offered, open, id));
+  return shut === undefined ? p : closeTiers(refundPerk(p, shut), offered);
 }
 
 /** Fills the pool to its limit (the tester code /epm). */
@@ -428,9 +474,10 @@ export async function saveProgress(
       const out = await (await dir.getFileHandle(PROGRESS_FILE, { create: true })).createWritable();
       await out.write(text);
       await out.close();
-      return true;
+    } else {
+      await storage.putImage(key(id), new Blob([text], { type: "application/json" }));
     }
-    await storage.putImage(key(id), new Blob([text], { type: "application/json" }));
+    progressSaved.value = progressSaved.peek() + 1;
     return true;
   } catch {
     return false;

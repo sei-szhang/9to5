@@ -1,0 +1,547 @@
+{
+ "format": "9to5-endings",
+ "version": 1,
+ "simplename": "Endings",
+ "id": "two-names-endings",
+ "headlines": [
+  {
+   "id": "k-larkin-odunsi",
+   "scenarios": [
+    "two-kitchens"
+   ],
+   "title": "Larkin Odunsi",
+   "text": "The plate reads Larkin Odunsi. Larkin's side framed a napkin of it. Odunsi's side filed the napkin.",
+   "epMultiplier": 1,
+   "ppMultiplier": 1.3,
+   "farewell": {
+    "personId": "larkin",
+    "lines": [
+     "{first}! Come and see the napkin. Framed! I have never had a napkin framed before.",
+     "I will be gracious about going first. I have been practicing all afternoon. Go home, you have earned it."
+    ]
+   },
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "name-meeting-opinion",
+     "choiceId": "larkin-first"
+    }
+   ]
+  },
+  {
+   "id": "k-odunsi-larkin",
+   "scenarios": [
+    "two-kitchens"
+   ],
+   "title": "Odunsi Larkin",
+   "text": "The plate reads Odunsi Larkin, approved in triplicate. Larkin says it sounds better with the big name last.",
+   "epMultiplier": 1.3,
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "odunsi",
+    "lines": [
+     "The plate is ordered, {first}, and the order is filed in three places.",
+     "I did not expect to enjoy this week. Please do not write that down. I already have."
+    ]
+   },
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "name-meeting-opinion",
+     "choiceId": "odunsi-first"
+    }
+   ]
+  },
+  {
+   "id": "k-common-ground",
+   "scenarios": [
+    "two-kitchens"
+   ],
+   "title": "Common Ground",
+   "text": "Neither name goes first. The plate reads Common Ground, and both partners say it was their idea.",
+   "epMultiplier": 1.2,
+   "ppMultiplier": 1.2,
+   "farewell": {
+    "personId": "juniper",
+    "lines": [
+     "Both partners are telling people it was their idea. I am going to let them.",
+     "I saved you the last of the soup. Nobody ate alone today, and that was partly you."
+    ]
+   },
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "name-meeting-opinion",
+     "choiceId": "new-word"
+    }
+   ]
+  },
+  {
+   "id": "k-two-names",
+   "scenarios": [
+    "two-kitchens"
+   ],
+   "title": "Two Names, for Now",
+   "text": "The door still carries a paper sign with both names on it. It is holding up well.",
+   "epMultiplier": 1,
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "ambrose",
+    "lines": [
+     "I have put fresh tape on the paper sign. I expect it to see out the month.",
+     "Two mergers, {first}, and the names are always last. You did fine. Take a pencil for the road."
+    ]
+   }
+  },
+  {
+   "id": "p-big-roof",
+   "scenarios": [
+    "first-project"
+   ],
+   "title": "The Big Roof",
+   "text": "One great timber roof over the reading room. Children in Quillmere call it the upturned boat.",
+   "epMultiplier": 1,
+   "ppMultiplier": 1.3,
+   "farewell": {
+    "personId": "larkin",
+    "lines": [
+     "One roof! One! I keep drawing it on things that are not paper.",
+     "Children will run under that, {first}. You helped me keep it big when everyone wanted to trim it."
+    ]
+   },
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "decide-opinion",
+     "choiceId": "roof"
+    }
+   ]
+  },
+  {
+   "id": "p-courtyard",
+   "scenarios": [
+    "first-project"
+   ],
+   "title": "The Quiet Courtyard",
+   "text": "Rooms round a small court with one tree. The panel wrote that they wanted to sit down in it.",
+   "epMultiplier": 1.3,
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "odunsi",
+    "lines": [
+     "A small court, one tree, and somewhere to sit. I have written it down under good days.",
+     "You listened to the quiet scheme long enough to hear it. Thank you, {first}."
+    ]
+   },
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "decide-opinion",
+     "choiceId": "courtyard"
+    }
+   ]
+  },
+  {
+   "id": "p-merged",
+   "scenarios": [
+    "first-project"
+   ],
+   "title": "A Roof Over a Courtyard",
+   "text": "A wide roof with a hole in it for the tree. It took both studios to draw it, and it shows.",
+   "epMultiplier": 1.2,
+   "ppMultiplier": 1.2,
+   "farewell": {
+    "personId": "pascal",
+    "lines": [
+     "Short version: two studios, one drawing, out of the door on time.",
+     "I thought the merge would cost us a day. It cost us some pride, which we had spare. Good week, {first}."
+    ]
+   },
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "decide-opinion",
+     "choiceId": "merged"
+    }
+   ]
+  },
+  {
+   "id": "p-as-it-came",
+   "scenarios": [
+    "first-project"
+   ],
+   "title": "Sent As It Came",
+   "text": "The entry went off with two schemes stapled together. The panel found it brave.",
+   "epMultiplier": 1,
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "pascal",
+    "lines": [
+     "It is in the post. Two schemes and one staple. I did not choose the staple.",
+     "Next time we decide before the courier arrives. You will be in that meeting. I am booking it now."
+    ]
+   }
+  },
+  {
+   "id": "y-one-office",
+   "scenarios": [
+    "one-year-on"
+   ],
+   "title": "One Office",
+   "text": "The kitchens stay, the walls between the teams do not. One office, late on one project and on time for the next.",
+   "epMultiplier": 1.5,
+   "ppMultiplier": 1.5,
+   "farewell": {
+    "personId": "ren",
+    "lines": [
+     "I checked the new seating plan twice. It adds up. One office.",
+     "We are still late on one thing. But we are late together, and that is easier to fix. Thank you, {first}."
+    ]
+   },
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "all-hands-year-opinion",
+     "choiceId": "one-office"
+    }
+   ]
+  },
+  {
+   "id": "y-neighbors",
+   "scenarios": [
+    "one-year-on"
+   ],
+   "title": "Good Neighbors",
+   "text": "Two studios, one door, a shared model shop and a lunch on Fridays. It suits them better than anyone expected.",
+   "epMultiplier": 1.8,
+   "ppMultiplier": 1.2,
+   "farewell": {
+    "personId": "juniper",
+    "lines": [
+     "A lunch on Fridays, a shared model shop and one door. I can feed people with that.",
+     "I was worried we would lose each other. Sit with us next time too, {first}. Anywhere."
+    ]
+   },
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "all-hands-year-opinion",
+     "choiceId": "neighbors"
+    }
+   ]
+  },
+  {
+   "id": "y-still-talking",
+   "scenarios": [
+    "one-year-on"
+   ],
+   "title": "Still Talking",
+   "text": "Nothing was decided. They are still talking, which last month they were not.",
+   "epMultiplier": 1,
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "ambrose",
+    "lines": [
+     "Nobody decided anything. I have heard them say good morning to each other, though.",
+     "That is where the other two mergers started to go right. Or one of them did. Good night, {first}."
+    ]
+   }
+  }
+ ],
+ "lines": [
+  {
+   "id": "line-long-table",
+   "scenarios": [
+    "two-kitchens"
+   ],
+   "text": "On Fridays both studios now eat at one table. Nobody remembers agreeing to it.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "long-table"
+    }
+   ]
+  },
+  {
+   "id": "line-numbers",
+   "scenarios": [
+    "two-kitchens"
+   ],
+   "text": "There is one budget. Ren has checked it twice and seems almost happy.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "numbers"
+    }
+   ]
+  },
+  {
+   "id": "line-kits-stories",
+   "scenarios": [
+    "two-kitchens"
+   ],
+   "text": "Wynn's stories are now told to new people, with Wynn's permission and a few corrections.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "kits-stories"
+    }
+   ]
+  },
+  {
+   "id": "line-model-shop",
+   "scenarios": [
+    "two-kitchens"
+   ],
+   "text": "The model of the floor, both halves, sits in the commons. It has two tiny kettles.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "model-shop"
+    }
+   ]
+  },
+  {
+   "id": "line-quiet-desk",
+   "scenarios": [
+    "two-kitchens"
+   ],
+   "text": "Nothing has been lost since. Ren has mentioned this to nobody, fondly.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "quiet-desk"
+    }
+   ]
+  },
+  {
+   "id": "two-kitchens-high",
+   "scenarios": [
+    "two-kitchens"
+   ],
+   "text": "Both sides now save you a chair.",
+   "when": [
+    {
+     "kind": "reputation",
+     "min": 70
+    }
+   ]
+  },
+  {
+   "id": "two-kitchens-last",
+   "scenarios": [
+    "two-kitchens"
+   ],
+   "text": "Two names on a door, and one office behind it, more or less."
+  },
+  {
+   "id": "line-the-model",
+   "scenarios": [
+    "first-project"
+   ],
+   "text": "The jury kept the model. They say the tiny people look happy.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "the-model"
+    }
+   ]
+  },
+  {
+   "id": "line-the-jury",
+   "scenarios": [
+    "first-project"
+   ],
+   "text": "The entry form was perfect. The panel remarked on it, which panels never do.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "the-jury"
+    }
+   ]
+  },
+  {
+   "id": "line-studio-night",
+   "scenarios": [
+    "first-project"
+   ],
+   "text": "Studio night is now monthly. Ren chooses the music with a spreadsheet.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "studio-night"
+    }
+   ]
+  },
+  {
+   "id": "line-site-visit",
+   "scenarios": [
+    "first-project"
+   ],
+   "text": "The ramp follows the old path down to the river, as Wynn said it should.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "site-visit"
+    }
+   ]
+  },
+  {
+   "id": "line-paperwork",
+   "scenarios": [
+    "first-project"
+   ],
+   "text": "Every file is where it should be. Ren took the afternoon off to celebrate.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "paperwork"
+    }
+   ]
+  },
+  {
+   "id": "first-project-high",
+   "scenarios": [
+    "first-project"
+   ],
+   "text": "Both partners want you on the next one.",
+   "when": [
+    {
+     "kind": "reputation",
+     "min": 70
+    }
+   ]
+  },
+  {
+   "id": "first-project-last",
+   "scenarios": [
+    "first-project"
+   ],
+   "text": "The entry is in the post. Now everyone pretends not to wait."
+  },
+  {
+   "id": "line-table-again",
+   "scenarios": [
+    "one-year-on"
+   ],
+   "text": "The long table is in use again. The soup is better than it was.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "table-again"
+    }
+   ]
+  },
+  {
+   "id": "line-model-shop-again",
+   "scenarios": [
+    "one-year-on"
+   ],
+   "text": "The model is whole again. Sade has put a lock on the shelf.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "model-shop-again"
+    }
+   ]
+  },
+  {
+   "id": "line-old-napkins",
+   "scenarios": [
+    "one-year-on"
+   ],
+   "text": "The first napkin hangs by the door. It promises to be kind. It is being honored.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "old-napkins"
+    }
+   ]
+  },
+  {
+   "id": "line-the-books",
+   "scenarios": [
+    "one-year-on"
+   ],
+   "text": "The books balance. Ren has stopped coming in on Sundays.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "the-books"
+    }
+   ]
+  },
+  {
+   "id": "line-junior-desk",
+   "scenarios": [
+    "one-year-on"
+   ],
+   "text": "The junior has a desk, a template and someone to ask.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "junior-desk"
+    }
+   ]
+  },
+  {
+   "id": "line-house-rules",
+   "scenarios": [
+    "one-year-on"
+   ],
+   "text": "Seven house rules are on the fridge. Six are kept.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "house-rules"
+    }
+   ]
+  },
+  {
+   "id": "line-the-garden",
+   "scenarios": [
+    "one-year-on"
+   ],
+   "text": "Beans came up in the planters. Both kitchens claim them.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "the-garden"
+    }
+   ]
+  },
+  {
+   "id": "line-old-client",
+   "scenarios": [
+    "one-year-on"
+   ],
+   "text": "An old client of Odunsi's asked for the joined studio by name.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "old-client"
+    }
+   ]
+  },
+  {
+   "id": "one-year-on-high",
+   "scenarios": [
+    "one-year-on"
+   ],
+   "text": "When something is wrong now, both sides come to you first.",
+   "when": [
+    {
+     "kind": "reputation",
+     "min": 70
+    }
+   ]
+  },
+  {
+   "id": "one-year-on-last",
+   "scenarios": [
+    "one-year-on"
+   ],
+   "text": "A year on, there is still a door with two names on it."
+  }
+ ]
+}

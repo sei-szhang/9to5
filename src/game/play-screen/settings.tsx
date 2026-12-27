@@ -1,3 +1,5 @@
+import { useStationWords } from "../station-words";
+import { fillStation } from "../../workweek";
 import { type GameSession } from "../session";
 import { type JSX } from "preact";
 import { CharacterSheet } from "../CharacterSheet";
@@ -82,7 +84,7 @@ function ExitAsk(p: {
   if (!p.overlays.exitOpen) return null;
   return (
     <ExitDialog
-      ep={p.run?.ep ?? 0}
+      ep={p.run?.earnsEp === true ? p.run.ep : undefined}
       pp={p.run?.pp ?? 0}
       onExit={p.onExit}
       onStay={() => {
@@ -218,14 +220,15 @@ export const CONTROLS: readonly (readonly [string, string])[] = [
   ["WASD or arrows", "Move"],
   ["Q / E", "Sidestep (first person)"],
   ["Click or tap", "Walk or use"],
+  ["F", "Interact"],
   ["Right-drag or touch drag", "Turn view"],
   ["Wheel or pinch", "Zoom"],
   ["Joystick", "Move (first person)"],
-  ["M or Tab", "Map"],
-  ["T", "Tasks"],
-  ["C", "Calendar"],
-  ["R", "Directory"],
-  ["H", "Me"],
+  ["M or Tab", "{map}"],
+  ["T", "{tasks}"],
+  ["C", "{calendar}"],
+  ["R", "{directory}"],
+  ["H", "{me}"],
   ["G", "Settings"],
   ["X", "Exit"],
   ["Enter", "Chat"],
@@ -244,6 +247,7 @@ function SettingsDialog(props: {
   readonly onClose: () => void;
   readonly log: LogPort | undefined;
 }): JSX.Element {
+  const words = useStationWords();
   const [tab, setTab] = useState("saves");
   const extra: readonly TabSpec[] = [
     {
@@ -259,7 +263,7 @@ function SettingsDialog(props: {
           {CONTROLS.map(([keys, what]) => (
             <div key={keys}>
               <dt>{keys}</dt>
-              <dd>{what}</dd>
+              <dd>{fillStation(what, words)}</dd>
             </div>
           ))}
         </dl>

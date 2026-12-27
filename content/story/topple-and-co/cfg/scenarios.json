@@ -12,7 +12,6 @@
         "floorId": "f1-floor",
         "spaceId": "f1-desk"
       },
-      "helpCooldownHours": 4,
       "difficulty": "easy",
       "start": {
         "reputation": 40,
@@ -229,23 +228,21 @@
         "floorId": "f1-floor",
         "spaceId": "f1-desk"
       },
-      "helpCooldownHours": 5,
-      "difficulty": "hard",
+      "difficulty": "easy",
       "start": {
-        "reputation": 25,
+        "reputation": 40,
         "social": {
           "power": 20,
           "skill": -20
         }
       },
-      "minReputation": 17,
       "objectives": [
         {
           "day": "mon",
           "goals": [
             {
               "kind": "pp",
-              "min": 48
+              "min": 30
             }
           ],
           "bonus": [
@@ -276,7 +273,7 @@
             },
             {
               "kind": "pp",
-              "min": 62
+              "min": 40
             }
           ],
           "bonus": [
@@ -303,11 +300,7 @@
           "goals": [
             {
               "kind": "pp",
-              "min": 48
-            },
-            {
-              "kind": "reputation",
-              "min": 28
+              "min": 30
             }
           ],
           "bonus": [
@@ -333,11 +326,11 @@
           "goals": [
             {
               "kind": "pp",
-              "min": 60
+              "min": 40
             },
             {
               "kind": "reputation",
-              "min": 34
+              "min": 45
             },
             {
               "kind": "social",
@@ -360,7 +353,7 @@
               "min": 8
             }
           ],
-          "pick": 3,
+          "pick": 2,
           "bonus": [
             {
               "kind": "task",
@@ -392,16 +385,8 @@
               "taskId": "r-carry-ada"
             },
             {
-              "kind": "task",
-              "taskId": "r-mend-on-stage"
-            },
-            {
-              "kind": "task",
-              "taskId": "r-kids-questions"
-            },
-            {
               "kind": "pp",
-              "min": 55
+              "min": 35
             }
           ],
           "bonus": [
@@ -423,9 +408,184 @@
       ],
       "intro": {
         "background": "Three weeks after the launch, a letter arrives in crayon. Ada, who is five, says Wobbert is lying down again: his button came out. Then the boxes start coming back.",
-        "level": "Return to Sender: a harder week. Mostly games, fewer errands, and people who are not sure about you yet.",
+        "level": "Return to Sender: another gentle week, with more games, fewer errands and time to look around.",
         "role": "You are {player}, now Recall Lead. The buttons were your week’s big idea, so people are looking at you.",
-        "goal": "Find out why the buttons come out, put it right, and bring Wobbert back on Friday at 2:00 PM. Fall below Reputation 17 and the run is lost."
+        "goal": "Find out why the buttons come out, put it right, and bring Wobbert back on Friday at 2:00 PM."
+      },
+      "config": {
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "access": "cfg/access.json",
+        "pictures": "cfg/pictures.json",
+        "endings": "cfg/endings.json",
+        "sounds": "cfg/sounds.json",
+        "collectibles": "cfg/collectibles.json",
+        "perks": "cfg/perks.json"
+      }
+    },
+    {
+      "id": "secret-send-off",
+      "title": "Party Planner",
+      "episode": "Ep. 3: The Secret Send-off",
+      "requires": "return-to-sender",
+      "character": "juno",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-desk"
+      },
+      "difficulty": "easy",
+      "start": {
+        "reputation": 45
+      },
+      "objectives": [
+        {
+          "day": "mon",
+          "goals": [
+            {
+              "kind": "pp",
+              "min": 10
+            }
+          ],
+          "bonus": [
+            {
+              "kind": "pp",
+              "min": 22,
+              "ep": 3
+            }
+          ],
+          "checkIn": {
+            "at": "14:00"
+          },
+          "goHome": {
+            "tasks": [
+              "s-hear-plan",
+              "s-guest-list",
+              "s-what-she-loves",
+              "s-sort-replies"
+            ]
+          }
+        },
+        {
+          "day": "tue",
+          "goals": [
+            {
+              "kind": "pp",
+              "min": 14
+            }
+          ],
+          "bonus": [
+            {
+              "kind": "pp",
+              "min": 32,
+              "ep": 3
+            }
+          ],
+          "checkIn": {
+            "at": "14:00"
+          },
+          "goHome": {
+            "tasks": [
+              "s-first-stitch",
+              "s-dots-photos",
+              "s-ledger-dates",
+              "s-rosas-note"
+            ]
+          }
+        },
+        {
+          "day": "wed",
+          "goals": [
+            {
+              "kind": "pp",
+              "min": 10
+            }
+          ],
+          "bonus": [
+            {
+              "kind": "pp",
+              "min": 24,
+              "ep": 3
+            }
+          ],
+          "checkIn": {
+            "at": "14:00"
+          },
+          "goHome": {
+            "tasks": [
+              "s-hide-banner",
+              "s-launch-plan",
+              "s-cover-story",
+              "s-count-chairs"
+            ]
+          }
+        },
+        {
+          "day": "thu",
+          "goals": [
+            {
+              "kind": "pp",
+              "min": 14
+            }
+          ],
+          "bonus": [
+            {
+              "kind": "pp",
+              "min": 32,
+              "ep": 3
+            }
+          ],
+          "checkIn": {
+            "at": "14:00"
+          },
+          "goHome": {
+            "tasks": [
+              "s-steer-away",
+              "s-move-cake",
+              "s-proof-book",
+              "s-who-saw"
+            ]
+          }
+        },
+        {
+          "day": "fri",
+          "goals": [
+            {
+              "kind": "pp",
+              "min": 15
+            },
+            {
+              "kind": "task",
+              "taskId": "s-favorite-story"
+            }
+          ],
+          "bonus": [
+            {
+              "kind": "pp",
+              "min": 34,
+              "ep": 3
+            }
+          ],
+          "checkIn": {
+            "at": "12:30"
+          },
+          "goHome": {
+            "tasks": [
+              "s-carry-cake",
+              "s-set-chairs",
+              "s-hand-book",
+              "s-favorite-story"
+            ]
+          }
+        }
+      ],
+      "intro": {
+        "background": "Winifred Topple retires on Friday, after sixty years of toys that fall over. Everybody knows but Winifred.",
+        "level": "The Secret Send-off: an easy week of memories, decorations and six small plots of your own choosing.",
+        "role": "You are {player}, Party Planner. You are the only one with time to run up and down the stairs.",
+        "goal": "Get the party ready without her noticing, and have everyone on the terrace on Friday at 3:00 PM."
       },
       "config": {
         "setup": "cfg/setup.json",

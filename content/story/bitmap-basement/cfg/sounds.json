@@ -1,0 +1,11 @@
+{
+ "format": "9to5-sound-layout",
+ "version": 1,
+ "simplename": "Sounds",
+ "id": "bitmap-basement-sound-layout",
+ "buildingId": "fb-bitmap-basement",
+ "mood": "Friendly 8-bit chiptune, square-wave lead and triangle bass, a hopeful adventure tune that stays soft enough to think over.",
+ "music": {
+  "default": "one-more-coin"
+ }
+}

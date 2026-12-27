@@ -36,32 +36,46 @@ export function handicap(run: WorkWeekRun, player: Player, seed: number): void {
   const pick = <T>(list: readonly T[]): T | undefined =>
     list[Math.min(list.length - 1, Math.floor(rng.next() * list.length))];
 
+  // Mastermind: a hint solves the game perfectly, so a player about to do worse spends one.
+  const solves = (): boolean => run.hasPerk("better-hints") && run.useHint();
+
   const answer = run.answer.bind(run);
   run.answer = (attemptId, questionId, choiceId) => {
     const q = run.attempts.get(attemptId)?.trivia?.questions.find((x) => x.id === questionId);
-    const bad = q?.choices.filter((c) => c.id !== q.correctChoiceId) ?? [];
-    return answer(
-      attemptId,
-      questionId,
-      (chance(player.wrong) ? pick(bad)?.id : undefined) ?? choiceId,
-    );
+    const wrong = q?.choices.filter((c) => c.id !== q.correctChoiceId) ?? [];
+    // Process of Elimination grays some wrong answers, so fewer guesses go astray.
+    const out = run.attempts.get(attemptId)?.trivia?.eliminated[questionId] ?? [];
+    const bad = wrong.filter((c) => !out.includes(c.id));
+    const risk = wrong.length > 0 ? (player.wrong * bad.length) / wrong.length : 0;
+    return answer(attemptId, questionId, (chance(risk) ? pick(bad)?.id : undefined) ?? choiceId);
   };
 
   const submitGame = run.submitGame.bind(run);
   run.submitGame = (attemptId, solution) => {
-    const type = run.attempts.get(attemptId)?.game?.gameType;
-    const nothing = type === "meeting-memory" ? 0 : [];
-    return submitGame(attemptId, chance(player.lost) ? nothing : solution, used());
+    const game = run.attempts.get(attemptId)?.game;
+    const nothing = game?.gameType === "meeting-memory" ? 0 : [];
+    const lost = chance(player.lost);
+    let share = used();
+    if ((lost || share > 0.5) && solves()) return submitGame(attemptId, solution, 0);
+    // Extra Seconds: the same time taken is a smaller share of the limit.
+    if (run.hasPerk("extra-seconds")) {
+      const limit = (game?.level as { seconds?: number } | undefined)?.seconds ?? 30;
+      share *= limit / (limit + 5);
+    }
+    return submitGame(attemptId, lost ? nothing : solution, share);
   };
 
   const setBoard = run.setBoard.bind(run);
   run.setBoard = (attemptId, board) => {
     const a = run.attempts.get(attemptId);
-    if (a?.sudoku?.seconds) run.setSudokuElapsed(attemptId, used() * a.sudoku.seconds);
-    setBoard(
-      attemptId,
-      chance(player.wrong) ? board.map((r, i) => (i === 0 ? [...r].reverse() : r)) : board,
-    );
+    const bad = chance(player.wrong);
+    const share = used();
+    if ((bad || share > 0.5) && solves()) {
+      setBoard(attemptId, board);
+      return;
+    }
+    if (a?.sudoku?.seconds) run.setSudokuElapsed(attemptId, share * a.sudoku.seconds);
+    setBoard(attemptId, bad ? board.map((r, i) => (i === 0 ? [...r].reverse() : r)) : board);
   };
 
   const answerPrompt = run.answerPrompt.bind(run);

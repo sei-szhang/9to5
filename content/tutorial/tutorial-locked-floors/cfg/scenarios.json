@@ -1,0 +1,44 @@
+{
+  "format": "9to5-scenarios",
+  "version": 3,
+  "simplename": "Scenarios",
+  "id": "tutorial-locked-floors-scenarios",
+  "scenarios": [
+    {
+      "id": "alice",
+      "title": "New hire",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-office-west"
+      },
+      "character": "alice",
+      "intro": {
+        "role": "You are {player}.",
+        "goal": "Answer the quiz in your Inbox to unlock floor 2, then greet Carol there."
+      },
+      "config": {
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "access": "cfg/access.json",
+        "sounds": "cfg/sounds.json"
+      },
+      "objectives": [
+        {
+          "day": "mon",
+          "goals": [
+            {
+              "kind": "task",
+              "taskId": "meet-upstairs"
+            }
+          ],
+          "goHome": {
+            "auto": true
+          }
+        }
+      ]
+    }
+  ]
+}

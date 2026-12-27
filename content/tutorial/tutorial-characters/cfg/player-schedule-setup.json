@@ -1,0 +1,30 @@
+{
+  "format": "9to5-player-schedule-setup",
+  "version": 1,
+  "simplename": "Schedule",
+  "id": "tutorial-characters-schedule",
+  "days": [
+    {
+      "day": "mon",
+      "emails": [
+        {
+          "id": "mon-mail",
+          "emailId": "welcome",
+          "at": "09:00",
+          "offers": [
+            {
+              "id": "mon-planning-check",
+              "taskId": "planning-check",
+              "deadline": {
+                "day": "mon",
+                "at": "17:00"
+              }
+            }
+          ]
+        }
+      ],
+      "meetingsToSelect": 0,
+      "meetingCandidates": []
+    }
+  ]
+}

@@ -105,7 +105,8 @@
             "enum": [
               "easy",
               "medium",
-              "hard"
+              "hard",
+              "extreme"
             ]
           },
           "activity": {
@@ -213,7 +214,8 @@
                             "enum": [
                               "easy",
                               "medium",
-                              "hard"
+                              "hard",
+                              "extreme"
                             ]
                           }
                         },
@@ -288,7 +290,8 @@
                             "enum": [
                               "easy",
                               "medium",
-                              "hard"
+                              "hard",
+                              "extreme"
                             ]
                           }
                         },

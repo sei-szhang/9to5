@@ -157,6 +157,7 @@ function assistScreen(
   const meeting = isMeetingModal(ww.modal);
   return {
     dayEnd: recap.dayEnd !== undefined,
+    farewell: recap.farewell !== undefined,
     busy:
       held ||
       o.paused ||
@@ -416,6 +417,7 @@ function useGameSession(
           start: props.start,
           scene: props.scene,
           ...runHooks(set),
+          onPerf: props.onPerf,
           onSpot: set.openSpot,
           onManual: set.manual,
           ...greetingHooks(set),

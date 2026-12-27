@@ -17,6 +17,9 @@ They are written for the human first; the best practices page is what the next A
 
 ## Music briefs
 
+Not used so far: [a prompt for each story world and each of its scenarios](scenario-music.md). The
+worlds' songs were written as code instead ([`tools/music/`](../../tools/make-world-music.mjs)).
+
 Kept as they were sent. The tracks in the repository are compressed further than the briefs ask.
 
 | Brief                                        | Made by                    | Tracks in the game                                                                                                                                                                                                                                             |

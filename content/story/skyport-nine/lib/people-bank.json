@@ -1,0 +1,246 @@
+{
+ "format": "9to5-people-bank",
+ "version": 1,
+ "simplename": "People",
+ "id": "skyport-nine-people-bank",
+ "personalities": [
+  {
+   "id": "captain",
+   "label": "Captain",
+   "capitals": [
+    "power",
+    "rules"
+   ]
+  },
+  {
+   "id": "driver",
+   "label": "Driver",
+   "capital": "power"
+  },
+  {
+   "id": "host",
+   "label": "Host",
+   "capital": "vibe"
+  },
+  {
+   "id": "expert",
+   "label": "Expert",
+   "capital": "skill"
+  },
+  {
+   "id": "strategist",
+   "label": "Strategist",
+   "capitals": [
+    "skill",
+    "power"
+   ]
+  },
+  {
+   "id": "auditor",
+   "label": "Auditor",
+   "capitals": [
+    "skill",
+    "rules"
+   ]
+  },
+  {
+   "id": "champion",
+   "label": "Champion",
+   "capitals": [
+    "vibe",
+    "power"
+   ]
+  },
+  {
+   "id": "regular",
+   "label": "Regular",
+   "capitals": []
+  },
+  {
+   "id": "keeper",
+   "label": "Keeper",
+   "capital": "rules"
+  }
+ ],
+ "people": [
+  {
+   "id": "ora",
+   "name": "Chief Ora",
+   "title": "Tower chief",
+   "personalityId": "captain",
+   "person": {
+    "height": "tall",
+    "size": "medium",
+    "skinColor": "#8d5524",
+    "top": "suit",
+    "clothingColor": "#2B2D6B",
+    "bottom": "pants",
+    "bottomColor": "#14152B",
+    "hair": true,
+    "hairColor": "#C9CDD3",
+    "gender": "female",
+    "voice": "game-hello-low"
+   },
+   "manner": "Calm, exact, short sentences, counts in minutes, warm only when the board is clear"
+  },
+  {
+   "id": "zip",
+   "name": "Zip",
+   "title": "Pilot",
+   "personalityId": "driver",
+   "person": {
+    "height": "medium",
+    "size": "small",
+    "skinColor": "#e0ac69",
+    "top": "hoodie",
+    "clothingColor": "#FF3D9A",
+    "bottom": "pants",
+    "bottomColor": "#1F2340",
+    "hair": true,
+    "hairColor": "#21E6F0",
+    "gender": "neutral",
+    "voice": "game-hello-energy-f"
+   },
+   "manner": "Fast, impatient, affectionate about the aircraft, talks in half sentences"
+  },
+  {
+   "id": "lumi",
+   "name": "Lumi",
+   "title": "Lounge host",
+   "personalityId": "host",
+   "person": {
+    "height": "short",
+    "size": "medium",
+    "skinColor": "#f1c9a5",
+    "top": "dress",
+    "clothingColor": "#FFD23F",
+    "bottom": "skirt",
+    "bottomColor": "#FFD23F",
+    "hair": true,
+    "hairColor": "#C0392B",
+    "gender": "female",
+    "voice": "game-hello-soft-f"
+   },
+   "manner": "Soft, generous, remembers orders and birthdays, worries about people skipping meals"
+  },
+  {
+   "id": "gearhart",
+   "name": "Gearhart",
+   "title": "Mechanic",
+   "personalityId": "expert",
+   "person": {
+    "height": "tall",
+    "size": "large",
+    "skinColor": "#c68642",
+    "top": "t-shirt",
+    "clothingColor": "#E0793C",
+    "bottom": "pants",
+    "bottomColor": "#33363F",
+    "hair": true,
+    "hairColor": "#3b2a1a",
+    "gender": "male",
+    "voice": "game-hello-rough-m"
+   },
+   "manner": "Slow, precise, speaks to machines before people, counts torque in newton meters"
+  },
+  {
+   "id": "sable",
+   "name": "Sable",
+   "title": "Fixer",
+   "personalityId": "strategist",
+   "person": {
+    "height": "medium",
+    "size": "medium",
+    "skinColor": "#a5673f",
+    "top": "long-shirt",
+    "clothingColor": "#4B2E63",
+    "bottom": "pants",
+    "bottomColor": "#141833",
+    "hair": true,
+    "hairColor": "#111111",
+    "gender": "male",
+    "voice": "game-hello-mid"
+   },
+   "manner": "Smooth, amused, keeps a ledger of favors, never raises the voice"
+  },
+  {
+   "id": "tally",
+   "name": "Tally",
+   "title": "Compliance",
+   "personalityId": "auditor",
+   "person": {
+    "height": "medium",
+    "size": "small",
+    "skinColor": "#f1c9a5",
+    "top": "suit",
+    "clothingColor": "#8A8F98",
+    "bottom": "long-skirt",
+    "bottomColor": "#2b2f36",
+    "hair": true,
+    "hairColor": "#d9b44a",
+    "gender": "female",
+    "voice": "game-hello-high"
+   },
+   "manner": "Precise, dry, delighted by a matching manifest, quotes section numbers"
+  },
+  {
+   "id": "bo",
+   "name": "Bo",
+   "title": "Baggage lead",
+   "personalityId": "champion",
+   "person": {
+    "height": "medium",
+    "size": "large",
+    "skinColor": "#6b3f23",
+    "top": "t-shirt",
+    "clothingColor": "#21B8C4",
+    "bottom": "shorts",
+    "bottomColor": "#14152B",
+    "hair": false,
+    "gender": "male",
+    "voice": "game-hello-cheery-m"
+   },
+   "manner": "Loud, loyal, nicknames everyone, counts the team before the bags"
+  },
+  {
+   "id": "yarrow",
+   "name": "Mrs. Yarrow",
+   "title": "Frequent flyer",
+   "personalityId": "regular",
+   "person": {
+    "height": "short",
+    "size": "small",
+    "skinColor": "#f7d9c4",
+    "top": "long-shirt",
+    "clothingColor": "#9F8CFF",
+    "bottom": "long-skirt",
+    "bottomColor": "#4B2E63",
+    "hair": true,
+    "hairColor": "#C9CDD3",
+    "gender": "female",
+    "voice": "game-hello-soft-f"
+   },
+   "manner": "Old, dry, has flown from here since the first week, knows everyone's gate"
+  },
+  {
+   "id": "vesper",
+   "name": "Vesper",
+   "title": "Gate officer",
+   "personalityId": "keeper",
+   "person": {
+    "height": "tall",
+    "size": "medium",
+    "skinColor": "#b57a50",
+    "top": "suit",
+    "clothingColor": "#2C4A48",
+    "bottom": "skirt",
+    "bottomColor": "#14152B",
+    "hair": true,
+    "hairColor": "#4B2E63",
+    "gender": "neutral",
+    "voice": "game-hello-mid"
+   },
+   "manner": "Even, courteous, loves a queue, never hurries a word"
+  }
+ ]
+}

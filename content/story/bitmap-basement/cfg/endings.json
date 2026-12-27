@@ -1,0 +1,599 @@
+{
+ "format": "9to5-endings",
+ "version": 1,
+ "simplename": "Endings",
+ "id": "bitmap-basement-endings",
+ "headlines": [
+  {
+   "id": "g-complete",
+   "scenarios": [
+    "going-gold"
+   ],
+   "title": "Ships Complete",
+   "text": "You cut the extras and shipped what works. Square Dragon ends exactly once.",
+   "epMultiplier": 1.5,
+   "ppMultiplier": 1.3,
+   "farewell": {
+    "personId": "vic",
+    "lines": [
+     "It ENDS, {first}. Level eight ends. I played it twice to be sure.",
+     "I wanted all of it in there. You were right to take it out. Don't quote me. Go sleep."
+    ]
+   },
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "cut-list-opinion",
+     "choiceId": "cut-extras"
+    }
+   ]
+  },
+  {
+   "id": "g-strange",
+   "scenarios": [
+    "going-gold"
+   ],
+   "title": "Ships Strange",
+   "text": "The secret level stayed in. The game ships odd, and children will argue about it for years.",
+   "epMultiplier": 1.3,
+   "ppMultiplier": 1.6,
+   "farewell": {
+    "personId": "nova",
+    "lines": [
+     "The secret level is in. I hid four notes in it that nobody asked for.",
+     "Somewhere a child will find it and not be believed. That is the best thing we ever made."
+    ]
+   },
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "cut-list-opinion",
+     "choiceId": "keep-secret"
+    }
+   ]
+  },
+  {
+   "id": "g-everything",
+   "scenarios": [
+    "going-gold"
+   ],
+   "title": "Ships Complete",
+   "text": "Nothing was cut. Hex counted every byte twice and it all fit, just.",
+   "epMultiplier": 1.5,
+   "ppMultiplier": 1.3,
+   "farewell": {
+    "personId": "hex",
+    "lines": [
+     "All levels. All music. All art. Bytes free: eleven.",
+     "This is the one joke for this week: I was never worried. Goodbye, {first}."
+    ]
+   },
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "cut-list-opinion",
+     "choiceId": "trim-bytes"
+    }
+   ]
+  },
+  {
+   "id": "g-late",
+   "scenarios": [
+    "going-gold"
+   ],
+   "title": "Ships Late",
+   "text": "Nobody said what to cut. The cartridge reached the factory with an apology attached.",
+   "epMultiplier": 1,
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "dot",
+    "lines": [
+     "Factory's got it, with a note saying sorry. I put a biscuit in too, couldn't hurt.",
+     "You all look dreadful. Eat this, and nobody types another thing tonight."
+    ]
+   }
+  },
+  {
+   "id": "b-split",
+   "scenarios": [
+    "box-art-war"
+   ],
+   "title": "Everybody Gives a Little",
+   "text": "The bytes were split three ways. Nobody is thrilled and nobody has stopped talking to anybody.",
+   "epMultiplier": 1.5,
+   "ppMultiplier": 1.5,
+   "farewell": {
+    "personId": "parity",
+    "lines": [
+     "Result, in order. One: art got bytes. Two: music got bytes. Three: code got bytes.",
+     "Four: everyone is slightly annoyed and speaking to each other. I rate that a pass. Thank you, {first}."
+    ]
+   },
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "ruling-opinion",
+     "choiceId": "split"
+    }
+   ]
+  },
+  {
+   "id": "b-art",
+   "scenarios": [
+    "box-art-war"
+   ],
+   "title": "One Great Thing",
+   "text": "You backed the art. The box is glorious and the tune is a little short.",
+   "epMultiplier": 1.2,
+   "ppMultiplier": 1.8,
+   "farewell": {
+    "personId": "lumen",
+    "lines": [
+     "Have you seen the box? Every square where it belongs. And that green.",
+     "I know the tune lost a few bars. You picked anyway. I will draw you into the manual, small."
+    ]
+   },
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "ruling-opinion",
+     "choiceId": "back-art"
+    }
+   ]
+  },
+  {
+   "id": "b-music",
+   "scenarios": [
+    "box-art-war"
+   ],
+   "title": "One Great Thing",
+   "text": "You backed the music. People remember the tune long after the grass.",
+   "epMultiplier": 1.2,
+   "ppMultiplier": 1.8,
+   "farewell": {
+    "personId": "nova",
+    "lines": [
+     "Hear that? All three voices, and the bridge stayed in.",
+     "Lumen is being brave about the grass. You backed the tune, {first}. I will hum you out."
+    ]
+   },
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "ruling-opinion",
+     "choiceId": "back-music"
+    }
+   ]
+  },
+  {
+   "id": "b-founder",
+   "scenarios": [
+    "box-art-war"
+   ],
+   "title": "The Founder Decides",
+   "text": "Nobody ruled, so Vic did, on the way to the lift that does not exist.",
+   "epMultiplier": 1,
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "vic",
+    "lines": [
+     "Nobody ruled, so I ruled. In a corridor. Walking.",
+     "Founders should not get the last word that easily. Next time, take it off me. Night, {first}."
+    ]
+   }
+  },
+  {
+   "id": "c-clean",
+   "scenarios": [
+    "cursed-cartridge"
+   ],
+   "title": "No Known Bugs",
+   "text": "It shipped after every fix. There are no known bugs, and Parity wrote that sentence very carefully.",
+   "epMultiplier": 1.8,
+   "ppMultiplier": 1.8,
+   "farewell": {
+    "personId": "parity",
+    "lines": [
+     "Steps to reproduce the freeze: none found. Known bugs: none.",
+     "I have rewritten that sentence nine times and I still believe it. That was your work, {first}."
+    ]
+   },
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "ship-or-scrap-opinion",
+     "choiceId": "ship-clean"
+    }
+   ]
+  },
+  {
+   "id": "c-ghost",
+   "scenarios": [
+    "cursed-cartridge"
+   ],
+   "title": "One Friendly Ghost",
+   "text": "It shipped with the ghost listed in the booklet. Players look for it on purpose.",
+   "epMultiplier": 2,
+   "ppMultiplier": 1.5,
+   "farewell": {
+    "personId": "tape",
+    "lines": [
+     "The ghost is in the booklet now. Page six. I drew it on the night shift.",
+     "I'm sort of glad it stays. Somebody to talk to at four in the morning. Get home safe."
+    ]
+   },
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "ship-or-scrap-opinion",
+     "choiceId": "ship-listed"
+    }
+   ]
+  },
+  {
+   "id": "c-vault",
+   "scenarios": [
+    "cursed-cartridge"
+   ],
+   "title": "Back in the Vault",
+   "text": "The cartridge stays in the vault. Nobody says never.",
+   "epMultiplier": 1,
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "hex",
+    "lines": [
+     "Cartridge in vault. Backups: three. Labels: correct.",
+     "Nobody said never. When we open it again, I would like you at the next desk, {first}."
+    ]
+   }
+  }
+ ],
+ "lines": [
+  {
+   "id": "line-manual",
+   "scenarios": [
+    "going-gold"
+   ],
+   "text": "The booklet is stapled, straight and funny. Page four explains the dragon.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "manual"
+    }
+   ]
+  },
+  {
+   "id": "line-boss-theme",
+   "scenarios": [
+    "going-gold"
+   ],
+   "text": "The boss theme fits, loops once and stops. Nova cried into the mixer.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "boss-theme"
+    }
+   ]
+  },
+  {
+   "id": "line-secret-level",
+   "scenarios": [
+    "going-gold"
+   ],
+   "text": "There is a room behind level five. Nobody outside this office will find it for years.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "secret-level"
+    }
+   ]
+  },
+  {
+   "id": "line-box-art",
+   "scenarios": [
+    "going-gold"
+   ],
+   "text": "The box art went out in all sixteen colors. The dragon looks delighted.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "box-art"
+    }
+   ]
+  },
+  {
+   "id": "line-byte-diet",
+   "scenarios": [
+    "going-gold"
+   ],
+   "text": "Eleven hundred bytes came free. Hex has framed the number.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "byte-diet"
+    }
+   ]
+  },
+  {
+   "id": "line-arcade-night",
+   "scenarios": [
+    "going-gold"
+   ],
+   "text": "Arcade night happened. The high score board has a new mystery.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "arcade-night"
+    }
+   ]
+  },
+  {
+   "id": "line-factory-friends",
+   "scenarios": [
+    "going-gold"
+   ],
+   "text": "The Factory sent a postcard. It is filled in, in blue.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "factory-friends"
+    }
+   ]
+  },
+  {
+   "id": "going-gold-high",
+   "scenarios": [
+    "going-gold"
+   ],
+   "text": "Parity has started asking you for steps to reproduce, which is high praise.",
+   "when": [
+    {
+     "kind": "reputation",
+     "min": 70
+    }
+   ]
+  },
+  {
+   "id": "going-gold-last",
+   "scenarios": [
+    "going-gold"
+   ],
+   "text": "Thursday came. The dragon lost, the level ended, and everyone went to sleep."
+  },
+  {
+   "id": "line-peace-pizza",
+   "scenarios": [
+    "box-art-war"
+   ],
+   "text": "All three sides ate at one table. There was a truce as far as the last slice.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "peace-pizza"
+    }
+   ]
+  },
+  {
+   "id": "line-demo-tape",
+   "scenarios": [
+    "box-art-war"
+   ],
+   "text": "A magazine played the tape on air. Somebody is humming it on a bus.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "demo-tape"
+    }
+   ]
+  },
+  {
+   "id": "line-palette",
+   "scenarios": [
+    "box-art-war"
+   ],
+   "text": "Lumen found two colors that look like four. Nobody can tell how.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "palette"
+    }
+   ]
+  },
+  {
+   "id": "line-refactor",
+   "scenarios": [
+    "box-art-war"
+   ],
+   "text": "The loader is half its size and, for the first time, readable.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "refactor"
+    }
+   ]
+  },
+  {
+   "id": "line-bug-bounty",
+   "scenarios": [
+    "box-art-war"
+   ],
+   "text": "The bounty paid out in biscuits. Parity kept the receipts.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "bug-bounty"
+    }
+   ]
+  },
+  {
+   "id": "line-night-shift",
+   "scenarios": [
+    "box-art-war"
+   ],
+   "text": "Every backup is labeled. Tape now goes home at night, sometimes.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "night-shift"
+    }
+   ]
+  },
+  {
+   "id": "line-fine-print",
+   "scenarios": [
+    "box-art-war"
+   ],
+   "text": "The fine print was read in full. The Factory had never seen that happen.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "fine-print"
+    }
+   ]
+  },
+  {
+   "id": "box-art-war-high",
+   "scenarios": [
+    "box-art-war"
+   ],
+   "text": "All three corners now bring you their arguments first, with diagrams.",
+   "when": [
+    {
+     "kind": "reputation",
+     "min": 70
+    }
+   ]
+  },
+  {
+   "id": "box-art-war-last",
+   "scenarios": [
+    "box-art-war"
+   ],
+   "text": "Four kilobytes. Three claims. One box on a shelf."
+  },
+  {
+   "id": "line-who-wrote",
+   "scenarios": [
+    "cursed-cartridge"
+   ],
+   "text": "The initials were Vic's. Vic claims to have been very young.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "who-wrote"
+    }
+   ]
+  },
+  {
+   "id": "line-ghost-track",
+   "scenarios": [
+    "cursed-cartridge"
+   ],
+   "text": "The ghost track is in the credits now, under Traditional.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "ghost-track"
+    }
+   ]
+  },
+  {
+   "id": "line-vault",
+   "scenarios": [
+    "cursed-cartridge"
+   ],
+   "text": "Every cartridge in the vault is catalogued. One is labeled, firmly, no.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "vault"
+    }
+   ]
+  },
+  {
+   "id": "line-clean-room",
+   "scenarios": [
+    "cursed-cartridge"
+   ],
+   "text": "Hex drew the whole loader on the whiteboard. It is still there.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "clean-room"
+    }
+   ]
+  },
+  {
+   "id": "line-oath",
+   "scenarios": [
+    "cursed-cartridge"
+   ],
+   "text": "The oath is short: write the steps, then write them again.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "oath"
+    }
+   ]
+  },
+  {
+   "id": "line-hardware",
+   "scenarios": [
+    "cursed-cartridge"
+   ],
+   "text": "The old kit boots. It greets Daisy by name, which nobody can explain.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "hardware"
+    }
+   ]
+  },
+  {
+   "id": "line-recall",
+   "scenarios": [
+    "cursed-cartridge"
+   ],
+   "text": "There is a recall plan. The Factory has filed it under Unlikely.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "recall"
+    }
+   ]
+  },
+  {
+   "id": "line-demo-1984",
+   "scenarios": [
+    "cursed-cartridge"
+   ],
+   "text": "Vic played the 1984 demo to the end and did not say anything for a while.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "demo-1984"
+    }
+   ]
+  },
+  {
+   "id": "cursed-cartridge-high",
+   "scenarios": [
+    "cursed-cartridge"
+   ],
+   "text": "Hex has given you the second keyboard. There is no higher honor.",
+   "when": [
+    {
+     "kind": "reputation",
+     "min": 70
+    }
+   ]
+  },
+  {
+   "id": "cursed-cartridge-last",
+   "scenarios": [
+    "cursed-cartridge"
+   ],
+   "text": "Some bugs are fixed. Some are befriended. All are written down."
+  }
+ ]
+}

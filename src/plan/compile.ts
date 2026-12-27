@@ -217,6 +217,66 @@ function extent(floor: PlanFloor): Vec2 {
 const STAIR_LANDING_M = 1.5;
 const STAIR_MARGIN_M = 0.3;
 
+/** How much a flight is trimmed at a time until it lies inside its stairwell (m). */
+const STAIR_TRIM_M = 0.05;
+
+/** A flight of stairs as `[from, to]` along its run and `[from, to]` across it. */
+type Flight = readonly [number, number, number, number];
+
+/**
+ * The largest trim of `flight` that stays inside a stairwell of any shape (SCR-2192): a rectangular
+ * one keeps it whole; in one with slanted or curved walls it narrows, and ends sooner away from
+ * the landing. Nothing is returned where no usable flight fits.
+ */
+function withinStairwell(
+  polygon: readonly (readonly [number, number])[],
+  alongX: boolean,
+  landingAtHigh: boolean,
+  flight: Flight,
+): Flight | undefined {
+  let [a, b, ca, cb] = flight;
+  const corner = (run: number, across: number): [number, number] =>
+    alongX ? [run, across] : [across, run];
+  const inside = (run: number, across: number): boolean =>
+    polygonContains(polygon, corner(run, across));
+  while (b - a >= 1 && cb - ca >= 0.8) {
+    const lowOut = !inside(a, ca) || !inside(a, cb);
+    const highOut = !inside(b, ca) || !inside(b, cb);
+    if (!lowOut && !highOut) return [a, b, ca, cb];
+    ca += STAIR_TRIM_M;
+    cb -= STAIR_TRIM_M;
+    // The end far from the landing gives way first; the landing end only if it alone sticks out.
+    if (landingAtHigh ? lowOut : highOut) {
+      if (landingAtHigh) a += STAIR_TRIM_M;
+      else b -= STAIR_TRIM_M;
+    } else if (landingAtHigh) b -= STAIR_TRIM_M;
+    else a += STAIR_TRIM_M;
+  }
+  return undefined;
+}
+
+function treadsObstacle(
+  floor: PlanFloor,
+  n: number,
+  alongX: boolean,
+  [a, b, ca, cb]: Flight,
+): FloorSpec["obstacles"][number] {
+  const box: [number, number][] = alongX
+    ? [
+        [a, ca],
+        [b, ca],
+        [b, cb],
+        [a, cb],
+      ]
+    : [
+        [ca, a],
+        [cb, a],
+        [cb, b],
+        [ca, b],
+      ];
+  return { ...META, id: `${floor.id}-stair-treads-${n}`, kind: "stair-treads", polygon: ccw(box) };
+}
+
 /**
  * The stair treads of every stairs connector that has a stop in a space of this floor (SCR-044),
  * drawn like the hallway stairs of the presets: a run of steps along the stairwell's longer side,
@@ -242,30 +302,18 @@ function stairParts(
     const [clo, chi] = alongX ? [y0, y1] : [x0, x1];
     const landingAtHigh = hi - at <= at - lo;
     const run = hi - lo - STAIR_LANDING_M - STAIR_MARGIN_M;
-    if (run >= 1 && chi - clo - 2 * STAIR_MARGIN_M >= 0.8) {
+    // Only a stairwell is filled with treads: a stop on a landing or in a room keeps its floor.
+    if (space.type === "stair" && run >= 1 && chi - clo - 2 * STAIR_MARGIN_M >= 0.8) {
       const [a, b] = landingAtHigh
         ? [lo + STAIR_MARGIN_M, lo + STAIR_MARGIN_M + run]
         : [hi - STAIR_MARGIN_M - run, hi - STAIR_MARGIN_M];
-      const [ca, cb] = [clo + STAIR_MARGIN_M, chi - STAIR_MARGIN_M];
-      const box: [number, number][] = alongX
-        ? [
-            [a, ca],
-            [b, ca],
-            [b, cb],
-            [a, cb],
-          ]
-        : [
-            [ca, a],
-            [cb, a],
-            [cb, b],
-            [ca, b],
-          ];
-      treads.push({
-        ...META,
-        id: `${floor.id}-stair-treads-${treads.length + 1}`,
-        kind: "stair-treads",
-        polygon: ccw(box),
-      });
+      const fitted = withinStairwell(space.polygon, alongX, landingAtHigh, [
+        a,
+        b,
+        clo + STAIR_MARGIN_M,
+        chi - STAIR_MARGIN_M,
+      ]);
+      if (fitted) treads.push(treadsObstacle(floor, treads.length + 1, alongX, fitted));
     }
     const hasBadge = floor.pois.some(
       (p) =>

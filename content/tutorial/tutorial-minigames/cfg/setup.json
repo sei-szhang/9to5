@@ -1,0 +1,210 @@
+{
+  "format": "9to5-setup",
+  "version": 3,
+  "simplename": "NPCs",
+  "id": "tutorial-minigames-setup",
+  "buildingId": "fb-full-world-test",
+  "npcPlacements": [
+    {
+      "id": "devon-at-office",
+      "personId": "devon",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        2,
+        4.6
+      ],
+      "ambientPoolId": "office-ambient",
+      "days": [
+        {
+          "day": "mon"
+        }
+      ]
+    }
+  ],
+  "roomBindings": [],
+  "personBindings": [],
+  "objectBindings": [],
+  "objectTasks": [
+    {
+      "placementId": "obj-sudoku",
+      "name": "Sudoku",
+      "lines": [
+        "Play or practice me."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        }
+      ]
+    },
+    {
+      "placementId": "obj-inbox-sort",
+      "name": "Inbox Sort",
+      "lines": [
+        "Play or practice me."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "inbox-sort"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        }
+      ]
+    },
+    {
+      "placementId": "obj-cable-connect",
+      "name": "Cable Connect",
+      "lines": [
+        "Play or practice me."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "cable-connect"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        }
+      ]
+    },
+    {
+      "placementId": "obj-stapler-timing",
+      "name": "Stapler Timing",
+      "lines": [
+        "Play or practice me."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        }
+      ]
+    },
+    {
+      "placementId": "obj-spreadsheet-sum",
+      "name": "Spreadsheet Sum",
+      "lines": [
+        "Play or practice me."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "spreadsheet-sum"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        }
+      ]
+    },
+    {
+      "placementId": "obj-meeting-memory",
+      "name": "Meeting Memory",
+      "lines": [
+        "Play or practice me."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "meeting-memory"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        }
+      ]
+    },
+    {
+      "placementId": "obj-copier-jam",
+      "name": "Copier Jam",
+      "lines": [
+        "Play or practice me."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "copier-jam"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        }
+      ]
+    },
+    {
+      "placementId": "obj-coffee-run",
+      "name": "Coffee Run",
+      "lines": [
+        "Play or practice me."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "coffee-run"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        }
+      ]
+    },
+    {
+      "placementId": "obj-spot-the-typo",
+      "name": "Spot the Typo",
+      "lines": [
+        "Play or practice me."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "spot-the-typo"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        }
+      ]
+    },
+    {
+      "placementId": "obj-calendar-tetris",
+      "name": "Calendar Tetris",
+      "lines": [
+        "Play or practice me."
+      ],
+      "activity": {
+        "type": "minigame",
+        "gameType": "calendar-tetris"
+      },
+      "days": [
+        {
+          "day": "mon",
+          "difficulty": "easy",
+          "ep": 2
+        }
+      ]
+    }
+  ]
+}

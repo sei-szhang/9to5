@@ -1,3 +1,4 @@
+import { APP_NAMES, fillStation } from "../starting-point";
 import { WEEKDAYS, type EpicDefinition, type TaskDefinition } from "../types";
 import { deadlineMinute, formatClock, minutesOf, weekMinute } from "../time";
 import { type Unlocked } from "../access";
@@ -64,7 +65,10 @@ export abstract class RunEpics extends RunItems {
         if (this.delivered.has(e.id) || !e.offers?.some((o) => o.taskId === taskId)) continue;
         const at = weekMinute(day, e.at);
         const when = `${DAY_NAMES[day] ?? d.day} ${formatClock(minutesOf(e.at))}`;
-        out.push({ at, text: `It arrives by mail on ${when}` });
+        out.push({
+          at,
+          text: `It arrives ${this.words.apps.inbox === APP_NAMES.inbox ? "by mail" : `in ${this.words.apps.inbox}`} on ${when}`,
+        });
       }
     });
     return out.sort((a, b) => a.at - b.at);
@@ -72,12 +76,14 @@ export abstract class RunEpics extends RunItems {
 
   /** What the player does next to get a task they have not accepted (SCR-360). */
   whereToGet(task: TaskDefinition): string {
-    if (this.inInbox(task.id)) return "Accept it in your Inbox, at your computer";
+    if (this.inInbox(task.id))
+      return fillStation("Accept it in your {inbox}, at your {station}", this.words);
     const meetings = this.meetings.filter((m) => m.taskIds.includes(task.id));
     const booked = meetings.find((m) => this.onCalendar(m.id) && this.statusOf(m.id) !== "done");
     if (booked) return `It is part of the meeting "${booked.title}"`;
     const invite = meetings.find((m) => this.invited(m) && this.canAcceptMeeting(m.id));
-    if (invite) return `Accept the invitation to "${invite.title}" in your Inbox`;
+    if (invite)
+      return `Accept the invitation to "${invite.title}" in your ${this.words.apps.inbox}`;
     return this.laterOffers(task.id)[0]?.text ?? "It is not offered again this week";
   }
 
@@ -159,7 +165,7 @@ export abstract class RunEpics extends RunItems {
     if (this.files.taskBank.tasks.some((t) => t.epicId === epic.id && !done.has(t.id)))
       return undefined;
     const { ep = 0, pp = 0, unlock = [] } = epic.reward ?? {};
-    this.earnings.push({ day: this.today().day, ep, pp, source });
+    this.earn({ day: this.today().day, ep, pp, source });
     const unlocked = this.access.unlock(unlock);
     return unlocked ? { epic, unlocked } : { epic };
   }

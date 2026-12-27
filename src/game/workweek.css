@@ -257,9 +257,6 @@
   min-height: 0;
 }
 .ww-sudoku-wrap > .ww-sudoku,
-.ww-sudoku-wrap > .ww-help__confirm {
-  align-self: stretch;
-}
 .ww-sudoku-wrap > .mg__timebar {
   align-self: center;
 }
@@ -836,6 +833,12 @@
   flex-wrap: wrap;
   gap: var(--space-2);
 }
+/* At the foot of a window they stay in view while the rest scrolls (SCR-1952). */
+.ww-panel__body > :is(.ww-cal__actions, .ww-object__actions):last-child {
+  position: sticky;
+  bottom: 0;
+  background: var(--color-surface);
+}
 .computer__button.ww-cal__teleport {
   background: #f9a825;
   color: #1b2433;
@@ -976,6 +979,23 @@
   grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
   gap: var(--space-2) var(--space-3);
 }
+/* Go here over Teleport, in a column of their own at the right (SCR-1953). */
+.ww-people__go {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+}
+.ww-people__go > span,
+.ww-people__go .ui-button {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+.ww-people__go:empty {
+  display: none;
+}
 .ww-people__sub {
   opacity: 0.7;
 }
@@ -1069,16 +1089,24 @@
   align-self: center;
 }
 
-/* A social answer's odds in the four colors, and the slider over the picked one (SCR-1830). */
+/* A social answer's odds in the four colors, and the slider over the picked one (SCR-1830):
+   always on a line of their own under the answer, with its gain or loss beside them. */
 .computer__button.ww-choice:has(.ww-strip, .ww-odds) {
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: stretch;
+}
+.ww-stakes,
+.ww-odds {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 25rem;
+  margin: 0.2em 0 0.3em;
 }
 .ww-strip {
   display: block;
-  flex: 1 0 100%;
+  flex: 1;
   position: relative;
-  max-width: 22rem;
-  margin: 0.2em 0 0.3em;
 }
 .ww-strip__bar {
   display: flex;
@@ -1100,33 +1128,15 @@
   background: #111;
 }
 
-/* A reputation answer's stakes under it, as wide as the chances, like a social answer's (SCR-2240). */
+/* A reputation answer's bar, as wide as the chances, between its gain and its loss (SCR-2240). */
 .ww-odds {
-  display: flex;
-  flex: 1 0 100%;
-  align-items: center;
-  gap: 0.4em;
-  max-width: 22rem;
-  margin: 0.2em 0 0.3em;
   border-radius: 999px;
 }
-/* A picked answer turns green or red, which its numbers and bar must stand out from. */
+/* A picked answer turns green or red, which the numbers and bar must stand out from. */
 .ww-choice.is-right .ww-odds,
 .ww-choice.is-wrong .ww-odds {
   padding: 0.15em 0.5em;
   background: var(--color-surface);
-}
-.ww-odds__amt {
-  flex: none;
-  min-width: 1.8em;
-  font-size: 0.85em;
-}
-.ww-odds__win {
-  color: var(--color-ok);
-}
-.ww-odds__lose {
-  color: var(--color-danger);
-  text-align: right;
 }
 .ww-odds__track {
   position: relative;
@@ -1137,4 +1147,49 @@
 }
 .ww-odds__chance--lose {
   background: #b3261e;
+}
+
+/* What a social answer puts at stake (SCR-1940), on the button and in the result. */
+.ww-stake {
+  flex: none;
+  min-width: 2.6em;
+  font-style: normal;
+  text-align: right;
+}
+.ww-stake--gain {
+  color: var(--color-ok);
+}
+.ww-stake--loss {
+  color: var(--color-danger);
+}
+
+/* Which color is which capital, as the map's legend. */
+.ww-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ww-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+}
+.ww-legend__dot {
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 2px;
+}
+
+/* The sender's words at a meeting's step, with their portrait (SCR-1941). */
+.ww-briefing {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+.ww-briefing p {
+  flex: 1;
+  margin: 0;
 }

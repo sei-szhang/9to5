@@ -6,7 +6,7 @@ import { openFolder } from "./open";
 
 const STAMP = { now: "2026-12-19T00:00:00.000Z", appVersion: "test" };
 const DEMO_ID = "preset/full-world-test";
-const DEMO = "content/test/full-world-test/";
+const DEMO = "content/tutorial/full-world-test/";
 const plan = (): unknown => JSON.parse(readFileSync(`${DEMO}bp/blueprint.json`, "utf8"));
 /** A `.world` with a blueprint only. */
 const soloPackage = (name: string, blueprint = "office.json"): unknown => ({
@@ -29,41 +29,46 @@ describe("world summaries (SCR-036, SCR-042)", () => {
     expect(demo?.floors).toBe(3);
   });
 
-  it("bundles the blueprint schema example, the full world test and the focused test presets", () => {
+  it("bundles the full world test and the focused test presets", () => {
     const ids = bundledSummaries()
       .filter((s) => s.source === "preset")
       .map((s) => s.id);
     expect(ids.sort()).toEqual([
-      "preset/blueprint-schema",
+      "preset/bitmap-basement",
+      "preset/capeside",
       "preset/cinema-1",
       "preset/culinary-1",
       "preset/full-world-test",
+      "preset/harbor-gazette",
+      "preset/little-museum",
+      "preset/millwheel-bakery",
+      "preset/skyport-nine",
       "preset/sports-1",
-      "preset/test-challenge",
-      "preset/test-characters",
-      "preset/test-collectibles",
-      "preset/test-endings",
-      "preset/test-epics",
-      "preset/test-fetch-tasks",
-      "preset/test-going-home",
-      "preset/test-locked-doors",
-      "preset/test-locked-floors",
-      "preset/test-meetings",
-      "preset/test-minigames",
-      "preset/test-minimum-reputation",
-      "preset/test-npc-floors",
-      "preset/test-npc-greetings",
-      "preset/test-npc-walking",
-      "preset/test-object-games",
-      "preset/test-objectives",
-      "preset/test-perks",
-      "preset/test-personality-types",
-      "preset/test-reputation",
-      "preset/test-social-capital",
-      "preset/test-style-gallery",
-      "preset/test-task-chains",
-      "preset/test-task-places",
       "preset/topple-and-co",
+      "preset/tutorial-challenge",
+      "preset/tutorial-characters",
+      "preset/tutorial-collectibles",
+      "preset/tutorial-endings",
+      "preset/tutorial-epics",
+      "preset/tutorial-fetch-tasks",
+      "preset/tutorial-going-home",
+      "preset/tutorial-locked-doors",
+      "preset/tutorial-locked-floors",
+      "preset/tutorial-meetings",
+      "preset/tutorial-minigames",
+      "preset/tutorial-minimum-reputation",
+      "preset/tutorial-npc-floors",
+      "preset/tutorial-npc-greetings",
+      "preset/tutorial-npc-walking",
+      "preset/tutorial-objectives",
+      "preset/tutorial-perks",
+      "preset/tutorial-personality-types",
+      "preset/tutorial-reputation",
+      "preset/tutorial-social-capital",
+      "preset/tutorial-style-gallery",
+      "preset/tutorial-task-chains",
+      "preset/tutorial-task-places",
+      "preset/two-names",
       "preset/video-game-trivia",
     ]);
   });
@@ -123,12 +128,12 @@ describe("world summaries (SCR-036, SCR-042)", () => {
 describe("the content folder layout (SCR-042)", () => {
   it("has only challenge/, story/, test/ and user/ under content/, one per list filter", () => {
     const dirs = readdirSync("content", { withFileTypes: true }).filter((e) => e.isDirectory());
-    expect(dirs.map((d) => d.name).sort()).toEqual(["challenge", "story", "test", "user"]);
+    expect(dirs.map((d) => d.name).sort()).toEqual(["challenge", "story", "tutorial", "user"]);
   });
 
   it("holds one folder per world, each with a valid <folder>.world", () => {
     const folders = bundledFolders();
-    expect(folders.length).toBe(31);
+    expect(folders.length).toBe(36);
     for (const f of folders) {
       expect(sourceOf(f.id), f.id).toBeDefined();
       const s = summarizeWorld({ id: f.id, source: "preset", files: f.files });
@@ -137,7 +142,7 @@ describe("the content folder layout (SCR-042)", () => {
       expect(s.metaProblems, f.id).toEqual([]);
     }
     // Test and story share the `preset/<name>` id, so a name may be used in only one of them.
-    const names = ["test", "story", "challenge"].flatMap((list) =>
+    const names = ["tutorial", "story", "challenge"].flatMap((list) =>
       readdirSync(`content/${list}`, { withFileTypes: true })
         .filter((e) => e.isDirectory())
         .map((e) => e.name),
@@ -145,28 +150,19 @@ describe("the content folder layout (SCR-042)", () => {
     expect(new Set(names).size).toBe(names.length);
     expect(names.length).toBe(folders.length);
   });
-
-  it("keeps the content copy of the schema example identical to the docs copy", () => {
-    expect(readFileSync("content/test/blueprint-schema/bp/blueprint.json", "utf8")).toBe(
-      readFileSync("docs/blueprint-spec/schema-example.json", "utf8"),
-    );
-    const row = bundledSummaries().find((s) => s.id === "preset/blueprint-schema");
-    expect(row?.floors).toBe(2);
-    expect(ELEMENTS.filter((e) => row?.elements[e.id].present)).toHaveLength(1);
-  });
 });
 
 describe("opening a world folder", () => {
   it("opens the demo with its GLBs in lib/assets and its picture file, as the bank names them", () => {
     const folder = bundledFolder(DEMO_ID);
-    expect(folder?.assets.size).toBe(13);
+    expect(folder?.assets.size).toBe(6);
     expect(folder?.assets.has("lib/images/company-logo.svg")).toBe(true);
-    expect(folder?.assets.has("lib/assets/chair.glb")).toBe(true);
+    expect(folder?.assets.has("lib/assets/test-blocks.glb")).toBe(true);
     const opened = folder && openFolder(folder, STAMP);
     expect(opened?.kind).toBe("world");
     if (opened?.kind !== "world") return;
     expect(opened.world.office.starts.length).toBe(2);
-    expect(opened.assets.has("assets/chair.glb")).toBe(true);
+    expect(opened.assets.has("assets/test-blocks.glb")).toBe(true);
     expect(opened.world.scenario?.player.name).toBe("Alice");
   });
 

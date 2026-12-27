@@ -1,0 +1,44 @@
+{
+  "format": "9to5-scenarios",
+  "version": 3,
+  "simplename": "Scenarios",
+  "id": "tutorial-challenge-scenarios",
+  "scenarios": [
+    {
+      "id": "alice",
+      "title": "New hire",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-office-west"
+      },
+      "character": "alice",
+      "intro": {
+        "role": "You are {player}.",
+        "goal": "Answer the quiz, play the game, then face the last question."
+      },
+      "config": {
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "access": "cfg/access.json",
+        "sounds": "cfg/sounds.json",
+        "collectibles": "cfg/collectibles.json"
+      },
+      "minReputation": 30,
+      "challenge": {
+        "missCost": 10,
+        "seconds": 30,
+        "ppPerRight": 1,
+        "paths": [
+          {
+            "finalTask": "boss",
+            "trophy": "trophy",
+            "collectible": "path-token"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -70,6 +70,7 @@ export abstract class RunMeetings extends RunTasks {
     const over = state.attendance === "attended" || state.attendance === "abandoned";
     return {
       meeting: m,
+      paysEp: this.earnsEp,
       status: meetingStatus(m, this.now, this.joinMinutes),
       state,
       room: this.roomLabels.get(`${m.floorId}/${m.spaceId}`),
@@ -129,7 +130,7 @@ export abstract class RunMeetings extends RunTasks {
   respondToInvitation(id: string, accept: boolean): boolean {
     const m = this.meeting(id);
     if (!m || !this.invited(m)) return false;
-    const from = this.inbox.find((x) => x.meetingId === id)?.sender ?? "Calendar";
+    const from = this.inbox.find((x) => x.meetingId === id)?.sender ?? this.words.apps.calendar;
     return this.respond(id, accept, from);
   }
 
@@ -233,7 +234,7 @@ export abstract class RunMeetings extends RunTasks {
     const flow = st?.flow;
     if (!m || st?.attendance !== "joined" || !flow) return undefined;
     const total = m.taskIds.length + m.promptIds.length;
-    const base = { meeting: m, total, index: flow.step };
+    const base = { meeting: m, total, index: flow.step, briefing: this.briefingOf(m, st) };
     const taskId = m.taskIds[flow.step];
     if (taskId !== undefined) {
       const attempt = this.attempts.get(this.stepAttemptId(id, taskId));
@@ -252,6 +253,18 @@ export abstract class RunMeetings extends RunTasks {
       step: { kind: "prompt", prompt, odds, helped: flow.boost !== undefined, result },
       stepDone: result !== undefined || flow.skipped === prompt.id,
     };
+  }
+
+  /** What the sender says at the current step, and who that is (SCR-1941). */
+  private briefingOf(m: Meeting, st: MeetingState): MeetingView["briefing"] {
+    const step = st.flow?.step ?? 0;
+    const id = m.taskIds[step] ?? m.promptIds[step - m.taskIds.length] ?? "";
+    const text = m.briefing[id];
+    if (text === undefined) return undefined;
+    const from = st.acceptedFrom ?? this.words.apps.calendar;
+    const person = this.files.peopleBank.people.find((p) => p.name === from);
+    const npc = this.files.setup.npcPlacements.find((c) => c.personId === person?.id);
+    return { from, npcId: npc?.id, text };
   }
 
   private meetingPrompt(m: Meeting, step: number): DialoguePrompt | undefined {

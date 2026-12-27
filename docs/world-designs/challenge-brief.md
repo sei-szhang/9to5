@@ -6,7 +6,7 @@ help, instead of a week in an office. It goes on top of the best practices and t
 ## Shape
 
 - One day (`days` is 1). A start room with a door to each of up to four **paths** (a "+" on the
-  map), each with its own subject. No start computer: the blueprint's start point is in the start
+  map), each with its own subject. No starting point: the blueprint's start point is in the start
   room. Pictures on the walls beside each door show the subject behind it.
 - A path is three rooms of three NPCs with a locked door between one room and the next: quiz NPCs
   only in the first two, and two quiz NPCs and a master in the third, with a trophy behind the

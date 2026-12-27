@@ -1,0 +1,33 @@
+{
+  "format": "9to5-setup",
+  "version": 3,
+  "simplename": "NPCs",
+  "id": "tutorial-endings-setup",
+  "buildingId": "fb-full-world-test",
+  "npcPlacements": [
+    {
+      "id": "devon-by-desk",
+      "personId": "devon",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        2,
+        4.6
+      ],
+      "ambientPoolId": "office-ambient",
+      "days": [
+        {
+          "day": "mon"
+        }
+      ]
+    }
+  ],
+  "roomBindings": [],
+  "personBindings": [],
+  "objectBindings": [
+    {
+      "key": "shelf",
+      "placementId": "break-shelf"
+    }
+  ]
+}

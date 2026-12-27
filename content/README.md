@@ -1,28 +1,28 @@
 # content/
 
-Everything the game can load. `content/` has one folder for each list filter in the app (Test, Story, Challenge, User), and each holds one
+Everything the game can load. `content/` has one folder for each list filter in the app (Tutorial, Story, Challenge, User), and each holds one
 folder per world:
 
 | Folder     | What it is                                                                                |
 | ---------- | ----------------------------------------------------------------------------------------- |
-| `test/`    | Worlds that ship with the game to try and test features. Read-only in the app.         |
+| `tutorial/` | Worlds that ship with the game to teach and test features. Read-only in the app. |
 | `story/` | Worlds that ship with the game and are made to be played. Read-only in the app.        |
-| `challenge/` | Worlds made as a pure test of skill or knowledge, not set up like a real office. None yet. Read-only in the app. |
+| `challenge/` | Worlds made as a pure test of skill or knowledge, not set up like a real office. Read-only in the app. |
 | `user/`    | Your own worlds, one folder each (`content/user/my-office/`). Git ignores this folder. |
 
-Shipped worlds (`test/`, `story/` and `challenge/`) use synthetic data only. Both have the id
+Shipped worlds (`tutorial/`, `story/` and `challenge/`) use synthetic data only. All have the id
 `preset/<name>`, so a world can move between them without breaking its link or progress, and a
 name may be used in only one of them.
 
-Bundled into `9to5.html` at build time (`test/` and `story/`):
+All three are bundled into `9to5.html` at build time. `story/` lists its worlds in its own
+README, `challenge/` holds trivia worlds, and `tutorial/` holds:
 
-| Test folder             | What it is                                                                        |
+| Tutorial folder         | What it is                                                                        |
 | ----------------------- | --------------------------------------------------------------------------------- |
 | `full-world-test/`   | "Full World Test": the synthetic world with Blueprint, Library, Manifest, GLBs and two scenarios (Alice, Bob) |
-| `test-*/` | "Test: …" worlds, each holding only what one feature needs, all of it reachable from the first morning |
-| `blueprint-schema/`    | "Blueprint Schema": the blueprint schema example (blueprint only; uses every kind and type the schema allows; copy of `docs/blueprint-spec/schema-example.json`) |
+| `tutorial-*/` | "Tutorial: …" worlds, each teaching one mechanic in one day with one simple objective |
 
-The Play and World Inspector lists filter by All, Test, Story, Challenge and User, and start on Story.
+The Play and World Inspector lists filter by All, Tutorial, Story, Challenge and User, and start on Story.
 The folder decides which one a world is under.
 
 A **world** is one folder. It holds:
@@ -30,7 +30,9 @@ A **world** is one folder. It holds:
 - `<folder>.world`: the package (format `9to5-world` version 3): metadata and the path of every file of the
   world, including `cfg/scenarios.json`. Every world has one; `docs/spec/04-world-format.md` describes it.
 - The blueprint (`9to5-blueprint`) in `bp/blueprint.json`. A folder with only the `.world` and a blueprint is playable.
-- `lib/`: the banks and `lib/assets/*.glb`, shared by every scenario.
+- `lib/`: the banks, shared by every scenario, and the world's own models (`lib/assets/*.glb`) and songs
+  (`lib/audio/`). Everyday furniture and sounds come from the game's base library and are not copied
+  into a world (`src/game/props/`, `src/game/sound/builtin/`).
 - `cfg/`: the Manifest, each scenario's elements (setup v3, furnishing layout, player schedule, rules, finishes).
 
 The Play screen and the World Inspector show which of these elements each world has (this is

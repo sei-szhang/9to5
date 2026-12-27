@@ -1,0 +1,71 @@
+{
+ "format": "9to5-world",
+ "version": 3,
+ "simplename": "Package",
+ "name": "The Millwheel Bakery",
+ "description": "Three days before the valley fair, the bakery in the old windmill has more orders than oven. Learn the recipe book and get the cakes down the hill.",
+ "author": "Claude",
+ "source": "Designed and written by Claude for 9to5; the design is docs/world-designs/story/millwheel-bakery.md.",
+ "created": "2026-12-27",
+ "modified": "2026-12-27T09:00:00.000Z",
+ "days": 3,
+ "style": "storybook",
+ "startingPoint": {
+  "name": "order board",
+  "desktop": "The Slate",
+  "mark": "✎",
+  "apps": {
+   "inbox": {
+    "name": "Order Slips",
+    "icon": "🧾"
+   },
+   "help": {
+    "name": "Kitchen Notes",
+    "icon": "📒"
+   },
+   "ai": {
+    "name": "Ask Nutmeg",
+    "icon": "🌰"
+   },
+   "map": {
+    "name": "Mill Plan",
+    "icon": "🗺️"
+   },
+   "tasks": {
+    "name": "To Bake",
+    "icon": "🥖"
+   },
+   "calendar": {
+    "name": "Bake Days",
+    "icon": "📅"
+   },
+   "directory": {
+    "name": "Regulars",
+    "icon": "👥"
+   },
+   "me": {
+    "name": "My Apron",
+    "icon": "🧑‍🍳"
+   },
+   "leaveWork": {
+    "name": "Hang Apron",
+    "icon": "🪝"
+   }
+  }
+ },
+ "blueprint": "bp/blueprint.json",
+ "library": {
+  "furnishingBank": "lib/furnishing-bank.json",
+  "decorationBank": "lib/decoration-bank.json",
+  "imageBank": "lib/image-bank.json",
+  "peopleBank": "lib/people-bank.json",
+  "dialogueBank": "lib/dialogue-bank.json",
+  "questionBank": "lib/question-bank.json",
+  "triviaBank": "lib/trivia-bank.json",
+  "taskBank": "lib/task-bank.json",
+  "scheduleBank": "lib/schedule-bank.json",
+  "audioBank": "lib/audio-bank.json"
+ },
+ "characters": "cfg/characters.json",
+ "scenarios": "cfg/scenarios.json"
+}

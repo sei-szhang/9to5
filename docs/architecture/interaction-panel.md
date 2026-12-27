@@ -26,17 +26,17 @@ the line and **Abandon**.
 
 ## Decisions
 
-| Question            | Decision (human, 2026-12-26)                                          |
-| ------------------- | --------------------------------------------------------------------- |
-| Choices on a phone  | Under the speech                                                      |
-| Panel under a game  | A slim strip                                                          |
-| Long text           | A box about three lines high that scrolls; words appear one at a time |
-| Text pace           | A setting, **Interaction text speed**                                 |
-| Task on offer       | Name and rewards only; the rest is in the Inbox and the task list     |
-| Social answer strip | Colors and widths only, with a bounce that shows where the roll lands |
-| Chat window         | Fades when quiet unless pinned                                        |
+| Question            | Decision (human, 2026-12-26)                                                                                                 |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Choices on a phone  | Under the speech                                                                                                             |
+| Panel under a game  | A slim strip                                                                                                                 |
+| Long text           | A box about three lines high that scrolls; words appear one at a time                                                        |
+| Text pace           | A setting, **Interaction text speed**                                                                                        |
+| Task on offer       | Name and rewards only; the rest is in the Inbox and the task list                                                            |
+| Social answer strip | Colors and widths under the answer, its gain or loss beside it and a color legend below; a bounce shows where the roll lands |
+| Chat window         | Fades when quiet unless pinned                                                                                               |
 
 ## Not covered
 
-Meetings and the computer keep their own windows. The camera does not move and people do not turn
+Meetings and the starting point keep their own windows. The camera does not move and people do not turn
 for a talk.

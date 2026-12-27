@@ -2,16 +2,16 @@ import { describe, expect, it } from "vitest";
 import { knownFloorAccess } from "../../src/game/access-map";
 import { Discovery } from "../../src/game/discovery";
 import { Playtest } from "../helpers/playtest";
-import { testWorld } from "../helpers/test-world";
+import { fixtureWorld } from "../helpers/test-world";
 
 const F1 = "f1-floor";
 const EAST = "f1-door-office-east";
 const STORAGE = "f1-door-storage";
 
 /** Locked doors and floors, played (SCR-201 to SCR-204). */
-describe("Test: Locked doors and Test: Locked floors", () => {
-  const doors = testWorld("test-locked-doors");
-  const floors = testWorld("test-locked-floors");
+describe("Tutorial: Locked doors and Tutorial: Locked floors", () => {
+  const doors = fixtureWorld("locked-doors");
+  const floors = fixtureWorld("locked-floors");
   // A slow clock, so the walks of a test stay well before the 9:20 unlock.
   const game = (s = doors): Playtest => new Playtest(s, { dayLengthMinutes: 60 });
 
@@ -112,7 +112,7 @@ describe("Test: Locked doors and Test: Locked floors", () => {
     const team = "f1-door-team-room";
     expect(g.walkToRoom(F1, "f1-team-room")).toBe(false);
     expect(g.notices).toEqual([
-      "103 · Team Office is locked. Accept “Bring the parcel to Mira” first.",
+      "103 · Team Office is locked. Accept “Bring the Parcel to Mira” first.",
     ]);
     expect(g.walkToNpc("devon-at-office")).toBe(true);
     g.accept(g.talkTo("devon-at-office")?.offer?.id ?? "");

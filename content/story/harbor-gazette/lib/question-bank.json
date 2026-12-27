@@ -1,0 +1,3430 @@
+{
+ "format": "9to5-question-bank",
+ "version": 1,
+ "simplename": "Questions",
+ "id": "harbor-gazette-question-bank",
+ "reputation": [
+  {
+   "id": "ida-talk-1",
+   "personId": "ida",
+   "question": "Vance wants the lead above the fold today, proven or not.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Run half, and say what is unproven.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Run it and take the heat.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Hold it until there are two sources.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "ida-follow-up"
+  },
+  {
+   "id": "ida-talk-2",
+   "personId": "ida",
+   "question": "The deadline moved up an hour.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Cut the long piece without asking.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Keep the plan and start now.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Ask each desk for its shortest version.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "ida-follow-up"
+  },
+  {
+   "id": "ida-talk-3",
+   "personId": "ida",
+   "question": "A reader says we got their name wrong for nine years.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Check the files, then write to them.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Fix it in tomorrow's issue.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Print a joke about it.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "ida-follow-up"
+  },
+  {
+   "id": "ida-talk-4",
+   "personId": "ida",
+   "question": "Should the Centennial open with a mystery?",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Open with it, answer it on page two.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Yes. Mystery sells.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Open with what we know.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "ida-follow-up"
+  },
+  {
+   "id": "ida-talk-5",
+   "personId": "ida",
+   "question": "The night desk is one short.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask who can stay and what they need.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“I will cover all of it.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Split it with me and one other.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "ida-follow-up"
+  },
+  {
+   "id": "osei-talk-1",
+   "personId": "osei",
+   "question": "The 1926 box is misfiled.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Refile it all from memory.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Sort it by date and check the odd ones.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Log what is missing before you move anything.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "osei-follow-up"
+  },
+  {
+   "id": "osei-talk-2",
+   "personId": "osei",
+   "question": "A reader wants the originals to take home.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Let them read here, with gloves.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Lend them. Readers deserve it.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Make a copy and lend that.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "osei-follow-up"
+  },
+  {
+   "id": "osei-talk-3",
+   "personId": "osei",
+   "question": "The card index disagrees with the shelf.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Mark it and ask who filed it.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Check both against the issue.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Trust the card. It is older.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "osei-follow-up"
+  },
+  {
+   "id": "osei-talk-4",
+   "personId": "osei",
+   "question": "Shall we throw out the duplicates?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Yes, tonight.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Box them and label the box.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Compare each pair first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "osei-follow-up"
+  },
+  {
+   "id": "osei-talk-5",
+   "personId": "osei",
+   "question": "Water got into the cupboard.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Blot each sheet and photograph it.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Dry it on the radiator.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Stand the pages open in the passage.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "osei-follow-up"
+  },
+  {
+   "id": "vance-talk-1",
+   "personId": "vance",
+   "question": "A client wants their ad on the lead story page.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask the editor before promising.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Take double and do it.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Offer page two at a discount.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "vance-follow-up"
+  },
+  {
+   "id": "vance-talk-2",
+   "personId": "vance",
+   "question": "The fishmonger has not paid since spring.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Stop the ad today, loudly.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Call and set a date.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Check the ledger, then write kindly.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "vance-follow-up"
+  },
+  {
+   "id": "vance-talk-3",
+   "personId": "vance",
+   "question": "The Centennial needs sponsors.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Sell four good pages.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask old friends of the paper first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Sell every margin.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "vance-follow-up"
+  },
+  {
+   "id": "vance-talk-4",
+   "personId": "vance",
+   "question": "A rival is poaching our advertisers.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask why they are looking.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Undercut them by half.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Visit the three biggest in person.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "vance-follow-up"
+  },
+  {
+   "id": "vance-talk-5",
+   "personId": "vance",
+   "question": "Someone wants an ad that looks like a story.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Why not, it pays.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Run it with a clear box.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Say no and offer a real ad.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "vance-follow-up"
+  },
+  {
+   "id": "mina-talk-1",
+   "personId": "mina",
+   "question": "The quote sounds too good.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Run it as something said at the pier.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Run it, it sings.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ring the speaker and read it back.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "mina-follow-up"
+  },
+  {
+   "id": "mina-talk-2",
+   "personId": "mina",
+   "question": "Two sources give two years.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Find a third that is dated.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Print both with the reason.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Pick the neater one.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "mina-follow-up"
+  },
+  {
+   "id": "mina-talk-3",
+   "personId": "mina",
+   "question": "A writer will not show their notes.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Trust the byline.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Hold the piece until you see them.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Ask to see one page.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "mina-follow-up"
+  },
+  {
+   "id": "mina-talk-4",
+   "personId": "mina",
+   "question": "The number in the headline rounds up.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Say about.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Leave it. It is close.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Use the exact figure.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "mina-follow-up"
+  },
+  {
+   "id": "mina-talk-5",
+   "personId": "mina",
+   "question": "We printed a wrong name yesterday.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Correct it in small type.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Call them, then correct it where it ran.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Hope nobody saw.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "mina-follow-up"
+  },
+  {
+   "id": "joe-talk-1",
+   "personId": "joe",
+   "question": "The paper roll came damp.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Send it back and use last week's spare.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Let it stand an hour by the stove.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Run it and hope.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "joe-follow-up"
+  },
+  {
+   "id": "joe-talk-2",
+   "personId": "joe",
+   "question": "The editor wants a change after plates are cut.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask if it can wait for the late edition.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Stop everything and redo.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Change the one plate.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "joe-follow-up"
+  },
+  {
+   "id": "joe-talk-3",
+   "personId": "joe",
+   "question": "The folder is rattling.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Stop, lock the wheel, and look.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Turn it up. It drowns out.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Slow it and listen.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "joe-follow-up"
+  },
+  {
+   "id": "joe-talk-4",
+   "personId": "joe",
+   "question": "A lad wants to learn the night run.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Show him the safety bar first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Let him start the press alone.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Let him feed paper first.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "joe-follow-up"
+  },
+  {
+   "id": "joe-talk-5",
+   "personId": "joe",
+   "question": "We are short of red ink.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Count the tins and tell the desk.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Use red only on the front.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Print the lot in black and say nothing.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "joe-follow-up"
+  },
+  {
+   "id": "lil-talk-1",
+   "personId": "lil",
+   "question": "A regular cannot pay this week.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Give it and forget it.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask if they are all right first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Run a tab, kindly.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "lil-follow-up"
+  },
+  {
+   "id": "lil-talk-2",
+   "personId": "lil",
+   "question": "The stand is cold and the lamp is out.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Stay open in the dark.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Borrow a lamp from the booth.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask the paper to mend it.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "lil-follow-up"
+  },
+  {
+   "id": "lil-talk-3",
+   "personId": "lil",
+   "question": "Folk say the Gazette is finished.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Show them today's front page.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask what would make them keep buying.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Tell them to hush.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "lil-follow-up"
+  },
+  {
+   "id": "lil-talk-4",
+   "personId": "lil",
+   "question": "A boy wants to sell papers with me.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Start him beside you for a week.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask his mother first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Put him on the busy corner.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "lil-follow-up"
+  },
+  {
+   "id": "lil-talk-5",
+   "personId": "lil",
+   "question": "Someone keeps leaving the pile in the rain.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Move the drop under the eave.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Leave a note for the driver with a time.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Shout at the van.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "lil-follow-up"
+  },
+  {
+   "id": "harlan-talk-1",
+   "personId": "harlan",
+   "question": "The bank wants to see the books early.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Send them the best page.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Send all of it with a note.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask for two days and tidy it.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "harlan-follow-up"
+  },
+  {
+   "id": "harlan-talk-2",
+   "personId": "harlan",
+   "question": "A patron offers money for a kind story.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Refuse and say why.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Take it, we need it.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Take it if the story is true anyway.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "harlan-follow-up"
+  },
+  {
+   "id": "harlan-talk-3",
+   "personId": "harlan",
+   "question": "Staff want a raise before the Centennial.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Show the figures and talk.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Promise it now.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Offer a share after the run.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "harlan-follow-up"
+  },
+  {
+   "id": "harlan-talk-4",
+   "personId": "harlan",
+   "question": "An old friend wants a debt forgotten.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Forget it.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Forget half, in writing.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask what happened first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "harlan-follow-up"
+  },
+  {
+   "id": "harlan-talk-5",
+   "personId": "harlan",
+   "question": "The building needs a new roof.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Get three prices.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Borrow big.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Patch the worst.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "harlan-follow-up"
+  },
+  {
+   "id": "widow-talk-1",
+   "personId": "widow",
+   "question": "Would you print my name?",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Only if you say yes, and when.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Only your first name.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Yes, it makes the story.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "widow-follow-up"
+  },
+  {
+   "id": "widow-talk-2",
+   "personId": "widow",
+   "question": "My memory is not what it was.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Tell it, and we will check the dates.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Then just tell me what you think.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Tell only what you saw.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "widow-follow-up"
+  },
+  {
+   "id": "widow-talk-3",
+   "personId": "widow",
+   "question": "Somebody followed me from the chemist.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Lay a trap for them.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“I will walk you, and tell the editor.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Take a cab home.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "widow-follow-up"
+  },
+  {
+   "id": "widow-talk-4",
+   "personId": "widow",
+   "question": "The letter is private.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“It is news.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Keep it. Tell me what it means.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Read me the part that bears on it.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "widow-follow-up"
+  },
+  {
+   "id": "widow-talk-5",
+   "personId": "widow",
+   "question": "Do you believe in ghosts, young one?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“I believe in ledgers.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“I would ask who else saw it.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“I believe you saw something.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "widow-follow-up"
+  },
+  {
+   "id": "morning-opinion",
+   "personId": "harlan",
+   "question": "How should we treat the rumor this week?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Chase it as if it were false.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Follow it and see what it touches.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask the oldest people first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "harlan-follow-up"
+  },
+  {
+   "id": "conference-opinion",
+   "personId": "ida",
+   "question": "What should we do about the two dates?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Print that our own founding date may be wrong.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Find a third dated thing first.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask the printer's master's family.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "ida-follow-up"
+  },
+  {
+   "id": "budget-opinion",
+   "personId": "mina",
+   "question": "Where should the unproven part go?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Off the front, until we know.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Beside it, marked as unproven.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“At the end of the story.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "mina-follow-up"
+  },
+  {
+   "id": "print-or-hold-opinion",
+   "personId": "harlan",
+   "question": "How do we print what we know?",
+   "choices": [
+    {
+     "id": "whole",
+     "text": "“The whole truth, name and all.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 100
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 0
+     }
+    },
+    {
+     "id": "proven",
+     "text": "“Only what is proven, and ask the town.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 100
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 0
+     }
+    },
+    {
+     "id": "hold",
+     "text": "“Hold it for another week.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 100
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 0
+     }
+    }
+   ],
+   "followUpPoolId": "harlan-follow-up"
+  },
+  {
+   "id": "last-call-opinion",
+   "personId": "ida",
+   "question": "What should the last line of the story say?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Thank you, Mr. Sell.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Readers who know more, write to us.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“A hundred years, and still asking.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "ida-follow-up"
+  },
+  {
+   "id": "emergency-opinion",
+   "personId": "harlan",
+   "question": "What do we say first?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Nothing until we can prove it.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“That we are checking, and when.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“That the blog is wrong.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "harlan-follow-up"
+  },
+  {
+   "id": "war-room-opinion",
+   "personId": "ida",
+   "question": "How do we show the deed?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Print it full size.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Print it with the witness named.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Lock it away until Friday.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "ida-follow-up"
+  },
+  {
+   "id": "legal-opinion",
+   "personId": "harlan",
+   "question": "How do we answer the photo claim?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Print the plate number and the photographer.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Print the plate beside the print.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Say nothing about photos.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "harlan-follow-up"
+  },
+  {
+   "id": "b-stand-opinion",
+   "personId": "ida",
+   "question": "How do we answer?",
+   "choices": [
+    {
+     "id": "all",
+     "text": "“Print every source on page one.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 100
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 0
+     }
+    },
+    {
+     "id": "concede",
+     "text": "“Fix our month and stand on the rest.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 100
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 0
+     }
+    },
+    {
+     "id": "hold",
+     "text": "“Wait a week.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 100
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 0
+     }
+    }
+   ],
+   "followUpPoolId": "ida-follow-up"
+  },
+  {
+   "id": "edition-opinion",
+   "personId": "harlan",
+   "question": "What do we say to the Tidewire?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Come and read the files.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Here are the sources.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Nothing. The paper says it.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "harlan-follow-up"
+  },
+  {
+   "id": "huddle-opinion",
+   "personId": "joe",
+   "question": "What should we find out first?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“What the buyer wants the building for.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“What happens to the archive.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“What the staff want.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "joe-follow-up"
+  },
+  {
+   "id": "staff-meeting-opinion",
+   "personId": "ida",
+   "question": "Where does the money come from?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Readers, in small pledges.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“A buyer with conditions.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Cut the night run.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "ida-follow-up"
+  },
+  {
+   "id": "buyer-visit-opinion",
+   "personId": "harlan",
+   "question": "What do you say to Ms. Hale?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“The archive stays with the building.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“We could talk about terms.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“The paper is not for sale.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "harlan-follow-up"
+  },
+  {
+   "id": "c-vote-opinion",
+   "personId": "ida",
+   "question": "The floor turns to you. What do you argue for?",
+   "choices": [
+    {
+     "id": "trust",
+     "text": "“A readers' trust, with the widow's pledge.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 100
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 0
+     }
+    },
+    {
+     "id": "terms",
+     "text": "“The buyer, with terms that keep the archive.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 100
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 0
+     }
+    },
+    {
+     "id": "hold",
+     "text": "“Put it off.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 100
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 0
+     }
+    }
+   ],
+   "followUpPoolId": "ida-follow-up"
+  },
+  {
+   "id": "signing-opinion",
+   "personId": "harlan",
+   "question": "What goes on the back page?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“A list of everyone who helped.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“The founder's charter.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“The crossword, as always.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "harlan-follow-up"
+  }
+ ],
+ "social": [
+  {
+   "id": "ida-social-1",
+   "personId": "ida",
+   "question": "“What makes a paper worth reading?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Good writing.",
+     "reply": "That helps.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "The crossword.",
+     "reply": "Get out.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "That it is right, and says when it was not.",
+     "reply": "Exactly so.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "ida-social-2",
+   "personId": "ida",
+   "question": "“How do you like a source?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Friendly.",
+     "reply": "Friendly lies too.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Anonymous and exciting.",
+     "reply": "Spare me.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Named, and willing to be asked again.",
+     "reply": "You will do.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "ida-social-3",
+   "personId": "ida",
+   "question": "“Speed or care?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Care first. Speed is what care becomes.",
+     "reply": "Who taught you that?",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Speed. News goes stale.",
+     "reply": "So do apologies.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Both, somehow.",
+     "reply": "Ha. Somehow.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "ida-social-4",
+   "personId": "ida",
+   "question": "“What do you do with a rumor?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Keep an eye on it.",
+     "reply": "One eye is not enough.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Print it with a question mark.",
+     "reply": "Not in my paper.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Ask who gains if it is printed.",
+     "reply": "Good question to ask.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "ida-social-5",
+   "personId": "ida",
+   "question": "“Why do you stay late?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "The quiet is nice.",
+     "reply": "It is.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Nothing at home.",
+     "reply": "That is not an answer for work.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Someone has to read the last proof.",
+     "reply": "Someone does.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "osei-social-1",
+   "personId": "osei",
+   "question": "“Why keep old issues?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "For the smell.",
+     "reply": "Please do not smell them.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "For history.",
+     "reply": "Partly.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "So that someone can check us.",
+     "reply": "Yes. That is the whole job.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "osei-social-2",
+   "personId": "osei",
+   "question": "“What do you check first in a photograph?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Whether it is pretty.",
+     "reply": "Hm.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "What is written on the back and when.",
+     "reply": "Then you may help me.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "The faces.",
+     "reply": "Faces lie kindly.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "osei-social-3",
+   "personId": "osei",
+   "question": "“Is memory a source?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "The best one.",
+     "reply": "Mine says otherwise.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "One source, and it wants a second.",
+     "reply": "Well put.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Sometimes.",
+     "reply": "Sometimes is honest.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "osei-social-4",
+   "personId": "osei",
+   "question": "“How do you like your work?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Finished.",
+     "reply": "Nothing here is finished.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Slow enough to be sure.",
+     "reply": "A rare thing.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Tidy.",
+     "reply": "Tidy helps.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "osei-social-5",
+   "personId": "osei",
+   "question": "“What would you save in a fire?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "The index, so the rest can be found again.",
+     "reply": "You understand.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "The first issue.",
+     "reply": "A sentimental choice.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "The kettle.",
+     "reply": "Practical, and unhelpful.",
+     "result": "poor"
+    }
+   ]
+  },
+  {
+   "id": "vance-social-1",
+   "personId": "vance",
+   "question": "“What sells a paper?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "A reason to buy it today.",
+     "reply": "Now you are talking!",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Honest modesty.",
+     "reply": "Never tried it.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "A good price.",
+     "reply": "Sure, sure.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "vance-social-2",
+   "personId": "vance",
+   "question": "“Best part of the job?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "The lunches.",
+     "reply": "Those too.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Going home.",
+     "reply": "Nobody goes home.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "The yes after the third no.",
+     "reply": "Ha! You get it.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "vance-social-3",
+   "personId": "vance",
+   "question": "“How do you win a client?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "A nice smile.",
+     "reply": "I have one already.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Ask what they need and do that first.",
+     "reply": "Good. Then invoice.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Wait for them to call.",
+     "reply": "I would starve.",
+     "result": "poor"
+    }
+   ]
+  },
+  {
+   "id": "vance-social-4",
+   "personId": "vance",
+   "question": "“Should ads shape the news?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "A little.",
+     "reply": "I did not hear that.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "No, but they pay for it.",
+     "reply": "Fair. Painful, but fair.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Of course.",
+     "reply": "Even I would not.",
+     "result": "poor"
+    }
+   ]
+  },
+  {
+   "id": "vance-social-5",
+   "personId": "vance",
+   "question": "“What would you sell today?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "The story everyone will talk about, to the baker.",
+     "reply": "I love it.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Weather.",
+     "reply": "Again?",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Nothing. Rest.",
+     "reply": "Who are you?",
+     "result": "poor"
+    }
+   ]
+  },
+  {
+   "id": "mina-social-1",
+   "personId": "mina",
+   "question": "“What is a second source for?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "To be safe.",
+     "reply": "Yes, roughly.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "For show.",
+     "reply": "No.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "So the first one cannot be the only one who is wrong.",
+     "reply": "Precisely.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "mina-social-2",
+   "personId": "mina",
+   "question": "“How do you disagree?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "With the page in front of us both.",
+     "reply": "That is how.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Politely.",
+     "reply": "It helps.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Loudly.",
+     "reply": "Not at my desk.",
+     "result": "poor"
+    }
+   ]
+  },
+  {
+   "id": "mina-social-3",
+   "personId": "mina",
+   "question": "“Do you ever trust a feeling?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Enough to go and check it.",
+     "reply": "Good answer.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Now and then.",
+     "reply": "Hm.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Always.",
+     "reply": "Then I will check you.",
+     "result": "poor"
+    }
+   ]
+  },
+  {
+   "id": "mina-social-4",
+   "personId": "mina",
+   "question": "“What makes a correction good?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "It is as easy to find as the mistake.",
+     "reply": "Write that down.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "It is short.",
+     "reply": "Short helps.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "It is rare.",
+     "reply": "Rare is not good.",
+     "result": "poor"
+    }
+   ]
+  },
+  {
+   "id": "mina-social-5",
+   "personId": "mina",
+   "question": "“Why this job?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "It was open.",
+     "reply": "So is the window.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Someone should mind what we tell people.",
+     "reply": "Yes.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "I like details.",
+     "reply": "Fine.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "joe-social-1",
+   "personId": "joe",
+   "question": "“What matters on the night run?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Speed.",
+     "reply": "Some.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "That it starts on time and ends with all its fingers.",
+     "reply": "Good lad.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Company.",
+     "reply": "Not while it runs.",
+     "result": "poor"
+    }
+   ]
+  },
+  {
+   "id": "joe-social-2",
+   "personId": "joe",
+   "question": "“Old press or new?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "New, I suppose.",
+     "reply": "Suppose so.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Neither. Screens.",
+     "reply": "Out.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "The one you know well enough to hear.",
+     "reply": "That is it.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "joe-social-3",
+   "personId": "joe",
+   "question": "“How do you keep a rule?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Every time, even when nobody looks.",
+     "reply": "Aye.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "By knowing when to break it.",
+     "reply": "Not on my floor.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Mostly.",
+     "reply": "Mostly bites.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "joe-social-4",
+   "personId": "joe",
+   "question": "“Favorite smell?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Coffee.",
+     "reply": "Fair.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Fresh ink on warm paper.",
+     "reply": "Nothing like it.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Rain.",
+     "reply": "Keeps the paper damp.",
+     "result": "poor"
+    }
+   ]
+  },
+  {
+   "id": "joe-social-5",
+   "personId": "joe",
+   "question": "“Would you retire?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "One day.",
+     "reply": "One day.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Now.",
+     "reply": "Ha. No.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "When somebody can run her as well as me.",
+     "reply": "That is the plan.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "lil-social-1",
+   "personId": "lil",
+   "question": "“Why do people come back?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Because somebody remembers their name.",
+     "reply": "That is the secret.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "The prices.",
+     "reply": "They are not that good.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Habit.",
+     "reply": "Habit with a smile.",
+     "result": "poor"
+    }
+   ]
+  },
+  {
+   "id": "lil-social-2",
+   "personId": "lil",
+   "question": "“What do you do with gossip?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Print it.",
+     "reply": "Oh no.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Enjoy it, and pass on only the kind sort.",
+     "reply": "Now you are one of us.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Listen.",
+     "reply": "Good start.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "lil-social-3",
+   "personId": "lil",
+   "question": "“How is your morning?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Too early to say.",
+     "reply": "Grumpy.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Busy.",
+     "reply": "Is it now.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Better for seeing you. And yours?",
+     "reply": "Look at you.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "lil-social-4",
+   "personId": "lil",
+   "question": "“What would you change here?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Nothing the regulars would miss.",
+     "reply": "Just so.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "More chairs.",
+     "reply": "There are two.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "The whole stand.",
+     "reply": "Over my kettle.",
+     "result": "poor"
+    }
+   ]
+  },
+  {
+   "id": "lil-social-5",
+   "personId": "lil",
+   "question": "“Do you read the paper?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Never.",
+     "reply": "Shameless.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Every page, and then I ask you about it.",
+     "reply": "I love that.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "The front.",
+     "reply": "Start there.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "harlan-social-1",
+   "personId": "harlan",
+   "question": "“What is a fair deal?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "One I win.",
+     "reply": "Once.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "A quick one.",
+     "reply": "Quick has costs.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "One both sides would sign again tomorrow.",
+     "reply": "Quite.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "harlan-social-2",
+   "personId": "harlan",
+   "question": "“How do you keep a promise?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Write it down where the other can see it.",
+     "reply": "Well judged.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Make few.",
+     "reply": "Cautious.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Remember it.",
+     "reply": "Memory fades.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "harlan-social-3",
+   "personId": "harlan",
+   "question": "“Who should own a newspaper?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Nobody.",
+     "reply": "Then nobody pays Joe.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Someone who cannot sleep if it lies.",
+     "reply": "Hm. Yes.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Someone rich.",
+     "reply": "They usually do.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "harlan-social-4",
+   "personId": "harlan",
+   "question": "“What do you owe the town?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Nothing. We sell it.",
+     "reply": "Cold.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "A good paper.",
+     "reply": "Fine.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "The truth, and on time.",
+     "reply": "Both, yes.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "harlan-social-5",
+   "personId": "harlan",
+   "question": "“Power or favor?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Power.",
+     "reply": "Careful.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "A little power.",
+     "reply": "A little goes far.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Favor, kept and repaid.",
+     "reply": "You learn.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "widow-social-1",
+   "personId": "widow",
+   "question": "“Why should I trust you?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "It is my job.",
+     "reply": "Mine was never a job.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "I will read it back to you before it prints.",
+     "reply": "That is something.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "I am careful.",
+     "reply": "Careful is a start.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "widow-social-2",
+   "personId": "widow",
+   "question": "“What do you think of secrets?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Some are kindness, until they hurt someone.",
+     "reply": "Yes. You see it.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Some should keep.",
+     "reply": "Some.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "All should come out.",
+     "reply": "Young.",
+     "result": "poor"
+    }
+   ]
+  },
+  {
+   "id": "widow-social-3",
+   "personId": "widow",
+   "question": "“What makes a good story?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Lots of names.",
+     "reply": "Lots of trouble.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "A twist.",
+     "reply": "Twists are cheap.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "It is fair to the people who cannot answer.",
+     "reply": "Oh, I like you.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "widow-social-4",
+   "personId": "widow",
+   "question": "“Sugar?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "I will not stay.",
+     "reply": "You will not learn.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Whatever you are having.",
+     "reply": "Good manners.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Two.",
+     "reply": "A sweet tooth.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "widow-social-5",
+   "personId": "widow",
+   "question": "“Who do you miss?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Nobody.",
+     "reply": "Liar.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Tell me about yours first.",
+     "reply": "Well. Since you ask.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "My grandmother.",
+     "reply": "Grandmothers.",
+     "result": "okay"
+    }
+   ]
+  }
+ ]
+}

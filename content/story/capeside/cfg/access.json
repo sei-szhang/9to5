@@ -1,0 +1,38 @@
+{
+ "format": "9to5-access",
+ "version": 1,
+ "simplename": "Access",
+ "id": "capeside-access",
+ "buildingId": "fb-capeside",
+ "doors": [
+  {
+   "state": "closed",
+   "access": "locked",
+   "connectionId": "f3-door-testcell",
+   "unlocksAt": {
+    "day": "mon",
+    "at": "12:00"
+   }
+  },
+  {
+   "state": "closed",
+   "access": "locked",
+   "connectionId": "f3-door-vault",
+   "unlocksAt": {
+    "day": "tue",
+    "at": "09:00"
+   }
+  }
+ ],
+ "floors": [],
+ "scenarios": {
+  "secret-identities": {
+   "doors": [],
+   "floors": []
+  },
+  "villains-intern": {
+   "doors": [],
+   "floors": []
+  }
+ }
+}

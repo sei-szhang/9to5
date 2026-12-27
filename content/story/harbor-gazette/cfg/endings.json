@@ -1,0 +1,525 @@
+{
+ "format": "9to5-endings",
+ "version": 1,
+ "simplename": "Endings",
+ "id": "harbor-gazette-endings",
+ "headlines": [
+  {
+   "id": "a-gift",
+   "scenarios": [
+    "stop-the-press"
+   ],
+   "title": "The Typesetter's Gift",
+   "text": "You printed the whole truth: Tobias Sell, who set every issue for thirty-one years, paid the debts that nearly closed the paper. The town reads it twice.",
+   "epMultiplier": 1.5,
+   "ppMultiplier": 1.8,
+   "farewell": {
+    "personId": "ida",
+    "lines": [
+     "Tobias Sell. Thirty-one years. Name spelled right.",
+     "Best thing this paper has printed since I got here. Don't let it go to your head, {first}. Go home."
+    ]
+   },
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "print-or-hold-opinion",
+     "choiceId": "whole"
+    }
+   ]
+  },
+  {
+   "id": "a-question",
+   "scenarios": [
+    "stop-the-press"
+   ],
+   "title": "A Question for the Town",
+   "text": "You printed only what is proven and asked readers for the rest. Letters are still arriving.",
+   "epMultiplier": 1.8,
+   "ppMultiplier": 1.5,
+   "farewell": {
+    "personId": "mina",
+    "lines": [
+     "Sixteen letters so far. Two of them have a second source.",
+     "You printed what we could stand behind and said what we couldn't. I have no correction. Savor that."
+    ]
+   },
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "print-or-hold-opinion",
+     "choiceId": "proven"
+    }
+   ]
+  },
+  {
+   "id": "a-yesterday",
+   "scenarios": [
+    "stop-the-press"
+   ],
+   "title": "Yesterday's News",
+   "text": "The paper went out with a safe old story. It was not wrong. It was not much.",
+   "epMultiplier": 1,
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "joe",
+    "lines": [
+     "Run started on time. Nothing in it anybody will mind. Or keep.",
+     "There's other editions, kid. Press'll be here. Wash that ink off."
+    ]
+   }
+  },
+  {
+   "id": "b-proof",
+   "scenarios": [
+    "extra-extra"
+   ],
+   "title": "Proof on Page One",
+   "text": "You printed every source, down to the plate number. The Tidewire wrote one line: all right then.",
+   "epMultiplier": 2,
+   "ppMultiplier": 2,
+   "farewell": {
+    "personId": "mina",
+    "lines": [
+     "The Tidewire wrote two words. All right. I have checked, and they did write them.",
+     "Every source, down to the plate number. I would work a hard week with you again, {first}."
+    ]
+   },
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "b-stand-opinion",
+     "choiceId": "all"
+    }
+   ]
+  },
+  {
+   "id": "b-correct",
+   "scenarios": [
+    "extra-extra"
+   ],
+   "title": "Quiet Correction",
+   "text": "You said the loan was dated a month early in your first story, and nothing else was wrong. Readers liked you for it.",
+   "epMultiplier": 1.5,
+   "ppMultiplier": 1.5,
+   "farewell": {
+    "personId": "lil",
+    "lines": [
+     "Sold out by ten, pet. They liked that you said you got a date wrong.",
+     "Folk trust a paper that owns up. I heard it from all my regulars. Off you pop."
+    ]
+   },
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "b-stand-opinion",
+     "choiceId": "concede"
+    }
+   ]
+  },
+  {
+   "id": "b-point",
+   "scenarios": [
+    "extra-extra"
+   ],
+   "title": "They Had a Point",
+   "text": "You did not answer in time. The blog had one thing right and said so for a week.",
+   "epMultiplier": 1,
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "ida",
+    "lines": [
+     "They had one thing right. We were late saying so.",
+     "I've been late on worse. Learn it, file it, come back. Good night, reporter."
+    ]
+   }
+  },
+  {
+   "id": "c-readers",
+   "scenarios": [
+    "final-edition"
+   ],
+   "title": "Owned by Its Readers",
+   "text": "The paper is a trust now. A third of those who read it and set it can say no, as the founder wrote.",
+   "epMultiplier": 2,
+   "ppMultiplier": 2,
+   "farewell": {
+    "personId": "osei",
+    "lines": [
+     "I have dated today and filed it first in the new trust's book.",
+     "A hundred years of boxes, and they stay where the readers can reach them. A good question, well answered, {first}."
+    ]
+   },
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "c-vote-opinion",
+     "choiceId": "trust"
+    }
+   ]
+  },
+  {
+   "id": "c-sale",
+   "scenarios": [
+    "final-edition"
+   ],
+   "title": "A Careful Sale",
+   "text": "The buyer signed terms: the archive stays, the press runs and the masthead keeps its name.",
+   "epMultiplier": 1.8,
+   "ppMultiplier": 1.5,
+   "farewell": {
+    "personId": "harlan",
+    "lines": [
+     "The archive stays, the press runs, the masthead keeps its name. All signed.",
+     "I keep a tally of debts, {first}. I have just put one down against myself, in your favor."
+    ]
+   },
+   "when": [
+    {
+     "kind": "choice",
+     "promptId": "c-vote-opinion",
+     "choiceId": "terms"
+    }
+   ]
+  },
+  {
+   "id": "c-sold",
+   "scenarios": [
+    "final-edition"
+   ],
+   "title": "Sold",
+   "text": "You missed the vote. The sale went through as written. The boxes are in a van.",
+   "epMultiplier": 1,
+   "ppMultiplier": 1,
+   "farewell": {
+    "personId": "osei",
+    "lines": [
+     "The boxes left this afternoon. I kept the index. It is only paper, but it is exact.",
+     "You could not be everywhere. Goodbye, {first}. I have written down that you tried."
+    ]
+   }
+  }
+ ],
+ "lines": [
+  {
+   "id": "line-city-desk",
+   "scenarios": [
+    "stop-the-press"
+   ],
+   "text": "The Centennial carried four full pages of ads and one for a fishmonger who paid.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "city-desk"
+    }
+   ]
+  },
+  {
+   "id": "line-morgue",
+   "scenarios": [
+    "stop-the-press"
+   ],
+   "text": "Every card in the morgue points at the right shelf, for a week at least.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "morgue"
+    }
+   ]
+  },
+  {
+   "id": "line-newsstand",
+   "scenarios": [
+    "stop-the-press"
+   ],
+   "text": "Lil sold out by eight and put your name in the window.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "newsstand"
+    }
+   ]
+  },
+  {
+   "id": "line-darkroom",
+   "scenarios": [
+    "stop-the-press"
+   ],
+   "text": "The harbor photo runs large, with its true date underneath.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "darkroom"
+    }
+   ]
+  },
+  {
+   "id": "line-night-run",
+   "scenarios": [
+    "stop-the-press"
+   ],
+   "text": "The run started at ten sharp. Joe did not smile, but nearly.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "night-run"
+    }
+   ]
+  },
+  {
+   "id": "line-tip-line",
+   "scenarios": [
+    "stop-the-press"
+   ],
+   "text": "The Tip Line rings twice a day now, mostly with true things.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "tip-line"
+    }
+   ]
+  },
+  {
+   "id": "stop-the-press-high",
+   "scenarios": [
+    "stop-the-press"
+   ],
+   "text": "Ida has put your name on the masthead, small, under the others.",
+   "when": [
+    {
+     "kind": "reputation",
+     "min": 70
+    }
+   ]
+  },
+  {
+   "id": "stop-the-press-last",
+   "scenarios": [
+    "stop-the-press"
+   ],
+   "text": "A hundred years, one rumor less."
+  },
+  {
+   "id": "line-blogger",
+   "scenarios": [
+    "extra-extra"
+   ],
+   "text": "The Tidewire's author came in for tea and left a subscriber.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "blogger"
+    }
+   ]
+  },
+  {
+   "id": "line-old-debts",
+   "scenarios": [
+    "extra-extra"
+   ],
+   "text": "Harlan paid off a lunch from 1926, with interest.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "old-debts"
+    }
+   ]
+  },
+  {
+   "id": "line-glass-plates",
+   "scenarios": [
+    "extra-extra"
+   ],
+   "text": "Every glass plate has a date and a sleeve.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "glass-plates"
+    }
+   ]
+  },
+  {
+   "id": "line-advertiser",
+   "scenarios": [
+    "extra-extra"
+   ],
+   "text": "Vance's sponsors stayed, and one doubled.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "advertiser"
+    }
+   ]
+  },
+  {
+   "id": "line-second-sight",
+   "scenarios": [
+    "extra-extra"
+   ],
+   "text": "Mina now asks for a third source, for fun.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "second-sight"
+    }
+   ]
+  },
+  {
+   "id": "line-ink",
+   "scenarios": [
+    "extra-extra"
+   ],
+   "text": "The ink came out black, not brown, for once.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "ink"
+    }
+   ]
+  },
+  {
+   "id": "line-booth-talk",
+   "scenarios": [
+    "extra-extra"
+   ],
+   "text": "The widow lent the family album, and will want it back.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "booth-talk"
+    }
+   ]
+  },
+  {
+   "id": "extra-extra-high",
+   "scenarios": [
+    "extra-extra"
+   ],
+   "text": "Osei filed your reply under its own tab.",
+   "when": [
+    {
+     "kind": "reputation",
+     "min": 70
+    }
+   ]
+  },
+  {
+   "id": "extra-extra-last",
+   "scenarios": [
+    "extra-extra"
+   ],
+   "text": "Three claims, three answers."
+  },
+  {
+   "id": "line-readers",
+   "scenarios": [
+    "final-edition"
+   ],
+   "text": "Readers pledged more than the paper needed, in small notes and coins.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "readers"
+    }
+   ]
+  },
+  {
+   "id": "line-archive",
+   "scenarios": [
+    "final-edition"
+   ],
+   "text": "The morgue stays on the top floor, dry and indexed.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "archive"
+    }
+   ]
+  },
+  {
+   "id": "line-staff",
+   "scenarios": [
+    "final-edition"
+   ],
+   "text": "Every desk had its say, and most of it was useful.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "staff"
+    }
+   ]
+  },
+  {
+   "id": "line-buyer",
+   "scenarios": [
+    "final-edition"
+   ],
+   "text": "Meridian Lane went to look at a warehouse instead.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "buyer"
+    }
+   ]
+  },
+  {
+   "id": "line-union",
+   "scenarios": [
+    "final-edition"
+   ],
+   "text": "The printers voted as one, and then argued about the coffee.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "union"
+    }
+   ]
+  },
+  {
+   "id": "line-friend",
+   "scenarios": [
+    "final-edition"
+   ],
+   "text": "The widow's pledge was the first name on the trust.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "friend"
+    }
+   ]
+  },
+  {
+   "id": "line-release",
+   "scenarios": [
+    "final-edition"
+   ],
+   "text": "The release went out clean: no adjectives, one date.",
+   "when": [
+    {
+     "kind": "epic",
+     "epicId": "release"
+    }
+   ]
+  },
+  {
+   "id": "final-edition-high",
+   "scenarios": [
+    "final-edition"
+   ],
+   "text": "Joe asks you to close the pressroom door at night. That is his key.",
+   "when": [
+    {
+     "kind": "reputation",
+     "min": 70
+    }
+   ]
+  },
+  {
+   "id": "final-edition-last",
+   "scenarios": [
+    "final-edition"
+   ],
+   "text": "The last page closed on time."
+  }
+ ]
+}

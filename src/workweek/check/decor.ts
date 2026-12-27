@@ -1,11 +1,12 @@
 import { type WorldFiles } from "../types";
 import { GAME_PROP_KEYS } from "../object-tasks";
+import { BASE_MODELS } from "../base-models";
 import { collectiblesOf } from "../collectibles";
 import { duplicates, key, space, type Out, type PlanIndex } from "./shared";
 
 /** What `days` on a furnishing asks for (SCR-1062). */
 const DAYS_ON_FURNISHING =
-  'Only a furnishing that is not solid, no start computer and used by no task can have "days".';
+  'Only a furnishing that is not solid, no starting point and used by no task can have "days".';
 
 function checkFurnishingDays(f: WorldFiles, out: Out): void {
   const solid = new Set(f.furnishingBank.definitions.filter((d) => d.solid).map((d) => d.id));
@@ -15,12 +16,21 @@ function checkFurnishingDays(f: WorldFiles, out: Out): void {
       out.push({ file: f.setup.files.furnishingLayout, id: p.id, message: DAYS_ON_FURNISHING });
 }
 
-/** A "game-" model key names one of the built-in props (SCR-1051). */
+/**
+ * A "game-" model key names one of the built-in props (SCR-1051), a "base-" one a model of the base
+ * library, which alone can take a tint (SCR-2200).
+ */
 function checkGameModels(f: WorldFiles, out: Out): void {
   const file = f.setup.files.furnishingBank;
   for (const d of f.furnishingBank.definitions)
     if (d.modelKey?.startsWith("game-") && !GAME_PROP_KEYS.includes(d.modelKey))
       out.push({ file, id: d.id, message: `Unknown game model "${d.modelKey}".` });
+  for (const d of f.furnishingBank.definitions) {
+    if (d.modelKey?.startsWith("base-") && !BASE_MODELS.has(d.modelKey))
+      out.push({ file, id: d.id, message: `Unknown base model "${d.modelKey}".` });
+    if (d.tint !== undefined && !BASE_MODELS.has(d.modelKey ?? ""))
+      out.push({ file, id: d.id, message: "A tint needs a base library model." });
+  }
 }
 
 /** Problems of the furnishing layout. */
@@ -68,7 +78,12 @@ export function checkLayout(
     if ((p.at === undefined) === (p.atPct === undefined)) {
       out.push({ file, id: p.id, message: "Give exactly one of at and atPct." });
     }
-    if (p.paletteId !== undefined && def && def.assetPath === undefined) {
+    if (
+      p.paletteId !== undefined &&
+      def &&
+      def.assetPath === undefined &&
+      !BASE_MODELS.has(def.modelKey ?? "")
+    ) {
       out.push({ file, id: p.id, message: "A palette needs a furnishing with a GLB asset." });
     }
     space(plan, file, p.id, p.floorId, p.spaceId, out);

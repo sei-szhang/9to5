@@ -1,0 +1,9 @@
+{
+  "format": "9to5-picture-layout",
+  "version": 1,
+  "simplename": "Pictures",
+  "id": "tutorial-minigames-pictures",
+  "buildingId": "fb-full-world-test",
+  "desktopImageId": "company-logo",
+  "pictures": []
+}

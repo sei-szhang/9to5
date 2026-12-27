@@ -1,3 +1,4 @@
+import type { PerfRecord } from "./perf-record";
 import type { FpsCap, StyleId } from "../../core";
 import { type FloorChoice } from "../../sim";
 import { type Mood, type Vec2 } from "../../core";
@@ -76,6 +77,8 @@ export interface SessionOptions {
   readonly perfStats?: boolean;
   /** Most frames drawn a second (settings). */
   readonly fpsCap?: FpsCap;
+  /** Takes newly counted frame timings to keep (SCR-2190). */
+  readonly onPerf?: ((record: PerfRecord) => void) | undefined;
   /** Rendering style (settings). */
   readonly style?: StyleId;
   readonly seed: number;

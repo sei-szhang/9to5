@@ -4,7 +4,7 @@ import { Playtest } from "../helpers/playtest";
 import { testWorld } from "../helpers/test-world";
 
 describe("the task rows a hint is about (SCR-1563)", () => {
-  const { run } = new Playtest(testWorld("test-objectives", "nia"));
+  const { run } = new Playtest(testWorld("tutorial-objectives", "nia"));
 
   it("names the task of a step that does one", () => {
     expect(stepTaskIds(run, { kind: "play", attemptId: "a" })).toEqual(["a"]);

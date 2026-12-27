@@ -5,7 +5,7 @@ import { itemMarks, loadPackage, roomMarkId, type World } from "../../src/workwe
 import { Playtest } from "../helpers/playtest";
 import { testWorld } from "../helpers/test-world";
 
-const DIR = "content/test/test-fetch-tasks/";
+const DIR = "content/tutorial/tutorial-fetch-tasks/";
 const PICKUP = "west-parcel";
 const DEVON = "devon-at-office";
 const MIRA = "mira-at-office";
@@ -13,7 +13,7 @@ const MIRA = "mira-at-office";
 function world(): World {
   const load = loadPackage(
     (n) => JSON.parse(readFileSync(DIR + n, "utf8")) as unknown,
-    "test-fetch-tasks.world",
+    "tutorial-fetch-tasks.world",
     {
       asset: (p) => new Uint8Array(readFileSync(DIR + p)),
       now: "2000-01-01T00:00:00.000Z",
@@ -58,11 +58,11 @@ describe("quest marks", () => {
   });
 
   it("every goal room of a world has a place for its mark", () => {
-    const g = new Playtest(testWorld("test-meetings"), { seed: 7 });
+    const g = new Playtest(testWorld("tutorial-meetings"), { seed: 7 });
     const ids = new Set(g.scene.goalRooms.map((r) => r.id));
-    for (const day of testWorld("test-meetings").files.playerSchedule.days)
+    for (const day of testWorld("tutorial-meetings").files.playerSchedule.days)
       for (const c of day.meetingCandidates)
-        for (const r of testWorld("test-meetings").files.setup.roomBindings.filter(
+        for (const r of testWorld("tutorial-meetings").files.setup.roomBindings.filter(
           (b) => b.key === c.roomKey,
         ))
           expect(ids.has(roomMarkId(r.floorId, r.spaceId))).toBe(true);

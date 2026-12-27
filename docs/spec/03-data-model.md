@@ -35,7 +35,8 @@ after compiling and reported as `build-*` problems.
 - Walls stay closed across doors; the game cuts each door out of its host wall.
 - An `elevator-door` becomes a double door whose `elevatorId` is the car's connector.
 - Each `stairs` stop inside a space becomes a `stair-treads` obstacle along the stairwell's longer
-  side (1.5 m landing at the stop, 0.3 m margin), plus a `stairs-up`/`stairs-down` POI if missing.
+  side (1.5 m landing at the stop, 0.3 m margin), trimmed where needed to lie inside a stairwell of
+  any shape, plus a `stairs-up`/`stairs-down` POI if missing.
 - A room with no door or opening within 0.6 m of its outline becomes a solid obstacle.
 - The first blueprint start is the spawn.
 
@@ -48,30 +49,34 @@ them all before the first frame.
 
 ## 4. Settings
 
-Version 1, validated with Zod; unknown old keys are ignored and missing keys take defaults.
+Version 2, validated with Zod; unknown old keys are ignored and missing keys take defaults. A
+version 1 store moves a `medium` graphics quality, the old default, to `high`.
 
 | Key | Default | Range |
 |---|---|---|
 | `llm.endpoint`, `model`, `apiKey` | empty | http(s) URL |
 | `llm.timeoutMs`, `llm.enabled` | app config; `true` | |
 | `llm.rememberKey` | `false` | Off: `apiKey` is not stored and lasts until the page closes. A key stored before the choice existed counts as remembered. |
-| `graphics.quality` | `medium` | low, medium, high |
+| `graphics.quality` | `high` | low, medium, high |
 | `graphics.lowWalls`, `minimap`, `perfStats` | false, true, false | |
+| `graphics.styleChoice` | unset (the world's style) | one of the eight styles |
+| `graphics.fpsCap` | off | off, 60, 30, auto |
 | `graphics.cameraRotationSpeed` | 1 | 0.25–3 |
 | `game.speed` | `normal` | very-slow, slow, normal, fast, very-fast |
 | `game.seed` | unset (random) | integer ≥ 0 |
 | `game.textSpeed` | `normal` | slow, normal, fast, instant |
-| `ui.scale` | `100` | auto, 80, 90, 100, 115, 130 |
+| `ui.scale` | `100` | auto, 60–140 in tens |
+| `ui.areas` | `auto` each | a scale per screen area (doc 09 §6) |
 | `audio.muted` | false | |
 | `audio.music`, `effects`, `voices` | 0.5, 0.8, 0.8 | volume 0–1 |
 | `audio.menu.muted`, `repeat`, `shuffle` | false | the music player outside a run |
 
 ## 5. Run state (in memory)
 
-The run holds: seed, day and minute, computer id, delivered and consumed mail and offer ids, task
+The run holds: seed, day and minute, starting point id, delivered and consumed mail and offer ids, task
 attempts with their drawn questions or levels and progress, carried items and inventory log,
 Reputation, social capital and awards per NPC, people seen, prompts frozen and answered, meetings with
-accepted/attended state, unlocked doors and floors, EP and PP per day, help cooldown, AI message
+accepted/attended state, unlocked doors and floors, EP and PP per day, hint cooldown, AI message
 count, NPC interaction log, collectibles picked up, explored rooms and encountered locks. A snapshot is taken each morning
 so the Saves tab can return to it. Nothing of a run survives leaving the world.
 
@@ -80,7 +85,7 @@ so the Saves tab can return to it. Nothing of a run survives leaving the world.
 | Data | Where |
 |---|---|
 | Settings | IndexedDB |
-| Progress per world: EP bank, best EP banked per scenario and day, best PP with its date and character, and furthest day per scenario, last played, collectibles ever found (`found`), perks enabled with their EP price and those equipped (`perks`), finish bonus banked per scenario | `content/user/<name>/.progress.json` for a connected user folder, else browser storage `progress:<world id>` |
+| Progress per world: EP bank, best EP banked per scenario and day, best PP with its date and character, and furthest day per scenario, last played, collectibles ever found (`found`), perks enabled with their EP price and those equipped (`perks`), finish bonus banked per scenario, real time played per scenario in milliseconds (`playedMs`) | `content/user/<name>/.progress.json` for a connected user folder, else browser storage `progress:<world id>` |
 | User worlds | the connected `content/user/` folder, else browser storage |
 | Folder grant | IndexedDB (File System Access handle) |
 

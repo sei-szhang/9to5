@@ -87,7 +87,7 @@ try {
   await begin("play lobby");
   await page.locator('a[href="#/play"]').first().click();
   // The list starts on Story; the worlds used here are test ones.
-  await page.getByRole("button", { name: "Test", exact: true }).click();
+  await page.getByRole("button", { name: "Tutorial", exact: true }).click();
   await page.getByText("Full World Test").first().waitFor({ timeout: TIMEOUT });
   await shot("2-play-lobby");
 
@@ -217,6 +217,14 @@ try {
   await stats.waitFor({ state: "detached", timeout: TIMEOUT });
   await page.keyboard.press("KeyG");
   await page.keyboard.press("Escape");
+  await settings.waitFor({ state: "detached", timeout: TIMEOUT });
+  // The runner draws in software, where High's shadows take so long that walks time out: the rest
+  // of the run is at Medium (the phone checks keep the default, High).
+  await page.keyboard.press("KeyG");
+  await settings.getByRole("tab", { name: "Display" }).click();
+  await settings.getByText("Medium", { exact: true }).click();
+  await settings.getByRole("button", { name: "Save settings" }).click();
+  await settings.getByRole("button", { name: "Close", exact: true }).click();
   await settings.waitFor({ state: "detached", timeout: TIMEOUT });
   // With nothing open Esc opens the Menu and a second Esc closes it (D-103); it never opens Settings.
   await page.keyboard.press("Escape");
@@ -641,7 +649,7 @@ try {
 
   await begin("world editor");
   await page.goto(`${PAGE_URL}#/plans`);
-  await page.getByRole("button", { name: "Test", exact: true }).click();
+  await page.getByRole("button", { name: "Tutorial", exact: true }).click();
   await page.getByText("Full World Test").first().waitFor({ timeout: TIMEOUT });
   await shot("4-world-editor");
 
@@ -653,7 +661,7 @@ try {
     .click();
   await page.getByRole("tab", { name: "Blueprint" }).waitFor({ timeout: TIMEOUT });
   // Tabs with a previewer say so, and the header says what kind of world this is (SCR-1311).
-  await page.getByTestId("world-kind").getByText("Test world").waitFor({ timeout: TIMEOUT });
+  await page.getByTestId("world-kind").getByText("Tutorial world").waitFor({ timeout: TIMEOUT });
   await page
     .locator('[role="tab"][title^="Has a previewer"]')
     .first()
@@ -810,7 +818,7 @@ try {
   await begin("world editor objects");
   // A world with models: the built-in Full World Test's Objects preview (SCR-1790).
   await page.getByRole("link", { name: /World Inspector/ }).click();
-  await page.getByRole("button", { name: "Test", exact: true }).click();
+  await page.getByRole("button", { name: "Tutorial", exact: true }).click();
   await page
     .locator("tr", { hasText: "Full World Test" })
     .first()

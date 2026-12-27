@@ -1,0 +1,118 @@
+{
+ "format": "9to5-collectibles",
+ "version": 1,
+ "simplename": "Collectibles",
+ "id": "two-names-collectibles",
+ "sets": [
+  {
+   "id": "first-sketches",
+   "name": "The first sketches",
+   "items": [
+    {
+     "id": "bus-shelter",
+     "name": "The Bus Shelter",
+     "hint": "Larkin keeps it near the big desk.",
+     "flavor": "Larkin's first: a roof, a bench, and nobody rained on.",
+     "imageId": "bus-shelter",
+     "floorId": "f1-floor",
+     "spaceId": "f1-larkin-office",
+     "atPct": [
+      60,
+      80
+     ]
+    },
+    {
+     "id": "bakery-counter",
+     "name": "The Bakery Counter",
+     "hint": "Where Larkin's side cooks.",
+     "flavor": "Low enough for a child to choose a bun.",
+     "imageId": "bakery-counter",
+     "floorId": "f1-floor",
+     "spaceId": "f1-larkin-kitchen",
+     "atPct": [
+      85,
+      30
+     ]
+    },
+    {
+     "id": "bat-house",
+     "name": "The Bat House",
+     "hint": "Among the glue and the card.",
+     "flavor": "Odunsi's smallest project. Every bat moved in.",
+     "imageId": "bat-house",
+     "floorId": "f1-floor",
+     "spaceId": "f1-model-shop",
+     "atPct": [
+      50,
+      55
+     ]
+    },
+    {
+     "id": "school-steps",
+     "name": "The School Steps",
+     "hint": "Under a beanbag's eye.",
+     "flavor": "Shallow steps, so that small legs could run them.",
+     "imageId": "school-steps",
+     "floorId": "f1-floor",
+     "spaceId": "f1-larkin-meeting",
+     "atPct": [
+      20,
+      80
+     ]
+    },
+    {
+     "id": "chapel-roof",
+     "name": "The Chapel Roof",
+     "hint": "Wynn keeps it where Wynn sits.",
+     "flavor": "Three winters of slate, drawn on a train ticket.",
+     "imageId": "chapel-roof",
+     "floorId": "f1-floor",
+     "spaceId": "f1-library",
+     "atPct": [
+      55,
+      30
+     ]
+    },
+    {
+     "id": "leaking-pool",
+     "name": "The Pool That Leaked",
+     "hint": "Somewhere with a long agenda.",
+     "flavor": "The only file Odunsi labeled twice.",
+     "imageId": "leaking-pool",
+     "floorId": "f1-floor",
+     "spaceId": "f1-odunsi-meeting",
+     "atPct": [
+      15,
+      80
+     ]
+    },
+    {
+     "id": "shared-bench",
+     "name": "The Shared Bench",
+     "hint": "Where everybody sits down.",
+     "flavor": "Two students, one bench, no argument about length.",
+     "imageId": "shared-bench",
+     "floorId": "f1-floor",
+     "spaceId": "f1-commons",
+     "atPct": [
+      25,
+      80
+     ]
+    },
+    {
+     "id": "first-handshake",
+     "name": "The First Handshake",
+     "hint": "Behind the neatest desk.",
+     "flavor": "Dated, signed by both, and slightly stained with tea.",
+     "imageId": "first-handshake",
+     "floorId": "f1-floor",
+     "spaceId": "f1-odunsi-office",
+     "atPct": [
+      20,
+      75
+     ]
+    }
+   ]
+  }
+ ]
+}

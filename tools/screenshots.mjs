@@ -1,6 +1,6 @@
 /**
  * Retakes the pictures of the game listed in tools/pictures.mjs: drives dist/9to5.html with the
- * bundled test worlds. The manual and Help! pictures are small WebP files in
+ * bundled tutorial worlds. The manual and Help! pictures are small WebP files in
  * docs/manual/screenshots/, built into 9to5.html; the style guide's, named `ui/…`, are JPEG files
  * in docs/spec/ui/. Run `npm run build && npm run screenshots && npm run build`
  * after a screen changes. Usage: npm run screenshots [name ...] (all pictures when none is named).
@@ -120,10 +120,10 @@ async function ui(page, name) {
   console.log(`${name}.jpg`);
 }
 
-/** Opens a list on its Test filter and follows a row's link for the Full World Test. */
+/** Opens a list on its Tutorial filter and follows a row's link for the Full World Test. */
 async function fromList(page, hash, action) {
   await page.goto(`${PAGE_URL}#/${hash}`);
-  await page.getByRole("button", { name: "Test", exact: true }).click();
+  await page.getByRole("button", { name: "Tutorial", exact: true }).click();
   await page
     .locator("tr", { hasText: "Full World Test" })
     .first()
@@ -137,14 +137,14 @@ async function styleGuide() {
   let page = await open(desk);
   await ui(page, "ui/main-menu");
   await page.goto(`${PAGE_URL}#/play`);
-  await page.getByRole("button", { name: "Test", exact: true }).click();
+  await page.getByRole("button", { name: "Tutorial", exact: true }).click();
   await ui(page, "ui/play-lobby");
   await fromList(page, "play", "Play");
   await page.getByRole("dialog", { name: "Full World Test" }).waitFor();
   await ui(page, "ui/scenario-popup");
   await esc(page);
   await page.goto(`${PAGE_URL}#/plans`);
-  await page.getByRole("button", { name: "Test", exact: true }).click();
+  await page.getByRole("button", { name: "Tutorial", exact: true }).click();
   await ui(page, "ui/world-inspector");
   await fromList(page, "plans", "Inspect");
   await page.getByRole("tab", { name: "Manifest" }).click();
@@ -182,7 +182,7 @@ async function styleGuide() {
 async function start(page, world, character) {
   await page.goto("about:blank");
   await page.goto(`${PAGE_URL}#/play`);
-  await page.getByRole("button", { name: "Test", exact: true }).click();
+  await page.getByRole("button", { name: "Tutorial", exact: true }).click();
   await page.locator("tr", { hasText: world }).first().getByRole("link", { name: "Play" }).click();
   const picker = page.getByRole("dialog", { name: world });
   await picker.locator("label", { hasText: character }).first().click();
@@ -213,14 +213,6 @@ async function talkTo(page, id) {
   await page.getByTestId("person-header").waitFor();
 }
 
-async function computer(page) {
-  const at = await page.evaluate(() => globalThis.__nineToFiveE2E.stationScreen());
-  await page.mouse.click(at[0], at[1]);
-  const dialog = page.getByRole("dialog", { name: "Computer" });
-  await dialog.waitFor();
-  return dialog;
-}
-
 const esc = async (page) => {
   await page.keyboard.press("Escape");
   await page.waitForTimeout(400);
@@ -230,7 +222,7 @@ try {
   // Menu, start popup and the Full World Test.
   let page = await open();
   await page.goto(`${PAGE_URL}#/play`);
-  await page.getByRole("button", { name: "Test", exact: true }).click();
+  await page.getByRole("button", { name: "Tutorial", exact: true }).click();
   await page
     .locator("tr", { hasText: "Full World Test" })
     .first()
@@ -290,24 +282,9 @@ try {
   await esc(page);
   await page.context().close();
 
-  // A minigame.
+  // An object that offers a game, then the game itself.
   page = await open();
-  await start(page, "Test: Minigames", "Alice");
-  const pc = await computer(page);
-  await pc.getByRole("button", { name: /Inbox/ }).click();
-  await pc.getByText(/games/i).first().click();
-  const plays = pc.getByRole("button", { name: "Play", exact: true });
-  await plays.nth(2).click();
-  await page.locator(".mg").first().waitFor();
-  // The "New mail" notice would cover the game: wait for it to go.
-  await page.getByText(/^New mail:/).waitFor({ state: "hidden" });
-  await page.getByTestId("game-start").click();
-  await shot(page, "minigame", { of: page.locator(".computer__screen--task"), width: 700 });
-  await page.context().close();
-
-  // An object that offers a game.
-  page = await open();
-  await start(page, "Test: Object games", "Alice");
+  await start(page, "Tutorial: Minigames", "Alice");
   const object = await page.evaluate(() => globalThis.__nineToFiveE2E.pickup("obj-copier-jam"));
   await page.evaluate((p) => globalThis.__nineToFiveE2E.walkTo(p), object.approach);
   await page.waitForFunction((a) => {
@@ -325,6 +302,10 @@ try {
     of: page.getByTestId("dock"),
     width: 600,
   });
+  await play.click();
+  await page.locator(".mg").first().waitFor();
+  await page.getByTestId("game-start").click();
+  await shot(page, "minigame", { of: page.locator(".computer__screen--task"), width: 700 });
   await page.context().close();
 
   if (only.size === 0 || [...only].some((n) => n.startsWith("ui/"))) await styleGuide();

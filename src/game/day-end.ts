@@ -1,4 +1,4 @@
-import type { CheatCode, RunSnapshot, WorkWeekRun } from "../workweek";
+import type { CheatCode, Farewell, RunSnapshot, WorkWeekRun } from "../workweek";
 import type { AiLine } from "./ai-chat";
 import type { ChatEntry } from "./chat";
 import type { DiscoveryState } from "./discovery";
@@ -151,6 +151,12 @@ export function finishDay(
   return bankDay(day, run, report, finishedIf(run, last && !lost && objectives?.passed !== false));
 }
 
+/** The goodbye chat a day's end opens with: only a passed last day has one (SCR-2220). */
+export function farewellOf(day: number, run: WorkWeekRun | undefined): Farewell | undefined {
+  if (!run || run.challenge || !isLastDay(day, run.dayCount) || run.belowMinimum) return undefined;
+  return run.dayReport(day)?.passed === false ? undefined : run.farewell();
+}
+
 /** Whether the run's EP is banked: not with auto play, unless a tester code says so. */
 const recorded = (run: WorkWeekRun): boolean => !run.gainsOff;
 
@@ -169,7 +175,10 @@ export function weekTotals(run: WorkWeekRun): WeekTotals {
   const reputation = run.challenge ? 0 : Math.round(run.reputation);
   const epMultiplier = ending?.epMultiplier ?? 1;
   const ppMultiplier = ending?.ppMultiplier ?? 1;
-  const before = { ep: weekEp(run) + reputation, pp: run.pp + reputation };
+  const before = {
+    ep: run.earnsEp ? weekEp(run) + reputation : 0,
+    pp: run.pp + reputation,
+  };
   const ep = Math.round(before.ep * epMultiplier);
   const pp = Math.round(before.pp * ppMultiplier);
   return {

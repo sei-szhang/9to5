@@ -1,0 +1,16 @@
+{
+ "format": "9to5-audio-bank",
+ "version": 1,
+ "simplename": "Audio",
+ "id": "bitmap-basement-audio-bank",
+ "clips": [
+  {
+   "id": "one-more-coin",
+   "label": "One More Coin",
+   "kind": "music",
+   "file": "audio/one-more-coin.mp3",
+   "credit": "Claude",
+   "mood": "Friendly 8-bit chiptune, square-wave lead and triangle bass, a hopeful adventure tune that stays soft enough to think over."
+  }
+ ]
+}

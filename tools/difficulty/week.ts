@@ -2,17 +2,20 @@
  * One week of a world played by auto play in the headless game, with every game minute of each
  * day counted as walking, in a meeting, waiting or left over (docs/engineering/simulated-playtesting.md).
  */
+import type { Vec2 } from "../../src/core";
 import { Autopilot, type AutoBody } from "../../src/game/autopilot";
+import type { Spot } from "../../src/game/workweek-scene";
 import {
   entranceSpot,
   minutesOf,
   planWeek,
   reachability,
-  WEEKDAYS,
+  type PerkId,
   type PlanStep,
   type World,
   type WeekPlan,
 } from "../../src/workweek";
+import { weekTotals } from "../../src/game/day-end";
 import { Playtest } from "../../test/helpers/playtest";
 import { handicap, type Player } from "./players";
 
@@ -55,6 +58,8 @@ export interface Week {
   readonly ep: number;
   readonly pp: number;
   readonly reputation: number;
+  /** PP as the week's result counts it, for Completion: Reputation and the ending included. */
+  readonly total: number;
   /** Reputation fell below the scenario's minimum, which ends the run (SCR-1450). */
   readonly lost: boolean;
 }
@@ -126,8 +131,63 @@ function senses(g: Playtest): { at: AutoBody["at"]; distance: (s: PlanStep) => n
   return { at, distance };
 }
 
-/** Plays Monday to Friday once. */
-export function playWeek(world: World, seed: number, player: Player): Week {
+/** A walk this far (meters, another floor counts as 1000) is worth a teleport. */
+const TELEPORT_FROM_M = 12;
+
+/** Mail this late in the day leaves little time to act on it. */
+const LATE_MAIL = minutesOf("16:00");
+/** How long a teleport takes to recharge, in game minutes. */
+const COOLDOWN = 240;
+
+/**
+ * Takes a teleport the run's perks allow instead of walking to `step`, when the walk is long:
+ * Back to Work to the computer, Room Hop to a room already visited, Networker to a person met.
+ */
+function teleport(g: Playtest, step: PlanStep, distance: number): boolean {
+  if (distance < TELEPORT_FROM_M) return false;
+  const use = (perk: PerkId, floorId: string, target: Vec2): boolean =>
+    g.run.hasPerk(perk) &&
+    g.teleportBy({ id: perk, teleport: perk, floorId, target, label: "", disabled: false });
+  if (step.kind === "computer") {
+    const s = g.scene.station;
+    return !!s && use("back-to-work", s.floorId, g.scene.spawn.position);
+  }
+  if (step.kind === "room") {
+    const { floorId, spaceId } = step.room;
+    const at = g.models.get(floorId).rooms.find((r) => r.id === spaceId)?.interiorPoint;
+    return !!at && g.run.hasEntered(floorId, spaceId) && use("room-hop", floorId, at);
+  }
+  const spot = stepSpot(g, step);
+  if (!spot) return false;
+  const known = step.kind === "npc" && g.run.hasMet(step.npcId);
+  if (known && use("networker", spot.floorId, spot.approach)) return true;
+  const { floorId, roomId } = spot;
+  return g.run.hasEntered(floorId, roomId) && use("room-hop", floorId, spot.approach);
+}
+
+/** The NPC or item a step happens at. */
+function stepSpot(g: Playtest, step: PlanStep): Spot | undefined {
+  if (step.kind === "npc") return g.scene.spots.find((x) => x.id === step.npcId);
+  if (step.kind === "object") return g.scene.pickups.find((x) => x.id === step.placementId);
+  return undefined;
+}
+
+/** A player after 100 % keeps teleports ready for an errand that arrives late in the day. */
+function saving(g: Playtest, world: World): boolean {
+  const { day, minute } = g.state();
+  const mail = world.files.playerSchedule.days[day]?.emails ?? [];
+  return mail.some((e) => {
+    const at = minutesOf(e.at);
+    const offers = e.offers?.length ?? 0;
+    return offers > 0 && at >= LATE_MAIL && minute < at && minute >= at - COOLDOWN;
+  });
+}
+
+/**
+ * Plays the week once. With `all`, auto play also takes up the work the objectives do not need, as a
+ * player after 100 % Completion does.
+ */
+export function playWeek(world: World, seed: number, player: Player, all = false): Week {
   const g = new Playtest(world, { seed, dayLengthMinutes: DAY_MINUTES });
   const plan = weekPlan(world, seed);
   handicap(g.run, player, seed);
@@ -147,6 +207,7 @@ export function playWeek(world: World, seed: number, player: Player): Week {
   const { at, distance } = senses(g);
 
   const walk = (s: PlanStep): void => {
+    if (!(all && saving(g, world))) teleport(g, s, distance(s));
     const from = g.sim.gameSeconds;
     if (s.kind === "computer") g.walkToComputer();
     else if (s.kind === "npc") {
@@ -172,9 +233,11 @@ export function playWeek(world: World, seed: number, player: Player): Week {
         return pose && { floorId: pose.floorId, spaceId: pose.roomId };
       },
       distance,
+      all,
     }),
     minute: () => g.state().minute,
-    at,
+    // Remote Work: the computer is wherever the player is.
+    at: (s) => (s.kind === "computer" && g.run.hasPerk("remote-work")) || at(s),
     walk,
     walking: () => false,
     skipTo: jump,
@@ -189,7 +252,7 @@ export function playWeek(world: World, seed: number, player: Player): Week {
 
   const pilot = new Autopilot(g.run, body, () => plan);
   const days: Day[] = [];
-  for (let day = 0; day < WEEKDAYS.length; day += 1) {
+  for (let day = 0; day < g.run.dayCount; day += 1) {
     if (day > 0) g.nextDay();
     today = empty();
     const talked = new Set<string>();
@@ -207,7 +270,7 @@ export function playWeek(world: World, seed: number, player: Player): Week {
     if (g.run.belowMinimum) break;
   }
   const { ep, pp, reputation, belowMinimum: lost } = g.run;
-  return { days, ep, pp, reputation, lost };
+  return { days, ep, pp, reputation, lost, total: weekTotals(g.run).pp };
 }
 
 function dayResult(g: Playtest, day: number, minutes: Minutes, talks: number): Day {

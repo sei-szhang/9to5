@@ -1,0 +1,79 @@
+{
+  "format": "9to5-scenarios",
+  "version": 3,
+  "simplename": "Scenarios",
+  "id": "tutorial-endings-scenarios",
+  "scenarios": [
+    {
+      "id": "alice",
+      "title": "Analyst",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-office-west"
+      },
+      "character": "alice",
+      "intro": {
+        "role": "You are {player}, an Analyst in the west office.",
+        "goal": "Answer Devon, check the shelf if you like, then leave work."
+      },
+      "objectives": [
+        {
+          "day": "mon",
+          "limits": [
+            {
+              "kind": "reputation-floor",
+              "min": 0
+            }
+          ],
+          "goHome": {}
+        }
+      ],
+      "config": {
+        "access": "cfg/access.json",
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "endings": "cfg/endings.json",
+        "sounds": "cfg/sounds.json"
+      }
+    },
+    {
+      "id": "lead",
+      "requires": "alice",
+      "title": "Team lead",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-office-west"
+      },
+      "character": "alice",
+      "intro": {
+        "role": "You are {player}, now a Team lead.",
+        "goal": "Answer Devon, check the shelf if you like, then leave work."
+      },
+      "objectives": [
+        {
+          "day": "mon",
+          "limits": [
+            {
+              "kind": "reputation-floor",
+              "min": 0
+            }
+          ],
+          "goHome": {}
+        }
+      ],
+      "config": {
+        "access": "cfg/access.json",
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "endings": "cfg/endings.json",
+        "sounds": "cfg/sounds.json"
+      }
+    }
+  ]
+}

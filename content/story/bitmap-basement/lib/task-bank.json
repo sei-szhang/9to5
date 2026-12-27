@@ -1,0 +1,3338 @@
+{
+ "format": "9to5-task-bank",
+ "version": 1,
+ "simplename": "Tasks",
+ "id": "bitmap-basement-task-bank",
+ "epics": [
+  {
+   "id": "manual",
+   "name": "The Manual",
+   "description": "A booklet worth keeping, with Daisy Wheel.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "boss-theme",
+   "name": "Boss Theme",
+   "description": "A tune for the last fight, with Nova.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "secret-level",
+   "name": "Secret Level",
+   "description": "The old disk and what is on it, with Tape.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "box-art",
+   "name": "Box Art",
+   "description": "The picture on the box, with Lumen.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "byte-diet",
+   "name": "Byte Diet",
+   "description": "Room on the cartridge, with Hex.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "arcade-night",
+   "name": "Arcade Night",
+   "description": "The cabinets in the arcade, with Parity.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "factory-friends",
+   "name": "Factory Friends",
+   "description": "The voice on the phone, with The Factory.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "peace-pizza",
+   "name": "Peace Pizza",
+   "description": "One table, one order, with Daisy Wheel.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "demo-tape",
+   "name": "Demo Tape",
+   "description": "A tape of the music for the magazine, with Nova.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "palette",
+   "name": "Palette",
+   "description": "Sixteen colors, chosen well, with Lumen.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "refactor",
+   "name": "Refactor",
+   "description": "Tidier code and spare bytes, with Hex.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "bug-bounty",
+   "name": "Bug Bounty",
+   "description": "Find them before the children do, with Parity.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "night-shift",
+   "name": "Night Shift",
+   "description": "The tapes after dark, with Tape.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "fine-print",
+   "name": "Fine Print",
+   "description": "What the factory will and will not press, with The Factory.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "who-wrote",
+   "name": "Who Wrote This",
+   "description": "Initials in the code, with Lumen.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "ghost-track",
+   "name": "Ghost Track",
+   "description": "A fourth voice that nobody wrote, with Nova.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "vault",
+   "name": "The Vault",
+   "description": "What the locked cartridges hold, with Tape.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "clean-room",
+   "name": "Clean Room",
+   "description": "Rewrite it so anyone can follow, with Hex.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "oath",
+   "name": "Tester's Oath",
+   "description": "Steps to reproduce, sworn and signed, with Parity.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "hardware",
+   "name": "Old Hardware",
+   "description": "The machines that still remember, with Daisy Wheel.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "recall",
+   "name": "Recall Plan",
+   "description": "If it goes wrong afterwards, with The Factory.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "demo-1984",
+   "name": "The Founder's Demo",
+   "description": "The first build of all, with Vic.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "id": "g-bug-mail",
+   "title": "Read the Bug Mail",
+   "description": "Sort the bug reports by what they need.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-level-one",
+   "title": "Play Level One",
+   "description": "Parity wants one clean run of the first jump.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-crash",
+   "title": "Log the Crash",
+   "description": "Write up the crash without a single slip.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-text",
+   "title": "Patch the Text",
+   "description": "Find the wrong letter in the game text.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-pizza",
+   "title": "Pizza Order",
+   "description": "Daisy is taking the pizza and coffee order. Get it right.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "coffee-run",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-tapes",
+   "title": "Tapes to Hex",
+   "description": "Take Monday's backup tapes from the backup room up to Hex in the code pit.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "backup-shelf",
+    "recipientKey": "hex",
+    "itemLabel": "Backup tapes"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "g-sound",
+   "title": "Sound Check",
+   "description": "Match the sounds to what they are for.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-booklet",
+   "title": "Draft the Booklet",
+   "description": "Draft page one of the booklet.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "manual"
+  },
+  {
+   "id": "g-old-disk",
+   "title": "Find the Old Disk",
+   "description": "Take the old disk from the prototype vault to Tape.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "vault-safe",
+    "recipientKey": "tape",
+    "itemLabel": "Old floppy disk"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "secret-level"
+  },
+  {
+   "id": "g-measure",
+   "title": "Measure It",
+   "description": "Hex wants to know where the bytes went.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "byte-diet"
+  },
+  {
+   "id": "g-form-rules",
+   "title": "Learn Their Form",
+   "description": "Show that you have read the factory's mail.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "g-form-rules-q1",
+      "g-form-rules-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "epicId": "factory-friends"
+  },
+  {
+   "id": "g-courier-mon",
+   "title": "The Chip Order",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "vault-safe",
+    "recipientKey": "tape",
+    "itemLabel": "Chip order sheet"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "g-sprites",
+   "title": "Pack the Sprites",
+   "description": "Fit Lumen's sprites into the space there is.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-bytes",
+   "title": "Count the Bytes",
+   "description": "Find the two tables that add up to the space left.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-jump",
+   "title": "Jump Test",
+   "description": "Time the jump to the frame.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-menu",
+   "title": "Fix the Menu",
+   "description": "Fix the menu text.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-phone",
+   "title": "Phone the Factory",
+   "description": "Ring The Factory from the phone room.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "factory"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "g-coffee-hex",
+   "title": "Coffee for Hex",
+   "description": "Carry a mug from the kitchen to Hex before it goes cold.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "kitchen-pizza",
+    "recipientKey": "hex",
+    "itemLabel": "Mug of coffee"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "g-takes",
+   "title": "Hear the Takes",
+   "description": "Nova recorded eight versions. Match the twins.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "boss-theme"
+  },
+  {
+   "id": "g-colors",
+   "title": "Pick Colors",
+   "description": "Pair the box colors.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "box-art"
+  },
+  {
+   "id": "g-cabinets",
+   "title": "Set the Cabinets",
+   "description": "Wire up the arcade cabinets.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "arcade-night"
+  },
+  {
+   "id": "g-courier-tue",
+   "title": "The Label Proof",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "server-reel",
+    "recipientKey": "parity",
+    "itemLabel": "Label proof"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "triage-quiz",
+   "title": "What Triage Said",
+   "description": "Triage: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "triage-quiz-q1",
+      "triage-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "g-trace",
+   "title": "Trace the Loop",
+   "description": "Trace which byte holds what, one square at a time.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "sudoku-4x4",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-kit",
+   "title": "Rewire the Dev Kit",
+   "description": "The development kit lost a cable. Put it back the way it was.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-retest",
+   "title": "Retest the Boss",
+   "description": "Beat the boss on the beat, and watch the door.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-art",
+   "title": "Sign Off Art",
+   "description": "Check every sprite against its twin before Lumen signs.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-build",
+   "title": "Carry the Build",
+   "description": "Take the build disk from the front desk down to Parity.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "front-cabinet",
+    "recipientKey": "parity",
+    "itemLabel": "Build disk"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "g-snack",
+   "title": "Snack Run",
+   "description": "Get the snack order right.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "coffee-run",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-fit-pictures",
+   "title": "Fit the Pictures",
+   "description": "Lay out the booklet pictures.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "manual"
+  },
+  {
+   "id": "g-fit-loop",
+   "title": "Fit the Loop",
+   "description": "Fit the theme into memory.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "boss-theme"
+  },
+  {
+   "id": "g-restore",
+   "title": "Restore It",
+   "description": "Rebuild the old disk's data.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "sudoku-4x4",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "secret-level"
+  },
+  {
+   "id": "g-title",
+   "title": "Fix the Title",
+   "description": "Fix the title screen.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "box-art"
+  },
+  {
+   "id": "g-trim-text",
+   "title": "Trim the Text",
+   "description": "Trim the game text.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "byte-diet"
+  },
+  {
+   "id": "g-beat",
+   "title": "Beat the Score",
+   "description": "Push the high score and watch the counter.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "arcade-night"
+  },
+  {
+   "id": "g-samples",
+   "title": "Send Samples",
+   "description": "Take the label samples from the manual room to the phone room.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "manual-shelf",
+    "recipientKey": "factory",
+    "itemLabel": "Label samples"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "factory-friends"
+  },
+  {
+   "id": "g-courier-wed",
+   "title": "The Wiring Note",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "nap-shelf",
+    "recipientKey": "tape",
+    "itemLabel": "Board wiring note"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "cut-list-quiz",
+   "title": "What the Cut List Said",
+   "description": "Cut list: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "cut-list-quiz-q1",
+      "cut-list-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "g-last",
+   "title": "Last Pass",
+   "description": "Read every screen one last time.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-form",
+   "title": "Fill the Form",
+   "description": "Box twelve of Form 7-B is a sum. It must be exact.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-burn",
+   "title": "Burn the Cartridge",
+   "description": "Wire the burner and write the chip.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-hand",
+   "title": "Hand It to Vic",
+   "description": "Hand the cartridge to Vic.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "vic"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "g-label",
+   "title": "Label It",
+   "description": "Press the labels on straight.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-print",
+   "title": "Print It",
+   "description": "Unjam the booklet.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "copier-jam",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "manual"
+  },
+  {
+   "id": "g-cue",
+   "title": "Cue It In",
+   "description": "Tell Nova to roll the theme.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "nova"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "boss-theme"
+  },
+  {
+   "id": "g-hide-door",
+   "title": "Hide the Door",
+   "description": "Set the secret door's frame.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "secret-level"
+  },
+  {
+   "id": "g-deliver-art",
+   "title": "Deliver It",
+   "description": "Take the box art from the art corner to the phone room.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "art-shelf",
+    "recipientKey": "factory",
+    "itemLabel": "Box art"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "box-art"
+  },
+  {
+   "id": "g-report",
+   "title": "Report",
+   "description": "Report the bytes to Hex.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "hex"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "byte-diet"
+  },
+  {
+   "id": "g-record",
+   "title": "Record It",
+   "description": "Sort the score slips.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "arcade-night"
+  },
+  {
+   "id": "g-thanks",
+   "title": "Say Thanks",
+   "description": "Thank The Factory.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "factory"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "factory-friends"
+  },
+  {
+   "id": "g-courier-thu",
+   "title": "The Last Proof",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "vault-safe",
+    "recipientKey": "tape",
+    "itemLabel": "Final proof"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "go-gold-quiz",
+   "title": "What Go Gold Said",
+   "description": "Go gold: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "go-gold-quiz-q1",
+      "go-gold-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "b-hear-nova",
+   "title": "Hear Nova",
+   "description": "Hear Nova's claim in the sound booth.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "nova"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "b-hear-lumen",
+   "title": "Hear Lumen",
+   "description": "Hear Lumen's claim in the art corner.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "lumen"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "b-hear-hex",
+   "title": "Hear Hex",
+   "description": "Hear Hex's claim in the code pit.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "hex"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "b-memos",
+   "title": "Sort the Memos",
+   "description": "Sort the memos by what they need.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-chart",
+   "title": "Chart the Memory",
+   "description": "Add up the memory chart.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-lunch",
+   "title": "Lunch",
+   "description": "Three sides, three lunches. Get them right.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "coffee-run",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-chairs",
+   "title": "Borrow Chairs",
+   "description": "The only spare stool is in the nap room. Take it up to Daisy.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "nap-shelf",
+    "recipientKey": "dot",
+    "itemLabel": "Folding stool"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "b-sprite-count",
+   "title": "Count Sprites",
+   "description": "Match the twin sprites.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-orders",
+   "title": "Take Orders",
+   "description": "Remember who wants which pizza.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "peace-pizza"
+  },
+  {
+   "id": "b-sixteen",
+   "title": "Pick Sixteen",
+   "description": "Arrange the colors.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "sudoku-4x4",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "palette"
+  },
+  {
+   "id": "b-find-three",
+   "title": "Find Three",
+   "description": "Sort the reports and find the real bugs.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "bug-bounty"
+  },
+  {
+   "id": "b-rules",
+   "title": "Read the Rules",
+   "description": "Show that you have read the factory's rules.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "b-rules-q1",
+      "b-rules-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "epicId": "fine-print"
+  },
+  {
+   "id": "b-courier-mon",
+   "title": "The Old Box",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "vault-safe",
+    "recipientKey": "tape",
+    "itemLabel": "Old box"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "b-font",
+   "title": "Try the Small Font",
+   "description": "Proofread in the small font.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-compress",
+   "title": "Compress the Theme",
+   "description": "Squeeze the theme onto the beat without losing a note.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-repack",
+   "title": "Repack the Art",
+   "description": "Pack the tiles tighter.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-loader",
+   "title": "Patch the Loader",
+   "description": "Reroute the loader.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-proofs",
+   "title": "Carry Proofs",
+   "description": "Take the box proofs from the art corner to Vic.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "art-shelf",
+    "recipientKey": "vic",
+    "itemLabel": "Box proofs"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "b-tea",
+   "title": "Tea Round",
+   "description": "Get the tea round right.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "coffee-run",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-record",
+   "title": "Record It",
+   "description": "Start the recording on the beat.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "demo-tape"
+  },
+  {
+   "id": "b-read-code",
+   "title": "Read the Code",
+   "description": "Review Hex's loader.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "refactor"
+  },
+  {
+   "id": "b-backup",
+   "title": "Back It Up",
+   "description": "The tape drive has swallowed a label. Get it out and back everything up.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "copier-jam",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "night-shift"
+  },
+  {
+   "id": "b-courier-tue",
+   "title": "The Chip Quote",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "server-reel",
+    "recipientKey": "parity",
+    "itemLabel": "Chip quote"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "budget-fight-quiz",
+   "title": "What the Budget Fight Said",
+   "description": "Budget fight: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "budget-fight-quiz-q1",
+      "budget-fight-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "b-swap",
+   "title": "Offer a Swap",
+   "description": "Offer Lumen the trade.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "lumen"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "b-savings",
+   "title": "Verify the Savings",
+   "description": "Check Hex's savings.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "sudoku-4x4",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-credits",
+   "title": "Check the Credits",
+   "description": "Everyone's name must be right. Including the night intern's.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-mockup",
+   "title": "Fetch the Mockup",
+   "description": "The old box mockup is in the vault. Lumen wants it beside the new one.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "vault-safe",
+    "recipientKey": "lumen",
+    "itemLabel": "Box mockup"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "b-demo-build",
+   "title": "Build the Demo",
+   "description": "Wire the demo cabinet.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-buttons",
+   "title": "Vote Buttons",
+   "description": "Test the vote buttons.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-plan-table",
+   "title": "Plan the Table",
+   "description": "Plan the table.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "peace-pizza"
+  },
+  {
+   "id": "b-tape-label",
+   "title": "Label It",
+   "description": "Proof the tape label.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "demo-tape"
+  },
+  {
+   "id": "b-test-colors",
+   "title": "Test Them",
+   "description": "Test the color pairs.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "palette"
+  },
+  {
+   "id": "b-untangle",
+   "title": "Untangle It",
+   "description": "Untangle the code paths.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "refactor"
+  },
+  {
+   "id": "b-reproduce",
+   "title": "Reproduce",
+   "description": "Reproduce the ice bug.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "bug-bounty"
+  },
+  {
+   "id": "b-check-tapes",
+   "title": "Check the Tapes",
+   "description": "Match the tapes.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "night-shift"
+  },
+  {
+   "id": "b-fix-label",
+   "title": "Fix the Label",
+   "description": "Fix the label.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "fine-print"
+  },
+  {
+   "id": "b-courier-wed",
+   "title": "The Tester List",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "nap-shelf",
+    "recipientKey": "tape",
+    "itemLabel": "Tester list"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "demo-quiz",
+   "title": "What the Demo Showed",
+   "description": "Demo: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "demo-quiz-q1",
+      "demo-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "b-fit",
+   "title": "Final Fit",
+   "description": "Fit what was ruled into the chip.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-box",
+   "title": "Proof the Box",
+   "description": "Proof the box.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-ship",
+   "title": "Ship the Files",
+   "description": "Take the master disk to the phone room.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "front-cabinet",
+    "recipientKey": "factory",
+    "itemLabel": "Master disk"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "b-call",
+   "title": "Call the Factory",
+   "description": "Ring The Factory and confirm.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "factory"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "b-celebrate",
+   "title": "Celebrate",
+   "description": "Celebrate with Nova.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "nova"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "b-pizza-deliver",
+   "title": "Deliver",
+   "description": "Take a slice to the art corner.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "kitchen-pizza",
+    "recipientKey": "lumen",
+    "itemLabel": "Pizza slice"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "peace-pizza"
+  },
+  {
+   "id": "b-tape-send",
+   "title": "Send It",
+   "description": "Take the demo tape to Vic.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "booth-shelf",
+    "recipientKey": "vic",
+    "itemLabel": "Demo tape"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "demo-tape"
+  },
+  {
+   "id": "b-sign-colors",
+   "title": "Sign",
+   "description": "Sign Lumen's color sheet.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "lumen"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "palette"
+  },
+  {
+   "id": "b-show-code",
+   "title": "Show It Off",
+   "description": "Let Hex show the loader.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "hex"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "refactor"
+  },
+  {
+   "id": "b-file",
+   "title": "File",
+   "description": "Total the bounty.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "bug-bounty"
+  },
+  {
+   "id": "b-shelve",
+   "title": "Shelve Them",
+   "description": "Take the labeled tapes to Tape.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "backup-shelf",
+    "recipientKey": "tape",
+    "itemLabel": "Labeled tapes"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "night-shift"
+  },
+  {
+   "id": "b-confirm",
+   "title": "Confirm",
+   "description": "Confirm with The Factory.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "factory"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "fine-print"
+  },
+  {
+   "id": "b-courier-thu",
+   "title": "The Wrap Drawing",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "vault-safe",
+    "recipientKey": "tape",
+    "itemLabel": "Wrap drawing"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "ruling-quiz",
+   "title": "What Was Said Before the Ruling",
+   "description": "The ruling: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "ruling-quiz-q1",
+      "ruling-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "c-reports",
+   "title": "Read the Reports",
+   "description": "Sort the freeze reports. Note which cartridges they came from.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-freeze",
+   "title": "Reproduce the Freeze",
+   "description": "Make the freeze happen.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-map",
+   "title": "Map the Memory",
+   "description": "Map which routine owns which block.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "sudoku-4x4",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-pattern",
+   "title": "Note the Pattern",
+   "description": "Write the pattern down exactly.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-vault-log",
+   "title": "Open the Vault Log",
+   "description": "Answer what the vault log says.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "c-vault-log-q1",
+      "c-vault-log-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "c-coffee",
+   "title": "Coffee",
+   "description": "It will be a long week. Get the coffee right.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "coffee-run",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-beta",
+   "title": "Find the Beta",
+   "description": "Take the beta cartridge from the backup room up to Hex.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "backup-shelf",
+    "recipientKey": "hex",
+    "itemLabel": "Beta cartridge"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "c-glitch",
+   "title": "Note the Song Glitch",
+   "description": "The tune hiccups before it freezes. Catch where.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-joystick",
+   "title": "Spare Joystick",
+   "description": "Take the spare joystick to Parity.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "nap-shelf",
+    "recipientKey": "parity",
+    "itemLabel": "Joystick"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "c-initials",
+   "title": "Find Initials",
+   "description": "Take the old listing from the vault to Lumen.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "vault-safe",
+    "recipientKey": "lumen",
+    "itemLabel": "Old listing"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "who-wrote"
+  },
+  {
+   "id": "c-key",
+   "title": "Find the Key",
+   "description": "Take the key to Tape.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "server-reel",
+    "recipientKey": "tape",
+    "itemLabel": "Small brass key"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "vault"
+  },
+  {
+   "id": "c-steps",
+   "title": "Write Steps",
+   "description": "Write the steps to reproduce.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "oath"
+  },
+  {
+   "id": "c-terms",
+   "title": "Read the Terms",
+   "description": "Show that you have read the terms.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "c-terms-q1",
+      "c-terms-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "epicId": "recall"
+  },
+  {
+   "id": "c-courier-mon",
+   "title": "The Test Cartridge",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "vault-safe",
+    "recipientKey": "tape",
+    "itemLabel": "Test cartridge"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "c-bus",
+   "title": "Patch the Bus",
+   "description": "The sound bus goes first. Patch it.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-palette",
+   "title": "Fix the Palette",
+   "description": "Second fix: the palette table.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-retest",
+   "title": "Retest All",
+   "description": "Every level, on the frame.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-table",
+   "title": "Rewrite the Table",
+   "description": "Rewrite the score table so it adds up.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-schematics",
+   "title": "Fetch the Schematics",
+   "description": "Take the schematics to Hex.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "manual-shelf",
+    "recipientKey": "hex",
+    "itemLabel": "Schematics"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "c-call",
+   "title": "Call the Factory",
+   "description": "Warn The Factory.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "factory"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "c-pizza",
+   "title": "Pizza",
+   "description": "Get the pizza order right.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "coffee-run",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-isolate",
+   "title": "Isolate It",
+   "description": "Isolate the extra voice.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "ghost-track"
+  },
+  {
+   "id": "c-comment",
+   "title": "Comment the Code",
+   "description": "Comment the code.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "clean-room"
+  },
+  {
+   "id": "c-printer",
+   "title": "Unjam the Printer",
+   "description": "Unjam the printer.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "copier-jam",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "hardware"
+  },
+  {
+   "id": "c-first-build",
+   "title": "Find the First Build",
+   "description": "Take the 1984 build to Vic.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "vault-safe",
+    "recipientKey": "vic",
+    "itemLabel": "1984 build"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "demo-1984"
+  },
+  {
+   "id": "c-courier-tue",
+   "title": "The Voice Tape",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "server-reel",
+    "recipientKey": "parity",
+    "itemLabel": "Voice tape"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "theory-quiz",
+   "title": "What the Theory Was",
+   "description": "Theory: what was said.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "theory-quiz-q1",
+      "theory-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "c-order",
+   "title": "Order the Patches",
+   "description": "Lay the three patches out so none overlaps.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "sudoku-4x4",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-save",
+   "title": "Check the Save File",
+   "description": "Find the stray byte.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-frames",
+   "title": "Time the Frames",
+   "description": "Catch the frame.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-recover",
+   "title": "Recover the Tape",
+   "description": "The 1984 source tape is in the vault. Hex needs it.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "vault-safe",
+    "recipientKey": "hex",
+    "itemLabel": "Source tape"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "c-rebuild",
+   "title": "Rebuild",
+   "description": "Rebuild the cartridge.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-calm",
+   "title": "Calm Nova",
+   "description": "Calm Nova down.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "nova"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "c-style",
+   "title": "Match the Style",
+   "description": "Match the lettering.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "who-wrote"
+  },
+  {
+   "id": "c-reverse",
+   "title": "Reverse It",
+   "description": "Work out the ghost track.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "sudoku-4x4",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "ghost-track"
+  },
+  {
+   "id": "c-open",
+   "title": "Open It",
+   "description": "Open the inner drawer.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "vault"
+  },
+  {
+   "id": "c-flow",
+   "title": "Draw the Flow",
+   "description": "Draw the loader's flow.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "clean-room"
+  },
+  {
+   "id": "c-run",
+   "title": "Run Them",
+   "description": "Run the steps.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "oath"
+  },
+  {
+   "id": "c-dust",
+   "title": "Dust the Kit",
+   "description": "Take the old kit to Daisy.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "nap-shelf",
+    "recipientKey": "dot",
+    "itemLabel": "Old dev kit"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "hardware"
+  },
+  {
+   "id": "c-stock",
+   "title": "Count Stock",
+   "description": "Count the chips.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "recall"
+  },
+  {
+   "id": "c-play-demo",
+   "title": "Play It",
+   "description": "Play the 1984 demo.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "demo-1984"
+  },
+  {
+   "id": "c-courier-wed",
+   "title": "The Dump",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "nap-shelf",
+    "recipientKey": "tape",
+    "itemLabel": "Memory dump"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "risk-review-quiz",
+   "title": "What the Risk Review Said",
+   "description": "Risk review: what was said.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "risk-review-quiz-q1",
+      "risk-review-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "c-final",
+   "title": "Final Trace",
+   "description": "Trace the final build.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "sudoku-4x4",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-checksum",
+   "title": "Sign the Checksum",
+   "description": "The checksum goes on Form 7-B. Add it twice.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-burn",
+   "title": "Burn It",
+   "description": "Burn the master.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-play-end",
+   "title": "Play to the End",
+   "description": "Play to the end.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-breathe",
+   "title": "Breathe",
+   "description": "Take a minute with Daisy.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "dot"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "c-ask",
+   "title": "Ask Gently",
+   "description": "Ask Vic about the initials.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "vic"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "who-wrote"
+  },
+  {
+   "id": "c-credit",
+   "title": "Credit It",
+   "description": "Settle the credit with Nova.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "nova"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "ghost-track"
+  },
+  {
+   "id": "c-catalogue",
+   "title": "Catalogue",
+   "description": "Catalogue the vault.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "vault"
+  },
+  {
+   "id": "c-teach",
+   "title": "Teach It",
+   "description": "Teach Tape the loader.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "tape"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "clean-room"
+  },
+  {
+   "id": "c-sign",
+   "title": "Sign",
+   "description": "Sign the tester's oath.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "oath"
+  },
+  {
+   "id": "c-power",
+   "title": "Power On",
+   "description": "Power on the old kit.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "hardware"
+  },
+  {
+   "id": "c-phone-them",
+   "title": "Phone Them",
+   "description": "Read The Factory the recall plan.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "factory"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "recall"
+  },
+  {
+   "id": "c-why",
+   "title": "Say Why It Matters",
+   "description": "Tell Vic why the demo matters.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "vic"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "demo-1984"
+  },
+  {
+   "id": "c-courier-thu",
+   "title": "The Spare Master",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "vault-safe",
+    "recipientKey": "tape",
+    "itemLabel": "Spare master"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "ship-or-scrap-quiz",
+   "title": "What Ship or Scrap Said",
+   "description": "Ship or scrap: what was said.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "ship-or-scrap-quiz-q1",
+      "ship-or-scrap-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "format": "9to5-schedule-bank",
+  "version": 1,
+  "simplename": "Events",
+  "id": "style-gallery-events",
+  "emails": [
+    {
+      "id": "welcome",
+      "sender": "Office coordinator",
+      "subject": "Try the styles",
+      "body": "Open Settings (G), try the styles, then answer the question below."
+    }
+  ],
+  "meetings": []
+}

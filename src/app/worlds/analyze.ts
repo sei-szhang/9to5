@@ -1,3 +1,4 @@
+import type { StyleId } from "../../core";
 import { dayCount } from "../../workweek";
 import {
   CHARACTERS_FORMAT,
@@ -6,6 +7,7 @@ import {
   readPackage,
   type WorldPackage,
   scenarioLabel,
+  DIFFICULTIES,
 } from "../../workweek";
 import { checkJson } from "../plans/JsonEditor";
 import { FORMATS } from "./formats";
@@ -26,12 +28,12 @@ export type ElementId =
   | "audio";
 
 /** The classes of built-in worlds, each a folder under `content/`. */
-export const SHELVES = ["test", "story", "challenge"] as const;
+export const SHELVES = ["tutorial", "story", "challenge"] as const;
 /** One class of built-in world. */
 export type Shelf = (typeof SHELVES)[number];
 
 /**
- * Where a world comes from: `preset` (shipped in `content/test/` or `content/story/`,
+ * Where a world comes from: `preset` (shipped in `content/tutorial/` or `content/story/`,
  * read-only) or `user` (yours).
  */
 export type WorldSource = "preset" | "user";
@@ -144,6 +146,10 @@ export interface WorldSummary {
   readonly hasSetup: boolean;
   /** The scenarios of the `.world` (id and job title), in file order. */
   readonly scenarios: readonly { readonly id: string; readonly name: string }[];
+  /** The ratings of its scenarios added up (easy 1 to extreme 4); 0 when none is rated. */
+  readonly difficulty: number;
+  /** The rendering style the world is made in, when it names one. */
+  readonly style?: StyleId;
   /** Ids of the things to find in any scenario (SCR-1071). */
   readonly collectibles: readonly string[];
   /** The characters of the `.world` (id and name), in file order. */
@@ -176,6 +182,8 @@ export function prettyName(id: string): string {
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join(" ");
 }
+
+const PUZZLE_FORMAT = "9to5-puzzle-bank";
 
 type LibKey =
   | "furnishingBank"
@@ -299,7 +307,9 @@ function countGroup(
     if (format === CHARACTERS_FORMAT && pkg.charactersFile === undefined)
       return pkg.characters.length > 0;
     const named = filesOfFormat(pkg, format);
-    return named.length > 0 && named.every((n) => files.has(n));
+    // Minigame levels are built in, so a world with none of its own lacks nothing (SCR-2200).
+    if (named.length === 0) return format === PUZZLE_FORMAT;
+    return named.every((n) => files.has(n));
   };
   const missing = formats.filter((f) => !has(f.format)).map((f) => f.label);
   return { have: formats.length - missing.length, total: formats.length, missing };
@@ -365,6 +375,16 @@ function packageInfo(
   return { pkg: read?.pkg, meta: metaRead.meta, problems };
 }
 
+const styleOf = (pkg: WorldPackage | undefined): { style?: StyleId } =>
+  pkg?.style ? { style: pkg.style } : {};
+
+function totalDifficulty(pkg: WorldPackage | undefined): number {
+  const ranks = pkg?.scenarios.map((v) =>
+    v.difficulty ? DIFFICULTIES.indexOf(v.difficulty) + 1 : 0,
+  );
+  return ranks?.reduce((sum, rank) => sum + rank, 0) ?? 0;
+}
+
 /** The ids of everything to find, read leniently: a broken file counts for nothing. */
 function collectibleIds(
   pkg: WorldPackage | undefined,
@@ -413,12 +433,14 @@ export function summarizeWorld(args: {
     name: args.name ?? meta.name ?? prettyName(args.id),
     description: args.description ?? meta.description ?? title ?? "",
     source: args.source,
-    shelf: args.shelf ?? "test",
+    shelf: args.shelf ?? "tutorial",
     floors,
     days: playedDays(pkg),
     ...building,
     hasSetup: (pkg?.scenarios.length ?? 0) > 0,
     scenarios: pkg?.scenarios.map((v) => ({ id: v.id, name: scenarioLabel(v) })) ?? [],
+    difficulty: totalDifficulty(pkg),
+    ...styleOf(pkg),
     characters: pkg?.characters.map((a) => ({ id: a.id, name: a.name })) ?? [],
     collectibles: collectibleIds(pkg, files),
     elements,
@@ -485,7 +507,10 @@ function blankFiles(
   const found = new Set([...docs.values()].map(formatOf));
   return new Map(
     Object.entries(SLOTS)
-      .filter(([format, slot]) => !found.has(format) && !names.has(slot.path))
+      // The built-in minigame levels stand in for a puzzle bank, so no empty one is offered.
+      .filter(
+        ([format, slot]) => format !== PUZZLE_FORMAT && !found.has(format) && !names.has(slot.path),
+      )
       .filter(([format]) => !pkg || filesOfFormat(pkg, format).length === 0)
       .map(([format, slot]) => [slot.path, format]),
   );

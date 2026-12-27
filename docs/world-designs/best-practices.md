@@ -12,7 +12,8 @@ Players remember the story, the people and the moments that surprised them. Spen
 there: who works here, what is going wrong this week, what the player finds out, and what the quizzes
 ask about it.
 
-Do not spend it on minigame puzzles. For a minigame task, choose the game and the difficulty that
+Do not spend it on minigame puzzles. An `extreme` task needs no puzzles either: it plays a
+hard level with less time. For a minigame task, choose the game and the difficulty that
 suit the moment. Write a level of your own only when its text is part of the story, such as a memo
 with a clue in it.
 
@@ -49,11 +50,11 @@ with how and when each opens; the points per day; the ending.
 
 ## The first day and the pace
 
-- **Teach one new thing at a time.** Start with the computer and one short talk close by. Leave
+- **Teach one new thing at a time.** Start with the starting point and one short talk close by. Leave
   meetings, other floors, chains and hard choices for later days.
 - **Do not let a new player walk off with nothing to do.** Lock the start room's door until the
   first task that leads out of it is accepted (`unlocksOnAccept`). The door says what to do, the
-  player learns the computer and locks at once, and the task shows where to go next. Pick a task
+  player learns the starting point and locks at once, and the task shows where to go next. Pick a task
   offered at the start of Monday.
 - **Three to five main tasks a day** and two to four extras. Main tasks carry the story and always fit
   in the day. Extras are for players who want more.
@@ -61,14 +62,29 @@ with how and when each opens; the points per day; the ending.
   the desk with one that makes the player walk.
 - **Each day opens a new place.** A new room or floor each day is a reward in itself.
 - **The last day teaches nothing new.** It uses what the player knows and gives every thread an end.
-- **Send mail in the morning,** and at most once more in the day. Mail can only be read at the
-  computer, so every extra mail is a walk back.
+- **Send mail in the morning,** and at most once more in the day. Mail is read at the
+  starting point, so every extra mail is a walk back.
 
 ## The building
+
+- **Give the starting point its own words** in the `.world` (`startingPoint`,
+  [world format](../spec/04-world-format.md)) and its own object as the `canStart` workstation in the
+  furnishing bank. The editor's checks list texts that still use the computer's words.
 
 - **Give every room a sign.** Set each room's `label` in the blueprint: its room number, or else its
   name. The game shows it beside the door, and a room without one has no sign. Stairs, elevators and
   corridors need none.
+- **Curved walls** are runs of short straight pieces (there are no arcs; 12 to 32 to a circle).
+  Put each door on one piece at least 0.4 m longer than the door is wide. Windows need a straight
+  piece of 1.6 m or more. Pictures may cross pieces on a gentle curve.
+- **Change the shape, not only the walls:** a different outline, size, floor count and way round
+  from the other worlds. In a building with several floors, give each floor its own plan.
+- **Keep stairwells small,** with the door at the landing. Stairs fill a room of type `stair` with
+  solid treads, so a large one is a staircase nobody can cross, and someone who arrives on the treads
+  cannot walk away. For stairs in an open space, type the room `lobby` and place a stair model.
+- **Type short, bent or angled passages `lobby`,** not `corridor`. A short diagonal corridor measures
+  narrow, and the game then enlarges the whole plan, which moves every distance and picture.
+- **A meeting in a room without a door** needs a door that leads into it.
 - **A loop is better than a dead end.** With two ways to a room, walking feels like exploring. A
   small floor needs only one corridor around a few inner rooms.
 - **Give each floor its own colors** and each important room one large thing you recognize from the
@@ -111,15 +127,17 @@ with how and when each opens; the points per day; the ending.
 
 - **For new players, use only the four single types:** Expert, Host, Driver and Keeper. Add pairs and
   Regular when the player has to plan who to talk to.
-- **Make the difference easy to notice.** Each answer shows its odds of landing on each color, and
-  only the color it lands on gains, 3 to 8. A single type leans to its color, a pair to both, and a
-  Regular to none. Set `capital` or `capitals`.
+- **Know how a social answer pays.** Each answer shows its odds of landing on each color and a gain
+  or loss from 1 to 10. Only the color it lands on moves. A single type leans to its color, a pair to
+  both, and a Regular to none. Set `capital` or `capitals`.
 - **Make social questions worth reading.** Give each NPC at least three questions of their own,
   with a good, an okay and a poor answer (`result`) and a short `reply` to each. The good one fits what
   this person cares about: a Host wants kindness, an Expert facts, a Driver a decision, a Keeper the
   proper way. The poor one should be right for somebody else, not silly. Mix the order of the answers.
 - **Mark every answer's `result`.** It sets the odds of the person's color: good 70 %, okay 46 %,
-  poor 19 %. Set social goals low: a good answer gives that color about 4 points on average.
+  poor 19 %. The number at stake is drawn by the game, gain or loss, whatever the result. Set social
+  goals low: they are won by picking the good offers and passing on the losses, not by answering well
+  alone.
 - **Let the player meet every type early,** before an objective asks for social capital.
 - **Write "you" to the player.** Use `{player}` for the name. Never use a fixed name, a pronoun or a
   remark about looks, because the player picks the character.
@@ -135,6 +153,9 @@ with how and when each opens; the points per day; the ending.
 
 ## Thoughts and music
 
+- **A story world has its own song**: written in `tools/music/songs/<name>.mjs`, made by
+  `node tools/make-world-music.mjs <name>` into `lib/audio/`, and named in `world.music`. The
+  builder keeps `lib/audio/` and writes the audio bank.
 - **Write thoughts in the world of the world.** In a toy company a bad day is a loose spring, not a
   bad day. Fill every mark, make lines stronger toward the ends, and give the marks players reach most
   (Reputation 40 and 60, capitals 10 and 25) more than one line.
@@ -205,8 +226,8 @@ with how and when each opens; the points per day; the ending.
 - **Harder means more to do or a higher bar.** Higher PP goals use up free time. Higher Reputation
   and social goals make days fail without using any, so free time alone does not say how hard a
   week is. Play it with players who make mistakes and count the days they pass.
-- **A scenario changes how the week plays:** starting values, objectives, limits, how often Help is
-  ready. One good scenario is better than three that feel the same.
+- **A scenario changes how the week plays:** starting values, objectives and limits. Hints are ready every
+  4 hours in every scenario. One good scenario is better than three that feel the same.
 
 ## Locks and paths
 
@@ -222,6 +243,8 @@ with how and when each opens; the points per day; the ending.
 - **Build it from what the player did:** a headline from the big choice, a line for each finished path,
   and one for a high Reputation.
 - **There is always a headline,** also for a player who skipped the choice.
+- **Someone says goodbye.** Give every headline a `farewell`: the person that ending touches most,
+  two or three short lines in their own voice, about what happened.
 - **Close with the theme** of the first day.
 
 ## Measure how hard it is
@@ -233,8 +256,50 @@ the difficulty you aimed for, and put them in the world's design.
   it. Say so, do not guess the numbers, and ask the person to have it measured.
 - With the repository, run `npm run difficulty` and follow
   [simulated play testing](https://github.com/sei-szhang/9to5/blob/main/docs/engineering/simulated-playtesting.md).
-- **Perfect play passes every day with every character.** Judge difficulty by how often an average
-  player passes the week. Free time alone does not say it.
+
+## Tuning a week
+
+Idle time and pass rates are two different dials. Set them in this order, and measure after each.
+
+1. **Idle time.** Tasks take no game time, so a quiz, a talk or a fetch close by fills none of the
+   week. Meetings and long walks do. Medium, hard and extreme weeks need a meeting every day, often of
+   one and a half to three hours, the longer the smaller the building. A meeting pays PP, so raise the
+   PP goals with it. Decide every day's meetings while designing.
+2. **The bonus goal sets how busy a player is.** Auto play counts it as work to do: raising bonus PP
+   lowers idle time, lowering only the pass goals does not. A bonus that sends the player to games at
+   objects adds walking, a Reputation bonus adds none.
+3. **Pass rates.** Then set the PP, Reputation and social goals. A PP goal near what the main work pays
+   separates careless players from average ones. Starting goals in a design table are usually far too
+   low.
+4. **Social goals come from the worst seed.** What an answer pays is drawn by chance and each person
+   gives only a few social questions a week, so read each day's lowest value before choosing. Do not
+   require both social goals, even in extreme: let the day's `pick` skip one. A player can then skip
+   the PP goal too, so keep the other goals high.
+5. **The perfect player last,** on every character and at least 12 seeds, one by one and not as a
+   rounded total. One point too many shows only on some seeds, most often on the last day.
+6. **Task paths and order change everything.** A forced order of tasks can halve idle time and pass
+   rates in a hard week. Keep tasks free there, or retune every goal for the order.
+
+- **Longer easy weeks:** optional errands fill them only if they arrive during the day. Errands in
+  the morning mail are done on one round.
+- **After any change of a goal,** play every week through again with every character.
+
+## Hard and extreme weeks: making 100 % need perks
+
+Completion counts the week's PP, Reputation included, against every PP the tasks can pay plus only
+the starting Reputation. So Reputation earned during the week is slack, and a perfect player may skip
+that much work. Ordinary optional work changes nothing, because tasks take no time.
+
+1. Add one errand a day that arrives by mail shortly before 17:00: a fetch with its own send time and
+   PP (20 works). No objective uses it.
+2. Make each one too far to run: the way from the starting point to the item and on to the person,
+   less 5 m, is longer than the time left at the hurry speed (3.3 m/s; one game minute is 0.75 real
+   seconds). Walk the way in a test. A straight line ignores stairs and lifts.
+3. Together the errands must be worth more than the slack, at least the most Reputation can rise from
+   the start.
+4. Check each one with the movement perks on. A perk only saves an errand if the pickup's room has
+   been visited and the way from it to the person is short, so swap the pickup and person pair until
+   it works.
 
 ## Before you hand it over
 
@@ -259,13 +324,16 @@ Write the lesson, not the world's facts: counts, names and lists go out of date 
 
 ### Topple & Co.
 
+- A person who walks a round cannot be sent to or delivered to. Let them offer a task instead.
+- Completion counts the ending with the most PP, so check 100 % with that ending: auto play does not
+  aim for it.
 - A new player who walked away from the computer without a task was lost. Their door now stays
   locked until they accept the task that sends them to their first NPC.
 
 - A week with one mystery made every task easier to write: each one could say what it added.
-- The first player found the social questions pointless: every answer gave +6 to +9, so there was no
-  reason to read them. Now a poor answer costs almost as much as a good one gains, depending on who
-  asks. The same goes for any choice: if you can't lose by not reading, reading has no value.
+- The first player found the social questions pointless: every answer paid about the same, so there
+  was no reason to read them. Now an answer can gain or lose, and the odds depend on who asks. The
+  same goes for any choice: if you can't lose by not reading, reading has no value.
 - One person can offer only one thing a day. A table of people and days, made first, saves rewriting.
 - Furniture that overlaps and pictures over windows were the most common mistakes in the files. Leave
   more space than you think, and place the windows and doors first.
@@ -275,3 +343,67 @@ Write the lesson, not the world's facts: counts, names and lists go out of date 
   in the day and that a player who fails still gets to the end.
 - The odds of a Reputation goal are worth calculating. Six careful answers reached it nearly every
   time, six bold ones only one time in three. That is a fair difference.
+
+### Designing a set of worlds
+
+- Give each world one thing its week is mostly made of, and one thing it has little of. Worlds that
+  blend everything feel alike.
+- Change the building, not only the walls: a different shape, size, floor count and way round. In a
+  building with several floors, give each floor its own plan.
+- More free time must not mean less to do. An easy week still holds enough optional work to fill it
+  twice.
+- Write the day table with the person who gives each task before any file. It shows at once when one
+  person offers two things a day, or too few are left to talk to.
+
+### Building a story world with the builder
+
+This needs the 9to5 source repository.
+
+1. Copy `tools/worlds/two-names/` to the new world's name. `world.mjs` holds the building,
+   furniture, pictures and collectibles, `people.mjs` the people, their lines and the characters,
+   `s1.mjs` to `s3.mjs` one scenario each, `models.mjs` the world's own models and `art.mjs` its
+   pictures, drawn with `tools/worlds/studio.mjs` in the world's own style (D-2250).
+2. Write the day table first, as data: each task once, with its giver or its mail. The builder
+   writes the offers, gives everyone without one a work talk, and stops at two offers for one
+   person on a day.
+3. `node tools/build-world.mjs <name>`, then load it in a test and read the problem list. Never
+   edit the built folder in `content/story/` by hand: the next build replaces it.
+4. Measure with 3 or 4 seeds while tuning and 25 for the numbers you record. One process per
+   scenario, side by side, saves most of the wait.
+5. Copy `test/e2e/two-names.test.ts`: it passes every week with every character, takes up every
+   task, and reaches every collectible, object game and late errand.
+6. Add the world to the lists in `src/app/worlds/worlds.test.ts` and
+   `test/e2e/play-presets.test.ts`.
+
+The kit draws one floor of rooms with doors. Several floors, stairs, tunnels and odd shapes come from
+a world's own building file: see the `blueprint.mjs` of Bitmap Basement, and the `geometry.mjs` of
+The Millwheel Bakery, which derives walls from room polygons.
+
+**What the checks catch**
+
+- A solid plant or beanbag needs no approach point: give decoration none.
+- An object's approach point must have room: turn things by a side wall to face into the room.
+- One counter can block a narrow neck of a room. Put furniture first where nobody has to pass.
+- Picture offsets measure to the middle of the picture.
+- A meeting's question takes no `scenarios`, and a meeting needs three answers.
+- Everyone needs an entry for every day, also the person who only sends the invitation.
+- Task and meeting ids share the mail ids, so none may repeat.
+- A quiz question needs five choices, and a personality without a capital needs a `color`.
+- A room behind a locked room is locked too, and no first-day task may need a locked one. Check each
+  day's givers against the whole path to them.
+- A character's starting adjustments may already meet a Monday goal. Keep Monday's goals above them.
+
+**What takes long** is the text. A week of three scenarios is over a hundred tasks, their mails and
+dozens of quiz questions. Settle the people and the facts the quizzes ask about before writing days.
+
+### Each world
+
+- **Two Names on the Door:** a day table and a builder keep many files consistent.
+- **The Millwheel Bakery:** round walls work when rooms are polygons and walls follow their edges.
+  A small round landing has no side long enough for a door.
+- **The Little Museum:** a small building cannot reach medium's idle time by walking.
+- **Capeside Support:** a lift makes walks short, so meetings carry the idle time.
+- **Bitmap Basement:** walking across two floors costs meetings; shorten the longest routes first.
+- **The Harbor Gazette:** ordered tasks and games at objects both moved idle time more than expected.
+- **Skyport Nine:** a large building makes morning meetings impossible, so start them at 11:00 or
+  later.

@@ -1,16 +1,16 @@
 # Rendering styles
 
 The **Style** setting (Settings > Display) chooses how the world and the play screen look. It can be
-changed in the middle of a run. This is the design as built (SCR-1840 to 1844, 1890 and 1891, 2026-12-26). The
+changed in the middle of a run. A world may name its own default. This is the design as built (SCR-1840 to 1844, 1890 and 1891, 2026-12-26). The
 behavior is specified in [07 §10](../spec/07-world-rendering-camera.md).
 
 ## Decisions
 
 | Question                | Decision (human, 2026-12-26)                                                  |
 | ----------------------- | ----------------------------------------------------------------------------- |
-| Default style           | Lifelike, which replaced the first look, Toybox (removed 2026-12-26)          |
-| Who picks the style     | The player, in Settings, at any time                                          |
-| What world files know   | Nothing: no style field, and Create from AI is not told about styles          |
+| Default style           | The world's `style`, else Lifelike (SCR-1950)                                 |
+| Who picks the style     | The player, in Settings, at any time; a pick wins over every world's          |
+| What world files know   | Only their default: the optional `style` field of the `.world`                |
 | Objects                 | One shared model per object, restyled by code. No per-style files in worlds   |
 | What a style may change | Looks only: never words, meanings, floor plan, speeds, timers or scores       |
 | World colors            | A style may soften, gray or darken them. It does not swap one hue for another |
@@ -67,16 +67,16 @@ floors only draw what is near the view.
 
 ## Motion, effects and portraits
 
-| Style      | Walk                                       | In the air                        | Portrait                        |
-| ---------- | ------------------------------------------ | --------------------------------- | ------------------------------- |
-| Lifelike   | Short swings with bending knees and elbows | Dust motes                        | Small head, soft shade, no line |
-| Comic      | Big bouncy swings with squash              | Dust puffs                        | Thick ink, hard shade, dots     |
-| Pixel      | Two hops in four frames                    | Square dust                       | The sprite's head and shoulders |
-| Storybook  | A floating glide                           | Sparks around and behind; flicker | Pointed hat and robe            |
-| Sketch     | Redrawn eight times a second               | Scribbled loops                   | Pencil, hatching, a second line |
-| Noir       | Long slow strides, head down               | Falling dust and smoke            | Fedora, blind light, red tie    |
-| Papercraft | The card rocks from corner to corner       | Falling scraps                    | Cut paper sheets                |
-| Cyber      | A leaning skate                            | Rising bits and a neon trail      | Neon rim and visor              |
+| Style      | Walk                                       | In the air                        | Portrait                          |
+| ---------- | ------------------------------------------ | --------------------------------- | --------------------------------- |
+| Lifelike   | Short swings with bending knees and elbows | Dust motes                        | Large head, soft light, fine line |
+| Comic      | Big bouncy swings with squash              | Dust puffs                        | Thick ink, hard shade, dots       |
+| Pixel      | Two hops in four frames                    | Square dust                       | The sprite's head and shoulders   |
+| Storybook  | A floating glide                           | Sparks around and behind; flicker | Pointed hat and robe              |
+| Sketch     | Redrawn eight times a second               | Scribbled loops                   | Pencil, hatching, a second line   |
+| Noir       | Long slow strides, head down               | Falling dust and smoke            | Fedora, blind light, red tie      |
+| Papercraft | The card rocks from corner to corner       | Falling scraps                    | Cut paper sheets                  |
+| Cyber      | A leaning skate                            | Rising bits and a neon trail      | Neon rim and visor                |
 
 The walk is `gait.ts` (the same walk phase, played differently; nobody moves faster), particles are
 a fixed pool of 48 sprites in `effects.ts`, and portraits are `game/StyledPortrait.tsx`. Particles
@@ -89,5 +89,5 @@ are off on Low; they and the lantern flicker are off when the device asks for re
 
 ## Not measured
 
-No phone or desktop GPU was timed. Software rendering put Lifelike on Medium about level with
-Toybox. A floor with hundreds of rooms has not been timed.
+No phone or desktop GPU was timed. Software rendering put Lifelike on Medium about level with the
+plain look it replaced. A floor with hundreds of rooms has not been timed.

@@ -1,0 +1,1178 @@
+{
+ "format": "9to5-schedule-bank",
+ "version": 1,
+ "simplename": "Events",
+ "id": "capeside-schedule-bank",
+ "emails": [
+  {
+   "id": "mail-g-tickets",
+   "sender": "Marigold",
+   "subject": "Welcome! Also, tickets",
+   "body": "Welcome to Capeside, love. The tickets have piled up since Friday. Sort the urgent ones first, and come and say hello when you can."
+  },
+  {
+   "id": "mail-g-jam",
+   "sender": "Captain Meridian",
+   "subject": "My cape is in the printer",
+   "body": "I was photocopying my cape. Do not ask. It is stuck and I have a fitting. Unjam it, support, with dignity."
+  },
+  {
+   "id": "mail-g-toolbox",
+   "sender": "Dr. Fizz",
+   "subject": "My toolbox",
+   "body": "I have tipped out my toolbox. Some of it is urgent. Some of it is a sandwich."
+  },
+  {
+   "id": "mail-g-fanmail",
+   "sender": "Marigold",
+   "subject": "The post is here",
+   "body": "The fan mail is in the post nook and it is heavier than me. Would you bring it to the desk?"
+  },
+  {
+   "id": "mail-g-radios",
+   "sender": "Stone",
+   "subject": "Radios",
+   "body": "The radios in the radio hut have been charging since Sunday. Take them to the desk. Carry them upright."
+  },
+  {
+   "id": "mail-g-bulb",
+   "sender": "The Gust",
+   "subject": "Bulb",
+   "body": "Tool store. Bulb. Roof. You know the rest."
+  },
+  {
+   "id": "mail-g-welcome",
+   "sender": "Marigold",
+   "subject": "Welcome tea, 14:00",
+   "body": "Lounge, two o'clock. Everyone wants a look at you. There will be tea."
+  },
+  {
+   "id": "mail-g-wrench",
+   "sender": "Dr. Fizz",
+   "subject": "My wrench is tiny now",
+   "body": "The shrink ray caught my wrench. It fell behind a shelf in the parts maze. Bring it to me and bring a magnifying glass."
+  },
+  {
+   "id": "mail-g-rota",
+   "sender": "Captain Meridian",
+   "subject": "The rota",
+   "body": "Arrange the patrols so that I am free to rehearse. Others may also be considered."
+  },
+  {
+   "id": "mail-g-bricks",
+   "sender": "Nan Ledger",
+   "subject": "How many bricks",
+   "body": "The wall in the lounge is missing a piece. Count the bricks so I can price it. Guessing is not a method."
+  },
+  {
+   "id": "mail-g-keysbrief",
+   "sender": "Stone",
+   "subject": "Key briefing, 13:30",
+   "body": "Call desk. Keys will be discussed, and counted."
+  },
+  {
+   "id": "mail-g-dye",
+   "sender": "Dr. Fizz",
+   "subject": "Dye",
+   "body": "The sprayer is empty and I have a theory. The dye tank is in the fuel cupboard in the vehicle bay. Do not shake it."
+  },
+  {
+   "id": "mail-g-audit",
+   "sender": "Stone",
+   "subject": "Badge audit",
+   "body": "A badge says GUTS where it should say GUST. There may be others. Check them."
+  },
+  {
+   "id": "mail-g-knot",
+   "sender": "Tuck",
+   "subject": "The knot part",
+   "body": "There is a KNOT on the exam and I keep tying myself to a chair. Practise with me?"
+  },
+  {
+   "id": "mail-g-aim",
+   "sender": "The Gust",
+   "subject": "Aim",
+   "body": "Lamp points at a bakery. Fix the wiring. The baker is waving."
+  },
+  {
+   "id": "mail-g-parade",
+   "sender": "Captain Meridian",
+   "subject": "Parade planning, 11:00",
+   "body": "Lounge, eleven o'clock. I will outline the route. I will outline it standing up."
+  },
+  {
+   "id": "mail-g-reassure",
+   "sender": "Marigold",
+   "subject": "He's not posing",
+   "body": "The Captain is sitting in the dark lounge and he is not even posing. Something is wrong. Will you look in on him?"
+  },
+  {
+   "id": "mail-g-blackjam",
+   "sender": "Nan Ledger",
+   "subject": "Printer",
+   "body": "It jammed with my invoice inside. Candles are not to go near it."
+  },
+  {
+   "id": "mail-g-receipt",
+   "sender": "Nan Ledger",
+   "subject": "The receipt",
+   "body": "Somebody filed the wall receipt in the call desk cabinet, not with me. Please correct that."
+  },
+  {
+   "id": "mail-g-stitch",
+   "sender": "Mothwing",
+   "subject": "A few holes",
+   "body": "Moths, dear. The irony is not lost. Could you stitch it for me?"
+  },
+  {
+   "id": "mail-g-chairs",
+   "sender": "Marigold",
+   "subject": "Chairs!",
+   "body": "The school needs somewhere to sit. The folding chairs are somewhere in the parts maze. Bring some to me?"
+  },
+  {
+   "id": "mail-g-blackout",
+   "sender": "Marigold",
+   "subject": "Blackout huddle, 11:00",
+   "body": "Lounge. Bring a torch. The Captain is not himself."
+  },
+  {
+   "id": "mail-g-lastcape",
+   "sender": "Captain Meridian",
+   "subject": "The parade cape",
+   "body": "The parade cape has entered the printer. It was an accident both times."
+  },
+  {
+   "id": "mail-g-signal",
+   "sender": "The Gust",
+   "subject": "Signal",
+   "body": "When the lamp lights, we go. Do not make me wait."
+  },
+  {
+   "id": "mail-g-confetti",
+   "sender": "Marigold",
+   "subject": "Confetti sums",
+   "body": "I ordered confetti twice, love. Make the numbers look calm before Nan looks."
+  },
+  {
+   "id": "mail-g-wave",
+   "sender": "Mothwing",
+   "subject": "A wave",
+   "body": "Come and wave at an old lady, so I know how it is done now."
+  },
+  {
+   "id": "mail-g-recommend",
+   "sender": "Tuck",
+   "subject": "Will you say something?",
+   "body": "If the Captain asks, say I am very brave and also good with vans."
+  },
+  {
+   "id": "mail-g-argue",
+   "sender": "Captain Meridian",
+   "subject": "That invoice",
+   "body": "Nan has billed me for a wall. I was defending the wall. Please reason with her."
+  },
+  {
+   "id": "mail-g-story",
+   "sender": "Marigold",
+   "subject": "Mothwing's story",
+   "body": "Mothwing only tells the first parade story to someone who sits down. Be that someone."
+  },
+  {
+   "id": "mail-g-noon",
+   "sender": "Stone",
+   "subject": "Noon test",
+   "body": "The lamp test is logged for noon. Inform The Gust. In person."
+  },
+  {
+   "id": "mail-g-greet",
+   "sender": "Marigold",
+   "subject": "They're here!",
+   "body": "Thirty small people and one teacher. Come to the desk and say hello with me."
+  },
+  {
+   "id": "mail-g-gonogo",
+   "sender": "Nan Ledger",
+   "subject": "Go or no go, 10:00",
+   "body": "Call desk, ten sharp. We decide who leads and what it costs."
+  },
+  {
+   "id": "mail-s-mail",
+   "sender": "Stone",
+   "subject": "Clearance mail",
+   "body": "The mail has piled up and the reporter arrives at ten. Sort it. Anything with a real name is urgent."
+  },
+  {
+   "id": "mail-s-album",
+   "sender": "Marigold",
+   "subject": "The album!",
+   "body": "The photo album with everyone UNMASKED is out in the memorial hall. Please take it to Stone before someone reads it."
+  },
+  {
+   "id": "mail-s-roster",
+   "sender": "Nan Ledger",
+   "subject": "The roster",
+   "body": "The roster lists everyone's surname. Redact it, and do not introduce new typos while you are at it."
+  },
+  {
+   "id": "mail-s-stories",
+   "sender": "Marigold",
+   "subject": "Stories straight",
+   "body": "Everyone needs one story for their weekends. Start with The Gust, who talks too fast to lie well."
+  },
+  {
+   "id": "mail-s-invoices",
+   "sender": "Nan Ledger",
+   "subject": "Invoices",
+   "body": "Booth two holds every invoice with a home address on it. Bring them to me before they are read aloud."
+  },
+  {
+   "id": "mail-s-courier-mon",
+   "sender": "Marigold",
+   "subject": "Before five: signed visitor form",
+   "body": "The visitor's form went astray in the parts maze, love. I must have it before five, or the pass lapses."
+  },
+  {
+   "id": "mail-s-records",
+   "sender": "Nan Ledger",
+   "subject": "Records briefing, 13:00",
+   "body": "Call desk. Every document is now a secret. Attend."
+  },
+  {
+   "id": "mail-s-blur",
+   "sender": "Stone",
+   "subject": "The camera",
+   "body": "The reporter has seen our door camera. Rewire it so that faces come out blurred."
+  },
+  {
+   "id": "mail-s-build",
+   "sender": "Dr. Fizz",
+   "subject": "Decoy",
+   "body": "I will build a fake hero. It will be beautiful and empty. Bring me the parts from the maze."
+  },
+  {
+   "id": "mail-s-camera",
+   "sender": "Stone",
+   "subject": "A lookout",
+   "body": "One more camera, on the rooftop door. For our eyes only."
+  },
+  {
+   "id": "mail-s-courier-tue",
+   "sender": "Marigold",
+   "subject": "Before five: spare mask",
+   "body": "A spare mask is by the radio up top. Bring it down to me, the cleaners come at five."
+  },
+  {
+   "id": "mail-s-cover",
+   "sender": "Stone",
+   "subject": "Cover briefing, 13:00",
+   "body": "Lounge. Bring your story. Do not bring your name."
+  },
+  {
+   "id": "mail-s-plaque",
+   "sender": "Mothwing",
+   "subject": "The plaque",
+   "body": "The hall plaque names my old street. Write a new one, and spell it properly."
+  },
+  {
+   "id": "mail-s-shred",
+   "sender": "Nan Ledger",
+   "subject": "Shred day",
+   "body": "Old timesheets, real names. You know where the shredder is. So, soon, will they."
+  },
+  {
+   "id": "mail-s-agree",
+   "sender": "Marigold",
+   "subject": "Clashing stories",
+   "body": "Two of them were at the same pottery class. It was not the same class. Make it fit."
+  },
+  {
+   "id": "mail-s-diary-find",
+   "sender": "Mothwing",
+   "subject": "My diary",
+   "body": "I hid a diary in a cape pocket in 1971. Do fetch it before the reporter does."
+  },
+  {
+   "id": "mail-s-rows",
+   "sender": "Nan Ledger",
+   "subject": "Rows",
+   "body": "The ledger rows are named after people. Number them, and check they still add up."
+  },
+  {
+   "id": "mail-s-courier-wed",
+   "sender": "The Gust",
+   "subject": "Before five: photo proof sheet",
+   "body": "Proof sheet in the fuel cupboard. Faces on it. Get it to me before five."
+  },
+  {
+   "id": "mail-s-nearmiss",
+   "sender": "Dr. Fizz",
+   "subject": "Near miss review, 11:00",
+   "body": "Lounge. Nothing happened, very nearly. We will discuss it."
+  },
+  {
+   "id": "mail-s-printer",
+   "sender": "Captain Meridian",
+   "subject": "A page is loose",
+   "body": "Someone printed our roster and half of it is inside the printer. Extract it, support."
+  },
+  {
+   "id": "mail-s-page",
+   "sender": "The Gust",
+   "subject": "Page on roof",
+   "body": "Paper by the radio. Flapping. Names on it. Yours now."
+  },
+  {
+   "id": "mail-s-voice",
+   "sender": "Dr. Fizz",
+   "subject": "A voice",
+   "body": "The decoy needs a voice. Deep, confident and saying nothing. Wire it."
+  },
+  {
+   "id": "mail-s-closed",
+   "sender": "Stone",
+   "subject": "The diary",
+   "body": "Mothwing worries somebody will read it. Go and give your word."
+  },
+  {
+   "id": "mail-s-hours",
+   "sender": "Stone",
+   "subject": "Shifts",
+   "body": "The roof must be watched every hour. Fit the shifts. No gaps, no overlaps."
+  },
+  {
+   "id": "mail-s-errand",
+   "sender": "Tuck",
+   "subject": "My parcel!",
+   "body": "It has my REAL name on it. In big letters. Please get it from the post nook!"
+  },
+  {
+   "id": "mail-s-courier-thu",
+   "sender": "Nan Ledger",
+   "subject": "Before five: fax for the courant",
+   "body": "The draft fax is lost in the parts maze. The paper goes to press at five."
+  },
+  {
+   "id": "mail-s-damage",
+   "sender": "Captain Meridian",
+   "subject": "Damage control, 11:00",
+   "body": "Call desk. Something has leaked, and for once it is not the sprayer."
+  },
+  {
+   "id": "mail-s-redact",
+   "sender": "Stone",
+   "subject": "Press pack",
+   "body": "Read the press pack once more. A single surname is a disaster."
+  },
+  {
+   "id": "mail-s-swap",
+   "sender": "Nan Ledger",
+   "subject": "Folders",
+   "body": "The dull folder is in booth two. Bring it, and I shall leave it lying about."
+  },
+  {
+   "id": "mail-s-exits",
+   "sender": "Captain Meridian",
+   "subject": "Exits",
+   "body": "Arrange our departures so that no hero shares a doorway with the press."
+  },
+  {
+   "id": "mail-s-cape",
+   "sender": "Captain Meridian",
+   "subject": "Cape, printer",
+   "body": "Not a word. Just free it before the press walks past."
+  },
+  {
+   "id": "mail-s-deliver",
+   "sender": "Marigold",
+   "subject": "Alibi cards",
+   "body": "I have typed everyone's story on a card. They are in the post nook. The Gust hands them out."
+  },
+  {
+   "id": "mail-s-walk",
+   "sender": "The Gust",
+   "subject": "Now",
+   "body": "Reporter on the stairs. Tell Fizz. Go."
+  },
+  {
+   "id": "mail-s-lock",
+   "sender": "Mothwing",
+   "subject": "Lock it",
+   "body": "Put it in the vault, dear, and choose a code I can manage."
+  },
+  {
+   "id": "mail-s-file",
+   "sender": "Nan Ledger",
+   "subject": "Filing",
+   "body": "Under M for miscellaneous. Nobody has ever opened M."
+  },
+  {
+   "id": "mail-s-report",
+   "sender": "The Gust",
+   "subject": "Lookout",
+   "body": "All clear from the roof. Tell Stone. I am busy."
+  },
+  {
+   "id": "mail-s-secret",
+   "sender": "Marigold",
+   "subject": "Tuck",
+   "body": "Tuck is practising a confession in the mirror. Please go."
+  },
+  {
+   "id": "mail-s-courier-fri",
+   "sender": "Nan Ledger",
+   "subject": "Before five: photo left upstairs",
+   "body": "There is one photo left in the pigeon loft, and the van collects the bins at five."
+  },
+  {
+   "id": "mail-s-sweep",
+   "sender": "Stone",
+   "subject": "Final sweep, 11:00",
+   "body": "Call desk. One day left. We check everything."
+  },
+  {
+   "id": "mail-v-tickets",
+   "sender": "Marigold",
+   "subject": "Teach Robin",
+   "body": "Robin is at booth one and keen. Sort the morning tickets together so they learn how we do it."
+  },
+  {
+   "id": "mail-v-toaster",
+   "sender": "Dr. Fizz",
+   "subject": "Toast",
+   "body": "The toaster ray went off by itself. The toast is in the printer. I have not ruled out anything."
+  },
+  {
+   "id": "mail-v-seats",
+   "sender": "Marigold",
+   "subject": "Seating",
+   "body": "Match each face to a seat so you can steer Robin past the grumpy ones."
+  },
+  {
+   "id": "mail-v-welcome-plan",
+   "sender": "Marigold",
+   "subject": "A proper welcome",
+   "body": "Ask Tuck to help welcome Robin. Tuck is the newest of us, so Tuck remembers."
+  },
+  {
+   "id": "mail-v-shelves",
+   "sender": "Nan Ledger",
+   "subject": "Shelf audit",
+   "body": "Count the parts in the maze. Then count them again. The two numbers should match."
+  },
+  {
+   "id": "mail-v-courier-mon",
+   "sender": "Nan Ledger",
+   "subject": "Before five: signed hiring form",
+   "body": "Robin's hiring form went up to the pigeon loft with the post. Payroll closes at five."
+  },
+  {
+   "id": "mail-v-onboard",
+   "sender": "Nan Ledger",
+   "subject": "Onboarding, 13:00",
+   "body": "Lounge. We have an intern. There are forms."
+  },
+  {
+   "id": "mail-v-hear",
+   "sender": "Captain Meridian",
+   "subject": "Stone is upset",
+   "body": "Stone has a theory and it has an appendix. Listen to it, support. I cannot."
+  },
+  {
+   "id": "mail-v-log",
+   "sender": "Stone",
+   "subject": "The log",
+   "body": "The radio log records every signal. Bring it to me from the roof."
+  },
+  {
+   "id": "mail-v-pattern",
+   "sender": "Dr. Fizz",
+   "subject": "A pattern",
+   "body": "The misfires have a shape. Put them in a grid with me, on paper."
+  },
+  {
+   "id": "mail-v-course",
+   "sender": "Tuck",
+   "subject": "Training!",
+   "body": "Robin and I want to train together. Can you fit it in? Not during cake."
+  },
+  {
+   "id": "mail-v-courier-tue",
+   "sender": "Tuck",
+   "subject": "Before five: spare fuse",
+   "body": "The van needs the fuse from the cooling room before the garage shuts its power at five."
+  },
+  {
+   "id": "mail-v-concerns",
+   "sender": "Stone",
+   "subject": "Security concerns, 11:00",
+   "body": "Call desk. I have concerns. I have numbered them."
+  },
+  {
+   "id": "mail-v-locker",
+   "sender": "Stone",
+   "subject": "Locker",
+   "body": "Robin says to open the locker. The code is lost. Work it out."
+  },
+  {
+   "id": "mail-v-findcake",
+   "sender": "Marigold",
+   "subject": "Emergency cake",
+   "body": "Robin is crying in booth one. There is a lemon cake in the kitchenette. Go."
+  },
+  {
+   "id": "mail-v-spares",
+   "sender": "Nan Ledger",
+   "subject": "Orders",
+   "body": "The orders are in no order. Sort them so that I can pay the ones that matter."
+  },
+  {
+   "id": "mail-v-binoculars",
+   "sender": "The Gust",
+   "subject": "Binoculars",
+   "body": "Bay rack. Binoculars. Roof. I am watching tonight."
+  },
+  {
+   "id": "mail-v-courier-wed",
+   "sender": "Stone",
+   "subject": "Before five: robin's bus ticket",
+   "body": "Robin's late bus ticket was left in the radio hut and proves where they were. I file at five."
+  },
+  {
+   "id": "mail-v-night",
+   "sender": "Stone",
+   "subject": "Night report, 11:00",
+   "body": "Call desk. It has happened again. I have a longer list."
+  },
+  {
+   "id": "mail-v-times",
+   "sender": "Stone",
+   "subject": "Times",
+   "body": "Set the badge times beside the misfires. If they never meet, I shall say so aloud."
+  },
+  {
+   "id": "mail-v-remote",
+   "sender": "Dr. Fizz",
+   "subject": "Found it",
+   "body": "I hear beeping from the cooling room. That is my remote. It runs the self-tuning. Oh dear."
+  },
+  {
+   "id": "mail-v-note",
+   "sender": "Marigold",
+   "subject": "A nasty note",
+   "body": "Someone left a note signed Robin. Robin spells better than this. Check it."
+  },
+  {
+   "id": "mail-v-patch",
+   "sender": "Captain Meridian",
+   "subject": "Again",
+   "body": "I was copying the patch for insurance. Free my cape."
+  },
+  {
+   "id": "mail-v-timer",
+   "sender": "Dr. Fizz",
+   "subject": "The timer",
+   "body": "Catch the self-tuning as it starts and we have proof. One press."
+  },
+  {
+   "id": "mail-v-call",
+   "sender": "Marigold",
+   "subject": "A phone call",
+   "body": "Mothwing means to ring Gloom. Please sit nearby, with biscuits."
+  },
+  {
+   "id": "mail-v-run",
+   "sender": "Tuck",
+   "subject": "Course time",
+   "body": "We are running the course! Press the buzzer when we cross. Precisely!"
+  },
+  {
+   "id": "mail-v-lights",
+   "sender": "The Gust",
+   "subject": "Flashes",
+   "body": "I drew every flash. Match them. I am not doing it."
+  },
+  {
+   "id": "mail-v-courier-thu",
+   "sender": "Nan Ledger",
+   "subject": "Before five: a photograph for the hearing",
+   "body": "There is a photograph in the parts maze that the hearing needs, and I lock the hearing file at five."
+  },
+  {
+   "id": "mail-v-hearing",
+   "sender": "Captain Meridian",
+   "subject": "The hearing, 13:00",
+   "body": "Lounge. We decide about Robin. You speak first, support."
+  },
+  {
+   "id": "mail-v-parade",
+   "sender": "Dr. Fizz",
+   "subject": "Float lights",
+   "body": "Robin and I are wiring the float. Come and check us. Mostly me."
+  },
+  {
+   "id": "mail-v-photo",
+   "sender": "Marigold",
+   "subject": "Photo",
+   "body": "A new team photo! Label it for the wall. All of us, and Robin."
+  },
+  {
+   "id": "mail-v-signatures",
+   "sender": "Marigold",
+   "subject": "The card",
+   "body": "Everyone sent their signature separately, somehow. Sort them into the card."
+  },
+  {
+   "id": "mail-v-own",
+   "sender": "Captain Meridian",
+   "subject": "An apology",
+   "body": "Fizz has written an apology with footnotes. Help make it a sentence."
+  },
+  {
+   "id": "mail-v-hat",
+   "sender": "Mothwing",
+   "subject": "A hat",
+   "body": "I took Gloom's hat in 1971. It seems a good week to give it back."
+  },
+  {
+   "id": "mail-v-stock",
+   "sender": "Nan Ledger",
+   "subject": "Stock",
+   "body": "The new spares are labelled, by Robin, in the maze. Bring them to me."
+  },
+  {
+   "id": "mail-v-debrief",
+   "sender": "Stone",
+   "subject": "Debrief",
+   "body": "Tuck will not stop talking about the course. Please be the one who hears it."
+  },
+  {
+   "id": "mail-v-gustreport",
+   "sender": "Stone",
+   "subject": "Stand down",
+   "body": "The night watch may stand down. Tell The Gust, who has not moved."
+  },
+  {
+   "id": "mail-v-courier-fri",
+   "sender": "Marigold",
+   "subject": "Before five: parade permit",
+   "body": "The permit flew up to the pigeon loft. The town hall closes at five and so does my patience."
+  },
+  {
+   "id": "mail-v-team",
+   "sender": "Mothwing",
+   "subject": "Team breakfast, late",
+   "body": "Lounge, eleven. Breakfast, because nobody made it at nine."
+  }
+ ],
+ "meetings": [
+  {
+   "id": "g-welcome",
+   "title": "Welcome Tea",
+   "dialogue": [
+    {
+     "speaker": "Marigold",
+     "text": "Sit, love. Tea first. The tickets will still be there."
+    },
+    {
+     "speaker": "Captain Meridian",
+     "text": "The parade is Friday. I have been ready since June."
+    },
+    {
+     "speaker": "Dr. Fizz",
+     "text": "Rule one in my lab: if it hums, do not hum back."
+    },
+    {
+     "speaker": "Stone",
+     "text": "Badges are worn on the left."
+    }
+   ],
+   "taskIds": [
+    "g-welcome-quiz"
+   ],
+   "promptIds": [
+    "g-welcome-opinion"
+   ],
+   "briefing": {
+    "g-welcome-quiz": "A short check of what was said.",
+    "g-welcome-opinion": "Then your view."
+   }
+  },
+  {
+   "id": "g-keysbrief",
+   "title": "Key Briefing",
+   "dialogue": [
+    {
+     "speaker": "Stone",
+     "text": "The vault is open from today. Open does not mean careless."
+    },
+    {
+     "speaker": "Nan Ledger",
+     "text": "Every opening is logged, and every log is priced."
+    },
+    {
+     "speaker": "Tuck",
+     "text": "Can I have a key? A small one?"
+    },
+    {
+     "speaker": "Stone",
+     "text": "You may have a key ring. Empty."
+    }
+   ],
+   "taskIds": [
+    "g-keysbrief-quiz"
+   ],
+   "promptIds": [
+    "g-keysbrief-opinion"
+   ],
+   "briefing": {
+    "g-keysbrief-quiz": "A short check of what was said.",
+    "g-keysbrief-opinion": "Then your view."
+   }
+  },
+  {
+   "id": "g-parade",
+   "title": "Parade Planning",
+   "dialogue": [
+    {
+     "speaker": "Captain Meridian",
+     "text": "Friends. The parade starts at the bakery and ends at the fountain."
+    },
+    {
+     "speaker": "The Gust",
+     "text": "Can it start and end at the same moment?"
+    },
+    {
+     "speaker": "Marigold",
+     "text": "The school joins at the library corner. There will be cake."
+    },
+    {
+     "speaker": "Stone",
+     "text": "Everyone wears a badge. Even the float."
+    },
+    {
+     "speaker": "Nan Ledger",
+     "text": "The confetti budget is two bags. Not three."
+    }
+   ],
+   "taskIds": [
+    "g-parade-quiz"
+   ],
+   "promptIds": [
+    "g-parade-opinion"
+   ],
+   "briefing": {
+    "g-parade-quiz": "Let us see who was listening.",
+    "g-parade-opinion": "And now your professional opinion."
+   }
+  },
+  {
+   "id": "g-blackout",
+   "title": "Blackout Huddle",
+   "dialogue": [
+    {
+     "speaker": "Marigold",
+     "text": "No lights, but I have candles from seven birthdays."
+    },
+    {
+     "speaker": "Dr. Fizz",
+     "text": "The fault is one loose lead. Somewhere in two kilometres of lead."
+    },
+    {
+     "speaker": "The Gust",
+     "text": "I looked everywhere. Twice. Fast."
+    },
+    {
+     "speaker": "Nan Ledger",
+     "text": "Candles are a fire cost."
+    }
+   ],
+   "taskIds": [
+    "g-blackout-quiz"
+   ],
+   "promptIds": [
+    "g-blackout-opinion"
+   ],
+   "briefing": {
+    "g-blackout-quiz": "A short check of what was said.",
+    "g-blackout-opinion": "Then your view."
+   }
+  },
+  {
+   "id": "g-gonogo",
+   "title": "Go or No Go",
+   "dialogue": [
+    {
+     "speaker": "Nan Ledger",
+     "text": "Item one: the insurance covers capes, not confetti."
+    },
+    {
+     "speaker": "Dr. Fizz",
+     "text": "The sprayer is loaded with purple. Only purple."
+    },
+    {
+     "speaker": "Stone",
+     "text": "The vault stays locked until the float is back."
+    },
+    {
+     "speaker": "Tuck",
+     "text": "I have practised my wave four hundred times."
+    },
+    {
+     "speaker": "Captain Meridian",
+     "text": "And if it rains, we pose wetter."
+    }
+   ],
+   "taskIds": [
+    "g-gonogo-quiz"
+   ],
+   "promptIds": [
+    "g-gonogo-opinion"
+   ],
+   "briefing": {
+    "g-gonogo-quiz": "Checklist first.",
+    "g-gonogo-opinion": "Then we go."
+   }
+  },
+  {
+   "id": "s-records",
+   "title": "Records Briefing",
+   "dialogue": [
+    {
+     "speaker": "Nan Ledger",
+     "text": "A record with a real name goes in the red folder."
+    },
+    {
+     "speaker": "Stone",
+     "text": "The red folder goes in the vault at five."
+    },
+    {
+     "speaker": "Marigold",
+     "text": "The reporter takes milk, no sugar. Be kind."
+    },
+    {
+     "speaker": "Tuck",
+     "text": "I have already forgotten my own surname."
+    }
+   ],
+   "taskIds": [
+    "s-records-quiz"
+   ],
+   "promptIds": [
+    "s-records-opinion"
+   ],
+   "briefing": {
+    "s-records-quiz": "A short check of what was said.",
+    "s-records-opinion": "Then your view."
+   }
+  },
+  {
+   "id": "s-cover",
+   "title": "Cover Briefing",
+   "dialogue": [
+    {
+     "speaker": "Stone",
+     "text": "The reporter may see the lounge, the desk and the roof. Not the vault."
+    },
+    {
+     "speaker": "Marigold",
+     "text": "If asked, we are a catering company."
+    },
+    {
+     "speaker": "Nan Ledger",
+     "text": "Our cover invoices say catering. Please do not order capes."
+    },
+    {
+     "speaker": "Tuck",
+     "text": "I am a dog walker. I have no dog."
+    },
+    {
+     "speaker": "The Gust",
+     "text": "I deliver things. Fast. Keep it short."
+    }
+   ],
+   "taskIds": [
+    "s-cover-quiz"
+   ],
+   "promptIds": [
+    "s-cover-opinion"
+   ],
+   "briefing": {
+    "s-cover-quiz": "A short check of the stories.",
+    "s-cover-opinion": "Then your honest view."
+   }
+  },
+  {
+   "id": "s-nearmiss",
+   "title": "Near Miss Review",
+   "dialogue": [
+    {
+     "speaker": "Dr. Fizz",
+     "text": "At nine the reporter opened the costume room by mistake."
+    },
+    {
+     "speaker": "Mothwing",
+     "text": "I said it was my sewing. They admired the stitching."
+    },
+    {
+     "speaker": "Stone",
+     "text": "The door now needs two turns of the handle."
+    },
+    {
+     "speaker": "The Gust",
+     "text": "I was out of costume in half a second."
+    }
+   ],
+   "taskIds": [
+    "s-nearmiss-quiz"
+   ],
+   "promptIds": [
+    "s-nearmiss-opinion"
+   ],
+   "briefing": {
+    "s-nearmiss-quiz": "A short check of what was said.",
+    "s-nearmiss-opinion": "Then your view."
+   }
+  },
+  {
+   "id": "s-damage",
+   "title": "Damage Control",
+   "dialogue": [
+    {
+     "speaker": "Captain Meridian",
+     "text": "The reporter has one page. It has six names, and mine is spelled well."
+    },
+    {
+     "speaker": "Nan Ledger",
+     "text": "Printed on Wednesday, at five past four."
+    },
+    {
+     "speaker": "Stone",
+     "text": "The reporter files on Friday at noon."
+    },
+    {
+     "speaker": "Tuck",
+     "text": "It was me. I was making a birthday list."
+    },
+    {
+     "speaker": "Marigold",
+     "text": "Nobody shout. There is lemon cake."
+    }
+   ],
+   "taskIds": [
+    "s-damage-quiz"
+   ],
+   "promptIds": [
+    "s-damage-opinion"
+   ],
+   "briefing": {
+    "s-damage-quiz": "First the facts.",
+    "s-damage-opinion": "Now decide with us."
+   }
+  },
+  {
+   "id": "s-sweep",
+   "title": "Final Sweep",
+   "dialogue": [
+    {
+     "speaker": "Stone",
+     "text": "The pass expires at noon. The article closes at noon."
+    },
+    {
+     "speaker": "Nan Ledger",
+     "text": "No invoice leaves a drawer today."
+    },
+    {
+     "speaker": "Marigold",
+     "text": "Goodbye cake is carrot."
+    },
+    {
+     "speaker": "Captain Meridian",
+     "text": "I shall wear a jumper. It is the hardest thing I have done."
+    }
+   ],
+   "taskIds": [
+    "s-sweep-quiz"
+   ],
+   "promptIds": [
+    "s-sweep-opinion"
+   ],
+   "briefing": {
+    "s-sweep-quiz": "A short check of what was said.",
+    "s-sweep-opinion": "Then your view."
+   }
+  },
+  {
+   "id": "v-onboard",
+   "title": "Onboarding",
+   "dialogue": [
+    {
+     "speaker": "Nan Ledger",
+     "text": "The intern is on a trial wage and a trial mug."
+    },
+    {
+     "speaker": "Stone",
+     "text": "No vault for a month."
+    },
+    {
+     "speaker": "Marigold",
+     "text": "Their name is Robin and they like lemon."
+    },
+    {
+     "speaker": "Captain Meridian",
+     "text": "Everyone deserves a second cape."
+    }
+   ],
+   "taskIds": [
+    "v-onboard-quiz"
+   ],
+   "promptIds": [
+    "v-onboard-opinion"
+   ],
+   "briefing": {
+    "v-onboard-quiz": "A short check of what was said.",
+    "v-onboard-opinion": "Then your view."
+   }
+  },
+  {
+   "id": "v-concerns",
+   "title": "Security Concerns",
+   "dialogue": [
+    {
+     "speaker": "Stone",
+     "text": "One: the toaster fired at midnight. Two: the lamp did too."
+    },
+    {
+     "speaker": "Dr. Fizz",
+     "text": "Three: a remote is missing from my bench."
+    },
+    {
+     "speaker": "Nan Ledger",
+     "text": "Four: nobody has paid for the toast."
+    },
+    {
+     "speaker": "Marigold",
+     "text": "Robin goes home at five. They were not here at midnight."
+    },
+    {
+     "speaker": "Captain Meridian",
+     "text": "Then we wait for proof. Posing bravely."
+    }
+   ],
+   "taskIds": [
+    "v-concerns-quiz"
+   ],
+   "promptIds": [
+    "v-concerns-opinion"
+   ],
+   "briefing": {
+    "v-concerns-quiz": "Facts first.",
+    "v-concerns-opinion": "Then your judgment."
+   }
+  },
+  {
+   "id": "v-night",
+   "title": "Night Report",
+   "dialogue": [
+    {
+     "speaker": "Stone",
+     "text": "Last night: the van horn, then every breaker."
+    },
+    {
+     "speaker": "Dr. Fizz",
+     "text": "My bench log stops at one minute to midnight."
+    },
+    {
+     "speaker": "Tuck",
+     "text": "Robin was on the last bus. I waved."
+    },
+    {
+     "speaker": "The Gust",
+     "text": "I saw a light in the cooling room. Blue."
+    }
+   ],
+   "taskIds": [
+    "v-night-quiz"
+   ],
+   "promptIds": [
+    "v-night-opinion"
+   ],
+   "briefing": {
+    "v-night-quiz": "A short check of what was said.",
+    "v-night-opinion": "Then your view."
+   }
+  },
+  {
+   "id": "v-hearing",
+   "title": "The Hearing",
+   "dialogue": [
+    {
+     "speaker": "Captain Meridian",
+     "text": "The tower will now be serious."
+    },
+    {
+     "speaker": "Stone",
+     "text": "Robin's badge never crossed a misfire. I checked twice."
+    },
+    {
+     "speaker": "Dr. Fizz",
+     "text": "It was my self-tuning. It ran every midnight. I am very sorry."
+    },
+    {
+     "speaker": "Nan Ledger",
+     "text": "The toast is being charged to the lab."
+    },
+    {
+     "speaker": "Mothwing",
+     "text": "Gloom says Robin only ever filed. Very neatly."
+    },
+    {
+     "speaker": "Captain Meridian",
+     "text": "Then speak, support. Should Robin stay?"
+    }
+   ],
+   "taskIds": [
+    "v-hearing-quiz"
+   ],
+   "promptIds": [
+    "v-hearing-opinion"
+   ],
+   "briefing": {
+    "v-hearing-quiz": "The evidence, once more.",
+    "v-hearing-opinion": "And now your word."
+   }
+  },
+  {
+   "id": "v-team",
+   "title": "Team Breakfast",
+   "dialogue": [
+    {
+     "speaker": "Mothwing",
+     "text": "In my day a new hand made the porridge."
+    },
+    {
+     "speaker": "Marigold",
+     "text": "Today the new hand gets the first plate."
+    },
+    {
+     "speaker": "Nan Ledger",
+     "text": "Plates are on the team fund, just this once."
+    },
+    {
+     "speaker": "Captain Meridian",
+     "text": "To Robin. Also, briefly, to me."
+    }
+   ],
+   "taskIds": [
+    "v-team-quiz"
+   ],
+   "promptIds": [
+    "v-team-opinion"
+   ],
+   "briefing": {
+    "v-team-quiz": "A short check of what was said.",
+    "v-team-opinion": "Then your view."
+   }
+  }
+ ]
+}

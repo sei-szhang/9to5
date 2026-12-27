@@ -1,0 +1,69 @@
+{
+  "format": "9to5-scenarios",
+  "version": 3,
+  "simplename": "Scenarios",
+  "id": "tutorial-objectives-scenarios",
+  "scenarios": [
+    {
+      "id": "nia",
+      "title": "New hire",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-office-west"
+      },
+      "character": "nia",
+      "intro": {
+        "role": "You are {player}.",
+        "goal": "Finish both goals. The Sudoku is a bonus."
+      },
+      "objectives": [
+        {
+          "day": "mon",
+          "goals": [
+            {
+              "kind": "task",
+              "taskId": "meet-devon"
+            },
+            {
+              "kind": "task",
+              "taskId": "planning-check"
+            }
+          ],
+          "bonus": [
+            {
+              "kind": "task",
+              "taskId": "sudoku-break",
+              "ep": 3
+            }
+          ],
+          "limits": [
+            {
+              "kind": "reputation-floor",
+              "min": 0
+            }
+          ],
+          "checkIn": {
+            "at": "14:00"
+          },
+          "goHome": {
+            "auto": true
+          }
+        }
+      ],
+      "carryOver": {
+        "percent": 50,
+        "max": 4
+      },
+      "difficulty": "easy",
+      "config": {
+        "access": "cfg/access.json",
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "sounds": "cfg/sounds.json"
+      }
+    }
+  ]
+}

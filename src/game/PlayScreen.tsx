@@ -1,3 +1,5 @@
+import { StationContext } from "./station-words";
+import { COMPUTER_WORDS } from "../workweek";
 import { type WorkWeekRun } from "../workweek";
 import { TeleportGate } from "./TeleportConfirm";
 import "./play.css";
@@ -25,7 +27,7 @@ import {
   usePickupNews,
   useViewRefs,
 } from "./play-screen/use-session";
-import { startState, useOverlayState, usePlayInput } from "./play-screen/overlays";
+import { startState, useOverlayState, usePlayInput, windowOpen } from "./play-screen/overlays";
 import { Dialogs, Picker, useApplySettings } from "./play-screen/settings";
 import { DayAndComputer, usePlayWorkWeek } from "./play-screen/computer";
 import { useRecap } from "./play-screen/recap";
@@ -47,7 +49,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   const sounds = useSounds(props.world, ww.run, props.volumes);
   usePickupNews(ww.run, sounds.player, props.onNotice);
   useHintNews(ww.run, events, hud);
-  const recap = useRecap(ww, session, o, events, props.progress);
+  const recap = useRecap(ww, session, o, events, props.progress, sounds.player);
   const greet = useGreeting(ww.run, sounds.player);
   const start = startState(o, !loading, hud);
   const assist = useAssistedSession(props, { canvas, minimap, session }, ww, start, recap, hud, {
@@ -61,7 +63,12 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
     <PlayContexts assist={assist} player={sounds.player} of={props} run={ww.run} style={uiStyle}>
       <canvas ref={canvas} class="play__view" aria-label={`3D view of ${props.spec.name}`} />
       {loading ? <LoadingScreen name={props.title ?? props.spec.name} loading={loading} /> : null}
-      <Corner hud={hud} minimap={minimap} session={session} />
+      <Corner
+        hud={hud}
+        minimap={minimap}
+        session={session}
+        covered={o.startOpen || windowOpen(o, recap, ww, hud)}
+      />
       <Hud hud={hud} autoPlaying={assist.active} session={session} />
       <PlayerHud hud={hud} world={props.world} ww={ww} o={o} session={session} />
       <Popups spec={props.spec} session={session.current} {...o} />
@@ -120,15 +127,17 @@ function PlayContexts(props: {
   const play: PlaySound = (sound, rate) => props.player?.ui(sound, rate);
   return (
     <AssistContext.Provider value={props.assist}>
-      <GameSound.Provider value={play}>
-        <TextSpeedContext.Provider value={props.of.textSpeed ?? "normal"}>
-          <PortraitStyle.Provider value={props.of.graphics.style}>
-            <div class="play" style={props.style}>
-              <TeleportGate run={props.run}>{props.children}</TeleportGate>
-            </div>
-          </PortraitStyle.Provider>
-        </TextSpeedContext.Provider>
-      </GameSound.Provider>
+      <StationContext.Provider value={props.run?.words ?? COMPUTER_WORDS}>
+        <GameSound.Provider value={play}>
+          <TextSpeedContext.Provider value={props.of.textSpeed ?? "normal"}>
+            <PortraitStyle.Provider value={props.of.graphics.style}>
+              <div class="play" style={props.style}>
+                <TeleportGate run={props.run}>{props.children}</TeleportGate>
+              </div>
+            </PortraitStyle.Provider>
+          </TextSpeedContext.Provider>
+        </GameSound.Provider>
+      </StationContext.Provider>
     </AssistContext.Provider>
   );
 }

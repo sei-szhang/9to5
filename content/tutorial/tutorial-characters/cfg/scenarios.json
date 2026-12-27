@@ -1,0 +1,94 @@
+{
+  "format": "9to5-scenarios",
+  "version": 3,
+  "simplename": "Scenarios",
+  "id": "tutorial-characters-scenarios",
+  "scenarios": [
+    {
+      "id": "nia",
+      "title": "New hire",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-office-west"
+      },
+      "character": "nia",
+      "intro": {
+        "role": "You are {player}.",
+        "goal": "Open your character sheet, then answer the question in your Inbox."
+      },
+      "start": {
+        "reputation": 25
+      },
+      "difficulty": "easy",
+      "config": {
+        "access": "cfg/access.json",
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "sounds": "cfg/sounds.json"
+      },
+      "objectives": [
+        {
+          "day": "mon",
+          "goals": [
+            {
+              "kind": "task",
+              "taskId": "planning-check"
+            }
+          ],
+          "goHome": {
+            "auto": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "vic",
+      "title": "Veteran",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-office-east"
+      },
+      "character": "vic",
+      "intro": {
+        "role": "You are {player}.",
+        "goal": "Open your character sheet, then answer the question in your Inbox."
+      },
+      "start": {
+        "reputation": 75,
+        "social": {
+          "skill": 40,
+          "vibe": -20,
+          "power": 35,
+          "rules": 15
+        }
+      },
+      "difficulty": "hard",
+      "config": {
+        "access": "cfg/access.json",
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "sounds": "cfg/sounds.json"
+      },
+      "objectives": [
+        {
+          "day": "mon",
+          "goals": [
+            {
+              "kind": "task",
+              "taskId": "planning-check"
+            }
+          ],
+          "goHome": {
+            "auto": true
+          }
+        }
+      ]
+    }
+  ]
+}

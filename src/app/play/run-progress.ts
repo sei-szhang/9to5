@@ -6,6 +6,7 @@ import {
   capEp,
   endingOn,
   fillEp,
+  addPlayed,
   markPlayed,
   recordBeaten,
   recordBonus,
@@ -53,6 +54,9 @@ export function runProgress(
   write((p) => markPlayed(p, new Date().toISOString()));
   return {
     found,
+    onPlayed: (ms) => {
+      write((p) => addPlayed(p, scenario, ms));
+    },
     ...(cap === undefined
       ? {}
       : {

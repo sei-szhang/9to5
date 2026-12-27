@@ -30,6 +30,10 @@ function linesToday(lines: readonly DialogueLine[], day: number): readonly Dialo
   return today.length > 0 ? today : lines.filter((l) => !l.days);
 }
 
+/** A work talk answer with Reputation at stake that did not pay off. */
+const backfired = (c: DialoguePrompt["choices"][number], won: boolean): boolean =>
+  !won && (c.reward.reputation !== 0 || c.penalty.reputation !== 0);
+
 /** Coworkers: what they offer, say and ask. */
 export abstract class RunPeople extends RunClock {
   /** Implemented in the items layer. */
@@ -310,12 +314,18 @@ export abstract class RunPeople extends RunClock {
     const before = this.reputation;
     this.changeReputation(raw);
     // A finished conversation earns its own EP and no PP (gameplay-design "Rewards").
-    this.earnings.push({ day: this.today().day, ep: conv.ep, pp: 0, source: `talk:${key}` });
+    const ep = this.earn({ day: this.today().day, ep: conv.ep, pp: 0, source: `talk:${key}` });
     const pool = this.files.dialogueBank.linePools.find((p) => p.id === conv.prompt.followUpPoolId);
     const line = this.lineOf(pool?.lines, `follow:${key}`);
     const who = this.files.peopleBank.people.find((p) => p.id === c.personId)?.name ?? c.id;
     for (const fn of this.talkListeners)
-      fn({ npcId: c.id, name: who, ep: conv.ep, reputation: this.reputation - before });
+      fn({
+        npcId: c.id,
+        name: who,
+        ep,
+        reputation: this.reputation - before,
+        backfired: backfired(choice, won),
+      });
     const ids = choice.reward.unlock ?? [];
     const unlocked = won ? this.access.unlock(ids, "talk") : undefined;
     this.changed();
@@ -375,8 +385,13 @@ export abstract class RunPeople extends RunClock {
     if (!c || this.met.has(c.personId)) return;
     this.met.add(c.personId);
     const name = this.personName(npcId);
-    this.earnings.push({ day: this.today().day, ep: MET_EP, pp: 0, source: `met:${c.personId}` });
-    for (const fn of this.metListeners) fn({ name, ep: MET_EP });
+    const ep = this.earn({
+      day: this.today().day,
+      ep: MET_EP,
+      pp: 0,
+      source: `met:${c.personId}`,
+    });
+    for (const fn of this.metListeners) fn({ name, ep });
     this.changed();
   }
 

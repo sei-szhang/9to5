@@ -1,0 +1,3186 @@
+{
+ "format": "9to5-question-bank",
+ "version": 1,
+ "simplename": "Questions",
+ "id": "two-names-question-bank",
+ "reputation": [
+  {
+   "id": "larkin-talk-1",
+   "personId": "larkin",
+   "question": "The wall of ideas is full and I need room. What comes down?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Take it all down and start again. Fresh wall, fresh week.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Photograph it first, then clear the oldest half.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Leave it. I will find you a second board.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "larkin-follow-up"
+  },
+  {
+   "id": "larkin-talk-2",
+   "personId": "larkin",
+   "question": "A client likes the plan but not the roof. I love the roof. Well?",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Show them two roofs and let yours look better.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask what they dislike before you defend anything.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Fight for the roof. It is the whole building.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "larkin-follow-up"
+  },
+  {
+   "id": "larkin-talk-3",
+   "personId": "larkin",
+   "question": "Odunsi wants an agenda for our chats. For chats!",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Try one agenda of three lines and see how it feels.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“An agenda can be short. I will write it for you both.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Give up agendas entirely and just talk.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "larkin-follow-up"
+  },
+  {
+   "id": "larkin-talk-4",
+   "personId": "larkin",
+   "question": "Friday's drawings are not done and everyone is in the kitchen.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Take the drawings into the kitchen.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Let them finish, then agree who draws what.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Call them back. Lunch can wait.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "larkin-follow-up"
+  },
+  {
+   "id": "larkin-talk-5",
+   "personId": "larkin",
+   "question": "I promised two people the desk by the window. Both said yes.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Give it to neither and put a plant there.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Tell them what you did, and ask them both to choose.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Let them share it, mornings and afternoons.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "larkin-follow-up"
+  },
+  {
+   "id": "juniper-talk-1",
+   "personId": "juniper",
+   "question": "Nobody from Odunsi's side came to lunch. What do I do?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Carry lunch to their desks and sit down there.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Invite two of them by name for tomorrow.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask them what they like to do at lunch.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "juniper-follow-up"
+  },
+  {
+   "id": "juniper-talk-2",
+   "personId": "juniper",
+   "question": "Someone ate the soup I was saving for Wynn.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Ask at lunch, kindly, with everyone there.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Make more and say nothing.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Put up a sign with a very large skull.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "juniper-follow-up"
+  },
+  {
+   "id": "juniper-talk-3",
+   "personId": "juniper",
+   "question": "I want to move all the desks into one big ring.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Draw it first and ask both sides.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Do it tonight and surprise them.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Move two and see who joins.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "juniper-follow-up"
+  },
+  {
+   "id": "juniper-talk-4",
+   "personId": "juniper",
+   "question": "Pascal says lunch slows the work. Is he right?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Tell him lunch is the work.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask him what he would need to stop for it.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Shorten it on deadline days only.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "juniper-follow-up"
+  },
+  {
+   "id": "juniper-talk-5",
+   "personId": "juniper",
+   "question": "I have two birthdays on one day and one cake.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“One cake, two candles, no discussion.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Bake a second small one tonight.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask both which they would prefer.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "juniper-follow-up"
+  },
+  {
+   "id": "pascal-talk-1",
+   "personId": "pascal",
+   "question": "The set goes out tomorrow and one sheet is wrong.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Send it now and follow with a fix.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ring the client and ask for a day.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Fix the sheet tonight and send at nine.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "pascal-follow-up"
+  },
+  {
+   "id": "pascal-talk-2",
+   "personId": "pascal",
+   "question": "This meeting has run an hour with no decision.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Write down the two choices and sleep on them.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Give it ten more minutes and one question.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Stop it and decide yourself.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "pascal-follow-up"
+  },
+  {
+   "id": "pascal-talk-3",
+   "personId": "pascal",
+   "question": "Ren wants every number checked twice.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Check the big numbers twice, the rest once.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Skip the second check this once.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Let Ren check. It is what Ren is for.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "pascal-follow-up"
+  },
+  {
+   "id": "pascal-talk-4",
+   "personId": "pascal",
+   "question": "The intern drew the whole stair backwards.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Redraw it yourself, quickly.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Sit with them and draw it together.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Show them the mistake and give them an hour.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "pascal-follow-up"
+  },
+  {
+   "id": "pascal-talk-5",
+   "personId": "pascal",
+   "question": "Two clients want us on the same Friday.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Put it to both partners before answering.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Ask the smaller one to take Monday.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Take both and work the weekend.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "pascal-follow-up"
+  },
+  {
+   "id": "odunsi-talk-1",
+   "personId": "odunsi",
+   "question": "Someone has moved the plan chest labels. What now?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Relabel everything your own way, today.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Put them back and ask who moved them.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Write down the order so it can be checked.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "odunsi-follow-up"
+  },
+  {
+   "id": "odunsi-talk-2",
+   "personId": "odunsi",
+   "question": "Larkin's team skips the sign-off sheet.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Lock the printer until they sign.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Explain what the sheet once saved us from.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Shorten the sheet to three boxes.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "odunsi-follow-up"
+  },
+  {
+   "id": "odunsi-talk-3",
+   "personId": "odunsi",
+   "question": "A client asks for a change after approval.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Accept it as a priced variation.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Record the request and discuss it on Monday.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Refuse. Approved is approved.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "odunsi-follow-up"
+  },
+  {
+   "id": "odunsi-talk-4",
+   "personId": "odunsi",
+   "question": "Two people booked the meeting room at ten.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Split the hour and keep to it.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Check which booking was entered first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Give it to whoever has the bigger project.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "odunsi-follow-up"
+  },
+  {
+   "id": "odunsi-talk-5",
+   "personId": "odunsi",
+   "question": "I am asked to work without an agenda for one week.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Agree to one day.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Decline politely and offer a shorter agenda.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Agree, and see what happens.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "odunsi-follow-up"
+  },
+  {
+   "id": "ren-talk-1",
+   "personId": "ren",
+   "question": "The totals differ by two square meters.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Note the gap and fix it after the issue.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Round it. Nobody will notice.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Stop and find it now.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "ren-follow-up"
+  },
+  {
+   "id": "ren-talk-2",
+   "personId": "ren",
+   "question": "Pascal sent a drawing I have not checked.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask him to wait for you next time.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Check it now and send a correction if needed.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Recall it at once and say why.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "ren-follow-up"
+  },
+  {
+   "id": "ren-talk-3",
+   "personId": "ren",
+   "question": "A supplier's figure looks too good.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Use it. Good news is news.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ring them and ask how they got it.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Use it and add a margin.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "ren-follow-up"
+  },
+  {
+   "id": "ren-talk-4",
+   "personId": "ren",
+   "question": "The junior is scared to ask me things.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Set a fixed half hour for questions.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Tell them to stop being scared.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask them something you do not know yourself.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "ren-follow-up"
+  },
+  {
+   "id": "ren-talk-5",
+   "personId": "ren",
+   "question": "Two versions of the schedule are going round.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Mark one as current and tell everyone.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Compare them line by line first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Delete the older one without asking.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "ren-follow-up"
+  },
+  {
+   "id": "sade-talk-1",
+   "personId": "sade",
+   "question": "The roof of the model sags.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Cut it off and print a new one.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Brace it from below.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Check the drawing. The roof may sag too.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "sade-follow-up"
+  },
+  {
+   "id": "sade-talk-2",
+   "personId": "sade",
+   "question": "They want the model by four. The glue wants until five.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Fix the fast parts with tape.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Say five, and give the reason.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Carry it wet.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "sade-follow-up"
+  },
+  {
+   "id": "sade-talk-3",
+   "personId": "sade",
+   "question": "Larkin sketched a curve with no radius.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Guess the radius and build.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask for the radius in writing.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Try three curves and show them.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "sade-follow-up"
+  },
+  {
+   "id": "sade-talk-4",
+   "personId": "sade",
+   "question": "Someone added a fountain to my model at night.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Snap it off.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Photograph it, then remove it gently.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Leave it and ask who did it.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "sade-follow-up"
+  },
+  {
+   "id": "sade-talk-5",
+   "personId": "sade",
+   "question": "Which scale for the whole street?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“One to fifty, all of it.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“One to two hundred, with one corner larger.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask what the client needs to see.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "sade-follow-up"
+  },
+  {
+   "id": "ambrose-talk-1",
+   "personId": "ambrose",
+   "question": "Both sides want the corner room.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Flip a coin in front of everyone.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask each side what they would do in it.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Make it a shared project room.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "ambrose-follow-up"
+  },
+  {
+   "id": "ambrose-talk-2",
+   "personId": "ambrose",
+   "question": "I have to order one kind of notebook for thirty people.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Order the one you like.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Order two kinds and let people pick.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask each side to test three.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "ambrose-follow-up"
+  },
+  {
+   "id": "ambrose-talk-3",
+   "personId": "ambrose",
+   "question": "Someone wrote a rude note on the fridge.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Replace it with a kind note.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Pin it to the board and name names.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Have a quiet word with whoever wrote it.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "ambrose-follow-up"
+  },
+  {
+   "id": "ambrose-talk-4",
+   "personId": "ambrose",
+   "question": "The holiday lists of both firms do not match.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Give each person two days to choose.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Put both lists to the partners.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Take the longer list and be done.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "ambrose-follow-up"
+  },
+  {
+   "id": "ambrose-talk-5",
+   "personId": "ambrose",
+   "question": "The new door needs a sign by Friday.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Put up a blank plate for now.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Get both partners to sign off a draft.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Paint a name yourself tonight.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "ambrose-follow-up"
+  },
+  {
+   "id": "kit-talk-1",
+   "personId": "kit",
+   "question": "A young designer wants my drawing to copy. Well?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Say no. They should find their own line.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Sit with them and draw beside them.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Lend it for one afternoon.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "kit-follow-up"
+  },
+  {
+   "id": "kit-talk-2",
+   "personId": "kit",
+   "question": "The client wants it to look important.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Give them columns. Many columns.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask who will feel small beside it.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“One generous door does more.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "kit-follow-up"
+  },
+  {
+   "id": "kit-talk-3",
+   "personId": "kit",
+   "question": "I may stop coming in. Tell me what to do.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask the others what they would miss.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Come one day a week.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Stop, and enjoy it.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "kit-follow-up"
+  },
+  {
+   "id": "kit-talk-4",
+   "personId": "kit",
+   "question": "Which was better, the old office or the new?",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Too early to say.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Tell me about the old one first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“The new one. Look forward.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "kit-follow-up"
+  },
+  {
+   "id": "kit-talk-5",
+   "personId": "kit",
+   "question": "A wall in my sketch is in the wrong place.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Move it and keep the old line faintly.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Keep it. Mistakes are style.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Walk the room on site before deciding.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "kit-follow-up"
+  },
+  {
+   "id": "all-hands-opinion",
+   "personId": "ambrose",
+   "question": "What should the first shared rule be?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Anyone may draw on any wall.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Ask before you wipe a wall.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Each wall gets a name and a date.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "ambrose-follow-up"
+  },
+  {
+   "id": "software-opinion",
+   "personId": "pascal",
+   "question": "How do we make the switch?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Everyone moves to the new way on Monday.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“One project tries it first.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Write down what goes where before anyone moves.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "pascal-follow-up"
+  },
+  {
+   "id": "chairs-opinion",
+   "personId": "odunsi",
+   "question": "How should the chairs be shared out?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Whoever arrives first chooses.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Real chairs for long work, beanbags for talk.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask each person what their back needs.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "odunsi-follow-up"
+  },
+  {
+   "id": "name-meeting-opinion",
+   "personId": "larkin",
+   "question": "So which name do you back?",
+   "choices": [
+    {
+     "id": "larkin-first",
+     "text": "“Larkin Odunsi.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 100
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 0
+     }
+    },
+    {
+     "id": "odunsi-first",
+     "text": "“Odunsi Larkin.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 100
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 0
+     }
+    },
+    {
+     "id": "new-word",
+     "text": "“A new word: Common Ground.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 100
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 0
+     }
+    }
+   ],
+   "followUpPoolId": "larkin-follow-up"
+  },
+  {
+   "id": "unveiling-opinion",
+   "personId": "ambrose",
+   "question": "A few words from the coordinator?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Here's to arguing well for a long time.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Thank you, both studios, for this week.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“The kettle rota is on the fridge.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "ambrose-follow-up"
+  },
+  {
+   "id": "kickoff-opinion",
+   "personId": "larkin",
+   "question": "How should the two sides work this week?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“One team from the start, mixed desks.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Two sketches, then one crit.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Agree the rules of the brief first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "larkin-follow-up"
+  },
+  {
+   "id": "crit-opinion",
+   "personId": "larkin",
+   "question": "What do you tell the two sides?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Pick one now and stop drawing two.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Each side fixes its own weak point by tomorrow.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“List what the brief needs and test both against it.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "larkin-follow-up"
+  },
+  {
+   "id": "scheme-review-opinion",
+   "personId": "odunsi",
+   "question": "What happens to the two schemes now?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Start a fresh drawing together tonight.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Keep both and borrow the best of each.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Trim each one to the brief first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "odunsi-follow-up"
+  },
+  {
+   "id": "decide-opinion",
+   "personId": "ambrose",
+   "question": "Which scheme goes to Quillmere?",
+   "choices": [
+    {
+     "id": "roof",
+     "text": "“The big roof.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 100
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 0
+     }
+    },
+    {
+     "id": "courtyard",
+     "text": "“The quiet courtyard.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 100
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 0
+     }
+    },
+    {
+     "id": "merged",
+     "text": "“A roof over a courtyard.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 100
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 0
+     }
+    }
+   ],
+   "followUpPoolId": "ambrose-follow-up"
+  },
+  {
+   "id": "status-opinion",
+   "personId": "ambrose",
+   "question": "What should happen first?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Fix the drawings today and talk later.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Find out who waited for what.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Agree how a drawing gets approved.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "ambrose-follow-up"
+  },
+  {
+   "id": "delay-review-opinion",
+   "personId": "odunsi",
+   "question": "What do we change?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Ban the word sketch from issued drawings.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Name an approver on every sheet.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Agree together what each stamp means.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "odunsi-follow-up"
+  },
+  {
+   "id": "partners-opinion",
+   "personId": "ambrose",
+   "question": "What do you put to them?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Decide today: together or apart.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Try one month with fixed rules.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask each what they would give up.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "ambrose-follow-up"
+  },
+  {
+   "id": "all-hands-year-opinion",
+   "personId": "larkin",
+   "question": "So what is the office now?",
+   "choices": [
+    {
+     "id": "one-office",
+     "text": "“One office. We keep it together.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 100
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 0
+     }
+    },
+    {
+     "id": "neighbors",
+     "text": "“Two studios, one door: good neighbors.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 100
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 0
+     }
+    },
+    {
+     "id": "undecided",
+     "text": "“Let us not name it yet.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 100
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 0
+     }
+    }
+   ],
+   "followUpPoolId": "larkin-follow-up"
+  },
+  {
+   "id": "client-call-opinion",
+   "personId": "pascal",
+   "question": "How do you close the call?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Promise a date and name who owns it.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Invite them to lunch at the long table.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Send the schedule in writing tonight.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "pascal-follow-up"
+  }
+ ],
+ "social": [
+  {
+   "id": "larkin-social-1",
+   "personId": "larkin",
+   "question": "“I want the lobby of every building to have a bench. Is that silly?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "It depends on the budget, but it is a nice habit.",
+     "reply": "Budgets. Yes. Fine.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Benches collect litter. I would leave them out.",
+     "reply": "Oh. I will draw it anyway.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Not at all. A bench says somebody expected you.",
+     "reply": "Exactly! You see it.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "larkin-social-2",
+   "personId": "larkin",
+   "question": "“My team wants to vote on the new mug color. Should we?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Vote, and drink from whatever wins. It is their mug too.",
+     "reply": "A mug parliament. Wonderful.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "You pick. They will get used to it.",
+     "reply": "They never get used to it.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Order plain white and forget it.",
+     "reply": "White? In this house?",
+     "result": "poor"
+    }
+   ]
+  },
+  {
+   "id": "larkin-social-3",
+   "personId": "larkin",
+   "question": "“I lost a competition once by one point. What do you say to that?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Perhaps the other design was simply better.",
+     "reply": "Perhaps. Ouch.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "That the next one is yours. What did you learn?",
+     "reply": "That I draw stairs too late. Thank you.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "One point is luck. No shame in it.",
+     "reply": "Luck, yes. Cruel luck.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "larkin-social-4",
+   "personId": "larkin",
+   "question": "“If the two names have to go on one door, whose goes first?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Alphabetical. Nobody can argue with letters.",
+     "reply": "Odunsi would argue with letters.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Whoever brought more clients.",
+     "reply": "Ha. Do not count that out loud.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Whatever makes both of you want to walk through it.",
+     "reply": "That is the right problem. Good.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "juniper-social-1",
+   "personId": "juniper",
+   "question": "“Would you rather eat at your desk or with everyone?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Both, depending on the day.",
+     "reply": "Sensible. A little too sensible.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "With everyone. That is where I learn things.",
+     "reply": "Yes! I knew you were one of us.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "At my desk. Crumbs are private.",
+     "reply": "Oh. All right. The offer stands.",
+     "result": "poor"
+    }
+   ]
+  },
+  {
+   "id": "juniper-social-2",
+   "personId": "juniper",
+   "question": "“The new people hardly speak at the table. What would you do?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Ask one of them about something they made.",
+     "reply": "That works every time.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Tell them to speak up.",
+     "reply": "Poor things. No.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Give it a few weeks.",
+     "reply": "A few weeks of silence is long.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "juniper-social-3",
+   "personId": "juniper",
+   "question": "“I baked something and it sank in the middle. Serve it?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Serve it and call it a courtyard cake.",
+     "reply": "Ha! Odunsi's side will love that.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Throw it out. Standards matter.",
+     "reply": "That was two hours of my life.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Trim the edges and serve the good bits.",
+     "reply": "Clever and tidy.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "juniper-social-4",
+   "personId": "juniper",
+   "question": "“Wynn says the old office had one kettle and no arguments. True?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Wynn remembers the good parts.",
+     "reply": "Probably. Wynn is generous.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Two kettles is simply more efficient.",
+     "reply": "Efficient and lonely.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "One kettle means people wait together.",
+     "reply": "I never thought of the waiting.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "pascal-social-1",
+   "personId": "pascal",
+   "question": "“A plan today or a perfect plan next week?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Today if it is good enough to show.",
+     "reply": "Define enough. But fine.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Today, and we improve it while we build.",
+     "reply": "Yes. That is how things happen.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Next week. It must be perfect.",
+     "reply": "Next week never comes.",
+     "result": "poor"
+    }
+   ]
+  },
+  {
+   "id": "pascal-social-2",
+   "personId": "pascal",
+   "question": "“Who should run the site visit?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Whoever decides fastest on their feet. You.",
+     "reply": "Correct. I will bring boots.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Send everyone and vote on what you see.",
+     "reply": "A committee in a field. No.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Whoever knows the drawings best.",
+     "reply": "That is Ren, and Ren is slow.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "pascal-social-3",
+   "personId": "pascal",
+   "question": "“I finished early once and did not know what to do.”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Start the next thing before it gets late.",
+     "reply": "That is exactly what I did.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Sit and worry whether it was right.",
+     "reply": "I have people for that.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Go home. You earned it.",
+     "reply": "Home? At four?",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "pascal-social-4",
+   "personId": "pascal",
+   "question": "“Larkin keeps adding ideas after the freeze date.”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Let it run. The ideas are good.",
+     "reply": "They are. That is the trouble.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Say the date is the date, and hold it.",
+     "reply": "Somebody finally says it.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Allow one idea a week.",
+     "reply": "One becomes five.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "odunsi-social-1",
+   "personId": "odunsi",
+   "question": "“Do you read the minutes of a meeting you attended?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Yes. Memory is kinder than paper, and less accurate.",
+     "reply": "Well put. I may frame it.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "I skim the actions.",
+     "reply": "The actions are the important part, I grant.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Never. I was there.",
+     "reply": "And so was everyone who now disagrees.",
+     "result": "poor"
+    }
+   ]
+  },
+  {
+   "id": "odunsi-social-2",
+   "personId": "odunsi",
+   "question": "“A rule is written down and nobody remembers why. Keep it?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Keep it. It costs little.",
+     "reply": "Little adds up, but very well.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Delete it today.",
+     "reply": "And delete the reason with it.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Find out why first, then decide.",
+     "reply": "Precisely. Fences and so on.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "odunsi-social-3",
+   "personId": "odunsi",
+   "question": "“Would you file a napkin?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Yes, dated, in the project it belongs to.",
+     "reply": "A person after my own heart.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "It is a napkin. No.",
+     "reply": "Some of our best work was a napkin.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Scan it and throw the napkin away.",
+     "reply": "Larkin would weep.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "odunsi-social-4",
+   "personId": "odunsi",
+   "question": "“My team thinks I am strict. Am I?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "You are clear, and people can plan around that.",
+     "reply": "I shall accept that with pleasure.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "A little, on Mondays.",
+     "reply": "Mondays require it.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Very. Everyone says so.",
+     "reply": "Everyone should put it in writing.",
+     "result": "poor"
+    }
+   ]
+  },
+  {
+   "id": "ren-social-1",
+   "personId": "ren",
+   "question": "“Is a rough number better than no number?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Usually.",
+     "reply": "Usually is a rough answer, I note.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Any number calms a meeting.",
+     "reply": "Until it is wrong.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "If you say it is rough and why.",
+     "reply": "Yes. Honest error bars.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "ren-social-2",
+   "personId": "ren",
+   "question": "“I found a mistake of mine from last month.”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Fix it quietly.",
+     "reply": "Quiet fixes come back.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Say so, fix it, and add a check.",
+     "reply": "That is what I did. Thank you.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Leave it. It passed.",
+     "reply": "I could not sleep.",
+     "result": "poor"
+    }
+   ]
+  },
+  {
+   "id": "ren-social-3",
+   "personId": "ren",
+   "question": "“Do you trust a drawing with no date?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "No. I ask for the dated one.",
+     "reply": "Correct, and calmly put.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "A line is a line.",
+     "reply": "Lines move.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "If I know who drew it.",
+     "reply": "Sometimes. With Sade, yes.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "ren-social-4",
+   "personId": "ren",
+   "question": "“The two sides measure from different faces of the wall.”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Agree one face and write it on every sheet.",
+     "reply": "I will draft the note today.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "It is only a few centimeters.",
+     "reply": "Times forty rooms.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Let each project choose.",
+     "reply": "That is how we got here.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "sade-social-1",
+   "personId": "sade",
+   "question": "“Do you know the difference between 1:50 and 1:100?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "One is bigger than the other.",
+     "reply": "True, if thin.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Not much, on a screen.",
+     "reply": "On a screen. I see.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "At 1:50 a door is 2 cm wide. At 1:100 it is 1 cm.",
+     "reply": "Yes. Good. Few know.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "sade-social-2",
+   "personId": "sade",
+   "question": "“What is the first thing you look at in a model?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "The stair. If it works, the rest may.",
+     "reply": "The stair! Exactly.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "The roof.",
+     "reply": "Everyone looks at the roof.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "The color of the card.",
+     "reply": "It is all white.",
+     "result": "poor"
+    }
+   ]
+  },
+  {
+   "id": "sade-social-3",
+   "personId": "sade",
+   "question": "“Card or foam for a sloping site?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Layered card, one layer for each contour.",
+     "reply": "Correct. Slow and correct.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Whatever is left in the box.",
+     "reply": "That is how accidents look.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Foam, it is faster.",
+     "reply": "Faster. Also uglier.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "sade-social-4",
+   "personId": "sade",
+   "question": "“Should a model show the trees?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "A few, for charm.",
+     "reply": "Charm is allowed. In small amounts.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "No. Trees hide the design.",
+     "reply": "Trees are part of the design.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Yes, at their true height, so they shade honestly.",
+     "reply": "You have done this before.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "ambrose-social-1",
+   "personId": "ambrose",
+   "question": "“What keeps an office together, do you think?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Small things done fairly and often.",
+     "reply": "Yes. Write that on a mug.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "A good leader.",
+     "reply": "Two leaders, in our case.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Money arriving on time.",
+     "reply": "That helps. It is not everything.",
+     "result": "poor"
+    }
+   ]
+  },
+  {
+   "id": "ambrose-social-2",
+   "personId": "ambrose",
+   "question": "“Two people are not speaking. Do I step in?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Wait it out.",
+     "reply": "I have waited out years.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Give them a reason to do one small thing together.",
+     "reply": "The oldest trick. It works.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Order them to make peace.",
+     "reply": "Ordered peace lasts an hour.",
+     "result": "poor"
+    }
+   ]
+  },
+  {
+   "id": "ambrose-social-3",
+   "personId": "ambrose",
+   "question": "“Which do you merge first, calendars or kettles?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Kettles, at once, no warning.",
+     "reply": "I see you have never lost a kettle.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Calendars on paper, kettles by invitation.",
+     "reply": "Masterly.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Calendars. Kettles can wait.",
+     "reply": "Sound, if a little dry.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "ambrose-social-4",
+   "personId": "ambrose",
+   "question": "“I keep a jar for complaints. Should I read them aloud?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Read them all on Friday.",
+     "reply": "A brave Friday.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Burn them unread.",
+     "reply": "Tempting. No.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Read the themes, never the names.",
+     "reply": "Kind and useful.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "kit-social-1",
+   "personId": "kit",
+   "question": "“Why do we build at all, would you say?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "To win prizes.",
+     "reply": "I won one. It props a window.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "So people have somewhere good to be.",
+     "reply": "Yes. That is the whole of it.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "To solve a client's problem.",
+     "reply": "Half of it. The paid half.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "kit-social-2",
+   "personId": "kit",
+   "question": "“What makes a room feel kind?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Being large.",
+     "reply": "Large rooms can be very cold.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Light from two sides and a place to sit.",
+     "reply": "You have been listening.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "A warm color.",
+     "reply": "It helps on dull days.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "kit-social-3",
+   "personId": "kit",
+   "question": "“Sketch first or measure first?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Measure what exists, then sketch freely.",
+     "reply": "Both studios, in one breath.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Sketch. Always sketch.",
+     "reply": "Then the door does not fit.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Measure everything, then think.",
+     "reply": "You will be thinking until spring.",
+     "result": "poor"
+    }
+   ]
+  },
+  {
+   "id": "kit-social-4",
+   "personId": "kit",
+   "question": "“Would you knock down an ugly old school?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Ask the people who went there first.",
+     "reply": "Good. Ugly can be loved.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Keep the front and rebuild behind.",
+     "reply": "A fair compromise.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Yes, ugly is ugly.",
+     "reply": "Those steps had fifty years of knees.",
+     "result": "poor"
+    }
+   ]
+  }
+ ]
+}

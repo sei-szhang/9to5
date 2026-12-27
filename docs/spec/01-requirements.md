@@ -3,7 +3,7 @@
 ## 1. Product
 
 Nine to Five (9to5) is a browser game played in an office building. The player is an employee
-with a five-day work week (09:00 to 17:00). They take tasks from their computer, NPCs and
+with a five-day work week (09:00 to 17:00). They take tasks from their starting point, NPCs and
 meetings, solve short quizzes and minigames, manage deadlines, Reputation and social capital, and
 finish the week with a score. The building and all gameplay content are data files that any AI (or
 a person) can write and that the app checks. The app is the engine; a **world** is the content.
@@ -48,7 +48,7 @@ worlds and contributions, not license terms.
 | FR-APP-02 | Hash routes that work from `file://`: menu `#/`, `#/play`, `#/play/<worldId>?scenario=<id>`, `#/plans` (Inspector), `#/plans/<id>` (Editor), `#/manual/<chapter>`, `#/settings`, `#/about`, `#/diagnostics`. |
 | FR-APP-03 | Errors and long tasks show in a status area and toasts. No blocking browser dialogs. Every popup closes with a × at its top right and with Esc (meetings are the exception, FR-MTG-04). |
 | FR-APP-04 | Leaving a screen with unsaved edits asks first. |
-| FR-APP-05 | About shows version, build hash and build time, browser capabilities, diagnostics and the log. |
+| FR-APP-05 | About shows version, build hash and build time, browser capabilities, diagnostics and the log, and opens scrolling credits. |
 | FR-APP-06 | The Manual shows `docs/manual/user-manual.md`, one chapter at a time, with contents, search and previous/next. |
 | FR-APP-07 | Music and sound effects, with mute and a volume per kind. Built-in tracks play outside a run, with a small player; a world may bring its own. |
 | FR-APP-08 | Leaving a run through the browser's back or by closing the tab asks first, where the browser allows it. |
@@ -58,7 +58,7 @@ worlds and contributions, not license terms.
 | ID | Requirement |
 |---|---|
 | FR-PLY-01 | A table of worlds: name and description, source, location (local file or browser cache), floors, **Blueprint** (present or missing), **Manifest** and **Library** (have/possible elements), Play, Completion (%, [05 §2](05-gameplay.md)), EP bank, settings (reset scores). On narrow screens each row is a card. |
-| FR-PLY-02 | Filters **All**, **Test**, **Story** (default), **Challenge**, **User**. The folder decides: `content/test/`, `content/story/`, `content/challenge/` or the player's own `content/user/`. |
+| FR-PLY-02 | Filters **All**, **Tutorial**, **Story** (default), **Challenge**, **User**. The folder decides: `content/tutorial/`, `content/story/`, `content/challenge/` or the player's own `content/user/`. |
 | FR-PLY-03 | **New** marks a world never played; **Updated** marks one whose `modified` is later than the last play. |
 | FR-PLY-04 | **Play** opens a start popup with a character picker and a scenario picker, each with a random choice only where there is more than one to pick from (title, start room, record, difficulty, then background, goal and role, starting values of the pair and each day's objectives as bars). **Random play** picks a random world with scenarios from the filtered list and opens its popup on "Random scenario" (or the only open scenario). A `?scenario=` link starts directly. A blueprint-only world starts directly and is walkable. |
 | FR-PLY-05 | **Connect content/user folder** (File System Access) or browser storage, with a status line saying which is used. **Refresh** and **Change folder**. |
@@ -87,7 +87,7 @@ worlds and contributions, not license terms.
 
 | ID | Requirement |
 |---|---|
-| FR-WW-01 | One to five days from Monday (the world's `days`, five by default), 09:00 to 17:00, at a game speed the player sets in five steps (normal: 6 real minutes a day). Each day starts at the scenario's computer. |
+| FR-WW-01 | One to five days from Monday (the world's `days`, five by default), 09:00 to 17:00, at a game speed the player sets in five steps (normal: 6 real minutes a day). Each day starts at the scenario's starting point. |
 | FR-WW-02 | Work arrives as Inbox mail, NPC offers and meetings. Tasks: talk, fetch, trivia, minigame; with deadlines, EP, PP range, difficulty, chains, epics, places and unlock rewards. |
 | FR-WW-03 | Ten minigames, each under 30 seconds and playable by touch and keyboard. |
 | FR-WW-04 | Reputation, four social capital axes, work talks with risky answers, NPC chat, personality types, greetings and walking NPCs. |
@@ -112,14 +112,14 @@ worlds and contributions, not license terms.
 | FR-SCN-04 | **Create from AI** on every element and on the whole world: a downloadable spec zip and copyable instructions. |
 | FR-SCN-05 | Saving refuses a world with any broken reference. |
 | FR-SCN-06 | The bundled **Full World Test** samples every property and enum value of every schema; a test enforces it. |
-| FR-SCN-07 | Built-in worlds have the id `preset/<name>` in `content/test/`, `content/story/` or `content/challenge/`; a name is used in only one of them. |
+| FR-SCN-07 | Built-in worlds have the id `preset/<name>` in `content/tutorial/`, `content/story/` or `content/challenge/`; a name is used in only one of them. |
 
 ### 4.7 LLM (LLM)
 
 | ID | Requirement |
 |---|---|
 | FR-LLM-01 | Optional OpenAI-compatible endpoint: URL, key, model (with model list), timeout, enable switch, test connection. |
-| FR-LLM-02 | Used for NPC chat replies, social capital scoring and the computer's AI Chat. It never grades tasks or changes PP. Everything is playable without it. |
+| FR-LLM-02 | Used for NPC chat replies, social capital scoring and the starting point's AI Chat. It never grades tasks or changes PP. Everything is playable without it. |
 | FR-LLM-03 | Every reply is counted as "AI messages". Prompts never include answer keys, floor-plan geometry or the API key. |
 
 ## 5. Non-functional requirements

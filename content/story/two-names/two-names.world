@@ -1,0 +1,71 @@
+{
+ "format": "9to5-world",
+ "version": 3,
+ "simplename": "Package",
+ "name": "Two Names on the Door",
+ "description": "Two small architecture studios merge onto one floor, one of whiteboards and one of binders. You are the only person both sides will talk to.",
+ "author": "Claude",
+ "source": "Designed and written by Claude for 9to5; the design is docs/world-designs/story/two-names.md.",
+ "created": "2026-12-27",
+ "modified": "2026-12-27T08:00:00.000Z",
+ "days": 5,
+ "style": "sketch",
+ "startingPoint": {
+  "name": "drafting table",
+  "desktop": "The Board",
+  "mark": "✎",
+  "apps": {
+   "inbox": {
+    "name": "Transmittals",
+    "icon": "📨"
+   },
+   "help": {
+    "name": "Field Notes",
+    "icon": "📓"
+   },
+   "ai": {
+    "name": "Third Partner",
+    "icon": "🧭"
+   },
+   "map": {
+    "name": "Plans",
+    "icon": "📐"
+   },
+   "tasks": {
+    "name": "Punch List",
+    "icon": "☑️"
+   },
+   "calendar": {
+    "name": "Schedule",
+    "icon": "🗓️"
+   },
+   "directory": {
+    "name": "Both Teams",
+    "icon": "👥"
+   },
+   "me": {
+    "name": "Portfolio",
+    "icon": "🗂️"
+   },
+   "leaveWork": {
+    "name": "Pencils Down",
+    "icon": "✏️"
+   }
+  }
+ },
+ "blueprint": "bp/blueprint.json",
+ "library": {
+  "furnishingBank": "lib/furnishing-bank.json",
+  "decorationBank": "lib/decoration-bank.json",
+  "imageBank": "lib/image-bank.json",
+  "peopleBank": "lib/people-bank.json",
+  "dialogueBank": "lib/dialogue-bank.json",
+  "questionBank": "lib/question-bank.json",
+  "triviaBank": "lib/trivia-bank.json",
+  "taskBank": "lib/task-bank.json",
+  "scheduleBank": "lib/schedule-bank.json",
+  "audioBank": "lib/audio-bank.json"
+ },
+ "characters": "cfg/characters.json",
+ "scenarios": "cfg/scenarios.json"
+}

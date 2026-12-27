@@ -1,0 +1,2717 @@
+{
+ "format": "9to5-task-bank",
+ "version": 1,
+ "simplename": "Tasks",
+ "id": "little-museum-task-bank",
+ "epics": [
+  {
+   "id": "d-night-rounds",
+   "name": "Night Rounds",
+   "description": "Walking the galleries after dark, with Dov.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "d-donor",
+   "name": "The Donor",
+   "description": "An old promise of money, with Celeste.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "d-repairs",
+   "name": "Small Repairs",
+   "description": "Little breaks that need a steady hand, with Bruno.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "b-custody",
+   "name": "Chain of Custody",
+   "description": "Who had what, and when, with Eira.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "b-jealous",
+   "name": "The Jealous Lender",
+   "description": "One lender wants the best spot, with Celeste.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "b-night",
+   "name": "Night Shift",
+   "description": "Alarms and windows after closing, with Dov.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "b-cafe",
+   "name": "The Cafe",
+   "description": "Feeding lenders and drivers, with Fitch.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "s-founder",
+   "name": "The Founder",
+   "description": "Who Mr. Penrose was, with Dr. Amsel.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "s-fish",
+   "name": "Gilly's Fish",
+   "description": "Gilly's favorite gurnard and its glass eye, with Gilly.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "s-guard",
+   "name": "Old Guard",
+   "description": "Stories that only the night guard knows, with Dov.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "s-workshop",
+   "name": "The Workshop",
+   "description": "A plinth and a proper stand, with Fitch.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "id": "d-meet-dov",
+   "title": "Meet Dov",
+   "description": "Dov is the night guard and knows every story. Find Dov at the front desk.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "talk",
+    "personKey": "dov"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "d-skull",
+   "title": "Carry the Skull",
+   "description": "Take the skull from crate A in the loading dock to Fitch in the great hall. Carry it level.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "crate-a",
+    "recipientKey": "fitch",
+    "itemLabel": "Skull"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-left-leg",
+   "title": "Carry the Left Leg",
+   "description": "Eira has crate B open. Carry the left leg to Bruno in the workshop.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "crate-b",
+    "recipientKey": "bruno",
+    "itemLabel": "Left leg bone"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-plaque",
+   "title": "What a Plaque Is For",
+   "description": "Two questions from Dr. Amsel's note on labels.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "d-plaque-q1",
+      "d-plaque-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "d-coffee",
+   "title": "Coffee for Fitch",
+   "description": "Fitch cannot leave the ladder. Bring the coffee from the cafe counter.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "cafe-counter",
+    "recipientKey": "fitch",
+    "itemLabel": "Coffee"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-dust",
+   "title": "Dust the Whale",
+   "description": "Gilly will not dust the whale jaw without advice. Ask Bruno which duster is safe.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "talk",
+    "personKey": "bruno"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "d-torch",
+   "title": "Borrow the Torch",
+   "description": "Dov's torch is in the front desk drawer. It is three steps away and Dov is very comfortable.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "front-drawer",
+    "recipientKey": "dov",
+    "itemLabel": "Torch"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "d-night-rounds"
+  },
+  {
+   "id": "d-stubs",
+   "title": "Tickets for the Door",
+   "description": "An errand across the museum: roll of tickets.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "crate-c",
+    "recipientKey": "dov",
+    "itemLabel": "Roll of tickets"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-napkins",
+   "title": "Napkins for the Dock",
+   "description": "An errand across the museum: stack of napkins.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "cafe-counter",
+    "recipientKey": "eira",
+    "itemLabel": "Stack of napkins"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-coats",
+   "title": "Coats for the Office",
+   "description": "An errand across the museum: armful of coats.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "front-shelf",
+    "recipientKey": "amsel",
+    "itemLabel": "Armful of coats"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-ribs",
+   "title": "Ribs to the Hall",
+   "description": "Fitch wants the ribs before noon. They are in crate C in the loading dock.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "crate-c",
+    "recipientKey": "fitch",
+    "itemLabel": "A bundle of ribs"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-tail",
+   "title": "The Tail in Order",
+   "description": "The tail bones are numbered one to thirty. Take crate D's box to Bruno without dropping the order.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "crate-d",
+    "recipientKey": "bruno",
+    "itemLabel": "Tail bones, numbered"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-diary",
+   "title": "Read the Dig Diary",
+   "description": "Bruno wants you to know who dug this animal up, before you touch it.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "d-diary-q1",
+      "d-diary-q2",
+      "d-diary-q3"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "d-letters",
+   "title": "Sort Donor Letters",
+   "description": "Celeste's donor letters are one heap. Sort the thank-yous from the urgent ones.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "easy"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "d-clock",
+   "title": "Wind the Big Clock",
+   "description": "The big clock needs winding. Ask Dov how many turns.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "talk",
+    "personKey": "dov"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "d-pledge",
+   "title": "Find the Old Pledge",
+   "description": "A card in the office promises money for the dinosaur. Take it to Celeste.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "office-shelf",
+    "recipientKey": "celeste",
+    "itemLabel": "Pledge card"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "d-donor"
+  },
+  {
+   "id": "d-straw",
+   "title": "Straw for the Cafe",
+   "description": "An errand across the museum: bundle of straw.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "crate-a",
+    "recipientKey": "celeste",
+    "itemLabel": "Bundle of straw"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-book",
+   "title": "The Visitors' Book",
+   "description": "An errand across the museum: visitors' book.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "front-drawer",
+    "recipientKey": "amsel",
+    "itemLabel": "Visitors' book"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-labels",
+   "title": "Blank Labels to the Cafe",
+   "description": "An errand across the museum: box of blank labels.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "office-shelf",
+    "recipientKey": "celeste",
+    "itemLabel": "Box of blank labels"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-extra",
+   "title": "Show Bruno the Extra Bone",
+   "description": "A bone in crate B fits nowhere. Take it to Bruno.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "crate-b",
+    "recipientKey": "bruno",
+    "itemLabel": "A flat ridged bone"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-whose",
+   "title": "Whose Bone Is It",
+   "description": "Dr. Amsel wants your answer before the label is printed.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "d-whose-q1",
+      "d-whose-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "d-notes",
+   "title": "Find the Field Notes",
+   "description": "Miss Halloran's field notes are filed in the office cabinet. Put them on Dr. Amsel's desk.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "office-cabinet",
+    "recipientKey": "amsel",
+    "itemLabel": "Field notes"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-crest",
+   "title": "Glue the Crest",
+   "description": "Bruno needs one clean press on the town crest before the glue sets.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "easy"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "d-bookings",
+   "title": "Count School Bookings",
+   "description": "Find the numbers that make this week's school total.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "easy"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "d-walk",
+   "title": "Walk the Galleries",
+   "description": "Do the evening walk and report back to Dov.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "talk",
+    "personKey": "dov"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "d-night-rounds",
+   "requires": [
+    "d-torch"
+   ]
+  },
+  {
+   "id": "d-brush",
+   "title": "Fetch the Brush",
+   "description": "Bruno's soft brush is on the workshop shelf, out of reach of the glue pot.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "workshop-shelf",
+    "recipientKey": "bruno",
+    "itemLabel": "Soft brush"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "d-repairs"
+  },
+  {
+   "id": "d-nightbook",
+   "title": "The Old Night Book",
+   "description": "An errand across the museum: night book.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "office-cabinet",
+    "recipientKey": "dov",
+    "itemLabel": "Night book"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-envelopes",
+   "title": "Envelopes for Eira",
+   "description": "An errand across the museum: box of envelopes.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "front-shelf",
+    "recipientKey": "eira",
+    "itemLabel": "Box of envelopes"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-sawdust",
+   "title": "Sawdust for the Desk",
+   "description": "An errand across the museum: bag of sawdust.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "crate-d",
+    "recipientKey": "dov",
+    "itemLabel": "Bag of sawdust"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-rib",
+   "title": "Hang the Last Rib",
+   "description": "One rib left, in crate C. Fitch is on the ladder.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "crate-c",
+    "recipientKey": "fitch",
+    "itemLabel": "Last rib"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-nameplaque",
+   "title": "The Name Plaque",
+   "description": "Dr. Amsel is writing the plaque and checks that you know the facts.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "d-nameplaque-q1",
+      "d-nameplaque-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "d-light",
+   "title": "Light the Hall",
+   "description": "The hall's lights are a knot of cables. Join them up.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "easy"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "d-cake",
+   "title": "Cafe Cake",
+   "description": "Celeste wants the sample cake before the vote.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "cafe-counter",
+    "recipientKey": "celeste",
+    "itemLabel": "Cake"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-fish",
+   "title": "Fish Facts",
+   "description": "Gilly would like you to know two things about fish before the opening.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "d-fish-q1",
+      "d-fish-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "d-thanks",
+   "title": "Write the Thank You",
+   "description": "The thank-you card has a typo. Find it before it is posted.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "easy"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "d-donor",
+   "requires": [
+    "d-pledge"
+   ]
+  },
+  {
+   "id": "d-fern",
+   "title": "Mend the Fern Fossil",
+   "description": "The fern fossil is in squares. Fit each piece once.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "minigame",
+    "gameType": "sudoku-4x4",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "easy"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "d-repairs",
+   "requires": [
+    "d-brush"
+   ]
+  },
+  {
+   "id": "d-tea",
+   "title": "Tea for the Director",
+   "description": "An errand across the museum: pot of tea.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "cafe-counter",
+    "recipientKey": "amsel",
+    "itemLabel": "Pot of tea"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-bunting",
+   "title": "Bunting for the Cafe",
+   "description": "An errand across the museum: string of bunting.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "dock-shelf",
+    "recipientKey": "celeste",
+    "itemLabel": "String of bunting"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-cups",
+   "title": "Cups to the Dock",
+   "description": "An errand across the museum: tray of cups.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "cafe-counter",
+    "recipientKey": "eira",
+    "itemLabel": "Tray of cups"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "naming-quiz",
+   "title": "What the Room Said",
+   "description": "Naming the Dinosaur: what was said.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "naming-quiz-q1",
+      "naming-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "d-seat",
+   "title": "Seat the Director",
+   "description": "Dr. Amsel does not sit down. Ask nicely.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "talk",
+    "personKey": "amsel"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "d-lastbone",
+   "title": "The Last Bone",
+   "description": "One small toe bone is left in crate D. Fitch will set it in place.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "crate-d",
+    "recipientKey": "fitch",
+    "itemLabel": "Toe bone"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-story",
+   "title": "Tell the Story",
+   "description": "Dov wants to hear you tell the story once, before the doors.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "d-story-q1",
+      "d-story-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "d-open",
+   "title": "Open the Doors",
+   "description": "Everything is in place. Tell Celeste you are ready.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "talk",
+    "personKey": "celeste"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "d-choir",
+   "title": "Guide the Choir",
+   "description": "The school choir is lost. Ask Gilly to guide them in by the sea room.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "talk",
+    "personKey": "gilly"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "d-sound",
+   "title": "The Sound in the Sea Room",
+   "description": "Dov has solved the tapping. Read the note and confirm.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "d-sound-q1",
+      "d-sound-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "epicId": "d-night-rounds",
+   "requires": [
+    "d-walk"
+   ]
+  },
+  {
+   "id": "d-deliver",
+   "title": "Deliver It",
+   "description": "A wrapped gift for the donor's family is at the front desk shelf.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "front-shelf",
+    "recipientKey": "celeste",
+    "itemLabel": "Gift for the donor"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "d-donor",
+   "requires": [
+    "d-thanks"
+   ]
+  },
+  {
+   "id": "d-back",
+   "title": "Put It Back",
+   "description": "The mended plaque waits in the workshop cabinet. Take it to Dr. Amsel.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "workshop-cabinet",
+    "recipientKey": "amsel",
+    "itemLabel": "Mended plaque"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "d-repairs",
+   "requires": [
+    "d-fern"
+   ]
+  },
+  {
+   "id": "d-flowers",
+   "title": "Flowers from the Van",
+   "description": "An errand across the museum: bunch of flowers.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "crate-b",
+    "recipientKey": "celeste",
+    "itemLabel": "Bunch of flowers"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-guests",
+   "title": "The Guest List",
+   "description": "An errand across the museum: guest list.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "front-drawer",
+    "recipientKey": "eira",
+    "itemLabel": "Guest list"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "d-programs",
+   "title": "Programs for the Door",
+   "description": "An errand across the museum: bundle of programs.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "office-cabinet",
+    "recipientKey": "dov",
+    "itemLabel": "Bundle of programs"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "b-mail",
+   "title": "The Loan Mail",
+   "description": "Sort the lenders' mail: urgent first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-van",
+   "title": "Meet the First Van",
+   "description": "The first van has left the silver in crate A at the dock. Carry it to Eira.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "crate-a",
+    "recipientKey": "eira",
+    "itemLabel": "Ashby's silver"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "b-check",
+   "title": "Condition Check",
+   "description": "Bruno checks the silver with you. Questions first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "b-check-q1",
+      "b-check-q2",
+      "b-check-q3"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "b-silver",
+   "title": "Silver to the Case",
+   "description": "Take the checked silver ship from the dock shelf to Fitch's case in the great hall.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "dock-shelf",
+    "recipientKey": "fitch",
+    "itemLabel": "Silver ship"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "b-tea",
+   "title": "Tea at the Dock",
+   "description": "Drivers, five orders, every cup right.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "coffee-run",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-which",
+   "title": "Which Crate Is Which",
+   "description": "Match each crate to its lender's ticket.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-slips",
+   "title": "Collect the Slips",
+   "description": "Last year's delivery slips are in the office bookcase. Bring them to the dock.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "office-shelf",
+    "recipientKey": "eira",
+    "itemLabel": "Delivery slips"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "b-custody"
+  },
+  {
+   "id": "b-chairs",
+   "title": "Count the Chairs",
+   "description": "Fitch's chair count for the inspectors will not add up.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "b-cafe"
+  },
+  {
+   "id": "b-delivery-quiz",
+   "title": "What Was Said: Delivery Briefing",
+   "description": "Delivery Briefing: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "b-delivery-quiz-q1",
+      "b-delivery-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "b-clock",
+   "title": "Clock to the Clock Room",
+   "description": "Pennock's small clock is in crate B. Dov will set it in the clock room.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "crate-b",
+    "recipientKey": "dov",
+    "itemLabel": "Small carriage clock"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "b-seals",
+   "title": "Check the Seals",
+   "description": "Read the seal numbers against the list. One is wrong.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-times",
+   "title": "Fit the Van Times",
+   "description": "Fit five vans into one loading dock without overlaps.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-sun",
+   "title": "What May Not Get Sun",
+   "description": "Questions on Dr. Amsel's note about seals and light.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "b-sun-q1",
+      "b-sun-q2",
+      "b-sun-q3"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "b-calm",
+   "title": "Calm the Lender",
+   "description": "Mr. Vickery of Ashby wants the middle spot. Get Dr. Amsel to speak to him.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "amsel"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "b-complaint",
+   "title": "Hear the Complaint",
+   "description": "Mr. Vickery has a complaint. Tell Celeste about it.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "celeste"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "b-jealous"
+  },
+  {
+   "id": "b-call-quiz",
+   "title": "What Was Said: Lenders' Call",
+   "description": "Lenders' Call: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "b-call-quiz-q1",
+      "b-call-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "b-form",
+   "title": "Trace the Form",
+   "description": "Lindmere's form is missing a signature. Find it in the office cabinet.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "office-cabinet",
+    "recipientKey": "eira",
+    "itemLabel": "Unsigned loan form"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "b-who",
+   "title": "Ask Who Signed",
+   "description": "Dov thinks Gilly saw someone with a pen. Go and ask Gilly.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "gilly"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "b-rules",
+   "title": "Loan Rules",
+   "description": "Eira makes sure the rules are in your head, not only in the file.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "b-rules-q1",
+      "b-rules-q2",
+      "b-rules-q3"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "b-rehang",
+   "title": "Rehang Case Four",
+   "description": "Case four needs rehanging. Its pieces are in the great hall cabinet.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "hall-cabinet",
+    "recipientKey": "fitch",
+    "itemLabel": "Case four pieces"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "b-mount",
+   "title": "Polish the Mount",
+   "description": "One clean press to seat the mount.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-insure",
+   "title": "Count the Insurance",
+   "description": "Find the figures that add to the insured total.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-order",
+   "title": "Put Them in Order",
+   "description": "Arrange the custody cards so each sits once in every row and column.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "sudoku-4x4",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "b-custody",
+   "requires": [
+    "b-slips"
+   ]
+  },
+  {
+   "id": "b-windows",
+   "title": "Check the Windows",
+   "description": "Tell Dov which windows you checked.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "dov"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "b-night"
+  },
+  {
+   "id": "b-urn",
+   "title": "Carry the Urn",
+   "description": "Lindmere's urn is due for the cafe display. Carry it from crate C.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "crate-c",
+    "recipientKey": "celeste",
+    "itemLabel": "Lindmere urn"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "b-cafe",
+   "requires": [
+    "b-chairs"
+   ]
+  },
+  {
+   "id": "b-signature-quiz",
+   "title": "What Was Said: The Missing Signature",
+   "description": "The Missing Signature: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "b-signature-quiz-q1",
+      "b-signature-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "b-walk",
+   "title": "Walk the Lender Round",
+   "description": "Mr. Vickery wants a tour. Ask Gilly to show him the sea gallery.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "gilly"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "b-frame",
+   "title": "The Cracked Frame",
+   "description": "Bruno has mended the portrait frame. Carry it to Dr. Amsel.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "workshop-shelf",
+    "recipientKey": "amsel",
+    "itemLabel": "Mended frame"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "b-inspect",
+   "title": "Answer the Inspector",
+   "description": "Answer the inspector's three points.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "b-inspect-q1",
+      "b-inspect-q2",
+      "b-inspect-q3"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "b-levels",
+   "title": "Light Levels",
+   "description": "Rewire the case lamps for low light.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-list",
+   "title": "Gilly's List",
+   "description": "Match Gilly's fish notes with their specimens.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-spot",
+   "title": "Find the Better Spot",
+   "description": "Find a spot that pleases the lender.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "b-spot-q1",
+      "b-spot-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "epicId": "b-jealous",
+   "requires": [
+    "b-complaint"
+   ]
+  },
+  {
+   "id": "b-alarm",
+   "title": "Reset the Alarm",
+   "description": "The alarm panel tripped. Reconnect it.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "b-night",
+   "requires": [
+    "b-windows"
+   ]
+  },
+  {
+   "id": "inspection-quiz",
+   "title": "What the Inspector Heard",
+   "description": "Lenders' Inspection: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "inspection-quiz-q1",
+      "inspection-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "b-lastcase",
+   "title": "Last Case In",
+   "description": "Thorne's drum is in crate D. Carry it to Eira for signing.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "crate-d",
+    "recipientKey": "eira",
+    "itemLabel": "Thorne drum"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "b-proof",
+   "title": "The Catalogue Proof",
+   "description": "Read the catalogue proof. There is one wrong letter.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-sign",
+   "title": "Lock and Sign",
+   "description": "Lock the cases and sign with Eira.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "eira"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "b-drivers",
+   "title": "Thank the Drivers",
+   "description": "Take scones from the cafe counter to Celeste for the drivers.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "cafe-counter",
+    "recipientKey": "celeste",
+    "itemLabel": "Box of scones"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "b-file",
+   "title": "File Them",
+   "description": "Take the signed forms from the post tray shelf to Eira.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "desk-tray",
+    "recipientKey": "eira",
+    "itemLabel": "Signed forms"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "b-custody",
+   "requires": [
+    "b-order"
+   ]
+  },
+  {
+   "id": "b-move",
+   "title": "Move the Case",
+   "description": "Move the small display case from the sea gallery to Celeste's spot.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "sea-case",
+    "recipientKey": "celeste",
+    "itemLabel": "Second case"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "b-jealous",
+   "requires": [
+    "b-spot"
+   ]
+  },
+  {
+   "id": "b-log",
+   "title": "Log It",
+   "description": "Proof the night log before it is filed.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "b-night",
+   "requires": [
+    "b-alarm"
+   ]
+  },
+  {
+   "id": "b-serve",
+   "title": "Serve the Lender",
+   "description": "A last round of cups for the lenders.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "coffee-run",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "b-cafe",
+   "requires": [
+    "b-urn"
+   ]
+  },
+  {
+   "id": "b-opening-quiz",
+   "title": "What Was Said: Opening Briefing",
+   "description": "Opening Briefing: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "b-opening-quiz-q1",
+      "b-opening-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "s-whale",
+   "title": "Read the Whale Label",
+   "description": "Read the note about the shuffle and answer.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "s-whale-q1",
+      "s-whale-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "s-whaleback",
+   "title": "Return It",
+   "description": "The whale's own label turned up on the cafe counter. Return it to Gilly in the sea gallery.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "cafe-counter",
+    "recipientKey": "gilly",
+    "itemLabel": "Whale label"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "s-clocklabel",
+   "title": "Return the Clock Label",
+   "description": "The clock is wearing the label marked Gurnard. Take it to Dov.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "clock-shelf",
+    "recipientKey": "dov",
+    "itemLabel": "Clock label"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "s-visitors",
+   "title": "Visitor Questions",
+   "description": "A visitor wants to know if the vase is real. Ask Dov what to say.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "dov"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "s-glitter",
+   "title": "Sweep Up Glitter",
+   "description": "A school left glitter everywhere. Ask Fitch for a broom.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "fitch"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "s-box",
+   "title": "Open the Family Box",
+   "description": "Dr. Amsel wants the founder's papers out of the office cabinet.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "office-cabinet",
+    "recipientKey": "amsel",
+    "itemLabel": "Family papers"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "s-founder"
+  },
+  {
+   "id": "s-tacks",
+   "title": "Sort the Tacks",
+   "description": "Fitch's tacks and pins are in one jar. Sort them by what's urgent.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "s-workshop"
+  },
+  {
+   "id": "s-shuffle-quiz",
+   "title": "What Was Said: Label Muster",
+   "description": "Label Muster: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "s-shuffle-quiz-q1",
+      "s-shuffle-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "s-three",
+   "title": "Three More Labels",
+   "description": "Three labels wait in the workshop cabinet. Take them to Eira.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "workshop-cabinet",
+    "recipientKey": "eira",
+    "itemLabel": "Three labels"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "s-date",
+   "title": "Which Date Fits",
+   "description": "Bruno will not let you reattach a label without checking the dates.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "s-date-q1",
+      "s-date-q2",
+      "s-date-q3"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "s-reprint",
+   "title": "Reprint the List",
+   "description": "Read the new list against the old. One entry has a typo.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "s-tour",
+   "title": "Tour the School",
+   "description": "A school is coming. Tell Celeste you'll take the tour.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "celeste"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "s-drawers",
+   "title": "Match the Drawers",
+   "description": "Find the drawer for each mislaid object.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "s-eye",
+   "title": "Find the Glass Eye",
+   "description": "The gurnard's glass eye rolled into the case. Bring it to Fitch.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "sea-case",
+    "recipientKey": "fitch",
+    "itemLabel": "Glass eye"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "s-fish"
+  },
+  {
+   "id": "s-school-quiz",
+   "title": "What Was Said: School Visit Plan",
+   "description": "School Visit Plan: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "s-school-quiz-q1",
+      "s-school-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "s-lens",
+   "title": "Borrow the Lens",
+   "description": "Take Bruno's lens to Dr. Amsel to look under the vase.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "workshop-shelf",
+    "recipientKey": "amsel",
+    "itemLabel": "Magnifying lens"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "s-photo",
+   "title": "What the Photo Shows",
+   "description": "The old photograph of the great hall shows the vase. Answer from what you know.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "s-photo-q1",
+      "s-photo-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "s-ask",
+   "title": "Ask About 1911",
+   "description": "Dov thinks Gilly's grandmother knew Nan. Ask Gilly.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "gilly"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "s-receipt",
+   "title": "Fetch the Receipt",
+   "description": "Penrose's receipt book is on the office shelf. Take the 1911 receipt to Dr. Amsel.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "office-shelf",
+    "recipientKey": "amsel",
+    "itemLabel": "Old receipt"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "s-glaze",
+   "title": "Glaze Chart",
+   "description": "Fill the glaze chart so each color appears once per row and column.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "sudoku-4x4",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "s-orders",
+   "title": "Cafe Orders",
+   "description": "Celeste's donors are in the cafe and all want different things.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "coffee-run",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "s-letters",
+   "title": "Read the Letters",
+   "description": "Read the founder's letter and answer.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "s-letters-q1",
+      "s-letters-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "epicId": "s-founder",
+   "requires": [
+    "s-box"
+   ]
+  },
+  {
+   "id": "s-story",
+   "title": "Hear a Story",
+   "description": "Dov has a story about the founder. Go and hear it.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "dov"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "s-guard"
+  },
+  {
+   "id": "s-plinth",
+   "title": "Build a Plinth",
+   "description": "One clean press to set the plinth top.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "s-workshop",
+   "requires": [
+    "s-tacks"
+   ]
+  },
+  {
+   "id": "s-ledger-quiz",
+   "title": "What Was Said: Ledger Reading",
+   "description": "Ledger Reading: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "s-ledger-quiz-q1",
+      "s-ledger-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "s-marks",
+   "title": "Compare the Marks",
+   "description": "Bruno has the two marks side by side. Say which is which.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "s-marks-q1",
+      "s-marks-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "s-proof",
+   "title": "Put the Proof Together",
+   "description": "Lay out the proof so nothing overlaps.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "s-show",
+   "title": "Show the Director",
+   "description": "Take the proof folder from the dock shelf to Eira, who files it for the director.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "dock-shelf",
+    "recipientKey": "eira",
+    "itemLabel": "Proof folder"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "s-donors",
+   "title": "Feed the Donors",
+   "description": "The donors are restless. Bring buns from the cafe counter.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "cafe-counter",
+    "recipientKey": "celeste",
+    "itemLabel": "Plate of buns"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "s-notes",
+   "title": "Guide's Notes",
+   "description": "Put your tour notes in order of what must be said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "s-fit",
+   "title": "Fit It",
+   "description": "Set the glass eye with one gentle press.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "s-fish",
+   "requires": [
+    "s-eye"
+   ]
+  },
+  {
+   "id": "s-checkstory",
+   "title": "Check the Story",
+   "description": "Dov told you a goose story. Check the facts.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "s-checkstory-q1",
+      "s-checkstory-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "epicId": "s-guard",
+   "requires": [
+    "s-story"
+   ]
+  },
+  {
+   "id": "vase-quiz",
+   "title": "What Was Said About the Vase",
+   "description": "The Vase Question: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "vase-quiz-q1",
+      "vase-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "s-label",
+   "title": "Write the New Label",
+   "description": "Read the new label for errors before it is printed.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "s-place",
+   "title": "Place It",
+   "description": "Take the printed label to Dr. Amsel to set in the case.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "office-cabinet",
+    "recipientKey": "amsel",
+    "itemLabel": "New label"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "s-visitor",
+   "title": "Answer the Visitor",
+   "description": "A visitor has questions, and Gilly wants to hear your answers.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "s-visitor-q1",
+      "s-visitor-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "s-give",
+   "title": "Give the Tour",
+   "description": "The tour is ready. Tell Celeste.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "celeste"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "s-bell",
+   "title": "Ring the Bell",
+   "description": "Ask Dov to ring the closing bell.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "dov"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "s-carry",
+   "title": "Carry It Through",
+   "description": "Carry the new vase stand from the hall cabinet to Fitch.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "hall-cabinet",
+    "recipientKey": "fitch",
+    "itemLabel": "Vase stand"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "s-workshop",
+   "requires": [
+    "s-plinth"
+   ]
+  },
+  {
+   "id": "s-name",
+   "title": "Name the Fish",
+   "description": "Help Gilly name the gurnard.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "gilly"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "s-fish",
+   "requires": [
+    "s-fit"
+   ]
+  },
+  {
+   "id": "s-write",
+   "title": "Write It Down",
+   "description": "Proof Dov's stories for the archive.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "s-guard",
+   "requires": [
+    "s-checkstory"
+   ]
+  },
+  {
+   "id": "s-return",
+   "title": "Return the Box",
+   "description": "The founder's family box is packed in crate A. Take it to Celeste, who will hand it back.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "crate-a",
+    "recipientKey": "celeste",
+    "itemLabel": "Family box"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "s-founder",
+   "requires": [
+    "s-letters"
+   ]
+  },
+  {
+   "id": "s-rehearsal-quiz",
+   "title": "What Was Said: Tour Rehearsal",
+   "description": "Tour Rehearsal: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "s-rehearsal-quiz-q1",
+      "s-rehearsal-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  }
+ ]
+}

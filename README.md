@@ -34,11 +34,18 @@ Open `dist/9to5.html` by double-clicking it. `npm run serve` serves `dist/` on
 
 ## Playing
 
-Main menu → **Play**, pick a world (**Topple & Co.** is the place to start), a character and a scenario,
-and click the computer in front of you. Controls: WASD or arrows, click to walk and use things, M map,
-T tasks, C calendar, R directory, H me, Enter chat, G settings, Esc menu.
-Worlds are folders in `content/test/` and `content/story/` (built in) and `content/user/` (yours, git-ignored); see
-`content/README.md`.
+Main menu → **Play**, pick a world (**Topple & Co.** is the place to start), a character and a
+scenario, and click your **starting point**, the thing in front of you that your mail and tasks come
+to (in Topple & Co. a computer). Controls: WASD or arrows, click to walk and use things, F to use
+what is in reach, M map, T tasks, C calendar, R directory, H me, Enter chat, G settings, Esc menu.
+The game can be drawn in several [rendering styles](docs/architecture/rendering-styles.md), picked in
+Settings during a run.
+
+Worlds come as **Tutorial** (one mechanic each), **Story** and **Challenge** (quizzes with a few
+lives), plus your own. Each Story world has its own rendering style, building and starting point,
+and three scenarios that open one after another, from easy to extreme across the set. They are folders in `content/tutorial/`, `content/story/` and
+`content/challenge/` (built in) and `content/user/` (yours, git-ignored); see
+[`content/README.md`](content/README.md).
 
 ## Rules for worlds and contributions
 
@@ -95,19 +102,22 @@ Start at [`docs/README.md`](docs/README.md).
 
 ## AI credits
 
-Assets made with AI, as they are credited in the app's About page.
+Assets made with AI, as they are credited in the app's credits (About → Credits).
 
-| AI                                                  | Made                                                                                                                            |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Claude (Anthropic)                                  | The code, worlds, 3D models and pictures, sound effects, and the music tracks Paper Trail and Window Seat                       |
-| ChatGPT (OpenAI)                                    | The music tracks Clock In, First Light, Coffee Before the Elevator and The Door Ajar, and a suite of synthetic test floor plans |
-| Gemini (Google)                                     | The music tracks Desk Bell Routine, Before the First Cup, Ink and Morning Light, Arrival at Desk Four and Wind-up Waltz         |
-| [ElevenLabs](https://elevenlabs.io) (elevenlabs.io) | The greeting voices. Not under the MIT license: see their [NOTICE](src/game/sound/builtin/elevenlabs/NOTICE.md)                 |
+| AI                                                  | Made                                                                                                                                                                                                                                                                             |
+| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Claude (Anthropic)                                  | The code, worlds, 3D models and pictures, sound effects, the music tracks Paper Trail and Window Seat, and the world songs Tiptoe Toy Parade, Six Turns of the Sail, Four Little Questions, Strictly Speaking, “Heroic, Mostly”, One More Coin, Late Edition and Departure Chime |
+| ChatGPT (OpenAI)                                    | The music tracks Clock In, First Light, Coffee Before the Elevator and The Door Ajar, and a suite of synthetic test floor plans                                                                                                                                                  |
+| Gemini (Google)                                     | The music tracks Desk Bell Routine, Before the First Cup, Ink and Morning Light, Arrival at Desk Four and Wind-up Waltz                                                                                                                                                          |
+| [ElevenLabs](https://elevenlabs.io) (elevenlabs.io) | The greeting voices. Not under the MIT license: see their [NOTICE](src/game/sound/builtin/elevenlabs/NOTICE.md)                                                                                                                                                                  |
 
 ## License and forking
 
 9to5 is open source under the [MIT license](LICENSE), and the project is meant to stay open source.
 Anyone may fork it, change it and share their version, keeping the license notice.
+
+The fonts of the rendering styles are third-party, under the SIL Open Font License
+([NOTICE](src/render/styles/NOTICE.md)).
 
 **One exception:** the MIT license does not cover the ElevenLabs voice clips in
 `src/game/sound/builtin/elevenlabs/`. **They must be removed for any commercial use**; the game works
@@ -131,5 +141,5 @@ content/      worlds
 docs/         specification, manual, decisions and change logs
 fixtures/     synthetic test data
 test/         scripted play, world and unit tests
-tools/        build, CI and test helpers
+tools/        build, CI and test helpers, and the story world builder (tools/worlds/)
 ```

@@ -621,7 +621,8 @@
                   "enum": [
                     "easy",
                     "medium",
-                    "hard"
+                    "hard",
+                    "extreme"
                   ]
                 },
                 "ep": {

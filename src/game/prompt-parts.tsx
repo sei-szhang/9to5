@@ -4,10 +4,11 @@ import type { DialoguePrompt } from "../workweek";
 import { SlideMarker } from "./SocialStrip";
 import { signed } from "./words";
 
-/** What a work talk shows before it is answered: its stakes, or its EP where none. */
-export function talkStakes(prompt: DialoguePrompt, ep: number): string {
+/** What a work talk shows before it is answered: its stakes, or where none its EP, if it pays. */
+export function talkStakes(prompt: DialoguePrompt, ep: number | undefined): string {
   const risky = prompt.choices.some((c) => c.reward.reputation !== 0 || c.penalty.reputation !== 0);
-  return risky ? "Your reputation is on the line!" : `${String(ep)} EP`;
+  if (risky) return "Your reputation is on the line!";
+  return ep === undefined ? "" : `${String(ep)} EP`;
 }
 
 /** Marks an answer the player found out by looking around (SCR-1063). */
@@ -49,7 +50,7 @@ export function OddsBar(props: {
       <span class="visually-hidden">
         Reputation {signed(gain)} ({win}% chance) or {signed(loss)} ({lose}% chance)
       </span>
-      <b class="ww-odds__amt ww-odds__win" aria-hidden="true">
+      <b class="ww-stake ww-stake--gain" aria-hidden="true">
         {signed(gain)}
       </b>
       <span class="ww-odds__track" aria-hidden="true">
@@ -62,7 +63,7 @@ export function OddsBar(props: {
         </span>
         <SlideMarker stop={props.stop} onStop={props.onStop} testId="reputation-slider" />
       </span>
-      <b class="ww-odds__amt ww-odds__lose" aria-hidden="true">
+      <b class="ww-stake ww-stake--loss" aria-hidden="true">
         {signed(loss)}
       </b>
     </span>

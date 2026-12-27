@@ -23,7 +23,9 @@ Speeds are at normal game speed. The **Game speed** setting scales the simulatio
 so walking, pauses, doors and floor changes all move together.
 
 Collision pushes the circle out of the exact geometry, X then Y, with sub-steps of 5 cm, a corner
-nudge and a sidestep along wall ends. The circle never overlaps geometry by more than 2 cm and its
+nudge and a sidestep along wall ends. Where a wall at a slant stops both axes, the circle slides
+along it (SCR-1992), so walls may run at any angle, and a curve is a run of short straight pieces.
+The circle never overlaps geometry by more than 2 cm and its
 center never enters a blocked cell.
 
 ## 3. Pathfinding
@@ -50,7 +52,8 @@ smoothed by line of sight and recomputed when stuck (15 ticks, at most 3 times).
 
 | Input | Action |
 |---|---|
-| Click / tap | Walk there; on a computer, NPC, item, picture or connector within 1.8 m, use it (else walk to it) |
+| Click / tap | Walk there; on a starting point, NPC, item, picture or connector within 1.8 m, use it (else walk to it). The starting point is also used from its approach point, and a click anywhere on its footprint counts |
+| F | Use what is in reach, as the prompt above the clock does |
 | Hold mouse | Keep walking toward the cursor |
 | W A S D, arrows | Walk relative to the camera; cancels a path |
 | Right-drag / press-drag (touch) | Turn the camera |
@@ -61,7 +64,7 @@ smoothed by line of sight and recomputed when stuck (15 ticks, at most 3 times).
 | Enter | Chat |
 | Esc | Close the top dialog, else open or close the Menu |
 
-First person: W/S or ↑/↓ forward and back, A/D or ←/→ turn, Q/E strafe, right-drag looks, a
+First person: W/S or ↑/↓ forward and back, A/D or ←/→ turn, Q/E strafe (strafing and backing up keep the facing), right-drag looks, a
 joystick on touch screens. Bindings live in `src/game/keybindings.ts`. Open panels swallow keys.
 
 A walk to something that can be used (by a click, the Directory, a map popup or auto play) ends

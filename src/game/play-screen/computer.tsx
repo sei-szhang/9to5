@@ -1,3 +1,4 @@
+import { COMPUTER_WORDS, type StationWords } from "../../workweek";
 import { useTeleportAsk, type TeleportAsk } from "../TeleportConfirm";
 import { type GameSession } from "../session";
 import {
@@ -102,7 +103,7 @@ function computerApps(props: {
   };
   return [
     ...workWeekApps(run, leaveWork, play),
-    helpApp(),
+    helpApp(run?.words),
     ...menuApps({
       run,
       spec: props.spec,
@@ -232,6 +233,10 @@ export function DayAndComputer(props: {
             setModal(undefined);
             props.session.current?.endDayNow();
           }}
+          onAutoEnd={() => {
+            if (!run.leaveForToday()) return;
+            props.session.current?.advanceClockTo(minutesOf("17:00"));
+          }}
           onDeclineMeeting={(id) => {
             stepOut(run.meeting(id), props.session.current);
             setModal(undefined);
@@ -319,6 +324,7 @@ function desktopLogo(world: World | undefined): string | undefined {
 }
 
 /** The Help! app on the computer's desktop (item 7). */
-function helpApp(): ComputerApp {
-  return { id: "help", label: "Help!", icon: "?", render: () => <HelpApp /> };
+function helpApp(words: StationWords = COMPUTER_WORDS): ComputerApp {
+  const icon = words.icons.help ?? "?";
+  return { id: "help", label: words.apps.help, icon, render: () => <HelpApp /> };
 }

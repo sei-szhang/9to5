@@ -1,0 +1,292 @@
+{
+ "format": "9to5-furnishing-bank",
+ "version": 2,
+ "simplename": "Objects",
+ "id": "skyport-nine-furnishing-bank",
+ "definitions": [
+  {
+   "id": "pylon",
+   "label": "Dispatch pylon",
+   "kind": "workstation",
+   "sizeM": [
+    1.1,
+    1.1
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    1.1
+   ],
+   "assetPath": "assets/pylon.glb"
+  },
+  {
+   "id": "air-taxi",
+   "label": "Air taxi",
+   "kind": "furniture",
+   "sizeM": [
+    3,
+    2.7
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    1.9000000000000001
+   ],
+   "assetPath": "assets/air-taxi.glb"
+  },
+  {
+   "id": "pad",
+   "label": "Landing pad",
+   "kind": "decor",
+   "sizeM": [
+    3.8,
+    3.8
+   ],
+   "solid": false,
+   "assetPath": "assets/pad.glb"
+  },
+  {
+   "id": "charger",
+   "label": "Charging bay",
+   "kind": "furniture",
+   "sizeM": [
+    1.2,
+    0.55
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.8250000000000001
+   ],
+   "assetPath": "assets/charger.glb"
+  },
+  {
+   "id": "belt",
+   "label": "Sorting belt",
+   "kind": "furniture",
+   "sizeM": [
+    4,
+    0.8
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.9500000000000001
+   ],
+   "assetPath": "assets/belt.glb"
+  },
+  {
+   "id": "belt-planner",
+   "label": "Belt planner",
+   "kind": "furniture",
+   "sizeM": [
+    1.2,
+    0.3
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.7000000000000001
+   ],
+   "assetPath": "assets/belt-planner.glb"
+  },
+  {
+   "id": "snack-bar",
+   "label": "Snack counter",
+   "kind": "furniture",
+   "sizeM": [
+    2.1,
+    0.8
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.9500000000000001
+   ],
+   "assetPath": "assets/snack-bar.glb"
+  },
+  {
+   "id": "terminal",
+   "label": "Manifest terminal",
+   "kind": "furniture",
+   "sizeM": [
+    0.9,
+    0.6
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.8500000000000001
+   ],
+   "assetPath": "assets/terminal.glb"
+  },
+  {
+   "id": "mast-pole",
+   "label": "Weather mast",
+   "kind": "furniture",
+   "sizeM": [
+    0.9,
+    0.9
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    1
+   ],
+   "assetPath": "assets/mast-pole.glb"
+  },
+  {
+   "id": "beacon",
+   "label": "Pad beacon",
+   "kind": "decor",
+   "sizeM": [
+    0.45,
+    0.45
+   ],
+   "solid": true,
+   "assetPath": "assets/beacon.glb"
+  },
+  {
+   "id": "tower-desk",
+   "label": "Tower desk",
+   "kind": "furniture",
+   "sizeM": [
+    2.5,
+    0.9
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    1
+   ],
+   "assetPath": "assets/tower-desk.glb"
+  },
+  {
+   "id": "kiosk",
+   "label": "Kiosk",
+   "kind": "furniture",
+   "sizeM": [
+    2,
+    0.8
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.9500000000000001
+   ],
+   "assetPath": "assets/kiosk.glb"
+  },
+  {
+   "id": "pod-seat",
+   "label": "Pod seat",
+   "kind": "furniture",
+   "sizeM": [
+    1.8,
+    0.8
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.9500000000000001
+   ],
+   "assetPath": "assets/pod-seat.glb"
+  },
+  {
+   "id": "stool",
+   "label": "Stool",
+   "kind": "seat",
+   "sizeM": [
+    0.5,
+    0.5
+   ],
+   "solid": false,
+   "assetPath": "assets/stool.glb"
+  },
+  {
+   "id": "cafe-table",
+   "label": "Table",
+   "kind": "furniture",
+   "sizeM": [
+    1.8,
+    0.9
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    1
+   ],
+   "assetPath": "assets/cafe-table.glb"
+  },
+  {
+   "id": "drums",
+   "label": "Coolant drums",
+   "kind": "furniture",
+   "sizeM": [
+    1,
+    0.8
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.9500000000000001
+   ],
+   "assetPath": "assets/drums.glb"
+  },
+  {
+   "id": "sky-tree",
+   "label": "Potted tree",
+   "kind": "decor",
+   "sizeM": [
+    0.6,
+    0.6
+   ],
+   "solid": true,
+   "assetPath": "assets/sky-tree.glb"
+  },
+  {
+   "id": "cart",
+   "label": "Luggage cart",
+   "kind": "pickup",
+   "sizeM": [
+    1.5,
+    0.7
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.9
+   ],
+   "assetPath": "assets/cart.glb"
+  },
+  {
+   "id": "rack",
+   "label": "Rack",
+   "kind": "pickup",
+   "sizeM": [
+    1.5,
+    0.45
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.775
+   ],
+   "assetPath": "assets/rack.glb"
+  },
+  {
+   "id": "locker",
+   "label": "Lockers",
+   "kind": "pickup",
+   "sizeM": [
+    1.3,
+    0.45
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.775
+   ],
+   "assetPath": "assets/locker.glb"
+  }
+ ]
+}

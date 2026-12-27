@@ -373,6 +373,8 @@ Most minigame tasks only name a game and a difficulty, and the game draws one of
 
 ## Music and thoughts
 
+Prompts for one track per episode: [music prompts](../../prompts/scenario-music.md#topple--co).
+
 **Music.** “Wind-up Waltz”, made by Gemini from a description of the story, plays on every floor (`lib/audio/wind-up-waltz.mp3`). Sound effects and greetings are the built-in ones. Each NPC and character keeps one voice, set in their `person`.
 
 **Thoughts.** What the player thinks when Reputation or a social capital reaches a mark stays with toys, springs, cake and falling over. Each character also has a few lines of their own, such as Amara pausing “the experiment”.

@@ -1,0 +1,192 @@
+{
+ "format": "9to5-building-finishes",
+ "version": 1,
+ "simplename": "Finishes",
+ "id": "bitmap-basement-building-finishes",
+ "buildingId": "fb-bitmap-basement",
+ "defaultPresetId": "front",
+ "proceduralWindows": true,
+ "doorColors": [
+  {
+   "connectionId": "f1-door-cellar-stair",
+   "color": "#3E6FD8"
+  },
+  {
+   "connectionId": "f1-door-arcade",
+   "color": "#D9534F"
+  },
+  {
+   "connectionId": "f1-door-backup",
+   "color": "#2F8F6B"
+  },
+  {
+   "connectionId": "f1-door-server",
+   "color": "#3E6FD8"
+  },
+  {
+   "connectionId": "f1-door-nap",
+   "color": "#7A4FB0"
+  },
+  {
+   "connectionId": "f1-door-vault",
+   "color": "#E07B39"
+  },
+  {
+   "connectionId": "f2-door-front",
+   "color": "#D9534F"
+  },
+  {
+   "connectionId": "f2-door-founder",
+   "color": "#E07B39"
+  },
+  {
+   "connectionId": "f2-door-art",
+   "color": "#2F8F6B"
+  },
+  {
+   "connectionId": "f2-door-booth",
+   "color": "#7A4FB0"
+  },
+  {
+   "connectionId": "f2-door-pit",
+   "color": "#3E6FD8"
+  },
+  {
+   "connectionId": "f2-door-phone",
+   "color": "#E07B39"
+  },
+  {
+   "connectionId": "f2-door-kitchen",
+   "color": "#D9534F"
+  },
+  {
+   "connectionId": "f2-door-meeting",
+   "color": "#2F8F6B"
+  },
+  {
+   "connectionId": "f2-door-manual",
+   "color": "#7A4FB0"
+  },
+  {
+   "connectionId": "f2-door-stair",
+   "color": "#3E6FD8"
+  }
+ ],
+ "roomOverrides": [
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-cellar-stair",
+   "presetId": "tunnel"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-east",
+   "presetId": "tunnel"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-north-tunnel",
+   "presetId": "tunnel"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-west-tunnel",
+   "presetId": "tunnel"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-south-tunnel",
+   "presetId": "tunnel"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-arcade",
+   "presetId": "arcade"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-spur",
+   "presetId": "tunnel"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-backup",
+   "presetId": "backup"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-server",
+   "presetId": "server"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-nap",
+   "presetId": "nap"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-vault",
+   "presetId": "vault"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-front",
+   "presetId": "front"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-founder",
+   "presetId": "founder"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-art",
+   "presetId": "art"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-booth",
+   "presetId": "booth"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-north",
+   "presetId": "grid-hall"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-pit",
+   "presetId": "pit"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-phone",
+   "presetId": "phone"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-kitchen",
+   "presetId": "kitchen"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-south",
+   "presetId": "grid-hall"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-meeting",
+   "presetId": "meeting"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-manual",
+   "presetId": "manual"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-stair",
+   "presetId": "grid-hall"
+  }
+ ]
+}

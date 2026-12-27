@@ -1,0 +1,8 @@
+{
+ "format": "9to5-perks",
+ "version": 1,
+ "simplename": "Perks",
+ "id": "bitmap-basement-perks",
+ "enabled": true,
+ "finishBonus": 0.2
+}

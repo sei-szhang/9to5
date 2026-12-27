@@ -1,0 +1,166 @@
+{
+ "format": "9to5-picture-layout",
+ "version": 1,
+ "simplename": "Pictures",
+ "id": "bitmap-basement-picture-layout",
+ "buildingId": "fb-bitmap-basement",
+ "desktopImageId": "logo-mark",
+ "pictures": [
+  {
+   "id": "p-logo",
+   "imageId": "logo",
+   "floorId": "f2-floor",
+   "spaceId": "f2-north",
+   "on": "wall",
+   "side": "north",
+   "offsetM": 2.2,
+   "bottomM": 1,
+   "widthM": 1.3,
+   "heightM": 1.3
+  },
+  {
+   "id": "p-map",
+   "imageId": "level-map",
+   "floorId": "f2-floor",
+   "spaceId": "f2-north",
+   "on": "wall",
+   "side": "north",
+   "offsetM": 11,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "World map",
+    "text": "Pinned upside down. Eight rooms in a row, and after the eighth, a corridor nobody admits to."
+   }
+  },
+  {
+   "id": "p-pizza",
+   "imageId": "pizza",
+   "floorId": "f2-floor",
+   "spaceId": "f2-north",
+   "on": "wall",
+   "side": "north",
+   "offsetM": 35.5,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "Pizza rota",
+    "text": "Thursday says you decide."
+   }
+  },
+  {
+   "id": "p-scores",
+   "imageId": "high-scores",
+   "floorId": "f2-floor",
+   "spaceId": "f2-south",
+   "on": "wall",
+   "side": "north",
+   "offsetM": 4,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "High scores",
+    "text": "Somebody called TPE has 99990. Everyone says it is not them."
+   }
+  },
+  {
+   "id": "p-hero",
+   "imageId": "poster-hero",
+   "floorId": "f2-floor",
+   "spaceId": "f2-south",
+   "on": "wall",
+   "side": "north",
+   "offsetM": 36,
+   "bottomM": 1,
+   "widthM": 1.1,
+   "heightM": 1.45,
+   "popup": {
+    "title": "Box art, draft one",
+    "text": "The hero is bigger than the dragon here."
+   }
+  },
+  {
+   "id": "p-memory",
+   "imageId": "memory-chart",
+   "floorId": "f2-floor",
+   "spaceId": "f2-pit",
+   "on": "wall",
+   "side": "east",
+   "offsetM": 3,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "The memory chart",
+    "text": "One block is marked DO NOT. Beside it is the count the boss music uses."
+   }
+  },
+  {
+   "id": "p-rules",
+   "imageId": "rules",
+   "floorId": "f2-floor",
+   "spaceId": "f2-phone",
+   "on": "wall",
+   "side": "north",
+   "offsetM": 2.5,
+   "bottomM": 1,
+   "widthM": 1.1,
+   "heightM": 1.45,
+   "popup": {
+    "title": "Form 7-B",
+    "text": "Two copies, blue ink, by five on Thursday."
+   }
+  },
+  {
+   "id": "p-sixteen",
+   "imageId": "sixteen",
+   "floorId": "f2-floor",
+   "spaceId": "f2-art",
+   "on": "wall",
+   "side": "west",
+   "offsetM": 5,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "The sixteen",
+    "text": "There is no seventeenth."
+   }
+  },
+  {
+   "id": "p-cables",
+   "imageId": "cables",
+   "floorId": "f1-floor",
+   "spaceId": "f1-west-tunnel",
+   "on": "wall",
+   "side": "west",
+   "offsetM": 15,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "Cable sign",
+    "text": "The grey one is the one."
+   }
+  },
+  {
+   "id": "p-cables-2",
+   "imageId": "cables",
+   "floorId": "f1-floor",
+   "spaceId": "f1-north-tunnel",
+   "on": "wall",
+   "side": "north",
+   "offsetM": 26,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "Cable sign",
+    "text": "Somebody has pulled the grey one."
+   }
+  }
+ ]
+}

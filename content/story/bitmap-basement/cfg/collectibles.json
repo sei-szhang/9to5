@@ -1,0 +1,118 @@
+{
+ "format": "9to5-collectibles",
+ "version": 1,
+ "simplename": "Collectibles",
+ "id": "bitmap-basement-collectibles",
+ "sets": [
+  {
+   "id": "lost-sprites",
+   "name": "The lost sprites",
+   "items": [
+    {
+     "id": "first-hero",
+     "name": "The first hero",
+     "hint": "Somebody at the front keeps it.",
+     "flavor": "Eight pixels tall and very brave.",
+     "imageId": "first-hero",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "atPct": [
+      85,
+      80
+     ]
+    },
+    {
+     "id": "square-dragon",
+     "name": "The square dragon",
+     "hint": "The founder has a printout.",
+     "flavor": "Drawn before anyone could draw round.",
+     "imageId": "square-dragon",
+     "floorId": "f2-floor",
+     "spaceId": "f2-founder",
+     "atPct": [
+      20,
+      80
+     ]
+    },
+    {
+     "id": "toothed-key",
+     "name": "The key with teeth",
+     "hint": "Near the cartridges nobody touches.",
+     "flavor": "It opens one door and bites the rest.",
+     "imageId": "toothed-key",
+     "floorId": "f1-floor",
+     "spaceId": "f1-vault",
+     "atPct": [
+      80,
+      40
+     ]
+    },
+    {
+     "id": "bush-cloud",
+     "name": "The cloud that was a bush",
+     "hint": "Where the colors live.",
+     "flavor": "Same sixteen pixels, painted white.",
+     "imageId": "bush-cloud",
+     "floorId": "f2-floor",
+     "spaceId": "f2-art",
+     "atPct": [
+      50,
+      75
+     ]
+    },
+    {
+     "id": "unused-boss",
+     "name": "The unused boss",
+     "hint": "Somewhere quiet and dim.",
+     "flavor": "Cut for being too friendly.",
+     "imageId": "unused-boss",
+     "floorId": "f1-floor",
+     "spaceId": "f1-nap",
+     "atPct": [
+      40,
+      30
+     ]
+    },
+    {
+     "id": "two-frame-cat",
+     "name": "The two-frame cat",
+     "hint": "Among the empty boxes.",
+     "flavor": "Sits, sits, sits.",
+     "imageId": "two-frame-cat",
+     "floorId": "f2-floor",
+     "spaceId": "f2-manual",
+     "atPct": [
+      75,
+      25
+     ]
+    },
+    {
+     "id": "debug-skull",
+     "name": "The debug skull",
+     "hint": "Follow the humming.",
+     "flavor": "Shows only when something is very wrong.",
+     "imageId": "debug-skull",
+     "floorId": "f1-floor",
+     "spaceId": "f1-server",
+     "atPct": [
+      30,
+      40
+     ]
+    },
+    {
+     "id": "ending-star",
+     "name": "The ending star",
+     "hint": "Where the games are tested.",
+     "flavor": "Nobody has seen it in play. Until now.",
+     "imageId": "ending-star",
+     "floorId": "f1-floor",
+     "spaceId": "f1-arcade",
+     "atPct": [
+      50,
+      85
+     ]
+    }
+   ]
+  }
+ ]
+}

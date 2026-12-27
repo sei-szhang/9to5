@@ -1,0 +1,490 @@
+{
+ "format": "9to5-dialogue-bank",
+ "version": 1,
+ "simplename": "Dialogue",
+ "id": "bitmap-basement-dialogue-bank",
+ "linePools": [
+  {
+   "id": "vic-greeting",
+   "personId": "vic",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! Thursday. That is all I have to say."
+    },
+    {
+     "id": "line-2",
+     "text": "Walk and talk, {first}."
+    },
+    {
+     "id": "line-3",
+     "text": "Is it done? Do not answer that."
+    },
+    {
+     "id": "line-4",
+     "text": "Four days. Four.",
+     "days": [
+      "mon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vic-ambient",
+   "personId": "vic",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "I mortgaged a very small car for this."
+    },
+    {
+     "id": "line-2",
+     "text": "A game that ships late does not ship."
+    },
+    {
+     "id": "line-3",
+     "text": "My first game fit on one tape. So did my lunch."
+    }
+   ]
+  },
+  {
+   "id": "vic-follow-up",
+   "personId": "vic",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Good. Faster."
+    },
+    {
+     "id": "line-2",
+     "text": "Fine. Write it down."
+    }
+   ]
+  },
+  {
+   "id": "nova-greeting",
+   "personId": "nova",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Listen. No, listen."
+    },
+    {
+     "id": "line-2",
+     "text": "{first}, hum this back to me."
+    },
+    {
+     "id": "line-3",
+     "text": "Three voices, and one of them is noise. I love it."
+    },
+    {
+     "id": "line-4",
+     "text": "The boss theme is nearly perfect.",
+     "days": [
+      "mon",
+      "tue"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nova-ambient",
+   "personId": "nova",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "A boss without a theme is just a large obstacle."
+    },
+    {
+     "id": "line-2",
+     "text": "I can fit a whole chorus in one square wave. Nearly."
+    },
+    {
+     "id": "line-3",
+     "text": "If you skip the second bar I will know."
+    }
+   ]
+  },
+  {
+   "id": "nova-follow-up",
+   "personId": "nova",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "In tune."
+    },
+    {
+     "id": "line-2",
+     "text": "Hm. Flat, but brave."
+    }
+   ]
+  },
+  {
+   "id": "hex-greeting",
+   "personId": "hex",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. You are using a byte of my time."
+    },
+    {
+     "id": "line-2",
+     "text": "Do not touch the second keyboard."
+    },
+    {
+     "id": "line-3",
+     "text": "Forty bytes free. It has been a good morning."
+    },
+    {
+     "id": "line-4",
+     "text": "Save often. I mean it.",
+     "days": [
+      "mon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hex-ambient",
+   "personId": "hex",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Every bug is a sentence the machine read correctly."
+    },
+    {
+     "id": "line-2",
+     "text": "I once saved a game by removing the letter e."
+    },
+    {
+     "id": "line-3",
+     "text": "The stack is not a place to keep things."
+    }
+   ]
+  },
+  {
+   "id": "hex-follow-up",
+   "personId": "hex",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Correct enough."
+    },
+    {
+     "id": "line-2",
+     "text": "Noted. In hexadecimal."
+    }
+   ]
+  },
+  {
+   "id": "lumen-greeting",
+   "personId": "lumen",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Hold still, {first}. You would be nine colors."
+    },
+    {
+     "id": "line-2",
+     "text": "Come and see the dragon's left eye."
+    },
+    {
+     "id": "line-3",
+     "text": "Sixteen. Not fifteen. Not seventeen."
+    },
+    {
+     "id": "line-4",
+     "text": "I drew the map upside down once. Once.",
+     "days": [
+      "mon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lumen-ambient",
+   "personId": "lumen",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "One pixel in the right place is a smile."
+    },
+    {
+     "id": "line-2",
+     "text": "The sky is two blues and a lie."
+    },
+    {
+     "id": "line-3",
+     "text": "I counted the grass. It is very good grass."
+    }
+   ]
+  },
+  {
+   "id": "lumen-follow-up",
+   "personId": "lumen",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "That has a nice shape."
+    },
+    {
+     "id": "line-2",
+     "text": "Hm. One shade lighter."
+    }
+   ]
+  },
+  {
+   "id": "parity-greeting",
+   "personId": "parity",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Steps to reproduce?"
+    },
+    {
+     "id": "line-2",
+     "text": "Welcome to the arcade. Touch nothing, then tell me."
+    },
+    {
+     "id": "line-3",
+     "text": "I broke it forty times before breakfast."
+    },
+    {
+     "id": "line-4",
+     "text": "Level eight. You will see.",
+     "days": [
+      "mon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "parity-ambient",
+   "personId": "parity",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Step one: it works. Step two: a person arrives."
+    },
+    {
+     "id": "line-2",
+     "text": "I keep every crash. I have a drawer."
+    },
+    {
+     "id": "line-3",
+     "text": "A bug you cannot repeat is a rumor."
+    }
+   ]
+  },
+  {
+   "id": "parity-follow-up",
+   "personId": "parity",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Logged."
+    },
+    {
+     "id": "line-2",
+     "text": "Reproducible. Thank you."
+    }
+   ]
+  },
+  {
+   "id": "dot-greeting",
+   "personId": "dot",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}, love! Have you had a slice?"
+    },
+    {
+     "id": "line-2",
+     "text": "Sign the book, take a biscuit."
+    },
+    {
+     "id": "line-3",
+     "text": "If it is lost, I have it."
+    },
+    {
+     "id": "line-4",
+     "text": "Pizza arrives at one. Plan around it.",
+     "days": [
+      "mon",
+      "tue"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dot-ambient",
+   "personId": "dot",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "I ran a bakery once. This is louder."
+    },
+    {
+     "id": "line-2",
+     "text": "Nobody has seen the sun since the weekend."
+    },
+    {
+     "id": "line-3",
+     "text": "Three coffees is a meal, apparently."
+    }
+   ]
+  },
+  {
+   "id": "dot-follow-up",
+   "personId": "dot",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Good choice, love."
+    },
+    {
+     "id": "line-2",
+     "text": "I will put it in the book."
+    }
+   ]
+  },
+  {
+   "id": "factory-greeting",
+   "personId": "factory",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Factory speaking. Form number, please."
+    },
+    {
+     "id": "line-2",
+     "text": "This call may be written down. By me."
+    },
+    {
+     "id": "line-3",
+     "text": "Good day. Is it signed?"
+    },
+    {
+     "id": "line-4",
+     "text": "We close at five. Exactly five.",
+     "days": [
+      "mon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "factory-ambient",
+   "personId": "factory",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Ten thousand cartridges do not press themselves."
+    },
+    {
+     "id": "line-2",
+     "text": "Blue ink. I cannot say it enough."
+    },
+    {
+     "id": "line-3",
+     "text": "A box unticked is a box of questions."
+    }
+   ]
+  },
+  {
+   "id": "factory-follow-up",
+   "personId": "factory",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Very proper."
+    },
+    {
+     "id": "line-2",
+     "text": "I shall note that."
+    }
+   ]
+  },
+  {
+   "id": "tape-greeting",
+   "personId": "tape",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Oh. Daylight people."
+    },
+    {
+     "id": "line-2",
+     "text": "{first}. Watch the grey cable."
+    },
+    {
+     "id": "line-3",
+     "text": "Is it still the same day?"
+    },
+    {
+     "id": "line-4",
+     "text": "Backups are safe. Ask me where.",
+     "days": [
+      "mon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tape-ambient",
+   "personId": "tape",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "The tunnels make a note at night. B flat."
+    },
+    {
+     "id": "line-2",
+     "text": "I labeled that tape. In a language I forgot."
+    },
+    {
+     "id": "line-3",
+     "text": "The server likes it when you say good night."
+    }
+   ]
+  },
+  {
+   "id": "tape-follow-up",
+   "personId": "tape",
+   "use": "follow-up",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Cool."
+    },
+    {
+     "id": "line-2",
+     "text": "Okay. I will remember. I think."
+    }
+   ]
+  }
+ ]
+}

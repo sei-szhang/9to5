@@ -55,6 +55,8 @@ export function Corner(props: {
   readonly hud: HudState | undefined;
   readonly minimap: { current: HTMLCanvasElement | null };
   readonly session: { current: GameSession | undefined };
+  /** A menu or window is open over the game: the joystick goes out of its way. */
+  readonly covered: boolean;
 }): JSX.Element {
   const [showMap, setShowMap] = useState(true);
   const [firstPerson, setFirstPerson] = useState(false);
@@ -75,16 +77,10 @@ export function Corner(props: {
   };
   return (
     <div class="play__corner">
-      {firstPerson && ready && TOUCH_SCREEN ? <Joystick session={props.session} /> : null}
+      {firstPerson && ready && TOUCH_SCREEN ? (
+        <Joystick session={props.session} hidden={props.covered} />
+      ) : null}
       <div class="play__icons">
-        <IconButton
-          label="Interact (F)"
-          why={props.hud?.hint === undefined && "Nothing to interact with here."}
-          onClick={() => {
-            props.session.current?.useNearby();
-          }}
-          path="M9 11V5a1.5 1.5 0 0 1 3 0v5m0-1a1.5 1.5 0 0 1 3 0v2m0-1a1.5 1.5 0 0 1 3 0v4c0 4-2.500 6-6 6-2.500 0-3.700-1-5-3l-2-3.500a1.5 1.5 0 0 1 2.500-1.500L9 14v-3"
-        />
         <IconButton
           label={firstPerson ? "Third-person view" : "First-person view"}
           pressed={firstPerson}
@@ -295,7 +291,11 @@ const JOYSTICK_RADIUS_PX = 48;
  * Translucent joystick bottom left for moving in first person on touch screens (SCR-049): up
  * and down walk forward and back, sideways turns (as W/S and A/D do).
  */
-function Joystick(props: { readonly session: { current: GameSession | undefined } }): JSX.Element {
+function Joystick(props: {
+  readonly session: { current: GameSession | undefined };
+  /** Out of sight, keeping its place so that nothing beside it moves. */
+  readonly hidden: boolean;
+}): JSX.Element {
   const [knob, setKnob] = useState<readonly [number, number]>([0, 0]);
   const center = useRef<readonly [number, number] | undefined>(undefined);
   const send = (x: number, y: number): void => {
@@ -330,9 +330,13 @@ function Joystick(props: { readonly session: { current: GameSession | undefined 
     },
     [],
   );
+  // A thumb still on it as a window opens must not leave the player walking.
+  useEffect(() => {
+    if (props.hidden) end();
+  }, [props.hidden]);
   return (
     <div
-      class="play__joystick"
+      class={props.hidden ? "play__joystick play__joystick--hidden" : "play__joystick"}
       role="application"
       aria-label="Move joystick"
       onPointerDown={(e) => {

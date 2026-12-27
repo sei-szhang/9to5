@@ -2,7 +2,7 @@ import { stationWords } from "../../workweek";
 import { signal } from "@preact/signals";
 import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
-import { styleInForce, type StoragePort, type StyleId } from "../../core";
+import { DEFAULT_STYLE, styleInForce, type StoragePort, type StyleId } from "../../core";
 import { PortraitStyle, type Volumes } from "../../game";
 import { epCap, offeredPerks, type PerksConfig } from "../../workweek";
 import { Segmented, type ModalStore } from "../../ui";
@@ -14,6 +14,7 @@ import { PerkShop, perksConfigOf } from "./PerkShop";
 import { pickRandomPlay } from "./random-play";
 import { characterCards, scenarioCards } from "./scenario-cards";
 import { RANDOM, ScenarioSelect } from "./ScenarioSelect";
+import { StyleIcon } from "./StyleIcon";
 import {
   EMPTY_TEXT,
   emptyProgress,
@@ -27,6 +28,8 @@ import {
   type WorldBadge,
   type WorldProgress,
   saveProgress,
+  totalPlayedMs,
+  progressSaved,
   WorldTable,
   useStorageNews,
   SourceFilterButtons,
@@ -134,12 +137,8 @@ export function PlayLobby({
           lobby={cells}
           detailed={lobbyDetail.value === "detailed"}
           found={new Map([...records].map(([id, p]) => [id, p.found]))}
-          badge={(row) => (
-            <BadgeIcon
-              badge={rowBadge(row, records.get(row.id)?.lastPlayed)}
-              loaded={records.has(row.id)}
-            />
-          )}
+          played={new Map([...records].map(([id, p]) => [id, totalPlayedMs(p)]))}
+          badge={(row) => <NameMarks row={row} record={records.get(row.id)} />}
         />
       )}
     </div>
@@ -228,6 +227,7 @@ function useRecords(
 ): ReadonlyMap<string, WorldProgress> {
   const [map, setMap] = useState<ReadonlyMap<string, WorldProgress>>(new Map());
   const key = rows.map((r) => r.id).join("|");
+  const saves = progressSaved.value;
   useEffect(() => {
     let live = true;
     void Promise.all(
@@ -238,7 +238,7 @@ function useRecords(
     return () => {
       live = false;
     };
-  }, [key]);
+  }, [key, saves]);
   return map;
 }
 
@@ -246,6 +246,24 @@ const BADGE_TEXT: Readonly<Record<WorldBadge, { icon: string; label: string; tip
   new: { icon: "✨", label: "New", tip: "Never played" },
   updated: { icon: "🔄", label: "Updated", tip: "Changed since you last played it" },
 };
+
+/** Beside a world's name: a story world's style, then New or Updated. */
+function NameMarks({
+  row,
+  record,
+}: {
+  readonly row: WorldSummary;
+  readonly record: WorldProgress | undefined;
+}): JSX.Element {
+  return (
+    <>
+      {row.source === "preset" && row.shelf === "story" ? (
+        <StyleIcon style={row.style ?? DEFAULT_STYLE} />
+      ) : null}
+      <BadgeIcon badge={rowBadge(row, record?.lastPlayed)} loaded={record !== undefined} />
+    </>
+  );
+}
 
 /** The New or Updated mark beside a world's name. */
 function BadgeIcon(props: {

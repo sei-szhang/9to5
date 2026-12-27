@@ -879,6 +879,9 @@
 .play:has(.play__joystick) .chatwin {
   left: calc(128px * var(--ui-joystick, 1) / var(--ui-scale, 1) + 2 * var(--space-4));
 }
+.play__joystick--hidden {
+  visibility: hidden;
+}
 .play__joystick-knob {
   width: 56px;
   height: 56px;

@@ -52,7 +52,14 @@ Starting Reputation and all four social capitals are drawn as the bars of the ch
 Daily objectives have one tab per day, the first day open, as bars from the character's start.
 The character sheet and the windows of a run are in doc 05.
 
-The table is **Simple** (world, Collectibles, Completion, EP, Perks, Play) or **Detailed** (source,
+Story worlds are listed from the lowest total difficulty to the highest (the scenarios' ratings
+added up, easy 1 to extreme 4), here and in the World Inspector; ties go by name. In the lobby each
+shows beside its name the icon of the style it is made in (Lifelike when it names none), before any
+New or Updated mark. **Played** is the real time spent in the world's runs, all scenarios together,
+as `5h39m` (`39m` under an hour, "–" before any). It counts while a run is on screen, menus and
+pauses included, and not while the tab is hidden.
+
+The table is **Simple** (world, Played, Collectibles, Completion, EP, Perks, Play) or **Detailed** (source,
 storage, floors, days and the world's parts as well); it opens Simple. **Play** is the last column,
 and it, **Random play** (at the far right above the table) and **Start as** are green.
 Each picker has a Random choice; Random play opens with both on Random. The button reads **Start as

@@ -27,7 +27,7 @@ import {
   usePickupNews,
   useViewRefs,
 } from "./play-screen/use-session";
-import { startState, useOverlayState, usePlayInput } from "./play-screen/overlays";
+import { startState, useOverlayState, usePlayInput, windowOpen } from "./play-screen/overlays";
 import { Dialogs, Picker, useApplySettings } from "./play-screen/settings";
 import { DayAndComputer, usePlayWorkWeek } from "./play-screen/computer";
 import { useRecap } from "./play-screen/recap";
@@ -63,7 +63,12 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
     <PlayContexts assist={assist} player={sounds.player} of={props} run={ww.run} style={uiStyle}>
       <canvas ref={canvas} class="play__view" aria-label={`3D view of ${props.spec.name}`} />
       {loading ? <LoadingScreen name={props.title ?? props.spec.name} loading={loading} /> : null}
-      <Corner hud={hud} minimap={minimap} session={session} />
+      <Corner
+        hud={hud}
+        minimap={minimap}
+        session={session}
+        covered={o.startOpen || windowOpen(o, recap, ww, hud)}
+      />
       <Hud hud={hud} autoPlaying={assist.active} session={session} />
       <PlayerHud hud={hud} world={props.world} ww={ww} o={o} session={session} />
       <Popups spec={props.spec} session={session.current} {...o} />

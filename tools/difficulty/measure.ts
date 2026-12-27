@@ -70,7 +70,7 @@ function epNeeded(world: World, ids: readonly string[]): number {
   const offered = offeredPerks(world.files.perks);
   const chosen = offered.filter((p) => ids.includes(p.id));
   return offered
-    .filter((o) => chosen.some((c) => c.theme === o.theme && o.tier <= c.tier))
+    .filter((o) => chosen.some((c) => c.theme === o.theme && (o.tier < c.tier || o.id === c.id)))
     .reduce((sum, p) => sum + p.cost, 0);
 }
 

@@ -10,11 +10,10 @@ const ERRAND_M = 25;
 
 /**
  * The bank entry of one person's favor; a type with no color pays Reputation only. A `low` favor
- * takes the capital off instead, for a low social goal (SCR-2340).
+ * is the errand told for a scenario that wants one of their colors low (SCR-2340).
  */
 export function favorTask(personId, [title, item, desc], pickup, colored, low = false) {
-  const { reputation } = FAVOR_PAY;
-  const capital = low ? -FAVOR_PAY.capital : FAVOR_PAY.capital;
+  const { reputation, capital } = FAVOR_PAY;
   return {
     id: `favor-${low ? "low-" : ""}${personId}`,
     title,

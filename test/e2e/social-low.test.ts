@@ -53,7 +53,7 @@ describe("a low social goal", () => {
     const id = nan(g);
     // The same person may have their other favor first, for Reputation or their other color.
     const low = g.run.files.taskBank.tasks.find((t) => t.id === "favor-low-nan")!;
-    expect(low.reward.capital).toBe(-6);
+    expect(low.reward.capital).toBe(6);
     const skill = g.run.social.skill;
     expect(g.walkToNpc(id)).toBe(true);
     const offer = g.run.view(id)!.favor!;

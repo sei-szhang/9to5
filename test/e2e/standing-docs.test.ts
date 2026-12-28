@@ -153,12 +153,10 @@ function section(name: string, s: Scenario): string {
     files.taskBank.tasks.find((t) => t.id === who.c.favor);
   const givers = people.filter((p) => favorOf(p));
   const pay = favorOf(givers[0]!)!.reward;
-  const lowFavorOf = (who: (typeof people)[number]) =>
-    files.taskBank.tasks.find((t) => t.id === who.c.favorLow);
   const byColor = scored.map(
     (a) =>
       `${label(a)}${least(a) === undefined ? "" : " down"} from ${
-        (least(a) === undefined ? givers : people.filter((p) => lowFavorOf(p)))
+        givers
           .filter((p) => p.colors.includes(a))
           .map((p) => p.first)
           .join(", ") || "no one"
@@ -192,7 +190,7 @@ function section(name: string, s: Scenario): string {
       "Favors (sure)",
       `Reputation +${String(pay.reputation)}, +${String(pay.capital)} to each of the giver's colors` +
         (scored.some((a) => least(a) !== undefined)
-          ? `; a second kind takes ${String(pay.capital)} from a color a goal wants low`
+          ? "; on a color a goal wants low it takes that much off instead"
           : ""),
       needs.length > 0
         ? `repeatable, from ${String(givers.length)} people`

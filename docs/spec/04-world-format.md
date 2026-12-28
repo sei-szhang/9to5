@@ -495,8 +495,9 @@ An NPC placement may add `"greets": true`. Once per game day that NPC says hello
 
 A setup person may name a `favor`: a `fetch` task of the task bank whose `recipientKey` is bound to
 that person (so they stand still), with a `reward.reputation`, a `reward.capital` or both. Doc 05,
-"Favors", says when it is offered and what it pays. `favorLow` is the same for a color a scenario
-asks to be low (`social-low`): its `reward.capital` is below 0. A task's `reward.reputation` and
+"Favors", says when it is offered and what it pays. `favorLow`, a task of the same shape, is offered
+instead in a scenario that asks one of their colors to be low (`social-low`), where `capital` takes
+that color down. A task's `reward.reputation` and
 `reward.capital` are paid for a fully right result; `capital` goes to the colors of the personality
 type of the person who offered the task.
 

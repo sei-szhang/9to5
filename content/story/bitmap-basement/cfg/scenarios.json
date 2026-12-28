@@ -452,9 +452,9 @@
        "min": 39
       },
       {
-       "kind": "social-low",
+       "kind": "social",
        "axis": "rules",
-       "max": -8
+       "min": 8
       }
      ],
      "bonus": [
@@ -494,9 +494,9 @@
        "min": 2
       },
       {
-       "kind": "social-low",
+       "kind": "social",
        "axis": "rules",
-       "max": -12
+       "min": 12
       }
      ],
      "bonus": [
@@ -536,9 +536,9 @@
        "min": 2
       },
       {
-       "kind": "social-low",
+       "kind": "social",
        "axis": "rules",
-       "max": -12
+       "min": 12
       },
       {
        "kind": "task",

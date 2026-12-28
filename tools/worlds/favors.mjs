@@ -248,18 +248,6 @@ export const FAVORS_LOW = {
       "Hand back the badge Bo made you, and say you would rather not.",
     ],
   },
-  "bitmap-basement": {
-    parity: [
-      "Skip Parity's Steps",
-      "Unnumbered cards",
-      "Bring Parity the bug cards shuffled. The bug does not care about the order.",
-    ],
-    factory: [
-      "A Part with No Form",
-      "Part without paperwork",
-      "Send the voice its part and leave every box of the form empty.",
-    ],
-  },
   "harbor-gazette": {
     ida: [
       "Slip Ida the Spiked Story",

@@ -252,13 +252,13 @@ Favors for this week's colors: Skill from Gearhart, Sable, Tally; Vibe from Lumi
 
 Starts at Reputation 27, minimum 22. The highest goals ask Reputation 55, Vibe −11 or lower, Rules 7.
 
-| Source             | What one gives                                                                                       | In this week                    |
-| ------------------ | ---------------------------------------------------------------------------------------------------- | ------------------------------- |
-| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                                         | 15 offered                      |
-| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick           | up to 5 asked                   |
-| Social questions   | one color, −10 to +10                                                                                | up to 27 (3 each from 9 people) |
-| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                             | once a day per person           |
-| Favors (sure)      | Reputation +5, +6 to each of the giver's colors; a second kind takes 6 from a color a goal wants low | repeatable, from 9 people       |
+| Source             | What one gives                                                                                              | In this week                    |
+| ------------------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                                                | 15 offered                      |
+| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick                  | up to 5 asked                   |
+| Social questions   | one color, −10 to +10                                                                                       | up to 27 (3 each from 9 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                                    | once a day per person           |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors; on a color a goal wants low it takes that much off instead | repeatable, from 9 people       |
 
 Favors for this week's colors: Vibe down from Lumi, Bo; Rules from Chief, Tally, Vesper.
 

@@ -297,7 +297,7 @@ export const S3 = {
       goals: [
         { kind: "pp", min: 50 },
         { kind: "reputation", min: 39 },
-        { kind: "social-low", axis: "rules", max: -8 },
+        { kind: "social", axis: "rules", min: 8 },
       ],
       bonus: 54,
       main: [
@@ -456,7 +456,7 @@ export const S3 = {
         { kind: "pp", min: 56 },
         { kind: "reputation", min: 52 },
         { kind: "social", axis: "skill", min: 2 },
-        { kind: "social-low", axis: "rules", max: -12 },
+        { kind: "social", axis: "rules", min: 12 },
       ],
       bonus: 60,
       main: [
@@ -637,7 +637,7 @@ export const S3 = {
         { kind: "pp", min: 50 },
         { kind: "reputation", min: 56 },
         { kind: "social", axis: "skill", min: 2 },
-        { kind: "social-low", axis: "rules", max: -12 },
+        { kind: "social", axis: "rules", min: 12 },
         { kind: "task", taskId: "c-play-end" },
       ],
       bonus: 54,

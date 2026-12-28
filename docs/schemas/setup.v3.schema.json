@@ -77,7 +77,7 @@
           "favorLow": {
             "type": "string",
             "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
-            "description": "The sure way to a social-low goal: a fetch task that ends with this person and whose reward.capital is below 0. They offer it while the run is short of a social-low goal on one of their colors. Give one to people who stand for a color a scenario asks to be low."
+            "description": "Their favor in a scenario that asks one of their colors to be low (social-low): a fetch task like favor, told so that the errand fits. It replaces favor there; without it favor is offered and works the same."
           },
           "days": {
             "type": "array",

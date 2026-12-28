@@ -92,57 +92,44 @@ export abstract class RunPeople extends RunClock {
     favor: TaskDefinition,
     targets: StandingTargets,
   ): { reputation: boolean; social: number } {
-    const { reputation, capital = 0 } = favor.reward;
+    const { reputation, capital } = favor.reward;
     const down = lowAxes(this.scenarioRules);
     const short = this.socialColors(npcId).filter((a) => {
       const target = targets.social[a];
-      if (target === undefined) return false;
-      return down.has(a)
-        ? capital < 0 && this.social[a] > target
-        : capital > 0 && this.social[a] < target;
+      if (!capital || target === undefined) return false;
+      return down.has(a) ? this.social[a] > target : this.social[a] < target;
     });
     const low = targets.reputation !== undefined && this.reputation < targets.reputation;
     return { reputation: !!reputation && low, social: short.length };
   }
 
-  /** The NPC's favors: the one for high goals and the one for low goals (SCR-2340). */
-  private favorsOf(c: NpcPlacement | undefined): TaskDefinition[] {
-    return [c?.favor, c?.favorLow].flatMap((id) => {
-      const task = id === undefined ? undefined : this.tasks.get(id);
-      return task ? [task] : [];
-    });
+  /**
+   * The person's favor in this scenario: `favorLow` where one of their colors is asked to be low
+   * (SCR-2340), else `favor`.
+   */
+  private favorTaskOf(c: NpcPlacement): TaskDefinition | undefined {
+    const down = lowAxes(this.scenarioRules);
+    const low = c.favorLow !== undefined && this.socialColors(c.id).some((a) => down.has(a));
+    const id = low ? c.favorLow : c.favor;
+    return id === undefined ? undefined : this.tasks.get(id);
   }
 
-  /** How many of today's unmet goals `task` helps; 0 once today needs no more goals. */
-  private helpsToday(npcId: string, task: TaskDefinition): number {
+  /**
+   * How many of today's unmet goals the NPC's favor raises; 0 once today needs no more goals
+   * (SCR-2250).
+   */
+  favorHelpsToday(npcId: string): number {
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
+    const task = c && this.favorTaskOf(c);
     const { day } = this.today();
     const entry = objectiveDay(this.scenarioRules, day);
+    if (!task || !entry) return 0;
     const met = this.dayReport(day);
-    if (!entry || !met || met.met >= met.need) return 0;
+    if (!met || met.met >= met.need) return 0;
     const open = entry.goals.filter((_, i) => met.goals[i]?.met === false);
     const targets = standingTargets({ objectives: [{ ...entry, goals: open }] }, day);
     const raises = this.favorRaises(npcId, task, targets);
     return Number(raises.reputation) + raises.social;
-  }
-
-  /** How many of today's unmet goals the favor the NPC offers helps (SCR-2250). */
-  favorHelpsToday(npcId: string): number {
-    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
-    const task = c && this.favorFor(c);
-    return task ? this.helpsToday(npcId, task) : 0;
-  }
-
-  /**
-   * The favor the NPC has to offer: the one that helps more of today's goals, among those that
-   * help a goal from today on.
-   */
-  private favorFor(c: NpcPlacement): TaskDefinition | undefined {
-    const targets = standingTargets(this.scenarioRules, this.today().day);
-    const useful = this.favorsOf(c).filter((t) => {
-      const raises = this.favorRaises(c.id, t, targets);
-      return raises.reputation || raises.social > 0;
-    });
-    return useful.sort((a, b) => this.helpsToday(c.id, b) - this.helpsToday(c.id, a))[0];
   }
 
   /**
@@ -150,15 +137,15 @@ export abstract class RunPeople extends RunClock {
    * and as often as needed (SCR-2250).
    */
   private favorOffer(c: NpcPlacement): Offer | undefined {
+    const task = this.favorTaskOf(c);
+    if (!task || this.challenge) return undefined;
+    const { day } = this.today();
+    const raises = this.favorRaises(c.id, task, standingTargets(this.scenarioRules, day));
+    if (!raises.reputation && raises.social === 0) return undefined;
     const mine = [...this.offers.values()].filter((o) => o.favor && o.npcId === c.id);
     if (mine.some((o) => this.attempts.get(o.id)?.status === "active")) return undefined;
-    const task = this.challenge ? undefined : this.favorFor(c);
-    if (!task) return undefined;
-    const { day } = this.today();
     const due = { day: WEEKDAYS[day % WEEKDAYS.length] ?? "fri", at: "17:00" };
-    const open = mine.find(
-      (o) => o.status === "open" && o.task.id === task.id && o.deadline.day === due.day,
-    );
+    const open = mine.find((o) => o.status === "open" && o.deadline.day === due.day);
     if (open) return open;
     const offer: Offer = {
       id: `favor/${c.id}/${String(mine.length)}`,

@@ -290,13 +290,13 @@ Favors for this week's colors: Vibe from Tuck, Marigold, Mothwing; Rules from Ca
 
 Starts at Reputation 30, minimum 20. The highest goals ask Reputation 48, Skill −17 or lower, Vibe 17.
 
-| Source             | What one gives                                                                                       | In this week                    |
-| ------------------ | ---------------------------------------------------------------------------------------------------- | ------------------------------- |
-| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick           | 21 offered                      |
-| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick           | up to 5 asked                   |
-| Social questions   | one color, −10 to +10                                                                                | up to 24 (3 each from 8 people) |
-| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                             | once a day per person           |
-| Favors (sure)      | Reputation +5, +6 to each of the giver's colors; a second kind takes 6 from a color a goal wants low | repeatable, from 8 people       |
+| Source             | What one gives                                                                                              | In this week                    |
+| ------------------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick                  | 21 offered                      |
+| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick                  | up to 5 asked                   |
+| Social questions   | one color, −10 to +10                                                                                       | up to 24 (3 each from 8 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                                    | once a day per person           |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors; on a color a goal wants low it takes that much off instead | repeatable, from 8 people       |
 
 Favors for this week's colors: Skill down from Dr., Nan; Vibe from Tuck, Marigold, Mothwing.
 

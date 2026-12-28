@@ -133,10 +133,8 @@ function checkFavors(f: WorldFiles, out: Out): void {
       if (!t) add(`Unknown ${field} task "${id}".`);
       else if (t.activity.type !== "fetch" || !keys.has(t.activity.recipientKey))
         add(`The ${field} "${id}" must be a fetch task that ends with this person.`);
-      else if (field === "favorLow" && !(t.reward.capital !== undefined && t.reward.capital < 0))
-        add(`The favorLow "${id}" must take social capital: give reward.capital below 0.`);
-      else if (field === "favor" && !t.reward.reputation && !((t.reward.capital ?? 0) > 0))
-        add(`The favor "${id}" pays no Reputation and no capital.`);
+      else if (!t.reward.reputation && !t.reward.capital)
+        add(`The ${field} "${id}" pays no Reputation and no capital.`);
     }
   }
 }

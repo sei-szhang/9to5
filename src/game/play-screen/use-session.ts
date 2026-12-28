@@ -428,6 +428,7 @@ function useGameSession(
           stats: set.recap.stats,
           onDayEnd: set.recap.onDayEnd,
           dayLengthMinutes: workdayMinutes(props),
+          daylight: !props.world?.scenario?.challenge,
           speed: props.speed,
           onHud: set.setHud,
           onNotice: props.onNotice,

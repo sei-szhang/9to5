@@ -9,6 +9,9 @@ project used, where to see each one, and what is new when AI does the work.
 
 ## The short version
 
+**[From idea to verified](#from-idea-to-verified):** the whole workflow, its statuses and the entry
+and exit criteria of each stage.
+
 **Engineering practices**
 
 1. [Design before code](#1-design-before-code)
@@ -44,6 +47,104 @@ Measured on 2026-12-22 at commit `af7e044`.
 
 ---
 
+# From idea to verified
+
+Every change follows the same path. The tracker is a private spreadsheet; the repository holds
+everything else.
+
+```mermaid
+flowchart LR
+    I[1 Idea] --> A{2 Accepted?}
+    A -->|no| X[Declined]
+    A -->|yes| S[3 Row in the tracker]
+    S --> T[4 Thread work]
+    T --> P[5 Pull request]
+    P --> C{6 CI green?}
+    C -->|no| T
+    C -->|yes, self-merge| M[(main)]
+    M --> D[Done]
+    D --> V{7 Verified?}
+    V -->|yes| E[Ticked]
+    V -->|no| T
+```
+
+## Stages
+
+A criterion marked † was proposed when this section was written and is not yet long practice.
+
+| Stage | What happens | Enters when | Leaves when |
+| --- | --- | --- | --- |
+| 1. Ideation | The human playtests or asks; Claude answers or proposes, a few ideas at a time | Anyone has an idea, a bug or a question | It is stated clearly enough for a yes or no † |
+| 2. Acceptance | The human decides. A direct request is accepted by being asked; Claude's ideas need a yes | A stated idea | Accepted, or declined |
+| 3. Tracker | A row is added at once, before work starts, also when the work must wait | Accepted, or a proposal the human declined | The row has the request in the human's words or Claude's proposal, the expected behavior, priority, type and author † |
+| 4. Thread work | A coordinator briefs a fresh thread, one task each. The thread builds, tests and records its choices | The row may start: not held, and no open question blocks it † | Done as the row's expected behavior says, with tests and log entries; local checks pass |
+| 5. Pull request | The thread opens it from its own branch, naming what changed and how it was checked | Local checks pass | CI is green and no large design conflict is open |
+| 6. CI/CD | GitHub Actions checks the pull request; the thread merges it; main is checked again and published | A pull request is pushed | Merged, and the row is Done. A red run on main is fixed before other work merges † |
+| 7. Verify | Someone confirms the behavior on main: Claude in the code, or the human by playing | The row is Done and main's run is green † | **Verified** is ticked, or the row is reopened † |
+
+### 1 and 2: ideas and acceptance
+
+- Ideas come from the human or from Claude. The tracker's **Author** column says which: `Human` or
+  `Claude`.
+- A request the human makes is accepted as it is. If it can be read two ways, Claude says which
+  reading it took.
+- A large or cross-cutting change needs a design first. The design is reviewed in a private shared
+  document, where the human comments on the text. Once settled it moves to
+  [world-designs/](../world-designs/README.md) or the matching folder. Building it is a new row.
+
+### 3: the tracker
+
+One row per request, newest first. It is the source of truth for what was asked and where it stands.
+Besides the request and the author, a row holds priority (P1 breaks play or was asked again, P2
+bugs, foundations and larger asks, P3 polish), type, area, size, questions and answers, the owning
+thread, the pull request, implementation notes, when it was provided and resolved, and **Verified**.
+
+| Status | Means | Set when | Next |
+| --- | --- | --- | --- |
+| Open | Accepted, not started | The row is added | In progress |
+| Needs your input | Cannot start without an answer from the human | The question is written on the row | Open or In progress |
+| In progress | A thread owns it | The thread starts | In review or Done |
+| In review | The human was asked to look, for example at a design | The ask is made | In progress or Done |
+| Done | Merged, or the settled design is in the repository | The row gets its pull request, time and notes | Verified |
+| Answered | A question, answered; nothing to build | The answer is on the row | Closed |
+| Backlog | Wanted, but waits for the human's design or a big decision | The human agrees to put it off † | Open |
+| Declined | Not wanted | The human says no | Closed |
+| Superseded | Replaced by a later row | The later row exists † | Closed |
+
+The human's own cells (answers, and normally **Verified**) are never overwritten.
+
+### 4: thread work
+
+- The brief names the goal, the rows, the author, the approvals it may rely on and the block of log
+  numbers. A cheaper model is the default and the strongest is kept for hard problems.
+- Questions that come up during the work are asked in chat. Their answers go in the row's notes, and
+  big decisions go in the [specification](../README.md).
+- Small choices are logged, and changes to behavior, data formats or module boundaries get a change
+  request, one file each in [history/entries/](../history/entries/README.md).
+- A new interactable, task or minigame gets a scripted-play test, and a new schema field a sample
+  world entry. Feedback about one world is checked against the others.
+- The manual and pictures may be updated once at the end of a wave of changes.
+
+### 5 and 6: pull request and CI/CD
+
+- Before each push the thread runs `npm run ci` and, after a build, `npm run smoke`.
+- CI runs lint and checks, tests in 3 shards with coverage thresholds, then the build, size budget
+  and browser smoke test (skipped when only documents changed). One gate, **Lint, test, build**, is
+  green only when all pass. Details: [quality, testing and CI](../spec/10-quality-testing-ci.md).
+- A green gate lets the thread merge its own pull request. A large design conflict stops it and goes
+  to the human. GitHub requires a pull request but not a green gate, so waiting for it is a rule the
+  threads follow.
+- Every commit on main is tested again, analyzed with CodeQL and given a build report. The newest one
+  is published to the [live preview](https://sei-szhang.github.io/9to5/).
+
+### 7: verify
+
+**Done** means merged; **Verified** means someone confirmed it works. An unticked box means not yet
+confirmed, not broken. When the check fails, the row goes back to In progress; something new that the
+check turns up gets its own row †.
+
+---
+
 # Engineering practices
 
 ## 1. Design before code
@@ -67,11 +168,10 @@ Measured on 2026-12-22 at commit `af7e044`.
 
 Every choice the AI made on its own can be found and overruled later.
 
-**One tracker for feedback.** All of the human's feedback lives in one private spreadsheet, one
-request per row, with its status, pull request and owning thread. It is the source of truth: to find
-earlier work, look there first and go to old chats only for wording or detail the row lacks. Rows
-are added when feedback is triaged and updated when a pull request merges. Reading a few rows should
-cost less than searching a long chat history; that saving has not been measured.
+**One tracker for requests.** Every request and accepted idea is a row in one private spreadsheet
+([how rows move](#3-the-tracker)). To find earlier work, look there first and go to old chats only
+for wording or detail the row lacks. Reading a few rows should cost less than searching a long chat
+history; that saving has not been measured.
 
 ## 3. Architecture the build enforces
 
@@ -100,7 +200,7 @@ work.
 
 ## 5. One gate for every change
 
-- Short-lived branches, pull requests, squash merges, no direct pushes to the main branch.
+- Short-lived branches, pull requests, no direct pushes to the main branch.
 - Every pull request runs [CI](../spec/10-quality-testing-ci.md): dependency audit, lint, format, types, module boundaries,
   tests in 3 parallel shards, size budget, build and smoke test. The same checks run locally with
   one command.
@@ -112,8 +212,8 @@ Of 328 pull-request CI runs, 279 passed, 25 failed and 24 were cancelled by a ne
 ## 6. Plan for parallel work
 
 - Each task is small and has one owner, one branch and one pull request.
-- A coordinator hands out blocks of log numbers and sets the merge order, so that two branches don't
-  claim the same number.
+- A coordinator hands out blocks of log numbers, and each entry is its own file. The first green
+  pull request merges; a later one resolves any conflict.
 - Run the full checks before pushing, and again after merging the main branch.
 - Keep knowledge in the repository ([module guides](../architecture/modules.md), spec, logs), so that whoever
   starts next, human or AI, needs no history.

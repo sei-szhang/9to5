@@ -98,6 +98,8 @@ export interface RenderHandle {
   setUseMarks(marks: ReadonlyMap<string, OverheadMark>): void;
   /** The weekday (0 = Monday): pictures and furnishings can be there on some days only (SCR-1062). */
   setDay(day: number): void;
+  /** Minutes since midnight that light the world; undefined keeps the style's own light. */
+  setTimeOfDay(minute: number | undefined): void;
   /** Ids of the NPCs whose overhead label is shown. */
   labelledNpcs(): string[];
   /** How many windows the loaded floor draws (SCR-180). */

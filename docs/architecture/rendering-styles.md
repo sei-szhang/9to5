@@ -45,6 +45,7 @@ Styles change drawing only; the simulation does not know which one is on. All of
 | Ceilings: pattern, lamps and odd pieces   | `ceilings.ts`, over the room's own shade                                     |
 | Door trim                                 | `doors.ts`, drawn in each leaf's own coordinates                             |
 | Sky, lights, tone mapping, redressing     | `scene.ts`                                                                   |
+| The hour's light (07 §11)                 | `daylight.ts`                                                                |
 | Post-processing                           | `ink.ts` (outlines, pencil, noir, paper), `glow.ts` (bloom), `pass.ts` picks |
 | People                                    | one `*-figure.ts` per style, shared parts in `rig.ts`                        |
 | Walk and particles                        | `gait.ts`, `effects.ts`                                                      |

@@ -94,11 +94,23 @@ First person: eye at 1.6 m × the height scale, FOV 70°, ceilings at wall heigh
 height. Right-drag looks up to 60° up or down and turns the body; pitch eases level while moving
 (time constant 0.9 s). The own body is hidden. Windows show sky and ground.
 
-Each room's ceiling is a light shade of its walls with trim in its floor's color: beams over warm
-floors, a tile grid over cool ones, coffers over the rest. Lamps (panel, dome or pendant, one kind
-to a room) stand about 3.6 m apart, with at most one fan or vent. The choice follows the room's id,
-so a room always looks the same. Nothing hangs lower than 0.45 m under the ceiling. Noir grays it;
-Sketch, Storybook and Cyber shade it to their own light.
+Each room's ceiling is a light shade of its walls with trim in its floor's color, and the rendering
+style in force draws and furnishes it; changing style changes it at once.
+
+| Style      | Across the ceiling                                         | Lamps                    | Now and then     |
+| ---------- | ---------------------------------------------------------- | ------------------------ | ---------------- |
+| Lifelike   | Beams over warm floors, tiles over cool ones, else coffers | Panel, dome or pendant   | Fan or vent      |
+| Comic      | Halftone dots                                              | Burst or bulb            | Hanging burst    |
+| Pixel      | Checkerboard                                               | Block or cube lamp       | Item block       |
+| Storybook  | Dark timbers                                               | Lantern or candle wheel  | Drying herbs     |
+| Sketch     | Ruled squares                                              | Shaded bulb or sun       | Paper plane      |
+| Noir       | Slats, all gray                                            | Cone lamp or globe       | Broad still fan  |
+| Papercraft | Patched card                                               | Paper lantern or star    | Bunting or cloud |
+| Cyber      | Neon seams                                                 | Neon frame or light bars | Holo rings       |
+
+Lamps, one kind to a room, stand about 3.6 m apart, with at most one odd piece. The choice follows
+the room's id, so a room looks the same every visit in the same style. Nothing hangs lower than
+0.45 m under the ceiling.
 
 In first person an NPC's labels (name, availability badge, social capital circles, quest mark,
 speech bubble) show only while a sight line from the eye reaches their head or body. Walls,

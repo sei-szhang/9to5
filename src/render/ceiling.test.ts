@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
+import { STYLE_IDS } from "../core";
 import { CEILING_DROP_M, ceilingMesh, type CeilingRoom } from "./ceiling";
 
 /** A 6 by 4 m room whose top left corner is at `x`. */
@@ -17,7 +18,7 @@ const attribute = (rooms: CeilingRoom[], name: "position" | "color", noir = fals
   ...ceilingMesh(rooms, 3, noir ? "noir" : "lifelike").geometry.getAttribute(name).array,
 ];
 
-describe("ceiling (SCR-2191)", () => {
+describe("ceiling (SCR-2191, SCR-2260)", () => {
   const rooms = [room("a", 0, "#B98252"), room("b", 6, "#C9CED6"), room("c", 12, "#D9D6CF")];
 
   it("stays inside its rooms and above head height", () => {
@@ -36,6 +37,26 @@ describe("ceiling (SCR-2191)", () => {
     const one = (floor: string): number[] => attribute([room("a", 0, floor)], "color");
     expect(one("#B98252")).not.toEqual(one("#C9CED6"));
     expect(attribute(rooms, "position")).toEqual(attribute(rooms, "position"));
+  });
+
+  it("has its own ceiling in every style, inside the room and above head height", () => {
+    const seen = new Set<string>();
+    for (const style of STYLE_IDS) {
+      // Enough rooms of different ids to hang each style's lamps and odd pieces.
+      const many = Array.from({ length: 24 }, (_, i) => room(`r${String(i)}`, 0, "#B98252"));
+      for (const one of many) {
+        const mesh = ceilingMesh([one], 3, style);
+        mesh.geometry.computeBoundingBox();
+        const { min, max } = mesh.geometry.boundingBox ?? new THREE.Box3();
+        expect(Math.min(min.x, min.z, 6 - max.x, 4 - max.z)).toBeGreaterThanOrEqual(-1e-6);
+        expect(min.y).toBeGreaterThanOrEqual(3 - CEILING_DROP_M);
+        expect(max.y).toBeLessThanOrEqual(3 + 1e-6);
+      }
+      seen.add(
+        JSON.stringify([...ceilingMesh(many, 3, style).geometry.getAttribute("position").array]),
+      );
+    }
+    expect(seen.size).toBe(STYLE_IDS.length);
   });
 
   it("is gray in Noir", () => {

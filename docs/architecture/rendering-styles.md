@@ -28,7 +28,8 @@ behavior is specified in [07 §10](../spec/07-world-rendering-camera.md).
 | Papercraft | Flat cut-outs              | Card grain, cut edges, drop shadows          | Paper tags, folded arrows    | Fredoka             |
 | Cyber      | Lit jackets and visors     | Night panels, neon seams, glow               | Neon frames, split hex rings | Orbitron, Rajdhani  |
 
-Each style also has its own doors (trim on the leaf, knob or lever and its color), room signs, stair
+Each style also has its own ceiling in first person (`ceilings.ts`,
+[07 §10](../spec/07-world-rendering-camera.md)), doors (trim on the leaf, knob or lever and its color), room signs, stair
 and elevator floor labels, marks, speech bubbles and play screen interface. Lock borders keep the
 same colors in every style. The main menu and the World Editor keep one interface.
 
@@ -41,6 +42,7 @@ Styles change drawing only; the simulation does not know which one is on. All of
 | ----------------------------------------- | ---------------------------------------------------------------------------- |
 | Labels, signs, marks, knobs, marker shape | `skin.ts`, one record per style                                              |
 | Surface patterns and materials            | `surfaces.ts`, shader changes on top of the world's colors                   |
+| Ceilings: pattern, lamps and odd pieces   | `ceilings.ts`, over the room's own shade                                     |
 | Door trim                                 | `doors.ts`, drawn in each leaf's own coordinates                             |
 | Sky, lights, tone mapping, redressing     | `scene.ts`                                                                   |
 | Post-processing                           | `ink.ts` (outlines, pencil, noir, paper), `glow.ts` (bloom), `pass.ts` picks |

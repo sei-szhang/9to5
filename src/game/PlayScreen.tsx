@@ -89,7 +89,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
         chat={countedChat(props.chat, recap.countAi)}
         ww={ww}
         paused={o.paused || props.held === true}
-        mapOpen={o.bigMap}
+        mapOpen={o.bigMap && !o.paused}
         popupOpen={o.popupOpen}
         session={session}
         recap={recap}

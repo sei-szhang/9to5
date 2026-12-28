@@ -201,11 +201,10 @@ export function DayAndComputer(props: {
   // "Details" on a notification is used later: read the latest screen then.
   const latest = useRef(props);
   latest.current = props;
+  const clock = run?.challenge ? undefined : props.hud?.clock;
   return (
     <>
-      {props.hud?.clock && !run?.challenge ? (
-        <DayClock clock={props.hud.clock} front={props.mapOpen && !props.paused} />
-      ) : null}
+      {clock ? <DayClock clock={clock} front={props.mapOpen} /> : null}
       {run ? (
         <WorkWeekLayer
           run={run}

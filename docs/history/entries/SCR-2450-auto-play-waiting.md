@@ -8,6 +8,4 @@
   way leaves the clock where it got to. The clock stands still while a window is open or the page is
   hidden.
 - **Reason:** human feedback: the player should have time to interrupt while time advances.
-- **Impact:** live play only. Coworkers now set off and walk during the wait instead of appearing
-  where the jump would have put them. The clock jumps after a finished meeting or leaving work are
-  unchanged.
+- **Impact:** live play only. The clock jumps after a finished meeting or leaving work are unchanged.

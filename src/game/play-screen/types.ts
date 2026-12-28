@@ -69,6 +69,8 @@ export interface PlayScreenProps {
   readonly log?: LogPort | undefined;
   /** Takes a line for the log about how the game is running. */
   readonly onDiagnostic?: ((text: string) => void) | undefined;
+  /** How far loading has come, by name; undefined once the office has run a while, or on leaving. */
+  readonly onLoadStep?: ((step: string | undefined) => void) | undefined;
   /** Takes frame timings to keep for working on performance (SCR-2190). */
   readonly onPerf?: ((record: PerfRecord) => void) | undefined;
   /** More lines for the start menu, after the built-in ones (Map, Tasks, Chat, Log, Settings). */

@@ -241,18 +241,32 @@ function useRunLeaveGuard(services: AppServices, running: boolean): boolean {
   return asking;
 }
 
+/** Loads the building, noting that the page is at it (SCR-2380). */
+function useLoadedState(services: AppServices, buildingId: string, seed: number): LoadState {
+  const [state, setState] = useState<LoadState>({ t: "loading" });
+  useEffect(() => {
+    setState({ t: "loading" });
+    logDevice(services);
+    services.page.loading("Opening the world…");
+    void loadState(services, buildingId, seed).then((next) => {
+      if (next.t === "failed") services.page.loading(undefined);
+      setState(next);
+    });
+    return () => {
+      services.page.loading(undefined);
+    };
+  }, [buildingId]);
+  return state;
+}
+
 /** Loads a building by id and starts Play mode (FR-APP-02). */
 export function PlayRoute(props: {
   readonly services: AppServices;
   readonly buildingId: string;
 }): JSX.Element {
   const { services, buildingId } = props;
-  const [state, setState] = useState<LoadState>({ t: "loading" });
   const [seed] = useState(() => services.settings.settings.value.game.seed ?? randomSeed());
-  useEffect(() => {
-    setState({ t: "loading" });
-    void loadState(services, buildingId, seed).then(setState);
-  }, [buildingId]);
+  const state = useLoadedState(services, buildingId, seed);
   const asking = useRunLeaveGuard(services, state.t === "ready" && state.world !== undefined);
   usePlayedTime(state.t === "ready" ? state.progress?.onPlayed : undefined);
 
@@ -309,6 +323,10 @@ export function PlayRoute(props: {
       onDiagnostic={(text) => {
         services.logger.info("play", text);
       }}
+      onLoadStep={(step) => {
+        services.page.loading(step);
+        if (step === undefined) tellLowered(services);
+      }}
       onQuit={() => {
         // Quit has asked already.
         navGuard.set(undefined);
@@ -321,6 +339,28 @@ export function PlayRoute(props: {
         services.status.notify("info", text);
       }}
     />
+  );
+}
+
+/** Notes the screen and the quality a load starts with, for finding out why one failed. */
+function logDevice(services: AppServices): void {
+  const { quality, styleChoice } = services.settings.settings.value.graphics;
+  const screen = `${String(innerWidth)} x ${String(innerHeight)} at ${devicePixelRatio.toFixed(1)}`;
+  services.logger.info(
+    "play",
+    `Loading at ${quality} quality, ${styleChoice ?? "the world's"} style, on ${screen}.`,
+  );
+}
+
+let toldLowered = false;
+
+/** Says once that the quality was put on Low after a crash (SCR-2381). */
+function tellLowered(services: AppServices): void {
+  if (!services.loweredQuality || toldLowered) return;
+  toldLowered = true;
+  services.status.notify(
+    "warning",
+    "Loading stopped last time, so Graphics quality is now Low. Settings > Display changes it.",
   );
 }
 

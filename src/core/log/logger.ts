@@ -20,6 +20,13 @@ export type LogListener = (entry: LogEntry) => void;
 const REDACTED = "[redacted]";
 const MIN_SECRET_LENGTH = 4;
 
+/** An entry as one line of text. */
+export function logLine(e: LogEntry): string {
+  const at =
+    e.atWallMs === undefined ? e.atMs.toFixed(0).padStart(8) : new Date(e.atWallMs).toISOString();
+  return `${at} ${e.level.toUpperCase().padEnd(5)} [${e.source}] ${e.message}`;
+}
+
 /** Leveled logger with an in-memory ring buffer and secret redaction (NFR-SEC-02). */
 export class Logger {
   private readonly entries: LogEntry[] = [];
@@ -79,15 +86,7 @@ export class Logger {
 
   /** Formats the buffer as plain text for export. */
   exportText(): string {
-    return this.entries
-      .map((e) => {
-        const at =
-          e.atWallMs === undefined
-            ? e.atMs.toFixed(0).padStart(8)
-            : new Date(e.atWallMs).toISOString();
-        return `${at} ${e.level.toUpperCase().padEnd(5)} [${e.source}] ${e.message}`;
-      })
-      .join("\n");
+    return this.entries.map(logLine).join("\n");
   }
 
   private log(level: LogLevel, source: string, message: string): void {

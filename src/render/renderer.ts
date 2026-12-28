@@ -30,6 +30,8 @@ import { type NpcBadge } from "./badge";
 import { shapeChatCone, type ChatConeShape } from "./chat-cone";
 import { drawSpeech } from "./speech";
 import { type QualityPreset, type RenderHandle, type RenderOptions } from "./renderer/types";
+import { compileInTurn } from "./compile";
+import { HANDHELD } from "./device";
 import { RendererView } from "./renderer/view";
 
 export type { ChatConeShape } from "./chat-cone";
@@ -39,6 +41,9 @@ const DOOR_PART_REACH_M = 2;
 
 /** The longest the loading screen waits for shaders. */
 const COMPILE_WAIT_MS = 5000;
+
+/** How many shaders a phone or tablet compiles together (SCR-2382). */
+const HANDHELD_SHADERS = 4;
 
 /** Creates the Three.js renderer bound to a canvas (doc 07 §8). */
 export function createRenderer(canvas: HTMLCanvasElement, options: RenderOptions): RenderHandle {
@@ -141,14 +146,21 @@ export class ThreeRenderer extends RendererView implements RenderHandle {
    */
   async ready(): Promise<void> {
     let timer: ReturnType<typeof setTimeout> | undefined;
+    let over = false;
     const late = new Promise<void>((resolve) => {
       timer = setTimeout(resolve, COMPILE_WAIT_MS);
     });
-    const compiled = this.renderer.compileAsync(this.scene, this.camera).then(
+    const { renderer, scene, camera } = this;
+    const compiled = (
+      HANDHELD
+        ? compileInTurn(renderer, scene, camera, HANDHELD_SHADERS, () => over || this.disposed)
+        : renderer.compileAsync(scene, camera)
+    ).then(
       () => undefined,
       () => undefined,
     );
     await Promise.race([compiled, late]);
+    over = true;
     clearTimeout(timer);
   }
 

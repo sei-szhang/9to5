@@ -75,8 +75,9 @@ describe("playtest polish (SCR-034)", () => {
     expect(text).not.toMatch(/ask the ai anything/i);
   });
 
-  it("the camera starts all the way out", () => {
-    expect(CAMERA_CONFIG.distance).toBe(CAMERA_CONFIG.maxDistance);
+  it("the camera starts about halfway between the closest and farthest zoom (SCR-2432)", () => {
+    const middle = (CAMERA_CONFIG.minDistance + CAMERA_CONFIG.maxDistance) / 2;
+    expect(Math.abs(CAMERA_CONFIG.distance - middle)).toBeLessThanOrEqual(1);
   });
 });
 

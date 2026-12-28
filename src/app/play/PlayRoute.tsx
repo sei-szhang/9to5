@@ -316,7 +316,7 @@ export function PlayRoute(props: {
         settings.llm.model,
         services.logger,
       )}
-      renderSettings={settingsRenderer(services, state.style)}
+      renderSettings={settingsRenderer(services)}
       log={services.logger}
       held={asking}
       onPerf={(record) => void savePerf(services.storage, record)}
@@ -403,7 +403,6 @@ function clip(text: string, max = 4000): string {
 /** The in-game Settings form, with the dialog's own tabs after its tabs. */
 function settingsRenderer(
   services: AppServices,
-  worldStyle: StyleId | undefined,
 ): (extra: readonly TabSpec[], tab?: string) => JSX.Element {
   return (extraTabs, tab) => (
     <SettingsForm
@@ -412,7 +411,6 @@ function settingsRenderer(
       inRun
       className="play-settings"
       extraTabs={extraTabs}
-      worldStyle={worldStyle}
     />
   );
 }

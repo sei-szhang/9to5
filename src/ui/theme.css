@@ -1,7 +1,12 @@
 /* 9to5 design tokens (NFR-UX-01). Light/dark follow the OS setting. No web fonts (NFR-OFFL-01). */
-/* A double tap never zooms the page (SCR-1733); pinching still does. */
+/* Neither a double tap nor a pinch zooms the page (SCR-1733, SCR-2430); one finger still
+   scrolls. See page-zoom.ts for iPhone, and for a page that is zoomed all the same. */
 html {
-  touch-action: manipulation;
+  touch-action: pan-x pan-y;
+}
+html.page-zoomed,
+html.page-zoomed * {
+  touch-action: auto !important;
 }
 
 :root {
@@ -502,12 +507,6 @@ kbd,
 .ui-segmented--wrap label:first-child span {
   border: 1px solid var(--color-line-strong);
   border-radius: var(--radius-sm);
-}
-
-.ui-segmented .is-marked input:not(:checked) + span {
-  background: var(--color-warn-soft);
-  border-color: var(--color-warn);
-  color: var(--color-ink);
 }
 
 /* ---------- Status pill ---------- */

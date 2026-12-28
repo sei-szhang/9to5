@@ -73,9 +73,9 @@ export const YARROW = "Mrs. Yarrow";
 export const VESPER = "Vesper";
 export const PORT = "The Announcer";
 
-export const social = (axes, [a, b]) => [
-  { kind: "social", axis: axes[0], min: a },
-  { kind: "social", axis: axes[1], min: b },
-];
+export const social = (axes, mins) =>
+  axes.map((axis, i) => ({ kind: "social", axis, min: mins[i] }));
+/** A goal to end the day with a color at or below -`by`. */
+export const low = (axis, by) => ({ kind: "social-low", axis, max: -by });
 export const pp = (min) => ({ kind: "pp", min });
 export const rep = (min) => ({ kind: "reputation", min });

@@ -3818,6 +3818,25 @@
    }
   },
   {
+   "id": "favor-low-lumi",
+   "title": "Drop Off and Walk Away",
+   "description": "Leave the note with Lumi. No hello, no chat, nothing to overhear.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "deck-locker",
+    "recipientKey": "lumi",
+    "itemLabel": "Unsigned note"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": -6
+   }
+  },
+  {
    "id": "favor-gearhart",
    "title": "Gearhart's Torque Wrench",
    "description": "The mechanic needs the good wrench.",
@@ -3891,6 +3910,25 @@
     "ppMax": 0,
     "reputation": 5,
     "capital": 6
+   }
+  },
+  {
+   "id": "favor-low-bo",
+   "title": "Return Bo's Nickname Badge",
+   "description": "Hand back the badge Bo made you, and say you would rather not.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "gatehall-bin",
+    "recipientKey": "bo",
+    "itemLabel": "Nickname badge"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": -6
    }
   },
   {

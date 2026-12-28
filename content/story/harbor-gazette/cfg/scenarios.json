@@ -105,9 +105,9 @@
        "min": 8
       },
       {
-       "kind": "social",
+       "kind": "social-low",
        "axis": "rules",
-       "min": 8
+       "max": -8
       }
      ],
      "pick": 3,
@@ -152,9 +152,9 @@
        "min": 12
       },
       {
-       "kind": "social",
+       "kind": "social-low",
        "axis": "rules",
-       "min": 12
+       "max": -12
       }
      ],
      "pick": 3,
@@ -199,9 +199,9 @@
        "min": 16
       },
       {
-       "kind": "social",
+       "kind": "social-low",
        "axis": "rules",
-       "min": 16
+       "max": -16
       },
       {
        "kind": "task",

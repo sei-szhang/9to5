@@ -19,7 +19,8 @@ goals, and break no limit. It is not a collector of points. Work counts when:
   requires;
 - it is one of a day's main tasks (`goHome.tasks`);
 - today's PP goal asks for more than that work can pay (then only as much extra as needed);
-- it raises Reputation or social capital while a goal still asks for more of it (of an "any N"
+- it raises Reputation or social capital while a goal still asks for more of it, or lowers a color
+  while a low goal still asks for less of it (of an "any N"
   day, only the N easiest goals are worked on; when one of them is Reputation, which can run out of
   chances, the easiest social goal left is worked on too);
 - it opens a lock that keeps the player from such work.

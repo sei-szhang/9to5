@@ -1,3 +1,4 @@
+import { lowAxes } from "../objectives";
 import { type Unlocked } from "../access";
 import { type EpicDefinition, type SudokuPuzzle, type TaskDefinition } from "../types";
 import { deadlineMinute } from "../time";
@@ -243,7 +244,10 @@ export abstract class RunTasks extends RunObjects {
     const { reputation, capital } = a.offer.task.reward;
     if (reputation) this.changeReputation(reputation);
     const npcId = a.offer.npcId;
-    const colors = capital && npcId !== undefined ? this.socialColors(npcId) : [];
+    // A favor never pushes a color against the way the scenario asks for it (SCR-2340).
+    const down = lowAxes(this.scenarioRules);
+    const theirs = capital && npcId !== undefined ? this.socialColors(npcId) : [];
+    const colors = theirs.filter((a) => down.has(a) === (capital ?? 0) < 0);
     if (!capital || npcId === undefined || colors.length === 0) return;
     const scores = zeroScores();
     for (const axis of colors) scores[axis] = capital;

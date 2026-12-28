@@ -29,6 +29,8 @@ const KINDS = {
   games: { kind: z.literal("games"), min: z.number().int().min(1) },
   /** One social capital axis at the end of the day. */
   social: { kind: z.literal("social"), axis: z.enum(SOCIAL_AXES), min: social },
+  /** One social capital axis at the low end: at or below `max` at the end of the day. */
+  socialLow: { kind: z.literal("social-low"), axis: z.enum(SOCIAL_AXES), max: social },
 } as const;
 
 const goal = z.discriminatedUnion("kind", [
@@ -37,6 +39,7 @@ const goal = z.discriminatedUnion("kind", [
   z.strictObject(KINDS.epic),
   z.strictObject(KINDS.reputation),
   z.strictObject(KINDS.social),
+  z.strictObject(KINDS.socialLow),
   z.strictObject(KINDS.collectibles),
   z.strictObject(KINDS.games),
 ]);
@@ -49,6 +52,7 @@ const bonusGoal = z.discriminatedUnion("kind", [
   z.strictObject({ ...KINDS.epic, ep }),
   z.strictObject({ ...KINDS.reputation, ep }),
   z.strictObject({ ...KINDS.social, ep }),
+  z.strictObject({ ...KINDS.socialLow, ep }),
   z.strictObject({ ...KINDS.collectibles, ep }),
   z.strictObject({ ...KINDS.games, ep }),
 ]);

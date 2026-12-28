@@ -3430,6 +3430,25 @@
    }
   },
   {
+   "id": "favor-low-parity",
+   "title": "Skip Parity's Steps",
+   "description": "Bring Parity the bug cards shuffled. The bug does not care about the order.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "art-shelf",
+    "recipientKey": "parity",
+    "itemLabel": "Unnumbered cards"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": -6
+   }
+  },
+  {
    "id": "favor-dot",
    "title": "Daisy's Stamp Box",
    "description": "Daisy Wheel needs the stamps before the post goes.",
@@ -3465,6 +3484,25 @@
     "ppMax": 0,
     "reputation": 5,
     "capital": 6
+   }
+  },
+  {
+   "id": "favor-low-factory",
+   "title": "A Part with No Form",
+   "description": "Send the voice its part and leave every box of the form empty.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "server-reel",
+    "recipientKey": "factory",
+    "itemLabel": "Part without paperwork"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": -6
    }
   },
   {

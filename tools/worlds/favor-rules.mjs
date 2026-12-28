@@ -8,11 +8,15 @@ const FLOOR_M = 15;
 /** How far off the item of a favor should lie, in meters as the crow flies. */
 const ERRAND_M = 25;
 
-/** The bank entry of one person's favor; a type with no color pays Reputation only. */
-export function favorTask(personId, [title, item, desc], pickup, colored) {
-  const { reputation, capital } = FAVOR_PAY;
+/**
+ * The bank entry of one person's favor; a type with no color pays Reputation only. A `low` favor
+ * takes the capital off instead, for a low social goal (SCR-2340).
+ */
+export function favorTask(personId, [title, item, desc], pickup, colored, low = false) {
+  const { reputation } = FAVOR_PAY;
+  const capital = low ? -FAVOR_PAY.capital : FAVOR_PAY.capital;
   return {
-    id: `favor-${personId}`,
+    id: `favor-${low ? "low-" : ""}${personId}`,
     title,
     description: desc,
     difficulty: "easy",

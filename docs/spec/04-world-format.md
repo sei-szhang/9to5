@@ -266,7 +266,7 @@ not passed ends the run.
 | Field     | Meaning |
 | --------- | ------- |
 | `day`     | `mon` to `fri`. |
-| `goals`   | What the day asks for. `kind` is `pp` (`min`: PP earned that day), `task` (`taskId` finished by the end of the day), `epic` (`epicId`), `reputation` (`min` at the end of the day) `social` (`axis`, `min`), `collectibles` (`min` picked up in this run) or `games` (`min` of today's object games won; practice does not count). |
+| `goals`   | What the day asks for. `kind` is `pp` (`min`: PP earned that day), `task` (`taskId` finished by the end of the day), `epic` (`epicId`), `reputation` (`min` at the end of the day), `social` (`axis`, `min`), `social-low` (`axis`, `max`: at or below it at the end of the day; one scenario asks a color for one way only), `collectibles` (`min` picked up in this run) or `games` (`min` of today's object games won; practice does not count). |
 | `pick`    | Choose your path: how many of `goals` must be met. All of them when left out. |
 | `bonus`   | Optional goals (same kinds) that pay `ep` when met. Missing one never fails the day. |
 | `limits`  | Rules to keep all day: `reputation-floor` (`min`) or `help` (`max` hints; 0 forbids them). |
@@ -495,7 +495,8 @@ An NPC placement may add `"greets": true`. Once per game day that NPC says hello
 
 A setup person may name a `favor`: a `fetch` task of the task bank whose `recipientKey` is bound to
 that person (so they stand still), with a `reward.reputation`, a `reward.capital` or both. Doc 05,
-"Favors", says when it is offered and what it pays. A task's `reward.reputation` and
+"Favors", says when it is offered and what it pays. `favorLow` is the same for a color a scenario
+asks to be low (`social-low`): its `reward.capital` is below 0. A task's `reward.reputation` and
 `reward.capital` are paid for a fully right result; `capital` goes to the colors of the personality
 type of the person who offered the task.
 

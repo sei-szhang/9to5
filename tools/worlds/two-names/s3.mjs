@@ -423,7 +423,7 @@ export const S3 = {
       goals: [
         { kind: "pp", min: 56 },
         { kind: "reputation", min: 36 },
-        { kind: "social", axis: "power", min: 9 },
+        { kind: "social-low", axis: "power", max: -9 },
         { kind: "social", axis: "vibe", min: 9 },
       ],
       pick: 3,
@@ -559,7 +559,7 @@ export const S3 = {
       goals: [
         { kind: "pp", min: 56 },
         { kind: "reputation", min: 38 },
-        { kind: "social", axis: "power", min: 12 },
+        { kind: "social-low", axis: "power", max: -12 },
         { kind: "social", axis: "vibe", min: 12 },
       ],
       pick: 3,
@@ -690,7 +690,7 @@ export const S3 = {
       goals: [
         { kind: "pp", min: 56 },
         { kind: "reputation", min: 40 },
-        { kind: "social", axis: "power", min: 12 },
+        { kind: "social-low", axis: "power", max: -12 },
         { kind: "social", axis: "vibe", min: 12 },
         { kind: "task", taskId: "y-answer" },
       ],

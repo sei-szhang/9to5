@@ -40,7 +40,7 @@ interface Scenario {
   readonly minReputation?: number;
   readonly start?: { readonly reputation?: number };
   readonly objectives: readonly {
-    readonly goals: readonly { kind: string; min?: number; axis?: SocialAxis }[];
+    readonly goals: readonly { kind: string; min?: number; max?: number; axis?: SocialAxis }[];
   }[];
 }
 
@@ -132,21 +132,33 @@ function section(name: string, s: Scenario): string {
     const all = goals.filter((g) => g.kind === kind && g.axis === axis).map((g) => g.min ?? 0);
     return all.length > 0 ? Math.max(...all) : undefined;
   };
-  const scored = SOCIAL_AXES.filter((a) => most("social", a) !== undefined);
+  // The lowest a low goal asks a color to go (SCR-2340).
+  const least = (axis: SocialAxis): number | undefined => {
+    const all = goals.filter((g) => g.kind === "social-low" && g.axis === axis).map((g) => g.max!);
+    return all.length > 0 ? Math.min(...all) : undefined;
+  };
+  const scored = SOCIAL_AXES.filter((a) => (most("social", a) ?? least(a)) !== undefined);
   const reputation = most("reputation");
   const needs = [
     ...(reputation === undefined ? [] : [`Reputation ${String(reputation)}`]),
-    ...scored.map((a) => `${label(a)} ${plain(most("social", a)!)}`),
+    ...scored.map((a) => {
+      const low = least(a);
+      return low === undefined
+        ? `${label(a)} ${plain(most("social", a)!)}`
+        : `${label(a)} ${plain(low)} or lower`;
+    }),
   ];
 
   const favorOf = (who: (typeof people)[number]) =>
     files.taskBank.tasks.find((t) => t.id === who.c.favor);
   const givers = people.filter((p) => favorOf(p));
   const pay = favorOf(givers[0]!)!.reward;
+  const lowFavorOf = (who: (typeof people)[number]) =>
+    files.taskBank.tasks.find((t) => t.id === who.c.favorLow);
   const byColor = scored.map(
     (a) =>
-      `${label(a)} from ${
-        givers
+      `${label(a)}${least(a) === undefined ? "" : " down"} from ${
+        (least(a) === undefined ? givers : people.filter((p) => lowFavorOf(p)))
           .filter((p) => p.colors.includes(a))
           .map((p) => p.first)
           .join(", ") || "no one"
@@ -178,7 +190,10 @@ function section(name: string, s: Scenario): string {
     ],
     [
       "Favors (sure)",
-      `Reputation +${String(pay.reputation)}, +${String(pay.capital)} to each of the giver's colors`,
+      `Reputation +${String(pay.reputation)}, +${String(pay.capital)} to each of the giver's colors` +
+        (scored.some((a) => least(a) !== undefined)
+          ? `; a second kind takes ${String(pay.capital)} from a color a goal wants low`
+          : ""),
       needs.length > 0
         ? `repeatable, from ${String(givers.length)} people`
         : "none, as no goal asks for either",

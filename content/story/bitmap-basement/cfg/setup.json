@@ -588,6 +588,7 @@
    ],
    "ambientPoolId": "parity-ambient",
    "favor": "favor-parity",
+   "favorLow": "favor-low-parity",
    "greets": true,
    "days": [
     {
@@ -890,6 +891,7 @@
    ],
    "ambientPoolId": "factory-ambient",
    "favor": "favor-factory",
+   "favorLow": "favor-low-factory",
    "greets": true,
    "days": [
     {

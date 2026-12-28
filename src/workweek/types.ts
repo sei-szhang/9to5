@@ -93,6 +93,8 @@ export interface NpcPlacement {
    * or social capital goal that its reward raises (SCR-2250): the sure way to that goal.
    */
   readonly favor?: string;
+  /** The same for a low social goal: a task whose capital is below 0 (SCR-2340). */
+  readonly favorLow?: string;
   readonly days: readonly {
     readonly day: Weekday;
     /** The scenarios this entry is for; left out, all of them (SCR-1521). */

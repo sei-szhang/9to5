@@ -61,7 +61,7 @@ of them:
 - **Favors** are the only sure source. They cost walking time and are offered only while a primary
   goal they raise is still unmet.
 - **Perks:** First Impression starts you 20 Reputation higher, Thick Skin halves Reputation losses,
-  Social Butterfly stops social capital from dropping and Networker adds a social question.
+  Social Butterfly stops social capital from moving the wrong way and Networker adds a social question.
 
 ## Plenty to do, and perks for 100 %
 

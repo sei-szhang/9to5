@@ -380,10 +380,11 @@ function checkCharacterStarts(
       out.push({ file: "scenarios", id: v.id, message, severity: "warning" });
     };
     for (const g of [...monday.goals, ...monday.bonus]) {
-      if (g.kind !== "reputation" && g.kind !== "social") continue;
+      if (g.kind !== "reputation" && g.kind !== "social" && g.kind !== "social-low") continue;
       const value = (s: StartValues | undefined) =>
         g.kind === "reputation" ? reputationOf(s) : (s?.social?.[g.axis] ?? 0);
-      if (value(start) >= g.min && value(v.start) < g.min)
+      const met = (n: number) => (g.kind === "social-low" ? n <= g.max : n >= g.min);
+      if (met(value(start)) && !met(value(v.start)))
         warn(`Character "${a.id}" meets "${goalText(g, names)}" before Monday begins.`);
     }
     for (const l of monday.limits) {

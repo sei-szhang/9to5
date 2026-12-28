@@ -6,6 +6,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   loadPackage,
+  lowAxes,
   nextStep,
   reachability,
   standingTargets,
@@ -41,8 +42,13 @@ const scenarios = STORY.flatMap((name) =>
 /** Walks one favor to its end; the one that closes the most of what is missing. */
 function walkAFavor(g: Playtest): boolean {
   const t = standingTargets(g.run.scenarioRules, g.state().day);
+  const low = lowAxes(g.run.scenarioRules);
   const worth = (npcId: string): number =>
-    g.run.socialColors(npcId).filter((a) => g.run.social[a] < (t.social[a] ?? -100)).length;
+    g.run.socialColors(npcId).filter((a) => {
+      const target = t.social[a];
+      if (target === undefined) return false;
+      return low.has(a) ? g.run.social[a] > target : g.run.social[a] < target;
+    }).length;
   const npc = g.run.files.setup.npcPlacements
     .filter((c) => g.run.view(c.id)?.favor)
     .sort((a, b) => worth(b.id) - worth(a.id))[0];
@@ -66,7 +72,8 @@ function met(g: Playtest): boolean {
   const entry = g.run.scenarioRules.objectives?.find((d) => d.day === WEEK[day]);
   const report = g.run.dayReport(day);
   return (entry?.goals ?? []).every(
-    (goal, i) => (goal.kind !== "reputation" && goal.kind !== "social") || report!.goals[i]!.met,
+    (goal, i) =>
+      !["reputation", "social", "social-low"].includes(goal.kind) || report!.goals[i]!.met,
   );
 }
 

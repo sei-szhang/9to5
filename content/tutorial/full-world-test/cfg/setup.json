@@ -16,6 +16,7 @@
       ],
       "ambientPoolId": "office-ambient",
       "favor": "favor-devon",
+      "favorLow": "favor-low-devon",
       "days": [
         {
           "day": "mon",

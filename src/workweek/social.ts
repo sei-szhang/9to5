@@ -378,10 +378,13 @@ export function drawStakes(rng: Rng): readonly number[] {
   return [drawStake(rng), drawStake(rng), drawStake(rng)];
 }
 
-/** The stakes after a hint: the biggest loss becomes a gain of the same size. */
-export function hintedStakes(stakes: readonly number[]): readonly number[] {
-  const worst = Math.min(...stakes);
-  if (worst >= 0) return stakes;
+/**
+ * The stakes after a hint: the biggest loss becomes a gain of the same size. Where a loss is what
+ * helps (`down`, SCR-2340), the biggest gain becomes a loss instead.
+ */
+export function hintedStakes(stakes: readonly number[], down = false): readonly number[] {
+  const worst = down ? Math.max(...stakes) : Math.min(...stakes);
+  if (down ? worst <= 0 : worst >= 0) return stakes;
   const i = stakes.indexOf(worst);
   return stakes.map((n, k) => (k === i ? -n : n));
 }

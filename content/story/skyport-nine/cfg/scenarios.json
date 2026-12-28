@@ -557,9 +557,9 @@
        "min": 4
       },
       {
-       "kind": "social",
+       "kind": "social-low",
        "axis": "vibe",
-       "min": 5
+       "max": -5
       }
      ],
      "bonus": [
@@ -598,9 +598,9 @@
        "min": 4
       },
       {
-       "kind": "social",
+       "kind": "social-low",
        "axis": "vibe",
-       "min": 7
+       "max": -7
       }
      ],
      "bonus": [
@@ -639,9 +639,9 @@
        "min": 7
       },
       {
-       "kind": "social",
+       "kind": "social-low",
        "axis": "vibe",
-       "min": 10
+       "max": -10
       }
      ],
      "bonus": [
@@ -680,9 +680,9 @@
        "min": 7
       },
       {
-       "kind": "social",
+       "kind": "social-low",
        "axis": "vibe",
-       "min": 11
+       "max": -11
       },
       {
        "kind": "task",

@@ -3396,6 +3396,25 @@
    }
   },
   {
+   "id": "favor-low-ida",
+   "title": "Slip Ida the Spiked Story",
+   "description": "It was marked not to run. Ida should see it anyway.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "booth-shelf",
+    "recipientKey": "ida",
+    "itemLabel": "Spiked story"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": -6
+   }
+  },
+  {
    "id": "favor-osei",
    "title": "Osei's Clipping Box",
    "description": "The archivist needs a box of clippings brought back.",
@@ -3453,6 +3472,25 @@
    }
   },
   {
+   "id": "favor-low-mina",
+   "title": "Borrow the Sealed File",
+   "description": "Mina needs the file, and the sign-out sheet can wait.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "booth-shelf",
+    "recipientKey": "mina",
+    "itemLabel": "Sealed file"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": -6
+   }
+  },
+  {
    "id": "favor-joe",
    "title": "Joe's Ink Tin",
    "description": "The press is running low. Carry Joe the ink.",
@@ -3469,6 +3507,25 @@
     "ppMax": 0,
     "reputation": 5,
     "capital": 6
+   }
+  },
+  {
+   "id": "favor-low-joe",
+   "title": "Sneak Joe the Unpassed Plate",
+   "description": "Nobody has signed it off. Joe will set it if it reaches him.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "morgue-stacks",
+    "recipientKey": "joe",
+    "itemLabel": "Unpassed plate"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": -6
    }
   },
   {

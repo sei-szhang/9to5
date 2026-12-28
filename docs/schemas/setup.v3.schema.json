@@ -74,6 +74,11 @@
             "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
             "description": "A fetch task (task bank) that ends with this person and pays Reputation or capital. They offer it again and again, while the run is short of a day's Reputation or social capital goal that it raises: the sure, slower way to such a goal. Give one to people in any world whose objectives ask for Reputation or social capital."
           },
+          "favorLow": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "description": "The sure way to a social-low goal: a fetch task that ends with this person and whose reward.capital is below 0. They offer it while the run is short of a social-low goal on one of their colors. Give one to people who stand for a color a scenario asks to be low."
+          },
           "days": {
             "type": "array",
             "items": {

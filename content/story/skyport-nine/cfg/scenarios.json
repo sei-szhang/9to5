@@ -559,11 +559,6 @@
       {
        "kind": "reputation",
        "min": 37
-      },
-      {
-       "kind": "social",
-       "axis": "rules",
-       "min": 4
       }
      ],
      "teaser": "The lounge is on the move.",
@@ -598,14 +593,9 @@
        "min": 42
       },
       {
-       "kind": "social",
-       "axis": "rules",
-       "min": 4
-      },
-      {
        "kind": "social-low",
        "axis": "vibe",
-       "max": -6
+       "max": -7
       }
      ],
      "teaser": "Somebody may be talking.",
@@ -640,14 +630,9 @@
        "min": 49
       },
       {
-       "kind": "social",
-       "axis": "rules",
-       "min": 7
-      },
-      {
        "kind": "social-low",
        "axis": "vibe",
-       "max": -9
+       "max": -10
       }
      ],
      "teaser": "Wheels up, if all goes well.",
@@ -682,14 +667,9 @@
        "min": 55
       },
       {
-       "kind": "social",
-       "axis": "rules",
-       "min": 7
-      },
-      {
        "kind": "social-low",
        "axis": "vibe",
-       "max": -10
+       "max": -11
       },
       {
        "kind": "task",

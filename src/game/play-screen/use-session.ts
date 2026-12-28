@@ -452,15 +452,25 @@ function useGameSession(
     let cancelled = false;
     const left = (): boolean => cancelled;
     const began = performance.now();
+    const steps = loadSteps(latest);
+    const music = heldMusic(set.sound);
     const report = (fraction: number, label: string): void => {
-      if (!cancelled) set.setLoading({ fraction, label });
+      if (cancelled) return;
+      set.setLoading({ fraction, label });
+      steps.at(label);
     };
     const options = { seed: props.seed, start: props.start, scene: props.scene };
     void prepareSession(props.spec, options, report).then(async (prepared) => {
       if (cancelled || !canvas.current || !minimap.current) return;
       const s = new GameSession(
         props.spec,
-        sessionOptions(props, canvas.current, minimap.current, set, latest),
+        sessionOptions(
+          props,
+          canvas.current,
+          minimap.current,
+          { ...set, sound: music.hear },
+          latest,
+        ),
         prepared,
       );
       session.current = s;
@@ -475,12 +485,14 @@ function useGameSession(
         s.dispose();
         session.current = undefined;
       };
+      steps.at("Compiling the shaders…");
       await s.ready();
       // Left while the shaders compiled.
       if (left()) {
         drop();
         return;
       }
+      steps.at("Drawing the first frame…");
       const lost = watchGraphics(view, latest);
       // A start popup holds the clock from the first frame, so it reads 9:00:00 (SCR-980).
       s.setPaused(held.current);
@@ -488,6 +500,8 @@ function useGameSession(
       // The loading screen stays until the first frame is drawn: the start popup waits for it.
       const stopWaiting = afterFirstFrame(() => {
         set.setLoading(undefined);
+        music.start();
+        steps.settle();
         const ms = Math.round(performance.now() - began);
         latest.current.onDiagnostic?.(`The office was ready in ${String(ms)} ms.`);
       });
@@ -499,9 +513,62 @@ function useGameSession(
     });
     return () => {
       cancelled = true;
+      steps.end();
       cleanup?.();
     };
   }, [props.spec]);
+}
+
+/** How long the office must run before loading it counts as done: the first seconds still load. */
+const SETTLE_MS = 5000;
+
+/** Tells the app how far loading is, so that a crash can be placed (SCR-2380). */
+function loadSteps(props: { readonly current: PlayScreenProps }): {
+  readonly at: (step: string) => void;
+  readonly settle: () => void;
+  readonly end: () => void;
+} {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let over = false;
+  const end = (): void => {
+    if (over) return;
+    over = true;
+    clearTimeout(timer);
+    props.current.onLoadStep?.(undefined);
+  };
+  return {
+    at: (step) => {
+      if (!over) props.current.onLoadStep?.(step);
+    },
+    settle: () => {
+      if (over) return;
+      props.current.onLoadStep?.("The first seconds");
+      timer = setTimeout(end, SETTLE_MS);
+    },
+    end,
+  };
+}
+
+/**
+ * Keeps the floor's music back until the office is on screen: a decoded song takes 30 to 60 MB,
+ * which should not come on top of building the scene (SCR-2382).
+ */
+function heldMusic(hear: (sound: SessionSound) => void): {
+  readonly hear: (sound: SessionSound) => void;
+  readonly start: () => void;
+} {
+  let started = false;
+  let floor: SessionSound | undefined;
+  return {
+    hear: (sound) => {
+      if (started || sound.t !== "floor") hear(sound);
+      else floor = sound;
+    },
+    start: () => {
+      started = true;
+      if (floor) hear(floor);
+    },
+  };
 }
 
 const SLOW_NOTICE = "The game is running slowly. A lower Graphics quality may help.";

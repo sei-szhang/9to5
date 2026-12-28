@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { onDay, type Vec2, type WeekdayKey } from "../core";
 import type { PicturePlacement } from "../world";
+import { HANDHELD } from "./device";
 
 /** One picture to draw (SCR-550): where it goes and what it shows. */
 export interface PictureVisual extends PicturePlacement {
@@ -13,7 +14,7 @@ export interface PictureVisual extends PicturePlacement {
 }
 
 /** Longest side of a picture's texture, pixels. */
-const TEXTURE_PX = 768;
+const TEXTURE_PX = HANDHELD ? 512 : 768;
 /** Floor pictures lie just above the slabs and door decals. */
 const FLOOR_LIFT_M = 0.012;
 /** A picture on a see-through wall stays faintly visible. */

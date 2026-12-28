@@ -26,6 +26,7 @@ import {
   type QualityPreset,
   type RenderOptions,
 } from "./types";
+import { HANDHELD } from "../device";
 import { outdoorGround, placeRing, ring } from "./scenery";
 
 /** Near plane of the third-person camera. */
@@ -149,7 +150,8 @@ export abstract class RendererState {
     this.renderer.setClearColor(backgroundColor());
     this.camera = new THREE.PerspectiveCamera(CAMERA_CONFIG.fovDeg, 1, THIRD_PERSON_NEAR_M, 200);
     this.sun = new THREE.DirectionalLight();
-    this.sun.shadow.mapSize.set(2048, 2048);
+    const shadowPx = HANDHELD ? 1024 : 2048;
+    this.sun.shadow.mapSize.set(shadowPx, shadowPx);
     this.scene.add(
       this.hemi,
       this.sun,

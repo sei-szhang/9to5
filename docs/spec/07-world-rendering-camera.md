@@ -190,6 +190,12 @@ Medium, a notice suggests a lower quality, with a **Display** button that opens 
 (SCR-2323). It comes at most once in 10 minutes. If the browser takes the graphics context away, a
 notice says so. Load time, slow frames and a lost context are written to the log.
 
+On phones and tablets (the main pointer is a finger) the shadow map is 1024 instead of 2048 pixels,
+wall pictures 512 instead of 768, and shaders compile about four at a time (SCR-2382). Everywhere, a
+floor's music starts once the office is on screen. When a page stops while the office loads, the next
+one sets Graphics quality to Low and says so (SCR-2381), and its log begins with the end of the lost
+page's log and the loading step it had reached (SCR-2380).
+
 ## 10. Rendering styles
 
 The **Style** setting (Settings > Display) chooses how the world and the play screen are drawn:

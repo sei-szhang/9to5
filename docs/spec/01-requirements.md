@@ -90,13 +90,14 @@ worlds and contributions, not license terms.
 | FR-WW-01 | One to five days from Monday (the world's `days`, five by default), 09:00 to 17:00, at a game speed the player sets in five steps (normal: 6 real minutes a day). Each day starts at the scenario's starting point. |
 | FR-WW-02 | Work arrives as Inbox mail, NPC offers and meetings. Tasks: talk, fetch, trivia, minigame; with deadlines, EP, PP range, difficulty, chains, epics, places and unlock rewards. |
 | FR-WW-03 | Ten minigames, each under 30 seconds and playable by touch and keyboard. |
-| FR-WW-04 | Reputation, four social capital axes, work talks with risky answers, NPC chat, personality types, greetings and walking NPCs. |
+| FR-WW-04 | Reputation, four social capital axes, work talks with risky answers, NPC chat, personality types, greetings and walking NPCs. Favors are a sure, slower way to a Reputation or social capital goal. |
 | FR-WW-05 | Locked doors and floors (access rules), with a softlock check. |
-| FR-WW-06 | Daily objectives that gate the next day, bonus goals, limits, carry-over, leaving work early and endings. |
-| FR-WW-07 | A day scorecard. Runs are not saved; EP bank, best PP and furthest day are. |
+| FR-WW-06 | Daily objectives that gate the next day, bonus goals, limits, carry-over, leaving work early and endings. A goal may ask for a social capital to end low. |
+| FR-WW-07 | A day scorecard that counts up the day's points, marks a new best and teases the next day. Runs are not saved; EP bank, best PP and furthest day are. |
 | FR-WW-08 | Auto play walks and does the work toward the day's objectives, and a hint names the next step. Neither needs anything from the world's author. EP and PP of a run that used auto play are not recorded. |
 | FR-WW-09 | Optional things to find: collectibles kept in a record across runs, objects that offer a minigame, and EP for exploring rooms. |
 | FR-WW-10 | Challenge scenarios: a test with a few lives in one sitting, with no day clock, hints or perks; PP per right answer and a trophy that ends the run (05 §1). |
+| FR-WW-11 | Gains and losses are shown without added text (flights to the bars, NPC reactions, a phone buzz that can be turned off), and the world's light follows the clock. |
 | FR-MTG-01 | Meetings are drawn per day from authored candidates with the run seed, and may overlap. |
 | FR-MTG-02 | Only accepted meetings are on the Calendar (Day and Week views). One teleport per meeting while it is starting. |
 | FR-MTG-03 | Join from inside the room during the first 15 minutes. No late joining. |
@@ -126,7 +127,7 @@ worlds and contributions, not license terms.
 
 | ID | Requirement |
 |---|---|
-| NFR-PERF-01 | ≥ 50 FPS on integrated graphics on a normal floor; ≥ 20 FPS with software rendering. |
+| NFR-PERF-01 | ≥ 50 FPS on integrated graphics on a normal floor; ≥ 20 FPS with software rendering. A run that stays slow offers lower graphics quality; `npm run load-test` checks many loads in a row. |
 | NFR-PERF-02 | A floor change, including a first build, takes under 1.5 s. |
 | NFR-OFFL-01 | No network requests except to the configured LLM endpoint. No CDNs, web fonts or analytics. |
 | NFR-SEC-01 | Imported files are untrusted: validated against schemas, text never inserted as HTML, SVG only drawn as an image and refused if it has scripts, handlers or outside links. A CSP is set on the built file. |

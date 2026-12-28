@@ -39,7 +39,8 @@ that leaves the current section ends with `↗`. Use the tokens `--color-bluepri
   code `ui-monospace, "Cascadia Mono", Consolas`.
 - **Type:** 12, 14, 16, 20, 25, 31, 49 px (ratio 1.25); line height 1.5; prose ≤ 72 characters.
 - **Spacing:** 4, 8, 12, 16, 24, 32, 48 px. **Radius:** 4, 6, pill. **Motion:** 120 ms ease-out,
-  off under reduced motion. **Focus:** 3 px outline, 2 px offset.
+  off under reduced motion (reward flights, shakes and
+  reactions too, [05 §10](05-gameplay.md)). **Focus:** 3 px outline, 2 px offset.
 - **Overlay:** shadow `0 12px 40px` at 22 % black; scrim 45 %.
 
 ## 3. Components

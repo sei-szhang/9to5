@@ -35,7 +35,7 @@ saving goes back to the saved ones. Tabs, in order: **Saves** and **Controls** (
 **Display** (in a run only: quality with a line describing each preset, style one of eight with the world's default in color, low walls, camera turn speed,
 frame rate limit Off, 60, 30 or Auto, performance stats), **UI** (in a run only: the master UI scale and one per area of the screen), **Audio** (mute and volumes), **LLM API** (endpoint, key masked, model dropdown from
 **Get models** or typed, timeout, enable, Test connection), **Game** (in a run only: game speed slider with
-five steps from Very slow to Very fast, default Normal), **Log** (in a run; level filter, Copy, Export) and
+five steps from Very slow to Very fast, default Normal, and **Vibrate on rewards** where the device can), **Log** (in a run; level filter, Copy, Export) and
 **Data** (main menu only; stored categories with per-kind and full reset, each a hold button, doc
 09). The first tab opens. The in-run dialog (G) shows the world's name under its title (the full map
 shows the building's, and has a legend of its symbols under it) and keeps its top in one
@@ -61,7 +61,7 @@ pauses included, and not while the tab is hidden.
 
 The table is **Simple** (world, Played, Collectibles, Completion, EP, Perks, Play) or **Detailed** (source,
 storage, floors, days and the world's parts as well); it opens Simple. **Play** is the last column,
-and it, **Random play** (at the far right above the table) and **Start as** are green.
+its heading and buttons left-aligned, and it, **Random play** (at the far right above the table) and **Start as** are green.
 Each picker has a Random choice; Random play opens with both on Random. The button reads **Start as
 <character>**. The **Completion** column is the world's share of its max PP
 ([05 §2](05-gameplay.md)) as a bold percent. In the start popup, a played scenario shows its best

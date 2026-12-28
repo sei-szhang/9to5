@@ -25,21 +25,6 @@
             {
               "kind": "task",
               "taskId": "meet-devon"
-            },
-            {
-              "kind": "social-low",
-              "axis": "skill",
-              "max": 90
-            },
-            {
-              "kind": "social-low",
-              "axis": "power",
-              "max": 90
-            },
-            {
-              "kind": "social-low",
-              "axis": "rules",
-              "max": 90
             }
           ],
           "pick": 1,

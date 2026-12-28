@@ -1,3 +1,4 @@
+import type { TalkLine } from "../meeting-talk";
 import {
   type Collectible,
   type DayTime,
@@ -70,6 +71,8 @@ export interface MeetingState {
 export interface MeetingFlow {
   /** Index into the chain: the tasks, then the reputation questions. */
   step: number;
+  /** Lines of the step's talk the player has heard (SCR-2460). */
+  heard?: number;
   /** Help raised the chances of the current question by this much. */
   boost?: number;
   /** The question given up, so that the meeting can go on. */
@@ -98,10 +101,8 @@ export interface TalkReply {
 
 /** What the meeting dialog shows. */
 export interface MeetingView {
-  /** What whoever sent the meeting says at this step, when the meeting has words for it. */
-  readonly briefing:
-    | { readonly from: string; readonly npcId: string | undefined; readonly text: string }
-    | undefined;
+  /** The line being said before this step can start (SCR-2460); undefined once all are heard. */
+  readonly talk: (TalkLine & { readonly index: number; readonly total: number }) | undefined;
   readonly meeting: Meeting;
   /** Meeting tasks and questions in the chain, and the 0-based one shown. */
   readonly total: number;

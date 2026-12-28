@@ -1,5 +1,7 @@
 // The pictures of Skyport Nine: neon tubes over a night city.
 import { person, star } from "../props.mjs";
+import { meetingPicture, figure } from "../meeting-art.mjs";
+import { PEOPLE } from "./people.mjs";
 import { makeStudio } from "../studio.mjs";
 
 const NIGHT = "#10142E";
@@ -399,6 +401,8 @@ const STUBS = {
   ],
 };
 
+const seat = (id, extra) => figure(PEOPLE.find((p) => p.id === id).person, extra);
+
 export const IMAGES = [
   {
     id: "logo",
@@ -725,6 +729,68 @@ export const IMAGES = [
           5,
         );
       craft(a, 176, 34, 0.45);
+    }),
+  },
+  {
+    id: "meeting-room",
+    label: "The tower table, over the night sky",
+    svg: meetingPicture(S, {
+      cast: [
+        seat("zip"),
+        seat("gearhart"),
+        seat("ora"),
+        seat("tally", { glasses: true }),
+        seat("lumi"),
+        seat("sable"),
+      ],
+      bg: NIGHT,
+      room: (a) => {
+        a.rect(8, 6, 224, 74, PANEL);
+        for (const [x, y] of [
+          [24, 18],
+          [58, 44],
+          [96, 14],
+          [150, 30],
+          [184, 58],
+          [214, 16],
+          [128, 62],
+          [34, 66],
+        ])
+          a.dot(x, y, 1.6, WHITE);
+        for (const x of [82, 158])
+          a.line(
+            [
+              [x, 6],
+              [x, 80],
+            ],
+            CYAN,
+            3,
+          );
+        craft(a, 46, 34, 0.45, PINK);
+        craft(a, 196, 36, 0.35, GREEN);
+        ring(a, 120, 40, 20, CYAN, 2);
+        ring(a, 120, 40, 9, VIOLET, 2);
+        a.line(
+          [
+            [120, 40],
+            [134, 26],
+          ],
+          YELLOW,
+          2,
+        );
+      },
+      table: PANEL,
+      things: (a) => {
+        a.oval(120, 136, 42, 11, CYAN);
+        a.oval(120, 135, 34, 7, NIGHT);
+        for (const [x, y, c] of [
+          [104, 134, PINK],
+          [122, 132, YELLOW],
+          [140, 137, GREEN],
+        ])
+          a.dot(x, y, 3, c);
+        for (const x of [42, 182]) a.rect(x, 131, 20, 12, VIOLET);
+      },
     }),
   },
 ];

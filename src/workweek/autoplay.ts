@@ -615,6 +615,7 @@ function inMeeting(run: WorkWeekRun, meetingId: string): boolean {
   const view = run.meetingView(meetingId);
   if (!view) return false;
   if (view.stepDone) return run.nextMeetingStep(meetingId);
+  if (view.talk) return run.hearMeetingLine(meetingId);
   if (view.step.kind === "task") solveAttempt(run, view.step.attempt.id);
   else {
     const best = bestChoice(run, view.step.prompt, view.step.odds);

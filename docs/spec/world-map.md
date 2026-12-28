@@ -154,6 +154,7 @@ flowchart TD
   characters --> audio
   events --> tasks
   events --> questions
+  events --> images
   tasks --> trivia
   tasks --> puzzles
   tasks -.-> npcs

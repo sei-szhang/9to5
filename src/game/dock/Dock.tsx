@@ -38,7 +38,14 @@ export interface DockProps {
   /** The picture cheers or slumps, once for each `n` (SCR-2300). */
   readonly reaction?: { readonly kind: "cheer" | "slump"; readonly n: number } | undefined;
   readonly leave?: string | undefined;
+  /** The panel has no way out: no leave choice, and Esc does nothing (SCR-2460). */
+  readonly stay?: boolean | undefined;
   readonly onClose: () => void;
+}
+
+/** Esc leaves, unless something under way holds the panel open or it has no way out. */
+function leave(props: DockProps): void {
+  if (!closeLocked() && !props.stay) props.onClose();
 }
 
 /** One key press at the panel; no other listener gets it. */
@@ -52,7 +59,7 @@ function panelKey(
   e.stopImmediatePropagation();
   if (isKey(e, "cancel")) {
     if (overlayEsc.current) overlayEsc.current();
-    else if (!closeLocked()) panel.props.onClose();
+    else leave(panel.props);
     return;
   }
   if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -177,7 +184,7 @@ export function Dock(props: DockProps): JSX.Element {
                 {o.tag === undefined ? null : <em class="dock__tag">{o.tag}</em>}
               </button>
             ))}
-            {locked ? null : (
+            {locked || props.stay ? null : (
               <button type="button" class="dock__option" onClick={props.onClose}>
                 <kbd>Esc</kbd>
                 <span class="dock__label">{props.leave ?? "Goodbye"}</span>

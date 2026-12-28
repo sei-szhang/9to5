@@ -558,6 +558,9 @@ export function buildWorld(name, world) {
   write("lib/task-bank.json", { ...head("task-bank", "Tasks"), epics, tasks });
   write("lib/schedule-bank.json", {
     ...head("schedule-bank", "Events"),
+    ...(world.images.some((i) => i.id === "meeting-room")
+      ? { meetingImageId: "meeting-room" }
+      : {}),
     emails,
     meetings,
   });

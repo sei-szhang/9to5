@@ -13,16 +13,32 @@ describe("A meeting's briefing (SCR-1941)", () => {
       );
   });
 
-  it("is said at each step by whoever sent the invitation", () => {
+  it("is said after the opening lines by whoever sent the invitation (SCR-2460)", () => {
     const g = new Playtest(toppleAndCo(), { seed: 1 });
     g.skipTo(TUE, 13 * 60);
     expect(g.run.respondToInvitation("tue-sample", true)).toBe(true);
     g.skipTo(TUE, 14 * 60);
     expect(g.run.joinMeeting("tue-sample")).toBe(true);
-    const first = g.run.meetingView("tue-sample")?.briefing;
-    expect(first?.from).toBe("Otto Lindqvist");
-    expect(first?.npcId).toBe("otto-at-work");
-    expect(first?.text).toContain("what I saw");
+    const said: { speaker: string; npcId: string | undefined; text: string }[] = [];
+    for (;;) {
+      const talk = g.run.meetingView("tue-sample")?.talk;
+      if (!talk) break;
+      expect(talk.index).toBe(said.length);
+      said.push(talk);
+      expect(g.run.hearMeetingLine("tue-sample")).toBe(true);
+    }
+    const opening = g.run.meeting("tue-sample")?.lines ?? [];
+    expect(said).toHaveLength(opening.length + 1);
+    expect(said.every((l) => l.npcId !== undefined)).toBe(true);
+    expect(said.at(-1)?.speaker).toBe("Otto Lindqvist");
+    expect(said.at(-1)?.npcId).toBe("otto-at-work");
+    expect(said.at(-1)?.text).toContain("what I saw");
+    expect(g.run.hearMeetingLine("tue-sample")).toBe(false);
+    g.finishMeetingStep("tue-sample");
+    expect(g.run.nextMeetingStep("tue-sample")).toBe(true);
+    // The next step has only the sender's words: the opening is not said again.
+    const next = g.run.meetingView("tue-sample")?.talk;
+    expect([next?.index, next?.total]).toEqual([0, 1]);
   });
 
   it("may only speak of the meeting's own steps", () => {

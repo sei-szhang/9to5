@@ -1,5 +1,7 @@
 // The pictures of Two Names on the Door, in a loose pencil hand with a light wash.
 import { cloud, cup, house, pane, paper, person, sun, table, tree } from "../props.mjs";
+import { meetingPicture, figure } from "../meeting-art.mjs";
+import { PEOPLE } from "./people.mjs";
 import { makeStudio } from "../studio.mjs";
 
 const INK = "#2B2F38";
@@ -441,6 +443,8 @@ const door = (a) => {
     4,
   );
 };
+
+const seat = (id, extra) => figure(PEOPLE.find((p) => p.id === id).person, extra);
 
 export const IMAGES = [
   {
@@ -1029,6 +1033,99 @@ export const IMAGES = [
         ],
         INK,
       );
+    }),
+  },
+  {
+    id: "meeting-room",
+    label: "The meeting table at Two Names",
+    svg: meetingPicture(S, {
+      cast: [
+        seat("larkin"),
+        seat("juniper"),
+        seat("ambrose"),
+        seat("odunsi", { glasses: true }),
+        seat("ren"),
+        seat("sade"),
+      ],
+      bg: CREAM,
+      room: (a) => {
+        a.rect(14, 12, 74, 56, WOOD);
+        a.rect(19, 17, 64, 46, "#CFE0EA");
+        a.rect(49, 17, 4, 46, WOOD);
+        for (const [x, y, w, h] of [
+          [24, 46, 14, 17],
+          [40, 38, 9, 25],
+          [56, 44, 12, 19],
+          [70, 34, 11, 29],
+        ])
+          a.rect(x, y, w, h, BLUE);
+        for (const [x, y, c] of [
+          [100, 16, RUST],
+          [136, 24, MOSS],
+          [172, 14, BLUE],
+        ]) {
+          a.rect(x, y, 30, 36, "#FFFDF6");
+          a.line(
+            [
+              [x + 6, y + 27],
+              [x + 6, y + 15],
+              [x + 15, y + 8],
+              [x + 24, y + 15],
+              [x + 24, y + 27],
+              [x + 6, y + 27],
+            ],
+            c,
+            2,
+          );
+          a.dot(x + 15, y + 4, 2, c);
+        }
+        a.line(
+          [
+            [208, 0],
+            [208, 28],
+          ],
+          INK,
+          2,
+        );
+        a.poly(
+          [
+            [196, 40],
+            [202, 28],
+            [214, 28],
+            [220, 40],
+          ],
+          GOLD,
+        );
+      },
+      table: WOOD,
+      things: (a) => {
+        a.rect(86, 126, 68, 20, "#FFFDF6");
+        for (const [x, w, h] of [
+          [94, 14, 12],
+          [112, 12, 18],
+          [128, 18, 9],
+        ]) {
+          a.rect(x, 140 - h, w, h, CREAM);
+          a.poly(
+            [
+              [x - 1, 140 - h],
+              [x + w / 2, 132 - h],
+              [x + w + 1, 140 - h],
+            ],
+            RUST,
+          );
+        }
+        a.dot(148, 134, 6, MOSS);
+        a.line(
+          [
+            [38, 140],
+            [62, 130],
+          ],
+          GOLD,
+          3,
+        );
+        a.rect(178, 130, 26, 14, "#CFE0EA");
+      },
     }),
   },
 ];

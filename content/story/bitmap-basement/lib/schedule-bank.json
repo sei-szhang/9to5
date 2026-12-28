@@ -3,6 +3,7 @@
  "version": 1,
  "simplename": "Events",
  "id": "bitmap-basement-schedule-bank",
+ "meetingImageId": "meeting-room",
  "emails": [
   {
    "id": "mail-g-bug-mail",

@@ -4,7 +4,8 @@
   "type": "object",
   "x-uses": [
     "9to5-task-bank",
-    "9to5-question-bank"
+    "9to5-question-bank",
+    "9to5-image-bank"
   ],
   "properties": {
     "format": {
@@ -58,6 +59,11 @@
       },
       "minItems": 0
     },
+    "meetingImageId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+      "description": "The image bank picture of a meeting here, shown while people talk in one."
+    },
     "meetings": {
       "type": "array",
       "items": {
@@ -83,6 +89,7 @@
           },
           "dialogue": {
             "type": "array",
+            "description": "What is said as the meeting opens, one line at a time; a speaker is an NPC's name (whole, or the first name).",
             "items": {
               "type": "object",
               "properties": {

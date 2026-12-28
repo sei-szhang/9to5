@@ -661,13 +661,6 @@
   flex-wrap: wrap;
   gap: var(--space-2);
 }
-.ww-help__confirm {
-  margin: 4px 0;
-  padding: 6px 8px;
-  border: 1px solid var(--color-line-strong);
-  border-radius: 6px;
-  background: var(--color-surface-sunken);
-}
 
 .ww-objectives__rule {
   margin: var(--space-3) 0;
@@ -1198,12 +1191,3 @@
 }
 
 /* The sender's words at a meeting's step, with their portrait (SCR-1941). */
-.ww-briefing {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-2);
-}
-.ww-briefing p {
-  flex: 1;
-  margin: 0;
-}

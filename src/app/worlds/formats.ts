@@ -107,7 +107,7 @@ export const FORMATS: readonly FormatInfo[] = [
     format: "9to5-schedule-bank",
     label: "Events",
     group: "library",
-    depends: ["9to5-task-bank", "9to5-question-bank"],
+    depends: ["9to5-task-bank", "9to5-question-bank", "9to5-image-bank"],
     about: "the emails and meetings of the week",
   },
   {

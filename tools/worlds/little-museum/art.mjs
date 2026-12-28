@@ -1,5 +1,7 @@
 // The pictures of The Little Museum, built up from layers of cut paper.
 import { cloud, house, person, star, sun, tree } from "../props.mjs";
+import { meetingPicture, figure } from "../meeting-art.mjs";
+import { PEOPLE } from "./people.mjs";
 import { makeStudio } from "../studio.mjs";
 
 const INK = "#2B2F38";
@@ -399,6 +401,8 @@ const museum = (a) => {
     TEAL,
   );
 };
+
+const seat = (id, extra) => figure(PEOPLE.find((p) => p.id === id).person, extra);
 
 export const IMAGES = [
   {
@@ -857,6 +861,99 @@ export const IMAGES = [
       ])
         tree(a, x, y, 0.38, GREEN);
       a.rect(100, 90, 22, 8, "#8a5a34");
+    }),
+  },
+  {
+    id: "meeting-room",
+    label: "The great hall, under the dinosaur",
+    svg: meetingPicture(S, {
+      cast: [
+        seat("amsel", { glasses: true }),
+        seat("bruno"),
+        seat("celeste"),
+        seat("dov"),
+        seat("eira"),
+        seat("gilly"),
+      ],
+      bg: SKY,
+      room: (a) => {
+        for (const x of [8, 214]) {
+          a.rect(x, 0, 18, 120, CARD);
+          a.rect(x - 4, 0, 26, 8, BRASS);
+        }
+        a.curve(
+          [
+            [46, 68],
+            [82, 52],
+            [118, 34],
+            [146, 36],
+            [164, 18],
+            [188, 14],
+          ],
+          WHITE,
+          6,
+        );
+        a.poly(
+          [
+            [182, 6],
+            [208, 10],
+            [210, 20],
+            [186, 22],
+          ],
+          WHITE,
+        );
+        a.dot(192, 13, 2, INK);
+        for (let i = 0; i < 6; i += 1) {
+          const x = 92 + i * 11;
+          a.curve(
+            [
+              [x, 46 - i * 2],
+              [x + 4, 62 - i],
+              [x, 74 - i],
+            ],
+            WHITE,
+            3,
+          );
+        }
+        for (const x of [104, 140])
+          a.line(
+            [
+              [x, 46],
+              [x - 6, 90],
+              [x + 2, 100],
+            ],
+            WHITE,
+            4,
+          );
+      },
+      table: GREEN,
+      things: (a) => {
+        a.oval(120, 134, 13, 10, "#e8dcc0");
+        a.line(
+          [
+            [114, 130],
+            [120, 136],
+            [126, 131],
+          ],
+          INK,
+          1.5,
+        );
+        for (const [x, c] of [
+          [52, WHITE],
+          [78, CARD],
+          [166, WHITE],
+        ])
+          a.rect(x, 130, 18, 13, c);
+        a.line(
+          [
+            [190, 144],
+            [202, 132],
+          ],
+          BRASS,
+          3,
+        );
+        a.oval(206, 130, 6, 6, BRASS);
+      },
     }),
   },
 ];

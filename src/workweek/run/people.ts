@@ -261,6 +261,14 @@ export abstract class RunPeople extends RunClock {
     };
   }
 
+  /** An NPC's portrait header, without opening anything with them (SCR-2460). */
+  face(npcId: string): Pick<NpcView, "name" | "title" | "look" | "personality"> | undefined {
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
+    if (!c) return undefined;
+    const { person, personality } = this.personOf(c);
+    return { ...this.identity(c, person), personality };
+  }
+
   /** Who the NPC dialog is about: the portrait header's facts. */
   private identity(
     c: NpcPlacement,

@@ -1,5 +1,7 @@
 // The pictures of The Millwheel Bakery, painted like a picture book.
 import { cat, cloud, house, paper, person, sun, tree } from "../props.mjs";
+import { meetingPicture, figure } from "../meeting-art.mjs";
+import { PEOPLE } from "./people.mjs";
 import { makeStudio } from "../studio.mjs";
 
 const INK = "#4A3426";
@@ -480,6 +482,8 @@ const COUNTDOWN = [
   ["Fair day", "up the hill!"],
 ];
 
+const seat = (id, extra) => figure(PEOPLE.find((p) => p.id === id).person, extra);
+
 export const IMAGES = [
   {
     id: "logo-mark",
@@ -934,4 +938,81 @@ export const IMAGES = [
     label: id,
     svg: slip(title, draw),
   })),
+  {
+    id: "meeting-room",
+    label: "The bakery's table by the oven",
+    svg: meetingPicture(S, {
+      cast: [
+        seat("mabel"),
+        seat("osric"),
+        seat("hettie"),
+        seat("barnaby", { hat: "chef", apron: WHITE }),
+        seat("lark"),
+        seat("pim"),
+      ],
+      bg: PAPER,
+      room: (a) => {
+        a.rect(12, 14, 66, 66, SKY);
+        a.oval(45, 47, 27, 27, WOOD);
+        a.oval(45, 47, 22, 22, SKY);
+        for (const [x, y] of [
+          [45, 23],
+          [62, 30],
+          [69, 47],
+          [62, 64],
+        ])
+          a.line(
+            [
+              [x, y],
+              [90 - x, 94 - y],
+            ],
+            WOOD,
+            3,
+          );
+        a.rect(150, 10, 78, 80, BRICK);
+        for (let y = 22; y < 90; y += 13)
+          a.line(
+            [
+              [150, y],
+              [228, y],
+            ],
+            PAPER,
+            1.5,
+          );
+        a.blob(
+          [
+            [166, 76],
+            [168, 46],
+            [189, 34],
+            [210, 46],
+            [212, 76],
+          ],
+          SLATE,
+        );
+        a.blob(
+          [
+            [176, 74],
+            [182, 58],
+            [188, 66],
+            [195, 52],
+            [203, 74],
+          ],
+          CRUST,
+        );
+        a.rect(88, 30, 54, 5, WOOD);
+        for (const x of [100, 116, 130]) a.oval(x, 25, 7, 6, CRUST);
+      },
+      table: WOOD,
+      things: (a) => {
+        a.rect(100, 138, 40, 6, WHITE);
+        a.rect(106, 124, 28, 14, BERRY);
+        a.rect(106, 124, 28, 5, WHITE);
+        a.dot(120, 121, 4, "#d9534f");
+        for (const x of [46, 78, 172, 200]) {
+          a.oval(x, 138, 12, 5, WHITE);
+          a.oval(x, 134, 7, 5, CRUST);
+        }
+      },
+    }),
+  },
 ];

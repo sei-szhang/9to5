@@ -221,6 +221,9 @@ with how and when each opens; the points per day; the ending.
   no lock, paying `reputation` 5 and, for a person whose type has a color, `capital` 6. Every
   social capital a goal asks for needs a person of that color with a favor. Favors are offered only
   while a goal is short and cost walking time, so set goals that the chances alone can miss.
+- **Document where Reputation and social capital come from.** Each story design carries a table per
+  scenario, written from the built world by `test/e2e/standing-docs.test.ts`. After changing a
+  world, rewrite it with `WRITE_DOCS=1 npx vitest run test/e2e/standing-docs.test.ts`.
 
 ## Characters and scenarios
 

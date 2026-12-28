@@ -261,6 +261,57 @@ chance. The extreme weeks are within 2 points of their pass target.
 With Brisk Walk, Second Wind and Room Hop a perfect player reaches 100 % Completion in all three
 weeks. Without perks only the Late Wire errands are missed.
 
+<!-- standing:begin (written by test/e2e/standing-docs.test.ts) -->
+
+## Reputation and social capital
+
+Where each comes from, scenario by scenario. The shared rules and perks are in
+[story worlds](story-worlds.md#reputation-and-social-capital).
+
+### Ep. 1: Stop the Press (hard)
+
+Starts at Reputation 30, minimum 20. The highest goals ask Reputation 46, Skill 16, Rules 16.
+
+| Source             | What one gives                                                                             | In this week                    |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------- |
+| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                               | 10 offered                      |
+| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 5 asked                   |
+| Social questions   | one color, −10 to +10                                                                      | up to 24 (3 each from 8 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person           |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 8 people       |
+
+Favors for this week's colors: Skill from Osei, Mina, Harlan, The; Rules from Ida, Mina, Pressman.
+
+### Ep. 2: Extra! Extra! (extreme)
+
+Starts at Reputation 27, minimum 22. The highest goals ask Reputation 47, Skill 23, Power 23.
+
+| Source             | What one gives                                                                             | In this week                    |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------- |
+| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                               | 9 offered                       |
+| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 5 asked                   |
+| Social questions   | one color, −10 to +10                                                                      | up to 24 (3 each from 8 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person           |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 8 people       |
+
+Favors for this week's colors: Skill from Osei, Mina, Harlan, The; Power from Ida, Vance, Harlan.
+
+### Ep. 3: Final Edition (extreme)
+
+Starts at Reputation 27, minimum 22. The highest goals ask Reputation 47, Vibe 19, Power 19.
+
+| Source             | What one gives                                                                             | In this week                    |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------- |
+| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                               | 8 offered                       |
+| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 5 asked                   |
+| Social questions   | one color, −10 to +10                                                                      | up to 24 (3 each from 8 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person           |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 8 people       |
+
+Favors for this week's colors: Vibe from Lil, The; Power from Ida, Vance, Harlan.
+
+<!-- standing:end -->
+
 ## Music brief
 
 The world plays its own song, “Late Edition”, made by Claude in code

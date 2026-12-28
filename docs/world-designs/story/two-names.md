@@ -238,6 +238,57 @@ perks. In week three, without perks, a perfect player reaches 91 to 94 % (4 char
 and 100 % with Brisk Walk, Back to Work and Room Hop (225 EP to enable), as the
 [shared rules](story-worlds.md) ask of a hard week.
 
+<!-- standing:begin (written by test/e2e/standing-docs.test.ts) -->
+
+## Reputation and social capital
+
+Where each comes from, scenario by scenario. The shared rules and perks are in
+[story worlds](story-worlds.md#reputation-and-social-capital).
+
+### Ep. 1: Two Kitchens (medium)
+
+Starts at Reputation 40, minimum 10. The highest goals ask Reputation 52, Vibe 14.
+
+| Source             | What one gives                                                                             | In this week                    |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------- |
+| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                               | 22 offered                      |
+| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 5 asked                   |
+| Social questions   | one color, −10 to +10                                                                      | up to 24 (3 each from 8 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person           |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 8 people       |
+
+Favors for this week's colors: Vibe from Larkin, Juniper, Ambrose, Wynn.
+
+### Ep. 2: The First Project (medium)
+
+Starts at Reputation 40, minimum 10. The highest goals ask Reputation 50, Skill 12.
+
+| Source             | What one gives                                                                             | In this week                    |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------- |
+| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                               | 22 offered                      |
+| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 4 asked                   |
+| Social questions   | one color, −10 to +10                                                                      | up to 24 (3 each from 8 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person           |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 8 people       |
+
+Favors for this week's colors: Skill from Ren, Sade, Wynn.
+
+### Ep. 3: One Year On (hard)
+
+Starts at Reputation 30, minimum 20. The highest goals ask Reputation 40, Vibe 12, Power 12.
+
+| Source             | What one gives                                                                             | In this week                    |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------- |
+| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                               | 22 offered                      |
+| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 5 asked                   |
+| Social questions   | one color, −10 to +10                                                                      | up to 24 (3 each from 8 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person           |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 8 people       |
+
+Favors for this week's colors: Vibe from Larkin, Juniper, Ambrose, Wynn; Power from Larkin, Pascal.
+
+<!-- standing:end -->
+
 ## Music brief
 
 The world plays its own song, “Strictly Speaking”, made by Claude in code

@@ -227,6 +227,55 @@ passing does (20 weeks: 766 against 378 game minutes of walking and meetings; id
 Errands that are all in the morning mail added little (1.7 times), and two timed errands a day added
 far too much (3.3 times).
 
+<!-- standing:begin (written by test/e2e/standing-docs.test.ts) -->
+
+## Reputation and social capital
+
+Where each comes from, scenario by scenario. The shared rules and perks are in
+[story worlds](story-worlds.md#reputation-and-social-capital).
+
+### Ep. 1: The Dinosaur Room (easy)
+
+Starts at Reputation 45, minimum 0. No goal asks for Reputation or a color.
+
+| Source             | What one gives                                               | In this week                     |
+| ------------------ | ------------------------------------------------------------ | -------------------------------- |
+| Work talks         | Reputation +5 (50 %) or −5; +3 (80 %) or −2; +3 (90 %) or −1 | 18 offered                       |
+| Meeting questions  | Reputation +3 whichever you pick                             | up to 1 asked                    |
+| Social questions   | one color, −10 to +10                                        | up to 21 (3 each from 7 people)  |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)     | once a day per person            |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors              | none, as no goal asks for either |
+
+### Ep. 2: The Borrowed Collection (medium)
+
+Starts at Reputation 40, minimum 10. The highest goals ask Reputation 58, Rules 16.
+
+| Source             | What one gives                                                                             | In this week                    |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------- |
+| Work talks         | Reputation +5 (50 %) or −5; +3 (80 %) or −2; +3 (90 %) or −1                               | 15 offered                      |
+| Meeting questions  | Reputation +5 (50 %) or −5; +3 (80 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 5 asked                   |
+| Social questions   | one color, −10 to +10                                                                      | up to 21 (3 each from 7 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person           |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 7 people       |
+
+Favors for this week's colors: Rules from Dr., Eira.
+
+### Ep. 3: The Shuffled Labels (medium)
+
+Starts at Reputation 40, minimum 10. The highest goals ask Reputation 54, Vibe 15.
+
+| Source             | What one gives                                                                             | In this week                    |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------- |
+| Work talks         | Reputation +5 (50 %) or −5; +3 (80 %) or −2; +3 (90 %) or −1                               | 15 offered                      |
+| Meeting questions  | Reputation +5 (50 %) or −5; +3 (80 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 5 asked                   |
+| Social questions   | one color, −10 to +10                                                                      | up to 21 (3 each from 7 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person           |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 7 people       |
+
+Favors for this week's colors: Vibe from Celeste, Dov.
+
+<!-- standing:end -->
+
 ## Music brief
 
 The world plays its own song, “Four Little Questions”, made by Claude in code

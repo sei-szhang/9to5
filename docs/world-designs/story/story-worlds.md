@@ -48,6 +48,21 @@ A perfect player passes every day at every level with no perks. Idle time alone 
 difficulty: stricter Reputation or social goals make days fail without changing it, so tune both
 columns.
 
+## Reputation and social capital
+
+Each story design lists, for every scenario, what each source gives and how often. These hold in all
+of them:
+
+- **Work talks and meeting questions** move Reputation by chance: a bolder answer gains more and
+  misses more often.
+- **Social questions** move one social color by a random amount, up or down. Each person asks three
+  in a run.
+- **The AI chat** is scored once a day per person, mostly on that person's colors.
+- **Favors** are the only sure source. They cost walking time and are offered only while a primary
+  goal they raise is still unmet.
+- **Perks:** First Impression starts you 20 Reputation higher, Thick Skin halves Reputation losses,
+  Social Butterfly stops social capital from dropping and Networker adds a social question.
+
 ## Plenty to do, and perks for 100 %
 
 - Idle time is never a shortage of things to do. Every scenario holds at least as much PP in optional

@@ -602,6 +602,16 @@ function GameSection({ draft, update }: SectionProps): JSX.Element {
           }}
         />
       </div>
+      {typeof navigator.vibrate === "function" ? (
+        <Switch
+          id="vibrate"
+          label="Vibrate on rewards"
+          checked={draft.game.vibrate}
+          onChange={(v) => {
+            update((s) => (s.game.vibrate = v));
+          }}
+        />
+      ) : null}
     </Section>
   );
 }

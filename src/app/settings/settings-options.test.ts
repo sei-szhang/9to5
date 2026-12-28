@@ -13,6 +13,7 @@ describe("settings options", () => {
     expect(loaded.ok && loaded.value.game).toEqual({
       speed: "normal",
       textSpeed: "normal",
+      vibrate: true,
       seed: 4,
     });
   });

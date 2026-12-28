@@ -35,6 +35,8 @@ export interface DockProps {
   readonly options: readonly DockOption[];
   /** Short notes that rise from the picture and fade: what an answer gained. */
   readonly floats?: ComponentChildren;
+  /** The picture cheers or slumps, once for each `n` (SCR-2300). */
+  readonly reaction?: { readonly kind: "cheer" | "slump"; readonly n: number } | undefined;
   readonly leave?: string | undefined;
   readonly onClose: () => void;
 }
@@ -134,7 +136,12 @@ export function Dock(props: DockProps): JSX.Element {
         data-testid="dock"
       >
         <div class="dock__card dock__who" data-testid={props.testId}>
-          <div class="dock__picture">{props.picture}</div>
+          <div
+            key={props.reaction?.n ?? 0}
+            class={`dock__picture${props.reaction ? ` is-${props.reaction.kind}` : ""}`}
+          >
+            {props.picture}
+          </div>
           <strong class="dock__name">{props.name}</strong>
           {props.under}
           <div class="dock__floats">{props.floats}</div>

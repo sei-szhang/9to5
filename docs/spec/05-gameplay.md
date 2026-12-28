@@ -536,6 +536,15 @@ talk), **"?"** a goal is done here (talk or delivery target, item to fetch, dest
 joinable meeting room, placed task), a blue **"i"** something to read that gives no task (an unread
 picture), none when nothing. "?" wins. The starting point always shows **"@"**.
 
+**A reward is felt** (no added text). When PP, EP, Reputation or a social capital rises in a day,
+dots fly from the panel's portrait (else the open window, else the middle of the screen) to its
+bar at the top left, which swells as they land; a bar that falls shakes red. Spending EP does
+neither. The NPC who gave a finished task or a work talk, or with whom social capital moved, cheers
+or slumps: the figure hops or sinks and the panel's portrait with it, once no window covers them.
+The phone buzzes once for a gain and three times for a loss alone, where the browser can
+(iPhone browsers cannot), unless Settings → Game → **Vibrate on rewards** is off; the switch shows
+only where it can. With reduced motion nothing flies, hops or shakes: the bar is outlined.
+
 Every reward, Reputation change, social capital award, unlock, finished meeting and discovery
 is a notification. The chat window has tabs **Chat**, **Events** (notifications and updates
 together, each keeping its color), **Notifications** (needs attention: mail, invitations, meetings

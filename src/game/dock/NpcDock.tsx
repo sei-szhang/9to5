@@ -21,7 +21,8 @@ import { signed } from "../words";
 import { UnlockLine } from "../WorkWeekPanels";
 import { offerChoice, offerRewards, standingRewards } from "../WorkWeekUi";
 import { useRun } from "../ww-hooks";
-import { Dock, type DockOption } from "./Dock";
+import { onReaction } from "../rewards/react";
+import { Dock, type DockOption, type DockProps } from "./Dock";
 import { answeredQuizzes, triviaReply } from "./trivia-reply";
 import { ReputationBar } from "./ReputationBar";
 
@@ -199,6 +200,19 @@ function Pips({ run, npcId }: { readonly run: WorkWeekRun; readonly npcId: strin
   );
 }
 
+/** The last cheer or slump of this NPC since the panel opened. */
+function useReaction(npcId: string): DockProps["reaction"] {
+  const [last, setLast] = useState<DockProps["reaction"]>(undefined);
+  useEffect(
+    () =>
+      onReaction((id, kind) => {
+        if (id === npcId) setLast((was) => ({ kind, n: (was?.n ?? 0) + 1 }));
+      }),
+    [npcId],
+  );
+  return last;
+}
+
 /** How long a gain is on screen, as long as its animation. */
 const FLOAT_MS = 4000;
 
@@ -310,6 +324,7 @@ export function NpcDock(props: NpcProps): JSX.Element | null {
     reputation: run.reputation,
     awards: run.socialAwards.filter((a) => a.npcId === npcId).length,
   }));
+  const reaction = useReaction(npcId);
   const view = run.view(npcId);
   if (!view) return null;
   const t: Talk = { ...props, view, finished, finish };
@@ -330,6 +345,7 @@ export function NpcDock(props: NpcProps): JSX.Element | null {
         />
       }
       name={view.name}
+      reaction={reaction}
       under={<Pips run={run} npcId={npcId} />}
       role={
         <>

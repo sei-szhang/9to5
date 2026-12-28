@@ -116,11 +116,13 @@ one (`favor` in the setup) offers it beside whatever else they have for the day 
 other goals are met, so only Reputation and social capital are left (on a day that asks for some of
 its goals, once as many of the others are met as can count), and while the run is
 below a goal (not a bonus goal) of today or a later day that it raises: a Reputation goal, or a goal
-for a social capital their type stands for. It is a delivery back to them of an item some way off,
+for a social capital their type stands for. In a scenario that asks one of their colors to
+be low, their `favorLow` (the same errand, told to fit) takes the place of `favor`. It is a delivery back to them of an item some way off,
 so it cannot fail. It is due the same day at 17:00, and can be asked for again as often as the goal
 is short, one at a time per person. Once nothing is short, nobody offers it. It pays no EP and no PP:
 the task's `reward.reputation`, and `reward.capital` to each social capital of the giver's type
-(a type with none pays Reputation only). Favors are not part of a scenario's max PP, and a
+(a type with none pays Reputation only). The capital moves each color the way the scenario asks for
+it: up, or down where it has a low goal. Favors are not part of a scenario's max PP, and a
 Challenge has none.
 
 **EP bank:** at each day end only the EP above the most ever banked for that scenario's same day is
@@ -180,7 +182,7 @@ perks off, a run has all of the listed perks or none, as the world says; none is
 | Focus | Quick Recharge | 2 | Hints and every teleport recharge in half the time |
 | Focus | Mastermind (`better-hints`) | 3 | A hint on a quiz, Sudoku or minigame finishes it with a perfect score and shows the result |
 | People | First Impression | 1 | Starting Reputation +20 |
-| People | Social Butterfly (`projecting-voice`) | 1 | Social capital never drops: a loss counts as 0 |
+| People | Social Butterfly (`projecting-voice`) | 1 | Social capital never moves the wrong way: a loss counts as 0, or a gain on a color with a low goal |
 | People | People Greeter | 1 | The Directory lists everyone; **Go here** walks to an NPC the player has met |
 | People | Thick Skin | 2 | Reputation losses are halved, rounded up |
 | People | Networker | 3 | **Teleport** in the Directory jumps to an NPC the player has met, unless a lock is in the way; four scored social questions per NPC instead of three |
@@ -483,11 +485,12 @@ with its EP) and **Practice**.
     whole number from −10 to +10 but never 0, on the run seed: how good the answer is has no part
     in it, and all three may be losses. A legend of square color dots with the four names sits
     between the answers and the hint button. A hint, before answering, turns the biggest loss into
-    a gain of the same size (off when there is no loss). On a pick, a slider bounces along that
+    a gain of the same size (off when there is no loss). Where one of the NPC's colors has a low
+    goal and none has a high one, it turns the biggest gain into a loss instead. On a pick, a slider bounces along that
     strip, slows and stops within 1.8 s, with reduced motion too, since the bounce is how the roll
     is shown. Only the color it stops on moves, by the answer's number, with the sound of a right
     answer for a gain and of a wrong one for a loss; then the change and the NPC's reply show, and
-    the award counts. With Social Butterfly a loss shows as 0.
+    the award counts. With Social Butterfly a loss shows as 0 (there, a gain does).
   - **AI chat**, with an LLM: one scored chat per NPC per day. A second call scores the
     player's last message as that NPC would and must return exactly four integers in JSON;
     repeats (word overlap ≥ 0.6) are not scored. An all-positive score has its smallest axis set to
@@ -504,7 +507,7 @@ with its EP) and **Practice**.
 
 ## 9. Daily objectives, leaving work, endings
 
-- A scenario may give each day **goals** (`pp`, `task`, `epic`, `reputation`, `social`,
+- A scenario may give each day **goals** (`pp`, `task`, `epic`, `reputation`, `social`, `social-low`,
   `collectibles`, `games`), `pick` (how
   many are needed), **bonus** goals paying EP, all-day **limits** (`reputation-floor`, `help` uses)
   and a midday **checkIn** notice. `carryOver` lowers the next day's PP goal by a share of the

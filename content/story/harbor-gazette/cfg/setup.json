@@ -16,6 +16,7 @@
    ],
    "ambientPoolId": "ida-ambient",
    "favor": "favor-ida",
+   "favorLow": "favor-low-ida",
    "greets": true,
    "days": [
     {
@@ -603,6 +604,7 @@
    ],
    "ambientPoolId": "mina-ambient",
    "favor": "favor-mina",
+   "favorLow": "favor-low-mina",
    "greets": true,
    "days": [
     {
@@ -812,6 +814,7 @@
    ],
    "ambientPoolId": "joe-ambient",
    "favor": "favor-joe",
+   "favorLow": "favor-low-joe",
    "greets": true,
    "days": [
     {

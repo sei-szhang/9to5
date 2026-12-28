@@ -17,7 +17,7 @@ export interface Aims {
   readonly pp: (day: number) => number;
   /** A Reputation goal is still open. */
   readonly reputation: boolean;
-  /** Social capital still missing, by axis. */
+  /** Social capital still missing, by axis; below 0 for a color that has to come down. */
   readonly social: Partial<Record<SocialAxis, number>>;
   /** Games of objects today's objectives still ask to be won. */
   readonly games: number;
@@ -27,7 +27,7 @@ export interface Aims {
 function cost(g: Goal, s: GoalStatus): number {
   if (g.kind === "pp") return 0;
   if (g.kind === "task" || g.kind === "epic") return 1;
-  return 2 + (s.meter.target - s.meter.value) / 100;
+  return 2 + Math.abs(s.meter.target - s.meter.value) / 100;
 }
 
 /** The open goals of a day worth working on: as many as it still needs, and every bonus goal. */
@@ -45,7 +45,9 @@ function chosen(run: WorkWeekRun, day: number): [Goal, GoalStatus][] {
   // Reputation comes from a few rolled answers that may run out or go wrong, so a day that leaves a
   // choice gets a social goal worked on as well (D-1380).
   if (goals.some(([g]) => g.kind === "reputation")) {
-    const backup = sorted.slice(goals.length).find(([g]) => g.kind === "social");
+    const backup = sorted
+      .slice(goals.length)
+      .find(([g]) => g.kind === "social" || g.kind === "social-low");
     if (backup) goals.push(backup);
   }
   return [...goals, ...open(entry.bonus, report.bonus)];
@@ -91,7 +93,9 @@ function note(run: WorkWeekRun, asked: Asked, day: number, [g, s]: [Goal, GoalSt
     case "collectibles":
       break;
     case "social":
-      asked.social[g.axis] = Math.max(asked.social[g.axis] ?? 0, missing);
+    case "social-low":
+      // A color is asked for one way, so the larger amount stands.
+      if (Math.abs(missing) > Math.abs(asked.social[g.axis] ?? 0)) asked.social[g.axis] = missing;
   }
 }
 

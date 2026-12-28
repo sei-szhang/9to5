@@ -120,21 +120,22 @@ function checkFavors(f: WorldFiles, out: Out): void {
   const file = f.setup.files.setup;
   const tasks = new Map(f.taskBank.tasks.map((t) => [t.id, t]));
   for (const c of f.setup.npcPlacements) {
-    if (c.favor === undefined) continue;
-    const t = tasks.get(c.favor);
-    const add = (message: string): void => {
-      out.push({ file, id: c.id, message });
-    };
-    if (!t) add(`Unknown favor task "${c.favor}".`);
-    else if (
-      t.activity.type !== "fetch" ||
-      !f.setup.personBindings.some(
-        (b) => b.npcId === c.id && t.activity.type === "fetch" && b.key === t.activity.recipientKey,
-      )
-    )
-      add(`The favor "${c.favor}" must be a fetch task that ends with this person.`);
-    else if (!t.reward.reputation && !t.reward.capital)
-      add(`The favor "${c.favor}" pays no Reputation and no capital.`);
+    const keys = new Set(f.setup.personBindings.filter((b) => b.npcId === c.id).map((b) => b.key));
+    for (const [field, id] of [
+      ["favor", c.favor],
+      ["favorLow", c.favorLow],
+    ] as const) {
+      if (id === undefined) continue;
+      const add = (message: string): void => {
+        out.push({ file, id: c.id, message });
+      };
+      const t = tasks.get(id);
+      if (!t) add(`Unknown ${field} task "${id}".`);
+      else if (t.activity.type !== "fetch" || !keys.has(t.activity.recipientKey))
+        add(`The ${field} "${id}" must be a fetch task that ends with this person.`);
+      else if (!t.reward.reputation && !t.reward.capital)
+        add(`The ${field} "${id}" pays no Reputation and no capital.`);
+    }
   }
 }
 

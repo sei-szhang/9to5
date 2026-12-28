@@ -3060,6 +3060,25 @@
    }
   },
   {
+   "id": "favor-low-fizz",
+   "title": "Fetch the Wrong Coil",
+   "description": "Play the new hand: bring Dr. Fizz the coil nobody would pick, and ask what it is for.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "booth2-files",
+    "recipientKey": "fizz",
+    "itemLabel": "Wrong coil"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
    "id": "favor-pip",
    "title": "Tuck's Utility Belt",
    "description": "Tuck left the belt again. Bring it back.",
@@ -3088,6 +3107,25 @@
     "pickupKey": "tool-shelf",
     "recipientKey": "nan",
     "itemLabel": "Box of receipts"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-low-nan",
+   "title": "Lose Count for Nan",
+   "description": "Carry Nan's receipts over unsorted and admit you have no idea what they add up to.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "tool-shelf",
+    "recipientKey": "nan",
+    "itemLabel": "Uncounted receipts"
    },
    "reward": {
     "ep": 0,

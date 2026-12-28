@@ -139,7 +139,9 @@ function socialAnswer(run: WorkWeekRun, npcId: string, needs: Aims["social"]): n
     const stake = stakes[i] ?? 0;
     return SOCIAL_AXES.reduce((sum, a) => {
       const need = needs[a];
-      return need === undefined ? sum : sum + (odds[a] / 100) * Math.min(need, stake);
+      if (need === undefined) return sum;
+      // A color that has to come down is helped by a loss.
+      return sum + (odds[a] / 100) * Math.min(Math.abs(need), stake * Math.sign(need));
     }, 0);
   });
   const best = Math.max(0, ...gains);
@@ -690,7 +692,8 @@ function npcText(run: WorkWeekRun, id: string, a: Of<"npc">["action"]): string {
         needs.length > 2
           ? "social capital"
           : needs.map((x) => SOCIAL_AXIS_INFO[x].label).join(" and ");
-      return `Chat with ${name} to build ${what}.`;
+      const down = Object.values(aimsOf(run).social).every((n) => n < 0);
+      return `Chat with ${name} to ${down ? "lower" : "build"} ${what}.`;
     }
     case "confirm":
       return `Talk to ${name} for "${attemptTitle(run, a.attemptId)}".`;

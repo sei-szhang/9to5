@@ -558,9 +558,9 @@
        "min": 8
       },
       {
-       "kind": "social",
+       "kind": "social-low",
        "axis": "skill",
-       "min": 8
+       "max": -8
       }
      ],
      "pick": 3,
@@ -601,9 +601,9 @@
        "min": 12
       },
       {
-       "kind": "social",
+       "kind": "social-low",
        "axis": "skill",
-       "min": 12
+       "max": -12
       }
      ],
      "pick": 3,
@@ -644,9 +644,9 @@
        "min": 17
       },
       {
-       "kind": "social",
+       "kind": "social-low",
        "axis": "skill",
-       "min": 17
+       "max": -17
       },
       {
        "kind": "task",

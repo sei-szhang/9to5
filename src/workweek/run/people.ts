@@ -8,7 +8,7 @@ import {
 } from "../types";
 import { onDay, type PersonLookInput } from "../../core";
 import { deadlineMinute } from "../time";
-import { objectiveDay, standingTargets, type StandingTargets } from "../objectives";
+import { lowAxes, objectiveDay, standingTargets, type StandingTargets } from "../objectives";
 import { greetingPoolsFor, personalityLook, workPromptsFor } from "../personality";
 import { boostedProbability, reputationHelpBoost } from "../help";
 import { RunClock } from "./clock";
@@ -86,19 +86,32 @@ export abstract class RunPeople extends RunClock {
     return offer;
   }
 
-  /** Whether `favor` would raise something that one of `targets` still asks more of. */
+  /** Whether `favor` would move something further toward one of `targets`. */
   private favorRaises(
     npcId: string,
     favor: TaskDefinition,
     targets: StandingTargets,
   ): { reputation: boolean; social: number } {
     const { reputation, capital } = favor.reward;
+    const down = lowAxes(this.scenarioRules);
     const short = this.socialColors(npcId).filter((a) => {
       const target = targets.social[a];
-      return !!capital && target !== undefined && this.social[a] < target;
+      if (!capital || target === undefined) return false;
+      return down.has(a) ? this.social[a] > target : this.social[a] < target;
     });
     const low = targets.reputation !== undefined && this.reputation < targets.reputation;
     return { reputation: !!reputation && low, social: short.length };
+  }
+
+  /**
+   * The person's favor in this scenario: `favorLow` where one of their colors is asked to be low
+   * (SCR-2340), else `favor`.
+   */
+  private favorTaskOf(c: NpcPlacement): TaskDefinition | undefined {
+    const down = lowAxes(this.scenarioRules);
+    const low = c.favorLow !== undefined && this.socialColors(c.id).some((a) => down.has(a));
+    const id = low ? c.favorLow : c.favor;
+    return id === undefined ? undefined : this.tasks.get(id);
   }
 
   /**
@@ -107,7 +120,7 @@ export abstract class RunPeople extends RunClock {
    */
   favorHelpsToday(npcId: string): number {
     const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
-    const task = c?.favor === undefined ? undefined : this.tasks.get(c.favor);
+    const task = c && this.favorTaskOf(c);
     const { day } = this.today();
     const entry = objectiveDay(this.scenarioRules, day);
     if (!task || !entry) return 0;
@@ -129,7 +142,9 @@ export abstract class RunPeople extends RunClock {
     const report = this.dayReport(day);
     if (!report) return true;
     const others = goals.flatMap((g, i) =>
-      g.kind === "reputation" || g.kind === "social" ? [] : [report.goals[i]?.met === true],
+      g.kind === "reputation" || g.kind === "social" || g.kind === "social-low"
+        ? []
+        : [report.goals[i]?.met === true],
     );
     return others.filter(Boolean).length >= Math.min(report.need, others.length);
   }
@@ -139,7 +154,7 @@ export abstract class RunPeople extends RunClock {
    * social goal from today on that it raises: one at a time, and as often as needed (SCR-2250).
    */
   private favorOffer(c: NpcPlacement): Offer | undefined {
-    const task = c.favor === undefined ? undefined : this.tasks.get(c.favor);
+    const task = this.favorTaskOf(c);
     if (!task || this.challenge || !this.otherGoalsDone()) return undefined;
     const { day } = this.today();
     const raises = this.favorRaises(c.id, task, standingTargets(this.scenarioRules, day));

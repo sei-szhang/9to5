@@ -101,7 +101,13 @@ export const PERKS = {
   ),
   "better-hints": perk("focus", 3, "🧠", "Mastermind", "A hint solves the minigame perfectly."),
   "first-impression": perk("people", 1, "🤝", "First Impression", "Start with 20 more Reputation."),
-  "projecting-voice": perk("people", 1, "🦋", "Social Butterfly", "Social capital never drops."),
+  "projecting-voice": perk(
+    "people",
+    1,
+    "🦋",
+    "Social Butterfly",
+    "Social capital never moves the wrong way.",
+  ),
   "people-greeter": perk(
     "people",
     1,

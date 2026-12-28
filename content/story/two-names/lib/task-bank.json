@@ -2727,6 +2727,25 @@
    }
   },
   {
+   "id": "favor-low-larkin",
+   "title": "Fetch Larkin's Coffee",
+   "description": "No ideas of your own today. Larkin talks, you fetch the coffee.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "gallery-cards",
+    "recipientKey": "larkin",
+    "itemLabel": "Cup of coffee"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
    "id": "favor-juniper",
    "title": "Juniper's Soft Pencils",
    "description": "Juniper only draws with these. Fetch the box.",
@@ -2755,6 +2774,25 @@
     "pickupKey": "om-shelf",
     "recipientKey": "pascal",
     "itemLabel": "Site notes"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-low-pascal",
+   "title": "Carry Pascal's Bag",
+   "description": "Pascal leads and you follow. Pick up the bag and bring it along.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "om-shelf",
+    "recipientKey": "pascal",
+    "itemLabel": "Pascal's bag"
    },
    "reward": {
     "ep": 0,

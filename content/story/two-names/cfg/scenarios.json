@@ -548,9 +548,9 @@
        "ep": 2
       },
       {
-       "kind": "social",
+       "kind": "social-low",
        "axis": "power",
-       "min": 8,
+       "max": -8,
        "ep": 1
       },
       {
@@ -584,9 +584,9 @@
        "min": 36
       },
       {
-       "kind": "social",
+       "kind": "social-low",
        "axis": "power",
-       "min": 9
+       "max": -9
       },
       {
        "kind": "social",
@@ -603,9 +603,9 @@
        "ep": 2
       },
       {
-       "kind": "social",
+       "kind": "social-low",
        "axis": "power",
-       "min": 12,
+       "max": -12,
        "ep": 1
       },
       {
@@ -638,9 +638,9 @@
        "min": 38
       },
       {
-       "kind": "social",
+       "kind": "social-low",
        "axis": "power",
-       "min": 12
+       "max": -12
       },
       {
        "kind": "social",
@@ -657,9 +657,9 @@
        "ep": 2
       },
       {
-       "kind": "social",
+       "kind": "social-low",
        "axis": "power",
-       "min": 16,
+       "max": -16,
        "ep": 1
       },
       {
@@ -692,9 +692,9 @@
        "min": 40
       },
       {
-       "kind": "social",
+       "kind": "social-low",
        "axis": "power",
-       "min": 12
+       "max": -12
       },
       {
        "kind": "social",
@@ -714,9 +714,9 @@
        "ep": 2
       },
       {
-       "kind": "social",
+       "kind": "social-low",
        "axis": "power",
-       "min": 20,
+       "max": -20,
        "ep": 1
       },
       {

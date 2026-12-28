@@ -334,6 +334,7 @@
    ],
    "ambientPoolId": "lumi-ambient",
    "favor": "favor-lumi",
+   "favorLow": "favor-low-lumi",
    "greets": true,
    "days": [
     {
@@ -1106,6 +1107,7 @@
    ],
    "ambientPoolId": "bo-ambient",
    "favor": "favor-bo",
+   "favorLow": "favor-low-bo",
    "greets": true,
    "days": [
     {

@@ -352,8 +352,7 @@
               },
               "capital": {
                 "type": "integer",
-                "minimum": 1,
-                "description": "Points a fully right result adds to each social capital the offering person's personality type stands for. For tasks a person offers."
+                "description": "Points a fully right result adds to each social capital the offering person's personality type stands for, leaving out colors the scenario asks for the other way. Below 0 takes points off (a favorLow). For tasks a person offers."
               },
               "unlock": {
                 "type": "array",

@@ -1,3 +1,4 @@
+import { lowAxes, standingTargets } from "../objectives";
 import { type ScenarioRules } from "../objectives";
 import { type NpcPlacement, type WorldFiles } from "../types";
 import { chatSpan, colorsOf, socialQuestionsFor, type PersonalityLook } from "../personality";
@@ -26,8 +27,11 @@ import { SOCIAL_MARKS, markPassed, strongest } from "../thoughts";
 import { RunState } from "./state";
 
 /** The scores with every loss turned into 0. */
-const withoutLosses = (s: SocialScores): SocialScores =>
-  Object.fromEntries(SOCIAL_AXES.map((a) => [a, Math.max(0, s[a])])) as SocialScores;
+const onlyHelpful = (s: SocialScores, low: ReadonlySet<SocialAxis>): SocialScores => {
+  const out = zeroScores();
+  for (const a of SOCIAL_AXES) out[a] = low.has(a) ? Math.min(0, s[a]) : Math.max(0, s[a]);
+  return out;
+};
 
 /** Social capital. */
 export abstract class RunSocial extends RunState {
@@ -90,6 +94,17 @@ export abstract class RunSocial extends RunState {
     return colorsOf(this.socialOf(npcId).type);
   }
 
+  /**
+   * Whether a loss is what helps with this NPC: one of their colors has a low goal and none has
+   * a high one (SCR-2340).
+   */
+  leansLow(npcId: string): boolean {
+    const colors = this.socialColors(npcId);
+    const low = lowAxes(this.scenarioRules);
+    const high = standingTargets(this.scenarioRules, 0).social;
+    return colors.some((a) => low.has(a)) && !colors.some((a) => !low.has(a) && a in high);
+  }
+
   /** Per axis, how far an AI chat with the NPC may move it (SCR-873). */
   socialSpan(npcId: string): Record<SocialAxis, SocialRange> {
     return chatSpan(this.socialOf(npcId).type);
@@ -112,8 +127,10 @@ export abstract class RunSocial extends RunState {
   socialAnswerStakes(npcId: string): readonly number[] | undefined {
     if (!this.socialQuestion(npcId)) return undefined;
     const drawn = drawStakes(this.rng(`socialstake:${this.socialKey(npcId)}`));
-    const stakes = this.socialHinted(npcId) ? hintedStakes(drawn) : drawn;
-    return this.hasPerk("projecting-voice") ? stakes.map((n) => Math.max(0, n)) : stakes;
+    const stakes = this.socialHinted(npcId) ? hintedStakes(drawn, this.leansLow(npcId)) : drawn;
+    if (!this.hasPerk("projecting-voice")) return stakes;
+    const down = this.leansLow(npcId);
+    return stakes.map((n) => (down ? Math.min(0, n) : Math.max(0, n)));
   }
 
   /** Each answer's chance of landing on each color, for the question asked now (SCR-1830). */
@@ -144,9 +161,9 @@ export abstract class RunSocial extends RunState {
   }
 
   protected recordSocial(given: SocialAward): SocialAward {
-    // Social Butterfly: social capital never drops (SCR-1750).
+    // Social Butterfly: social capital never moves the wrong way (SCR-1750, SCR-2340).
     const award = this.hasPerk("projecting-voice")
-      ? { ...given, scores: withoutLosses(given.scores) }
+      ? { ...given, scores: onlyHelpful(given.scores, lowAxes(this.scenarioRules)) }
       : given;
     const before = this.social;
     this.social = addScores(this.social, award.scores);

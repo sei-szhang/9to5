@@ -1,3 +1,4 @@
+import { lowAxes } from "../objectives";
 import { type Unlocked } from "../access";
 import { type EpicDefinition, type SudokuPuzzle, type TaskDefinition } from "../types";
 import { deadlineMinute } from "../time";
@@ -245,8 +246,10 @@ export abstract class RunTasks extends RunObjects {
     const npcId = a.offer.npcId;
     const colors = capital && npcId !== undefined ? this.socialColors(npcId) : [];
     if (!capital || npcId === undefined || colors.length === 0) return;
+    // Each color moves the way the scenario asks for it (SCR-2340).
+    const down = lowAxes(this.scenarioRules);
     const scores = zeroScores();
-    for (const axis of colors) scores[axis] = capital;
+    for (const axis of colors) scores[axis] = down.has(axis) ? -capital : capital;
     const { day } = this.today();
     this.recordSocial({ npcId, day, minute: this.now, source: "task", scores });
   }

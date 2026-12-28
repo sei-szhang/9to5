@@ -74,6 +74,11 @@
             "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
             "description": "A fetch task (task bank) that ends with this person and pays Reputation or capital. They offer it again and again, while the run is short of a day's Reputation or social capital goal that it raises: the sure, slower way to such a goal. Give one to people in any world whose objectives ask for Reputation or social capital."
           },
+          "favorLow": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "description": "Their favor in a scenario that asks one of their colors to be low (social-low): a fetch task like favor, told so that the errand fits. It replaces favor there; without it favor is offered and works the same."
+          },
           "days": {
             "type": "array",
             "items": {

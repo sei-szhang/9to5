@@ -16,6 +16,7 @@
    ],
    "ambientPoolId": "larkin-ambient",
    "favor": "favor-larkin",
+   "favorLow": "favor-low-larkin",
    "greets": true,
    "days": [
     {
@@ -370,6 +371,7 @@
    ],
    "ambientPoolId": "pascal-ambient",
    "favor": "favor-pascal",
+   "favorLow": "favor-low-pascal",
    "greets": true,
    "days": [
     {

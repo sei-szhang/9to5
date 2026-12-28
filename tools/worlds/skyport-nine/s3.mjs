@@ -15,15 +15,13 @@ import {
   epic,
   f,
   g,
+  low,
   meet,
   pp,
   q,
   rep,
-  social,
   t,
 } from "./shared.mjs";
-
-const RV = ["rules", "vibe"];
 
 export const S3 = {
   id: "mayors-flight",
@@ -249,7 +247,7 @@ export const S3 = {
     },
     {
       teaser: "The lounge is on the move.",
-      goals: [pp(38), rep(37), ...social(RV, [4, 5])],
+      goals: [pp(38), rep(37)],
       bonus: 52,
       meeting: meet(
         "protocol",
@@ -347,7 +345,7 @@ export const S3 = {
     },
     {
       teaser: "Somebody may be talking.",
-      goals: [pp(38), rep(42), ...social(RV, [4, 7])],
+      goals: [pp(38), rep(42), low("vibe", 7)],
       bonus: 52,
       meeting: meet(
         "press-line",
@@ -470,7 +468,7 @@ export const S3 = {
     },
     {
       teaser: "Wheels up, if all goes well.",
-      goals: [pp(34), rep(49), ...social(RV, [7, 10])],
+      goals: [pp(34), rep(49), low("vibe", 10)],
       bonus: 48,
       meeting: meet(
         "change-plan",
@@ -578,7 +576,7 @@ export const S3 = {
       ],
     },
     {
-      goals: [pp(38), rep(55), ...social(RV, [7, 11]), { kind: "task", taskId: "m-announce" }],
+      goals: [pp(38), rep(55), low("vibe", 11), { kind: "task", taskId: "m-announce" }],
       bonus: 52,
       meeting: meet(
         "wheels-up",

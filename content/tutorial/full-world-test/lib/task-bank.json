@@ -580,6 +580,25 @@
         "reputation": 5,
         "capital": 6
       }
+    },
+    {
+      "id": "favor-low-devon",
+      "title": "Lose Devon's Parcel",
+      "description": "Bring the parcel late and shrug about it.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "notebook-source",
+        "recipientKey": "delivery-contact",
+        "itemLabel": "Parcel"
+      },
+      "reward": {
+        "ep": 0,
+        "ppMin": 0,
+        "ppMax": 0,
+        "reputation": 5,
+        "capital": 6
+      }
     }
   ]
 }

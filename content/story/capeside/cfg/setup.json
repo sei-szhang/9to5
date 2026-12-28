@@ -182,6 +182,7 @@
    ],
    "ambientPoolId": "fizz-ambient",
    "favor": "favor-fizz",
+   "favorLow": "favor-low-fizz",
    "greets": true,
    "days": [
     {
@@ -560,6 +561,7 @@
    ],
    "ambientPoolId": "nan-ambient",
    "favor": "favor-nan",
+   "favorLow": "favor-low-nan",
    "greets": true,
    "days": [
     {

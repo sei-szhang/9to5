@@ -88,6 +88,10 @@ export function goalText(g: Goal, names: GoalNames): string {
       return g.min === 1 ? "Win a game at an object" : `Win ${String(g.min)} games at objects`;
     case "social":
       return `End the day with ${SOCIAL_AXIS_INFO[g.axis].label} ${String(g.min)} or more`;
+    case "social-low": {
+      const { label, low } = SOCIAL_AXIS_INFO[g.axis];
+      return `End the day with ${label} ${String(g.max)} or lower (${low})`;
+    }
   }
 }
 
@@ -130,6 +134,25 @@ function challengeProblems(files: WorldFiles, rules: ScenarioRules): string[] {
   return out;
 }
 
+/**
+ * The social capital colors a scenario asks to be low (SCR-2340). A color is asked for one way
+ * in a scenario; on these, favors, hints and Social Butterfly work downwards.
+ */
+export function lowAxes(rules: ScenarioRules): ReadonlySet<SocialAxis> {
+  const goals = (rules.objectives ?? []).flatMap((d) => [...d.goals, ...d.bonus]);
+  return new Set(goals.flatMap((g) => (g.kind === "social-low" ? [g.axis] : [])));
+}
+
+/** A problem for each color a scenario asks both to be high and to be low. */
+function bothWays(rules: ScenarioRules): string[] {
+  const low = lowAxes(rules);
+  const goals = (rules.objectives ?? []).flatMap((d) => [...d.goals, ...d.bonus]);
+  const both = goals.flatMap((g) => (g.kind === "social" && low.has(g.axis) ? [g.axis] : []));
+  return [...new Set(both)].map(
+    (a) => `objectives: ${SOCIAL_AXIS_INFO[a].label} is asked both high and low; pick one.`,
+  );
+}
+
 /** Problems of one scenario's starting values and objectives against its files. */
 export function checkObjectives(
   files: WorldFiles,
@@ -149,6 +172,7 @@ export function checkObjectives(
   if (rules.start?.reputation !== undefined) reputation("start", rules.start.reputation);
   if (rules.minReputation !== undefined) reputation("minReputation", rules.minReputation);
   challengeProblems(files, rules).forEach(add);
+  bothWays(rules).forEach(add);
   lateDays(files, rules).forEach((d) => {
     add(`objectives ${d}: the world ends before that day.`);
   });
@@ -173,13 +197,16 @@ export function objectiveDay(rules: ScenarioRules, day: number): ObjectiveDay | 
   return rules.objectives?.find((d) => d.day === WEEK[day]);
 }
 
-/** The most a day's goals ask of Reputation and each social capital. */
+/** The furthest a day's goals ask Reputation and each social capital to go. */
 export interface StandingTargets {
   readonly reputation: number | undefined;
   readonly social: Readonly<Partial<Record<SocialAxis, number>>>;
 }
 
-/** The highest Reputation and social capital any goal asks for on 0-based weekday `from` or later. */
+/**
+ * The highest Reputation any goal asks for on 0-based weekday `from` or later, and for each color
+ * the value furthest along its way: the highest, or the lowest of a low goal.
+ */
 export function standingTargets(rules: ScenarioRules, from: number): StandingTargets {
   let reputation: number | undefined;
   const social: Partial<Record<SocialAxis, number>> = {};
@@ -188,6 +215,7 @@ export function standingTargets(rules: ScenarioRules, from: number): StandingTar
     for (const g of d.goals) {
       if (g.kind === "reputation") reputation = Math.max(reputation ?? g.min, g.min);
       if (g.kind === "social") social[g.axis] = Math.max(social[g.axis] ?? g.min, g.min);
+      if (g.kind === "social-low") social[g.axis] = Math.min(social[g.axis] ?? g.max, g.max);
     }
   }
   return { reputation, social };
@@ -322,6 +350,19 @@ function goalStatus(g: Goal, state: ObjectiveState, day: number, carried: number
         atMost: false,
         standing: true,
       });
+    }
+    case "social-low": {
+      const value = state.social[g.axis];
+      const meter: Meter = {
+        label: SOCIAL_AXIS_INFO[g.axis].label,
+        value,
+        target: g.max,
+        min: SOCIAL_MIN,
+        max: SOCIAL_MAX,
+        atMost: true,
+        standing: true,
+      };
+      return { ...number(value, meter), met: value <= g.max };
     }
     case "task": {
       const met = state.finished.has(g.taskId);

@@ -7,7 +7,7 @@
  */
 import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { errandPickup, favorTask } from "./favor-rules.mjs";
-import { FAVORS } from "./favors.mjs";
+import { FAVORS, FAVORS_LOW } from "./favors.mjs";
 import { between, polyOf, wallsOf } from "./geometry.mjs";
 import { glb } from "./glb.mjs";
 
@@ -532,21 +532,27 @@ export function buildWorld(name, world) {
     const [, , room] = world.placements.find(([id]) => id === key);
     return { key, ...middle(room), locked: locked(room) };
   });
-  const colored = (p) => {
+  const colorsOf = (p) => {
     const type = world.personalities.find((t) => t.id === p.type);
-    return type.capital !== undefined || (type.capitals?.length ?? 0) > 0;
+    return type.capital !== undefined ? [type.capital] : (type.capitals ?? []);
   };
+  // Who stands for a color some scenario asks to be low has a second favor, for that (SCR-2340).
+  const lows = new Set(
+    scenarios
+      .flatMap((s) => s.days.flatMap((d) => d.goals))
+      .filter((g) => g.kind === "social-low")
+      .map((g) => g.axis),
+  );
+  const low = new Set(people.filter((p) => colorsOf(p).some((a) => lows.has(a))).map((p) => p.id));
   for (const p of people) {
     const favor = FAVORS[name]?.[p.id];
     if (!favor) throw new Error(`no favor for ${p.id}`);
-    tasks.push(
-      favorTask(
-        p.id,
-        favor,
-        errandPickup(middle(p.room), lying, world.favorFloorMeters),
-        colored(p),
-      ),
-    );
+    const pickup = errandPickup(middle(p.room), lying, world.favorFloorMeters);
+    tasks.push(favorTask(p.id, favor, pickup, colorsOf(p).length > 0));
+    if (!low.has(p.id)) continue;
+    const other = FAVORS_LOW[name]?.[p.id];
+    if (!other) throw new Error(`no low favor for ${p.id}`);
+    tasks.push(favorTask(p.id, other, pickup, true, true));
   }
 
   write("lib/task-bank.json", { ...head("task-bank", "Tasks"), epics, tasks });
@@ -617,6 +623,7 @@ export function buildWorld(name, world) {
       at: place(world, p.room, p.at),
       ambientPoolId: `${p.id}-ambient`,
       favor: `favor-${p.id}`,
+      ...(low.has(p.id) ? { favorLow: `favor-low-${p.id}` } : {}),
       greets: true,
       ...(p.wander ? { wander: true } : {}),
       days: npcDays.get(p.id),

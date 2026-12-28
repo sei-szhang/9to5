@@ -394,22 +394,18 @@ export const world = {
   tint: "#d9c49a",
   // Both sides keep score: the bonus is winning over each of the week's two social scales.
   bonus: (s, d, n) => {
-    const axes = [
-      ...new Set(
-        s.days
-          .flatMap((x) => x.goals)
-          .filter((g) => g.kind === "social")
-          .map((g) => g.axis),
-      ),
-    ];
+    const social = s.days
+      .flatMap((x) => x.goals)
+      .filter((g) => g.kind === "social" || g.kind === "social-low");
+    const ways = [...new Map(social.map((g) => [g.axis, g.kind]))];
     // Not on Monday: some players' characters start ahead on one scale.
     if (n === 0) return [];
-    return axes.map((axis) => ({
-      kind: "social",
-      axis,
-      min: (s.start.social?.[axis] ?? 0) + 4 * (n + 1),
-      ep: 1,
-    }));
+    return ways.map(([axis, kind]) => {
+      const at = s.start.social?.[axis] ?? 0;
+      return kind === "social"
+        ? { kind, axis, min: at + 4 * (n + 1), ep: 1 }
+        : { kind, axis, max: at - 4 * (n + 1), ep: 1 };
+    });
   },
 
   meta: {

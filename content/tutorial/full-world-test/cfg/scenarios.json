@@ -25,6 +25,21 @@
             {
               "kind": "task",
               "taskId": "meet-devon"
+            },
+            {
+              "kind": "social-low",
+              "axis": "skill",
+              "max": 90
+            },
+            {
+              "kind": "social-low",
+              "axis": "power",
+              "max": 90
+            },
+            {
+              "kind": "social-low",
+              "axis": "rules",
+              "max": 90
             }
           ],
           "pick": 1,
@@ -34,6 +49,24 @@
               "kind": "pp",
               "min": 10,
               "ep": 2
+            },
+            {
+              "kind": "social-low",
+              "axis": "skill",
+              "max": -90,
+              "ep": 1
+            },
+            {
+              "kind": "social-low",
+              "axis": "power",
+              "max": -90,
+              "ep": 1
+            },
+            {
+              "kind": "social-low",
+              "axis": "rules",
+              "max": -90,
+              "ep": 1
             }
           ],
           "checkIn": {
@@ -159,13 +192,26 @@
             {
               "kind": "pp",
               "min": 8
+            },
+            {
+              "kind": "social-low",
+              "axis": "vibe",
+              "max": 90
             }
           ],
           "goHome": {
             "tasks": [
               "sudoku-random"
             ]
-          }
+          },
+          "bonus": [
+            {
+              "kind": "social-low",
+              "axis": "vibe",
+              "max": -90,
+              "ep": 1
+            }
+          ]
         },
         {
           "day": "wed",

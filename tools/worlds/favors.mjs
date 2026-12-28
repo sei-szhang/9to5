@@ -208,3 +208,61 @@ export const FAVORS = {
     vesper: ["Vesper's Gate Stamp", "Gate stamp", "No stamp, no boarding. Fetch it for Vesper."],
   },
 };
+
+// The second favor of those who stand for a color a scenario asks to be low (SCR-2340): the same
+// errand, done in a way that costs that color.
+export const FAVORS_LOW = {
+  capeside: {
+    fizz: [
+      "Fetch the Wrong Coil",
+      "Wrong coil",
+      "Play the new hand: bring Dr. Fizz the coil nobody would pick, and ask what it is for.",
+    ],
+    nan: [
+      "Lose Count for Nan",
+      "Uncounted receipts",
+      "Carry Nan's receipts over unsorted and admit you have no idea what they add up to.",
+    ],
+  },
+  "two-names": {
+    larkin: [
+      "Fetch Larkin's Coffee",
+      "Cup of coffee",
+      "No ideas of your own today. Larkin talks, you fetch the coffee.",
+    ],
+    pascal: [
+      "Carry Pascal's Bag",
+      "Pascal's bag",
+      "Pascal leads and you follow. Pick up the bag and bring it along.",
+    ],
+  },
+  "skyport-nine": {
+    lumi: [
+      "Drop Off and Walk Away",
+      "Unsigned note",
+      "Leave the note with Lumi. No hello, no chat, nothing to overhear.",
+    ],
+    bo: [
+      "Return Bo's Nickname Badge",
+      "Nickname badge",
+      "Hand back the badge Bo made you, and say you would rather not.",
+    ],
+  },
+  "harbor-gazette": {
+    ida: [
+      "Slip Ida the Spiked Story",
+      "Spiked story",
+      "It was marked not to run. Ida should see it anyway.",
+    ],
+    mina: [
+      "Borrow the Sealed File",
+      "Sealed file",
+      "Mina needs the file, and the sign-out sheet can wait.",
+    ],
+    joe: [
+      "Sneak Joe the Unpassed Plate",
+      "Unpassed plate",
+      "Nobody has signed it off. Joe will set it if it reaches him.",
+    ],
+  },
+};

@@ -50,6 +50,7 @@ export abstract class SessionLoop extends SessionMap {
         range: c.range,
       });
     }
+    this.lightHour();
     this.renderer.update({
       entities: snaps.current.map((c) => {
         const p = snaps.previous.find((x) => x.id === c.id) ?? c;
@@ -67,6 +68,12 @@ export abstract class SessionLoop extends SessionMap {
     this.drawMinimap();
     this.countFps(now);
     this.maybeHud(now, near, night);
+  }
+
+  /** The world is lit for the time on the clock (SCR-2290). */
+  private lightHour(): void {
+    const still = this.options.daylight === false;
+    this.renderer.setTimeOfDay(still ? undefined : this.clock()?.minute);
   }
 
   /** True when the player at `p` (current floor) can use the computer station. */

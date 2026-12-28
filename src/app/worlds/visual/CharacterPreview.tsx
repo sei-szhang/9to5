@@ -90,6 +90,7 @@ function makeStage(el: HTMLElement, renderer: THREE.WebGLRenderer): Stage {
       el.removeEventListener("pointercancel", up);
       drop();
       renderer.dispose();
+      renderer.forceContextLoss();
       renderer.domElement.remove();
     },
   };

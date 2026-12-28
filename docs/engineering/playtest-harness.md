@@ -68,6 +68,16 @@ The last part (`tools/smoke-mobile.mjs`) repeats the Play HUD, Task board, Calen
 iPhone 13 and a Pixel 7 profile and fails when a panel leaves the screen or HUD blocks overlap. Add a new panel's selector to `PANELS` there.
 `tools/smoke-speed.mjs` then checks that the game speed setting changes how fast the clock runs.
 
+## Load test (`tools/load-test.mjs`, `npm run load-test`)
+
+After `npm run build`, it plays every story and challenge world twice in one page at High, then
+measures each start floor with its doors shut and with every door open, from above and in first
+person (frames a second, draw calls, triangles). It fails on a load that does not finish, a page
+error or unhandled rejection, a graphics context left after Exit, or a heap that keeps growing. It
+takes several minutes, so CI does not run it: run it after work on rendering, loading or sound.
+`npm run load-test -- culinary-1,two-names 3` picks worlds and rounds. Without a GPU the frame rates
+only compare runs on one machine.
+
 ## Timeouts
 
 The unit project (which includes `test/e2e/`) uses a 60 s test and hook timeout (`vitest.config.ts`, #112, D-630). A CI shard runs with coverage on a shared runner, several times slower than a laptop, and 5 s, 20 s and 30 s each flaked there. Test files do not set their own timeouts: a generous limit costs no time unless a test hangs.

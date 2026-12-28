@@ -15,6 +15,7 @@ export class GameSession extends SessionLoop {
       this.frame(now);
       this.frameCap.drawn(now, this.renderer.stats().frameMs);
       this.perf.drawn(now, this.perfKey);
+      this.watchSpeed(now);
     };
     this.frameHandle = requestAnimationFrame(frame);
     this.exposeE2E();
@@ -28,6 +29,18 @@ export class GameSession extends SessionLoop {
     if (!navigator.webdriver) return;
     const canvas = this.options.canvas;
     (globalThis as Record<string, unknown>).__nineToFiveE2E = {
+      /** Draw calls, triangles and frame time of the last frame. */
+      renderStats: () => this.renderer.stats(),
+      /**
+       * Draws every door of the floor open and every room's contents, the heaviest the floor can
+       * be, until the doors next change (the load test).
+       */
+      openAllDoors: (): number => {
+        const ids = this.sim.model.geometry.doors.map((d) => d.door.id);
+        this.renderer.setOpenDoors(new Set(ids));
+        this.renderer.setHiddenRooms(new Set());
+        return ids.length;
+      },
       /** How many windows the floor on screen draws (SCR-180). */
       windowCount: (): number => this.renderer.windowCount(),
       /** NPCs whose overhead label is shown (SCR-630). */
@@ -143,7 +156,22 @@ export class GameSession extends SessionLoop {
     this.rotationSpeed = g.cameraRotationSpeed;
     this.debug = g.perfStats;
     this.perfKey = `${g.style}/${g.quality}`;
+    this.quality = g.quality;
     this.frameCap.set(g.fpsCap);
+  }
+
+  /** Compiles what the first frame draws, before the loading screen goes. */
+  ready(): Promise<void> {
+    return this.renderer.ready();
+  }
+
+  /** Low is the least there is, so only higher qualities are worth a notice. */
+  private watchSpeed(now: number): void {
+    const fps = this.slow.drawn(now);
+    if (fps === undefined || this.quality === "low") return;
+    // Automated browsers draw in software and are always slow: their tests ask for the notice.
+    if (navigator.webdriver && !(globalThis as Record<string, unknown>).__nineToFiveSlow) return;
+    this.options.onSlow?.(fps);
   }
 
   /** Stops the loop and frees GPU resources. */

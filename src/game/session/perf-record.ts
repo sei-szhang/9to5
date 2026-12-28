@@ -64,6 +64,52 @@ export function mergePerf(a: PerfRecord, b: PerfRecord): PerfRecord {
   return out;
 }
 
+/** Under this many frames a second the game feels slow (SCR-2323). */
+export const SLOW_FPS = 24;
+/** Time after a run starts before frames count: the office is still settling in. */
+const SETTLE_MS = 8_000;
+/** How long the frames must stay slow. */
+const SLOW_WINDOW_MS = 10_000;
+/** The least time between two notices, across runs of one visit. */
+export const SLOW_AGAIN_MS = 10 * 60_000;
+/** A longer gap is a hidden tab or a load. Wider than GAP_MS, so a crawl of 3 fps still counts. */
+const STALL_MS = 1_000;
+
+/** When the player was last told, shared by every run until the page closes. */
+export interface SlowMemory {
+  toldAt: number | undefined;
+}
+
+const visit: SlowMemory = { toldAt: undefined };
+
+/** Watches the frame rate and says, rarely, that it has stayed slow. */
+export class SlowWatch {
+  private first: number | undefined;
+  private last: number | undefined;
+  private frames = 0;
+  private ms = 0;
+
+  constructor(private readonly memory: SlowMemory = visit) {}
+
+  /** Notes a frame drawn at `now` (ms). The frame rate, when it is time to tell the player. */
+  drawn(now: number): number | undefined {
+    const gap = this.last === undefined ? 0 : now - this.last;
+    this.last = now;
+    this.first ??= now;
+    if (gap <= 0 || gap > STALL_MS || now - this.first < SETTLE_MS) return undefined;
+    this.frames += 1;
+    this.ms += gap;
+    if (this.ms < SLOW_WINDOW_MS) return undefined;
+    const fps = (this.frames * 1000) / this.ms;
+    this.frames = 0;
+    this.ms = 0;
+    const told = this.memory.toldAt;
+    if (fps >= SLOW_FPS || (told !== undefined && now - told < SLOW_AGAIN_MS)) return undefined;
+    this.memory.toldAt = now;
+    return fps;
+  }
+}
+
 /** Counts drawn frames and hands the tallies over now and then. */
 export class PerfTracker {
   private last: number | undefined;

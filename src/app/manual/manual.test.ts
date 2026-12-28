@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { HELP_PAGES } from "../../game/help-pages";
-import { CHAPTERS } from "./chapters";
+import { CHAPTERS, chaptersFor } from "./chapters";
 
 const source = readFileSync("docs/manual/user-manual.md", "utf8");
 /** The diagrams are shared with the page for world makers, which the app does not show. */
@@ -40,7 +40,7 @@ describe("the user manual", () => {
   });
 
   it("finds shared text by search", () => {
-    const found = CHAPTERS.filter((c) => c.search.includes("joystick"));
+    const found = chaptersFor("touch").filter((c) => c.search.includes("joystick"));
     expect(found.map((c) => c.id)).toContain("moving-and-looking");
   });
 });

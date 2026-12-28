@@ -1,16 +1,6 @@
 import type { JSX } from "preact";
+import { controlsKind, type ControlsKind } from "./device-text";
 import { useStartPopupKeys } from "./start-popup";
-
-/** The pointer the controls are shown for. */
-export type ControlsKind = "mouse" | "touch";
-
-/** Phones and tablets: the main pointer is a finger. */
-export const controlsKind = (): ControlsKind =>
-  typeof window !== "undefined" &&
-  typeof window.matchMedia === "function" &&
-  window.matchMedia("(pointer: coarse)").matches
-    ? "touch"
-    : "mouse";
 
 type Icon = "keys" | "click" | "turn" | "zoom" | "tap" | "drag" | "pinch";
 

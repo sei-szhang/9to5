@@ -1,7 +1,7 @@
 import { fillStation, GENERAL_WORDS } from "../../workweek";
 import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useState } from "preact/hooks";
-import { CONTROLS, HELP_DIAGRAMS, HELP_PAGES, Points } from "../../game";
+import { CONTROLS, controlsKind, HELP_DIAGRAMS, helpPages, Points } from "../../game";
 import { ZoomImage } from "../../ui";
 import { hrefFor } from "../router";
 import { CHAPTERS, type Chapter } from "./chapters";
@@ -28,7 +28,7 @@ function figure(src: string | undefined, alt: string): JSX.Element {
 
 /** A Help! page of the game, shown inside a chapter. */
 function helpPage(id: string): ComponentChildren {
-  const page = HELP_PAGES.find((p) => p.id === id);
+  const page = helpPages(controlsKind()).find((p) => p.id === id);
   if (!page) return null;
   const diagram = HELP_DIAGRAMS[page.diagram];
   const fill = (text: string): string => fillStation(text, GENERAL_WORDS);
@@ -46,19 +46,19 @@ function helpPage(id: string): ComponentChildren {
   );
 }
 
-/** The game's list of controls, the same one as Settings → Controls. */
+/** This device's list of controls, the same one as Settings → Controls. */
 function controlsTable(): JSX.Element {
   return (
     <div class="md-table">
       <table class="scn-table">
         <thead>
           <tr>
-            <th>Keys or action</th>
+            <th>{controlsKind() === "touch" ? "Action" : "Keys or mouse"}</th>
             <th>What it does</th>
           </tr>
         </thead>
         <tbody>
-          {CONTROLS.map(([keys, what]) => (
+          {CONTROLS[controlsKind()].map(([keys, what]) => (
             <tr key={keys}>
               <td>{keys}</td>
               <td>{fillStation(what, GENERAL_WORDS)}</td>

@@ -1,3 +1,5 @@
+import { forDevice, type ControlsKind } from "./device-text";
+
 /** The picture each Help! page shows: a diagram or an in-game screenshot (see HelpApp). */
 export type HelpDiagram =
   "flow" | "screen" | "marks" | "tasks" | "talk" | "points" | "calendar" | "access" | "explore";
@@ -54,10 +56,11 @@ export const HELP_PAGES: readonly HelpPage[] = [
     title: "Controls",
     lead: "Click or tap the floor to walk, and a person or thing to use it.",
     points: [
-      "Mouse: right-drag turns the camera, and the wheel zooms.",
-      "Touchscreen: drag to turn, and pinch with two fingers to zoom.",
-      "Keyboard: WASD or arrows move, F uses, and Esc opens the Menu.",
-      "Eye button: first person. On a touchscreen, a joystick moves you.",
+      "<!--pc-->Right-drag turns the camera, and the wheel zooms.<!--/pc-->",
+      "<!--pc-->WASD or arrows move, F uses, and Esc opens the Menu.<!--/pc-->",
+      "<!--pc-->Eye button: first person.<!--/pc-->",
+      "<!--phone-->Drag to turn the camera, and pinch with two fingers to zoom.<!--/phone-->",
+      "<!--phone-->Eye button: first person, where a joystick moves you.<!--/phone-->",
       "Overhead: ! new, ⚑ a task goal, i to read, {mark} your {station}.",
     ],
     diagram: "marks",
@@ -67,7 +70,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
     title: "{tasks}",
     lead: "Quizzes, minigames, and errands, each with a deadline.",
     points: [
-      "A red ! on the Menu: a task waits in {tasks} (key T).",
+      "A red ! on the Menu: a task waits in {tasks}<!--pc--> (key T)<!--/pc-->.",
       "Whoever gave you a task offers Start now.",
       "Stuck? Press the lightbulb for a hint. It is back in 4 hours.",
       "Auto play in {tasks} plays for the objectives. Nothing is recorded.",
@@ -78,7 +81,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
   {
     id: "talk",
     title: "People",
-    lead: "Click or tap a person to talk. To chat, use the Menu or Enter.",
+    lead: "Click or tap a person to talk. To chat, use the Menu<!--pc--> or Enter<!--/pc-->.",
     points: [
       "Work talk: each bar shows how likely you gain (+) or lose (−) Reputation.",
       "Questions are timed: no answer picks one at random. Abandon is the only way out.",
@@ -102,7 +105,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
   {
     id: "calendar",
     title: "{calendar} and meetings",
-    lead: "Open the Menu, then {calendar} (key C).",
+    lead: "Open the Menu, then {calendar}<!--pc--> (key C)<!--/pc-->.",
     points: [
       "Accept an invite ({inbox} or a person) to add a meeting. Meetings can overlap.",
       "Join by being in the room in the first 15 minutes. You can teleport to its door once.",
@@ -134,6 +137,15 @@ export const HELP_PAGES: readonly HelpPage[] = [
     diagram: "explore",
   },
 ];
+
+/** {@link HELP_PAGES} as a PC or a phone reads them: only its own controls. */
+export function helpPages(kind: ControlsKind): readonly HelpPage[] {
+  return HELP_PAGES.map((p) => ({
+    ...p,
+    lead: forDevice(p.lead, kind),
+    points: p.points.map((point) => forDevice(point, kind)).filter((point) => point !== ""),
+  }));
+}
 
 /** The page index after moving `delta` pages (Back is -1, Next is +1), kept within the list. */
 export function pageAfter(index: number, delta: number, count: number): number {

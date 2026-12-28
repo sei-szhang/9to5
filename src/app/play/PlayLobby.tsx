@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { DEFAULT_STYLE, styleInForce, type StoragePort, type StyleId } from "../../core";
 import { PortraitStyle, type Volumes } from "../../game";
 import { epCap, offeredPerks, type PerksConfig } from "../../workweek";
-import { Segmented, type ModalStore } from "../../ui";
+import { off, Segmented, type ModalStore } from "../../ui";
 import { hrefFor, playHref } from "../router";
 import { maxPpOf, worldCompletion } from "./completion";
 import { characterVoices } from "./hear-character";
@@ -22,6 +22,7 @@ import {
   folderById,
   packageOf,
   perkWaiting,
+  earnedEp,
   loadProgress,
   rowBadge,
   worldFilter,
@@ -100,8 +101,9 @@ export function PlayLobby({
   };
   useStorageNews(setNote, bump, { storage, modals });
   const cells = (row: WorldSummary): JSX.Element => (
-    <RowCells row={row} storage={storage} modals={modals} onPlay={chooseScenario} />
+    <RowCells row={row} storage={storage} modals={modals} />
   );
+  const play = (row: WorldSummary): JSX.Element => <PlayButton row={row} onPlay={chooseScenario} />;
   return (
     <div class="screen play-lobby world-list">
       <p class="scn-actions">
@@ -139,6 +141,7 @@ export function PlayLobby({
         <WorldTable
           rows={rows}
           lobby={cells}
+          play={play}
           detailed={lobbyDetail.value === "detailed"}
           found={new Map([...records].map(([id, p]) => [id, p.found]))}
           played={new Map([...records].map(([id, p]) => [id, totalPlayedMs(p)]))}
@@ -331,16 +334,36 @@ function perksPopup(props: {
   return { perks, cap, openPerks };
 }
 
+/** A row's Play button, beside its name; a world with scenarios asks which first. */
+function PlayButton(props: {
+  readonly row: WorldSummary;
+  readonly onPlay: (row: WorldSummary) => void;
+}): JSX.Element {
+  const { row } = props;
+  const play = (e: Event): void => {
+    if (row.scenarios.length === 0) return;
+    e.preventDefault();
+    props.onPlay(row);
+  };
+  return (
+    <td class="scn-table__play">
+      <span class="scn-play">
+        <a class="ui-button ui-button--go" href={playHref(row.id)} onClick={play}>
+          Play
+        </a>
+      </span>
+    </td>
+  );
+}
+
 /**
- * A row's Completion cell, EP cell (the bank), Perks cell and Play cell (Play button; a
- * world with scenarios asks which first) (round-3 15 and 23, SCR-320). Deleting
- * and editing belong to the World Inspector.
+ * A row's Completion cell, EP cell (the bank) and Perks cell (round-3 15 and 23, SCR-320).
+ * Deleting and editing belong to the World Inspector.
  */
 function RowCells(props: {
   readonly row: WorldSummary;
   readonly storage: StoragePort;
   readonly modals: ModalStore;
-  readonly onPlay: (row: WorldSummary) => void;
 }): JSX.Element {
   const { row, storage, modals } = props;
   const scenarios = row.scenarios;
@@ -355,16 +378,13 @@ function RowCells(props: {
       live = false;
     };
   }, [row.id, scenarios.length]);
-  const play = (e: Event): void => {
-    if (scenarios.length === 0) return;
-    e.preventDefault();
-    props.onPlay(row);
-  };
   const { perks, cap, openPerks } = perksPopup({ row, storage, modals, onSaved: setProgress });
   const done = worldCompletion(maxPpOf(row.id), progress);
   // Read as the Perks popup reads it: gone perks and old prices given back, the pool in its limit.
   const pool = settlePool(progress, perks);
   const waiting = cap !== undefined && perkWaiting(pool, offeredPerks(perks));
+  // Perks open once the world has paid any EP (human feedback).
+  const locked = earnedEp(pool) < 1 && "Earn some EP by playing!";
   // The saved pool is brought up to date as soon as it is seen, so no removed perk stays in it.
   useEffect(() => {
     if (pool !== progress)
@@ -386,6 +406,7 @@ function RowCells(props: {
             type="button"
             class="ui-button"
             aria-label={`Customize perks of ${row.name}`}
+            {...off(locked)}
             onClick={openPerks}
           >
             Customize
@@ -398,13 +419,6 @@ function RowCells(props: {
         ) : (
           "–"
         )}
-      </td>
-      <td class="scn-table__play" data-label="Play">
-        <span class="scn-play">
-          <a class="ui-button ui-button--go" href={playHref(row.id)} onClick={play}>
-            Play
-          </a>
-        </span>
       </td>
     </>
   );

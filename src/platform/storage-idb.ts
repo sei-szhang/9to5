@@ -94,6 +94,14 @@ export class IdbStorage implements StoragePort {
     await idbWrite(await this.db(), IDB_STORES.settings, (s) => s.put(checked, SETTINGS_KEY));
   }
 
+  /** Empties every object store, so a store added later is emptied too. */
+  async clear(): Promise<void> {
+    const db = await this.db();
+    for (const store of Array.from(db.objectStoreNames)) {
+      await idbWrite(db, store, (s) => s.clear());
+    }
+  }
+
   /** Opens the database, creating any store added since the stored version (M1 had settings only). */
   private db(): Promise<IDBDatabase> {
     this.dbPromise ??= openDatabase(APP_CONFIG.dbName, APP_CONFIG.dbVersion, (db, oldVersion) => {

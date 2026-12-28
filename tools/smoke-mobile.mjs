@@ -169,10 +169,17 @@ export async function smokeMobile(browser, url, out, errors, timeout) {
     try {
       await page.goto(`${url}#/play`);
       await page.getByRole("button", { name: "Tutorial", exact: true }).click({ timeout });
+      // Customize waits for the world's first EP, and says so (SCR-2442).
+      const customize = page.getByRole("button", { name: "Customize perks of Tutorial: Perks" });
+      await customize.tap({ timeout, force: true }); // Playwright waits on aria-disabled
+      await page.getByText("Earn some EP by playing!").waitFor({ timeout });
+      await seedEp(page, "preset/tutorial-perks", 1);
+      await page.reload();
+      await page.getByRole("button", { name: "Tutorial", exact: true }).click({ timeout });
       // A tap on a perk pops its text up on screen; a tap elsewhere closes it (SCR-1660).
-      await page
-        .getByRole("button", { name: "Customize perks of Tutorial: Perks" })
-        .tap({ timeout });
+      await page.locator('[aria-label="Customize perks of Tutorial: Perks"]:not([data-why])').tap({
+        timeout,
+      });
       await page.locator(".perk__app").first().tap({ timeout });
       const tip = page.getByTestId("perk-info");
       await tip.waitFor({ timeout });
@@ -278,4 +285,25 @@ export async function smokeMobile(browser, url, out, errors, timeout) {
     }
     await context.close();
   }
+}
+
+/** Puts banked EP in the world's progress, as an earlier run would have left it. */
+function seedEp(page, world, ep) {
+  return page.evaluate(
+    ([key, text]) =>
+      new Promise((resolve, reject) => {
+        const open = globalThis.indexedDB.open("nine-to-five");
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const tx = open.result.transaction("images", "readwrite");
+          tx.objectStore("images").put(new Blob([text], { type: "application/json" }), key);
+          tx.oncomplete = () => {
+            open.result.close();
+            resolve();
+          };
+          tx.onerror = () => reject(tx.error);
+        };
+      }),
+    [`progress:${world}`, JSON.stringify({ version: 1, ep, best: {} })],
+  );
 }

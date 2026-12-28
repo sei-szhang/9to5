@@ -19,7 +19,13 @@ The Manual: `manual/user-manual.md` by chapter with
 contents, search, previous/next; comments such as `<!-- help:tasks -->` and `<!-- controls -->`
 pull in the in-game Help! pages and the controls table so text is written once. It is a short
 player's guide in the style of a video game manual: what a player needs in order to play, with no
-list of worlds or other content. `manual/world-making.md` holds the pages for world makers and is
+list of worlds or other content.
+
+**Controls are written for the player's own device only** (SCR-2440), in the first-play picture,
+Help!, the Manual and Settings → Controls: a phone or tablet (the main pointer is a finger) reads of
+taps, pinches and the joystick, a PC of the mouse and keys. In the Manual's source
+`<!--pc-->…<!--/pc-->` and `<!--phone-->…<!--/phone-->` mark what only one reads, and "click or tap"
+becomes the fitting word. `manual/world-making.md` holds the pages for world makers and is
 not shown in the app. Diagrams are Mermaid sources committed as SVG.
 
 Every screen but a run plays the built-in tracks, with a small player at the bottom center: previous, play or
@@ -31,13 +37,15 @@ shorter one, a phone or a touch screen the player sits in the page.
 
 Buttons at the foot of any dialog stay in view while the rest scrolls. Edits are a draft until **Save settings**; **Discard changes** and a confirmed **Restore defaults**
 (open tab). The running game shows the draft's display settings at once; closing the dialog without
-saving goes back to the saved ones. Tabs, in order: **Saves** and **Controls** (in a run; Controls shows the first-play controls picture for mouse and touchscreen above the list of keys),
+saving goes back to the saved ones. Tabs, in order: **Saves** and **Controls** (in a run; Controls shows the device's first-play controls picture above its list of controls),
 **Display** (quality with a line describing each preset, style **Default**, which is each world's own, or one of eight, low walls, camera turn speed,
 frame rate limit Off, 60, 30 or Auto, performance stats), **UI** (in a run only: the master UI scale and one per area of the screen), **Audio** (mute and volumes), **LLM API** (endpoint, key masked, model dropdown from
 **Get models** or typed, timeout, enable, Test connection), **Game** (game speed slider with
 five steps from Very slow to Very fast, default Normal, and **Vibrate on rewards** where the device can), **Log** (in a run; level filter, Copy, Export) and
 **Data** (main menu only; stored categories with per-kind and full reset, each a hold button, doc
-09). The first tab opens. The in-run dialog (G) shows the world's name under its title (the full map
+09. **Reset everything** empties all that the browser keeps for the game, whatever its name, forgets
+the folder grant and loads the game again from the welcome screen, as on a first run: the controls
+picture shows again and every world is New; SCR-2441). The first tab opens. The in-run dialog (G) shows the world's name under its title (the full map
 shows the building's, and has a legend of its symbols under it) and keeps its top in one
 place while the tabs change its height.
 
@@ -59,9 +67,9 @@ made in (Lifelike when it names none), before any New or Updated mark. **Played*
 as `5h39m` (`39m` under an hour, "–" before any). It counts while a run is on screen, menus and
 pauses included, and not while the tab is hidden.
 
-The table is **Simple** (world, Played, Collectibles, Completion, EP, Perks, Play) or **Detailed** (source,
-storage, floors, days and the world's parts as well); it opens Simple. **Play** is the last column,
-its heading and buttons left-aligned, and it, **Random play** (at the far right above the table) and **Start as** are green.
+The table is **Simple** (Play, world, Played, Collectibles, Completion, EP, Perks) or **Detailed** (source,
+storage, floors, days and the world's parts as well); it opens Simple. **Play** is the first column,
+beside the world's name and description (on a phone too), and it, **Random play** (at the far right above the table) and **Start as** are green.
 Each picker has a Random choice; Random play opens with both on Random. The button reads **Start as
 <character>**. The **Completion** column is the world's share of its max PP
 ([05 §2](05-gameplay.md)) as a bold percent. In the start popup, a played scenario shows its best
@@ -72,7 +80,8 @@ the character and the perks, leaving out what an older save lacks. **EP** has it
 while the page is open, so moving between the two, or back from a world, keeps it. **Perks** has a **Customize**
 button for a world with perks (else "–"), with a red **!** after its text while the banked EP can
 enable a perk there and then (earlier tiers included) and a tier has no perk equipped. It opens the
-perk screen. The top line reads
+perk screen. Until the world has earned any EP (unspent or spent on perks), **Customize** is grayed
+and a press says "Earn some EP by playing!" (SCR-2442). The top line reads
 **EP: N / M** (unspent, and the price of every offered perk), with **+ All** (only when the unspent
 EP covers every disabled perk), **- All** (disable every perk) and **?** (a help page on how
 perks work, short enough not to scroll). The tree has tiers as columns, headed by the tier's price,

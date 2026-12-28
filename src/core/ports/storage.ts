@@ -16,6 +16,8 @@ export interface StoragePort {
   deleteImage(hash: string): Promise<void>;
   getSettings(): Promise<Settings>;
   saveSettings(settings: Settings): Promise<void>;
+  /** Removes everything: every record of every kind, settings included. */
+  clear(): Promise<void>;
 }
 
 /** Expected storage failure (missing or invalid record). */

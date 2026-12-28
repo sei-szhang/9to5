@@ -4,8 +4,13 @@
 
 /** How long each clock reading lasts, in milliseconds. */
 const SAMPLE_MS = 4000;
-/** Very fast is 1.4 times Normal; the margin covers slow, uneven frames. */
+/** Very fast is 1.4 times Normal; the margin covers the clock's whole seconds and late redraws. */
 const MIN_RATIO = 1.2;
+/**
+ * The most real time the game counts for one frame at Normal speed or faster: its step limit
+ * (`maxStepsPerFrame / tickHz` in src/sim/config.ts).
+ */
+const MAX_FRAME_S = 5 / 30;
 
 async function pickSpeed(settings, step) {
   await settings.getByRole("tab", { name: "Game" }).click();
@@ -23,22 +28,38 @@ async function setSpeed(page, step) {
   await settings.waitFor({ state: "detached" });
 }
 
-/** Game seconds the clock advances per real second. */
+/**
+ * Game seconds the clock advances per second the game counts. A slow machine draws few frames and
+ * the game counts only part of each long one, so real seconds would measure the machine.
+ */
 async function clockRate(page) {
   // The clock comes with the first frame.
   await page.locator(".play__clock-time").waitFor();
-  return page.evaluate(async (ms) => {
-    const read = () => {
-      const text = globalThis.document.querySelector(".play__clock-time").textContent;
-      const [, h, m, s, half] = /(\d+):(\d+):(\d+) (AM|PM)/.exec(text);
-      const hour = (Number(h) % 12) + (half === "PM" ? 12 : 0);
-      return { game: hour * 3600 + Number(m) * 60 + Number(s), real: performance.now() };
-    };
-    const from = read();
-    await new Promise((done) => setTimeout(done, ms));
-    const to = read();
-    return (to.game - from.game) / ((to.real - from.real) / 1000);
-  }, SAMPLE_MS);
+  return page.evaluate(
+    ([ms, maxFrameS]) => {
+      const read = () => {
+        const text = globalThis.document.querySelector(".play__clock-time").textContent;
+        const [, h, m, s, half] = /(\d+):(\d+):(\d+) (AM|PM)/.exec(text);
+        const hour = (Number(h) % 12) + (half === "PM" ? 12 : 0);
+        return hour * 3600 + Number(m) * 60 + Number(s);
+      };
+      return new Promise((done) => {
+        let start, last, from;
+        let counted = 0;
+        const frame = (now) => {
+          if (start === undefined) {
+            start = now;
+            from = read();
+          } else counted += Math.min((now - last) / 1000, maxFrameS);
+          last = now;
+          if (now - start < ms) globalThis.requestAnimationFrame(frame);
+          else done((read() - from) / counted);
+        };
+        globalThis.requestAnimationFrame(frame);
+      });
+    },
+    [SAMPLE_MS, MAX_FRAME_S],
+  );
 }
 
 export async function smokeSpeed(browser, pageUrl, errors, timeout) {

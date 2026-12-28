@@ -110,7 +110,20 @@ export async function describeData(
   ];
 }
 
-/** Resets the chosen categories (all of them for "Reset everything"). */
+/**
+ * "Reset everything": nothing this browser kept stays, whatever it is called, so the next load is
+ * a first run. The caller reloads the page, which drops what is still in memory.
+ */
+export async function resetEverything(
+  storage: StoragePort,
+  actions: { readonly forgetFolder: () => Promise<void>; readonly clearPage: () => void },
+): Promise<void> {
+  await actions.forgetFolder();
+  await storage.clear();
+  actions.clearPage();
+}
+
+/** Resets the chosen categories. */
 export async function resetData(
   storage: StoragePort,
   categories: readonly DataCategory[],

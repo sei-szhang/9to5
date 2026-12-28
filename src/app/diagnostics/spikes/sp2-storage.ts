@@ -1,7 +1,7 @@
-import { openDatabase, requestToPromise } from "../../../platform";
+import { openDatabase, requestToPromise, SPIKES_DB } from "../../../platform";
 import type { SpikeResult } from "../spike-types";
 
-const DB_NAME = "nine-to-five-spikes";
+const DB_NAME = SPIKES_DB;
 const STORE = "markers";
 const KEY = "sp2";
 

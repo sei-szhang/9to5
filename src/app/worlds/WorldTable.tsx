@@ -27,14 +27,16 @@ const COUNTED: readonly { readonly id: CountGroup; readonly label: string }[] = 
 /**
  * Table of worlds (human feedback 13, 14): Blueprint, Manifest and Library (SCR-320, SCR-470).
  * The World Inspector ends a row in the two sizes and one actions cell; with `lobby` (the Play
- * lobby) it ends in Completion, EP, Perks and Play cells, and shows the world's parts only when
+ * lobby) it starts with a Play cell and ends in Completion, EP and Perks cells, and shows the world's parts only when
  * `detailed`.
  */
 export function WorldTable(props: {
   readonly rows: readonly WorldSummary[];
   readonly actions?: (row: WorldSummary) => JSX.Element | null;
-  /** Renders a row's last four cells: Completion, EP, Perks and Play. */
+  /** Renders a row's last three cells: Completion, EP and Perks. */
   readonly lobby?: (row: WorldSummary) => JSX.Element;
+  /** Renders the lobby's first cell, beside the world's name. */
+  readonly play?: (row: WorldSummary) => JSX.Element;
   /** The lobby's extra columns: source, storage, floors, days and the world's parts. */
   readonly detailed?: boolean;
   readonly selectedId?: string | undefined;
@@ -56,6 +58,11 @@ export function WorldTable(props: {
         {props.caption ? <caption class="scn-table__caption">{props.caption}</caption> : null}
         <thead>
           <tr>
+            {lobby ? (
+              <th scope="col" class="scn-table__play">
+                Play
+              </th>
+            ) : null}
             <th scope="col">World</th>
             {parts ? <PartHeads storage={storage} /> : null}
             {lobby ? <NumHead>Played</NumHead> : null}
@@ -66,6 +73,7 @@ export function WorldTable(props: {
         <tbody>
           {props.rows.map((row) => (
             <tr key={row.id} class={row.id === props.selectedId ? "scn-table__row--selected" : ""}>
+              {props.play?.(row)}
               <th scope="row" class="scn-table__name">
                 {row.name}
                 {props.badge?.(row)}
@@ -184,9 +192,6 @@ function LastHeads(props: { readonly lobby: boolean }): JSX.Element {
           EP
         </th>
         <th scope="col">Perks</th>
-        <th scope="col" class="scn-table__play">
-          Play
-        </th>
       </>
     );
   return (

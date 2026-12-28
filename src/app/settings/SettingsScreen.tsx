@@ -27,13 +27,14 @@ import {
   TextInput,
   type TabSpec,
 } from "../../ui";
+import { clearPageData } from "../../platform";
 import type { AppServices } from "../composition-root";
 import {
-  DATA_CATEGORIES,
   DATA_LABELS,
   describeData,
   disconnectUserFolder,
   resetData,
+  resetEverything,
   userFolderState,
   type DataCategory,
   type DataEntry,
@@ -640,6 +641,12 @@ function FormActions(props: {
   );
 }
 
+/** Loads the game again from the welcome screen, as on its first run. */
+function restartGame(): void {
+  history.replaceState(null, "", location.pathname + location.search);
+  location.reload();
+}
+
 /**
  * Settings → Data (round-3b 19): what this browser has cached for 9to5, with a reset per category
  * or for all of it. Files on disk are never touched.
@@ -672,7 +679,18 @@ function DataSection({ services }: { readonly services: AppServices }): JSX.Elem
     }
     setVersion((v) => v + 1);
   };
-  const all = DATA_CATEGORIES.filter((c) => entries.find((e) => e.id === c)?.count);
+  const resetAll = async (): Promise<void> => {
+    try {
+      await resetEverything(services.storage, {
+        forgetFolder: disconnectUserFolder,
+        clearPage: clearPageData,
+      });
+      restartGame();
+    } catch (e) {
+      services.status.notify("error", `Data was not reset: ${String(e)}`);
+      setVersion((v) => v + 1);
+    }
+  };
   return (
     <Section
       title="Data"
@@ -680,11 +698,7 @@ function DataSection({ services }: { readonly services: AppServices }): JSX.Elem
     >
       <DataTable entries={entries} onReset={(c) => void reset([c])} />
       <div class="button-row">
-        <HoldButton
-          class="ui-button ui-button--danger"
-          why={all.length === 0 && "Nothing is stored."}
-          onHold={() => void reset(all)}
-        >
+        <HoldButton class="ui-button ui-button--danger" onHold={() => void resetAll()}>
           Reset everything
         </HoldButton>
       </div>

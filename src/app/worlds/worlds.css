@@ -181,11 +181,16 @@
     border: 0;
     text-align: left !important;
   }
-  .scn-table--lobby th {
-    flex-basis: 100%;
+  /* Play stands beside the name and description; the numbers take the next line. */
+  .scn-table--lobby th.scn-table__name {
+    box-sizing: border-box;
+    flex: 1 1 0;
+    min-width: calc(100% - 4.5rem - var(--space-3));
   }
   .scn-table--lobby td.scn-table__play {
-    margin-left: auto;
+    box-sizing: border-box;
+    flex: 0 0 4.5rem;
+    align-self: flex-start;
   }
   .scn-table--lobby td::before {
     content: attr(data-label);

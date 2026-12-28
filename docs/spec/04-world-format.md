@@ -153,6 +153,7 @@ Scenario fields:
 | `start`                 | Optional starting values: `reputation` (in place of the gameplay rules' start) and `social` (any of the four axes, -100 to 100). |
 | `objectives`            | Optional daily objectives, see "Daily objectives" below. |
 | `carryOver`             | Optional `{ percent, max }`: that share of a day's PP above its PP goal, at most `max`, comes off the next day's PP goal. |
+| `socialFrom`            | Optional weekday: the first day of social interaction. Before it no one asks a social question, the NPC panel has no "Get to know" choice and no circles, and a chat scores no social capital. Monday when left out. |
 | `config.setup`          | `9to5-setup` version 3: NPC placements and bindings (no file list)    |
 | `config.furnishingLayout` | The Furnishings layout: where each furnishing goes. One layout takes any mix of `paletteId` values, so a world needs one, shared by its scenarios |
 | `config.playerSchedule` | The Schedule: which schedule entries the player's day uses                 |

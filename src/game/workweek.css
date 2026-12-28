@@ -217,9 +217,10 @@
   gap: var(--space-2);
   margin: var(--space-3) 0;
 }
-/* An answer reads from the left, and wraps where it is long (SCR-1681). */
+/* An answer reads from the left, and wraps where it is long (SCR-1681). It is one plain block,
+   so the whole box is the button in every browser (SCR-2421). */
 .computer__button.ww-choice {
-  justify-content: flex-start;
+  display: block;
   padding-top: var(--space-1);
   padding-bottom: var(--space-1);
   text-align: left;
@@ -1101,6 +1102,17 @@
   cursor: pointer;
 }
 
+/* Notices stay at the top while a question is asked and let presses through, so none of them
+   covers an answer (SCR-2421). */
+.app:has(.play .ww-question) .ui-toasts {
+  top: var(--space-4);
+  bottom: auto;
+  pointer-events: none;
+}
+.app:has(.play .ww-question) .ui-toasts button {
+  pointer-events: auto;
+}
+
 .ww-question__who {
   display: flex;
   align-items: center;
@@ -1114,12 +1126,8 @@
 }
 
 /* A social answer's odds in the four colors, and the slider over the picked one (SCR-1830). */
-.computer__button.ww-choice:has(.ww-strip) {
-  flex-wrap: wrap;
-}
 .ww-strip {
   display: block;
-  flex: 1 0 100%;
   position: relative;
   max-width: 22rem;
   margin: 0.2em 0 0.3em;

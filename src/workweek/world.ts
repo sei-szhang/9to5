@@ -464,6 +464,7 @@ export function loadPackage(
       minReputation: v.minReputation,
       challenge: v.challenge,
       carryOver: v.carryOver,
+      socialFrom: v.socialFrom,
       thoughts: mergeThoughts(read.pkg.thoughts, who.thoughts),
     },
   });

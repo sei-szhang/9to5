@@ -24,7 +24,7 @@ function world(): World {
   return load.world;
 }
 
-/** Quest marks overhead (SCR-560): "!" something new, "?" a goal of the player's. */
+/** Quest marks overhead (SCR-560): "!" something new, a flag for a goal of the player's. */
 describe("quest marks", () => {
   const s = world();
   const mark = (g: Playtest, id: string) => npcBadges(g.run).get(id)?.mark;
@@ -36,17 +36,17 @@ describe("quest marks", () => {
 
     expect(g.walkToNpc(DEVON)).toBe(true);
     g.accept(g.talkTo(DEVON)?.offer?.id ?? "");
-    expect(itemMarks(g.run).get(PICKUP)).toBe("?");
-    expect(mark(g, DEVON)).not.toBe("?");
+    expect(itemMarks(g.run).get(PICKUP)).toBe("flag");
+    expect(mark(g, DEVON)).not.toBe("flag");
 
     expect(g.walkToPickup(PICKUP)).toBe(true);
     g.pickUp(PICKUP);
     expect(itemMarks(g.run).has(PICKUP)).toBe(false);
-    expect(mark(g, MIRA)).toBe("?");
+    expect(mark(g, MIRA)).toBe("flag");
 
     expect(g.walkToNpc(MIRA)).toBe(true);
     g.run.turnIn(MIRA);
-    expect(mark(g, MIRA)).not.toBe("?");
+    expect(mark(g, MIRA)).not.toBe("flag");
   });
 
   it("an expired task takes its mark with it", () => {

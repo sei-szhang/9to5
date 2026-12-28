@@ -91,14 +91,14 @@ export interface MapSources {
     | undefined;
 }
 
-/** The ids marked "?" overhead, so the maps and the overhead marks always agree (SCR-1040). */
+/** The ids flagged overhead, so the maps and the overhead marks always agree (SCR-1040). */
 export function goalIds(
   badges: ReadonlyMap<string, { readonly mark?: string | undefined } | undefined>,
   marks: ReadonlyMap<string, string>,
 ): string[] {
   return [
-    ...[...badges].flatMap(([id, b]) => (b?.mark === "?" ? [id] : [])),
-    ...[...marks].flatMap(([id, m]) => (m === "?" ? [id] : [])),
+    ...[...badges].flatMap(([id, b]) => (b?.mark === "flag" ? [id] : [])),
+    ...[...marks].flatMap(([id, m]) => (m === "flag" ? [id] : [])),
   ];
 }
 

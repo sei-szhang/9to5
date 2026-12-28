@@ -9,7 +9,7 @@ export interface NpcBadge {
   /** Today's AI chat with them has counted: one more circle, in its own color (SCR-672). */
   readonly chat?: boolean;
   /** The quest mark over the label (SCR-560). */
-  readonly mark?: "!" | "?" | undefined;
+  readonly mark?: "!" | "flag" | undefined;
 }
 
 /** Radius and gap of the social capital circles, in canvas pixels. */

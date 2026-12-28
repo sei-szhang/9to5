@@ -35,7 +35,7 @@ export interface Skin {
     readonly square: boolean;
   };
   readonly mark: {
-    /** The "!" and "?" marks. */
+    /** The "!" and flag marks. */
     readonly quest: string;
     readonly computer: string;
     readonly rim: string;

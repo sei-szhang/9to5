@@ -7,6 +7,7 @@ export * from "./grid";
 export * from "./path";
 export * from "./rng";
 export * from "./bubble";
+export * from "./flag";
 export * from "./weekdays";
 export * from "./events";
 export * from "./log/logger";

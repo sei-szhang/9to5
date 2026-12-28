@@ -64,7 +64,9 @@ describe("Topple & Co.'s objectives", () => {
     "lets %s pass Thursday by reading what Hosts and Experts ask",
     (character) => {
       for (let seed = 1; seed <= 4; seed += 1) {
-        const { run } = new Playtest(toppleAndCo(character), { seed });
+        const g = new Playtest(toppleAndCo(character), { seed });
+        g.skipTo(1, 9 * 60);
+        const { run } = g;
         for (const person of ["nell", "bea", "rosa", "otto", "hana", "felix"])
           for (let talk = 0; talk < 3; talk += 1) {
             answerSocial(run, `${person}-at-work`, "good");
@@ -100,7 +102,9 @@ describe("Topple & Co.'s social questions", () => {
     const total = (choose: (run: WorkWeekRun, id: string) => void): number => {
       let own = 0;
       for (let seed = 1; seed <= 4; seed += 1) {
-        const { run } = new Playtest(toppleAndCo(), { seed });
+        const g = new Playtest(toppleAndCo(), { seed });
+        g.skipTo(1, 9 * 60);
+        const { run } = g;
         for (const c of files.setup.npcPlacements)
           for (let talk = 0; talk < 3; talk += 1) choose(run, c.id);
         for (const a of run.socialAwards)
@@ -113,6 +117,17 @@ describe("Topple & Co.'s social questions", () => {
     });
     for (const button of [0, 1, 2])
       expect(total((run, id) => void run.testSocial(id, button))).toBeLessThan(reading * 0.8);
+  });
+});
+
+describe("Topple & Co.'s first day (SCR-2420)", () => {
+  it("has no social questions or chat scores until Tuesday, in the first scenario", () => {
+    const g = new Playtest(toppleAndCo());
+    expect(g.run.socialQuestion("nell-at-work")).toBeUndefined();
+    expect(g.run.canAwardSocial("nell-at-work")).toBe(false);
+    g.skipTo(1, 9 * 60);
+    expect(g.run.socialQuestion("nell-at-work")).toBeDefined();
+    expect(g.run.canAwardSocial("nell-at-work")).toBe(true);
   });
 });
 

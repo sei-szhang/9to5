@@ -235,7 +235,7 @@ function Discovered(props: {
   );
 }
 
-/** The floors to switch between, bottom floor first; "?" marks one with a task goal. */
+/** The floors to switch between, bottom floor first; a flag marks one with a task goal. */
 function floorTabs(spec: BuildingSpec, session: GameSession) {
   const goals = new Set(session.taskGoals().map((g) => g.floorId));
   return [...spec.floors]
@@ -414,6 +414,7 @@ function FloorSwitcher(props: {
       {props.floors.map((f) => (
         <option key={f.id} value={f.id}>
           {f.name}
+          {f.goal ? " ⚑" : ""}
         </option>
       ))}
     </select>

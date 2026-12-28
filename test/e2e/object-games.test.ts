@@ -39,7 +39,7 @@ describe("object games", () => {
     g.run.onCompleted((a) => done.push(rewardNotice(a)));
     const game = g.run.playObject(id)!;
     expect(game.game?.level.difficulty).toBe("easy");
-    expect(itemMarks(g.run).get(id)).toBe("?");
+    expect(itemMarks(g.run).get(id)).toBe("flag");
     // Started once: it is resumed, not started over.
     expect(g.run.playObject(id)).toBe(game);
     submit(g, game.id);

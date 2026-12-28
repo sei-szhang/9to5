@@ -1,6 +1,6 @@
 import { skin } from "./styles/current";
 import * as THREE from "three";
-import type { Vec2 } from "../core";
+import { FLAG_PATH, type Vec2 } from "../core";
 
 /** A place that can carry an overhead mark: a shelf, a parcel, their computer, a goal room. */
 export interface Usable {
@@ -13,8 +13,8 @@ export interface Usable {
   readonly mark?: OverheadMark;
 }
 
-/** Overhead: a new task "!", an objective "?", something to read "i", or the player's computer. */
-export type OverheadMark = "!" | "?" | "i" | "computer";
+/** Overhead: a new task "!", an objective's flag, something to read "i", or the player's computer. */
+export type OverheadMark = "!" | "flag" | "i" | "computer";
 
 /** A key in the marks that makes the computer's mark pulse: something there is waiting (SCR-1010). */
 export const COMPUTER_CALL = "computer:call";
@@ -46,6 +46,24 @@ function drawInfo(ctx: CanvasRenderingContext2D): void {
   ctx.fillStyle = "#FFFFFF";
   ctx.fillRect(57, 56, 14, 40);
   disc(9, "#FFFFFF", 41);
+}
+
+/**
+ * The flag of a task objective, `size` pixels high in the middle of a mark, rimmed like the
+ * characters so it reads in every style.
+ */
+function drawFlag(ctx: CanvasRenderingContext2D, size: number, rim: string, width: number): void {
+  const flag = new Path2D(FLAG_PATH);
+  const scale = size / 20;
+  ctx.save();
+  // The shape spans 4 to 21 across and 2 to 22 down.
+  ctx.translate(64 - 12.5 * scale, 64 - 12 * scale);
+  ctx.scale(scale, scale);
+  ctx.strokeStyle = rim;
+  ctx.lineWidth = width / scale;
+  ctx.stroke(flag);
+  ctx.fill(flag);
+  ctx.restore();
 }
 
 /** An eleven-pointed star around the middle of a mark. */
@@ -83,10 +101,14 @@ function markTexture(mark: OverheadMark): THREE.CanvasTexture {
     ctx.font = `900 ${look.plate ? "78" : "112"}px ${font}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    const glyph = mark === "computer" ? COMPUTER_GLYPH : mark;
     ctx.lineWidth = look.plate ? 0.1 : 14;
-    ctx.strokeText(glyph, 64, 68);
-    ctx.fillText(glyph, 64, 68);
+    if (mark === "flag") {
+      drawFlag(ctx, look.plate ? 64 : 92, look.plate ?? look.rim, look.plate ? 0.1 : 14);
+    } else {
+      const glyph = mark === "computer" ? COMPUTER_GLYPH : mark;
+      ctx.strokeText(glyph, 64, 68);
+      ctx.fillText(glyph, 64, 68);
+    }
   }
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;

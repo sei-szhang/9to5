@@ -45,6 +45,8 @@ export interface ScenarioRules {
   /** Set for a Challenge scenario (SCR-1630). */
   readonly challenge?: ChallengeRules | undefined;
   readonly carryOver?: CarryOver | undefined;
+  /** The first day of social interaction; Monday when left out (SCR-2420). */
+  readonly socialFrom?: (typeof WEEKDAYS)[number] | undefined;
   /** What the player thinks, when the characters file says (SCR-854). */
   readonly thoughts?: Thoughts | undefined;
   /** The perks the run has (SCR-1290). */
@@ -103,6 +105,14 @@ function lateDays(files: Pick<WorldFiles, "days">, rules: ScenarioRules): string
   return days.filter((d) => WEEKDAYS.indexOf(d) >= dayCount(files));
 }
 
+/** A first day of social interaction after the world's last day (SCR-2420). */
+function lateSocial(files: Pick<WorldFiles, "days">, rules: ScenarioRules): string[] {
+  const from = rules.socialFrom;
+  return from !== undefined && WEEKDAYS.indexOf(from) >= dayCount(files)
+    ? ["socialFrom: the world ends before that day."]
+    : [];
+}
+
 /** What keeps a Challenge (SCR-1630) from being played to its end. */
 function challengeProblems(files: WorldFiles, rules: ScenarioRules): string[] {
   const c = rules.challenge;
@@ -143,6 +153,7 @@ export function checkObjectives(
   if (rules.start?.reputation !== undefined) reputation("start", rules.start.reputation);
   if (rules.minReputation !== undefined) reputation("minReputation", rules.minReputation);
   challengeProblems(files, rules).forEach(add);
+  lateSocial(files, rules).forEach(add);
   lateDays(files, rules).forEach((d) => {
     add(`objectives ${d}: the world ends before that day.`);
   });

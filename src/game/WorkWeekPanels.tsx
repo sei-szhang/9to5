@@ -116,7 +116,7 @@ export function TaskPanel(props: {
       <AttemptStatusLine attempt={a} />
       {goTo !== undefined ? (
         <p class="ww-place" role="status">
-          This task is done {goTo}. Go there and use it (marked "?").
+          This task is done {goTo}. Go there and use it (marked with a flag).
         </p>
       ) : (
         <>

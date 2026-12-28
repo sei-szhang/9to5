@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { newMeetingIds } from "../../src/game/new-meetings";
-import { openTaskCount, trackerGoals, trackerTasks } from "../../src/game/tracker-model";
+import { needsTasksWindow, trackerGoals, trackerTasks } from "../../src/game/tracker-model";
 import { loadPackage, type World } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
 
@@ -21,17 +21,34 @@ describe("On-screen tracker (SCR-1030, SCR-1031)", () => {
     const g = new Playtest(load("content/test/test-objectives/", "test-objectives.world", "nia"));
     const tasks = () => trackerTasks(g.run.attempts.values(), g.run.epics());
     expect(trackerGoals(g.run.dayReport(0))).toHaveLength(1);
-    expect(openTaskCount(g.run.attempts.values())).toBe(0);
+    expect(needsTasksWindow(g.run)).toBe(false);
     g.walkToComputer();
     g.useComputer();
     g.accept("mon-talk");
-    expect(openTaskCount(g.run.attempts.values())).toBe(1);
+    expect(needsTasksWindow(g.run)).toBe(false);
     expect(tasks().filter((t) => t.kind === "task")).toHaveLength(1);
     g.walkToNpc("devon-at-office");
     g.run.confirmTalk("mon-talk");
-    expect(openTaskCount(g.run.attempts.values())).toBe(0);
+    expect(needsTasksWindow(g.run)).toBe(false);
     expect(tasks().filter((t) => t.kind === "task")).toHaveLength(0);
     expect(trackerGoals(g.run.dayReport(0))[0]?.met).toBe(true);
+  });
+
+  it("calls to the Tasks window while a game or quiz there waits (SCR-2422)", () => {
+    const g = new Playtest(load("content/test/test-minigames/", "test-minigames.world"));
+    g.walkToComputer();
+    g.useComputer();
+    for (const m of g.run.inbox) for (const id of m.offerIds) g.accept(id);
+    const open = [...g.run.attempts.values()].filter((a) => a.status === "active");
+    expect(open.length).toBeGreaterThan(0);
+    expect(needsTasksWindow(g.run)).toBe(
+      open.some(
+        (a) => (a.game ?? a.sudoku ?? a.trivia) !== undefined && g.run.placeToGo(a) === undefined,
+      ),
+    );
+    expect(needsTasksWindow(g.run)).toBe(true);
+    for (const a of open) g.run.abandon(a.id);
+    expect(needsTasksWindow(g.run)).toBe(false);
   });
 
   it("marks an invitation as new until it is read, answered or looked at", () => {

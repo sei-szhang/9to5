@@ -66,7 +66,7 @@ when you head through it, and a room stays hidden until then.
 ## Maps
 
 Press **M**. Click or tap a room, person or door to see what it is, then **Go here** to walk there.
-Search finds rooms you have discovered, and **?** marks your task goals. A room you have not been
+Search finds rooms you have discovered, and a flag marks your task goals. A room you have not been
 in is gray, with no name. Drag to move the map, and use the slider or pinch to zoom.
 
 ![The full map with the popup of the stairs: Go to floor, or Go here](screenshots/map.webp)
@@ -84,7 +84,7 @@ Watch the marks over people and things:
 | Mark  | Meaning                      |
 | ----- | ---------------------------- |
 | **!** | Something new                |
-| **?** | A task of yours goes on here |
+| **⚑** | A task of yours goes on here |
 | **i** | A picture you haven't read   |
 | **@** | Your computer                |
 

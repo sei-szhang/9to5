@@ -48,7 +48,7 @@ export interface Plan {
   readonly paths?: readonly ("make" | "dream" | "sell")[];
   /** Does the extras, talks and newsletters too. */
   readonly extras?: boolean;
-  /** Talks to the Hosts and Experts it meets on Monday and Tuesday, for Thursday's goals. */
+  /** Talks to Hosts and Experts on Tuesday, when they start asking, for Thursday's goals. */
   readonly chats?: boolean;
   /** Tasks it gets wrong. */
   readonly wrong?: readonly string[];
@@ -243,7 +243,6 @@ export class ToppleAndCoBot {
     this.play("hello-nell");
     this.ask("nell", "morning-post");
     this.play("morning-post");
-    if (this.plan.chats) for (const p of ["bea", "nell"]) this.chat(p);
     if (extras) {
       this.ask("bea", "tea-run");
       this.play("tea-run");
@@ -267,7 +266,7 @@ export class ToppleAndCoBot {
     if (extras) this.talk("gus", "reason");
     this.ask("otto", "test-bench");
     this.play("test-bench");
-    if (this.plan.chats) for (const p of ["otto", "felix"]) this.chat(p);
+    if (this.plan.chats) for (const p of ["bea", "nell", "otto", "felix"]) this.chat(p);
     if (!extras && this.plan.wrong?.includes("test-bench")) this.until(720);
     this.play("keys-for-otto");
     if (extras) this.errand("felix", "good-pen");

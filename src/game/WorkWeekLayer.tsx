@@ -698,7 +698,7 @@ function useBadges(
   run: WorkWeekRun,
   hud: HudState | undefined,
   setBadges: SetBadges,
-  /** What a hint points at gets a "?" of its own. */
+  /** What a hint points at gets a flag of its own. */
   hint: string | undefined,
 ): void {
   const last = useRef("");
@@ -708,8 +708,8 @@ function useBadges(
   if (run.access.awaitsMail()) marks.set(COMPUTER_CALL, "!");
   if (hint !== undefined) {
     const badge = badges.get(hint);
-    if (badge) badges.set(hint, { ...badge, mark: badge.mark ?? "?" });
-    else if (!marks.has(hint)) marks.set(hint, "?");
+    if (badge) badges.set(hint, { ...badge, mark: badge.mark ?? "flag" });
+    else if (!marks.has(hint)) marks.set(hint, "flag");
   }
   const key = [
     ...[...badges].map(

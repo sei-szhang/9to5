@@ -14,6 +14,7 @@
       },
       "helpCooldownHours": 4,
       "difficulty": "easy",
+      "socialFrom": "tue",
       "start": {
         "reputation": 40,
         "social": {

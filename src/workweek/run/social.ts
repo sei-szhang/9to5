@@ -1,4 +1,5 @@
 import { type ScenarioRules } from "../objectives";
+import { WEEKDAY_KEYS } from "../../core";
 import { type NpcPlacement, type WorldFiles } from "../types";
 import { chatSpan, colorsOf, socialQuestionsFor, type PersonalityLook } from "../personality";
 import {
@@ -40,6 +41,12 @@ export abstract class RunSocial extends RunState {
     personality: { label: string; color: string };
   };
 
+  /** False until the scenario's first day of social interaction (SCR-2420). */
+  get socialOpen(): boolean {
+    const from = this.scenarioRules.socialFrom;
+    return from === undefined || this.today().day >= WEEKDAY_KEYS.indexOf(from);
+  }
+
   /** The NPC's personality type, or undefined while the player has not seen them. */
   knownPersonality(npcId: string): PersonalityLook | undefined {
     const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
@@ -73,7 +80,7 @@ export abstract class RunSocial extends RunState {
   /** True while an AI chat with this NPC can still be scored today. */
   canAwardSocial(npcId: string): boolean {
     // A Challenge has no chat bonus.
-    return !this.challenge && !this.chatScoredToday(npcId);
+    return !this.challenge && this.socialOpen && !this.chatScoredToday(npcId);
   }
 
   /** The person behind an NPC and their personality type. */
@@ -187,9 +194,11 @@ export abstract class RunSocial extends RunState {
    * The question "Test social interaction" asks next (SCR-160): drawn from the world's social
    * question bank on the run seed: the NPC's own questions, else their type's, else the ones
    * for anyone (SCR-800). An answer lands as its result says, else as chance has it.
-   * Undefined for an unknown NPC or once they have awarded three times.
+   * Undefined for an unknown NPC, once they have awarded three times, or before social
+   * interaction starts.
    */
   socialQuestion(npcId: string): AskedSocialQuestion | undefined {
+    if (!this.socialOpen) return undefined;
     if (!this.files.setup.npcPlacements.some((c) => c.id === npcId)) return undefined;
     const n = this.socialCount(npcId);
     if (n >= this.socialCap) return undefined;

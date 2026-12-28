@@ -41,12 +41,18 @@ interface Talk extends NpcProps {
   readonly finish: (done: readonly TaskAttempt[]) => void;
 }
 
-const kindOf = (t: Talk): string =>
-  t.run.challenge && t.view.badge === "task"
-    ? "Quiz"
-    : { ambient: "Chat", conversation: "Work talk", task: "Task offer", meeting: "Meeting invite" }[
-        t.view.badge
-      ];
+const KINDS = {
+  ambient: "Chat",
+  conversation: "Work talk",
+  task: "Task offer",
+  meeting: "Meeting invite",
+} as const;
+
+/** The dialog's title; a Challenge names what it starts instead of a task offer. */
+function kindOf({ run, view }: Talk): string {
+  if (!run.challenge || view.badge !== "task") return KINDS[view.badge];
+  return view.offer?.task.activity.type === "minigame" ? "Minigame" : "Quiz";
+}
 
 /** Handoffs and deliveries this NPC can finish. */
 function handoffs(t: Talk): DockOption[] {

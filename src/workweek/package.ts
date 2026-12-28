@@ -212,7 +212,7 @@ const challenge = z.strictObject({
   missCost: z.number().int().min(1).max(100),
   /** Seconds to answer each quiz question; the word count decides outside a Challenge. */
   seconds: z.number().int().min(5).max(120),
-  /** PP for each right answer, or solved minigame. */
+  /** PP for each right answer; a solved minigame pays it by speed, half at the time limit. */
   ppPerRight: z.number().int().min(0).max(100),
   /**
    * The ways through the building. A path is its `finalTask` with the tasks that one requires;

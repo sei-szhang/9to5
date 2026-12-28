@@ -1,0 +1,1637 @@
+{
+  "format": "9to5-furnishing-layout",
+  "version": 2,
+  "simplename": "Furnishings",
+  "id": "minigames-1-layout",
+  "buildingId": "fb-minigames-1",
+  "placements": [
+    {
+      "id": "f1-crossroads-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-crossroads",
+      "yawDeg": 0,
+      "at": [
+        21.6,
+        21.6
+      ]
+    },
+    {
+      "id": "f1-crossroads-plant-2",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-crossroads",
+      "yawDeg": 0,
+      "at": [
+        28.4,
+        21.6
+      ]
+    },
+    {
+      "id": "f1-crossroads-plant-3",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-crossroads",
+      "yawDeg": 0,
+      "at": [
+        28.4,
+        28.4
+      ]
+    },
+    {
+      "id": "f1-crossroads-plant-4",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-crossroads",
+      "yawDeg": 0,
+      "at": [
+        21.6,
+        28.4
+      ]
+    },
+    {
+      "id": "f2-crossroads-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f2-hall",
+      "spaceId": "f2-crossroads",
+      "yawDeg": 0,
+      "at": [
+        21.6,
+        21.6
+      ]
+    },
+    {
+      "id": "f2-crossroads-plant-2",
+      "furnishingId": "plant",
+      "floorId": "f2-hall",
+      "spaceId": "f2-crossroads",
+      "yawDeg": 0,
+      "at": [
+        28.4,
+        21.6
+      ]
+    },
+    {
+      "id": "f2-crossroads-plant-3",
+      "furnishingId": "plant",
+      "floorId": "f2-hall",
+      "spaceId": "f2-crossroads",
+      "yawDeg": 0,
+      "at": [
+        28.4,
+        28.4
+      ]
+    },
+    {
+      "id": "f2-crossroads-plant-4",
+      "furnishingId": "plant",
+      "floorId": "f2-hall",
+      "spaceId": "f2-crossroads",
+      "yawDeg": 0,
+      "at": [
+        21.6,
+        28.4
+      ]
+    },
+    {
+      "id": "f3-crossroads-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f3-hall",
+      "spaceId": "f3-crossroads",
+      "yawDeg": 0,
+      "at": [
+        21.6,
+        21.6
+      ]
+    },
+    {
+      "id": "f3-crossroads-plant-2",
+      "furnishingId": "plant",
+      "floorId": "f3-hall",
+      "spaceId": "f3-crossroads",
+      "yawDeg": 0,
+      "at": [
+        28.4,
+        21.6
+      ]
+    },
+    {
+      "id": "f3-crossroads-plant-3",
+      "furnishingId": "plant",
+      "floorId": "f3-hall",
+      "spaceId": "f3-crossroads",
+      "yawDeg": 0,
+      "at": [
+        28.4,
+        28.4
+      ]
+    },
+    {
+      "id": "f3-crossroads-plant-4",
+      "furnishingId": "plant",
+      "floorId": "f3-hall",
+      "spaceId": "f3-crossroads",
+      "yawDeg": 0,
+      "at": [
+        21.6,
+        28.4
+      ]
+    },
+    {
+      "id": "f4-crossroads-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f4-hall",
+      "spaceId": "f4-crossroads",
+      "yawDeg": 0,
+      "at": [
+        21.6,
+        21.6
+      ]
+    },
+    {
+      "id": "f4-crossroads-plant-2",
+      "furnishingId": "plant",
+      "floorId": "f4-hall",
+      "spaceId": "f4-crossroads",
+      "yawDeg": 0,
+      "at": [
+        28.4,
+        21.6
+      ]
+    },
+    {
+      "id": "f4-crossroads-plant-3",
+      "furnishingId": "plant",
+      "floorId": "f4-hall",
+      "spaceId": "f4-crossroads",
+      "yawDeg": 0,
+      "at": [
+        28.4,
+        28.4
+      ]
+    },
+    {
+      "id": "f4-crossroads-plant-4",
+      "furnishingId": "plant",
+      "floorId": "f4-hall",
+      "spaceId": "f4-crossroads",
+      "yawDeg": 0,
+      "at": [
+        21.6,
+        28.4
+      ]
+    },
+    {
+      "id": "grid-prop-1",
+      "furnishingId": "game-sudoku",
+      "floorId": "f1-hall",
+      "spaceId": "f1-grid-1",
+      "yawDeg": 270,
+      "at": [
+        21.6,
+        19.4
+      ]
+    },
+    {
+      "id": "grid-prop-2",
+      "furnishingId": "game-sudoku",
+      "floorId": "f1-hall",
+      "spaceId": "f1-grid-1",
+      "yawDeg": 90,
+      "at": [
+        28.4,
+        19.4
+      ]
+    },
+    {
+      "id": "grid-prop-3",
+      "furnishingId": "game-sudoku",
+      "floorId": "f1-hall",
+      "spaceId": "f1-grid-1",
+      "yawDeg": 270,
+      "at": [
+        21.6,
+        15.4
+      ]
+    },
+    {
+      "id": "grid-prop-4",
+      "furnishingId": "game-sudoku",
+      "floorId": "f1-hall",
+      "spaceId": "f1-grid-2",
+      "yawDeg": 270,
+      "at": [
+        21.6,
+        12.4
+      ]
+    },
+    {
+      "id": "grid-prop-5",
+      "furnishingId": "game-sudoku",
+      "floorId": "f1-hall",
+      "spaceId": "f1-grid-2",
+      "yawDeg": 90,
+      "at": [
+        28.4,
+        12.4
+      ]
+    },
+    {
+      "id": "grid-prop-6",
+      "furnishingId": "game-sudoku",
+      "floorId": "f1-hall",
+      "spaceId": "f1-grid-3",
+      "yawDeg": 270,
+      "at": [
+        21.6,
+        3.4
+      ]
+    },
+    {
+      "id": "grid-prop-7",
+      "furnishingId": "game-sudoku",
+      "floorId": "f1-hall",
+      "spaceId": "f1-grid-3",
+      "yawDeg": 90,
+      "at": [
+        28.4,
+        3.4
+      ]
+    },
+    {
+      "id": "grid-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-grid-1",
+      "yawDeg": 0,
+      "at": [
+        28.4,
+        15.2
+      ]
+    },
+    {
+      "id": "grid-plant-2",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-grid-2",
+      "yawDeg": 0,
+      "at": [
+        21.6,
+        8
+      ]
+    },
+    {
+      "id": "grid-plant-3",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-grid-2",
+      "yawDeg": 0,
+      "at": [
+        28.4,
+        8
+      ]
+    },
+    {
+      "id": "grid-trophy",
+      "furnishingId": "trophy",
+      "floorId": "f1-hall",
+      "spaceId": "f1-grid-3",
+      "yawDeg": 0,
+      "at": [
+        25,
+        1
+      ]
+    },
+    {
+      "id": "inbox-prop-1",
+      "furnishingId": "game-inbox-sort",
+      "floorId": "f1-hall",
+      "spaceId": "f1-inbox-1",
+      "yawDeg": 0,
+      "at": [
+        30.6,
+        21.6
+      ]
+    },
+    {
+      "id": "inbox-prop-2",
+      "furnishingId": "game-inbox-sort",
+      "floorId": "f1-hall",
+      "spaceId": "f1-inbox-1",
+      "yawDeg": 180,
+      "at": [
+        30.6,
+        28.4
+      ]
+    },
+    {
+      "id": "inbox-prop-3",
+      "furnishingId": "game-inbox-sort",
+      "floorId": "f1-hall",
+      "spaceId": "f1-inbox-1",
+      "yawDeg": 0,
+      "at": [
+        34.6,
+        21.6
+      ]
+    },
+    {
+      "id": "inbox-prop-4",
+      "furnishingId": "game-inbox-sort",
+      "floorId": "f1-hall",
+      "spaceId": "f1-inbox-2",
+      "yawDeg": 0,
+      "at": [
+        37.6,
+        21.6
+      ]
+    },
+    {
+      "id": "inbox-prop-5",
+      "furnishingId": "game-inbox-sort",
+      "floorId": "f1-hall",
+      "spaceId": "f1-inbox-2",
+      "yawDeg": 180,
+      "at": [
+        37.6,
+        28.4
+      ]
+    },
+    {
+      "id": "inbox-prop-6",
+      "furnishingId": "game-inbox-sort",
+      "floorId": "f1-hall",
+      "spaceId": "f1-inbox-3",
+      "yawDeg": 0,
+      "at": [
+        46.6,
+        21.6
+      ]
+    },
+    {
+      "id": "inbox-prop-7",
+      "furnishingId": "game-inbox-sort",
+      "floorId": "f1-hall",
+      "spaceId": "f1-inbox-3",
+      "yawDeg": 180,
+      "at": [
+        46.6,
+        28.4
+      ]
+    },
+    {
+      "id": "inbox-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-inbox-1",
+      "yawDeg": 0,
+      "at": [
+        34.8,
+        28.4
+      ]
+    },
+    {
+      "id": "inbox-plant-2",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-inbox-2",
+      "yawDeg": 0,
+      "at": [
+        42,
+        21.6
+      ]
+    },
+    {
+      "id": "inbox-plant-3",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-inbox-2",
+      "yawDeg": 0,
+      "at": [
+        42,
+        28.4
+      ]
+    },
+    {
+      "id": "inbox-trophy",
+      "furnishingId": "trophy",
+      "floorId": "f1-hall",
+      "spaceId": "f1-inbox-3",
+      "yawDeg": 90,
+      "at": [
+        49,
+        25
+      ]
+    },
+    {
+      "id": "stapler-prop-1",
+      "furnishingId": "game-stapler-timing",
+      "floorId": "f1-hall",
+      "spaceId": "f1-stapler-1",
+      "yawDeg": 180,
+      "at": [
+        19.4,
+        28.4
+      ]
+    },
+    {
+      "id": "stapler-prop-2",
+      "furnishingId": "game-stapler-timing",
+      "floorId": "f1-hall",
+      "spaceId": "f1-stapler-1",
+      "yawDeg": 0,
+      "at": [
+        19.4,
+        21.6
+      ]
+    },
+    {
+      "id": "stapler-prop-3",
+      "furnishingId": "game-stapler-timing",
+      "floorId": "f1-hall",
+      "spaceId": "f1-stapler-1",
+      "yawDeg": 180,
+      "at": [
+        15.4,
+        28.4
+      ]
+    },
+    {
+      "id": "stapler-prop-4",
+      "furnishingId": "game-stapler-timing",
+      "floorId": "f1-hall",
+      "spaceId": "f1-stapler-2",
+      "yawDeg": 180,
+      "at": [
+        12.4,
+        28.4
+      ]
+    },
+    {
+      "id": "stapler-prop-5",
+      "furnishingId": "game-stapler-timing",
+      "floorId": "f1-hall",
+      "spaceId": "f1-stapler-2",
+      "yawDeg": 0,
+      "at": [
+        12.4,
+        21.6
+      ]
+    },
+    {
+      "id": "stapler-prop-6",
+      "furnishingId": "game-stapler-timing",
+      "floorId": "f1-hall",
+      "spaceId": "f1-stapler-3",
+      "yawDeg": 180,
+      "at": [
+        3.4,
+        28.4
+      ]
+    },
+    {
+      "id": "stapler-prop-7",
+      "furnishingId": "game-stapler-timing",
+      "floorId": "f1-hall",
+      "spaceId": "f1-stapler-3",
+      "yawDeg": 0,
+      "at": [
+        3.4,
+        21.6
+      ]
+    },
+    {
+      "id": "stapler-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-stapler-1",
+      "yawDeg": 0,
+      "at": [
+        15.2,
+        21.6
+      ]
+    },
+    {
+      "id": "stapler-plant-2",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-stapler-2",
+      "yawDeg": 0,
+      "at": [
+        8,
+        28.4
+      ]
+    },
+    {
+      "id": "stapler-plant-3",
+      "furnishingId": "plant",
+      "floorId": "f1-hall",
+      "spaceId": "f1-stapler-2",
+      "yawDeg": 0,
+      "at": [
+        8,
+        21.6
+      ]
+    },
+    {
+      "id": "stapler-trophy",
+      "furnishingId": "trophy",
+      "floorId": "f1-hall",
+      "spaceId": "f1-stapler-3",
+      "yawDeg": 270,
+      "at": [
+        1,
+        25
+      ]
+    },
+    {
+      "id": "cables-prop-1",
+      "furnishingId": "game-cable-connect",
+      "floorId": "f2-hall",
+      "spaceId": "f2-cables-1",
+      "yawDeg": 270,
+      "at": [
+        21.6,
+        19.4
+      ]
+    },
+    {
+      "id": "cables-prop-2",
+      "furnishingId": "game-cable-connect",
+      "floorId": "f2-hall",
+      "spaceId": "f2-cables-1",
+      "yawDeg": 90,
+      "at": [
+        28.4,
+        19.4
+      ]
+    },
+    {
+      "id": "cables-prop-3",
+      "furnishingId": "game-cable-connect",
+      "floorId": "f2-hall",
+      "spaceId": "f2-cables-1",
+      "yawDeg": 270,
+      "at": [
+        21.6,
+        15.4
+      ]
+    },
+    {
+      "id": "cables-prop-4",
+      "furnishingId": "game-cable-connect",
+      "floorId": "f2-hall",
+      "spaceId": "f2-cables-2",
+      "yawDeg": 270,
+      "at": [
+        21.6,
+        12.4
+      ]
+    },
+    {
+      "id": "cables-prop-5",
+      "furnishingId": "game-cable-connect",
+      "floorId": "f2-hall",
+      "spaceId": "f2-cables-2",
+      "yawDeg": 90,
+      "at": [
+        28.4,
+        12.4
+      ]
+    },
+    {
+      "id": "cables-prop-6",
+      "furnishingId": "game-cable-connect",
+      "floorId": "f2-hall",
+      "spaceId": "f2-cables-3",
+      "yawDeg": 270,
+      "at": [
+        21.6,
+        3.4
+      ]
+    },
+    {
+      "id": "cables-prop-7",
+      "furnishingId": "game-cable-connect",
+      "floorId": "f2-hall",
+      "spaceId": "f2-cables-3",
+      "yawDeg": 90,
+      "at": [
+        28.4,
+        3.4
+      ]
+    },
+    {
+      "id": "cables-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f2-hall",
+      "spaceId": "f2-cables-1",
+      "yawDeg": 0,
+      "at": [
+        28.4,
+        15.2
+      ]
+    },
+    {
+      "id": "cables-plant-2",
+      "furnishingId": "plant",
+      "floorId": "f2-hall",
+      "spaceId": "f2-cables-2",
+      "yawDeg": 0,
+      "at": [
+        21.6,
+        8
+      ]
+    },
+    {
+      "id": "cables-plant-3",
+      "furnishingId": "plant",
+      "floorId": "f2-hall",
+      "spaceId": "f2-cables-2",
+      "yawDeg": 0,
+      "at": [
+        28.4,
+        8
+      ]
+    },
+    {
+      "id": "cables-trophy",
+      "furnishingId": "trophy",
+      "floorId": "f2-hall",
+      "spaceId": "f2-cables-3",
+      "yawDeg": 0,
+      "at": [
+        25,
+        1
+      ]
+    },
+    {
+      "id": "sums-prop-1",
+      "furnishingId": "game-spreadsheet-sum",
+      "floorId": "f2-hall",
+      "spaceId": "f2-sums-1",
+      "yawDeg": 0,
+      "at": [
+        30.6,
+        21.6
+      ]
+    },
+    {
+      "id": "sums-prop-2",
+      "furnishingId": "game-spreadsheet-sum",
+      "floorId": "f2-hall",
+      "spaceId": "f2-sums-1",
+      "yawDeg": 180,
+      "at": [
+        30.6,
+        28.4
+      ]
+    },
+    {
+      "id": "sums-prop-3",
+      "furnishingId": "game-spreadsheet-sum",
+      "floorId": "f2-hall",
+      "spaceId": "f2-sums-1",
+      "yawDeg": 0,
+      "at": [
+        34.6,
+        21.6
+      ]
+    },
+    {
+      "id": "sums-prop-4",
+      "furnishingId": "game-spreadsheet-sum",
+      "floorId": "f2-hall",
+      "spaceId": "f2-sums-2",
+      "yawDeg": 0,
+      "at": [
+        37.6,
+        21.6
+      ]
+    },
+    {
+      "id": "sums-prop-5",
+      "furnishingId": "game-spreadsheet-sum",
+      "floorId": "f2-hall",
+      "spaceId": "f2-sums-2",
+      "yawDeg": 180,
+      "at": [
+        37.6,
+        28.4
+      ]
+    },
+    {
+      "id": "sums-prop-6",
+      "furnishingId": "game-spreadsheet-sum",
+      "floorId": "f2-hall",
+      "spaceId": "f2-sums-3",
+      "yawDeg": 0,
+      "at": [
+        46.6,
+        21.6
+      ]
+    },
+    {
+      "id": "sums-prop-7",
+      "furnishingId": "game-spreadsheet-sum",
+      "floorId": "f2-hall",
+      "spaceId": "f2-sums-3",
+      "yawDeg": 180,
+      "at": [
+        46.6,
+        28.4
+      ]
+    },
+    {
+      "id": "sums-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f2-hall",
+      "spaceId": "f2-sums-1",
+      "yawDeg": 0,
+      "at": [
+        34.8,
+        28.4
+      ]
+    },
+    {
+      "id": "sums-plant-2",
+      "furnishingId": "plant",
+      "floorId": "f2-hall",
+      "spaceId": "f2-sums-2",
+      "yawDeg": 0,
+      "at": [
+        42,
+        21.6
+      ]
+    },
+    {
+      "id": "sums-plant-3",
+      "furnishingId": "plant",
+      "floorId": "f2-hall",
+      "spaceId": "f2-sums-2",
+      "yawDeg": 0,
+      "at": [
+        42,
+        28.4
+      ]
+    },
+    {
+      "id": "sums-trophy",
+      "furnishingId": "trophy",
+      "floorId": "f2-hall",
+      "spaceId": "f2-sums-3",
+      "yawDeg": 90,
+      "at": [
+        49,
+        25
+      ]
+    },
+    {
+      "id": "copier-prop-1",
+      "furnishingId": "game-copier-jam",
+      "floorId": "f2-hall",
+      "spaceId": "f2-copier-1",
+      "yawDeg": 180,
+      "at": [
+        19.4,
+        28.4
+      ]
+    },
+    {
+      "id": "copier-prop-2",
+      "furnishingId": "game-copier-jam",
+      "floorId": "f2-hall",
+      "spaceId": "f2-copier-1",
+      "yawDeg": 0,
+      "at": [
+        19.4,
+        21.6
+      ]
+    },
+    {
+      "id": "copier-prop-3",
+      "furnishingId": "game-copier-jam",
+      "floorId": "f2-hall",
+      "spaceId": "f2-copier-1",
+      "yawDeg": 180,
+      "at": [
+        15.4,
+        28.4
+      ]
+    },
+    {
+      "id": "copier-prop-4",
+      "furnishingId": "game-copier-jam",
+      "floorId": "f2-hall",
+      "spaceId": "f2-copier-2",
+      "yawDeg": 180,
+      "at": [
+        12.4,
+        28.4
+      ]
+    },
+    {
+      "id": "copier-prop-5",
+      "furnishingId": "game-copier-jam",
+      "floorId": "f2-hall",
+      "spaceId": "f2-copier-2",
+      "yawDeg": 0,
+      "at": [
+        12.4,
+        21.6
+      ]
+    },
+    {
+      "id": "copier-prop-6",
+      "furnishingId": "game-copier-jam",
+      "floorId": "f2-hall",
+      "spaceId": "f2-copier-3",
+      "yawDeg": 180,
+      "at": [
+        3.4,
+        28.4
+      ]
+    },
+    {
+      "id": "copier-prop-7",
+      "furnishingId": "game-copier-jam",
+      "floorId": "f2-hall",
+      "spaceId": "f2-copier-3",
+      "yawDeg": 0,
+      "at": [
+        3.4,
+        21.6
+      ]
+    },
+    {
+      "id": "copier-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f2-hall",
+      "spaceId": "f2-copier-1",
+      "yawDeg": 0,
+      "at": [
+        15.2,
+        21.6
+      ]
+    },
+    {
+      "id": "copier-plant-2",
+      "furnishingId": "plant",
+      "floorId": "f2-hall",
+      "spaceId": "f2-copier-2",
+      "yawDeg": 0,
+      "at": [
+        8,
+        28.4
+      ]
+    },
+    {
+      "id": "copier-plant-3",
+      "furnishingId": "plant",
+      "floorId": "f2-hall",
+      "spaceId": "f2-copier-2",
+      "yawDeg": 0,
+      "at": [
+        8,
+        21.6
+      ]
+    },
+    {
+      "id": "copier-trophy",
+      "furnishingId": "trophy",
+      "floorId": "f2-hall",
+      "spaceId": "f2-copier-3",
+      "yawDeg": 270,
+      "at": [
+        1,
+        25
+      ]
+    },
+    {
+      "id": "coffee-prop-1",
+      "furnishingId": "game-coffee-run",
+      "floorId": "f3-hall",
+      "spaceId": "f3-coffee-1",
+      "yawDeg": 270,
+      "at": [
+        21.6,
+        19.4
+      ]
+    },
+    {
+      "id": "coffee-prop-2",
+      "furnishingId": "game-coffee-run",
+      "floorId": "f3-hall",
+      "spaceId": "f3-coffee-1",
+      "yawDeg": 90,
+      "at": [
+        28.4,
+        19.4
+      ]
+    },
+    {
+      "id": "coffee-prop-3",
+      "furnishingId": "game-coffee-run",
+      "floorId": "f3-hall",
+      "spaceId": "f3-coffee-1",
+      "yawDeg": 270,
+      "at": [
+        21.6,
+        15.4
+      ]
+    },
+    {
+      "id": "coffee-prop-4",
+      "furnishingId": "game-coffee-run",
+      "floorId": "f3-hall",
+      "spaceId": "f3-coffee-2",
+      "yawDeg": 270,
+      "at": [
+        21.6,
+        12.4
+      ]
+    },
+    {
+      "id": "coffee-prop-5",
+      "furnishingId": "game-coffee-run",
+      "floorId": "f3-hall",
+      "spaceId": "f3-coffee-2",
+      "yawDeg": 90,
+      "at": [
+        28.4,
+        12.4
+      ]
+    },
+    {
+      "id": "coffee-prop-6",
+      "furnishingId": "game-coffee-run",
+      "floorId": "f3-hall",
+      "spaceId": "f3-coffee-3",
+      "yawDeg": 270,
+      "at": [
+        21.6,
+        3.4
+      ]
+    },
+    {
+      "id": "coffee-prop-7",
+      "furnishingId": "game-coffee-run",
+      "floorId": "f3-hall",
+      "spaceId": "f3-coffee-3",
+      "yawDeg": 90,
+      "at": [
+        28.4,
+        3.4
+      ]
+    },
+    {
+      "id": "coffee-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f3-hall",
+      "spaceId": "f3-coffee-1",
+      "yawDeg": 0,
+      "at": [
+        28.4,
+        15.2
+      ]
+    },
+    {
+      "id": "coffee-plant-2",
+      "furnishingId": "plant",
+      "floorId": "f3-hall",
+      "spaceId": "f3-coffee-2",
+      "yawDeg": 0,
+      "at": [
+        21.6,
+        8
+      ]
+    },
+    {
+      "id": "coffee-plant-3",
+      "furnishingId": "plant",
+      "floorId": "f3-hall",
+      "spaceId": "f3-coffee-2",
+      "yawDeg": 0,
+      "at": [
+        28.4,
+        8
+      ]
+    },
+    {
+      "id": "coffee-trophy",
+      "furnishingId": "trophy",
+      "floorId": "f3-hall",
+      "spaceId": "f3-coffee-3",
+      "yawDeg": 0,
+      "at": [
+        25,
+        1
+      ]
+    },
+    {
+      "id": "typos-prop-1",
+      "furnishingId": "game-spot-the-typo",
+      "floorId": "f3-hall",
+      "spaceId": "f3-typos-1",
+      "yawDeg": 0,
+      "at": [
+        30.6,
+        21.6
+      ]
+    },
+    {
+      "id": "typos-prop-2",
+      "furnishingId": "game-spot-the-typo",
+      "floorId": "f3-hall",
+      "spaceId": "f3-typos-1",
+      "yawDeg": 180,
+      "at": [
+        30.6,
+        28.4
+      ]
+    },
+    {
+      "id": "typos-prop-3",
+      "furnishingId": "game-spot-the-typo",
+      "floorId": "f3-hall",
+      "spaceId": "f3-typos-1",
+      "yawDeg": 0,
+      "at": [
+        34.6,
+        21.6
+      ]
+    },
+    {
+      "id": "typos-prop-4",
+      "furnishingId": "game-spot-the-typo",
+      "floorId": "f3-hall",
+      "spaceId": "f3-typos-2",
+      "yawDeg": 0,
+      "at": [
+        37.6,
+        21.6
+      ]
+    },
+    {
+      "id": "typos-prop-5",
+      "furnishingId": "game-spot-the-typo",
+      "floorId": "f3-hall",
+      "spaceId": "f3-typos-2",
+      "yawDeg": 180,
+      "at": [
+        37.6,
+        28.4
+      ]
+    },
+    {
+      "id": "typos-prop-6",
+      "furnishingId": "game-spot-the-typo",
+      "floorId": "f3-hall",
+      "spaceId": "f3-typos-3",
+      "yawDeg": 0,
+      "at": [
+        46.6,
+        21.6
+      ]
+    },
+    {
+      "id": "typos-prop-7",
+      "furnishingId": "game-spot-the-typo",
+      "floorId": "f3-hall",
+      "spaceId": "f3-typos-3",
+      "yawDeg": 180,
+      "at": [
+        46.6,
+        28.4
+      ]
+    },
+    {
+      "id": "typos-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f3-hall",
+      "spaceId": "f3-typos-1",
+      "yawDeg": 0,
+      "at": [
+        34.8,
+        28.4
+      ]
+    },
+    {
+      "id": "typos-plant-2",
+      "furnishingId": "plant",
+      "floorId": "f3-hall",
+      "spaceId": "f3-typos-2",
+      "yawDeg": 0,
+      "at": [
+        42,
+        21.6
+      ]
+    },
+    {
+      "id": "typos-plant-3",
+      "furnishingId": "plant",
+      "floorId": "f3-hall",
+      "spaceId": "f3-typos-2",
+      "yawDeg": 0,
+      "at": [
+        42,
+        28.4
+      ]
+    },
+    {
+      "id": "typos-trophy",
+      "furnishingId": "trophy",
+      "floorId": "f3-hall",
+      "spaceId": "f3-typos-3",
+      "yawDeg": 90,
+      "at": [
+        49,
+        25
+      ]
+    },
+    {
+      "id": "faces-prop-1",
+      "furnishingId": "game-meeting-memory",
+      "floorId": "f3-hall",
+      "spaceId": "f3-faces-1",
+      "yawDeg": 180,
+      "at": [
+        19.4,
+        28.4
+      ]
+    },
+    {
+      "id": "faces-prop-2",
+      "furnishingId": "game-meeting-memory",
+      "floorId": "f3-hall",
+      "spaceId": "f3-faces-1",
+      "yawDeg": 0,
+      "at": [
+        19.4,
+        21.6
+      ]
+    },
+    {
+      "id": "faces-prop-3",
+      "furnishingId": "game-meeting-memory",
+      "floorId": "f3-hall",
+      "spaceId": "f3-faces-1",
+      "yawDeg": 180,
+      "at": [
+        15.4,
+        28.4
+      ]
+    },
+    {
+      "id": "faces-prop-4",
+      "furnishingId": "game-meeting-memory",
+      "floorId": "f3-hall",
+      "spaceId": "f3-faces-2",
+      "yawDeg": 180,
+      "at": [
+        12.4,
+        28.4
+      ]
+    },
+    {
+      "id": "faces-prop-5",
+      "furnishingId": "game-meeting-memory",
+      "floorId": "f3-hall",
+      "spaceId": "f3-faces-2",
+      "yawDeg": 0,
+      "at": [
+        12.4,
+        21.6
+      ]
+    },
+    {
+      "id": "faces-prop-6",
+      "furnishingId": "game-meeting-memory",
+      "floorId": "f3-hall",
+      "spaceId": "f3-faces-3",
+      "yawDeg": 180,
+      "at": [
+        3.4,
+        28.4
+      ]
+    },
+    {
+      "id": "faces-prop-7",
+      "furnishingId": "game-meeting-memory",
+      "floorId": "f3-hall",
+      "spaceId": "f3-faces-3",
+      "yawDeg": 0,
+      "at": [
+        3.4,
+        21.6
+      ]
+    },
+    {
+      "id": "faces-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f3-hall",
+      "spaceId": "f3-faces-1",
+      "yawDeg": 0,
+      "at": [
+        15.2,
+        21.6
+      ]
+    },
+    {
+      "id": "faces-plant-2",
+      "furnishingId": "plant",
+      "floorId": "f3-hall",
+      "spaceId": "f3-faces-2",
+      "yawDeg": 0,
+      "at": [
+        8,
+        28.4
+      ]
+    },
+    {
+      "id": "faces-plant-3",
+      "furnishingId": "plant",
+      "floorId": "f3-hall",
+      "spaceId": "f3-faces-2",
+      "yawDeg": 0,
+      "at": [
+        8,
+        21.6
+      ]
+    },
+    {
+      "id": "faces-trophy",
+      "furnishingId": "trophy",
+      "floorId": "f3-hall",
+      "spaceId": "f3-faces-3",
+      "yawDeg": 270,
+      "at": [
+        1,
+        25
+      ]
+    },
+    {
+      "id": "giant-prop-1",
+      "furnishingId": "game-sudoku",
+      "floorId": "f4-hall",
+      "spaceId": "f4-giant-1",
+      "yawDeg": 270,
+      "at": [
+        21.6,
+        19.4
+      ]
+    },
+    {
+      "id": "giant-prop-2",
+      "furnishingId": "game-sudoku",
+      "floorId": "f4-hall",
+      "spaceId": "f4-giant-1",
+      "yawDeg": 90,
+      "at": [
+        28.4,
+        19.4
+      ]
+    },
+    {
+      "id": "giant-prop-3",
+      "furnishingId": "game-sudoku",
+      "floorId": "f4-hall",
+      "spaceId": "f4-giant-1",
+      "yawDeg": 270,
+      "at": [
+        21.6,
+        15.4
+      ]
+    },
+    {
+      "id": "giant-prop-4",
+      "furnishingId": "game-sudoku",
+      "floorId": "f4-hall",
+      "spaceId": "f4-giant-2",
+      "yawDeg": 270,
+      "at": [
+        21.6,
+        12.4
+      ]
+    },
+    {
+      "id": "giant-prop-5",
+      "furnishingId": "game-sudoku",
+      "floorId": "f4-hall",
+      "spaceId": "f4-giant-2",
+      "yawDeg": 90,
+      "at": [
+        28.4,
+        12.4
+      ]
+    },
+    {
+      "id": "giant-prop-6",
+      "furnishingId": "game-sudoku",
+      "floorId": "f4-hall",
+      "spaceId": "f4-giant-3",
+      "yawDeg": 270,
+      "at": [
+        21.6,
+        3.4
+      ]
+    },
+    {
+      "id": "giant-prop-7",
+      "furnishingId": "game-sudoku",
+      "floorId": "f4-hall",
+      "spaceId": "f4-giant-3",
+      "yawDeg": 90,
+      "at": [
+        28.4,
+        3.4
+      ]
+    },
+    {
+      "id": "giant-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f4-hall",
+      "spaceId": "f4-giant-1",
+      "yawDeg": 0,
+      "at": [
+        28.4,
+        15.2
+      ]
+    },
+    {
+      "id": "giant-plant-2",
+      "furnishingId": "plant",
+      "floorId": "f4-hall",
+      "spaceId": "f4-giant-2",
+      "yawDeg": 0,
+      "at": [
+        21.6,
+        8
+      ]
+    },
+    {
+      "id": "giant-plant-3",
+      "furnishingId": "plant",
+      "floorId": "f4-hall",
+      "spaceId": "f4-giant-2",
+      "yawDeg": 0,
+      "at": [
+        28.4,
+        8
+      ]
+    },
+    {
+      "id": "giant-trophy",
+      "furnishingId": "trophy",
+      "floorId": "f4-hall",
+      "spaceId": "f4-giant-3",
+      "yawDeg": 0,
+      "at": [
+        25,
+        1
+      ]
+    },
+    {
+      "id": "blocks-prop-1",
+      "furnishingId": "game-calendar-tetris",
+      "floorId": "f4-hall",
+      "spaceId": "f4-blocks-1",
+      "yawDeg": 0,
+      "at": [
+        30.6,
+        21.6
+      ]
+    },
+    {
+      "id": "blocks-prop-2",
+      "furnishingId": "game-calendar-tetris",
+      "floorId": "f4-hall",
+      "spaceId": "f4-blocks-1",
+      "yawDeg": 180,
+      "at": [
+        30.6,
+        28.4
+      ]
+    },
+    {
+      "id": "blocks-prop-3",
+      "furnishingId": "game-calendar-tetris",
+      "floorId": "f4-hall",
+      "spaceId": "f4-blocks-1",
+      "yawDeg": 0,
+      "at": [
+        34.6,
+        21.6
+      ]
+    },
+    {
+      "id": "blocks-prop-4",
+      "furnishingId": "game-calendar-tetris",
+      "floorId": "f4-hall",
+      "spaceId": "f4-blocks-2",
+      "yawDeg": 0,
+      "at": [
+        37.6,
+        21.6
+      ]
+    },
+    {
+      "id": "blocks-prop-5",
+      "furnishingId": "game-calendar-tetris",
+      "floorId": "f4-hall",
+      "spaceId": "f4-blocks-2",
+      "yawDeg": 180,
+      "at": [
+        37.6,
+        28.4
+      ]
+    },
+    {
+      "id": "blocks-prop-6",
+      "furnishingId": "game-calendar-tetris",
+      "floorId": "f4-hall",
+      "spaceId": "f4-blocks-3",
+      "yawDeg": 0,
+      "at": [
+        46.6,
+        21.6
+      ]
+    },
+    {
+      "id": "blocks-prop-7",
+      "furnishingId": "game-calendar-tetris",
+      "floorId": "f4-hall",
+      "spaceId": "f4-blocks-3",
+      "yawDeg": 180,
+      "at": [
+        46.6,
+        28.4
+      ]
+    },
+    {
+      "id": "blocks-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f4-hall",
+      "spaceId": "f4-blocks-1",
+      "yawDeg": 0,
+      "at": [
+        34.8,
+        28.4
+      ]
+    },
+    {
+      "id": "blocks-plant-2",
+      "furnishingId": "plant",
+      "floorId": "f4-hall",
+      "spaceId": "f4-blocks-2",
+      "yawDeg": 0,
+      "at": [
+        42,
+        21.6
+      ]
+    },
+    {
+      "id": "blocks-plant-3",
+      "furnishingId": "plant",
+      "floorId": "f4-hall",
+      "spaceId": "f4-blocks-2",
+      "yawDeg": 0,
+      "at": [
+        42,
+        28.4
+      ]
+    },
+    {
+      "id": "blocks-trophy",
+      "furnishingId": "trophy",
+      "floorId": "f4-hall",
+      "spaceId": "f4-blocks-3",
+      "yawDeg": 90,
+      "at": [
+        49,
+        25
+      ]
+    },
+    {
+      "id": "gauntlet-prop-1",
+      "furnishingId": "game-stapler-timing",
+      "floorId": "f4-hall",
+      "spaceId": "f4-gauntlet-1",
+      "yawDeg": 180,
+      "at": [
+        19.4,
+        28.4
+      ]
+    },
+    {
+      "id": "gauntlet-prop-2",
+      "furnishingId": "game-inbox-sort",
+      "floorId": "f4-hall",
+      "spaceId": "f4-gauntlet-1",
+      "yawDeg": 0,
+      "at": [
+        19.4,
+        21.6
+      ]
+    },
+    {
+      "id": "gauntlet-prop-3",
+      "furnishingId": "game-cable-connect",
+      "floorId": "f4-hall",
+      "spaceId": "f4-gauntlet-1",
+      "yawDeg": 180,
+      "at": [
+        15.4,
+        28.4
+      ]
+    },
+    {
+      "id": "gauntlet-prop-4",
+      "furnishingId": "game-spot-the-typo",
+      "floorId": "f4-hall",
+      "spaceId": "f4-gauntlet-2",
+      "yawDeg": 180,
+      "at": [
+        12.4,
+        28.4
+      ]
+    },
+    {
+      "id": "gauntlet-prop-5",
+      "furnishingId": "game-coffee-run",
+      "floorId": "f4-hall",
+      "spaceId": "f4-gauntlet-2",
+      "yawDeg": 0,
+      "at": [
+        12.4,
+        21.6
+      ]
+    },
+    {
+      "id": "gauntlet-prop-6",
+      "furnishingId": "game-spreadsheet-sum",
+      "floorId": "f4-hall",
+      "spaceId": "f4-gauntlet-3",
+      "yawDeg": 180,
+      "at": [
+        3.4,
+        28.4
+      ]
+    },
+    {
+      "id": "gauntlet-prop-7",
+      "furnishingId": "game-meeting-memory",
+      "floorId": "f4-hall",
+      "spaceId": "f4-gauntlet-3",
+      "yawDeg": 0,
+      "at": [
+        3.4,
+        21.6
+      ]
+    },
+    {
+      "id": "gauntlet-plant-1",
+      "furnishingId": "plant",
+      "floorId": "f4-hall",
+      "spaceId": "f4-gauntlet-1",
+      "yawDeg": 0,
+      "at": [
+        15.2,
+        21.6
+      ]
+    },
+    {
+      "id": "gauntlet-plant-2",
+      "furnishingId": "plant",
+      "floorId": "f4-hall",
+      "spaceId": "f4-gauntlet-2",
+      "yawDeg": 0,
+      "at": [
+        8,
+        28.4
+      ]
+    },
+    {
+      "id": "gauntlet-plant-3",
+      "furnishingId": "plant",
+      "floorId": "f4-hall",
+      "spaceId": "f4-gauntlet-2",
+      "yawDeg": 0,
+      "at": [
+        8,
+        21.6
+      ]
+    },
+    {
+      "id": "gauntlet-trophy",
+      "furnishingId": "trophy",
+      "floorId": "f4-hall",
+      "spaceId": "f4-gauntlet-3",
+      "yawDeg": 270,
+      "at": [
+        1,
+        25
+      ]
+    }
+  ]
+}

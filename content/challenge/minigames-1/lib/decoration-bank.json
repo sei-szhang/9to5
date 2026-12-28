@@ -1,0 +1,230 @@
+{
+  "format": "9to5-decoration-bank",
+  "version": 2,
+  "simplename": "Decor",
+  "id": "minigames-1-finishes",
+  "presets": [
+    {
+      "id": "hall-gray",
+      "label": "Hall gray",
+      "floorColor": "#8C8C8C",
+      "wallColor": "#F4F4F4"
+    },
+    {
+      "id": "grid-1",
+      "label": "The Small Grid",
+      "floorColor": "#3d5a80",
+      "wallColor": "#D6E4F5"
+    },
+    {
+      "id": "grid-2",
+      "label": "The Number Room",
+      "floorColor": "#344d6e",
+      "wallColor": "#D6E4F5"
+    },
+    {
+      "id": "grid-3",
+      "label": "The Grid Master",
+      "floorColor": "#2c415c",
+      "wallColor": "#D6E4F5"
+    },
+    {
+      "id": "inbox-1",
+      "label": "The Mail Room",
+      "floorColor": "#8a5a44",
+      "wallColor": "#F2E2D5"
+    },
+    {
+      "id": "inbox-2",
+      "label": "The Sorting Floor",
+      "floorColor": "#774d3a",
+      "wallColor": "#F2E2D5"
+    },
+    {
+      "id": "inbox-3",
+      "label": "The Postmaster's Desk",
+      "floorColor": "#634131",
+      "wallColor": "#F2E2D5"
+    },
+    {
+      "id": "stapler-1",
+      "label": "The Supply Closet",
+      "floorColor": "#8c3b3b",
+      "wallColor": "#F5D8D8"
+    },
+    {
+      "id": "stapler-2",
+      "label": "The Binding Bench",
+      "floorColor": "#783333",
+      "wallColor": "#F5D8D8"
+    },
+    {
+      "id": "stapler-3",
+      "label": "The Staple Forge",
+      "floorColor": "#652a2a",
+      "wallColor": "#F5D8D8"
+    },
+    {
+      "id": "cables-1",
+      "label": "The Patch Room",
+      "floorColor": "#2f6b5e",
+      "wallColor": "#D5EFE8"
+    },
+    {
+      "id": "cables-2",
+      "label": "The Cable Run",
+      "floorColor": "#285c51",
+      "wallColor": "#D5EFE8"
+    },
+    {
+      "id": "cables-3",
+      "label": "The Server Vault",
+      "floorColor": "#224d44",
+      "wallColor": "#D5EFE8"
+    },
+    {
+      "id": "sums-1",
+      "label": "The Ledger Room",
+      "floorColor": "#4f7a3a",
+      "wallColor": "#E2F0D8"
+    },
+    {
+      "id": "sums-2",
+      "label": "The Audit Floor",
+      "floorColor": "#446932",
+      "wallColor": "#E2F0D8"
+    },
+    {
+      "id": "sums-3",
+      "label": "The Totals Office",
+      "floorColor": "#39582a",
+      "wallColor": "#E2F0D8"
+    },
+    {
+      "id": "copier-1",
+      "label": "The Copy Corner",
+      "floorColor": "#555b66",
+      "wallColor": "#E4E7EC"
+    },
+    {
+      "id": "copier-2",
+      "label": "The Toner Store",
+      "floorColor": "#494e58",
+      "wallColor": "#E4E7EC"
+    },
+    {
+      "id": "copier-3",
+      "label": "The Great Copier",
+      "floorColor": "#3d4249",
+      "wallColor": "#E4E7EC"
+    },
+    {
+      "id": "coffee-1",
+      "label": "The Break Room",
+      "floorColor": "#6f4a32",
+      "wallColor": "#EFE0D2"
+    },
+    {
+      "id": "coffee-2",
+      "label": "The Long Hallway",
+      "floorColor": "#5f402b",
+      "wallColor": "#EFE0D2"
+    },
+    {
+      "id": "coffee-3",
+      "label": "The Espresso Bar",
+      "floorColor": "#503524",
+      "wallColor": "#EFE0D2"
+    },
+    {
+      "id": "typos-1",
+      "label": "The Draft Room",
+      "floorColor": "#6a4c8c",
+      "wallColor": "#E8DDF4"
+    },
+    {
+      "id": "typos-2",
+      "label": "The Proof Desk",
+      "floorColor": "#5b4178",
+      "wallColor": "#E8DDF4"
+    },
+    {
+      "id": "typos-3",
+      "label": "The Editor's Den",
+      "floorColor": "#4c3765",
+      "wallColor": "#E8DDF4"
+    },
+    {
+      "id": "faces-1",
+      "label": "The Name Tags",
+      "floorColor": "#2f5f8f",
+      "wallColor": "#D8E8F7"
+    },
+    {
+      "id": "faces-2",
+      "label": "The Mixer",
+      "floorColor": "#28527b",
+      "wallColor": "#D8E8F7"
+    },
+    {
+      "id": "faces-3",
+      "label": "The Boardroom",
+      "floorColor": "#224467",
+      "wallColor": "#D8E8F7"
+    },
+    {
+      "id": "giant-1",
+      "label": "The Wide Grid",
+      "floorColor": "#27496d",
+      "wallColor": "#CFDFF0"
+    },
+    {
+      "id": "giant-2",
+      "label": "The Deep Numbers",
+      "floorColor": "#223f5e",
+      "wallColor": "#CFDFF0"
+    },
+    {
+      "id": "giant-3",
+      "label": "The Grand Grid",
+      "floorColor": "#1c354e",
+      "wallColor": "#CFDFF0"
+    },
+    {
+      "id": "blocks-1",
+      "label": "The Planner Room",
+      "floorColor": "#9a6b1f",
+      "wallColor": "#F6E9CC"
+    },
+    {
+      "id": "blocks-2",
+      "label": "The Booking Desk",
+      "floorColor": "#845c1b",
+      "wallColor": "#F6E9CC"
+    },
+    {
+      "id": "blocks-3",
+      "label": "The Full Week",
+      "floorColor": "#6f4d16",
+      "wallColor": "#F6E9CC"
+    },
+    {
+      "id": "gauntlet-1",
+      "label": "The Warm-Up",
+      "floorColor": "#3a3150",
+      "wallColor": "#DED8EC"
+    },
+    {
+      "id": "gauntlet-2",
+      "label": "The Pressure Room",
+      "floorColor": "#322a45",
+      "wallColor": "#DED8EC"
+    },
+    {
+      "id": "gauntlet-3",
+      "label": "The Last Stand",
+      "floorColor": "#2a233a",
+      "wallColor": "#DED8EC"
+    }
+  ]
+}

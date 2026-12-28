@@ -1,0 +1,190 @@
+{
+  "format": "9to5-access",
+  "version": 1,
+  "simplename": "Access",
+  "id": "minigames-1-access",
+  "buildingId": "fb-minigames-1",
+  "doors": [
+    {
+      "connectionId": "f1-door-grid-1",
+      "state": "closed",
+      "access": "unlocked"
+    },
+    {
+      "connectionId": "f1-door-inbox-1",
+      "state": "closed",
+      "access": "unlocked"
+    },
+    {
+      "connectionId": "f1-door-stapler-1",
+      "state": "closed",
+      "access": "unlocked"
+    },
+    {
+      "connectionId": "f2-door-cables-1",
+      "state": "closed",
+      "access": "unlocked"
+    },
+    {
+      "connectionId": "f2-door-sums-1",
+      "state": "closed",
+      "access": "unlocked"
+    },
+    {
+      "connectionId": "f2-door-copier-1",
+      "state": "closed",
+      "access": "unlocked"
+    },
+    {
+      "connectionId": "f3-door-coffee-1",
+      "state": "closed",
+      "access": "unlocked"
+    },
+    {
+      "connectionId": "f3-door-typos-1",
+      "state": "closed",
+      "access": "unlocked"
+    },
+    {
+      "connectionId": "f3-door-faces-1",
+      "state": "closed",
+      "access": "unlocked"
+    },
+    {
+      "connectionId": "f4-door-giant-1",
+      "state": "closed",
+      "access": "unlocked"
+    },
+    {
+      "connectionId": "f4-door-blocks-1",
+      "state": "closed",
+      "access": "unlocked"
+    },
+    {
+      "connectionId": "f4-door-gauntlet-1",
+      "state": "closed",
+      "access": "unlocked"
+    },
+    {
+      "connectionId": "f1-door-grid-2",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-grid-3",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-inbox-2",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-inbox-3",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-stapler-2",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-stapler-3",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f2-door-cables-2",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f2-door-cables-3",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f2-door-sums-2",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f2-door-sums-3",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f2-door-copier-2",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f2-door-copier-3",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f3-door-coffee-2",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f3-door-coffee-3",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f3-door-typos-2",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f3-door-typos-3",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f3-door-faces-2",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f3-door-faces-3",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f4-door-giant-2",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f4-door-giant-3",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f4-door-blocks-2",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f4-door-blocks-3",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f4-door-gauntlet-2",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f4-door-gauntlet-3",
+      "state": "closed",
+      "access": "locked"
+    }
+  ],
+  "floors": []
+}

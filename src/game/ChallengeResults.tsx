@@ -35,7 +35,10 @@ export function ChallengeResults(props: {
   const title = run.won ? "Challenge complete" : "Challenge over";
   const rows: readonly (readonly [string, string])[] = [
     ["Paths", `${String(paths.done)} of ${String(paths.total)}`],
-    ["Right", String(right)],
+    [
+      run.challenge && [...run.attempts.values()].some((a) => a.trivia) ? "Right" : "Solved",
+      String(right),
+    ],
     ["Misses", String(run.misses)],
     ["PP", String(run.pp)],
     ...(run.earnsEp && banking && banking.forfeited === undefined

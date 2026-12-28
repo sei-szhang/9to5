@@ -128,6 +128,15 @@ export abstract class RunTasks extends RunObjects {
     return fresh.length >= count ? fresh : pool;
   }
 
+  /** A Challenge's levels: without those this run has played, while any are left. */
+  private freshLevels(pool: readonly string[]): readonly string[] {
+    const played = new Set(
+      [...this.attempts.values()].map((x) => x.game?.level.id ?? x.sudoku?.puzzleId),
+    );
+    const fresh = pool.filter((id) => !played.has(id));
+    return fresh.length > 0 ? fresh : pool;
+  }
+
   protected pickTrivia(task: TaskDefinition, taskRng: Rng): TriviaState {
     const a = task.activity;
     let rng = taskRng;
@@ -167,8 +176,14 @@ export abstract class RunTasks extends RunObjects {
   ): { sudoku?: SudokuState; game?: GameState } {
     const a = task.activity;
     if (a.type !== "minigame") return {};
-    const pool = puzzlePool(this.files, task);
-    const id = a.selection.mode === "draw" ? sample(pool, 1, rng)[0] : pool[0];
+    let pool = puzzlePool(this.files, task);
+    let draw = rng;
+    if (this.challenge) {
+      // Like the quiz: a new level every time the run is tried again, none twice while there are more.
+      draw = this.rng(`challenge:${task.id}:${String(this.round)}`);
+      pool = this.freshLevels(pool);
+    }
+    const id = a.selection.mode === "draw" ? sample(pool, 1, draw)[0] : pool[0];
     const found = id === undefined ? undefined : findLevel(this.files, a.gameType, id);
     if (!found) return {};
     const asked =
@@ -266,10 +281,10 @@ export abstract class RunTasks extends RunObjects {
     return this.challenge.ppPerRight * (a.trivia?.questions.length ?? 1);
   }
 
-  /** A Challenge pays for each right answer, or a solved game. */
+  /** A Challenge pays for each right answer, or a solved game by how quick it was. */
   private rightPp(a: TaskAttempt): number {
     const each = this.challenge?.ppPerRight ?? 0;
-    if (!a.trivia) return a.quality === 1 ? each : 0;
+    if (!a.trivia) return a.quality === 1 ? Math.round(each * (a.score ?? 1)) : 0;
     const { questions, answers } = a.trivia;
     return each * questions.filter((q) => answers[q.id] === q.correctChoiceId).length;
   }

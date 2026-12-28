@@ -1,0 +1,2604 @@
+{
+  "format": "9to5-setup",
+  "version": 3,
+  "simplename": "NPCs",
+  "id": "minigames-1-setup",
+  "buildingId": "fb-minigames-1",
+  "npcPlacements": [
+    {
+      "id": "ada-npc",
+      "personId": "ada",
+      "floorId": "f1-hall",
+      "spaceId": "f1-grid-1",
+      "at": [
+        22.8,
+        17.8
+      ],
+      "ambientPoolId": "ada-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "grid-1",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "bo-npc",
+      "personId": "bo",
+      "floorId": "f1-hall",
+      "spaceId": "f1-grid-1",
+      "at": [
+        27.2,
+        17.8
+      ],
+      "ambientPoolId": "bo-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "grid-2",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cass-npc",
+      "personId": "cass",
+      "floorId": "f1-hall",
+      "spaceId": "f1-grid-1",
+      "at": [
+        25,
+        15.8
+      ],
+      "ambientPoolId": "cass-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "grid-3",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dion-npc",
+      "personId": "dion",
+      "floorId": "f1-hall",
+      "spaceId": "f1-grid-2",
+      "at": [
+        22.8,
+        10.8
+      ],
+      "ambientPoolId": "dion-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "grid-4",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "eli-npc",
+      "personId": "eli",
+      "floorId": "f1-hall",
+      "spaceId": "f1-grid-2",
+      "at": [
+        27.2,
+        10.8
+      ],
+      "ambientPoolId": "eli-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "grid-5",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fay-npc",
+      "personId": "fay",
+      "floorId": "f1-hall",
+      "spaceId": "f1-grid-2",
+      "at": [
+        25,
+        9.2
+      ],
+      "ambientPoolId": "fay-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "grid-6",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gus-npc",
+      "personId": "gus",
+      "floorId": "f1-hall",
+      "spaceId": "f1-grid-3",
+      "at": [
+        22.8,
+        4.6
+      ],
+      "ambientPoolId": "gus-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "grid-7",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hana-npc",
+      "personId": "hana",
+      "floorId": "f1-hall",
+      "spaceId": "f1-grid-3",
+      "at": [
+        27.2,
+        4.6
+      ],
+      "ambientPoolId": "hana-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "grid-8",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ivo-npc",
+      "personId": "ivo",
+      "floorId": "f1-hall",
+      "spaceId": "f1-grid-3",
+      "at": [
+        25,
+        2.7
+      ],
+      "ambientPoolId": "ivo-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "grid-boss",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "jun-npc",
+      "personId": "jun",
+      "floorId": "f1-hall",
+      "spaceId": "f1-inbox-1",
+      "at": [
+        32.2,
+        22.8
+      ],
+      "ambientPoolId": "jun-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "inbox-1",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "kira-npc",
+      "personId": "kira",
+      "floorId": "f1-hall",
+      "spaceId": "f1-inbox-1",
+      "at": [
+        32.2,
+        27.2
+      ],
+      "ambientPoolId": "kira-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "inbox-2",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lev-npc",
+      "personId": "lev",
+      "floorId": "f1-hall",
+      "spaceId": "f1-inbox-1",
+      "at": [
+        34.2,
+        25
+      ],
+      "ambientPoolId": "lev-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "inbox-3",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mira-npc",
+      "personId": "mira",
+      "floorId": "f1-hall",
+      "spaceId": "f1-inbox-2",
+      "at": [
+        39.2,
+        22.8
+      ],
+      "ambientPoolId": "mira-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "inbox-4",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "nils-npc",
+      "personId": "nils",
+      "floorId": "f1-hall",
+      "spaceId": "f1-inbox-2",
+      "at": [
+        39.2,
+        27.2
+      ],
+      "ambientPoolId": "nils-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "inbox-5",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "oona-npc",
+      "personId": "oona",
+      "floorId": "f1-hall",
+      "spaceId": "f1-inbox-2",
+      "at": [
+        40.8,
+        25
+      ],
+      "ambientPoolId": "oona-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "inbox-6",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pax-npc",
+      "personId": "pax",
+      "floorId": "f1-hall",
+      "spaceId": "f1-inbox-3",
+      "at": [
+        45.4,
+        22.8
+      ],
+      "ambientPoolId": "pax-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "inbox-7",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "quin-npc",
+      "personId": "quin",
+      "floorId": "f1-hall",
+      "spaceId": "f1-inbox-3",
+      "at": [
+        45.4,
+        27.2
+      ],
+      "ambientPoolId": "quin-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "inbox-8",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rhea-npc",
+      "personId": "rhea",
+      "floorId": "f1-hall",
+      "spaceId": "f1-inbox-3",
+      "at": [
+        47.3,
+        25
+      ],
+      "ambientPoolId": "rhea-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "inbox-boss",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sven-npc",
+      "personId": "sven",
+      "floorId": "f1-hall",
+      "spaceId": "f1-stapler-1",
+      "at": [
+        17.8,
+        27.2
+      ],
+      "ambientPoolId": "sven-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "stapler-1",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tova-npc",
+      "personId": "tova",
+      "floorId": "f1-hall",
+      "spaceId": "f1-stapler-1",
+      "at": [
+        17.8,
+        22.8
+      ],
+      "ambientPoolId": "tova-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "stapler-2",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "uma-npc",
+      "personId": "uma",
+      "floorId": "f1-hall",
+      "spaceId": "f1-stapler-1",
+      "at": [
+        15.8,
+        25
+      ],
+      "ambientPoolId": "uma-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "stapler-3",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "vik-npc",
+      "personId": "vik",
+      "floorId": "f1-hall",
+      "spaceId": "f1-stapler-2",
+      "at": [
+        10.8,
+        27.2
+      ],
+      "ambientPoolId": "vik-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "stapler-4",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wade-npc",
+      "personId": "wade",
+      "floorId": "f1-hall",
+      "spaceId": "f1-stapler-2",
+      "at": [
+        10.8,
+        22.8
+      ],
+      "ambientPoolId": "wade-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "stapler-5",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "xena-npc",
+      "personId": "xena",
+      "floorId": "f1-hall",
+      "spaceId": "f1-stapler-2",
+      "at": [
+        9.2,
+        25
+      ],
+      "ambientPoolId": "xena-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "stapler-6",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "yara-npc",
+      "personId": "yara",
+      "floorId": "f1-hall",
+      "spaceId": "f1-stapler-3",
+      "at": [
+        4.6,
+        27.2
+      ],
+      "ambientPoolId": "yara-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "stapler-7",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "zed-npc",
+      "personId": "zed",
+      "floorId": "f1-hall",
+      "spaceId": "f1-stapler-3",
+      "at": [
+        4.6,
+        22.8
+      ],
+      "ambientPoolId": "zed-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "stapler-8",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "abel-npc",
+      "personId": "abel",
+      "floorId": "f1-hall",
+      "spaceId": "f1-stapler-3",
+      "at": [
+        2.7,
+        25
+      ],
+      "ambientPoolId": "abel-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "stapler-boss",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "bree-npc",
+      "personId": "bree",
+      "floorId": "f2-hall",
+      "spaceId": "f2-cables-1",
+      "at": [
+        22.8,
+        17.8
+      ],
+      "ambientPoolId": "bree-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "cables-1",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cyd-npc",
+      "personId": "cyd",
+      "floorId": "f2-hall",
+      "spaceId": "f2-cables-1",
+      "at": [
+        27.2,
+        17.8
+      ],
+      "ambientPoolId": "cyd-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "cables-2",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dara-npc",
+      "personId": "dara",
+      "floorId": "f2-hall",
+      "spaceId": "f2-cables-1",
+      "at": [
+        25,
+        15.8
+      ],
+      "ambientPoolId": "dara-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "cables-3",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "emil-npc",
+      "personId": "emil",
+      "floorId": "f2-hall",
+      "spaceId": "f2-cables-2",
+      "at": [
+        22.8,
+        10.8
+      ],
+      "ambientPoolId": "emil-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "cables-4",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "flo-npc",
+      "personId": "flo",
+      "floorId": "f2-hall",
+      "spaceId": "f2-cables-2",
+      "at": [
+        27.2,
+        10.8
+      ],
+      "ambientPoolId": "flo-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "cables-5",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "greta-npc",
+      "personId": "greta",
+      "floorId": "f2-hall",
+      "spaceId": "f2-cables-2",
+      "at": [
+        25,
+        9.2
+      ],
+      "ambientPoolId": "greta-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "cables-6",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hugo-npc",
+      "personId": "hugo",
+      "floorId": "f2-hall",
+      "spaceId": "f2-cables-3",
+      "at": [
+        22.8,
+        4.6
+      ],
+      "ambientPoolId": "hugo-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "cables-7",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ines-npc",
+      "personId": "ines",
+      "floorId": "f2-hall",
+      "spaceId": "f2-cables-3",
+      "at": [
+        27.2,
+        4.6
+      ],
+      "ambientPoolId": "ines-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "cables-8",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "jory-npc",
+      "personId": "jory",
+      "floorId": "f2-hall",
+      "spaceId": "f2-cables-3",
+      "at": [
+        25,
+        2.7
+      ],
+      "ambientPoolId": "jory-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "cables-boss",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "kenji-npc",
+      "personId": "kenji",
+      "floorId": "f2-hall",
+      "spaceId": "f2-sums-1",
+      "at": [
+        32.2,
+        22.8
+      ],
+      "ambientPoolId": "kenji-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "sums-1",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lola-npc",
+      "personId": "lola",
+      "floorId": "f2-hall",
+      "spaceId": "f2-sums-1",
+      "at": [
+        32.2,
+        27.2
+      ],
+      "ambientPoolId": "lola-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "sums-2",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mack-npc",
+      "personId": "mack",
+      "floorId": "f2-hall",
+      "spaceId": "f2-sums-1",
+      "at": [
+        34.2,
+        25
+      ],
+      "ambientPoolId": "mack-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "sums-3",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "nola-npc",
+      "personId": "nola",
+      "floorId": "f2-hall",
+      "spaceId": "f2-sums-2",
+      "at": [
+        39.2,
+        22.8
+      ],
+      "ambientPoolId": "nola-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "sums-4",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "otis-npc",
+      "personId": "otis",
+      "floorId": "f2-hall",
+      "spaceId": "f2-sums-2",
+      "at": [
+        39.2,
+        27.2
+      ],
+      "ambientPoolId": "otis-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "sums-5",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pia-npc",
+      "personId": "pia",
+      "floorId": "f2-hall",
+      "spaceId": "f2-sums-2",
+      "at": [
+        40.8,
+        25
+      ],
+      "ambientPoolId": "pia-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "sums-6",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "raf-npc",
+      "personId": "raf",
+      "floorId": "f2-hall",
+      "spaceId": "f2-sums-3",
+      "at": [
+        45.4,
+        22.8
+      ],
+      "ambientPoolId": "raf-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "sums-7",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "saga-npc",
+      "personId": "saga",
+      "floorId": "f2-hall",
+      "spaceId": "f2-sums-3",
+      "at": [
+        45.4,
+        27.2
+      ],
+      "ambientPoolId": "saga-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "sums-8",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tam-npc",
+      "personId": "tam",
+      "floorId": "f2-hall",
+      "spaceId": "f2-sums-3",
+      "at": [
+        47.3,
+        25
+      ],
+      "ambientPoolId": "tam-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "sums-boss",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ulla-npc",
+      "personId": "ulla",
+      "floorId": "f2-hall",
+      "spaceId": "f2-copier-1",
+      "at": [
+        17.8,
+        27.2
+      ],
+      "ambientPoolId": "ulla-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "copier-1",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "vera-npc",
+      "personId": "vera",
+      "floorId": "f2-hall",
+      "spaceId": "f2-copier-1",
+      "at": [
+        17.8,
+        22.8
+      ],
+      "ambientPoolId": "vera-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "copier-2",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wim-npc",
+      "personId": "wim",
+      "floorId": "f2-hall",
+      "spaceId": "f2-copier-1",
+      "at": [
+        15.8,
+        25
+      ],
+      "ambientPoolId": "wim-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "copier-3",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "xavi-npc",
+      "personId": "xavi",
+      "floorId": "f2-hall",
+      "spaceId": "f2-copier-2",
+      "at": [
+        10.8,
+        27.2
+      ],
+      "ambientPoolId": "xavi-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "copier-4",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "yuri-npc",
+      "personId": "yuri",
+      "floorId": "f2-hall",
+      "spaceId": "f2-copier-2",
+      "at": [
+        10.8,
+        22.8
+      ],
+      "ambientPoolId": "yuri-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "copier-5",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "zola-npc",
+      "personId": "zola",
+      "floorId": "f2-hall",
+      "spaceId": "f2-copier-2",
+      "at": [
+        9.2,
+        25
+      ],
+      "ambientPoolId": "zola-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "copier-6",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "arlo-npc",
+      "personId": "arlo",
+      "floorId": "f2-hall",
+      "spaceId": "f2-copier-3",
+      "at": [
+        4.6,
+        27.2
+      ],
+      "ambientPoolId": "arlo-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "copier-7",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "bina-npc",
+      "personId": "bina",
+      "floorId": "f2-hall",
+      "spaceId": "f2-copier-3",
+      "at": [
+        4.6,
+        22.8
+      ],
+      "ambientPoolId": "bina-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "copier-8",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cato-npc",
+      "personId": "cato",
+      "floorId": "f2-hall",
+      "spaceId": "f2-copier-3",
+      "at": [
+        2.7,
+        25
+      ],
+      "ambientPoolId": "cato-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "copier-boss",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dot-npc",
+      "personId": "dot",
+      "floorId": "f3-hall",
+      "spaceId": "f3-coffee-1",
+      "at": [
+        22.8,
+        17.8
+      ],
+      "ambientPoolId": "dot-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "coffee-1",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ezra-npc",
+      "personId": "ezra",
+      "floorId": "f3-hall",
+      "spaceId": "f3-coffee-1",
+      "at": [
+        27.2,
+        17.8
+      ],
+      "ambientPoolId": "ezra-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "coffee-2",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fern-npc",
+      "personId": "fern",
+      "floorId": "f3-hall",
+      "spaceId": "f3-coffee-1",
+      "at": [
+        25,
+        15.8
+      ],
+      "ambientPoolId": "fern-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "coffee-3",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gil-npc",
+      "personId": "gil",
+      "floorId": "f3-hall",
+      "spaceId": "f3-coffee-2",
+      "at": [
+        22.8,
+        10.8
+      ],
+      "ambientPoolId": "gil-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "coffee-4",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hollis-npc",
+      "personId": "hollis",
+      "floorId": "f3-hall",
+      "spaceId": "f3-coffee-2",
+      "at": [
+        27.2,
+        10.8
+      ],
+      "ambientPoolId": "hollis-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "coffee-5",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ida-npc",
+      "personId": "ida",
+      "floorId": "f3-hall",
+      "spaceId": "f3-coffee-2",
+      "at": [
+        25,
+        9.2
+      ],
+      "ambientPoolId": "ida-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "coffee-6",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "jax-npc",
+      "personId": "jax",
+      "floorId": "f3-hall",
+      "spaceId": "f3-coffee-3",
+      "at": [
+        22.8,
+        4.6
+      ],
+      "ambientPoolId": "jax-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "coffee-7",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "kaya-npc",
+      "personId": "kaya",
+      "floorId": "f3-hall",
+      "spaceId": "f3-coffee-3",
+      "at": [
+        27.2,
+        4.6
+      ],
+      "ambientPoolId": "kaya-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "coffee-8",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lars-npc",
+      "personId": "lars",
+      "floorId": "f3-hall",
+      "spaceId": "f3-coffee-3",
+      "at": [
+        25,
+        2.7
+      ],
+      "ambientPoolId": "lars-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "coffee-boss",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "moss-npc",
+      "personId": "moss",
+      "floorId": "f3-hall",
+      "spaceId": "f3-typos-1",
+      "at": [
+        32.2,
+        22.8
+      ],
+      "ambientPoolId": "moss-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "typos-1",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "nia-npc",
+      "personId": "nia",
+      "floorId": "f3-hall",
+      "spaceId": "f3-typos-1",
+      "at": [
+        32.2,
+        27.2
+      ],
+      "ambientPoolId": "nia-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "typos-2",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ozzy-npc",
+      "personId": "ozzy",
+      "floorId": "f3-hall",
+      "spaceId": "f3-typos-1",
+      "at": [
+        34.2,
+        25
+      ],
+      "ambientPoolId": "ozzy-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "typos-3",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "posy-npc",
+      "personId": "posy",
+      "floorId": "f3-hall",
+      "spaceId": "f3-typos-2",
+      "at": [
+        39.2,
+        22.8
+      ],
+      "ambientPoolId": "posy-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "typos-4",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "remy-npc",
+      "personId": "remy",
+      "floorId": "f3-hall",
+      "spaceId": "f3-typos-2",
+      "at": [
+        39.2,
+        27.2
+      ],
+      "ambientPoolId": "remy-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "typos-5",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sana-npc",
+      "personId": "sana",
+      "floorId": "f3-hall",
+      "spaceId": "f3-typos-2",
+      "at": [
+        40.8,
+        25
+      ],
+      "ambientPoolId": "sana-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "typos-6",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "teo-npc",
+      "personId": "teo",
+      "floorId": "f3-hall",
+      "spaceId": "f3-typos-3",
+      "at": [
+        45.4,
+        22.8
+      ],
+      "ambientPoolId": "teo-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "typos-7",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "uri-npc",
+      "personId": "uri",
+      "floorId": "f3-hall",
+      "spaceId": "f3-typos-3",
+      "at": [
+        45.4,
+        27.2
+      ],
+      "ambientPoolId": "uri-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "typos-8",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "vada-npc",
+      "personId": "vada",
+      "floorId": "f3-hall",
+      "spaceId": "f3-typos-3",
+      "at": [
+        47.3,
+        25
+      ],
+      "ambientPoolId": "vada-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "typos-boss",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wren-npc",
+      "personId": "wren",
+      "floorId": "f3-hall",
+      "spaceId": "f3-faces-1",
+      "at": [
+        17.8,
+        27.2
+      ],
+      "ambientPoolId": "wren-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "faces-1",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "yael-npc",
+      "personId": "yael",
+      "floorId": "f3-hall",
+      "spaceId": "f3-faces-1",
+      "at": [
+        17.8,
+        22.8
+      ],
+      "ambientPoolId": "yael-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "faces-2",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "zane-npc",
+      "personId": "zane",
+      "floorId": "f3-hall",
+      "spaceId": "f3-faces-1",
+      "at": [
+        15.8,
+        25
+      ],
+      "ambientPoolId": "zane-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "faces-3",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "aldo-npc",
+      "personId": "aldo",
+      "floorId": "f3-hall",
+      "spaceId": "f3-faces-2",
+      "at": [
+        10.8,
+        27.2
+      ],
+      "ambientPoolId": "aldo-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "faces-4",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "bex-npc",
+      "personId": "bex",
+      "floorId": "f3-hall",
+      "spaceId": "f3-faces-2",
+      "at": [
+        10.8,
+        22.8
+      ],
+      "ambientPoolId": "bex-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "faces-5",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cleo-npc",
+      "personId": "cleo",
+      "floorId": "f3-hall",
+      "spaceId": "f3-faces-2",
+      "at": [
+        9.2,
+        25
+      ],
+      "ambientPoolId": "cleo-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "faces-6",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev-npc",
+      "personId": "dev",
+      "floorId": "f3-hall",
+      "spaceId": "f3-faces-3",
+      "at": [
+        4.6,
+        27.2
+      ],
+      "ambientPoolId": "dev-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "faces-7",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "etta-npc",
+      "personId": "etta",
+      "floorId": "f3-hall",
+      "spaceId": "f3-faces-3",
+      "at": [
+        4.6,
+        22.8
+      ],
+      "ambientPoolId": "etta-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "faces-8",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "finn-npc",
+      "personId": "finn",
+      "floorId": "f3-hall",
+      "spaceId": "f3-faces-3",
+      "at": [
+        2.7,
+        25
+      ],
+      "ambientPoolId": "finn-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "faces-boss",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gwen-npc",
+      "personId": "gwen",
+      "floorId": "f4-hall",
+      "spaceId": "f4-giant-1",
+      "at": [
+        22.8,
+        17.8
+      ],
+      "ambientPoolId": "gwen-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "giant-1",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hal-npc",
+      "personId": "hal",
+      "floorId": "f4-hall",
+      "spaceId": "f4-giant-1",
+      "at": [
+        27.2,
+        17.8
+      ],
+      "ambientPoolId": "hal-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "giant-2",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "isla-npc",
+      "personId": "isla",
+      "floorId": "f4-hall",
+      "spaceId": "f4-giant-1",
+      "at": [
+        25,
+        15.8
+      ],
+      "ambientPoolId": "isla-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "giant-3",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "jed-npc",
+      "personId": "jed",
+      "floorId": "f4-hall",
+      "spaceId": "f4-giant-2",
+      "at": [
+        22.8,
+        10.8
+      ],
+      "ambientPoolId": "jed-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "giant-4",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "kit-npc",
+      "personId": "kit",
+      "floorId": "f4-hall",
+      "spaceId": "f4-giant-2",
+      "at": [
+        27.2,
+        10.8
+      ],
+      "ambientPoolId": "kit-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "giant-5",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lux-npc",
+      "personId": "lux",
+      "floorId": "f4-hall",
+      "spaceId": "f4-giant-2",
+      "at": [
+        25,
+        9.2
+      ],
+      "ambientPoolId": "lux-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "giant-6",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mabel-npc",
+      "personId": "mabel",
+      "floorId": "f4-hall",
+      "spaceId": "f4-giant-3",
+      "at": [
+        22.8,
+        4.6
+      ],
+      "ambientPoolId": "mabel-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "giant-7",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ned-npc",
+      "personId": "ned",
+      "floorId": "f4-hall",
+      "spaceId": "f4-giant-3",
+      "at": [
+        27.2,
+        4.6
+      ],
+      "ambientPoolId": "ned-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "giant-8",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "opal-npc",
+      "personId": "opal",
+      "floorId": "f4-hall",
+      "spaceId": "f4-giant-3",
+      "at": [
+        25,
+        2.7
+      ],
+      "ambientPoolId": "opal-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "giant-boss",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pim-npc",
+      "personId": "pim",
+      "floorId": "f4-hall",
+      "spaceId": "f4-blocks-1",
+      "at": [
+        32.2,
+        22.8
+      ],
+      "ambientPoolId": "pim-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "blocks-1",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ravi-npc",
+      "personId": "ravi",
+      "floorId": "f4-hall",
+      "spaceId": "f4-blocks-1",
+      "at": [
+        32.2,
+        27.2
+      ],
+      "ambientPoolId": "ravi-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "blocks-2",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "suki-npc",
+      "personId": "suki",
+      "floorId": "f4-hall",
+      "spaceId": "f4-blocks-1",
+      "at": [
+        34.2,
+        25
+      ],
+      "ambientPoolId": "suki-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "blocks-3",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tor-npc",
+      "personId": "tor",
+      "floorId": "f4-hall",
+      "spaceId": "f4-blocks-2",
+      "at": [
+        39.2,
+        22.8
+      ],
+      "ambientPoolId": "tor-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "blocks-4",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ursa-npc",
+      "personId": "ursa",
+      "floorId": "f4-hall",
+      "spaceId": "f4-blocks-2",
+      "at": [
+        39.2,
+        27.2
+      ],
+      "ambientPoolId": "ursa-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "blocks-5",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "van-npc",
+      "personId": "van",
+      "floorId": "f4-hall",
+      "spaceId": "f4-blocks-2",
+      "at": [
+        40.8,
+        25
+      ],
+      "ambientPoolId": "van-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "blocks-6",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "willa-npc",
+      "personId": "willa",
+      "floorId": "f4-hall",
+      "spaceId": "f4-blocks-3",
+      "at": [
+        45.4,
+        22.8
+      ],
+      "ambientPoolId": "willa-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "blocks-7",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ximo-npc",
+      "personId": "ximo",
+      "floorId": "f4-hall",
+      "spaceId": "f4-blocks-3",
+      "at": [
+        45.4,
+        27.2
+      ],
+      "ambientPoolId": "ximo-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "blocks-8",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "yves-npc",
+      "personId": "yves",
+      "floorId": "f4-hall",
+      "spaceId": "f4-blocks-3",
+      "at": [
+        47.3,
+        25
+      ],
+      "ambientPoolId": "yves-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "blocks-boss",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "zuri-npc",
+      "personId": "zuri",
+      "floorId": "f4-hall",
+      "spaceId": "f4-gauntlet-1",
+      "at": [
+        17.8,
+        27.2
+      ],
+      "ambientPoolId": "zuri-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "gauntlet-1",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "amos-npc",
+      "personId": "amos",
+      "floorId": "f4-hall",
+      "spaceId": "f4-gauntlet-1",
+      "at": [
+        17.8,
+        22.8
+      ],
+      "ambientPoolId": "amos-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "gauntlet-2",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "blythe-npc",
+      "personId": "blythe",
+      "floorId": "f4-hall",
+      "spaceId": "f4-gauntlet-1",
+      "at": [
+        15.8,
+        25
+      ],
+      "ambientPoolId": "blythe-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "gauntlet-3",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cruz-npc",
+      "personId": "cruz",
+      "floorId": "f4-hall",
+      "spaceId": "f4-gauntlet-2",
+      "at": [
+        10.8,
+        27.2
+      ],
+      "ambientPoolId": "cruz-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "gauntlet-4",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dax-npc",
+      "personId": "dax",
+      "floorId": "f4-hall",
+      "spaceId": "f4-gauntlet-2",
+      "at": [
+        10.8,
+        22.8
+      ],
+      "ambientPoolId": "dax-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "gauntlet-5",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "elke-npc",
+      "personId": "elke",
+      "floorId": "f4-hall",
+      "spaceId": "f4-gauntlet-2",
+      "at": [
+        9.2,
+        25
+      ],
+      "ambientPoolId": "elke-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "gauntlet-6",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fitz-npc",
+      "personId": "fitz",
+      "floorId": "f4-hall",
+      "spaceId": "f4-gauntlet-3",
+      "at": [
+        4.6,
+        27.2
+      ],
+      "ambientPoolId": "fitz-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "gauntlet-7",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gigi-npc",
+      "personId": "gigi",
+      "floorId": "f4-hall",
+      "spaceId": "f4-gauntlet-3",
+      "at": [
+        4.6,
+        22.8
+      ],
+      "ambientPoolId": "gigi-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "gauntlet-8",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "heidi-npc",
+      "personId": "heidi",
+      "floorId": "f4-hall",
+      "spaceId": "f4-gauntlet-3",
+      "at": [
+        2.7,
+        25
+      ],
+      "ambientPoolId": "heidi-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "task",
+            "taskId": "gauntlet-boss",
+            "deadline": {
+              "day": "mon",
+              "at": "17:00"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "roomBindings": [],
+  "personBindings": [],
+  "objectBindings": []
+}

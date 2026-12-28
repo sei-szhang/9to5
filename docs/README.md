@@ -112,6 +112,7 @@ Decision records:
 | [Sports 1](world-designs/challenge/sports-1.md) | The design of a sports trivia Challenge |
 | [Cinema 1](world-designs/challenge/cinema-1.md) | The design of a movie trivia Challenge |
 | [Culinary 1](world-designs/challenge/culinary-1.md) | The design of a food and drink trivia Challenge |
+| [Minigames 1](world-designs/challenge/minigames-1.md) | The design of the minigame Challenge |
 | [Writing a Challenge world](world-designs/challenge-brief.md) | The brief Create from AI adds for a Challenge |
 
 ## Briefs for other AIs (`prompts/`)

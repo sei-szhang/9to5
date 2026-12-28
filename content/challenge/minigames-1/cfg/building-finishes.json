@@ -1,0 +1,191 @@
+{
+  "format": "9to5-building-finishes",
+  "version": 1,
+  "simplename": "Finishes",
+  "id": "minigames-1-finishes-layout",
+  "buildingId": "fb-minigames-1",
+  "defaultPresetId": "hall-gray",
+  "proceduralWindows": false,
+  "roomOverrides": [
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-grid-1",
+      "presetId": "grid-1"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-grid-2",
+      "presetId": "grid-2"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-grid-3",
+      "presetId": "grid-3"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-inbox-1",
+      "presetId": "inbox-1"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-inbox-2",
+      "presetId": "inbox-2"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-inbox-3",
+      "presetId": "inbox-3"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-stapler-1",
+      "presetId": "stapler-1"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-stapler-2",
+      "presetId": "stapler-2"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-stapler-3",
+      "presetId": "stapler-3"
+    },
+    {
+      "floorId": "f2-hall",
+      "spaceId": "f2-cables-1",
+      "presetId": "cables-1"
+    },
+    {
+      "floorId": "f2-hall",
+      "spaceId": "f2-cables-2",
+      "presetId": "cables-2"
+    },
+    {
+      "floorId": "f2-hall",
+      "spaceId": "f2-cables-3",
+      "presetId": "cables-3"
+    },
+    {
+      "floorId": "f2-hall",
+      "spaceId": "f2-sums-1",
+      "presetId": "sums-1"
+    },
+    {
+      "floorId": "f2-hall",
+      "spaceId": "f2-sums-2",
+      "presetId": "sums-2"
+    },
+    {
+      "floorId": "f2-hall",
+      "spaceId": "f2-sums-3",
+      "presetId": "sums-3"
+    },
+    {
+      "floorId": "f2-hall",
+      "spaceId": "f2-copier-1",
+      "presetId": "copier-1"
+    },
+    {
+      "floorId": "f2-hall",
+      "spaceId": "f2-copier-2",
+      "presetId": "copier-2"
+    },
+    {
+      "floorId": "f2-hall",
+      "spaceId": "f2-copier-3",
+      "presetId": "copier-3"
+    },
+    {
+      "floorId": "f3-hall",
+      "spaceId": "f3-coffee-1",
+      "presetId": "coffee-1"
+    },
+    {
+      "floorId": "f3-hall",
+      "spaceId": "f3-coffee-2",
+      "presetId": "coffee-2"
+    },
+    {
+      "floorId": "f3-hall",
+      "spaceId": "f3-coffee-3",
+      "presetId": "coffee-3"
+    },
+    {
+      "floorId": "f3-hall",
+      "spaceId": "f3-typos-1",
+      "presetId": "typos-1"
+    },
+    {
+      "floorId": "f3-hall",
+      "spaceId": "f3-typos-2",
+      "presetId": "typos-2"
+    },
+    {
+      "floorId": "f3-hall",
+      "spaceId": "f3-typos-3",
+      "presetId": "typos-3"
+    },
+    {
+      "floorId": "f3-hall",
+      "spaceId": "f3-faces-1",
+      "presetId": "faces-1"
+    },
+    {
+      "floorId": "f3-hall",
+      "spaceId": "f3-faces-2",
+      "presetId": "faces-2"
+    },
+    {
+      "floorId": "f3-hall",
+      "spaceId": "f3-faces-3",
+      "presetId": "faces-3"
+    },
+    {
+      "floorId": "f4-hall",
+      "spaceId": "f4-giant-1",
+      "presetId": "giant-1"
+    },
+    {
+      "floorId": "f4-hall",
+      "spaceId": "f4-giant-2",
+      "presetId": "giant-2"
+    },
+    {
+      "floorId": "f4-hall",
+      "spaceId": "f4-giant-3",
+      "presetId": "giant-3"
+    },
+    {
+      "floorId": "f4-hall",
+      "spaceId": "f4-blocks-1",
+      "presetId": "blocks-1"
+    },
+    {
+      "floorId": "f4-hall",
+      "spaceId": "f4-blocks-2",
+      "presetId": "blocks-2"
+    },
+    {
+      "floorId": "f4-hall",
+      "spaceId": "f4-blocks-3",
+      "presetId": "blocks-3"
+    },
+    {
+      "floorId": "f4-hall",
+      "spaceId": "f4-gauntlet-1",
+      "presetId": "gauntlet-1"
+    },
+    {
+      "floorId": "f4-hall",
+      "spaceId": "f4-gauntlet-2",
+      "presetId": "gauntlet-2"
+    },
+    {
+      "floorId": "f4-hall",
+      "spaceId": "f4-gauntlet-3",
+      "presetId": "gauntlet-3"
+    }
+  ]
+}

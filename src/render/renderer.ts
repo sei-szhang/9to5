@@ -1,6 +1,13 @@
 import { setStyleId, styleId } from "./styles/current";
 import { fontsReady, loadStyleFonts } from "./styles/fonts";
-import { backgroundColor, lightScene, styleShadows } from "./styles/scene";
+import {
+  backgroundColor,
+  lightHour,
+  lightScene,
+  styleShadows,
+  type BaseLight,
+} from "./styles/scene";
+import { daylightAt } from "./styles/daylight";
 import { stylePass } from "./styles/pass";
 import { styleEffects } from "./styles/effects";
 import { seesFigure } from "./sight";
@@ -12,6 +19,7 @@ import {
   type SceneHit,
 } from "./picking";
 import * as THREE from "three";
+import type { FloorModel } from "../world";
 import { rayPlaneY } from "./camera-math";
 import { type Mood, type StyleId, type Vec2 } from "../core";
 import { CUTAWAY_CONFIG } from "./cutaway";
@@ -118,6 +126,8 @@ export class ThreeRenderer extends RendererView implements RenderHandle {
     return y <= cutWallHeight(piece.height, this.cuts[i] ?? 0, ratio) + 1e-3;
   }
 
+  // Declared without a value: the base constructor sets it, through setQuality.
+  declare private baseLight: BaseLight | undefined;
   private playerLook: SceneDecor["playerLook"];
   private playerSpeech: string | undefined;
   private disposed = false;
@@ -135,7 +145,6 @@ export class ThreeRenderer extends RendererView implements RenderHandle {
     if (style === styleId()) return;
     setStyleId(style);
     this.light();
-    this.renderer.setClearColor(this.firstPerson ? PALETTE.sky : backgroundColor());
     this.newPlayer();
     this.redraw();
     this.awaitFonts();
@@ -155,12 +164,30 @@ export class ThreeRenderer extends RendererView implements RenderHandle {
     const shadows = this.quality === "high" && styleShadows();
     renderer.shadowMap.enabled = shadows;
     sun.castShadow = shadows;
-    lightScene({ renderer, scene, hemi, sun }, this.quality);
+    this.baseLight = lightScene({ renderer, scene, hemi, sun }, this.quality);
+    this.applyDaylight();
     const id = styleId();
     this.ink?.dispose();
     // Comic on Low keeps cel shading without outlines; Pixel looks the same everywhere.
     this.ink = stylePass(renderer, id, this.quality === "low");
     this.newEffects();
+  }
+
+  /** The lights, sky and everything unlit as they are at this hour. */
+  protected applyDaylight(): void {
+    // Not before the first lights: the base class is still being built.
+    if (!this.baseLight) return;
+    const { renderer, scene, hemi, sun } = this;
+    const hour = daylightAt(this.minute, styleId());
+    const tint = lightHour({ renderer, scene, hemi, sun }, this.baseLight, hour);
+    this.sunHeight = hour.height;
+    const sky = new THREE.Color().setRGB(...hour.sky, THREE.SRGBColorSpace);
+    if (this.firstPerson) renderer.setClearColor(sky);
+    else renderer.setClearColor(new THREE.Color(backgroundColor()).multiply(tint));
+    const ground = (this.outdoors.material as THREE.MeshBasicMaterial).color;
+    ground.set(PALETTE.outdoorGround).multiply(tint);
+    (this.ceiling?.material as THREE.MeshBasicMaterial | undefined)?.color.copy(tint);
+    this.windows?.setSky(sky);
   }
 
   private newEffects(): void {
@@ -204,6 +231,12 @@ export class ThreeRenderer extends RendererView implements RenderHandle {
     this.effects?.dispose();
     super.dispose();
     setStyleId("lifelike");
+  }
+
+  /** A new floor's sky, ceiling and windows take the hour's light at once. */
+  override loadFloor(model: FloorModel): void {
+    super.loadFloor(model);
+    this.applyDaylight();
   }
 
   setLowWalls(on: boolean): void {

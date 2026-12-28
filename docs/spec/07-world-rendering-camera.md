@@ -223,3 +223,15 @@ slow strides, Papercraft rocks, Cyber skates) and puts small particles in the ai
 (dust, sparks, scraps, trails). Lantern flames flicker. Particles stop on Low; particles and flicker
 stop when the device asks for reduced motion. On the play screen and in character select every
 portrait is drawn in the style; the main menu and editor keep the plain portrait.
+
+## 11. Light through the day
+
+The world's light follows the workday clock (SCR-2290), in first and third person: bright and a
+little cool at 9, plain from 11 to 1, golden through the afternoon and dusk by 5, with shadows
+growing longer (High only casts them). What windows look out on, the ceilings, the ground outside
+and the background take the same hour. Labels, marks, signs and speech bubbles are unlit and do not
+change, and no hour is dim enough to hide a person.
+
+Every style takes the change its own way: Noir only dims and stays gray, Sketch takes about half
+(dim surfaces hatch), and Cyber, whose floors and walls light themselves, tints them too. A
+Challenge has no time of day, so its light stays as at midday.

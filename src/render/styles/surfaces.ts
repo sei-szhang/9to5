@@ -190,6 +190,9 @@ const PATTERNS: Readonly<Record<SurfaceLook, Pattern>> = {
   cyber: CYBER,
 };
 
+/** The hour's light on surfaces that no lamp reaches, shared by every one of them (SCR-2290). */
+export const unlitHaze = { value: new THREE.Color(0, 0, 0) };
+
 /** The light steps of cel shading, dark to lit. */
 const STEPS: Readonly<Record<"comic" | "pixel", readonly number[]>> = {
   comic: [105, 180, 255],
@@ -329,6 +332,13 @@ export function styledMaterial(
     shader.fragmentShader = shader.fragmentShader
       .replace("#include <common>", `#include <common>\nvarying vec3 vW; varying vec3 vN;${NOISE}`)
       .replace("#include <alphamap_fragment>", `#include <alphamap_fragment>\n{ ${pattern} }`);
+    if (material instanceof THREE.MeshBasicMaterial) {
+      shader.uniforms.uHaze = unlitHaze;
+      shader.fragmentShader = `uniform vec3 uHaze;\n${shader.fragmentShader}`.replace(
+        "#include <opaque_fragment>",
+        "outgoingLight += uHaze;\n#include <opaque_fragment>",
+      );
+    }
   };
   material.customProgramCacheKey = () => `${look}:${kind}:${key}`;
   return material;

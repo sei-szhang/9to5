@@ -4,7 +4,8 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import type { StyleId } from "../../core";
 import type { QualityPreset } from "../renderer/types";
 import { styleId } from "./current";
-import { styledMaterial, type SurfaceKind, type SurfaceLook } from "./surfaces";
+import { styledMaterial, unlitHaze, type SurfaceKind, type SurfaceLook } from "./surfaces";
+import type { Daylight } from "./daylight";
 
 /** What a style changes about the scene as a whole. */
 export interface SceneLights {
@@ -93,7 +94,7 @@ const LIGHTS: Readonly<Record<SurfaceLook, Lighting>> = {
 };
 
 /** Sets the lights, reflections and tone mapping of the style in force. */
-export function lightScene(at: SceneLights, quality: QualityPreset): void {
+export function lightScene(at: SceneLights, quality: QualityPreset): BaseLight {
   const look = surfaceLook(quality);
   const light = look ? LIGHTS[look] : PLAIN;
   at.renderer.toneMapping = light.exposure ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
@@ -101,12 +102,44 @@ export function lightScene(at: SceneLights, quality: QualityPreset): void {
   at.renderer.shadowMap.type = THREE.PCFShadowMap;
   at.sun.shadow.radius = styleId() === "lifelike" ? 5 : 1;
   at.scene.environment = look === "shine" ? environmentFor(at.renderer) : null;
-  at.scene.environmentIntensity = 0.3;
+  at.scene.environmentIntensity = ENVIRONMENT;
   at.hemi.color.set(light.sky ?? "#ffffff");
   at.hemi.groundColor.set(light.ground ?? "#8a8f98");
   at.hemi.intensity = light.fill;
   at.sun.color.set(light.sunColor ?? "#ffffff");
   at.sun.intensity = light.sun;
+  return {
+    sky: at.hemi.color.clone(),
+    ground: at.hemi.groundColor.clone(),
+    fill: light.fill,
+    sunColor: at.sun.color.clone(),
+    sun: light.sun,
+  };
+}
+
+/** A style's lights before the hour changes them. */
+export interface BaseLight {
+  readonly sky: THREE.Color;
+  readonly ground: THREE.Color;
+  readonly fill: number;
+  readonly sunColor: THREE.Color;
+  readonly sun: number;
+}
+
+const ENVIRONMENT = 0.3;
+const times = new THREE.Color();
+
+/** Lays the hour over the lights of the style (SCR-2290). Returns the tint of unlit things. */
+export function lightHour(at: SceneLights, base: BaseLight, hour: Daylight): THREE.Color {
+  times.setRGB(...hour.fill);
+  at.hemi.color.copy(base.sky).multiply(times);
+  at.hemi.groundColor.copy(base.ground).multiply(times);
+  at.hemi.intensity = base.fill * hour.fillPower;
+  at.sun.color.copy(base.sunColor).multiply(times.setRGB(...hour.sun));
+  at.sun.intensity = base.sun * hour.sunPower;
+  at.scene.environmentIntensity = ENVIRONMENT * hour.fillPower;
+  unlitHaze.value.setRGB(...hour.haze);
+  return new THREE.Color(...hour.fill).multiplyScalar(Math.min(1, hour.fillPower));
 }
 
 /** The styled materials made from each plain one, by look. */

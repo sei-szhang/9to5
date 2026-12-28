@@ -76,15 +76,18 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
 A scenario with a `challenge` field (doc 04) is a test with a few lives, played in one sitting.
 
 - **No day clock.** The time stays at 9:00 and the clock bar is not shown, so nothing expires.
-- **Quiz NPCs.** An NPC's task has no offer to accept and no deadline: the dialog (titled **Quiz**)
-  has **Start**, which asks the question or opens the minigame. A question gives `seconds`.
+- **Quiz and minigame NPCs.** An NPC's task has no offer to accept and no deadline: the dialog
+  (titled **Quiz** or **Minigame**) has **Start**, which asks the question or opens the minigame. A
+  question gives `seconds`; a minigame keeps its level's own time limit.
 - **Misses.** A wrong answer, a timer that runs out (no answer is picked), a minigame not solved and
   **Abandon** each take `missCost` Reputation, counted over the whole run. An abandoned task counts
   as answered, so its room can still be finished.
 - **None of:** perks, hints, auto play, the social test, the AI chat bonus, Leave Work.
-- **Fresh questions.** Each attempt, **Try again** included, draws anew, asks none twice in a run
-  while the pool lasts, and puts the answers in a new order.
-- **PP.** Each right answer pays `ppPerRight` at once. Tasks pay their EP as usual.
+- **Fresh questions and levels.** Each attempt, **Try again** included, draws anew, and none comes
+  twice in a run while the pool lasts. Answers come in a new order.
+- **PP.** Each right answer pays `ppPerRight` at once. A solved minigame pays it by speed, as
+  minigames are scored elsewhere: all of it within half the time limit, half of it at the limit. A
+  game whose pace is fixed pays all of it. Tasks pay their EP as usual.
 - **Trophy.** Once a path's `finalTask` is answered, right or wrong, its trophy shows a "!". Using
   it asks **End run** or **Keep playing**, and says more PP waits while a path is unfinished. Before
   that it only says the path is not finished.
@@ -92,7 +95,7 @@ A scenario with a `challenge` field (doc 04) is a test with a few lives, played 
   which paths were finished. Like any collectible it stays found between runs.
 - **The end.** Below the minimum the run is over. It keeps its PP for the record, banks no EP and
   does not beat the scenario. **End run** at a trophy wins. The results open with no walk back to a
-  computer: paths finished, right answers, misses, PP and the EP banked, with **Try again** and
+  computer: paths finished, right answers or games solved, misses, PP and the EP banked, with **Try again** and
   **End run**.
 - **No starting point needed.** Without a starting point the run starts at the blueprint's start point.
 - The start popup says how many misses are allowed, in place of the day and the first-time hint.

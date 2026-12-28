@@ -63,8 +63,7 @@
           "subcategories"
         ],
         "additionalProperties": false
-      },
-      "minItems": 1
+      }
     },
     "questions": {
       "type": "array",
@@ -150,8 +149,7 @@
           "explanation"
         ],
         "additionalProperties": false
-      },
-      "minItems": 1
+      }
     }
   },
   "required": [

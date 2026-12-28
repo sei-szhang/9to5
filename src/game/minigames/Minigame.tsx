@@ -39,8 +39,8 @@ function AttemptResult({
   return (
     <GameResult
       quality={attempt.quality}
-      // A Challenge pays for right answers, whatever the speed.
-      score={run.challenge ? undefined : attempt.score}
+      // A Challenge pays a quiz for right answers, whatever the speed.
+      score={run.challenge && attempt.trivia ? undefined : attempt.score}
       pay={runPay(run, attempt)}
     />
   );

@@ -104,10 +104,11 @@ describe("focused test presets (round-3c)", () => {
     expect(filterRows(rows, "challenge").map((r) => r.id)).toEqual([
       "preset/cinema-1",
       "preset/culinary-1",
+      "preset/minigames-1",
       "preset/sports-1",
       "preset/video-game-trivia",
     ]);
-    expect(filterRows(rows, "tutorial")).toHaveLength(rows.length - 12);
+    expect(filterRows(rows, "tutorial")).toHaveLength(rows.length - 13);
     expect(pickRandomPlay(filterRows(rows, "user"))).toBeUndefined();
     const ids = new Set<string>();
     for (let i = 0; i < 40; i += 1) {

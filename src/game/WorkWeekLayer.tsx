@@ -102,14 +102,14 @@ function earned(ep: number | undefined, ...rest: string[]): string {
 }
 
 /** The text of a task-completion notification: outcome and the EP and PP it earned (SCR-039). */
-export function rewardNotice(a: TaskAttempt, challengePp?: number, pays = true): string {
+export function rewardNotice(a: TaskAttempt, challengePaid?: number, pays = true): string {
   const { title, reward } = a.offer.task;
   const ep = pays ? reward.ep : undefined;
   const paid = (words: string): string => (words === "" ? `${title}.` : `${title}: ${words}.`);
   if (a.offer.source === "object") return paid(earned(ep));
-  // A Challenge pays PP for a right answer (SCR-1670).
-  if (challengePp !== undefined)
-    return paid(earned(ep, ...(a.quality === 1 ? [`+${String(challengePp)} PP`] : [])));
+  // A Challenge says what a right answer or a solved game paid (SCR-1670).
+  if (challengePaid !== undefined)
+    return paid(earned(ep, ...(challengePaid > 0 ? [`+${String(challengePaid)} PP`] : [])));
   const reputation =
     reward.reputation && a.quality === 1 ? [`Reputation ${signed(reward.reputation)}`] : [];
   // A favor's social capital has a notice of its own (SCR-2250).
@@ -716,7 +716,8 @@ function useNotifications(
         send.current("info", checkInNotice(report));
       }),
       run.onCompleted((a) => {
-        send.current("reward", rewardNotice(a, run.challenge?.ppPerRight, run.earnsEp));
+        const won = run.challenge ? (run.paidFor(a.id)?.pp ?? 0) : undefined;
+        send.current("reward", rewardNotice(a, won, run.earnsEp));
       }),
       run.onTaskOpened((t) => {
         send.current("reward", openedNotice(t, run.whereToGet(t)));

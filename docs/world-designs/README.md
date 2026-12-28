@@ -23,6 +23,7 @@ what the player does, meets and learns; the files in `content/story/<name>/` car
 | [Sports 1](challenge/sports-1.md)                   | `content/challenge/sports-1/`          | Built                      |
 | [Cinema 1](challenge/cinema-1.md)                   | `content/challenge/cinema-1/`          | Built                      |
 | [Culinary 1](challenge/culinary-1.md)               | `content/challenge/culinary-1/`        | Built                      |
+| [Minigames 1](challenge/minigames-1.md)             | `content/challenge/minigames-1/`       | Built                      |
 
 ## How a world gets made
 

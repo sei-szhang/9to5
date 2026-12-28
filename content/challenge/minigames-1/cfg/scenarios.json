@@ -1,0 +1,195 @@
+{
+  "format": "9to5-scenarios",
+  "version": 3,
+  "simplename": "Scenarios",
+  "id": "minigames-1-scenarios",
+  "scenarios": [
+    {
+      "id": "three-lives",
+      "title": "Three Lives",
+      "difficulty": "medium",
+      "startRoom": {
+        "floorId": "f1-hall",
+        "spaceId": "f1-crossroads"
+      },
+      "minReputation": 30,
+      "challenge": {
+        "missCost": 10,
+        "seconds": 30,
+        "ppPerRight": 10,
+        "paths": [
+          {
+            "finalTask": "grid-boss",
+            "trophy": "grid-trophy",
+            "collectible": "keepsake-grid"
+          },
+          {
+            "finalTask": "inbox-boss",
+            "trophy": "inbox-trophy",
+            "collectible": "keepsake-inbox"
+          },
+          {
+            "finalTask": "stapler-boss",
+            "trophy": "stapler-trophy",
+            "collectible": "keepsake-stapler"
+          },
+          {
+            "finalTask": "cables-boss",
+            "trophy": "cables-trophy",
+            "collectible": "keepsake-cables"
+          },
+          {
+            "finalTask": "sums-boss",
+            "trophy": "sums-trophy",
+            "collectible": "keepsake-sums"
+          },
+          {
+            "finalTask": "copier-boss",
+            "trophy": "copier-trophy",
+            "collectible": "keepsake-copier"
+          },
+          {
+            "finalTask": "coffee-boss",
+            "trophy": "coffee-trophy",
+            "collectible": "keepsake-coffee"
+          },
+          {
+            "finalTask": "typos-boss",
+            "trophy": "typos-trophy",
+            "collectible": "keepsake-typos"
+          },
+          {
+            "finalTask": "faces-boss",
+            "trophy": "faces-trophy",
+            "collectible": "keepsake-faces"
+          },
+          {
+            "finalTask": "giant-boss",
+            "trophy": "giant-trophy",
+            "collectible": "keepsake-giant"
+          },
+          {
+            "finalTask": "blocks-boss",
+            "trophy": "blocks-trophy",
+            "collectible": "keepsake-blocks"
+          },
+          {
+            "finalTask": "gauntlet-boss",
+            "trophy": "gauntlet-trophy",
+            "collectible": "keepsake-gauntlet"
+          }
+        ]
+      },
+      "intro": {
+        "background": "12 paths of office minigames on 4 floors, three to a floor. Take the stairs for more. Each ends in a master and a trophy.",
+        "role": "You are {player}, the challenger.",
+        "goal": "Take a trophy to win. A solved game pays up to 10 PP, more when quick. The third miss ends the run."
+      },
+      "config": {
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "access": "cfg/access.json",
+        "pictures": "cfg/pictures.json",
+        "sounds": "cfg/sounds.json",
+        "collectibles": "cfg/collectibles.json"
+      }
+    },
+    {
+      "id": "sudden-death",
+      "title": "Sudden Death",
+      "difficulty": "hard",
+      "requires": "three-lives",
+      "startRoom": {
+        "floorId": "f1-hall",
+        "spaceId": "f1-crossroads"
+      },
+      "minReputation": 50,
+      "challenge": {
+        "missCost": 10,
+        "seconds": 30,
+        "ppPerRight": 10,
+        "paths": [
+          {
+            "finalTask": "grid-boss",
+            "trophy": "grid-trophy",
+            "collectible": "keepsake-grid"
+          },
+          {
+            "finalTask": "inbox-boss",
+            "trophy": "inbox-trophy",
+            "collectible": "keepsake-inbox"
+          },
+          {
+            "finalTask": "stapler-boss",
+            "trophy": "stapler-trophy",
+            "collectible": "keepsake-stapler"
+          },
+          {
+            "finalTask": "cables-boss",
+            "trophy": "cables-trophy",
+            "collectible": "keepsake-cables"
+          },
+          {
+            "finalTask": "sums-boss",
+            "trophy": "sums-trophy",
+            "collectible": "keepsake-sums"
+          },
+          {
+            "finalTask": "copier-boss",
+            "trophy": "copier-trophy",
+            "collectible": "keepsake-copier"
+          },
+          {
+            "finalTask": "coffee-boss",
+            "trophy": "coffee-trophy",
+            "collectible": "keepsake-coffee"
+          },
+          {
+            "finalTask": "typos-boss",
+            "trophy": "typos-trophy",
+            "collectible": "keepsake-typos"
+          },
+          {
+            "finalTask": "faces-boss",
+            "trophy": "faces-trophy",
+            "collectible": "keepsake-faces"
+          },
+          {
+            "finalTask": "giant-boss",
+            "trophy": "giant-trophy",
+            "collectible": "keepsake-giant"
+          },
+          {
+            "finalTask": "blocks-boss",
+            "trophy": "blocks-trophy",
+            "collectible": "keepsake-blocks"
+          },
+          {
+            "finalTask": "gauntlet-boss",
+            "trophy": "gauntlet-trophy",
+            "collectible": "keepsake-gauntlet"
+          }
+        ]
+      },
+      "intro": {
+        "background": "12 paths of office minigames on 4 floors, three to a floor. Take the stairs for more. Each ends in a master and a trophy.",
+        "role": "You are {player}, the challenger.",
+        "goal": "Take a trophy to win. A solved game pays up to 10 PP, more when quick. One miss ends the run."
+      },
+      "config": {
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "access": "cfg/access.json",
+        "pictures": "cfg/pictures.json",
+        "sounds": "cfg/sounds.json",
+        "collectibles": "cfg/collectibles.json"
+      }
+    }
+  ]
+}

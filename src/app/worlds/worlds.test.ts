@@ -42,6 +42,7 @@ describe("world summaries (SCR-036, SCR-042)", () => {
       "preset/harbor-gazette",
       "preset/little-museum",
       "preset/millwheel-bakery",
+      "preset/minigames-1",
       "preset/skyport-nine",
       "preset/sports-1",
       "preset/topple-and-co",
@@ -133,7 +134,7 @@ describe("the content folder layout (SCR-042)", () => {
 
   it("holds one folder per world, each with a valid <folder>.world", () => {
     const folders = bundledFolders();
-    expect(folders.length).toBe(36);
+    expect(folders.length).toBe(37);
     for (const f of folders) {
       expect(sourceOf(f.id), f.id).toBeDefined();
       const s = summarizeWorld({ id: f.id, source: "preset", files: f.files });

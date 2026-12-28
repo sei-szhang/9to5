@@ -1,0 +1,1207 @@
+{
+  "format": "9to5-dialogue-bank",
+  "version": 1,
+  "simplename": "Dialogue",
+  "id": "minigames-1-dialogue",
+  "linePools": [
+    {
+      "id": "ada-ambient",
+      "personId": "ada",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Ready when you are."
+        }
+      ]
+    },
+    {
+      "id": "bo-ambient",
+      "personId": "bo",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "No pressure. Some pressure."
+        }
+      ]
+    },
+    {
+      "id": "cass-ambient",
+      "personId": "cass",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I have seen quicker."
+        }
+      ]
+    },
+    {
+      "id": "dion-ambient",
+      "personId": "dion",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Take a breath first."
+        }
+      ]
+    },
+    {
+      "id": "eli-ambient",
+      "personId": "eli",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "One go each."
+        }
+      ]
+    },
+    {
+      "id": "fay-ambient",
+      "personId": "fay",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Watch the clock."
+        }
+      ]
+    },
+    {
+      "id": "gus-ambient",
+      "personId": "gus",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "You look warmed up."
+        }
+      ]
+    },
+    {
+      "id": "hana-ambient",
+      "personId": "hana",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Eyes on the game."
+        }
+      ]
+    },
+    {
+      "id": "ivo-ambient",
+      "personId": "ivo",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I never lose. Often."
+        }
+      ]
+    },
+    {
+      "id": "jun-ambient",
+      "personId": "jun",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Go on, then."
+        }
+      ]
+    },
+    {
+      "id": "kira-ambient",
+      "personId": "kira",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Steady hands now."
+        }
+      ]
+    },
+    {
+      "id": "lev-ambient",
+      "personId": "lev",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Ready when you are."
+        }
+      ]
+    },
+    {
+      "id": "mira-ambient",
+      "personId": "mira",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "No pressure. Some pressure."
+        }
+      ]
+    },
+    {
+      "id": "nils-ambient",
+      "personId": "nils",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I have seen quicker."
+        }
+      ]
+    },
+    {
+      "id": "oona-ambient",
+      "personId": "oona",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Take a breath first."
+        }
+      ]
+    },
+    {
+      "id": "pax-ambient",
+      "personId": "pax",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "One go each."
+        }
+      ]
+    },
+    {
+      "id": "quin-ambient",
+      "personId": "quin",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Watch the clock."
+        }
+      ]
+    },
+    {
+      "id": "rhea-ambient",
+      "personId": "rhea",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "You look warmed up."
+        }
+      ]
+    },
+    {
+      "id": "sven-ambient",
+      "personId": "sven",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Eyes on the game."
+        }
+      ]
+    },
+    {
+      "id": "tova-ambient",
+      "personId": "tova",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I never lose. Often."
+        }
+      ]
+    },
+    {
+      "id": "uma-ambient",
+      "personId": "uma",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Go on, then."
+        }
+      ]
+    },
+    {
+      "id": "vik-ambient",
+      "personId": "vik",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Steady hands now."
+        }
+      ]
+    },
+    {
+      "id": "wade-ambient",
+      "personId": "wade",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Ready when you are."
+        }
+      ]
+    },
+    {
+      "id": "xena-ambient",
+      "personId": "xena",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "No pressure. Some pressure."
+        }
+      ]
+    },
+    {
+      "id": "yara-ambient",
+      "personId": "yara",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I have seen quicker."
+        }
+      ]
+    },
+    {
+      "id": "zed-ambient",
+      "personId": "zed",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Take a breath first."
+        }
+      ]
+    },
+    {
+      "id": "abel-ambient",
+      "personId": "abel",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "One go each."
+        }
+      ]
+    },
+    {
+      "id": "bree-ambient",
+      "personId": "bree",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Watch the clock."
+        }
+      ]
+    },
+    {
+      "id": "cyd-ambient",
+      "personId": "cyd",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "You look warmed up."
+        }
+      ]
+    },
+    {
+      "id": "dara-ambient",
+      "personId": "dara",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Eyes on the game."
+        }
+      ]
+    },
+    {
+      "id": "emil-ambient",
+      "personId": "emil",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I never lose. Often."
+        }
+      ]
+    },
+    {
+      "id": "flo-ambient",
+      "personId": "flo",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Go on, then."
+        }
+      ]
+    },
+    {
+      "id": "greta-ambient",
+      "personId": "greta",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Steady hands now."
+        }
+      ]
+    },
+    {
+      "id": "hugo-ambient",
+      "personId": "hugo",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Ready when you are."
+        }
+      ]
+    },
+    {
+      "id": "ines-ambient",
+      "personId": "ines",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "No pressure. Some pressure."
+        }
+      ]
+    },
+    {
+      "id": "jory-ambient",
+      "personId": "jory",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I have seen quicker."
+        }
+      ]
+    },
+    {
+      "id": "kenji-ambient",
+      "personId": "kenji",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Take a breath first."
+        }
+      ]
+    },
+    {
+      "id": "lola-ambient",
+      "personId": "lola",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "One go each."
+        }
+      ]
+    },
+    {
+      "id": "mack-ambient",
+      "personId": "mack",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Watch the clock."
+        }
+      ]
+    },
+    {
+      "id": "nola-ambient",
+      "personId": "nola",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "You look warmed up."
+        }
+      ]
+    },
+    {
+      "id": "otis-ambient",
+      "personId": "otis",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Eyes on the game."
+        }
+      ]
+    },
+    {
+      "id": "pia-ambient",
+      "personId": "pia",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I never lose. Often."
+        }
+      ]
+    },
+    {
+      "id": "raf-ambient",
+      "personId": "raf",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Go on, then."
+        }
+      ]
+    },
+    {
+      "id": "saga-ambient",
+      "personId": "saga",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Steady hands now."
+        }
+      ]
+    },
+    {
+      "id": "tam-ambient",
+      "personId": "tam",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Ready when you are."
+        }
+      ]
+    },
+    {
+      "id": "ulla-ambient",
+      "personId": "ulla",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "No pressure. Some pressure."
+        }
+      ]
+    },
+    {
+      "id": "vera-ambient",
+      "personId": "vera",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I have seen quicker."
+        }
+      ]
+    },
+    {
+      "id": "wim-ambient",
+      "personId": "wim",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Take a breath first."
+        }
+      ]
+    },
+    {
+      "id": "xavi-ambient",
+      "personId": "xavi",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "One go each."
+        }
+      ]
+    },
+    {
+      "id": "yuri-ambient",
+      "personId": "yuri",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Watch the clock."
+        }
+      ]
+    },
+    {
+      "id": "zola-ambient",
+      "personId": "zola",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "You look warmed up."
+        }
+      ]
+    },
+    {
+      "id": "arlo-ambient",
+      "personId": "arlo",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Eyes on the game."
+        }
+      ]
+    },
+    {
+      "id": "bina-ambient",
+      "personId": "bina",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I never lose. Often."
+        }
+      ]
+    },
+    {
+      "id": "cato-ambient",
+      "personId": "cato",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Go on, then."
+        }
+      ]
+    },
+    {
+      "id": "dot-ambient",
+      "personId": "dot",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Steady hands now."
+        }
+      ]
+    },
+    {
+      "id": "ezra-ambient",
+      "personId": "ezra",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Ready when you are."
+        }
+      ]
+    },
+    {
+      "id": "fern-ambient",
+      "personId": "fern",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "No pressure. Some pressure."
+        }
+      ]
+    },
+    {
+      "id": "gil-ambient",
+      "personId": "gil",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I have seen quicker."
+        }
+      ]
+    },
+    {
+      "id": "hollis-ambient",
+      "personId": "hollis",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Take a breath first."
+        }
+      ]
+    },
+    {
+      "id": "ida-ambient",
+      "personId": "ida",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "One go each."
+        }
+      ]
+    },
+    {
+      "id": "jax-ambient",
+      "personId": "jax",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Watch the clock."
+        }
+      ]
+    },
+    {
+      "id": "kaya-ambient",
+      "personId": "kaya",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "You look warmed up."
+        }
+      ]
+    },
+    {
+      "id": "lars-ambient",
+      "personId": "lars",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Eyes on the game."
+        }
+      ]
+    },
+    {
+      "id": "moss-ambient",
+      "personId": "moss",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I never lose. Often."
+        }
+      ]
+    },
+    {
+      "id": "nia-ambient",
+      "personId": "nia",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Go on, then."
+        }
+      ]
+    },
+    {
+      "id": "ozzy-ambient",
+      "personId": "ozzy",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Steady hands now."
+        }
+      ]
+    },
+    {
+      "id": "posy-ambient",
+      "personId": "posy",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Ready when you are."
+        }
+      ]
+    },
+    {
+      "id": "remy-ambient",
+      "personId": "remy",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "No pressure. Some pressure."
+        }
+      ]
+    },
+    {
+      "id": "sana-ambient",
+      "personId": "sana",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I have seen quicker."
+        }
+      ]
+    },
+    {
+      "id": "teo-ambient",
+      "personId": "teo",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Take a breath first."
+        }
+      ]
+    },
+    {
+      "id": "uri-ambient",
+      "personId": "uri",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "One go each."
+        }
+      ]
+    },
+    {
+      "id": "vada-ambient",
+      "personId": "vada",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Watch the clock."
+        }
+      ]
+    },
+    {
+      "id": "wren-ambient",
+      "personId": "wren",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "You look warmed up."
+        }
+      ]
+    },
+    {
+      "id": "yael-ambient",
+      "personId": "yael",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Eyes on the game."
+        }
+      ]
+    },
+    {
+      "id": "zane-ambient",
+      "personId": "zane",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I never lose. Often."
+        }
+      ]
+    },
+    {
+      "id": "aldo-ambient",
+      "personId": "aldo",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Go on, then."
+        }
+      ]
+    },
+    {
+      "id": "bex-ambient",
+      "personId": "bex",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Steady hands now."
+        }
+      ]
+    },
+    {
+      "id": "cleo-ambient",
+      "personId": "cleo",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Ready when you are."
+        }
+      ]
+    },
+    {
+      "id": "dev-ambient",
+      "personId": "dev",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "No pressure. Some pressure."
+        }
+      ]
+    },
+    {
+      "id": "etta-ambient",
+      "personId": "etta",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I have seen quicker."
+        }
+      ]
+    },
+    {
+      "id": "finn-ambient",
+      "personId": "finn",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Take a breath first."
+        }
+      ]
+    },
+    {
+      "id": "gwen-ambient",
+      "personId": "gwen",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "One go each."
+        }
+      ]
+    },
+    {
+      "id": "hal-ambient",
+      "personId": "hal",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Watch the clock."
+        }
+      ]
+    },
+    {
+      "id": "isla-ambient",
+      "personId": "isla",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "You look warmed up."
+        }
+      ]
+    },
+    {
+      "id": "jed-ambient",
+      "personId": "jed",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Eyes on the game."
+        }
+      ]
+    },
+    {
+      "id": "kit-ambient",
+      "personId": "kit",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I never lose. Often."
+        }
+      ]
+    },
+    {
+      "id": "lux-ambient",
+      "personId": "lux",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Go on, then."
+        }
+      ]
+    },
+    {
+      "id": "mabel-ambient",
+      "personId": "mabel",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Steady hands now."
+        }
+      ]
+    },
+    {
+      "id": "ned-ambient",
+      "personId": "ned",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Ready when you are."
+        }
+      ]
+    },
+    {
+      "id": "opal-ambient",
+      "personId": "opal",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "No pressure. Some pressure."
+        }
+      ]
+    },
+    {
+      "id": "pim-ambient",
+      "personId": "pim",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I have seen quicker."
+        }
+      ]
+    },
+    {
+      "id": "ravi-ambient",
+      "personId": "ravi",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Take a breath first."
+        }
+      ]
+    },
+    {
+      "id": "suki-ambient",
+      "personId": "suki",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "One go each."
+        }
+      ]
+    },
+    {
+      "id": "tor-ambient",
+      "personId": "tor",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Watch the clock."
+        }
+      ]
+    },
+    {
+      "id": "ursa-ambient",
+      "personId": "ursa",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "You look warmed up."
+        }
+      ]
+    },
+    {
+      "id": "van-ambient",
+      "personId": "van",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Eyes on the game."
+        }
+      ]
+    },
+    {
+      "id": "willa-ambient",
+      "personId": "willa",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I never lose. Often."
+        }
+      ]
+    },
+    {
+      "id": "ximo-ambient",
+      "personId": "ximo",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Go on, then."
+        }
+      ]
+    },
+    {
+      "id": "yves-ambient",
+      "personId": "yves",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Steady hands now."
+        }
+      ]
+    },
+    {
+      "id": "zuri-ambient",
+      "personId": "zuri",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Ready when you are."
+        }
+      ]
+    },
+    {
+      "id": "amos-ambient",
+      "personId": "amos",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "No pressure. Some pressure."
+        }
+      ]
+    },
+    {
+      "id": "blythe-ambient",
+      "personId": "blythe",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I have seen quicker."
+        }
+      ]
+    },
+    {
+      "id": "cruz-ambient",
+      "personId": "cruz",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Take a breath first."
+        }
+      ]
+    },
+    {
+      "id": "dax-ambient",
+      "personId": "dax",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "One go each."
+        }
+      ]
+    },
+    {
+      "id": "elke-ambient",
+      "personId": "elke",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Watch the clock."
+        }
+      ]
+    },
+    {
+      "id": "fitz-ambient",
+      "personId": "fitz",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "You look warmed up."
+        }
+      ]
+    },
+    {
+      "id": "gigi-ambient",
+      "personId": "gigi",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Eyes on the game."
+        }
+      ]
+    },
+    {
+      "id": "heidi-ambient",
+      "personId": "heidi",
+      "use": "ambient",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I never lose. Often."
+        }
+      ]
+    },
+    {
+      "id": "follow-up",
+      "personalityId": "regular",
+      "use": "follow-up",
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Good to know."
+        }
+      ]
+    }
+  ]
+}

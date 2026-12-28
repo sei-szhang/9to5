@@ -140,6 +140,10 @@
   color: #fff;
   pointer-events: none;
 }
+/* Over the map's backdrop, unfaded, since the clock runs under it (SCR-2332). */
+.play__clock--front {
+  z-index: 31;
+}
 .play__clock-time {
   white-space: nowrap;
   min-width: 9ch;

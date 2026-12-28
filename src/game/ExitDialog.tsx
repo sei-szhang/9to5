@@ -1,11 +1,11 @@
 import type { JSX } from "preact";
-import { useEffect } from "preact/hooks";
+import { useLayoutEffect } from "preact/hooks";
 import { Button } from "../ui";
 import { isKey } from "./keybindings";
 
 /**
  * The Menu's Exit (SCR-1782): always asks, saying what EP and PP the run has, then goes back to
- * the menus. Esc stays.
+ * the menus. X leaves, Esc stays.
  */
 export function ExitDialog(props: {
   /** Unset where the run pays no EP. */
@@ -14,11 +14,15 @@ export function ExitDialog(props: {
   readonly onExit: () => void;
   readonly onStay: () => void;
 }): JSX.Element {
-  useEffect(() => {
+  useLayoutEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
-      if (!isKey(e, "cancel")) return;
+      // X opened this from the Menu, so a second X leaves (SCR-2330); a held key does not.
+      const leave = isKey(e, "exit") && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey;
+      if (!leave && !isKey(e, "cancel")) return;
+      e.preventDefault();
       e.stopImmediatePropagation();
-      props.onStay();
+      if (leave) props.onExit();
+      else props.onStay();
     };
     window.addEventListener("keydown", onKey, true);
     return () => {
@@ -36,7 +40,7 @@ export function ExitDialog(props: {
         </p>
         <div class="play__pause-actions">
           <Button variant="danger" onClick={props.onExit} autoFocus>
-            Exit
+            Exit <kbd>X</kbd>
           </Button>
           <Button variant="ghost" onClick={props.onStay}>
             Stay

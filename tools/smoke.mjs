@@ -512,6 +512,11 @@ try {
   await page.locator(".play__minimap").click();
   const map = page.getByRole("dialog", { name: "Building map" });
   await map.waitFor({ timeout: TIMEOUT });
+  // Time runs on under the map, so the time bar stands over its backdrop (SCR-2332).
+  const barZ = await page
+    .locator(".play__clock")
+    .evaluate((e) => globalThis.getComputedStyle(e).zIndex);
+  if (barZ !== "31") throw new Error(`the time bar is behind the map (z-index ${barZ})`);
   // The map draws itself after it appears, so wait for it to place the stairs.
   const stairsAt = await (
     await page.waitForFunction(
@@ -796,11 +801,11 @@ try {
   await playFrom.click();
   await page.locator(".play canvas").first().waitFor({ timeout: TIMEOUT });
   await page.waitForTimeout(1500);
+  // Esc, X, X leaves: the menu, its Exit, then the same key again (SCR-2330).
+  await page.keyboard.press("Escape");
   await page.keyboard.press("KeyX");
-  await page
-    .getByRole("alertdialog", { name: "Exit?" })
-    .getByRole("button", { name: "Exit" })
-    .click();
+  await page.getByRole("alertdialog", { name: "Exit?" }).waitFor({ timeout: TIMEOUT });
+  await page.keyboard.press("KeyX");
   await page.getByRole("heading", { name: "Test in Play" }).waitFor({ timeout: TIMEOUT });
   if ((await playFrom.textContent()) !== label)
     throw new Error("the picked start room was not kept");

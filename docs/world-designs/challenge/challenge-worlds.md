@@ -27,6 +27,8 @@ you do not, in one short sitting.
 - A path is a few quiz NPCs, a locked door, more quiz NPCs and a **master**, whose boss question
   comes last. Its **trophy** stands behind the master.
 - Every path is open from the start, in any order, and a run may play them all.
+- Ordinary doors start closed and open as the player walks through, as in any world. Only the
+  locked door inside each path holds the player back.
 - There is no starting point: the run starts in the middle of the first room.
 
 ### Misses

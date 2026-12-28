@@ -56,7 +56,13 @@ export interface WorldProgress {
   readonly lastPlayed?: string;
   /** Scenario id → real time spent playing it, in milliseconds. */
   readonly playedMs?: Readonly<Record<string, number>>;
+  /** The first-play controls overlay has been dismissed in this world. */
+  readonly controlsSeen?: true;
 }
+
+/** What the player has already been shown in the world. */
+const seenFlags = (d: { readonly controlsSeen?: unknown }): Pick<WorldProgress, "controlsSeen"> =>
+  d.controlsSeen === true ? { controlsSeen: true } : {};
 
 /** Nothing earned. */
 export const emptyProgress = (): WorldProgress => ({ version: 1, ep: 0, best: {} });
@@ -155,6 +161,7 @@ export function parseProgress(text: string | undefined): WorldProgress {
       ...(found.length > 0 ? { found } : {}),
       ...(beaten.length > 0 ? { beaten } : {}),
       ...(typeof d.lastPlayed === "string" && d.lastPlayed ? { lastPlayed: d.lastPlayed } : {}),
+      ...seenFlags(d),
     };
   } catch {
     return emptyProgress();

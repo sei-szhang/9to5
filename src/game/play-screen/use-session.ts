@@ -170,6 +170,7 @@ function assistScreen(
     pass: () => {
       if (held) return;
       if (o.introOpen) o.setIntroOpen(false);
+      o.dismissControls();
       if (o.briefDay !== undefined) o.setBriefDay(undefined);
       if (meeting) ww.setModal(undefined);
     },

@@ -6,6 +6,7 @@ import { CharacterSheet } from "../CharacterSheet";
 import { placeName } from "../interactions";
 import { IntroPopup } from "../IntroPopup";
 import { StartWait } from "../StartWait";
+import { ControlsCard, ControlsOverlay } from "../ControlsHint";
 import { type HudState } from "../session/types";
 import { useEffect, useState } from "preact/hooks";
 import { useUiScaleStyle } from "../ui-scale";
@@ -65,6 +66,7 @@ export function Dialogs(p: {
           p.overlays.setBriefDay(undefined);
         }}
       />
+      <FirstControls overlays={p.overlays} dayOver={p.recap.dayEnd !== undefined} />
       <StartWait active={p.overlays.popupOpen && !p.overlays.popupShown} />
       <RecapCard recap={p.recap} run={p.ww.run} session={p.session} onQuit={p.props.onQuit} />
       <ExitAsk overlays={p.overlays} run={p.ww.run} onExit={p.props.onQuit} />
@@ -79,6 +81,15 @@ export function Dialogs(p: {
       ) : null}
     </>
   );
+}
+
+/** The basic controls, over the office the first time a world is played. */
+function FirstControls(p: {
+  readonly overlays: StartState;
+  readonly dayOver: boolean;
+}): JSX.Element | null {
+  if (!p.overlays.controlsOpen || p.dayOver) return null;
+  return <ControlsOverlay onClose={p.overlays.dismissControls} />;
 }
 
 /** The Menu's Exit, while it asks. */
@@ -243,6 +254,22 @@ export const CONTROLS: readonly (readonly [string, string])[] = [
   ["Esc", "Menu"],
 ];
 
+/** The first-play controls picture, for both kinds of device. */
+function ControlsPictures(): JSX.Element {
+  return (
+    <div class="play__controls-cards">
+      <section>
+        <h3>Mouse and keyboard</h3>
+        <ControlsCard kind="mouse" />
+      </section>
+      <section>
+        <h3>Touchscreen</h3>
+        <ControlsCard kind="touch" />
+      </section>
+    </div>
+  );
+}
+
 /**
  * The Settings dialog: Saves, Controls, the settings tabs and Log (the start menu's Settings line,
  * or key G). Its top stays put while the tabs change its height.
@@ -268,14 +295,17 @@ function SettingsDialog(props: {
       id: "controls",
       label: "Controls",
       content: (
-        <dl class="play__controls">
-          {CONTROLS.map(([keys, what]) => (
-            <div key={keys}>
-              <dt>{keys}</dt>
-              <dd>{fillStation(what, words)}</dd>
-            </div>
-          ))}
-        </dl>
+        <>
+          <ControlsPictures />
+          <dl class="play__controls">
+            {CONTROLS.map(([keys, what]) => (
+              <div key={keys}>
+                <dt>{keys}</dt>
+                <dd>{fillStation(what, words)}</dd>
+              </div>
+            ))}
+          </dl>
+        </>
       ),
     },
     ...(props.log ? [{ id: "log", label: "Log", content: <LogPanel log={props.log} /> }] : []),

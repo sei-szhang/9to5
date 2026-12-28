@@ -50,6 +50,7 @@ export function HelpApp(props: { readonly pages?: readonly HelpPage[] }): JSX.El
         class={diagram.shot ? "help__shot" : "help__diagram"}
         src={diagram.src}
         alt={fill(diagram.alt)}
+        button
       />
       <Points class="help__points" numbered={page.numbered}>
         {page.points.map((p) => (

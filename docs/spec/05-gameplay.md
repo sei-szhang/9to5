@@ -519,7 +519,7 @@ with its EP) and **Practice**.
   surplus. Objectives show in a popup at the start of a day (the world's name, the weekday under it) and atop
   the task list, with a line between them and the tasks, and in the scorecard. Everywhere each goal,
   limit and bonus goal is one bar with a mark at the target and `value / target`; the task list and
-  scorecard color it and add ✓ or ✗. A start popup opens once the office is loaded and drawn (for a later or reloaded day, once that morning has faded in). Until it is closed the clock stands at 9:00:00, the day's mail and meetings wait, and no key or click reaches the game. A day not passed ends the run: retry it from its morning or end (a day lost to the minimum Reputation, §1, cannot be ended this way).
+  scorecard color it and add ✓ or ✗. The first time a world is played, a **basic controls** overlay (move, walk or use, turn the camera, zoom; drawn for the mouse or the touchscreen) follows the run's first start popup; a click or tap anywhere, or Esc, removes it, the clock waiting until then, and the world remembers it was shown. A start popup opens once the office is loaded and drawn (for a later or reloaded day, once that morning has faded in). Until it is closed the clock stands at 9:00:00, the day's mail and meetings wait, and no key or click reaches the game. A day not passed ends the run: retry it from its morning or end (a day lost to the minimum Reputation, §1, cannot be ended this way).
 - **Primary objectives done:** once a day, when the goals and limits are first met, a notice says
   so: "Primary objectives done. You can leave work early at the <starting point's name>." Where
   `goHome.tasks` are still open it names the first of them instead, and a second notice says when

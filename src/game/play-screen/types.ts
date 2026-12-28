@@ -89,6 +89,8 @@ export interface PlayScreenProps {
 export interface PlayProgress {
   /** The collectibles earlier runs found (SCR-1071). */
   readonly found: readonly string[];
+  /** The first-play controls overlay: due until it has been dismissed in this world. */
+  readonly controls?: { readonly due: boolean; readonly seen: () => void } | undefined;
   /** One was found for the first time: kept at once, whatever becomes of the run. */
   readonly onFound: (id: string) => void;
   /** Fills the EP pool and returns its size; absent where the world sells no perks (/epm). */

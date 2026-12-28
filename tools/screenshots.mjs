@@ -193,6 +193,8 @@ async function start(page, world, character) {
   const intro = page.getByRole("dialog", { name: "Welcome" });
   await intro.getByRole("button", { name: /^Start/ }).click();
   await intro.waitFor({ state: "detached" });
+  const controls = page.getByRole("dialog", { name: "Basic controls" });
+  if ((await controls.count()) > 0) await controls.click();
   await page.waitForTimeout(1500);
 }
 

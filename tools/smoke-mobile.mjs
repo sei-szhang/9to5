@@ -106,6 +106,27 @@ async function checkClockLetsGo(page, what, errors, timeout) {
   if (gap > 16) errors.push(`${what}: the clock bar stays ${String(gap)} px short`);
 }
 
+/** Two fingers spreading over an open popup leave the page at its own size (SCR-2430). */
+async function checkNoPageZoom(context, page, what, errors) {
+  const cdp = await context.newCDPSession(page);
+  const { width, height } = page.viewportSize();
+  const touch = (type, gap) =>
+    cdp.send("Input.dispatchTouchEvent", {
+      type,
+      touchPoints:
+        gap === undefined
+          ? []
+          : [-gap, gap].map((dx, id) => ({ x: width / 2 + dx, y: height / 2, id })),
+    });
+  await touch("touchStart", 30);
+  for (let gap = 40; gap <= 150; gap += 10) await touch("touchMove", gap);
+  await touch("touchEnd");
+  await page.waitForTimeout(500);
+  const scale = await page.evaluate(() => globalThis.visualViewport.scale);
+  if (scale > 1.01) errors.push(`${what}: a pinch zoomed the page to ${String(scale)}`);
+  await cdp.detach();
+}
+
 /** Every popup's close button sits in the top right corner of its popup (SCR-370). */
 function closeButtonProblems() {
   const out = [];
@@ -177,8 +198,14 @@ export async function smokeMobile(browser, url, out, errors, timeout) {
       const intro = page.getByRole("dialog", { name: "Welcome" });
       await intro.waitFor({ timeout });
       await check("intro");
+      await checkNoPageZoom(context, page, `${name} intro`, errors);
       await intro.getByRole("button", { name: /^Start/ }).click();
       await intro.waitFor({ state: "detached", timeout });
+      const controls = page.getByRole("dialog", { name: "Basic controls" });
+      await controls.waitFor({ timeout });
+      await check("controls");
+      await controls.tap();
+      await controls.waitFor({ state: "detached", timeout });
       await check("hud");
       await checkClockLetsGo(page, `${name} stale clock`, errors, timeout);
       // The prompt is a button that does what a tap on the object does (SCR-1461).

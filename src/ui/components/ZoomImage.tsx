@@ -35,20 +35,50 @@ export function ZoomImage(props: {
   readonly alt: string;
   readonly class?: string;
   readonly imageClass?: string;
+  /** Show a magnifier button beside the picture, for players who don't think to tap it. */
+  readonly button?: boolean;
 }): JSX.Element {
   const [open, setOpen] = useState(false);
+  const picture = (
+    <button
+      type="button"
+      class={props.class === undefined ? "ui-zoom" : `ui-zoom ${props.class}`}
+      title="Show larger"
+      onClick={() => {
+        setOpen(true);
+      }}
+    >
+      <img class={props.imageClass} src={props.src} alt={props.alt} />
+    </button>
+  );
   return (
     <>
-      <button
-        type="button"
-        class={props.class === undefined ? "ui-zoom" : `ui-zoom ${props.class}`}
-        title="Show larger"
-        onClick={() => {
-          setOpen(true);
-        }}
-      >
-        <img class={props.imageClass} src={props.src} alt={props.alt} />
-      </button>
+      {props.button ? (
+        <div class="ui-zoom-row">
+          {picture}
+          <button
+            type="button"
+            class="ui-button ui-zoom-row__button"
+            aria-label="Zoom picture"
+            title="Zoom picture"
+            onClick={() => {
+              setOpen(true);
+            }}
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path
+                d="M10 4a6 6 0 104 10.5l5 5M7 10h6M10 7v6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+      ) : (
+        picture
+      )}
       {open
         ? createPortal(
             <ZoomView

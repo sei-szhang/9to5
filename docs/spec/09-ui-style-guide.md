@@ -49,6 +49,7 @@ that leaves the current section ends with `↗`. Use the tokens `--color-bluepri
 |---|---|
 | Button | 36 px (small 28), 1 px border, radius 6, 14 px semibold in the heading face, a 2 px darker bottom edge; its color says what a press does (below) |
 | Hold button | For what cannot be undone (delete, reset): acts after 1 s held by pointer, touch, Space or Enter, a tint filling it left to right; let go earlier and it shows "Hold" and does nothing |
+| Page zoom | The page itself never zooms on a phone, by pinch or double tap, popups included. Only views with a zoom of their own do: the camera, the maps, a zoomable picture. A page that is zoomed all the same (the browser's doing) can be pinched back |
 | Zoomable picture | Every picture that carries information (screenshot, diagram, picture to read): a tap fills the screen with it on white, another tap or a pinch looks closer, × or Esc closes only the picture. Icons, portraits and backgrounds do not |
 | Tabs | Text tabs over a 1 px rule; selected bold with a 3 px accent underline |
 | Segmented | Joined options; selected soft accent with a 3 px accent inset bottom |

@@ -102,13 +102,7 @@ async function loadState(
     const progress = await loadProgress(services.storage, buildingId);
     const locked = lockedText(opened, progress);
     if (locked !== undefined) return { t: "failed", message: locked };
-    const state = withProgress(
-      services,
-      buildingId,
-      withPerks(opened, progress),
-      seed,
-      progress.found,
-    );
+    const state = withProgress(services, buildingId, withPerks(opened, progress), seed, progress);
     const pkg = packageOf(folder);
     if (state.t !== "ready" || !pkg) return state;
     return { ...state, title: pkg.name, ...(pkg.style ? { style: pkg.style } : {}) };
@@ -159,7 +153,7 @@ function withProgress(
   id: string,
   opened: OpenedFolder,
   seed: number,
-  found: readonly string[] | undefined,
+  had: WorldProgress,
 ): LoadState {
   const state = stateOf(opened, seed);
   const scenario = opened.kind === "world" ? opened.world.scenario?.id : undefined;
@@ -175,7 +169,10 @@ function withProgress(
       ? offeredPerks(opened.world.files.perks, stationWords(opened.world.files.startingPoint))
       : [];
   const run = { id, scenario, perks, offered, cap, character };
-  return { ...state, progress: runProgress(services.storage, warn, run, found) };
+  return {
+    ...state,
+    progress: runProgress(services.storage, warn, run, had.found, !had.controlsSeen),
+  };
 }
 
 /**
@@ -316,7 +313,7 @@ export function PlayRoute(props: {
         settings.llm.model,
         services.logger,
       )}
-      renderSettings={settingsRenderer(services, state.style)}
+      renderSettings={settingsRenderer(services)}
       log={services.logger}
       held={asking}
       onPerf={(record) => void savePerf(services.storage, record)}
@@ -403,7 +400,6 @@ function clip(text: string, max = 4000): string {
 /** The in-game Settings form, with the dialog's own tabs after its tabs. */
 function settingsRenderer(
   services: AppServices,
-  worldStyle: StyleId | undefined,
 ): (extra: readonly TabSpec[], tab?: string) => JSX.Element {
   return (extraTabs, tab) => (
     <SettingsForm
@@ -412,7 +408,6 @@ function settingsRenderer(
       inRun
       className="play-settings"
       extraTabs={extraTabs}
-      worldStyle={worldStyle}
     />
   );
 }

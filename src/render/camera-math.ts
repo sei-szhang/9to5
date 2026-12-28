@@ -5,8 +5,8 @@ export const CAMERA_CONFIG = {
   fovDeg: 30,
   yawDeg: 45,
   pitchDeg: 55,
-  /** Start all the way out (human playtest feedback 6). */
-  distance: 34,
+  /** Start and reset about halfway in, so a room mostly fills the view (SCR-2432). */
+  distance: 22,
   minDistance: 12,
   maxDistance: 34,
   followTimeConstant: 0.15,

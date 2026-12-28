@@ -228,6 +228,57 @@ The week is minigames against deadlines, many of them repeatable. There is littl
 | The Box Art War      | Hard    | 36 to 43 % / 50 to 80 %              | 42 % / 71 %                            | 17 % (under 20)          | 100 %                 |
 | The Cursed Cartridge | Extreme | 22 to 29 % / 25 to 50 %              | 28 % / 42 %                            | 0 % (near 0)             | 100 %                 |
 
+<!-- standing:begin (written by test/e2e/standing-docs.test.ts) -->
+
+## Reputation and social capital
+
+Where each comes from, scenario by scenario. The shared rules and perks are in
+[story worlds](story-worlds.md#reputation-and-social-capital).
+
+### Ep. 1: Going Gold (hard)
+
+Starts at Reputation 30, minimum 20. The highest goals ask Reputation 43, Skill 12, Rules 12.
+
+| Source             | What one gives                                                                             | In this week                    |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------- |
+| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                               | 15 offered                      |
+| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 3 asked                   |
+| Social questions   | one color, −10 to +10                                                                      | up to 24 (3 each from 8 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person           |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 8 people       |
+
+Favors for this week's colors: Skill from Hex, Lumen, Parity; Rules from Parity, The.
+
+### Ep. 2: The Box Art War (hard)
+
+Starts at Reputation 30, minimum 20. The highest goals ask Reputation 42, Vibe 13, Power 13.
+
+| Source             | What one gives                                                                             | In this week                    |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------- |
+| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                               | 20 offered                      |
+| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 3 asked                   |
+| Social questions   | one color, −10 to +10                                                                      | up to 24 (3 each from 8 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person           |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 8 people       |
+
+Favors for this week's colors: Vibe from Nova, Daisy; Power from Vic, Nova, Lumen.
+
+### Ep. 3: The Cursed Cartridge (extreme)
+
+Starts at Reputation 27, minimum 22. The highest goals ask Reputation 56, Skill 2, Rules 12.
+
+| Source             | What one gives                                                                             | In this week                    |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------- |
+| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                               | 18 offered                      |
+| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 3 asked                   |
+| Social questions   | one color, −10 to +10                                                                      | up to 24 (3 each from 8 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person           |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 8 people       |
+
+Favors for this week's colors: Skill from Hex, Lumen, Parity; Rules from Parity, The.
+
+<!-- standing:end -->
+
 ## Music brief
 
 The world plays its own song, “One More Coin”, made by Claude in code

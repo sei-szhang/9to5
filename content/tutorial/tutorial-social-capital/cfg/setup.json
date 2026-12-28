@@ -15,6 +15,7 @@
         4.6
       ],
       "ambientPoolId": "office-ambient",
+      "favor": "favor-devon",
       "days": [
         {
           "day": "mon",
@@ -35,6 +36,7 @@
         4.9
       ],
       "ambientPoolId": "review-ambient",
+      "favor": "favor-mira",
       "days": [
         {
           "day": "mon",
@@ -67,6 +69,20 @@
     }
   ],
   "roomBindings": [],
-  "personBindings": [],
-  "objectBindings": []
+  "personBindings": [
+    {
+      "key": "devon",
+      "npcId": "devon-at-office"
+    },
+    {
+      "key": "mira",
+      "npcId": "mira-at-office"
+    }
+  ],
+  "objectBindings": [
+    {
+      "key": "parcel-shelf",
+      "placementId": "break-shelf"
+    }
+  ]
 }

@@ -16,6 +16,7 @@
       ],
       "ambientPoolId": "nell-ambient",
       "greets": true,
+      "favor": "favor-nell",
       "days": [
         {
           "day": "mon",
@@ -154,6 +155,7 @@
       ],
       "ambientPoolId": "bea-ambient",
       "greets": true,
+      "favor": "favor-bea",
       "days": [
         {
           "day": "mon",
@@ -326,6 +328,7 @@
       ],
       "ambientPoolId": "otto-ambient",
       "greets": true,
+      "favor": "favor-otto",
       "days": [
         {
           "day": "mon",
@@ -680,6 +683,7 @@
       ],
       "ambientPoolId": "ines-ambient",
       "greets": true,
+      "favor": "favor-ines",
       "days": [
         {
           "day": "mon",
@@ -822,6 +826,7 @@
       ],
       "ambientPoolId": "marcus-ambient",
       "greets": true,
+      "favor": "favor-marcus",
       "days": [
         {
           "day": "mon",
@@ -981,6 +986,7 @@
       ],
       "ambientPoolId": "dot-ambient",
       "greets": true,
+      "favor": "favor-dot",
       "days": [
         {
           "day": "mon",
@@ -1129,6 +1135,7 @@
       ],
       "ambientPoolId": "hana-ambient",
       "greets": true,
+      "favor": "favor-hana",
       "days": [
         {
           "day": "mon",
@@ -1260,6 +1267,7 @@
       ],
       "ambientPoolId": "winifred-ambient",
       "greets": true,
+      "favor": "favor-winifred",
       "days": [
         {
           "day": "mon",
@@ -1400,6 +1408,7 @@
       ],
       "ambientPoolId": "felix-ambient",
       "greets": true,
+      "favor": "favor-felix",
       "days": [
         {
           "day": "mon",
@@ -1675,6 +1684,7 @@
       ],
       "ambientPoolId": "rosa-ambient",
       "greets": true,
+      "favor": "favor-rosa",
       "days": [
         {
           "day": "mon",

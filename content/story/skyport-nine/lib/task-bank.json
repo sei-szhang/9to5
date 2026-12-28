@@ -3759,6 +3759,176 @@
     "ppMin": 0,
     "ppMax": 12
    }
+  },
+  {
+   "id": "favor-ora",
+   "title": "Chief Ora's Flight Strips",
+   "description": "The tower chief wants the day's strips in hand.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "kiosk-shelf",
+    "recipientKey": "ora",
+    "itemLabel": "Flight strips"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-zip",
+   "title": "Zip's Flight Goggles",
+   "description": "Zip will not take off without them.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "arrivals-locker",
+    "recipientKey": "zip",
+    "itemLabel": "Flight goggles"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-lumi",
+   "title": "Lumi's Lounge Cushions",
+   "description": "Guests are waiting. Bring Lumi the cushions.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "deck-locker",
+    "recipientKey": "lumi",
+    "itemLabel": "Cushion bundle"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-gearhart",
+   "title": "Gearhart's Torque Wrench",
+   "description": "The mechanic needs the good wrench.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "gatehall-bin",
+    "recipientKey": "gearhart",
+    "itemLabel": "Torque wrench"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-sable",
+   "title": "Sable's Parcel",
+   "description": "Sable wants a parcel moved. No questions.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "deck-locker",
+    "recipientKey": "sable",
+    "itemLabel": "Plain parcel"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-tally",
+   "title": "Tally's Stamped Forms",
+   "description": "Compliance is incomplete without them.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "deck-locker",
+    "recipientKey": "tally",
+    "itemLabel": "Stamped forms"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-bo",
+   "title": "Bo's Tag Printer Roll",
+   "description": "The belt is piling up with untagged bags.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "gatehall-bin",
+    "recipientKey": "bo",
+    "itemLabel": "Printer roll"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-yarrow",
+   "title": "Mrs. Yarrow's Reading Glasses",
+   "description": "She left them somewhere in the port. Again.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "deck-locker",
+    "recipientKey": "yarrow",
+    "itemLabel": "Reading glasses"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5
+   }
+  },
+  {
+   "id": "favor-vesper",
+   "title": "Vesper's Gate Stamp",
+   "description": "No stamp, no boarding. Fetch it for Vesper.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "arrivals-locker",
+    "recipientKey": "vesper",
+    "itemLabel": "Gate stamp"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
   }
  ]
 }

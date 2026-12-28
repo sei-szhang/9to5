@@ -183,6 +183,9 @@ choices. They may have a **work talk**, a task, a meeting invite or be waiting f
 **Reputation** (0 to 100) is how others see your work. It and your social capital last for one run.
 Pass the week and your Reputation is added to your EP and PP.
 
+Short of a Reputation or social capital goal? People offer a **favor**: a short delivery that always
+pays. It takes longer than a talk and is only there while you are short.
+
 **Perks** change the rules in your favor, in worlds that offer them, and only those worlds pay EP.
 In **Play**, press **Customize** to spend banked EP: **+** enables a perk, **−** gives the EP back.
 A perk needs the earlier tiers of its row. Equip one perk in each tier. A run uses what you equipped

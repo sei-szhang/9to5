@@ -216,6 +216,15 @@ with how and when each opens; the points per day; the ending.
 - **Know why Abandon is no way out of a Challenge.** It counts every question left as a miss.
   Otherwise a player could leave a hard quiz and draw another, and the path would test nothing.
 
+- **Give a sure way to every Reputation and social goal.** Talks and social questions are chance.
+  Set `favor` on people: a fetch task that ends with them, with its item about 25 m away and behind
+  no lock, paying `reputation` 5 and, for a person whose type has a color, `capital` 6. Every
+  social capital a goal asks for needs a person of that color with a favor. Favors are offered only
+  while a goal is short and cost walking time, so set goals that the chances alone can miss.
+- **Document where Reputation and social capital come from.** Each story design carries a table per
+  scenario, written from the built world by `test/e2e/standing-docs.test.ts`. After changing a
+  world, rewrite it with `WRITE_DOCS=1 npx vitest run test/e2e/standing-docs.test.ts`.
+
 ## Characters and scenarios
 
 - **A character is a small strategic choice.** One is balanced; each of the others is ahead in one

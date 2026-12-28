@@ -24,6 +24,10 @@ goals, and break no limit. It is not a collector of points. Work counts when:
   chances, the easiest social goal left is worked on too);
 - it opens a lock that keeps the player from such work.
 
+A person's favor (doc 05, "Favors") comes last: auto play asks for one only while today's goals are
+not yet met, it raises one of them and there is nothing else to do right now. It takes one at a
+time, the one that raises the most open goals first, and finishes one the player asked for.
+
 Collectibles, errands, newsletters and optional meetings that do none of this are left alone. The
 games of objects are played only for a `games` goal, and a `collectibles` goal is left to the
 player. A scenario with no objectives has nothing to aim at, so all of its work counts. It is

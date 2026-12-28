@@ -40,6 +40,25 @@
         "ppMin": 0,
         "ppMax": 12
       }
+    },
+    {
+      "id": "favor-devon",
+      "title": "Bob's Parcel",
+      "description": "Bob is waiting for a parcel.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "notebook-source",
+        "recipientKey": "devon",
+        "itemLabel": "Parcel"
+      },
+      "reward": {
+        "ep": 0,
+        "ppMin": 0,
+        "ppMax": 0,
+        "reputation": 5,
+        "capital": 6
+      }
     }
   ]
 }

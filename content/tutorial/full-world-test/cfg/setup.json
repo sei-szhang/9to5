@@ -12,9 +12,10 @@
       "spaceId": "f1-team-room",
       "at": [
         18.5,
-        3.0
+        3
       ],
       "ambientPoolId": "office-ambient",
+      "favor": "favor-devon",
       "days": [
         {
           "day": "mon",
@@ -146,8 +147,8 @@
       "floorId": "f1-floor",
       "spaceId": "f1-kitchen",
       "at": [
-        12.0,
-        11.0
+        12,
+        11
       ],
       "ambientPoolId": "review-ambient",
       "days": [
@@ -182,8 +183,8 @@
       "floorId": "f1-floor",
       "spaceId": "f1-mail",
       "at": [
-        31.0,
-        11.0
+        31,
+        11
       ],
       "ambientPoolId": "office-ambient",
       "days": [
@@ -235,7 +236,7 @@
       "spaceId": "f1-corridor",
       "at": [
         27.5,
-        7.0
+        7
       ],
       "ambientPoolId": "review-ambient",
       "days": [
@@ -281,8 +282,8 @@
       "floorId": "f1-floor",
       "spaceId": "f1-corridor",
       "at": [
-        20.0,
-        7.0
+        20,
+        7
       ],
       "ambientPoolId": "office-ambient",
       "days": [

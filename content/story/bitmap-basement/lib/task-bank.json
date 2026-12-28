@@ -3333,6 +3333,157 @@
     "ppMin": 0,
     "ppMax": 12
    }
+  },
+  {
+   "id": "favor-vic",
+   "title": "Vic's Pitch Folder",
+   "description": "Vic has a call to prepare for. Bring the pitch folder.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "manual-shelf",
+    "recipientKey": "vic",
+    "itemLabel": "Pitch folder"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-nova",
+   "title": "Nova's Tape Reel",
+   "description": "Nova's next tune is on a reel somewhere else. Fetch it.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "manual-shelf",
+    "recipientKey": "nova",
+    "itemLabel": "Tape reel"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-hex",
+   "title": "Hex's Printout",
+   "description": "Hex debugs on paper. Bring the printout.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "backup-shelf",
+    "recipientKey": "hex",
+    "itemLabel": "Code printout"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-lumen",
+   "title": "Lumen's Color Chart",
+   "description": "Lumen cannot pick a blue without the chart.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "manual-shelf",
+    "recipientKey": "lumen",
+    "itemLabel": "Color chart"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-parity",
+   "title": "Parity's Bug Cards",
+   "description": "Parity wants every old bug card on the desk.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "art-shelf",
+    "recipientKey": "parity",
+    "itemLabel": "Stack of bug cards"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-dot",
+   "title": "Daisy's Stamp Box",
+   "description": "Daisy Wheel needs the stamps before the post goes.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "backup-shelf",
+    "recipientKey": "dot",
+    "itemLabel": "Stamp box"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-factory",
+   "title": "A Part for The Factory",
+   "description": "The voice on the phone wants a part brought to the line.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "server-reel",
+    "recipientKey": "factory",
+    "itemLabel": "Phone part"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-tape",
+   "title": "Tape's Snack Run",
+   "description": "The night intern is running on empty. Bring the tin.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "booth-shelf",
+    "recipientKey": "tape",
+    "itemLabel": "Snack tin"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5
+   }
   }
  ]
 }

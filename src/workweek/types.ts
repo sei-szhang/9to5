@@ -88,6 +88,11 @@ export interface NpcPlacement {
   /** Where they stand when idle, and where a walker starts each day. */
   readonly at: Pt;
   readonly ambientPoolId: string;
+  /**
+   * A fetch task this person offers again and again while the run is short of a day's Reputation
+   * or social capital goal that its reward raises (SCR-2250): the sure way to that goal.
+   */
+  readonly favor?: string;
   readonly days: readonly {
     readonly day: Weekday;
     /** The scenarios this entry is for; left out, all of them (SCR-1521). */
@@ -637,6 +642,10 @@ export interface TaskDefinition {
     readonly ep: number;
     readonly ppMin: number;
     readonly ppMax: number;
+    /** Reputation a fully right result adds (SCR-2250). */
+    readonly reputation?: number;
+    /** Points a fully right result adds to each social capital the offering person's type stands for. */
+    readonly capital?: number;
     /** Blueprint door and floor ids a fully right result unlocks for the rest of the run (SCR-330). */
     readonly unlock?: readonly string[];
   };

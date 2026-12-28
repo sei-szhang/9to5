@@ -251,6 +251,57 @@ is a little easy to pass: an average player passes every day 83 % of the time (t
 a careless one 26 % (target under 20 %). A perfect player misses a day rarely, when the day's social
 questions fall badly.
 
+<!-- standing:begin (written by test/e2e/standing-docs.test.ts) -->
+
+## Reputation and social capital
+
+Where each comes from, scenario by scenario. The shared rules and perks are in
+[story worlds](story-worlds.md#reputation-and-social-capital).
+
+### Ep. 1: Gadget Monday (medium)
+
+Starts at Reputation 40, minimum 10. The highest goals ask Reputation 64, Skill 19.
+
+| Source             | What one gives                                                                             | In this week                    |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------- |
+| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | 20 offered                      |
+| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                               | up to 5 asked                   |
+| Social questions   | one color, −10 to +10                                                                      | up to 24 (3 each from 8 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person           |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 8 people       |
+
+Favors for this week's colors: Skill from Dr., Nan.
+
+### Ep. 2: Secret Identities (hard)
+
+Starts at Reputation 30, minimum 20. The highest goals ask Reputation 49, Vibe 17, Rules 17.
+
+| Source             | What one gives                                                                             | In this week                    |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------- |
+| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | 20 offered                      |
+| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 5 asked                   |
+| Social questions   | one color, −10 to +10                                                                      | up to 24 (3 each from 8 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person           |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 8 people       |
+
+Favors for this week's colors: Vibe from Tuck, Marigold, Mothwing; Rules from Captain, Nan, Stone, Mothwing.
+
+### Ep. 3: The Villain's Intern (hard)
+
+Starts at Reputation 30, minimum 20. The highest goals ask Reputation 48, Skill 17, Vibe 17.
+
+| Source             | What one gives                                                                             | In this week                    |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------- |
+| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | 21 offered                      |
+| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 5 asked                   |
+| Social questions   | one color, −10 to +10                                                                      | up to 24 (3 each from 8 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person           |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 8 people       |
+
+Favors for this week's colors: Skill from Dr., Nan; Vibe from Tuck, Marigold, Mothwing.
+
+<!-- standing:end -->
+
 ## Music brief
 
 The world plays its own song, “Heroic, Mostly”, made by Claude in code

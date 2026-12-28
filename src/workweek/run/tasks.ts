@@ -1,6 +1,7 @@
 import { type Unlocked } from "../access";
 import { type EpicDefinition, type SudokuPuzzle, type TaskDefinition } from "../types";
 import { deadlineMinute } from "../time";
+import { zeroScores } from "../social";
 import type { Rng } from "../../core";
 import { puzzlePool, triviaPool } from "../check/dialogue";
 import { pickEliminations } from "../help";
@@ -227,6 +228,7 @@ export abstract class RunTasks extends RunObjects {
     // Doors and floors only open for a fully right result (SCR-330).
     const unlocked = quality === 1 ? this.access.unlock(reward.unlock ?? []) : undefined;
     const epic = this.completeEpic(a);
+    if (quality === 1) this.payStanding(a);
     this.changed();
     for (const fn of this.completedListeners) fn(a);
     this.announce(unlocked);
@@ -234,6 +236,19 @@ export abstract class RunTasks extends RunObjects {
     if (!epic) return;
     for (const fn of this.epicListeners) fn(epic.epic);
     this.announce(epic.unlocked);
+  }
+
+  /** The Reputation and social capital a fully right result adds (SCR-2250). */
+  private payStanding(a: TaskAttempt): void {
+    const { reputation, capital } = a.offer.task.reward;
+    if (reputation) this.changeReputation(reputation);
+    const npcId = a.offer.npcId;
+    const colors = capital && npcId !== undefined ? this.socialColors(npcId) : [];
+    if (!capital || npcId === undefined || colors.length === 0) return;
+    const scores = zeroScores();
+    for (const axis of colors) scores[axis] = capital;
+    const { day } = this.today();
+    this.recordSocial({ npcId, day, minute: this.now, source: "task", scores });
   }
 
   /** What the latest finish of an attempt paid, if it paid anything. */

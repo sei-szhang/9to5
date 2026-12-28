@@ -238,6 +238,51 @@ Every target is met. In Three Weddings the simulated perfect player takes the fi
 choice, which pays EP. With the answer that pays PP (Three Perfect Cakes) the same week reaches 100 %
 Completion without perks; the simulation shows no further gain from perks.
 
+<!-- standing:begin (written by test/e2e/standing-docs.test.ts) -->
+
+## Reputation and social capital
+
+Where each comes from, scenario by scenario. The shared rules and perks are in
+[story worlds](story-worlds.md#reputation-and-social-capital).
+
+### Ep. 1: Fair Week (easy)
+
+Starts at Reputation 45, minimum 0. No goal asks for Reputation or a color.
+
+| Source             | What one gives                                                                             | In this week                     |
+| ------------------ | ------------------------------------------------------------------------------------------ | -------------------------------- |
+| Work talks         | Reputation +8 (30 %) or −3; +5 (55 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | 7 offered                        |
+| Social questions   | one color, −10 to +10                                                                      | up to 21 (3 each from 7 people)  |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person            |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | none, as no goal asks for either |
+
+### Ep. 2: The Runaway Starter (easy)
+
+Starts at Reputation 45, minimum 0. No goal asks for Reputation or a color.
+
+| Source             | What one gives                                                                             | In this week                     |
+| ------------------ | ------------------------------------------------------------------------------------------ | -------------------------------- |
+| Work talks         | Reputation +8 (30 %) or −3; +5 (55 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | 11 offered                       |
+| Social questions   | one color, −10 to +10                                                                      | up to 21 (3 each from 7 people)  |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person            |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | none, as no goal asks for either |
+
+### Ep. 3: Three Weddings (medium)
+
+Starts at Reputation 40, minimum 10. The highest goals ask Reputation 45, Vibe 8.
+
+| Source             | What one gives                                                                             | In this week                    |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------- |
+| Work talks         | Reputation +8 (30 %) or −3; +5 (55 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | 6 offered                       |
+| Meeting questions  | Reputation +8 (30 %) or −3; +5 (55 %) or −2; +3 (90 %) or −1                               | up to 3 asked                   |
+| Social questions   | one color, −10 to +10                                                                      | up to 21 (3 each from 7 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person           |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 7 people       |
+
+Favors for this week's colors: Vibe from Mabel, Hettie, Lark.
+
+<!-- standing:end -->
+
 ## Music brief
 
 The world plays its own song, “Six Turns of the Sail”, made by Claude in code

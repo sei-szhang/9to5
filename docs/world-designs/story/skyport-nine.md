@@ -213,6 +213,57 @@ The first scenario is passable without perks. With all work and the three perks 
 player reaches 100 % Completion with the best-paying ending (tested). A perfect player misses a
 day in a few weeks out of a hundred on an unlucky run of social answers.
 
+<!-- standing:begin (written by test/e2e/standing-docs.test.ts) -->
+
+## Reputation and social capital
+
+Where each comes from, scenario by scenario. The shared rules and perks are in
+[story worlds](story-worlds.md#reputation-and-social-capital).
+
+### Ep. 1: Festival Rush (extreme)
+
+Starts at Reputation 27, minimum 22. The highest goals ask Reputation 58, Power 16, Rules 7.
+
+| Source             | What one gives                                                                             | In this week                    |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------- |
+| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                               | 19 offered                      |
+| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 5 asked                   |
+| Social questions   | one color, −10 to +10                                                                      | up to 27 (3 each from 9 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person           |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 9 people       |
+
+Favors for this week's colors: Power from Chief, Zip, Sable, Bo; Rules from Chief, Tally, Vesper.
+
+### Ep. 2: Lost Luggage (extreme)
+
+Starts at Reputation 27, minimum 22. The highest goals ask Reputation 56, Skill 17, Vibe 9.
+
+| Source             | What one gives                                                                             | In this week                    |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------- |
+| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                               | 19 offered                      |
+| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 5 asked                   |
+| Social questions   | one color, −10 to +10                                                                      | up to 27 (3 each from 9 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person           |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 9 people       |
+
+Favors for this week's colors: Skill from Gearhart, Sable, Tally; Vibe from Lumi, Bo.
+
+### Ep. 3: The Mayor's Flight (extreme)
+
+Starts at Reputation 27, minimum 22. The highest goals ask Reputation 55, Vibe 11, Rules 7.
+
+| Source             | What one gives                                                                             | In this week                    |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------- |
+| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                               | 15 offered                      |
+| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 5 asked                   |
+| Social questions   | one color, −10 to +10                                                                      | up to 27 (3 each from 9 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person           |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 9 people       |
+
+Favors for this week's colors: Vibe from Lumi, Bo; Rules from Chief, Tally, Vesper.
+
+<!-- standing:end -->
+
 ## Music brief
 
 The world plays its own song, “Departure Chime”, made by Claude in code

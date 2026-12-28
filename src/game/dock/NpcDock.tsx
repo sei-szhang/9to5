@@ -19,7 +19,7 @@ import { Character } from "../Character";
 import { talkStakes } from "../prompt-parts";
 import { signed } from "../words";
 import { UnlockLine } from "../WorkWeekPanels";
-import { offerChoice, offerRewards } from "../WorkWeekUi";
+import { offerChoice, offerRewards, standingRewards } from "../WorkWeekUi";
 import { useRun } from "../ww-hooks";
 import { Dock, type DockOption } from "./Dock";
 import { answeredQuizzes, triviaReply } from "./trivia-reply";
@@ -109,6 +109,23 @@ function offerOptions(t: Talk): DockOption[] {
   }
   const choice = offerChoice({ run, offer, onPlay: onStart });
   return "status" in choice ? [] : [{ label: choice.label, onPick: choice.onPick }];
+}
+
+/** Their favor, while it raises something a goal is short of (SCR-2250). */
+function favorOptions(t: Talk): DockOption[] {
+  const { run, view } = t;
+  const offer = view.favor;
+  if (!offer) return [];
+  return [
+    {
+      label: offer.task.title,
+      tag: standingRewards(run, offer).join(", "),
+      testId: "favor",
+      onPick: () => {
+        run.accept(offer.id);
+      },
+    },
+  ];
 }
 
 /** Accepted tasks that can be played right here (SCR-641). */
@@ -333,6 +350,7 @@ export function NpcDock(props: NpcProps): JSX.Element | null {
       options={[
         ...handoffs(t),
         ...offerOptions(t),
+        ...favorOptions(t),
         ...starts(t),
         ...invite(t),
         ...workTalk(t),

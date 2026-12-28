@@ -230,7 +230,8 @@ describe("Topple & Co.'s object games (SCR-1064)", () => {
     const games = objects.map((o) => o.activity.gameType);
     expect(new Set(games).size).toBe(games.length);
     const level = ["easy", "medium", "hard"];
-    const least = Math.min(...taskBank.tasks.map((t) => t.reward.ep));
+    // Favors pay no EP (SCR-2250).
+    const least = Math.min(...taskBank.tasks.flatMap((t) => t.reward.ep || []));
     for (const o of objects) {
       const g = new Playtest(toppleAndCo(), { seed: 7 });
       g.skipTo(4, 13 * 60);

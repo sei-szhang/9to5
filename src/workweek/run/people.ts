@@ -3,10 +3,12 @@ import {
   type DialogueLine,
   type DialoguePrompt,
   type NpcPlacement,
+  type TaskDefinition,
   type WorldFiles,
 } from "../types";
 import { onDay, type PersonLookInput } from "../../core";
 import { deadlineMinute } from "../time";
+import { objectiveDay, standingTargets, type StandingTargets } from "../objectives";
 import { greetingPoolsFor, personalityLook, workPromptsFor } from "../personality";
 import { boostedProbability, reputationHelpBoost } from "../help";
 import { RunClock } from "./clock";
@@ -84,6 +86,68 @@ export abstract class RunPeople extends RunClock {
     return offer;
   }
 
+  /** Whether `favor` would raise something that one of `targets` still asks more of. */
+  private favorRaises(
+    npcId: string,
+    favor: TaskDefinition,
+    targets: StandingTargets,
+  ): { reputation: boolean; social: number } {
+    const { reputation, capital } = favor.reward;
+    const short = this.socialColors(npcId).filter((a) => {
+      const target = targets.social[a];
+      return !!capital && target !== undefined && this.social[a] < target;
+    });
+    const low = targets.reputation !== undefined && this.reputation < targets.reputation;
+    return { reputation: !!reputation && low, social: short.length };
+  }
+
+  /**
+   * How many of today's unmet goals the NPC's favor raises; 0 once today needs no more goals
+   * (SCR-2250).
+   */
+  favorHelpsToday(npcId: string): number {
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
+    const task = c?.favor === undefined ? undefined : this.tasks.get(c.favor);
+    const { day } = this.today();
+    const entry = objectiveDay(this.scenarioRules, day);
+    if (!task || !entry) return 0;
+    const met = this.dayReport(day);
+    if (!met || met.met >= met.need) return 0;
+    const open = entry.goals.filter((_, i) => met.goals[i]?.met === false);
+    const targets = standingTargets({ objectives: [{ ...entry, goals: open }] }, day);
+    const raises = this.favorRaises(npcId, task, targets);
+    return Number(raises.reputation) + raises.social;
+  }
+
+  /**
+   * The NPC's favor, while the run is short of a goal from today on that it raises: one at a time,
+   * and as often as needed (SCR-2250).
+   */
+  private favorOffer(c: NpcPlacement): Offer | undefined {
+    const task = c.favor === undefined ? undefined : this.tasks.get(c.favor);
+    if (!task || this.challenge) return undefined;
+    const { day } = this.today();
+    const raises = this.favorRaises(c.id, task, standingTargets(this.scenarioRules, day));
+    if (!raises.reputation && raises.social === 0) return undefined;
+    const mine = [...this.offers.values()].filter((o) => o.favor && o.npcId === c.id);
+    if (mine.some((o) => this.attempts.get(o.id)?.status === "active")) return undefined;
+    const due = { day: WEEKDAYS[day % WEEKDAYS.length] ?? "fri", at: "17:00" };
+    const open = mine.find((o) => o.status === "open" && o.deadline.day === due.day);
+    if (open) return open;
+    const offer: Offer = {
+      id: `favor/${c.id}/${String(mine.length)}`,
+      task,
+      deadline: due,
+      source: "npc",
+      npcId: c.id,
+      origin: this.files.peopleBank.people.find((p) => p.id === c.personId)?.name ?? "",
+      status: "open",
+      favor: true,
+    };
+    this.offers.set(offer.id, offer);
+    return offer;
+  }
+
   /** Today's work conversation prompt, frozen once offered; undefined when none is left. */
   protected conversation(c: NpcPlacement): { prompt: DialoguePrompt; ep: number } | undefined {
     const { day, key } = this.slot(c);
@@ -143,6 +207,7 @@ export abstract class RunPeople extends RunClock {
       return act.type === "talk" && keys.has(act.personKey);
     });
     const offerOpen = offer?.status === "open" && this.canAccept(offer.id);
+    const favor = this.favorOffer(c);
     const { gate, closed } = this.shownGate(c, offerOpen || conv !== undefined);
     return {
       placement: c,
@@ -156,6 +221,7 @@ export abstract class RunPeople extends RunClock {
       gate,
       conversationEp: conv?.ep,
       offer: offerOpen ? offer : undefined,
+      favor: favor && this.canAccept(favor.id) ? favor : undefined,
       meetingOffer: meeting ? this.meetingEntry(meeting.id) : undefined,
       talkTasks,
       turnInTasks: this.carried().filter((a) => {

@@ -2706,6 +2706,158 @@
     "ppMin": 0,
     "ppMax": 12
    }
+  },
+  {
+   "id": "favor-larkin",
+   "title": "Larkin's Swatch Book",
+   "description": "Larkin left the swatch book behind again. Bring it over.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "gallery-cards",
+    "recipientKey": "larkin",
+    "itemLabel": "Swatch book"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-juniper",
+   "title": "Juniper's Soft Pencils",
+   "description": "Juniper only draws with these. Fetch the box.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "om-shelf",
+    "recipientKey": "juniper",
+    "itemLabel": "Box of soft pencils"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-pascal",
+   "title": "Pascal's Site Notes",
+   "description": "Pascal needs the site notes in hand, not from memory.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "om-shelf",
+    "recipientKey": "pascal",
+    "itemLabel": "Site notes"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-odunsi",
+   "title": "Odunsi's Ledger Copy",
+   "description": "Odunsi likes a paper copy of the ledger. Bring one.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "gallery-cards",
+    "recipientKey": "odunsi",
+    "itemLabel": "Ledger copy"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-ren",
+   "title": "Ren's Load Tables",
+   "description": "Ren wants the load tables checked. Carry them over.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lm-shelf",
+    "recipientKey": "ren",
+    "itemLabel": "Load tables"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-sade",
+   "title": "Sade's Model Glue",
+   "description": "The model will not hold itself together. Bring Sade the glue.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "oo-shelf",
+    "recipientKey": "sade",
+    "itemLabel": "Model glue"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-ambrose",
+   "title": "Ambrose's Supply List",
+   "description": "Ambrose is counting supplies and lost the list.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lk-shelf",
+    "recipientKey": "ambrose",
+    "itemLabel": "Supply list"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-kit",
+   "title": "Wynn's Old Drawings",
+   "description": "Wynn wants to see how it was done last time. Fetch the roll.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lo-cabinet",
+    "recipientKey": "kit",
+    "itemLabel": "Roll of old drawings"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
   }
  ]
 }

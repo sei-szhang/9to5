@@ -99,7 +99,15 @@ export function rewardNotice(a: TaskAttempt, challengePp?: number, pays = true):
   // A Challenge pays PP for a right answer (SCR-1670).
   if (challengePp !== undefined)
     return paid(earned(ep, ...(a.quality === 1 ? [`+${String(challengePp)} PP`] : [])));
-  const rewards = earned(ep, `${signed(basePp(reward, a.score ?? a.quality ?? 0))} PP`);
+  const reputation =
+    reward.reputation && a.quality === 1 ? [`Reputation ${signed(reward.reputation)}`] : [];
+  // A favor's social capital has a notice of its own (SCR-2250).
+  if (a.offer.favor)
+    return reputation.length > 0
+      ? `Favor done: ${title}. Rewards: ${reputation.join()}.`
+      : `Favor done: ${title}.`;
+  const pp = `${signed(basePp(reward, a.score ?? a.quality ?? 0))} PP`;
+  const rewards = earned(ep, pp, ...reputation);
   if (a.outcome === "failed") return `${title}: submitted, not solved. Earned ${rewards}.`;
   return `Task complete: ${title}. Rewards: ${rewards}.`;
 }

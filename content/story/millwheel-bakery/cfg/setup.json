@@ -15,6 +15,7 @@
     3.1
    ],
    "ambientPoolId": "mabel-ambient",
+   "favor": "favor-mabel",
    "greets": true,
    "days": [
     {
@@ -137,6 +138,7 @@
     10.3
    ],
    "ambientPoolId": "osric-ambient",
+   "favor": "favor-osric",
    "greets": true,
    "days": [
     {
@@ -261,6 +263,7 @@
     10.6
    ],
    "ambientPoolId": "pim-ambient",
+   "favor": "favor-pim",
    "greets": true,
    "days": [
     {
@@ -389,6 +392,7 @@
     3.4
    ],
    "ambientPoolId": "hettie-ambient",
+   "favor": "favor-hettie",
    "greets": true,
    "days": [
     {
@@ -506,6 +510,7 @@
     4.6
    ],
    "ambientPoolId": "barnaby-ambient",
+   "favor": "favor-barnaby",
    "greets": true,
    "days": [
     {
@@ -634,6 +639,7 @@
     9.8
    ],
    "ambientPoolId": "lark-ambient",
+   "favor": "favor-lark",
    "greets": true,
    "days": [
     {
@@ -762,6 +768,7 @@
     12.6
    ],
    "ambientPoolId": "fennel-ambient",
+   "favor": "favor-fennel",
    "greets": true,
    "days": [
     {

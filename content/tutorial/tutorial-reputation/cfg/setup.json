@@ -15,6 +15,7 @@
         4.6
       ],
       "ambientPoolId": "office-ambient",
+      "favor": "favor-devon",
       "days": [
         {
           "day": "mon",
@@ -74,6 +75,10 @@
     {
       "key": "quality-contact",
       "npcId": "mira-at-office"
+    },
+    {
+      "key": "devon",
+      "npcId": "devon-at-office"
     }
   ],
   "objectBindings": [

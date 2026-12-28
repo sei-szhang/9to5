@@ -21,7 +21,7 @@ const IMAGES = new Map(
 function figure(src: string | undefined, alt: string): JSX.Element {
   return (
     <figure class="manual__figure">
-      {src === undefined ? <img alt={alt} /> : <ZoomImage src={src} alt={alt} />}
+      {src === undefined ? <img alt={alt} /> : <ZoomImage src={src} alt={alt} button />}
     </figure>
   );
 }
@@ -31,14 +31,15 @@ function helpPage(id: string): ComponentChildren {
   const page = HELP_PAGES.find((p) => p.id === id);
   if (!page) return null;
   const diagram = HELP_DIAGRAMS[page.diagram];
+  const fill = (text: string): string => fillStation(text, GENERAL_WORDS);
   return (
     <>
-      <p>{page.lead}</p>
+      <p>{fill(page.lead)}</p>
       {/* The chapter shows a screenshot itself, so GitHub readers see it too. */}
-      {diagram.shot ? null : figure(diagram.src, diagram.alt)}
+      {diagram.shot ? null : figure(diagram.src, fill(diagram.alt))}
       <Points numbered={page.numbered}>
         {page.points.map((p) => (
-          <li key={p}>{p}</li>
+          <li key={p}>{fill(p)}</li>
         ))}
       </Points>
     </>

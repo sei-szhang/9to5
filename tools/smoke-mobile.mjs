@@ -201,6 +201,11 @@ export async function smokeMobile(browser, url, out, errors, timeout) {
       await checkNoPageZoom(context, page, `${name} intro`, errors);
       await intro.getByRole("button", { name: /^Start/ }).click();
       await intro.waitFor({ state: "detached", timeout });
+      const controls = page.getByRole("dialog", { name: "Basic controls" });
+      await controls.waitFor({ timeout });
+      await check("controls");
+      await controls.tap();
+      await controls.waitFor({ state: "detached", timeout });
       await check("hud");
       await checkClockLetsGo(page, `${name} stale clock`, errors, timeout);
       // The prompt is a button that does what a tap on the object does (SCR-1461).

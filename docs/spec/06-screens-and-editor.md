@@ -31,7 +31,7 @@ shorter one, a phone or a touch screen the player sits in the page.
 
 Buttons at the foot of any dialog stay in view while the rest scrolls. Edits are a draft until **Save settings**; **Discard changes** and a confirmed **Restore defaults**
 (open tab). The running game shows the draft's display settings at once; closing the dialog without
-saving goes back to the saved ones. Tabs, in order: **Saves** and **Controls** (in a run),
+saving goes back to the saved ones. Tabs, in order: **Saves** and **Controls** (in a run; Controls shows the first-play controls picture for mouse and touchscreen above the list of keys),
 **Display** (quality with a line describing each preset, style **Default**, which is each world's own, or one of eight, low walls, camera turn speed,
 frame rate limit Off, 60, 30 or Auto, performance stats), **UI** (in a run only: the master UI scale and one per area of the screen), **Audio** (mute and volumes), **LLM API** (endpoint, key masked, model dropdown from
 **Get models** or typed, timeout, enable, Test connection), **Game** (game speed slider with

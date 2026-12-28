@@ -58,6 +58,7 @@ export async function smokeSpeed(browser, pageUrl, errors, timeout) {
     await intro.waitFor();
     await page.keyboard.press("Escape");
     await intro.waitFor({ state: "detached" });
+    await page.getByRole("dialog", { name: "Basic controls" }).click();
     await setSpeed(page, 4);
     const veryFast = await clockRate(page);
 

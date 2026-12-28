@@ -6,21 +6,23 @@ list), so edit those at their source. Making worlds is in [World making](world-m
 
 ## Welcome
 
-You have a new job. Walk the office, take on tasks, talk to people, go to meetings and make it to
+You have a new job. Walk the office, take on tasks, talk to people, go to meetings, and make it to
 the end of the week with a good score.
 
-Click or tap any picture to see it larger.
+Press the magnifier beside a picture, or the picture itself, to see it larger.
 
 ## Quick start
 
-1. Open `9to5.html` in your browser (Chrome or Edge work best), get past the welcome screen and
+1. Open `9to5.html` in your browser (Chrome or Edge work best), get past the welcome screen, and
    choose **Play**.
-2. Press **Play** on a world, pick your character and scenario, then **Start as …**.
-3. Read the **Welcome** popup and press **Start**. The clock waits until you do.
+2. Press **Play** on a world, pick your character and scenario, and then **Start as …**.
+3. Read the **Welcome** popup and press **Start**. The first time in a world, a picture of the
+   basic controls follows: click or tap anywhere. The clock waits until you do. **Settings →
+   Controls** shows the picture again.
 4. Click your **starting point**, the thing in front of you: often a computer, and something else in
    some worlds, with its own names for the apps. Open the help app (**Help!**) for a short tour, then
    the mail app (**Inbox**) for your first tasks.
-5. Press **T** to see your tasks, do one, and watch your EP and PP grow.
+5. Open the **Menu**, then **Tasks** (or press **T**), do a task, and watch your points grow.
 
 ## Choosing a world
 
@@ -29,17 +31,17 @@ job, story and difficulty, from Easy to Extreme. A **character** is who you are.
 some suit a scenario better than others. **About** tells you the story and who you are.
 
 - The buttons above the list show **Story** worlds, **Challenge** worlds (pure tests of skill),
-  **Tutorial** worlds (one thing to learn each) or your own (**User**). Story worlds are listed
+  **Tutorial** worlds (one thing to learn each), or your own (**User**). Story worlds are listed
   easiest first, each with an icon of the look it is drawn in.
-- **Days** says how long the week is. **Played** is the time you have spent in a world. **Completion** is how much of the world's PP you have earned; **EP** is what you have banked, in worlds with perks.
+- **Days** says how long the week is. **Played** is the time you have spent in a world. **Completion** is how much of the world's PP (productivity points) you have earned; **EP** (experience points) is what you have banked, in worlds with perks.
 - A scenario with a 🔒 opens once you have finished an earlier one without auto play.
 
 ![The start popup: characters in a row, scenarios at the left, details at the right](screenshots/start-popup.webp)
 
 ## Challenges
 
-A **Challenge** world is a test with no clock on the day, no hints and no perks. Reputation is your
-lives: a wrong answer, a timer that runs out or **Abandon** takes some, and when it drops too low the
+A **Challenge** world is a test with no clock on the day, no hints, and no perks. Reputation is your
+lives: a wrong answer, a timer that runs out, or **Abandon** takes some, and when it drops too low the
 run is over. Finish a path and take its trophy to win.
 
 ## The screen
@@ -48,11 +50,12 @@ run is over. Finish a path and take its trophy to win.
 
 1. **You** (or **H**): your character sheet, named **Me**. Your face shows your Reputation. Beside
    it are your mail and the button that hides the tracker.
-2. **Scores**: EP, PP, Reputation and your four social capitals.
+2. **Scores**: EP (experience points), PP (productivity points), Reputation, and your four social
+   capitals.
 3. **Tracker**: today's objectives and your tasks. Click it for the task list.
 4. **Minimap**: click it for the full map. The camera buttons are above it.
-5. **Chat window**: what was said, what needs you and what happened.
-6. **Menu**: the map, tasks, calendar, directory, you, chat, settings and **Exit** (**X**, then **X** again to leave).
+5. **Chat window**: what was said, what needs you, and what happened.
+6. **Menu**: the map, tasks, calendar, directory, you, chat, settings, and **Exit** (**X**, then **X** again to leave).
 7. **Clock**: the day and the time.
 
 Stand next to something you can use and a button above the clock names it: press it or **F**. Every window closes with
@@ -68,7 +71,7 @@ when you head through it, and a room stays hidden until then.
 
 ## Maps
 
-Press **M**. Click or tap a room, person or door to see what it is, then **Go here** to walk there.
+Press **M**. Click or tap a room, person, or door to see what it is, then **Go here** to walk there.
 Search finds rooms you have discovered, and **?** marks your task goals. A room you have not been
 in is gray, with no name. Drag to move the map, and use the slider or pinch to zoom.
 
@@ -92,14 +95,14 @@ Watch the marks over people and things:
 | **@** | Your starting point, unless a world marks it its own way |
 
 Read the pictures on the walls and listen to what people say. What you learn can unlock a better
-answer. Keys, badges and other things you take stay in your **Inventory**.
+answer. Keys, badges, and other things you take stay in your **Inventory**.
 
 ## A day and a week
 
 <!-- help:objective -->
 
 The day runs from 9 to 5, about 6 real minutes at normal **Game speed**. The clock stops at your
-starting point, in talks, tasks, meetings and **Settings**; it runs on under the other **Menu**
+starting point, in talks, tasks, meetings, and **Settings**; it runs on under the other **Menu**
 windows. The light follows it, from bright morning to dusk.
 
 - **Objectives:** some days set goals. Meet them by 5 PM or play the day again. **Bonus** goals are
@@ -118,14 +121,14 @@ windows. The light follows it, from bright morning to dusk.
 
 <!-- help:tasks -->
 
-Tasks come from your **Inbox**, from people and from meetings. Some ask you to talk to someone,
-fetch something, answer questions or play a minigame. Only quizzes and minigames can be abandoned.
+Tasks come from your **Inbox**, from people, and from meetings. Some ask you to talk to someone,
+fetch something, answer questions, or play a minigame. Only quizzes and minigames can be abandoned.
 The mail button can teleport you to your starting point, with a perk.
 
 - **Questions are timed.** Press **Start** when you are ready. If time runs out, an answer is
   picked for you.
 - The **hint** button (a lightbulb) removes wrong answers, helps with a minigame, improves your
-  odds or says what to do next. It is ready again 4 office hours later. If you have two, each has its own button.
+  odds, or says what to do next. It is ready again 4 office hours later. If you have two, each has its own button.
 - **Auto play** (the robot in the task list) works toward the day's objectives until you take over.
   The run is then not recorded, and it finds no collectibles.
 - An **epic** is a chain of tasks: finish one to open the next.
@@ -136,12 +139,12 @@ The mail button can teleport you to your starting point, with a perk.
 
 Press **Start**. Faster is worth more PP, and when time runs out what you have is handed in. Once
 started, a game cannot be closed, only abandoned. The end screen shows how you did, your PP
-multiplier and what you earned.
+multiplier, and what you earned.
 
 | Game            | How to play                                   |
 | --------------- | --------------------------------------------- |
 | Sudoku          | Fill the grid, then submit.                   |
-| Inbox Sort      | Swipe, tap or use ← → : Urgent or Later.      |
+| Inbox Sort      | Swipe, tap, or use ← → : Urgent or Later.     |
 | Cable Connect   | Join each pair of ports without crossing.     |
 | Stapler Timing  | Press **Staple!** or Space in the green zone. |
 | Spreadsheet Sum | Pick the cells that add up to the target.     |
@@ -153,8 +156,8 @@ multiplier and what you earned.
 
 ## Talking to people
 
-Click someone to talk. A panel opens above the time bar with their face, what they say and your
-choices. They may have a **work talk**, a task, a meeting invite or be waiting for a delivery.
+Click or tap someone to talk. A panel opens above the time bar with their face, what they say, and your
+choices. They may have a **work talk**, a task, a meeting invite, or be waiting for a delivery.
 **Space** shows the whole line at once; number keys pick a choice. Set the pace with
 **Interaction text speed** in **Settings**.
 
@@ -163,7 +166,7 @@ choices. They may have a **work talk**, a task, a meeting invite or be waiting f
 - **Work talk:** pick one of three answers. The bar under each shows how likely you gain (green,
   **+**) or lose (red, **−**) Reputation. The slider stops on which one you get.
 - **Get to know:** press it and answer. Each answer shows its chance of landing on each **social
-  capital** color (**Skill**, **Vibe**, **Power** and **Rules**) and a green gain or red loss. The
+  capital** color (**Skill**, **Vibe**, **Power**, and **Rules**) and a green gain or red loss. The
   color the slider stops on moves by that much. Think about who is asking; a hint turns the worst
   loss into a gain.
 - **Types:** each person's colors show which capital they can move most. One color moves you a lot,
@@ -201,14 +204,14 @@ when it started.
 ## Saving and settings
 
 Runs are **not saved**: leaving ends the run. In a run, **Settings → Saves** goes back to an earlier
-morning. Your EP, records, settings and worlds are kept.
+morning. Your EP, records, settings, and worlds are kept.
 
-Open **Settings** from the main menu, or press **G** during a run. A run adds tabs for the look
-(**Style**, quality), game and text speed, phone buzzing (**Vibrate on rewards**, not on iPhone) and
-**UI**, which sizes the buttons and windows, all at
-once or one screen area at a time.
+Open **Settings** from the main menu, or press **G** during a run. Set the look (**Style**,
+quality), game and text speed, sound, and phone buzzing (**Vibrate on rewards**, not on iPhone).
+**Default** style is each world's own. A run adds **UI**, which sizes the buttons and windows, all
+at once or one screen area at a time.
 
-A language model is optional, for chat and **AI Chat**. Enter your server and key under **LLM API**.
+A language model (LLM) is optional, for chat and **AI Chat**. Enter your server and key under **LLM API**.
 The key goes only to that server, and is remembered only if you tick **Remember key on this
 device**, which saves it unencrypted.
 
@@ -216,22 +219,22 @@ device**, which saves it unencrypted.
 
 ## Troubleshooting
 
-| Problem                         | What to do                                                                                                  |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| The game is slow                | In a run, Settings → **Display**: quality **Medium** or **Low**, **Low walls** on. A notice may offer this. |
-| It looks different              | Each world has its look. In a run, Settings → Display → **Style**.                                          |
-| Text is too small or big        | In a run, Settings → **UI**.                                                                                |
-| There is no sound               | Click once in the page, then check Settings → Audio.                                                        |
-| A door will not open            | Walk up to it: it says when or how it opens.                                                                |
-| The AI chat app says no LLM API | Set it up in Settings and press **Test connection**.                                                        |
-| My worlds are gone              | Connect your folder again, or use the same browser.                                                         |
-| I found a bug                   | **About** has the version, diagnostics and the log.                                                         |
+| Problem                         | What to do                                                                                        |
+| ------------------------------- | ------------------------------------------------------------------------------------------------- |
+| The game is slow                | Settings → **Display**: quality **Medium** or **Low**, **Low walls** on. A notice may offer this. |
+| It looks different              | Each world has its look. Change it in Settings → Display → **Style**.                             |
+| Text is too small or big        | In a run, Settings → **UI**.                                                                      |
+| There is no sound               | Click once in the page, then check Settings → Audio.                                              |
+| A door will not open            | Walk up to it: it says when or how it opens.                                                      |
+| The AI chat app says no LLM API | Set it up in Settings and press **Test connection**.                                              |
+| My worlds are gone              | Connect your folder again, or use the same browser.                                               |
+| I found a bug                   | **About** has the version, diagnostics, and the log.                                              |
 
 ## Make your own world
 
 In **World Inspector**, press **Create world** or **Copy** one, then **Inspect** it. Every file has
 a **Create from AI** tab: download the spec, give it to an AI with your idea or floor plan, paste
-the answer back and press **Validate JSON**. The editor's **Help** shows which file does what.
+the answer back, and press **Validate JSON**. The editor's **Help** shows which file does what.
 
 Do not use a world to simulate violence or harm, or put a real person in it without their consent.
 Give a real building's floor plans and personal details only to an AI model approved for that data.

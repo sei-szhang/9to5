@@ -42,7 +42,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   const { canvas, minimap, session } = useViewRefs();
   const [hud, setHud] = useState<HudState | undefined>(undefined);
   const { props, events } = useEventfulProps(rawProps, hud);
-  const o = useOverlayState(props.world !== undefined);
+  const o = useOverlayState(props.world !== undefined, props.progress?.controls);
   const uiStyle = useApplySettings(props, session);
   const ww = usePlayWorkWeek(props, session, o, hud !== undefined);
   const [loading, setLoading] = useState<Loading | undefined>(FIRST_LOADING);

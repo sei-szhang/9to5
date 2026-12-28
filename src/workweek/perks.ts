@@ -75,7 +75,6 @@ export const PERKS = {
     "Treasure Sense",
     "The map marks collectibles not yet found.",
   ),
-  "hold-the-door": perk("knowledge", 2, "🚪", "Hold the Door", "Doors you open stay open."),
   "remote-work": perk("knowledge", 3, "💻", "Remote Work", "Use your {station} from anywhere."),
   "grace-period": perk(
     "focus",
@@ -124,6 +123,22 @@ export const PERKS = {
     "Teleport to people you have met, and one more social question each.",
   ),
 } as const;
+
+/**
+ * Perks the game no longer has. A world file that still lists one loads without it (SCR-2370);
+ * a saved pool gets it back at what was paid ({@link OfferedPerk} is never one of these).
+ */
+export const RETIRED_PERKS: readonly string[] = ["hold-the-door"];
+
+/** A perks document without the retired perks it lists. */
+export function withoutRetired(doc: unknown): unknown {
+  const perks = (doc as { perks?: unknown } | null | undefined)?.perks;
+  if (!Array.isArray(perks)) return doc;
+  const kept = perks.filter(
+    (p) => !RETIRED_PERKS.includes((p as { id?: string } | null)?.id ?? ""),
+  );
+  return kept.length === perks.length ? doc : { ...(doc as object), perks: kept };
+}
 
 /** The id of a perk the game knows. */
 export type PerkId = keyof typeof PERKS;

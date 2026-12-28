@@ -26,8 +26,6 @@ export interface RunSave {
   readonly stats: StatsSnapshot;
   /** Explored rooms (map symbols, D-089); undefined before the 3D view exists. */
   readonly discovery: DiscoveryState | undefined;
-  /** The doors Hold the Door had open that morning (SCR-1390). */
-  readonly doors?: readonly string[] | undefined;
   /** Put back on a reload, so nothing from the abandoned time stays listed. */
   readonly logs: RunLogs;
 }
@@ -126,10 +124,9 @@ export function daySave(
   stats: RunStats,
   discovery: DiscoveryState | undefined,
   logs: RunLogs = NO_LOGS,
-  doors: readonly string[] = [],
 ): RunSave {
   const day = endedDay + 1;
-  return { day, run: run?.snapshot(), stats: stats.snapshot(), discovery, logs, doors };
+  return { day, run: run?.snapshot(), stats: stats.snapshot(), discovery, logs };
 }
 
 /**

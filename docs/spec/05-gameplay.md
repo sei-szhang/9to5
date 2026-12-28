@@ -180,7 +180,6 @@ perks off, a run has all of the listed perks or none, as the world says; none is
 | Knowledge | Process of Elimination | 1 | Two wrong quiz answers start grayed out; a hint then grays all the other wrong ones |
 | Knowledge | Future Sight (`early-word`) | 2 | The task list always reads *The future says: "…"*, the next step a hint would give; its hint button is off ("You can see the future already.") |
 | Knowledge | Treasure Sense | 2 | The map stars rooms with a collectible not yet found, also undiscovered rooms of floors on the map |
-| Knowledge | Hold the Door | 2 | A door that opened stays open for the whole run |
 | Knowledge | Remote Work | 3 | The mail icon becomes a computer button that opens the starting point from anywhere (not during a dialog that covers the screen). The clock holds while it is open, as at the desk. Auto play still walks to the desk |
 | Focus | Grace Period | 1 | Task offers are due at the end of their day |
 | Focus | Two in the Tank | 1 | Two hint charges, refilling one at a time; both full each morning |
@@ -193,7 +192,7 @@ perks off, a run has all of the listed perks or none, as the world says; none is
 | People | Thick Skin | 2 | Reputation losses are halved, rounded up |
 | People | Networker | 3 | **Teleport** in the Directory jumps to an NPC the player has met, unless a lock is in the way; four scored social questions per NPC instead of three |
 
-Default prices are 25, 50 and 100 EP for tiers 1 to 3. A replaced perk keeps its id, so world files still name it. An owned perk whose price has dropped since it was enabled gives back the difference, and one enabled without its earlier tiers is given back.
+Default prices are 25, 50 and 100 EP for tiers 1 to 3. A replaced perk keeps its id, so world files still name it. An owned perk whose price has dropped since it was enabled gives back the difference, one enabled without its earlier tiers is given back, and so is one the world no longer sells. A perk the game has removed is left out of a world file that still lists it. The saved pool is brought up to date this way as soon as the Play list shows it, and then held to the most the world can hold.
 
 **Teleports** are used from the map: the room with the starting point (or its symbol) for Back to
 work or, on that floor, Room Hop (either one is enough; a ready one is used, Back to Work first),

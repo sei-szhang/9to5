@@ -26,13 +26,7 @@ export function useRecap(
 ): Recap {
   const logs = useRunLogs(events);
   const stats = useMemo(() => new RunStats(), []);
-  const saves = useRunSaves(
-    ww.run,
-    stats,
-    () => session.current?.discovery.toJSON(),
-    logs.take,
-    () => session.current?.keptDoors(),
-  );
+  const saves = useRunSaves(ww.run, stats, () => session.current?.discovery.toJSON(), logs.take);
   const [dayEnd, setDayEnd] = useState<number | undefined>(undefined);
   const [banking, setBanking] = useState<EpBanking | undefined>(undefined);
   const [farewell, setFarewell] = useState<Farewell | undefined>(undefined);

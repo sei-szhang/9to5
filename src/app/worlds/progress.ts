@@ -1,6 +1,6 @@
 import { signal } from "@preact/signals";
 import type { StoragePort } from "../../core";
-import { tierOpen } from "../../workweek";
+import { epCap, offeredPerks, tierOpen, type PerksConfig } from "../../workweek";
 import { userRoot, type DirEntry } from "./user-folder";
 
 /**
@@ -219,16 +219,35 @@ function room(p: WorldProgress, cap: number | undefined): number {
 }
 
 /**
+ * A saved pool as the world sells perks now: what {@link reprice} gives back, then the pool held
+ * to its limit. Untouched for a world where nobody enables perks.
+ */
+export function settlePool(p: WorldProgress, config: PerksConfig | undefined): WorldProgress {
+  if (!config?.enabled) return p;
+  return capEp(reprice(p, offeredPerks(config)), epCap(config));
+}
+
+/** Gives back every enabled perk the world no longer sells, such as a retired one (SCR-2370). */
+function dropUnsold(p: WorldProgress, offered: readonly { readonly id: string }[]): WorldProgress {
+  const sold = new Set(offered.map((o) => o.id));
+  // Nothing listed means nothing is known about the world's perks, not that every one is gone.
+  if (sold.size === 0) return p;
+  return [...ownedPerks(p)].filter((id) => !sold.has(id)).reduce(refundPerk, p);
+}
+
+/**
  * Perks now priced below what was paid give the difference back, so that a perk moved to a
  * cheaper tier neither keeps the old price nor costs EP under the lower limit (SCR-1750). A perk
- * without every earlier tier of its theme is given back too (SCR-1961).
+ * without every earlier tier of its theme is given back too (SCR-1961), and so is one no longer
+ * offered (SCR-2370).
  */
 export function reprice(
   p: WorldProgress,
   offered: readonly { readonly id: string; readonly cost: number }[],
 ): WorldProgress {
-  if (!p.perks) return p;
-  const owned = { ...p.perks.owned };
+  const had = dropUnsold(p, offered);
+  if (!had.perks) return had;
+  const owned = { ...had.perks.owned };
   let back = 0;
   for (const { id, cost } of offered) {
     const paid = owned[id];
@@ -236,7 +255,7 @@ export function reprice(
     back += paid - cost;
     owned[id] = cost;
   }
-  const priced = back === 0 ? p : { ...p, ep: p.ep + back, perks: { ...p.perks, owned } };
+  const priced = back === 0 ? had : { ...had, ep: had.ep + back, perks: { ...had.perks, owned } };
   return closeTiers(priced, offered);
 }
 

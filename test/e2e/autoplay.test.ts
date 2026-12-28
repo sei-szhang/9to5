@@ -34,12 +34,38 @@ describe("auto play", () => {
       walk: () => undefined,
       walking: () => false,
       skipTo: () => undefined,
+      wait: () => undefined,
       teleport: () => undefined,
       stepOut: () => undefined,
     });
     expect(pilot.tick()).toBe("walking");
     expect(pilot.tick()).toBe("did");
     expect(acts).toEqual(["turn", "act"]);
+  });
+
+  it("lets the clock run to the next thing instead of jumping there", () => {
+    const world = fixtureWorld("objectives", "nia");
+    const g = new Playtest(world);
+    const waited: number[] = [];
+    const jumped: number[] = [];
+    const pilot = new Autopilot(g.run, {
+      context: () => ({ reachable: reachability(world)(g.run), whereIs: () => undefined }),
+      minute: () => g.state().minute,
+      at: () => true,
+      walk: () => undefined,
+      walking: () => false,
+      skipTo: (m) => jumped.push(m),
+      wait: (m) => waited.push(m),
+      teleport: () => undefined,
+      stepOut: () => undefined,
+    });
+    // The morning's steps come first; then there is nothing to do but wait.
+    let did = pilot.tick();
+    for (let i = 0; i < 100 && did !== "waited"; i += 1) did = pilot.tick();
+    expect(did).toBe("waited");
+    expect(waited).toHaveLength(1);
+    expect(waited[0]).toBeGreaterThan(g.state().minute);
+    expect(jumped).toEqual([]);
   });
 
   it("leaves out work that no objective needs", () => {

@@ -2,6 +2,7 @@ import { DAY_GAME_MINUTES, DAY_START_MINUTE, clockLabelSeconds, dayTime } from "
 import { entranceSpot, type RoomEntrance } from "../../workweek";
 import { type SpawnPoint } from "../../world";
 import { SessionView } from "./view";
+import { inSteps } from "./in-steps";
 import { type HudState } from "./types";
 
 /** End of day: fade out, stay dark, fade in (issue #29). */
@@ -10,6 +11,9 @@ const NIGHT_FADE_MS = 1000;
 const NIGHT_DARK_MS = 1000;
 
 const NIGHT_TOTAL_MS = 2 * NIGHT_FADE_MS + NIGHT_DARK_MS;
+
+/** The longest step coworkers are moved by when the clock jumps: short enough to walk true. */
+const CATCH_UP_STEP_S = 0.2;
 
 /** Screen darkness during the end-of-day transition, `t` ms after 17:00. */
 export function nightOpacity(t: number): number {
@@ -119,7 +123,8 @@ export abstract class SessionDay extends SessionView {
 
   /**
    * Jumps the clock forward to `minute` of today (the end of a meeting, SCR-210). Due mail and
-   * deadlines follow when the HUD reports the new time.
+   * deadlines follow when the HUD reports the new time. Coworkers walk through the time skipped,
+   * so they are where they would have been had it passed (SCR-2451).
    */
   advanceClockTo(minute: number): void {
     const len = this.options.dayLengthMinutes;
@@ -127,7 +132,12 @@ export abstract class SessionDay extends SessionView {
     if (len === undefined || now === undefined || minute <= now) return;
     // Half a game second past the minute, so rounding never lands just before it.
     const into = ((minute - DAY_START_MINUTE + 1 / 120) / DAY_GAME_MINUTES) * len * 60;
-    this.dayStartSeconds = this.sim.gameSeconds - into;
+    const target = this.sim.gameSeconds - into;
+    inSteps(this.dayStartSeconds - target, CATCH_UP_STEP_S, (dt) => {
+      this.dayStartSeconds -= dt;
+      this.stepWalkers(dt);
+    });
+    this.dayStartSeconds = target;
     this.options.onHud(this.hud(undefined));
   }
 

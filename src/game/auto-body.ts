@@ -64,13 +64,14 @@ function target(session: GameSession, scene: SessionScene, step: PlanStep): Targ
   }
 }
 
-/** The session as an {@link AutoBody}; `onSkip` runs after the clock jumped. */
+/** The session as an {@link AutoBody}; `wait` runs the clock on while there is nothing to do. */
 export function sessionBody(
   session: GameSession,
   scene: SessionScene,
   world: World,
   run: WorkWeekRun,
   minute: () => number,
+  wait: (minute: number) => void,
 ): AutoBody {
   const reach = reachability(world);
   const position = (): { floorId: string; pos: Vec2 } => session.sim.playerTransform();
@@ -91,6 +92,7 @@ export function sessionBody(
       distance,
     }),
     minute,
+    wait,
     at: (step) => {
       if (step.kind === "room") {
         const p = position();

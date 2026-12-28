@@ -241,6 +241,7 @@ export function playWeek(world: World, seed: number, player: Player, all = false
     walk,
     walking: () => false,
     skipTo: jump,
+    wait: jump,
     teleport: (id) => {
       g.teleportToMeeting(id);
     },

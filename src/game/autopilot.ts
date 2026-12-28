@@ -32,6 +32,8 @@ export interface AutoBody {
   walking(): boolean;
   /** Jumps the clock forward to a time of today. */
   skipTo(minute: number): void;
+  /** Lets the clock run on to a time of today, with nothing to do until then. */
+  wait(minute: number): void;
   /** The calendar teleport to a meeting's door. */
   teleport(meetingId: string): void;
   /** Puts the player outside a room after a meeting. */
@@ -83,7 +85,7 @@ export class Autopilot {
     } else if (this.body.walking()) return "walking";
     if (step.kind === "day-over") return "day-over";
     if (step.kind === "wait") {
-      this.body.skipTo(step.until);
+      this.body.wait(step.until);
       return "waited";
     }
     const getting = this.arrive(step, key);
@@ -91,7 +93,7 @@ export class Autopilot {
     if (step.kind === "room" && step.action.type === "meeting") {
       const m = this.run.meeting(step.action.meetingId);
       if (m && this.body.minute() < minutesOf(m.start)) {
-        this.body.skipTo(minutesOf(m.start));
+        this.body.wait(minutesOf(m.start));
         return "waited";
       }
     }

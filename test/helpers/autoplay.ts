@@ -67,6 +67,9 @@ function body(g: Playtest, reach: (run: WorkWeekRun) => ReadonlySet<string>): Au
     teleport: (id) => {
       g.teleportToMeeting(id);
     },
+    wait(minute) {
+      this.skipTo(minute);
+    },
     stepOut: (entrance) => {
       const spot = entranceSpot(g.models.get(entrance.floorId), entrance);
       if (spot) g.sim.respawn(spot);

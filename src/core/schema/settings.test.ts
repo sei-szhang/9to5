@@ -38,7 +38,7 @@ describe("Settings schema (doc 03 §5)", () => {
         perfStats: false,
         fpsCap: "off",
       },
-      game: { speed: "normal", textSpeed: "normal" },
+      game: { speed: "normal", textSpeed: "normal", vibrate: true },
       audio: {
         muted: false,
         music: 0.5,

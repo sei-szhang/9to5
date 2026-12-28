@@ -108,6 +108,8 @@ export interface RenderHandle {
   setNpcBadges(badges: ReadonlyMap<string, NpcBadge | undefined>): void;
   /** A chat bubble over the player (`"player"`) or an NPC id; undefined clears it. */
   setSpeech(who: string, text: string | undefined): void;
+  /** An NPC hops for joy or sinks for a moment (SCR-2300). */
+  react(npcId: string, kind: "cheer" | "slump"): void;
   /** Shows the flashing chat triangle on the ground (undefined hides it); round-3 item 17. */
   setChatCone(cone: ChatConeShape | undefined): void;
   zoomBy(steps: number): void;

@@ -14,6 +14,9 @@ import { buildCyberFigure } from "./styles/cyber-figure";
 import { styledMarker } from "./styles/markers";
 import type { Figure } from "./figure";
 
+/** How long a cheer or a slump takes. */
+const REACTION_MS = 1400;
+
 /** Animation input of a character (mirrors sim snapshots without depending on `sim`). */
 export interface CharacterPose {
   readonly state: "idle" | "walk" | "hurry";
@@ -218,6 +221,7 @@ export class Character {
   private readonly style = styleId();
   private readonly figure: Figure;
   private time = 0;
+  private reaction: { readonly kind: "cheer" | "slump"; readonly since: number } | undefined;
 
   /** `mood` is the player's face; NPCs keep their own. */
   constructor(look: PersonLookInput | undefined, accentColor: string, mood?: Mood) {
@@ -232,6 +236,11 @@ export class Character {
       o.castShadow = true;
     });
     this.root.add(floorMarker(accentColor, mood !== undefined));
+  }
+
+  /** Hops twice for joy, or sinks for a moment, from now (SCR-2300). */
+  react(kind: "cheer" | "slump"): void {
+    this.reaction = { kind, since: performance.now() };
   }
 
   setMood(mood: Mood): void {
@@ -263,6 +272,21 @@ export class Character {
     const torso = this.figure.torso;
     torso.scale.set(1, moving ? 1 : breathe, 1);
     torso.position.y = torso.userData.restY as number;
+    this.playReaction(y);
+  }
+
+  /** The hop or the slump, by the wall clock so that it plays also while the game waits. */
+  private playReaction(y: number): void {
+    const size = this.body.userData.size as THREE.Vector3;
+    if (!this.reaction) return;
+    const t = (performance.now() - this.reaction.since) / REACTION_MS;
+    const done = t >= 1;
+    if (this.reaction.kind === "cheer") {
+      this.root.position.y = y + (done ? 0 : Math.abs(Math.sin(t * 3 * Math.PI)) * 0.35 * (1 - t));
+    } else {
+      this.body.scale.y = size.y * (done ? 1 : 1 - 0.18 * Math.sin(Math.min(1, t) * Math.PI));
+    }
+    if (done) this.reaction = undefined;
   }
 
   /** Frees GPU resources. */

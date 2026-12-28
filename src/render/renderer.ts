@@ -256,6 +256,10 @@ export class ThreeRenderer extends RendererView implements RenderHandle {
     this.furnish.setBadges(badges);
   }
 
+  react(npcId: string, kind: "cheer" | "slump"): void {
+    this.furnish.react(npcId, kind);
+  }
+
   setChatCone(cone: ChatConeShape | undefined): void {
     this.coneShape = cone;
     if (!cone && this.coneMesh) this.coneMesh.visible = false;

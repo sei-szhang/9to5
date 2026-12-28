@@ -327,6 +327,13 @@ export class FurnishingLayer {
     this.paintSpeech(c.id);
   }
 
+  /** Makes an NPC's figure cheer or slump; with reduced motion it stays as it is (SCR-2300). */
+  react(id: string, kind: "cheer" | "slump"): void {
+    if (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
+    this.people.get(id)?.character.react(kind);
+  }
+
   /** Puts a chat bubble over an NPC (undefined clears it). */
   setSpeech(id: string, text: string | undefined): void {
     if (text === undefined) this.speech.delete(id);

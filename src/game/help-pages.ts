@@ -23,12 +23,12 @@ export interface HelpPage {
 export const HELP_PAGES: readonly HelpPage[] = [
   {
     id: "objective",
-    title: "Objective and flow",
-    lead: "Work 9 to 5 for up to five days, and score as many points as you can.",
+    title: "Your goal",
+    lead: "Work 9 to 5 for up to five days, and score PP (productivity points).",
     points: [
-      "Get tasks from your {inbox} and NPCs, and finish them on time.",
-      "Talk to NPCs to build Reputation and social capital. Their types differ.",
-      "At 5 PM you see how the day went, then a new day starts.",
+      "Do tasks from your {inbox} and from people, on time.",
+      "Talk to people to earn Reputation (how your work is seen) and social capital (your standing).",
+      "At 5 PM you see how the day went, and then a new day starts.",
       "Miss a day's objectives and the run ends. Bonus goals are extra.",
     ],
     diagram: "flow",
@@ -38,7 +38,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
     title: "The screen",
     lead: "What is where during a run.",
     points: [
-      "Your character (H)",
+      "Your character",
       "Scores",
       "Today's goals and tasks",
       "Map and camera buttons",
@@ -52,11 +52,12 @@ export const HELP_PAGES: readonly HelpPage[] = [
   {
     id: "controls",
     title: "Controls",
-    lead: "Click or tap to walk and to use things.",
+    lead: "Click or tap the floor to walk, and a person or thing to use it.",
     points: [
-      "Keys: F use, Esc Menu, M map, T tasks, C calendar, R directory, H me, G settings.",
-      "WASD moves, right-drag turns, wheel zooms. Eye button: first person.",
-      "On the map, click a room or person to go there.",
+      "Mouse: right-drag turns the camera, and the wheel zooms.",
+      "Touchscreen: drag to turn, and pinch with two fingers to zoom.",
+      "Keyboard: WASD or arrows move, F uses, and Esc opens the Menu.",
+      "Eye button: first person. On a touchscreen, a joystick moves you.",
       "Overhead: ! new, ? finishes a task, i to read, {mark} your {station}.",
     ],
     diagram: "marks",
@@ -64,9 +65,9 @@ export const HELP_PAGES: readonly HelpPage[] = [
   {
     id: "tasks",
     title: "{tasks}",
-    lead: "Quizzes, minigames and errands, each with a deadline.",
+    lead: "Quizzes, minigames, and errands, each with a deadline.",
     points: [
-      "Press T for your tasks. An NPC who gave one offers Start now.",
+      "Open the Menu, then {tasks} (key T). Whoever gave a task offers Start now.",
       "Stuck? Press the lightbulb for a hint. It is back in 4 hours.",
       "Auto play in {tasks} plays for the objectives. Nothing is recorded.",
       "Epics are task chains: finish one step to open the next.",
@@ -75,34 +76,34 @@ export const HELP_PAGES: readonly HelpPage[] = [
   },
   {
     id: "talk",
-    title: "NPCs",
-    lead: "Click an NPC to talk, or press Enter to chat.",
+    title: "People",
+    lead: "Click or tap a person to talk. To chat, use the Menu or Enter.",
     points: [
       "Work talk: each bar shows how likely you gain (+) or lose (−) Reputation.",
       "Questions are timed: no answer picks one at random. Abandon is the only way out.",
       "Get to know: each answer shows its color odds and a gain or loss.",
-      "Short of a goal? Meet the day's others, then people offer favors.",
+      "Short of a goal? Meet the day's others, and then people offer favors.",
     ],
     diagram: "talk",
   },
   {
     id: "points",
     title: "EP and PP",
-    lead: "PP is how well you did. EP is for perks.",
+    lead: "PP (productivity points) is your score. EP (experience points) buys perks.",
     points: [
-      "In worlds with perks, every submitted task pays EP, which you keep.",
-      "PP is your score for this run. A poor result can cost you.",
+      "Perks are bonus abilities. Where a world has them, every submitted task pays EP, which you keep.",
+      "PP counts for this run only. A poor result can cost you.",
       "Pass the week and your Reputation is added to EP and PP.",
-      "Completion shows how much of the PP you have earned.",
+      "Completion shows how much of a world's PP you have earned.",
     ],
     diagram: "points",
   },
   {
     id: "calendar",
     title: "{calendar} and meetings",
-    lead: "Press C for your {calendar}.",
+    lead: "Open the Menu, then {calendar} (key C).",
     points: [
-      "Accept an invite ({inbox} or NPC) to add a meeting. Meetings can overlap.",
+      "Accept an invite ({inbox} or a person) to add a meeting. Meetings can overlap.",
       "Join by being in the room in the first 15 minutes. You can teleport to its door once.",
       "You cannot close a meeting, only abandon it. You keep rewards for finished tasks.",
       "Meeting rooms have a purple calendar symbol on the maps.",
@@ -114,7 +115,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
     title: "Locked doors and floors",
     lead: "Some open at a set time, on accepting a task, or after a good answer.",
     points: [
-      "Walk up to a locked door, stairs or elevator to see how it opens.",
+      "Walk up to a locked door, stairs, or elevator to see how it opens.",
       "Unlocks on a task shows what it opens. Every answer must be right.",
       "Red border or padlock: locked. Green: unlocked for the run.",
     ],
@@ -127,7 +128,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
     points: [
       "In worlds with perks, new rooms and people pay EP.",
       "Sparkling things are collectibles: see {me}, then Collectibles.",
-      "Some objects offer a minigame: EP once a day, then practice.",
+      "Some objects offer a minigame: EP once a day, and then practice.",
     ],
     diagram: "explore",
   },

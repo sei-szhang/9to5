@@ -102,13 +102,7 @@ async function loadState(
     const progress = await loadProgress(services.storage, buildingId);
     const locked = lockedText(opened, progress);
     if (locked !== undefined) return { t: "failed", message: locked };
-    const state = withProgress(
-      services,
-      buildingId,
-      withPerks(opened, progress),
-      seed,
-      progress.found,
-    );
+    const state = withProgress(services, buildingId, withPerks(opened, progress), seed, progress);
     const pkg = packageOf(folder);
     if (state.t !== "ready" || !pkg) return state;
     return { ...state, title: pkg.name, ...(pkg.style ? { style: pkg.style } : {}) };
@@ -159,7 +153,7 @@ function withProgress(
   id: string,
   opened: OpenedFolder,
   seed: number,
-  found: readonly string[] | undefined,
+  had: WorldProgress,
 ): LoadState {
   const state = stateOf(opened, seed);
   const scenario = opened.kind === "world" ? opened.world.scenario?.id : undefined;
@@ -175,7 +169,10 @@ function withProgress(
       ? offeredPerks(opened.world.files.perks, stationWords(opened.world.files.startingPoint))
       : [];
   const run = { id, scenario, perks, offered, cap, character };
-  return { ...state, progress: runProgress(services.storage, warn, run, found) };
+  return {
+    ...state,
+    progress: runProgress(services.storage, warn, run, had.found, !had.controlsSeen),
+  };
 }
 
 /**

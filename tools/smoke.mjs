@@ -142,6 +142,12 @@ try {
     throw new Error("a window opened behind the intro popup");
   await page.keyboard.press("Escape");
   await intro.waitFor({ state: "detached", timeout: TIMEOUT });
+  // The first time in a world, the basic controls come next; a click anywhere removes them.
+  const controls = page.getByRole("dialog", { name: "Basic controls" });
+  await controls.waitFor({ timeout: TIMEOUT });
+  await shot("3-controls");
+  await controls.click({ position: { x: 5, y: 5 } });
+  await controls.waitFor({ state: "detached", timeout: TIMEOUT });
   await page.waitForTimeout(1500);
   await shot("3-full-world-test");
   // The wall and floor pictures of the floor on screen are drawn (SCR-550).
@@ -154,13 +160,13 @@ try {
   await computer.waitFor({ timeout: TIMEOUT });
   await computer.getByRole("button", { name: /Help!/ }).click();
   const helpTitle = computer.getByTestId("help-title");
-  await helpTitle.getByText("Objective and flow").waitFor({ timeout: TIMEOUT });
+  await helpTitle.getByText("Your goal").waitFor({ timeout: TIMEOUT });
   await shot("3-help-app");
   await computer.getByTestId("help-app").getByRole("button", { name: "Next", exact: true }).click();
   await helpTitle.getByText("The screen").waitFor({ timeout: TIMEOUT });
   await shot("3-help-screen");
   await computer.getByTestId("help-app").getByRole("button", { name: "Back" }).click();
-  await helpTitle.getByText("Objective and flow").waitFor({ timeout: TIMEOUT });
+  await helpTitle.getByText("Your goal").waitFor({ timeout: TIMEOUT });
   // Esc and × leave an app for the desktop, where the Menu's windows are apps too (SCR-1000).
   await page.keyboard.press("Escape");
   await computer.getByRole("button", { name: "Map", exact: true }).waitFor({ timeout: TIMEOUT });

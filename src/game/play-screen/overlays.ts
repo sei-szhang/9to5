@@ -132,8 +132,14 @@ export function startState(
   return { ...o, popupShown: startPopupReady(drawn, o.briefDay, hud?.clock, hud?.fade) };
 }
 
+/** Whether this is the first time the world is played, and how to remember it no longer is. */
+export interface ControlsFirst {
+  readonly due: boolean;
+  readonly seen: () => void;
+}
+
 /** Which dialogs are open: Settings, Log, chat input and full-floor map. */
-export function useOverlayState(intro: boolean) {
+export function useOverlayState(intro: boolean, controls?: ControlsFirst) {
   const [paused, setPaused] = useState(false);
   const [chatOpen, setChatOpen] = useState(0);
   const [bigMap, setBigMap] = useState(false);
@@ -147,6 +153,13 @@ export function useOverlayState(intro: boolean) {
   const [briefDay, setBriefDay] = useState<number | undefined>(undefined);
   /** The objective and task tracker is on screen (SCR-1030). */
   const [shown, setShown] = useState(true);
+  /** The basic controls are still to be shown, after the start popup. */
+  const [controlsDue, setControlsDue] = useState(intro && controls?.due === true);
+  const dismissControls = (): void => {
+    if (!controlsDue) return;
+    setControlsDue(false);
+    controls?.seen();
+  };
   const openMap = (): void => {
     setBigMap(true);
   };
@@ -167,7 +180,7 @@ export function useOverlayState(intro: boolean) {
     setSheetOpen(false);
     setExitOpen(false);
   };
-  const popupOpen = introOpen || briefDay !== undefined;
+  const popupOpen = introOpen || controlsDue || briefDay !== undefined;
   // The Menu left open behind a popup would take the popup's Esc.
   useEffect(() => {
     if (popupOpen) setStartOpen(false);
@@ -176,6 +189,8 @@ export function useOverlayState(intro: boolean) {
     tracker: { shown, setShown },
     introOpen,
     setIntroOpen,
+    controlsOpen: controlsDue && !introOpen && briefDay === undefined,
+    dismissControls,
     /** A start-of-run or start-of-day popup is up: the clock waits. */
     popupOpen,
     briefDay,

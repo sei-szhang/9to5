@@ -73,6 +73,12 @@ describe("world progress", () => {
     expect(resetScores(p)).toEqual(emptyProgress());
   });
 
+  it("remembers that the basic controls were shown", () => {
+    const seen = parseProgress(JSON.stringify({ ...emptyProgress(), controlsSeen: true }));
+    expect(seen.controlsSeen).toBe(true);
+    expect(parseProgress(JSON.stringify(emptyProgress())).controlsSeen).toBeUndefined();
+  });
+
   it("survives a reload through storage and reads damaged text as empty", async () => {
     const storage = new MemoryStorage();
     await updateProgress(storage, "preset/x", (p) =>

@@ -1,0 +1,56 @@
+/* The day's numbers and the "New best" stamp on the day results. */
+.tally {
+  display: flex;
+  gap: var(--space-2);
+}
+.tally__score {
+  position: relative;
+  display: grid;
+  flex: 1;
+  justify-items: center;
+  padding: var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+}
+.tally__label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.tally__value {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-warn);
+}
+.tally__stamp {
+  position: absolute;
+  right: -0.3rem;
+  bottom: -1.1rem;
+  padding: 0 var(--space-2);
+  border: 3px double var(--color-danger);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: rotate(8deg);
+  pointer-events: none;
+}
+.scorecard__teaser {
+  margin: var(--space-2) 0 0;
+  font-style: italic;
+  text-align: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tally__stamp:not(.tally__stamp--down) {
+    animation: tally-stamp 0.35s 0.9s cubic-bezier(0.3, 1.6, 0.6, 1) backwards;
+  }
+}
+@keyframes tally-stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-8deg) scale(3);
+  }
+}

@@ -133,6 +133,7 @@ export const S3 = {
   },
   days: [
     {
+      teaser: "Time to open up the code.",
       goals: [
         { kind: "pp", min: 42 },
         { kind: "reputation", min: 31 },
@@ -294,6 +295,7 @@ export const S3 = {
       ],
     },
     {
+      teaser: "Three fixes, and the order matters.",
       goals: [
         { kind: "pp", min: 50 },
         { kind: "reputation", min: 39 },
@@ -452,6 +454,7 @@ export const S3 = {
       },
     },
     {
+      teaser: "Ship it, or leave it in the drawer?",
       goals: [
         { kind: "pp", min: 56 },
         { kind: "reputation", min: 52 },

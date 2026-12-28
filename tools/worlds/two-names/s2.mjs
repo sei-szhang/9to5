@@ -123,6 +123,7 @@ export const S2 = {
   },
   days: [
     {
+      teaser: "Two sketches are going on the wall.",
       goals: [{ kind: "pp", min: 32 }],
       bonus: 48,
       main: [
@@ -225,6 +226,7 @@ export const S2 = {
       },
     },
     {
+      teaser: "Somebody should check those figures.",
       goals: [
         { kind: "pp", min: 38 },
         { kind: "reputation", min: 44 },
@@ -362,6 +364,7 @@ export const S2 = {
       },
     },
     {
+      teaser: "Two plans have to become one.",
       goals: [
         { kind: "pp", min: 44 },
         { kind: "reputation", min: 47 },
@@ -470,6 +473,7 @@ export const S2 = {
       },
     },
     {
+      teaser: "Send-off day. Carry carefully.",
       goals: [
         { kind: "pp", min: 46 },
         { kind: "reputation", min: 50 },

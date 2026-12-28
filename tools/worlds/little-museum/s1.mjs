@@ -105,6 +105,7 @@ export const S1 = {
   },
   days: [
     {
+      teaser: "Ribs today, tail tomorrow.",
       goals: [{ kind: "pp", min: 8 }],
       bonus: 19,
       news: [
@@ -209,6 +210,7 @@ export const S1 = {
       ],
     },
     {
+      teaser: "Somebody should count those bones.",
       goals: [{ kind: "pp", min: 7 }],
       bonus: 16,
       news: [
@@ -317,6 +319,7 @@ export const S1 = {
       ],
     },
     {
+      teaser: "Almost a whole dinosaur.",
       goals: [{ kind: "pp", min: 7 }],
       bonus: 16,
       news: [
@@ -429,6 +432,7 @@ export const S1 = {
       ],
     },
     {
+      teaser: "Doors open. Polish something.",
       goals: [{ kind: "pp", min: 13 }],
       bonus: 29,
       news: [

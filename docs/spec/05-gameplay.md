@@ -32,7 +32,13 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
 - Clock advances, including jumps, process mail, deadlines, unlocks and meetings crossed, in time
   order. Nothing passes 17:00. An offer can be accepted only strictly before its deadline.
 - At 17:00 the screen holds on the **scorecard**: **End of <day>** with **Success** (green) or
-  **Failure** (red) beside it, the objective results (§9), then three sections that start closed:
+  **Failure** (red) beside it. Under it the day's **PP** and **EP** (EP only where the run earns it)
+  and the **Reputation** count up one after another; any press or key shows them in full, as does
+  asking the device for less motion. A **New best** stamp lands on the PP when a passed day takes the
+  scenario's best PP above what it was before this run: once when the run first passes it, and again
+  for a finished week above it. Never on a first play or with auto play. A passed day that is not
+  the last also shows the day's **teaser**, one line about tomorrow (04-world-format). Then the
+  objective results (§9) and three sections that start closed:
   **Stats** (one row each for EP, PP, tasks completed and accepted, emails, people talked to,
   distance, rooms visited, floor changes, AI messages, Reputation and the day's change on each of
   the four social capital axes, a column per weekday and a total) and **Encounters**. A day is a Failure when

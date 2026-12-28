@@ -127,6 +127,7 @@ export const S1 = {
   },
   days: [
     {
+      teaser: "Two tool lists, one office.",
       goals: [{ kind: "pp", min: 32 }],
       bonus: 46,
       main: [
@@ -239,6 +240,7 @@ export const S1 = {
       },
     },
     {
+      teaser: "Has anyone counted the chairs?",
       goals: [
         { kind: "pp", min: 38 },
         { kind: "reputation", min: 44 },
@@ -349,6 +351,7 @@ export const S1 = {
       },
     },
     {
+      teaser: "The partners want a word.",
       goals: [
         { kind: "pp", min: 36 },
         { kind: "reputation", min: 48 },
@@ -470,6 +473,7 @@ export const S1 = {
       },
     },
     {
+      teaser: "A new name needs a new plate.",
       goals: [
         { kind: "pp", min: 44 },
         { kind: "reputation", min: 52 },

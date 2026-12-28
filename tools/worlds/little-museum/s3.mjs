@@ -109,6 +109,7 @@ export const S3 = {
   },
   days: [
     {
+      teaser: "More labels, more trouble.",
       goals: [{ kind: "pp", min: 26 }],
       bonus: 36,
       news: [
@@ -184,6 +185,7 @@ export const S3 = {
       ],
     },
     {
+      teaser: "An old photo may know something.",
       goals: [
         { kind: "pp", min: 34 },
         { kind: "reputation", min: 47 },
@@ -245,6 +247,7 @@ export const S3 = {
       ],
     },
     {
+      teaser: "Time to compare the marks.",
       goals: [
         { kind: "pp", min: 32 },
         { kind: "reputation", min: 51 },
@@ -377,6 +380,7 @@ export const S3 = {
       ],
     },
     {
+      teaser: "Your tour starts soon.",
       goals: [
         { kind: "pp", min: 38 },
         { kind: "reputation", min: 48 },

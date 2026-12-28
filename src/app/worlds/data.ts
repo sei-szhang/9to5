@@ -1,3 +1,4 @@
+import { PERF_KEY } from "../play/perf-store";
 import type { StoragePort } from "../../core";
 import { BROWSER_FOLDERS_KEY, loadBrowserFolders } from "./browser";
 import {
@@ -128,6 +129,10 @@ export async function resetData(
       else await storage.putImage(key, new Blob([next], { type: "application/json" }));
     }
   }
-  if (has("settings")) await actions.resetSettings();
+  if (has("settings")) {
+    await actions.resetSettings();
+    // What was measured on this device goes with its settings.
+    await storage.deleteImage(PERF_KEY);
+  }
   if (has("folder")) await actions.forgetFolder();
 }

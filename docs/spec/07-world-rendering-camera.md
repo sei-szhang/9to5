@@ -29,7 +29,7 @@ may pin `k`; furnishing sizes stay native and only their positions scale.
 | Walls | Boxes, 0.12–0.45 m thick, full wall height, split at doors and windows; corner ends extended by half a thickness, door ends not. Exterior walls 1.5× thicker with a darker cap. |
 | Doors | Lintel from 2.1 m; 4 cm leaves swinging up to 80°; double doors two half leaves; `opening` none. Locked doors stay shut. |
 | Elevator doors | Static frame with two panels parked open at the threshold; a locked one shows closed |
-| Stairs | 8 treads in the stairwell rising away from the stop (down treads darker), and a round "STAIRS" floor label |
+| Stairs | 8 treads in the stairwell (a room of type `stair`) rising away from the stop (down treads darker), and a round "STAIRS" floor label; a stop elsewhere gets the label alone (SCR-2050) |
 | Connector labels | "STAIRS" or "ELEVATOR", dark disc with white ring at each stop, turned upright to the camera; clicking it uses the connector |
 | Door knobs | On both faces of every leaf, 1 m up, 9 cm in from the free edge, turning with it; one instanced draw call per floor |
 | Room signs | One for each room with a `label`, beside each door on a flat wall piece that fits it, else none. 0.64 × 0.36 m. The label large, and the description small under it; long text wraps and shrinks, never cut. A building may set its sign colors (`signColors`) |
@@ -94,6 +94,24 @@ First person: eye at 1.6 m × the height scale, FOV 70°, ceilings at wall heigh
 height. Right-drag looks up to 60° up or down and turns the body; pitch eases level while moving
 (time constant 0.9 s). The own body is hidden. Windows show sky and ground.
 
+Each room's ceiling is a light shade of its walls with trim in its floor's color, and the rendering
+style in force draws and furnishes it; changing style changes it at once.
+
+| Style      | Across the ceiling                                         | Lamps                    | Now and then     |
+| ---------- | ---------------------------------------------------------- | ------------------------ | ---------------- |
+| Lifelike   | Beams over warm floors, tiles over cool ones, else coffers | Panel, dome or pendant   | Fan or vent      |
+| Comic      | Halftone dots                                              | Burst or bulb            | Hanging burst    |
+| Pixel      | Checkerboard                                               | Block or cube lamp       | Item block       |
+| Storybook  | Dark timbers                                               | Lantern or candle wheel  | Drying herbs     |
+| Sketch     | Ruled squares                                              | Shaded bulb or sun       | Paper plane      |
+| Noir       | Slats, all gray                                            | Cone lamp or globe       | Broad still fan  |
+| Papercraft | Patched card                                               | Paper lantern or star    | Bunting or cloud |
+| Cyber      | Neon seams                                                 | Neon frame or light bars | Holo rings       |
+
+Lamps, one kind to a room, stand about 3.6 m apart, with at most one odd piece. The choice follows
+the room's id, so a room looks the same every visit in the same style. Nothing hangs lower than
+0.45 m under the ceiling.
+
 In first person an NPC's labels (name, availability badge, social capital circles, quest mark,
 speech bubble) show only while a sight line from the eye reaches their head or body. Walls,
 lintels, shut doors and columns block it; open doors, windows and furniture do not. The whole set
@@ -105,7 +123,10 @@ With `proceduralWindows`, each room (not corridor, stair or elevator) gets, on e
 exterior wall, one 1.2 × 0.9 m window at a 1.0 m sill, centered on the longest clear stretch of at
 least 1.6 m. Manual windows replace the procedural one on their side. A window is a real opening
 with a frame and faint pane, visual only; a see-through wall keeps it, a lowered wall has none.
-Pictures are textured planes on walls or floors (doc 04).
+Pictures are textured planes on walls or floors (doc 04). A wall picture lies flat against its wall,
+at the wall's own angle. On a curve it may span several pieces that meet end to end, as a chord set
+in front of the outermost corner, as long as no corner is more than 0.25 m off the chord. A window
+needs one straight piece, so short pieces get none (SCR-1992).
 
 ## 7. See-through walls
 
@@ -124,7 +145,7 @@ floor, a corner badge shows a flag with ▲ (above) and/or ▼ (below). Click op
 and cone, and a search over the discovered rooms of all floors. A room is **discovered** once the
 player has been in it (doc 05 §12). The map has two room colors: discovered rooms are light, the
 others gray with no name and no symbol except locks, task goals and Treasure Sense stars (the
-player's own computer always shows). Names are bold. Insider's Map also names the undiscovered
+player's own starting point always shows). Names are bold. Insider's Map also names the undiscovered
 rooms, which stay gray. Drag moves the map; a slider, a pinch or the mouse wheel zooms it up to 6
 times the whole floor, and **↺** shows the whole floor again. On a phone it opens zoomed (at most
 2.2 times) around the player when the whole floor would fill much less than the frame.
@@ -139,7 +160,7 @@ and replace the thing's usual symbol. On a visited floor their popups work and s
 
 Symbols (only in discovered rooms unless stated; the minimap also shows those seen through an open
 door): orange
-start computer, NPCs, teal diamond usable item, purple calendar meeting room, pictures
+starting point, NPCs, teal diamond usable item, purple calendar meeting room, pictures
 with text, red padlock for a locked door the player came near (green once open). Clicking a room,
 door, stair, elevator, person or item opens a popup with what and where it is, who is in a discovered
 room (an undiscovered one is titled "Undiscovered"), any lock state met, and **Go here** / **Go to <floor>** (walking there across floors, one
@@ -148,20 +169,42 @@ connector at a time; input cancels). A compact legend under the map names the sy
 ## 9. Performance
 
 Quality: **low** 75 % resolution, no shadows; **medium** pixel ratio up to 1.5; **high** up to 2 with
-one shadow map. Antialiasing always on. Instanced walls, merged static geometry, floor models and
+one shadow map. High is the default. Antialiasing always on. Instanced walls, merged static geometry, floor models and
 geometry cached. A stats overlay is a setting.
 
 A kind of built-in prop with more than 48 copies is one instanced mesh per 16 m floor tile, so tiles
 out of view are not drawn. A frame rate limit setting (Off, 60, 30, Auto) skips screen refreshes;
 Auto drops to 30 while frames keep coming late.
 
+The game counts the frames it draws, per style and quality, by the time between them (up to 18, 34,
+50 ms, longer; gaps over 250 ms are pauses). The tally is kept in browser storage under
+`perf-record` for work on performance: it is not shown, never sent, and reset with the settings.
+
+Furnishings that share a shape and a material are one instanced mesh (SCR-2326). In first person only
+the ceilings that can be seen are drawn (SCR-2320): the player's room, open areas, rooms behind an
+open door and rooms with glass to look in through; third person draws none. Shaders are compiled
+while the loading screen is up (SCR-2322), and leaving a run gives its graphics context back at once.
+
+When frames stay under 24 a second for 10 seconds (not counting the first 8 of a run) at High or
+Medium, a notice suggests a lower quality, with a **Display** button that opens Settings on that tab
+(SCR-2323). It comes at most once in 10 minutes. If the browser takes the graphics context away, a
+notice says so. Load time, slow frames and a lost context are written to the log.
+
+On phones and tablets (the main pointer is a finger) the shadow map is 1024 instead of 2048 pixels,
+wall pictures 512 instead of 768, and shaders compile about four at a time (SCR-2382). Everywhere, a
+floor's music starts once the office is on screen. When a page stops while the office loads, the next
+one sets Graphics quality to Low and says so (SCR-2381), and its log begins with the end of the lost
+page's log and the loading step it had reached (SCR-2380).
+
 ## 10. Rendering styles
 
 The **Style** setting (Settings > Display) chooses how the world and the play screen are drawn:
-**Lifelike** (the default), **Comic**, **Pixel**, **Storybook**, **Sketch**, **Noir**, **Papercraft**
-or **Cyber**. Switching while playing redraws the floor; the run, clock and position stay. World and
-scenario files know nothing about styles. A style changes looks only: same floor plan, collision,
-speeds, timers, words and meanings (lock and connector colors), and world colors keep their hue.
+**Lifelike**, **Comic**, **Pixel**, **Storybook**, **Sketch**, **Noir**, **Papercraft** or **Cyber**.
+Switching while playing redraws the floor; the run, clock and position stay. A world's optional
+`style` names its default (Lifelike when left out); a style the player picked wins over every
+world's, and picking the current world's default again follows each world's. A style changes looks
+only: same floor plan, collision, speeds, timers, words and meanings (lock and connector colors), and
+world colors keep their hue.
 
 `render/styles/` holds each style's skin (labels, signs, marks, floor markers, knobs), materials,
 lights and figure. Lifelike: adult proportions, planks, carpet, tiles and plaster drawn in the
@@ -194,5 +237,17 @@ Each style walks its own way from the same distance walked (Lifelike bends knees
 bounces and squashes, Pixel hops in four frames, Storybook glides, Sketch jitters, Noir takes long
 slow strides, Papercraft rocks, Cyber skates) and puts small particles in the air around the player
 (dust, sparks, scraps, trails). Lantern flames flicker. Particles stop on Low; particles and flicker
-stop when the device asks for reduced motion. On the play screen every portrait is drawn in the
-style; the main menu and editor keep the plain portrait.
+stop when the device asks for reduced motion. On the play screen and in character select every
+portrait is drawn in the style; the main menu and editor keep the plain portrait.
+
+## 11. Light through the day
+
+The world's light follows the workday clock (SCR-2290), in first and third person: bright and a
+little cool at 9, plain from 11 to 1, golden through the afternoon and dusk by 5, with shadows
+growing longer (High only casts them). What windows look out on, the ceilings, the ground outside
+and the background take the same hour. Labels, marks, signs and speech bubbles are unlit and do not
+change, and no hour is dim enough to hide a person.
+
+Every style takes the change its own way: Noir only dims and stays gray, Sketch takes about half
+(dim surfaces hatch), and Cyber, whose floors and walls light themselves, tints them too. A
+Challenge has no time of day, so its light stays as at midday.

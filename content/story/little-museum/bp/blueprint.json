@@ -1,0 +1,624 @@
+{
+ "format": "9to5-blueprint",
+ "version": 3,
+ "simplename": "Blueprint",
+ "building": {
+  "id": "fb-little-museum",
+  "name": "The Little Museum",
+  "units": "m",
+  "scale": {
+   "method": "known-measurement",
+   "estimated": false,
+   "notes": "A made-up town museum on one floor, 34 m by 14 m: galleries that open into each other."
+  },
+  "wallHeightM": 3,
+  "floorToFloorM": 3.6
+ },
+ "floors": [
+  {
+   "id": "f1-floor",
+   "label": "The Museum Floor",
+   "description": "Galleries that open into each other",
+   "level": 1,
+   "elevationM": 0,
+   "wallHeightM": 3,
+   "walls": [
+    {
+     "id": "f1-wall-1",
+     "kind": "interior",
+     "points": [
+      [
+       0,
+       7
+      ],
+      [
+       34,
+       7
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-2",
+     "kind": "interior",
+     "points": [
+      [
+       5,
+       0
+      ],
+      [
+       5,
+       14
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-3",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       32,
+       14
+      ],
+      [
+       1.2,
+       14
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-4",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       1.2,
+       14
+      ],
+      [
+       0,
+       12.8
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-5",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       0,
+       12.8
+      ],
+      [
+       0,
+       2
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-6",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       2,
+       0
+      ],
+      [
+       32,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-7",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-8",
+     "kind": "interior",
+     "points": [
+      [
+       14,
+       7
+      ],
+      [
+       16,
+       14
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-9",
+     "kind": "interior",
+     "points": [
+      [
+       13,
+       0
+      ],
+      [
+       11,
+       7
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-10",
+     "kind": "interior",
+     "points": [
+      [
+       19,
+       0
+      ],
+      [
+       21,
+       7
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-11",
+     "kind": "interior",
+     "points": [
+      [
+       27,
+       7
+      ],
+      [
+       25,
+       14
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-12",
+     "kind": "interior",
+     "points": [
+      [
+       27,
+       0
+      ],
+      [
+       27,
+       7
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-13",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       32,
+       0
+      ],
+      [
+       34,
+       2
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-14",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       34,
+       2
+      ],
+      [
+       34,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-15",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       34,
+       12
+      ],
+      [
+       32,
+       14
+      ]
+     ]
+    }
+   ],
+   "spaces": [
+    {
+     "id": "f1-front-desk",
+     "kind": "room",
+     "label": "Front Desk",
+     "type": "lobby",
+     "polygon": [
+      [
+       0,
+       7
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       5,
+       14
+      ],
+      [
+       1.2,
+       14
+      ],
+      [
+       0,
+       12.8
+      ]
+     ]
+    },
+    {
+     "id": "f1-cafe",
+     "kind": "room",
+     "label": "Cafe",
+     "type": "break",
+     "polygon": [
+      [
+       2,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       0,
+       2
+      ]
+     ]
+    },
+    {
+     "id": "f1-dinosaur-hall",
+     "kind": "room",
+     "label": "Dinosaur Hall",
+     "type": "open-work",
+     "polygon": [
+      [
+       5,
+       7
+      ],
+      [
+       14,
+       7
+      ],
+      [
+       16,
+       14
+      ],
+      [
+       5,
+       14
+      ]
+     ]
+    },
+    {
+     "id": "f1-clock-room",
+     "kind": "room",
+     "label": "Clock Room",
+     "type": "open-work",
+     "polygon": [
+      [
+       5,
+       0
+      ],
+      [
+       13,
+       0
+      ],
+      [
+       11,
+       7
+      ],
+      [
+       5,
+       7
+      ]
+     ]
+    },
+    {
+     "id": "f1-sea-gallery",
+     "kind": "room",
+     "label": "Sea Gallery",
+     "type": "open-work",
+     "polygon": [
+      [
+       13,
+       0
+      ],
+      [
+       19,
+       0
+      ],
+      [
+       21,
+       7
+      ],
+      [
+       11,
+       7
+      ]
+     ]
+    },
+    {
+     "id": "f1-great-hall",
+     "kind": "room",
+     "label": "Great Hall",
+     "type": "open-work",
+     "polygon": [
+      [
+       14,
+       7
+      ],
+      [
+       27,
+       7
+      ],
+      [
+       25,
+       14
+      ],
+      [
+       16,
+       14
+      ]
+     ]
+    },
+    {
+     "id": "f1-workshop",
+     "kind": "room",
+     "label": "Workshop",
+     "type": "storage",
+     "polygon": [
+      [
+       19,
+       0
+      ],
+      [
+       27,
+       0
+      ],
+      [
+       27,
+       7
+      ],
+      [
+       21,
+       7
+      ]
+     ]
+    },
+    {
+     "id": "f1-office",
+     "kind": "room",
+     "label": "Office",
+     "type": "office",
+     "polygon": [
+      [
+       27,
+       0
+      ],
+      [
+       32,
+       0
+      ],
+      [
+       34,
+       2
+      ],
+      [
+       34,
+       7
+      ],
+      [
+       27,
+       7
+      ]
+     ]
+    },
+    {
+     "id": "f1-loading-dock",
+     "kind": "room",
+     "label": "Loading Dock",
+     "type": "storage",
+     "polygon": [
+      [
+       27,
+       7
+      ],
+      [
+       34,
+       7
+      ],
+      [
+       34,
+       12
+      ],
+      [
+       32,
+       14
+      ],
+      [
+       25,
+       14
+      ]
+     ]
+    }
+   ],
+   "connections": [
+    {
+     "id": "f1-door-cafe",
+     "kind": "double-door",
+     "at": [
+      2.5,
+      7
+     ],
+     "width": 1.8,
+     "connects": [
+      "f1-cafe",
+      "f1-front-desk"
+     ]
+    },
+    {
+     "id": "f1-door-dinosaur-hall",
+     "kind": "double-door",
+     "at": [
+      5,
+      10.5
+     ],
+     "width": 1.8,
+     "connects": [
+      "f1-dinosaur-hall",
+      "f1-front-desk"
+     ]
+    },
+    {
+     "id": "f1-door-clock-room",
+     "kind": "double-door",
+     "at": [
+      8,
+      7
+     ],
+     "width": 1.8,
+     "connects": [
+      "f1-clock-room",
+      "f1-dinosaur-hall"
+     ]
+    },
+    {
+     "id": "f1-door-sea-gallery",
+     "kind": "double-door",
+     "at": [
+      12,
+      3.5
+     ],
+     "width": 1.8,
+     "connects": [
+      "f1-sea-gallery",
+      "f1-clock-room"
+     ]
+    },
+    {
+     "id": "f1-door-great-hall",
+     "kind": "double-door",
+     "at": [
+      15,
+      10.5
+     ],
+     "width": 1.8,
+     "connects": [
+      "f1-great-hall",
+      "f1-dinosaur-hall"
+     ]
+    },
+    {
+     "id": "f1-door-workshop",
+     "kind": "double-door",
+     "at": [
+      24,
+      7
+     ],
+     "width": 1.8,
+     "connects": [
+      "f1-workshop",
+      "f1-great-hall"
+     ]
+    },
+    {
+     "id": "f1-door-office",
+     "kind": "double-door",
+     "at": [
+      27,
+      3.5
+     ],
+     "width": 1.8,
+     "connects": [
+      "f1-office",
+      "f1-workshop"
+     ]
+    },
+    {
+     "id": "f1-door-loading-dock",
+     "kind": "double-door",
+     "at": [
+      26,
+      10.5
+     ],
+     "width": 1.8,
+     "connects": [
+      "f1-loading-dock",
+      "f1-great-hall"
+     ]
+    },
+    {
+     "id": "f1-exit",
+     "kind": "double-door",
+     "at": [
+      0,
+      10.5
+     ],
+     "width": 1.8,
+     "connects": [
+      "f1-front-desk",
+      "outside"
+     ]
+    }
+   ],
+   "obstacles": [],
+   "voids": [],
+   "pois": [
+    {
+     "id": "f1-poi-0",
+     "kind": "exit",
+     "at": [
+      0.8,
+      10.5
+     ],
+     "space": "f1-front-desk"
+    }
+   ]
+  }
+ ],
+ "connectors": [],
+ "starts": [
+  {
+   "floor": "f1-floor",
+   "at": [
+    2.5,
+    12
+   ]
+  }
+ ],
+ "uncertain": []
+}

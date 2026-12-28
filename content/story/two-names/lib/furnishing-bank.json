@@ -1,0 +1,346 @@
+{
+ "format": "9to5-furnishing-bank",
+ "version": 2,
+ "simplename": "Objects",
+ "id": "two-names-furnishing-bank",
+ "definitions": [
+  {
+   "id": "drafting-table",
+   "label": "Drafting table",
+   "kind": "workstation",
+   "sizeM": [
+    1.6,
+    0.95
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    1.025
+   ],
+   "assetPath": "assets/drafting-table.glb"
+  },
+  {
+   "id": "plan-chest",
+   "label": "Plan chest",
+   "kind": "furniture",
+   "sizeM": [
+    1.3,
+    0.82
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.96
+   ],
+   "assetPath": "assets/plan-chest.glb"
+  },
+  {
+   "id": "whiteboard",
+   "label": "Whiteboard",
+   "kind": "decor",
+   "sizeM": [
+    1.9,
+    0.12
+   ],
+   "solid": true,
+   "assetPath": "assets/whiteboard.glb"
+  },
+  {
+   "id": "beanbag",
+   "label": "Beanbag",
+   "kind": "decor",
+   "sizeM": [
+    0.84,
+    0.84
+   ],
+   "solid": true,
+   "assetPath": "assets/beanbag.glb"
+  },
+  {
+   "id": "long-table",
+   "label": "Long table",
+   "kind": "furniture",
+   "sizeM": [
+    4.2,
+    1.1
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    1.1
+   ],
+   "assetPath": "assets/long-table.glb"
+  },
+  {
+   "id": "jar-shelf",
+   "label": "Jar shelf",
+   "kind": "pickup",
+   "sizeM": [
+    1.5,
+    0.38
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.74
+   ],
+   "assetPath": "assets/jar-shelf.glb"
+  },
+  {
+   "id": "binder-shelf",
+   "label": "Binder shelf",
+   "kind": "pickup",
+   "sizeM": [
+    1.5,
+    0.38
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.74
+   ],
+   "assetPath": "assets/binder-shelf.glb"
+  },
+  {
+   "id": "model-table",
+   "label": "Model table",
+   "kind": "pickup",
+   "sizeM": [
+    1.6,
+    1
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    1.05
+   ],
+   "assetPath": "assets/model-table.glb"
+  },
+  {
+   "id": "bookcase",
+   "label": "Bookcase",
+   "kind": "pickup",
+   "sizeM": [
+    1.2,
+    0.38
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.74
+   ],
+   "modelKey": "base-bookcase",
+   "tint": "#d9c49a"
+  },
+  {
+   "id": "wall-cabinet",
+   "label": "Cabinet",
+   "kind": "pickup",
+   "sizeM": [
+    1.46,
+    0.62
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.8600000000000001
+   ],
+   "modelKey": "base-wall-cabinet",
+   "tint": "#d9c49a"
+  },
+  {
+   "id": "desk",
+   "label": "Desk",
+   "kind": "furniture",
+   "sizeM": [
+    1.5,
+    0.8
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.9500000000000001
+   ],
+   "modelKey": "base-desk",
+   "tint": "#d9c49a"
+  },
+  {
+   "id": "drawing-table",
+   "label": "Drawing table",
+   "kind": "furniture",
+   "sizeM": [
+    1.6,
+    0.885
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.9925
+   ],
+   "modelKey": "base-drawing-table",
+   "tint": "#d9c49a"
+  },
+  {
+   "id": "meeting-table",
+   "label": "Meeting table",
+   "kind": "furniture",
+   "sizeM": [
+    2.8,
+    1.1
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    1.1
+   ],
+   "modelKey": "base-conference-table",
+   "tint": "#d9c49a"
+  },
+  {
+   "id": "chair",
+   "label": "Chair",
+   "kind": "seat",
+   "sizeM": [
+    0.54,
+    0.54
+   ],
+   "solid": false,
+   "modelKey": "base-chair",
+   "tint": "#d9c49a"
+  },
+  {
+   "id": "copier",
+   "label": "Shared printer",
+   "kind": "furniture",
+   "sizeM": [
+    1.58,
+    0.7
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.9
+   ],
+   "modelKey": "base-copier",
+   "tint": "#d9c49a"
+  },
+  {
+   "id": "sofa",
+   "label": "Sofa",
+   "kind": "furniture",
+   "sizeM": [
+    1.91,
+    0.86
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.98
+   ],
+   "modelKey": "base-sofa",
+   "tint": "#d9c49a"
+  },
+  {
+   "id": "bench",
+   "label": "Bench",
+   "kind": "furniture",
+   "sizeM": [
+    1.6,
+    0.55
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.8250000000000001
+   ],
+   "modelKey": "base-bench",
+   "tint": "#d9c49a"
+  },
+  {
+   "id": "planter",
+   "label": "Planter",
+   "kind": "decor",
+   "sizeM": [
+    1.2,
+    0.45
+   ],
+   "solid": true,
+   "modelKey": "base-planter",
+   "tint": "#d9c49a"
+  },
+  {
+   "id": "fridge",
+   "label": "Fridge",
+   "kind": "furniture",
+   "sizeM": [
+    0.67,
+    0.74
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.92
+   ],
+   "modelKey": "base-refrigerator",
+   "tint": "#d9c49a"
+  },
+  {
+   "id": "fountain",
+   "label": "Water fountain",
+   "kind": "furniture",
+   "sizeM": [
+    0.58,
+    0.54
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.8200000000000001
+   ],
+   "modelKey": "base-water-fountain",
+   "tint": "#d9c49a"
+  },
+  {
+   "id": "workbench",
+   "label": "Workbench",
+   "kind": "furniture",
+   "sizeM": [
+    2.2,
+    0.9
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    1
+   ],
+   "modelKey": "base-workbench",
+   "tint": "#d9c49a"
+  },
+  {
+   "id": "sticky-wall",
+   "label": "Sticky note wall",
+   "kind": "furniture",
+   "sizeM": [
+    0.9,
+    0.45
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.775
+   ],
+   "modelKey": "game-meeting-memory"
+  },
+  {
+   "id": "plant",
+   "label": "Plant",
+   "kind": "decor",
+   "sizeM": [
+    0.45,
+    0.45
+   ],
+   "solid": true,
+   "modelKey": "plant"
+  }
+ ]
+}

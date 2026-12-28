@@ -8,12 +8,14 @@ import { WindowMeshes } from "../windows";
 import { plaqueMeshes } from "../plaques";
 import { PictureMeshes } from "../pictures";
 import { ConnectorLabels } from "../connector-labels";
+import { ceilingMesh, showCeilings } from "../ceiling";
+import { styleId } from "../styles/current";
 import { UseMarks } from "../use-marks";
 import { CollectibleSprites } from "../collectibles";
 import { propGeometry } from "../props";
 import { propTiles } from "../prop-tiles";
 import { RendererDoors } from "./doors";
-import { ceilingPlane, floorWindows, groundPlane, shade } from "./scenery";
+import { floorWindows, groundPlane, shade } from "./scenery";
 
 const DOOR_PARTS = new Set(["lintel", "door-leaf", "elevator-frame", "elevator-panel"]);
 
@@ -112,9 +114,8 @@ export abstract class RendererFloor extends RendererDoors {
     group.add(this.pictures.group);
   }
 
-  /** The stair and elevator floor labels, the marks over usable items and the ceiling first person sees. */
+  /** The stair and elevator floor labels and the marks over usable items. */
   private addFloorLabels(group: THREE.Group, model: FloorModel): void {
-    const g = model.geometry;
     this.connectorLabels = new ConnectorLabels(model.connectors, this.elevation);
     group.add(this.connectorLabels.group);
     this.useMarks = new UseMarks(
@@ -132,9 +133,36 @@ export abstract class RendererFloor extends RendererDoors {
     this.collectibleSprites.setHidden(this.hiddenRooms);
     this.collectibleSprites.setCollected(this.collected);
     group.add(this.collectibleSprites.group);
-    this.ceiling = ceilingPlane(g.slabs, this.elevation + model.wallHeightM);
+    this.addCeiling(group, model);
+  }
+
+  /** The ceiling first person sees, in each room's own colors. */
+  private addCeiling(group: THREE.Group, model: FloorModel): void {
+    const finishes = this.furnish.finishes();
+    const rooms = model.geometry.slabs.map((slab) => {
+      const own = finishes?.rooms.get(`${model.floorId}/${slab.roomId}`);
+      return {
+        slab,
+        floor: own?.floor ?? finishes?.defaultFloor ?? PALETTE.floor[slab.material],
+        wall: own?.wall ?? finishes?.defaultWall ?? PALETTE.wall,
+      };
+    });
+    this.ceiling = ceilingMesh(rooms, this.elevation + model.wallHeightM, styleId());
     this.ceiling.visible = Boolean(this.firstPerson);
+    this.showCeilingRooms();
     group.add(this.ceiling);
+  }
+
+  /**
+   * Only the ceilings that can be seen are drawn (SCR-2320): the player's room, open areas, rooms
+   * behind an open door and rooms with glass to look in through. A shut room has none.
+   */
+  protected showCeilingRooms(): void {
+    if (!this.ceiling) return;
+    showCeilings(
+      this.ceiling,
+      (roomId) => !this.hiddenRooms.has(roomId) || (this.views.get(roomId)?.length ?? 0) > 0,
+    );
   }
 
   /** Room floors batched by color: a Work Week finish, else the room type's palette color. */

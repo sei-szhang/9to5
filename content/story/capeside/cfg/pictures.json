@@ -1,0 +1,142 @@
+{
+ "format": "9to5-picture-layout",
+ "version": 1,
+ "simplename": "Pictures",
+ "id": "capeside-picture-layout",
+ "buildingId": "fb-capeside",
+ "desktopImageId": "logo-mark",
+ "pictures": [
+  {
+   "id": "desk-logo",
+   "imageId": "logo",
+   "floorId": "f2-floor",
+   "spaceId": "f2-desk",
+   "on": "wall",
+   "side": "north",
+   "offsetM": 3.75,
+   "bottomM": 1,
+   "widthM": 1.3,
+   "heightM": 1.3
+  },
+  {
+   "id": "damage",
+   "imageId": "damage-map",
+   "floorId": "f2-floor",
+   "spaceId": "f2-desk",
+   "on": "wall",
+   "side": "south",
+   "offsetM": 5,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "The damage map",
+    "text": "A red dot for every broken thing. Nan says the lounge has more dots than wall."
+   }
+  },
+  {
+   "id": "parade",
+   "imageId": "parade-poster",
+   "floorId": "f1-floor",
+   "spaceId": "f1-bay",
+   "on": "wall",
+   "side": "east",
+   "offsetM": 10,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "Friday, rain or shine",
+    "text": "Somebody has added a small cloud and a question mark."
+   }
+  },
+  {
+   "id": "badges",
+   "imageId": "badge-rules",
+   "floorId": "f1-floor",
+   "spaceId": "f1-bay",
+   "on": "wall",
+   "side": "east",
+   "offsetM": 5.63,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "Badge rules",
+    "text": "Worn visibly. Not under the cape. Stone has underlined visibly twice."
+   }
+  },
+  {
+   "id": "costume-sketch",
+   "imageId": "costume-sketch",
+   "floorId": "f2-floor",
+   "spaceId": "f2-booth3",
+   "on": "wall",
+   "side": "west",
+   "offsetM": 2.5,
+   "bottomM": 1,
+   "widthM": 1.2,
+   "heightM": 0.95,
+   "popup": {
+    "title": "A costume sketch",
+    "text": "Sidekick, version 3. A small star-shaped birthmark is marked on the cheek, with a note: cover with mask."
+   }
+  },
+  {
+   "id": "staff-photo",
+   "imageId": "staff-photo",
+   "floorId": "f3-floor",
+   "spaceId": "f3-lab",
+   "on": "wall",
+   "side": "west",
+   "offsetM": 6.25,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "The team photo",
+    "text": "The caption says seven. Count again: somebody small and dark is standing at the back."
+   }
+  },
+  {
+   "id": "tram",
+   "imageId": "old-poster",
+   "floorId": "f3-floor",
+   "spaceId": "f3-vault",
+   "on": "wall",
+   "side": "west",
+   "offsetM": 1.75,
+   "bottomM": 1,
+   "widthM": 1.5,
+   "heightM": 1.15,
+   "popup": {
+    "title": "Mothwing saves the tram",
+    "text": "The tram, the crowd and a very brave hat."
+   }
+  },
+  {
+   "id": "pow",
+   "imageId": "pow",
+   "floorId": "f3-floor",
+   "spaceId": "f3-parts",
+   "on": "wall",
+   "side": "east",
+   "offsetM": 5,
+   "bottomM": 1,
+   "widthM": 1.1,
+   "heightM": 1.1
+  },
+  {
+   "id": "pow-roof",
+   "imageId": "pow",
+   "floorId": "f5-floor",
+   "spaceId": "f5-deck",
+   "on": "wall",
+   "side": "east",
+   "offsetM": 10,
+   "bottomM": 1,
+   "widthM": 1.1,
+   "heightM": 1.1
+  }
+ ]
+}

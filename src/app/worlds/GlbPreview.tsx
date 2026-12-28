@@ -97,6 +97,7 @@ export function GlbPreview(props: {
       cancelAnimationFrame(frame);
       observer.disconnect();
       renderer.dispose();
+      renderer.forceContextLoss();
       renderer.domElement.remove();
     };
   }, [props.bytes]);

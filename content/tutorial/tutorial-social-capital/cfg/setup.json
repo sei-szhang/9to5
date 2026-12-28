@@ -1,0 +1,88 @@
+{
+  "format": "9to5-setup",
+  "version": 3,
+  "simplename": "NPCs",
+  "id": "tutorial-social-capital-setup",
+  "buildingId": "fb-full-world-test",
+  "npcPlacements": [
+    {
+      "id": "devon-at-office",
+      "personId": "devon",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        2,
+        4.6
+      ],
+      "ambientPoolId": "office-ambient",
+      "favor": "favor-devon",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "conversation",
+            "ep": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "mira-at-office",
+      "personId": "mira",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        4,
+        4.9
+      ],
+      "ambientPoolId": "review-ambient",
+      "favor": "favor-mira",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "conversation",
+            "ep": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "sam-in-kitchen",
+      "personId": "sam",
+      "floorId": "f1-floor",
+      "spaceId": "f1-office-west",
+      "at": [
+        6,
+        4.6
+      ],
+      "ambientPoolId": "review-ambient",
+      "days": [
+        {
+          "day": "mon",
+          "offer": {
+            "type": "conversation",
+            "ep": 2
+          }
+        }
+      ]
+    }
+  ],
+  "roomBindings": [],
+  "personBindings": [
+    {
+      "key": "devon",
+      "npcId": "devon-at-office"
+    },
+    {
+      "key": "mira",
+      "npcId": "mira-at-office"
+    }
+  ],
+  "objectBindings": [
+    {
+      "key": "parcel-shelf",
+      "placementId": "break-shelf"
+    }
+  ]
+}

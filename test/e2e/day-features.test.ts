@@ -6,11 +6,12 @@ import { leaveBlocked, workWeekApps } from "../../src/game/WorkWeekLayer";
 import { MemoryStorage } from "../../src/platform/storage-memory";
 import { itemMarks, loadPackage } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
-import { testWorld } from "../helpers/test-world";
+import { fixtureAsset, fixtureWorld } from "../helpers/test-world";
+import { paying } from "../helpers/paying";
 
-const places = testWorld("test-task-places");
-const home = testWorld("test-going-home");
-const endings = testWorld("test-endings");
+const places = fixtureWorld("task-places");
+const home = fixtureWorld("going-home");
+const endings = fixtureWorld("endings");
 
 /** Accepts today's mail task, plays it where it is done and returns to the computer. */
 function doTask(g: Playtest, offerId: string, place: string): void {
@@ -42,7 +43,7 @@ function playWeek(choice: "bold" | "safe" | undefined): Playtest {
   return g;
 }
 
-describe("Test: Tasks at a place, Leaving work early and Endings (SCR-570 to 572)", () => {
+describe("Tutorial: Tasks at a place, Leaving work early and Endings (SCR-570 to 572)", () => {
   it("marks a task's place and says where it is", () => {
     const g = new Playtest(places);
     expect(itemMarks(g.run).has("west-copier")).toBe(false);
@@ -106,7 +107,7 @@ describe("ending multipliers and scenario unlocks (SCR-1510, SCR-1511)", () => {
   /** The Analyst's run, told to Devon boldly, with day ends banked as Play does. */
   async function bank(storage: MemoryStorage, auto = false): Promise<Playtest> {
     const progress = runProgress(storage, vi.fn(), { id: "endings", scenario: "alice" });
-    const g = new Playtest(endings, { progress });
+    const g = new Playtest(paying(endings), { progress });
     g.run.autoplayed = auto;
     g.walkToNpc("devon-by-desk");
     g.run.answerPrompt("devon-by-desk", "bold");
@@ -156,12 +157,12 @@ describe("a world's days (SCR-1585)", () => {
 
   it("refuses day lists and deadlines past the last day", () => {
     const read = (n: string): unknown =>
-      JSON.parse(readFileSync(`content/test/test-endings/${n}`, "utf8"));
+      JSON.parse(readFileSync(`test/fixtures/worlds/endings/${n}`, "utf8"));
     const load = loadPackage(
-      (n) => (n === "test-endings.world" ? { ...(read(n) as object), days: 2 } : read(n)),
-      "test-endings.world",
+      (n) => (n === "endings.world" ? { ...(read(n) as object), days: 2 } : read(n)),
+      "endings.world",
       {
-        asset: (p) => new Uint8Array(readFileSync(`content/test/test-endings/${p}`)),
+        asset: fixtureAsset("endings"),
         now: "2000-01-01T00:00:00.000Z",
         appVersion: "test",
       },

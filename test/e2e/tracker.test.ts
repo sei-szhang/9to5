@@ -4,10 +4,11 @@ import { newMeetingIds } from "../../src/game/new-meetings";
 import { needsTasksWindow, trackerGoals, trackerTasks } from "../../src/game/tracker-model";
 import { loadPackage, type World } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
+import { fixtureAsset } from "../helpers/test-world";
 
 function load(folder: string, file: string, scenarioId?: string): World {
   const loaded = loadPackage((n) => JSON.parse(readFileSync(folder + n, "utf8")) as unknown, file, {
-    asset: (p) => new Uint8Array(readFileSync(folder + p)),
+    asset: fixtureAsset(folder.split("/").at(-2) ?? ""),
     now: "2000-01-01T00:00:00.000Z",
     appVersion: "test",
     ...(scenarioId === undefined ? {} : { scenarioId }),
@@ -18,7 +19,7 @@ function load(folder: string, file: string, scenarioId?: string): World {
 
 describe("On-screen tracker (SCR-1030, SCR-1031)", () => {
   it("lists today's goals and each task from accept until it is done", () => {
-    const g = new Playtest(load("content/test/test-objectives/", "test-objectives.world", "nia"));
+    const g = new Playtest(load("test/fixtures/worlds/objectives/", "objectives.world", "nia"));
     const tasks = () => trackerTasks(g.run.attempts.values(), g.run.epics());
     expect(trackerGoals(g.run.dayReport(0))).toHaveLength(1);
     expect(needsTasksWindow(g.run)).toBe(false);
@@ -35,7 +36,7 @@ describe("On-screen tracker (SCR-1030, SCR-1031)", () => {
   });
 
   it("calls to the Tasks window while a game or quiz there waits (SCR-2422)", () => {
-    const g = new Playtest(load("content/test/test-minigames/", "test-minigames.world"));
+    const g = new Playtest(load("test/fixtures/worlds/minigames/", "minigames.world"));
     g.walkToComputer();
     g.useComputer();
     for (const m of g.run.inbox) for (const id of m.offerIds) g.accept(id);
@@ -52,7 +53,7 @@ describe("On-screen tracker (SCR-1030, SCR-1031)", () => {
   });
 
   it("marks an invitation as new until it is read, answered or looked at", () => {
-    const g = new Playtest(load("content/test/test-meetings/", "test-meetings.world"));
+    const g = new Playtest(load("test/fixtures/worlds/meetings/", "meetings.world"));
     for (let minute = 9 * 60; minute <= 17 * 60; minute += 15) {
       if (newMeetingIds(g.run, new Set()).length > 0) break;
       g.run.advance(0, minute);

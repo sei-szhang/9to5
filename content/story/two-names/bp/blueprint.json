@@ -1,0 +1,753 @@
+{
+ "format": "9to5-blueprint",
+ "version": 3,
+ "simplename": "Blueprint",
+ "building": {
+  "id": "fb-two-names",
+  "name": "Two Names on the Door",
+  "units": "m",
+  "scale": {
+   "method": "known-measurement",
+   "estimated": false,
+   "notes": "A made-up pair of studios on one floor, 48 m by 18 m: a gallery with rooms on both sides."
+  },
+  "wallHeightM": 3,
+  "floorToFloorM": 3.6
+ },
+ "floors": [
+  {
+   "id": "f1-floor",
+   "label": "The Studio Floor",
+   "description": "Larkin west, Odunsi east",
+   "level": 1,
+   "elevationM": 0,
+   "wallHeightM": 3,
+   "walls": [
+    {
+     "id": "f1-wall-1",
+     "kind": "interior",
+     "points": [
+      [
+       0,
+       7.5
+      ],
+      [
+       48,
+       7.5
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-2",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       48,
+       0
+      ],
+      [
+       48,
+       18
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-3",
+     "kind": "interior",
+     "points": [
+      [
+       48,
+       10.5
+      ],
+      [
+       0,
+       10.5
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-4",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       0,
+       16
+      ],
+      [
+       0,
+       2
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-5",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       2,
+       0
+      ],
+      [
+       48,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-6",
+     "kind": "interior",
+     "points": [
+      [
+       7,
+       0
+      ],
+      [
+       9,
+       7.5
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-7",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-8",
+     "kind": "interior",
+     "points": [
+      [
+       20,
+       0
+      ],
+      [
+       18,
+       7.5
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-9",
+     "kind": "interior",
+     "points": [
+      [
+       29,
+       0
+      ],
+      [
+       29,
+       7.5
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-10",
+     "kind": "interior",
+     "points": [
+      [
+       40,
+       0
+      ],
+      [
+       40,
+       7.5
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-11",
+     "kind": "interior",
+     "points": [
+      [
+       10,
+       10.5
+      ],
+      [
+       8,
+       18
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-12",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       48,
+       18
+      ],
+      [
+       2,
+       18
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-13",
+     "kind": "exterior",
+     "thicknessM": 0.25,
+     "points": [
+      [
+       2,
+       18
+      ],
+      [
+       0,
+       16
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-14",
+     "kind": "interior",
+     "points": [
+      [
+       18,
+       10.5
+      ],
+      [
+       20,
+       18
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-15",
+     "kind": "interior",
+     "points": [
+      [
+       24,
+       10.5
+      ],
+      [
+       24,
+       18
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-16",
+     "kind": "interior",
+     "points": [
+      [
+       29,
+       10.5
+      ],
+      [
+       29,
+       18
+      ]
+     ]
+    },
+    {
+     "id": "f1-wall-17",
+     "kind": "interior",
+     "points": [
+      [
+       39,
+       10.5
+      ],
+      [
+       39,
+       18
+      ]
+     ]
+    }
+   ],
+   "spaces": [
+    {
+     "id": "f1-gallery",
+     "kind": "corridor",
+     "label": "Gallery",
+     "type": "corridor",
+     "polygon": [
+      [
+       0,
+       7.5
+      ],
+      [
+       48,
+       7.5
+      ],
+      [
+       48,
+       10.5
+      ],
+      [
+       0,
+       10.5
+      ]
+     ]
+    },
+    {
+     "id": "f1-larkin-office",
+     "kind": "room",
+     "label": "Larkin's Office",
+     "type": "office",
+     "polygon": [
+      [
+       2,
+       0
+      ],
+      [
+       7,
+       0
+      ],
+      [
+       9,
+       7.5
+      ],
+      [
+       0,
+       7.5
+      ],
+      [
+       0,
+       2
+      ]
+     ]
+    },
+    {
+     "id": "f1-larkin-studio",
+     "kind": "room",
+     "label": "Larkin Studio",
+     "type": "open-work",
+     "polygon": [
+      [
+       7,
+       0
+      ],
+      [
+       20,
+       0
+      ],
+      [
+       18,
+       7.5
+      ],
+      [
+       9,
+       7.5
+      ]
+     ]
+    },
+    {
+     "id": "f1-commons",
+     "kind": "room",
+     "label": "Commons",
+     "type": "break",
+     "polygon": [
+      [
+       20,
+       0
+      ],
+      [
+       29,
+       0
+      ],
+      [
+       29,
+       7.5
+      ],
+      [
+       18,
+       7.5
+      ]
+     ]
+    },
+    {
+     "id": "f1-odunsi-studio",
+     "kind": "room",
+     "label": "Odunsi Studio",
+     "type": "open-work",
+     "polygon": [
+      [
+       29,
+       0
+      ],
+      [
+       40,
+       0
+      ],
+      [
+       40,
+       7.5
+      ],
+      [
+       29,
+       7.5
+      ]
+     ]
+    },
+    {
+     "id": "f1-odunsi-office",
+     "kind": "room",
+     "label": "Odunsi's Office",
+     "type": "office",
+     "polygon": [
+      [
+       40,
+       0
+      ],
+      [
+       48,
+       0
+      ],
+      [
+       48,
+       7.5
+      ],
+      [
+       40,
+       7.5
+      ]
+     ]
+    },
+    {
+     "id": "f1-larkin-kitchen",
+     "kind": "room",
+     "label": "Larkin Kitchen",
+     "type": "kitchen",
+     "polygon": [
+      [
+       0,
+       10.5
+      ],
+      [
+       10,
+       10.5
+      ],
+      [
+       8,
+       18
+      ],
+      [
+       2,
+       18
+      ],
+      [
+       0,
+       16
+      ]
+     ]
+    },
+    {
+     "id": "f1-larkin-meeting",
+     "kind": "room",
+     "label": "Beanbag Room",
+     "type": "conference",
+     "polygon": [
+      [
+       10,
+       10.5
+      ],
+      [
+       18,
+       10.5
+      ],
+      [
+       20,
+       18
+      ],
+      [
+       8,
+       18
+      ]
+     ]
+    },
+    {
+     "id": "f1-model-shop",
+     "kind": "room",
+     "label": "Model Shop",
+     "type": "storage",
+     "polygon": [
+      [
+       18,
+       10.5
+      ],
+      [
+       24,
+       10.5
+      ],
+      [
+       24,
+       18
+      ],
+      [
+       20,
+       18
+      ]
+     ]
+    },
+    {
+     "id": "f1-library",
+     "kind": "room",
+     "label": "Library",
+     "type": "office",
+     "polygon": [
+      [
+       24,
+       10.5
+      ],
+      [
+       29,
+       10.5
+      ],
+      [
+       29,
+       18
+      ],
+      [
+       24,
+       18
+      ]
+     ]
+    },
+    {
+     "id": "f1-odunsi-meeting",
+     "kind": "room",
+     "label": "Agenda Room",
+     "type": "conference",
+     "polygon": [
+      [
+       29,
+       10.5
+      ],
+      [
+       39,
+       10.5
+      ],
+      [
+       39,
+       18
+      ],
+      [
+       29,
+       18
+      ]
+     ]
+    },
+    {
+     "id": "f1-odunsi-kitchen",
+     "kind": "room",
+     "label": "Odunsi Kitchen",
+     "type": "kitchen",
+     "polygon": [
+      [
+       39,
+       10.5
+      ],
+      [
+       48,
+       10.5
+      ],
+      [
+       48,
+       18
+      ],
+      [
+       39,
+       18
+      ]
+     ]
+    }
+   ],
+   "connections": [
+    {
+     "id": "f1-door-larkin-office",
+     "kind": "door",
+     "at": [
+      4.5,
+      7.5
+     ],
+     "width": 1.1,
+     "connects": [
+      "f1-larkin-office",
+      "f1-gallery"
+     ]
+    },
+    {
+     "id": "f1-door-larkin-studio",
+     "kind": "door",
+     "at": [
+      13.5,
+      7.5
+     ],
+     "width": 1.1,
+     "connects": [
+      "f1-larkin-studio",
+      "f1-gallery"
+     ]
+    },
+    {
+     "id": "f1-door-commons",
+     "kind": "double-door",
+     "at": [
+      23.5,
+      7.5
+     ],
+     "width": 1.8,
+     "connects": [
+      "f1-commons",
+      "f1-gallery"
+     ]
+    },
+    {
+     "id": "f1-door-odunsi-studio",
+     "kind": "door",
+     "at": [
+      34.5,
+      7.5
+     ],
+     "width": 1.1,
+     "connects": [
+      "f1-odunsi-studio",
+      "f1-gallery"
+     ]
+    },
+    {
+     "id": "f1-door-odunsi-office",
+     "kind": "door",
+     "at": [
+      44,
+      7.5
+     ],
+     "width": 1.1,
+     "connects": [
+      "f1-odunsi-office",
+      "f1-gallery"
+     ]
+    },
+    {
+     "id": "f1-door-larkin-kitchen",
+     "kind": "door",
+     "at": [
+      5,
+      10.5
+     ],
+     "width": 1.1,
+     "connects": [
+      "f1-larkin-kitchen",
+      "f1-gallery"
+     ]
+    },
+    {
+     "id": "f1-door-larkin-meeting",
+     "kind": "door",
+     "at": [
+      14,
+      10.5
+     ],
+     "width": 1.1,
+     "connects": [
+      "f1-larkin-meeting",
+      "f1-gallery"
+     ]
+    },
+    {
+     "id": "f1-door-model-shop",
+     "kind": "window-door",
+     "at": [
+      21,
+      10.5
+     ],
+     "width": 1.1,
+     "connects": [
+      "f1-model-shop",
+      "f1-gallery"
+     ]
+    },
+    {
+     "id": "f1-door-library",
+     "kind": "door",
+     "at": [
+      26.5,
+      10.5
+     ],
+     "width": 1.1,
+     "connects": [
+      "f1-library",
+      "f1-gallery"
+     ]
+    },
+    {
+     "id": "f1-door-odunsi-meeting",
+     "kind": "door",
+     "at": [
+      34,
+      10.5
+     ],
+     "width": 1.1,
+     "connects": [
+      "f1-odunsi-meeting",
+      "f1-gallery"
+     ]
+    },
+    {
+     "id": "f1-door-odunsi-kitchen",
+     "kind": "door",
+     "at": [
+      43.5,
+      10.5
+     ],
+     "width": 1.1,
+     "connects": [
+      "f1-odunsi-kitchen",
+      "f1-gallery"
+     ]
+    },
+    {
+     "id": "f1-exit",
+     "kind": "double-door",
+     "at": [
+      0,
+      9
+     ],
+     "width": 1.8,
+     "connects": [
+      "f1-gallery",
+      "outside"
+     ]
+    }
+   ],
+   "obstacles": [],
+   "voids": [],
+   "pois": [
+    {
+     "id": "f1-poi-0",
+     "kind": "exit",
+     "at": [
+      0.8,
+      9
+     ],
+     "space": "f1-gallery"
+    }
+   ]
+  }
+ ],
+ "connectors": [],
+ "starts": [
+  {
+   "floor": "f1-floor",
+   "at": [
+    26.5,
+    14
+   ]
+  }
+ ],
+ "uncertain": []
+}

@@ -105,7 +105,7 @@ export abstract class RunObjects extends RunExploration {
   /** A finished object game pays its EP and nothing else (SCR-1050). */
   protected finishObjectGame(a: TaskAttempt): void {
     const { ep } = a.offer.task.reward;
-    if (ep > 0) this.earnings.push({ day: this.today().day, ep, pp: 0, source: a.id });
+    if (ep > 0) this.earn({ day: this.today().day, ep, pp: 0, source: a.id });
     this.changed();
     for (const fn of this.completedListeners) fn(a);
   }

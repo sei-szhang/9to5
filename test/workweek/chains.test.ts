@@ -17,15 +17,16 @@ import {
   type WorldFiles,
   type TaskDefinition,
 } from "../../src/workweek";
+import { payingFiles } from "../helpers/paying";
 
 const DIR = "test/fixtures/worlds/chains/";
 /** The fixture has no blueprint or GLBs of its own: they are the Full World Test's. */
-const SHARED = "content/test/full-world-test/";
+const SHARED = "content/tutorial/full-world-test/";
 const PACKAGE = "test-epics.world";
 const readFile = (n: string): unknown =>
   JSON.parse(readFileSync((n.startsWith("bp/") ? SHARED : DIR) + n, "utf8"));
 const pkg = readPackage(PACKAGE, readFile(PACKAGE), readFile).pkg!;
-const FILES = loadWorldFiles(readFile, loadListOf(pkg, pkg.scenarios[0]!)!).files!;
+const FILES = payingFiles(loadWorldFiles(readFile, loadListOf(pkg, pkg.scenarios[0]!)!).files!);
 const PLAN = validateBlueprint(readFile("bp/blueprint.json")).plan!;
 const START = { floorId: "f1-floor", spaceId: "f1-office-west" };
 const STORAGE = "f1-door-storage";
@@ -38,8 +39,7 @@ const check = (f: WorldFiles): string[] =>
   checkAccess(f, PLAN, START).map((p) => `${p.id ?? ""}: ${p.message}`);
 const refs = (f: WorldFiles): string[] =>
   checkWorld(f, indexPlan(PLAN)).map((p) => `${p.id ?? ""}: ${p.message}`);
-const newRun = (): WorkWeekRun =>
-  new WorkWeekRun(FILES, 7, new Map(), undefined, accessNames(PLAN));
+const newRun = (): WorkWeekRun => new WorkWeekRun(FILES, 7, new Map(), accessNames(PLAN));
 
 /** Signs in (the NPC's quiz), then returns the run. */
 function signIn(run: WorkWeekRun): WorkWeekRun {
@@ -163,7 +163,7 @@ describe("a missed unlock (SCR-330)", () => {
     });
     const files = { ...FILES, taskBank: { ...FILES.taskBank, tasks } };
     const play = (right: boolean): WorkWeekRun => {
-      const run = new WorkWeekRun(files, 7, new Map(), undefined, accessNames(PLAN));
+      const run = new WorkWeekRun(files, 7, new Map(), accessNames(PLAN));
       run.advance(0, 540);
       const offer = run.view("devon-at-office")!.offer!;
       const a = run.accept(offer.id)!;

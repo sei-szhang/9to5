@@ -1,0 +1,2050 @@
+{
+ "format": "9to5-setup",
+ "version": 3,
+ "simplename": "NPCs",
+ "id": "two-names-setup",
+ "buildingId": "fb-two-names",
+ "npcPlacements": [
+  {
+   "id": "larkin-at-work",
+   "personId": "larkin",
+   "floorId": "f1-floor",
+   "spaceId": "f1-larkin-office",
+   "at": [
+    3.6,
+    2.4
+   ],
+   "ambientPoolId": "larkin-ambient",
+   "favor": "favor-larkin",
+   "favorLow": "favor-low-larkin",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "two-kitchens"
+     ]
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "first-project"
+     ]
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "first-project"
+     ]
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "y-offer",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "one-year-on"
+     ]
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "juniper-at-work",
+   "personId": "juniper",
+   "floorId": "f1-floor",
+   "spaceId": "f1-larkin-studio",
+   "at": [
+    12.4,
+    2.2
+   ],
+   "ambientPoolId": "juniper-ambient",
+   "favor": "favor-juniper",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "k-tablecloth",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "k-beanbag",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "k-lunch-order",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "k-toast",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "p-speaker",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "p-snacks",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "y-invite-back",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "y-dinner",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "y-cake",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pascal-at-work",
+   "personId": "pascal",
+   "floorId": "f1-floor",
+   "spaceId": "f1-larkin-studio",
+   "at": [
+    15.2,
+    4.8
+   ],
+   "ambientPoolId": "pascal-ambient",
+   "favor": "favor-pascal",
+   "favorLow": "favor-low-pascal",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "two-kitchens"
+     ]
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "p-photos",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "p-merge",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "y-split",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "one-year-on"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "odunsi-at-work",
+   "personId": "odunsi",
+   "floorId": "f1-floor",
+   "spaceId": "f1-odunsi-office",
+   "at": [
+    44.4,
+    2.6
+   ],
+   "ambientPoolId": "odunsi-ambient",
+   "favor": "favor-odunsi",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "k-jars",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "two-kitchens"
+     ]
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "first-project"
+     ]
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "one-year-on"
+     ]
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "ren-at-work",
+   "personId": "ren",
+   "floorId": "f1-floor",
+   "spaceId": "f1-odunsi-studio",
+   "at": [
+    34,
+    5.2
+   ],
+   "ambientPoolId": "ren-ambient",
+   "favor": "favor-ren",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "k-lists",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "k-count",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "p-figures",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "p-final",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "y-receipts",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "y-fees",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "y-check",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sade-at-work",
+   "personId": "sade",
+   "floorId": "f1-floor",
+   "spaceId": "f1-model-shop",
+   "at": [
+    22.4,
+    15.9
+   ],
+   "ambientPoolId": "sade-ambient",
+   "favor": "favor-sade",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "k-knife",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "k-glue",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "p-balsa",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "p-cut",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "p-base",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "p-carry",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "y-soil",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "y-rescue",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "y-glue",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "y-stair",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "ambrose-at-work",
+   "personId": "ambrose",
+   "floorId": "f1-floor",
+   "spaceId": "f1-commons",
+   "at": [
+    21.6,
+    5.4
+   ],
+   "ambientPoolId": "ambrose-ambient",
+   "favor": "favor-ambrose",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "two-kitchens"
+     ]
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "k-letterhead",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "two-kitchens"
+     ]
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "p-winners",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "first-project"
+     ]
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "one-year-on"
+     ]
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "one-year-on"
+     ]
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "y-courier",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "kit-at-work",
+   "personId": "kit",
+   "floorId": "f1-floor",
+   "spaceId": "f1-library",
+   "at": [
+    27.2,
+    16.1
+   ],
+   "ambientPoolId": "kit-ambient",
+   "favor": "favor-kit",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "k-album",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "k-drawing",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "k-recap",
+      "deadline": {
+       "day": "fri",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "p-boots",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "p-needs",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "p-dig",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "first-project"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    }
+   ]
+  }
+ ],
+ "roomBindings": [
+  {
+   "key": "larkin-office",
+   "floorId": "f1-floor",
+   "spaceId": "f1-larkin-office",
+   "entranceConnectionId": "f1-door-larkin-office"
+  },
+  {
+   "key": "larkin-studio",
+   "floorId": "f1-floor",
+   "spaceId": "f1-larkin-studio",
+   "entranceConnectionId": "f1-door-larkin-studio"
+  },
+  {
+   "key": "commons",
+   "floorId": "f1-floor",
+   "spaceId": "f1-commons",
+   "entranceConnectionId": "f1-door-commons"
+  },
+  {
+   "key": "odunsi-studio",
+   "floorId": "f1-floor",
+   "spaceId": "f1-odunsi-studio",
+   "entranceConnectionId": "f1-door-odunsi-studio"
+  },
+  {
+   "key": "odunsi-office",
+   "floorId": "f1-floor",
+   "spaceId": "f1-odunsi-office",
+   "entranceConnectionId": "f1-door-odunsi-office"
+  },
+  {
+   "key": "larkin-kitchen",
+   "floorId": "f1-floor",
+   "spaceId": "f1-larkin-kitchen",
+   "entranceConnectionId": "f1-door-larkin-kitchen"
+  },
+  {
+   "key": "larkin-meeting",
+   "floorId": "f1-floor",
+   "spaceId": "f1-larkin-meeting",
+   "entranceConnectionId": "f1-door-larkin-meeting"
+  },
+  {
+   "key": "model-shop",
+   "floorId": "f1-floor",
+   "spaceId": "f1-model-shop",
+   "entranceConnectionId": "f1-door-model-shop"
+  },
+  {
+   "key": "library",
+   "floorId": "f1-floor",
+   "spaceId": "f1-library",
+   "entranceConnectionId": "f1-door-library"
+  },
+  {
+   "key": "odunsi-meeting",
+   "floorId": "f1-floor",
+   "spaceId": "f1-odunsi-meeting",
+   "entranceConnectionId": "f1-door-odunsi-meeting"
+  },
+  {
+   "key": "odunsi-kitchen",
+   "floorId": "f1-floor",
+   "spaceId": "f1-odunsi-kitchen",
+   "entranceConnectionId": "f1-door-odunsi-kitchen"
+  }
+ ],
+ "personBindings": [
+  {
+   "key": "larkin",
+   "npcId": "larkin-at-work"
+  },
+  {
+   "key": "juniper",
+   "npcId": "juniper-at-work"
+  },
+  {
+   "key": "pascal",
+   "npcId": "pascal-at-work"
+  },
+  {
+   "key": "odunsi",
+   "npcId": "odunsi-at-work"
+  },
+  {
+   "key": "ren",
+   "npcId": "ren-at-work"
+  },
+  {
+   "key": "sade",
+   "npcId": "sade-at-work"
+  },
+  {
+   "key": "ambrose",
+   "npcId": "ambrose-at-work"
+  },
+  {
+   "key": "kit",
+   "npcId": "kit-at-work"
+  }
+ ],
+ "minigameLogo": true,
+ "minigameText": [
+  {
+   "gameType": "calendar-tetris",
+   "title": "Book the room",
+   "line": "Both diaries, one room, no overlaps."
+  },
+  {
+   "gameType": "copier-jam",
+   "title": "Free the printer",
+   "line": "It takes both studios' paper. Badly."
+  },
+  {
+   "gameType": "meeting-memory",
+   "title": "Whose note",
+   "line": "Match the notes on the wall to their twins."
+  },
+  {
+   "gameType": "inbox-sort",
+   "title": "Sort the paper",
+   "line": "What needs a partner today, and what can wait."
+  },
+  {
+   "gameType": "spot-the-typo",
+   "title": "Proof the sheet",
+   "line": "One wrong letter on a door lasts for years."
+  },
+  {
+   "gameType": "spreadsheet-sum",
+   "title": "Check the figures",
+   "line": "Find the two numbers that make the total."
+  },
+  {
+   "gameType": "stapler-timing",
+   "title": "One clean press",
+   "line": "Hang it, pin it, glue it: once."
+  },
+  {
+   "gameType": "coffee-run",
+   "title": "The order",
+   "line": "Both kitchens, every cup right."
+  },
+  {
+   "gameType": "sudoku-4x4",
+   "title": "Sketch the grid",
+   "line": "Every row, column and block once."
+  }
+ ],
+ "objectTasks": [
+  {
+   "placementId": "plan-chest",
+   "name": "The plan chest",
+   "lines": [
+    "Five drawers, two filing systems, one of me.",
+    "Larkin puts napkins in drawer three. I allow it.",
+    "Book a time or close the drawer."
+   ],
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris"
+   },
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "first-project"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "first-project"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "first-project"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "first-project"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "first-project"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    }
+   ]
+  },
+  {
+   "placementId": "shared-printer",
+   "name": "The shared printer",
+   "lines": [
+    "I was promised one paper size.",
+    "Both studios pressed print. I chose neither.",
+    "Open flap B. You will find the merger in there."
+   ],
+   "activity": {
+    "type": "minigame",
+    "gameType": "copier-jam"
+   },
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "first-project"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "first-project"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "first-project"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "first-project"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "first-project"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    }
+   ]
+  },
+  {
+   "placementId": "sticky-wall",
+   "name": "The sticky note wall",
+   "lines": [
+    "Whose note is that? I have forgotten too.",
+    "I hold four hundred ideas and one shopping list.",
+    "Stick with me."
+   ],
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory"
+   },
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "two-kitchens"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "first-project"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "first-project"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "first-project"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "first-project"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "first-project"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "fri",
+     "scenarios": [
+      "one-year-on"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    }
+   ]
+  }
+ ],
+ "objectBindings": [
+  {
+   "key": "gallery-cards",
+   "placementId": "gallery-cards"
+  },
+  {
+   "key": "lk-shelf",
+   "placementId": "lk-shelf"
+  },
+  {
+   "key": "ok-shelf",
+   "placementId": "ok-shelf"
+  },
+  {
+   "key": "ok-shelf-2",
+   "placementId": "ok-shelf-2"
+  },
+  {
+   "key": "ls-shelf",
+   "placementId": "ls-shelf"
+  },
+  {
+   "key": "lib-bookcase",
+   "placementId": "lib-bookcase"
+  },
+  {
+   "key": "lo-cabinet",
+   "placementId": "lo-cabinet"
+  },
+  {
+   "key": "oo-shelf",
+   "placementId": "oo-shelf"
+  },
+  {
+   "key": "lm-shelf",
+   "placementId": "lm-shelf"
+  },
+  {
+   "key": "om-shelf",
+   "placementId": "om-shelf"
+  },
+  {
+   "key": "ms-table",
+   "placementId": "ms-table"
+  },
+  {
+   "key": "ms-cabinet",
+   "placementId": "ms-cabinet"
+  },
+  {
+   "key": "sideboard",
+   "placementId": "sideboard"
+  },
+  {
+   "key": "os-binders",
+   "placementId": "os-binders"
+  }
+ ]
+}

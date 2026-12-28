@@ -1428,6 +1428,534 @@
           "text": "Children tell you exactly what broke. Listen."
         }
       ]
+    },
+    {
+      "id": "s-nell-greeting",
+      "personId": "nell",
+      "use": "greeting",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Good shoes. Quiet ones, I hope."
+        },
+        {
+          "id": "line-2",
+          "text": "Morning, Planner. I know nothing, loudly."
+        },
+        {
+          "id": "line-3",
+          "text": "The kettle is on and so is the secret."
+        }
+      ]
+    },
+    {
+      "id": "nell-ambient",
+      "personId": "nell",
+      "use": "ambient",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "The word is “marmalade” if she is coming."
+        },
+        {
+          "id": "line-2",
+          "text": "I have hidden three things in one drawer."
+        },
+        {
+          "id": "line-3",
+          "text": "I never knew I could whisper this long."
+        }
+      ]
+    },
+    {
+      "id": "s-bea-greeting",
+      "personId": "bea",
+      "use": "greeting",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Shut the door. Good. Biscuit?"
+        },
+        {
+          "id": "line-2",
+          "text": "There you are, my accomplice."
+        },
+        {
+          "id": "line-3",
+          "text": "Flour on my sleeve? Say it is chalk."
+        }
+      ]
+    },
+    {
+      "id": "bea-ambient",
+      "personId": "bea",
+      "use": "ambient",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Two sponges, one oven, no witnesses."
+        },
+        {
+          "id": "line-2",
+          "text": "Ginger biscuits, locked in my own desk."
+        },
+        {
+          "id": "line-3",
+          "text": "She can smell vanilla from upstairs."
+        }
+      ]
+    },
+    {
+      "id": "s-otto-greeting",
+      "personId": "otto",
+      "use": "greeting",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Softly. The penguins are practicing."
+        },
+        {
+          "id": "line-2",
+          "text": "Hm. Good. It is you."
+        },
+        {
+          "id": "line-3",
+          "text": "Twelve of them march. One sulks."
+        }
+      ]
+    },
+    {
+      "id": "otto-ambient",
+      "personId": "otto",
+      "use": "ambient",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "She taught me to tie off a thread. Sixty times."
+        },
+        {
+          "id": "line-2",
+          "text": "Left foot, key, right foot. Again."
+        },
+        {
+          "id": "line-3",
+          "text": "I will not make a speech. I will wind."
+        }
+      ]
+    },
+    {
+      "id": "s-gus-greeting",
+      "personId": "gus",
+      "use": "greeting",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Morning. I saw nothing on that envelope."
+        },
+        {
+          "id": "line-2",
+          "text": "On time, and sworn to silence."
+        },
+        {
+          "id": "line-3",
+          "text": "Your post, and not a word from me."
+        }
+      ]
+    },
+    {
+      "id": "gus-ambient",
+      "personId": "gus",
+      "use": "ambient",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Forty invitations and my lips are sealed."
+        },
+        {
+          "id": "line-2",
+          "text": "She met me on the stairs. I talked about stamps."
+        },
+        {
+          "id": "line-3",
+          "text": "A secret weighs more than a parcel."
+        }
+      ]
+    },
+    {
+      "id": "s-ines-greeting",
+      "personId": "ines",
+      "use": "greeting",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Do not look behind the beak wall."
+        },
+        {
+          "id": "line-2",
+          "text": "Apricot roses. Fine, yellow."
+        },
+        {
+          "id": "line-3",
+          "text": "Quick, is she coming? No? Carry on."
+        }
+      ]
+    },
+    {
+      "id": "ines-ambient",
+      "personId": "ines",
+      "use": "ambient",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I am painting a banner and calling it a box."
+        },
+        {
+          "id": "line-2",
+          "text": "Sixty years, one hat. I drew them all."
+        },
+        {
+          "id": "line-3",
+          "text": "Confetti is just very small design."
+        }
+      ]
+    },
+    {
+      "id": "s-marcus-greeting",
+      "personId": "marcus",
+      "use": "greeting",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Have you heard? A buyer. Friday. Huge."
+        },
+        {
+          "id": "line-2",
+          "text": "Planner! Practice your surprised face."
+        },
+        {
+          "id": "line-3",
+          "text": "Gerald the buyer sends his regards."
+        }
+      ]
+    },
+    {
+      "id": "marcus-ambient",
+      "personId": "marcus",
+      "use": "ambient",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I have never kept a secret this long. Since noon."
+        },
+        {
+          "id": "line-2",
+          "text": "My speech is short now. Six pages."
+        },
+        {
+          "id": "line-3",
+          "text": "I rehearse in the elevator."
+        }
+      ]
+    },
+    {
+      "id": "s-dot-greeting",
+      "personId": "dot",
+      "use": "greeting",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Hold still. For the book. Lovely."
+        },
+        {
+          "id": "line-2",
+          "text": "Filed: one secret, Monday to Friday."
+        },
+        {
+          "id": "line-3",
+          "text": "You walk like somebody with a plan."
+        }
+      ]
+    },
+    {
+      "id": "dot-ambient",
+      "personId": "dot",
+      "use": "ambient",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "1962, 1963, 1964. Mind the gap in 1971."
+        },
+        {
+          "id": "line-2",
+          "text": "She blinks in every third photo."
+        },
+        {
+          "id": "line-3",
+          "text": "The glue is good. The secret is better."
+        }
+      ]
+    },
+    {
+      "id": "s-hana-greeting",
+      "personId": "hana",
+      "use": "greeting",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I have tested the confetti. It falls."
+        },
+        {
+          "id": "line-2",
+          "text": "Hello. No balloons near the kettle."
+        },
+        {
+          "id": "line-3",
+          "text": "Secret status: intact, for now."
+        }
+      ]
+    },
+    {
+      "id": "hana-ambient",
+      "personId": "hana",
+      "use": "ambient",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I dropped a cake stand. An empty one."
+        },
+        {
+          "id": "line-2",
+          "text": "Forty chairs, each sat on once."
+        },
+        {
+          "id": "line-3",
+          "text": "Surprises should be load rated."
+        }
+      ]
+    },
+    {
+      "id": "s-winifred-greeting",
+      "personId": "winifred",
+      "use": "greeting",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Good morning, dear. You look busy."
+        },
+        {
+          "id": "line-2",
+          "text": "Everyone has stopped talking. How nice."
+        },
+        {
+          "id": "line-3",
+          "text": "Is it just me, or does it smell of cake?"
+        }
+      ]
+    },
+    {
+      "id": "winifred-ambient",
+      "personId": "winifred",
+      "use": "ambient",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "I have been noticing things all week."
+        },
+        {
+          "id": "line-2",
+          "text": "In my day we hid things better."
+        },
+        {
+          "id": "line-3",
+          "text": "Fridays are the best day to fall over."
+        }
+      ]
+    },
+    {
+      "id": "s-felix-greeting",
+      "personId": "felix",
+      "use": "greeting",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "One cake, itemized as “stock”."
+        },
+        {
+          "id": "line-2",
+          "text": "Planner. Keep your receipts."
+        },
+        {
+          "id": "line-3",
+          "text": "I have not seen a party. I have seen invoices."
+        }
+      ]
+    },
+    {
+      "id": "felix-ambient",
+      "personId": "felix",
+      "use": "ambient",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Ginger biscuits, forty, at cost."
+        },
+        {
+          "id": "line-2",
+          "text": "She will check the ledger. I have a second page."
+        },
+        {
+          "id": "line-3",
+          "text": "Sixty years and never over by much."
+        }
+      ]
+    },
+    {
+      "id": "s-sol-greeting",
+      "personId": "sol",
+      "use": "greeting",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Van is early. Story later."
+        },
+        {
+          "id": "line-2",
+          "text": "Hey! Delivering nothing suspicious."
+        },
+        {
+          "id": "line-3",
+          "text": "Quick one: is she about?"
+        }
+      ]
+    },
+    {
+      "id": "sol-ambient",
+      "personId": "sol",
+      "use": "ambient",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Her first order went out on a bicycle."
+        },
+        {
+          "id": "line-2",
+          "text": "I parked round the back. Chairs inside."
+        },
+        {
+          "id": "line-3",
+          "text": "Gerald the buyer? Never heard of him. I mean, yes."
+        }
+      ]
+    },
+    {
+      "id": "s-rosa-greeting",
+      "personId": "rosa",
+      "use": "greeting",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "Come in, I have the letters out."
+        },
+        {
+          "id": "line-2",
+          "text": "Hello, love. Mind the old envelopes."
+        },
+        {
+          "id": "line-3",
+          "text": "One more reply for Friday. From abroad."
+        }
+      ]
+    },
+    {
+      "id": "rosa-ambient",
+      "personId": "rosa",
+      "use": "ambient",
+      "scenarios": [
+        "secret-send-off"
+      ],
+      "lines": [
+        {
+          "id": "line-1",
+          "text": "A man who got a duck in 1968 is coming."
+        },
+        {
+          "id": "line-2",
+          "text": "She answered every letter herself, once."
+        },
+        {
+          "id": "line-3",
+          "text": "I cry at the good ones, so I sort by hat."
+        }
+      ]
     }
   ]
 }

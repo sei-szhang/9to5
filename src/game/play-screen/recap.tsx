@@ -5,12 +5,13 @@ import { type EventLog } from "../events";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { RunStats } from "../run-stats";
 import { Scorecard, applySave, useRunSaves, weekdayName } from "../Scorecard";
-import { countAiReply, finishDay, type EpBanking } from "../day-end";
+import { countAiReply, farewellOf, finishDay, type EpBanking } from "../day-end";
+import { FarewellDock } from "../dock/FarewellDock";
 import { type JSX } from "preact";
 import { ChallengeResults } from "../ChallengeResults";
 import { ObjectivesPopup } from "../Objectives";
 import { recordInteraction } from "../interactions";
-import type { WorkWeekRun } from "../../workweek";
+import type { Farewell, WorkWeekRun } from "../../workweek";
 import { useRunLogs } from "./run-logs";
 
 /** Counters, saves and the end-of-day scorecard of the run on screen (human feedback 26). */
@@ -20,18 +21,15 @@ export function useRecap(
   overlays: ReturnType<typeof useOverlayState>,
   events: EventLog,
   progress?: PlayProgress,
+  /** Plays the greeting of the NPC who says goodbye. */
+  voice?: { readonly greet: (npcId: string) => void },
 ): Recap {
   const logs = useRunLogs(events);
   const stats = useMemo(() => new RunStats(), []);
-  const saves = useRunSaves(
-    ww.run,
-    stats,
-    () => session.current?.discovery.toJSON(),
-    logs.take,
-    () => session.current?.keptDoors(),
-  );
+  const saves = useRunSaves(ww.run, stats, () => session.current?.discovery.toJSON(), logs.take);
   const [dayEnd, setDayEnd] = useState<number | undefined>(undefined);
   const [banking, setBanking] = useState<EpBanking | undefined>(undefined);
+  const [farewell, setFarewell] = useState<Farewell | undefined>(undefined);
   const run = useRef(ww.run);
   run.current = ww.run;
   return {
@@ -41,6 +39,10 @@ export function useRecap(
     dayEnd,
     banking,
     setDayEnd,
+    farewell,
+    goodbye: () => {
+      setFarewell(undefined);
+    },
     now: () => events.now(),
     countAi: () => {
       countAiReply(run.current, stats);
@@ -49,6 +51,14 @@ export function useRecap(
       setBanking(undefined);
       void finishDay(day, run.current, stats, saves.save, progress?.onDayEnd)?.then(setBanking);
       overlays.closeAll();
+      const said = farewellOf(day, run.current);
+      if (said) {
+        // Nothing stays open behind the chat.
+        ww.setModal(undefined);
+        ww.setComputer(false);
+        if (said.npcId !== undefined) voice?.greet(said.npcId);
+      }
+      setFarewell(said);
       setDayEnd(day);
     },
     resume: (save) => {
@@ -59,6 +69,7 @@ export function useRecap(
       session.current?.restoreWorld(target);
       session.current?.restartAt(target.day);
       setDayEnd(undefined);
+      setFarewell(undefined);
       ww.setModal(undefined);
       ww.setComputer(false);
       overlays.closeAll();
@@ -83,6 +94,7 @@ export function RecapCard(props: {
   const { recap } = props;
   const day = recap.dayEnd;
   if (day === undefined) return null;
+  if (recap.farewell) return <FarewellDock farewell={recap.farewell} onGoodbye={recap.goodbye} />;
   if (props.run?.challenge)
     return (
       <ChallengeResults

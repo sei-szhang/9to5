@@ -1,0 +1,1036 @@
+{
+ "format": "9to5-schedule-bank",
+ "version": 1,
+ "simplename": "Events",
+ "id": "harbor-gazette-schedule-bank",
+ "emails": [
+  {
+   "id": "mail-a-draft",
+   "sender": "Ida Kroll",
+   "subject": "The lead, as it stands",
+   "body": "Here is the draft: “In 1926 the Gazette was saved by Commodore Vell, a shipping man who paid every debt and asked for no thanks.”\n\nNobody can tell me who says so. Read it, then answer."
+  },
+  {
+   "id": "mail-a-clipping",
+   "sender": "Osei",
+   "subject": "The column",
+   "body": "A column called Harbor Whispers mentioned Commodore Vell. It is in the stacks, top floor. Take it to the editor."
+  },
+  {
+   "id": "mail-a-first",
+   "sender": "Mina",
+   "subject": "Before you believe it",
+   "body": "The column is “Harbor Whispers” by Dorrie Pane, 1967. That is forty years after 1926. Who told Dorrie? We do not know yet."
+  },
+  {
+   "id": "mail-a-adcopy",
+   "sender": "Vance",
+   "subject": "Ad proof",
+   "body": "Look over the fishmonger's ad before it costs me a fishmonger."
+  },
+  {
+   "id": "mail-a-papers",
+   "sender": "Lil",
+   "subject": "Short this morning",
+   "body": "I am ten copies short. There is a bundle on the rack by the press."
+  },
+  {
+   "id": "mail-a-courier-mon",
+   "sender": "Harlan",
+   "subject": "Late wire: sealed envelope",
+   "body": "Joe needs this envelope from my safe before the courier leaves at five."
+  },
+  {
+   "id": "mail-morning",
+   "sender": "Harlan",
+   "subject": "Morning conference, 14:00, Editor's office",
+   "body": "The publisher would like a word with the desk about the week. Please come."
+  },
+  {
+   "id": "mail-a-photo",
+   "sender": "Mina",
+   "subject": "The harbor photo",
+   "body": "Osei filed it with the maps, top floor. I want it on my desk."
+  },
+  {
+   "id": "mail-a-discrepancy",
+   "sender": "Ida Kroll",
+   "subject": "Write it down",
+   "body": "Put the discrepancy on one card. If you cannot say it in two lines, you do not have it yet."
+  },
+  {
+   "id": "mail-a-proof2",
+   "sender": "Mina",
+   "subject": "Page two",
+   "body": "Page two. There is a slip. There is always a slip."
+  },
+  {
+   "id": "mail-a-courier-tue",
+   "sender": "Osei",
+   "subject": "Late wire: old front page",
+   "body": "Joe wants the 1927 front page from the stacks. The courier leaves at five."
+  },
+  {
+   "id": "mail-conference",
+   "sender": "Ida Kroll",
+   "subject": "Story conference, 11:00, Editor's office",
+   "body": "Everyone with a fact, bring it. Everyone with a guess, bring a chair."
+  },
+  {
+   "id": "mail-a-paid",
+   "sender": "Osei",
+   "subject": "The entry",
+   "body": "14 March 1926. “T.S., 412 dollars. Debt cleared. Lunch, paid.” No mention of any Commodore anywhere in that year."
+  },
+  {
+   "id": "mail-a-develop",
+   "sender": "Mina",
+   "subject": "In the darkroom",
+   "body": "There is a print of the masthead door from the same roll as the harbor photo. Bring it."
+  },
+  {
+   "id": "mail-a-faces",
+   "sender": "Osei",
+   "subject": "Staff photos",
+   "body": "Who is who in the 1927 staff photo? Match them while you still can."
+  },
+  {
+   "id": "mail-a-layout",
+   "sender": "Vance",
+   "subject": "Layout",
+   "body": "The city page will not fit. Make it fit."
+  },
+  {
+   "id": "mail-a-print",
+   "sender": "Mina",
+   "subject": "The card on the door",
+   "body": "In the print, a card on the door reads: “The Gazette. Set by T. Sell.” Tell me what you see."
+  },
+  {
+   "id": "mail-a-courier-wed",
+   "sender": "Mina",
+   "subject": "Late wire: signed receipt",
+   "body": "The receipt is in the publisher's safe. I send it at five."
+  },
+  {
+   "id": "mail-budget",
+   "sender": "Mina",
+   "subject": "Page budget, 14:00, Proof Room",
+   "body": "Who gets how many columns. Bring your facts, not your adjectives."
+  },
+  {
+   "id": "mail-a-letter",
+   "sender": "Ida Kroll",
+   "subject": "Her letter",
+   "body": "She has left the letter on the shelf in her booth. Bring it to me, carefully."
+  },
+  {
+   "id": "mail-a-week",
+   "sender": "Ida Kroll",
+   "subject": "Check yourself",
+   "body": "A copy editor who cannot keep the facts straight at four o'clock will not keep them straight at ten."
+  },
+  {
+   "id": "mail-a-headline",
+   "sender": "Pressman Joe",
+   "subject": "Headline",
+   "body": "Every letter in its box. No two twice."
+  },
+  {
+   "id": "mail-a-fake",
+   "sender": "Harlan",
+   "subject": "A tip",
+   "body": "Someone sent a cutting that says the Commodore owned a railway. Look closely."
+  },
+  {
+   "id": "mail-a-courier-thu",
+   "sender": "Vance",
+   "subject": "Late wire: old ad plate",
+   "body": "My buyer collects at five. The plate is in the morgue stacks."
+  },
+  {
+   "id": "mail-print-or-hold",
+   "sender": "Harlan",
+   "subject": "Print or hold, 14:30, Editor's office",
+   "body": "We decide tomorrow's front this afternoon. Come with what you can prove."
+  },
+  {
+   "id": "mail-a-proof",
+   "sender": "Ida Kroll",
+   "subject": "Proof the front",
+   "body": "The front page. Read it as though you hate it."
+  },
+  {
+   "id": "mail-a-answer",
+   "sender": "Harlan",
+   "subject": "Before it prints",
+   "body": "Come and tell me in one breath who paid and who said otherwise. Or answer this."
+  },
+  {
+   "id": "mail-a-caption",
+   "sender": "Mina",
+   "subject": "Caption",
+   "body": "The caption for the harbor photo. Date and place, no adjectives."
+  },
+  {
+   "id": "mail-a-start",
+   "sender": "Pressman Joe",
+   "subject": "The run",
+   "body": "When I say, pull. Not before."
+  },
+  {
+   "id": "mail-a-courier-fri",
+   "sender": "Ida Kroll",
+   "subject": "Late wire: sealed copy",
+   "body": "The sealed copy is in the safe. It goes out at five."
+  },
+  {
+   "id": "mail-last-call",
+   "sender": "Ida Kroll",
+   "subject": "Last call, 14:00, Pressroom",
+   "body": "Last chance to change a word. After this it is ink."
+  },
+  {
+   "id": "mail-b-blog",
+   "sender": "Ida Kroll",
+   "subject": "The Tidewire",
+   "body": "Today it says: the deed is forged, the harbor photo is doctored, and Tobias Sell had no children, so the widow is lying. It also says he “sold” the press to the paper. We wrote “lent”."
+  },
+  {
+   "id": "mail-b-originals",
+   "sender": "Harlan",
+   "subject": "Originals",
+   "body": "The originals are in my safe on the top floor. Bring them to the editor. Do not fold them."
+  },
+  {
+   "id": "mail-b-tea",
+   "sender": "Ida Kroll",
+   "subject": "Keep her warm",
+   "body": "Take the widow some tea. She is nervous about the blog."
+  },
+  {
+   "id": "mail-b-captions",
+   "sender": "Mina",
+   "subject": "Captions",
+   "body": "If the blog is checking, so are we. Start with the captions."
+  },
+  {
+   "id": "mail-b-courier-mon",
+   "sender": "Harlan",
+   "subject": "Late wire: blue envelope",
+   "body": "Joe posts this at five. It is in my safe."
+  },
+  {
+   "id": "mail-emergency",
+   "sender": "Harlan",
+   "subject": "Emergency meeting, 14:00, Editor's office",
+   "body": "A blog is calling us liars. Please attend. Please do not post anything first."
+  },
+  {
+   "id": "mail-b-read",
+   "sender": "Osei",
+   "subject": "The deed",
+   "body": "Signed 9 May 1926. T. Sell, guarantor. Witness: Nan Ferrell. The press was to be lent to the paper, not sold."
+  },
+  {
+   "id": "mail-b-cross",
+   "sender": "Mina",
+   "subject": "Cross-check",
+   "body": "Ledger in one hand, deed in the other. Where do they agree?"
+  },
+  {
+   "id": "mail-b-quote",
+   "sender": "Mina",
+   "subject": "One quote",
+   "body": "The blog quotes our deed with a word changed. Find the real one."
+  },
+  {
+   "id": "mail-b-courier-tue",
+   "sender": "Osei",
+   "subject": "Late wire: back issue",
+   "body": "A collector wants this back issue at five. Joe has the parcel paper."
+  },
+  {
+   "id": "mail-war-room",
+   "sender": "Ida Kroll",
+   "subject": "War room, 11:00, Editor's office",
+   "body": "Deed first. Bring what you found."
+  },
+  {
+   "id": "mail-b-photo",
+   "sender": "Mina",
+   "subject": "Plate 117",
+   "body": "Bring me the print from plate 117. It is in the map cupboard."
+  },
+  {
+   "id": "mail-b-doctored",
+   "sender": "Mina",
+   "subject": "Doctored",
+   "body": "Find the word that was changed."
+  },
+  {
+   "id": "mail-b-crate",
+   "sender": "Osei",
+   "subject": "Glass",
+   "body": "There is a crate of plates up by the roof door. Carry it level."
+  },
+  {
+   "id": "mail-b-ink",
+   "sender": "Pressman Joe",
+   "subject": "Ink",
+   "body": "Black ink. Pressroom shelf. Not the brown."
+  },
+  {
+   "id": "mail-b-courier-wed",
+   "sender": "Mina",
+   "subject": "Late wire: affidavit",
+   "body": "The lawyer's courier comes at five. The paper is in the safe."
+  },
+  {
+   "id": "mail-legal",
+   "sender": "Harlan",
+   "subject": "Legal check, 14:00, Publisher's room",
+   "body": "Before we print a name we meet the lawyer's opinion, read by me."
+  },
+  {
+   "id": "mail-b-proof",
+   "sender": "Ida Kroll",
+   "subject": "Proofs to Harlan",
+   "body": "Harlan reads them before we decide. From my cabinet, please."
+  },
+  {
+   "id": "mail-b-layout",
+   "sender": "Ida Kroll",
+   "subject": "Layout",
+   "body": "Lay the answer out. One column for each claim."
+  },
+  {
+   "id": "mail-b-type",
+   "sender": "Pressman Joe",
+   "subject": "Type case",
+   "body": "Set these four by four. No letter twice."
+  },
+  {
+   "id": "mail-b-hands",
+   "sender": "Mina",
+   "subject": "Hands",
+   "body": "Which hand wrote which note? Match them."
+  },
+  {
+   "id": "mail-b-courier-thu",
+   "sender": "Vance",
+   "subject": "Late wire: old circular",
+   "body": "A sponsor's driver leaves at five with that circular. Morgue stacks."
+  },
+  {
+   "id": "mail-b-stand",
+   "sender": "Ida Kroll",
+   "subject": "Stand or retract, 14:00, Editor's office",
+   "body": "Today we choose how to answer. Bring the whole file."
+  },
+  {
+   "id": "mail-b-again",
+   "sender": "Mina",
+   "subject": "Again",
+   "body": "Claim, source, source. All three. Then again."
+  },
+  {
+   "id": "mail-b-face",
+   "sender": "Harlan",
+   "subject": "At the door",
+   "body": "There is a small crowd. Answer them."
+  },
+  {
+   "id": "mail-b-bow",
+   "sender": "Ida Kroll",
+   "subject": "Bow",
+   "body": "You may take one. Come and see me."
+  },
+  {
+   "id": "mail-b-settle",
+   "sender": "Harlan",
+   "subject": "The lunch",
+   "body": "There is still a lunch from 1926 unpaid. Come and decide who pays."
+  },
+  {
+   "id": "mail-b-signoff",
+   "sender": "Mina",
+   "subject": "Sign off",
+   "body": "Your initials go on it. Be sure."
+  },
+  {
+   "id": "mail-b-pull",
+   "sender": "Pressman Joe",
+   "subject": "A proof",
+   "body": "Pull once, clean."
+  },
+  {
+   "id": "mail-b-courier-fri",
+   "sender": "Ida Kroll",
+   "subject": "Late wire: statement",
+   "body": "The statement is in the safe. The wire closes at five."
+  },
+  {
+   "id": "mail-edition",
+   "sender": "Harlan",
+   "subject": "Edition night, 13:30, Pressroom",
+   "body": "Come and watch it go to plate."
+  },
+  {
+   "id": "mail-c-memos",
+   "sender": "Ida Kroll",
+   "subject": "Memos",
+   "body": "Somewhere in this pile is a memo about a sale. Sort it."
+  },
+  {
+   "id": "mail-c-notice",
+   "sender": "Harlan",
+   "subject": "Notice to staff",
+   "body": "Meridian Lane has made an offer for the Gazette. It is open for thirty days. Staff will be heard before any signing."
+  },
+  {
+   "id": "mail-c-charter",
+   "sender": "Ida Kroll",
+   "subject": "The charter",
+   "body": "The founder wrote something about selling. Harlan's safe. Bring it to me."
+  },
+  {
+   "id": "mail-c-cheer",
+   "sender": "Lil",
+   "subject": "Come by",
+   "body": "I heard the news. Come and tell me it is nonsense."
+  },
+  {
+   "id": "mail-c-courier-mon",
+   "sender": "Harlan",
+   "subject": "Late wire: share envelope",
+   "body": "Joe takes this to the post at five. My safe."
+  },
+  {
+   "id": "mail-huddle",
+   "sender": "Pressman Joe",
+   "subject": "Monday huddle, 14:00, Pressroom",
+   "body": "Floor wants to know what is going on. So do I."
+  },
+  {
+   "id": "mail-c-offer",
+   "sender": "Mina",
+   "subject": "The letter",
+   "body": "Ida has the offer letter in her cabinet. I want to read the small print."
+  },
+  {
+   "id": "mail-c-lunch",
+   "sender": "Ida Kroll",
+   "subject": "Lunch",
+   "body": "Nobody is leaving. Someone must fetch lunch."
+  },
+  {
+   "id": "mail-c-courier-tue",
+   "sender": "Osei",
+   "subject": "Late wire: pledge forms",
+   "body": "The pledge forms are in the stacks. The post goes at five."
+  },
+  {
+   "id": "mail-staff-meeting",
+   "sender": "Ida Kroll",
+   "subject": "Staff meeting, 10:00, Newsroom",
+   "body": "Everyone. Including the night run, who may yawn."
+  },
+  {
+   "id": "mail-c-case",
+   "sender": "Osei",
+   "subject": "The case",
+   "body": "Set the letters right and the case opens."
+  },
+  {
+   "id": "mail-c-page",
+   "sender": "Ida Kroll",
+   "subject": "The page",
+   "body": "If the founder's page is in the nook, bring it to me."
+  },
+  {
+   "id": "mail-c-glass",
+   "sender": "Ida Kroll",
+   "subject": "Glass",
+   "body": "I want to see the newsroom from my office. A cloth is on the layout shelf."
+  },
+  {
+   "id": "mail-c-car",
+   "sender": "Ida Kroll",
+   "subject": "A cab",
+   "body": "Fare is in the pigeonholes. Take it to the widow."
+  },
+  {
+   "id": "mail-c-courier-wed",
+   "sender": "Mina",
+   "subject": "Late wire: company papers",
+   "body": "The registry's runner comes at five. The papers are in the safe."
+  },
+  {
+   "id": "mail-buyer-visit",
+   "sender": "Harlan",
+   "subject": "Buyer's visit, 14:00, Publisher's room",
+   "body": "Meridian Lane sends a Ms. Hale. Please be polite and awake."
+  },
+  {
+   "id": "mail-c-trust",
+   "sender": "Harlan",
+   "subject": "Trust draft",
+   "body": "If it is to be a trust, it had better be spelled correctly."
+  },
+  {
+   "id": "mail-c-promises",
+   "sender": "Mina",
+   "subject": "Promises",
+   "body": "Write down who promised what. You will need it in the room."
+  },
+  {
+   "id": "mail-c-posters",
+   "sender": "Vance",
+   "subject": "Posters",
+   "body": "A poster per desk. The copier disagrees."
+  },
+  {
+   "id": "mail-c-votes",
+   "sender": "Pressman Joe",
+   "subject": "Count",
+   "body": "Who is for, who is against. Match them."
+  },
+  {
+   "id": "mail-c-courier-thu",
+   "sender": "Vance",
+   "subject": "Late wire: survey map",
+   "body": "The surveyor's driver leaves at five. The map is in the stacks."
+  },
+  {
+   "id": "mail-c-vote",
+   "sender": "Ida Kroll",
+   "subject": "The vote, 14:00, Pressroom",
+   "body": "Staff vote on the offer. Read the charter first."
+  },
+  {
+   "id": "mail-c-front",
+   "sender": "Ida Kroll",
+   "subject": "The front",
+   "body": "Write it, then read it as if you were Mina."
+  },
+  {
+   "id": "mail-c-down",
+   "sender": "Pressman Joe",
+   "subject": "Last plate",
+   "body": "Proof room. Then down to me. Walk, do not run."
+  },
+  {
+   "id": "mail-c-last",
+   "sender": "Ida Kroll",
+   "subject": "Last question",
+   "body": "A reader wants to know what happened. Answer in facts."
+  },
+  {
+   "id": "mail-c-lock",
+   "sender": "Pressman Joe",
+   "subject": "Lock up",
+   "body": "Come and take the other key for a minute."
+  },
+  {
+   "id": "mail-c-file",
+   "sender": "Mina",
+   "subject": "The file",
+   "body": "Write what you know about Meridian Lane. Only what you know."
+  },
+  {
+   "id": "mail-c-courier-fri",
+   "sender": "Ida Kroll",
+   "subject": "Late wire: sealed pledge",
+   "body": "The sealed pledge is in the safe. It must be witnessed by five."
+  },
+  {
+   "id": "mail-signing",
+   "sender": "Harlan",
+   "subject": "Signing, 12:00, Editor's office",
+   "body": "Papers to sign, whatever was decided."
+  }
+ ],
+ "meetings": [
+  {
+   "id": "morning",
+   "title": "Morning conference",
+   "dialogue": [
+    {
+     "speaker": "Harlan",
+     "text": "My grandfather used to say the paper was saved by a gentleman."
+    },
+    {
+     "speaker": "Ida",
+     "text": "Then somebody should find the gentleman's name. In print."
+    },
+    {
+     "speaker": "Vance",
+     "text": "I have three advertisers who want him to be a shipping man."
+    },
+    {
+     "speaker": "Mina",
+     "text": "I want two sources for whatever he turns out to be."
+    }
+   ],
+   "taskIds": [
+    "morning-quiz"
+   ],
+   "promptIds": [
+    "morning-opinion"
+   ],
+   "briefing": {
+    "morning-quiz": "Quick: what did we hear?",
+    "morning-opinion": "Your view on the rumor."
+   }
+  },
+  {
+   "id": "conference",
+   "title": "Story conference",
+   "dialogue": [
+    {
+     "speaker": "Ida",
+     "text": "The column is from 1967. It names no source."
+    },
+    {
+     "speaker": "Osei",
+     "text": "The paper's first issue is dated 1927."
+    },
+    {
+     "speaker": "Mina",
+     "text": "Yet a photo in our own files says 1926."
+    },
+    {
+     "speaker": "Joe",
+     "text": "My master said the old press came in 1926. Old Bess."
+    }
+   ],
+   "taskIds": [
+    "conference-quiz"
+   ],
+   "promptIds": [
+    "conference-opinion"
+   ],
+   "briefing": {
+    "conference-quiz": "Numbers first.",
+    "conference-opinion": "Then your view."
+   }
+  },
+  {
+   "id": "budget",
+   "title": "Page budget",
+   "dialogue": [
+    {
+     "speaker": "Mina",
+     "text": "The benefactor gets two columns if proven, one if not."
+    },
+    {
+     "speaker": "Vance",
+     "text": "Then I get the other one."
+    },
+    {
+     "speaker": "Ida",
+     "text": "The ledger should say who paid the debts."
+    },
+    {
+     "speaker": "Osei",
+     "text": "It is in the ledger I have not opened since 1926 was last discussed."
+    }
+   ],
+   "taskIds": [
+    "budget-quiz"
+   ],
+   "promptIds": [
+    "budget-opinion"
+   ],
+   "briefing": {
+    "budget-quiz": "The budget, then.",
+    "budget-opinion": "Where the rumor goes."
+   }
+  },
+  {
+   "id": "print-or-hold",
+   "title": "Print or hold",
+   "dialogue": [
+    {
+     "speaker": "Harlan",
+     "text": "My family has said Commodore for three generations."
+    },
+    {
+     "speaker": "Widow Crane",
+     "text": "Your family said it because the man asked them not to say his name."
+    },
+    {
+     "speaker": "Mina",
+     "text": "We have the ledger, the door card and a letter."
+    },
+    {
+     "speaker": "Ida",
+     "text": "Then we decide how much of it to print."
+    }
+   ],
+   "taskIds": [
+    "print-or-hold-quiz"
+   ],
+   "promptIds": [
+    "print-or-hold-opinion"
+   ],
+   "briefing": {
+    "print-or-hold-quiz": "First, were you listening?",
+    "print-or-hold-opinion": "Now say how we print it."
+   }
+  },
+  {
+   "id": "last-call",
+   "title": "Last call",
+   "dialogue": [
+    {
+     "speaker": "Ida",
+     "text": "Every fact on the front has a source. Read me one."
+    },
+    {
+     "speaker": "Joe",
+     "text": "Plates at four. Run at ten."
+    },
+    {
+     "speaker": "Osei",
+     "text": "Tobias Sell set type here for thirty-one years."
+    },
+    {
+     "speaker": "Lil",
+     "text": "I will want two hundred."
+    }
+   ],
+   "taskIds": [
+    "last-call-quiz"
+   ],
+   "promptIds": [
+    "last-call-opinion"
+   ],
+   "briefing": {
+    "last-call-quiz": "One last question.",
+    "last-call-opinion": "The last line."
+   }
+  },
+  {
+   "id": "emergency",
+   "title": "Emergency meeting",
+   "dialogue": [
+    {
+     "speaker": "Harlan",
+     "text": "A man on the internet says our grandfathers lied."
+    },
+    {
+     "speaker": "Ida",
+     "text": "Three claims: the deed, the photo, the man."
+    },
+    {
+     "speaker": "Mina",
+     "text": "Three answers, each with two sources."
+    },
+    {
+     "speaker": "Vance",
+     "text": "Can we have one answer by lunch? My sponsors are reading."
+    }
+   ],
+   "taskIds": [
+    "emergency-quiz"
+   ],
+   "promptIds": [
+    "emergency-opinion"
+   ],
+   "briefing": {
+    "emergency-quiz": "First, the claims.",
+    "emergency-opinion": "Now our first words."
+   }
+  },
+  {
+   "id": "war-room",
+   "title": "War room",
+   "dialogue": [
+    {
+     "speaker": "Ida",
+     "text": "The deed is claim one."
+    },
+    {
+     "speaker": "Osei",
+     "text": "It is signed on 9 May 1926, by T. Sell as guarantor."
+    },
+    {
+     "speaker": "Lil",
+     "text": "And witnessed by my great aunt, Nan Ferrell. She sold papers on the pier."
+    },
+    {
+     "speaker": "Mina",
+     "text": "So we have a signature and a witness. That is two."
+    }
+   ],
+   "taskIds": [
+    "war-room-quiz"
+   ],
+   "promptIds": [
+    "war-room-opinion"
+   ],
+   "briefing": {
+    "war-room-quiz": "Dates and names.",
+    "war-room-opinion": "Then how we show them."
+   }
+  },
+  {
+   "id": "legal",
+   "title": "Legal check",
+   "dialogue": [
+    {
+     "speaker": "Harlan",
+     "text": "The lawyer says print dates you can prove."
+    },
+    {
+     "speaker": "Osei",
+     "text": "The harbor photo is glass plate number 117."
+    },
+    {
+     "speaker": "Mina",
+     "text": "Taken 2 October 1926 by Aldous Bree."
+    },
+    {
+     "speaker": "Joe",
+     "text": "My master said the press came that autumn. Same week."
+    }
+   ],
+   "taskIds": [
+    "legal-quiz"
+   ],
+   "promptIds": [
+    "legal-opinion"
+   ],
+   "briefing": {
+    "legal-quiz": "Numbers.",
+    "legal-opinion": "Then the answer."
+   }
+  },
+  {
+   "id": "b-stand",
+   "title": "Stand or retract",
+   "dialogue": [
+    {
+     "speaker": "Ida",
+     "text": "The photo, the deed and the man. Which one have we failed?"
+    },
+    {
+     "speaker": "Widow Crane",
+     "text": "Tobias had a daughter, Ada, born 1931. Her birth is in the parish book."
+    },
+    {
+     "speaker": "Mina",
+     "text": "Then the only slip is ours. We wrote the loan in April. It was March."
+    },
+    {
+     "speaker": "Harlan",
+     "text": "So do we print every source, or just fix our month?"
+    }
+   ],
+   "taskIds": [
+    "b-stand-quiz"
+   ],
+   "promptIds": [
+    "b-stand-opinion"
+   ],
+   "briefing": {
+    "b-stand-quiz": "What did she tell us?",
+    "b-stand-opinion": "Our answer."
+   }
+  },
+  {
+   "id": "edition",
+   "title": "Edition night",
+   "dialogue": [
+    {
+     "speaker": "Harlan",
+     "text": "My grandfather owed that man. Tonight I pay it in print."
+    },
+    {
+     "speaker": "Joe",
+     "text": "Plates at four."
+    },
+    {
+     "speaker": "Osei",
+     "text": "I have eighteen boxes of sources, and one index."
+    },
+    {
+     "speaker": "Lil",
+     "text": "The Tidewire man bought a paper this morning."
+    }
+   ],
+   "taskIds": [
+    "edition-quiz"
+   ],
+   "promptIds": [
+    "edition-opinion"
+   ],
+   "briefing": {
+    "edition-quiz": "The night's facts.",
+    "edition-opinion": "One word to our critic."
+   }
+  },
+  {
+   "id": "huddle",
+   "title": "Monday huddle",
+   "dialogue": [
+    {
+     "speaker": "Joe",
+     "text": "There is talk of a buyer."
+    },
+    {
+     "speaker": "Harlan",
+     "text": "A firm called Meridian Lane. They own flats."
+    },
+    {
+     "speaker": "Vance",
+     "text": "Flats buy ads. Do they buy papers?"
+    },
+    {
+     "speaker": "Osei",
+     "text": "Ask what happens to the morgue."
+    }
+   ],
+   "taskIds": [
+    "huddle-quiz"
+   ],
+   "promptIds": [
+    "huddle-opinion"
+   ],
+   "briefing": {
+    "huddle-quiz": "The rumor, then.",
+    "huddle-opinion": "Where we start."
+   }
+  },
+  {
+   "id": "staff-meeting",
+   "title": "Staff meeting",
+   "dialogue": [
+    {
+     "speaker": "Ida",
+     "text": "The accounts are short thirty-eight thousand."
+    },
+    {
+     "speaker": "Vance",
+     "text": "My ads are up. Not by thirty-eight."
+    },
+    {
+     "speaker": "Mina",
+     "text": "Clause seven lets them dispose of the archive as they choose."
+    },
+    {
+     "speaker": "Joe",
+     "text": "Then I vote no."
+    }
+   ],
+   "taskIds": [
+    "staff-meeting-quiz"
+   ],
+   "promptIds": [
+    "staff-meeting-opinion"
+   ],
+   "briefing": {
+    "staff-meeting-quiz": "The figures first.",
+    "staff-meeting-opinion": "Now your idea."
+   }
+  },
+  {
+   "id": "buyer-visit",
+   "title": "Buyer's visit",
+   "dialogue": [
+    {
+     "speaker": "Hale",
+     "text": "We like the building. A great deal."
+    },
+    {
+     "speaker": "Osei",
+     "text": "And the hundred years upstairs?"
+    },
+    {
+     "speaker": "Hale",
+     "text": "We could give them to a library. Or a skip."
+    },
+    {
+     "speaker": "Harlan",
+     "text": "Terms could say which."
+    }
+   ],
+   "taskIds": [
+    "buyer-visit-quiz"
+   ],
+   "promptIds": [
+    "buyer-visit-opinion"
+   ],
+   "briefing": {
+    "buyer-visit-quiz": "What did she say?",
+    "buyer-visit-opinion": "Your answer to her."
+   }
+  },
+  {
+   "id": "c-vote",
+   "title": "The vote",
+   "dialogue": [
+    {
+     "speaker": "Ida",
+     "text": "A third of us can say no."
+    },
+    {
+     "speaker": "Joe",
+     "text": "The floor votes together."
+    },
+    {
+     "speaker": "Vance",
+     "text": "A sale with terms keeps the lights on."
+    },
+    {
+     "speaker": "Widow Crane",
+     "text": "I will put twelve thousand into a trust, if there is one."
+    }
+   ],
+   "taskIds": [
+    "c-vote-quiz"
+   ],
+   "promptIds": [
+    "c-vote-opinion"
+   ],
+   "briefing": {
+    "c-vote-quiz": "The count.",
+    "c-vote-opinion": "Speak."
+   }
+  },
+  {
+   "id": "signing",
+   "title": "Signing",
+   "dialogue": [
+    {
+     "speaker": "Harlan",
+     "text": "My grandfather would have signed with the pen in his desk."
+    },
+    {
+     "speaker": "Ida",
+     "text": "Then sign with it."
+    },
+    {
+     "speaker": "Mina",
+     "text": "Check the date first."
+    },
+    {
+     "speaker": "Joe",
+     "text": "Run is at ten."
+    }
+   ],
+   "taskIds": [
+    "signing-quiz"
+   ],
+   "promptIds": [
+    "signing-opinion"
+   ],
+   "briefing": {
+    "signing-quiz": "Small things first.",
+    "signing-opinion": "The back page."
+   }
+  }
+ ]
+}

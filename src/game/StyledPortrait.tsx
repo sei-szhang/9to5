@@ -74,30 +74,50 @@ function Outline(props: {
   );
 }
 
-/** Natural proportions: a smaller head on a longer neck, soft shading and no line. */
-function Lifelike({ look, mood, shapes }: PortraitProps): JSX.Element {
-  const half = 30 + shoulderOf(look) * 0.6;
+/**
+ * The plain portrait's large head and framing, lit like the Lifelike world: a fine dark line, one
+ * soft light from the left, a nose and a shine on the hair.
+ */
+function Lifelike(p: PortraitProps): JSX.Element {
+  const { look, mood, shapes } = p;
   return (
     <>
-      <Card fill={MOOD_BACKGROUND[mood]} edge="#c9ccd2" />
-      <path
-        d={`M${String(50 - half)} 99 Q${String(50 - half)} 72 40 68 L60 68 Q${String(50 + half)} 72 ${String(50 + half)} 99 Z`}
-        fill={look.clothingColor}
-      />
-      <path
-        d={`M50 68 L60 68 Q${String(50 + half)} 72 ${String(50 + half)} 99 L50 99 Z`}
-        opacity=".16"
-      />
-      <rect x="44" y="54" width="12" height="17" rx="4" fill={look.skinColor} />
-      <rect x="44" y="54" width="12" height="7" opacity=".18" />
-      <g transform="translate(50 39) scale(.78) translate(-50 -44)">
-        {shapes.backHair(look.hairColor)}
-        {shapes.ears(look.skinColor)}
-        {shapes.head(look.skinColor)}
-        <path d="M58 19 C82 26 82 64 56 70 C70 56 71 36 58 19 Z" opacity=".12" />
-        {shapes.fringe(look.hairColor)}
-        <Face mood={mood} browColor={browOf(look)} />
+      <Card fill={MOOD_BACKGROUND[mood]} edge="#c5cbd3" />
+      <g opacity=".65">
+        <Outline shapes={shapes} color="#2e333b" width={2.4} />
       </g>
+      {shapes.hood(look.clothingColor)}
+      {shapes.backHair(look.hairColor)}
+      {shapes.shoulders(look.clothingColor)}
+      {shapes.neck(look.skinColor)}
+      <TopDetails look={look} shoulder={shoulderOf(look)} />
+      {/* The far side of the body and the chin's shadow on the neck. */}
+      <path d="M50 74 L62 74 Q86 77 89 98 L50 98 Z" opacity=".14" />
+      <rect x="44" y="68" width="12" height="7" opacity=".2" />
+      {shapes.ears(look.skinColor)}
+      {shapes.head(look.skinColor)}
+      <path d="M60 19.5 C84 27 84 63 57 70 C72 56 73 34 60 19.5 Z" opacity=".13" />
+      <ellipse cx="39" cy="33" rx="10" ry="7" fill="#fff" opacity=".16" />
+      {shapes.fringe(look.hairColor)}
+      {look.hasHair ? (
+        <path
+          d="M31 22 Q41 13 55 15"
+          fill="none"
+          stroke="#fff"
+          stroke-width="3"
+          stroke-linecap="round"
+          opacity=".22"
+        />
+      ) : null}
+      <Face mood={mood} browColor={browOf(look)} />
+      <path
+        d="M50.5 45 Q52.5 50.5 49 51"
+        fill="none"
+        stroke="#000"
+        stroke-width="1.4"
+        stroke-linecap="round"
+        opacity=".28"
+      />
     </>
   );
 }

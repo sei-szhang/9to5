@@ -2,11 +2,13 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { maxPpOf, scenarioCompletion } from "../../src/app/play/completion";
 import { weekTotals } from "../../src/game/day-end";
-import { loadPackage, triviaPool, type World } from "../../src/workweek";
+import { GAME_TYPES, loadPackage, rulesOf, triviaPool, type World } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
 
 const ROOT = "content/challenge/";
-const ids = readdirSync(ROOT).filter((n) => existsSync(`${ROOT}${n}/${n}.world`));
+const worlds = readdirSync(ROOT).filter((n) => existsSync(`${ROOT}${n}/${n}.world`));
+/** The trivia worlds; the minigame one has no questions and is tested below. */
+const ids = worlds.filter((n) => n !== "minigames-1");
 
 function load(id: string, scenarioId?: string): World {
   const dir = `${ROOT}${id}/`;
@@ -79,7 +81,7 @@ describe.each(ids)("challenge world %s (SCR-1630)", (id) => {
 
   it("has 216 questions, six for each asker, harder the deeper the room", () => {
     expect(questions).toHaveLength(216);
-    const rank = { easy: 0, medium: 1, hard: 2 } as const;
+    const rank = { easy: 0, medium: 1, hard: 2, extreme: 3 } as const;
     for (const t of world.files.taskBank.tasks) {
       const pool = triviaPool(world.files, t);
       expect(pool, t.id).toHaveLength(6);
@@ -105,5 +107,96 @@ describe.each(ids)("challenge world %s (SCR-1630)", (id) => {
       ["three-lives", 3],
       ["sudden-death", 1],
     ]);
+  });
+});
+
+describe("challenge world minigames-1", () => {
+  const world = load("minigames-1");
+  const tasks = world.files.taskBank.tasks;
+  const paths = world.scenario?.challenge?.paths ?? [];
+  const game = (t: (typeof tasks)[number]) =>
+    t.activity.type === "minigame" ? t.activity.gameType : "";
+
+  /** Starts `npc`'s game and ends it: solved at once or `used` of the way to the limit, or lost. */
+  function play(g: Playtest, npc: string, solve = true, used = 0): number {
+    expect(g.walkToNpc(npc), npc).toBe(true);
+    const offer = g.talkTo(npc)?.offer;
+    const a = offer && g.accept(offer.id);
+    if (!a) throw new Error(`${npc} has nothing to start`);
+    if (a.sudoku) {
+      a.sudoku.elapsed = used * (a.sudoku.seconds ?? 30);
+      g.playSudoku(a.id, solve);
+    } else if (used > 0 && a.game) {
+      g.run.submitGame(a.id, rulesOf(a.game.gameType).solve(a.game.level), used);
+    } else g.playGame(a.id, solve);
+    return g.run.paidFor(a.id)?.pp ?? 0;
+  }
+
+  const start = () => {
+    const g = new Playtest(world);
+    g.run.advance(0, 9 * 60);
+    return g;
+  };
+  const first = () => world.files.setup.npcPlacements[0]!.id;
+
+  it("has every minigame, three paths of one floor each", () => {
+    const own = new Set(tasks.map(game));
+    expect([...own].sort()).toEqual([...GAME_TYPES].sort());
+    expect(paths).toHaveLength(12);
+    expect(tasks).toHaveLength(108);
+    const floors = world.files.setup.npcPlacements.map((n) => n.floorId);
+    for (const id of new Set(floors)) expect(floors.filter((f) => f === id)).toHaveLength(27);
+    expect(new Set(world.files.peopleBank.people.map((p) => p.name.split(" ")[0])).size).toBe(108);
+  });
+
+  it("can be walked and played to every trophy, and only quick solves are 100%", () => {
+    const g = start();
+    const npcs = world.files.setup.npcPlacements.map((n) => n.id);
+    for (let open = true; open;) {
+      open = false;
+      for (const npc of npcs) {
+        if (!g.run.view(npc)?.offer || !g.walkToNpc(npc)) continue;
+        play(g, npc);
+        open = true;
+      }
+    }
+    expect(g.tasks("completed")).toHaveLength(tasks.length);
+    expect(g.run.misses).toBe(0);
+    expect(paths.filter((p) => !g.run.trophyReady(p.trophy))).toEqual([]);
+    const max = maxPpOf("preset/minigames-1").get("three-lives")!;
+    expect(max).toBe(1080);
+    expect(weekTotals(g.run).pp).toBe(max);
+  });
+
+  it("pays a slow solve half, and takes a life for a game not solved or abandoned", () => {
+    const g = start();
+    expect(play(g, first(), true, 1)).toBe(5);
+    const lost = start();
+    expect(play(lost, first(), false)).toBe(0);
+    expect(lost.run.misses).toBe(1);
+    expect(lost.run.spareMisses).toBe(1);
+  });
+
+  it("draws a new level each time the run is tried again, and none twice in a run", () => {
+    const g = start();
+    const npc = first();
+    const morning = g.run.snapshot();
+    const seen = new Set<string>();
+    const level = () => {
+      const a = g.run.accept(g.run.view(npc)!.offer!.id)!;
+      return a.game?.level.id ?? a.sudoku?.puzzleId ?? "";
+    };
+    for (let i = 0; i < 12; i += 1) {
+      seen.add(level());
+      g.run.restore(morning);
+    }
+    expect(seen.size).toBeGreaterThan(3);
+    // A path's three easy players never share a level.
+    const three = world.files.setup.npcPlacements.slice(0, 3).map((n) => n.id);
+    const drawn = three.map((id) => {
+      const a = g.run.accept(g.run.view(id)!.offer!.id)!;
+      return a.game?.level.id ?? a.sudoku?.puzzleId;
+    });
+    expect(new Set(drawn).size).toBe(3);
   });
 });

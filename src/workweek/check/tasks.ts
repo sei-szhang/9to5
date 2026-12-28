@@ -115,6 +115,30 @@ function poolCheck(
   }
 }
 
+/** A favor is a delivery back to the one who offers it, so it cannot fail (SCR-2250). */
+function checkFavors(f: WorldFiles, out: Out): void {
+  const file = f.setup.files.setup;
+  const tasks = new Map(f.taskBank.tasks.map((t) => [t.id, t]));
+  for (const c of f.setup.npcPlacements) {
+    const keys = new Set(f.setup.personBindings.filter((b) => b.npcId === c.id).map((b) => b.key));
+    for (const [field, id] of [
+      ["favor", c.favor],
+      ["favorLow", c.favorLow],
+    ] as const) {
+      if (id === undefined) continue;
+      const add = (message: string): void => {
+        out.push({ file, id: c.id, message });
+      };
+      const t = tasks.get(id);
+      if (!t) add(`Unknown ${field} task "${id}".`);
+      else if (t.activity.type !== "fetch" || !keys.has(t.activity.recipientKey))
+        add(`The ${field} "${id}" must be a fetch task that ends with this person.`);
+      else if (!t.reward.reputation && !t.reward.capital)
+        add(`The ${field} "${id}" pays no Reputation and no capital.`);
+    }
+  }
+}
+
 /** Problems of the task bank. */
 export function checkTasks(f: WorldFiles, out: Out): void {
   duplicates(
@@ -124,6 +148,7 @@ export function checkTasks(f: WorldFiles, out: Out): void {
     out,
   );
   for (const t of f.taskBank.tasks) checkTask(f, t, out);
+  checkFavors(f, out);
   const tasks = new Set(f.taskBank.tasks.map((t) => t.id));
   const file = f.setup.files.scheduleBank;
   duplicates(

@@ -6,10 +6,10 @@ import type { WorldSummary } from "./analyze";
  */
 
 /**
- * The quick filters (SCR-510): every world, the built-in test worlds, the built-in story
+ * The quick filters (SCR-510): every world, the built-in tutorial worlds, the built-in story
  * ones made to be played, the challenge ones (SCR-1531), or your own (on disk or in this browser).
  */
-export type SourceFilter = "all" | "test" | "story" | "challenge" | "user";
+export type SourceFilter = "all" | "tutorial" | "story" | "challenge" | "user";
 
 /** New players see only the worlds made for them. */
 export const DEFAULT_FILTER: SourceFilter = "story";
@@ -23,7 +23,7 @@ export const worldFilter = signal<SourceFilter>(DEFAULT_FILTER);
 /** The filter buttons, in order. */
 export const SOURCE_FILTERS: readonly { readonly id: SourceFilter; readonly label: string }[] = [
   { id: "all", label: "All" },
-  { id: "test", label: "Test" },
+  { id: "tutorial", label: "Tutorial" },
   { id: "story", label: "Story" },
   { id: "challenge", label: "Challenge" },
   { id: "user", label: "User" },
@@ -41,12 +41,25 @@ export function filterRows(
   });
 }
 
+/**
+ * The built-in story worlds from the lowest total difficulty to the highest, in the places story
+ * worlds had; other rows stay where they are.
+ */
+export function easiestStoryFirst(rows: readonly WorldSummary[]): WorldSummary[] {
+  const story = (r: WorldSummary): boolean => r.source === "preset" && r.shelf === "story";
+  const ordered = rows
+    .filter(story)
+    .sort((a, b) => a.difficulty - b.difficulty || a.name.localeCompare(b.name));
+  let next = 0;
+  return rows.map((r) => (story(r) ? (ordered[next++] ?? r) : r));
+}
+
 /** What a list says when its filter lets nothing through. */
 export const EMPTY_TEXT: Readonly<Record<SourceFilter, string>> = {
   all: "No worlds yet.",
-  test: "No test worlds.",
+  tutorial: "No tutorial worlds.",
   story:
-    "No story worlds yet: the first one is on the way. Meanwhile, Test shows small " +
+    "No story worlds yet: the first one is on the way. Meanwhile, Tutorial shows small " +
     "worlds that try out the game's features, and All shows everything.",
   challenge: "No challenge worlds yet: the first one is on the way.",
   user: "You have no worlds of your own yet. Create one, or copy a built-in one, in the World Inspector.",

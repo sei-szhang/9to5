@@ -1,0 +1,19 @@
+{
+ "format": "9to5-access",
+ "version": 1,
+ "simplename": "Access",
+ "id": "skyport-nine-access",
+ "buildingId": "fb-skyport-nine",
+ "doors": [],
+ "floors": [],
+ "scenarios": {
+  "lost-luggage": {
+   "doors": [],
+   "floors": []
+  },
+  "mayors-flight": {
+   "doors": [],
+   "floors": []
+  }
+ }
+}

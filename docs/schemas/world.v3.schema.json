@@ -43,6 +43,214 @@
       "minimum": 1,
       "maximum": 5
     },
+    "style": {
+      "description": "The rendering style this world is drawn in unless the player picks another in Settings; \"lifelike\" when left out. It changes looks only.",
+      "type": "string",
+      "enum": [
+        "lifelike",
+        "comic",
+        "pixel",
+        "storybook",
+        "sketch",
+        "noir",
+        "papercraft",
+        "cyber"
+      ]
+    },
+    "startingPoint": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "What the thing is called: a singular noun that reads well after \"your\" and \"the\", such as \"order board\". \"computer\" when left out.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "desktop": {
+          "description": "The title of its main screen; \"Desktop\" when left out.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "mark": {
+          "description": "One character or emoji shown over it and on the maps in place of the computer's.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8
+        },
+        "apps": {
+          "description": "Names and icons of its apps (\"ai\" is the AI chat); an app left out keeps its usual ones.",
+          "type": "object",
+          "properties": {
+            "inbox": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "description": "The app's name.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "icon": {
+                  "description": "The app's icon: one character or emoji.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8
+                }
+              },
+              "additionalProperties": false
+            },
+            "help": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "description": "The app's name.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "icon": {
+                  "description": "The app's icon: one character or emoji.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8
+                }
+              },
+              "additionalProperties": false
+            },
+            "ai": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "description": "The app's name.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "icon": {
+                  "description": "The app's icon: one character or emoji.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8
+                }
+              },
+              "additionalProperties": false
+            },
+            "map": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "description": "The app's name.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "icon": {
+                  "description": "The app's icon: one character or emoji.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8
+                }
+              },
+              "additionalProperties": false
+            },
+            "tasks": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "description": "The app's name.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "icon": {
+                  "description": "The app's icon: one character or emoji.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8
+                }
+              },
+              "additionalProperties": false
+            },
+            "calendar": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "description": "The app's name.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "icon": {
+                  "description": "The app's icon: one character or emoji.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8
+                }
+              },
+              "additionalProperties": false
+            },
+            "directory": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "description": "The app's name.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "icon": {
+                  "description": "The app's icon: one character or emoji.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8
+                }
+              },
+              "additionalProperties": false
+            },
+            "me": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "description": "The app's name.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "icon": {
+                  "description": "The app's icon: one character or emoji.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8
+                }
+              },
+              "additionalProperties": false
+            },
+            "leaveWork": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "description": "The app's name.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "icon": {
+                  "description": "The app's icon: one character or emoji.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false,
+      "description": "The starting point a run starts beside, when it is not an ordinary computer. It changes words, icons and marks only; the object itself is the canStart workstation of the furnishing bank. The world's own texts should use the same words."
+    },
     "blueprint": {
       "type": "string",
       "pattern": "^(?:[a-z0-9][a-z0-9_-]*\\/)*[a-z0-9][a-z0-9._-]*\\.json$"

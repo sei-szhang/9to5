@@ -17,6 +17,7 @@ import {
   TYPE_COLORS,
   formatTimeLeft,
   TYPE_LABELS,
+  SOCIAL_AXIS_INFO,
   DEFAULT_DIR,
   NO_FILTERS,
   type DifficultyFilter,
@@ -50,13 +51,27 @@ const UNLOCK_NEEDS: Partial<Record<TaskAttempt["offer"]["task"]["activity"]["typ
   minigame: " (only when solved)",
 };
 
+/** "+4 Reputation", "+5 Vibe": what an offer adds to the run's standing (SCR-2250). */
+export function standingRewards(run: WorkWeekRun, offer: Offer): string[] {
+  const { reputation, capital } = offer.task.reward;
+  const colors = capital && offer.npcId !== undefined ? run.socialColors(offer.npcId) : [];
+  return [
+    ...(reputation ? [`+${String(reputation)} Reputation`] : []),
+    ...colors.map((a) => `+${String(capital)} ${SOCIAL_AXIS_INFO[a].label}`),
+  ];
+}
+
 /** What an offer pays, in one line, for the interaction panel. */
 export function offerRewards(run: WorkWeekRun, offer: Offer): string {
   const t = offer.task;
   const unlocks = run.access.rewardNames(t.reward.unlock);
+  const standing = standingRewards(run, offer);
+  // A favor pays nothing but Reputation and social capital (SCR-2250).
+  const points = !offer.favor;
   return [
-    `${String(t.reward.ep)} EP`,
-    `PP ${String(t.reward.ppMin)} to ${String(t.reward.ppMax)}`,
+    ...(run.earnsEp && points ? [`${String(t.reward.ep)} EP`] : []),
+    ...(points ? [`PP ${String(t.reward.ppMin)} to ${String(t.reward.ppMax)}`] : []),
+    ...standing,
     ...(unlocks.length > 0
       ? [`Unlocks ${unlocks.join(", ")}${UNLOCK_NEEDS[t.activity.type] ?? ""}`]
       : []),
@@ -83,11 +98,15 @@ export function OfferCard(props: {
         <strong>{t.title}</strong>
         <span class="ww-offer__difficulty">{t.difficulty}</span>
       </div>
-      {epic ? <p class="ww-offer__epic">Part of {epic.name}</p> : null}
+      {epic ? <p class="ww-offer__epic">Part of "{epic.name}"</p> : null}
       <p class="ww-offer__desc">{t.description}</p>
       <dl class="ww-offer__facts">
-        <dt>EP</dt>
-        <dd>{t.reward.ep}</dd>
+        {run.earnsEp ? (
+          <>
+            <dt>EP</dt>
+            <dd>{t.reward.ep}</dd>
+          </>
+        ) : null}
         <dt>PP</dt>
         <dd>
           {t.reward.ppMin} to {t.reward.ppMax}
@@ -329,6 +348,7 @@ const DIFFICULTY_OPTIONS: readonly [DifficultyFilter, string][] = [
   ["easy", "Easy"],
   ["medium", "Medium"],
   ["hard", "Hard"],
+  ["extreme", "Extreme"],
 ];
 const COLUMNS: readonly [TaskSort, string][] = [
   ["task", "Task"],
@@ -339,6 +359,10 @@ const COLUMNS: readonly [TaskSort, string][] = [
   ["status", "Status"],
   ["due", "Due"],
 ];
+
+/** The task table's columns: EP only where the run pays it (SCR-1962). */
+const columns = (paysEp: boolean): readonly [TaskSort, string][] =>
+  paysEp ? COLUMNS : COLUMNS.filter(([key]) => key !== "ep");
 
 /**
  * Above the task table: the day's objectives, with auto play and Hint at the right of their
@@ -438,7 +462,7 @@ function TaskTable(props: {
     <table class="ww-table">
       <thead>
         <tr>
-          {COLUMNS.map(([key, label]) => {
+          {columns(run.earnsEp).map(([key, label]) => {
             const on = sort.key === key;
             return (
               <th
@@ -535,7 +559,12 @@ function EpicRows(props: {
         : null}
       {open
         ? g.upcoming.map((t) => (
-            <UpcomingRow key={t.task.id} item={t} hinted={hinted.has(t.task.id)} />
+            <UpcomingRow
+              key={t.task.id}
+              item={t}
+              hinted={hinted.has(t.task.id)}
+              paysEp={run.earnsEp}
+            />
           ))
         : null}
     </tbody>
@@ -555,7 +584,7 @@ function EpicHeader(props: {
   const complete = done === tasks.length;
   return (
     <tr class="ww-epic__head">
-      <th scope="rowgroup" colSpan={COLUMNS.length}>
+      <th scope="rowgroup" colSpan={columns(props.run.earnsEp).length}>
         <div class="ww-table__task">
           <button
             type="button"
@@ -573,7 +602,8 @@ function EpicHeader(props: {
           <span class="ww-tasks__meta">{epic.description}</span>
           {reward ? (
             <span class="ww-tasks__meta">
-              {complete ? "Epic reward earned" : "Epic reward"}: EP {reward.ep} · PP {reward.pp}
+              {complete ? "Epic reward earned" : "Epic reward"}:{" "}
+              {props.run.earnsEp ? `EP ${String(reward.ep)} · ` : ""}PP {reward.pp}
               {unlocks.length > 0 ? ` · unlocks ${unlocks.join(", ")}` : ""}
             </span>
           ) : null}
@@ -590,7 +620,11 @@ function EpicHeader(props: {
 }
 
 /** A task of a started epic that the player has not accepted yet. */
-function UpcomingRow(props: { readonly item: EpicTask; readonly hinted: boolean }): JSX.Element {
+function UpcomingRow(props: {
+  readonly item: EpicTask;
+  readonly hinted: boolean;
+  readonly paysEp: boolean;
+}): JSX.Element {
   const { task: t, state, waitingFor, next } = props.item;
   return (
     <tr
@@ -610,7 +644,7 @@ function UpcomingRow(props: { readonly item: EpicTask; readonly hinted: boolean 
       <td>
         <span class="ww-tasks__diff">{t.difficulty}</span>
       </td>
-      <td class="ww-table__num">{t.reward.ep}</td>
+      {props.paysEp ? <td class="ww-table__num">{t.reward.ep}</td> : null}
       <td class="ww-table__num">{t.reward.ppMax}</td>
       <td>Open</td>
       <td />
@@ -720,7 +754,7 @@ function TaskRow(props: {
   const t = a.offer.task;
   const unlocks = run.access.rewardNames(t.reward.unlock);
   const desk = a.trivia !== undefined || a.sudoku !== undefined || a.game !== undefined;
-  const fallback = a.offer.source === "mail" ? "Inbox" : "An NPC";
+  const fallback = a.offer.source === "mail" ? run.words.apps.inbox : "An NPC";
   const from = a.offer.origin !== undefined && a.offer.origin !== "" ? a.offer.origin : fallback;
   const pp = rewardText(a).split(" · PP ")[1] ?? "";
   const color = (c: string): { color: string; borderColor: string } => {
@@ -757,7 +791,7 @@ function TaskRow(props: {
           {t.difficulty}
         </span>
       </td>
-      <td class="ww-table__num">{t.reward.ep}</td>
+      {run.earnsEp ? <td class="ww-table__num">{t.reward.ep}</td> : null}
       <td class="ww-table__num">{pp}</td>
       <td>
         <span class="ww-label" style={color(STATUS_COLORS[a.status])}>

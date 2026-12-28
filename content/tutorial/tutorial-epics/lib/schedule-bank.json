@@ -1,0 +1,15 @@
+{
+  "format": "9to5-schedule-bank",
+  "version": 1,
+  "simplename": "Events",
+  "id": "tutorial-epics-schedule-bank",
+  "emails": [
+    {
+      "id": "welcome",
+      "sender": "Office coordinator",
+      "subject": "Three tasks, any order",
+      "body": "Bob has the first one. The other two are here."
+    }
+  ],
+  "meetings": []
+}

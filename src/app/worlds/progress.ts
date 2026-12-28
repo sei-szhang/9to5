@@ -1,4 +1,6 @@
+import { signal } from "@preact/signals";
 import type { StoragePort } from "../../core";
+import { epCap, offeredPerks, tierOpen, type PerksConfig } from "../../workweek";
 import { userRoot, type DirEntry } from "./user-folder";
 
 /**
@@ -9,6 +11,9 @@ import { userRoot, type DirEntry } from "./user-folder";
  */
 
 export const PROGRESS_FILE = ".progress.json";
+
+/** Counts the saves, so that a list showing progress reads it again after a late one. */
+export const progressSaved = signal(0);
 
 /**
  * The best PP of a scenario and when it was reached (ISO date and time), with the furthest
@@ -49,6 +54,8 @@ export interface WorldProgress {
   readonly perks?: PerkRecord | undefined;
   /** When a run of the world last started (ISO time); absent when it was never played. */
   readonly lastPlayed?: string;
+  /** Scenario id → real time spent playing it, in milliseconds. */
+  readonly playedMs?: Readonly<Record<string, number>>;
 }
 
 /** Nothing earned. */
@@ -98,6 +105,35 @@ function parsePerks(raw: Partial<PerkRecord> | undefined): PerkRecord | undefine
   return { owned, equipped };
 }
 
+/** The played times of a progress file, leaving out anything that is not a time. */
+function playedOf(raw: unknown): { playedMs?: Record<string, number> } {
+  const kept = Object.entries((raw ?? {}) as Record<string, unknown>).filter(
+    (e): e is [string, number] => typeof e[1] === "number" && e[1] > 0,
+  );
+  return kept.length > 0 ? { playedMs: Object.fromEntries(kept) } : {};
+}
+
+/** `ms` more of real time spent playing a scenario. */
+export function addPlayed(p: WorldProgress, scenario: string, ms: number): WorldProgress {
+  if (!(ms > 0)) return p;
+  const before = p.playedMs?.[scenario] ?? 0;
+  return { ...p, playedMs: { ...p.playedMs, [scenario]: before + Math.round(ms) } };
+}
+
+/** The real time spent in a world, all scenarios together. */
+export function totalPlayedMs(p: WorldProgress): number {
+  return Object.values(p.playedMs ?? {}).reduce((sum, ms) => sum + ms, 0);
+}
+
+/** A played time as `5h39m`, `39m` under an hour, and a dash for none. */
+export function playedText(ms: number): string {
+  if (ms <= 0) return "–";
+  const minutes = Math.floor(ms / 60_000);
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return h > 0 ? `${String(h)}h${String(m).padStart(2, "0")}m` : `${String(m)}m`;
+}
+
 /** Reads progress text; anything unusable gives an empty progress. */
 export function parseProgress(text: string | undefined): WorldProgress {
   if (!text) return emptyProgress();
@@ -111,6 +147,7 @@ export function parseProgress(text: string | undefined): WorldProgress {
     const beaten = Array.isArray(d.beaten) ? d.beaten.filter((x) => typeof x === "string") : [];
     return {
       version: 1,
+      ...playedOf(d.playedMs),
       ...(perks ? { perks } : {}),
       ep: typeof d.ep === "number" && d.ep > 0 ? d.ep : 0,
       best,
@@ -182,15 +219,35 @@ function room(p: WorldProgress, cap: number | undefined): number {
 }
 
 /**
+ * A saved pool as the world sells perks now: what {@link reprice} gives back, then the pool held
+ * to its limit. Untouched for a world where nobody enables perks.
+ */
+export function settlePool(p: WorldProgress, config: PerksConfig | undefined): WorldProgress {
+  if (!config?.enabled) return p;
+  return capEp(reprice(p, offeredPerks(config)), epCap(config));
+}
+
+/** Gives back every enabled perk the world no longer sells, such as a retired one (SCR-2370). */
+function dropUnsold(p: WorldProgress, offered: readonly { readonly id: string }[]): WorldProgress {
+  const sold = new Set(offered.map((o) => o.id));
+  // Nothing listed means nothing is known about the world's perks, not that every one is gone.
+  if (sold.size === 0) return p;
+  return [...ownedPerks(p)].filter((id) => !sold.has(id)).reduce(refundPerk, p);
+}
+
+/**
  * Perks now priced below what was paid give the difference back, so that a perk moved to a
- * cheaper tier neither keeps the old price nor costs EP under the lower limit (SCR-1750).
+ * cheaper tier neither keeps the old price nor costs EP under the lower limit (SCR-1750). A perk
+ * without every earlier tier of its theme is given back too (SCR-1961), and so is one no longer
+ * offered (SCR-2370).
  */
 export function reprice(
   p: WorldProgress,
   offered: readonly { readonly id: string; readonly cost: number }[],
 ): WorldProgress {
-  if (!p.perks) return p;
-  const owned = { ...p.perks.owned };
+  const had = dropUnsold(p, offered);
+  if (!had.perks) return had;
+  const owned = { ...had.perks.owned };
   let back = 0;
   for (const { id, cost } of offered) {
     const paid = owned[id];
@@ -198,7 +255,15 @@ export function reprice(
     back += paid - cost;
     owned[id] = cost;
   }
-  return back === 0 ? p : { ...p, ep: p.ep + back, perks: { ...p.perks, owned } };
+  const priced = back === 0 ? had : { ...had, ep: had.ep + back, perks: { ...had.perks, owned } };
+  return closeTiers(priced, offered);
+}
+
+/** Gives back every enabled perk that lacks a perk of an earlier tier in its theme. */
+function closeTiers(p: WorldProgress, offered: readonly { readonly id: string }[]): WorldProgress {
+  const open = ownedPerks(p);
+  const shut = [...open].find((id) => !tierOpen(offered, open, id));
+  return shut === undefined ? p : closeTiers(refundPerk(p, shut), offered);
 }
 
 /** Fills the pool to its limit (the tester code /epm). */
@@ -278,6 +343,25 @@ export function isUnlocked(p: WorldProgress, requires: string | undefined): bool
 /** The ids of the perks owned. */
 export function ownedPerks(p: WorldProgress): ReadonlySet<string> {
   return new Set(Object.keys(p.perks?.owned ?? {}));
+}
+
+/**
+ * True when the banked EP can enable a perk now, earlier tiers included, while a perk slot (one a
+ * tier) stands empty: what the Play list marks on Customize (SCR-2363).
+ */
+export function perkWaiting(
+  p: WorldProgress,
+  offered: readonly { readonly id: string; readonly tier: number; readonly cost: number }[],
+): boolean {
+  const owned = ownedPerks(p);
+  const equipped = new Set(p.perks?.equipped);
+  const emptySlot = offered.some(
+    (perk) => !offered.some((o) => o.tier === perk.tier && equipped.has(o.id)),
+  );
+  return (
+    emptySlot &&
+    offered.some((o) => !owned.has(o.id) && o.cost <= p.ep && tierOpen(offered, owned, o.id))
+  );
 }
 
 /** Buys a perk with banked EP; nothing changes when it is owned or too dear. */
@@ -428,9 +512,10 @@ export async function saveProgress(
       const out = await (await dir.getFileHandle(PROGRESS_FILE, { create: true })).createWritable();
       await out.write(text);
       await out.close();
-      return true;
+    } else {
+      await storage.putImage(key(id), new Blob([text], { type: "application/json" }));
     }
-    await storage.putImage(key(id), new Blob([text], { type: "application/json" }));
+    progressSaved.value = progressSaved.peek() + 1;
     return true;
   } catch {
     return false;

@@ -1,0 +1,1864 @@
+{
+ "format": "9to5-task-bank",
+ "version": 1,
+ "simplename": "Tasks",
+ "id": "millwheel-bakery-task-bank",
+ "epics": [
+  {
+   "id": "stained-page",
+   "name": "The Stained Page",
+   "description": "Read the ruined note from 1978, with Mabel.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "mill-turns",
+   "name": "The Mill Turns",
+   "description": "Get the sails and stones working, with Osric.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "fair-stall",
+   "name": "The Fair Stall",
+   "description": "A stall that can count its change, with Pim.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "footprints",
+   "name": "Footprints",
+   "description": "Whose prints are they? With Fennel.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "second-crock",
+   "name": "A Second Crock",
+   "description": "Never only one starter again, with Lark.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "night-shift",
+   "name": "The Night Shift",
+   "description": "Run the night properly, with Barnaby.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "make-peace",
+   "name": "Make Peace",
+   "description": "Two couples and a hedge, with Hettie.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "spare-tier",
+   "name": "The Spare Tier",
+   "description": "Something in hand for when it goes wrong, with Lark.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "guest-list",
+   "name": "The Guest List",
+   "description": "Everyone in the right chair, with Fennel.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "id": "a-meet-hettie",
+   "title": "Meet Hettie",
+   "description": "Hettie minds the counter. Say hello to them; they are in the shop with you.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "talk",
+    "personKey": "hettie"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "a-flour",
+   "title": "Flour to the Mixing Room",
+   "description": "Take a sack from the pantry up the spiral stair to Mabel.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "flour-sacks",
+    "recipientKey": "mabel",
+    "itemLabel": "Sack of flour"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "requires": [
+    "a-meet-hettie"
+   ]
+  },
+  {
+   "id": "a-rules",
+   "title": "The First Loaf Rules",
+   "description": "Mabel's three rules, straight out of the book.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "a-rules-q1",
+      "a-rules-q2",
+      "a-rules-q3"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "requires": [
+    "a-flour"
+   ]
+  },
+  {
+   "id": "a-loaf",
+   "title": "Pull the Loaf",
+   "description": "Barnaby's first test. Pull the loaf at the right moment.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "easy"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "requires": [
+    "a-rules"
+   ]
+  },
+  {
+   "id": "a-eggs",
+   "title": "Eggs for Lark",
+   "description": "Lark needs eggs from the pantry shelf. The icing room opens at eleven.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "pantry-shelf",
+    "recipientKey": "lark",
+    "itemLabel": "Basket of eggs"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "a-likes",
+   "title": "Who Likes What",
+   "description": "Hettie's notes on who is who.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "a-likes-q1",
+      "a-likes-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "a-find-stain",
+   "title": "Find the Stain",
+   "description": "Mabel cannot read the 1978 page without the glass from the office shelf.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "office-shelf",
+    "recipientKey": "mabel",
+    "itemLabel": "Magnifying glass"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "stained-page"
+  },
+  {
+   "id": "a-grease",
+   "title": "Grease the Shaft",
+   "description": "The sail shaft squeals. Take the tin from the oven shed up to Osric when the loft opens at noon.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "shed-shelf",
+    "recipientKey": "osric",
+    "itemLabel": "Tin of grease"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "mill-turns"
+  },
+  {
+   "id": "a-change",
+   "title": "Count the Change",
+   "description": "The float for the stall is in small coins. Make it add up.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "easy"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "fair-stall"
+  },
+  {
+   "id": "a-weigh",
+   "title": "Weigh for the Layers",
+   "description": "Weigh out four layers with Osric, to the ounce.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "easy"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "a-tin",
+   "title": "Bring the 1978 Tin",
+   "description": "The big tin was put away in the cool cellar. Carry it up to Mabel.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "cellar-shelf",
+    "recipientKey": "mabel",
+    "itemLabel": "Deep cake tin"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "requires": [
+    "a-weigh"
+   ]
+  },
+  {
+   "id": "a-margin",
+   "title": "What the Margin Says",
+   "description": "Read Mabel's morning slip, then tell Mabel what it means.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "a-margin-q1",
+      "a-margin-q2",
+      "a-margin-q3"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "requires": [
+    "a-tin"
+   ]
+  },
+  {
+   "id": "a-buns",
+   "title": "The Bun Round",
+   "description": "Every door gets the right bun. Pim will not wait.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "minigame",
+    "gameType": "coffee-run",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "easy"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "a-berries",
+   "title": "Berries from the Yard",
+   "description": "Fennel left a crate in the yard. Hettie wants it at the counter.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "yard-crates",
+    "recipientKey": "hettie",
+    "itemLabel": "Crate of blackberries"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "a-read-around",
+   "title": "Read Around It",
+   "description": "Work out the words under the stain from the words around it.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "a-read-around-q1",
+      "a-read-around-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "epicId": "stained-page"
+  },
+  {
+   "id": "a-sails",
+   "title": "Set the Sails",
+   "description": "The sail ropes are crossed. Put each on its own cleat.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "easy"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "mill-turns"
+  },
+  {
+   "id": "a-sign",
+   "title": "Paint the Sign",
+   "description": "Take the paint from the oven shed to Hettie for the stall sign.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "shed-shelf",
+    "recipientKey": "hettie",
+    "itemLabel": "Pot of red paint"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "fair-stall"
+  },
+  {
+   "id": "a-last-layer",
+   "title": "The Last Layer",
+   "description": "One more layer. No second chances in Barnaby's voice.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "easy"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "a-ice",
+   "title": "Ice from Memory",
+   "description": "Lark's pattern is in Lark's head and, briefly, in yours.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "easy"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "requires": [
+    "a-last-layer"
+   ]
+  },
+  {
+   "id": "a-cake-up",
+   "title": "Cake to the Loft",
+   "description": "Carry the cake from the icing room up to the loft, where it will stand. Mind the stair.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "icing-stand",
+    "recipientKey": "osric",
+    "itemLabel": "The fair cake"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "requires": [
+    "a-ice"
+   ]
+  },
+  {
+   "id": "a-ride",
+   "title": "Ride Along",
+   "description": "The cake goes down the hill. Find Pim in the yard and ride with the cart.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "talk",
+    "personKey": "pim"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "requires": [
+    "a-cake-up"
+   ]
+  },
+  {
+   "id": "a-goose",
+   "title": "Feed the Goose",
+   "description": "Admiral will not let the cart pass unfed. Take grain from the pantry to Fennel.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "flour-sacks",
+    "recipientKey": "fennel",
+    "itemLabel": "Scoop of grain"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "a-sweep",
+   "title": "Sweep the Loft",
+   "description": "Fennel dropped leaves all over the loft. Sort out who sweeps with Fennel.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "talk",
+    "personKey": "fennel"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "a-restore",
+   "title": "Restore the Recipe",
+   "description": "Sit with Mabel and write the page out fair.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "talk",
+    "personKey": "mabel"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "stained-page"
+  },
+  {
+   "id": "a-grind",
+   "title": "Grind a Sack",
+   "description": "The wind is up. Grind one sack with Osric.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "talk",
+    "personKey": "osric"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "mill-turns"
+  },
+  {
+   "id": "a-slice",
+   "title": "Sell the First Slice",
+   "description": "Before the cart leaves, sell Pim the first slice and count the coins.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "talk",
+    "personKey": "pim"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "fair-stall"
+  },
+  {
+   "id": "b-crock",
+   "title": "See the Crock",
+   "description": "Hettie found it empty. Hear it from them at the counter.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "talk",
+    "personKey": "hettie"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "b-last-night",
+   "title": "What Was Said Last Night",
+   "description": "Hettie wrote down everything that was said before lock-up.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "b-last-night-q1",
+      "b-last-night-q2",
+      "b-last-night-q3"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "requires": [
+    "b-crock"
+   ]
+  },
+  {
+   "id": "b-prints",
+   "title": "Follow the Prints",
+   "description": "The floury prints lead to the yard. Bring Hettie whatever is at the end of them.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "yard-crates",
+    "recipientKey": "hettie",
+    "itemLabel": "White goose feather"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "requires": [
+    "b-last-night"
+   ]
+  },
+  {
+   "id": "b-night-buns",
+   "title": "Night Buns",
+   "description": "Starter or no starter, the night buns go in.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "easy"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "requires": [
+    "b-prints"
+   ]
+  },
+  {
+   "id": "b-cocoa",
+   "title": "Cocoa for Mabel",
+   "description": "Mabel is upset and wants cocoa from the pantry.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "pantry-shelf",
+    "recipientKey": "mabel",
+    "itemLabel": "Tin of cocoa"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "b-lockup",
+   "title": "The Lock-up List",
+   "description": "Barnaby's list for closing the mill.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "b-lockup-q1",
+      "b-lockup-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "b-measure",
+   "title": "Measure a Print",
+   "description": "Fennel wants to measure a print. There is a tape on the office shelf.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "office-shelf",
+    "recipientKey": "fennel",
+    "itemLabel": "Tape measure"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "footprints"
+  },
+  {
+   "id": "b-scald",
+   "title": "Scald a Jar",
+   "description": "Take a spare crock from the cellar to Lark, to scald.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "cellar-crocks",
+    "recipientKey": "lark",
+    "itemLabel": "Clean crock"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "second-crock"
+  },
+  {
+   "id": "b-bank",
+   "title": "Bank the Fire",
+   "description": "Barnaby shows you how to bank it. Once.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "easy"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "night-shift"
+  },
+  {
+   "id": "b-miller",
+   "title": "Ask the Miller",
+   "description": "Osric was up with the sails. Ask what Osric heard.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "talk",
+    "personKey": "osric"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "b-log",
+   "title": "The Oven Log",
+   "description": "Barnaby's log, and what it says about last night.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "b-log-q1",
+      "b-log-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "requires": [
+    "b-miller"
+   ]
+  },
+  {
+   "id": "b-ribbon",
+   "title": "Find the Blue Ribbon",
+   "description": "A blue ribbon was seen in the cellar. Fetch it to Hettie.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "cellar-shelf",
+    "recipientKey": "hettie",
+    "itemLabel": "Blue apron ribbon"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "requires": [
+    "b-log"
+   ]
+  },
+  {
+   "id": "b-whose",
+   "title": "Whose Order Was That",
+   "description": "Sort out which orders came in the night the crock went.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "easy"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "requires": [
+    "b-ribbon"
+   ]
+  },
+  {
+   "id": "b-round",
+   "title": "The Bun Round",
+   "description": "Yeast buns for everyone, with apologies.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "minigame",
+    "gameType": "coffee-run",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "easy"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-alibi",
+   "title": "Goose Alibi",
+   "description": "Fennel will vouch for Admiral. Hear the case.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "talk",
+    "personKey": "fennel"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "b-match",
+   "title": "Match It",
+   "description": "Set each print against what could have made it.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "b-match-q1",
+      "b-match-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "epicId": "footprints"
+  },
+  {
+   "id": "b-split",
+   "title": "Split the Starter",
+   "description": "Work out how much starter two crocks need, for when it turns up.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "easy"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "second-crock"
+  },
+  {
+   "id": "b-ash",
+   "title": "Sweep the Ash",
+   "description": "Fetch the brush and hand it to Barnaby.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "shed-shelf",
+    "recipientKey": "barnaby",
+    "itemLabel": "Ash brush"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "night-shift"
+  },
+  {
+   "id": "b-open",
+   "title": "Open the Proving Cupboard",
+   "description": "The slippers went upstairs to somewhere warm. Take the key from the office to Mabel.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "office-shelf",
+    "recipientKey": "mabel",
+    "itemLabel": "Cupboard key"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "b-feed",
+   "title": "Feed the Starter",
+   "description": "It is found, and hungry. Weigh its flour and water.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "easy"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "requires": [
+    "b-open"
+   ]
+  },
+  {
+   "id": "b-loaf",
+   "title": "Bake the Morning Loaf",
+   "description": "The first sourdough loaf since Monday.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "easy"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "requires": [
+    "b-feed"
+   ]
+  },
+  {
+   "id": "b-tell",
+   "title": "Tell the Village",
+   "description": "Hettie will pass it on. Decide with Hettie how it is told.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "talk",
+    "personKey": "hettie"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "requires": [
+    "b-loaf"
+   ]
+  },
+  {
+   "id": "b-apology",
+   "title": "Ice an Apology",
+   "description": "Admiral was accused. An iced biscuit is owed.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "easy"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "b-share",
+   "title": "Weigh a Share",
+   "description": "A share of starter for the mill. Agree the weight with Osric.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "talk",
+    "personKey": "osric"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "b-catch",
+   "title": "Catch the Walker",
+   "description": "Fennel knows who else walks at night.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "talk",
+    "personKey": "fennel"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "footprints"
+  },
+  {
+   "id": "b-label",
+   "title": "Label It with Love",
+   "description": "The new crock needs a name. Lark has opinions.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "talk",
+    "personKey": "lark"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "second-crock"
+  },
+  {
+   "id": "b-write-up",
+   "title": "Write It Up",
+   "description": "The night's page for the log, without mistakes.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "easy"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "night-shift"
+  },
+  {
+   "id": "c-mail",
+   "title": "Sort the Wedding Mail",
+   "description": "Three weddings' worth of slips. What bakes first?",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-tray",
+   "title": "Take the Tasting Tray",
+   "description": "The tray lives in the tasting nook. Take it to Mabel.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "tasting-cabinet",
+    "recipientKey": "mabel",
+    "itemLabel": "Tasting tray"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "requires": [
+    "c-mail"
+   ]
+  },
+  {
+   "id": "c-nuts",
+   "title": "Who Must Not Have Nuts",
+   "description": "Mabel checks that you read Hettie's list.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "c-nuts-q1",
+      "c-nuts-q2",
+      "c-nuts-q3"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "requires": [
+    "c-tray"
+   ]
+  },
+  {
+   "id": "c-hours",
+   "title": "Fit the Oven Hours",
+   "description": "Three cakes and one good oven. Give each an hour.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "requires": [
+    "c-nuts"
+   ]
+  },
+  {
+   "id": "c-ribbons",
+   "title": "Ribbons from the Yard",
+   "description": "The ribbons came on the cart. Take them up to Lark.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "yard-cart",
+    "recipientKey": "lark",
+    "itemLabel": "Roll of ribbon"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "c-calm",
+   "title": "Calm the Decorator",
+   "description": "Lark has three designs and one pair of hands.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "lark"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "c-quarrel",
+   "title": "Learn the Quarrel",
+   "description": "Hettie tells it better than anyone who was there.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "c-quarrel-q1",
+      "c-quarrel-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "epicId": "make-peace"
+  },
+  {
+   "id": "c-spare",
+   "title": "Bake a Spare",
+   "description": "A spare tier, just in case.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "spare-tier"
+  },
+  {
+   "id": "c-names",
+   "title": "Copy the Names",
+   "description": "Fennel's guest list has to be copied without a slip.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "guest-list"
+  },
+  {
+   "id": "tasting-council-quiz",
+   "title": "Tasting Notes",
+   "description": "The Tasting: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "tasting-council-quiz-q1",
+      "tasting-council-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "c-lemon",
+   "title": "Lemon Layers",
+   "description": "The Marshes' layers. Pull them pale gold.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-flour",
+   "title": "Flour for Three",
+   "description": "Three recipes, one sack. Weigh it out with Osric.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "requires": [
+    "c-lemon"
+   ]
+  },
+  {
+   "id": "c-feud",
+   "title": "The Seating Feud",
+   "description": "Hettie has had three mothers at the counter.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "c-feud-q1",
+      "c-feud-q2",
+      "c-feud-q3"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "requires": [
+    "c-flour"
+   ]
+  },
+  {
+   "id": "c-sample",
+   "title": "Deliver the Sample",
+   "description": "A box of samples from the icing room, to Pim in the yard.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "icing-shelf",
+    "recipientKey": "pim",
+    "itemLabel": "Sample box"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "requires": [
+    "c-feud"
+   ]
+  },
+  {
+   "id": "c-board",
+   "title": "Fix the Order Board",
+   "description": "The strings that hold the slips are in a knot.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-said",
+   "title": "Which Couple Said What",
+   "description": "Match each wish to the couple who made it.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-pie",
+   "title": "Bake a Peace Pie",
+   "description": "One pie, two households.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "make-peace"
+  },
+  {
+   "id": "c-cool",
+   "title": "Keep It Cool",
+   "description": "Take the cold butter from the cellar to Lark before it softens.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "cellar-crocks",
+    "recipientKey": "lark",
+    "itemLabel": "Crock of cold butter"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "spare-tier"
+  },
+  {
+   "id": "c-gifts",
+   "title": "Match the Gifts",
+   "description": "Gifts have come to the mill by mistake. Pair them with their couples.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "guest-list"
+  },
+  {
+   "id": "hedge-summit-quiz",
+   "title": "Summit Notes",
+   "description": "The Seating Summit: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "hedge-summit-quiz-q1",
+      "hedge-summit-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "c-ice",
+   "title": "Ice All Three",
+   "description": "Three patterns, and no mixing them up.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-load",
+   "title": "Load the Cart",
+   "description": "Three cakes, one cart, in the order they come off.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "requires": [
+    "c-ice"
+   ]
+  },
+  {
+   "id": "c-tall",
+   "title": "Carry the Tall One Down",
+   "description": "The Hollis cake stands in the loft. Bring it down to Hettie, two floors, gently.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "fair-stand",
+    "recipientKey": "hettie",
+    "itemLabel": "The ginger tower"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "requires": [
+    "c-load"
+   ]
+  },
+  {
+   "id": "c-toast",
+   "title": "The Toast",
+   "description": "The head baker says a few words. Get them right.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "c-toast-q1",
+      "c-toast-q2",
+      "c-toast-q3"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "requires": [
+    "c-tall"
+   ]
+  },
+  {
+   "id": "c-buns",
+   "title": "Last Buns",
+   "description": "The guests are early and hungry.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "coffee-run",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "c-thank",
+   "title": "Thank the Miller",
+   "description": "Three sacks in two days. Say thank you properly.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "osric"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "c-together",
+   "title": "Deliver It Together",
+   "description": "Get the shared basket from the cart to Pim, to carry to both houses.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "yard-cart",
+    "recipientKey": "pim",
+    "itemLabel": "Basket for both houses"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "make-peace"
+  },
+  {
+   "id": "c-save",
+   "title": "Save the Day",
+   "description": "A tier has a crack. Talk Barnaby into one more slot in the oven.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "barnaby"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "spare-tier"
+  },
+  {
+   "id": "c-cousin",
+   "title": "Seat the Last Cousin",
+   "description": "Fennel has one chair left and one cousin.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "c-cousin-q1",
+      "c-cousin-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "epicId": "guest-list"
+  },
+  {
+   "id": "run-through-quiz",
+   "title": "Run Through Notes",
+   "description": "The Run Through: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "run-through-quiz-q1",
+      "run-through-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "favor-mabel",
+   "title": "Mabel's Starter Jar",
+   "description": "Mabel's sourdough starter needs to come to her.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "flour-sacks",
+    "recipientKey": "mabel",
+    "itemLabel": "Starter jar"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-osric",
+   "title": "Osric's Grain Sample",
+   "description": "The miller wants to taste the last delivery.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "flour-sacks",
+    "recipientKey": "osric",
+    "itemLabel": "Grain sample"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-pim",
+   "title": "Pim's Delivery Satchel",
+   "description": "Pim cannot ride without the satchel.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "recipe-shelf",
+    "recipientKey": "pim",
+    "itemLabel": "Delivery satchel"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-hettie",
+   "title": "Hettie's Paper Bags",
+   "description": "The counter is out of bags. Bring Hettie more.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "recipe-shelf",
+    "recipientKey": "hettie",
+    "itemLabel": "Bundle of bags"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-barnaby",
+   "title": "Barnaby's Oven Cloths",
+   "description": "No cloths, no bread. Fetch them for Barnaby.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "recipe-shelf",
+    "recipientKey": "barnaby",
+    "itemLabel": "Oven cloths"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-lark",
+   "title": "Lark's Piping Tips",
+   "description": "Lark has a cake half done. Bring the tips.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "flour-sacks",
+    "recipientKey": "lark",
+    "itemLabel": "Piping tips"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-fennel",
+   "title": "Fennel's Foraging Basket",
+   "description": "Fennel is off to the hedges. Bring the basket.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "recipe-shelf",
+    "recipientKey": "fennel",
+    "itemLabel": "Foraging basket"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5
+   }
+  }
+ ]
+}

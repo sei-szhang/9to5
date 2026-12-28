@@ -7,7 +7,7 @@ import { useRun } from "../ww-hooks";
 import { HintButton } from "../HintButton";
 import { bonusSeconds } from "../perks-in-play";
 import { Board } from "./Board";
-import { GameResult, useResultDue } from "./Result";
+import { GameResult, useResultDue, type RunPay } from "./Result";
 import { DifficultyContext, HelpUseless } from "./shared";
 import { GameWords, useBacking } from "./looks";
 
@@ -19,6 +19,13 @@ export function GaveUp(): JSX.Element {
     </p>
   );
 }
+
+/** What a finished attempt paid and could have, for its result screen. */
+export const runPay = (run: WorkWeekRun, attempt: TaskAttempt): RunPay => ({
+  paid: run.paidFor(attempt.id) ?? { ep: 0, pp: 0 },
+  ppMax: run.maxPpFor(attempt),
+  paysEp: run.earnsEp,
+});
 
 /** The result screen of a finished attempt in a run. */
 function AttemptResult({
@@ -32,9 +39,9 @@ function AttemptResult({
   return (
     <GameResult
       quality={attempt.quality}
-      // A Challenge pays for right answers, whatever the speed.
-      score={run.challenge ? undefined : attempt.score}
-      paid={run.paidFor(attempt.id) ?? { ep: 0, pp: 0 }}
+      // A Challenge pays a quiz for right answers, whatever the speed.
+      score={run.challenge && attempt.trivia ? undefined : attempt.score}
+      pay={runPay(run, attempt)}
     />
   );
 }

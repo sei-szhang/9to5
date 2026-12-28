@@ -1,4 +1,4 @@
-import type { CheatCode, RunSnapshot, WorkWeekRun } from "../workweek";
+import type { CheatCode, Farewell, RunSnapshot, WorkWeekRun } from "../workweek";
 import type { AiLine } from "./ai-chat";
 import type { ChatEntry } from "./chat";
 import type { DiscoveryState } from "./discovery";
@@ -26,8 +26,6 @@ export interface RunSave {
   readonly stats: StatsSnapshot;
   /** Explored rooms (map symbols, D-089); undefined before the 3D view exists. */
   readonly discovery: DiscoveryState | undefined;
-  /** The doors Hold the Door had open that morning (SCR-1390). */
-  readonly doors?: readonly string[] | undefined;
   /** Put back on a reload, so nothing from the abandoned time stays listed. */
   readonly logs: RunLogs;
 }
@@ -43,6 +41,8 @@ export interface DayEndInfo {
   readonly bonus?: number | undefined;
   /** A tester code was used: the run sets no PP record (SCR-1751). */
   readonly noRecord?: boolean | undefined;
+  /** The day was not passed, so no record is celebrated. */
+  readonly failed?: boolean | undefined;
   /** Set when this day finished the week: the scenario is beaten (SCR-1511). */
   readonly finished?: FinishedWeek | undefined;
 }
@@ -83,6 +83,8 @@ export interface EpBanking {
   readonly ending?: number | undefined;
   /** The pool is at its limit, so some of the EP did not go in (SCR-1400). */
   readonly full?: boolean | undefined;
+  /** The run beat the best PP the scenario had before it: the results stamp "New best". */
+  readonly record?: boolean | undefined;
   /** EP of the day that was not banked because Reputation fell below the minimum (SCR-1450). */
   readonly forfeited?: number | undefined;
 }
@@ -122,10 +124,9 @@ export function daySave(
   stats: RunStats,
   discovery: DiscoveryState | undefined,
   logs: RunLogs = NO_LOGS,
-  doors: readonly string[] = [],
 ): RunSave {
   const day = endedDay + 1;
-  return { day, run: run?.snapshot(), stats: stats.snapshot(), discovery, logs, doors };
+  return { day, run: run?.snapshot(), stats: stats.snapshot(), discovery, logs };
 }
 
 /**
@@ -145,10 +146,17 @@ export function finishDay(
   const objectives = run?.closeDay(day);
   const lost = run?.belowMinimum === true;
   const last = isLastDay(day, run?.dayCount);
-  if (!last && !lost && objectives?.passed !== false) save(day);
+  const passed = !lost && objectives?.passed !== false;
+  if (!last && passed) save(day);
   if (!run || !recorded(run)) return undefined;
   // A Challenge is beaten only by winning it.
-  return bankDay(day, run, report, finishedIf(run, last && !lost && objectives?.passed !== false));
+  return bankDay(day, run, report, passed, finishedIf(run, last && passed));
+}
+
+/** The goodbye chat a day's end opens with: only a passed last day has one (SCR-2220). */
+export function farewellOf(day: number, run: WorkWeekRun | undefined): Farewell | undefined {
+  if (!run || run.challenge || !isLastDay(day, run.dayCount) || run.belowMinimum) return undefined;
+  return run.dayReport(day)?.passed === false ? undefined : run.farewell();
 }
 
 /** Whether the run's EP is banked: not with auto play, unless a tester code says so. */
@@ -169,7 +177,10 @@ export function weekTotals(run: WorkWeekRun): WeekTotals {
   const reputation = run.challenge ? 0 : Math.round(run.reputation);
   const epMultiplier = ending?.epMultiplier ?? 1;
   const ppMultiplier = ending?.ppMultiplier ?? 1;
-  const before = { ep: weekEp(run) + reputation, pp: run.pp + reputation };
+  const before = {
+    ep: run.earnsEp ? weekEp(run) + reputation : 0,
+    pp: run.pp + reputation,
+  };
   const ep = Math.round(before.ep * epMultiplier);
   const pp = Math.round(before.pp * ppMultiplier);
   return {
@@ -194,6 +205,7 @@ function bankDay(
   day: number,
   run: WorkWeekRun,
   report: ((info: DayEndInfo) => Promise<EpBanking>) | undefined,
+  passed: boolean,
   finished: FinishedWeek | undefined,
 ): Promise<EpBanking> | undefined {
   // /win jumps to the last day: what was earned on the day it was typed is that day's EP.
@@ -210,6 +222,7 @@ function bankDay(
     bonus: Math.round(run.ep * share),
     finished,
     ...(noRecord ? { noRecord } : {}),
+    ...(passed ? {} : { failed: true }),
   });
   return forfeit ? banked?.then((b) => ({ ...b, forfeited: dayEp })) : banked;
 }

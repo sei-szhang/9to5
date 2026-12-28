@@ -18,7 +18,7 @@ import {
 
 const DIR = "test/fixtures/worlds/access/";
 /** The fixture has no blueprint or GLBs of its own: they are the Full World Test's. */
-const SHARED = "content/test/full-world-test/";
+const SHARED = "content/tutorial/full-world-test/";
 const PACKAGE = "test-access.world";
 const readFile = (n: string): unknown =>
   JSON.parse(readFileSync((n.startsWith("bp/") ? SHARED : DIR) + n, "utf8"));
@@ -54,7 +54,7 @@ const check = (f: WorldFiles): string[] =>
     (p) => `${p.severity ?? "error"} ${p.file} ${p.id ?? ""}: ${p.message}`,
   );
 const newRun = (files = FILES): WorkWeekRun =>
-  new WorkWeekRun(files, 7, new Map(), undefined, accessNames(PLAN));
+  new WorkWeekRun(files, 7, new Map(), accessNames(PLAN));
 
 describe("access state of a run (SCR-201, SCR-202)", () => {
   it("says what is locked, until when, and whether a task can open it", () => {

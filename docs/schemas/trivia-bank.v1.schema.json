@@ -63,8 +63,7 @@
           "subcategories"
         ],
         "additionalProperties": false
-      },
-      "minItems": 1
+      }
     },
     "questions": {
       "type": "array",
@@ -87,7 +86,8 @@
             "enum": [
               "easy",
               "medium",
-              "hard"
+              "hard",
+              "extreme"
             ]
           },
           "question": {
@@ -149,8 +149,7 @@
           "explanation"
         ],
         "additionalProperties": false
-      },
-      "minItems": 1
+      }
     }
   },
   "required": [

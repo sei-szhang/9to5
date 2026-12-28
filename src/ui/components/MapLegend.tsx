@@ -95,23 +95,38 @@ const SYMBOLS: Readonly<Record<MapSymbol, readonly [string, JSX.Element]>> = {
   unlocked: ["Unlocked door", padlock("#2e7d32", "M8.5 7 V5 a2.5 2.5 0 0 1 5 0 V6")],
 };
 
+/** The computer's square with a world's own character in place of its screen. */
+const marked = (mark: string): JSX.Element => (
+  <>
+    {square("#e07a00")}
+    <text x="8" y="11.4" fill="#fff" font-size="9" font-weight="700" text-anchor="middle">
+      {mark}
+    </text>
+  </>
+);
+
 /** A compact key to a map's symbols, one row that wraps. */
 export function MapLegend(props: {
   readonly symbols: readonly MapSymbol[];
+  /** A world's own name and mark for the computer (SCR-2000). */
+  readonly station?: { readonly label: string; readonly mark?: string | undefined };
   /** Words after a symbol's name, e.g. "(Teleport)". */
   readonly notes?: Partial<Record<MapSymbol, string>>;
 }): JSX.Element {
   return (
     <ul class="ui-legend" aria-label="Legend">
-      {props.symbols.map((s) => (
-        <li key={s}>
-          <svg viewBox="0 0 16 16" aria-hidden="true">
-            {SYMBOLS[s][1]}
-          </svg>
-          {SYMBOLS[s][0]}
-          {props.notes?.[s] === undefined ? "" : ` ${props.notes[s]}`}
-        </li>
-      ))}
+      {props.symbols.map((s) => {
+        const own = s === "computer" ? props.station : undefined;
+        return (
+          <li key={s}>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              {own?.mark === undefined ? SYMBOLS[s][1] : marked(own.mark)}
+            </svg>
+            {own?.label ?? SYMBOLS[s][0]}
+            {props.notes?.[s] === undefined ? "" : ` ${props.notes[s]}`}
+          </li>
+        );
+      })}
     </ul>
   );
 }

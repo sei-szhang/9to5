@@ -98,6 +98,8 @@ export interface RenderHandle {
   setUseMarks(marks: ReadonlyMap<string, OverheadMark>): void;
   /** The weekday (0 = Monday): pictures and furnishings can be there on some days only (SCR-1062). */
   setDay(day: number): void;
+  /** Minutes since midnight that light the world; undefined keeps the style's own light. */
+  setTimeOfDay(minute: number | undefined): void;
   /** Ids of the NPCs whose overhead label is shown. */
   labelledNpcs(): string[];
   /** How many windows the loaded floor draws (SCR-180). */
@@ -108,6 +110,8 @@ export interface RenderHandle {
   setNpcBadges(badges: ReadonlyMap<string, NpcBadge | undefined>): void;
   /** A chat bubble over the player (`"player"`) or an NPC id; undefined clears it. */
   setSpeech(who: string, text: string | undefined): void;
+  /** An NPC hops for joy or sinks for a moment (SCR-2300). */
+  react(npcId: string, kind: "cheer" | "slump"): void;
   /** Shows the flashing chat triangle on the ground (undefined hides it); round-3 item 17. */
   setChatCone(cone: ChatConeShape | undefined): void;
   zoomBy(steps: number): void;
@@ -131,5 +135,7 @@ export interface RenderHandle {
   setFirstPerson(view: FirstPersonCamera | undefined): void;
   resize(width: number, height: number, pixelRatio: number): void;
   stats(): RenderStats;
+  /** Settles once the shaders of what is on screen are compiled, or soon after at the latest. */
+  ready(): Promise<void>;
   dispose(): void;
 }

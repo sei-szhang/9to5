@@ -28,6 +28,8 @@ export interface Offer {
   /** Who it came from: the email's sender or the NPC's name. */
   readonly origin?: string;
   status: "open" | "accepted" | "expired";
+  /** A favor, offered while a Reputation or social capital goal is short (SCR-2250). */
+  readonly favor?: boolean;
   /** How often the task was abandoned and offered again (SCR-1551). */
   abandoned?: number;
 }
@@ -96,6 +98,10 @@ export interface TalkReply {
 
 /** What the meeting dialog shows. */
 export interface MeetingView {
+  /** What whoever sent the meeting says at this step, when the meeting has words for it. */
+  readonly briefing:
+    | { readonly from: string; readonly npcId: string | undefined; readonly text: string }
+    | undefined;
   readonly meeting: Meeting;
   /** Meeting tasks and questions in the chain, and the 0-based one shown. */
   readonly total: number;
@@ -121,6 +127,8 @@ export interface CalendarEntry {
   /** Room number or name, when the plan has one. */
   readonly room: string | undefined;
   readonly taskCount: number;
+  /** The run pays EP, so the meeting's rewards name it. */
+  readonly paysEp: boolean;
   /** EP and PP the meeting's tasks paid, once the player attended or left it. */
   readonly result: { readonly ep: number; readonly pp: number } | undefined;
 }
@@ -273,6 +281,8 @@ export interface TalkDone {
   readonly ep: number;
   /** How far the answer moved Reputation, after clamping. */
   readonly reputation: number;
+  /** A talk with Reputation at stake that did not pay off. */
+  readonly backfired: boolean;
 }
 
 /** A Reputation requirement as the NPC dialog shows it (SCR-302). */
@@ -352,6 +362,8 @@ export interface RunSnapshot {
 /** Leaving work early (SCR-571). */
 export interface GoHome {
   readonly ready: boolean;
+  /** The day ends by itself once ready (SCR-1972). */
+  readonly auto: boolean;
   /** What still has to be done first. */
   readonly waiting: readonly string[];
   /** What leaving now would miss. */
@@ -381,6 +393,8 @@ export interface NpcView {
   readonly look: PersonLookInput | undefined;
   readonly conversationEp: number | undefined;
   readonly offer: Offer | undefined;
+  /** Their favor, while it helps a goal the run is short of (SCR-2250). */
+  readonly favor: Offer | undefined;
   /** The meeting they offer today that can still be accepted (SCR-290). */
   readonly meetingOffer: CalendarEntry | undefined;
   /** Active talk tasks whose objective is this NPC. */
@@ -421,3 +435,11 @@ export interface CollectibleFind {
 
 /** A tester code typed in chat (SCR-1751). */
 export type CheatCode = "epm" | "win" | "unl" | "auto";
+
+/** The roll of a reputation answer: under `percent` it pays off. */
+export interface PromptRoll {
+  /** 0 up to 100. */
+  readonly roll: number;
+  readonly percent: number;
+  readonly won: boolean;
+}

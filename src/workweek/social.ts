@@ -5,7 +5,8 @@ import type { Rng } from "../core";
  * to NPCs. Each runs from -100 to +100 and starts at 0. An award moves every axis by up to
  * {@link SOCIAL_DELTA_MAX} points. There are two sources. "Test social interaction" (SCR-160):
  * the NPC asks a question from the social question bank; each answer shows its odds of landing on
- * each color, one color is rolled and only it gains (SCR-1830), at most {@link SOCIAL_AWARD_CAP}
+ * each color and a gain or loss; one color is rolled and it alone moves by that much (SCR-1830,
+ * SCR-1940), at most {@link SOCIAL_AWARD_CAP}
  * times per run. With an LLM connected, one scored chat per NPC per day counts as well (SCR-671),
  * within the span of that NPC's type (SCR-873). Pure: no DOM.
  */
@@ -68,7 +69,7 @@ export const SOCIAL_AXIS_INFO: Readonly<
     label: "Rules",
     low: "rebel",
     high: "corporate",
-    color: "#4E9A5B",
+    color: "#C7A008",
   },
 };
 
@@ -182,8 +183,8 @@ export interface SocialAward {
   /** 0-based weekday and week minute it was earned. */
   readonly day: number;
   readonly minute: number;
-  /** "llm": scored chat message; "test": rolled by "Test social interaction". */
-  readonly source: "llm" | "test";
+  /** "llm": scored chat message; "test": rolled by "Test social interaction"; "task": a reward. */
+  readonly source: "llm" | "test" | "task";
   readonly scores: SocialScores;
   /** For a chat, the span it was scored within. */
   readonly ranges?: Readonly<Record<SocialAxis, SocialRange>>;
@@ -192,6 +193,8 @@ export interface SocialAward {
   /** For a test roll, the chosen answer's odds and the color it landed on (SCR-1830). */
   readonly odds?: SocialOdds;
   readonly landed?: SocialAxis;
+  /** For a test roll, what the chosen answer put at stake (SCR-1940). */
+  readonly stake?: number;
   /** For an LLM award, the player's message it scored. */
   readonly text?: string;
 }
@@ -330,11 +333,8 @@ export type SocialOdds = Readonly<Record<SocialAxis, number>>;
 export const MAIN_SHARE: Readonly<Record<SocialResult, number>> = { good: 70, okay: 46, poor: 19 };
 /** How far the NPC's share moves from one question to another, either way. */
 export const ODDS_JITTER = 5;
-/** How many points a hint moves to the NPC's color. */
-export const HINT_SHIFT = 15;
-/** What the color landed on gains. */
-export const SOCIAL_GAIN = { min: 3, max: 8 } as const;
-
+/** The largest gain or loss an answer can put at stake; never 0 (SCR-1940). */
+export const STAKE_MAX = SOCIAL_DELTA_MAX;
 /** `total` points over `axes`, as evenly as whole numbers go. */
 function spread(out: Record<SocialAxis, number>, axes: readonly SocialAxis[], total: number): void {
   const each = Math.floor(total / axes.length);
@@ -367,31 +367,35 @@ export function socialOdds(
   return out;
 }
 
-/** The odds after a hint: points move from the other colors to the NPC's. */
-export function hintedOdds(odds: SocialOdds, colors: readonly SocialAxis[]): SocialOdds {
-  if (!leans(colors)) return odds;
-  const others = SOCIAL_AXES.filter((a) => !colors.includes(a));
-  const out = { ...odds };
-  let moved = 0;
-  for (let i = 0; moved < HINT_SHIFT && others.some((a) => out[a] > 0); i += 1) {
-    const a = others[i % others.length] ?? "skill";
-    if (out[a] === 0) continue;
-    out[a] -= 1;
-    out[colors[moved % colors.length] ?? "skill"] += 1;
-    moved += 1;
-  }
-  return out;
+/** A whole number from -{@link STAKE_MAX} to {@link STAKE_MAX}, 0 excluded. */
+function drawStake(rng: Rng): number {
+  const n = rng.int(1, 2 * STAKE_MAX);
+  return n <= STAKE_MAX ? n : STAKE_MAX - n;
 }
 
-/** Rolls the color an answer lands on; only that axis gains. */
+/** What each of a question's three answers gains or loses, drawn apart from how it lands. */
+export function drawStakes(rng: Rng): readonly number[] {
+  return [drawStake(rng), drawStake(rng), drawStake(rng)];
+}
+
+/**
+ * The stakes after a hint: the biggest loss becomes a gain of the same size. Where a loss is what
+ * helps (`down`, SCR-2340), the biggest gain becomes a loss instead.
+ */
+export function hintedStakes(stakes: readonly number[], down = false): readonly number[] {
+  const worst = down ? Math.max(...stakes) : Math.min(...stakes);
+  if (down ? worst <= 0 : worst >= 0) return stakes;
+  const i = stakes.indexOf(worst);
+  return stakes.map((n, k) => (k === i ? -n : n));
+}
+
+/** Rolls the color an answer lands on; only that axis moves, by `stake`. */
 export function rollSocial(
   odds: SocialOdds,
+  stake: number,
   rng: Rng,
 ): { readonly landed: SocialAxis; readonly scores: SocialScores } {
   let left = rng.int(1, 100);
   const landed = SOCIAL_AXES.find((a) => (left -= odds[a]) <= 0) ?? "rules";
-  return {
-    landed,
-    scores: { ...zeroScores(), [landed]: rng.int(SOCIAL_GAIN.min, SOCIAL_GAIN.max) },
-  };
+  return { landed, scores: { ...zeroScores(), [landed]: stake } };
 }

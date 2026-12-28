@@ -5,7 +5,7 @@ why. The exact rules are in [the gameplay spec](../spec/05-gameplay.md).
 
 ## What it is
 
-A game about a work week in an office. You take tasks from your computer and from NPCs, play
+A game about a work week in an office. You take tasks from your starting point (a computer in many worlds) and from NPCs, play
 quizzes and short minigames, go to meetings, keep an eye on your Reputation and try to finish Friday
 with a good score. It is warm, a bit meta and safe to open at work.
 
@@ -80,11 +80,12 @@ These have come out of playing it. A change that breaks one needs a good reason.
 ## What is not there yet
 
 - **Breadth has run ahead of depth.** There are many systems (experience, productivity points,
-  Reputation, social capital, perks, epics, collectibles) and little content that uses them. A new
+  Reputation, social capital, perks, epics, collectibles) and the worlds do not all
+  use them equally. A new
   player has a lot to take in.
-- **The first story world has a lot of idle time.** In [simulated
-  play](../engineering/simulated-playtesting.md), an average player spends about two thirds of the
-  week with nothing required of them.
+- **Easy weeks have a lot of idle time.** In [simulated
+  play](../engineering/simulated-playtesting.md), an average player spends about two thirds or more
+  of an easy week with nothing required of them.
 - **Few outside eyes.** It needs people who have never seen it to play it without help.
 - **The main promise is not proven.** An outside AI has yet to write a full world from the guide
   that ships with the game.
@@ -99,7 +100,7 @@ Ideas, not promises.
 - **More episodes** that continue a world's story, and scenarios that open for the ending you reached.
 - **Visual editors** for every kind of file, so that a world can be made without reading JSON.
 - **More worlds** in other workplaces or in places that are not workplaces at all: a school, a
-  museum, a space station.
+  hospital, a space station.
 - **Your own office**, from your own floor plans, kept on your own computer.
 - **More from MMOs:** longer quest lines, titles and achievements, or records to compare with
   friends. There is no server today, so anything shared would start as a file you send.

@@ -1,0 +1,220 @@
+{
+ "format": "9to5-people-bank",
+ "version": 1,
+ "simplename": "People",
+ "id": "two-names-people-bank",
+ "personalities": [
+  {
+   "id": "champion",
+   "label": "Champion",
+   "capitals": [
+    "vibe",
+    "power"
+   ]
+  },
+  {
+   "id": "host",
+   "label": "Host",
+   "capital": "vibe"
+  },
+  {
+   "id": "driver",
+   "label": "Driver",
+   "capital": "power"
+  },
+  {
+   "id": "keeper",
+   "label": "Keeper",
+   "capital": "rules"
+  },
+  {
+   "id": "auditor",
+   "label": "Auditor",
+   "capitals": [
+    "skill",
+    "rules"
+   ]
+  },
+  {
+   "id": "expert",
+   "label": "Expert",
+   "capital": "skill"
+  },
+  {
+   "id": "diplomat",
+   "label": "Diplomat",
+   "capitals": [
+    "vibe",
+    "rules"
+   ]
+  },
+  {
+   "id": "mentor",
+   "label": "Mentor",
+   "capitals": [
+    "skill",
+    "vibe"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "id": "larkin",
+   "name": "Larkin Vale",
+   "title": "Partner, Larkin side",
+   "personalityId": "champion",
+   "person": {
+    "height": "tall",
+    "size": "large",
+    "skinColor": "#e0ac69",
+    "top": "long-shirt",
+    "clothingColor": "#3E6FA8",
+    "bottom": "pants",
+    "bottomColor": "#3a3f4a",
+    "hair": true,
+    "hairColor": "#8a8d91",
+    "gender": "male",
+    "voice": "game-hello-profound-m"
+   },
+   "manner": "Big gestures, warm, talks about the idea before the detail"
+  },
+  {
+   "id": "juniper",
+   "name": "Juniper Marr",
+   "title": "Designer, Larkin side",
+   "personalityId": "host",
+   "person": {
+    "height": "short",
+    "size": "medium",
+    "skinColor": "#c68642",
+    "top": "dress",
+    "clothingColor": "#D98E4A",
+    "bottom": "pants",
+    "bottomColor": "#4a3b30",
+    "hair": true,
+    "hairColor": "#6b3e26",
+    "gender": "female",
+    "voice": "game-hello-energy-f"
+   },
+   "manner": "Kind and quick, always has food, worries about who is sitting alone"
+  },
+  {
+   "id": "pascal",
+   "name": "Pascal Reyl",
+   "title": "Project lead, Larkin side",
+   "personalityId": "driver",
+   "person": {
+    "height": "medium",
+    "size": "small",
+    "skinColor": "#f1c9a5",
+    "top": "hoodie",
+    "clothingColor": "#2F6B4F",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": true,
+    "hairColor": "#2b1b12",
+    "gender": "male",
+    "voice": "game-hello-vibrant-m"
+   },
+   "manner": "Fast and direct, counts days, hates a meeting with no decision"
+  },
+  {
+   "id": "odunsi",
+   "name": "Odunsi Achebe",
+   "title": "Partner, Odunsi side",
+   "personalityId": "keeper",
+   "person": {
+    "height": "medium",
+    "size": "medium",
+    "skinColor": "#8d5524",
+    "top": "suit",
+    "clothingColor": "#3b3150",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": true,
+    "hairColor": "#4a4a4f",
+    "gender": "female",
+    "voice": "game-hello-soft-f"
+   },
+   "manner": "Precise and courteous, dry humor, likes things written down"
+  },
+  {
+   "id": "ren",
+   "name": "Ren Okabe",
+   "title": "Technical lead, Odunsi side",
+   "personalityId": "auditor",
+   "person": {
+    "height": "tall",
+    "size": "small",
+    "skinColor": "#f5d6c0",
+    "top": "long-shirt",
+    "clothingColor": "#6B7F99",
+    "bottom": "pants",
+    "bottomColor": "#3a3f4a",
+    "hair": true,
+    "hairColor": "#1b1b1f",
+    "gender": "neutral"
+   },
+   "manner": "Quiet and exact, checks sums aloud, fair to a fault"
+  },
+  {
+   "id": "sade",
+   "name": "Sade Umber",
+   "title": "Model maker, Odunsi side",
+   "personalityId": "expert",
+   "person": {
+    "height": "short",
+    "size": "small",
+    "skinColor": "#a9714b",
+    "top": "t-shirt",
+    "clothingColor": "#C8452F",
+    "bottom": "pants",
+    "bottomColor": "#35302b",
+    "hair": true,
+    "hairColor": "#1f1410",
+    "gender": "female",
+    "voice": "game-hello-flat-f"
+   },
+   "manner": "Exact about scale, glue on their sleeves, short sentences"
+  },
+  {
+   "id": "ambrose",
+   "name": "Ambrose Tull",
+   "title": "Office manager",
+   "personalityId": "diplomat",
+   "person": {
+    "height": "medium",
+    "size": "large",
+    "skinColor": "#f1c9a5",
+    "top": "long-shirt",
+    "clothingColor": "#8A6D9E",
+    "bottom": "pants",
+    "bottomColor": "#4a4a4f",
+    "hair": true,
+    "hairColor": "#b8b0a4",
+    "gender": "male",
+    "voice": "game-hello-cheery-m"
+   },
+   "manner": "Unhurried, has survived two mergers, keeps the peace with stationery"
+  },
+  {
+   "id": "kit",
+   "name": "Wynn Solberg",
+   "title": "Semi-retired architect",
+   "personalityId": "mentor",
+   "person": {
+    "height": "medium",
+    "size": "medium",
+    "skinColor": "#e0ac69",
+    "top": "long-shirt",
+    "clothingColor": "#A08458",
+    "bottom": "pants",
+    "bottomColor": "#5a5148",
+    "hair": true,
+    "hairColor": "#e6e2da",
+    "gender": "neutral"
+   },
+   "manner": "Slow, wry and generous; answers a question with a building they once knew"
+  }
+ ]
+}

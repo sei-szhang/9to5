@@ -1,8 +1,8 @@
 /* The welcome screen (SCR-1380). The picture stands on the bottom edge, and the background carries
    its wall and floor on to the edges of the screen. */
 .welcome {
-  --wall: #9c6a63;
-  --floor: #bc9367;
+  --wall: #d09c8e;
+  --floor: #dbbb8c;
   --accent: #ffd36b;
   /* Height of the picture: the full width, unless the people would then reach the title. */
   --title-room: 230px;
@@ -40,6 +40,8 @@
   justify-content: center;
   gap: var(--space-5);
   text-align: center;
+  /* Shades the lit wall behind the words, fading out before the people. */
+  background: linear-gradient(to bottom, rgb(62 26 22 / 52%) 45%, transparent);
 }
 .welcome h1 {
   font-weight: 800;
@@ -98,8 +100,8 @@
 }
 @media (prefers-color-scheme: dark) {
   .welcome {
-    --wall: #64443f;
-    --floor: #785e42;
+    --wall: #85645b;
+    --floor: #8c785a;
     --accent: #f0b94a;
   }
   .welcome__team {

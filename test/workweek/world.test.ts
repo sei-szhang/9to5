@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { formatWorldProblem, isSolved, loadPackage, type WorldLoad } from "../../src/workweek";
 
-const DIR = "content/test/full-world-test/";
+const DIR = "content/tutorial/full-world-test/";
 type Doc = Record<string, any>;
 
 function readJson(name: string): Doc | undefined {
@@ -254,10 +254,10 @@ describe("Work Week rejections", () => {
       /Duplicate scenario id/,
     ],
     [
-      "a start room without a start computer",
+      "a start room without a starting point",
       "cfg/scenarios.json",
       (d) => (d.scenarios[0].startRoom.spaceId = "f1-kitchen"),
-      /start room "f1-floor\/f1-kitchen" has no start computer/,
+      /start room "f1-floor\/f1-kitchen" has no starting point/,
     ],
     [
       "a setup that still lists files (version 2)",

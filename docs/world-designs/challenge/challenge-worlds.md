@@ -27,7 +27,9 @@ you do not, in one short sitting.
 - A path is a few quiz NPCs, a locked door, more quiz NPCs and a **master**, whose boss question
   comes last. Its **trophy** stands behind the master.
 - Every path is open from the start, in any order, and a run may play them all.
-- There is no start computer: the run starts in the middle of the first room.
+- Ordinary doors start closed and open as the player walks through, as in any world. Only the
+  locked door inside each path holds the player back.
+- There is no starting point: the run starts in the middle of the first room.
 
 ### Misses
 
@@ -100,9 +102,9 @@ The same shape works for any subject: history, science, geography, film, music, 
 is a new set of paths and a new question bank. Public figures may be asked about, within the
 rule under [Questions](#questions).
 
-It works for **minigames** too. Each quiz NPC gives a minigame, the master a hard one, and a miss
-is a game not solved or abandoned. The built-in levels are enough, so there are no questions to
-write or check, and speed can raise the score.
+It works for **minigames** too: [Minigames 1](minigames-1.md). Each NPC gives a minigame, the
+master a harder one, and a miss is a game not solved or abandoned. The built-in levels are enough, so
+there are no questions to write or check, and speed raises the score.
 
 ## What the game already has
 
@@ -122,5 +124,5 @@ One sitting is a world with one day (`days` in the `.world`). A scenario becomes
 its `challenge` field (`missCost`, `seconds`, `ppPerRight`, `paths`;
 [world format](../../spec/04-world-format.md)); the rules it switches on are in
 [gameplay](../../spec/05-gameplay.md). Another Challenge reuses all of it: a path is named by its last
-task and its trophy, and a layout without a start computer starts at the blueprint's start point.
+task and its trophy, and a layout without a starting point starts at the blueprint's start point.
 The world itself is configuration only ([how a world gets made](../README.md#how-a-world-gets-made)).

@@ -19,7 +19,7 @@ import {
 /** The character and the clock, as auto play moves them. */
 export interface AutoBody {
   /** What the planner knows about where things are. */
-  context(): Pick<PlanContext, "reachable" | "whereIs" | "distance">;
+  context(): Pick<PlanContext, "reachable" | "whereIs" | "distance" | "all">;
   /** Minutes since midnight. */
   minute(): number;
   /** Close enough to do the step. */

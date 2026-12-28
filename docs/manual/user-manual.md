@@ -17,18 +17,21 @@ Click or tap any picture to see it larger.
    choose **Play**.
 2. Press **Play** on a world, pick your character and scenario, then **Start as …**.
 3. Read the **Welcome** popup and press **Start**. The clock waits until you do.
-4. Click your computer. Open **Help!** for a short tour, then **Inbox** for your first tasks.
+4. Click your **starting point**, the thing in front of you: often a computer, and something else in
+   some worlds, with its own names for the apps. Open the help app (**Help!**) for a short tour, then
+   the mail app (**Inbox**) for your first tasks.
 5. Press **T** to see your tasks, do one, and watch your EP and PP grow.
 
 ## Choosing a world
 
 A **world** is an office with its people and work. A **scenario** is how the week plays there: your
-job, story and difficulty. A **character** is who you are. Any character goes with any scenario, and
-some suit a scenario better than others.
+job, story and difficulty, from Easy to Extreme. A **character** is who you are. Any character goes with any scenario, and
+some suit a scenario better than others. **About** tells you the story and who you are.
 
-- The buttons above the list show **Story** worlds, **Challenge** worlds (pure tests of
-  skill), **Test** worlds (one feature each) or your own (**User**).
-- **Days** says how long the week is. **Completion** is how much of the world's PP you have earned; **EP** is what you have banked.
+- The buttons above the list show **Story** worlds, **Challenge** worlds (pure tests of skill),
+  **Tutorial** worlds (one thing to learn each) or your own (**User**). Story worlds are listed
+  easiest first, each with an icon of the look it is drawn in.
+- **Days** says how long the week is. **Played** is the time you have spent in a world. **Completion** is how much of the world's PP you have earned; **EP** is what you have banked, in worlds with perks.
 - A scenario with a 🔒 opens once you have finished an earlier one without auto play.
 
 ![The start popup: characters in a row, scenarios at the left, details at the right](screenshots/start-popup.webp)
@@ -49,10 +52,10 @@ run is over. Finish a path and take its trophy to win.
 3. **Tracker**: today's objectives and your tasks. Click it for the task list.
 4. **Minimap**: click it for the full map. The camera buttons are above it.
 5. **Chat window**: what was said, what needs you and what happened.
-6. **Menu**: the map, tasks, calendar, directory, you, chat, settings and **Exit** (**X**).
+6. **Menu**: the map, tasks, calendar, directory, you, chat, settings and **Exit** (**X**, then **X** again to leave).
 7. **Clock**: the day and the time.
 
-Stand next to something you can use and a button above the clock names it. Every window closes with
+Stand next to something you can use and a button above the clock names it: press it or **F**. Every window closes with
 **×** or **Esc**, except while a timed question or minigame is running. A grayed button says why
 when you press it.
 
@@ -79,32 +82,37 @@ in is gray, with no name. Drag to move the map, and use the slider or pinch to z
 
 Watch the marks over people and things:
 
-![The office from above with an @ over your computer and an i over an unread picture](screenshots/marks.webp)
+![The office from above with an @ over the starting point and an i over an unread picture](screenshots/marks.webp)
 
-| Mark  | Meaning                      |
-| ----- | ---------------------------- |
-| **!** | Something new                |
-| **⚑** | A task of yours goes on here |
-| **i** | A picture you haven't read   |
-| **@** | Your computer                |
+| Mark  | Meaning                                                  |
+| ----- | -------------------------------------------------------- |
+| **!** | Something new                                            |
+| **⚑** | A task of yours goes on here                             |
+| **i** | A picture you haven't read                               |
+| **@** | Your starting point, unless a world marks it its own way |
 
 Read the pictures on the walls and listen to what people say. What you learn can unlock a better
-answer.
+answer. Keys, badges and other things you take stay in your **Inventory**.
 
 ## A day and a week
 
 <!-- help:objective -->
 
 The day runs from 9 to 5, about 6 real minutes at normal **Game speed**. The clock stops at your
-computer, in windows and in meetings.
+starting point, in talks, tasks, meetings and **Settings**; it runs on under the other **Menu**
+windows. The light follows it, from bright morning to dusk.
 
 - **Objectives:** some days set goals. Meet them by 5 PM or play the day again. **Bonus** goals are
-  extra.
+  extra: miss them freely, meet them for more EP. A goal marked **max** wants one social capital low
+  by 5 PM, so sometimes the answer that loses it is the one to pick.
 - **Minimum Reputation:** where a red tick shows on your Reputation bar, falling below it ends the
   day at once.
-- **Leave Work** on your computer ends the day early, on days that allow it.
+- **Leave Work** on your starting point ends the day early, on days that allow it. Some days end
+  by themselves once their goal is met. A notice tells you when the primary objectives are done.
+- **Results:** the day's points count up (press anything to skip), **New best** marks a record, and a
+  line hints at tomorrow.
 - **Endings:** some weeks end with a story of how you did. A better ending can multiply your EP and
-  PP.
+  PP. Someone may say goodbye first: the results follow after **Goodbye**.
 
 ## Tasks
 
@@ -112,12 +120,12 @@ computer, in windows and in meetings.
 
 Tasks come from your **Inbox**, from people and from meetings. Some ask you to talk to someone,
 fetch something, answer questions or play a minigame. Only quizzes and minigames can be abandoned.
-The mail button can teleport you to your computer, with a perk.
+The mail button can teleport you to your starting point, with a perk.
 
 - **Questions are timed.** Press **Start** when you are ready. If time runs out, an answer is
   picked for you.
 - The **hint** button (a lightbulb) removes wrong answers, helps with a minigame, improves your
-  odds or says what to do next. Then it recharges. If you have two, each has its own button.
+  odds or says what to do next. It is ready again 4 office hours later. If you have two, each has its own button.
 - **Auto play** (the robot in the task list) works toward the day's objectives until you take over.
   The run is then not recorded, and it finds no collectibles.
 - An **epic** is a chain of tasks: finish one to open the next.
@@ -152,11 +160,12 @@ choices. They may have a **work talk**, a task, a meeting invite or be waiting f
 
 ![Talking to a person](screenshots/npc.webp)
 
-- **Work talk:** pick one of three answers. The bar on each shows your chance to gain (**▲**) or
-  lose (**▼**) Reputation.
-- **Get to know:** press it and answer. Each answer shows its
-  chance of landing on each **social capital** color: **Skill**, **Vibe**, **Power** and **Rules**.
-  The color the slider stops on goes up. Think about who is asking.
+- **Work talk:** pick one of three answers. The bar under each shows how likely you gain (green,
+  **+**) or lose (red, **−**) Reputation. The slider stops on which one you get.
+- **Get to know:** press it and answer. Each answer shows its chance of landing on each **social
+  capital** color (**Skill**, **Vibe**, **Power** and **Rules**) and a green gain or red loss. The
+  color the slider stops on moves by that much. Think about who is asking; a hint turns the worst
+  loss into a gain.
 - **Types:** each person's colors show which capital they can move most. One color moves you a lot,
   two move you less each.
 - **Chat:** press **Enter** and type to whoever is in front of you. Replies need a language model.
@@ -176,36 +185,47 @@ choices. They may have a **work talk**, a task, a meeting invite or be waiting f
 <!-- help:points -->
 
 **Reputation** (0 to 100) is how others see your work. It and your social capital last for one run.
-Pass the week and your Reputation is added to your EP and PP.
+Pass the week and your Reputation is added to your EP and PP. Points you earn fly to their bars, a
+loss shakes, and people react.
 
-**Perks** change the rules in your favor, in worlds that offer them. In **Play**, press
-**Customize** to spend banked EP: **+** enables a perk, **−** gives the EP back. Equip one perk in
-each tier. A run uses what you equipped when it started.
+Short of a Reputation or social capital goal? Meet the day's other goals and people offer a
+**favor**: a short delivery that always pays. It takes longer than a talk and is only there while you
+are short.
+
+**Perks** change the rules in your favor, in worlds that offer them, and only those worlds pay EP.
+In **Play**, press **Customize** to spend banked EP: **+** enables a perk, **−** gives the EP back.
+A **!** on **Customize** means you can enable one while a tier is empty. A perk needs the earlier
+tiers of its row. Equip one perk in each tier. A run uses what you equipped
+when it started.
 
 ## Saving and settings
 
 Runs are **not saved**: leaving ends the run. In a run, **Settings → Saves** goes back to an earlier
 morning. Your EP, records, settings and worlds are kept.
 
-Open **Settings** from the main menu or press **G**. Set sound, display and game speed there. During
-a run, the **UI** tab sizes the buttons and windows, all at once or one screen area at a time.
+Open **Settings** from the main menu, or press **G** during a run. A run adds tabs for the look
+(**Style**, quality), game and text speed, phone buzzing (**Vibrate on rewards**, not on iPhone) and
+**UI**, which sizes the buttons and windows, all at
+once or one screen area at a time.
 
 A language model is optional, for chat and **AI Chat**. Enter your server and key under **LLM API**.
 The key goes only to that server, and is remembered only if you tick **Remember key on this
 device**, which saves it unencrypted.
 
+**About** has a **Credits** button for who made the game and its music.
+
 ## Troubleshooting
 
-| Problem                  | What to do                                            |
-| ------------------------ | ----------------------------------------------------- |
-| The game is slow         | Settings: graphics quality **Low**, **Low walls** on. |
-| It looks different       | Settings → Display → **Style** picks the look.        |
-| Text is too small or big | In a run, Settings → **UI**.                          |
-| There is no sound        | Click once in the page, then check Settings → Audio.  |
-| A door will not open     | Walk up to it: it says when or how it opens.          |
-| AI Chat says no LLM API  | Set it up in Settings and press **Test connection**.  |
-| My worlds are gone       | Connect your folder again, or use the same browser.   |
-| I found a bug            | **About** has the version, diagnostics and the log.   |
+| Problem                         | What to do                                                                                                  |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| The game is slow                | In a run, Settings → **Display**: quality **Medium** or **Low**, **Low walls** on. A notice may offer this. |
+| It looks different              | Each world has its look. In a run, Settings → Display → **Style**.                                          |
+| Text is too small or big        | In a run, Settings → **UI**.                                                                                |
+| There is no sound               | Click once in the page, then check Settings → Audio.                                                        |
+| A door will not open            | Walk up to it: it says when or how it opens.                                                                |
+| The AI chat app says no LLM API | Set it up in Settings and press **Test connection**.                                                        |
+| My worlds are gone              | Connect your folder again, or use the same browser.                                                         |
+| I found a bug                   | **About** has the version, diagnostics and the log.                                                         |
 
 ## Make your own world
 

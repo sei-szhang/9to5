@@ -38,7 +38,8 @@
             "enum": [
               "easy",
               "medium",
-              "hard"
+              "hard",
+              "extreme"
             ]
           },
           "givens": {

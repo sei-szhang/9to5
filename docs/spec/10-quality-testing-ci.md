@@ -41,7 +41,8 @@ commit is tested; the Pages preview is deployed only from the commit that is sti
 
 ## 4. Workflow and definition of done
 
-Short-lived branches, pull requests with CI green, squash merge, no direct pushes to `main`.
+Short-lived branches, pull requests with CI green, no direct pushes to `main`. The whole path from idea
+to verified is in [best practices](../engineering/software-engineering-best-practices.md#from-idea-to-verified).
 Deviations from this spec go to [decisions log](../history/decisions-log.md) (small) or [spec change requests](../history/spec-change-requests.md) (behavior,
 data formats, module boundaries) and are folded into the next spec version, whose changelog lists
 the commits. Done means: tests and coverage pass, lint and boundaries clean, no new runtime

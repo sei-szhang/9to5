@@ -1,12 +1,15 @@
+import { lowAxes } from "../objectives";
 import { type Unlocked } from "../access";
 import { type EpicDefinition, type SudokuPuzzle, type TaskDefinition } from "../types";
 import { deadlineMinute } from "../time";
+import { zeroScores } from "../social";
 import type { Rng } from "../../core";
 import { puzzlePool, triviaPool } from "../check/dialogue";
 import { pickEliminations } from "../help";
 import {
   GAME_SECONDS,
   capSeconds,
+  extremeSeconds,
   findLevel,
   gameScore,
   isMinigameType,
@@ -125,6 +128,15 @@ export abstract class RunTasks extends RunObjects {
     return fresh.length >= count ? fresh : pool;
   }
 
+  /** A Challenge's levels: without those this run has played, while any are left. */
+  private freshLevels(pool: readonly string[]): readonly string[] {
+    const played = new Set(
+      [...this.attempts.values()].map((x) => x.game?.level.id ?? x.sudoku?.puzzleId),
+    );
+    const fresh = pool.filter((id) => !played.has(id));
+    return fresh.length > 0 ? fresh : pool;
+  }
+
   protected pickTrivia(task: TaskDefinition, taskRng: Rng): TriviaState {
     const a = task.activity;
     let rng = taskRng;
@@ -164,11 +176,22 @@ export abstract class RunTasks extends RunObjects {
   ): { sudoku?: SudokuState; game?: GameState } {
     const a = task.activity;
     if (a.type !== "minigame") return {};
-    const pool = puzzlePool(this.files, task);
-    const id = a.selection.mode === "draw" ? sample(pool, 1, rng)[0] : pool[0];
+    let pool = puzzlePool(this.files, task);
+    let draw = rng;
+    if (this.challenge) {
+      // Like the quiz: a new level every time the run is tried again, none twice while there are more.
+      draw = this.rng(`challenge:${task.id}:${String(this.round)}`);
+      pool = this.freshLevels(pool);
+    }
+    const id = a.selection.mode === "draw" ? sample(pool, 1, draw)[0] : pool[0];
     const found = id === undefined ? undefined : findLevel(this.files, a.gameType, id);
     if (!found) return {};
-    const level = capSeconds(a.gameType, found, a.seconds);
+    const asked =
+      a.selection.mode === "draw" && a.selection.difficulty === "extreme"
+        ? a.selection.difficulty
+        : task.difficulty;
+    const cap = extremeSeconds(a.gameType, found, asked, a.seconds);
+    const level = capSeconds(a.gameType, found, cap);
     if (isMinigameType(a.gameType)) {
       const seed = this.rng(`game:${attemptId}`).int(0, 1_000_000);
       return {
@@ -212,7 +235,7 @@ export abstract class RunTasks extends RunObjects {
     }
     // Every submitted result earns the full EP; PP scales with quality (gameplay-design "Rewards").
     const reward = a.offer.task.reward;
-    this.earnings.push({
+    this.earn({
       day: this.today().day,
       ep: reward.ep,
       pp: this.challenge ? this.rightPp(a) : basePp(reward, score ?? quality),
@@ -221,6 +244,7 @@ export abstract class RunTasks extends RunObjects {
     // Doors and floors only open for a fully right result (SCR-330).
     const unlocked = quality === 1 ? this.access.unlock(reward.unlock ?? []) : undefined;
     const epic = this.completeEpic(a);
+    if (quality === 1) this.payStanding(a);
     this.changed();
     for (const fn of this.completedListeners) fn(a);
     this.announce(unlocked);
@@ -230,15 +254,37 @@ export abstract class RunTasks extends RunObjects {
     this.announce(epic.unlocked);
   }
 
+  /** The Reputation and social capital a fully right result adds (SCR-2250). */
+  private payStanding(a: TaskAttempt): void {
+    const { reputation, capital } = a.offer.task.reward;
+    if (reputation) this.changeReputation(reputation);
+    const npcId = a.offer.npcId;
+    const colors = capital && npcId !== undefined ? this.socialColors(npcId) : [];
+    if (!capital || npcId === undefined || colors.length === 0) return;
+    // Each color moves the way the scenario asks for it (SCR-2340).
+    const down = lowAxes(this.scenarioRules);
+    const scores = zeroScores();
+    for (const axis of colors) scores[axis] = down.has(axis) ? -capital : capital;
+    const { day } = this.today();
+    this.recordSocial({ npcId, day, minute: this.now, source: "task", scores });
+  }
+
   /** What the latest finish of an attempt paid, if it paid anything. */
   paidFor(attemptId: string): { readonly ep: number; readonly pp: number } | undefined {
     return this.earnings.findLast((e) => e.source === attemptId);
   }
 
-  /** A Challenge pays for each right answer, or a solved game. */
+  /** The most PP a try can pay, which its result screen shows beside what it paid (SCR-1963). */
+  maxPpFor(a: TaskAttempt): number {
+    if (a.offer.source === "object") return 0;
+    if (!this.challenge) return a.offer.task.reward.ppMax;
+    return this.challenge.ppPerRight * (a.trivia?.questions.length ?? 1);
+  }
+
+  /** A Challenge pays for each right answer, or a solved game by how quick it was. */
   private rightPp(a: TaskAttempt): number {
     const each = this.challenge?.ppPerRight ?? 0;
-    if (!a.trivia) return a.quality === 1 ? each : 0;
+    if (!a.trivia) return a.quality === 1 ? Math.round(each * (a.score ?? 1)) : 0;
     const { questions, answers } = a.trivia;
     return each * questions.filter((q) => answers[q.id] === q.correctChoiceId).length;
   }

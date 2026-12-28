@@ -37,7 +37,7 @@
     },
     {
       "id": "r-order-form",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "memo": "Please send two thousand brass buttons by Thirsday, any finish. No need to file the rims, we are in a great hury. Put them in a paper bag and charge the acount of Topple & Co.",
       "typos": [
         "Thirsday",
@@ -47,7 +47,7 @@
     },
     {
       "id": "r-new-box",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "memo": "Wobbert falls down and gets up. His button now sits under a stiched flap. If anything comes loose, send him hom to us and we will mend him for free. Pleaze keep this card.",
       "typos": [
         "stiched",
@@ -57,12 +57,42 @@
     },
     {
       "id": "r-bedtime-again",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "memo": "Wobbert lost a button in the snow and did not get up. A girl carryed him home, kept the button in her poket, and waited. In the morning he was mended, and he bowed, and fell, and got up agian.",
       "typos": [
         "carryed",
         "poket",
         "agian"
+      ]
+    },
+    {
+      "id": "s-invitations",
+      "difficulty": "easy",
+      "memo": "Please come to the terrace on Friday at three. It is a suprise for Winifred, so tell nobody. Bring a story, a hat and your apetite. Do not ring the frnot bell.",
+      "typos": [
+        "suprise",
+        "apetite",
+        "frnot"
+      ]
+    },
+    {
+      "id": "s-memory-page",
+      "difficulty": "easy",
+      "memo": "Page one. In 1962 Winifred made a pengiun at her kitchen table. It fell over. She picked it up and laughd, and she has been picking things up for us ever sinse.",
+      "typos": [
+        "pengiun",
+        "laughd",
+        "sinse"
+      ]
+    },
+    {
+      "id": "s-speech",
+      "difficulty": "easy",
+      "memo": "Freinds, colleagues, penguins. I have been asked to be breif, which is not my strenght. She built this place one wobble at a time.",
+      "typos": [
+        "Freinds",
+        "breif",
+        "strenght"
       ]
     }
   ]

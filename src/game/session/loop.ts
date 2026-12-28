@@ -1,3 +1,4 @@
+import { atStation, onStation } from "../computer";
 import { encounterAccess, landingKey } from "../access-map";
 import { CellFlag, type Vec2 } from "../../core";
 import { roomLine, type ConnectorZone } from "../../world";
@@ -49,6 +50,7 @@ export abstract class SessionLoop extends SessionMap {
         range: c.range,
       });
     }
+    this.lightHour();
     this.renderer.update({
       entities: snaps.current.map((c) => {
         const p = snaps.previous.find((x) => x.id === c.id) ?? c;
@@ -68,13 +70,22 @@ export abstract class SessionLoop extends SessionMap {
     this.maybeHud(now, near, night);
   }
 
-  /** True when `p` (plan meters, current floor) is within `radius` of the computer station. */
-  protected nearStation(p: Vec2, radius: number): boolean {
+  /** The world is lit for the time on the clock (SCR-2290). */
+  private lightHour(): void {
+    const still = this.options.daylight === false;
+    this.renderer.setTimeOfDay(still ? undefined : this.clock()?.minute);
+  }
+
+  /** True when the player at `p` (current floor) can use the computer station. */
+  protected atStation(p: Vec2): boolean {
     const s = this.station;
-    return (
-      s?.floorId === this.sim.model.floorId &&
-      Math.hypot(p[0] - s.position[0], p[1] - s.position[1]) <= radius
-    );
+    return s?.floorId === this.sim.model.floorId && atStation(s, p);
+  }
+
+  /** True when a click at `p` (current floor) is on the station. */
+  protected onStation(p: Vec2): boolean {
+    const s = this.station;
+    return s?.floorId === this.sim.model.floorId && onStation(s, p);
   }
 
   private frameDt(now: number): number {

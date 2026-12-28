@@ -1,3 +1,4 @@
+import { lowAxes, standingTargets } from "../objectives";
 import { type ScenarioRules } from "../objectives";
 import { WEEKDAY_KEYS } from "../../core";
 import { type NpcPlacement, type WorldFiles } from "../types";
@@ -10,7 +11,8 @@ import {
   askSocialQuestion,
   boundScores,
   dampenHalo,
-  hintedOdds,
+  drawStakes,
+  hintedStakes,
   nextLead,
   rollSocial,
   socialOdds,
@@ -26,8 +28,11 @@ import { SOCIAL_MARKS, markPassed, strongest } from "../thoughts";
 import { RunState } from "./state";
 
 /** The scores with every loss turned into 0. */
-const withoutLosses = (s: SocialScores): SocialScores =>
-  Object.fromEntries(SOCIAL_AXES.map((a) => [a, Math.max(0, s[a])])) as SocialScores;
+const onlyHelpful = (s: SocialScores, low: ReadonlySet<SocialAxis>): SocialScores => {
+  const out = zeroScores();
+  for (const a of SOCIAL_AXES) out[a] = low.has(a) ? Math.min(0, s[a]) : Math.max(0, s[a]);
+  return out;
+};
 
 /** Social capital. */
 export abstract class RunSocial extends RunState {
@@ -96,6 +101,17 @@ export abstract class RunSocial extends RunState {
     return colorsOf(this.socialOf(npcId).type);
   }
 
+  /**
+   * Whether a loss is what helps with this NPC: one of their colors has a low goal and none has
+   * a high one (SCR-2340).
+   */
+  leansLow(npcId: string): boolean {
+    const colors = this.socialColors(npcId);
+    const low = lowAxes(this.scenarioRules);
+    const high = standingTargets(this.scenarioRules, 0).social;
+    return colors.some((a) => low.has(a)) && !colors.some((a) => !low.has(a) && a in high);
+  }
+
   /** Per axis, how far an AI chat with the NPC may move it (SCR-873). */
   socialSpan(npcId: string): Record<SocialAxis, SocialRange> {
     return chatSpan(this.socialOf(npcId).type);
@@ -111,6 +127,19 @@ export abstract class RunSocial extends RunState {
     return this.socialHints.has(this.socialKey(npcId));
   }
 
+  /**
+   * What each answer of the question asked now gains or loses on the color it lands on
+   * (SCR-1940), after a hint; with Social Butterfly a loss is 0.
+   */
+  socialAnswerStakes(npcId: string): readonly number[] | undefined {
+    if (!this.socialQuestion(npcId)) return undefined;
+    const drawn = drawStakes(this.rng(`socialstake:${this.socialKey(npcId)}`));
+    const stakes = this.socialHinted(npcId) ? hintedStakes(drawn, this.leansLow(npcId)) : drawn;
+    if (!this.hasPerk("projecting-voice")) return stakes;
+    const down = this.leansLow(npcId);
+    return stakes.map((n) => (down ? Math.min(0, n) : Math.max(0, n)));
+  }
+
   /** Each answer's chance of landing on each color, for the question asked now (SCR-1830). */
   socialAnswerOdds(npcId: string): readonly SocialOdds[] | undefined {
     const asked = this.socialQuestion(npcId);
@@ -119,8 +148,7 @@ export abstract class RunSocial extends RunState {
     const key = this.socialKey(npcId);
     return asked.landsAs.map((result, i) => {
       const jitter = this.rng(`socialodds:${key}:${String(i)}`).int(-ODDS_JITTER, ODDS_JITTER);
-      const odds = socialOdds(colors, result, jitter);
-      return this.socialHinted(npcId) ? hintedOdds(odds, colors) : odds;
+      return socialOdds(colors, result, jitter);
     });
   }
 
@@ -139,10 +167,10 @@ export abstract class RunSocial extends RunState {
       .map((a) => a.text ?? "");
   }
 
-  private recordSocial(given: SocialAward): SocialAward {
-    // Social Butterfly: social capital never drops (SCR-1750).
+  protected recordSocial(given: SocialAward): SocialAward {
+    // Social Butterfly: social capital never moves the wrong way (SCR-1750, SCR-2340).
     const award = this.hasPerk("projecting-voice")
-      ? { ...given, scores: withoutLosses(given.scores) }
+      ? { ...given, scores: onlyHelpful(given.scores, lowAxes(this.scenarioRules)) }
       : given;
     const before = this.social;
     this.social = addScores(this.social, award.scores);
@@ -168,15 +196,17 @@ export abstract class RunSocial extends RunState {
     const asked = this.socialQuestion(npcId);
     const answer = asked?.question.answers[answerIndex];
     const odds = this.socialAnswerOdds(npcId)?.[answerIndex];
-    if (!asked || !answer || !odds) return undefined;
+    const stake = this.socialAnswerStakes(npcId)?.[answerIndex];
+    if (!asked || !answer || !odds || stake === undefined) return undefined;
     const { day } = this.today();
     return {
       npcId,
       day,
       minute: this.now,
       source: "test",
-      ...rollSocial(odds, this.rng(`social:${this.socialKey(npcId)}`)),
+      ...rollSocial(odds, stake, this.rng(`social:${this.socialKey(npcId)}`)),
       odds,
+      stake,
       question: { id: asked.question.id, answerId: answer.id },
     };
   }

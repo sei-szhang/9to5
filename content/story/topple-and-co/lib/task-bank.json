@@ -6,7 +6,7 @@
   "epics": [
     {
       "id": "find-your-feet",
-      "name": "Find your feet",
+      "name": "Find Your Feet",
       "description": "Your first day, from the house rules to the launch mail. Finishing it opens the workshop.",
       "reward": {
         "ep": 2,
@@ -18,7 +18,7 @@
     },
     {
       "id": "where-toys-come-from",
-      "name": "Where toys come from",
+      "name": "Where Toys Come From",
       "description": "Keys and cables for Otto. Finishing it opens floor 2.",
       "reward": {
         "ep": 2,
@@ -30,7 +30,7 @@
     },
     {
       "id": "big-ideas",
-      "name": "Big ideas",
+      "name": "Big Ideas",
       "description": "Meet floor 2 and bring the sample along. Finishing it opens the playroom.",
       "reward": {
         "ep": 3,
@@ -42,7 +42,7 @@
     },
     {
       "id": "the-wobble",
-      "name": "The wobble",
+      "name": "The Wobble",
       "description": "Find out why Wobbert stays down. Finishing it opens floor 3.",
       "reward": {
         "ep": 3,
@@ -54,7 +54,7 @@
     },
     {
       "id": "make-it",
-      "name": "Make it, with Otto",
+      "name": "Make It, with Otto",
       "description": "Wings, buttons and a pocket. Finishing it opens the terrace.",
       "reward": {
         "ep": 5,
@@ -66,7 +66,7 @@
     },
     {
       "id": "dream-it",
-      "name": "Dream it, with Ines",
+      "name": "Dream It, with Ines",
       "description": "A story, four colors and the right orange. Finishing it opens the terrace.",
       "reward": {
         "ep": 5,
@@ -78,7 +78,7 @@
     },
     {
       "id": "sell-it",
-      "name": "Sell it, with Marcus",
+      "name": "Sell It, with Marcus",
       "description": "Fan mail, a price and four buyers. Finishing it opens the terrace.",
       "reward": {
         "ep": 5,
@@ -90,7 +90,7 @@
     },
     {
       "id": "r-return",
-      "name": "Return to sender",
+      "name": "Return to Sender",
       "description": "The letter, the mail, the button and a cup of tea.",
       "reward": {
         "ep": 2,
@@ -99,7 +99,7 @@
     },
     {
       "id": "r-stitch",
-      "name": "Whose stitch?",
+      "name": "Whose Stitch?",
       "description": "Tests, numbers, photos and what they show.",
       "reward": {
         "ep": 3,
@@ -108,7 +108,7 @@
     },
     {
       "id": "r-mending",
-      "name": "Everyone with a file",
+      "name": "Everyone with a File",
       "description": "Labels, the van and the flap.",
       "reward": {
         "ep": 3,
@@ -117,7 +117,7 @@
     },
     {
       "id": "r-mend-it",
-      "name": "Mend it, with Otto",
+      "name": "Mend It, with Otto",
       "description": "Stitches, the old pattern and the filing. Finishing it opens the terrace.",
       "reward": {
         "ep": 5,
@@ -129,7 +129,7 @@
     },
     {
       "id": "r-redraw-it",
-      "name": "Redraw it, with Ines",
+      "name": "Redraw It, with Ines",
       "description": "A story, a box and a lid. Finishing it opens the terrace.",
       "reward": {
         "ep": 5,
@@ -141,7 +141,7 @@
     },
     {
       "id": "r-win-back",
-      "name": "Win them back, with Marcus",
+      "name": "Win Them Back, with Marcus",
       "description": "Letters, refunds and faces. Finishing it opens the terrace.",
       "reward": {
         "ep": 5,
@@ -150,12 +150,66 @@
           "f3-door-terrace"
         ]
       }
+    },
+    {
+      "id": "s-memory-book",
+      "name": "The Memory Book",
+      "description": "Sixty years on paper, with Dot. Finishing it adds a line to the send-off.",
+      "reward": {
+        "ep": 3,
+        "pp": 3
+      }
+    },
+    {
+      "id": "s-big-cake",
+      "name": "The Big Cake",
+      "description": "Tins, tea and a taste, with Bea. Finishing it adds a line to the send-off.",
+      "reward": {
+        "ep": 3,
+        "pp": 3
+      }
+    },
+    {
+      "id": "s-toy-parade",
+      "name": "The Toy Parade",
+      "description": "Penguins that walk in a row, with Otto. Finishing it adds a line to the send-off.",
+      "reward": {
+        "ep": 3,
+        "pp": 3
+      }
+    },
+    {
+      "id": "s-old-friends",
+      "name": "Old Friends",
+      "description": "People she has not seen in years, with Rosa. Finishing it adds a line to the send-off.",
+      "reward": {
+        "ep": 3,
+        "pp": 3
+      }
+    },
+    {
+      "id": "s-secret-signals",
+      "name": "Secret Signals",
+      "description": "A code word, a lookout and a bell, with Nell. Finishing it adds a line to the send-off.",
+      "reward": {
+        "ep": 3,
+        "pp": 3
+      }
+    },
+    {
+      "id": "s-the-speech",
+      "name": "The Speech",
+      "description": "Short, true and on time, with Marcus. Finishing it adds a line to the send-off.",
+      "reward": {
+        "ep": 3,
+        "pp": 3
+      }
     }
   ],
   "tasks": [
     {
       "id": "house-rules",
-      "title": "House rules",
+      "title": "House Rules",
       "description": "Two questions about our welcome mail. Reading it again is allowed.",
       "difficulty": "easy",
       "activity": {
@@ -177,7 +231,7 @@
     },
     {
       "id": "hello-nell",
-      "title": "Say hello to Nell",
+      "title": "Say Hello to Nell",
       "description": "Nell sits at the red desk in the lobby. Walk there, click Nell and say hello.",
       "difficulty": "easy",
       "activity": {
@@ -193,7 +247,7 @@
     },
     {
       "id": "morning-post",
-      "title": "The morning post",
+      "title": "The Morning Post",
       "description": "Pick up the parcel from the shelf in the mail room and take it to Bea in the kitchen.",
       "difficulty": "easy",
       "activity": {
@@ -214,7 +268,7 @@
     },
     {
       "id": "launch-mail",
-      "title": "Sort the launch mail",
+      "title": "Sort the Launch Mail",
       "description": "The launch mail is piling up. Decide which messages are urgent and which can wait.",
       "difficulty": "easy",
       "activity": {
@@ -236,7 +290,7 @@
     },
     {
       "id": "tea-run",
-      "title": "Tea run",
+      "title": "Tea Run",
       "description": "Carry a full cup down the corridor for Bea. Mind the crates.",
       "difficulty": "easy",
       "activity": {
@@ -256,7 +310,7 @@
     },
     {
       "id": "name-that-tool",
-      "title": "Name that tool",
+      "title": "Name That Tool",
       "description": "Two questions from Otto about what Wobbert is made of. The poster on the wall may help.",
       "difficulty": "easy",
       "activity": {
@@ -295,7 +349,7 @@
     },
     {
       "id": "test-bench",
-      "title": "Rewire the test bench",
+      "title": "Rewire the Test Bench",
       "description": "The cables came loose at Otto’s bench. The stockroom lock hangs on the same wire, so fixing it opens that door too.",
       "difficulty": "easy",
       "activity": {
@@ -320,7 +374,7 @@
     },
     {
       "id": "sample-quiz",
-      "title": "What did we see?",
+      "title": "What Did We See?",
       "description": "Two questions about the box and the penguin.",
       "difficulty": "easy",
       "activity": {
@@ -341,7 +395,7 @@
     },
     {
       "id": "whos-who",
-      "title": "Who’s who upstairs",
+      "title": "Who’s Who Upstairs",
       "description": "Floor 2 is open today. Match the faces before you meet them.",
       "difficulty": "easy",
       "activity": {
@@ -363,7 +417,7 @@
     },
     {
       "id": "sample-upstairs",
-      "title": "Carry the sample upstairs",
+      "title": "Carry the Sample Upstairs",
       "description": "Take the Wobbert sample from the workshop to Ines in the studio on floor 2. He is wrapped in a tea towel.",
       "difficulty": "easy",
       "activity": {
@@ -381,7 +435,7 @@
     },
     {
       "id": "old-leaflet",
-      "title": "The leaflet from 1962",
+      "title": "The Leaflet from 1962",
       "description": "Ines wants to print the old leaflet again. Find the three typos, and read what it says.",
       "difficulty": "easy",
       "activity": {
@@ -402,7 +456,7 @@
     },
     {
       "id": "placemat",
-      "title": "Placemat puzzle",
+      "title": "Placemat Puzzle",
       "description": "Bea prints puzzles on the placemats. Fill in the numbers so that each row, column and box has 1 to 4.",
       "difficulty": "easy",
       "activity": {
@@ -422,7 +476,7 @@
     },
     {
       "id": "paint-mix",
-      "title": "Mix the apricot",
+      "title": "Mix the Apricot",
       "description": "Ines needs the right two pots. Pick the two numbers that add up to the target.",
       "difficulty": "easy",
       "activity": {
@@ -442,7 +496,7 @@
     },
     {
       "id": "applause",
-      "title": "Applause on cue",
+      "title": "Applause on Cue",
       "description": "Marcus practices his speech. Press on the beat, and he will pause for applause.",
       "difficulty": "easy",
       "activity": {
@@ -462,7 +516,7 @@
     },
     {
       "id": "copier-jam",
-      "title": "Unjam the copier",
+      "title": "Unjam the Copier",
       "description": "Hana’s test forms are stuck in the big copier in the print room on floor 2. Slide the sheets back in order.",
       "difficulty": "easy",
       "activity": {
@@ -484,7 +538,7 @@
     },
     {
       "id": "count-wobbles",
-      "title": "Count the wobbles",
+      "title": "Count the Wobbles",
       "description": "Hana weighed Wobbert piece by piece. Find the two numbers that add up in each round, and see where he is too light.",
       "difficulty": "easy",
       "activity": {
@@ -508,7 +562,7 @@
     },
     {
       "id": "first-wobbert",
-      "title": "The first Wobbert",
+      "title": "The First Wobbert",
       "description": "Winifred would like “the old fellow in the glass case” from the museum, on this floor. Have a look at his boots on the way.",
       "difficulty": "easy",
       "activity": {
@@ -525,7 +579,7 @@
     },
     {
       "id": "decision-quiz",
-      "title": "What do we know?",
+      "title": "What Do We Know?",
       "description": "Two questions on what you found out today.",
       "difficulty": "medium",
       "activity": {
@@ -546,7 +600,7 @@
     },
     {
       "id": "surprise-card",
-      "title": "The surprise card",
+      "title": "The Surprise Card",
       "description": "Dot printed a secret thank-you card for Winifred. Take it from the cabinet in the print room to Bea, who will hide it in the cake box.",
       "difficulty": "easy",
       "activity": {
@@ -563,7 +617,7 @@
     },
     {
       "id": "two-minutes-ahead",
-      "title": "Two minutes ahead",
+      "title": "Two Minutes Ahead",
       "description": "Sol has left the delivery slip on the shelf in the loading bay, again. Take it to Felix in accounts, before the van notices.",
       "difficulty": "easy",
       "activity": {
@@ -580,7 +634,7 @@
     },
     {
       "id": "good-pen",
-      "title": "The good pen",
+      "title": "The Good Pen",
       "description": "Felix’s good pen has gone missing. It was last seen near the cabinet in the restroom. Do not ask. Bring it back to accounts.",
       "difficulty": "easy",
       "activity": {
@@ -597,7 +651,7 @@
     },
     {
       "id": "draw-a-dragon",
-      "title": "How to draw a dragon",
+      "title": "How to Draw a Dragon",
       "description": "A child has asked Rosa for a dragon. There is a book about them in the reading nook, at the back of floor 2. Bring it to customer care.",
       "difficulty": "easy",
       "activity": {
@@ -614,7 +668,7 @@
     },
     {
       "id": "the-first-box",
-      "title": "The first box",
+      "title": "The First Box",
       "description": "The first finished box is waiting in the packaging lab. Marcus wants to hold it, and possibly to hug it. Bring it to the sales office.",
       "difficulty": "easy",
       "activity": {
@@ -631,7 +685,7 @@
     },
     {
       "id": "borrow-a-bear",
-      "title": "Borrow a bear",
+      "title": "Borrow a Bear",
       "description": "Ines wants to see how they stitched feet in 1965. Borrow the old bear from the toy library on floor 3 and take it to the studio.",
       "difficulty": "easy",
       "activity": {
@@ -648,7 +702,7 @@
     },
     {
       "id": "the-old-ledger",
-      "title": "The ledger from 1962",
+      "title": "The Ledger from 1962",
       "description": "Felix has every ledger but the first. It should be in the archive on floor 3, under L, or under 1, or under the plant. Bring it to accounts.",
       "difficulty": "easy",
       "activity": {
@@ -665,7 +719,7 @@
     },
     {
       "id": "party-cake",
-      "title": "Cake with a view",
+      "title": "Cake with a View",
       "description": "The party cake is in the sitting room on floor 3. The terrace opens at three. Carry it over, and walk like a waiter, not like a penguin.",
       "difficulty": "easy",
       "activity": {
@@ -682,7 +736,7 @@
     },
     {
       "id": "launch-day-plan",
-      "title": "Fit the day together",
+      "title": "Fit the Day Together",
       "description": "Cake, sound check, stage and balloons. Fit all four into the morning.",
       "difficulty": "easy",
       "activity": {
@@ -703,7 +757,7 @@
     },
     {
       "id": "star-of-the-show",
-      "title": "The star of the show",
+      "title": "The Star of the Show",
       "description": "Carry Wobbert from the workshop up to the showroom on floor 3, past everything you opened this week.",
       "difficulty": "easy",
       "activity": {
@@ -720,7 +774,7 @@
     },
     {
       "id": "cut-the-ribbon",
-      "title": "Cut the ribbon",
+      "title": "Cut the Ribbon",
       "description": "Press when the scissors are in the green.",
       "difficulty": "easy",
       "activity": {
@@ -740,7 +794,7 @@
     },
     {
       "id": "childrens-questions",
-      "title": "The children’s questions",
+      "title": "The Children’s Questions",
       "description": "Three children in the front row have their hands up.",
       "difficulty": "medium",
       "activity": {
@@ -762,7 +816,7 @@
     },
     {
       "id": "times-tue",
-      "title": "The Topple Times: Tuesday quiz",
+      "title": "The Topple Times: Tuesday Quiz",
       "description": "Three questions about Monday.",
       "difficulty": "easy",
       "activity": {
@@ -782,7 +836,7 @@
     },
     {
       "id": "times-wed",
-      "title": "The Topple Times: Wednesday quiz",
+      "title": "The Topple Times: Wednesday Quiz",
       "description": "Three questions about Tuesday.",
       "difficulty": "easy",
       "activity": {
@@ -802,7 +856,7 @@
     },
     {
       "id": "times-thu",
-      "title": "The Topple Times: Thursday quiz",
+      "title": "The Topple Times: Thursday Quiz",
       "description": "Three questions about Monday to Wednesday.",
       "difficulty": "medium",
       "activity": {
@@ -822,7 +876,7 @@
     },
     {
       "id": "times-fri",
-      "title": "The Topple Times: Friday quiz",
+      "title": "The Topple Times: Friday Quiz",
       "description": "Three questions about the whole week. The hard one.",
       "difficulty": "hard",
       "activity": {
@@ -842,7 +896,7 @@
     },
     {
       "id": "make-1",
-      "title": "Pin the wings",
+      "title": "Pin the Wings",
       "description": "Otto has two hundred wings to pin. Press when the pin is in the green.",
       "difficulty": "easy",
       "activity": {
@@ -863,7 +917,7 @@
     },
     {
       "id": "make-2",
-      "title": "Find the brass buttons",
+      "title": "Find the Brass Buttons",
       "description": "Otto is sure there is a crate of old brass buttons in the stockroom. Bring them to the workshop.",
       "difficulty": "easy",
       "activity": {
@@ -887,7 +941,7 @@
     },
     {
       "id": "make-3",
-      "title": "Stitch the pocket",
+      "title": "Stitch the Pocket",
       "description": "One small pocket inside the boot, just big enough for a button. Sew it at Otto’s bench.",
       "difficulty": "medium",
       "activity": {
@@ -912,7 +966,7 @@
     },
     {
       "id": "make-4",
-      "title": "The wind-up salute",
+      "title": "The Wind-Up Salute",
       "description": "Twelve Wobberts, one key each. Wind them on the beat so that they all salute together.",
       "difficulty": "easy",
       "activity": {
@@ -935,7 +989,7 @@
     },
     {
       "id": "dream-1",
-      "title": "Proofread the bedtime story",
+      "title": "Proofread the Bedtime Story",
       "description": "Every Wobbert comes with a bedtime story. Find the three typos before the printer does.",
       "difficulty": "easy",
       "activity": {
@@ -957,7 +1011,7 @@
     },
     {
       "id": "dream-2",
-      "title": "Color the penguins",
+      "title": "Color the Penguins",
       "description": "Four colors, no two alike in a row, a column or a box. Do it at the big table in the studio.",
       "difficulty": "medium",
       "activity": {
@@ -985,7 +1039,7 @@
     },
     {
       "id": "dream-3",
-      "title": "The old paint swatch",
+      "title": "The Old Paint Swatch",
       "description": "The first Wobbert’s true orange is on a shelf in the museum on floor 3. Bring the swatch to Ines in the studio.",
       "difficulty": "easy",
       "activity": {
@@ -1006,7 +1060,7 @@
     },
     {
       "id": "dream-4",
-      "title": "The last penguin to paint",
+      "title": "The Last Penguin to Paint",
       "description": "One penguin is still white. Give it the last colors.",
       "difficulty": "easy",
       "activity": {
@@ -1029,7 +1083,7 @@
     },
     {
       "id": "sell-1",
-      "title": "Answer the fan mail",
+      "title": "Answer the Fan Mail",
       "description": "The children are writing already. Decide who needs an answer today.",
       "difficulty": "easy",
       "activity": {
@@ -1051,7 +1105,7 @@
     },
     {
       "id": "sell-2",
-      "title": "Price the penguin",
+      "title": "Price the Penguin",
       "description": "Marcus wants a price that feels like a hug. Find the two numbers that add up.",
       "difficulty": "easy",
       "activity": {
@@ -1078,7 +1132,7 @@
     },
     {
       "id": "sell-3",
-      "title": "Know the buyers",
+      "title": "Know the Buyers",
       "description": "Four toy shop owners are coming on Friday. Learn their faces at Marcus’s desk in the sales office.",
       "difficulty": "medium",
       "activity": {
@@ -1104,7 +1158,7 @@
     },
     {
       "id": "sell-4",
-      "title": "The front-page quote",
+      "title": "The Front-Page Quote",
       "description": "The newspaper wants a line from you. Take out the three typos before it prints.",
       "difficulty": "easy",
       "activity": {
@@ -1128,7 +1182,7 @@
     },
     {
       "id": "r-read-letter",
-      "title": "Ada’s letter",
+      "title": "Ada’s Letter",
       "description": "Rosa has a letter in crayon. Go to customer care on floor 2 and read it with her.",
       "difficulty": "easy",
       "activity": {
@@ -1144,9 +1198,9 @@
     },
     {
       "id": "r-returns-mail",
-      "title": "The returns mail",
+      "title": "The Returns Mail",
       "description": "Three hundred messages since breakfast. Decide which cannot wait.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "minigame",
         "gameType": "inbox-sort",
@@ -1166,7 +1220,7 @@
     },
     {
       "id": "r-adas-button",
-      "title": "Ada’s button",
+      "title": "Ada’s Button",
       "description": "Rosa left the button in an envelope on the shelf in the reading nook, next to the dragon. Take it to Otto.",
       "difficulty": "easy",
       "activity": {
@@ -1189,14 +1243,14 @@
       "id": "r-otto-tea",
       "title": "Tea for Otto",
       "description": "Otto has not left his bench. Carry him a full cup, and mind the returns.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "minigame",
         "gameType": "coffee-run",
         "selection": {
           "mode": "draw",
           "count": 1,
-          "difficulty": "medium"
+          "difficulty": "easy"
         }
       },
       "reward": {
@@ -1208,16 +1262,16 @@
     },
     {
       "id": "r-pull-tester",
-      "title": "Wire up the pull tester",
+      "title": "Wire Up the Pull Tester",
       "description": "Hana has borrowed Otto’s bench for a machine that tugs buttons. It needs its cables.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "minigame",
         "gameType": "cable-connect",
         "selection": {
           "mode": "draw",
           "count": 1,
-          "difficulty": "medium"
+          "difficulty": "easy"
         },
         "placeKey": "ottos-bench"
       },
@@ -1233,16 +1287,16 @@
     },
     {
       "id": "r-pull-results",
-      "title": "Add up the pulls",
+      "title": "Add Up the Pulls",
       "description": "Hana’s numbers, round by round. Find the two that make each total.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "minigame",
         "gameType": "spreadsheet-sum",
         "selection": {
           "mode": "draw",
           "count": 1,
-          "difficulty": "medium"
+          "difficulty": "easy"
         }
       },
       "reward": {
@@ -1260,16 +1314,16 @@
     },
     {
       "id": "r-dots-photos",
-      "title": "The night of the sewing",
+      "title": "The Night of the Sewing",
       "description": "Dot photographed everyone who sewed. Match the faces, and see who held which bag.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "minigame",
         "gameType": "meeting-memory",
         "selection": {
           "mode": "draw",
           "count": 1,
-          "difficulty": "medium"
+          "difficulty": "easy"
         }
       },
       "reward": {
@@ -1281,9 +1335,9 @@
     },
     {
       "id": "r-whose-stitch",
-      "title": "Whose stitch?",
+      "title": "Whose Stitch?",
       "description": "Two questions on what the tests and photos show.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -1303,16 +1357,16 @@
     },
     {
       "id": "r-ledger-index",
-      "title": "The ledger’s index",
+      "title": "The Ledger’s Index",
       "description": "The 1962 ledger has lost its index cards. Put them back in order in the archive.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "minigame",
         "gameType": "sudoku-4x4",
         "selection": {
           "mode": "draw",
           "count": 1,
-          "difficulty": "medium"
+          "difficulty": "easy"
         },
         "placeKey": "ledger-shelf"
       },
@@ -1324,9 +1378,9 @@
     },
     {
       "id": "r-order-form",
-      "title": "The order form",
+      "title": "The Order Form",
       "description": "Marcus kept a copy of the rushed order. Find the three typos, and read what it asked for.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "activity": {
         "type": "minigame",
         "gameType": "spot-the-typo",
@@ -1345,9 +1399,9 @@
     },
     {
       "id": "r-recall-quiz",
-      "title": "What cut the thread?",
+      "title": "What Cut the Thread?",
       "description": "Two questions before anyone votes.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -1366,16 +1420,16 @@
     },
     {
       "id": "r-return-labels",
-      "title": "Unjam the return labels",
+      "title": "Unjam the Return Labels",
       "description": "Two thousand labels, one copier. Slide the sheets back in order.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "minigame",
         "gameType": "copier-jam",
         "selection": {
           "mode": "draw",
           "count": 1,
-          "difficulty": "medium"
+          "difficulty": "easy"
         },
         "placeKey": "print-copier"
       },
@@ -1388,16 +1442,16 @@
     },
     {
       "id": "r-van-route",
-      "title": "The van route",
+      "title": "The Van Route",
       "description": "Sol needs every stop to fit the day, home and back.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "activity": {
         "type": "minigame",
         "gameType": "calendar-tetris",
         "selection": {
           "mode": "draw",
           "count": 1,
-          "difficulty": "hard"
+          "difficulty": "easy"
         }
       },
       "reward": {
@@ -1409,16 +1463,16 @@
     },
     {
       "id": "r-sew-flap",
-      "title": "Sew the flap",
+      "title": "Sew the Flap",
       "description": "Ines’s flap, Otto’s bench, one steady hand. Press when the needle is in the green.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "activity": {
         "type": "minigame",
         "gameType": "stapler-timing",
         "selection": {
           "mode": "draw",
           "count": 1,
-          "difficulty": "hard"
+          "difficulty": "easy"
         },
         "placeKey": "ottos-bench"
       },
@@ -1431,9 +1485,9 @@
     },
     {
       "id": "r-new-box",
-      "title": "The card in the new box",
+      "title": "The Card in the New Box",
       "description": "Every box will carry a card. Take out the three typos.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "minigame",
         "gameType": "spot-the-typo",
@@ -1452,16 +1506,16 @@
     },
     {
       "id": "r-party-plan",
-      "title": "Fit the mending party in",
+      "title": "Fit the Mending Party In",
       "description": "Tables, needles, cake and children. Fit them all into the morning.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "minigame",
         "gameType": "calendar-tetris",
         "selection": {
           "mode": "draw",
           "count": 1,
-          "difficulty": "medium"
+          "difficulty": "easy"
         }
       },
       "reward": {
@@ -1472,7 +1526,7 @@
     },
     {
       "id": "r-carry-ada",
-      "title": "Ada’s penguin",
+      "title": "Ada’s Penguin",
       "description": "Take the mended penguin from the workshop up to the showroom. Ada is waiting in the front row.",
       "difficulty": "easy",
       "activity": {
@@ -1489,16 +1543,16 @@
     },
     {
       "id": "r-mend-on-stage",
-      "title": "Mend him on stage",
+      "title": "Mend Him on Stage",
       "description": "Everybody is watching. Press when the needle is in the green.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "activity": {
         "type": "minigame",
         "gameType": "stapler-timing",
         "selection": {
           "mode": "draw",
           "count": 1,
-          "difficulty": "hard"
+          "difficulty": "easy"
         }
       },
       "reward": {
@@ -1509,9 +1563,9 @@
     },
     {
       "id": "r-kids-questions",
-      "title": "The children’s questions, again",
+      "title": "The Children’s Questions, Again",
       "description": "Three of them have their hands up, and this time they know a lot.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -1531,16 +1585,16 @@
     },
     {
       "id": "r-who-called",
-      "title": "Who telephoned?",
+      "title": "Who Telephoned?",
       "description": "Nell took the calls. Match the faces to the messages.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "minigame",
         "gameType": "meeting-memory",
         "selection": {
           "mode": "draw",
           "count": 1,
-          "difficulty": "medium"
+          "difficulty": "easy"
         }
       },
       "reward": {
@@ -1551,16 +1605,16 @@
     },
     {
       "id": "r-tin-puzzle",
-      "title": "The sorry tins",
+      "title": "The Sorry Tins",
       "description": "Bea packs a tin for every visitor, one of each kind to a row.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "minigame",
         "gameType": "sudoku-4x4",
         "selection": {
           "mode": "draw",
           "count": 1,
-          "difficulty": "medium"
+          "difficulty": "easy"
         }
       },
       "reward": {
@@ -1571,7 +1625,7 @@
     },
     {
       "id": "r-late-van",
-      "title": "Two minutes behind",
+      "title": "Two Minutes Behind",
       "description": "Sol’s slip is still on the loading bay shelf. Felix needs it for the postage.",
       "difficulty": "easy",
       "activity": {
@@ -1588,16 +1642,16 @@
     },
     {
       "id": "r-crayon-mail",
-      "title": "The crayon pile",
+      "title": "The Crayon Pile",
       "description": "Rosa needs to know which letters cannot wait.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "minigame",
         "gameType": "inbox-sort",
         "selection": {
           "mode": "draw",
           "count": 1,
-          "difficulty": "medium"
+          "difficulty": "easy"
         }
       },
       "reward": {
@@ -1608,16 +1662,16 @@
     },
     {
       "id": "r-postage",
-      "title": "Postage both ways",
+      "title": "Postage Both Ways",
       "description": "Marcus wants the cost of bringing them all home. Find the pairs.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "minigame",
         "gameType": "spreadsheet-sum",
         "selection": {
           "mode": "draw",
           "count": 1,
-          "difficulty": "medium"
+          "difficulty": "easy"
         }
       },
       "reward": {
@@ -1628,7 +1682,7 @@
     },
     {
       "id": "r-thank-ada",
-      "title": "A card for Ada",
+      "title": "A Card for Ada",
       "description": "Dot printed a card for Ada. Take it from the print room cabinet to Rosa.",
       "difficulty": "easy",
       "activity": {
@@ -1645,7 +1699,7 @@
     },
     {
       "id": "r-the-cake",
-      "title": "Cake for the menders",
+      "title": "Cake for the Menders",
       "description": "The terrace opens at three. Carry the cake over from the sitting room.",
       "difficulty": "easy",
       "activity": {
@@ -1662,16 +1716,16 @@
     },
     {
       "id": "r-mend-1",
-      "title": "Practice stitches",
+      "title": "Practice Stitches",
       "description": "Otto wants a hundred stitches that hold before he lets anyone near a boot.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "minigame",
         "gameType": "stapler-timing",
         "selection": {
           "mode": "draw",
           "count": 1,
-          "difficulty": "medium"
+          "difficulty": "easy"
         }
       },
       "reward": {
@@ -1683,9 +1737,9 @@
     },
     {
       "id": "r-mend-2",
-      "title": "The last old buttons",
+      "title": "The Last Old Buttons",
       "description": "A handful of 1962 buttons is left in the stockroom crate. Take them to Otto as a pattern.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "fetch",
         "pickupKey": "button-crate",
@@ -1707,16 +1761,16 @@
     },
     {
       "id": "r-mend-3",
-      "title": "File them smooth",
+      "title": "File Them Smooth",
       "description": "Press when the file is in the green, the way Winifred did it on the bus.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "activity": {
         "type": "minigame",
         "gameType": "stapler-timing",
         "selection": {
           "mode": "draw",
           "count": 1,
-          "difficulty": "hard"
+          "difficulty": "easy"
         },
         "placeKey": "ottos-bench"
       },
@@ -1732,9 +1786,9 @@
     },
     {
       "id": "r-draw-1",
-      "title": "The bedtime story, again",
+      "title": "The Bedtime Story, Again",
       "description": "The story needs a new last page. Find the three typos.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "minigame",
         "gameType": "spot-the-typo",
@@ -1754,16 +1808,16 @@
     },
     {
       "id": "r-draw-2",
-      "title": "The new box",
+      "title": "The New Box",
       "description": "Four panels, four colors, none twice in a row. At the big table in the studio.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "minigame",
         "gameType": "sudoku-4x4",
         "selection": {
           "mode": "draw",
           "count": 1,
-          "difficulty": "medium"
+          "difficulty": "easy"
         },
         "placeKey": "studio-table"
       },
@@ -1779,16 +1833,16 @@
     },
     {
       "id": "r-draw-3",
-      "title": "Fit it on the lid",
+      "title": "Fit It on the Lid",
       "description": "Name, penguin, card and promise, all on one lid.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "minigame",
         "gameType": "calendar-tetris",
         "selection": {
           "mode": "draw",
           "count": 1,
-          "difficulty": "medium"
+          "difficulty": "easy"
         }
       },
       "reward": {
@@ -1803,9 +1857,9 @@
     },
     {
       "id": "r-win-1",
-      "title": "The shops write",
+      "title": "The Shops Write",
       "description": "Marcus’s shop letters. Which need an answer today?",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "minigame",
         "gameType": "inbox-sort",
@@ -1825,16 +1879,16 @@
     },
     {
       "id": "r-win-2",
-      "title": "Refunds that add up",
+      "title": "Refunds That Add Up",
       "description": "Every shop gets its money right. Find the pairs.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "minigame",
         "gameType": "spreadsheet-sum",
         "selection": {
           "mode": "draw",
           "count": 1,
-          "difficulty": "medium"
+          "difficulty": "easy"
         }
       },
       "reward": {
@@ -1852,16 +1906,16 @@
     },
     {
       "id": "r-win-3",
-      "title": "Know who you are calling",
+      "title": "Know Who You Are Calling",
       "description": "Learn the buyers’ faces again, harder, at Marcus’s desk.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "activity": {
         "type": "minigame",
         "gameType": "meeting-memory",
         "selection": {
           "mode": "draw",
           "count": 1,
-          "difficulty": "hard"
+          "difficulty": "easy"
         },
         "placeKey": "marcus-desk"
       },
@@ -1877,9 +1931,9 @@
     },
     {
       "id": "r-times-tue",
-      "title": "The Topple Times: Tuesday quiz",
+      "title": "The Topple Times: Tuesday Quiz",
       "description": "Three questions about the week so far.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -1897,9 +1951,9 @@
     },
     {
       "id": "r-times-wed",
-      "title": "The Topple Times: Wednesday quiz",
+      "title": "The Topple Times: Wednesday Quiz",
       "description": "Three questions about the week so far.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -1917,9 +1971,9 @@
     },
     {
       "id": "r-times-thu",
-      "title": "The Topple Times: Thursday quiz",
+      "title": "The Topple Times: Thursday Quiz",
       "description": "Three questions about the week so far.",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -1937,9 +1991,9 @@
     },
     {
       "id": "r-times-fri",
-      "title": "The Topple Times: Friday quiz",
+      "title": "The Topple Times: Friday Quiz",
       "description": "Three questions about the week so far.",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "activity": {
         "type": "trivia",
         "selection": {
@@ -1953,6 +2007,1141 @@
         "ep": 4,
         "ppMin": 0,
         "ppMax": 8
+      }
+    },
+    {
+      "id": "s-hear-plan",
+      "title": "Hear the Plan from Bea",
+      "description": "Bea has something to say that must not be said in the hallway. Go to the kitchen.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "talk",
+        "personKey": "bea"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 4
+      }
+    },
+    {
+      "id": "s-guest-list",
+      "title": "The Guest List at Reception",
+      "description": "The list is under Nell’s telephone, where Winifred never looks. Take it to Bea.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "reception",
+        "recipientKey": "bea",
+        "itemLabel": "The guest list"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 6
+      }
+    },
+    {
+      "id": "s-what-she-loves",
+      "title": "What Does She Love?",
+      "description": "Bea’s mail has the answers. Read it before you guess.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "fixed",
+          "questionIds": [
+            "s-love-biscuit",
+            "s-love-flower"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "s-sort-replies",
+      "title": "Sort the Replies",
+      "description": "The first answers are in. Urgent ones need a word back today.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "inbox-sort",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "s-replies"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 10
+      }
+    },
+    {
+      "id": "s-gus-quiet",
+      "title": "Keep Gus Quiet",
+      "description": "Gus will say nothing if the reply envelopes are not on his round. Move them from the post shelf to the kitchen.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "post-shelf",
+        "recipientKey": "kitchen",
+        "itemLabel": "A bundle of reply envelopes"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 4
+      }
+    },
+    {
+      "id": "s-banner",
+      "title": "A Banner from the Stockroom",
+      "description": "The old launch banner can say something new. Take it to Nell to hide at the desk.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "key-shelf",
+        "recipientKey": "nell",
+        "itemLabel": "A rolled-up banner"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 6
+      }
+    },
+    {
+      "id": "s-old-photo",
+      "title": "Find the 1962 Photo",
+      "description": "Dot wants the first photo of the workshop for the front of the book. It was filed in the archive.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "ledger-shelf",
+        "recipientKey": "dot",
+        "itemLabel": "A photo from 1962"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 6
+      },
+      "epicId": "s-memory-book"
+    },
+    {
+      "id": "s-invitations",
+      "title": "Write the Invitations",
+      "description": "Rosa has the wording and a few slips of the pen. Catch them before the post goes.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spot-the-typo",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "s-invitations"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 10
+      },
+      "epicId": "s-old-friends"
+    },
+    {
+      "id": "s-first-stitch",
+      "title": "Otto’s First Stitch",
+      "description": "A square of felt with the first stitch Winifred ever taught him. Bring it from his bench to Bea.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "ottos-bench",
+        "recipientKey": "bea",
+        "itemLabel": "A square of felt"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 6
+      }
+    },
+    {
+      "id": "s-dots-photos",
+      "title": "Dot’s Old Photos",
+      "description": "Put names to sixty years of faces, starting with the ones in this building.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "meeting-memory",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 10
+      }
+    },
+    {
+      "id": "s-ledger-dates",
+      "title": "Dates from the Ledger",
+      "description": "Felix has sent the dates. Check you have them before they go in the book.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "fixed",
+          "questionIds": [
+            "s-date-start",
+            "s-date-penguin"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "s-rosas-note",
+      "title": "A Note from Rosa’s Letters",
+      "description": "Rosa has found a letter Winifred wrote to a child. Ask to hear it.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "talk",
+        "personKey": "rosa"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 4
+      }
+    },
+    {
+      "id": "s-bunting",
+      "title": "Bunting Disguised as Stock",
+      "description": "A crate marked “spare wings” is not spare wings. Move it from the post shelf to the Toy Box.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "post-shelf",
+        "recipientKey": "toybox",
+        "itemLabel": "A crate of “spare wings”"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 6
+      }
+    },
+    {
+      "id": "s-tins",
+      "title": "Fetch the Tins",
+      "description": "Bea’s biggest cake tins are with the packaging samples. She would like them back.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "box-shelf",
+        "recipientKey": "bea",
+        "itemLabel": "Three large cake tins"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 6
+      },
+      "epicId": "s-big-cake"
+    },
+    {
+      "id": "s-code-word",
+      "title": "Agree the Code Word",
+      "description": "Nell needs a word to say when Winifred is coming. Settle it with her.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "talk",
+        "personKey": "nell"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 4
+      },
+      "epicId": "s-secret-signals"
+    },
+    {
+      "id": "s-hide-banner",
+      "title": "Hide the Banner",
+      "description": "Behind the beak sketches is the one wall Winifred never reads. Take the banner to the studio.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "loading-shelf",
+        "recipientKey": "studio",
+        "itemLabel": "The banner"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 6
+      }
+    },
+    {
+      "id": "s-launch-plan",
+      "title": "Fold It Into the Launch Plan",
+      "description": "Friday’s party has to look like a stock check. Fit it into the week.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "calendar-tetris",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 10
+      }
+    },
+    {
+      "id": "s-cover-story",
+      "title": "A Cover Story",
+      "description": "Marcus will say there is a buyer coming on Friday. Make sure he tells it the same way twice.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "talk",
+        "personKey": "marcus"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 4
+      }
+    },
+    {
+      "id": "s-count-chairs",
+      "title": "Count the Chairs",
+      "description": "Forty guests, and the terrace has to seat them. Check the sum.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spreadsheet-sum",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 10
+      }
+    },
+    {
+      "id": "s-test-confetti",
+      "title": "Test the Confetti",
+      "description": "Hana has views on confetti and a dustpan. Hear them.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "talk",
+        "personKey": "hana"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 4
+      }
+    },
+    {
+      "id": "s-party-lights",
+      "title": "Fix the Party Lights",
+      "description": "The lights for the terrace have spent a year in a knot.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "cable-connect",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 10
+      }
+    },
+    {
+      "id": "s-sort-pages",
+      "title": "Sort the Pages",
+      "description": "Sixty years of notes for the book, and some cannot wait for the printer.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "inbox-sort",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "s-pages"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 10
+      },
+      "epicId": "s-memory-book",
+      "requires": [
+        "s-old-photo"
+      ]
+    },
+    {
+      "id": "s-wind-penguins",
+      "title": "Wind the Penguins",
+      "description": "Twelve penguins for the parade, and the winder needs wiring first.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "cable-connect",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 10
+      },
+      "epicId": "s-toy-parade"
+    },
+    {
+      "id": "s-count-answers",
+      "title": "Count the Answers",
+      "description": "Who is coming, who is not, and who is bringing a dog.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spreadsheet-sum",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 10
+      },
+      "epicId": "s-old-friends",
+      "requires": [
+        "s-invitations"
+      ]
+    },
+    {
+      "id": "s-gather-stories",
+      "title": "Gather the Stories",
+      "description": "Sol kept a notebook of his rounds, and every story is in it. Take it from the loading bay to Marcus.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "loading-shelf",
+        "recipientKey": "marcus",
+        "itemLabel": "Sol’s notebook"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 4
+      },
+      "epicId": "s-the-speech"
+    },
+    {
+      "id": "s-steer-away",
+      "title": "Steer Winifred Away",
+      "description": "She is heading for the showroom. Give her something else to think about.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "talk",
+        "personKey": "winifred"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 4
+      }
+    },
+    {
+      "id": "s-move-cake",
+      "title": "Move the Cake Stand",
+      "description": "The tall stand cannot stay in the sitting room. Wheel it to the showroom under a sheet.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "party-cake",
+        "recipientKey": "showroom",
+        "itemLabel": "A cake stand under a sheet"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 6
+      }
+    },
+    {
+      "id": "s-proof-book",
+      "title": "Proof the Memory Book",
+      "description": "One last read before it is bound. No slips on page one.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spot-the-typo",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "s-memory-page"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 10
+      }
+    },
+    {
+      "id": "s-who-saw",
+      "title": "Who Saw What",
+      "description": "Winifred has been seen in odd places. Nell’s mail says where.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "fixed",
+          "questionIds": [
+            "s-saw-gus",
+            "s-saw-hana"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "s-stamps",
+      "title": "Stamp the Invitations",
+      "description": "The late invitations go out tonight, each with a penguin stamp.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 10
+      }
+    },
+    {
+      "id": "s-order-tea",
+      "title": "Order the Tea",
+      "description": "Forty cups, and nine ways of taking it.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "coffee-run",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 10
+      },
+      "epicId": "s-big-cake",
+      "requires": [
+        "s-tins"
+      ]
+    },
+    {
+      "id": "s-line-up",
+      "title": "Line Them Up",
+      "description": "The parade needs an order, so that nobody walks into anybody.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "calendar-tetris",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 10
+      },
+      "epicId": "s-toy-parade",
+      "requires": [
+        "s-wind-penguins"
+      ]
+    },
+    {
+      "id": "s-watch-stairs",
+      "title": "Watch the Stairs",
+      "description": "Learn who is who on the stairs, so the lookout knows when to cough.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "meeting-memory",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 10
+      },
+      "epicId": "s-secret-signals",
+      "requires": [
+        "s-code-word"
+      ]
+    },
+    {
+      "id": "s-cut-speech",
+      "title": "Cut It Short",
+      "description": "Marcus has written nine pages. Start with the typos and keep going.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spot-the-typo",
+        "selection": {
+          "mode": "fixed",
+          "puzzleIds": [
+            "s-speech"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 10
+      },
+      "epicId": "s-the-speech",
+      "requires": [
+        "s-gather-stories"
+      ]
+    },
+    {
+      "id": "s-carry-cake",
+      "title": "Carry the Cake to the Terrace",
+      "description": "Level, slow, and past her office door without a sound.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "party-cake",
+        "recipientKey": "terrace",
+        "itemLabel": "The send-off cake"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 6
+      }
+    },
+    {
+      "id": "s-set-chairs",
+      "title": "Set the Chairs",
+      "description": "Forty chairs, one terrace and a clear path to the best seat.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "calendar-tetris",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 10
+      }
+    },
+    {
+      "id": "s-hand-book",
+      "title": "Hand Over the Book",
+      "description": "Take the finished memory book from the print room to her place on the terrace.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "card-cabinet",
+        "recipientKey": "terrace",
+        "itemLabel": "The memory book"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 6
+      }
+    },
+    {
+      "id": "s-favorite-story",
+      "title": "Her Favorite Story",
+      "description": "Rosa’s mail tells it. She will ask, and someone should know.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "fixed",
+          "questionIds": [
+            "s-story-who",
+            "s-story-day"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 8
+      }
+    },
+    {
+      "id": "s-toast",
+      "title": "Raise a Toast",
+      "description": "Nell has the glasses. Ask which words she wants said over them.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "talk",
+        "personKey": "nell"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 4
+      }
+    },
+    {
+      "id": "s-bind-book",
+      "title": "Bind It",
+      "description": "Dot wants to choose the thread with you.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "talk",
+        "personKey": "dot"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 4
+      },
+      "epicId": "s-memory-book",
+      "requires": [
+        "s-sort-pages"
+      ]
+    },
+    {
+      "id": "s-taste-cake",
+      "title": "Taste It",
+      "description": "Somebody has to. Bea has chosen you.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "talk",
+        "personKey": "bea"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 4
+      },
+      "epicId": "s-big-cake",
+      "requires": [
+        "s-order-tea"
+      ]
+    },
+    {
+      "id": "s-rehearse",
+      "title": "Rehearse the Parade",
+      "description": "One practice with the clickers, so every penguin sets off together.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 10
+      },
+      "epicId": "s-toy-parade",
+      "requires": [
+        "s-line-up"
+      ]
+    },
+    {
+      "id": "s-set-places",
+      "title": "Set Their Places",
+      "description": "Old friends who have not met in years should not be at opposite ends.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "calendar-tetris",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 10
+      },
+      "epicId": "s-old-friends",
+      "requires": [
+        "s-count-answers"
+      ]
+    },
+    {
+      "id": "s-ring-bell",
+      "title": "Ring the Bell",
+      "description": "One ring, at the right moment, and everybody stands.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 10
+      },
+      "epicId": "s-secret-signals",
+      "requires": [
+        "s-watch-stairs"
+      ]
+    },
+    {
+      "id": "s-time-speech",
+      "title": "Time the Speech",
+      "description": "Long enough to mean it, short enough for the tea to stay hot.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "coffee-run",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 10
+      },
+      "epicId": "s-the-speech",
+      "requires": [
+        "s-cut-speech"
+      ]
+    },
+    {
+      "id": "s-huddle-quiz",
+      "title": "Where and When?",
+      "description": "What everybody at the huddle must have straight.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "fixed",
+          "questionIds": [
+            "s-huddle-when",
+            "s-huddle-word"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 12
+      }
+    },
+    {
+      "id": "s-last-quiz",
+      "title": "Is Everything Covered?",
+      "description": "The last check before Friday.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "fixed",
+          "questionIds": [
+            "s-last-crate",
+            "s-last-buyer"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 12
+      }
+    },
+    {
+      "id": "s-sendoff-quiz",
+      "title": "What She Always Says",
+      "description": "Winifred asks the room one thing before she sits down.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "fixed",
+          "questionIds": [
+            "s-sendoff-motto",
+            "s-sendoff-year"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 12
+      }
+    },
+    {
+      "id": "favor-nell",
+      "title": "Nell's Visitor Badges",
+      "description": "Nell is out of visitor badges at the front.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "loading-shelf",
+        "recipientKey": "nell",
+        "itemLabel": "Box of badges"
+      },
+      "reward": {
+        "ep": 0,
+        "ppMin": 0,
+        "ppMax": 0,
+        "reputation": 5,
+        "capital": 6
+      }
+    },
+    {
+      "id": "favor-bea",
+      "title": "Bea's Tea Tin",
+      "description": "The office runs on tea. Bring Bea the tin.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "post-shelf",
+        "recipientKey": "bea",
+        "itemLabel": "Tea tin"
+      },
+      "reward": {
+        "ep": 0,
+        "ppMin": 0,
+        "ppMax": 0,
+        "reputation": 5,
+        "capital": 6
+      }
+    },
+    {
+      "id": "favor-otto",
+      "title": "Otto's Sanding Blocks",
+      "description": "Otto has rough edges to smooth. Fetch the blocks.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "reception",
+        "recipientKey": "otto",
+        "itemLabel": "Sanding blocks"
+      },
+      "reward": {
+        "ep": 0,
+        "ppMin": 0,
+        "ppMax": 0,
+        "reputation": 5,
+        "capital": 6
+      }
+    },
+    {
+      "id": "favor-ines",
+      "title": "Ines's Sketch Pad",
+      "description": "Ines has an idea and no paper.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "loading-shelf",
+        "recipientKey": "ines",
+        "itemLabel": "Sketch pad"
+      },
+      "reward": {
+        "ep": 0,
+        "ppMin": 0,
+        "ppMax": 0,
+        "reputation": 5,
+        "capital": 6
+      }
+    },
+    {
+      "id": "favor-marcus",
+      "title": "Marcus's Sample Case",
+      "description": "Marcus has a buyer to impress. Bring the case.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "restroom-cabinet",
+        "recipientKey": "marcus",
+        "itemLabel": "Sample case"
+      },
+      "reward": {
+        "ep": 0,
+        "ppMin": 0,
+        "ppMax": 0,
+        "reputation": 5,
+        "capital": 6
+      }
+    },
+    {
+      "id": "favor-dot",
+      "title": "Dot's Film Rolls",
+      "description": "Dot is out of film mid-shoot.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "reception",
+        "recipientKey": "dot",
+        "itemLabel": "Film rolls"
+      },
+      "reward": {
+        "ep": 0,
+        "ppMin": 0,
+        "ppMax": 0,
+        "reputation": 5,
+        "capital": 6
+      }
+    },
+    {
+      "id": "favor-hana",
+      "title": "Hana's Test Weights",
+      "description": "Nothing ships untested. Carry Hana the weights.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "loading-shelf",
+        "recipientKey": "hana",
+        "itemLabel": "Test weights"
+      },
+      "reward": {
+        "ep": 0,
+        "ppMin": 0,
+        "ppMax": 0,
+        "reputation": 5,
+        "capital": 6
+      }
+    },
+    {
+      "id": "favor-winifred",
+      "title": "Winifred's Photo Album",
+      "description": "The founder wants the old album.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "reception",
+        "recipientKey": "winifred",
+        "itemLabel": "Photo album"
+      },
+      "reward": {
+        "ep": 0,
+        "ppMin": 0,
+        "ppMax": 0,
+        "reputation": 5,
+        "capital": 6
+      }
+    },
+    {
+      "id": "favor-felix",
+      "title": "Felix's Receipt Spike",
+      "description": "Felix has receipts and nowhere to put them.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "loading-shelf",
+        "recipientKey": "felix",
+        "itemLabel": "Receipt spike"
+      },
+      "reward": {
+        "ep": 0,
+        "ppMin": 0,
+        "ppMax": 0,
+        "reputation": 5,
+        "capital": 6
+      }
+    },
+    {
+      "id": "favor-rosa",
+      "title": "Rosa's Reply Cards",
+      "description": "Rosa writes back to every child. Bring more cards.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "reception",
+        "recipientKey": "rosa",
+        "itemLabel": "Reply cards"
+      },
+      "reward": {
+        "ep": 0,
+        "ppMin": 0,
+        "ppMax": 0,
+        "reputation": 5,
+        "capital": 6
       }
     }
   ]

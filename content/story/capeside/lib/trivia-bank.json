@@ -1,0 +1,950 @@
+{
+ "format": "9to5-trivia-bank",
+ "version": 1,
+ "simplename": "Trivia",
+ "id": "capeside-trivia-bank",
+ "categories": [
+  {
+   "id": "capeside",
+   "label": "Capeside Support",
+   "subcategories": [
+    {
+     "id": "week",
+     "label": "This week"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "g-welcome-quiz-q1",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Where are badges worn?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "On the cape"
+    },
+    {
+     "id": "b",
+     "text": "On the left"
+    },
+    {
+     "id": "c",
+     "text": "In a pocket"
+    },
+    {
+     "id": "d",
+     "text": "On a belt"
+    },
+    {
+     "id": "e",
+     "text": "On the right"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Stone said on the left."
+  },
+  {
+   "id": "g-welcome-quiz-q2",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What is Dr. Fizz's first rule?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Read page six"
+    },
+    {
+     "id": "b",
+     "text": "Do not touch red"
+    },
+    {
+     "id": "c",
+     "text": "Wear goggles"
+    },
+    {
+     "id": "d",
+     "text": "Run"
+    },
+    {
+     "id": "e",
+     "text": "Do not hum back"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "If it hums, do not hum back."
+  },
+  {
+   "id": "g-keysbrief-quiz-q1",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What does Tuck get?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A badge"
+    },
+    {
+     "id": "b",
+     "text": "Nothing at all"
+    },
+    {
+     "id": "c",
+     "text": "An empty key ring"
+    },
+    {
+     "id": "d",
+     "text": "A small key"
+    },
+    {
+     "id": "e",
+     "text": "A torch"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Stone offered an empty key ring."
+  },
+  {
+   "id": "g-keysbrief-quiz-q2",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "From when is the vault open?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Midnight"
+    },
+    {
+     "id": "b",
+     "text": "Never"
+    },
+    {
+     "id": "c",
+     "text": "Next week"
+    },
+    {
+     "id": "d",
+     "text": "Today"
+    },
+    {
+     "id": "e",
+     "text": "Friday"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Stone said from today."
+  },
+  {
+   "id": "g-parade-quiz-q1",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Where does the parade end?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "At the fountain"
+    },
+    {
+     "id": "b",
+     "text": "At the library"
+    },
+    {
+     "id": "c",
+     "text": "At the bay"
+    },
+    {
+     "id": "d",
+     "text": "At the bakery"
+    },
+    {
+     "id": "e",
+     "text": "At the vault"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Meridian said the fountain."
+  },
+  {
+   "id": "g-parade-quiz-q2",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "How many bags of confetti may there be?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Three"
+    },
+    {
+     "id": "b",
+     "text": "Five"
+    },
+    {
+     "id": "c",
+     "text": "Two"
+    },
+    {
+     "id": "d",
+     "text": "One"
+    },
+    {
+     "id": "e",
+     "text": "Ten"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Nan said two bags."
+  },
+  {
+   "id": "g-blackout-quiz-q1",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Where do the candles come from?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Last winter"
+    },
+    {
+     "id": "b",
+     "text": "The lab"
+    },
+    {
+     "id": "c",
+     "text": "Seven birthdays"
+    },
+    {
+     "id": "d",
+     "text": "The vault"
+    },
+    {
+     "id": "e",
+     "text": "A shop"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Marigold saved them from seven birthdays."
+  },
+  {
+   "id": "g-blackout-quiz-q2",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "How much lead is there to search?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Two metres"
+    },
+    {
+     "id": "b",
+     "text": "Two kilometres"
+    },
+    {
+     "id": "c",
+     "text": "Seven rooms"
+    },
+    {
+     "id": "d",
+     "text": "Ten kilometres"
+    },
+    {
+     "id": "e",
+     "text": "One spool"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Dr. Fizz said two kilometres."
+  },
+  {
+   "id": "g-gonogo-quiz-q1",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What does the insurance cover?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Cake"
+    },
+    {
+     "id": "b",
+     "text": "The float"
+    },
+    {
+     "id": "c",
+     "text": "Pigeons"
+    },
+    {
+     "id": "d",
+     "text": "Capes"
+    },
+    {
+     "id": "e",
+     "text": "Confetti"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Nan said capes, not confetti."
+  },
+  {
+   "id": "g-gonogo-quiz-q2",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What colour is loaded in the sprayer?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Purple"
+    },
+    {
+     "id": "b",
+     "text": "White"
+    },
+    {
+     "id": "c",
+     "text": "Red"
+    },
+    {
+     "id": "d",
+     "text": "Gold"
+    },
+    {
+     "id": "e",
+     "text": "Green"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Dr. Fizz said purple."
+  },
+  {
+   "id": "s-records-quiz-q1",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Which folder takes real names?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The dull folder"
+    },
+    {
+     "id": "b",
+     "text": "Folder M"
+    },
+    {
+     "id": "c",
+     "text": "The green folder"
+    },
+    {
+     "id": "d",
+     "text": "The blue folder"
+    },
+    {
+     "id": "e",
+     "text": "The red folder"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Nan said the red folder."
+  },
+  {
+   "id": "s-records-quiz-q2",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "How does the reporter take tea?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Black"
+    },
+    {
+     "id": "b",
+     "text": "With lemon"
+    },
+    {
+     "id": "c",
+     "text": "Two sugars"
+    },
+    {
+     "id": "d",
+     "text": "Milk, no sugar"
+    },
+    {
+     "id": "e",
+     "text": "Not at all"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Marigold said milk, no sugar."
+  },
+  {
+   "id": "s-cover-quiz-q1",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What does the tower claim to be, if asked?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A catering company"
+    },
+    {
+     "id": "b",
+     "text": "A post office"
+    },
+    {
+     "id": "c",
+     "text": "A school"
+    },
+    {
+     "id": "d",
+     "text": "A theatre"
+    },
+    {
+     "id": "e",
+     "text": "A gym"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Marigold said catering."
+  },
+  {
+   "id": "s-cover-quiz-q2",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What may the reporter not see?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The lounge"
+    },
+    {
+     "id": "b",
+     "text": "The roof"
+    },
+    {
+     "id": "c",
+     "text": "The vault"
+    },
+    {
+     "id": "d",
+     "text": "The desk"
+    },
+    {
+     "id": "e",
+     "text": "The kitchenette"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Stone said not the vault."
+  },
+  {
+   "id": "s-nearmiss-quiz-q1",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What did Mothwing say the costumes were?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A theatre's"
+    },
+    {
+     "id": "b",
+     "text": "Laundry"
+    },
+    {
+     "id": "c",
+     "text": "Sewing"
+    },
+    {
+     "id": "d",
+     "text": "Gifts"
+    },
+    {
+     "id": "e",
+     "text": "Catering"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Mothwing said it was sewing."
+  },
+  {
+   "id": "s-nearmiss-quiz-q2",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What does the door need now?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A code"
+    },
+    {
+     "id": "b",
+     "text": "Two turns of the handle"
+    },
+    {
+     "id": "c",
+     "text": "A key"
+    },
+    {
+     "id": "d",
+     "text": "A knock"
+    },
+    {
+     "id": "e",
+     "text": "A badge"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Stone said two turns."
+  },
+  {
+   "id": "s-damage-quiz-q1",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "When does the reporter file?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Friday at five"
+    },
+    {
+     "id": "b",
+     "text": "Today"
+    },
+    {
+     "id": "c",
+     "text": "Thursday night"
+    },
+    {
+     "id": "d",
+     "text": "Monday"
+    },
+    {
+     "id": "e",
+     "text": "Friday at noon"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Stone said Friday at noon."
+  },
+  {
+   "id": "s-damage-quiz-q2",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Why was the list printed?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "For birthdays"
+    },
+    {
+     "id": "b",
+     "text": "For a parade"
+    },
+    {
+     "id": "c",
+     "text": "For the reporter"
+    },
+    {
+     "id": "d",
+     "text": "For the badges"
+    },
+    {
+     "id": "e",
+     "text": "For payroll"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Tuck was making a birthday list."
+  },
+  {
+   "id": "s-sweep-quiz-q1",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What cake says goodbye?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Lemon"
+    },
+    {
+     "id": "b",
+     "text": "None"
+    },
+    {
+     "id": "c",
+     "text": "Chocolate"
+    },
+    {
+     "id": "d",
+     "text": "Carrot"
+    },
+    {
+     "id": "e",
+     "text": "Seed"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Marigold said carrot."
+  },
+  {
+   "id": "s-sweep-quiz-q2",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What will Meridian wear?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A jumper"
+    },
+    {
+     "id": "b",
+     "text": "A suit"
+    },
+    {
+     "id": "c",
+     "text": "Pyjamas"
+    },
+    {
+     "id": "d",
+     "text": "A mask"
+    },
+    {
+     "id": "e",
+     "text": "Both capes"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Meridian said a jumper."
+  },
+  {
+   "id": "v-onboard-quiz-q1",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What does Robin like?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Toast"
+    },
+    {
+     "id": "b",
+     "text": "Carrot"
+    },
+    {
+     "id": "c",
+     "text": "Capes"
+    },
+    {
+     "id": "d",
+     "text": "Soup"
+    },
+    {
+     "id": "e",
+     "text": "Lemon"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Marigold said lemon."
+  },
+  {
+   "id": "v-onboard-quiz-q2",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Where may Robin not go for a month?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The bay"
+    },
+    {
+     "id": "b",
+     "text": "The vault"
+    },
+    {
+     "id": "c",
+     "text": "The roof"
+    },
+    {
+     "id": "d",
+     "text": "The lab"
+    },
+    {
+     "id": "e",
+     "text": "The desk"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Stone said no vault."
+  },
+  {
+   "id": "v-concerns-quiz-q1",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "At what hour did the gadgets fire?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Noon"
+    },
+    {
+     "id": "b",
+     "text": "Dawn"
+    },
+    {
+     "id": "c",
+     "text": "Five"
+    },
+    {
+     "id": "d",
+     "text": "Nine"
+    },
+    {
+     "id": "e",
+     "text": "Midnight"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "Stone said midnight."
+  },
+  {
+   "id": "v-concerns-quiz-q2",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What is missing from the lab?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A remote"
+    },
+    {
+     "id": "b",
+     "text": "A cape"
+    },
+    {
+     "id": "c",
+     "text": "A wrench"
+    },
+    {
+     "id": "d",
+     "text": "A fuse"
+    },
+    {
+     "id": "e",
+     "text": "A lamp"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Dr. Fizz said a remote."
+  },
+  {
+   "id": "v-night-quiz-q1",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What colour was the light?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "White"
+    },
+    {
+     "id": "b",
+     "text": "Green"
+    },
+    {
+     "id": "c",
+     "text": "Blue"
+    },
+    {
+     "id": "d",
+     "text": "Purple"
+    },
+    {
+     "id": "e",
+     "text": "Red"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "The Gust said blue."
+  },
+  {
+   "id": "v-night-quiz-q2",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Who saw Robin on the last bus?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Stone"
+    },
+    {
+     "id": "b",
+     "text": "Tuck"
+    },
+    {
+     "id": "c",
+     "text": "Nan Ledger"
+    },
+    {
+     "id": "d",
+     "text": "Mothwing"
+    },
+    {
+     "id": "e",
+     "text": "Marigold"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Tuck waved."
+  },
+  {
+   "id": "v-hearing-quiz-q1",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What was really firing the gadgets?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The Gust"
+    },
+    {
+     "id": "b",
+     "text": "Robin"
+    },
+    {
+     "id": "c",
+     "text": "Professor Gloom"
+    },
+    {
+     "id": "d",
+     "text": "The self-tuning"
+    },
+    {
+     "id": "e",
+     "text": "The pigeons"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Dr. Fizz said the self-tuning."
+  },
+  {
+   "id": "v-hearing-quiz-q2",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What did Robin do for Gloom?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Driving"
+    },
+    {
+     "id": "b",
+     "text": "Cooking"
+    },
+    {
+     "id": "c",
+     "text": "Filing"
+    },
+    {
+     "id": "d",
+     "text": "Wiring"
+    },
+    {
+     "id": "e",
+     "text": "Spying"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Mothwing: Robin only ever filed."
+  },
+  {
+   "id": "v-team-quiz-q1",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Who gets the first plate?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Stone"
+    },
+    {
+     "id": "b",
+     "text": "Mothwing"
+    },
+    {
+     "id": "c",
+     "text": "The new hand"
+    },
+    {
+     "id": "d",
+     "text": "The Captain"
+    },
+    {
+     "id": "e",
+     "text": "The Gust"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Marigold said the new hand."
+  },
+  {
+   "id": "v-team-quiz-q2",
+   "categoryId": "capeside",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Who pays for the plates?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Dr. Fizz"
+    },
+    {
+     "id": "b",
+     "text": "Gloom"
+    },
+    {
+     "id": "c",
+     "text": "Robin"
+    },
+    {
+     "id": "d",
+     "text": "The team fund"
+    },
+    {
+     "id": "e",
+     "text": "Meridian"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Nan said the team fund."
+  }
+ ]
+}

@@ -19,9 +19,11 @@ import { Character } from "../Character";
 import { talkStakes } from "../prompt-parts";
 import { signed } from "../words";
 import { UnlockLine } from "../WorkWeekPanels";
-import { offerChoice, offerRewards } from "../WorkWeekUi";
+import { offerChoice, offerRewards, standingRewards } from "../WorkWeekUi";
 import { useRun } from "../ww-hooks";
-import { Dock, type DockOption } from "./Dock";
+import { onReaction } from "../rewards/react";
+import { Dock, type DockOption, type DockProps } from "./Dock";
+import { answeredQuizzes, triviaReply } from "./trivia-reply";
 import { ReputationBar } from "./ReputationBar";
 
 interface NpcProps {
@@ -39,12 +41,18 @@ interface Talk extends NpcProps {
   readonly finish: (done: readonly TaskAttempt[]) => void;
 }
 
-const kindOf = (t: Talk): string =>
-  t.run.challenge && t.view.badge === "task"
-    ? "Quiz"
-    : { ambient: "Chat", conversation: "Work talk", task: "Task offer", meeting: "Meeting invite" }[
-        t.view.badge
-      ];
+const KINDS = {
+  ambient: "Chat",
+  conversation: "Work talk",
+  task: "Task offer",
+  meeting: "Meeting invite",
+} as const;
+
+/** The dialog's title; a Challenge names what it starts instead of a task offer. */
+function kindOf({ run, view }: Talk): string {
+  if (!run.challenge || view.badge !== "task") return KINDS[view.badge];
+  return view.offer?.task.activity.type === "minigame" ? "Minigame" : "Quiz";
+}
 
 /** Handoffs and deliveries this NPC can finish. */
 function handoffs(t: Talk): DockOption[] {
@@ -71,11 +79,13 @@ function handoffs(t: Talk): DockOption[] {
 function workTalk(t: Talk): DockOption[] {
   const { view, npcId } = t;
   if (!view.prompt) return [];
-  const stakes = talkStakes(view.prompt, view.conversationEp ?? 0);
+  const stakes = talkStakes(view.prompt, t.run.earnsEp ? view.conversationEp : undefined);
   return [
     {
       label: "Work talk",
-      tag: stakes.startsWith("Your reputation") ? "Reputation" : stakes,
+      ...(stakes === ""
+        ? {}
+        : { tag: stakes.startsWith("Your reputation") ? "Reputation" : stakes }),
       testId: "talk-start",
       onPick: () => {
         askQuestion({ kind: "talk", npcId });
@@ -106,6 +116,23 @@ function offerOptions(t: Talk): DockOption[] {
   }
   const choice = offerChoice({ run, offer, onPlay: onStart });
   return "status" in choice ? [] : [{ label: choice.label, onPick: choice.onPick }];
+}
+
+/** Their favor, while it raises something a goal is short of (SCR-2250). */
+function favorOptions(t: Talk): DockOption[] {
+  const { run, view } = t;
+  const offer = view.favor;
+  if (!offer) return [];
+  return [
+    {
+      label: offer.task.title,
+      tag: standingRewards(run, offer).join(", "),
+      testId: "favor",
+      onPick: () => {
+        run.accept(offer.id);
+      },
+    },
+  ];
 }
 
 /** Accepted tasks that can be played right here (SCR-641). */
@@ -177,6 +204,19 @@ function Pips({ run, npcId }: { readonly run: WorkWeekRun; readonly npcId: strin
       </span>
     </span>
   );
+}
+
+/** The last cheer or slump of this NPC since the panel opened. */
+function useReaction(npcId: string): DockProps["reaction"] {
+  const [last, setLast] = useState<DockProps["reaction"]>(undefined);
+  useEffect(
+    () =>
+      onReaction((id, kind) => {
+        if (id === npcId) setLast((was) => ({ kind, n: (was?.n ?? 0) + 1 }));
+      }),
+    [npcId],
+  );
+  return last;
 }
 
 /** How long a gain is on screen, as long as its animation. */
@@ -286,14 +326,17 @@ export function NpcDock(props: NpcProps): JSX.Element | null {
   const [ambient] = useState<DialogueLine | undefined>(() => run.nextAmbient(npcId));
   const [finished, finish] = useState<readonly TaskAttempt[]>([]);
   const [start] = useState(() => ({
+    quizzes: answeredQuizzes(run, npcId),
     reputation: run.reputation,
     awards: run.socialAwards.filter((a) => a.npcId === npcId).length,
   }));
+  const reaction = useReaction(npcId);
   const view = run.view(npcId);
   if (!view) return null;
   const t: Talk = { ...props, view, finished, finish };
   const awards = run.socialAwards.filter((a) => a.npcId === npcId);
-  const mood = moodSince(run, npcId, start);
+  const reply = triviaReply(run, npcId, start.quizzes);
+  const mood = reply ? (reply.right ? "happy" : "sad") : moodSince(run, npcId, start);
   return (
     <Dock
       label={`${kindOf(t)}: ${view.name}`}
@@ -308,6 +351,7 @@ export function NpcDock(props: NpcProps): JSX.Element | null {
         />
       }
       name={view.name}
+      reaction={reaction}
       under={<Pips run={run} npcId={npcId} />}
       role={
         <>
@@ -319,7 +363,7 @@ export function NpcDock(props: NpcProps): JSX.Element | null {
           <span>· {view.personality.label}</span>
         </>
       }
-      line={spoken(t, ambient)}
+      line={reply ? `“${reply.text}”` : spoken(t, ambient)}
       floats={
         awards.length > start.awards ? (
           <Gains key={awards.length} award={awards[awards.length - 1]} />
@@ -328,6 +372,7 @@ export function NpcDock(props: NpcProps): JSX.Element | null {
       options={[
         ...handoffs(t),
         ...offerOptions(t),
+        ...favorOptions(t),
         ...starts(t),
         ...invite(t),
         ...workTalk(t),

@@ -1,0 +1,45 @@
+{
+  "format": "9to5-scenarios",
+  "version": 3,
+  "simplename": "Scenarios",
+  "id": "tutorial-minigames-scenarios",
+  "scenarios": [
+    {
+      "id": "alice",
+      "title": "New hire",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-office-west"
+      },
+      "character": "alice",
+      "intro": {
+        "role": "You are {player}.",
+        "goal": "Practice if you like, then win any game marked \"!\"."
+      },
+      "config": {
+        "access": "cfg/access.json",
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "sounds": "cfg/sounds.json",
+        "pictures": "cfg/pictures.json"
+      },
+      "objectives": [
+        {
+          "day": "mon",
+          "goals": [
+            {
+              "kind": "games",
+              "min": 1
+            }
+          ],
+          "goHome": {
+            "auto": true
+          }
+        }
+      ]
+    }
+  ]
+}

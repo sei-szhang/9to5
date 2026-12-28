@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadPackage, rewardText, WorkWeekRun, type WorldFiles } from "../../src/workweek";
 
-const DIR = "content/test/full-world-test/";
+const DIR = "content/tutorial/full-world-test/";
 const MON = 0;
 const TUE = 1;
 

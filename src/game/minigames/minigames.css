@@ -99,6 +99,9 @@
 .mg__level--hard {
   color: #b8102b;
 }
+.mg__level--extreme {
+  color: #6a1b9a;
+}
 .mg__dots {
   display: flex;
   gap: 4px;

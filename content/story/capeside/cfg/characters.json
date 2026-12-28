@@ -1,0 +1,207 @@
+{
+ "format": "9to5-characters",
+ "version": 2,
+ "simplename": "Characters",
+ "id": "capeside-characters",
+ "characters": [
+  {
+   "id": "sam",
+   "firstName": "Sam",
+   "lastName": "Kestrel",
+   "person": {
+    "height": "medium",
+    "size": "medium",
+    "skinColor": "#d9a071",
+    "top": "hoodie",
+    "clothingColor": "#2F6FD0",
+    "bottom": "pants",
+    "bottomColor": "#3a3f4a",
+    "hair": true,
+    "hairColor": "#14100e",
+    "gender": "male"
+   },
+   "thoughts": {
+    "break": [
+     "Tea. Then capes.",
+     "Five minutes without a siren."
+    ]
+   }
+  },
+  {
+   "id": "ola",
+   "firstName": "Ola",
+   "lastName": "Bright",
+   "person": {
+    "height": "short",
+    "size": "medium",
+    "skinColor": "#f1c9a5",
+    "top": "long-shirt",
+    "clothingColor": "#F2C230",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": true,
+    "hairColor": "#C0392B",
+    "gender": "female",
+    "voice": "game-hello-surprise-f"
+   },
+   "adjust": {
+    "social": {
+     "vibe": 10,
+     "skill": -5
+    }
+   },
+   "thoughts": {
+    "break": [
+     "Biscuit break. Heroic.",
+     "Back soon. Don't explode."
+    ]
+   }
+  },
+  {
+   "id": "jun",
+   "firstName": "Jun",
+   "lastName": "Mirelle",
+   "person": {
+    "height": "tall",
+    "size": "medium",
+    "skinColor": "#c68642",
+    "top": "suit",
+    "clothingColor": "#8A8F98",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": true,
+    "hairColor": "#C9CDD3",
+    "gender": "neutral"
+   },
+   "adjust": {
+    "social": {
+     "rules": 10,
+     "vibe": -5
+    }
+   },
+   "thoughts": {
+    "break": [
+     "Logged: one short break.",
+     "I will resume at exactly five past."
+    ]
+   }
+  },
+  {
+   "id": "bas",
+   "firstName": "Bas",
+   "lastName": "Herrera",
+   "person": {
+    "height": "medium",
+    "size": "large",
+    "skinColor": "#8d5524",
+    "top": "t-shirt",
+    "clothingColor": "#3A8F5C",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": false,
+    "gender": "male",
+    "voice": "game-hello-rough-m"
+   },
+   "adjust": {
+    "social": {
+     "skill": 10,
+     "power": -5
+    }
+   },
+   "thoughts": {
+    "break": [
+     "Let the solder cool.",
+     "Think first, rewire after."
+    ]
+   }
+  }
+ ],
+ "thoughts": {
+  "break": [
+   "The hotline can ring without me.",
+   "A breather between emergencies."
+  ],
+  "reputation": {
+   "0": [
+    "They are considering a villain for my job, {first}."
+   ],
+   "25": [
+    "Stone checked my badge twice. Sarcastically."
+   ],
+   "40": [
+    "New on the desk. Don't touch the red button.",
+    "Nobody knows my name yet. Gust calls me Desk."
+   ],
+   "60": [
+    "Heroes are asking for me by name.",
+    "Marigold put me on the cake list."
+   ],
+   "75": [
+    "Even the shrink ray behaves for me."
+   ],
+   "100": [
+    "They want a figure of me. With a tiny headset."
+   ]
+  },
+  "skill": {
+   "10": [
+    "Red wire, blue wire. I know both now.",
+    "I fixed something on purpose."
+   ],
+   "25": [
+    "Dr. Fizz let me hold the good screwdriver."
+   ],
+   "50": [
+    "I could rebuild the signal lamp blindfolded."
+   ],
+   "-50": [
+    "Is this the plug end or the zap end?"
+   ]
+  },
+  "vibe": {
+   "10": [
+    "I know who likes which cake.",
+    "Somebody saved me a sofa corner."
+   ],
+   "25": [
+    "Marigold told me a birthday secret."
+   ],
+   "50": [
+    "The whole tower sings when I walk in."
+   ],
+   "-50": [
+    "Even the pigeons leave when I arrive."
+   ]
+  },
+  "power": {
+   "10": [
+    "The Gust actually waited.",
+    "People do what the desk asks."
+   ],
+   "25": [
+    "Meridian asked me where to stand."
+   ],
+   "50": [
+    "I run this tower. Quietly."
+   ],
+   "-50": [
+    "I said stop. Everything continued."
+   ]
+  },
+  "rules": {
+   "10": [
+    "Signed, dated, visible.",
+    "I enjoy a good form."
+   ],
+   "25": [
+    "Stone nodded at me. Fully."
+   ],
+   "50": [
+    "The accounts balance when I look at them."
+   ],
+   "-50": [
+    "My badge is in the soup."
+   ]
+  }
+ }
+}

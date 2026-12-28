@@ -6,6 +6,7 @@ import {
   capEp,
   endingOn,
   fillEp,
+  addPlayed,
   markPlayed,
   recordBeaten,
   recordBonus,
@@ -16,6 +17,52 @@ import {
   updateProgress,
   type WorldProgress,
 } from "../worlds/progress";
+
+/** The day's banking for the results, naming only the extras that happened. */
+function banking(
+  base: EpBanking,
+  extra: { bonus: number; ending: number; full: boolean; record: boolean },
+): EpBanking {
+  const { bonus, ending, full, record } = extra;
+  return {
+    ...base,
+    ...(bonus > 0 ? { bonus } : {}),
+    ...(ending > 0 ? { ending } : {}),
+    ...(full ? { full } : {}),
+    ...(record ? { record } : {}),
+  };
+}
+
+/**
+ * Says at each day end whether the run has beaten the scenario's earlier best PP: once when it
+ * first passes it, and again for a finished week above it. `had` is the progress before the day.
+ */
+function recordWatch(scenario: string) {
+  // The best PP from before this run, and whether the run has already been seen to beat it.
+  let start: { readonly pp: number | undefined } | undefined;
+  let beaten = false;
+  return (
+    had: WorldProgress,
+    seen: {
+      readonly day: number;
+      readonly pp: number;
+      /** Set for a finished week. */
+      readonly finished: unknown;
+      /** Any of these set: nothing to celebrate (a tester code, a day not passed). */
+      readonly quiet: readonly (boolean | undefined)[];
+    },
+  ): boolean => {
+    // Monday's results mean the run has started over.
+    if (!start || seen.day === 0) {
+      start = { pp: had.best[scenario]?.pp };
+      beaten = false;
+    }
+    const above = start.pp !== undefined && seen.pp > start.pp;
+    const record = above && !seen.quiet.includes(true) && (!beaten || seen.finished !== undefined);
+    beaten ||= record;
+    return record;
+  };
+}
 
 /**
  * What Play keeps of a run, saved when a day ends: the EP that day added to the world bank
@@ -51,8 +98,12 @@ export function runProgress(
     });
   };
   write((p) => markPlayed(p, new Date().toISOString()));
+  const isRecord = recordWatch(scenario);
   return {
     found,
+    onPlayed: (ms) => {
+      write((p) => addPlayed(p, scenario, ms));
+    },
     ...(cap === undefined
       ? {}
       : {
@@ -64,17 +115,19 @@ export function runProgress(
     onFound: (item) => {
       write((p) => recordFound(p, item));
     },
-    onDayEnd: ({ day, dayEp, pp, bonus = 0, finished, noRecord }) => {
+    onDayEnd: ({ day, dayEp, pp, bonus = 0, finished, noRecord, failed }) => {
       const at = new Date().toISOString();
       let before = 0;
       let added = 0;
       let extra = 0;
       let ending = 0;
       let full = false;
+      let record = false;
       write((p) => {
         const had = capEp(reprice(p, offered), cap);
         before = bankedOn(had, scenario, day + 1);
         const best = finished?.pp ?? pp;
+        record = isRecord(had, { day, pp: best, finished, quiet: [noRecord, failed] });
         const run = { scenario, pp: best, day: day + 1, dayEp, at, perks, cap, ...who };
         const earned = { ...run, noRecord };
         const banked = recordDay(had, earned);
@@ -90,15 +143,9 @@ export function runProgress(
           ending < endingEp - endingOn(had, scenario);
         return finished ? recordBeaten(done, scenario) : done;
       });
-      return queue.then((): EpBanking => ({
-        day,
-        earned: dayEp,
-        before,
-        added,
-        ...(extra > 0 ? { bonus: extra } : {}),
-        ...(ending > 0 ? { ending } : {}),
-        ...(full ? { full } : {}),
-      }));
+      return queue.then(() =>
+        banking({ day, earned: dayEp, before, added }, { bonus: extra, ending, full, record }),
+      );
     },
     settled: () => queue,
   };

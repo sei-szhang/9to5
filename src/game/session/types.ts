@@ -1,3 +1,4 @@
+import type { PerfRecord } from "./perf-record";
 import type { FpsCap, StyleId } from "../../core";
 import { type FloorChoice } from "../../sim";
 import { type Mood, type Vec2 } from "../../core";
@@ -76,6 +77,10 @@ export interface SessionOptions {
   readonly perfStats?: boolean;
   /** Most frames drawn a second (settings). */
   readonly fpsCap?: FpsCap;
+  /** Takes newly counted frame timings to keep (SCR-2190). */
+  readonly onPerf?: ((record: PerfRecord) => void) | undefined;
+  /** The frame rate has stayed low at a quality that can be lowered (SCR-2323). */
+  readonly onSlow?: ((fps: number) => void) | undefined;
   /** Rendering style (settings). */
   readonly style?: StyleId;
   readonly seed: number;
@@ -86,6 +91,8 @@ export interface SessionOptions {
   readonly start?: { readonly floorId: string; readonly roomId: string } | "random" | undefined;
   /** Real minutes per workday (settings `game.dayLengthMinutes`); undefined = no clock. */
   readonly dayLengthMinutes?: number | undefined;
+  /** False keeps the light still (a Challenge has no time of day). */
+  readonly daylight?: boolean | undefined;
   /** Game speed (SCR-1110): 1 is normal. Change it in a run with `setSpeed`. */
   readonly speed?: number | undefined;
   readonly onHud: (hud: HudState) => void;

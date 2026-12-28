@@ -1,0 +1,607 @@
+{
+ "format": "9to5-scenarios",
+ "version": 3,
+ "simplename": "Scenarios",
+ "id": "bitmap-basement-scenarios",
+ "scenarios": [
+  {
+   "id": "going-gold",
+   "title": "Playtester",
+   "episode": "Ep. 1: Going Gold",
+   "character": "kim",
+   "startRoom": {
+    "floorId": "f2-floor",
+    "spaceId": "f2-front"
+   },
+   "difficulty": "hard",
+   "start": {
+    "reputation": 30
+   },
+   "minReputation": 20,
+   "objectives": [
+    {
+     "day": "mon",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 36
+      }
+     ],
+     "teaser": "Level one loads. The rest may not.",
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 40,
+       "ep": 2
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "g-bug-mail",
+       "g-level-one",
+       "g-crash",
+       "g-text"
+      ]
+     }
+    },
+    {
+     "day": "tue",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 40
+      },
+      {
+       "kind": "reputation",
+       "min": 38
+      }
+     ],
+     "teaser": "Something keeps going round and round.",
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 44,
+       "ep": 2
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "g-sprites",
+       "g-bytes",
+       "g-jump",
+       "g-menu",
+       "g-phone"
+      ]
+     }
+    },
+    {
+     "day": "wed",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 46
+      },
+      {
+       "kind": "reputation",
+       "min": 40
+      },
+      {
+       "kind": "social",
+       "axis": "skill",
+       "min": 8
+      },
+      {
+       "kind": "social",
+       "axis": "rules",
+       "min": 8
+      }
+     ],
+     "pick": 3,
+     "teaser": "The factory is waiting for a form.",
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 50,
+       "ep": 2
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "g-trace",
+       "g-kit",
+       "g-retest",
+       "g-art",
+       "g-build"
+      ]
+     }
+    },
+    {
+     "day": "thu",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 40
+      },
+      {
+       "kind": "reputation",
+       "min": 43
+      },
+      {
+       "kind": "social",
+       "axis": "skill",
+       "min": 12
+      },
+      {
+       "kind": "social",
+       "axis": "rules",
+       "min": 12
+      },
+      {
+       "kind": "task",
+       "taskId": "g-hand"
+      }
+     ],
+     "pick": 4,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 46,
+       "ep": 2
+      },
+      {
+       "kind": "games",
+       "min": 1,
+       "ep": 1
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "g-last",
+       "g-form",
+       "g-burn",
+       "g-hand"
+      ]
+     }
+    }
+   ],
+   "carryOver": {
+    "percent": 25,
+    "max": 5
+   },
+   "intro": {
+    "background": "It is 1987. Bitmap Basement, a studio of eight, must send Square Dragon to the factory on Thursday, and level eight does not end.",
+    "level": "Going Gold: the last week before the factory.",
+    "role": "You are {player}, the Playtester.",
+    "goal": "Find why the last level loops, fix what else you meet and get the signed form to the factory by Thursday. Start at your terminal."
+   },
+   "config": {
+    "setup": "cfg/setup.json",
+    "furnishingLayout": "cfg/furnishings.json",
+    "playerSchedule": "cfg/player-schedule-setup.json",
+    "rules": "cfg/gameplay-rules.json",
+    "finishes": "cfg/building-finishes.json",
+    "access": "cfg/access.json",
+    "pictures": "cfg/pictures.json",
+    "endings": "cfg/endings.json",
+    "sounds": "cfg/sounds.json",
+    "collectibles": "cfg/collectibles.json",
+    "perks": "cfg/perks.json"
+   }
+  },
+  {
+   "id": "box-art-war",
+   "title": "Producer",
+   "episode": "Ep. 2: The Box Art War",
+   "requires": "going-gold",
+   "character": "kim",
+   "startRoom": {
+    "floorId": "f2-floor",
+    "spaceId": "f2-front"
+   },
+   "difficulty": "hard",
+   "start": {
+    "reputation": 30
+   },
+   "minReputation": 20,
+   "objectives": [
+    {
+     "day": "mon",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 36
+      }
+     ],
+     "teaser": "Everyone wants bytes. Time to measure.",
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 48,
+       "ep": 2
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "b-hear-nova",
+       "b-hear-lumen",
+       "b-hear-hex",
+       "b-memos",
+       "b-chart"
+      ]
+     }
+    },
+    {
+     "day": "tue",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 54
+      },
+      {
+       "kind": "reputation",
+       "min": 38
+      }
+     ],
+     "teaser": "Somebody will have to offer a swap.",
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 64,
+       "ep": 2
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "b-font",
+       "b-compress",
+       "b-repack",
+       "b-loader",
+       "b-proofs"
+      ]
+     }
+    },
+    {
+     "day": "wed",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 55
+      },
+      {
+       "kind": "reputation",
+       "min": 38
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 8
+      },
+      {
+       "kind": "social",
+       "axis": "power",
+       "min": 8
+      }
+     ],
+     "pick": 3,
+     "teaser": "The box goes to print. Who's on it?",
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 62,
+       "ep": 2
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "b-swap",
+       "b-savings",
+       "b-credits",
+       "b-mockup",
+       "b-demo-build"
+      ]
+     }
+    },
+    {
+     "day": "thu",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 55
+      },
+      {
+       "kind": "reputation",
+       "min": 42
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 13
+      },
+      {
+       "kind": "social",
+       "axis": "power",
+       "min": 13
+      },
+      {
+       "kind": "task",
+       "taskId": "b-call"
+      }
+     ],
+     "pick": 4,
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 62,
+       "ep": 2
+      },
+      {
+       "kind": "games",
+       "min": 1,
+       "ep": 1
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "b-fit",
+       "b-box",
+       "b-ship",
+       "b-call"
+      ]
+     }
+    }
+   ],
+   "carryOver": {
+    "percent": 25,
+    "max": 5
+   },
+   "intro": {
+    "background": "The sequel has four free kilobytes. Lumen wants them for the art, Nova for the music and Hex for the code. It goes to the factory on Thursday.",
+    "level": "The Box Art War: one cartridge, three claims.",
+    "role": "You are {player}, the Producer.",
+    "goal": "Hear every side, find the bytes and rule on who gets them. Start at your terminal."
+   },
+   "config": {
+    "setup": "cfg/setup.json",
+    "furnishingLayout": "cfg/furnishings.json",
+    "playerSchedule": "cfg/player-schedule-setup.json",
+    "rules": "cfg/gameplay-rules.json",
+    "finishes": "cfg/building-finishes.json",
+    "access": "cfg/access.json",
+    "pictures": "cfg/pictures.json",
+    "endings": "cfg/endings.json",
+    "sounds": "cfg/sounds.json",
+    "collectibles": "cfg/collectibles.json",
+    "perks": "cfg/perks.json"
+   }
+  },
+  {
+   "id": "cursed-cartridge",
+   "title": "Debugger",
+   "episode": "Ep. 3: The Cursed Cartridge",
+   "requires": "box-art-war",
+   "character": "kim",
+   "startRoom": {
+    "floorId": "f2-floor",
+    "spaceId": "f2-front"
+   },
+   "difficulty": "extreme",
+   "start": {
+    "reputation": 27
+   },
+   "minReputation": 22,
+   "objectives": [
+    {
+     "day": "mon",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 42
+      },
+      {
+       "kind": "reputation",
+       "min": 31
+      }
+     ],
+     "teaser": "Time to open up the code.",
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 46,
+       "ep": 2
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "c-reports",
+       "c-freeze",
+       "c-map",
+       "c-pattern",
+       "c-vault-log"
+      ]
+     }
+    },
+    {
+     "day": "tue",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 50
+      },
+      {
+       "kind": "reputation",
+       "min": 39
+      },
+      {
+       "kind": "social",
+       "axis": "rules",
+       "min": 8
+      }
+     ],
+     "teaser": "Three fixes, and the order matters.",
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 54,
+       "ep": 2
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "c-bus",
+       "c-palette",
+       "c-retest",
+       "c-table",
+       "c-schematics"
+      ]
+     }
+    },
+    {
+     "day": "wed",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 56
+      },
+      {
+       "kind": "reputation",
+       "min": 52
+      },
+      {
+       "kind": "social",
+       "axis": "skill",
+       "min": 2
+      },
+      {
+       "kind": "social",
+       "axis": "rules",
+       "min": 12
+      }
+     ],
+     "teaser": "Ship it, or leave it in the drawer?",
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 60,
+       "ep": 2
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "c-order",
+       "c-save",
+       "c-frames",
+       "c-recover",
+       "c-rebuild"
+      ]
+     }
+    },
+    {
+     "day": "thu",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 50
+      },
+      {
+       "kind": "reputation",
+       "min": 56
+      },
+      {
+       "kind": "social",
+       "axis": "skill",
+       "min": 2
+      },
+      {
+       "kind": "social",
+       "axis": "rules",
+       "min": 12
+      },
+      {
+       "kind": "task",
+       "taskId": "c-play-end"
+      }
+     ],
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 54,
+       "ep": 2
+      },
+      {
+       "kind": "games",
+       "min": 1,
+       "ep": 1
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "c-final",
+       "c-checksum",
+       "c-burn",
+       "c-play-end"
+      ]
+     }
+    }
+   ],
+   "carryOver": {
+    "percent": 25,
+    "max": 5
+   },
+   "intro": {
+    "background": "A game that passed every test now freezes, but only on cartridges with all three of last week's fixes. The factory presses on Thursday.",
+    "level": "The Cursed Cartridge: an extreme week.",
+    "role": "You are {player}, the Debugger.",
+    "goal": "Fix the three bugs in the right order, find what wakes underneath and decide whether it ships. Start at your terminal."
+   },
+   "config": {
+    "setup": "cfg/setup.json",
+    "furnishingLayout": "cfg/furnishings.json",
+    "playerSchedule": "cfg/player-schedule-setup.json",
+    "rules": "cfg/gameplay-rules.json",
+    "finishes": "cfg/building-finishes.json",
+    "access": "cfg/access.json",
+    "pictures": "cfg/pictures.json",
+    "endings": "cfg/endings.json",
+    "sounds": "cfg/sounds.json",
+    "collectibles": "cfg/collectibles.json",
+    "perks": "cfg/perks.json"
+   }
+  }
+ ]
+}

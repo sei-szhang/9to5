@@ -15,6 +15,7 @@ import spreadsheetSum from "./levels/spreadsheet-sum.json";
 import staplerTiming from "./levels/stapler-timing.json";
 import sudoku4 from "./levels/sudoku-4x4.json";
 import sudoku6 from "./levels/sudoku-6x6.json";
+import { GAME_SECONDS } from "./rules";
 import type { Levels, MinigameType } from "./types";
 
 /** A level of any game. */
@@ -47,7 +48,8 @@ export function findLevel(f: WorldFiles, gameType: string, id: string): AnyLevel
 
 /**
  * The levels a task can draw from: the world's own of that game and difficulty when it has any,
- * else the shared ones.
+ * else the shared ones. There are no shared extreme levels: the hard ones stand in, played with
+ * less time ({@link extremeSeconds}).
  */
 export function drawLevels(
   f: WorldFiles,
@@ -56,7 +58,33 @@ export function drawLevels(
 ): readonly AnyLevel[] {
   const fits = (p: AnyLevel): boolean => difficulty === undefined || p.difficulty === difficulty;
   const own = levelsIn(f.puzzleBanks, gameType).filter(fits);
-  return own.length > 0 ? own : levelsIn(SHARED_BANKS, gameType).filter(fits);
+  if (own.length > 0) return own;
+  if (difficulty === "extreme") return drawLevels(f, gameType, "hard");
+  return levelsIn(SHARED_BANKS, gameType).filter(fits);
+}
+
+/** The share of a level's time an extreme task leaves, when the level is not an extreme one. */
+const EXTREME_TIME = 0.8;
+
+/**
+ * The time limit of a level for a task of `difficulty`: the task's own limit (`cap`), and for an
+ * extreme task playing an easier level, at most {@link EXTREME_TIME} of the level's time.
+ */
+export function extremeSeconds(
+  gameType: string,
+  level: AnyLevel,
+  difficulty: Difficulty | undefined,
+  cap: number | undefined,
+): number | undefined {
+  if (difficulty !== "extreme" || level.difficulty === "extreme") return cap;
+  const l = level as { readonly seconds?: number };
+  const own =
+    gameType === "inbox-sort"
+      ? (level as unknown as Levels["inbox-sort"]).secondsPerEmail *
+        (level as unknown as Levels["inbox-sort"]).emails.length
+      : (l.seconds ?? GAME_SECONDS);
+  const short = Math.round(own * EXTREME_TIME);
+  return cap === undefined ? short : Math.min(cap, short);
 }
 
 /** The fastest an email may move when a task shortens Inbox Sort. */

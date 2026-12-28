@@ -19,19 +19,26 @@ goals, and break no limit. It is not a collector of points. Work counts when:
   requires;
 - it is one of a day's main tasks (`goHome.tasks`);
 - today's PP goal asks for more than that work can pay (then only as much extra as needed);
-- it raises Reputation or social capital while a goal still asks for more of it (of an "any N"
+- it raises Reputation or social capital while a goal still asks for more of it, or lowers a color
+  while a low goal still asks for less of it (of an "any N"
   day, only the N easiest goals are worked on; when one of them is Reputation, which can run out of
   chances, the easiest social goal left is worked on too);
 - it opens a lock that keeps the player from such work.
 
-Collectibles, the games of objects, errands, newsletters and optional meetings that do none of this
-are left alone. A scenario with no objectives has nothing to aim at, so all of its work counts. It is
+A person's favor (doc 05, "Favors") comes last: they are offered once the day's other goals are met,
+and auto play asks for one only while today's goals are
+not yet met, it raises one of them and there is nothing else to do right now. It takes one at a
+time, the one that raises the most open goals first, and finishes one the player asked for.
+
+Collectibles, errands, newsletters and optional meetings that do none of this are left alone. The
+games of objects are played only for a `games` goal, and a `collectibles` goal is left to the
+player. A scenario with no objectives has nothing to aim at, so all of its work counts. It is
 a good greedy player, not a proof: it does not try every possible week.
 
 ## How it picks a step
 
 1. The meeting that is on, or starts within 30 game minutes.
-2. Anything due today: finishing accepted tasks, accepting mail and invitations at the computer,
+2. Anything due today: finishing accepted tasks, accepting mail and invitations at the starting point,
    NPCs' offers, work talks and social chats. Equally urgent steps go to named work before
    extra PP, then nearest first.
 3. Otherwise wait for the next mail, meeting or unlocking door, or leave work.
@@ -42,8 +49,8 @@ it could be done without end.
 ## Random results
 
 Reputation answers are picked by their expected value, never one that could break the day's
-Reputation floor, and a chance to open a lock counts for much more. A social answer the bank marks
-as `good` is picked; otherwise which range it rolls from is chance. A rehearsal and the real run
+Reputation floor, and a chance to open a lock counts for much more. A social answer is picked only when
+its odds and number, both on the screen, are expected to help a social goal; the rest is left. A rehearsal and the real run
 use the same seed, but the plan only decides *when* to finish tasks, never which answer to give.
 The scenario's minimum Reputation comes first: the answer least likely to drop Reputation below it
 is picked, and a work talk that could drop it there is skipped. Once the run is lost, auto play

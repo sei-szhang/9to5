@@ -1,3 +1,5 @@
+import { useStationWords } from "./station-words";
+import { fillStation } from "../workweek";
 import type { ComponentChildren, JSX } from "preact";
 import { useState } from "preact/hooks";
 import { Button, ZoomImage } from "../ui";
@@ -21,7 +23,7 @@ export const HELP_DIAGRAMS: Readonly<
 > = {
   flow: { src: flowSvg, alt: "9 AM start, tasks, 5 PM recap, next day" },
   screen: { src: screenShot, alt: "The screen during a run, with its parts numbered", shot: true },
-  marks: { src: marksShot, alt: "The office with an @ over your computer", shot: true },
+  marks: { src: marksShot, alt: "The office with an {mark} over your {station}", shot: true },
   talk: { src: talkShot, alt: "An NPC's dialog with a work talk", shot: true },
   tasks: { src: tasksSvg, alt: "Offer, accept, do it, reward" },
   points: { src: pointsSvg, alt: "A task pays a fixed EP and a PP that depends on quality" },
@@ -34,22 +36,24 @@ export const HELP_DIAGRAMS: Readonly<
 export function HelpApp(props: { readonly pages?: readonly HelpPage[] }): JSX.Element {
   const pages = props.pages ?? HELP_PAGES;
   const [i, setI] = useState(0);
+  const words = useStationWords();
   const page = pages[i];
+  const fill = (text: string): string => fillStation(text, words);
   if (!page) return <p>No help pages.</p>;
   const diagram = HELP_DIAGRAMS[page.diagram];
   return (
     <div class="help" data-testid="help-app">
-      <h3 data-testid="help-title">{page.title}</h3>
-      <p class="help__lead">{page.lead}</p>
+      <h3 data-testid="help-title">{fill(page.title)}</h3>
+      <p class="help__lead">{fill(page.lead)}</p>
       <ZoomImage
         key={diagram.src}
         class={diagram.shot ? "help__shot" : "help__diagram"}
         src={diagram.src}
-        alt={diagram.alt}
+        alt={fill(diagram.alt)}
       />
       <Points class="help__points" numbered={page.numbered}>
         {page.points.map((p) => (
-          <li key={p}>{p}</li>
+          <li key={p}>{fill(p)}</li>
         ))}
       </Points>
       {/* The first page has no Back and the last no Next; their places stay. */}

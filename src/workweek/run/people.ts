@@ -3,10 +3,12 @@ import {
   type DialogueLine,
   type DialoguePrompt,
   type NpcPlacement,
+  type TaskDefinition,
   type WorldFiles,
 } from "../types";
 import { onDay, type PersonLookInput } from "../../core";
 import { deadlineMinute } from "../time";
+import { lowAxes, objectiveDay, standingTargets, type StandingTargets } from "../objectives";
 import { greetingPoolsFor, personalityLook, workPromptsFor } from "../personality";
 import { boostedProbability, reputationHelpBoost } from "../help";
 import { RunClock } from "./clock";
@@ -14,6 +16,7 @@ import {
   type BadgeKind,
   type NpcView,
   type Offer,
+  type PromptRoll,
   type ReputationGate,
   type TalkReply,
   type TaskAttempt,
@@ -28,6 +31,10 @@ function linesToday(lines: readonly DialogueLine[], day: number): readonly Dialo
   const today = lines.filter((l) => l.days && onDay(l.days, day));
   return today.length > 0 ? today : lines.filter((l) => !l.days);
 }
+
+/** A work talk answer with Reputation at stake that did not pay off. */
+const backfired = (c: DialoguePrompt["choices"][number], won: boolean): boolean =>
+  !won && (c.reward.reputation !== 0 || c.penalty.reputation !== 0);
 
 /** Coworkers: what they offer, say and ask. */
 export abstract class RunPeople extends RunClock {
@@ -76,6 +83,98 @@ export abstract class RunPeople extends RunClock {
       status: "open",
     };
     this.offers.set(key, offer);
+    return offer;
+  }
+
+  /** Whether `favor` would move something further toward one of `targets`. */
+  private favorRaises(
+    npcId: string,
+    favor: TaskDefinition,
+    targets: StandingTargets,
+  ): { reputation: boolean; social: number } {
+    const { reputation, capital } = favor.reward;
+    const down = lowAxes(this.scenarioRules);
+    const short = this.socialColors(npcId).filter((a) => {
+      const target = targets.social[a];
+      if (!capital || target === undefined) return false;
+      return down.has(a) ? this.social[a] > target : this.social[a] < target;
+    });
+    const low = targets.reputation !== undefined && this.reputation < targets.reputation;
+    return { reputation: !!reputation && low, social: short.length };
+  }
+
+  /**
+   * The person's favor in this scenario: `favorLow` where one of their colors is asked to be low
+   * (SCR-2340), else `favor`.
+   */
+  private favorTaskOf(c: NpcPlacement): TaskDefinition | undefined {
+    const down = lowAxes(this.scenarioRules);
+    const low = c.favorLow !== undefined && this.socialColors(c.id).some((a) => down.has(a));
+    const id = low ? c.favorLow : c.favor;
+    return id === undefined ? undefined : this.tasks.get(id);
+  }
+
+  /**
+   * How many of today's unmet goals the NPC's favor raises; 0 once today needs no more goals
+   * (SCR-2250).
+   */
+  favorHelpsToday(npcId: string): number {
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
+    const task = c && this.favorTaskOf(c);
+    const { day } = this.today();
+    const entry = objectiveDay(this.scenarioRules, day);
+    if (!task || !entry) return 0;
+    const met = this.dayReport(day);
+    if (!met || met.met >= met.need) return 0;
+    const open = entry.goals.filter((_, i) => met.goals[i]?.met === false);
+    const targets = standingTargets({ objectives: [{ ...entry, goals: open }] }, day);
+    const raises = this.favorRaises(npcId, task, targets);
+    return Number(raises.reputation) + raises.social;
+  }
+
+  /**
+   * Whether today's other primary goals are done, leaving only Reputation and social capital: all
+   * of them, or as many as count on a day that asks for some of its goals (SCR-2270).
+   */
+  private otherGoalsDone(): boolean {
+    const { day } = this.today();
+    const goals = objectiveDay(this.scenarioRules, day)?.goals ?? [];
+    const report = this.dayReport(day);
+    if (!report) return true;
+    const others = goals.flatMap((g, i) =>
+      g.kind === "reputation" || g.kind === "social" || g.kind === "social-low"
+        ? []
+        : [report.goals[i]?.met === true],
+    );
+    return others.filter(Boolean).length >= Math.min(report.need, others.length);
+  }
+
+  /**
+   * The NPC's favor, once today's other goals are done, while the run is short of a Reputation or
+   * social goal from today on that it raises: one at a time, and as often as needed (SCR-2250).
+   */
+  private favorOffer(c: NpcPlacement): Offer | undefined {
+    const task = this.favorTaskOf(c);
+    if (!task || this.challenge || !this.otherGoalsDone()) return undefined;
+    const { day } = this.today();
+    const raises = this.favorRaises(c.id, task, standingTargets(this.scenarioRules, day));
+    if (!raises.reputation && raises.social === 0) return undefined;
+    const mine = [...this.offers.values()].filter((o) => o.favor && o.npcId === c.id);
+    if (mine.some((o) => this.attempts.get(o.id)?.status === "active")) return undefined;
+    const due = { day: WEEKDAYS[day % WEEKDAYS.length] ?? "fri", at: "17:00" };
+    const open = mine.find((o) => o.status === "open" && o.deadline.day === due.day);
+    if (open) return open;
+    const offer: Offer = {
+      id: `favor/${c.id}/${String(mine.length)}`,
+      task,
+      deadline: due,
+      source: "npc",
+      npcId: c.id,
+      origin: this.files.peopleBank.people.find((p) => p.id === c.personId)?.name ?? "",
+      status: "open",
+      favor: true,
+    };
+    this.offers.set(offer.id, offer);
     return offer;
   }
 
@@ -138,6 +237,7 @@ export abstract class RunPeople extends RunClock {
       return act.type === "talk" && keys.has(act.personKey);
     });
     const offerOpen = offer?.status === "open" && this.canAccept(offer.id);
+    const favor = this.favorOffer(c);
     const { gate, closed } = this.shownGate(c, offerOpen || conv !== undefined);
     return {
       placement: c,
@@ -151,6 +251,7 @@ export abstract class RunPeople extends RunClock {
       gate,
       conversationEp: conv?.ep,
       offer: offerOpen ? offer : undefined,
+      favor: favor && this.canAccept(favor.id) ? favor : undefined,
       meetingOffer: meeting ? this.meetingEntry(meeting.id) : undefined,
       talkTasks,
       turnInTasks: this.carried().filter((a) => {
@@ -299,9 +400,8 @@ export abstract class RunPeople extends RunClock {
     const choice = conv?.prompt.choices.find((x) => x.id === choiceId);
     if (!conv || !choice) return undefined;
     const { key } = this.slot(c);
-    // Roll the reward chance (raised by help) on a stream of the run seed: reward, else penalty.
-    const percent = this.oddsOf(c, conv.prompt)[choice.id] ?? choice.reward.percent;
-    const won = this.rng(`roll:${key}:${choice.id}`).next() * 100 < percent;
+    // Reward on a roll under the chance, else penalty.
+    const { percent, won } = this.promptRoll(key, c, conv.prompt, choice);
     const raw = won ? choice.reward.reputation : choice.penalty.reputation;
     const delta = this.softened(raw);
     this.talked.add(key);
@@ -310,18 +410,48 @@ export abstract class RunPeople extends RunClock {
     const before = this.reputation;
     this.changeReputation(raw);
     // A finished conversation earns its own EP and no PP (gameplay-design "Rewards").
-    this.earnings.push({ day: this.today().day, ep: conv.ep, pp: 0, source: `talk:${key}` });
+    const ep = this.earn({ day: this.today().day, ep: conv.ep, pp: 0, source: `talk:${key}` });
     const pool = this.files.dialogueBank.linePools.find((p) => p.id === conv.prompt.followUpPoolId);
     const line = this.lineOf(pool?.lines, `follow:${key}`);
     const who = this.files.peopleBank.people.find((p) => p.id === c.personId)?.name ?? c.id;
     for (const fn of this.talkListeners)
-      fn({ npcId: c.id, name: who, ep: conv.ep, reputation: this.reputation - before });
+      fn({
+        npcId: c.id,
+        name: who,
+        ep,
+        reputation: this.reputation - before,
+        backfired: backfired(choice, won),
+      });
     const ids = choice.reward.unlock ?? [];
     const unlocked = won ? this.access.unlock(ids, "talk") : undefined;
     this.changed();
     this.announce(unlocked);
     const access = this.access.resultText(ids, won);
     return { line, delta, won, percent, ...(access ? { access } : {}) };
+  }
+
+  /**
+   * The roll {@link answerPrompt} would make for this answer, without applying it: the dialog
+   * shows the roll before it counts (SCR-2240).
+   */
+  rollPrompt(npcId: string, choiceId: string): PromptRoll | undefined {
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
+    if (!c || this.talkingIsOver()) return undefined;
+    const conv = this.conversation(c);
+    const choice = conv?.prompt.choices.find((x) => x.id === choiceId);
+    return conv && choice && this.promptRoll(this.slot(c).key, c, conv.prompt, choice);
+  }
+
+  /** Rolls the reward chance (raised by help) on a stream of the run seed. */
+  private promptRoll(
+    key: string,
+    c: NpcPlacement,
+    prompt: DialoguePrompt,
+    choice: DialoguePrompt["choices"][number],
+  ): PromptRoll {
+    const percent = this.oddsOf(c, prompt)[choice.id] ?? choice.reward.percent;
+    const roll = this.rng(`roll:${key}:${choice.id}`).next() * 100;
+    return { roll, percent, won: roll < percent };
   }
 
   /** No work talk is answered after 17:00, or once the run is lost (SCR-1450). */
@@ -351,8 +481,13 @@ export abstract class RunPeople extends RunClock {
     if (!c || this.met.has(c.personId)) return;
     this.met.add(c.personId);
     const name = this.personName(npcId);
-    this.earnings.push({ day: this.today().day, ep: MET_EP, pp: 0, source: `met:${c.personId}` });
-    for (const fn of this.metListeners) fn({ name, ep: MET_EP });
+    const ep = this.earn({
+      day: this.today().day,
+      ep: MET_EP,
+      pp: 0,
+      source: `met:${c.personId}`,
+    });
+    for (const fn of this.metListeners) fn({ name, ep });
     this.changed();
   }
 

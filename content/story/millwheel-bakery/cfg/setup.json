@@ -1,0 +1,1454 @@
+{
+ "format": "9to5-setup",
+ "version": 3,
+ "simplename": "NPCs",
+ "id": "millwheel-bakery-setup",
+ "buildingId": "fb-millwheel",
+ "npcPlacements": [
+  {
+   "id": "mabel-at-work",
+   "personId": "mabel",
+   "floorId": "f2-floor",
+   "spaceId": "f2-mixing",
+   "at": [
+    10.3,
+    3.1
+   ],
+   "ambientPoolId": "mabel-ambient",
+   "favor": "favor-mabel",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "fair-week"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-find-stain",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "fair-week"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-margin",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "fair-week"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2,
+      "promptId": "a-finish"
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-cocoa",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-feed",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-nuts",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "three-weddings"
+     ]
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2,
+      "promptId": "c-seating"
+     }
+    }
+   ]
+  },
+  {
+   "id": "osric-at-work",
+   "personId": "osric",
+   "floorId": "f3-floor",
+   "spaceId": "f3-loft",
+   "at": [
+    4.7,
+    10.3
+   ],
+   "ambientPoolId": "osric-ambient",
+   "favor": "favor-osric",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "fair-week"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-grease",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "fair-week"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-weigh",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "fair-week"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-grind",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-flour",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-thank",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pim-at-work",
+   "personId": "pim",
+   "floorId": "f1-floor",
+   "spaceId": "f1-yard",
+   "at": [
+    19.4,
+    10.6
+   ],
+   "ambientPoolId": "pim-ambient",
+   "favor": "favor-pim",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "fair-week"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-change",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "fair-week"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-buns",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "fair-week"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-slice",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-round",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-sample",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-load",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hettie-at-work",
+   "personId": "hettie",
+   "floorId": "f1-floor",
+   "spaceId": "f1-shop",
+   "at": [
+    3.4,
+    3.4
+   ],
+   "ambientPoolId": "hettie-ambient",
+   "favor": "favor-hettie",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "fair-week"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "fair-week"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "fair-week"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2,
+      "promptId": "b-village"
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-quarrel",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-feud",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-together",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "barnaby-at-work",
+   "personId": "barnaby",
+   "floorId": "f1-floor",
+   "spaceId": "f1-shed",
+   "at": [
+    18.8,
+    4.6
+   ],
+   "ambientPoolId": "barnaby-ambient",
+   "favor": "favor-barnaby",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "fair-week"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-loaf",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "fair-week"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "fair-week"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-last-layer",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-bank",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-log",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-hours",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-lemon",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "lark-at-work",
+   "personId": "lark",
+   "floorId": "f2-floor",
+   "spaceId": "f2-icing",
+   "at": [
+    11.9,
+    9.8
+   ],
+   "ambientPoolId": "lark-ambient",
+   "favor": "favor-lark",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "fair-week"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-eggs",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "fair-week"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "fair-week"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-ice",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-scald",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-label",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-spare",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-ice",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fennel-at-work",
+   "personId": "fennel",
+   "floorId": "f1-floor",
+   "spaceId": "f1-yard",
+   "at": [
+    16.9,
+    12.6
+   ],
+   "ambientPoolId": "fennel-ambient",
+   "favor": "favor-fennel",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "fair-week"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "fair-week"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-berries",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "fair-week"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "a-goose",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-measure",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-alibi",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-catch",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-names",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-cousin",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "roomBindings": [
+  {
+   "key": "shop",
+   "floorId": "f1-floor",
+   "spaceId": "f1-shop",
+   "entranceConnectionId": "f1-door-shop"
+  },
+  {
+   "key": "stair",
+   "floorId": "f1-floor",
+   "spaceId": "f1-stair",
+   "entranceConnectionId": "f1-door-stair"
+  },
+  {
+   "key": "pantry",
+   "floorId": "f1-floor",
+   "spaceId": "f1-pantry",
+   "entranceConnectionId": "f1-door-pantry"
+  },
+  {
+   "key": "cellar",
+   "floorId": "f1-floor",
+   "spaceId": "f1-cellar",
+   "entranceConnectionId": "f1-door-cellar"
+  },
+  {
+   "key": "shed",
+   "floorId": "f1-floor",
+   "spaceId": "f1-shed",
+   "entranceConnectionId": "f1-door-shed"
+  },
+  {
+   "key": "yard",
+   "floorId": "f1-floor",
+   "spaceId": "f1-yard",
+   "entranceConnectionId": "f1-door-yard"
+  },
+  {
+   "key": "mixing",
+   "floorId": "f2-floor",
+   "spaceId": "f2-mixing",
+   "entranceConnectionId": "f2-door-mixing"
+  },
+  {
+   "key": "icing",
+   "floorId": "f2-floor",
+   "spaceId": "f2-icing",
+   "entranceConnectionId": "f2-door-icing"
+  },
+  {
+   "key": "proving",
+   "floorId": "f2-floor",
+   "spaceId": "f2-proving",
+   "entranceConnectionId": "f2-door-proving"
+  },
+  {
+   "key": "office",
+   "floorId": "f2-floor",
+   "spaceId": "f2-office",
+   "entranceConnectionId": "f2-door-office"
+  },
+  {
+   "key": "tasting",
+   "floorId": "f2-floor",
+   "spaceId": "f2-tasting",
+   "entranceConnectionId": "f2-door-tasting"
+  },
+  {
+   "key": "gallery",
+   "floorId": "f3-floor",
+   "spaceId": "f3-gallery",
+   "entranceConnectionId": "f3-door-gallery"
+  }
+ ],
+ "personBindings": [
+  {
+   "key": "mabel",
+   "npcId": "mabel-at-work"
+  },
+  {
+   "key": "osric",
+   "npcId": "osric-at-work"
+  },
+  {
+   "key": "pim",
+   "npcId": "pim-at-work"
+  },
+  {
+   "key": "hettie",
+   "npcId": "hettie-at-work"
+  },
+  {
+   "key": "barnaby",
+   "npcId": "barnaby-at-work"
+  },
+  {
+   "key": "lark",
+   "npcId": "lark-at-work"
+  },
+  {
+   "key": "fennel",
+   "npcId": "fennel-at-work"
+  }
+ ],
+ "minigameLogo": true,
+ "minigameText": [
+  {
+   "gameType": "stapler-timing",
+   "title": "Pull it now",
+   "line": "One clean pull. Too soon is dough, too late is coal."
+  },
+  {
+   "gameType": "coffee-run",
+   "title": "The bun round",
+   "line": "Every door, every bun, the right way round."
+  },
+  {
+   "gameType": "meeting-memory",
+   "title": "Whose order",
+   "line": "Match each cake to whoever asked for it."
+  },
+  {
+   "gameType": "spreadsheet-sum",
+   "title": "Weigh it out",
+   "line": "Find the two weights that make the total."
+  },
+  {
+   "gameType": "inbox-sort",
+   "title": "Spike the slips",
+   "line": "What bakes today, and what can wait."
+  },
+  {
+   "gameType": "cable-connect",
+   "title": "Set the sails",
+   "line": "Every rope to its own cleat, none crossed."
+  },
+  {
+   "gameType": "spot-the-typo",
+   "title": "Proof the label",
+   "line": "One wrong letter and it is salt for sugar."
+  },
+  {
+   "gameType": "calendar-tetris",
+   "title": "Fit the ovens",
+   "line": "Every bake gets an hour, and no two share it."
+  }
+ ],
+ "objectTasks": [
+  {
+   "placementId": "big-berta",
+   "name": "Big Berta",
+   "lines": [
+    "I have pulled four thousand loaves. I remember the one I dropped.",
+    "Hold me by the end. No, the other end.",
+    "Too long for this room. So is the baker's patience."
+   ],
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing"
+   },
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "fair-week"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "fair-week"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "fair-week"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    }
+   ]
+  },
+  {
+   "placementId": "round-board",
+   "name": "The morning round",
+   "lines": [
+    "Seven buns for the vicar. Do not ask.",
+    "The goose has rubbed out number nine again.",
+    "Chalk is cheap. Forgetting Mrs. Plum is not."
+   ],
+   "activity": {
+    "type": "minigame",
+    "gameType": "coffee-run"
+   },
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "fair-week"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "fair-week"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "fair-week"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    }
+   ]
+  },
+  {
+   "placementId": "order-spike",
+   "name": "The order spike",
+   "lines": [
+    "I hold every promise this bakery ever made.",
+    "Somebody ordered a cake for yesterday.",
+    "Careful. I am sharper than the slips."
+   ],
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort"
+   },
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "fair-week"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "fair-week"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "fair-week"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    }
+   ]
+  },
+  {
+   "placementId": "old-scales",
+   "name": "The old scales",
+   "lines": [
+    "I have never been wrong. I have been leaned on.",
+    "That is a thumb, not flour.",
+    "An ounce is an ounce, whatever your aunt says."
+   ],
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum"
+   },
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "fair-week"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "fair-week"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "fair-week"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "runaway-starter"
+     ],
+     "difficulty": "easy",
+     "ep": 1
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "three-weddings"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    }
+   ]
+  }
+ ],
+ "objectBindings": [
+  {
+   "key": "flour-sacks",
+   "placementId": "flour-sacks"
+  },
+  {
+   "key": "pantry-shelf",
+   "placementId": "pantry-shelf"
+  },
+  {
+   "key": "cellar-crocks",
+   "placementId": "cellar-crocks"
+  },
+  {
+   "key": "cellar-shelf",
+   "placementId": "cellar-shelf"
+  },
+  {
+   "key": "shed-shelf",
+   "placementId": "shed-shelf"
+  },
+  {
+   "key": "yard-cart",
+   "placementId": "yard-cart"
+  },
+  {
+   "key": "yard-crates",
+   "placementId": "yard-crates"
+  },
+  {
+   "key": "recipe-shelf",
+   "placementId": "recipe-shelf"
+  },
+  {
+   "key": "icing-stand",
+   "placementId": "icing-stand"
+  },
+  {
+   "key": "icing-shelf",
+   "placementId": "icing-shelf"
+  },
+  {
+   "key": "proof-rack",
+   "placementId": "proof-rack"
+  },
+  {
+   "key": "office-shelf",
+   "placementId": "office-shelf"
+  },
+  {
+   "key": "tasting-cabinet",
+   "placementId": "tasting-cabinet"
+  },
+  {
+   "key": "fair-stand",
+   "placementId": "fair-stand"
+  },
+  {
+   "key": "loft-shelf",
+   "placementId": "loft-shelf"
+  }
+ ]
+}

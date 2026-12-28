@@ -104,7 +104,7 @@
 .play__minimap-frame:has(.play__minimap[hidden]) .play__room {
   position: static;
   display: block;
-  margin-left: auto;
+  margin: 0 auto;
   transform: none;
 }
 /* What the player can do here: part of the bottom center, right above the clock (SCR-1591). */
@@ -139,6 +139,10 @@
   background: rgb(20 24 30 / 0.85);
   color: #fff;
   pointer-events: none;
+}
+/* Over a Menu window's backdrop, unfaded, since the clock runs under it (SCR-2360). */
+.play__clock--front {
+  z-index: 31;
 }
 .play__clock-time {
   white-space: nowrap;
@@ -879,6 +883,9 @@
 .play:has(.play__joystick) .chatwin {
   left: calc(128px * var(--ui-joystick, 1) / var(--ui-scale, 1) + 2 * var(--space-4));
 }
+.play__joystick--hidden {
+  visibility: hidden;
+}
 .play__joystick-knob {
   width: 56px;
   height: 56px;
@@ -1013,6 +1020,21 @@
   opacity: 0.55;
 }
 /* The minimum the value must not fall below (SCR-1450). */
+/* At its minimum the solid part flashes (SCR-1954). */
+.statbar--low .statbar__fill {
+  min-width: 4px;
+  background: var(--color-danger);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .statbar--low .statbar__fill {
+    animation: statbar-low 0.6s ease-in-out infinite alternate;
+  }
+}
+@keyframes statbar-low {
+  to {
+    opacity: 0.15;
+  }
+}
 .statbar__min {
   position: absolute;
   top: -4px;

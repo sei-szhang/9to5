@@ -13,7 +13,7 @@ import { folderById } from "./useWorlds";
 const brokenLinks = (...args: Parameters<typeof referenceCheck>): readonly string[] =>
   referenceCheck(...args).problems;
 
-const SRC = "content/test/full-world-test";
+const SRC = "content/tutorial/full-world-test";
 const ID = "user/mine";
 
 /** Every file of the preset as [path in folder, bytes]. */

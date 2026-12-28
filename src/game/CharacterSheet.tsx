@@ -1,3 +1,4 @@
+import { useStationWords } from "./station-words";
 import { PerkTree } from "./PerkTree";
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
@@ -73,6 +74,7 @@ export function CharacterSheet(props: {
   readonly placeOf: PlaceOf;
   readonly onClose: () => void;
 }): JSX.Element {
+  const words = useStationWords();
   const { player, run, stats } = props;
   const [tab, setTab] = useState<SheetTab>("identity");
   const collects = (run?.collections().length ?? 0) > 0;
@@ -81,7 +83,12 @@ export function CharacterSheet(props: {
     (t) => (t.id !== "collectibles" || collects) && (t.id !== "perks" || perks.length > 0),
   );
   return (
-    <AppWindow title="Me" label="Character sheet" class="charsheet" onClose={props.onClose}>
+    <AppWindow
+      title={words.apps.me}
+      label="Character sheet"
+      class="charsheet"
+      onClose={props.onClose}
+    >
       <div class="ww-panel__body charsheet__body">
         <header class="charsheet__head">
           <Character
@@ -131,7 +138,9 @@ export function CharacterSheet(props: {
 function treePerks(run: WorkWeekRun | undefined): readonly OfferedPerk[] {
   const config = run?.files.perks;
   // A world may also give everyone every perk without selling any: they show as enabled.
-  return config && (config.enabled || config.all === "enabled") ? offeredPerks(config) : [];
+  return config && (config.enabled || config.all === "enabled")
+    ? offeredPerks(config, run.words)
+    : [];
 }
 
 /** The Identity tab: person attributes, EP, PP, the Reputation bar and social capital. */
@@ -154,14 +163,16 @@ function IdentityTab(props: {
       {run && rep ? (
         <section class="charsheet__bars" aria-label="Reputation">
           <p class="charsheet__pts">
-            <span>
-              EP <strong data-testid="sheet-ep">{String(run.ep)}</strong>
-            </span>
+            {run.earnsEp ? (
+              <span>
+                EP <strong data-testid="sheet-ep">{String(run.ep)}</strong>
+              </span>
+            ) : null}
             <span>
               PP <strong data-testid="sheet-pp">{String(run.pp)}</strong>
             </span>
             <span>
-              Speed: <strong data-testid="sheet-speed">{Math.round(run.walkPace() * 100)}</strong>
+              Speed <strong data-testid="sheet-speed">{Math.round(run.walkPace() * 100)}</strong>
             </span>
           </p>
           <StatBar

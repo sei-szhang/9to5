@@ -1,4 +1,5 @@
 import { upgradeAxisNames } from "./axis-names";
+import { withoutRetired } from "./perks";
 import { checkDocument } from "./schemas";
 import { moduleSchemaName } from "./minigames";
 import type { LoadList } from "./package";
@@ -70,7 +71,8 @@ function read(
   problems: WorldProblem[],
   extra?: string,
 ): unknown {
-  const doc = upgradeAxisNames(reader(name));
+  const named = upgradeAxisNames(reader(name));
+  const doc = format === "9to5-perks" ? withoutRetired(named) : named;
   if (doc === undefined) {
     problems.push({ file: name, id: undefined, message: "The file is missing." });
     return undefined;
@@ -126,6 +128,7 @@ export function loadWorldFiles(reader: FileReader, list: LoadList): LoadedFiles 
       setup,
       puzzleBanks: puzzleBanks as unknown as WorldFiles["puzzleBanks"],
       ...(list.days !== undefined ? { days: list.days } : {}),
+      ...(list.startingPoint !== undefined ? { startingPoint: list.startingPoint } : {}),
     },
     blueprint,
     problems,

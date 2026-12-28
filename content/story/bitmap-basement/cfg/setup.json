@@ -1,0 +1,1864 @@
+{
+ "format": "9to5-setup",
+ "version": 3,
+ "simplename": "NPCs",
+ "id": "bitmap-basement-setup",
+ "buildingId": "fb-bitmap-basement",
+ "npcPlacements": [
+  {
+   "id": "vic-at-work",
+   "personId": "vic",
+   "floorId": "f2-floor",
+   "spaceId": "f2-founder",
+   "at": [
+    17,
+    4
+   ],
+   "ambientPoolId": "vic-ambient",
+   "favor": "favor-vic",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "going-gold"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "going-gold"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "going-gold"
+     ]
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "going-gold"
+     ]
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "box-art-war"
+     ]
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "box-art-war"
+     ]
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "cursed-cartridge"
+     ]
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "cursed-cartridge"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nova-at-work",
+   "personId": "nova",
+   "floorId": "f2-floor",
+   "spaceId": "f2-booth",
+   "at": [
+    38,
+    4
+   ],
+   "ambientPoolId": "nova-ambient",
+   "favor": "favor-nova",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "going-gold"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "g-sound",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "going-gold"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "g-takes",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "going-gold"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "going-gold"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-compress",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-glitch",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "hex-at-work",
+   "personId": "hex",
+   "floorId": "f2-floor",
+   "spaceId": "f2-pit",
+   "at": [
+    8,
+    16
+   ],
+   "ambientPoolId": "hex-ambient",
+   "favor": "favor-hex",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "going-gold"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "g-measure",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "going-gold"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "g-bytes",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "going-gold"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "g-trace",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "going-gold"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-loader",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-fit",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-map",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "cursed-cartridge"
+     ]
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-order",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "lumen-at-work",
+   "personId": "lumen",
+   "floorId": "f2-floor",
+   "spaceId": "f2-art",
+   "at": [
+    27,
+    4
+   ],
+   "ambientPoolId": "lumen-ambient",
+   "favor": "favor-lumen",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "going-gold"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "going-gold"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "g-sprites",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "going-gold"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "g-art",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "going-gold"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-repack",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-palette",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "parity-at-work",
+   "personId": "parity",
+   "floorId": "f1-floor",
+   "spaceId": "f1-arcade",
+   "at": [
+    22,
+    14.5
+   ],
+   "ambientPoolId": "parity-ambient",
+   "favor": "favor-parity",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "going-gold"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "g-level-one",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "going-gold"
+     ]
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "going-gold"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "going-gold"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "g-last",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "box-art-war"
+     ]
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-reports",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-retest",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-checksum",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "dot-at-work",
+   "personId": "dot",
+   "floorId": "f2-floor",
+   "spaceId": "f2-front",
+   "at": [
+    6.5,
+    3
+   ],
+   "ambientPoolId": "dot-ambient",
+   "favor": "favor-dot",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "going-gold"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "g-pizza",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "going-gold"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "g-coffee-hex",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "going-gold"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "going-gold"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-lunch",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-credits",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-coffee",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "factory-at-work",
+   "personId": "factory",
+   "floorId": "f2-floor",
+   "spaceId": "f2-phone",
+   "at": [
+    27,
+    15.5
+   ],
+   "ambientPoolId": "factory-ambient",
+   "favor": "favor-factory",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "going-gold"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "going-gold"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "going-gold"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "going-gold"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "g-form",
+      "deadline": {
+       "day": "thu",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "tape-at-work",
+   "personId": "tape",
+   "floorId": "f1-floor",
+   "spaceId": "f1-east",
+   "at": [
+    36.5,
+    18
+   ],
+   "ambientPoolId": "tape-ambient",
+   "favor": "favor-tape",
+   "greets": true,
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "going-gold"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "g-tapes",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "going-gold"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "going-gold"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "g-kit",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "going-gold"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-chairs",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-backup",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "b-mockup",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-beta",
+      "deadline": {
+       "day": "mon",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-bus",
+      "deadline": {
+       "day": "tue",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "offer": {
+      "type": "task",
+      "taskId": "c-recover",
+      "deadline": {
+       "day": "wed",
+       "at": "17:00"
+      }
+     }
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "offer": {
+      "type": "conversation",
+      "ep": 2
+     }
+    }
+   ]
+  }
+ ],
+ "roomBindings": [
+  {
+   "key": "cellar-stair",
+   "floorId": "f1-floor",
+   "spaceId": "f1-cellar-stair",
+   "entranceConnectionId": "f1-door-cellar-stair"
+  },
+  {
+   "key": "arcade",
+   "floorId": "f1-floor",
+   "spaceId": "f1-arcade",
+   "entranceConnectionId": "f1-door-arcade"
+  },
+  {
+   "key": "backup",
+   "floorId": "f1-floor",
+   "spaceId": "f1-backup",
+   "entranceConnectionId": "f1-door-backup"
+  },
+  {
+   "key": "server",
+   "floorId": "f1-floor",
+   "spaceId": "f1-server",
+   "entranceConnectionId": "f1-door-server"
+  },
+  {
+   "key": "nap",
+   "floorId": "f1-floor",
+   "spaceId": "f1-nap",
+   "entranceConnectionId": "f1-door-nap"
+  },
+  {
+   "key": "vault",
+   "floorId": "f1-floor",
+   "spaceId": "f1-vault",
+   "entranceConnectionId": "f1-door-vault"
+  },
+  {
+   "key": "front",
+   "floorId": "f2-floor",
+   "spaceId": "f2-front",
+   "entranceConnectionId": "f2-door-front"
+  },
+  {
+   "key": "founder",
+   "floorId": "f2-floor",
+   "spaceId": "f2-founder",
+   "entranceConnectionId": "f2-door-founder"
+  },
+  {
+   "key": "art",
+   "floorId": "f2-floor",
+   "spaceId": "f2-art",
+   "entranceConnectionId": "f2-door-art"
+  },
+  {
+   "key": "booth",
+   "floorId": "f2-floor",
+   "spaceId": "f2-booth",
+   "entranceConnectionId": "f2-door-booth"
+  },
+  {
+   "key": "pit",
+   "floorId": "f2-floor",
+   "spaceId": "f2-pit",
+   "entranceConnectionId": "f2-door-pit"
+  },
+  {
+   "key": "phone",
+   "floorId": "f2-floor",
+   "spaceId": "f2-phone",
+   "entranceConnectionId": "f2-door-phone"
+  },
+  {
+   "key": "kitchen",
+   "floorId": "f2-floor",
+   "spaceId": "f2-kitchen",
+   "entranceConnectionId": "f2-door-kitchen"
+  },
+  {
+   "key": "south",
+   "floorId": "f2-floor",
+   "spaceId": "f2-south",
+   "entranceConnectionId": "f2-door-south"
+  },
+  {
+   "key": "meeting",
+   "floorId": "f2-floor",
+   "spaceId": "f2-meeting",
+   "entranceConnectionId": "f2-door-meeting"
+  },
+  {
+   "key": "manual",
+   "floorId": "f2-floor",
+   "spaceId": "f2-manual",
+   "entranceConnectionId": "f2-door-manual"
+  },
+  {
+   "key": "stair",
+   "floorId": "f2-floor",
+   "spaceId": "f2-stair",
+   "entranceConnectionId": "f2-door-stair"
+  }
+ ],
+ "personBindings": [
+  {
+   "key": "vic",
+   "npcId": "vic-at-work"
+  },
+  {
+   "key": "nova",
+   "npcId": "nova-at-work"
+  },
+  {
+   "key": "hex",
+   "npcId": "hex-at-work"
+  },
+  {
+   "key": "lumen",
+   "npcId": "lumen-at-work"
+  },
+  {
+   "key": "parity",
+   "npcId": "parity-at-work"
+  },
+  {
+   "key": "dot",
+   "npcId": "dot-at-work"
+  },
+  {
+   "key": "factory",
+   "npcId": "factory-at-work"
+  },
+  {
+   "key": "tape",
+   "npcId": "tape-at-work"
+  }
+ ],
+ "minigameLogo": true,
+ "minigameText": [
+  {
+   "gameType": "calendar-tetris",
+   "title": "Pack the memory",
+   "line": "Every block has to fit somewhere."
+  },
+  {
+   "gameType": "copier-jam",
+   "title": "Free the printer",
+   "line": "Tractor feed. Pull gently."
+  },
+  {
+   "gameType": "meeting-memory",
+   "title": "Match the sprites",
+   "line": "Find each sprite's twin."
+  },
+  {
+   "gameType": "inbox-sort",
+   "title": "Triage",
+   "line": "Crash, typo or feature?"
+  },
+  {
+   "gameType": "spot-the-typo",
+   "title": "Find the bug",
+   "line": "One wrong letter ships ten thousand times."
+  },
+  {
+   "gameType": "spreadsheet-sum",
+   "title": "Count the bytes",
+   "line": "Find the numbers that make the total."
+  },
+  {
+   "gameType": "stapler-timing",
+   "title": "Frame perfect",
+   "line": "Press on the frame."
+  },
+  {
+   "gameType": "coffee-run",
+   "title": "The order",
+   "line": "Eight people, eight opinions."
+  },
+  {
+   "gameType": "sudoku-4x4",
+   "title": "Memory map",
+   "line": "Every row, column and block once."
+  },
+  {
+   "gameType": "cable-connect",
+   "title": "Patch the bus",
+   "line": "Every plug has one socket."
+  }
+ ],
+ "objectTasks": [
+  {
+   "placementId": "arcade-old",
+   "name": "The old cabinet",
+   "lines": [
+    "Insert coin. Or insert anything, I am lonely.",
+    "I was state of the art for a whole spring.",
+    "Press start. My start still works."
+   ],
+   "activity": {
+    "type": "minigame",
+    "gameType": "sudoku-4x4"
+   },
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "going-gold"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "going-gold"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "going-gold"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "going-gold"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    }
+   ]
+  },
+  {
+   "placementId": "dot-printer",
+   "name": "The dot matrix",
+   "lines": [
+    "SCREEE. That is me being pleased.",
+    "I have printed this listing before. It did not help then.",
+    "Feed me straight or feed me nothing."
+   ],
+   "activity": {
+    "type": "minigame",
+    "gameType": "copier-jam"
+   },
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "going-gold"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "going-gold"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "going-gold"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "going-gold"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    }
+   ]
+  },
+  {
+   "placementId": "tape-rack",
+   "name": "The tape shelf",
+   "lines": [
+    "Side A or side B? I never say.",
+    "One of these tapes is a birthday song.",
+    "Rewind before you go."
+   ],
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory"
+   },
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "going-gold"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "going-gold"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "going-gold"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "going-gold"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    }
+   ]
+  },
+  {
+   "placementId": "patch-panel",
+   "name": "The patch panel",
+   "lines": [
+    "Red goes to red. Usually.",
+    "The grey one is holding up everything.",
+    "Unplug me and see what happens. Do not."
+   ],
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect"
+   },
+   "days": [
+    {
+     "day": "mon",
+     "scenarios": [
+      "going-gold"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "going-gold"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "going-gold"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "going-gold"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "difficulty": "medium",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "box-art-war"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "mon",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "tue",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "wed",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    },
+    {
+     "day": "thu",
+     "scenarios": [
+      "cursed-cartridge"
+     ],
+     "difficulty": "hard",
+     "ep": 2
+    }
+   ]
+  }
+ ],
+ "objectBindings": [
+  {
+   "key": "front-cabinet",
+   "placementId": "front-cabinet"
+  },
+  {
+   "key": "art-shelf",
+   "placementId": "art-shelf"
+  },
+  {
+   "key": "booth-shelf",
+   "placementId": "booth-shelf"
+  },
+  {
+   "key": "kitchen-pizza",
+   "placementId": "kitchen-pizza"
+  },
+  {
+   "key": "manual-shelf",
+   "placementId": "manual-shelf"
+  },
+  {
+   "key": "backup-shelf",
+   "placementId": "backup-shelf"
+  },
+  {
+   "key": "server-reel",
+   "placementId": "server-reel"
+  },
+  {
+   "key": "nap-shelf",
+   "placementId": "nap-shelf"
+  },
+  {
+   "key": "vault-safe",
+   "placementId": "vault-safe"
+  }
+ ]
+}

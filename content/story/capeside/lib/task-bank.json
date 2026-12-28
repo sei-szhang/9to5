@@ -1,0 +1,3215 @@
+{
+ "format": "9to5-task-bank",
+ "version": 1,
+ "simplename": "Tasks",
+ "id": "capeside-task-bank",
+ "epics": [
+  {
+   "id": "g-exam",
+   "name": "Sidekick Exam",
+   "description": "Help Tuck pass, with Tuck.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "g-invoice",
+   "name": "The Invoice",
+   "description": "Who pays for the wall, with Nan Ledger.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "g-glory",
+   "name": "Old Glory",
+   "description": "Mothwing's first cape.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "g-lamp",
+   "name": "Lamp Duty",
+   "description": "The signal lamp, properly, with The Gust.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "g-visitor",
+   "name": "Visitor Day",
+   "description": "A school visit, with Marigold.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "s-alibis",
+   "name": "Alibis",
+   "description": "One story each, with Marigold.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "s-decoy",
+   "name": "Decoy",
+   "description": "A fake hero, with Dr. Fizz.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "s-diary",
+   "name": "Mothwing's Secret",
+   "description": "An old diary, with Mothwing.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "s-paper",
+   "name": "Paper Trail",
+   "description": "Invoices with names on them, with Nan Ledger.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "s-lookout",
+   "name": "Lookout",
+   "description": "A quiet camera, with Stone.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "s-shift",
+   "name": "Sidekick Shift",
+   "description": "Cover for Tuck.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "v-fair",
+   "name": "Fair Chance",
+   "description": "A welcome worth the name, with Marigold.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "v-culprit",
+   "name": "The Real Culprit",
+   "description": "Follow the pattern, with Dr. Fizz.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "v-rivals",
+   "name": "Old Rivals",
+   "description": "Mothwing and Professor Gloom.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "v-parts",
+   "name": "Parts",
+   "description": "Count the spares, with Nan Ledger.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "v-trust",
+   "name": "Trust Fall",
+   "description": "Robin and Tuck learn to work together.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "v-watch",
+   "name": "Rooftop Watch",
+   "description": "Night lights, with The Gust.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "id": "g-tickets",
+   "title": "The Ticket Pile",
+   "description": "Forty tickets, one desk. Sort what is on fire from what only smells of it.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-lamp-fix",
+   "title": "Fix the Signal Lamp",
+   "description": "The Gust says the signal lamp is dark. It is on the rooftop.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-jam",
+   "title": "Unjam the Cape",
+   "description": "Meridian's cape went into the printer. Get it out, preferably in one piece.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "copier-jam",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-toolbox",
+   "title": "Sort the Toolbox",
+   "description": "Forty spare parts, one drawer. Sort the urgent from the odd.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-shakes",
+   "title": "Shakes for Meridian",
+   "description": "Meridian wants a shake from the kitchenette, stirred heroically.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "kitchen-shelf",
+    "recipientKey": "meridian",
+    "itemLabel": "Protein shake"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "g-fanmail",
+   "title": "Fan Mail",
+   "description": "Carry the sack of fan mail from the post nook to Marigold.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "post-shelf",
+    "recipientKey": "marigold",
+    "itemLabel": "Sack of fan mail"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "g-radios",
+   "title": "Charge the Radios",
+   "description": "Take the charged radios from the radio hut to Marigold.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "radio-shelf",
+    "recipientKey": "marigold",
+    "itemLabel": "Charged radios"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "g-manual",
+   "title": "Borrow the Manual",
+   "description": "Tuck needs the gadget manual to study. Dr. Fizz keeps it on the lab shelf.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lab-shelf",
+    "recipientKey": "pip",
+    "itemLabel": "Gadget manual"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "g-exam"
+  },
+  {
+   "id": "g-bulb",
+   "title": "New Bulb",
+   "description": "The lamp needs a new bulb from the tool store, up to The Gust.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "tool-shelf",
+    "recipientKey": "gust",
+    "itemLabel": "Signal bulb"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "g-lamp"
+  },
+  {
+   "id": "g-welcome-quiz",
+   "title": "Welcome Tea: Notes",
+   "description": "Welcome Tea: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "g-welcome-quiz-q1",
+      "g-welcome-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "g-wrench",
+   "title": "Find the Small Wrench",
+   "description": "The shrink ray shrank the wrench. It is somewhere in the parts maze.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "parts-shelf",
+    "recipientKey": "fizz",
+    "itemLabel": "Very small wrench"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "g-unshrink",
+   "title": "Unshrink It",
+   "description": "Rewire the shrink ray so it puts the wrench back to size.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-damage",
+   "title": "Log the Damage",
+   "description": "Nan needs the damage totalled before anybody else breaks something.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-rota",
+   "title": "The Patrol Rota",
+   "description": "Fit everyone's patrols around the parade rehearsal.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-polish",
+   "title": "Polish the Van",
+   "description": "Tuck wants the hero van gleaming. One clean pass at the right moment.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-bricks",
+   "title": "Count the Bricks",
+   "description": "Count the bricks in the broken wall for Nan's invoice.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "g-invoice"
+  },
+  {
+   "id": "g-badges",
+   "title": "Print the Badges",
+   "description": "Visitor badges for the school trip, if the printer allows.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "copier-jam",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "g-visitor"
+  },
+  {
+   "id": "g-keysbrief-quiz",
+   "title": "Key Briefing: Notes",
+   "description": "Key Briefing: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "g-keysbrief-quiz-q1",
+      "g-keysbrief-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "g-dye",
+   "title": "Carry the Dye Tank",
+   "description": "The parade sprayer needs dye. The tank is in the fuel cupboard.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "fuel-shelf",
+    "recipientKey": "fizz",
+    "itemLabel": "Purple dye tank"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "g-sprayer",
+   "title": "Reset the Sprayer",
+   "description": "The sprayer fired on Stone's badge. Stone wants it reset.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-calm",
+   "title": "Calm the Gust",
+   "description": "The Gust is purple and unhappy about it. Talk The Gust down.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "gust"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "g-cake",
+   "title": "Birthday Cake",
+   "description": "It is somebody's birthday. Fetch the cake from the kitchenette.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "kitchen-shelf",
+    "recipientKey": "marigold",
+    "itemLabel": "Birthday cake"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "g-audit",
+   "title": "Badge Audit",
+   "description": "One badge has a misspelled hero. Find it before the parade does.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-knot",
+   "title": "Practice the Knot",
+   "description": "Tuck's exam has a knot in it. Practise together.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "g-exam"
+  },
+  {
+   "id": "g-oldcape",
+   "title": "Find the Old Cape",
+   "description": "Mothwing's first cape is in the memorial hall case.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "memorial-case",
+    "recipientKey": "mothwing",
+    "itemLabel": "A faded cape"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "g-glory"
+  },
+  {
+   "id": "g-aim",
+   "title": "Aim the Beam",
+   "description": "Point the signal lamp at the sky instead of the neighbor.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "g-lamp"
+  },
+  {
+   "id": "g-parade-quiz",
+   "title": "The Parade Plan",
+   "description": "Parade Planning: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "g-parade-quiz-q1",
+      "g-parade-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "g-fault",
+   "title": "Trace the Fault",
+   "description": "The tower went dark. Dr. Fizz needs the fault traced.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-fuse",
+   "title": "The Fuse Code",
+   "description": "The fuse panel is locked with a code. Stone knows half of it.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "sudoku-4x4",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-reassure",
+   "title": "Reassure Meridian",
+   "description": "Meridian is sitting in the dark, not posing. Talk to him.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "meridian"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "g-blackjam",
+   "title": "Printer by Candlelight",
+   "description": "The printer jammed in the dark, naturally.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "copier-jam",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-keys",
+   "title": "Van Keys",
+   "description": "The van keys are on the rack in the bay. Tuck has lost them before.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "bay-rack",
+    "recipientKey": "pip",
+    "itemLabel": "Van keys"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "g-receipt",
+   "title": "Find the Receipt",
+   "description": "The wall receipt is in the call desk cabinet. Nan wants it.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "desk-cabinet",
+    "recipientKey": "nan",
+    "itemLabel": "Wall receipt"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "g-invoice"
+  },
+  {
+   "id": "g-stitch",
+   "title": "Stitch It",
+   "description": "Stitch Mothwing's old cape where the moths have been.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "g-glory"
+  },
+  {
+   "id": "g-chairs",
+   "title": "Lay the Chairs",
+   "description": "Folding chairs are in the parts maze. Marigold needs them downstairs.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "parts-shelf",
+    "recipientKey": "marigold",
+    "itemLabel": "Folding chairs"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "g-visitor"
+  },
+  {
+   "id": "g-blackout-quiz",
+   "title": "Blackout Huddle: Notes",
+   "description": "Blackout Huddle: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "g-blackout-quiz-q1",
+      "g-blackout-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "g-lastcape",
+   "title": "Last Cape",
+   "description": "One more cape, one more jam. The parade cape, naturally.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "copier-jam",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-handout",
+   "title": "Hand Out Radios",
+   "description": "Marigold asks: take the parade radios from the radio hut to The Gust.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "radio-shelf",
+    "recipientKey": "gust",
+    "itemLabel": "Parade radios"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "g-signal",
+   "title": "Light the Signal",
+   "description": "Wire the signal lamp one last time. The whole city is looking.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-confetti",
+   "title": "Count the Confetti",
+   "description": "Make the confetti order add up before Nan sees it.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "g-wave",
+   "title": "Wave",
+   "description": "Mothwing would like one practice wave.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "mothwing"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "g-recommend",
+   "title": "Recommend Them",
+   "description": "Put in a word for Tuck with the Captain.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "meridian"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "g-exam"
+  },
+  {
+   "id": "g-argue",
+   "title": "Argue It Down",
+   "description": "Argue the wall invoice down, politely, with Nan.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "nan"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "g-invoice"
+  },
+  {
+   "id": "g-story",
+   "title": "Hear the Story",
+   "description": "Sit with Mothwing and hear about the first parade.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "mothwing"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "g-glory"
+  },
+  {
+   "id": "g-noon",
+   "title": "Test at Noon",
+   "description": "Tell The Gust the noon test of the lamp went fine.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "gust"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "g-lamp"
+  },
+  {
+   "id": "g-greet",
+   "title": "Greet the School",
+   "description": "The school has arrived. Greet them with Marigold.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "marigold"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "g-visitor"
+  },
+  {
+   "id": "g-gonogo-quiz",
+   "title": "The Checklist",
+   "description": "Go or No Go: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "g-gonogo-quiz-q1",
+      "g-gonogo-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "s-mail",
+   "title": "Sort the Clearance Mail",
+   "description": "Some of this mail has real names on it. Find those first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "s-album",
+   "title": "Hide the Photo Album",
+   "description": "Take the unmasked photo album from the memorial hall to Stone.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "memorial-case",
+    "recipientKey": "stone",
+    "itemLabel": "Photo album"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "s-warn",
+   "title": "Warn Meridian",
+   "description": "Tell the Captain there is a reporter, and no, not for a photo.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "meridian"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "s-roster",
+   "title": "Redact the Roster",
+   "description": "Black out the real names on the roster and leave the rest right.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "s-badge",
+   "title": "Guest Badge",
+   "description": "The reporter needs a guest badge from the call desk cabinet.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "desk-cabinet",
+    "recipientKey": "stone",
+    "itemLabel": "Guest badge"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "s-tea",
+   "title": "Tea for the Visitor",
+   "description": "Take the visitor's order. Keep them in the armchair.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "coffee-run",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "s-stories",
+   "title": "Collect the Stories",
+   "description": "Ask The Gust where The Gust was on Saturdays, for the alibi.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "gust"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "s-alibis"
+  },
+  {
+   "id": "s-invoices",
+   "title": "Pull the Invoices",
+   "description": "Pull the named invoices from booth two for Nan.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "booth2-files",
+    "recipientKey": "nan",
+    "itemLabel": "Invoices with names"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "s-paper"
+  },
+  {
+   "id": "s-courier-mon",
+   "title": "The Visitor Form",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "parts-shelf",
+    "recipientKey": "marigold",
+    "itemLabel": "Signed visitor form"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "s-records-quiz",
+   "title": "Records Briefing: Notes",
+   "description": "Records Briefing: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "s-records-quiz-q1",
+      "s-records-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "s-civvies",
+   "title": "Carry the Civvies",
+   "description": "Tuck needs the everyday clothes from the costume room. Quietly.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "costume-rack",
+    "recipientKey": "pip",
+    "itemLabel": "Bag of ordinary clothes"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "s-faces",
+   "title": "Match Names to Masks",
+   "description": "Nan needs to know which mask belongs to which file, without writing it down.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "s-prep",
+   "title": "Prep the Gust",
+   "description": "The Gust has a cover job as a courier. Rehearse it.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "gust"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "s-blur",
+   "title": "Blur the Footage",
+   "description": "Rewire the lobby camera so faces come out soft.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "s-glasses",
+   "title": "Lost Glasses",
+   "description": "Dr. Fizz's disguise is a pair of glasses, and they are lost.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lab-shelf",
+    "recipientKey": "fizz",
+    "itemLabel": "Disguise glasses"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "s-build",
+   "title": "Build a Decoy",
+   "description": "Fetch parts from the maze for a decoy hero.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "parts-shelf",
+    "recipientKey": "fizz",
+    "itemLabel": "Decoy parts"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "s-decoy"
+  },
+  {
+   "id": "s-camera",
+   "title": "Set the Camera",
+   "description": "Set up a lookout camera on the rooftop stairs.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "s-lookout"
+  },
+  {
+   "id": "s-courier-tue",
+   "title": "The Spare Mask",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "radio-shelf",
+    "recipientKey": "marigold",
+    "itemLabel": "Spare mask"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "s-cover-quiz",
+   "title": "Cover Stories",
+   "description": "Cover Briefing: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "s-cover-quiz-q1",
+      "s-cover-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "s-trophy",
+   "title": "Move the Trophy",
+   "description": "The old trophy has a surname on it. Carry it out of sight.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "memorial-case",
+    "recipientKey": "mothwing",
+    "itemLabel": "Trophy with a real name"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "s-lockfix",
+   "title": "Fix the Door Lock",
+   "description": "The lock on the private door has forgotten its code.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "sudoku-4x4",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "s-plaque",
+   "title": "Rewrite the Plaque",
+   "description": "The new plaque must say nothing true, spelled correctly.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "s-distract",
+   "title": "Distract at Reception",
+   "description": "Help Marigold keep the reporter talking about cake.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "marigold"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "s-shred",
+   "title": "Shred Day",
+   "description": "Feed the old timesheets to the shredder, one clean press at a time.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "s-agree",
+   "title": "Make Them Agree",
+   "description": "Fit three heroes' weekend stories together with no clashes.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "sudoku-4x4",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "s-alibis"
+  },
+  {
+   "id": "s-diary-find",
+   "title": "Find the Diary",
+   "description": "Mothwing's diary is somewhere in the costume room.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "costume-rack",
+    "recipientKey": "mothwing",
+    "itemLabel": "An old diary"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "s-diary"
+  },
+  {
+   "id": "s-rows",
+   "title": "Rename the Rows",
+   "description": "Replace names with numbers and keep the totals right.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "s-paper"
+  },
+  {
+   "id": "s-cover-desk",
+   "title": "Cover the Desk",
+   "description": "Tuck is rehearsing a cover job. Take Tuck's pile.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "s-courier-wed",
+   "title": "The Proof Sheet",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "fuel-shelf",
+    "recipientKey": "gust",
+    "itemLabel": "Photo proof sheet"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "s-nearmiss-quiz",
+   "title": "Near Miss Review: Notes",
+   "description": "Near Miss Review: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "s-nearmiss-quiz-q1",
+      "s-nearmiss-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "s-printer",
+   "title": "Find Who Printed It",
+   "description": "A page with real names jammed halfway. See what the printer remembers.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "copier-jam",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "s-logs",
+   "title": "Check the Logs",
+   "description": "Add up the print counts and find the extra page.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "s-ask-pip",
+   "title": "Ask Tuck Gently",
+   "description": "Tuck printed something yesterday. Ask without frightening Tuck.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "pip"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "s-page",
+   "title": "Fetch the Page",
+   "description": "The missing page blew up to the roof. Take it to Stone.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "radio-shelf",
+    "recipientKey": "stone",
+    "itemLabel": "The printed page"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "s-pigeons",
+   "title": "Feed the Pigeons",
+   "description": "The Gust's backup messengers are hungry. Seed is in the fuel cupboard.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "fuel-shelf",
+    "recipientKey": "gust",
+    "itemLabel": "Bag of seed"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "s-voice",
+   "title": "Wire Its Voice",
+   "description": "Give the decoy a heroic voice.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "s-decoy"
+  },
+  {
+   "id": "s-closed",
+   "title": "Keep It Closed",
+   "description": "Promise Mothwing the diary stays shut.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "mothwing"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "s-diary"
+  },
+  {
+   "id": "s-hours",
+   "title": "Note the Hours",
+   "description": "Fit the lookout shifts together so the roof is never unwatched.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "s-lookout"
+  },
+  {
+   "id": "s-errand",
+   "title": "Run the Errand",
+   "description": "Collect Tuck's parcel before the reporter reads the label.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "post-shelf",
+    "recipientKey": "pip",
+    "itemLabel": "A parcel for Tuck"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "s-shift"
+  },
+  {
+   "id": "s-courier-thu",
+   "title": "The Retraction Fax",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "parts-shelf",
+    "recipientKey": "nan",
+    "itemLabel": "Fax for the Courant"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "s-damage-quiz",
+   "title": "What Leaked",
+   "description": "Damage Control: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "s-damage-quiz-q1",
+      "s-damage-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "s-redact",
+   "title": "Final Redaction",
+   "description": "One last read of the press pack.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "s-swap",
+   "title": "Swap the Files",
+   "description": "Swap the real folder for the dull one.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "booth2-files",
+    "recipientKey": "nan",
+    "itemLabel": "Decoy folder"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "s-exits",
+   "title": "Schedule the Exits",
+   "description": "Nobody may leave the tower at the same time as the reporter.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "s-goodbye",
+   "title": "Say Goodbye to the Reporter",
+   "description": "See the reporter out with Marigold, warmly and without names.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "marigold"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "s-cape",
+   "title": "Cape Check",
+   "description": "A cape is jammed in plain view. Clear it.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "copier-jam",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "s-deliver",
+   "title": "Deliver Them",
+   "description": "Take the alibi cards to the roof before anyone is asked.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "post-shelf",
+    "recipientKey": "gust",
+    "itemLabel": "Alibi cards"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "s-alibis"
+  },
+  {
+   "id": "s-walk",
+   "title": "Walk It Past",
+   "description": "Tell Dr. Fizz the moment to roll the decoy.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "fizz"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "s-decoy"
+  },
+  {
+   "id": "s-lock",
+   "title": "Lock It Away",
+   "description": "Set a new code on the vault for Mothwing's diary.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "sudoku-4x4",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "s-diary"
+  },
+  {
+   "id": "s-file",
+   "title": "File Deep",
+   "description": "File the named invoices where no visitor would look.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "s-paper"
+  },
+  {
+   "id": "s-report",
+   "title": "Report Back",
+   "description": "Tell Stone what the lookout saw.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "stone"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "s-lookout"
+  },
+  {
+   "id": "s-secret",
+   "title": "Keep the Secret",
+   "description": "Tuck wants to confess to the reporter. Talk Tuck out of it.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "pip"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "s-shift"
+  },
+  {
+   "id": "s-courier-fri",
+   "title": "The Last Photo",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "loft-shelf",
+    "recipientKey": "nan",
+    "itemLabel": "Photo left upstairs"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "s-sweep-quiz",
+   "title": "Final Sweep: Notes",
+   "description": "Final Sweep: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "s-sweep-quiz-q1",
+      "s-sweep-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "v-welcome",
+   "title": "Welcome the Intern",
+   "description": "Plan Robin's first morning with Marigold.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "marigold"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "v-badge",
+   "title": "Issue the Badge",
+   "description": "Robin needs a badge. Take the blank from the desk cabinet to Stone.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "desk-cabinet",
+    "recipientKey": "stone",
+    "itemLabel": "Intern badge"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "v-tickets",
+   "title": "Teach the Ticket System",
+   "description": "Show Robin how tickets are sorted by sorting them.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "v-toaster",
+   "title": "Fix the Toaster Ray",
+   "description": "The toaster ray fired on its own and jammed the printer with toast.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "copier-jam",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "v-plant",
+   "title": "Desk Plant",
+   "description": "Mothwing wants Robin to have a plant. It is in the memorial hall.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "memorial-case",
+    "recipientKey": "mothwing",
+    "itemLabel": "A small plant"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "v-seats",
+   "title": "Who Sits Where",
+   "description": "Learn the faces so you can introduce them.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "v-welcome-plan",
+   "title": "Plan a Welcome",
+   "description": "Ask Tuck to help with a welcome.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "pip"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "v-fair"
+  },
+  {
+   "id": "v-shelves",
+   "title": "Audit the Shelves",
+   "description": "Count what is on the parts shelves, for Nan.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "v-parts"
+  },
+  {
+   "id": "v-courier-mon",
+   "title": "The Hiring Form",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "loft-shelf",
+    "recipientKey": "nan",
+    "itemLabel": "Signed hiring form"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "v-onboard-quiz",
+   "title": "Onboarding: Notes",
+   "description": "Onboarding: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "v-onboard-quiz-q1",
+      "v-onboard-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "v-hear",
+   "title": "Hear Stone Out",
+   "description": "Stone suspects Robin. Hear the whole case before answering.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "stone"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "v-lamp",
+   "title": "Test the Lamp",
+   "description": "The signal lamp flashed at midnight. Test its wiring.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "v-count",
+   "title": "Check the Parts Count",
+   "description": "Dr. Fizz's count is one remote short. Check the sum.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "v-log",
+   "title": "Fetch the Log",
+   "description": "Take the radio log from the hut to Stone.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "radio-shelf",
+    "recipientKey": "stone",
+    "itemLabel": "Radio log"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "v-lunch",
+   "title": "Lunch With the Intern",
+   "description": "Tuck is having lunch with Robin and needs a third.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "pip"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "v-pattern",
+   "title": "Spot the Pattern",
+   "description": "Fit the misfires into a grid and see what repeats.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "sudoku-4x4",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "v-culprit"
+  },
+  {
+   "id": "v-course",
+   "title": "Set the Course",
+   "description": "Plan a training course that Robin and Tuck can share.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "v-trust"
+  },
+  {
+   "id": "v-courier-tue",
+   "title": "The Spare Fuse",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "cool-shelf",
+    "recipientKey": "pip",
+    "itemLabel": "Spare fuse"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "v-concerns-quiz",
+   "title": "Stone's Case",
+   "description": "Security Concerns: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "v-concerns-quiz-q1",
+      "v-concerns-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "v-van",
+   "title": "Mend the Van",
+   "description": "The van's horn honked all night and then fell off.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "v-rewire",
+   "title": "Rewire the Lab",
+   "description": "Something tripped every breaker in the lab.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "v-locker",
+   "title": "Crack the Locker",
+   "description": "Open Robin's locker, with their leave, to clear them.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "sudoku-4x4",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "v-evidence",
+   "title": "Carry the Evidence",
+   "description": "Carry the singed parts from the tool store to Nan.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "tool-shelf",
+    "recipientKey": "nan",
+    "itemLabel": "Box of singed parts"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "v-soothe",
+   "title": "Soothe Meridian",
+   "description": "The Captain's cape was toasted. Be kind.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "meridian"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "v-findcake",
+   "title": "Find a Cake",
+   "description": "Robin has had a hard morning. Find a cake.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "kitchen-shelf",
+    "recipientKey": "marigold",
+    "itemLabel": "A lemon cake"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "v-fair"
+  },
+  {
+   "id": "v-file",
+   "title": "Read the File",
+   "description": "Mothwing's old file on Professor Gloom has mistakes in it. Find them.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "v-rivals"
+  },
+  {
+   "id": "v-spares",
+   "title": "Order Spares",
+   "description": "Sort the spare part orders by what is urgent.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "v-parts"
+  },
+  {
+   "id": "v-binoculars",
+   "title": "Take the Binoculars",
+   "description": "The Gust wants binoculars for a night watch.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "bay-rack",
+    "recipientKey": "gust",
+    "itemLabel": "Binoculars"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "v-watch"
+  },
+  {
+   "id": "v-courier-wed",
+   "title": "The Alibi Card",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "radio-shelf",
+    "recipientKey": "stone",
+    "itemLabel": "Robin's bus ticket"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "v-night-quiz",
+   "title": "Night Report: Notes",
+   "description": "Night Report: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "v-night-quiz-q1",
+      "v-night-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "v-times",
+   "title": "Compare the Badge Times",
+   "description": "Lay every badge-in over every misfire.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "v-ask-old",
+   "title": "Ask the Retired Hero",
+   "description": "Mothwing has seen a self-firing toaster before.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "mothwing"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "v-remote",
+   "title": "Recover the Remote",
+   "description": "The lab remote is wedged by the shrink ray. Take it to Dr. Fizz.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "cool-shelf",
+    "recipientKey": "fizz",
+    "itemLabel": "The missing remote"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "v-note",
+   "title": "Spot the Forged Note",
+   "description": "A note signed Robin spells Capeside wrong three ways. Read it closely.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "v-patch",
+   "title": "Patch the Cape",
+   "description": "The patched cape went through the printer. Of course.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "copier-jam",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "v-timer",
+   "title": "Catch the Timer",
+   "description": "Stop the self-tuning timer at exactly the right moment.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "v-culprit"
+  },
+  {
+   "id": "v-call",
+   "title": "Call the Villain",
+   "description": "Sit with Mothwing while Mothwing phones Professor Gloom.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "mothwing"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "v-rivals"
+  },
+  {
+   "id": "v-run",
+   "title": "Run It",
+   "description": "Run the course with Robin and Tuck. Hit the buzzer.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "v-trust"
+  },
+  {
+   "id": "v-lights",
+   "title": "Log the Lights",
+   "description": "Match the night's light flashes to their twins.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "v-watch"
+  },
+  {
+   "id": "v-courier-thu",
+   "title": "The Old Photograph",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "parts-shelf",
+    "recipientKey": "nan",
+    "itemLabel": "A photograph for the hearing"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "v-hearing-quiz",
+   "title": "The Evidence",
+   "description": "The Hearing: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "v-hearing-quiz-q1",
+      "v-hearing-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "v-keys",
+   "title": "Hand Back the Keys",
+   "description": "Stone is giving Robin keys. Fetch them from booth two.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "booth2-files",
+    "recipientKey": "stone",
+    "itemLabel": "Robin's own keys"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "v-parade",
+   "title": "Parade Wiring",
+   "description": "Wire the float lights with Robin.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "v-introduce",
+   "title": "Introduce Them to Everyone",
+   "description": "Walk Robin round the tower, starting with Marigold.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "marigold"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "v-photo",
+   "title": "Group Photo",
+   "description": "Put a name to every face in the new team photo.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "v-signatures",
+   "title": "Gather Signatures",
+   "description": "Sort the welcome card signatures that came in by mail.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "v-fair"
+  },
+  {
+   "id": "v-own",
+   "title": "Own Up Kindly",
+   "description": "Help Dr. Fizz say sorry to Robin.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "fizz"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "v-culprit"
+  },
+  {
+   "id": "v-hat",
+   "title": "Return the Hat",
+   "description": "A villain's hat from 1971 is in the costume room. Mothwing will return it.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "costume-rack",
+    "recipientKey": "mothwing",
+    "itemLabel": "Professor Gloom's hat"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "v-rivals"
+  },
+  {
+   "id": "v-stock",
+   "title": "Stock Them",
+   "description": "Take the labelled spares to Nan to be counted in.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "parts-shelf",
+    "recipientKey": "nan",
+    "itemLabel": "Labelled spares"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "v-parts"
+  },
+  {
+   "id": "v-debrief",
+   "title": "Debrief",
+   "description": "Debrief the course with Tuck.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "pip"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "v-trust"
+  },
+  {
+   "id": "v-gustreport",
+   "title": "Report",
+   "description": "Tell The Gust the watch is over.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "gust"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "v-watch"
+  },
+  {
+   "id": "v-courier-fri",
+   "title": "The Parade Permit",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "loft-shelf",
+    "recipientKey": "marigold",
+    "itemLabel": "Parade permit"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "v-team-quiz",
+   "title": "Team Breakfast: Notes",
+   "description": "Team Breakfast: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "v-team-quiz-q1",
+      "v-team-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "favor-meridian",
+   "title": "Captain's Briefing Folder",
+   "description": "Captain Meridian cannot brief without it.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "parts-shelf",
+    "recipientKey": "meridian",
+    "itemLabel": "Briefing folder"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-fizz",
+   "title": "Dr. Fizz's Spare Coil",
+   "description": "A gadget is one coil short. Fetch it for Dr. Fizz.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "booth2-files",
+    "recipientKey": "fizz",
+    "itemLabel": "Spare coil"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-low-fizz",
+   "title": "Fetch the Wrong Coil",
+   "description": "Play the new hand: bring Dr. Fizz the coil nobody would pick, and ask what it is for.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "booth2-files",
+    "recipientKey": "fizz",
+    "itemLabel": "Wrong coil"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-pip",
+   "title": "Tuck's Utility Belt",
+   "description": "Tuck left the belt again. Bring it back.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "post-shelf",
+    "recipientKey": "pip",
+    "itemLabel": "Utility belt"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-nan",
+   "title": "Nan's Receipts",
+   "description": "Nan cannot close the books without these.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "tool-shelf",
+    "recipientKey": "nan",
+    "itemLabel": "Box of receipts"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-low-nan",
+   "title": "Lose Count for Nan",
+   "description": "Carry Nan's receipts over unsorted and admit you have no idea what they add up to.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "tool-shelf",
+    "recipientKey": "nan",
+    "itemLabel": "Uncounted receipts"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-gust",
+   "title": "The Gust's Spare Boots",
+   "description": "The Gust wears out a pair a day. Fetch the spare.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "costume-rack",
+    "recipientKey": "gust",
+    "itemLabel": "Spare boots"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-marigold",
+   "title": "Marigold's Visitor Book",
+   "description": "Marigold wants the old visitor book at the desk.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "tool-shelf",
+    "recipientKey": "marigold",
+    "itemLabel": "Visitor book"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-stone",
+   "title": "Stone's Key Log",
+   "description": "Stone checks every key. Bring the log.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "desk-cabinet",
+    "recipientKey": "stone",
+    "itemLabel": "Key log"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-mothwing",
+   "title": "Mothwing's Scrapbook",
+   "description": "A retired hero would like the old clippings.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "parts-shelf",
+    "recipientKey": "mothwing",
+    "itemLabel": "Scrapbook"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  }
+ ]
+}

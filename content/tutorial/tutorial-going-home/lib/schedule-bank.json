@@ -1,0 +1,15 @@
+{
+  "format": "9to5-schedule-bank",
+  "version": 1,
+  "simplename": "Events",
+  "id": "tutorial-going-home-schedule-bank",
+  "emails": [
+    {
+      "id": "welcome",
+      "sender": "Office coordinator",
+      "subject": "One task, then home",
+      "body": "Check the shelf. Then use Leave Work on your computer."
+    }
+  ],
+  "meetings": []
+}

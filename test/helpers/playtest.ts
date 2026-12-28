@@ -8,7 +8,7 @@
  */
 import { findLevel, rulesOf, type SudokuPuzzle } from "../../src/workweek";
 import { EventBus, type CoreEvents, type Vec2 } from "../../src/core";
-import { STATION_USE_M } from "../../src/game/computer";
+import { atStation } from "../../src/game/computer";
 import { accessMarkers, encounterAccess } from "../../src/game/access-map";
 import { Discovery, shownRooms, type MapMarker } from "../../src/game/discovery";
 import { nextLeg } from "../../src/game/floor-map";
@@ -174,7 +174,6 @@ export class Playtest {
       world.files,
       seed,
       labels,
-      world.scenario?.helpCooldownHours,
       accessNames(world.plan),
       world.scenario,
       world.rooms,
@@ -371,8 +370,7 @@ export class Playtest {
       this.stats,
       (d) => {
         const logs = { events: [...this.events.entries], chat: [], ai: [] };
-        const doors = this.sim.doors.kept();
-        const save = daySave(d, this.run, this.stats, this.discovery.toJSON(), logs, doors);
+        const save = daySave(d, this.run, this.stats, this.discovery.toJSON(), logs);
         this.saves.push(save);
       },
       this.progress?.onDayEnd,
@@ -694,7 +692,7 @@ export class Playtest {
   /** True when the player is close enough to the start computer to use it. */
   canUseComputer(): boolean {
     const s = this.scene.station;
-    return s?.floorId === this.floorId() && this.distanceTo(s.position) <= STATION_USE_M;
+    return s?.floorId === this.floorId() && atStation(s, this.position());
   }
 
   /** Opens the start computer's Inbox: its messages, or undefined when out of reach. */

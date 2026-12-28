@@ -1,3 +1,5 @@
+import { savePerf } from "./perf-store";
+import { stationWords } from "../../workweek";
 import { editorHashFor } from "../plans/test-return";
 import { DAY_MINUTES } from "./day-length";
 import type { JSX } from "preact";
@@ -5,6 +7,8 @@ import { useEffect, useState } from "preact/hooks";
 import {
   GAME_SPEED_FACTORS,
   isLlmConfigured,
+  styleInForce,
+  type StyleId,
   type BuildingSpec,
   type LlmPort,
   type Logger,
@@ -41,6 +45,7 @@ import type { AppServices } from "../composition-root";
 import { navGuard } from "../leave-guard";
 import { hrefFor, playCharacterOf, playStartOf, playScenarioOf } from "../router";
 import { loadPlayable } from "./building-catalog";
+import { usePlayedTime } from "./played-time";
 import { runProgress } from "./run-progress";
 import type { TabSpec } from "../../ui";
 import { SettingsForm } from "../settings/SettingsScreen";
@@ -52,6 +57,8 @@ type LoadState =
       readonly spec: BuildingSpec;
       /** The world's name, shown in Settings and the start popup. */
       readonly title?: string;
+      /** The world's default rendering style, when it names one. */
+      readonly style?: StyleId;
       readonly world?: World;
       readonly scene?: SessionScene;
       readonly progress?: ReturnType<typeof runProgress>;
@@ -102,8 +109,9 @@ async function loadState(
       seed,
       progress.found,
     );
-    const title = packageOf(folder)?.name;
-    return state.t === "ready" && title !== undefined ? { ...state, title } : state;
+    const pkg = packageOf(folder);
+    if (state.t !== "ready" || !pkg) return state;
+    return { ...state, title: pkg.name, ...(pkg.style ? { style: pkg.style } : {}) };
   }
   try {
     const spec = await loadPlayable(services.storage, buildingId);
@@ -141,7 +149,7 @@ function withPerks(opened: OpenedFolder, progress: WorldProgress): OpenedFolder 
 function perkNames(opened: OpenedFolder): string[] {
   if (opened.kind !== "world") return [];
   const has: readonly string[] = opened.world.scenario?.perks ?? [];
-  return offeredPerks(opened.world.files.perks)
+  return offeredPerks(opened.world.files.perks, stationWords(opened.world.files.startingPoint))
     .filter((p) => has.includes(p.id))
     .map((p) => p.name);
 }
@@ -162,7 +170,10 @@ function withProgress(
   const perks = perkNames(opened);
   const cap = opened.kind === "world" ? epCap(opened.world.files.perks) : undefined;
   const character = opened.kind === "world" ? opened.world.scenario?.player.name : undefined;
-  const offered = opened.kind === "world" ? offeredPerks(opened.world.files.perks) : [];
+  const offered =
+    opened.kind === "world"
+      ? offeredPerks(opened.world.files.perks, stationWords(opened.world.files.startingPoint))
+      : [];
   const run = { id, scenario, perks, offered, cap, character };
   return { ...state, progress: runProgress(services.storage, warn, run, found) };
 }
@@ -230,19 +241,34 @@ function useRunLeaveGuard(services: AppServices, running: boolean): boolean {
   return asking;
 }
 
+/** Loads the building, noting that the page is at it (SCR-2380). */
+function useLoadedState(services: AppServices, buildingId: string, seed: number): LoadState {
+  const [state, setState] = useState<LoadState>({ t: "loading" });
+  useEffect(() => {
+    setState({ t: "loading" });
+    logDevice(services);
+    services.page.loading("Opening the world…");
+    void loadState(services, buildingId, seed).then((next) => {
+      if (next.t === "failed") services.page.loading(undefined);
+      setState(next);
+    });
+    return () => {
+      services.page.loading(undefined);
+    };
+  }, [buildingId]);
+  return state;
+}
+
 /** Loads a building by id and starts Play mode (FR-APP-02). */
 export function PlayRoute(props: {
   readonly services: AppServices;
   readonly buildingId: string;
 }): JSX.Element {
   const { services, buildingId } = props;
-  const [state, setState] = useState<LoadState>({ t: "loading" });
   const [seed] = useState(() => services.settings.settings.value.game.seed ?? randomSeed());
-  useEffect(() => {
-    setState({ t: "loading" });
-    void loadState(services, buildingId, seed).then(setState);
-  }, [buildingId]);
+  const state = useLoadedState(services, buildingId, seed);
   const asking = useRunLeaveGuard(services, state.t === "ready" && state.world !== undefined);
+  usePlayedTime(state.t === "ready" ? state.progress?.onPlayed : undefined);
 
   if (state.t === "loading")
     return (
@@ -266,7 +292,13 @@ export function PlayRoute(props: {
     <PlayScreen
       spec={state.spec}
       title={state.title}
-      graphics={{ ...look.graphics, ui: look.ui } satisfies PlayGraphics}
+      graphics={
+        {
+          ...look.graphics,
+          style: styleInForce(look.graphics.styleChoice, state.style),
+          ui: look.ui,
+        } satisfies PlayGraphics
+      }
       volumes={look.audio}
       seed={seed}
       start={playStartOf(location.hash) ?? "random"}
@@ -276,6 +308,7 @@ export function PlayRoute(props: {
       dayLengthMinutes={DAY_MINUTES}
       speed={GAME_SPEED_FACTORS[settings.game.speed]}
       textSpeed={settings.game.textSpeed}
+      vibrate={settings.game.vibrate}
       chat={chatPort(
         services.llm,
         isLlmConfigured(settings),
@@ -283,9 +316,17 @@ export function PlayRoute(props: {
         settings.llm.model,
         services.logger,
       )}
-      renderSettings={settingsRenderer(services)}
+      renderSettings={settingsRenderer(services, state.style)}
       log={services.logger}
       held={asking}
+      onPerf={(record) => void savePerf(services.storage, record)}
+      onDiagnostic={(text) => {
+        services.logger.info("play", text);
+      }}
+      onLoadStep={(step) => {
+        services.page.loading(step);
+        if (step === undefined) tellLowered(services);
+      }}
       onQuit={() => {
         // Quit has asked already.
         navGuard.set(undefined);
@@ -298,6 +339,28 @@ export function PlayRoute(props: {
         services.status.notify("info", text);
       }}
     />
+  );
+}
+
+/** Notes the screen and the quality a load starts with, for finding out why one failed. */
+function logDevice(services: AppServices): void {
+  const { quality, styleChoice } = services.settings.settings.value.graphics;
+  const screen = `${String(innerWidth)} x ${String(innerHeight)} at ${devicePixelRatio.toFixed(1)}`;
+  services.logger.info(
+    "play",
+    `Loading at ${quality} quality, ${styleChoice ?? "the world's"} style, on ${screen}.`,
+  );
+}
+
+let toldLowered = false;
+
+/** Says once that the quality was put on Low after a crash (SCR-2381). */
+function tellLowered(services: AppServices): void {
+  if (!services.loweredQuality || toldLowered) return;
+  toldLowered = true;
+  services.status.notify(
+    "warning",
+    "Loading stopped last time, so Graphics quality is now Low. Settings > Display changes it.",
   );
 }
 
@@ -338,8 +401,18 @@ function clip(text: string, max = 4000): string {
 }
 
 /** The in-game Settings form, with the dialog's own tabs after its tabs. */
-function settingsRenderer(services: AppServices): (extra: readonly TabSpec[]) => JSX.Element {
-  return (extraTabs) => (
-    <SettingsForm services={services} inRun className="play-settings" extraTabs={extraTabs} />
+function settingsRenderer(
+  services: AppServices,
+  worldStyle: StyleId | undefined,
+): (extra: readonly TabSpec[], tab?: string) => JSX.Element {
+  return (extraTabs, tab) => (
+    <SettingsForm
+      startTab={tab}
+      services={services}
+      inRun
+      className="play-settings"
+      extraTabs={extraTabs}
+      worldStyle={worldStyle}
+    />
   );
 }

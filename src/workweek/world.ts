@@ -1,4 +1,5 @@
 import { checkImages, imageUrl, type FolderAsset } from "./images";
+import { checkWording } from "./check/wording";
 import { checkAudio, clipBytes } from "./audio";
 import { compileBlueprint, formatProblem, validateBlueprint, type Blueprint } from "../plan";
 import type { WindowConfig } from "../world";
@@ -8,6 +9,7 @@ import { indexPlan } from "./check/shared";
 import { checkScenarioNames, forScenario } from "./scenario-banks";
 import { resolveLayout } from "./furnish";
 import { glbProblem, glbVariants } from "./glb";
+import { BASE_MODELS } from "./base-models";
 import { loadWorldFiles, type FileReader } from "./load";
 import { checkObjectives, goalNames, goalText, type ScenarioRules } from "./objectives";
 import type { StartValues } from "./objective-schema";
@@ -75,8 +77,6 @@ export interface PlayedScenario extends ScenarioRules {
   /** The character's adjustments to the starting values; already in `start` once loaded. */
   readonly adjust?: CharacterAdjust | undefined;
   readonly player: PlayerIdentity;
-  /** Help cooldown in in-game hours (1 to 8). */
-  readonly helpCooldownHours?: number;
   readonly intro?: ScenarioIntro | undefined;
   /** The scenario to beat before this one can be started (SCR-1511). */
   readonly requires?: string | undefined;
@@ -246,6 +246,8 @@ export function checkReferences(
     add(loaded.problems, v.id);
     const check = loaded.blueprint === undefined ? undefined : validateBlueprint(loaded.blueprint);
     if (!loaded.files) continue;
+    const popup = v.intro && { file: pkg.scenariosFile ?? packageFile, value: v.intro };
+    add(checkWording(loaded.files, popup), v.id);
     if (!check?.plan) {
       add(
         [
@@ -378,10 +380,11 @@ function checkCharacterStarts(
       out.push({ file: "scenarios", id: v.id, message, severity: "warning" });
     };
     for (const g of [...monday.goals, ...monday.bonus]) {
-      if (g.kind !== "reputation" && g.kind !== "social") continue;
+      if (g.kind !== "reputation" && g.kind !== "social" && g.kind !== "social-low") continue;
       const value = (s: StartValues | undefined) =>
         g.kind === "reputation" ? reputationOf(s) : (s?.social?.[g.axis] ?? 0);
-      if (value(start) >= g.min && value(v.start) < g.min)
+      const met = (n: number) => (g.kind === "social-low" ? n <= g.max : n >= g.min);
+      if (met(value(start)) && !met(value(v.start)))
         warn(`Character "${a.id}" meets "${goalText(g, names)}" before Monday begins.`);
     }
     for (const l of monday.limits) {
@@ -414,7 +417,7 @@ function checkStartRoom(
     {
       file: files.setup.files.furnishingLayout,
       id: scenario.id,
-      message: `The start room "${room.floorId}/${room.spaceId}" has no start computer (canStart).`,
+      message: `The start room "${room.floorId}/${room.spaceId}" has no starting point (canStart).`,
     },
   ];
 }
@@ -456,7 +459,6 @@ export function loadPackage(
       characterId: who.id,
       adjust: who.adjust,
       player: playerOf(v, who),
-      helpCooldownHours: v.helpCooldownHours,
       intro: v.intro,
       requires: v.requires,
       start: v.start,
@@ -478,6 +480,8 @@ function checkAssets(
   const out: WorldProblem[] = [];
   const scenarios = new Map<string, readonly string[]>();
   for (const d of files.furnishingBank.definitions) {
+    const base = BASE_MODELS.get(d.modelKey ?? "");
+    if (base) scenarios.set(d.id, base);
     if (d.assetPath === undefined) continue;
     const bytes = asset(d.assetPath);
     const problem = bytes ? glbProblem(bytes) : "is missing";

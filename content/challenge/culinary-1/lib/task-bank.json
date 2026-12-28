@@ -104,7 +104,7 @@
   "tasks": [
     {
       "id": "breakfast-street-quiz",
-      "title": "Breakfast and street food",
+      "title": "Breakfast and Street Food",
       "description": "One question: Breakfast and street food.",
       "difficulty": "easy",
       "activity": {
@@ -125,7 +125,7 @@
     },
     {
       "id": "soups-quiz",
-      "title": "Soups and stews",
+      "title": "Soups and Stews",
       "description": "One question: Soups and stews.",
       "difficulty": "easy",
       "activity": {
@@ -146,7 +146,7 @@
     },
     {
       "id": "desserts-quiz",
-      "title": "Desserts and pastry",
+      "title": "Desserts and Pastry",
       "description": "One question: Desserts and pastry.",
       "difficulty": "easy",
       "activity": {
@@ -250,7 +250,7 @@
     },
     {
       "id": "diner-quiz",
-      "title": "Fast food and diner classics",
+      "title": "Fast Food and Diner Classics",
       "description": "One question: Fast food and diner classics.",
       "difficulty": "hard",
       "activity": {
@@ -300,7 +300,7 @@
     },
     {
       "id": "fruit-veg-quiz",
-      "title": "Fruit and vegetables",
+      "title": "Fruit and Vegetables",
       "description": "One question: Fruit and vegetables.",
       "difficulty": "easy",
       "activity": {
@@ -321,7 +321,7 @@
     },
     {
       "id": "herbs-spices-quiz",
-      "title": "Herbs and spices",
+      "title": "Herbs and Spices",
       "description": "One question: Herbs and spices.",
       "difficulty": "easy",
       "activity": {
@@ -342,7 +342,7 @@
     },
     {
       "id": "dairy-eggs-quiz",
-      "title": "Dairy and eggs",
+      "title": "Dairy and Eggs",
       "description": "One question: Dairy and eggs.",
       "difficulty": "easy",
       "activity": {
@@ -363,7 +363,7 @@
     },
     {
       "id": "grains-beans-quiz",
-      "title": "Grains, beans and pasta",
+      "title": "Grains, Beans and Pasta",
       "description": "One question: Grains, beans and pasta.",
       "difficulty": "medium",
       "activity": {
@@ -384,7 +384,7 @@
     },
     {
       "id": "meat-cuts-quiz",
-      "title": "Cuts of meat",
+      "title": "Cuts of Meat",
       "description": "One question: Cuts of meat.",
       "difficulty": "medium",
       "activity": {
@@ -405,7 +405,7 @@
     },
     {
       "id": "fish-shellfish-quiz",
-      "title": "Fish and shellfish",
+      "title": "Fish and Shellfish",
       "description": "One question: Fish and shellfish.",
       "difficulty": "medium",
       "activity": {
@@ -426,7 +426,7 @@
     },
     {
       "id": "oils-sauces-quiz",
-      "title": "Oils, vinegars and sauces",
+      "title": "Oils, Vinegars and Sauces",
       "description": "One question: Oils, vinegars and sauces.",
       "difficulty": "hard",
       "activity": {
@@ -446,7 +446,7 @@
     },
     {
       "id": "baking-quiz",
-      "title": "Baking ingredients",
+      "title": "Baking Ingredients",
       "description": "One question: Baking ingredients.",
       "difficulty": "hard",
       "activity": {
@@ -496,7 +496,7 @@
     },
     {
       "id": "knife-cuts-quiz",
-      "title": "Knife cuts",
+      "title": "Knife Cuts",
       "description": "One question: Knife cuts.",
       "difficulty": "easy",
       "activity": {
@@ -517,7 +517,7 @@
     },
     {
       "id": "pan-quiz",
-      "title": "Cooking in a pan",
+      "title": "Cooking in a Pan",
       "description": "One question: Cooking in a pan.",
       "difficulty": "easy",
       "activity": {
@@ -538,7 +538,7 @@
     },
     {
       "id": "water-steam-quiz",
-      "title": "Cooking in water and steam",
+      "title": "Cooking in Water and Steam",
       "description": "One question: Cooking in water and steam.",
       "difficulty": "easy",
       "activity": {
@@ -559,7 +559,7 @@
     },
     {
       "id": "roasting-baking-quiz",
-      "title": "Roasting and baking",
+      "title": "Roasting and Baking",
       "description": "One question: Roasting and baking.",
       "difficulty": "medium",
       "activity": {
@@ -580,7 +580,7 @@
     },
     {
       "id": "grill-smoke-quiz",
-      "title": "Grilling and smoking",
+      "title": "Grilling and Smoking",
       "description": "One question: Grilling and smoking.",
       "difficulty": "medium",
       "activity": {
@@ -601,7 +601,7 @@
     },
     {
       "id": "sauces-quiz",
-      "title": "Making sauces",
+      "title": "Making Sauces",
       "description": "One question: Making sauces.",
       "difficulty": "medium",
       "activity": {
@@ -622,7 +622,7 @@
     },
     {
       "id": "doughs-batters-quiz",
-      "title": "Doughs and batters",
+      "title": "Doughs and Batters",
       "description": "One question: Doughs and batters.",
       "difficulty": "hard",
       "activity": {
@@ -642,7 +642,7 @@
     },
     {
       "id": "preserving-quiz",
-      "title": "Preserving and fermenting",
+      "title": "Preserving and Fermenting",
       "description": "One question: Preserving and fermenting.",
       "difficulty": "hard",
       "activity": {
@@ -713,7 +713,7 @@
     },
     {
       "id": "glasses-quiz",
-      "title": "Glasses and garnishes",
+      "title": "Glasses and Garnishes",
       "description": "One question: Glasses and garnishes.",
       "difficulty": "easy",
       "activity": {
@@ -734,7 +734,7 @@
     },
     {
       "id": "tools-quiz",
-      "title": "Bar tools",
+      "title": "Bar Tools",
       "description": "One question: Bar tools.",
       "difficulty": "easy",
       "activity": {
@@ -755,7 +755,7 @@
     },
     {
       "id": "mixing-quiz",
-      "title": "Shaking, stirring and layering",
+      "title": "Shaking, Stirring and Layering",
       "description": "One question: Shaking, stirring and layering.",
       "difficulty": "medium",
       "activity": {
@@ -776,7 +776,7 @@
     },
     {
       "id": "tropical-quiz",
-      "title": "Tropical drinks",
+      "title": "Tropical Drinks",
       "description": "One question: Tropical drinks.",
       "difficulty": "medium",
       "activity": {
@@ -797,7 +797,7 @@
     },
     {
       "id": "classics-ingredients-quiz",
-      "title": "Classic cocktails from their ingredients",
+      "title": "Classic Cocktails from Their Ingredients",
       "description": "One question: Classic cocktails from their ingredients.",
       "difficulty": "medium",
       "activity": {
@@ -818,7 +818,7 @@
     },
     {
       "id": "countries-quiz",
-      "title": "Drinks of different countries",
+      "title": "Drinks of Different Countries",
       "description": "One question: Drinks of different countries.",
       "difficulty": "hard",
       "activity": {
@@ -838,7 +838,7 @@
     },
     {
       "id": "production-quiz",
-      "title": "How juices, syrups and spirits are made",
+      "title": "How Juices, Syrups and Spirits Are Made",
       "description": "One question: How juices, syrups and spirits are made.",
       "difficulty": "hard",
       "activity": {

@@ -1,0 +1,74 @@
+{
+  "format": "9to5-task-bank",
+  "version": 1,
+  "simplename": "Tasks",
+  "id": "tutorial-epics-tasks",
+  "epics": [
+    {
+      "id": "first-day",
+      "name": "First Day Setup",
+      "description": "Badge, parcel and stock count: everything your first morning needs.",
+      "reward": {
+        "ep": 5,
+        "pp": 10
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "setup-sign-in",
+      "title": "Sign In",
+      "description": "Answer one question.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "trivia",
+        "selection": {
+          "mode": "fixed",
+          "questionIds": [
+            "sprint-goal-purpose"
+          ]
+        }
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 6
+      },
+      "epicId": "first-day"
+    },
+    {
+      "id": "setup-parcel",
+      "title": "Deliver the Parcel",
+      "description": "Pick up the parcel from the shelf and take it to Carol.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "fetch",
+        "pickupKey": "west-parcel-source",
+        "recipientKey": "quality-contact",
+        "itemLabel": "Welcome parcel"
+      },
+      "reward": {
+        "ep": 3,
+        "ppMin": 0,
+        "ppMax": 8
+      },
+      "epicId": "first-day"
+    },
+    {
+      "id": "setup-stock",
+      "title": "Talk to Dan",
+      "description": "Talk to Dan and confirm.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "talk",
+        "personKey": "stock-contact"
+      },
+      "reward": {
+        "ep": 4,
+        "ppMin": 0,
+        "ppMax": 8
+      },
+      "epicId": "first-day"
+    }
+  ]
+}

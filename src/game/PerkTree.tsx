@@ -4,6 +4,7 @@ import {
   PERK_THEME_NAMES,
   PERK_THEMES,
   PERK_TIERS,
+  tierOpen,
   type OfferedPerk,
   type PerkTier,
 } from "../workweek";
@@ -141,7 +142,12 @@ function Perk(
     >
       {shop ? (
         <div class="perk__tools">
-          <Step shop={shop} perk={perk} owned={owned} />
+          <Step
+            shop={shop}
+            perk={perk}
+            owned={owned}
+            open={tierOpen(props.perks, props.owned, perk.id)}
+          />
           <input
             type="checkbox"
             class="perk__check"
@@ -182,11 +188,19 @@ function Perk(
   );
 }
 
+/** Why a disabled perk cannot be enabled, a line each; false when it can. */
+const stepBlock = (short: boolean, shut: boolean): string | false =>
+  [short ? "Not enough EP." : "", shut ? "Requires enabling of perks in earlier tiers." : ""]
+    .filter(Boolean)
+    .join("\n") || false;
+
 /** One button: + enables a disabled perk, − disables an enabled one and returns its EP. */
 function Step(props: {
   readonly shop: PerkShopActions;
   readonly perk: OfferedPerk;
   readonly owned: boolean;
+  /** Every perk of an earlier tier in its theme is enabled. */
+  readonly open: boolean;
 }): JSX.Element {
   const { shop, perk, owned } = props;
   return (
@@ -195,7 +209,7 @@ function Step(props: {
       class="perk__step"
       aria-label={owned ? `Disable ${perk.name}` : `Enable ${perk.name}`}
       title={owned ? `Disable ${perk.name}` : `Enable ${perk.name}`}
-      {...off(!owned && shop.ep < perk.cost && "Not enough EP.")}
+      {...off(!owned && stepBlock(shop.ep < perk.cost, !props.open))}
       onClick={() => {
         if (owned) shop.onRefund(perk);
         else shop.onBuy(perk);

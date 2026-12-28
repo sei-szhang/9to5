@@ -34,6 +34,7 @@ describe("Completion", () => {
     expect([...maxPpOf("preset/topple-and-co").keys()]).toEqual([
       "the-new-hire",
       "return-to-sender",
+      "secret-send-off",
     ]);
     for (const max of maxPpOf("preset/topple-and-co").values()) expect(max).toBeGreaterThan(500);
     // A Challenge pays by the right answer only: one question from each of its 36 people.

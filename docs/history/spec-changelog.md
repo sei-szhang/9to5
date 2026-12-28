@@ -5,6 +5,180 @@ tables at the end of each version list every commit, oldest first. Behavior deta
 in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 [decisions-log.md](decisions-log.md) (D).
 
+## 2.8 (2026-12-27)
+
+The documents and pictures brought up to date with the feedback and polish waves after 2.7.
+
+### Changes since 2.7
+
+- Favors, offered once the day's other goals are met (`bcce700`, `466e506`; SCR-2250, 2270).
+- A ceiling for each rendering style (`8618689`; SCR-2260).
+- Light follows the clock (`b830347`; SCR-2290).
+- Rewards are felt, with a phone buzz setting (`cfadf89`; SCR-2300).
+- Day results count up, mark a new best and tease tomorrow (`10c2680`; SCR-2280).
+- X leaves from the Exit dialog, Challenge doors start closed, the time bar stays clear over the map
+  (`ae3b63d`; SCR-2330 to 2332).
+- Lighter drawing, a slow-game notice and a load test (`ad7cb9f`; SCR-2320).
+- Goals for a low social result (`b362371`; SCR-2340).
+
+### Commits after 2.7
+
+| Commit | Date | PR | Change | Log entries |
+|---|---|---|---|---|
+| 778b843 | 2026-12-27 | #434 | Docs: the 12-point feedback wave (2.7) |  |
+| bcce700 | 2026-12-27 | #436 | Favors: a sure way to Reputation and social capital | SCR-2250, D-2290 |
+| 8618689 | 2026-12-27 | #437 | Per-style ceilings | SCR-2260 |
+| 616144f | 2026-12-27 | #438 | From idea to verified in best practices |  |
+| b830347 | 2026-12-27 | #439 | Light follows the clock | SCR-2290, D-2330 |
+| 17451e9 | 2026-12-27 | #440 | The CI gate is required to merge |  |
+| cfadf89 | 2026-12-27 | #441 | Felt rewards | SCR-2300, D-2340 |
+| 466e506 | 2026-12-27 | #442 | Favors only after the day's other goals | SCR-2270, D-2310 |
+| 10c2680 | 2026-12-27 | #443 | A bigger end of day | SCR-2280, D-2320 |
+| ae3b63d | 2026-12-27 | #444 | Exit with X, challenge doors closed, time bar over the map | SCR-2330 to 2332, D-2370 |
+| ad7cb9f | 2026-12-27 | #445 | Lighter drawing, slow-game notice, load test | SCR-2320, D-2360 |
+| b362371 | 2026-12-27 | #446 | Goals for a low social result | SCR-2340, D-2380 |
+
+
+
+The documents and pictures brought up to date with the feedback wave after 2.6.
+
+### Changes since 2.6
+
+- Story worlds listed by difficulty with their style's icon, time played, no Interact button
+  (`0e107f1`; SCR-2180 to 2182).
+- A goodbye chat before the week's results (`11be677`; SCR-2220).
+- A base library of models that worlds reference (`5e8c242`; SCR-2200).
+- Story world pictures drawn in their world's style (`ef0c049`; D-2250).
+- Ceilings, High graphics by default, a roomier Capeside (`807e890`; SCR-2190 to 2192).
+- Reputation answers look and roll like social ones (`c7349f3`; SCR-2240).
+
+### Commits after 2.6
+
+| Commit | Date | PR | Change | Log entries |
+|---|---|---|---|---|
+| 6927c28 | 2026-12-27 | #428 | Docs: world songs, audio player and credits (2.6) |  |
+| 0e107f1 | 2026-12-27 | #429 | Order story worlds, show style and time played, tidy phone controls | SCR-2180 to 2182, D-2220 |
+| ef0c049 | 2026-12-27 | #430 | Redraw story world pictures in each world's style | D-2250 |
+| 11be677 | 2026-12-27 | #432 | Say goodbye before the week's results | SCR-2220, D-2260 |
+| 5e8c242 | 2026-12-27 | #431 | A base library of models that worlds reference | SCR-2200, D-2240 |
+| 807e890 | 2026-12-27 | #433 | Ceilings, High graphics by default, a roomier Capeside | SCR-2190 to 2192 |
+| c7349f3 | 2026-12-27 | #435 | Match Reputation bars to social answers | SCR-2240 |
+
+## 2.6 (2026-12-27)
+
+The documents brought up to date with the new music and credits.
+
+### Changes since 2.5
+
+- Each story world plays its own song (`08da526`; SCR-2140).
+- The World Editor's audio preview is a media player (`c357ce3`; SCR-2150).
+- About has a Credits button with scrolling credits (`0208840`; SCR-2160).
+
+### Commits after 2.5
+
+| Commit | Date | PR | Change | Log entries |
+|---|---|---|---|---|
+| f8e76f2 | 2026-12-27 | #424 | Docs: bring the documents up to date with the eight story worlds (2.5) |  |
+| 1afe1ab | 2026-12-27 | #425 | Give each story world its own song | SCR-2140, D-2180 |
+| a0e08c3 | 2026-12-27 | #426 | The audio preview is a media player | SCR-2150, D-2190 |
+| 22a1df7 | 2026-12-27 | #427 | Scrolling video game credits in About | SCR-2160 |
+
+## 2.5 (2026-12-27)
+
+The documents brought up to date with the eight story worlds.
+
+### Changes since 2.4
+
+- Eight story worlds, one per rendering style, each with three scenarios, its own building and
+  starting point (`87151e7` to `df15491`; SCR-2020 to 2120).
+- A fourth difficulty, extreme (`9bc92cc`; SCR-1990).
+- Walls may run at any angle, and stair treads are drawn in stairwells only (`9bc92cc`, `d7d57fc`;
+  SCR-1992, SCR-2050).
+- One hint cooldown in every scenario (`7a03ae5`; SCR-2090).
+
+### Commits after 2.4
+
+| Commit | Date | PR | Change | Log entries |
+|---|---|---|---|---|
+| 9bc92cc | 2026-12-27 | #405 | Curved and slanted walls, the extreme difficulty, perks in the difficulty check | SCR-1990 to 1992, D-2030, D-2031 |
+| 87151e7 | 2026-12-27 | #406 | Two Names on the Door and the story world builder | SCR-2030, D-2070, D-2071 |
+| ebaec62 | 2026-12-27 | #407 | Topple & Co. is three easy episodes | SCR-2020, D-2060 |
+| 5d9e572 | 2026-12-27 | #408 | Two Names: late errands make 100 % need perks | D-2072 |
+| d7d57fc | 2026-12-27 | #409 | The Millwheel Bakery; stair treads in stairwells only | SCR-2050, 2051, D-2090 |
+| bc234dc | 2026-12-27 | #410 | Millwheel Bakery: meetings in the medium week | D-2091, D-2092 |
+| bc40de7 | 2026-12-27 | #411 | The Little Museum | SCR-2040, D-2080 |
+| 1d1cd74 | 2026-12-27 | #412 | Bitmap Basement | SCR-2070, D-2110 to 2112 |
+| 98ade54 | 2026-12-27 | #413 | Capeside Support | SCR-2060, D-2100, D-2101 |
+| c3e8174 | 2026-12-27 | #414 | One design file per story world |  |
+| 6646132 | 2026-12-27 | #415 | Little Museum: more to do on easy | SCR-2041 |
+| d5fe307 | 2026-12-27 | #416 | A music prompt for each scenario | D-2150 |
+| 7a03ae5 | 2026-12-27 | #417 | One hint cooldown in every scenario | SCR-2090 |
+| 5951176 | 2026-12-27 | #418 | Bitmap Basement retune | D-2113 |
+| be2afea | 2026-12-27 | #419 | A music prompt for each story world | D-2150 |
+| afa6c10 | 2026-12-27 | #421 | The story worlds differ in bonus goals, task paths, talk and walls | SCR-2100, D-2140 |
+| 02bea45 | 2026-12-27 | #420 | Skyport Nine | SCR-2120, D-2160 |
+| 0111683 | 2026-12-27 | #422 | Two difficulty misses closed | D-2141 |
+| df15491 | 2026-12-27 | #423 | The Harbor Gazette | SCR-2080, D-2120 |
+
+## 2.4 (2026-12-27)
+
+The spec, the READMEs, the manual, the Help! pages and every game picture brought up to date with
+the work since 2.3.
+
+### Changes since 2.3
+
+- Eight rendering styles with Lifelike as the default, and a world's own default (`aa46647`,
+  `e0c1d68`; SCR-1840 to 1844, 1890, 1891, 1950).
+- People and objects are used in a panel above the time bar, with an Interact button and the F key
+  (`8ebb5c0`, `7301a05`; SCR-1880 to 1882, 1900 to 1902, 1959).
+- Social answers show their odds and can gain or lose (`661ea1c`, `e04d930`; SCR-1830, SCR-1940).
+- Completion replaces the PP record, EP is paid only where perks are, and perks climb by tier
+  (`1111e0c`, `ff9a468`; SCR-1870, SCR-1961, SCR-1962).
+- Themed worlds are Story worlds, three more trivia worlds ship, and the Test worlds are Tutorial
+  worlds of one mechanic each (`72185f1`, `61f8ef6`, `8adc200`, `ab3e4ec`; SCR-1920, 1930, 1972 to
+  1974).
+- Kept items, meeting briefings, and a world's own starting point (`65f7e39`, `e04d930`,
+  `00d912b`; SCR-1913, SCR-1941, SCR-2000, SCR-2001).
+
+### Commits after 2.3
+
+| Commit | Date | PR | Change | Log entries |
+|---|---|---|---|---|
+| 63fd77e | 2026-12-26 | #370 | Docs: bring the manual, Help! pages and spec up to date with batches 1 to 8 |  |
+| 4aa0377 | 2026-12-26 | #371 | Fix the Directory's key in the Menu and the music player covering the main menu |  |
+| 13e1f4b | 2026-12-26 | #372 | Raise the built file's size budget to 100 MB | SCR-1820 |
+| 083bb69 | 2026-12-26 | #373 | Add a style gallery test world for comparing rendering styles |  |
+| 661ea1c | 2026-12-26 | #374 | Social test shows odds per color and rolls one with a bouncing slider | SCR-1830 |
+| 847d847 | 2026-12-26 | #375 | Upgrade old worlds from the World Editor | SCR-1831 |
+| e000fe8 | 2026-12-26 | #376 | Add a frame rate limit and tile props on big floors | SCR-1840 |
+| 1111e0c | 2026-12-26 | #377 | Replace the PP record with Completion | SCR-1870 |
+| aa46647 | 2026-12-26 | #378 | Add rendering styles with Lifelike as the default | SCR-1841 |
+| 9405a31 | 2026-12-26 | #379 | Add the Comic and Pixel styles | SCR-1842 |
+| d35c258 | 2026-12-26 | #380 | Add the Storybook style | SCR-1843 |
+| b3b225a | 2026-12-26 | #381 | Add the Sketch, Noir, Papercraft and Cyber styles | SCR-1844 |
+| 8ebb5c0 | 2026-12-26 | #382 | Talk to people and use objects in a bottom-center panel; pin the chat window | SCR-1880 |
+| 44c2c64 | 2026-12-26 | #385 | Docs: add the visual editors proposal |  |
+| f99f6f6 | 2026-12-26 | #383 | Fix style feedback: one typeface, light and dark, quieter floors, no Toybox | SCR-1890 |
+| 72185f1 | 2026-12-26 | #387 | Rename Themed worlds to Story | SCR-1920 |
+| cbae466 | 2026-12-26 | #384 | Fix the chat pin, panel buttons, task facts, game results and social strip | SCR-1900 |
+| 0c4a071 | 2026-12-26 | #389 | Give every style its own walk, particles and portraits | SCR-1891 |
+| e05f7db | 2026-12-26 | #386 | Fix menus, perk teleports and the phone display | SCR-1910 |
+| 65f7e39 | 2026-12-26 | #390 | Add items to take and keep without a task |  |
+| 61f8ef6 | 2026-12-26 | #388 | Add three trivia worlds and two scenarios a world | SCR-1930 |
+| e0c1d68 | 2026-12-26 | #391 | Give worlds a default rendering style | SCR-1950 |
+| 0cd85f1 | 2026-12-26 | #392 | Offer Upgrade a copy wherever an old blueprint is | SCR-1960 |
+| 5c388cc | 2026-12-26 | #393 | Retake the welcome screen pictures in Lifelike | SCR-1980 |
+| 7bdcf4b | 2026-12-26 | #394 | Faster world copy, title-case names, no blueprint schema world | SCR-1970 |
+| dff3ae9 | 2026-12-27 | #395 | Give Lifelike portraits their larger head back | SCR-1981 |
+| e04d930 | 2026-12-27 | #396 | Let social answers gain or lose, and brief each meeting step | SCR-1940 |
+| d2d98b9 | 2026-12-27 | #398 | Add the approved designs of the eight story worlds |  |
+| 7301a05 | 2026-12-27 | #399 | Keep dialog buttons in view, add Interact and About, and fix turning |  |
+| 3527679 | 2026-12-27 | #400 | Give each new story world its own starting point in the designs |  |
+| 8adc200 | 2026-12-27 | #401 | Rename the Test worlds to Tutorial worlds; days can end themselves | SCR-1973 |
+| ff9a468 | 2026-12-27 | #397 | EP only with perks, quiz result screens and perk tiers | SCR-1961..1964 |
+| 00d912b | 2026-12-27 | #402 | Give each world its own starting point | SCR-2000, SCR-2001, D-2040 |
+| ab3e4ec | 2026-12-27 | #403 | Rework the tutorial worlds so each teaches one mechanic | SCR-1974 |
+
 ## 2.3 (2026-12-26)
 
 The spec, the manual, the Help! pages and every game picture brought up to date with feedback

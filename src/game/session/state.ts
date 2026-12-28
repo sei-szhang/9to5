@@ -1,11 +1,17 @@
 import { EventBus, eyeHeightM, type BuildingSpec, type CoreEvents, type Vec2 } from "../../core";
+import { PerfTracker, SlowWatch } from "./perf-record";
 import { FrameCap } from "./frame-cap";
 import { type RouteLeg } from "../floor-map";
 import { CommandQueue, FixedStepLoop, createSimulation, type Simulation } from "../../sim";
 import type { FloorModelCache } from "../../world";
 import { type SpawnPoint } from "../../world";
 import { type ComputerStation } from "../computer";
-import { createRenderer, type MinimapTransform, type RenderHandle } from "../../render";
+import {
+  createRenderer,
+  type MinimapTransform,
+  type RenderHandle,
+  type QualityPreset,
+} from "../../render";
 import { noKeys, type HeldKeys } from "../input";
 import type { FirstPersonView } from "../first-person";
 import { FIRST_PERSON_CONFIG } from "../first-person";
@@ -67,6 +73,11 @@ export abstract class SessionState {
   protected minimapT: MinimapTransform | undefined;
   protected frameHandle = 0;
   protected readonly frameCap = new FrameCap();
+  /** Frame timing for working on performance (SCR-2190). */
+  protected readonly perf: PerfTracker;
+  protected perfKey: string;
+  protected readonly slow = new SlowWatch();
+  protected quality: QualityPreset;
   protected paused = false;
   protected debug = false;
   protected lastHud = 0;
@@ -75,6 +86,8 @@ export abstract class SessionState {
   protected fps = 0;
   protected tickMs = 0;
   protected holding = false;
+  /** A Menu window is over the game: the movement keys are not the player's (SCR-2360). */
+  protected keysLocked = false;
   protected lastHoldMs = 0;
   protected cursorPlan: Vec2 | undefined;
   /** Screen x of the last right-button drag event, while rotating the camera (SCR-019). */
@@ -95,6 +108,9 @@ export abstract class SessionState {
     this.spawn = spawn;
     this.rotationSpeed = options.cameraRotationSpeed ?? 1;
     this.debug = options.perfStats ?? false;
+    this.perf = new PerfTracker(options.onPerf);
+    this.perfKey = `${options.style ?? "lifelike"}/${options.quality}`;
+    this.quality = options.quality;
     this.frameCap.set(options.fpsCap ?? "off");
     this.station = placed.station;
     this.models = prepared.models;

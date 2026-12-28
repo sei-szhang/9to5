@@ -1,6 +1,13 @@
 import { setStyleId, styleId } from "./styles/current";
 import { fontsReady, loadStyleFonts } from "./styles/fonts";
-import { backgroundColor, lightScene, styleShadows } from "./styles/scene";
+import {
+  backgroundColor,
+  lightHour,
+  lightScene,
+  styleShadows,
+  type BaseLight,
+} from "./styles/scene";
+import { daylightAt } from "./styles/daylight";
 import { stylePass } from "./styles/pass";
 import { styleEffects } from "./styles/effects";
 import { seesFigure } from "./sight";
@@ -12,6 +19,7 @@ import {
   type SceneHit,
 } from "./picking";
 import * as THREE from "three";
+import type { FloorModel } from "../world";
 import { rayPlaneY } from "./camera-math";
 import { type Mood, type StyleId, type Vec2 } from "../core";
 import { CUTAWAY_CONFIG } from "./cutaway";
@@ -22,12 +30,20 @@ import { type NpcBadge } from "./badge";
 import { shapeChatCone, type ChatConeShape } from "./chat-cone";
 import { drawSpeech } from "./speech";
 import { type QualityPreset, type RenderHandle, type RenderOptions } from "./renderer/types";
+import { compileInTurn } from "./compile";
+import { HANDHELD } from "./device";
 import { RendererView } from "./renderer/view";
 
 export type { ChatConeShape } from "./chat-cone";
 
 /** How far a door part reaches from its door's center (a leaf of a 2 m double door). */
 const DOOR_PART_REACH_M = 2;
+
+/** The longest the loading screen waits for shaders. */
+const COMPILE_WAIT_MS = 5000;
+
+/** How many shaders a phone or tablet compiles together (SCR-2382). */
+const HANDHELD_SHADERS = 4;
 
 /** Creates the Three.js renderer bound to a canvas (doc 07 §8). */
 export function createRenderer(canvas: HTMLCanvasElement, options: RenderOptions): RenderHandle {
@@ -118,9 +134,35 @@ export class ThreeRenderer extends RendererView implements RenderHandle {
     return y <= cutWallHeight(piece.height, this.cuts[i] ?? 0, ratio) + 1e-3;
   }
 
+  // Declared without a value: the base constructor sets it, through setQuality.
+  declare private baseLight: BaseLight | undefined;
   private playerLook: SceneDecor["playerLook"];
   private playerSpeech: string | undefined;
   private disposed = false;
+
+  /**
+   * Compiles the shaders while the loading screen is still up, so the first frames do not stall on
+   * them (SCR-2322). A browser that never answers is not waited for.
+   */
+  async ready(): Promise<void> {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let over = false;
+    const late = new Promise<void>((resolve) => {
+      timer = setTimeout(resolve, COMPILE_WAIT_MS);
+    });
+    const { renderer, scene, camera } = this;
+    const compiled = (
+      HANDHELD
+        ? compileInTurn(renderer, scene, camera, HANDHELD_SHADERS, () => over || this.disposed)
+        : renderer.compileAsync(scene, camera)
+    ).then(
+      () => undefined,
+      () => undefined,
+    );
+    await Promise.race([compiled, late]);
+    over = true;
+    clearTimeout(timer);
+  }
 
   setQuality(q: QualityPreset): void {
     // Each preset has its own materials in some styles, so a change redraws the floor.
@@ -135,7 +177,6 @@ export class ThreeRenderer extends RendererView implements RenderHandle {
     if (style === styleId()) return;
     setStyleId(style);
     this.light();
-    this.renderer.setClearColor(this.firstPerson ? PALETTE.sky : backgroundColor());
     this.newPlayer();
     this.redraw();
     this.awaitFonts();
@@ -155,12 +196,30 @@ export class ThreeRenderer extends RendererView implements RenderHandle {
     const shadows = this.quality === "high" && styleShadows();
     renderer.shadowMap.enabled = shadows;
     sun.castShadow = shadows;
-    lightScene({ renderer, scene, hemi, sun }, this.quality);
+    this.baseLight = lightScene({ renderer, scene, hemi, sun }, this.quality);
+    this.applyDaylight();
     const id = styleId();
     this.ink?.dispose();
     // Comic on Low keeps cel shading without outlines; Pixel looks the same everywhere.
     this.ink = stylePass(renderer, id, this.quality === "low");
     this.newEffects();
+  }
+
+  /** The lights, sky and everything unlit as they are at this hour. */
+  protected applyDaylight(): void {
+    // Not before the first lights: the base class is still being built.
+    if (!this.baseLight) return;
+    const { renderer, scene, hemi, sun } = this;
+    const hour = daylightAt(this.minute, styleId());
+    const tint = lightHour({ renderer, scene, hemi, sun }, this.baseLight, hour);
+    this.sunHeight = hour.height;
+    const sky = new THREE.Color().setRGB(...hour.sky, THREE.SRGBColorSpace);
+    if (this.firstPerson) renderer.setClearColor(sky);
+    else renderer.setClearColor(new THREE.Color(backgroundColor()).multiply(tint));
+    const ground = (this.outdoors.material as THREE.MeshBasicMaterial).color;
+    ground.set(PALETTE.outdoorGround).multiply(tint);
+    (this.ceiling?.material as THREE.MeshBasicMaterial | undefined)?.color.copy(tint);
+    this.windows?.setSky(sky);
   }
 
   private newEffects(): void {
@@ -204,6 +263,12 @@ export class ThreeRenderer extends RendererView implements RenderHandle {
     this.effects?.dispose();
     super.dispose();
     setStyleId("lifelike");
+  }
+
+  /** A new floor's sky, ceiling and windows take the hour's light at once. */
+  override loadFloor(model: FloorModel): void {
+    super.loadFloor(model);
+    this.applyDaylight();
   }
 
   setLowWalls(on: boolean): void {
@@ -254,6 +319,10 @@ export class ThreeRenderer extends RendererView implements RenderHandle {
 
   setNpcBadges(badges: ReadonlyMap<string, NpcBadge | undefined>): void {
     this.furnish.setBadges(badges);
+  }
+
+  react(npcId: string, kind: "cheer" | "slump"): void {
+    this.furnish.react(npcId, kind);
   }
 
   setChatCone(cone: ChatConeShape | undefined): void {
@@ -320,6 +389,7 @@ export class ThreeRenderer extends RendererView implements RenderHandle {
 
   setHiddenRooms(hidden: ReadonlySet<string>): void {
     this.hiddenRooms = hidden;
+    this.showCeilingRooms();
     this.furnish.setHidden(hidden, this.views);
     this.useMarks?.setHidden(hidden);
     this.collectibleSprites?.setHidden(hidden);

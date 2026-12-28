@@ -4,6 +4,8 @@ import type { ComponentChildren } from "preact";
 import { Button } from "../ui";
 import type { DayReport, WorkWeekRun } from "../workweek";
 import { ObjectiveList } from "./Objectives";
+import { DayTally } from "./DayTally";
+import "./tally.css";
 import type { DiscoveryState } from "./discovery";
 import {
   bankingText,
@@ -15,6 +17,7 @@ import {
   weekTotals,
   type WeekTotals,
 } from "./day-end";
+import { gainsWords } from "./words";
 export type { RunSave } from "./day-end";
 import { InteractionLog } from "./InteractionLog";
 import { useGameSound } from "./sound/context";
@@ -30,6 +33,7 @@ import {
 } from "./run-stats";
 
 const DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri"] as const;
+const WEEKDAY_IDS = ["mon", "tue", "wed", "thu", "fri"] as const;
 const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] as const;
 
 /** "Monday" for 0; days past Friday read as Friday. */
@@ -55,8 +59,6 @@ export function useRunSaves(
   discovery: () => DiscoveryState | undefined,
   /** The chat window's and AI Chat's lines so far; read through refs, at any later time. */
   logs: () => RunLogs,
-  /** The doors held open for good, read like `discovery`. */
-  doors: () => readonly string[] | undefined,
 ): RunSaves {
   const start = useMemo<RunSave>(
     () => ({
@@ -70,7 +72,7 @@ export function useRunSaves(
   );
   const [list, setList] = useState<readonly RunSave[]>([]);
   const save = (endedDay: number): RunSave => {
-    const next = daySave(endedDay, run, stats, discovery(), logs(), doors() ?? []);
+    const next = daySave(endedDay, run, stats, discovery(), logs());
     setList((old) =>
       [...old.filter((s) => s.day !== next.day), next].sort((a, b) => a.day - b.day),
     );
@@ -133,8 +135,10 @@ export function Scorecard(props: {
           </span>
         </h2>
         <p class="play__dialog-sub">{summaryText(day, run, objectives)}</p>
+        <Numbers {...props} failed={failed} />
+        <Teaser day={day} run={run} failed={failed} />
         {isLastDay(day, run?.dayCount) && !failed ? <EndingText run={run} /> : null}
-        {props.banking ? (
+        {props.banking && run?.earnsEp === true ? (
           <p class="scorecard__banked" role="status">
             {bankingText(props.banking, weekdayName(day))}
           </p>
@@ -153,6 +157,30 @@ export function Scorecard(props: {
   );
 }
 
+/** The day's numbers counting up, with the stamp of a record on a day that was passed. */
+function Numbers(
+  props: Pick<Parameters<typeof Scorecard>[0], "day" | "run" | "stats" | "banking"> & {
+    readonly failed: boolean;
+  },
+): JSX.Element | null {
+  const { day, run, stats, banking, failed } = props;
+  if (!run) return null;
+  const record = !failed && banking?.record === true;
+  return <DayTally day={day} run={run} stats={stats} record={record} />;
+}
+
+/** One line about tomorrow after a passed day that has one, when the world wrote it. */
+function Teaser(props: {
+  readonly day: number;
+  readonly run: WorkWeekRun | undefined;
+  readonly failed: boolean;
+}): JSX.Element | null {
+  if (props.failed || isLastDay(props.day, props.run?.dayCount)) return null;
+  const days = props.run?.scenarioRules.objectives;
+  const text = days?.find((d) => d.day === WEEKDAY_IDS[props.day])?.teaser;
+  return text === undefined ? null : <p class="scorecard__teaser">{text}</p>;
+}
+
 /** The score table's rows; a passed last day adds its bonuses (SCR-1781). */
 function allRows(
   stats: RunStats,
@@ -162,7 +190,7 @@ function allRows(
 ): ScoreRow[] {
   const rows = scorecardRows(stats, day, run);
   if (failed || !run || run.gainsOff || run.challenge || !isLastDay(day, run.dayCount)) return rows;
-  return [...rows, ...bonusRows(run.dayCount, weekTotals(run))];
+  return [...rows, ...bonusRows(run.dayCount, weekTotals(run), run.earnsEp)];
 }
 
 /** The sound a day's results come up with (SCR-1782). A component, so the card itself has no hooks. */
@@ -262,21 +290,32 @@ function EndingText(props: { readonly run: WorkWeekRun | undefined }): JSX.Eleme
       {ending?.lines.map((l, i) => (
         <p key={i}>{l}</p>
       ))}
-      {props.run.gainsOff ? null : <Bonuses totals={weekTotals(props.run)} />}
+      {props.run.gainsOff ? null : (
+        <Bonuses totals={weekTotals(props.run)} paysEp={props.run.earnsEp} />
+      )}
     </section>
   );
 }
 
 /** What the end of the week adds to EP and PP (SCR-1510, SCR-1781). */
-function Bonuses({ totals }: { readonly totals: WeekTotals }): JSX.Element {
+function Bonuses({
+  totals,
+  paysEp,
+}: {
+  readonly totals: WeekTotals;
+  readonly paysEp: boolean;
+}): JSX.Element {
   const { epMultiplier: ep, ppMultiplier: pp, reputation } = totals;
+  const epPart = paysEp ? `EP ×${String(ep)}, ` : "";
   return (
     <p class="scorecard__multipliers">
-      <strong>Reputation bonus: +{String(reputation)} EP and PP.</strong>
-      {ep === 1 && pp === 1 ? null : (
+      <strong>
+        Reputation bonus: +{String(reputation)} {paysEp ? "EP and PP" : "PP"}.
+      </strong>
+      {(paysEp ? ep : 1) === 1 && pp === 1 ? null : (
         <strong>
           {" "}
-          Ending bonus: EP ×{String(ep)}, PP ×{String(pp)}.
+          Ending bonus: {epPart}PP ×{String(pp)}.
         </strong>
       )}
     </p>
@@ -397,7 +436,7 @@ function ScoreTable(props: {
 function AutoPlayNote({ run }: { readonly run: WorkWeekRun | undefined }): JSX.Element | null {
   return run?.gainsOff ? (
     <p class="scorecard__banked" role="status">
-      Auto play was used: EP and PP from this run are not recorded.
+      Auto play was used: {gainsWords(run)} from this run are not recorded.
     </p>
   ) : null;
 }

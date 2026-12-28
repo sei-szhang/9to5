@@ -63,8 +63,7 @@ export abstract class RunExploration extends RunReputation {
     source: string,
     name?: string,
   ): void {
-    const ep = DISCOVERY_EP[kind];
-    this.earnings.push({ day: this.today().day, ep, pp: 0, source });
+    const ep = this.earn({ day: this.today().day, ep: DISCOVERY_EP[kind], pp: 0, source });
     for (const fn of this.discoveredListeners) fn({ kind, floorId, ep, name });
   }
 

@@ -21,6 +21,8 @@ export interface MapMarker {
   readonly days?: readonly WeekdayKey[] | undefined;
   /** A goal of an active task or meeting is done here (SCR-1040): drawn as a flag. */
   readonly goal?: boolean;
+  /** The starting point's own mark, in place of the computer picture (SCR-2000). */
+  readonly glyph?: string | undefined;
 }
 
 /** Serializable form of {@link Discovery}, small enough to put into a save. */
@@ -164,8 +166,16 @@ export function drawMarkers(
       ctx.fillStyle = "#e07a00";
       ctx.fillRect(q[0] - r, q[1] - r, 2 * r, 2 * r);
       ctx.strokeRect(q[0] - r, q[1] - r, 2 * r, 2 * r);
-      ctx.fillStyle = "#4fc3f7";
-      ctx.fillRect(q[0] - r * 0.6, q[1] - r * 0.6, r * 1.2, r * 0.8);
+      if (m.glyph === undefined) {
+        ctx.fillStyle = "#4fc3f7";
+        ctx.fillRect(q[0] - r * 0.6, q[1] - r * 0.6, r * 1.2, r * 0.8);
+      } else {
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `700 ${String(Math.round(r * 1.7))}px sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(m.glyph, q[0], q[1] + r * 0.1, 2 * r);
+      }
     } else if (m.kind === "meeting") {
       // A calendar page: purple sheet with a white header strip.
       ctx.fillStyle = "#7e57c2";

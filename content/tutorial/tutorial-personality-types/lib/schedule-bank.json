@@ -1,0 +1,15 @@
+{
+  "format": "9to5-schedule-bank",
+  "version": 1,
+  "simplename": "Events",
+  "id": "tutorial-personality-types-schedule-bank",
+  "emails": [
+    {
+      "id": "welcome",
+      "sender": "Office coordinator",
+      "subject": "Say hello",
+      "body": "Find Judy and talk to them. Accept the task below."
+    }
+  ],
+  "meetings": []
+}

@@ -15,6 +15,7 @@ import {
   isUnlocked,
   recordBeaten,
   recordEnding,
+  settlePool,
 } from "./progress";
 
 const AT = "2026-12-21T10:00:00.000Z";
@@ -108,5 +109,39 @@ describe("endings and unlocking (SCR-1510, SCR-1511)", () => {
     expect(isUnlocked(p, "a")).toBe(true);
     expect(isUnlocked(resetScores(p), "a")).toBe(false);
     expect(isUnlocked(emptyProgress(), undefined)).toBe(true);
+  });
+});
+
+describe("a perk the game no longer has (SCR-2370)", () => {
+  const perks = {
+    format: "9to5-perks",
+    version: 1,
+    id: "p",
+    enabled: true,
+    perks: [{ id: "brisk-walk" }, { id: "insiders-map" }],
+  } as const;
+  const pool = (ep: number, owned: Record<string, number>, equipped: string[]) => ({
+    ...emptyProgress(),
+    ep,
+    perks: { owned, equipped },
+  });
+
+  it("is disabled and unequipped, and the pool stays within the most the world holds", () => {
+    const had = pool(0, { "brisk-walk": 25, "hold-the-door": 50 }, ["hold-the-door"]);
+    // The price comes back, but the two perks left hold 50 EP, 25 of them already spent.
+    expect(settlePool(had, perks)).toEqual(pool(25, { "brisk-walk": 25 }, []));
+  });
+
+  it("leaves nothing of a pool that held only that perk", () => {
+    const next = settlePool(pool(10, { "hold-the-door": 50 }, ["hold-the-door"]), perks);
+    expect(next.perks).toBeUndefined();
+    expect(next.ep).toBe(50);
+  });
+
+  it("leaves an up to date pool, and a world without perks, untouched", () => {
+    const fine = pool(5, { "brisk-walk": 25 }, ["brisk-walk"]);
+    expect(settlePool(fine, perks)).toBe(fine);
+    const old = pool(0, { "hold-the-door": 50 }, []);
+    expect(settlePool(old, undefined)).toBe(old);
   });
 });

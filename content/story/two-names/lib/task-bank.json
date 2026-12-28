@@ -1,0 +1,2901 @@
+{
+ "format": "9to5-task-bank",
+ "version": 1,
+ "simplename": "Tasks",
+ "id": "two-names-task-bank",
+ "epics": [
+  {
+   "id": "long-table",
+   "name": "The Long Table",
+   "description": "One table for two studios, with Juniper.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "numbers",
+   "name": "Numbers",
+   "description": "Two budgets that have to become one, with Ren.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "kits-stories",
+   "name": "Wynn's Stories",
+   "description": "What the two partners were like, with Wynn.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "model-shop",
+   "name": "The Model Shop",
+   "description": "A model both partners can stand behind, with Sade.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "quiet-desk",
+   "name": "Quiet Desk",
+   "description": "The small jobs nobody wants, with Ren.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "the-model",
+   "name": "The Model",
+   "description": "A model at one to two hundred, with Sade.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "the-jury",
+   "name": "The Jury",
+   "description": "What the panel likes, with Ambrose.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "studio-night",
+   "name": "Studio Night",
+   "description": "One evening for both sides, with Juniper.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "site-visit",
+   "name": "Site Visit",
+   "description": "Boots on the slope, with Wynn.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "paperwork",
+   "name": "Paperwork",
+   "description": "Permits, dates and files, with Ren.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "table-again",
+   "name": "The Table Again",
+   "description": "Getting everyone back to one table, with Juniper.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "model-shop-again",
+   "name": "The Model Shop",
+   "description": "The model that fell off a shelf, with Sade.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "old-napkins",
+   "name": "Old Napkins",
+   "description": "What the partners first promised, with Wynn.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "the-books",
+   "name": "The Books",
+   "description": "Where the money went, with Ren.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "junior-desk",
+   "name": "Junior Desk",
+   "description": "Somewhere for the new hire to sit and learn, with Pascal.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "house-rules",
+   "name": "House Rules",
+   "description": "A few rules both sides can live with, with Ambrose.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "the-garden",
+   "name": "The Garden",
+   "description": "The planters by the door, with Sade.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "old-client",
+   "name": "Old Client",
+   "description": "A client from before the merger, with Odunsi.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "id": "k-meet-ambrose",
+   "title": "Meet Ambrose",
+   "description": "Ambrose runs the office. Find the Commons and say hello.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "ambrose"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "k-lunch",
+   "title": "What Each Side Calls Lunch",
+   "description": "Two questions about lunch. Read Ambrose's note again if you like.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "k-lunch-q1",
+      "k-lunch-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "k-card",
+   "title": "Carry the Welcome Card",
+   "description": "Take the card from the gallery bookcase to Odunsi, in the office at the east end.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "gallery-cards",
+    "recipientKey": "odunsi",
+    "itemLabel": "Welcome card"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "k-mugs",
+   "title": "Two Mugs",
+   "description": "Take two mugs from Larkin's kitchen shelf to Ambrose.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lk-shelf",
+    "recipientKey": "ambrose",
+    "itemLabel": "Two mugs"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "k-tablecloth",
+   "title": "Borrow a Tablecloth",
+   "description": "Juniper needs a tablecloth. Odunsi's kitchen has a folded one on the first jar shelf.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "ok-shelf",
+    "recipientKey": "juniper",
+    "itemLabel": "Tablecloth"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "long-table"
+  },
+  {
+   "id": "k-knife",
+   "title": "Borrow the Knife",
+   "description": "Sade's knife was last seen on Larkin's kitchen shelf, cutting cake. Bring it back to the model shop.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lk-shelf",
+    "recipientKey": "sade",
+    "itemLabel": "Model knife"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "model-shop"
+  },
+  {
+   "id": "all-hands-quiz",
+   "title": "Who Said What",
+   "description": "First All Hands: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "all-hands-quiz-q1",
+      "all-hands-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "k-lists",
+   "title": "Collect Both Lists",
+   "description": "Both studios' software lists are on Larkin Studio's shelf, clipped together by accident. Bring them to Ren.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "ls-shelf",
+    "recipientKey": "ren",
+    "itemLabel": "Two software lists"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "k-tools",
+   "title": "Which Tool Does What",
+   "description": "Two questions about the two drawing programs.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "k-tools-q1",
+      "k-tools-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "k-jars",
+   "title": "Label the Jars",
+   "description": "Odunsi would like Larkin's kitchen jars labeled. Ask Juniper, kindly.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "juniper"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "k-glue",
+   "title": "Model Glue Run",
+   "description": "Sade's glue lives in the model shop cabinet, on the top shelf, out of Sade's reach.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "ms-cabinet",
+    "recipientKey": "sade",
+    "itemLabel": "Model glue"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "k-budgets",
+   "title": "Find the Two Budgets",
+   "description": "Each studio's budget was filed in the library, in a different year. Take both to Ren.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lib-bookcase",
+    "recipientKey": "ren",
+    "itemLabel": "Two budgets"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "numbers"
+  },
+  {
+   "id": "k-invoices",
+   "title": "Sort the Invoices",
+   "description": "Two studios' bills in one heap. Decide what gets paid first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "quiet-desk"
+  },
+  {
+   "id": "software-quiz",
+   "title": "What the Software Meeting Said",
+   "description": "Software: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "software-quiz-q1",
+      "software-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "k-count",
+   "title": "Count the Chairs",
+   "description": "Ren's chair count does not add up. Find the numbers that do.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "k-chair-letter",
+   "title": "The Chair Letter",
+   "description": "Larkin has written Odunsi a letter about chairs. It is in Larkin's office cabinet.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lo-cabinet",
+    "recipientKey": "odunsi",
+    "itemLabel": "Letter about chairs"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "k-beanbag",
+   "title": "Beanbag Truce",
+   "description": "Juniper offers Ren one real chair in the Beanbag Room. Go and tell Ren.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "ren"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "k-pin-up",
+   "title": "Pin Up the Plan",
+   "description": "The new desk plan needs Pascal's pin in it. Go and ask.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "pascal"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "k-cook",
+   "title": "Cook Something",
+   "description": "Plan a shared lunch. Juniper's note helps.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "k-cook-q1",
+      "k-cook-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "epicId": "long-table"
+  },
+  {
+   "id": "k-album",
+   "title": "Fetch the Album",
+   "description": "Wynn's album of the two partners as students is in the library bookcase.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lib-bookcase",
+    "recipientKey": "kit",
+    "itemLabel": "Photo album"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "kits-stories"
+  },
+  {
+   "id": "k-trim",
+   "title": "Trim the Roof",
+   "description": "Sade needs one clean cut on the model roof.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "model-shop"
+  },
+  {
+   "id": "chairs-quiz",
+   "title": "What the Chair Meeting Said",
+   "description": "Chairs: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "chairs-quiz-q1",
+      "chairs-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "k-ask-partners",
+   "title": "Ask Each Partner",
+   "description": "Both partners wrote to you about the name. Know what each one wants.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "k-ask-partners-q1",
+      "k-ask-partners-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "k-drawing",
+   "title": "Bring Wynn's Old Drawing",
+   "description": "Wynn drew a door once with both names on it. It is on the Beanbag Room bookcase.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lm-shelf",
+    "recipientKey": "kit",
+    "itemLabel": "Old drawing"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "k-letterhead",
+   "title": "Proof the Letterhead",
+   "description": "Three letterheads, one for each name. Find the slips before they are printed.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "k-lunch-order",
+   "title": "Lunch Order",
+   "description": "Both studios order at once. Get every cup right.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "coffee-run",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "k-reconcile",
+   "title": "Reconcile Them",
+   "description": "Make the two budgets agree.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "numbers"
+  },
+  {
+   "id": "k-chapel",
+   "title": "Hear the Chapel Story",
+   "description": "Wynn has a story about a chapel roof and the two partners. Go and hear it.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "kit"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "kits-stories"
+  },
+  {
+   "id": "k-missing",
+   "title": "Find the Missing One",
+   "description": "A drawing went missing in the Software meeting. It is in the Beanbag Room.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lm-shelf",
+    "recipientKey": "pascal",
+    "itemLabel": "Missing drawing"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "quiet-desk"
+  },
+  {
+   "id": "name-meeting-quiz",
+   "title": "Before the Vote",
+   "description": "The Name: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "name-meeting-quiz-q1",
+      "name-meeting-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "k-plate",
+   "title": "Fetch the New Plate",
+   "description": "The new plate is on the Commons sideboard. Take it to Ambrose.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "sideboard",
+    "recipientKey": "ambrose",
+    "itemLabel": "Brass name plate"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "k-recap",
+   "title": "Recap Who Said What",
+   "description": "Wynn wants the week told back, properly.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "k-recap-q1",
+      "k-recap-q2",
+      "k-recap-q3"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "k-hang",
+   "title": "Hang It Straight",
+   "description": "Put up the plate with one clean press.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "k-toast",
+   "title": "Toast",
+   "description": "Juniper wants a toast. Ask Larkin to give it, and keep it short.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "larkin"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "k-seat-mixed",
+   "title": "Seat Them Mixed",
+   "description": "Ask Odunsi to sit on Larkin's side of the table today.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "odunsi"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "long-table"
+  },
+  {
+   "id": "k-explain",
+   "title": "Explain It Kindly",
+   "description": "One budget means Ren's favorite line is gone. Explain it, kindly.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "ren"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "numbers"
+  },
+  {
+   "id": "k-retell",
+   "title": "Retell It",
+   "description": "Tell the chapel story to the new people.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "k-retell-q1",
+      "k-retell-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "epicId": "kits-stories"
+  },
+  {
+   "id": "k-show",
+   "title": "Show Both Partners",
+   "description": "Sade's model of the whole floor is ready. Get Larkin to look, with Odunsi.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "larkin"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "model-shop"
+  },
+  {
+   "id": "k-gap",
+   "title": "Explain the Gap",
+   "description": "Ren's note explains the last figure. Read it, then explain it.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "k-gap-q1",
+      "k-gap-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "epicId": "quiet-desk"
+  },
+  {
+   "id": "unveiling-quiz",
+   "title": "The Unveiling",
+   "description": "Unveiling: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "unveiling-quiz-q1",
+      "unveiling-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "p-brief",
+   "title": "Read the Brief",
+   "description": "Three questions on the competition brief.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "p-brief-q1",
+      "p-brief-q2",
+      "p-brief-q3"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "p-take-brief",
+   "title": "Take It to Both Partners",
+   "description": "Odunsi wants the brief printed and dated. It is on the Agenda Room shelf. Carry it over.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "om-shelf",
+    "recipientKey": "odunsi",
+    "itemLabel": "Printed brief"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "p-photos",
+   "title": "Site Photos",
+   "description": "Pascal left the site photos on Larkin Studio's shelf. Bring them back to him.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "ls-shelf",
+    "recipientKey": "pascal",
+    "itemLabel": "Site photos"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "p-balsa",
+   "title": "Find Balsa",
+   "description": "The balsa is in the model shop cabinet, behind the glitter nobody admits to.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "ms-cabinet",
+    "recipientKey": "sade",
+    "itemLabel": "Balsa strips"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "the-model"
+  },
+  {
+   "id": "p-boots",
+   "title": "Pack the Boots",
+   "description": "Wynn wants the site boots. They are under the gallery bookcase.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "gallery-cards",
+    "recipientKey": "kit",
+    "itemLabel": "Muddy boots"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "site-visit"
+  },
+  {
+   "id": "kickoff-quiz",
+   "title": "Kickoff Notes",
+   "description": "Kickoff: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "kickoff-quiz-q1",
+      "kickoff-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "p-wall",
+   "title": "See the Wall Sketches",
+   "description": "Larkin's side has a wall of sketches. Juniper will walk you through it.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "juniper"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "p-binder",
+   "title": "See the Binder",
+   "description": "Odunsi's side has a binder. Ren will take you through it.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "ren"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "p-needs",
+   "title": "What the Site Needs",
+   "description": "Wynn has walked the site. Listen, then answer.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "p-needs-q1",
+      "p-needs-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "p-cut",
+   "title": "Cut Card",
+   "description": "Sade wants one clean cut for the site model.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "p-winners",
+   "title": "Read Past Winners",
+   "description": "Ambrose kept the newspaper cuttings of past competitions.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "p-winners-q1",
+      "p-winners-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "epicId": "the-jury"
+  },
+  {
+   "id": "p-permit",
+   "title": "Find the Permit",
+   "description": "The site's old planning permit is in Odunsi's office. Ren needs it.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "oo-shelf",
+    "recipientKey": "ren",
+    "itemLabel": "Planning permit"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "paperwork"
+  },
+  {
+   "id": "crit-quiz",
+   "title": "Crit Notes",
+   "description": "Crit: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "crit-quiz-q1",
+      "crit-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "p-figures",
+   "title": "Fetch the Area Figures",
+   "description": "The area figures are in the binders on Odunsi Studio's wall.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "os-binders",
+    "recipientKey": "ren",
+    "itemLabel": "Area figures"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "p-check",
+   "title": "Check Them",
+   "description": "The two schemes' areas must add up to the brief.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "p-calm",
+   "title": "Calm Pascal",
+   "description": "Pascal has seen the review agenda. Go and calm him down.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "pascal"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "p-dig",
+   "title": "Plan Chest Dig",
+   "description": "Wynn remembers a survey of the site from long ago, filed with Odunsi's binders.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "os-binders",
+    "recipientKey": "kit",
+    "itemLabel": "Old survey"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "p-lunch",
+   "title": "Lunch Run",
+   "description": "Both teams are too busy to fetch lunch.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "coffee-run",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "p-glue-roof",
+   "title": "Glue the Roof",
+   "description": "Sade needs the roof pressed once, at the right moment.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "the-model"
+  },
+  {
+   "id": "p-speaker",
+   "title": "Borrow the Speaker",
+   "description": "Juniper wants the speaker from the Beanbag Room for studio night.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lm-shelf",
+    "recipientKey": "juniper",
+    "itemLabel": "Speaker"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "studio-night"
+  },
+  {
+   "id": "p-slope",
+   "title": "Sketch the Slope",
+   "description": "Fill in the slope grid from the survey.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "sudoku-4x4",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "site-visit"
+  },
+  {
+   "id": "scheme-review-quiz",
+   "title": "Review Notes",
+   "description": "Scheme Review: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "scheme-review-quiz-q1",
+      "scheme-review-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "p-merge",
+   "title": "Merge the Plans",
+   "description": "Fit both studios' hours into one day of drawing.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "p-base",
+   "title": "Build the Model Base",
+   "description": "The base board is on the model table. Sade wants it where Sade can see it.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "ms-table",
+    "recipientKey": "sade",
+    "itemLabel": "Model base"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "p-words",
+   "title": "Words for the Panel",
+   "description": "Proofread the page the panel will read first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "p-snacks",
+   "title": "Snacks",
+   "description": "Odunsi's kitchen has a labeled snack tin on the second shelf.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "ok-shelf-2",
+    "recipientKey": "juniper",
+    "itemLabel": "Snack tin"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "p-form",
+   "title": "Find the Form",
+   "description": "The entry form is somewhere on the Commons sideboard.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "sideboard",
+    "recipientKey": "ambrose",
+    "itemLabel": "Entry form"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "the-jury"
+  },
+  {
+   "id": "p-playlist",
+   "title": "Make a Playlist",
+   "description": "Remember who asked for which song.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "studio-night"
+  },
+  {
+   "id": "p-dates",
+   "title": "Check the Dates",
+   "description": "Fit the permit dates around the deadline.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "paperwork"
+  },
+  {
+   "id": "decide-quiz",
+   "title": "Before Deciding",
+   "description": "Decide: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "decide-quiz-q1",
+      "decide-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "p-final",
+   "title": "Final Numbers",
+   "description": "Ren asks you to confirm the two figures on the cover.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "p-final-q1",
+      "p-final-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "p-carry",
+   "title": "Carry the Model",
+   "description": "Carry the model from the table to Sade for its box. Level.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "ms-table",
+    "recipientKey": "sade",
+    "itemLabel": "Finished model"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "p-sign",
+   "title": "Sign Together",
+   "description": "Both partners sign. Larkin already has. Take the pen to Odunsi.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "odunsi"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "p-phone",
+   "title": "Phone the Jury",
+   "description": "Someone should confirm the delivery time. Ambrose has the number.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "ambrose"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "p-tiny-people",
+   "title": "Add Tiny People",
+   "description": "A model without people is a sculpture. Fetch Sade's box.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "ms-cabinet",
+    "recipientKey": "sade",
+    "itemLabel": "Box of tiny people"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "the-model"
+  },
+  {
+   "id": "p-fill",
+   "title": "Fill It In",
+   "description": "Fill in the entry form with no slips.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "the-jury"
+  },
+  {
+   "id": "p-invite",
+   "title": "Invite Everyone",
+   "description": "Ask Larkin to studio night, and to bring Odunsi.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "larkin"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "studio-night"
+  },
+  {
+   "id": "p-report",
+   "title": "Report Back",
+   "description": "Tell the team what the site visit found.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "p-report-q1",
+      "p-report-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "epicId": "site-visit"
+  },
+  {
+   "id": "p-file",
+   "title": "File It",
+   "description": "Name the files so they can be found again.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "paperwork"
+  },
+  {
+   "id": "y-walk",
+   "title": "Walk Both Kitchens",
+   "description": "Go and see both kitchens. Juniper is waiting to show you what has changed.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "juniper"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "y-late",
+   "title": "The Late List",
+   "description": "Sort what is late from what only looks late.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "y-changed",
+   "title": "What Changed in a Year",
+   "description": "Three questions on where things stand.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "y-changed-q1",
+      "y-changed-q2",
+      "y-changed-q3"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "y-courier-mon",
+   "title": "The Stamped Permit",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lo-cabinet",
+    "recipientKey": "odunsi",
+    "itemLabel": "Stamped permit"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "y-plant-water",
+   "title": "Water the Plant",
+   "description": "Ambrose's plant is dying. Remind Ambrose, gently.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "ambrose"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "y-invite-back",
+   "title": "Invite Them Back",
+   "description": "Juniper wants Odunsi back at the long table. Ask.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "odunsi"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "table-again"
+  },
+  {
+   "id": "y-receipts",
+   "title": "Gather Receipts",
+   "description": "A year of receipts is in a box on the Agenda Room shelf.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "om-shelf",
+    "recipientKey": "ren",
+    "itemLabel": "Receipts"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "the-books"
+  },
+  {
+   "id": "y-soil",
+   "title": "Fetch the Soil",
+   "description": "Potting soil is in the model shop cabinet, next to the model trees.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "ms-cabinet",
+    "recipientKey": "sade",
+    "itemLabel": "Bag of soil"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "the-garden"
+  },
+  {
+   "id": "status-quiz",
+   "title": "Status Notes",
+   "description": "Status: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "status-quiz-q1",
+      "status-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "y-hear-pascal",
+   "title": "Hear Pascal",
+   "description": "Hear Pascal's side of the delay.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "pascal"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "y-hear-ren",
+   "title": "Hear Ren",
+   "description": "Hear Ren's side of the delay.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "ren"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "y-minutes",
+   "title": "The Meeting Notes",
+   "description": "Read the minutes of the meeting where the stair was sent.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "y-minutes-q1",
+      "y-minutes-q2",
+      "y-minutes-q3"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "y-lost",
+   "title": "Find the Lost Drawing",
+   "description": "The approved stair drawing was never found. Try Larkin's cabinet.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lo-cabinet",
+    "recipientKey": "ren",
+    "itemLabel": "Stair drawing"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "y-courier-tue",
+   "title": "The Sample Tile",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lk-shelf",
+    "recipientKey": "odunsi",
+    "itemLabel": "Sample tile"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "y-printer",
+   "title": "Fix the Printer",
+   "description": "The shared printer has jammed again, on both studios' paper.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "copier-jam",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "y-rescue",
+   "title": "Rescue the Model",
+   "description": "The model fell. Bring the pieces on the table to Sade.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "ms-table",
+    "recipientKey": "sade",
+    "itemLabel": "Broken model"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "model-shop-again"
+  },
+  {
+   "id": "y-setup-desk",
+   "title": "Set Up the Desk",
+   "description": "The new junior has no lamp. Larkin Studio has a spare.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "ls-shelf",
+    "recipientKey": "pascal",
+    "itemLabel": "Desk lamp"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "junior-desk"
+  },
+  {
+   "id": "y-find-file",
+   "title": "Find the File",
+   "description": "An old client of Odunsi's wrote. Find the file.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "os-binders",
+    "recipientKey": "odunsi",
+    "itemLabel": "Old client file"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "old-client"
+  },
+  {
+   "id": "delay-review-quiz",
+   "title": "Delay Review Notes",
+   "description": "Delay Review: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "delay-review-quiz-q1",
+      "delay-review-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "y-offer",
+   "title": "Carry the Offer",
+   "description": "Larkin has written an offer to split the work. Take it to Odunsi.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lo-cabinet",
+    "recipientKey": "odunsi",
+    "itemLabel": "Larkin's offer"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "y-reply",
+   "title": "Carry the Reply",
+   "description": "Odunsi's answer is on the office shelf. Take it back to Larkin.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "oo-shelf",
+    "recipientKey": "larkin",
+    "itemLabel": "Odunsi's reply"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "y-rework",
+   "title": "Rework the Schedule",
+   "description": "Fit what is left into the weeks that are left.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "y-courier-wed",
+   "title": "The Signed Page",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "oo-shelf",
+    "recipientKey": "larkin",
+    "itemLabel": "Signed page"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "y-advice",
+   "title": "Wynn's Advice",
+   "description": "Ask Wynn what Wynn would do.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "kit"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "y-glue",
+   "title": "Glue Run",
+   "description": "More glue from the cabinet.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "ms-cabinet",
+    "recipientKey": "sade",
+    "itemLabel": "Glue"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "y-cook-two",
+   "title": "Cook for Two Sides",
+   "description": "Plan a lunch both sides will come to.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "y-cook-two-q1",
+      "y-cook-two-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "epicId": "table-again"
+  },
+  {
+   "id": "y-napkin",
+   "title": "Find the Napkin",
+   "description": "The partners' first napkin is filed in the library.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lib-bookcase",
+    "recipientKey": "kit",
+    "itemLabel": "The first napkin"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "old-napkins"
+  },
+  {
+   "id": "y-balance",
+   "title": "Balance Them",
+   "description": "Make the year's figures balance.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "the-books"
+  },
+  {
+   "id": "y-complaints",
+   "title": "Collect Complaints",
+   "description": "Sort the complaint jar: what needs a rule, what needs a biscuit.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "house-rules"
+  },
+  {
+   "id": "y-beds",
+   "title": "Plan the Beds",
+   "description": "Plan who waters what.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "the-garden"
+  },
+  {
+   "id": "partners-quiz",
+   "title": "Partners' Notes",
+   "description": "Partners: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "partners-quiz-q1",
+      "partners-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "y-split",
+   "title": "Split the Work",
+   "description": "Share what is left between both teams, with nobody double booked.",
+   "difficulty": "hard",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "hard"
+    }
+   },
+   "reward": {
+    "ep": 5,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "y-fees",
+   "title": "The Fee Sheet",
+   "description": "The fee sheet for the client has to add up exactly.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "y-owes",
+   "title": "Remember Who Owes What",
+   "description": "Who promised which drawing to whom? Match them.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "y-courier-thu",
+   "title": "The Window Schedule",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lo-cabinet",
+    "recipientKey": "ren",
+    "itemLabel": "Window schedule"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "y-dinner",
+   "title": "Dinner Order",
+   "description": "A late night. Get the order right for both sides.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "coffee-run",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "y-stair",
+   "title": "Mend the Stair",
+   "description": "Put the model stair back, 30 centimeters longer.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "model-shop-again"
+  },
+  {
+   "id": "y-ask",
+   "title": "Ask About It",
+   "description": "Ask Larkin what the napkin promised.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "talk",
+    "personKey": "larkin"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "old-napkins"
+  },
+  {
+   "id": "y-template",
+   "title": "Teach the Template",
+   "description": "Teach the junior the new title block.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "y-template-q1",
+      "y-template-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "epicId": "junior-desk"
+  },
+  {
+   "id": "y-draft",
+   "title": "Draft the Rules",
+   "description": "Write the house rules with no slips.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "house-rules"
+  },
+  {
+   "id": "y-memory",
+   "title": "Remember the Meeting",
+   "description": "The old client met you once. Remember who they met.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "old-client"
+  },
+  {
+   "id": "all-hands-year-quiz",
+   "title": "All Hands Notes",
+   "description": "All Hands: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "all-hands-year-quiz-q1",
+      "all-hands-year-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "y-check",
+   "title": "Last Check",
+   "description": "Read the set once more before it goes.",
+   "difficulty": "hard",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "hard"
+    }
+   },
+   "reward": {
+    "ep": 5,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "y-courier",
+   "title": "Courier the Set",
+   "description": "The bound set is on the Agenda Room shelf. Bring it to Ambrose for the courier.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "om-shelf",
+    "recipientKey": "ambrose",
+    "itemLabel": "Drawing set"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "y-answer",
+   "title": "Answer the Client",
+   "description": "Councillor Ashby has sent the questions ahead.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "y-answer-q1",
+      "y-answer-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   }
+  },
+  {
+   "id": "y-courier-fri",
+   "title": "The Last Envelope",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "ok-shelf-2",
+    "recipientKey": "larkin",
+    "itemLabel": "Last envelope"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "y-cake",
+   "title": "Cake",
+   "description": "The cake is on Larkin's kitchen shelf. Carry it level.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lk-shelf",
+    "recipientKey": "juniper",
+    "itemLabel": "Cake"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "y-set-table",
+   "title": "Set One Table",
+   "description": "Set the long table. The cloth is in Odunsi's kitchen.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "ok-shelf",
+    "recipientKey": "juniper",
+    "itemLabel": "Tablecloth"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "table-again"
+  },
+  {
+   "id": "y-put-table",
+   "title": "Put It on the Table",
+   "description": "Get the mended model to Sade for the long table.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "ms-table",
+    "recipientKey": "sade",
+    "itemLabel": "Mended model"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "model-shop-again"
+  },
+  {
+   "id": "y-read",
+   "title": "Read It Aloud",
+   "description": "Read the napkin out at lunch.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "y-read-q1",
+      "y-read-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "epicId": "old-napkins"
+  },
+  {
+   "id": "y-show-partners",
+   "title": "Show the Partners",
+   "description": "A clean set of books, proofread.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "the-books"
+  },
+  {
+   "id": "y-review",
+   "title": "Review the Drawing",
+   "description": "Go over the junior's first sheet.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "medium"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "junior-desk"
+  },
+  {
+   "id": "y-post",
+   "title": "Post Them",
+   "description": "Take the printed house rules from the sideboard to Ambrose.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "sideboard",
+    "recipientKey": "ambrose",
+    "itemLabel": "House rules"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "house-rules"
+  },
+  {
+   "id": "y-plant",
+   "title": "Plant the First",
+   "description": "The first seedling is in the model shop, under the lamp.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "ms-cabinet",
+    "recipientKey": "sade",
+    "itemLabel": "Bean seedling"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "the-garden"
+  },
+  {
+   "id": "y-card",
+   "title": "Send a Card",
+   "description": "A card for the old client, for Odunsi to sign.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "gallery-cards",
+    "recipientKey": "odunsi",
+    "itemLabel": "Thank-you card"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "old-client"
+  },
+  {
+   "id": "client-call-quiz",
+   "title": "Call Notes",
+   "description": "Client Call: what was said.",
+   "difficulty": "medium",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "client-call-quiz-q1",
+      "client-call-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "favor-larkin",
+   "title": "Larkin's Swatch Book",
+   "description": "Larkin left the swatch book behind again. Bring it over.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "gallery-cards",
+    "recipientKey": "larkin",
+    "itemLabel": "Swatch book"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-low-larkin",
+   "title": "Fetch Larkin's Coffee",
+   "description": "No ideas of your own today. Larkin talks, you fetch the coffee.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "gallery-cards",
+    "recipientKey": "larkin",
+    "itemLabel": "Cup of coffee"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-juniper",
+   "title": "Juniper's Soft Pencils",
+   "description": "Juniper only draws with these. Fetch the box.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "om-shelf",
+    "recipientKey": "juniper",
+    "itemLabel": "Box of soft pencils"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-pascal",
+   "title": "Pascal's Site Notes",
+   "description": "Pascal needs the site notes in hand, not from memory.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "om-shelf",
+    "recipientKey": "pascal",
+    "itemLabel": "Site notes"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-low-pascal",
+   "title": "Carry Pascal's Bag",
+   "description": "Pascal leads and you follow. Pick up the bag and bring it along.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "om-shelf",
+    "recipientKey": "pascal",
+    "itemLabel": "Pascal's bag"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-odunsi",
+   "title": "Odunsi's Ledger Copy",
+   "description": "Odunsi likes a paper copy of the ledger. Bring one.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "gallery-cards",
+    "recipientKey": "odunsi",
+    "itemLabel": "Ledger copy"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-ren",
+   "title": "Ren's Load Tables",
+   "description": "Ren wants the load tables checked. Carry them over.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lm-shelf",
+    "recipientKey": "ren",
+    "itemLabel": "Load tables"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-sade",
+   "title": "Sade's Model Glue",
+   "description": "The model will not hold itself together. Bring Sade the glue.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "oo-shelf",
+    "recipientKey": "sade",
+    "itemLabel": "Model glue"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-ambrose",
+   "title": "Ambrose's Supply List",
+   "description": "Ambrose is counting supplies and lost the list.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lk-shelf",
+    "recipientKey": "ambrose",
+    "itemLabel": "Supply list"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-kit",
+   "title": "Wynn's Old Drawings",
+   "description": "Wynn wants to see how it was done last time. Fetch the roll.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lo-cabinet",
+    "recipientKey": "kit",
+    "itemLabel": "Roll of old drawings"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  }
+ ]
+}

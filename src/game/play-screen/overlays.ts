@@ -1,3 +1,4 @@
+import { COMPUTER_WORDS } from "../../workweek";
 import { type GameSession } from "../session";
 import { type HudState } from "../session/types";
 import { type SoundPlayer } from "../sound/player";
@@ -52,6 +53,7 @@ export function usePlayInput(
       },
     },
   );
+  useInteractKey(session, o, recap, ww, hud);
   const newMeeting = useNewMeetings(ww.run, ww.modal?.t === "calendar");
   return useStartEntries({
     ww,
@@ -73,6 +75,49 @@ export function usePlayInput(
       ww.computer ||
       isMeetingModal(ww.modal),
   });
+}
+
+/** A window is up over the game (the Menu's own list is not one). */
+export function windowOpen(
+  o: ReturnType<typeof useOverlayState>,
+  recap: Recap,
+  ww: PlayWorkWeek,
+  hud: HudState | undefined,
+): boolean {
+  return [
+    o.paused,
+    o.exitOpen,
+    o.popupOpen,
+    o.sheetOpen,
+    o.bigMap,
+    ww.computer,
+    ww.modal !== undefined,
+    recap.dayEnd !== undefined,
+    hud?.choice !== undefined,
+  ].includes(true);
+}
+
+/**
+ * F uses what is in reach, with no window up (SCR-1959). A hotkey like the Menu's lines, but it is
+ * none of them.
+ */
+function useInteractKey(
+  session: { current: GameSession | undefined },
+  o: ReturnType<typeof useOverlayState>,
+  recap: Recap,
+  ww: PlayWorkWeek,
+  hud: HudState | undefined,
+): void {
+  const entry = {
+    id: "interact",
+    label: "Interact",
+    key: "F",
+    code: codeOf("interact"),
+    run: () => {
+      session.current?.useNearby();
+    },
+  };
+  useEntryHotkeys([entry], windowOpen(o, recap, ww, hud));
 }
 
 /** The open dialogs, and whether a start popup may show yet (SCR-1500). */
@@ -104,6 +149,16 @@ export function useOverlayState(intro: boolean) {
   const [shown, setShown] = useState(true);
   const openMap = (): void => {
     setBigMap(true);
+  };
+  /** The tab Settings opens on; undefined for its first. */
+  const [settingsTab, setSettingsTab] = useState<string | undefined>(undefined);
+  useEffect(() => {
+    if (!paused) setSettingsTab(undefined);
+  }, [paused]);
+  /** Settings on its Display tab, from the slow-game notice (SCR-2323). */
+  const openDisplay = (): void => {
+    setSettingsTab("graphics");
+    setPaused(true);
   };
   /** Closes Settings and the big map (a resumed save starts clean). */
   const closeAll = (): void => {
@@ -139,6 +194,8 @@ export function useOverlayState(intro: boolean) {
     startOpen,
     setStartOpen,
     openMap,
+    openDisplay,
+    settingsTab,
   };
 }
 
@@ -175,10 +232,11 @@ function exitEntry(d: StartEntryDeps): StartMenuEntry {
 /** The start menu's lines (Map, Tasks, Calendar, Me, Chat, Settings, extras) and their hotkeys. */
 function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
   const { ww, set } = d;
+  const words = ww.run?.words ?? COMPUTER_WORDS;
   const entries: readonly StartMenuEntry[] = [
     {
       id: "map",
-      label: "Map",
+      label: words.apps.map,
       key: "M",
       code: codeOf("map"),
       run: () => {
@@ -187,7 +245,7 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
     },
     {
       id: "tasks",
-      label: "Tasks",
+      label: words.apps.tasks,
       key: "T",
       mark: ww.run && needsTasksWindow(ww.run) ? "A task waits in Tasks" : undefined,
       enabled: ww.run !== undefined,
@@ -197,7 +255,7 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
     },
     {
       id: "calendar",
-      label: "Calendar",
+      label: words.apps.calendar,
       key: "C",
       mark: d.newMeeting ? "New meeting" : undefined,
       enabled: ww.run !== undefined,
@@ -207,7 +265,7 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
     },
     {
       id: "people",
-      label: "Directory",
+      label: words.apps.directory,
       key: "R",
       enabled: ww.run !== undefined,
       run: () => {
@@ -216,7 +274,7 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
     },
     {
       id: "sheet",
-      label: "Me",
+      label: words.apps.me,
       key: "H",
       code: codeOf("sheet"),
       run: () => {

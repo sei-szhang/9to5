@@ -1,0 +1,16 @@
+{
+ "format": "9to5-audio-bank",
+ "version": 1,
+ "simplename": "Audio",
+ "id": "capeside-audio-bank",
+ "clips": [
+  {
+   "id": "heroic-mostly",
+   "label": "Heroic, Mostly",
+   "kind": "music",
+   "file": "audio/heroic-mostly.mp3",
+   "credit": "Claude",
+   "mood": "Comic book swagger at desk size: muted brass, surf guitar, finger snaps and a bouncy bass, heroic but small and cheeky."
+  }
+ ]
+}

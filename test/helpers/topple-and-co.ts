@@ -1,23 +1,24 @@
 import { existsSync, readFileSync } from "node:fs";
-import {
-  loadPackage,
-  type World,
-  type SocialResult,
-  type TaskAttempt,
-  type WorkWeekRun,
-} from "../../src/workweek";
+import { loadPackage, type World, type TaskAttempt, type WorkWeekRun } from "../../src/workweek";
 import { Playtest } from "./playtest";
 
 const DIR = "content/story/topple-and-co/";
 const cached = new Map<string, World>();
 
-/** Answers an NPC's next social question with the answer that lands as told. */
-export function answerSocial(run: WorkWeekRun, npcId: string, result: SocialResult): void {
-  const answers = run.socialQuestion(npcId)?.question.answers ?? [];
-  run.testSocial(
-    npcId,
-    answers.findIndex((a) => a.result === result),
+/**
+ * Answers an NPC's next social question as a reader of the screen does: the answer whose gain or
+ * loss is worth most on the person's own colors, if any is worth taking.
+ */
+export function answerSocial(run: WorkWeekRun, npcId: string): void {
+  const colors = run.socialColors(npcId);
+  const stakes = run.socialAnswerStakes(npcId) ?? [];
+  const worth = (run.socialAnswerOdds(npcId) ?? []).map(
+    (odds, i) => (stakes[i] ?? 0) * colors.reduce((n, a) => n + odds[a], 0),
   );
+  const best = Math.max(...worth);
+  // Nothing to win: backs out, which costs nothing but the question.
+  if (best > 0) run.testSocial(npcId, worth.indexOf(best));
+  else run.abandonSocial(npcId);
 }
 
 /** The bundled Topple & Co., loaded once per character. Treat the result as read-only. */
@@ -193,7 +194,7 @@ export class ToppleAndCoBot {
     if (!this.reach(person)) return;
     this.g.talkTo(`${person}-at-work`);
     for (let i = 0; i < times; i += 1) {
-      answerSocial(this.g.run, `${person}-at-work`, "good");
+      answerSocial(this.g.run, `${person}-at-work`);
     }
   }
 

@@ -32,7 +32,8 @@ flowchart LR
 | Lint, format, boundaries | ESLint + typescript-eslint, Prettier, dependency-cruiser | 005 |
 | Manual diagrams | Mermaid sources rendered to committed SVG (`npm run diagrams`) | — |
 
-Runtime dependencies are only `three`, `preact`, `@preact/signals`, `zod` and `qrcode-generator`.
+Runtime dependencies are only `three`, `preact`, `@preact/signals`, `zod`, `qrcode-generator` and
+the `@fontsource` packages of the rendering styles (font files built into the page).
 A new one needs an ADR and a permissive license. Nothing loads from a CDN.
 
 ## 3. Modules
@@ -72,7 +73,8 @@ Interfaces in `core/ports`, with in-memory fakes in tests:
 
 - One main thread. `requestAnimationFrame` drives rendering; the simulation advances in fixed 30 Hz
   steps inside the frame and the renderer interpolates.
-- The session pauses while the tab is hidden or a dialog is open.
+- The session pauses while the tab is hidden or a dialog is open; the Menu's windows other than
+  Settings let it run (05 §1).
 - The week run is a plain state object (`WorkWeekRun`) advanced with the HUD clock; the UI
   subscribes to it. The same object is driven headlessly by tests ([harness](../engineering/playtest-harness.md)).
 - All random draws use streams named from the run seed and an event id, so unrelated actions never
@@ -88,7 +90,7 @@ Interfaces in `core/ports`, with in-memory fakes in tests:
 ## 6. Delivery
 
 `npm run build` makes `dist/9to5.html` with all code, CSS, GLB assets, sounds and built-in
-worlds (`content/test/`, `content/story/`) inlined. `npm run serve` serves it on `localhost:5173`; `npm run dev` is the
+worlds (`content/tutorial/`, `content/story/`, `content/challenge/`) inlined. `npm run serve` serves it on `localhost:5173`; `npm run dev` is the
 hot-reload server (it ignores `content/user/`). Workers are classic scripts from blob URLs.
 
 ## 7. Cross-cutting

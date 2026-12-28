@@ -1,8 +1,9 @@
 import { type KeptItem, type TaskDefinition } from "../types";
 import { deadlineMinute, formatClock, minutesOf, weekMinute } from "../time";
 import { objectiveDay } from "../objectives";
-import { endingOf, type Ending } from "../endings";
+import { endingOf, type Ending, type Farewell } from "../endings";
 import { completeSets } from "../collectibles";
+import { personalityLook } from "../personality";
 import { RunHelp } from "./help";
 import { type GoHome, type InventoryEntry, type TaskAttempt } from "./types";
 import { DAY_END } from "./shared";
@@ -144,7 +145,8 @@ export abstract class RunItems extends RunHelp {
         .map((e) => `Meeting at ${formatClock(minutesOf(e.meeting.start))}: ${e.meeting.title}`),
       ...(report?.bonus ?? []).filter((b) => !b.met).map((b) => `Bonus goal: ${b.text}`),
     ];
-    return { ready: once.length === 0 && minute < DAY_END, waiting: once, missed };
+    const ready = once.length === 0 && minute < DAY_END;
+    return { ready, auto: entry.goHome.auto === true, waiting: once, missed };
   }
 
   /** Ends the workday early: time moves to 17:00 as usual. False when leaving early is not offered. */
@@ -170,6 +172,22 @@ export abstract class RunItems extends RunHelp {
       pp: this.pp,
       collections: completeSets(this.files.collectibles, this.record),
     });
+  }
+
+  /** The goodbye chat of the ending earned so far; undefined when it has none (SCR-2220). */
+  farewell(): Farewell | undefined {
+    const said = this.ending()?.farewell;
+    const { people, personalities } = this.files.peopleBank;
+    const who = people.find((p) => p.id === said?.personId);
+    if (!said || !who) return undefined;
+    return {
+      name: who.name,
+      title: who.title,
+      look: who.person,
+      personality: personalityLook(personalities.find((p) => p.id === who.personalityId)),
+      npcId: this.files.setup.npcPlacements.find((c) => c.personId === who.id)?.id,
+      lines: said.lines,
+    };
   }
 
   // --- Kept items (SCR-1913) ---

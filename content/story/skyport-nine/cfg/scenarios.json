@@ -1,0 +1,729 @@
+{
+ "format": "9to5-scenarios",
+ "version": 3,
+ "simplename": "Scenarios",
+ "id": "skyport-nine-scenarios",
+ "scenarios": [
+  {
+   "id": "festival-rush",
+   "title": "Dispatcher",
+   "episode": "Ep. 1: Festival Rush",
+   "character": "ari",
+   "startRoom": {
+    "floorId": "f1-floor",
+    "spaceId": "f1-arrivals"
+   },
+   "difficulty": "extreme",
+   "start": {
+    "reputation": 27
+   },
+   "minReputation": 22,
+   "objectives": [
+    {
+     "day": "mon",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 24
+      },
+      {
+       "kind": "reputation",
+       "min": 29
+      }
+     ],
+     "teaser": "Zip needs a new route.",
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 40,
+       "ep": 2
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "f-roster",
+       "f-pad-power",
+       "f-seat-yarrow",
+       "f-board-first"
+      ]
+     }
+    },
+    {
+     "day": "tue",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 38
+      },
+      {
+       "kind": "reputation",
+       "min": 37
+      },
+      {
+       "kind": "social",
+       "axis": "power",
+       "min": 8
+      },
+      {
+       "kind": "social",
+       "axis": "rules",
+       "min": 4
+      }
+     ],
+     "teaser": "Gate B has other ideas.",
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 52,
+       "ep": 2
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "f-reroute",
+       "f-gate-a",
+       "f-manifest",
+       "f-charger"
+      ]
+     }
+    },
+    {
+     "day": "wed",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 38
+      },
+      {
+       "kind": "reputation",
+       "min": 43
+      },
+      {
+       "kind": "social",
+       "axis": "power",
+       "min": 12
+      },
+      {
+       "kind": "social",
+       "axis": "rules",
+       "min": 4
+      }
+     ],
+     "teaser": "All four pads, all at once.",
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 52,
+       "ep": 2
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "f-swap",
+       "f-rebalance",
+       "f-announcer",
+       "f-quick-turn"
+      ]
+     }
+    },
+    {
+     "day": "thu",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 38
+      },
+      {
+       "kind": "reputation",
+       "min": 52
+      },
+      {
+       "kind": "social",
+       "axis": "power",
+       "min": 15
+      },
+      {
+       "kind": "social",
+       "axis": "rules",
+       "min": 7
+      }
+     ],
+     "teaser": "Fireworks night. Hold on to your hat.",
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 52,
+       "ep": 2
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "f-four-pads",
+       "f-stroller",
+       "f-priority",
+       "f-delays"
+      ]
+     }
+    },
+    {
+     "day": "fri",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 38
+      },
+      {
+       "kind": "reputation",
+       "min": 58
+      },
+      {
+       "kind": "social",
+       "axis": "power",
+       "min": 16
+      },
+      {
+       "kind": "social",
+       "axis": "rules",
+       "min": 7
+      },
+      {
+       "kind": "task",
+       "taskId": "f-night-report"
+      }
+     ],
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 52,
+       "ep": 2
+      },
+      {
+       "kind": "epic",
+       "epicId": "belt-team",
+       "ep": 1
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "f-last-wave",
+       "f-clear-roof",
+       "f-final-manifest",
+       "f-night-report"
+      ]
+     }
+    }
+   ],
+   "carryOver": {
+    "percent": 25,
+    "max": 5
+   },
+   "intro": {
+    "background": "The festival brings three times the passengers to a rooftop terminal with three gates and four pads. The announcer is polite, automated and wrong about once an hour.",
+    "level": "Festival Rush: an extreme week.",
+    "role": "You are {player}, the Dispatcher.",
+    "goal": "Keep people, bags and aircraft going the right way until the fireworks are over. Start at your dispatch pylon."
+   },
+   "config": {
+    "setup": "cfg/setup.json",
+    "furnishingLayout": "cfg/furnishings.json",
+    "playerSchedule": "cfg/player-schedule-setup.json",
+    "rules": "cfg/gameplay-rules.json",
+    "finishes": "cfg/building-finishes.json",
+    "access": "cfg/access.json",
+    "pictures": "cfg/pictures.json",
+    "endings": "cfg/endings.json",
+    "sounds": "cfg/sounds.json",
+    "collectibles": "cfg/collectibles.json",
+    "perks": "cfg/perks.json"
+   }
+  },
+  {
+   "id": "lost-luggage",
+   "title": "Baggage Chief",
+   "episode": "Ep. 2: Lost Luggage",
+   "requires": "festival-rush",
+   "character": "ari",
+   "startRoom": {
+    "floorId": "f1-floor",
+    "spaceId": "f1-arrivals"
+   },
+   "difficulty": "extreme",
+   "start": {
+    "reputation": 27
+   },
+   "minReputation": 22,
+   "objectives": [
+    {
+     "day": "mon",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 24
+      },
+      {
+       "kind": "reputation",
+       "min": 28
+      }
+     ],
+     "teaser": "Follow the bags down the belt.",
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 40,
+       "ep": 2
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "l-claims",
+       "l-cellist",
+       "l-read-tags",
+       "l-search"
+      ]
+     }
+    },
+    {
+     "day": "tue",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 38
+      },
+      {
+       "kind": "reputation",
+       "min": 36
+      },
+      {
+       "kind": "social",
+       "axis": "skill",
+       "min": 8
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 4
+      }
+     ],
+     "teaser": "Somewhere cold, something waits.",
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 52,
+       "ep": 2
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "l-trace",
+       "l-faces",
+       "l-gate-b",
+       "l-reprint"
+      ]
+     }
+    },
+    {
+     "day": "wed",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 38
+      },
+      {
+       "kind": "reputation",
+       "min": 42
+      },
+      {
+       "kind": "social",
+       "axis": "skill",
+       "min": 12
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 6
+      }
+     ],
+     "teaser": "Is that beeping?",
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 52,
+       "ep": 2
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "l-cold",
+       "l-match",
+       "l-reroute",
+       "l-press"
+      ]
+     }
+    },
+    {
+     "day": "thu",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 34
+      },
+      {
+       "kind": "reputation",
+       "min": 50
+      },
+      {
+       "kind": "social",
+       "axis": "skill",
+       "min": 17
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 9
+      }
+     ],
+     "teaser": "Three deliveries, one last day.",
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 48,
+       "ep": 2
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "l-beeps",
+       "l-charge",
+       "l-carry",
+       "l-explain"
+      ]
+     }
+    },
+    {
+     "day": "fri",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 32
+      },
+      {
+       "kind": "reputation",
+       "min": 56
+      },
+      {
+       "kind": "social",
+       "axis": "skill",
+       "min": 17
+      },
+      {
+       "kind": "social",
+       "axis": "vibe",
+       "min": 9
+      },
+      {
+       "kind": "task",
+       "taskId": "l-close"
+      }
+     ],
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 46,
+       "ep": 2
+      },
+      {
+       "kind": "epic",
+       "epicId": "lost-found",
+       "ep": 1
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "l-cello-out",
+       "l-dress-out",
+       "l-robot-out",
+       "l-close"
+      ]
+     }
+    }
+   ],
+   "carryOver": {
+    "percent": 25,
+    "max": 5
+   },
+   "intro": {
+    "background": "A cello, a wedding dress and a very small robot are each on the wrong flight. The wedding is Friday. The recital is Friday. The robot's child is waiting.",
+    "level": "Lost Luggage: an extreme week.",
+    "role": "You are {player}, the Baggage Chief.",
+    "goal": "Get all three back to their owners. Start at your dispatch pylon."
+   },
+   "config": {
+    "setup": "cfg/setup.json",
+    "furnishingLayout": "cfg/furnishings.json",
+    "playerSchedule": "cfg/player-schedule-setup.json",
+    "rules": "cfg/gameplay-rules.json",
+    "finishes": "cfg/building-finishes.json",
+    "access": "cfg/access.json",
+    "pictures": "cfg/pictures.json",
+    "endings": "cfg/endings.json",
+    "sounds": "cfg/sounds.json",
+    "collectibles": "cfg/collectibles.json",
+    "perks": "cfg/perks.json"
+   }
+  },
+  {
+   "id": "mayors-flight",
+   "title": "Protocol Officer",
+   "episode": "Ep. 3: The Mayor's Flight",
+   "requires": "lost-luggage",
+   "character": "ari",
+   "startRoom": {
+    "floorId": "f1-floor",
+    "spaceId": "f1-arrivals"
+   },
+   "difficulty": "extreme",
+   "start": {
+    "reputation": 27
+   },
+   "minReputation": 22,
+   "objectives": [
+    {
+     "day": "mon",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 24
+      },
+      {
+       "kind": "reputation",
+       "min": 29
+      }
+     ],
+     "teaser": "Decoys need boarding passes too.",
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 40,
+       "ep": 2
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "m-orders",
+       "m-brief",
+       "m-route",
+       "m-sweep"
+      ]
+     }
+    },
+    {
+     "day": "tue",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 38
+      },
+      {
+       "kind": "reputation",
+       "min": 37
+      }
+     ],
+     "teaser": "The lounge is on the move.",
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 52,
+       "ep": 2
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "m-decoy-passes",
+       "m-swap-boards",
+       "m-fuel",
+       "m-carry"
+      ]
+     }
+    },
+    {
+     "day": "wed",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 38
+      },
+      {
+       "kind": "reputation",
+       "min": 42
+      },
+      {
+       "kind": "social-low",
+       "axis": "vibe",
+       "max": -7
+      }
+     ],
+     "teaser": "Somebody may be talking.",
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 52,
+       "ep": 2
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "m-move-lounge",
+       "m-who-saw",
+       "m-retime",
+       "m-proof"
+      ]
+     }
+    },
+    {
+     "day": "thu",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 34
+      },
+      {
+       "kind": "reputation",
+       "min": 49
+      },
+      {
+       "kind": "social-low",
+       "axis": "vibe",
+       "max": -10
+      }
+     ],
+     "teaser": "Wheels up, if all goes well.",
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 48,
+       "ep": 2
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "m-find-leak",
+       "m-bag",
+       "m-announcer",
+       "m-change-pad"
+      ]
+     }
+    },
+    {
+     "day": "fri",
+     "goals": [
+      {
+       "kind": "pp",
+       "min": 38
+      },
+      {
+       "kind": "reputation",
+       "min": 55
+      },
+      {
+       "kind": "social-low",
+       "axis": "vibe",
+       "max": -11
+      },
+      {
+       "kind": "task",
+       "taskId": "m-announce"
+      }
+     ],
+     "bonus": [
+      {
+       "kind": "pp",
+       "min": 52,
+       "ep": 2
+      },
+      {
+       "kind": "epic",
+       "epicId": "red-carpet",
+       "ep": 1
+      }
+     ],
+     "checkIn": {
+      "at": "14:00"
+     },
+     "goHome": {
+      "tasks": [
+       "m-walk",
+       "m-load",
+       "m-power",
+       "m-announce"
+      ]
+     }
+    }
+   ],
+   "carryOver": {
+    "percent": 25,
+    "max": 5
+   },
+   "intro": {
+    "background": "The mayor flies on Friday, as a surprise for a sister city that has been promised one. Three reporters already have coffee in the lounge and a map of your gates.",
+    "level": "The Mayor's Flight: an extreme week.",
+    "role": "You are {player}, the Protocol Officer.",
+    "goal": "Keep the gate a secret until the wheels are up. Start at your dispatch pylon."
+   },
+   "config": {
+    "setup": "cfg/setup.json",
+    "furnishingLayout": "cfg/furnishings.json",
+    "playerSchedule": "cfg/player-schedule-setup.json",
+    "rules": "cfg/gameplay-rules.json",
+    "finishes": "cfg/building-finishes.json",
+    "access": "cfg/access.json",
+    "pictures": "cfg/pictures.json",
+    "endings": "cfg/endings.json",
+    "sounds": "cfg/sounds.json",
+    "collectibles": "cfg/collectibles.json",
+    "perks": "cfg/perks.json"
+   }
+  }
+ ]
+}

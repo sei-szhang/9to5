@@ -13,13 +13,17 @@ export type { EpBanking } from "./day-end";
 export { HELP_DIAGRAMS, Points } from "./HelpApp";
 export { HELP_PAGES } from "./help-pages";
 export { Character } from "./Character";
+export { PortraitStyle } from "./portrait-style";
 export { PerkIcon } from "./PerkIcon";
 export { PuzzlePreview } from "./minigames/Preview";
 export { autoUiScale, useUiScaleStyle } from "./ui-scale";
 export { builtinBytes, BUILTIN_URLS, UI_SOUNDS } from "./sound/builtin";
+export { builtinProp } from "./props";
 export { fetchSong, isSongUrl, songSize, songSource } from "./sound/songs";
 export { soundPlan } from "./sound/plan";
 export { type Volumes } from "./sound/player";
 export { PreviewVolumes } from "./sound/context";
 export * from "./ObjectiveBar";
 export { PerkTree } from "./PerkTree";
+/** Frame timings kept for work on performance (SCR-2190). */
+export { mergePerf, parsePerf, type PerfRecord } from "./session/perf-record";

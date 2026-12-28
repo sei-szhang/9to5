@@ -1,0 +1,2782 @@
+{
+  "format": "9to5-task-bank",
+  "version": 1,
+  "simplename": "Tasks",
+  "id": "minigames-1-tasks",
+  "epics": [
+    {
+      "id": "grid-room-1",
+      "name": "The Small Grid",
+      "description": "Play all three games in The Small Grid.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-grid-2"
+        ]
+      }
+    },
+    {
+      "id": "grid-room-2",
+      "name": "The Number Room",
+      "description": "Play all three games in The Number Room.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-grid-3"
+        ]
+      }
+    },
+    {
+      "id": "grid-room-3",
+      "name": "The Grid Master",
+      "description": "Play both games in The Grid Master.",
+      "reward": {
+        "ep": 0,
+        "pp": 0
+      }
+    },
+    {
+      "id": "inbox-room-1",
+      "name": "The Mail Room",
+      "description": "Play all three games in The Mail Room.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-inbox-2"
+        ]
+      }
+    },
+    {
+      "id": "inbox-room-2",
+      "name": "The Sorting Floor",
+      "description": "Play all three games in The Sorting Floor.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-inbox-3"
+        ]
+      }
+    },
+    {
+      "id": "inbox-room-3",
+      "name": "The Postmaster's Desk",
+      "description": "Play both games in The Postmaster's Desk.",
+      "reward": {
+        "ep": 0,
+        "pp": 0
+      }
+    },
+    {
+      "id": "stapler-room-1",
+      "name": "The Supply Closet",
+      "description": "Play all three games in The Supply Closet.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-stapler-2"
+        ]
+      }
+    },
+    {
+      "id": "stapler-room-2",
+      "name": "The Binding Bench",
+      "description": "Play all three games in The Binding Bench.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-stapler-3"
+        ]
+      }
+    },
+    {
+      "id": "stapler-room-3",
+      "name": "The Staple Forge",
+      "description": "Play both games in The Staple Forge.",
+      "reward": {
+        "ep": 0,
+        "pp": 0
+      }
+    },
+    {
+      "id": "cables-room-1",
+      "name": "The Patch Room",
+      "description": "Play all three games in The Patch Room.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f2-door-cables-2"
+        ]
+      }
+    },
+    {
+      "id": "cables-room-2",
+      "name": "The Cable Run",
+      "description": "Play all three games in The Cable Run.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f2-door-cables-3"
+        ]
+      }
+    },
+    {
+      "id": "cables-room-3",
+      "name": "The Server Vault",
+      "description": "Play both games in The Server Vault.",
+      "reward": {
+        "ep": 0,
+        "pp": 0
+      }
+    },
+    {
+      "id": "sums-room-1",
+      "name": "The Ledger Room",
+      "description": "Play all three games in The Ledger Room.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f2-door-sums-2"
+        ]
+      }
+    },
+    {
+      "id": "sums-room-2",
+      "name": "The Audit Floor",
+      "description": "Play all three games in The Audit Floor.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f2-door-sums-3"
+        ]
+      }
+    },
+    {
+      "id": "sums-room-3",
+      "name": "The Totals Office",
+      "description": "Play both games in The Totals Office.",
+      "reward": {
+        "ep": 0,
+        "pp": 0
+      }
+    },
+    {
+      "id": "copier-room-1",
+      "name": "The Copy Corner",
+      "description": "Play all three games in The Copy Corner.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f2-door-copier-2"
+        ]
+      }
+    },
+    {
+      "id": "copier-room-2",
+      "name": "The Toner Store",
+      "description": "Play all three games in The Toner Store.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f2-door-copier-3"
+        ]
+      }
+    },
+    {
+      "id": "copier-room-3",
+      "name": "The Great Copier",
+      "description": "Play both games in The Great Copier.",
+      "reward": {
+        "ep": 0,
+        "pp": 0
+      }
+    },
+    {
+      "id": "coffee-room-1",
+      "name": "The Break Room",
+      "description": "Play all three games in The Break Room.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f3-door-coffee-2"
+        ]
+      }
+    },
+    {
+      "id": "coffee-room-2",
+      "name": "The Long Hallway",
+      "description": "Play all three games in The Long Hallway.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f3-door-coffee-3"
+        ]
+      }
+    },
+    {
+      "id": "coffee-room-3",
+      "name": "The Espresso Bar",
+      "description": "Play both games in The Espresso Bar.",
+      "reward": {
+        "ep": 0,
+        "pp": 0
+      }
+    },
+    {
+      "id": "typos-room-1",
+      "name": "The Draft Room",
+      "description": "Play all three games in The Draft Room.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f3-door-typos-2"
+        ]
+      }
+    },
+    {
+      "id": "typos-room-2",
+      "name": "The Proof Desk",
+      "description": "Play all three games in The Proof Desk.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f3-door-typos-3"
+        ]
+      }
+    },
+    {
+      "id": "typos-room-3",
+      "name": "The Editor's Den",
+      "description": "Play both games in The Editor's Den.",
+      "reward": {
+        "ep": 0,
+        "pp": 0
+      }
+    },
+    {
+      "id": "faces-room-1",
+      "name": "The Name Tags",
+      "description": "Play all three games in The Name Tags.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f3-door-faces-2"
+        ]
+      }
+    },
+    {
+      "id": "faces-room-2",
+      "name": "The Mixer",
+      "description": "Play all three games in The Mixer.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f3-door-faces-3"
+        ]
+      }
+    },
+    {
+      "id": "faces-room-3",
+      "name": "The Boardroom",
+      "description": "Play both games in The Boardroom.",
+      "reward": {
+        "ep": 0,
+        "pp": 0
+      }
+    },
+    {
+      "id": "giant-room-1",
+      "name": "The Wide Grid",
+      "description": "Play all three games in The Wide Grid.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f4-door-giant-2"
+        ]
+      }
+    },
+    {
+      "id": "giant-room-2",
+      "name": "The Deep Numbers",
+      "description": "Play all three games in The Deep Numbers.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f4-door-giant-3"
+        ]
+      }
+    },
+    {
+      "id": "giant-room-3",
+      "name": "The Grand Grid",
+      "description": "Play both games in The Grand Grid.",
+      "reward": {
+        "ep": 0,
+        "pp": 0
+      }
+    },
+    {
+      "id": "blocks-room-1",
+      "name": "The Planner Room",
+      "description": "Play all three games in The Planner Room.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f4-door-blocks-2"
+        ]
+      }
+    },
+    {
+      "id": "blocks-room-2",
+      "name": "The Booking Desk",
+      "description": "Play all three games in The Booking Desk.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f4-door-blocks-3"
+        ]
+      }
+    },
+    {
+      "id": "blocks-room-3",
+      "name": "The Full Week",
+      "description": "Play both games in The Full Week.",
+      "reward": {
+        "ep": 0,
+        "pp": 0
+      }
+    },
+    {
+      "id": "gauntlet-room-1",
+      "name": "The Warm-Up",
+      "description": "Play all three games in The Warm-Up.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f4-door-gauntlet-2"
+        ]
+      }
+    },
+    {
+      "id": "gauntlet-room-2",
+      "name": "The Pressure Room",
+      "description": "Play all three games in The Pressure Room.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f4-door-gauntlet-3"
+        ]
+      }
+    },
+    {
+      "id": "gauntlet-room-3",
+      "name": "The Last Stand",
+      "description": "Play both games in The Last Stand.",
+      "reward": {
+        "ep": 0,
+        "pp": 0
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "grid-1",
+      "title": "Sudoku 4×4 #1",
+      "description": "One game of Sudoku 4×4.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "grid-room-1"
+    },
+    {
+      "id": "grid-2",
+      "title": "Sudoku 4×4 #2",
+      "description": "One game of Sudoku 4×4.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "grid-room-1"
+    },
+    {
+      "id": "grid-3",
+      "title": "Sudoku 4×4 #3",
+      "description": "One game of Sudoku 4×4.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "grid-room-1"
+    },
+    {
+      "id": "grid-4",
+      "title": "Sudoku 4×4 #4",
+      "description": "One game of Sudoku 4×4.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "grid-room-2"
+    },
+    {
+      "id": "grid-5",
+      "title": "Sudoku 4×4 #5",
+      "description": "One game of Sudoku 4×4.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "grid-room-2"
+    },
+    {
+      "id": "grid-6",
+      "title": "Sudoku 4×4 #6",
+      "description": "One game of Sudoku 4×4.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "grid-room-2"
+    },
+    {
+      "id": "grid-7",
+      "title": "Sudoku 4×4 #7",
+      "description": "One game of Sudoku 4×4.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "grid-room-3"
+    },
+    {
+      "id": "grid-8",
+      "title": "Sudoku 4×4 #8",
+      "description": "One game of Sudoku 4×4.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "grid-room-3"
+    },
+    {
+      "id": "grid-boss",
+      "title": "Sudoku 4×4 Master",
+      "description": "One game of Sudoku 4×4.",
+      "difficulty": "extreme",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-4x4",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "extreme"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "requires": [
+        "grid-1",
+        "grid-2",
+        "grid-3",
+        "grid-4",
+        "grid-5",
+        "grid-6",
+        "grid-7",
+        "grid-8"
+      ]
+    },
+    {
+      "id": "inbox-1",
+      "title": "Inbox Sort #1",
+      "description": "One game of Inbox Sort.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "inbox-sort",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "inbox-room-1"
+    },
+    {
+      "id": "inbox-2",
+      "title": "Inbox Sort #2",
+      "description": "One game of Inbox Sort.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "inbox-sort",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "inbox-room-1"
+    },
+    {
+      "id": "inbox-3",
+      "title": "Inbox Sort #3",
+      "description": "One game of Inbox Sort.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "inbox-sort",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "inbox-room-1"
+    },
+    {
+      "id": "inbox-4",
+      "title": "Inbox Sort #4",
+      "description": "One game of Inbox Sort.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "inbox-sort",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "inbox-room-2"
+    },
+    {
+      "id": "inbox-5",
+      "title": "Inbox Sort #5",
+      "description": "One game of Inbox Sort.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "inbox-sort",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "inbox-room-2"
+    },
+    {
+      "id": "inbox-6",
+      "title": "Inbox Sort #6",
+      "description": "One game of Inbox Sort.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "inbox-sort",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "inbox-room-2"
+    },
+    {
+      "id": "inbox-7",
+      "title": "Inbox Sort #7",
+      "description": "One game of Inbox Sort.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "inbox-sort",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "inbox-room-3"
+    },
+    {
+      "id": "inbox-8",
+      "title": "Inbox Sort #8",
+      "description": "One game of Inbox Sort.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "inbox-sort",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "inbox-room-3"
+    },
+    {
+      "id": "inbox-boss",
+      "title": "Inbox Sort Master",
+      "description": "One game of Inbox Sort.",
+      "difficulty": "extreme",
+      "activity": {
+        "type": "minigame",
+        "gameType": "inbox-sort",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "extreme"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "requires": [
+        "inbox-1",
+        "inbox-2",
+        "inbox-3",
+        "inbox-4",
+        "inbox-5",
+        "inbox-6",
+        "inbox-7",
+        "inbox-8"
+      ]
+    },
+    {
+      "id": "stapler-1",
+      "title": "Stapler Timing #1",
+      "description": "One game of Stapler Timing.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "stapler-room-1"
+    },
+    {
+      "id": "stapler-2",
+      "title": "Stapler Timing #2",
+      "description": "One game of Stapler Timing.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "stapler-room-1"
+    },
+    {
+      "id": "stapler-3",
+      "title": "Stapler Timing #3",
+      "description": "One game of Stapler Timing.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "stapler-room-1"
+    },
+    {
+      "id": "stapler-4",
+      "title": "Stapler Timing #4",
+      "description": "One game of Stapler Timing.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "stapler-room-2"
+    },
+    {
+      "id": "stapler-5",
+      "title": "Stapler Timing #5",
+      "description": "One game of Stapler Timing.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "stapler-room-2"
+    },
+    {
+      "id": "stapler-6",
+      "title": "Stapler Timing #6",
+      "description": "One game of Stapler Timing.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "stapler-room-2"
+    },
+    {
+      "id": "stapler-7",
+      "title": "Stapler Timing #7",
+      "description": "One game of Stapler Timing.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "stapler-room-3"
+    },
+    {
+      "id": "stapler-8",
+      "title": "Stapler Timing #8",
+      "description": "One game of Stapler Timing.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "stapler-room-3"
+    },
+    {
+      "id": "stapler-boss",
+      "title": "Stapler Timing Master",
+      "description": "One game of Stapler Timing.",
+      "difficulty": "extreme",
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "extreme"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "requires": [
+        "stapler-1",
+        "stapler-2",
+        "stapler-3",
+        "stapler-4",
+        "stapler-5",
+        "stapler-6",
+        "stapler-7",
+        "stapler-8"
+      ]
+    },
+    {
+      "id": "cables-1",
+      "title": "Cable Connect #1",
+      "description": "One game of Cable Connect.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "cable-connect",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "cables-room-1"
+    },
+    {
+      "id": "cables-2",
+      "title": "Cable Connect #2",
+      "description": "One game of Cable Connect.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "cable-connect",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "cables-room-1"
+    },
+    {
+      "id": "cables-3",
+      "title": "Cable Connect #3",
+      "description": "One game of Cable Connect.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "cable-connect",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "cables-room-1"
+    },
+    {
+      "id": "cables-4",
+      "title": "Cable Connect #4",
+      "description": "One game of Cable Connect.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "cable-connect",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "cables-room-2"
+    },
+    {
+      "id": "cables-5",
+      "title": "Cable Connect #5",
+      "description": "One game of Cable Connect.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "cable-connect",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "cables-room-2"
+    },
+    {
+      "id": "cables-6",
+      "title": "Cable Connect #6",
+      "description": "One game of Cable Connect.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "cable-connect",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "cables-room-2"
+    },
+    {
+      "id": "cables-7",
+      "title": "Cable Connect #7",
+      "description": "One game of Cable Connect.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "cable-connect",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "cables-room-3"
+    },
+    {
+      "id": "cables-8",
+      "title": "Cable Connect #8",
+      "description": "One game of Cable Connect.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "cable-connect",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "cables-room-3"
+    },
+    {
+      "id": "cables-boss",
+      "title": "Cable Connect Master",
+      "description": "One game of Cable Connect.",
+      "difficulty": "extreme",
+      "activity": {
+        "type": "minigame",
+        "gameType": "cable-connect",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "extreme"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "requires": [
+        "cables-1",
+        "cables-2",
+        "cables-3",
+        "cables-4",
+        "cables-5",
+        "cables-6",
+        "cables-7",
+        "cables-8"
+      ]
+    },
+    {
+      "id": "sums-1",
+      "title": "Spreadsheet Sum #1",
+      "description": "One game of Spreadsheet Sum.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spreadsheet-sum",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "sums-room-1"
+    },
+    {
+      "id": "sums-2",
+      "title": "Spreadsheet Sum #2",
+      "description": "One game of Spreadsheet Sum.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spreadsheet-sum",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "sums-room-1"
+    },
+    {
+      "id": "sums-3",
+      "title": "Spreadsheet Sum #3",
+      "description": "One game of Spreadsheet Sum.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spreadsheet-sum",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "sums-room-1"
+    },
+    {
+      "id": "sums-4",
+      "title": "Spreadsheet Sum #4",
+      "description": "One game of Spreadsheet Sum.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spreadsheet-sum",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "sums-room-2"
+    },
+    {
+      "id": "sums-5",
+      "title": "Spreadsheet Sum #5",
+      "description": "One game of Spreadsheet Sum.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spreadsheet-sum",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "sums-room-2"
+    },
+    {
+      "id": "sums-6",
+      "title": "Spreadsheet Sum #6",
+      "description": "One game of Spreadsheet Sum.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spreadsheet-sum",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "sums-room-2"
+    },
+    {
+      "id": "sums-7",
+      "title": "Spreadsheet Sum #7",
+      "description": "One game of Spreadsheet Sum.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spreadsheet-sum",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "sums-room-3"
+    },
+    {
+      "id": "sums-8",
+      "title": "Spreadsheet Sum #8",
+      "description": "One game of Spreadsheet Sum.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spreadsheet-sum",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "sums-room-3"
+    },
+    {
+      "id": "sums-boss",
+      "title": "Spreadsheet Sum Master",
+      "description": "One game of Spreadsheet Sum.",
+      "difficulty": "extreme",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spreadsheet-sum",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "extreme"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "requires": [
+        "sums-1",
+        "sums-2",
+        "sums-3",
+        "sums-4",
+        "sums-5",
+        "sums-6",
+        "sums-7",
+        "sums-8"
+      ]
+    },
+    {
+      "id": "copier-1",
+      "title": "Copier Jam #1",
+      "description": "One game of Copier Jam.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "copier-jam",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "copier-room-1"
+    },
+    {
+      "id": "copier-2",
+      "title": "Copier Jam #2",
+      "description": "One game of Copier Jam.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "copier-jam",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "copier-room-1"
+    },
+    {
+      "id": "copier-3",
+      "title": "Copier Jam #3",
+      "description": "One game of Copier Jam.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "copier-jam",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "copier-room-1"
+    },
+    {
+      "id": "copier-4",
+      "title": "Copier Jam #4",
+      "description": "One game of Copier Jam.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "copier-jam",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "copier-room-2"
+    },
+    {
+      "id": "copier-5",
+      "title": "Copier Jam #5",
+      "description": "One game of Copier Jam.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "copier-jam",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "copier-room-2"
+    },
+    {
+      "id": "copier-6",
+      "title": "Copier Jam #6",
+      "description": "One game of Copier Jam.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "copier-jam",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "copier-room-2"
+    },
+    {
+      "id": "copier-7",
+      "title": "Copier Jam #7",
+      "description": "One game of Copier Jam.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "copier-jam",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "copier-room-3"
+    },
+    {
+      "id": "copier-8",
+      "title": "Copier Jam #8",
+      "description": "One game of Copier Jam.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "copier-jam",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "copier-room-3"
+    },
+    {
+      "id": "copier-boss",
+      "title": "Copier Jam Master",
+      "description": "One game of Copier Jam.",
+      "difficulty": "extreme",
+      "activity": {
+        "type": "minigame",
+        "gameType": "copier-jam",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "extreme"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "requires": [
+        "copier-1",
+        "copier-2",
+        "copier-3",
+        "copier-4",
+        "copier-5",
+        "copier-6",
+        "copier-7",
+        "copier-8"
+      ]
+    },
+    {
+      "id": "coffee-1",
+      "title": "Coffee Run #1",
+      "description": "One game of Coffee Run.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "coffee-run",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "coffee-room-1"
+    },
+    {
+      "id": "coffee-2",
+      "title": "Coffee Run #2",
+      "description": "One game of Coffee Run.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "coffee-run",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "coffee-room-1"
+    },
+    {
+      "id": "coffee-3",
+      "title": "Coffee Run #3",
+      "description": "One game of Coffee Run.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "coffee-run",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "coffee-room-1"
+    },
+    {
+      "id": "coffee-4",
+      "title": "Coffee Run #4",
+      "description": "One game of Coffee Run.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "coffee-run",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "coffee-room-2"
+    },
+    {
+      "id": "coffee-5",
+      "title": "Coffee Run #5",
+      "description": "One game of Coffee Run.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "coffee-run",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "coffee-room-2"
+    },
+    {
+      "id": "coffee-6",
+      "title": "Coffee Run #6",
+      "description": "One game of Coffee Run.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "coffee-run",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "coffee-room-2"
+    },
+    {
+      "id": "coffee-7",
+      "title": "Coffee Run #7",
+      "description": "One game of Coffee Run.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "coffee-run",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "coffee-room-3"
+    },
+    {
+      "id": "coffee-8",
+      "title": "Coffee Run #8",
+      "description": "One game of Coffee Run.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "coffee-run",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "coffee-room-3"
+    },
+    {
+      "id": "coffee-boss",
+      "title": "Coffee Run Master",
+      "description": "One game of Coffee Run.",
+      "difficulty": "extreme",
+      "activity": {
+        "type": "minigame",
+        "gameType": "coffee-run",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "extreme"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "requires": [
+        "coffee-1",
+        "coffee-2",
+        "coffee-3",
+        "coffee-4",
+        "coffee-5",
+        "coffee-6",
+        "coffee-7",
+        "coffee-8"
+      ]
+    },
+    {
+      "id": "typos-1",
+      "title": "Spot the Typo #1",
+      "description": "One game of Spot the Typo.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spot-the-typo",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "typos-room-1"
+    },
+    {
+      "id": "typos-2",
+      "title": "Spot the Typo #2",
+      "description": "One game of Spot the Typo.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spot-the-typo",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "typos-room-1"
+    },
+    {
+      "id": "typos-3",
+      "title": "Spot the Typo #3",
+      "description": "One game of Spot the Typo.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spot-the-typo",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "typos-room-1"
+    },
+    {
+      "id": "typos-4",
+      "title": "Spot the Typo #4",
+      "description": "One game of Spot the Typo.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spot-the-typo",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "typos-room-2"
+    },
+    {
+      "id": "typos-5",
+      "title": "Spot the Typo #5",
+      "description": "One game of Spot the Typo.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spot-the-typo",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "typos-room-2"
+    },
+    {
+      "id": "typos-6",
+      "title": "Spot the Typo #6",
+      "description": "One game of Spot the Typo.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spot-the-typo",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "typos-room-2"
+    },
+    {
+      "id": "typos-7",
+      "title": "Spot the Typo #7",
+      "description": "One game of Spot the Typo.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spot-the-typo",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "typos-room-3"
+    },
+    {
+      "id": "typos-8",
+      "title": "Spot the Typo #8",
+      "description": "One game of Spot the Typo.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spot-the-typo",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "typos-room-3"
+    },
+    {
+      "id": "typos-boss",
+      "title": "Spot the Typo Master",
+      "description": "One game of Spot the Typo.",
+      "difficulty": "extreme",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spot-the-typo",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "extreme"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "requires": [
+        "typos-1",
+        "typos-2",
+        "typos-3",
+        "typos-4",
+        "typos-5",
+        "typos-6",
+        "typos-7",
+        "typos-8"
+      ]
+    },
+    {
+      "id": "faces-1",
+      "title": "Meeting Memory #1",
+      "description": "One game of Meeting Memory.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "meeting-memory",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "faces-room-1"
+    },
+    {
+      "id": "faces-2",
+      "title": "Meeting Memory #2",
+      "description": "One game of Meeting Memory.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "meeting-memory",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "faces-room-1"
+    },
+    {
+      "id": "faces-3",
+      "title": "Meeting Memory #3",
+      "description": "One game of Meeting Memory.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "meeting-memory",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "faces-room-1"
+    },
+    {
+      "id": "faces-4",
+      "title": "Meeting Memory #4",
+      "description": "One game of Meeting Memory.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "meeting-memory",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "faces-room-2"
+    },
+    {
+      "id": "faces-5",
+      "title": "Meeting Memory #5",
+      "description": "One game of Meeting Memory.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "meeting-memory",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "faces-room-2"
+    },
+    {
+      "id": "faces-6",
+      "title": "Meeting Memory #6",
+      "description": "One game of Meeting Memory.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "meeting-memory",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "faces-room-2"
+    },
+    {
+      "id": "faces-7",
+      "title": "Meeting Memory #7",
+      "description": "One game of Meeting Memory.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "meeting-memory",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "faces-room-3"
+    },
+    {
+      "id": "faces-8",
+      "title": "Meeting Memory #8",
+      "description": "One game of Meeting Memory.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "meeting-memory",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "faces-room-3"
+    },
+    {
+      "id": "faces-boss",
+      "title": "Meeting Memory Master",
+      "description": "One game of Meeting Memory.",
+      "difficulty": "extreme",
+      "activity": {
+        "type": "minigame",
+        "gameType": "meeting-memory",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "extreme"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "requires": [
+        "faces-1",
+        "faces-2",
+        "faces-3",
+        "faces-4",
+        "faces-5",
+        "faces-6",
+        "faces-7",
+        "faces-8"
+      ]
+    },
+    {
+      "id": "giant-1",
+      "title": "Sudoku 6×6 #1",
+      "description": "One game of Sudoku 6×6.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-6x6",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "giant-room-1"
+    },
+    {
+      "id": "giant-2",
+      "title": "Sudoku 6×6 #2",
+      "description": "One game of Sudoku 6×6.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-6x6",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "giant-room-1"
+    },
+    {
+      "id": "giant-3",
+      "title": "Sudoku 6×6 #3",
+      "description": "One game of Sudoku 6×6.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-6x6",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "giant-room-1"
+    },
+    {
+      "id": "giant-4",
+      "title": "Sudoku 6×6 #4",
+      "description": "One game of Sudoku 6×6.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-6x6",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "giant-room-2"
+    },
+    {
+      "id": "giant-5",
+      "title": "Sudoku 6×6 #5",
+      "description": "One game of Sudoku 6×6.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-6x6",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "giant-room-2"
+    },
+    {
+      "id": "giant-6",
+      "title": "Sudoku 6×6 #6",
+      "description": "One game of Sudoku 6×6.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-6x6",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "giant-room-2"
+    },
+    {
+      "id": "giant-7",
+      "title": "Sudoku 6×6 #7",
+      "description": "One game of Sudoku 6×6.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-6x6",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "giant-room-3"
+    },
+    {
+      "id": "giant-8",
+      "title": "Sudoku 6×6 #8",
+      "description": "One game of Sudoku 6×6.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-6x6",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "giant-room-3"
+    },
+    {
+      "id": "giant-boss",
+      "title": "Sudoku 6×6 Master",
+      "description": "One game of Sudoku 6×6.",
+      "difficulty": "extreme",
+      "activity": {
+        "type": "minigame",
+        "gameType": "sudoku-6x6",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "extreme"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "requires": [
+        "giant-1",
+        "giant-2",
+        "giant-3",
+        "giant-4",
+        "giant-5",
+        "giant-6",
+        "giant-7",
+        "giant-8"
+      ]
+    },
+    {
+      "id": "blocks-1",
+      "title": "Calendar Tetris #1",
+      "description": "One game of Calendar Tetris.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "calendar-tetris",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "blocks-room-1"
+    },
+    {
+      "id": "blocks-2",
+      "title": "Calendar Tetris #2",
+      "description": "One game of Calendar Tetris.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "calendar-tetris",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "blocks-room-1"
+    },
+    {
+      "id": "blocks-3",
+      "title": "Calendar Tetris #3",
+      "description": "One game of Calendar Tetris.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "calendar-tetris",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "blocks-room-1"
+    },
+    {
+      "id": "blocks-4",
+      "title": "Calendar Tetris #4",
+      "description": "One game of Calendar Tetris.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "calendar-tetris",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "blocks-room-2"
+    },
+    {
+      "id": "blocks-5",
+      "title": "Calendar Tetris #5",
+      "description": "One game of Calendar Tetris.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "calendar-tetris",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "blocks-room-2"
+    },
+    {
+      "id": "blocks-6",
+      "title": "Calendar Tetris #6",
+      "description": "One game of Calendar Tetris.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "calendar-tetris",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "blocks-room-2"
+    },
+    {
+      "id": "blocks-7",
+      "title": "Calendar Tetris #7",
+      "description": "One game of Calendar Tetris.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "calendar-tetris",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "blocks-room-3"
+    },
+    {
+      "id": "blocks-8",
+      "title": "Calendar Tetris #8",
+      "description": "One game of Calendar Tetris.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "calendar-tetris",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "blocks-room-3"
+    },
+    {
+      "id": "blocks-boss",
+      "title": "Calendar Tetris Master",
+      "description": "One game of Calendar Tetris.",
+      "difficulty": "extreme",
+      "activity": {
+        "type": "minigame",
+        "gameType": "calendar-tetris",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "extreme"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "requires": [
+        "blocks-1",
+        "blocks-2",
+        "blocks-3",
+        "blocks-4",
+        "blocks-5",
+        "blocks-6",
+        "blocks-7",
+        "blocks-8"
+      ]
+    },
+    {
+      "id": "gauntlet-1",
+      "title": "Stapler Timing",
+      "description": "One game of Stapler Timing.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "stapler-timing",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "gauntlet-room-1"
+    },
+    {
+      "id": "gauntlet-2",
+      "title": "Inbox Sort",
+      "description": "One game of Inbox Sort.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "inbox-sort",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "gauntlet-room-1"
+    },
+    {
+      "id": "gauntlet-3",
+      "title": "Cable Connect",
+      "description": "One game of Cable Connect.",
+      "difficulty": "easy",
+      "activity": {
+        "type": "minigame",
+        "gameType": "cable-connect",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "easy"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "gauntlet-room-1"
+    },
+    {
+      "id": "gauntlet-4",
+      "title": "Spot the Typo",
+      "description": "One game of Spot the Typo.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spot-the-typo",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "gauntlet-room-2"
+    },
+    {
+      "id": "gauntlet-5",
+      "title": "Coffee Run",
+      "description": "One game of Coffee Run.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "coffee-run",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "gauntlet-room-2"
+    },
+    {
+      "id": "gauntlet-6",
+      "title": "Spreadsheet Sum",
+      "description": "One game of Spreadsheet Sum.",
+      "difficulty": "medium",
+      "activity": {
+        "type": "minigame",
+        "gameType": "spreadsheet-sum",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "medium"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "gauntlet-room-2"
+    },
+    {
+      "id": "gauntlet-7",
+      "title": "Meeting Memory",
+      "description": "One game of Meeting Memory.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "meeting-memory",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "gauntlet-room-3"
+    },
+    {
+      "id": "gauntlet-8",
+      "title": "Copier Jam",
+      "description": "One game of Copier Jam.",
+      "difficulty": "hard",
+      "activity": {
+        "type": "minigame",
+        "gameType": "copier-jam",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "hard"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "epicId": "gauntlet-room-3"
+    },
+    {
+      "id": "gauntlet-boss",
+      "title": "The Last Game",
+      "description": "One game of Calendar Tetris.",
+      "difficulty": "extreme",
+      "activity": {
+        "type": "minigame",
+        "gameType": "calendar-tetris",
+        "selection": {
+          "mode": "draw",
+          "count": 1,
+          "difficulty": "extreme"
+        }
+      },
+      "reward": {
+        "ep": 1,
+        "ppMin": 0,
+        "ppMax": 0
+      },
+      "requires": [
+        "gauntlet-1",
+        "gauntlet-2",
+        "gauntlet-3",
+        "gauntlet-4",
+        "gauntlet-5",
+        "gauntlet-6",
+        "gauntlet-7",
+        "gauntlet-8"
+      ]
+    }
+  ]
+}

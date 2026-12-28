@@ -1,0 +1,2514 @@
+{
+ "format": "9to5-question-bank",
+ "version": 1,
+ "simplename": "Questions",
+ "id": "millwheel-bakery-question-bank",
+ "reputation": [
+  {
+   "id": "mabel-talk-1",
+   "personId": "mabel",
+   "question": "The margin says eight minutes and Barnaby says ten. Which do we follow?",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Bake one of each and taste them.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Neither. Watch the crust and call it yourself.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask Barnaby what changed since it was written.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "mabel-follow-up"
+  },
+  {
+   "id": "mabel-talk-2",
+   "personId": "mabel",
+   "question": "I want to change a recipe nobody has changed since 1922. Say something.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Make the old one first, so you know what you lose.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Change it once and write down why.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Change it. She would have.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    }
+   ],
+   "followUpPoolId": "mabel-follow-up"
+  },
+  {
+   "id": "mabel-talk-3",
+   "personId": "mabel",
+   "question": "The new flour is coarser. The fair is in days.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Use it and call the crumb rustic.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask Osric to mill it again.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Sieve half and see how it behaves.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    }
+   ],
+   "followUpPoolId": "mabel-follow-up"
+  },
+  {
+   "id": "mabel-talk-4",
+   "personId": "mabel",
+   "question": "Who taught you to fold like that?",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“I watched you, and I am still learning.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Nobody. I find my way is faster.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Show me again, slowly, and correct me.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "mabel-follow-up"
+  },
+  {
+   "id": "mabel-talk-5",
+   "personId": "mabel",
+   "question": "My knees say I should sit. The dough says knead.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Sit. I will knead the whole batch.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Sit on a stool and I will fetch.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Tell me how, and you sit and watch.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "mabel-follow-up"
+  },
+  {
+   "id": "osric-talk-1",
+   "personId": "osric",
+   "question": "The wind has dropped and the fair needs flour.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Turn the stones by hand, all night.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Mill what we can and buy in the rest.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Wait for the morning wind and weigh what is left.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "osric-follow-up"
+  },
+  {
+   "id": "osric-talk-2",
+   "personId": "osric",
+   "question": "My scales and your scoop disagree.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Trust the scoop. It is quicker.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Weigh the scoop once and mark it.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Use the scales for everything this week.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "osric-follow-up"
+  },
+  {
+   "id": "osric-talk-3",
+   "personId": "osric",
+   "question": "Someone leaned a broom on the sail brake.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Stop the sails, then move it and hang a hook.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Pull it free while the sails turn.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Call everyone up and tell them off.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    }
+   ],
+   "followUpPoolId": "osric-follow-up"
+  },
+  {
+   "id": "osric-talk-4",
+   "personId": "osric",
+   "question": "A sack is damp at the bottom.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Set it aside and mill a dry one.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Spread it out and check it by noon.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Mill it anyway. The oven dries it.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    }
+   ],
+   "followUpPoolId": "osric-follow-up"
+  },
+  {
+   "id": "osric-talk-5",
+   "personId": "osric",
+   "question": "Visitors want to see the stones at work.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Bring them all up at once.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Two at a time, if they touch nothing.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Show them from the gallery window.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "osric-follow-up"
+  },
+  {
+   "id": "pim-talk-1",
+   "personId": "pim",
+   "question": "Two deliveries, one cart, opposite ends of the valley.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Take the goat track. Both on time.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ring one and move them to the afternoon.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Far one first, then coast back.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    }
+   ],
+   "followUpPoolId": "pim-follow-up"
+  },
+  {
+   "id": "pim-talk-2",
+   "personId": "pim",
+   "question": "The cart wheel squeaks. Fair is nearly here.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Ignore it. Speed hides squeaks.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Grease it at lunch.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Take the wheel off now and check the pin.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "pim-follow-up"
+  },
+  {
+   "id": "pim-talk-3",
+   "personId": "pim",
+   "question": "Mrs. Plum says the buns were squashed.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Take her a fresh two and say sorry.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Tell her they are a flatter style now.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask how she keeps them, then pack differently.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "pim-follow-up"
+  },
+  {
+   "id": "pim-talk-4",
+   "personId": "pim",
+   "question": "I could shave a minute by riding through the market.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Do it, ringing the bell the whole way.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Walk it through the market. Every time.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Only when the stalls are not up.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    }
+   ],
+   "followUpPoolId": "pim-follow-up"
+  },
+  {
+   "id": "pim-talk-5",
+   "personId": "pim",
+   "question": "Someone offered to pay me in eggs.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Write it down and ask at the counter.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Take half in eggs.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Take every egg and ride home fast.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    }
+   ],
+   "followUpPoolId": "pim-follow-up"
+  },
+  {
+   "id": "hettie-talk-1",
+   "personId": "hettie",
+   "question": "A customer wants the last loaf, and so does the vicar.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Auction it on the counter.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Halve it and charge for three quarters.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Give it to whoever asked first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "hettie-follow-up"
+  },
+  {
+   "id": "hettie-talk-2",
+   "personId": "hettie",
+   "question": "The shop is full and there is one of me.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Sing for them until it is their turn.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Hand out numbers.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Serve steadily and greet each one by name.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "hettie-follow-up"
+  },
+  {
+   "id": "hettie-talk-3",
+   "personId": "hettie",
+   "question": "Somebody wrote “cake is a lie” on the slate.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Ask at the counter who has chalk.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Wipe it and say nothing.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Write a ruder thing under it.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    }
+   ],
+   "followUpPoolId": "hettie-follow-up"
+  },
+  {
+   "id": "hettie-talk-4",
+   "personId": "hettie",
+   "question": "I put the wrong price on the plum buns all morning.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Fix it and tell the regulars.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Fix it and note it in the till book.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Call it a fair week special.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    }
+   ],
+   "followUpPoolId": "hettie-follow-up"
+  },
+  {
+   "id": "hettie-talk-5",
+   "personId": "hettie",
+   "question": "The goose is at the door again.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Let it in. It is a customer.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Shut the door and leave a crust in the yard.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Shoo it with the broom.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    }
+   ],
+   "followUpPoolId": "hettie-follow-up"
+  },
+  {
+   "id": "barnaby-talk-1",
+   "personId": "barnaby",
+   "question": "The log has a gap between ten and twelve.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Write what you remember and mark it as memory.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Guess the numbers and fill it in.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Leave it blank and write why.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "barnaby-follow-up"
+  },
+  {
+   "id": "barnaby-talk-2",
+   "personId": "barnaby",
+   "question": "The left oven is running hot again.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Let it cool and test it with flour.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Turn the loaves halfway.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Bake faster in it.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    }
+   ],
+   "followUpPoolId": "barnaby-follow-up"
+  },
+  {
+   "id": "barnaby-talk-3",
+   "personId": "barnaby",
+   "question": "Lark wants to open my oven to look.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Let them look as long as they like.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“No. Show them the glass.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“One look, when I say.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    }
+   ],
+   "followUpPoolId": "barnaby-follow-up"
+  },
+  {
+   "id": "barnaby-talk-4",
+   "personId": "barnaby",
+   "question": "We are behind on buns.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“One extra tray in the good oven.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Crowd both ovens to the walls.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Keep the spacing and bake an extra round.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "barnaby-follow-up"
+  },
+  {
+   "id": "barnaby-talk-5",
+   "personId": "barnaby",
+   "question": "Somebody moved my peel.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Stop and find it. A loaf waits for its peel.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Ask around while you work.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Use a shovel and carry on.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    }
+   ],
+   "followUpPoolId": "barnaby-follow-up"
+  },
+  {
+   "id": "lark-talk-1",
+   "personId": "lark",
+   "question": "I want a sugar windmill on top with turning sails.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Do it, and make the sails actually turn.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“A still one first, then we see.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Draw it and ask Mabel whether it will hold.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "lark-follow-up"
+  },
+  {
+   "id": "lark-talk-2",
+   "personId": "lark",
+   "question": "The pink came out very, very pink.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Start the batch again and measure the drops.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Own it. Pinker is better.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Tone it down with a little cream.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    }
+   ],
+   "followUpPoolId": "lark-follow-up"
+  },
+  {
+   "id": "lark-talk-3",
+   "personId": "lark",
+   "question": "Somebody else is making a tall cake for the fair.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Go and look at theirs, politely.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Forget theirs and finish ours well.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Add a tier. Tonight.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    }
+   ],
+   "followUpPoolId": "lark-follow-up"
+  },
+  {
+   "id": "lark-talk-4",
+   "personId": "lark",
+   "question": "The top tier leans a finger's width.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Call it a windy day design.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Shim it and pipe over the gap.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Take it down and set the dowels again.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "lark-follow-up"
+  },
+  {
+   "id": "lark-talk-5",
+   "personId": "lark",
+   "question": "Shall I write the names in gold?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“All of them, enormous.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Gold for the first letter.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Check every spelling, then decide.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "lark-follow-up"
+  },
+  {
+   "id": "fennel-talk-1",
+   "personId": "fennel",
+   "question": "I found mushrooms by the mill. Shall the bakery have them?",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Ask Mabel to look at them first.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Only if we are both sure. Otherwise leave them.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Put them in a pie today.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    }
+   ],
+   "followUpPoolId": "fennel-follow-up"
+  },
+  {
+   "id": "fennel-talk-2",
+   "personId": "fennel",
+   "question": "Admiral has taken a tea towel.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Wrestle it back.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Swap it for a crust.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Let the goose have it and count the others.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "fennel-follow-up"
+  },
+  {
+   "id": "fennel-talk-3",
+   "personId": "fennel",
+   "question": "The blackberries are nearly ripe. Pick today or wait?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Strip the whole hedge now.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Wait a day and leave some for the birds.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Pick the dark ones only.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    }
+   ],
+   "followUpPoolId": "fennel-follow-up"
+  },
+  {
+   "id": "fennel-talk-4",
+   "personId": "fennel",
+   "question": "I heard the Marshes are not speaking to the Fairleys.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Tell me everything.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Best not to carry it further.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Is that our business?”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    }
+   ],
+   "followUpPoolId": "fennel-follow-up"
+  },
+  {
+   "id": "fennel-talk-5",
+   "personId": "fennel",
+   "question": "Someone leaves the yard gate open at night.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Put a note on it.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Tie a bell to it and see who rings.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Nail it shut.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    }
+   ],
+   "followUpPoolId": "fennel-follow-up"
+  },
+  {
+   "id": "a-finish",
+   "personId": "mabel",
+   "question": "“The cake is nearly done. How do we finish it, {first}?”",
+   "choices": [
+    {
+     "id": "height",
+     "text": "“Build one more tier. The door can manage.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 100
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 0
+     }
+    },
+    {
+     "id": "old-way",
+     "text": "“Exactly as Gran Oona wrote it.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 100
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 0
+     }
+    },
+    {
+     "id": "plain",
+     "text": "“Make it a very good cake and stop there.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 100
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 0
+     }
+    }
+   ],
+   "followUpPoolId": "mabel-follow-up"
+  },
+  {
+   "id": "b-village",
+   "personId": "hettie",
+   "question": "“The whole village is asking. What do we tell them, {first}?”",
+   "choices": [
+    {
+     "id": "goose",
+     "text": "“Blame Admiral. The goose will not mind.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 100
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 0
+     }
+    },
+    {
+     "id": "truth",
+     "text": "“The truth: it was moved somewhere warm.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 100
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 0
+     }
+    },
+    {
+     "id": "nothing",
+     "text": "“Sell the bread and say nothing.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 100
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 0
+     }
+    }
+   ],
+   "followUpPoolId": "hettie-follow-up"
+  },
+  {
+   "id": "tasting-council-opinion",
+   "personId": "hettie",
+   "question": "How should the bakery run these three days?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Bake in the order the couples shout.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“One cake at a time, finished.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Make a board with every hour on it.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "hettie-follow-up"
+  },
+  {
+   "id": "hedge-summit-opinion",
+   "personId": "mabel",
+   "question": "What should be done about the hedge?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Seat them on both sides of a new one.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Ban the word for the day.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask each side what it wants, then tell the other.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "mabel-follow-up"
+  },
+  {
+   "id": "c-seating",
+   "personId": "mabel",
+   "question": "“They all want one answer about the tables. What is it, {first}?”",
+   "choices": [
+    {
+     "id": "together",
+     "text": "“One long table. All three couples.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 100
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 0
+     }
+    },
+    {
+     "id": "apart",
+     "text": "“Three tables, well apart, three perfect cakes.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 100
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 0
+     }
+    },
+    {
+     "id": "leave",
+     "text": "“Let them sort their own chairs.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 100
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 0
+     }
+    }
+   ],
+   "followUpPoolId": "mabel-follow-up"
+  },
+  {
+   "id": "run-through-opinion",
+   "personId": "hettie",
+   "question": "What matters most before noon?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Speed. Load whatever is ready.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Looks. Finish every flower.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Safety. Tie each tier and check the list.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "hettie-follow-up"
+  }
+ ],
+ "social": [
+  {
+   "id": "mabel-social-1",
+   "personId": "mabel",
+   "question": "“What makes a recipe worth keeping?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "It is old.",
+     "reply": "So is my left shoe.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "It tastes good.",
+     "reply": "So does toast. Try again another day.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Somebody can follow it when you are not there.",
+     "reply": "Yes. That is why we write.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "mabel-social-2",
+   "personId": "mabel",
+   "question": "“Would you rather be quick or be careful?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "A bit of both.",
+     "reply": "Very sensible. Very dull.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Careful until it is second nature, then quick.",
+     "reply": "You have been listening.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Quick. The fair will not wait.",
+     "reply": "The fair will not eat raw cake either.",
+     "result": "poor"
+    }
+   ]
+  },
+  {
+   "id": "mabel-social-3",
+   "personId": "mabel",
+   "question": "“The margin has four handwritings. Should there be a fifth?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "No. The book is finished.",
+     "reply": "Nothing that is fed is finished.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Yes, when you have something worth leaving.",
+     "reply": "Then earn it, and write small.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "If there is room.",
+     "reply": "There is always room sideways.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "mabel-social-4",
+   "personId": "mabel",
+   "question": "“Lark wants a fifth tier. What do you say?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Ask how it stands up first, then say yes.",
+     "reply": "Good. Height needs legs.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Forbid it.",
+     "reply": "That is how we got the fourth.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Let Lark try on a small one.",
+     "reply": "A small five tiers. Why not.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "osric-social-1",
+   "personId": "osric",
+   "question": "“Do you know why stone-milled flour tastes of something?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "It is mostly the story.",
+     "reply": "Hm. Taste it again.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "It is fresher.",
+     "reply": "Partly.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "The stones run cool and keep the germ in.",
+     "reply": "Precisely. You listen.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "osric-social-2",
+   "personId": "osric",
+   "question": "“A north wind or a west wind?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "No wind. It is nicer outside.",
+     "reply": "Then we have no flour.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "West for steady work, north for a rush.",
+     "reply": "Just so.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Whichever turns the sails.",
+     "reply": "A practical answer.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "osric-social-3",
+   "personId": "osric",
+   "question": "“I count the sail turns at night. Is that odd?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Very. Get some sleep.",
+     "reply": "One cannot. They are turning.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Only if you stop knowing the number.",
+     "reply": "Four thousand and twelve, last night.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "A little.",
+     "reply": "I thought so.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "osric-social-4",
+   "personId": "osric",
+   "question": "“How should a thing be measured?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "By eye, after practice.",
+     "reply": "Mabel does. Mabel is Mabel.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "By whatever cup is nearest.",
+     "reply": "I did not hear that.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "By weight, with the scales level.",
+     "reply": "I could shake your hand.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "pim-social-1",
+   "personId": "pim",
+   "question": "“Fast or first?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "First to leave, so you never need to be fast.",
+     "reply": "Oh. That is annoyingly good.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Neither. Take your time.",
+     "reply": "Cannot. Do not have any.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Fast. Obviously.",
+     "reply": "Obviously.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "pim-social-2",
+   "personId": "pim",
+   "question": "“Who decides the route?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "You do. You are the one on the hill.",
+     "reply": "Finally, someone.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "We could look at it together.",
+     "reply": "Briefly.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Barnaby's log should.",
+     "reply": "The log has never ridden a cart.",
+     "result": "poor"
+    }
+   ]
+  },
+  {
+   "id": "pim-social-3",
+   "personId": "pim",
+   "question": "“I want to put a bell on the cake box.”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "A small one.",
+     "reply": "A small ding.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "That is silly.",
+     "reply": "Silly and alive is fine by me.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "So people clear the way. Do it.",
+     "reply": "Ding. Exactly.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "pim-social-4",
+   "personId": "pim",
+   "question": "“Ever been run over by a goose?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "No.",
+     "reply": "You will.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Geese cannot run you over.",
+     "reply": "Tell Admiral that.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Not yet. How did you get away?",
+     "reply": "Speed. Only speed.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "hettie-social-1",
+   "personId": "hettie",
+   "question": "“Somebody looks sad at the counter. What do you do?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Ask if they are all right.",
+     "reply": "Good. Then feed them.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Give them a warm bun and time.",
+     "reply": "Oh, you are a counter person.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Serve them quickly so they can go.",
+     "reply": "Poor things. No.",
+     "result": "poor"
+    }
+   ]
+  },
+  {
+   "id": "hettie-social-2",
+   "personId": "hettie",
+   "question": "“Is gossip bad?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Yes, always.",
+     "reply": "Then what will we talk about?",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Not if it gets someone helped.",
+     "reply": "My view exactly. Now, about the vicar.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Some of it is.",
+     "reply": "The dull half.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "hettie-social-3",
+   "personId": "hettie",
+   "question": "“I want a table outside for the fair week.”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Put two, so nobody sits alone.",
+     "reply": "Two! Of course two.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "People can stand.",
+     "reply": "Standing people buy one bun.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "If the weather holds.",
+     "reply": "It will. I have asked.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "hettie-social-4",
+   "personId": "hettie",
+   "question": "“What did you eat this morning?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "I do not eat mornings.",
+     "reply": "You do now.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Toast.",
+     "reply": "Toast is a beginning.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Not enough. What have you got?",
+     "reply": "Right answer. Sit down.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "barnaby-social-1",
+   "personId": "barnaby",
+   "question": "“What is a log for?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "To keep you busy.",
+     "reply": "Out of my shed.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "For when something goes wrong.",
+     "reply": "And when it goes right.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "So the next baker knows what happened.",
+     "reply": "Yes. Sign here.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "barnaby-social-2",
+   "personId": "barnaby",
+   "question": "“Rules in a kitchen: how many?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "As many as it takes.",
+     "reply": "That way lies a fourth.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Few, and everyone keeps them.",
+     "reply": "Three. I have three.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "None. Feel it.",
+     "reply": "Feel the fire brigade.",
+     "result": "poor"
+    }
+   ]
+  },
+  {
+   "id": "barnaby-social-3",
+   "personId": "barnaby",
+   "question": "“I have been up since four. Tell me something.”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "You look terrible.",
+     "reply": "I look like four o'clock.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "The first batch came out even. All of it.",
+     "reply": "Say that again, slowly.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "It is nearly lunch.",
+     "reply": "It is nearly lunch.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "barnaby-social-4",
+   "personId": "barnaby",
+   "question": "“Would you bake without a timer?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Easily.",
+     "reply": "I have heard that before, through smoke.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Only beside someone who knows the smell.",
+     "reply": "Humble. I like it.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "With a sand glass.",
+     "reply": "That is a timer with manners.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "lark-social-1",
+   "personId": "lark",
+   "question": "“Be honest. Is it too much?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "It is exactly enough if it stands up.",
+     "reply": "I love you. Practically.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Maybe a little less on the side.",
+     "reply": "A little. Hm.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Yes.",
+     "reply": "You have crushed a rose.",
+     "result": "poor"
+    }
+   ]
+  },
+  {
+   "id": "lark-social-2",
+   "personId": "lark",
+   "question": "“What would you put on a fair cake?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Fruit.",
+     "reply": "Fruit is a start.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Nothing. Plain is elegant.",
+     "reply": "Plain is a Tuesday.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Something everyone in the valley recognizes.",
+     "reply": "The mill! Of course the mill!",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "lark-social-3",
+   "personId": "lark",
+   "question": "“Do you think they will clap?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Perhaps.",
+     "reply": "Perhaps is nearly yes.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "It is only cake.",
+     "reply": "Only!",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "They will once they see you carried it.",
+     "reply": "Then I shall wear the good apron.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "lark-social-4",
+   "personId": "lark",
+   "question": "“Who should cut the first slice?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Whoever has waited longest for one.",
+     "reply": "That is lovely. That is Mr. Crabbe.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "You.",
+     "reply": "I could not. It is mine.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "The mayor.",
+     "reply": "Traditional.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "fennel-social-1",
+   "personId": "fennel",
+   "question": "“Do geese have opinions?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "No. They are geese.",
+     "reply": "Admiral heard that.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "In their way.",
+     "reply": "In a loud way.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Strong ones. What is today's?",
+     "reply": "Today it is the cart. Against.",
+     "result": "good"
+    }
+   ]
+  },
+  {
+   "id": "fennel-social-2",
+   "personId": "fennel",
+   "question": "“Where would you pick berries?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Wherever you say, and I will not tell.",
+     "reply": "You may come on Sunday.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "The shop.",
+     "reply": "Oh, dear.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "By the road.",
+     "reply": "Dusty ones. Brave.",
+     "result": "okay"
+    }
+   ]
+  },
+  {
+   "id": "fennel-social-3",
+   "personId": "fennel",
+   "question": "“What is a good rumor?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "A funny one.",
+     "reply": "Funny is fine.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "One that turns out to be somebody's birthday.",
+     "reply": "Those are the best kind.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "A secret one.",
+     "reply": "Secrets go sour.",
+     "result": "poor"
+    }
+   ]
+  },
+  {
+   "id": "fennel-social-4",
+   "personId": "fennel",
+   "question": "“I sleep in the loft sometimes. Is that all right?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "If you leave no crumbs.",
+     "reply": "I leave very few.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "I did not hear that.",
+     "reply": "You did a bit.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Tell Osric, so he can stop the sails quietly.",
+     "reply": "Sensible. He would fret.",
+     "result": "good"
+    }
+   ]
+  }
+ ]
+}

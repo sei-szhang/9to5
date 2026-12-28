@@ -1,0 +1,16 @@
+{
+ "format": "9to5-audio-bank",
+ "version": 1,
+ "simplename": "Audio",
+ "id": "millwheel-bakery-audio-bank",
+ "clips": [
+  {
+   "id": "six-turns-of-the-sail",
+   "label": "Six Turns of the Sail",
+   "kind": "music",
+   "file": "audio/six-turns-of-the-sail.mp3",
+   "credit": "Claude",
+   "mood": "Accordion and recorder over plucked guitar, hand drum and a creaking mill in three-four time, cozy and bustling."
+  }
+ ]
+}

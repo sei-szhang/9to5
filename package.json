@@ -33,6 +33,7 @@
     "screenshots": "node tools/screenshots.mjs",
     "smoke": "node tools/smoke.mjs",
     "smoke:web": "node tools/smoke-web.mjs",
+    "load-test": "node tools/load-test.mjs",
     "spikes": "node tools/spikes/run-spikes.mjs",
     "ci": "node tools/ci-local.mjs",
     "icons": "node tools/make-icons.mjs"

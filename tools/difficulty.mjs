@@ -2,6 +2,7 @@
 // players of three skill levels pass (docs/engineering/simulated-playtesting.md).
 //
 //   npm run difficulty -- [world folder] [--seeds 20] [--players perfect,careless] [--patch f.json]
+//     [--all] [--perks brisk-walk,thick-skin]
 import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
 

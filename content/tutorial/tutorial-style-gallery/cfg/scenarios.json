@@ -1,0 +1,45 @@
+{
+  "format": "9to5-scenarios",
+  "version": 3,
+  "simplename": "Scenarios",
+  "id": "style-gallery-scenarios",
+  "scenarios": [
+    {
+      "id": "alice",
+      "title": "New hire",
+      "startRoom": {
+        "floorId": "f1-floor",
+        "spaceId": "f1-showroom"
+      },
+      "character": "alice",
+      "intro": {
+        "role": "You are {player}.",
+        "goal": "Open Settings (G), try the styles on the Display tab, then answer the question."
+      },
+      "objectives": [
+        {
+          "day": "mon",
+          "goals": [
+            {
+              "kind": "task",
+              "taskId": "look-around"
+            }
+          ],
+          "goHome": {
+            "auto": true
+          }
+        }
+      ],
+      "config": {
+        "setup": "cfg/setup.json",
+        "furnishingLayout": "cfg/furnishings.json",
+        "playerSchedule": "cfg/player-schedule-setup.json",
+        "rules": "cfg/gameplay-rules.json",
+        "finishes": "cfg/building-finishes.json",
+        "sounds": "cfg/sounds.json",
+        "pictures": "cfg/pictures.json",
+        "access": "cfg/access.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+ "format": "9to5-building-finishes",
+ "version": 1,
+ "simplename": "Finishes",
+ "id": "harbor-gazette-building-finishes",
+ "buildingId": "fb-gazette",
+ "defaultPresetId": "press",
+ "proceduralWindows": true,
+ "doorColors": [
+  {
+   "connectionId": "f1-door-newsstand",
+   "color": "#4f7f5a"
+  },
+  {
+   "connectionId": "f1-door-mail",
+   "color": "#8a6a3a"
+  },
+  {
+   "connectionId": "f1-door-booth",
+   "color": "#6a2f3a"
+  },
+  {
+   "connectionId": "f2-door-editor",
+   "color": "#2f4f5f"
+  },
+  {
+   "connectionId": "f2-door-proof",
+   "color": "#4a5a3a"
+  },
+  {
+   "connectionId": "f2-door-layout",
+   "color": "#5a5a6a"
+  },
+  {
+   "connectionId": "f2-door-dark",
+   "color": "#7a1f1f"
+  },
+  {
+   "connectionId": "f3-door-morgue",
+   "color": "#6b5a3a"
+  },
+  {
+   "connectionId": "f3-door-cards",
+   "color": "#6b5a3a"
+  },
+  {
+   "connectionId": "f3-door-maps",
+   "color": "#3f5a6a"
+  },
+  {
+   "connectionId": "f3-door-publisher",
+   "color": "#1f2a3a"
+  },
+  {
+   "connectionId": "f3-door-nook",
+   "color": "#4a3426"
+  },
+  {
+   "connectionId": "f3-door-roof",
+   "color": "#4f7f8f"
+  }
+ ],
+ "roomOverrides": [
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-newsstand",
+   "presetId": "stand"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-pressroom",
+   "presetId": "press"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-stair",
+   "presetId": "stair"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-mail",
+   "presetId": "mail"
+  },
+  {
+   "floorId": "f1-floor",
+   "spaceId": "f1-booth",
+   "presetId": "booth"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-newsroom",
+   "presetId": "news"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-editor",
+   "presetId": "editor"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-proof",
+   "presetId": "proof"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-layout",
+   "presetId": "layout"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-dark",
+   "presetId": "dark"
+  },
+  {
+   "floorId": "f2-floor",
+   "spaceId": "f2-stair2",
+   "presetId": "stair"
+  },
+  {
+   "floorId": "f3-floor",
+   "spaceId": "f3-passage",
+   "presetId": "passage"
+  },
+  {
+   "floorId": "f3-floor",
+   "spaceId": "f3-morgue",
+   "presetId": "morgue"
+  },
+  {
+   "floorId": "f3-floor",
+   "spaceId": "f3-cards",
+   "presetId": "morgue"
+  },
+  {
+   "floorId": "f3-floor",
+   "spaceId": "f3-maps",
+   "presetId": "maps"
+  },
+  {
+   "floorId": "f3-floor",
+   "spaceId": "f3-publisher",
+   "presetId": "publisher"
+  },
+  {
+   "floorId": "f3-floor",
+   "spaceId": "f3-nook",
+   "presetId": "maps"
+  },
+  {
+   "floorId": "f3-floor",
+   "spaceId": "f3-roof",
+   "presetId": "sky"
+  },
+  {
+   "floorId": "f3-floor",
+   "spaceId": "f3-stair3",
+   "presetId": "stair"
+  }
+ ]
+}

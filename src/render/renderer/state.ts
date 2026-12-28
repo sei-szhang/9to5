@@ -26,6 +26,7 @@ import {
   type QualityPreset,
   type RenderOptions,
 } from "./types";
+import { HANDHELD } from "../device";
 import { outdoorGround, placeRing, ring } from "./scenery";
 
 /** Near plane of the third-person camera. */
@@ -44,6 +45,8 @@ export interface DoorBatch {
 export abstract class RendererState {
   /** Implemented in the main layer. */
   abstract setQuality(q: QualityPreset): void;
+  /** Implemented in the main layer. */
+  protected abstract applyDaylight(): void;
   /** Implemented in the view layer. */
   protected abstract updateFirstPersonCamera(x: number, z: number, view: FirstPersonCamera): void;
   /** Implemented in the view layer. */
@@ -93,6 +96,10 @@ export abstract class RendererState {
   protected windows: WindowMeshes | undefined;
   protected pictures: PictureMeshes | undefined;
   protected day = 0;
+  /** Minutes since midnight that light the scene; undefined without a clock. */
+  protected minute: number | undefined;
+  /** How high the sun stands over the floor (m). */
+  protected sunHeight = 18;
   protected connectorLabels: ConnectorLabels | undefined;
   protected useMarks: UseMarks | undefined;
   protected usables: readonly Usable[] = [];
@@ -143,7 +150,8 @@ export abstract class RendererState {
     this.renderer.setClearColor(backgroundColor());
     this.camera = new THREE.PerspectiveCamera(CAMERA_CONFIG.fovDeg, 1, THIRD_PERSON_NEAR_M, 200);
     this.sun = new THREE.DirectionalLight();
-    this.sun.shadow.mapSize.set(2048, 2048);
+    const shadowPx = HANDHELD ? 1024 : 2048;
+    this.sun.shadow.mapSize.set(shadowPx, shadowPx);
     this.scene.add(
       this.hemi,
       this.sun,
@@ -200,7 +208,17 @@ export abstract class RendererState {
     this.pictures?.setDay(day);
   }
 
+  /** Lights the scene for a time of day (SCR-2290). */
+  setTimeOfDay(minute: number | undefined): void {
+    if (minute === this.minute) return;
+    this.minute = minute;
+    this.applyDaylight();
+  }
+
   update(frame: FrameInput): void {
+    // A style's extra passes would otherwise leave only the last pass counted (SCR-2327).
+    this.renderer.info.autoReset = false;
+    this.renderer.info.reset();
     const start = performance.now();
     const followed = frame.entities.find((e) => e.id === frame.followId);
     if (followed) {

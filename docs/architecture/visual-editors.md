@@ -3,8 +3,8 @@
 - **Status:** proposal of 2026-12-23, kept as the record of the design. The previewers it starts
   from are built (see [Screens and editor](../spec/06-screens-and-editor.md#5-world-editor)); the
   editors it proposes are not approved for building.
-- **Backlog:** [issue #152](https://github.com/sei-szhang/9to5/issues/152), which asks for
-  read-only viewers first. Options A below match it.
+- **Request:** read-only viewers first ([issue #152](https://github.com/sei-szhang/9to5/issues/152),
+  now closed; the work is in the project's tracker). Options A below match it.
 - **Names:** written with today's names (world, scenario, NPC). Counts of elements and efforts are
   from the day it was written and are relative sizes from reading the code, not tested estimates.
 
@@ -20,7 +20,7 @@ interacting, **XL** several L pieces.
 | ---- | ------------------------------------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------ |
 | 1    | **Map view:** furniture, NPCs, collectibles and pictures on the floor plan, problems in red | M      | Hand-typed coordinates become visible. Every later map editor builds on it.    |
 | 2    | **Week view:** emails, meetings, offers and NPC days on a Monday to Friday grid             | M      | The hardest thing to check in JSON, since it spans four files.                 |
-| 3    | **Drag and drop on the map** for Furnishings, then NPCs and Collectibles                    | L      | The biggest saving: a themed world has a couple of hundred placements.         |
+| 3    | **Drag and drop on the map** for Furnishings, then NPCs and Collectibles                    | L      | The biggest saving: a story world has a couple of hundred placements.          |
 | 4    | **Quick wins:** Finishes and Decor swatches, Access timeline, Trivia and Social cards       | S each | Cheap, and can fill gaps between bigger steps.                                 |
 | 5    | **Story views:** task chains and dialogue                                                   | M to L | Finds dead ends and missing lines.                                             |
 | 6    | **3D furnishing editor**                                                                    | XL     | The best showcase. It reuses the editing rules of step 3, so those come first. |

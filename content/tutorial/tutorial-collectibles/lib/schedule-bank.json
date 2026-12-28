@@ -1,0 +1,15 @@
+{
+  "format": "9to5-schedule-bank",
+  "version": 1,
+  "simplename": "Events",
+  "id": "tutorial-endings-schedule-bank",
+  "emails": [
+    {
+      "id": "welcome",
+      "sender": "Office coordinator",
+      "subject": "Talk to Bob",
+      "body": "Bob has a question for you. The supply shelf in your office could use a check too."
+    }
+  ],
+  "meetings": []
+}

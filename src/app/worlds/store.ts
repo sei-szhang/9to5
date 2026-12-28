@@ -9,6 +9,7 @@ import { summarizeFolder, withSongs, type WorldFolder } from "./bundled";
 import { allFolders, folderById } from "./useWorlds";
 import {
   refreshUserFolder,
+  refreshUserWorld,
   removeWorldDir,
   userFolders,
   userRoot,
@@ -63,7 +64,7 @@ export async function saveFolder(
     const texts = whole ? new Map([...textsOfFolder(base), ...changed]) : changed;
     const bins = new Map([...(whole ? base.assets : []), ...(assets ?? [])]);
     await writeWorldFiles(root, name, texts, bins);
-    await refreshUserFolder();
+    await refreshUserWorld(name);
     return "folder";
   }
   const assetsB64 = assets ? Object.fromEntries([...assets].map(([k, v]) => [k, toBase64(v)])) : {};

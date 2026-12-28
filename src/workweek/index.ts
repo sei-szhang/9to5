@@ -6,6 +6,7 @@ export { maxPp, scenarioMaxPp } from "./max-pp";
 export * from "./package";
 export * from "./thoughts";
 export * from "./perks";
+export * from "./starting-point";
 export * from "./access";
 export { checkAccess, type RoomRef } from "./access-check";
 export { collectiblesOf, collectibleSpot } from "./collectibles";
@@ -40,8 +41,9 @@ export * from "./object-tasks";
 export * from "./sudoku";
 export * from "./minigames";
 export * from "./time";
-export { type Ending } from "./endings";
+export { type Ending, type Farewell } from "./endings";
 export { glbProblem, MAX_GLB_BYTES, glbVariants } from "./glb";
+export { BASE_MODELS } from "./base-models";
 export * from "./images";
 export * from "./audio";
 export { basePp } from "./run/tasks";
@@ -65,6 +67,7 @@ export {
   type InventoryEntry,
   type ReputationGate,
   type MeetingDone,
+  type PromptRoll,
   type TaskAttempt,
   type CheatCode,
 } from "./run/types";
@@ -75,6 +78,6 @@ export * from "./help";
 export * from "./questions";
 export { Walkers, WALK_CONFIG, type NpcPose } from "./walking";
 export * from "./objectives";
-export { type StartValues } from "./objective-schema";
+export { DIFFICULTIES, type StartValues } from "./objective-schema";
 export * from "./marks";
 export * from "./personality";

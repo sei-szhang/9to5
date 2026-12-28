@@ -3,6 +3,7 @@ import type { PictureVisual } from "./pictures";
 import type { SignColors } from "./plaques";
 import * as THREE from "three";
 import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { Instances } from "./instancing";
 import { offlineGltfLoader } from "./gltf";
 import { onDay, polygonContains, type PersonLookInput, type Vec2, type WeekdayKey } from "../core";
 import type { WindowConfig } from "../world";
@@ -218,6 +219,7 @@ export class FurnishingLayer {
   private items: { object: THREE.Object3D; roomId: string; own: boolean }[] = [];
   /** Height of each placed furnishing on the shown floor (m above the floor). */
   private tops = new Map<string, number>();
+  private readonly instances = new Instances();
   private people = new Map<string, PersonView>();
   /** Text of each NPC's speech bubble (chat), kept across floor changes. */
   private speech = new Map<string, string>();
@@ -280,6 +282,7 @@ export class FurnishingLayer {
       this.tops.set(f.id, new THREE.Box3().setFromObject(object).max.y - elevation);
       this.group.add(object);
     }
+    this.instances.gather(this.group, this.items);
     // Walkers are all made, hidden while elsewhere, so they can arrive from another floor.
     for (const c of decor.npcs) if (c.walker || c.floorId === floorId) this.addPerson(c);
     this.setHidden(this.hidden);
@@ -325,6 +328,13 @@ export class FurnishingLayer {
     this.group.add(character.root, badge, mark);
     this.paintBadge(c.id);
     this.paintSpeech(c.id);
+  }
+
+  /** Makes an NPC's figure cheer or slump; with reduced motion it stays as it is (SCR-2300). */
+  react(id: string, kind: "cheer" | "slump"): void {
+    if (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
+    this.people.get(id)?.character.react(kind);
   }
 
   /** Puts a chat bubble over an NPC (undefined clears it). */
@@ -407,6 +417,7 @@ export class FurnishingLayer {
         i.object.position.x,
         i.object.position.z,
       ]);
+    this.instances.show((i) => this.items[i]?.object.visible ?? false);
     for (const p of this.people.values()) this.showPerson(p);
   }
 
@@ -470,6 +481,7 @@ export class FurnishingLayer {
   }
 
   private clear(): void {
+    this.instances.clear(this.group);
     for (const i of this.items) {
       this.group.remove(i.object);
       // Built-in shapes own their geometry; GLB copies share their template's.

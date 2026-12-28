@@ -5,7 +5,7 @@ NPCs, meetings and short minigames, ending in a score. The building and every pi
 content are data files that an AI can write, so the app is an engine and a **world** is the
 game. It ships as one HTML file that runs offline.
 
-This page links every document in this folder. The specification is **version 2.1** (2026-12-23)
+This page links every document in this folder. The specification is **version 2.8** (2026-12-27)
 and is meant to be enough to build the whole application again.
 
 ## Start here
@@ -71,7 +71,7 @@ Decision records:
 
 | Document | Covers |
 | --- | --- |
-| [Software engineering best practices](engineering/software-engineering-best-practices.md) | Practices and uses of AI in this project, for presentations |
+| [Software engineering best practices](engineering/software-engineering-best-practices.md) | The workflow from idea to verified, practices and uses of AI, for presentations |
 | [Playtest harness](engineering/playtest-harness.md) | Scripted play and the smoke test |
 | [Simulated play testing](engineering/simulated-playtesting.md) | How hard a world is, and numbers to justify design choices (`npm run difficulty`) |
 
@@ -96,15 +96,23 @@ Decision records:
 | [About world designs](world-designs/README.md) | How a story world gets designed and built |
 | [Best practices for world design](world-designs/best-practices.md) | What makes a world good to play |
 | [Topple & Co.](world-designs/story/topple-and-co.md) | The design of the first story world |
+| [Story worlds](world-designs/story/story-worlds.md) | Shared rules of the eight story worlds |
+| [The Millwheel Bakery](world-designs/story/millwheel-bakery.md) | Design: a windmill bakery |
+| [The Little Museum](world-designs/story/little-museum.md) | Design: a small town museum |
+| [Two Names on the Door](world-designs/story/two-names.md) | Design: two architecture studios merge |
+| [Capeside Support](world-designs/story/capeside.md) | Design: a superhero help desk |
+| [Bitmap Basement](world-designs/story/bitmap-basement.md) | Design: a 1980s game studio |
+| [The Harbor Gazette](world-designs/story/harbor-gazette.md) | Design: a city newspaper |
+| [Skyport Nine](world-designs/story/skyport-nine.md) | Design: an air-taxi terminal |
 | [Night Shift at Tern Relay](world-designs/story/night-shift.md) | Draft: a space station's night watch |
 | [Opening Night](world-designs/story/opening-night.md) | Draft: a theater's first week of a new play |
 | [Storm Lodge](world-designs/story/storm-lodge.md) | Draft: a mountain rescue base in a storm |
-| [Traditional office proposals](world-designs/story/traditional-office-proposals.md) | Draft: six offices, to narrow to two |
 | [Challenge worlds](world-designs/challenge/challenge-worlds.md) | What all Challenge worlds share |
 | [Video Game 1](world-designs/challenge/video-game-trivia.md)               | The design of the first Challenge world |
 | [Sports 1](world-designs/challenge/sports-1.md) | The design of a sports trivia Challenge |
 | [Cinema 1](world-designs/challenge/cinema-1.md) | The design of a movie trivia Challenge |
 | [Culinary 1](world-designs/challenge/culinary-1.md) | The design of a food and drink trivia Challenge |
+| [Minigames 1](world-designs/challenge/minigames-1.md) | The design of the minigame Challenge |
 | [Writing a Challenge world](world-designs/challenge-brief.md) | The brief Create from AI adds for a Challenge |
 
 ## Briefs for other AIs (`prompts/`)
@@ -117,6 +125,7 @@ Decision records:
 | [Main menu music](prompts/main-menu-music.md) | Brief for the menu tracks |
 | [Topple & Co. music](prompts/topple-and-co-music.md) | Brief for the Topple & Co. theme |
 | [Greeting voices](prompts/greeting-voices.md) | Brief for more wordless greetings |
+| [Scenario music](prompts/scenario-music.md) | Music prompts for each story world and its scenarios |
 
 ## History (`history/`)
 

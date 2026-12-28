@@ -10,7 +10,12 @@ skips it, and it does not return during the visit (SCR-1380).
 
 The menu lists Play, World Inspector, Manual, Settings and About, each with a one-line
 description, and the repository link with a QR code drawn in the page. About: version, build hash
-and time, capability list, diagnostics, log. The Manual: `manual/user-manual.md` by chapter with
+and time, capability list, diagnostics, log, and a **Credits** button. It opens a dialog where the
+credits scroll by themselves, as a game's do (SCR-2160): roles, then every song with its maker (the
+menu's and each world's), voices, fonts and libraries. Holding it stops the roll, it can be scrolled
+by hand, and with reduced motion it stands still.
+
+The Manual: `manual/user-manual.md` by chapter with
 contents, search, previous/next; comments such as `<!-- help:tasks -->` and `<!-- controls -->`
 pull in the in-game Help! pages and the controls table so text is written once. It is a short
 player's guide in the style of a video game manual: what a player needs in order to play, with no
@@ -24,13 +29,13 @@ shorter one, a phone or a touch screen the player sits in the page.
 
 ## 2. Settings
 
-Edits are a draft until **Save settings**; **Discard changes** and a confirmed **Restore defaults**
+Buttons at the foot of any dialog stay in view while the rest scrolls. Edits are a draft until **Save settings**; **Discard changes** and a confirmed **Restore defaults**
 (open tab). The running game shows the draft's display settings at once; closing the dialog without
 saving goes back to the saved ones. Tabs, in order: **Saves** and **Controls** (in a run),
-**Display** (in a run only: quality with a line describing each preset, style one of eight with Lifelike, the default, in color, low walls, camera turn speed,
+**Display** (in a run only: quality with a line describing each preset, style one of eight with the world's default in color, low walls, camera turn speed,
 frame rate limit Off, 60, 30 or Auto, performance stats), **UI** (in a run only: the master UI scale and one per area of the screen), **Audio** (mute and volumes), **LLM API** (endpoint, key masked, model dropdown from
 **Get models** or typed, timeout, enable, Test connection), **Game** (in a run only: game speed slider with
-five steps from Very slow to Very fast, default Normal), **Log** (in a run; level filter, Copy, Export) and
+five steps from Very slow to Very fast, default Normal, and **Vibrate on rewards** where the device can), **Log** (in a run; level filter, Copy, Export) and
 **Data** (main menu only; stored categories with per-kind and full reset, each a hold button, doc
 09). The first tab opens. The in-run dialog (G) shows the world's name under its title (the full map
 shows the building's, and has a legend of its symbols under it) and keeps its top in one
@@ -41,24 +46,33 @@ place while the tabs change its height.
 Requirements FR-PLY-01–05. The start popup has a small character picker across the
 top, a divider, then the scenarios at the left and
 the selected scenario at the right (stacked on phones), showing what the two start with together (totals only, never the
-character's adjustments). The scenario's texts read Background, Your goal, Who you are. A chosen character
+character's adjustments). Character portraits are drawn in the style the world would be played in. An **About** button beside the scenario's name opens a popup with its Background, Your goal and Who you are. A chosen character
 is pictured beside "Random scenario"; "?" stands only for both left to chance. "Random" (character) and "Random scenario" show only when there is more than one to pick from; a locked scenario does not count. A lone character or open scenario is already chosen.
 Starting Reputation and all four social capitals are drawn as the bars of the character sheet.
 Daily objectives have one tab per day, the first day open, as bars from the character's start.
 The character sheet and the windows of a run are in doc 05.
 
-The table is **Simple** (world, Collectibles, Completion, EP, Perks, Play) or **Detailed** (source,
+Story worlds are listed from the lowest total difficulty to the highest (the scenarios' ratings
+added up, easy 1 to extreme 4), here and in the World Inspector; ties go by name. In the lobby the first of
+them, the easiest, shows **Start here!** beside its name, and each shows the name of the style it is
+made in (Lifelike when it names none), before any New or Updated mark. **Played** is the real time spent in the world's runs, all scenarios together,
+as `5h39m` (`39m` under an hour, "–" before any). It counts while a run is on screen, menus and
+pauses included, and not while the tab is hidden.
+
+The table is **Simple** (world, Played, Collectibles, Completion, EP, Perks, Play) or **Detailed** (source,
 storage, floors, days and the world's parts as well); it opens Simple. **Play** is the last column,
-and it, **Random play** (at the far right above the table) and **Start as** are green.
+its heading and buttons left-aligned, and it, **Random play** (at the far right above the table) and **Start as** are green.
 Each picker has a Random choice; Random play opens with both on Random. The button reads **Start as
 <character>**. The **Completion** column is the world's share of its max PP
 ([05 §2](05-gameplay.md)) as a bold percent. In the start popup, a played scenario shows its best
 PP and its percent, never the max; the info button (hover or tap) lists the furthest day, the date,
 the character and the perks, leaving out what an older save lacks. **EP** has its own column, a bold number.
-**Source** is Test, Story, Challenge or User. While the list shows a user world, a **Storage** column says
+**Source** is Tutorial, Story, Challenge or User. While the list shows a user world, a **Storage** column says
 **Local file** or **Browser cache**. There is no text above the table. A row has no Edit button. The filter is shared with the World Inspector and is kept
 while the page is open, so moving between the two, or back from a world, keeps it. **Perks** has a **Customize**
-button for a world with perks (else "–"). It opens the perk screen. The top line reads
+button for a world with perks (else "–"), with a red **!** after its text while the banked EP can
+enable a perk there and then (earlier tiers included) and a tier has no perk equipped. It opens the
+perk screen. The top line reads
 **EP: N / M** (unspent, and the price of every offered perk), with **+ All** (only when the unspent
 EP covers every disabled perk), **- All** (disable every perk) and **?** (a help page on how
 perks work, short enough not to scroll). The tree has tiers as columns, headed by the tier's price,
@@ -72,7 +86,7 @@ Disabled perks are grayed out; an equipped one has a green border. The character
 shows the same tree and widens the sheet to the popup's width, so a tier's perks share a line. The start popup has no tree: at
 the top right, beside the characters (which scroll sideways when there are many), it shows the three
 equipped perks, one place per tier, empty places dashed; pointing at or pressing one tells what it
-does. Progress is wiped only in Settings > Data. In a run, perks add **Teleport** buttons to the map's popups, **Walk there** to the Directory, a
+does. Progress is wiped only in Settings > Data. In a run, perks add **Teleport** buttons to the map's popups, **Go here** to the Directory, a
 Collectible star to the map and its legend, and a second color to a minigame's time bar (doc 05 §2).
 
 ## 4. World Inspector
@@ -87,7 +101,7 @@ blueprint), **Switch to Play** (the Play lobby, on the same filter) and **Help**
 same popup as the editor's). There is no text above them. There is no import: a folder put into `content/user/` is listed. Both
 screens show where worlds are saved, with the connect, reconnect or change folder button, at the
 right of the page header. While they are saved to a folder, **Refresh** stands beside it and reads
-the folder again without a status line; saving in the browser has no Refresh. An empty list says so and points to Test.
+the folder again without a status line; saving in the browser has no Refresh. An empty list says so; an empty Story list points to Tutorial.
 
 A user world behaves the same whether it is a local file or in the browser cache. It stays where
 it is until moved: after a folder is connected, reconnected or changed, the game asks whether to move
@@ -100,7 +114,7 @@ scenario: "World Tester" shows under "You".
 ## 5. World Editor
 
 - The top bar's back button returns to the list. Under the world's name the header says whether it
-  is a Test, Story, Challenge or User world.
+  is a Tutorial, Story, Challenge or User world.
 - Header: **Play** (green, off while anything is unsaved; leaving that run returns to the editor's
   Blueprint **Test** tab), **Export zip** (built-in worlds are read-only) and **Help**: searchable
   sections beside the one shown, with the world map diagram and, under "Working with files", the
@@ -115,8 +129,11 @@ scenario: "World Tester" shows under "You".
 - A user world of the older format (blueprint version 2 and the files that went with it) says so
   under the header, with **Upgrade a copy** (off while anything is unsaved). It opens a new world,
   "... (upgraded)", with the records; the original is not changed. A missing file or bad JSON is
-  named, and nothing is made.
-- A box above the tabs shows the `.world`; name, description, author and source are editable.
+  named, and nothing is made. A version 2 blueprint is offered the upgrade also when the folder
+  has no `.world`, or one that does not name it; the version message points to the button.
+- A box above the tabs shows the `.world`; name, description, author and source are editable, as
+  are the default **Style** ([07 §10](07-world-rendering-camera.md)) and the starting point's words,
+  mark and app names and icons ([04](04-world-format.md)).
 - Tabs **Blueprint**, **Manifest**, **Library**, **Create from AI**. The three section tabs carry
   the section colors (doc 09). Every manifest and library
   format has a sub-tab, also when the world has no file for it (saving content then creates the
@@ -166,11 +183,17 @@ scenario: "World Tester" shows under "You".
     returns here with the room still picked.
 - **Objects** adds **Preview**: the GLB models, one turning, with size and palettes. **Images** and
   **Pictures** have a Preview.
-- **Audio** has a Preview that lists music and sounds apart, the world's and the built-in ones,
-  each with Play first in its row and its length and size; **Add found sounds to the list** names
-  the files in `lib/audio/` that the world can use and does not list yet. Its Create from AI gives a prompt per file, not a schema. While
-  the Preview is open the menu music waits and its player is grayed out; leaving the tab resumes it,
-  unless it was paused.
+- **Audio** has a Preview that is a media player (SCR-2150). One panel lists the world's music and
+  sounds, then the built-in music, effects, greetings and game sounds, each with its maker, where
+  the world uses it, its length and size. **All**, **Music**, **Effects**, **Greetings** and a search
+  field cut the list down; **Add found sounds to the list** names the files in `lib/audio/` that the
+  world can use and does not list yet. The other panel is the player: the chosen sound, a position
+  slider and its times, previous, play or pause, stop, next, repeat, shuffle, mute and volume.
+  Pressing a row plays or pauses it. Music goes on to the next track shown; other sounds play once.
+  Previous and next go through the sounds shown. On a narrow screen the player stays at the bottom,
+  without the volume slider. While the Preview is open the menu music waits and its player is hidden;
+  leaving the tab stops the sound and resumes the menu music, unless it was paused. Its Create from
+  AI gives a prompt per file, not a schema.
 - **Minigames** adds **Preview**: pick a level in one dropdown and play it on the game's own screen, with the hint button
   (no cost) and **Restart**. It lists the world's own levels, then the built-in ones. It plays the
   edited text, saved or not, and lists the problems instead

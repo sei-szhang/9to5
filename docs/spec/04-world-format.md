@@ -10,7 +10,7 @@ see [`world-map.md`](world-map.md) (the World Editor shows it behind its Help bu
 [Manifest elements](#manifest-elements) · [Library elements](#library-elements) ·
 [Rules across files](#rules-across-files) · [Writing a world](#how-to-write-a-world) ·
 [For an AI](#for-an-ai-writing-a-world) · [Coverage](#the-full-world-test-and-its-coverage) ·
-[Test worlds](#test-worlds)
+[Tutorial worlds](#tutorial-worlds)
 
 ## Words we use
 
@@ -30,12 +30,13 @@ The `.world` package sits above the sections and lists their files. The folder n
 
 ```
 content/
-  test/<name>/     shipped worlds that try and test features (read-only in the app)
-  story/<name>/  shipped worlds made to be played (read-only in the app)
-  user/<name>/     your own worlds (git-ignored)
+    tutorial/<name>/   shipped worlds that each teach and test a feature (read-only in the app)
+  story/<name>/      shipped worlds made to be played (read-only in the app)
+  challenge/<name>/  shipped tests of skill or knowledge (read-only in the app)
+  user/<name>/       your own worlds (git-ignored)
 ```
 
-`content/` holds only those four folders, one for each list filter (Test, Story, Challenge, User), and each holds nothing but world folders (and a README). Shipped worlds have the id `preset/<name>` in any of the shipped folders, so links and progress survive a move between them. A world
+`content/` holds only those four folders, one for each list filter (Tutorial, Story, Challenge, User), and each holds nothing but world folders (and a README). Shipped worlds have the id `preset/<name>` in any of the shipped folders, so links and progress survive a move between them. A world
 folder looks like this:
 
 ```
@@ -86,12 +87,32 @@ it; a test fails when they differ).
 | `created`     | no       | `YYYY-MM-DD`                                                               |
 | `modified`    | no       | ISO timestamp (set by the Editor on save)                           |
 | `days`        | no       | Days played from Monday, 1 to 5; 5 when left out                   |
+| `style`       | no       | Default rendering style (07 §10); `lifelike` when left out         |
+| `startingPoint` | no     | The starting point's own words, when it is not a computer (below)  |
 | `blueprint`   | yes      | Path of the blueprint (`bp/blueprint.json`)                                 |
 | `library`     | with scenarios | Paths of the banks (below)                                            |
 | `scenarios`    | with library | Path of the scenarios file (`cfg/scenarios.json`, below); none means blueprint only |
 | `characters`     | with scenarios | Path of the characters file (`cfg/characters.json`, below); left out only with a version 1 or 2 scenarios file |
 
 Paths are relative to the folder, lower-case, `/` between folders, ending in `.json`, never `..`.
+
+**`startingPoint`** (all parts optional; a part left out keeps the computer's):
+
+| Field     | Meaning                                                                             |
+| --------- | ------------------------------------------------------------------------------------ |
+| `name`    | A singular noun that reads well after "your" and "the" (`"order board"`)            |
+| `desktop` | The title of its main screen (`"The Slate"`)                                        |
+| `mark`    | One character or emoji overhead and on the maps, in place of "@" and the monitor    |
+| `apps`    | Per app `{ "name", "icon" }`: `inbox`, `help`, `ai`, `map`, `tasks`, `calendar`, `directory`, `me`, `leaveWork` |
+
+It changes words, icons and marks only. The object is the `canStart` workstation of the furnishing
+bank, of any shape and size: it is used from its approach point or close to its middle, and a click
+anywhere on its footprint counts. App names also head the Menu's windows, the Help! pages and the
+list of keys. A renamed app's name replaces the usual one in notices and hints; renaming the Inbox or
+the AI chat also renames what the scorecard counts, and the AI chat's prompt says what it runs on.
+The World Editor edits these fields, and its checks warn when a file's own text still says computer,
+desktop, Inbox, AI Chat or Leave Work although the world calls that something else (question and
+puzzle banks are not checked).
 
 **`library`**: `furnishingBank`, `peopleBank`, `dialogueBank`, `triviaBank`, `taskBank`,
 `scheduleBank` (required), `decorationBank` (optional, used by building finishes), `questionBank` (required: work talk and the questions of the offline social test) and
@@ -143,13 +164,12 @@ Scenario fields:
 | Field                   | Meaning                                                                    |
 | ----------------------- | -------------------------------------------------------------------------- |
 | `id`                    | `alice`                                                                    |
-| `helpCooldownHours`     | Hint cooldown in in-game hours, 1 to 8, default 4. The difficulty knob: a longer wait means fewer hints. Hints are ready again at the start of every day. |
 | `title`                 | Job title; what the scenario is called in lists when it has no `episode`      |
 | `episode`               | Optional name in lists, for a world whose scenarios are episodes of one story |
 | `character`                | Optional id of the character picked when none is chosen; else the first        |
-| `startRoom`             | `{ "floorId", "spaceId" }`: the run starts at a start computer (`canStart`) in this room every morning. Without it the run seed picks among all start computers. |
-| `intro`                 | Optional text of the scenario popup shown before a run (SCR-120): `background` (the story), `level` (accepted, not shown), `role` (who you are; defaults to the character name and job title) and `goal` (what to do). Keep each under about 600 characters. Put a start computer (`canStart`) in `startRoom`, close to where the player stands, because the start-of-run popup tells new players to click it. |
-| `difficulty`            | Optional author's rating: `easy`, `medium` or `hard`. |
+| `startRoom`             | `{ "floorId", "spaceId" }`: the run starts at a starting point (`canStart`) in this room every morning. Without it the run seed picks among all starting points. |
+| `intro`                 | Optional text of the scenario popup shown before a run (SCR-120): `background` (the story), `level` (accepted, not shown), `role` (who you are; defaults to the character name and job title) and `goal` (what to do). Keep each under about 600 characters. Put a starting point (`canStart`) in `startRoom`, close to where the player stands, because the start-of-run popup tells new players to click it. |
+| `difficulty`            | Optional author's rating: `easy`, `medium`, `hard` or `extreme` (SCR-1990). |
 | `start`                 | Optional starting values: `reputation` (in place of the gameplay rules' start) and `social` (any of the four axes, -100 to 100). |
 | `objectives`            | Optional daily objectives, see "Daily objectives" below. |
 | `carryOver`             | Optional `{ percent, max }`: that share of a day's PP above its PP goal, at most `max`, comes off the next day's PP goal. |
@@ -214,7 +234,6 @@ The Full World Test's package and its scenarios file, shortened:
   "scenarios": [
     {
       "id": "alice",
-      "helpCooldownHours": 2,
       "title": "Analyst",
       "startRoom": { "floorId": "f1-floor", "spaceId": "f1-office-west" },
       "character": "alice",
@@ -232,7 +251,7 @@ The Full World Test's package and its scenarios file, shortened:
 ```
 
 A file the package names
-that is missing, a wrong path, a duplicate scenario id or a start room with no start computer are
+that is missing, a wrong path, a duplicate scenario id or a start room with no starting point are
 reported when the world loads (World Inspector, Play). Play uses the scenario picked in the
 lobby, or the one in the link (`#/play/preset%2Ffull-world-test?scenario=bob&character=joy`; `character` may be left out).
 
@@ -248,12 +267,13 @@ not passed ends the run.
 | Field     | Meaning |
 | --------- | ------- |
 | `day`     | `mon` to `fri`. |
-| `goals`   | What the day asks for. `kind` is `pp` (`min`: PP earned that day), `task` (`taskId` finished by the end of the day), `epic` (`epicId`), `reputation` (`min` at the end of the day) or `social` (`axis`, `min`). |
+| `goals`   | What the day asks for. `kind` is `pp` (`min`: PP earned that day), `task` (`taskId` finished by the end of the day), `epic` (`epicId`), `reputation` (`min` at the end of the day), `social` (`axis`, `min`), `social-low` (`axis`, `max`: at or below it at the end of the day; one scenario asks a color for one way only), `collectibles` (`min` picked up in this run) or `games` (`min` of today's object games won; practice does not count). |
 | `pick`    | Choose your path: how many of `goals` must be met. All of them when left out. |
 | `bonus`   | Optional goals (same kinds) that pay `ep` when met. Missing one never fails the day. |
 | `limits`  | Rules to keep all day: `reputation-floor` (`min`) or `help` (`max` hints; 0 forbids them). |
 | `checkIn` | `{ "at": "HH:MM" }`: a notice at that time if the day is not on track. |
-| `goHome`  | Leaving work early: `{ "tasks": [ids] }`. Once the objectives are met and those tasks finished, the computer offers to end the day. `tasks` may be left out. |
+| `teaser`  | One short line about the next day (60 characters at most), shown with the results of this day once it is passed. It spoils nothing. Never shown after the last day. Story worlds have one on every day but the last. |
+| `goHome`  | Leaving work early: `{ "tasks": [ids] }`. Once the objectives are met and those tasks finished, the starting point offers to end the day. `tasks` may be left out. With `"auto": true` the day ends by itself once the player has closed what was open; it needs a goal or a task. |
 
 ### Minimum Reputation
 
@@ -266,14 +286,15 @@ adjustment, is below it is an error. A perk that raises the start does not count
 
 A scenario with `challenge` is a Challenge (doc 05 §1): `missCost` (1 to 100) is the Reputation a
 miss takes, `seconds` (5 to 120) the time for each quiz question, `ppPerRight` (0 to 100) the PP of
-a right answer or solved minigame, and `paths` the ways through, each a `finalTask` and a `trophy`
+a right answer (a solved minigame pays it by speed), and `paths` the ways through, each a `finalTask` and a `trophy`
 (a furnishing placement), and optionally a `collectible` that lies in the building only once that
 path is done; taking the trophy also picks up those of finished paths. The lives are the scenario's start Reputation and `minReputation`. Its
 world has 1 day, an NPC offers every `finalTask`, every `trophy` exists, and it names no Perks
 element; each of these is an error otherwise. A Challenge's layout may have no `canStart`
 workstation: the run then starts at the blueprint's start point. A trivia question's `difficulty`
 is optional. Shipped Challenge worlds are in `content/challenge/`, where every trivia question has
-a `sourceUrl` (a test checks it).
+a `sourceUrl` (a test checks it). A world of minigames has a trivia bank with no categories or
+questions.
 
 ### Locked scenarios
 
@@ -289,13 +310,15 @@ with `"retryAfterAbandon": true` is offered again after **Abandon** (doc 05).
 
 A `trivia` or `minigame` task with `"placeKey"` (an `objectBindings` key of the setup) is played at
 that object. A scenario's `config.endings` names a `9to5-endings` file:
-`headlines` (`id`, `title`, `text?`, `when?`; the first match is shown, the last has no `when`) and
+`headlines` (`id`, `title`, `text?`, `when?`, `farewell?`; the first match is shown, the last has no
+`when`) and
 `lines` (`id`, `text`, `when?`; every match is shown). `when` lists conditions that must all hold:
 `choice` (`promptId`, `choiceId`), `task` (`taskId`), `epic` (`epicId`), `reputation` or `pp`
 (`min?`, `max?`; PP of the whole week), `social` (`axis`, `min?`, `max?`) and `collection` (`setId`: every
 item of the set found, in this run or an earlier one). The ending shows on the
 last day's scorecard when that day is passed. A headline may set `epMultiplier` and `ppMultiplier`
-(1 to 3, 1 when left out), which apply to the week reaching it (doc 05 §9).
+(1 to 3, 1 when left out), which apply to the week reaching it (doc 05 §9). Its `farewell`
+(`personId` of the people bank, 1 to 6 `lines`) is the goodbye chat said before the scorecard.
 
 ### Objects with games
 
@@ -303,7 +326,7 @@ The setup's optional `objectTasks` gives placed furnishings a minigame (doc 05 �
 `placementId` of the furnishing layout (one task per placement), a `name`, one to six flavor
 `lines`, an `activity` (`minigame` and a `gameType`; the only activity for now) and `days`: for
 each rewarded weekday a `difficulty` and `ep` (1 to 10). Levels are the world's own of that game
-and difficulty, else the built-in ones.
+and difficulty, else the built-in ones (`extreme` as in doc 05 §7).
 
 A furnishing definition with `"modelKey": "game-<name>"` shows a model built into the game, so the
 world carries no file: `game-sudoku` (both sizes), `game-inbox-sort`, `game-cable-connect`,
@@ -311,6 +334,12 @@ world carries no file: `game-sudoku` (both sizes), `game-inbox-sort`, `game-cabl
 `game-coffee-run`, `game-spot-the-typo` and `game-calendar-tetris`
 (`tools/make-game-props.mjs`, `src/game/props/`). Any furnishing may hold a game, with or without
 one of these models.
+
+Everyday furniture comes from the **base library** the same way (SCR-2200): `"modelKey":
+"base-<name>"` shows `src/game/props/base/<name>.glb` (the names are in the furnishing bank's
+schema). An optional `tint` (`#rrggbb`) is mixed half and half into the model's colors, so the same
+desk suits different worlds. A world keeps GLB files of its own in `lib/assets/` only for what the
+base library does not have.
 
 ### Collectibles
 
@@ -336,7 +365,8 @@ A scenario's `config.perks` names a `9to5-perks` file (`cfg/perks.json`): `enabl
 `"disabled"`, the default), `finishBonus` (share of a finished week's EP banked on top, 0.2 when
 left out) and `perks` (entries of `id`, and optionally `name` and `costEp`; every perk when left
 out). Without the file a scenario has no perks. A world can rename and reprice a perk; what it
-does is built in (doc 05 §2). The ids are in `docs/schemas/perks.v1.schema.json`.
+does is built in (doc 05 §2). The ids are in `docs/schemas/perks.v1.schema.json`. A scenario pays EP
+only with `enabled` true (doc 05 §2); there is no other setting for it.
 
 ### Things of one day, hints and insights
 
@@ -344,7 +374,7 @@ Three small options give players a reason to look around again (SCR-1061 to 1063
 
 - **`days`** (`["thu", "fri"]`) on a picture or a furnishing placement: it is there on these days
   only. Two pictures may take the same spot on different days, so that a chart or a note changes. A
-  furnishing with `days` is not solid, is no start computer and is used by no task.
+  furnishing with `days` is not solid, is no starting point and is used by no task.
 - **`days`** on a line of a line pool: said on these days only, and then before the pool's other
   lines. Use it for a greeting that hints at something the player can go and see. Speech bubbles
   show 60 characters, the player's name included. Every pool keeps a line without `days`.
@@ -464,6 +494,16 @@ An NPC placement may add `"greets": true`. Once per game day that NPC says hello
 
 ## Library elements
 
+### Favors
+
+A setup person may name a `favor`: a `fetch` task of the task bank whose `recipientKey` is bound to
+that person (so they stand still), with a `reward.reputation`, a `reward.capital` or both. Doc 05,
+"Favors", says when it is offered and what it pays. `favorLow`, a task of the same shape, is offered
+instead in a scenario that asks one of their colors to be low (`social-low`), where `capital` takes
+that color down. A task's `reward.reputation` and
+`reward.capital` are paid for a fully right result; `capital` goes to the colors of the personality
+type of the person who offered the task.
+
 ### Entries of one scenario
 
 Scenarios of one world share their config files. An entry that differs between them names the
@@ -508,7 +548,7 @@ read.
 
 With `capital` or `capitals` the type is shown in those bars' colors (a pair in both, a neutral one in grey) and `color` is not used.
 
-The test worlds use these types (a convention, not a rule of the format):
+The tutorial worlds use these types (a convention, not a rule of the format):
 
 | Type       | Capitals                        |
 | ---------- | ------------------------------- |
@@ -547,7 +587,7 @@ is `scenariosMeta` in `src/workweek/package.ts`.
 | `bp/blueprint.json` | Building geometry, spaces, connections, start points | `blueprint-spec/` |
 | setup.json (version 3) | NPC placements and weekday offers, room/person/object aliases | Blueprint, furnishing layout, gameplay banks and player schedule |
 | furnishing-bank.json | Reusable furnishing types, metric footprints, collision and interaction metadata, and optional GLB paths | Bundled assets relative to the bank, or existing built-in visuals |
-| furnishings.json | Fixed meter or percentage placements, yaw, optional scale and palette, approach overrides, eligible computer instances | Plan IDs and furnishing definitions |
+| furnishings.json | Fixed meter or percentage placements, yaw, optional scale and palette, approach overrides, eligible starting point instances | Plan IDs and furnishing definitions |
 | decoration-bank.json | Reusable floor and wall color presets, with at least one color per preset | Loaded through the optional building finishes file |
 | building-finishes.json | Optional building-wide default preset, room preset overrides and procedural window opt-in | Blueprint building/floor/space IDs and the optional decoration bank |
 | access.json | Optional. Per door: `open`/`closed` and `locked`/`unlocked` at the start; per floor: accessible or not; an optional weekday and time when it unlocks; per door also `unlocksOnAccept`, a task whose acceptance unlocks it. A task's `reward.unlock` (fully right result) or a dialogue choice's `reward.unlock` (when it pays off) can open them too | Blueprint connection and floor IDs |
@@ -557,7 +597,7 @@ is `scenariosMeta` in `src/workweek/package.ts`.
 | trivia-bank.json | Category/subcategory taxonomy, five-choice questions, answer IDs and explanations; a trivia question, a work prompt and a social question may each set `seconds`, its time to answer (doc 05 §4) | Local taxonomy and optional source URLs |
 | sudoku-puzzles-bank.json | Sudoku levels with givens and completed grids | Puzzle-bank envelope plus the Sudoku schema |
 | task-bank.json | Reusable task activities, difficulty, EP, PP range and trivia/puzzle selection rules | Logical setup aliases, question/puzzle IDs and pools |
-| schedule-bank.json | Reusable email text and meeting definitions, including ordered tasks | Task IDs for meeting activities |
+| schedule-bank.json | Reusable email text and meeting definitions, including ordered tasks. A meeting may hold `dialogue` (opening lines) and `briefing`: by task or prompt id of that meeting, what its sender says at the step (any other id is rejected) | Task IDs for meeting activities |
 | player-schedule-setup.json | Weekday email occurrences, task offer deadlines, meeting candidates and per-day counts | Schedule templates, task definitions, setup room aliases |
 | gameplay-rules.json | Shared system constants and tunable defaults | Engine rules described in the gameplay guide |
 | image-bank.json | Pictures, as SVG text (`svg`) or `.svg`/`.png`/`.jpg` files beside the bank (`file`, ≤ 2 MB; PNG and JPEG at most 4096 pixels a side) | None |
@@ -573,9 +613,9 @@ is `scenariosMeta` in `src/workweek/package.ts`.
 A JSON file of a world may be at most 2 MB. A file over a limit is reported as a problem, and the
 world does not play.
 
-A wall picture keeps its shape inside its box, lies on one stretch of wall and is clear of doors,
+A wall picture keeps its shape inside its box, lies on one unbroken stretch of wall and is clear of doors,
 windows and other pictures. Wall offsets and sizes are in game meters; floor positions in plan
-meters. `desktopImageId` (optional) names the image shown faintly behind the computer's desktop,
+meters. `desktopImageId` (optional) names the image shown faintly behind the starting point's desktop,
 such as the company's logo.
 
 ### References and coordinates
@@ -608,7 +648,7 @@ invalid GLB).
 
 - Initialize a seeded run from a stable ordered candidate list. Derive random streams or persisted draws scoped by logical event, such as an offer ID. Unrelated ambient interactions must not change calendar or task selections.
 - Fixed selectors preserve authored order. Draw selectors filter by the listed game type or trivia taxonomy and optional difficulty, then sample the declared count without replacement within that task. Across tasks, prefer unseen items when possible and allow reuse when the bank is too small; explicit selections override that preference. If a task pool cannot supply its count before applying any cross-task preference, fail setup validation. Persist the selected task data/IDs by instance and restore the same results on reload or reopen.
-- Pick one eligible authored computer at run start. Reuse its approach and instance all week. The blueprint start list is for blueprint-only play.
+- Pick one eligible authored starting point at run start. Reuse its approach and instance all week. The blueprint start list is for blueprint-only play.
 - Each day draw the specified count of meeting candidates, which may overlap. Sort eligible candidates by ID, seed-shuffle, and take the first ones. Reject a count larger than the pool. Save selected IDs for the week. An invitation to an unselected occurrence is suppressed. Calendar is a view of the selected occurrences.
 - Resolve timed Inbox offers and NPC schedules from authored entries. Runtime randomizes eligible puzzle, question and conversation content and the candidate meetings. It keeps email times, furniture, finishes and NPC positions fixed. It does not generate new levels or resample a previously shown offer. See doc 05 §8 for the answered-prompt exception.
 
@@ -635,7 +675,7 @@ invalid GLB).
 
 ## The Full World Test and its coverage
 
-`content/test/full-world-test/` is the baseline for testing every schema and element. When a feature changes or adds a schema field or enum value, put a sample of it in this
+`content/tutorial/full-world-test/` is the baseline for testing every schema and element. When a feature changes or adds a schema field or enum value, put a sample of it in this
 world in the same change. `test/presets/full-world-coverage.test.ts` walks each schema
 against the world's files and fails for any property, enum value or `const` the schemas offer
 and the world does not use. It lists each exception with its reason (a building has one scale
@@ -662,12 +702,19 @@ rooms use slightly different presets (conference blue, warm kitchen, stone lobby
 the IT room); the restroom and the second-floor conference room have their windows off.
 `proceduralWindows` is on: each room with an exterior wall gets one window per exterior side, except the two opted-out rooms. Four manual `windows` cover every `side` and each optional field: the west office's north wall (offset 3 m, 2.4 m wide, 1.2 m high, sill 0.8 m), the conference room's south wall and west wall (offset 2 m) and the copy room's east wall. A manual window replaces the procedural one on that side. Windows are glass and frame only: no collision, no effect on navigation, hidden with their wall when the wall fades or lowers, shown in first person. The World Inspector reports a manual window on an interior wall, over a door or past the end of its wall.
 
-**Content**: every difficulty (easy, medium, hard) has a trivia question, a Sudoku and a task; a
+**Content**: every difficulty (easy, medium, hard, extreme) has a trivia question, a Sudoku and a task; a
 task offer or schedule email deadline falls on each weekday; a conversation offer carries a
 reputation range; a furnishing placement uses an absolute `at`; definitions use `color` and `modelKey`.
 
 Check a package with the World Inspector, which lists every problem.
 
-## Test worlds
+## Tutorial worlds
 
-Besides the Full World Test, `content/test/` holds one small "Test: …" world per feature (`test-*/`). Each carries only what its feature needs, and all of it can be tried from the first morning; a timed unlock is on Monday morning, and its `days` ends on the last day with something new to try (most end on Monday). They ask for as little walking as possible: the people, objects and rewards a feature needs are in the starting room, unless leaving it is the feature itself (locked doors and floors, floor changes, walking NPCs, meetings). Where everything is in the starting room, its door is locked until 16:59 on the last day (a lock on a start room needs an unlock time). Perks and Collectibles stay open: exploring is part of what they test. They use the Full World Test building: its ground floor alone, or all floors where the feature needs them (`test/e2e/play-presets.test.ts` checks the walls and rooms match). The format asks for at least one NPC, work-talk prompt, task and quiz question, so a world that uses none of one keeps a single quiet one. A change to a built-in world sets `modified` in its `.world` to the current time (a full ISO timestamp), so the lobby shows "Updated" until it is played again.
+Besides the Full World Test, `content/tutorial/` holds one small "Tutorial: …" world per mechanic (`tutorial-*/`). They serve both new players and developer testing, so each follows the same pattern:
+
+- It teaches one mechanic and leaves the others out. Work talks appear only where the mechanic needs them: Social Capital, Reputation and Minimum Reputation (Reputation moves only through talks and meetings).
+- It lasts one day and has one simple objective that shows the mechanic. The day ends by itself once it is met (`goHome.auto`), except in Leaving Work Early and Endings, where pressing Leave Work is the mechanic.
+- Names are short (Bob, Carol, Dan) with the title "Coworker", and tasks are named for what they ask.
+- It needs as little walking as possible: what it uses is in the starting room, unless leaving it is the mechanic (locked doors and floors, floor changes, walking NPCs, meetings). Such a start room is locked until 16:59 (a lock on a start room needs an unlock time). Perks and Collectibles stay open.
+
+They use the Full World Test building: its ground floor alone, or all floors where the mechanic needs them (`test/e2e/play-presets.test.ts` checks the walls and rooms match). `test/e2e/tutorials.test.ts` checks that every objective can be met. The format asks for at least one NPC, work-talk prompt, task and quiz question, so a world that uses none of one keeps a single quiet one. Full World Test is the exception to all of this: it samples every feature for developers. Engine tests that need more than a tutorial teaches use frozen worlds under `test/fixtures/worlds/`. A change to a built-in world sets `modified` in its `.world` to the current time (a full ISO timestamp), so the lobby shows "Updated" until it is played again.

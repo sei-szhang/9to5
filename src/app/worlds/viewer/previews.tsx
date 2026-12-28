@@ -1,7 +1,7 @@
 import { SHARED_BANKS, gameLabel } from "../../../workweek";
 import { type JSX } from "preact";
 import { ImageBankPreview, PictureLayoutPreview } from "../ImagesTab";
-import { AudioBankPreview } from "../SoundTabs";
+import { AudioBankPreview } from "../AudioPlayer";
 import { PUZZLE_BANK, peekGame } from "../formats";
 import { PuzzlePreviewTab } from "../PuzzlePreviewTab";
 import { useMemo } from "preact/hooks";

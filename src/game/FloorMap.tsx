@@ -1,3 +1,5 @@
+import { useStationWords } from "./station-words";
+import { fillStation } from "../workweek";
 import type { JSX } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { BuildingSpec, Vec2 } from "../core";
@@ -52,12 +54,20 @@ const MAP_SYMBOLS: readonly MapSymbol[] = [
   "unlocked",
 ];
 
+/** The legend, with the world's own name and mark for its starting point. */
+function MapKey({ session }: { readonly session: GameSession }): JSX.Element {
+  const words = useStationWords();
+  const station = { label: fillStation("{Station}", words), mark: words.mark };
+  return <MapLegend {...mapLegend(MAP_SYMBOLS, session.perks)} station={station} />;
+}
+
 /**
  * Large full-floor map (issue #23, SCR-022): every room labelled, stairs and elevators, the
  * player and the view cone, a floor switcher and room search. A click or tap on a point of
  * interest opens its info popup, whose commands walk there, across floors if needed (SCR-230).
  */
 export function FloorMap(props: FloorMapProps): JSX.Element {
+  const words = useStationWords();
   const { spec, session } = props;
   const [floorId, setFloorId] = useState(() => session.mapView().floorId);
   const [query, setQuery] = useState("");
@@ -88,7 +98,12 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
   useTestHook(canvas, transform);
 
   return (
-    <AppWindow title="Map" label="Building map" class="app-window--map" onClose={props.onClose}>
+    <AppWindow
+      title={words.apps.map}
+      label="Building map"
+      class="app-window--map"
+      onClose={props.onClose}
+    >
       <div class="play__map">
         <MapHeader
           building={spec.floors.find((f) => f.id === floorId)?.description ?? spec.name}
@@ -127,7 +142,7 @@ export function FloorMap(props: FloorMapProps): JSX.Element {
           ) : null}
         </div>
         <Discovered session={session} floorId={floorId} />
-        <MapLegend {...mapLegend(MAP_SYMBOLS, session.perks)} />
+        <MapKey session={session} />
       </div>
     </AppWindow>
   );

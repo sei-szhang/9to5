@@ -1,11 +1,27 @@
 import { describe, expect, it } from "vitest";
-import { defaultSettings, isLlmConfigured, parseSettings, settingsSchema } from "./settings";
+import {
+  defaultSettings,
+  isLlmConfigured,
+  parseSettings,
+  settingsSchema,
+  styleInForce,
+} from "./settings";
 
 describe("Settings schema (doc 03 §5)", () => {
+  it("moves a version 1 store off the old default quality (SCR-2190)", () => {
+    const quality = (stored: unknown): unknown => {
+      const r = parseSettings(stored);
+      return r.ok && r.value.graphics.quality;
+    };
+    expect(quality({ schemaVersion: 1, graphics: { quality: "medium" } })).toBe("high");
+    expect(quality({ schemaVersion: 1, graphics: { quality: "low" } })).toBe("low");
+    expect(quality({ schemaVersion: 2, graphics: { quality: "medium" } })).toBe("medium");
+  });
+
   it("FR-PLT-01 provides defaults for every field, including Phase 2 settings", () => {
     const settings = defaultSettings();
     expect(settings).toEqual({
-      schemaVersion: 1,
+      schemaVersion: 2,
       llm: {
         endpoint: "",
         model: "",
@@ -15,15 +31,14 @@ describe("Settings schema (doc 03 §5)", () => {
         enabled: true,
       },
       graphics: {
-        quality: "medium",
-        style: "lifelike",
+        quality: "high",
         lowWalls: false,
         minimap: true,
         cameraRotationSpeed: 1,
         perfStats: false,
         fpsCap: "off",
       },
-      game: { speed: "normal", textSpeed: "normal" },
+      game: { speed: "normal", textSpeed: "normal", vibrate: true },
       audio: {
         muted: false,
         music: 0.5,
@@ -44,19 +59,22 @@ describe("Settings schema (doc 03 §5)", () => {
     });
   });
 
-  it("turns a style that no longer exists into the default, keeping the other settings", () => {
-    const result = parseSettings({ graphics: { quality: "low", style: "toybox" } });
-    expect(result.ok && result.value.graphics).toMatchObject({
-      quality: "low",
-      style: "lifelike",
-    });
+  it("drops a picked style that no longer exists, keeping the other settings", () => {
+    const result = parseSettings({ graphics: { quality: "low", styleChoice: "toybox" } });
+    expect(result.ok && result.value.graphics).toMatchObject({ quality: "low" });
+    expect(result.ok && result.value.graphics.styleChoice).toBeUndefined();
+  });
+
+  it("draws in the player's pick, else the world's style, else Lifelike (SCR-1950)", () => {
+    expect(styleInForce("noir", "comic")).toBe("noir");
+    expect(styleInForce(undefined, "comic")).toBe("comic");
+    expect(styleInForce(undefined, undefined)).toBe("lifelike");
   });
 
   it("FR-BLD-03 fills missing nested fields from defaults", () => {
     const result = parseSettings({ graphics: { quality: "low" } });
     expect(result.ok && result.value.graphics).toEqual({
       quality: "low",
-      style: "lifelike",
       lowWalls: false,
       minimap: true,
       cameraRotationSpeed: 1,
@@ -80,7 +98,7 @@ describe("Settings schema (doc 03 §5)", () => {
   it("NFR-SEC-01 rejects wrong types and unknown enum values", () => {
     expect(parseSettings({ graphics: { quality: "ultra" } }).ok).toBe(false);
     expect(parseSettings({ llm: { timeoutMs: "soon" } }).ok).toBe(false);
-    expect(parseSettings({ schemaVersion: 2 }).ok).toBe(false);
+    expect(parseSettings({ schemaVersion: 3 }).ok).toBe(false);
   });
 
   it("accepts http and https endpoints and trims whitespace", () => {

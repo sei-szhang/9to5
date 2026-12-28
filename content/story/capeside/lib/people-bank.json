@@ -1,0 +1,221 @@
+{
+ "format": "9to5-people-bank",
+ "version": 1,
+ "simplename": "People",
+ "id": "capeside-people-bank",
+ "personalities": [
+  {
+   "id": "captain",
+   "label": "Captain",
+   "capitals": [
+    "power",
+    "rules"
+   ]
+  },
+  {
+   "id": "expert",
+   "label": "Expert",
+   "capital": "skill"
+  },
+  {
+   "id": "champion",
+   "label": "Champion",
+   "capitals": [
+    "vibe",
+    "power"
+   ]
+  },
+  {
+   "id": "auditor",
+   "label": "Auditor",
+   "capitals": [
+    "skill",
+    "rules"
+   ]
+  },
+  {
+   "id": "driver",
+   "label": "Driver",
+   "capital": "power"
+  },
+  {
+   "id": "host",
+   "label": "Host",
+   "capital": "vibe"
+  },
+  {
+   "id": "keeper",
+   "label": "Keeper",
+   "capital": "rules"
+  },
+  {
+   "id": "diplomat",
+   "label": "Diplomat",
+   "capitals": [
+    "vibe",
+    "rules"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "id": "meridian",
+   "name": "Captain Meridian",
+   "title": "Team leader",
+   "personalityId": "captain",
+   "person": {
+    "height": "tall",
+    "size": "large",
+    "skinColor": "#e0ac69",
+    "top": "suit",
+    "clothingColor": "#C9372C",
+    "bottom": "pants",
+    "bottomColor": "#1F3A93",
+    "hair": true,
+    "hairColor": "#d9b44a",
+    "gender": "male",
+    "voice": "game-hello-profound-m"
+   },
+   "manner": "Grand, warm, always posing, asks to be briefed from his good side"
+  },
+  {
+   "id": "fizz",
+   "name": "Dr. Fizz",
+   "title": "Gadget inventor",
+   "personalityId": "expert",
+   "person": {
+    "height": "short",
+    "size": "medium",
+    "skinColor": "#f1c9a5",
+    "top": "long-shirt",
+    "clothingColor": "#EDEFF2",
+    "bottom": "pants",
+    "bottomColor": "#3a3f4a",
+    "hair": true,
+    "hairColor": "#7B52AB",
+    "gender": "female",
+    "voice": "game-hello-surprise-f"
+   },
+   "manner": "Precise and excitable, cares about the gadget far more than the user"
+  },
+  {
+   "id": "pip",
+   "name": "Tuck",
+   "title": "Sidekick",
+   "personalityId": "champion",
+   "person": {
+    "height": "short",
+    "size": "small",
+    "skinColor": "#c68642",
+    "top": "hoodie",
+    "clothingColor": "#2E9E5B",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": true,
+    "hairColor": "#5a3825",
+    "gender": "neutral",
+    "voice": "game-hello-energy-f"
+   },
+   "manner": "Eager and fast-talking, wants a promotion and a real mask"
+  },
+  {
+   "id": "nan",
+   "name": "Nan Ledger",
+   "title": "Accounts",
+   "personalityId": "auditor",
+   "person": {
+    "height": "medium",
+    "size": "medium",
+    "skinColor": "#8d5524",
+    "top": "suit",
+    "clothingColor": "#4B5563",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": true,
+    "hairColor": "#3b3b3b",
+    "gender": "female",
+    "voice": "game-hello-surprise-f"
+   },
+   "manner": "Dry, exact, wants to know who is paying for the wall"
+  },
+  {
+   "id": "gust",
+   "name": "The Gust",
+   "title": "Fastest hero",
+   "personalityId": "driver",
+   "person": {
+    "height": "tall",
+    "size": "small",
+    "skinColor": "#d9a071",
+    "top": "t-shirt",
+    "clothingColor": "#22A6C9",
+    "bottom": "pants",
+    "bottomColor": "#1F3A93",
+    "hair": true,
+    "hairColor": "#14100e",
+    "gender": "neutral",
+    "voice": "game-hello-rough-m"
+   },
+   "manner": "Impatient, clipped, already half gone, wants to know why it is not done"
+  },
+  {
+   "id": "marigold",
+   "name": "Marigold",
+   "title": "Reception",
+   "personalityId": "host",
+   "person": {
+    "height": "medium",
+    "size": "large",
+    "skinColor": "#c68642",
+    "top": "dress",
+    "clothingColor": "#E8862E",
+    "bottom": "pants",
+    "bottomColor": "#4a3b30",
+    "hair": true,
+    "hairColor": "#8a3d1e",
+    "gender": "female",
+    "voice": "game-hello-energy-f"
+   },
+   "manner": "Sunny, remembers every birthday, feeds anyone who stands still"
+  },
+  {
+   "id": "stone",
+   "name": "Stone",
+   "title": "Security",
+   "personalityId": "keeper",
+   "person": {
+    "height": "tall",
+    "size": "large",
+    "skinColor": "#9a8f86",
+    "top": "long-shirt",
+    "clothingColor": "#2F4858",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": false,
+    "gender": "male",
+    "voice": "game-hello-profound-m"
+   },
+   "manner": "Slow, literal, unshakeable, badges must be worn where they can be seen"
+  },
+  {
+   "id": "mothwing",
+   "name": "Mothwing",
+   "title": "Retired hero",
+   "personalityId": "diplomat",
+   "person": {
+    "height": "short",
+    "size": "medium",
+    "skinColor": "#e8c39e",
+    "top": "long-shirt",
+    "clothingColor": "#6B5B95",
+    "bottom": "pants",
+    "bottomColor": "#3a3f4a",
+    "hair": true,
+    "hairColor": "#d8d8d8",
+    "gender": "female",
+    "voice": "game-hello-surprise-f"
+   },
+   "manner": "Gentle and sly, remembers how it was in the old days, patches things up"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "format": "9to5-access",
+ "version": 1,
+ "simplename": "Access",
+ "id": "two-names-access",
+ "buildingId": "fb-two-names",
+ "doors": [
+  {
+   "state": "closed",
+   "access": "locked",
+   "connectionId": "f1-door-library",
+   "unlocksOnAccept": "k-meet-ambrose"
+  },
+  {
+   "state": "closed",
+   "access": "locked",
+   "connectionId": "f1-door-commons",
+   "unlocksOnAccept": "k-meet-ambrose"
+  },
+  {
+   "state": "closed",
+   "access": "locked",
+   "connectionId": "f1-door-model-shop",
+   "unlocksAt": {
+    "day": "mon",
+    "at": "12:00"
+   }
+  }
+ ],
+ "floors": [],
+ "scenarios": {
+  "first-project": {
+   "doors": [],
+   "floors": []
+  },
+  "one-year-on": {
+   "doors": [],
+   "floors": []
+  }
+ }
+}

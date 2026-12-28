@@ -1,6 +1,7 @@
 import { upgradeAxisNames } from "./axis-names";
+import { STATION_APPS, type StartingPoint } from "./starting-point";
 import { z } from "zod";
-import { BOTTOMS, GENDERS, HEIGHTS, SIZES, TOPS, WEEKDAY_KEYS } from "../core";
+import { BOTTOMS, GENDERS, HEIGHTS, SIZES, STYLE_IDS, TOPS, WEEKDAY_KEYS } from "../core";
 import { objectiveDays, startValues, carryOver, DIFFICULTIES } from "./objective-schema";
 import type { StartValues } from "./objective-schema";
 import { SOCIAL_AXES, SOCIAL_MAX, SOCIAL_MIN } from "./social";
@@ -87,9 +88,6 @@ export const personLookSchema = z.strictObject({
     )
     .optional(),
 });
-
-/** The range of a scenario's `helpCooldownHours` (SCR-130). */
-export const HELP_COOLDOWN_HOURS = { min: 1, max: 8, default: 2 } as const;
 
 const startRoom = z.strictObject({ floorId: z.string().min(1), spaceId: z.string().min(1) });
 
@@ -214,7 +212,7 @@ const challenge = z.strictObject({
   missCost: z.number().int().min(1).max(100),
   /** Seconds to answer each quiz question; the word count decides outside a Challenge. */
   seconds: z.number().int().min(5).max(120),
-  /** PP for each right answer, or solved minigame. */
+  /** PP for each right answer; a solved minigame pays it by speed, half at the time limit. */
   ppPerRight: z.number().int().min(0).max(100),
   /**
    * The ways through the building. A path is its `finalTask` with the tasks that one requires;
@@ -242,12 +240,6 @@ const scenario = z.strictObject({
     .describe(
       "The id of a scenario listed before this one. This scenario is locked until that one's week has been finished, with any ending and without auto play. Never on the first scenario.",
     ),
-  /** Hint cooldown in in-game hours, 1 to 8 (difficulty); hints are ready again every morning. */
-  helpCooldownHours: z
-    .number()
-    .min(HELP_COOLDOWN_HOURS.min)
-    .max(HELP_COOLDOWN_HOURS.max)
-    .default(HELP_COOLDOWN_HOURS.default),
   /** The job title; what the scenario is called in lists when it has no episode name. */
   title: z.string().max(80).default(""),
   /** The episode name, when a world's scenarios are episodes of one story (SCR-1520). */
@@ -280,7 +272,7 @@ const scenario = z.strictObject({
   challenge: challenge
     .optional()
     .describe(
-      "Makes the scenario a Challenge: each miss costs Reputation (start and minReputation set the misses allowed in the run), quiz NPCs are asked with Start, there is no hint, auto play, social test or day clock, each attempt draws new questions with the answers shuffled, each right answer pays PP, and the trophy of a finished path ends and wins the run. Such a scenario has no perks, and its world may have no start computer.",
+      "Makes the scenario a Challenge: each miss costs Reputation (start and minReputation set the misses allowed in the run), quiz NPCs are asked with Start, there is no hint, auto play, social test or day clock, each attempt draws new questions with the answers shuffled, each right answer pays PP, and the trophy of a finished path ends and wins the run. Such a scenario has no perks, and its world may have no starting point.",
     ),
   /** A strong day lowers the next day's PP goal (SCR-530). */
   carryOver: carryOver.optional(),
@@ -439,6 +431,40 @@ export function splitCharacters(
   };
 }
 
+const stationText = (max: number): z.ZodString => z.string().trim().min(1).max(max);
+const stationApp = z.strictObject({
+  name: stationText(24).optional().describe("The app's name."),
+  icon: stationText(8).optional().describe("The app's icon: one character or emoji."),
+});
+const startingPoint = z
+  .strictObject({
+    name: stationText(30)
+      .optional()
+      .describe(
+        'What the thing is called: a singular noun that reads well after "your" and "the", such as "order board". "computer" when left out.',
+      ),
+    desktop: stationText(30)
+      .optional()
+      .describe('The title of its main screen; "Desktop" when left out.'),
+    mark: stationText(8)
+      .optional()
+      .describe("One character or emoji shown over it and on the maps in place of the computer's."),
+    apps: z
+      .strictObject(
+        Object.fromEntries(STATION_APPS.map((id) => [id, stationApp.optional()])) as Record<
+          (typeof STATION_APPS)[number],
+          z.ZodOptional<typeof stationApp>
+        >,
+      )
+      .optional()
+      .describe(
+        'Names and icons of its apps ("ai" is the AI chat); an app left out keeps its usual ones.',
+      ),
+  })
+  .describe(
+    "The starting point a run starts beside, when it is not an ordinary computer. It changes words, icons and marks only; the object itself is the canStart workstation of the furnishing bank. The world's own texts should use the same words.",
+  );
+
 /** The zod schema of a `.world` file, version 3. */
 export const packageSchema = z.strictObject({
   format: z.literal(PACKAGE_FORMAT),
@@ -459,6 +485,13 @@ export const packageSchema = z.strictObject({
     .describe(
       "How many days this world is played, from Monday: 1 is Monday only, 5 (also when left out) is Monday to Friday. The last one ends the run. Every list of days in the Manifest holds exactly these days.",
     ),
+  style: z
+    .enum(STYLE_IDS)
+    .optional()
+    .describe(
+      'The rendering style this world is drawn in unless the player picks another in Settings; "lifelike" when left out. It changes looks only.',
+    ),
+  startingPoint: startingPoint.optional(),
   blueprint: path,
   library: library.optional(),
   /** Path of the scenarios file (`cfg/scenarios.json`); needed with a library. */
@@ -826,6 +859,8 @@ export interface LoadList {
   readonly scenarioId?: string | undefined;
   /** The package's `days`. */
   readonly days?: number | undefined;
+  /** The package's `startingPoint`. */
+  readonly startingPoint?: StartingPoint | undefined;
   readonly puzzleBanks: readonly { readonly gameType: string; readonly file: string }[];
 }
 
@@ -862,6 +897,7 @@ export function loadListOf(pkg: WorldPackage, v: WorldScenario): LoadList | unde
     scenarioId: v.id,
     puzzleBanks: lib.puzzleBanks,
     ...(pkg.days ? { days: pkg.days } : {}),
+    ...(pkg.startingPoint ? { startingPoint: pkg.startingPoint } : {}),
   };
 }
 

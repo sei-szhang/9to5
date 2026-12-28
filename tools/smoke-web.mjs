@@ -130,6 +130,42 @@ async function blocked(address, name) {
   }
 }
 
+/** A page killed while the office loads (SCR-2380): the next one says so in its log, on Low. */
+async function crashed() {
+  const first = await open("#/play/preset%2Ftopple-and-co");
+  await first.page.locator(".play__loading").waitFor({ timeout: TIMEOUT });
+  await first.page.waitForFunction(
+    () => JSON.parse(globalThis.localStorage.getItem("9to5-last-page") ?? "{}").loading,
+    null,
+    { timeout: TIMEOUT },
+  );
+  const cdp = await first.context.newCDPSession(first.page);
+  const dead = first.page.waitForEvent("crash", { timeout: TIMEOUT });
+  cdp.send("Page.crash").catch(() => undefined);
+  await dead;
+
+  const page = await first.context.newPage();
+  await page.goto(`${url}#/about`);
+  const log = page.getByText(/The page stopped without closing while loading the office/);
+  check(await until(async () => (await log.count()) > 0), "the log says where the page stopped");
+  check(
+    (await page.getByText(/\| .*Loading at high quality/).count()) > 0,
+    "and holds the end of the lost log",
+  );
+  await page.goto(`${url}#/play/preset%2Ftopple-and-co`);
+  await page.getByText("Graphics quality is now Low").waitFor({ timeout: 2 * TIMEOUT });
+  check(true, "after a crash while loading, the office loads on Low and says so");
+  await page.close();
+  const third = await first.context.newPage();
+  await third.goto(`${url}#/about`);
+  await third.waitForTimeout(500);
+  check(
+    (await third.getByText(/The page stopped without closing/).count()) === 0,
+    "a page that was closed is not taken for a crash",
+  );
+  await first.context.close();
+}
+
 try {
   await blocked(pathToFileURL(join(WEB, "../9to5.html")).href, "single file");
   await blocked(url, "web");
@@ -169,6 +205,8 @@ try {
   );
   check(run.errors.length === 0, `run without errors ${run.errors.join("; ")}`);
   await run.context.close();
+
+  await crashed();
 
   const edit = await open("#/plans/preset%2Ftopple-and-co");
   const button = edit.page.getByRole("button", { name: "Export zip" });

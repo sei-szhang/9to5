@@ -1,0 +1,93 @@
+{
+  "format": "9to5-endings",
+  "version": 1,
+  "simplename": "Endings",
+  "id": "tutorial-collectibles",
+  "headlines": [
+    {
+      "id": "shipper",
+      "title": "The one who ships",
+      "text": "You told Bob to share the small change today. By evening the whole floor says it that way.",
+      "when": [
+        {
+          "kind": "choice",
+          "promptId": "release-choice",
+          "choiceId": "bold"
+        }
+      ],
+      "farewell": {
+        "personId": "devon",
+        "lines": [
+          "So it went out today. The whole floor is saying it your way.",
+          "Thanks for the push, {first}."
+        ]
+      }
+    },
+    {
+      "id": "planner",
+      "title": "The careful one",
+      "text": "You told Bob to wait for the coordinated update, and nothing broke.",
+      "when": [
+        {
+          "kind": "choice",
+          "promptId": "release-choice",
+          "choiceId": "safe"
+        }
+      ],
+      "farewell": {
+        "personId": "devon",
+        "lines": [
+          "I waited, and nothing broke. I could get used to that.",
+          "See you around, {first}."
+        ]
+      }
+    },
+    {
+      "id": "steady",
+      "title": "Steady as she goes",
+      "text": "You found the middle road with Bob.",
+      "when": [
+        {
+          "kind": "choice",
+          "promptId": "release-choice",
+          "choiceId": "steady"
+        }
+      ],
+      "farewell": {
+        "personId": "devon",
+        "lines": [
+          "The middle road. It got us both home on time.",
+          "Good talking it through, {first}."
+        ]
+      }
+    },
+    {
+      "id": "default",
+      "title": "A day done",
+      "text": "You got through the day without saying much.",
+      "farewell": {
+        "personId": "devon",
+        "lines": [
+          "Quiet day? Those count too.",
+          "See you around, {first}."
+        ]
+      }
+    }
+  ],
+  "lines": [
+    {
+      "id": "toy-mended",
+      "text": "The broken toy on the front desk works again.",
+      "when": [
+        {
+          "kind": "collection",
+          "setId": "old-toy"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "See you tomorrow."
+    }
+  ]
+}

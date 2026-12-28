@@ -11,6 +11,8 @@ export interface Usable {
   readonly position: Vec2;
   /** A mark it always carries (the player's computer). */
   readonly mark?: OverheadMark;
+  /** A world's own character for the computer's mark (SCR-2000). */
+  readonly glyph?: string;
 }
 
 /** Overhead: a new task "!", an objective's flag, something to read "i", or the player's computer. */
@@ -77,7 +79,7 @@ function burst(ctx: CanvasRenderingContext2D): void {
 }
 
 /** A mark's picture: a character with a dark rim, so it contrasts with any wall. */
-function markTexture(mark: OverheadMark): THREE.CanvasTexture {
+function markTexture(mark: OverheadMark, own?: string): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
   canvas.width = 128;
   canvas.height = 128;
@@ -103,11 +105,12 @@ function markTexture(mark: OverheadMark): THREE.CanvasTexture {
     ctx.textBaseline = "middle";
     ctx.lineWidth = look.plate ? 0.1 : 14;
     if (mark === "flag") {
-      drawFlag(ctx, look.plate ? 64 : 92, look.plate ?? look.rim, look.plate ? 0.1 : 14);
+      drawFlag(ctx, look.plate ? 64 : 92, look.plate ?? look.rim, ctx.lineWidth);
     } else {
-      const glyph = mark === "computer" ? COMPUTER_GLYPH : mark;
-      ctx.strokeText(glyph, 64, 68);
-      ctx.fillText(glyph, 64, 68);
+      const glyph = mark === "computer" ? (own ?? COMPUTER_GLYPH) : mark;
+      // A wide character or emoji is squeezed to fit the plate.
+      ctx.strokeText(glyph, 64, 68, 100);
+      ctx.fillText(glyph, 64, 68, 100);
     }
   }
   const tex = new THREE.CanvasTexture(canvas);
@@ -117,19 +120,20 @@ function markTexture(mark: OverheadMark): THREE.CanvasTexture {
 
 /** The sprite materials of the marks, made on first use and shared by their sprites. */
 export class MarkMaterials {
-  private readonly made = new Map<OverheadMark, THREE.SpriteMaterial>();
+  private readonly made = new Map<string, THREE.SpriteMaterial>();
 
   constructor(private readonly depthTest = true) {}
 
-  get(mark: OverheadMark): THREE.SpriteMaterial {
-    let m = this.made.get(mark);
+  get(mark: OverheadMark, glyph?: string): THREE.SpriteMaterial {
+    const key = `${mark}:${glyph ?? ""}`;
+    let m = this.made.get(key);
     if (!m) {
       m = new THREE.SpriteMaterial({
-        map: markTexture(mark),
+        map: markTexture(mark, glyph),
         transparent: true,
         depthTest: this.depthTest,
       });
-      this.made.set(mark, m);
+      this.made.set(key, m);
     }
     return m;
   }
@@ -190,7 +194,8 @@ export class UseMarks {
       const mark = item.mark ?? marks.get(item.id);
       this.shown[i] = mark !== undefined;
       sprite.name = `use-mark:${item.id}:${mark ?? "none"}`;
-      if (mark) sprite.material = this.materials.get(mark);
+      if (mark)
+        sprite.material = this.materials.get(mark, mark === "computer" ? item.glyph : undefined);
     });
     this.showAll();
   }

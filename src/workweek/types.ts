@@ -1,3 +1,4 @@
+import { type StartingPoint } from "./starting-point";
 import type { PerksConfig } from "./perks";
 import type { PictureSpec } from "../world";
 /**
@@ -18,7 +19,7 @@ export const WEEKDAYS: readonly Weekday[] = ["mon", "tue", "wed", "thu", "fri"];
 export const dayCount = (files: { readonly days?: number | undefined }): number =>
   files.days ?? WEEKDAYS.length;
 /** Authored difficulty of a task, question or puzzle. */
-export type Difficulty = "easy" | "medium" | "hard";
+export type Difficulty = "easy" | "medium" | "hard" | "extreme";
 /** A plan point or size pair, meters. */
 export type Pt = readonly [number, number];
 
@@ -87,6 +88,13 @@ export interface NpcPlacement {
   /** Where they stand when idle, and where a walker starts each day. */
   readonly at: Pt;
   readonly ambientPoolId: string;
+  /**
+   * A fetch task this person offers again and again while the run is short of a day's Reputation
+   * or social capital goal that its reward raises (SCR-2250): the sure way to that goal.
+   */
+  readonly favor?: string;
+  /** The same for a low social goal: a task whose capital is below 0 (SCR-2340). */
+  readonly favorLow?: string;
   readonly days: readonly {
     readonly day: Weekday;
     /** The scenarios this entry is for; left out, all of them (SCR-1521). */
@@ -210,6 +218,8 @@ export interface FurnishingDefinition {
   readonly solid: boolean;
   readonly color?: string;
   readonly modelKey?: string;
+  /** A color mixed into every color of a base library model (SCR-2200). */
+  readonly tint?: string;
   readonly assetPath?: string;
   readonly interactionOffsetM?: Pt;
 }
@@ -413,6 +423,11 @@ export interface EndingsConfig {
     readonly text?: string;
     readonly when?: readonly EndingCondition[];
     readonly scenarios?: readonly string[];
+    /** The goodbye chat that opens before the results (SCR-2220). */
+    readonly farewell?: {
+      readonly personId: string;
+      readonly lines: readonly string[];
+    };
     /** The week's EP and PP are multiplied by these when this ending is reached (SCR-1510). */
     readonly epMultiplier?: number;
     readonly ppMultiplier?: number;
@@ -629,6 +644,10 @@ export interface TaskDefinition {
     readonly ep: number;
     readonly ppMin: number;
     readonly ppMax: number;
+    /** Reputation a fully right result adds (SCR-2250). */
+    readonly reputation?: number;
+    /** Points a fully right result adds to each social capital the offering person's type stands for. */
+    readonly capital?: number;
     /** Blueprint door and floor ids a fully right result unlocks for the rest of the run (SCR-330). */
     readonly unlock?: readonly string[];
   };
@@ -670,6 +689,11 @@ export interface ScheduleBank {
     readonly dialogue?: readonly { readonly speaker: string; readonly text: string }[];
     /** Reputation questions (dialogue bank prompt ids) asked after the tasks (SCR-210). */
     readonly promptIds?: readonly string[];
+    /**
+     * What whoever sent the meeting says at a step, by its task or prompt id: the context, and why
+     * it has to be done (SCR-1941).
+     */
+    readonly briefing?: Readonly<Record<string, string>>;
   }[];
 }
 
@@ -738,6 +762,8 @@ export interface WorldFiles {
   readonly playerSchedule: PlayerSchedule;
   /** How many days the world is played; five when left out (see {@link dayCount}). */
   readonly days?: number | undefined;
+  /** What the world calls its starting point (SCR-2000); a computer when left out. */
+  readonly startingPoint?: StartingPoint | undefined;
   readonly rules: GameplayRules;
   readonly puzzleBanks: readonly PuzzleBank[];
   readonly finishes: BuildingFinishes | undefined;

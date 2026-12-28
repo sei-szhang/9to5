@@ -1,4 +1,5 @@
-import { type PerkId } from "../perks";
+import { fillStation, stationWords, type StationWords } from "../starting-point";
+import { paysEp, type PerkId } from "../perks";
 import type { Rng } from "../../core";
 import { weekMinute } from "../time";
 import {
@@ -18,7 +19,7 @@ import {
 import { AccessState, firstOffers, type Unlocked } from "../access";
 import { resolveMeetings, type Meeting, type MeetingStatus } from "../meetings";
 import { type DayReport, type ScenarioRules } from "../objectives";
-import { DEFAULT_HELP_COOLDOWN_MINUTES } from "../help";
+import { HINT_COOLDOWN_MINUTES } from "../help";
 import { pinnedPromptIds } from "../personality";
 import { AUTOPLAY_THOUGHTS, BREAK_THOUGHT, type Mark } from "../thoughts";
 import {
@@ -144,14 +145,14 @@ export abstract class RunState {
 
   /** The Reputation the run began with. */
   protected readonly startReputation: number;
+  /** What the world calls its starting point and apps (SCR-2000). */
+  readonly words: StationWords;
 
   constructor(
     readonly files: WorldFiles,
     readonly seed: number,
     /** Room number or name by `floorId/spaceId`, for "where is it" texts. */
     protected readonly roomLabels: ReadonlyMap<string, string> = new Map(),
-    /** The scenario's Task Help Request cooldown in in-game hours (1 to 8, default 4). */
-    helpCooldownHours?: number,
     /** Names of the blueprint's doors and floors by id ({@link accessNames}). */
     names?: ReadonlyMap<string, string>,
     /** The scenario's starting values and daily objectives (SCR-530). */
@@ -159,11 +160,9 @@ export abstract class RunState {
     /** The rooms of each floor that count as explorable ({@link explorableRooms}). */
     protected readonly rooms: ReadonlyMap<string, readonly string[]> = new Map(),
   ) {
+    this.words = stationWords(files.startingPoint);
     this.placeNames = names ?? new Map();
-    this.helpCooldownMinutes =
-      helpCooldownHours === undefined
-        ? DEFAULT_HELP_COOLDOWN_MINUTES
-        : Math.round(Math.min(8, Math.max(1, helpCooldownHours)) * 60);
+    this.helpCooldownMinutes = HINT_COOLDOWN_MINUTES;
     if (this.hasPerk("quick-recharge")) this.helpCooldownMinutes /= 2;
     this.reputation = scenarioRules.start?.reputation ?? files.rules.reputation.start;
     if (this.hasPerk("first-impression"))
@@ -180,12 +179,28 @@ export abstract class RunState {
       names,
       files.questionBank.reputation,
       firstOffers(files),
+      this.words,
     );
     this.access.advance(this.now);
     this.meetings = resolveMeetings(files, (event) => this.rng(event));
     this.meetingPromptIds = new Set(files.scheduleBank.meetings.flatMap((m) => m.promptIds ?? []));
     this.pinnedPrompts = pinnedPromptIds(files.setup.npcPlacements);
     this.syncMeetings(false);
+  }
+
+  /**
+   * Whether this run pays EP: only where the world lets perks be enabled with it (SCR-1962).
+   * Elsewhere nothing is earned, shown or banked.
+   */
+  get earnsEp(): boolean {
+    return paysEp(this.files.perks);
+  }
+
+  /** Records an earning, without its EP where the run pays none; returns the EP recorded. */
+  protected earn(e: Earning): number {
+    const ep = this.earnsEp ? e.ep : 0;
+    this.earnings.push({ ...e, ep });
+    return ep;
   }
 
   /** How many days the run has, Monday first (SCR-1585). */
@@ -209,7 +224,7 @@ export abstract class RunState {
       about === "break"
         ? (thoughts?.break ?? [BREAK_THOUGHT])
         : about === "autoplay"
-          ? AUTOPLAY_THOUGHTS
+          ? AUTOPLAY_THOUGHTS.map((t) => fillStation(t, this.words))
           : thoughts?.[about.topic]?.[String(about.mark)];
     if (!lines?.length) return;
     this.thoughtCount += 1;
@@ -262,7 +277,7 @@ export abstract class RunState {
   /** Times help was used in this run. */
   helpUses = 0;
 
-  /** Help cooldown in in-game minutes (the scenario's `helpCooldownHours`, default 4 h). */
+  /** Hint cooldown in in-game minutes: 4 h, halved by Quick Recharge. */
   readonly helpCooldownMinutes: number;
 
   // --- Objects with a task (SCR-1050) ---

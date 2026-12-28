@@ -1,0 +1,3972 @@
+{
+ "format": "9to5-task-bank",
+ "version": 1,
+ "simplename": "Tasks",
+ "id": "skyport-nine-task-bank",
+ "epics": [
+  {
+   "id": "regulars",
+   "name": "Regulars",
+   "description": "Look after Mrs. Yarrow.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "favors",
+   "name": "Favors",
+   "description": "Sable's little errands.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "workshop",
+   "name": "Workshop",
+   "description": "With Gearhart, in the hangar.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "belt-team",
+   "name": "Belt Team",
+   "description": "With Bo, on the belts.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "lounge-care",
+   "name": "Lounge",
+   "description": "With Lumi.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "audit",
+   "name": "Audit",
+   "description": "With Tally, in records.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "window-seats",
+   "name": "Window Seats",
+   "description": "For the school trip and the cushions.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "lamps",
+   "name": "Signal Lamps",
+   "description": "With Vesper.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "pilots-log",
+   "name": "Pilot's Log",
+   "description": "With Zip.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "lost-found",
+   "name": "Lost and Found",
+   "description": "With Bo, among the shelves.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "robot-friend",
+   "name": "Robot's Friend",
+   "description": "With Gearhart, for the small one.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "cello",
+   "name": "Cello Lessons",
+   "description": "With Mrs. Yarrow.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "paper-trail",
+   "name": "Paper Trail",
+   "description": "With Tally.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "favors-again",
+   "name": "Favors Again",
+   "description": "With Sable.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "night-belt",
+   "name": "Night Belt",
+   "description": "With Vesper, after hours.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "hat-box",
+   "name": "Hat Box",
+   "description": "With Vesper.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "small-print",
+   "name": "Small Print",
+   "description": "With Tally.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "cold-chain",
+   "name": "Cold Chain",
+   "description": "With Lumi.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "disguise",
+   "name": "Disguise",
+   "description": "With Mrs. Yarrow.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "the-press",
+   "name": "The Press",
+   "description": "With Tally.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "pad-four",
+   "name": "Pad Four",
+   "description": "With Gearhart.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "crew-rest",
+   "name": "Crew Rest",
+   "description": "With Lumi.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "manifest-zero",
+   "name": "Manifest Zero",
+   "description": "With Vesper.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "drivers-seat",
+   "name": "The Driver's Seat",
+   "description": "With Zip.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "red-carpet",
+   "name": "Red Carpet",
+   "description": "With Bo.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "school-visit",
+   "name": "School Visit",
+   "description": "With Lumi.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  },
+  {
+   "id": "owed",
+   "name": "Owed",
+   "description": "With Sable.",
+   "reward": {
+    "ep": 2,
+    "pp": 0
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "id": "f-roster",
+   "title": "Read the Roster",
+   "description": "Read the Roster.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "f-pad-power",
+   "title": "Pad Two Power",
+   "description": "Get power back to pad two's charger.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "f-seat-yarrow",
+   "title": "Seat Mrs. Yarrow",
+   "description": "Find Mrs. Yarrow her seat and hear about it.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "yarrow"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "f-board-first",
+   "title": "Board the First",
+   "description": "Bring the first boarding list from the gate hall bin.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "gatehall-bin",
+    "recipientKey": "vesper",
+    "itemLabel": "First boarding list"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "f-snacks",
+   "title": "Snack Run",
+   "description": "Get the lounge's first order right.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "coffee-run",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "f-tag-bags",
+   "title": "Tag the Bags",
+   "description": "Tag the Bags.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "arrivals-locker",
+    "recipientKey": "bo",
+    "itemLabel": "Roll of bag tags"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "f-cushion",
+   "title": "Find Her Cushion",
+   "description": "Find Her Cushion.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lost-shelf",
+    "recipientKey": "yarrow",
+    "itemLabel": "Blue cushion"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "regulars"
+  },
+  {
+   "id": "f-fix-belt",
+   "title": "Fix the Belt",
+   "description": "Something with a strap has stopped belt two.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "copier-jam",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "belt-team"
+  },
+  {
+   "id": "f-windows",
+   "title": "Wash the Windows",
+   "description": "Wash the Windows.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "clinic-cabinet",
+    "recipientKey": "lumi",
+    "itemLabel": "Window cloths"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "window-seats"
+  },
+  {
+   "id": "f-courier-mon",
+   "title": "Late Permit",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "gatec-case",
+    "recipientKey": "tally",
+    "itemLabel": "Festival permit"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "shift-brief-quiz",
+   "title": "Surge Briefing: Notes",
+   "description": "Surge Briefing: what was said.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "shift-brief-quiz-q1",
+      "shift-brief-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "f-reroute",
+   "title": "Reroute Zip",
+   "description": "Fit Zip's three flights around the noon surge.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "f-gate-a",
+   "title": "Bags to Gate A",
+   "description": "Bags to Gate A.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "belt-cart",
+    "recipientKey": "zip",
+    "itemLabel": "Cart of festival bags"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "f-manifest",
+   "title": "Count the Manifest",
+   "description": "Make the passenger count add up.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "f-charger",
+   "title": "Charger Fault",
+   "description": "Charger Fault.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "f-owe-sable",
+   "title": "Owe Sable",
+   "description": "Sable has a favor to sell. Hear the price.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "sable"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "f-parcel",
+   "title": "Deliver a Parcel",
+   "description": "Deliver a Parcel.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "kiosk-shelf",
+    "recipientKey": "vesper",
+    "itemLabel": "Wrapped parcel"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "favors"
+  },
+  {
+   "id": "f-cups",
+   "title": "Count the Cups",
+   "description": "Lumi's cups and saucers do not match.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "lounge-care"
+  },
+  {
+   "id": "f-lamps",
+   "title": "Test the Lamps",
+   "description": "Check the signal lamps along the pier.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "lamps"
+  },
+  {
+   "id": "f-courier-tue",
+   "title": "The Hat Box",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "tower-cabinet",
+    "recipientKey": "yarrow",
+    "itemLabel": "Hat box"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "surge-plan-quiz",
+   "title": "Surge Plan: Notes",
+   "description": "Surge Plan: what was said.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "surge-plan-quiz-q1",
+      "surge-plan-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "f-swap",
+   "title": "Gate B Swap",
+   "description": "Bring Gate B's signs to the gate desk before noon.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "gateb-cart",
+    "recipientKey": "vesper",
+    "itemLabel": "Gate B signs"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "f-rebalance",
+   "title": "Rebalance the Hold",
+   "description": "The hold is heavy on one side.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "f-announcer",
+   "title": "Fix the Announcer",
+   "description": "Fix the Announcer.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "f-quick-turn",
+   "title": "Quick Turn",
+   "description": "Turn Pickle around in one go.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "f-orders",
+   "title": "Lounge Orders",
+   "description": "Lounge Orders.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "coffee-run",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "f-hold-seat",
+   "title": "Hold Her Seat",
+   "description": "Hold Her Seat.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "yarrow"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "regulars"
+  },
+  {
+   "id": "f-torque",
+   "title": "Fetch the Torque Key",
+   "description": "Fetch the torque key from the parts rack.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "parts-rack",
+    "recipientKey": "gearhart",
+    "itemLabel": "Torque key"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "workshop"
+  },
+  {
+   "id": "f-sort-tags",
+   "title": "Sort the Tags",
+   "description": "Sort the Tags.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "belt-team"
+  },
+  {
+   "id": "f-records",
+   "title": "Pull the Records",
+   "description": "Tally wants last year's festival binder.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "records-shelf",
+    "recipientKey": "tally",
+    "itemLabel": "Binder of records"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "audit"
+  },
+  {
+   "id": "f-school",
+   "title": "Seat the School Trip",
+   "description": "Seat the School Trip.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "window-seats"
+  },
+  {
+   "id": "f-find-log",
+   "title": "Find the Log",
+   "description": "Find the Log.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "mast-box",
+    "recipientKey": "zip",
+    "itemLabel": "Pilot's log"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "pilots-log"
+  },
+  {
+   "id": "f-courier-wed",
+   "title": "Spare Battery",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "mast-box",
+    "recipientKey": "zip",
+    "itemLabel": "Spare battery"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "pilots-call-quiz",
+   "title": "Pilots' Call: Notes",
+   "description": "Pilots' Call: what was said.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "pilots-call-quiz-q1",
+      "pilots-call-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "f-four-pads",
+   "title": "Four Pads Live",
+   "description": "Bring all four pads up at once.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "f-stroller",
+   "title": "Lost Stroller",
+   "description": "Lost Stroller.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "gatea-locker",
+    "recipientKey": "yarrow",
+    "itemLabel": "Folding stroller"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "f-priority",
+   "title": "Priority List",
+   "description": "Priority List.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "f-delays",
+   "title": "Sum the Delays",
+   "description": "Sum the Delays.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "f-cheer",
+   "title": "Cheer the Belt Team",
+   "description": "Bo's team needs a good word.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "bo"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "f-no-questions",
+   "title": "Ask No Questions",
+   "description": "Ask No Questions.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "sable"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "favors"
+  },
+  {
+   "id": "f-rotor",
+   "title": "Tune the Rotor",
+   "description": "Tune the Rotor.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "workshop"
+  },
+  {
+   "id": "f-tables",
+   "title": "Set the Tables",
+   "description": "Set the Tables.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "lounge-care"
+  },
+  {
+   "id": "f-stamps",
+   "title": "Check the Stamps",
+   "description": "Check the Stamps.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "audit"
+  },
+  {
+   "id": "f-blink",
+   "title": "Note the Blink",
+   "description": "Note the Blink.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "lamps"
+  },
+  {
+   "id": "f-fill-gaps",
+   "title": "Fill the Gaps",
+   "description": "Fill the Gaps.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "pilots-log"
+  },
+  {
+   "id": "f-courier-thu",
+   "title": "The Signed Order",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "deck-locker",
+    "recipientKey": "tally",
+    "itemLabel": "Signed order"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "city-link-quiz",
+   "title": "City Hall Link: Notes",
+   "description": "City Hall Link: what was said.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "city-link-quiz-q1",
+      "city-link-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "f-last-wave",
+   "title": "The Last Wave",
+   "description": "The Last Wave.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "f-clear-roof",
+   "title": "Clear the Roof",
+   "description": "Clear the Roof.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "deck-locker",
+    "recipientKey": "gearhart",
+    "itemLabel": "Loose tarps"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "f-final-manifest",
+   "title": "Final Manifest",
+   "description": "Final Manifest.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "f-night-report",
+   "title": "Night Report",
+   "description": "Night Report.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "f-cake",
+   "title": "Share the Cake",
+   "description": "Share the Cake.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "lumi"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "f-walk-up",
+   "title": "Walk Her Up",
+   "description": "Walk Her Up.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lounge-cabinet",
+    "recipientKey": "yarrow",
+    "itemLabel": "Mrs. Yarrow's coat"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "regulars"
+  },
+  {
+   "id": "f-call-in",
+   "title": "Call It In",
+   "description": "Sable is ready to call in the last favor.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "sable"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "favors"
+  },
+  {
+   "id": "f-hum",
+   "title": "Test the Hum",
+   "description": "Test the Hum.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "workshop"
+  },
+  {
+   "id": "f-lunch",
+   "title": "Buy Lunch",
+   "description": "Bo's team skipped lunch. Order for the lot.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "coffee-run",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "belt-team"
+  },
+  {
+   "id": "f-greet",
+   "title": "Greet the Regulars",
+   "description": "Greet the Regulars.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "lumi"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "lounge-care"
+  },
+  {
+   "id": "f-sign",
+   "title": "Sign the Audit",
+   "description": "Sign the audit with Tally.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "tally"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "audit"
+  },
+  {
+   "id": "f-cushions",
+   "title": "Count the Cushions",
+   "description": "Count the Cushions.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "window-seats"
+  },
+  {
+   "id": "f-report-lamp",
+   "title": "Report the Lamp",
+   "description": "Report the Lamp.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "lamps"
+  },
+  {
+   "id": "f-fly-it",
+   "title": "Fly It",
+   "description": "Zip wants you aboard for one loop.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "zip"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "pilots-log"
+  },
+  {
+   "id": "f-courier-fri",
+   "title": "Last Flight Pass",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "gatehall-bin",
+    "recipientKey": "gearhart",
+    "itemLabel": "Flight pass"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "stand-down-quiz",
+   "title": "Stand Down: Notes",
+   "description": "Stand Down: what was said.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "stand-down-quiz-q1",
+      "stand-down-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "l-claims",
+   "title": "Take the Claims",
+   "description": "Take the Claims.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "l-cellist",
+   "title": "Calm the Cellist",
+   "description": "The cellist is fretting. Mrs. Yarrow knows how to help.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "yarrow"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "l-read-tags",
+   "title": "Read the Tags",
+   "description": "Match the tag numbers to the flight weights.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "l-search",
+   "title": "Search Lost Property",
+   "description": "Search Lost Property.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lost-shelf",
+    "recipientKey": "vesper",
+    "itemLabel": "Box of tag stubs"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "l-tea",
+   "title": "Tea",
+   "description": "The robot's child wants tea, the grown-up sort.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "coffee-run",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "l-umbrellas",
+   "title": "Shelve Umbrellas",
+   "description": "Shelve Umbrellas.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "belt-cart",
+    "recipientKey": "bo",
+    "itemLabel": "Armful of umbrellas"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "lost-found"
+  },
+  {
+   "id": "l-stubs",
+   "title": "Pull Stubs",
+   "description": "Pull the claim stubs from records.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "records-shelf",
+    "recipientKey": "tally",
+    "itemLabel": "Claim stubs"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "paper-trail"
+  },
+  {
+   "id": "l-hat",
+   "title": "Find the Hat",
+   "description": "The hat is in a locker at Gate A.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "gatea-locker",
+    "recipientKey": "vesper",
+    "itemLabel": "Wedding hat"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "hat-box"
+  },
+  {
+   "id": "l-courier-mon",
+   "title": "Customs Slip",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "gatec-case",
+    "recipientKey": "sable",
+    "itemLabel": "Customs slip"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "first-claims-quiz",
+   "title": "First Claims: Notes",
+   "description": "First Claims: what was said.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "first-claims-quiz-q1",
+      "first-claims-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "l-trace",
+   "title": "Trace the Belt",
+   "description": "Trace belt two's sensor wiring.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "l-faces",
+   "title": "Recall the Faces",
+   "description": "Who checked what on Sunday night?",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "l-gate-b",
+   "title": "Fetch from Gate B",
+   "description": "Fetch from Gate B.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "gateb-cart",
+    "recipientKey": "zip",
+    "itemLabel": "Cello case tag"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "l-reprint",
+   "title": "Reprint Tags",
+   "description": "Reprint Tags.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "copier-jam",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "l-ask-sable",
+   "title": "Ask Sable",
+   "description": "Sable saw something. Ask what it costs.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "sable"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "l-battery",
+   "title": "Find a Battery",
+   "description": "Find a Battery.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "parts-rack",
+    "recipientKey": "gearhart",
+    "itemLabel": "Tiny battery"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "robot-friend"
+  },
+  {
+   "id": "l-cart",
+   "title": "Borrow a Cart",
+   "description": "Borrow a Cart.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "belt-cart",
+    "recipientKey": "bo",
+    "itemLabel": "Empty cart"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "favors-again"
+  },
+  {
+   "id": "l-rules",
+   "title": "Read the Rules",
+   "description": "Answer on the claims rules.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "l-rules-q1",
+      "l-rules-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 8
+   },
+   "epicId": "small-print"
+  },
+  {
+   "id": "l-courier-tue",
+   "title": "The Ring",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "clinic-cabinet",
+    "recipientKey": "yarrow",
+    "itemLabel": "Ring box"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "claims-review-quiz",
+   "title": "Claims Review: Notes",
+   "description": "Claims Review: what was said.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "claims-review-quiz-q1",
+      "claims-review-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "l-cold",
+   "title": "Check the Cold Store",
+   "description": "Fetch the dress bag from the cold store.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "cold-rack",
+    "recipientKey": "bo",
+    "itemLabel": "Frosty dress bag"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "l-match",
+   "title": "Match the Manifest",
+   "description": "Three bags, two flights. Make it match.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "l-reroute",
+   "title": "Reroute the Flight",
+   "description": "Move Zip's afternoon to make room for a dress.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "l-press",
+   "title": "Press the Dress",
+   "description": "Press the Dress.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "l-flowers",
+   "title": "Flowers",
+   "description": "Flowers.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "arrivals-locker",
+    "recipientKey": "lumi",
+    "itemLabel": "Bunch of flowers"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "l-log-them",
+   "title": "Log Them",
+   "description": "Log Them.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "lost-found"
+  },
+  {
+   "id": "l-chair",
+   "title": "Fetch a Chair",
+   "description": "Mrs. Yarrow wants a chair without arms, for the cello.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "kiosk-shelf",
+    "recipientKey": "yarrow",
+    "itemLabel": "Folding chair"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "cello"
+  },
+  {
+   "id": "l-add",
+   "title": "Add Them",
+   "description": "Add Them.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "paper-trail"
+  },
+  {
+   "id": "l-lock-gates",
+   "title": "Lock the Gates",
+   "description": "The night gate keys are in the tower cabinet.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "tower-cabinet",
+    "recipientKey": "vesper",
+    "itemLabel": "Gate keys"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "night-belt"
+  },
+  {
+   "id": "l-check-tag",
+   "title": "Check the Tag",
+   "description": "Check the Tag.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "hat-box"
+  },
+  {
+   "id": "l-rescue-cake",
+   "title": "Rescue the Cake",
+   "description": "Rescue the Cake.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "gatec-case",
+    "recipientKey": "lumi",
+    "itemLabel": "Wedding cake"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "cold-chain"
+  },
+  {
+   "id": "l-courier-wed",
+   "title": "Sheet Music",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "mast-box",
+    "recipientKey": "yarrow",
+    "itemLabel": "Sheet music"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "wedding-call-quiz",
+   "title": "Wedding Call: Notes",
+   "description": "Wedding Call: what was said.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "wedding-call-quiz-q1",
+      "wedding-call-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "l-beeps",
+   "title": "Follow the Beeps",
+   "description": "Follow the Beeps.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "l-charge",
+   "title": "Charge It",
+   "description": "Find the right lead for a very small socket.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "l-carry",
+   "title": "Carry It Up",
+   "description": "Carry It Up.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lost-shelf",
+    "recipientKey": "zip",
+    "itemLabel": "Very small robot"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "l-explain",
+   "title": "Explain It to the Tower",
+   "description": "Explain It to the Tower.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "ora"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "l-gift",
+   "title": "Gift Wrap",
+   "description": "Gift Wrap.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "l-fit",
+   "title": "Fit It",
+   "description": "Fit It.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "robot-friend"
+  },
+  {
+   "id": "l-listen",
+   "title": "Listen",
+   "description": "Sit and listen to Mrs. Yarrow's story about the cello.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "yarrow"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "cello"
+  },
+  {
+   "id": "l-return-it",
+   "title": "Return It",
+   "description": "Return It.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "bo"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "favors-again"
+  },
+  {
+   "id": "l-alarms",
+   "title": "Test Alarms",
+   "description": "Test the night belt's alarms.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "night-belt"
+  },
+  {
+   "id": "l-forms",
+   "title": "Sort the Forms",
+   "description": "Sort the Forms.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "small-print"
+  },
+  {
+   "id": "l-time-it",
+   "title": "Time It",
+   "description": "Time It.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "cold-chain"
+  },
+  {
+   "id": "l-courier-thu",
+   "title": "The Insurer's Form",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "deck-locker",
+    "recipientKey": "tally",
+    "itemLabel": "Signed claim form"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "liability-quiz",
+   "title": "Liability: Notes",
+   "description": "Liability: what was said.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "liability-quiz-q1",
+      "liability-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "l-cello-out",
+   "title": "Cello to Pier One",
+   "description": "Cello to Pier One.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "parts-rack",
+    "recipientKey": "zip",
+    "itemLabel": "Cello in its case"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "l-dress-out",
+   "title": "Dress to Gate C",
+   "description": "Dress to Gate C.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "cold-rack",
+    "recipientKey": "vesper",
+    "itemLabel": "Pressed dress"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "l-robot-out",
+   "title": "Robot to Its Child",
+   "description": "Robot to Its Child.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "tower-cabinet",
+    "recipientKey": "lumi",
+    "itemLabel": "Very small robot"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "l-close",
+   "title": "Close the Claims",
+   "description": "Close the Claims.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "l-wave",
+   "title": "Wave Them Off",
+   "description": "Wave the last flight off with Zip.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "zip"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "l-return-one",
+   "title": "Return One",
+   "description": "Help Bo hand one umbrella back, in person.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "bo"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "lost-found"
+  },
+  {
+   "id": "l-teach",
+   "title": "Teach It Hello",
+   "description": "Teach It Hello.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "robot-friend"
+  },
+  {
+   "id": "l-tune",
+   "title": "Remember the Tune",
+   "description": "Remember the Tune.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "cello"
+  },
+  {
+   "id": "l-file",
+   "title": "File",
+   "description": "File.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "paper-trail"
+  },
+  {
+   "id": "l-pay",
+   "title": "Pay Up",
+   "description": "Sable's favors are paid in coffee.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "coffee-run",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "favors-again"
+  },
+  {
+   "id": "l-report-belt",
+   "title": "Report",
+   "description": "Tell Vesper the night belt's status.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "vesper"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "night-belt"
+  },
+  {
+   "id": "l-deliver-hat",
+   "title": "Deliver It",
+   "description": "Deliver It.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "gateb-cart",
+    "recipientKey": "yarrow",
+    "itemLabel": "Wedding hat"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "hat-box"
+  },
+  {
+   "id": "l-stamp-one",
+   "title": "Stamp One",
+   "description": "Stamp One.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "tally"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "small-print"
+  },
+  {
+   "id": "l-serve",
+   "title": "Serve",
+   "description": "Serve the lounge for the farewell.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "coffee-run",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "cold-chain"
+  },
+  {
+   "id": "l-courier-fri",
+   "title": "The Recital Ticket",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "gatehall-bin",
+    "recipientKey": "gearhart",
+    "itemLabel": "Recital ticket"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "debrief-quiz",
+   "title": "Debrief: Notes",
+   "description": "Debrief: what was said.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "debrief-quiz-q1",
+      "debrief-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "m-orders",
+   "title": "Sealed Orders",
+   "description": "Sealed Orders.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "m-brief",
+   "title": "Brief Vesper",
+   "description": "Brief Vesper on the delivery without saying the word.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "vesper"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "m-route",
+   "title": "Quiet Route",
+   "description": "Quiet Route.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "m-sweep",
+   "title": "Sweep Gate C",
+   "description": "Sweep Gate C.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "gatec-case",
+    "recipientKey": "vesper",
+    "itemLabel": "Left-behind camera"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "m-gossip",
+   "title": "Lounge Gossip",
+   "description": "Hear what the lounge is guessing.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "lumi"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "m-hat",
+   "title": "Borrow a Hat",
+   "description": "Mrs. Yarrow wants a particular hat for a particular someone.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lost-shelf",
+    "recipientKey": "yarrow",
+    "itemLabel": "Wide hat"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "disguise"
+  },
+  {
+   "id": "m-beds",
+   "title": "Make Beds",
+   "description": "Make Beds.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "clinic-cabinet",
+    "recipientKey": "lumi",
+    "itemLabel": "Folded blankets"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "crew-rest"
+  },
+  {
+   "id": "m-unroll",
+   "title": "Unroll It",
+   "description": "The red carpet is in the cold store. Don't ask why.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "cold-rack",
+    "recipientKey": "bo",
+    "itemLabel": "Rolled carpet"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "red-carpet"
+  },
+  {
+   "id": "m-courier-mon",
+   "title": "The Sealed Letter",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "tower-cabinet",
+    "recipientKey": "sable",
+    "itemLabel": "Sealed letter"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "sealed-brief-quiz",
+   "title": "Sealed Briefing: Notes",
+   "description": "Sealed Briefing: what was said.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "sealed-brief-quiz-q1",
+      "sealed-brief-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "m-decoy-passes",
+   "title": "Print Decoy Passes",
+   "description": "Print Decoy Passes.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "copier-jam",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "m-swap-boards",
+   "title": "Swap the Boards",
+   "description": "Change the board to Gate A without changing anything else.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "m-fuel",
+   "title": "Fuel the Decoy",
+   "description": "Hook the decoy taxi to the charger.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "m-carry",
+   "title": "Carry the Passes",
+   "description": "Carry the Passes.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "tower-cabinet",
+    "recipientKey": "vesper",
+    "itemLabel": "Decoy passes"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "m-price",
+   "title": "Sable's Price",
+   "description": "Sable knows what the reporters would pay.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "sable"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "m-notes",
+   "title": "Read Their Notes",
+   "description": "Read Their Notes.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "the-press"
+  },
+  {
+   "id": "m-names",
+   "title": "Check Names",
+   "description": "Match every face in the lounge to a ticket.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "manifest-zero"
+  },
+  {
+   "id": "m-tour",
+   "title": "Plan the Tour",
+   "description": "Plan the school visit so it is nowhere near Friday.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "school-visit"
+  },
+  {
+   "id": "m-courier-tue",
+   "title": "Sister City Gift",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "tower-cabinet",
+    "recipientKey": "yarrow",
+    "itemLabel": "Gift box"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "protocol-quiz",
+   "title": "Protocol: Notes",
+   "description": "Protocol: what was said.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "protocol-quiz-q1",
+      "protocol-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "m-move-lounge",
+   "title": "Move the Lounge",
+   "description": "Screens go up between the reporters and the window.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lounge-cabinet",
+    "recipientKey": "lumi",
+    "itemLabel": "Folding screens"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "m-who-saw",
+   "title": "Recall Who Saw",
+   "description": "Recall Who Saw.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "meeting-memory",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "m-retime",
+   "title": "Re-time the Flight",
+   "description": "Move the delivery earlier without moving anything else.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "m-proof",
+   "title": "Proof the Statement",
+   "description": "Proof the Statement.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "m-press-snacks",
+   "title": "Snacks",
+   "description": "Snacks.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "coffee-run",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "m-story",
+   "title": "Lend a Story",
+   "description": "Mrs. Yarrow will say she is meeting her grandson. Help rehearse.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "yarrow"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "disguise"
+  },
+  {
+   "id": "m-lamp",
+   "title": "Replace a Lamp",
+   "description": "Pad four's lamp is out and visible from the lounge.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "parts-rack",
+    "recipientKey": "gearhart",
+    "itemLabel": "Pad lamp"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "pad-four"
+  },
+  {
+   "id": "m-meals",
+   "title": "Order Meals",
+   "description": "Order Meals.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "coffee-run",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "crew-rest"
+  },
+  {
+   "id": "m-gloves",
+   "title": "Fetch Gloves",
+   "description": "Fetch Gloves.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "lost-shelf",
+    "recipientKey": "zip",
+    "itemLabel": "Flying gloves"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "drivers-seat"
+  },
+  {
+   "id": "m-posts",
+   "title": "Line the Posts",
+   "description": "Line up the rope posts so the carpet has nowhere to wander.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "red-carpet"
+  },
+  {
+   "id": "m-errand",
+   "title": "Run an Errand",
+   "description": "Sable's envelope is in the arrivals lockers.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "arrivals-locker",
+    "recipientKey": "sable",
+    "itemLabel": "Unmarked envelope"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "owed"
+  },
+  {
+   "id": "m-courier-wed",
+   "title": "Press Embargo",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "deck-locker",
+    "recipientKey": "tally",
+    "itemLabel": "Embargo form"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "press-line-quiz",
+   "title": "Press Line: Notes",
+   "description": "Press Line: what was said.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "press-line-quiz-q1",
+      "press-line-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "m-find-leak",
+   "title": "Find the Leak",
+   "description": "Count the bag tags printed against the bags.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "m-bag",
+   "title": "Intercept the Bag",
+   "description": "Get the crested bag off the belt before anyone reads it.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "belt-cart",
+    "recipientKey": "bo",
+    "itemLabel": "Crested bag"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "m-announcer",
+   "title": "Reset the Announcer",
+   "description": "Reset the Announcer.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "m-change-pad",
+   "title": "Change the Pad",
+   "description": "Change the Pad.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "gearhart"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "m-polish",
+   "title": "Polish",
+   "description": "Polish.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "m-seat",
+   "title": "Seat Them",
+   "description": "Seat Them.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "the-press"
+  },
+  {
+   "id": "m-wire",
+   "title": "Wire It",
+   "description": "Wire pad four's sensor back up.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "pad-four"
+  },
+  {
+   "id": "m-totals",
+   "title": "Total Seats",
+   "description": "Total Seats.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "manifest-zero"
+  },
+  {
+   "id": "m-checklist",
+   "title": "Check the List",
+   "description": "Check the List.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "inbox-sort",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "drivers-seat"
+  },
+  {
+   "id": "m-badges",
+   "title": "Count Badges",
+   "description": "Count the school badges for Friday.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spreadsheet-sum",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "school-visit"
+  },
+  {
+   "id": "m-keep-quiet",
+   "title": "Keep Quiet",
+   "description": "Sable wants your word you'll keep quiet.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "sable"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "owed"
+  },
+  {
+   "id": "m-courier-thu",
+   "title": "Route Permit",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "mast-box",
+    "recipientKey": "gearhart",
+    "itemLabel": "Route permit"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "change-plan-quiz",
+   "title": "Change of Plan: Notes",
+   "description": "Change of Plan: what was said.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "change-plan-quiz-q1",
+      "change-plan-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "m-walk",
+   "title": "Walk the Mayor",
+   "description": "Walk the Mayor.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "arrivals-locker",
+    "recipientKey": "vesper",
+    "itemLabel": "The mayor's coat"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   }
+  },
+  {
+   "id": "m-load",
+   "title": "Load the Hold",
+   "description": "Load the mayor's luggage, all nine pieces.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "calendar-tetris",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "m-power",
+   "title": "Power the Pad",
+   "description": "Power pad two, silently.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "cable-connect",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "m-announce",
+   "title": "The Announcement",
+   "description": "The Announcement.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "spot-the-typo",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   }
+  },
+  {
+   "id": "m-cheers",
+   "title": "Cheers",
+   "description": "Cheers.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "bo"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   }
+  },
+  {
+   "id": "m-family",
+   "title": "Walk as Family",
+   "description": "Walk as Family.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "gatehall-bin",
+    "recipientKey": "yarrow",
+    "itemLabel": "Picnic basket"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 6
+   },
+   "epicId": "disguise"
+  },
+  {
+   "id": "m-feed",
+   "title": "Feed Them",
+   "description": "Feed Them.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "coffee-run",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "the-press"
+  },
+  {
+   "id": "m-sign-off",
+   "title": "Sign It Off",
+   "description": "Sign It Off.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "gearhart"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "pad-four"
+  },
+  {
+   "id": "m-wake",
+   "title": "Wake Them",
+   "description": "Wake the night crew gently.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "lumi"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "crew-rest"
+  },
+  {
+   "id": "m-seal",
+   "title": "Seal It",
+   "description": "Seal It.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "vesper"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "manifest-zero"
+  },
+  {
+   "id": "m-start-up",
+   "title": "Start Up",
+   "description": "Start Pickle on the first try.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "drivers-seat"
+  },
+  {
+   "id": "m-brush",
+   "title": "Brush It",
+   "description": "Brush It.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "minigame",
+    "gameType": "stapler-timing",
+    "selection": {
+     "mode": "draw",
+     "count": 1,
+     "difficulty": "extreme"
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 10
+   },
+   "epicId": "red-carpet"
+  },
+  {
+   "id": "m-wave-in",
+   "title": "Wave Them In",
+   "description": "Wave Them In.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "lumi"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "school-visit"
+  },
+  {
+   "id": "m-collect",
+   "title": "Collect",
+   "description": "Collect what Sable says you are owed.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "talk",
+    "personKey": "sable"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 4
+   },
+   "epicId": "owed"
+  },
+  {
+   "id": "m-courier-fri",
+   "title": "The Thank-You Card",
+   "description": "The courier leaves at five. Fetch it and get it there first.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "gatehall-bin",
+    "recipientKey": "gearhart",
+    "itemLabel": "Signed card"
+   },
+   "reward": {
+    "ep": 3,
+    "ppMin": 0,
+    "ppMax": 20
+   }
+  },
+  {
+   "id": "wheels-up-quiz",
+   "title": "Wheels Up: Notes",
+   "description": "Wheels Up: what was said.",
+   "difficulty": "extreme",
+   "activity": {
+    "type": "trivia",
+    "selection": {
+     "mode": "fixed",
+     "questionIds": [
+      "wheels-up-quiz-q1",
+      "wheels-up-quiz-q2"
+     ]
+    }
+   },
+   "reward": {
+    "ep": 4,
+    "ppMin": 0,
+    "ppMax": 12
+   }
+  },
+  {
+   "id": "favor-ora",
+   "title": "Chief Ora's Flight Strips",
+   "description": "The tower chief wants the day's strips in hand.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "kiosk-shelf",
+    "recipientKey": "ora",
+    "itemLabel": "Flight strips"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-zip",
+   "title": "Zip's Flight Goggles",
+   "description": "Zip will not take off without them.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "arrivals-locker",
+    "recipientKey": "zip",
+    "itemLabel": "Flight goggles"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-lumi",
+   "title": "Lumi's Lounge Cushions",
+   "description": "Guests are waiting. Bring Lumi the cushions.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "deck-locker",
+    "recipientKey": "lumi",
+    "itemLabel": "Cushion bundle"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-low-lumi",
+   "title": "Drop Off and Walk Away",
+   "description": "Leave the note with Lumi. No hello, no chat, nothing to overhear.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "deck-locker",
+    "recipientKey": "lumi",
+    "itemLabel": "Unsigned note"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-gearhart",
+   "title": "Gearhart's Torque Wrench",
+   "description": "The mechanic needs the good wrench.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "gatehall-bin",
+    "recipientKey": "gearhart",
+    "itemLabel": "Torque wrench"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-sable",
+   "title": "Sable's Parcel",
+   "description": "Sable wants a parcel moved. No questions.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "deck-locker",
+    "recipientKey": "sable",
+    "itemLabel": "Plain parcel"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-tally",
+   "title": "Tally's Stamped Forms",
+   "description": "Compliance is incomplete without them.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "deck-locker",
+    "recipientKey": "tally",
+    "itemLabel": "Stamped forms"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-bo",
+   "title": "Bo's Tag Printer Roll",
+   "description": "The belt is piling up with untagged bags.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "gatehall-bin",
+    "recipientKey": "bo",
+    "itemLabel": "Printer roll"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-low-bo",
+   "title": "Return Bo's Nickname Badge",
+   "description": "Hand back the badge Bo made you, and say you would rather not.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "gatehall-bin",
+    "recipientKey": "bo",
+    "itemLabel": "Nickname badge"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-yarrow",
+   "title": "Mrs. Yarrow's Reading Glasses",
+   "description": "She left them somewhere in the port. Again.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "deck-locker",
+    "recipientKey": "yarrow",
+    "itemLabel": "Reading glasses"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5
+   }
+  },
+  {
+   "id": "favor-vesper",
+   "title": "Vesper's Gate Stamp",
+   "description": "No stamp, no boarding. Fetch it for Vesper.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "arrivals-locker",
+    "recipientKey": "vesper",
+    "itemLabel": "Gate stamp"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  }
+ ]
+}

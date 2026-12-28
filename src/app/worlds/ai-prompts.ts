@@ -36,7 +36,10 @@ export const RULES: Readonly<Partial<Record<string, readonly string[]>>> = {
     // The levels are built into the game (SCR-760), so an AI spends nothing on them.
     'Write no minigame levels: a minigame task only names a "gameType" and a "difficulty".',
   ],
-  "9to5-schedule-bank": ["Meetings run only trivia or minigame tasks."],
+  "9to5-schedule-bank": [
+    "Meetings run only trivia or minigame tasks.",
+    '"briefing": per step id, why, from the sender.',
+  ],
   "9to5-trivia-bank": ["Each question has one clearly right answer."],
   "9to5-setup": [
     "NPCs stand inside their space; a walk can go to other floors linked by stairs or an elevator. An NPC a task sends the player to does not walk.",
@@ -63,7 +66,7 @@ export const RULES: Readonly<Partial<Record<string, readonly string[]>>> = {
     "A locked door starts closed. Never put the only way to open a lock behind that same lock.",
   ],
   "9to5-scenarios": [
-    "Each start room has a computer a run can start at, placed by the Furnishings element of the Manifest.",
+    "Each start room has a starting point, placed by the Furnishings element of the Manifest.",
   ],
 };
 

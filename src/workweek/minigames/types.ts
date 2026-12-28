@@ -21,7 +21,7 @@ export type Cell = readonly [number, number];
 
 interface Level {
   readonly id: string;
-  readonly difficulty: "easy" | "medium" | "hard";
+  readonly difficulty: "easy" | "medium" | "hard" | "extreme";
   /** Time limit (SCR-760); a level without one is untimed unless its game always has a clock. */
   readonly seconds?: number | undefined;
 }

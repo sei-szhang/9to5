@@ -247,7 +247,7 @@ function checkWorld(
     problems.push({
       file: files.setup.files.furnishingLayout,
       id: undefined,
-      message: "No start computer has a standable approach.",
+      message: "No starting point has a standable approach.",
     });
   const npcs = npcs0.map((c) => checked.get(c.placement.floorId)?.npcs.get(c.placement.id) ?? c);
   return {
@@ -316,7 +316,7 @@ function checkFloor(
     (f) => isStartCandidate(f) && f.approach !== undefined && nav().canStand(f.approach),
   );
   const targets = reachTargets(spec, files, furnishings, npcs).filter((t) => t.floorId === floorId);
-  const origins = starts.map((s) => ({ at: s.approach, from: `the start computer "${s.id}"` }));
+  const origins = starts.map((s) => ({ at: s.approach, from: `the starting point "${s.id}"` }));
   // Without a computer anywhere, everything is reached from where the run starts.
   if (!placed.some(isStartCandidate))
     origins.push({ at: entryPoint(spec, floorId), from: "the start point" });

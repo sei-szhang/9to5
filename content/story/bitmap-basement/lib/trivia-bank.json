@@ -1,0 +1,826 @@
+{
+ "format": "9to5-trivia-bank",
+ "version": 1,
+ "simplename": "Trivia",
+ "id": "bitmap-basement-trivia-bank",
+ "categories": [
+  {
+   "id": "bitmap-basement",
+   "label": "Bitmap Basement",
+   "subcategories": [
+    {
+     "id": "week",
+     "label": "This week"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "g-form-rules-q1",
+   "categoryId": "bitmap-basement",
+   "subcategoryId": "week",
+   "difficulty": "easy",
+   "question": "What is the factory's form called?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The blue book"
+    },
+    {
+     "id": "b",
+     "text": "Order slip"
+    },
+    {
+     "id": "c",
+     "text": "Form 9-K"
+    },
+    {
+     "id": "d",
+     "text": "Form 1-A"
+    },
+    {
+     "id": "e",
+     "text": "Form 7-B"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "The Factory's mail says Form 7-B."
+  },
+  {
+   "id": "g-form-rules-q2",
+   "categoryId": "bitmap-basement",
+   "subcategoryId": "week",
+   "difficulty": "easy",
+   "question": "What ink must it be signed in?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Red"
+    },
+    {
+     "id": "b",
+     "text": "Black"
+    },
+    {
+     "id": "c",
+     "text": "Green"
+    },
+    {
+     "id": "d",
+     "text": "Blue"
+    },
+    {
+     "id": "e",
+     "text": "Pencil"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Signed in blue ink."
+  },
+  {
+   "id": "triage-quiz-q1",
+   "categoryId": "bitmap-basement",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "How many of the sixty reports are the same loop?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Nineteen"
+    },
+    {
+     "id": "b",
+     "text": "Sixty"
+    },
+    {
+     "id": "c",
+     "text": "Forty one"
+    },
+    {
+     "id": "d",
+     "text": "Twelve"
+    },
+    {
+     "id": "e",
+     "text": "Eight"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Parity said forty one."
+  },
+  {
+   "id": "triage-quiz-q2",
+   "categoryId": "bitmap-basement",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What rule did Parity set?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "No fix without a retest"
+    },
+    {
+     "id": "b",
+     "text": "One fix a day"
+    },
+    {
+     "id": "c",
+     "text": "No bugs after five"
+    },
+    {
+     "id": "d",
+     "text": "Ask Vic first"
+    },
+    {
+     "id": "e",
+     "text": "Music is never a bug"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "No fix without a retest."
+  },
+  {
+   "id": "cut-list-quiz-q1",
+   "categoryId": "bitmap-basement",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "How much does the cartridge hold?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Four kilobytes"
+    },
+    {
+     "id": "b",
+     "text": "Ten megabytes"
+    },
+    {
+     "id": "c",
+     "text": "Sixty five kilobytes"
+    },
+    {
+     "id": "d",
+     "text": "Sixty four kilobytes"
+    },
+    {
+     "id": "e",
+     "text": "Thirty two kilobytes"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Vic said sixty four, and they have sixty five."
+  },
+  {
+   "id": "cut-list-quiz-q2",
+   "categoryId": "bitmap-basement",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What causes the loop, by Hex?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A slow chip"
+    },
+    {
+     "id": "b",
+     "text": "The title animation"
+    },
+    {
+     "id": "c",
+     "text": "A loose cable"
+    },
+    {
+     "id": "d",
+     "text": "The dragon sprite is too big"
+    },
+    {
+     "id": "e",
+     "text": "The music counter writes on the level flag"
+    }
+   ],
+   "correctChoiceId": "e",
+   "explanation": "The counter overwrites the flag."
+  },
+  {
+   "id": "go-gold-quiz-q1",
+   "categoryId": "bitmap-basement",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "How many cartridges is the factory pressing?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Sixty"
+    },
+    {
+     "id": "b",
+     "text": "Ten thousand"
+    },
+    {
+     "id": "c",
+     "text": "Nine"
+    },
+    {
+     "id": "d",
+     "text": "A hundred thousand"
+    },
+    {
+     "id": "e",
+     "text": "One thousand"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Vic said ten thousand."
+  },
+  {
+   "id": "go-gold-quiz-q2",
+   "categoryId": "bitmap-basement",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "When does Vic want to send it?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "On Friday"
+    },
+    {
+     "id": "b",
+     "text": "At one"
+    },
+    {
+     "id": "c",
+     "text": "At five"
+    },
+    {
+     "id": "d",
+     "text": "At four"
+    },
+    {
+     "id": "e",
+     "text": "At noon"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "The factory closes at five, so four."
+  },
+  {
+   "id": "b-rules-q1",
+   "categoryId": "bitmap-basement",
+   "subcategoryId": "week",
+   "difficulty": "easy",
+   "question": "What will the factory refuse to press?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A game with a dragon"
+    },
+    {
+     "id": "b",
+     "text": "A booklet"
+    },
+    {
+     "id": "c",
+     "text": "A label wider than the mark"
+    },
+    {
+     "id": "d",
+     "text": "A grey cartridge"
+    },
+    {
+     "id": "e",
+     "text": "A short tune"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "The Factory's mail: no label wider than the mark."
+  },
+  {
+   "id": "b-rules-q2",
+   "categoryId": "bitmap-basement",
+   "subcategoryId": "week",
+   "difficulty": "easy",
+   "question": "By when must the files reach the factory?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Friday at noon"
+    },
+    {
+     "id": "b",
+     "text": "Wednesday at five"
+    },
+    {
+     "id": "c",
+     "text": "Monday at nine"
+    },
+    {
+     "id": "d",
+     "text": "Thursday at five"
+    },
+    {
+     "id": "e",
+     "text": "Any time"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "Thursday at five."
+  },
+  {
+   "id": "budget-fight-quiz-q1",
+   "categoryId": "bitmap-basement",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What does Hex want the space for?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Moving grass"
+    },
+    {
+     "id": "b",
+     "text": "Saving progress"
+    },
+    {
+     "id": "c",
+     "text": "A fourth tune"
+    },
+    {
+     "id": "d",
+     "text": "A title screen"
+    },
+    {
+     "id": "e",
+     "text": "A second player"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Hex wants a save."
+  },
+  {
+   "id": "budget-fight-quiz-q2",
+   "categoryId": "bitmap-basement",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Which level is Nova's fourth tune for?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "The secret level"
+    },
+    {
+     "id": "b",
+     "text": "The title"
+    },
+    {
+     "id": "c",
+     "text": "The ice level"
+    },
+    {
+     "id": "d",
+     "text": "The first level"
+    },
+    {
+     "id": "e",
+     "text": "The last level"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "The ice level."
+  },
+  {
+   "id": "demo-quiz-q1",
+   "categoryId": "bitmap-basement",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "Which cabinet did people come back to after lunch?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "None of them"
+    },
+    {
+     "id": "b",
+     "text": "The red one"
+    },
+    {
+     "id": "c",
+     "text": "The one that saves"
+    },
+    {
+     "id": "d",
+     "text": "The grass one"
+    },
+    {
+     "id": "e",
+     "text": "The tune one"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Hex said cabinet three, the save."
+  },
+  {
+   "id": "demo-quiz-q2",
+   "categoryId": "bitmap-basement",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "How many builds were shown?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Three"
+    },
+    {
+     "id": "b",
+     "text": "One"
+    },
+    {
+     "id": "c",
+     "text": "Four"
+    },
+    {
+     "id": "d",
+     "text": "Two"
+    },
+    {
+     "id": "e",
+     "text": "Eight"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Three builds on three cabinets."
+  },
+  {
+   "id": "ruling-quiz-q1",
+   "categoryId": "bitmap-basement",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "How many bytes can Hex now save in?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "64"
+    },
+    {
+     "id": "b",
+     "text": "4096"
+    },
+    {
+     "id": "c",
+     "text": "900"
+    },
+    {
+     "id": "d",
+     "text": "512"
+    },
+    {
+     "id": "e",
+     "text": "2048"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Hex said 900."
+  },
+  {
+   "id": "ruling-quiz-q2",
+   "categoryId": "bitmap-basement",
+   "subcategoryId": "week",
+   "difficulty": "medium",
+   "question": "What can Lumen live with?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "One grass frame"
+    },
+    {
+     "id": "b",
+     "text": "No dragon"
+    },
+    {
+     "id": "c",
+     "text": "No box"
+    },
+    {
+     "id": "d",
+     "text": "A short tune"
+    },
+    {
+     "id": "e",
+     "text": "Black and white"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "One grass frame."
+  },
+  {
+   "id": "c-vault-log-q1",
+   "categoryId": "bitmap-basement",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "In what year was the oldest entry in the vault log written?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "1986"
+    },
+    {
+     "id": "b",
+     "text": "1987"
+    },
+    {
+     "id": "c",
+     "text": "1984"
+    },
+    {
+     "id": "d",
+     "text": "1980"
+    },
+    {
+     "id": "e",
+     "text": "1979"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "The log's first line is 1984."
+  },
+  {
+   "id": "c-vault-log-q2",
+   "categoryId": "bitmap-basement",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Which block does the log say to leave alone?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Block 1"
+    },
+    {
+     "id": "b",
+     "text": "Block 40"
+    },
+    {
+     "id": "c",
+     "text": "Block 64"
+    },
+    {
+     "id": "d",
+     "text": "Block 27"
+    },
+    {
+     "id": "e",
+     "text": "Block 26"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "The log says block 27: do not."
+  },
+  {
+   "id": "c-terms-q1",
+   "categoryId": "bitmap-basement",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "How many days after pressing may we ask for a recall?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Fourteen"
+    },
+    {
+     "id": "b",
+     "text": "None"
+    },
+    {
+     "id": "c",
+     "text": "Thirty"
+    },
+    {
+     "id": "d",
+     "text": "Seven"
+    },
+    {
+     "id": "e",
+     "text": "Five"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "The terms say seven days."
+  },
+  {
+   "id": "c-terms-q2",
+   "categoryId": "bitmap-basement",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What must a recall request carry?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "A black signature"
+    },
+    {
+     "id": "b",
+     "text": "The checksum from Form 7-B"
+    },
+    {
+     "id": "c",
+     "text": "A spare cartridge"
+    },
+    {
+     "id": "d",
+     "text": "Vic's photograph"
+    },
+    {
+     "id": "e",
+     "text": "The booklet"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "The checksum from the form."
+  },
+  {
+   "id": "theory-quiz-q1",
+   "categoryId": "bitmap-basement",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "In what order must the fixes go, by Hex?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Bus, palette, table"
+    },
+    {
+     "id": "b",
+     "text": "Bus, table, palette"
+    },
+    {
+     "id": "c",
+     "text": "Palette, bus, table"
+    },
+    {
+     "id": "d",
+     "text": "Any order"
+    },
+    {
+     "id": "e",
+     "text": "Table, palette, bus"
+    }
+   ],
+   "correctChoiceId": "a",
+   "explanation": "Bus, palette, table."
+  },
+  {
+   "id": "theory-quiz-q2",
+   "categoryId": "bitmap-basement",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "Why does the freeze need all three fixes?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "They share a cable"
+    },
+    {
+     "id": "b",
+     "text": "The chip overheats"
+    },
+    {
+     "id": "c",
+     "text": "The music gets louder"
+    },
+    {
+     "id": "d",
+     "text": "Their free bytes join and give old code room"
+    },
+    {
+     "id": "e",
+     "text": "The palette is too large"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "The free bytes join into room for block 27."
+  },
+  {
+   "id": "risk-review-quiz-q1",
+   "categoryId": "bitmap-basement",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What does block 27 do before it freezes?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Erases the save"
+    },
+    {
+     "id": "b",
+     "text": "Draws a waving figure"
+    },
+    {
+     "id": "c",
+     "text": "Turns the screen blue"
+    },
+    {
+     "id": "d",
+     "text": "Plays a fourth tune"
+    },
+    {
+     "id": "e",
+     "text": "Shows the high scores"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "A little figure that waves."
+  },
+  {
+   "id": "risk-review-quiz-q2",
+   "categoryId": "bitmap-basement",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "For whom did Vic write it?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Tape"
+    },
+    {
+     "id": "b",
+     "text": "The factory"
+    },
+    {
+     "id": "c",
+     "text": "A magazine"
+    },
+    {
+     "id": "d",
+     "text": "Vic's sister"
+    },
+    {
+     "id": "e",
+     "text": "Nova"
+    }
+   ],
+   "correctChoiceId": "d",
+   "explanation": "For Vic's sister."
+  },
+  {
+   "id": "ship-or-scrap-quiz-q1",
+   "categoryId": "bitmap-basement",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "How many times did Parity run it?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Twice"
+    },
+    {
+     "id": "b",
+     "text": "Ten thousand"
+    },
+    {
+     "id": "c",
+     "text": "Two hundred"
+    },
+    {
+     "id": "d",
+     "text": "Forty one"
+    },
+    {
+     "id": "e",
+     "text": "Fifty"
+    }
+   ],
+   "correctChoiceId": "c",
+   "explanation": "Two hundred."
+  },
+  {
+   "id": "ship-or-scrap-quiz-q2",
+   "categoryId": "bitmap-basement",
+   "subcategoryId": "week",
+   "difficulty": "extreme",
+   "question": "What makes the figure let go?",
+   "choices": [
+    {
+     "id": "a",
+     "text": "Waiting a minute"
+    },
+    {
+     "id": "b",
+     "text": "Any button"
+    },
+    {
+     "id": "c",
+     "text": "The fourth voice"
+    },
+    {
+     "id": "d",
+     "text": "A secret code"
+    },
+    {
+     "id": "e",
+     "text": "The reset switch"
+    }
+   ],
+   "correctChoiceId": "b",
+   "explanation": "Any button."
+  }
+ ]
+}

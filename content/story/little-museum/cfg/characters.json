@@ -1,0 +1,208 @@
+{
+ "format": "9to5-characters",
+ "version": 2,
+ "simplename": "Characters",
+ "id": "little-museum-characters",
+ "characters": [
+  {
+   "id": "alex",
+   "firstName": "Alex",
+   "lastName": "Marlow",
+   "person": {
+    "height": "medium",
+    "size": "medium",
+    "skinColor": "#e8b98f",
+    "top": "long-shirt",
+    "clothingColor": "#2E8C86",
+    "bottom": "pants",
+    "bottomColor": "#3a3f4a",
+    "hair": true,
+    "hairColor": "#5B3A24",
+    "gender": "female",
+    "voice": "game-hello-energy-f"
+   },
+   "thoughts": {
+    "break": [
+     "Kettle first, then the crates.",
+     "A minute by the whale."
+    ]
+   }
+  },
+  {
+   "id": "sunny",
+   "firstName": "Sunny",
+   "lastName": "Adewale",
+   "person": {
+    "height": "short",
+    "size": "medium",
+    "skinColor": "#8d5524",
+    "top": "t-shirt",
+    "clothingColor": "#E6B93C",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": false,
+    "gender": "male",
+    "voice": "game-hello-cheery-m"
+   },
+   "adjust": {
+    "social": {
+     "vibe": 10,
+     "skill": -5
+    }
+   },
+   "thoughts": {
+    "break": [
+     "Back after a quick hello.",
+     "Five minutes, then more bones."
+    ]
+   }
+  },
+  {
+   "id": "ingrid",
+   "firstName": "Ingrid",
+   "lastName": "Sole",
+   "person": {
+    "height": "tall",
+    "size": "medium",
+    "skinColor": "#f1c9a5",
+    "top": "dress",
+    "clothingColor": "#2F3E64",
+    "bottom": "pants",
+    "bottomColor": "#2b2f36",
+    "hair": true,
+    "hairColor": "#9a9a9a",
+    "gender": "female",
+    "voice": "game-hello-surprise-f"
+   },
+   "adjust": {
+    "social": {
+     "skill": 10,
+     "power": -5
+    }
+   },
+   "thoughts": {
+    "break": [
+     "I will mark my place.",
+     "Rest the eyes, then look again."
+    ]
+   }
+  },
+  {
+   "id": "theo",
+   "firstName": "Theo",
+   "lastName": "Quill",
+   "person": {
+    "height": "medium",
+    "size": "small",
+    "skinColor": "#c68642",
+    "top": "suit",
+    "clothingColor": "#7A2F3E",
+    "bottom": "pants",
+    "bottomColor": "#1f2430",
+    "hair": true,
+    "hairColor": "#1d1512",
+    "gender": "male",
+    "voice": "game-hello-profound-m"
+   },
+   "adjust": {
+    "social": {
+     "rules": 10,
+     "vibe": -5
+    }
+   },
+   "thoughts": {
+    "break": [
+     "Noted, dated, resumed shortly.",
+     "A short and orderly pause."
+    ]
+   }
+  }
+ ],
+ "thoughts": {
+  "break": [
+   "The bones can wait a minute.",
+   "Back after a quiet minute."
+  ],
+  "reputation": {
+   "0": [
+    "Nobody will trust me with a crate, {first}."
+   ],
+   "25": [
+    "Dr. Amsel counted the spoons after me."
+   ],
+   "40": [
+    "New to the drawers. Learn the objects, {first}.",
+    "They're watching how I carry things."
+   ],
+   "60": [
+    "Bruno let me hold the glue pot.",
+    "Someone asked my opinion on a label."
+   ],
+   "75": [
+    "Even the whale seems to approve."
+   ],
+   "100": [
+    "This place would not open without me."
+   ]
+  },
+  "skill": {
+   "10": [
+    "I can tell a rib from a tail now.",
+    "That label makes sense."
+   ],
+   "25": [
+    "Bruno let me try the fine brush."
+   ],
+   "50": [
+    "I dated a fragment and Amsel agreed."
+   ],
+   "-50": [
+    "Which end of this bone is up?"
+   ]
+  },
+  "vibe": {
+   "10": [
+    "Dov saved me a stool.",
+    "Gilly waved from the sea room."
+   ],
+   "25": [
+    "Celeste introduced me to a donor."
+   ],
+   "50": [
+    "Everyone has a story for me."
+   ],
+   "-50": [
+    "The cafe goes quiet when I walk in."
+   ]
+  },
+  "power": {
+   "10": [
+    "I said where the crate goes. It went."
+   ],
+   "25": [
+    "Fitch asked what I think."
+   ],
+   "50": [
+    "I'm running the hall and nobody minds."
+   ],
+   "-50": [
+    "Nobody waits for my answer."
+   ]
+  },
+  "rules": {
+   "10": [
+    "Signed, dated, filed.",
+    "I rather like a ledger."
+   ],
+   "25": [
+    "Eira borrowed my pen."
+   ],
+   "50": [
+    "My paperwork could be exhibited."
+   ],
+   "-50": [
+    "I lost the loan form. All of them."
+   ]
+  }
+ }
+}

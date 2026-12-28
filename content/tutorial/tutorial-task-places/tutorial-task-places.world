@@ -1,0 +1,31 @@
+{
+  "format": "9to5-world",
+  "version": 3,
+  "simplename": "Package",
+  "name": "Tutorial: Tasks at a Place",
+  "description": "Some tasks are done at a certain object.",
+  "author": "9to5 project",
+  "source": "Written by hand for 9to5 (synthetic; reuses the Full World Test blueprint).",
+  "created": "2026-12-22",
+  "modified": "2026-12-27T06:00:00.000Z",
+  "days": 1,
+  "blueprint": "bp/blueprint.json",
+  "library": {
+    "furnishingBank": "lib/furnishing-bank.json",
+    "decorationBank": "lib/decoration-bank.json",
+    "peopleBank": "lib/people-bank.json",
+    "dialogueBank": "lib/dialogue-bank.json",
+    "triviaBank": "lib/trivia-bank.json",
+    "taskBank": "lib/task-bank.json",
+    "scheduleBank": "lib/schedule-bank.json",
+    "puzzleBanks": [
+      {
+        "gameType": "copier-jam",
+        "file": "lib/copier-jam-puzzles-bank.json"
+      }
+    ],
+    "questionBank": "lib/question-bank.json"
+  },
+  "scenarios": "cfg/scenarios.json",
+  "characters": "cfg/characters.json"
+}

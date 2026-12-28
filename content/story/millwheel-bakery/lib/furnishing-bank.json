@@ -1,0 +1,386 @@
+{
+ "format": "9to5-furnishing-bank",
+ "version": 2,
+ "simplename": "Objects",
+ "id": "millwheel-bakery-furnishing-bank",
+ "definitions": [
+  {
+   "id": "order-board",
+   "label": "Order board",
+   "kind": "workstation",
+   "sizeM": [
+    1.3,
+    0.65
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.875
+   ],
+   "assetPath": "assets/order-board.glb"
+  },
+  {
+   "id": "spiral",
+   "label": "Spiral stair",
+   "kind": "decor",
+   "sizeM": [
+    1.6,
+    1.6
+   ],
+   "solid": true,
+   "assetPath": "assets/spiral.glb"
+  },
+  {
+   "id": "oven",
+   "label": "Brick oven",
+   "kind": "furniture",
+   "sizeM": [
+    2,
+    1.4
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    1.25
+   ],
+   "assetPath": "assets/oven.glb"
+  },
+  {
+   "id": "peel",
+   "label": "Big Berta, the oven peel",
+   "kind": "furniture",
+   "sizeM": [
+    0.6,
+    0.4
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.75
+   ],
+   "assetPath": "assets/peel.glb"
+  },
+  {
+   "id": "chalkboard",
+   "label": "Chalkboard",
+   "kind": "furniture",
+   "sizeM": [
+    1.2,
+    0.3
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.7000000000000001
+   ],
+   "assetPath": "assets/chalkboard.glb"
+  },
+  {
+   "id": "order-spike",
+   "label": "Order spike",
+   "kind": "furniture",
+   "sizeM": [
+    1.1,
+    0.7
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.9
+   ],
+   "assetPath": "assets/order-spike.glb"
+  },
+  {
+   "id": "scales",
+   "label": "Old scales",
+   "kind": "furniture",
+   "sizeM": [
+    1.3,
+    0.7
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.9
+   ],
+   "assetPath": "assets/scales.glb"
+  },
+  {
+   "id": "millstone",
+   "label": "Millstones",
+   "kind": "furniture",
+   "sizeM": [
+    1.6,
+    1.6
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    1.35
+   ],
+   "assetPath": "assets/millstone.glb"
+  },
+  {
+   "id": "sacks",
+   "label": "Flour sacks",
+   "kind": "pickup",
+   "sizeM": [
+    1.5,
+    0.6
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.8500000000000001
+   ],
+   "assetPath": "assets/sacks.glb"
+  },
+  {
+   "id": "cart",
+   "label": "Delivery cart",
+   "kind": "pickup",
+   "sizeM": [
+    1.6,
+    0.9
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    1
+   ],
+   "assetPath": "assets/cart.glb"
+  },
+  {
+   "id": "goose",
+   "label": "The goose",
+   "kind": "decor",
+   "sizeM": [
+    0.4,
+    0.7
+   ],
+   "solid": false,
+   "assetPath": "assets/goose.glb"
+  },
+  {
+   "id": "crock-shelf",
+   "label": "Crock shelf",
+   "kind": "pickup",
+   "sizeM": [
+    1.5,
+    0.4
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.75
+   ],
+   "assetPath": "assets/crock-shelf.glb"
+  },
+  {
+   "id": "goods-shelf",
+   "label": "Shelf",
+   "kind": "pickup",
+   "sizeM": [
+    1.5,
+    0.4
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.75
+   ],
+   "assetPath": "assets/goods-shelf.glb"
+  },
+  {
+   "id": "proof-rack",
+   "label": "Proving rack",
+   "kind": "pickup",
+   "sizeM": [
+    1.5,
+    0.4
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.75
+   ],
+   "assetPath": "assets/proof-rack.glb"
+  },
+  {
+   "id": "mixing-table",
+   "label": "Mixing table",
+   "kind": "furniture",
+   "sizeM": [
+    2.2,
+    1
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    1.05
+   ],
+   "assetPath": "assets/mixing-table.glb"
+  },
+  {
+   "id": "cake-stand",
+   "label": "Cake stand",
+   "kind": "pickup",
+   "sizeM": [
+    1,
+    1
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    1.05
+   ],
+   "assetPath": "assets/cake-stand.glb"
+  },
+  {
+   "id": "counter",
+   "label": "Shop counter",
+   "kind": "furniture",
+   "sizeM": [
+    2.3,
+    0.8
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.9500000000000001
+   ],
+   "assetPath": "assets/counter.glb"
+  },
+  {
+   "id": "bookcase",
+   "label": "Recipe shelf",
+   "kind": "pickup",
+   "sizeM": [
+    1.2,
+    0.38
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.74
+   ],
+   "modelKey": "base-bookcase",
+   "tint": "#d99a4e"
+  },
+  {
+   "id": "cabinet",
+   "label": "Cupboard",
+   "kind": "pickup",
+   "sizeM": [
+    1.46,
+    0.62
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.8600000000000001
+   ],
+   "modelKey": "base-wall-cabinet",
+   "tint": "#d99a4e"
+  },
+  {
+   "id": "crates",
+   "label": "Crates",
+   "kind": "pickup",
+   "sizeM": [
+    0.85,
+    0.85
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.9750000000000001
+   ],
+   "modelKey": "base-crates",
+   "tint": "#d99a4e"
+  },
+  {
+   "id": "desk",
+   "label": "Table",
+   "kind": "furniture",
+   "sizeM": [
+    1.5,
+    0.8
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.9500000000000001
+   ],
+   "modelKey": "base-desk",
+   "tint": "#d99a4e"
+  },
+  {
+   "id": "workbench",
+   "label": "Workbench",
+   "kind": "furniture",
+   "sizeM": [
+    2.2,
+    0.9
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    1
+   ],
+   "modelKey": "base-workbench",
+   "tint": "#d99a4e"
+  },
+  {
+   "id": "chair",
+   "label": "Chair",
+   "kind": "seat",
+   "sizeM": [
+    0.54,
+    0.54
+   ],
+   "solid": false,
+   "modelKey": "base-chair",
+   "tint": "#d99a4e"
+  },
+  {
+   "id": "bench",
+   "label": "Bench",
+   "kind": "furniture",
+   "sizeM": [
+    1.6,
+    0.55
+   ],
+   "solid": true,
+   "interactionOffsetM": [
+    0,
+    0.8250000000000001
+   ],
+   "modelKey": "base-bench",
+   "tint": "#d99a4e"
+  },
+  {
+   "id": "planter",
+   "label": "Planter",
+   "kind": "decor",
+   "sizeM": [
+    1.2,
+    0.45
+   ],
+   "solid": true,
+   "modelKey": "base-planter",
+   "tint": "#d99a4e"
+  },
+  {
+   "id": "plant",
+   "label": "Plant",
+   "kind": "decor",
+   "sizeM": [
+    0.45,
+    0.45
+   ],
+   "solid": true,
+   "modelKey": "plant"
+  }
+ ]
+}

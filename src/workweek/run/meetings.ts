@@ -10,6 +10,7 @@ import {
   type MeetingView,
   type Offer,
   type PromptResult,
+  type PromptRoll,
 } from "./types";
 
 /** Meetings and the calendar. */
@@ -69,6 +70,7 @@ export abstract class RunMeetings extends RunTasks {
     const over = state.attendance === "attended" || state.attendance === "abandoned";
     return {
       meeting: m,
+      paysEp: this.earnsEp,
       status: meetingStatus(m, this.now, this.joinMinutes),
       state,
       room: this.roomLabels.get(`${m.floorId}/${m.spaceId}`),
@@ -128,7 +130,7 @@ export abstract class RunMeetings extends RunTasks {
   respondToInvitation(id: string, accept: boolean): boolean {
     const m = this.meeting(id);
     if (!m || !this.invited(m)) return false;
-    const from = this.inbox.find((x) => x.meetingId === id)?.sender ?? "Calendar";
+    const from = this.inbox.find((x) => x.meetingId === id)?.sender ?? this.words.apps.calendar;
     return this.respond(id, accept, from);
   }
 
@@ -232,7 +234,7 @@ export abstract class RunMeetings extends RunTasks {
     const flow = st?.flow;
     if (!m || st?.attendance !== "joined" || !flow) return undefined;
     const total = m.taskIds.length + m.promptIds.length;
-    const base = { meeting: m, total, index: flow.step };
+    const base = { meeting: m, total, index: flow.step, briefing: this.briefingOf(m, st) };
     const taskId = m.taskIds[flow.step];
     if (taskId !== undefined) {
       const attempt = this.attempts.get(this.stepAttemptId(id, taskId));
@@ -253,6 +255,18 @@ export abstract class RunMeetings extends RunTasks {
     };
   }
 
+  /** What the sender says at the current step, and who that is (SCR-1941). */
+  private briefingOf(m: Meeting, st: MeetingState): MeetingView["briefing"] {
+    const step = st.flow?.step ?? 0;
+    const id = m.taskIds[step] ?? m.promptIds[step - m.taskIds.length] ?? "";
+    const text = m.briefing[id];
+    if (text === undefined) return undefined;
+    const from = st.acceptedFrom ?? this.words.apps.calendar;
+    const person = this.files.peopleBank.people.find((p) => p.name === from);
+    const npc = this.files.setup.npcPlacements.find((c) => c.personId === person?.id);
+    return { from, npcId: npc?.id, text };
+  }
+
   private meetingPrompt(m: Meeting, step: number): DialoguePrompt | undefined {
     const id = m.promptIds[step - m.taskIds.length];
     const prompt = this.files.questionBank.reputation.find((p) => p.id === id);
@@ -266,6 +280,24 @@ export abstract class RunMeetings extends RunTasks {
     return { ...prompt, choices: [...prompt.choices, insight] };
   }
 
+  /** The roll {@link answerMeetingPrompt} would make, without applying it (SCR-2240). */
+  rollMeetingPrompt(id: string, choiceId: string): PromptRoll | undefined {
+    const v = this.meetingView(id);
+    if (this.lost || v?.step.kind !== "prompt" || v.stepDone) return undefined;
+    const choice = v.step.prompt.choices.find((c) => c.id === choiceId);
+    return choice && this.meetingRoll(id, v.step, choice);
+  }
+
+  private meetingRoll(
+    id: string,
+    step: { readonly prompt: DialoguePrompt; readonly odds: Readonly<Record<string, number>> },
+    choice: DialoguePrompt["choices"][number],
+  ): PromptRoll {
+    const percent = step.odds[choice.id] ?? choice.reward.percent;
+    const roll = this.rng(`roll:meeting:${id}/${step.prompt.id}/${choice.id}`).next() * 100;
+    return { roll, percent, won: roll < percent };
+  }
+
   /** Answers the current reputation question, rolled on the run seed like a work talk. */
   answerMeetingPrompt(id: string, choiceId: string): PromptResult | undefined {
     const v = this.meetingView(id);
@@ -273,9 +305,7 @@ export abstract class RunMeetings extends RunTasks {
     if (this.lost || v?.step.kind !== "prompt" || v.stepDone || !flow) return undefined;
     const choice = v.step.prompt.choices.find((c) => c.id === choiceId);
     if (!choice) return undefined;
-    const percent = v.step.odds[choiceId] ?? choice.reward.percent;
-    const roll = this.rng(`roll:meeting:${id}/${v.step.prompt.id}/${choiceId}`).next();
-    const won = roll * 100 < percent;
+    const { percent, won } = this.meetingRoll(id, v.step, choice);
     const raw = won ? choice.reward.reputation : choice.penalty.reputation;
     const delta = this.softened(raw);
     const before = this.reputation;

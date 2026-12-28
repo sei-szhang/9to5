@@ -1,3 +1,5 @@
+import { useStationWords } from "../station-words";
+import { fillStation } from "../../workweek";
 import { type GameSession } from "../session";
 import { type JSX } from "preact";
 import { CharacterSheet } from "../CharacterSheet";
@@ -67,7 +69,13 @@ export function Dialogs(p: {
       <RecapCard recap={p.recap} run={p.ww.run} session={p.session} onQuit={p.props.onQuit} />
       <ExitAsk overlays={p.overlays} run={p.ww.run} onExit={p.props.onQuit} />
       {p.paused ? (
-        <SettingsFor props={p.props} setPaused={p.setPaused} recap={p.recap} run={p.ww.run} />
+        <SettingsFor
+          props={p.props}
+          setPaused={p.setPaused}
+          recap={p.recap}
+          run={p.ww.run}
+          tab={p.overlays.settingsTab}
+        />
       ) : null}
     </>
   );
@@ -82,7 +90,7 @@ function ExitAsk(p: {
   if (!p.overlays.exitOpen) return null;
   return (
     <ExitDialog
-      ep={p.run?.ep ?? 0}
+      ep={p.run?.earnsEp === true ? p.run.ep : undefined}
       pp={p.run?.pp ?? 0}
       onExit={p.onExit}
       onStay={() => {
@@ -98,9 +106,11 @@ function SettingsFor(p: {
   readonly setPaused: (on: boolean) => void;
   readonly recap: Recap;
   readonly run: PlayWorkWeek["run"];
+  readonly tab: string | undefined;
 }): JSX.Element {
   return (
     <SettingsDialog
+      startTab={p.tab}
       name={p.props.title ?? p.props.spec.name}
       renderSettings={p.props.renderSettings}
       saves={p.recap.saves.list}
@@ -218,14 +228,15 @@ export const CONTROLS: readonly (readonly [string, string])[] = [
   ["WASD or arrows", "Move"],
   ["Q / E", "Sidestep (first person)"],
   ["Click or tap", "Walk or use"],
+  ["F", "Interact"],
   ["Right-drag or touch drag", "Turn view"],
   ["Wheel or pinch", "Zoom"],
   ["Joystick", "Move (first person)"],
-  ["M or Tab", "Map"],
-  ["T", "Tasks"],
-  ["C", "Calendar"],
-  ["R", "Directory"],
-  ["H", "Me"],
+  ["M or Tab", "{map}"],
+  ["T", "{tasks}"],
+  ["C", "{calendar}"],
+  ["R", "{directory}"],
+  ["H", "{me}"],
   ["G", "Settings"],
   ["X", "Exit"],
   ["Enter", "Chat"],
@@ -243,7 +254,9 @@ function SettingsDialog(props: {
   readonly onLoad: (save: RunSave | undefined) => void;
   readonly onClose: () => void;
   readonly log: LogPort | undefined;
+  readonly startTab: string | undefined;
 }): JSX.Element {
+  const words = useStationWords();
   const [tab, setTab] = useState("saves");
   const extra: readonly TabSpec[] = [
     {
@@ -259,7 +272,7 @@ function SettingsDialog(props: {
           {CONTROLS.map(([keys, what]) => (
             <div key={keys}>
               <dt>{keys}</dt>
-              <dd>{what}</dd>
+              <dd>{fillStation(what, words)}</dd>
             </div>
           ))}
         </dl>
@@ -284,7 +297,7 @@ function SettingsDialog(props: {
         </div>
         <div class="play__pause-body">
           {props.renderSettings ? (
-            props.renderSettings(extra)
+            props.renderSettings(extra, props.startTab)
           ) : (
             <Tabs label="Settings" tabs={extra} selected={tab} onSelect={setTab} />
           )}

@@ -1,0 +1,15 @@
+{
+  "format": "9to5-schedule-bank",
+  "version": 1,
+  "simplename": "Events",
+  "id": "tutorial-locked-floors-schedule-bank",
+  "emails": [
+    {
+      "id": "welcome",
+      "sender": "Office coordinator",
+      "subject": "Floor 2 is locked",
+      "body": "Answer the badge quiz to unlock floor 2. Then talk to Carol. Floor 3 opens at 9:30."
+    }
+  ],
+  "meetings": []
+}

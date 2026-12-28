@@ -158,8 +158,10 @@ export abstract class SessionView extends SessionInput {
     const t = this.sim.playerTransform();
     const moving = this.sim.entities.motion.get(this.sim.player);
     const speed = moving ? Math.hypot(moving.vel[0], moving.vel[1]) : 0;
-    this.fp.update(dt, this.fpInput(), { moving: speed > 0.05, facing: t.facing });
-    if (speed <= 0.05) this.sim.setPlayerFacing(this.fp.heading);
+    const walking = this.sim.entities.path.has(this.sim.player);
+    this.fp.update(dt, this.fpInput(), { moving: speed > 0.05, facing: t.facing, walking });
+    // Strafing and backing up move the body without turning it (SCR-1958).
+    if (speed <= 0.05 || this.fp.driven) this.sim.setPlayerFacing(this.fp.heading);
     this.renderer.setFirstPerson(this.fpCamera());
   }
 
@@ -181,6 +183,11 @@ export abstract class SessionView extends SessionInput {
   /** A chat bubble over the player (`"player"`) or an NPC; undefined clears it. */
   setSpeech(who: string, text: string | undefined): void {
     this.renderer.setSpeech(who, text);
+  }
+
+  /** An NPC's figure cheers or slumps (SCR-2300). */
+  react(npcId: string, kind: "cheer" | "slump"): void {
+    this.renderer.react(npcId, kind);
   }
 
   /** Shows (or hides) the flashing chat triangle in front of the player (round-3 item 17). */

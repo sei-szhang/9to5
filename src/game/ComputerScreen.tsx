@@ -1,3 +1,5 @@
+import { useStationWords } from "./station-words";
+import { APP_NAMES, fillStation, type StationWords } from "../workweek";
 import { isKey } from "./keybindings";
 import type { ComponentChildren, JSX } from "preact";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
@@ -40,11 +42,11 @@ export interface ComputerApp {
   readonly window?: (back: () => void) => ComponentChildren;
 }
 
-const titleOf = (app: string, extra: ComputerApp | undefined): string =>
-  app === "chat" ? "AI Chat" : (extra?.label ?? "Desktop");
+const titleOf = (app: string, extra: ComputerApp | undefined, words: StationWords): string =>
+  app === "chat" ? words.apps.ai : (extra?.label ?? words.desktop);
 
 const SYSTEM_PROMPT =
-  "You are the AI assistant on an office computer in the 9to5 game. Answer briefly and helpfully.";
+  "You are the AI assistant on an office {station} in the 9to5 game. Answer briefly and helpfully.";
 
 /**
  * The computer station's screen (issue #40): a desktop with apps. "AI Chat" talks to the
@@ -65,6 +67,7 @@ export function ComputerScreen(props: {
   /** An app icon was clicked. */
   readonly onOpenApp?: () => void;
 }): JSX.Element {
+  const words = useStationWords();
   const [app, setApp] = useState<string>("desktop");
   const extra = props.apps?.find((a) => a.id === app);
   const back = (): void => {
@@ -91,10 +94,15 @@ export function ComputerScreen(props: {
   const chatOk = props.chat?.available === true;
   if (extra?.window) return <>{extra.window(back)}</>;
   return (
-    <div class="computer" role="dialog" aria-modal="true" aria-label="Computer">
+    <div
+      class="computer"
+      role="dialog"
+      aria-modal="true"
+      aria-label={fillStation("{Station}", words)}
+    >
       <div class="computer__screen computer__screen--computer">
         <div class="computer__bar">
-          <span>{titleOf(app, extra)}</span>
+          <span>{titleOf(app, extra, words)}</span>
           <CloseButton onClose={app === "desktop" ? props.onClose : back} />
         </div>
         {app === "chat" && props.chat ? (
@@ -158,6 +166,7 @@ function Desktop(props: {
   readonly onOpen: (app: string) => void;
 }): JSX.Element {
   const { chatOk } = props;
+  const words = useStationWords();
   const tile = (a: ComputerApp): JSX.Element => (
     <AppTile key={a.id} app={a} onOpen={props.onOpen} />
   );
@@ -177,16 +186,16 @@ function Desktop(props: {
         <button
           type="button"
           class="computer__app"
-          title="Chat with the AI"
+          title={words.apps.ai === APP_NAMES.ai ? "Chat with the AI" : words.apps.ai}
           {...off(!chatOk && "No LLM is set up. Add one in Settings.")}
           onClick={() => {
             props.onOpen("chat");
           }}
         >
           <span class="computer__app-icon" aria-hidden="true">
-            AI
+            {words.icons.ai ?? "AI"}
           </span>
-          AI Chat
+          {words.apps.ai}
           {chatOk ? null : <small class="computer__app-sub">No LLM API</small>}
         </button>
         {menu.length > 0 ? <hr class="computer__divider" /> : null}
@@ -281,6 +290,7 @@ function ChatApp({
   readonly setMessages: (m: AiLine[]) => void;
   readonly context?: (() => AiContext) | undefined;
 }): JSX.Element {
+  const words = useStationWords();
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | undefined>();
@@ -302,7 +312,7 @@ function ChatApp({
         lines: messages,
         text,
         context,
-        fallbackSystem: SYSTEM_PROMPT,
+        fallbackSystem: fillStation(SYSTEM_PROMPT, words),
         send: (m, sig) => chat.send(m, sig),
         onLines: setMessages,
         signal: abort.current.signal,

@@ -2,7 +2,7 @@
 
 What happens in a run. The files that configure it are in doc 04; the screens are in docs 06 and 09.
 
-**Contents:** [1 A run](#1-a-run) · [2 Scores](#2-scores) · [3 The computer](#3-the-computer) ·
+**Contents:** [1 A run](#1-a-run) · [2 Scores](#2-scores) · [3 The starting point](#3-the-starting-point) ·
 [4 Tasks](#4-tasks) · [5 Hints](#5-hints) · [6 Access and places](#6-objectives-access-and-places) ·
 [7 Minigames](#7-minigames) · [8 NPCs](#8-npcs) ·
 [9 Objectives and endings](#9-daily-objectives-leaving-work-endings) ·
@@ -18,7 +18,7 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
   day's objectives and "First time? Click the computer in front of you, then open the Help! app for a
   short manual." It closes with Esc or its button. While it or a later day's objectives popup is up
   the clock and the player stand still and no key opens anything behind it.
-- The scenario's start room holds the start computer (`canStart`); the run seed picks one when there
+- The scenario's start room holds the starting point (`canStart`); the run seed picks one when there
   are several. Every morning starts there at 09:00.
 - A run is Monday to Friday, or fewer days when the world's `days` says so (the last of them then stands for Friday below), 09:00 to 17:00. A day takes 6 real minutes at normal **Game speed**.
   The HUD clock shows seconds and a progress bar.
@@ -27,12 +27,22 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
   doors, stairs and elevators, first-person turning, on-screen animation and the pace of auto play.
   So a game hour holds the same distance at every speed. Minigame timers, speech bubbles and
   interface transitions keep real time. A change applies as soon as it is saved, also in a run.
-- The clock stops while a dialog, the computer, a minigame, a meeting, the character sheet, the
-  Calendar or the scorecard is open, and while the tab is hidden. The full map does not stop it.
+- The clock stops while a dialog, the starting point, a minigame, a meeting, a task, Settings or the
+  scorecard is open, and while the tab is hidden. It runs on under every other window of the
+  **Menu** (the full map, Tasks, Calendar, Directory, the character sheet and Exit): the time bar
+  stands over the window's backdrop, unfaded. The movement keys do nothing behind one of these
+  windows, the map apart. Whatever needs an answer takes such a window's place: a meeting to join,
+  the person or thing the player was walking to, the starting point.
 - Clock advances, including jumps, process mail, deadlines, unlocks and meetings crossed, in time
   order. Nothing passes 17:00. An offer can be accepted only strictly before its deadline.
 - At 17:00 the screen holds on the **scorecard**: **End of <day>** with **Success** (green) or
-  **Failure** (red) beside it, the objective results (§9), then three sections that start closed:
+  **Failure** (red) beside it. Under it the day's **PP** and **EP** (EP only where the run earns it)
+  and the **Reputation** count up one after another; any press or key shows them in full, as does
+  asking the device for less motion. A **New best** stamp lands on the PP when a passed day takes the
+  scenario's best PP above what it was before this run: once when the run first passes it, and again
+  for a finished week above it. Never on a first play or with auto play. A passed day that is not
+  the last also shows the day's **teaser**, one line about tomorrow (04-world-format). Then the
+  objective results (§9) and three sections that start closed:
   **Stats** (one row each for EP, PP, tasks completed and accepted, emails, people talked to,
   distance, rooms visited, floor changes, AI messages, Reputation and the day's change on each of
   the four social capital axes, a column per weekday and a total) and **Encounters**. A day is a Failure when
@@ -40,7 +50,8 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
   also one that asked for nothing. From a successful day: **Start <next day>** or **End run**;
   after Friday, **Play the week again**.
 - **Minimum Reputation:** every scenario has one (0 unless it says otherwise), a red tick on every
-  Reputation bar. The moment Reputation falls below it the run is lost. An open talk or meeting
+  Reputation bar. While Reputation is at or below it, the bar's solid part is in the danger color
+  and flashes (not with reduced motion). The moment Reputation falls below it the run is lost. An open talk or meeting
   dialog first shows the answer that caused it; on closing it (or at once, when none is open) the
   day ends as a Failure. The only ways on are **Try <day> again**, from that morning, and
   **Restart the run** (on Monday the two are the same, so one button). The day's EP is not banked,
@@ -51,7 +62,7 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
 - Runs are **not saved**. Leaving the world discards the run; the day-end writes of the EP bank,
   best PP and furthest day stay. The Saves tab can return to any morning of the current run (and to
   Monday 09:00). **Exit** (X, the Menu's last line) always asks, showing the run's EP and PP, then
-  leaves for the menus.
+  leaves for the menus. In that dialog X leaves too, so Esc, X, X quits; Esc stays.
   Returning to a morning also puts the chat window (Chat and the event tabs) and AI Chat back to
   how they were then. So do the explored rooms, the hint and teleport cooldowns and the doors Hold
   the door has open; what a perk gives from the start is there again.
@@ -65,15 +76,18 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
 A scenario with a `challenge` field (doc 04) is a test with a few lives, played in one sitting.
 
 - **No day clock.** The time stays at 9:00 and the clock bar is not shown, so nothing expires.
-- **Quiz NPCs.** An NPC's task has no offer to accept and no deadline: the dialog (titled **Quiz**)
-  has **Start**, which asks the question or opens the minigame. A question gives `seconds`.
+- **Quiz and minigame NPCs.** An NPC's task has no offer to accept and no deadline: the dialog
+  (titled **Quiz** or **Minigame**) has **Start**, which asks the question or opens the minigame. A
+  question gives `seconds`; a minigame keeps its level's own time limit.
 - **Misses.** A wrong answer, a timer that runs out (no answer is picked), a minigame not solved and
   **Abandon** each take `missCost` Reputation, counted over the whole run. An abandoned task counts
   as answered, so its room can still be finished.
 - **None of:** perks, hints, auto play, the social test, the AI chat bonus, Leave Work.
-- **Fresh questions.** Each attempt, **Try again** included, draws anew, asks none twice in a run
-  while the pool lasts, and puts the answers in a new order.
-- **PP.** Each right answer pays `ppPerRight` at once. Tasks pay their EP as usual.
+- **Fresh questions and levels.** Each attempt, **Try again** included, draws anew, and none comes
+  twice in a run while the pool lasts. Answers come in a new order.
+- **PP.** Each right answer pays `ppPerRight` at once. A solved minigame pays it by speed, as
+  minigames are scored elsewhere: all of it within half the time limit, half of it at the limit. A
+  game whose pace is fixed pays all of it. Tasks pay their EP as usual.
 - **Trophy.** Once a path's `finalTask` is answered, right or wrong, its trophy shows a "!". Using
   it asks **End run** or **Keep playing**, and says more PP waits while a path is unfinished. Before
   that it only says the path is not finished.
@@ -81,9 +95,9 @@ A scenario with a `challenge` field (doc 04) is a test with a few lives, played 
   which paths were finished. Like any collectible it stays found between runs.
 - **The end.** Below the minimum the run is over. It keeps its PP for the record, banks no EP and
   does not beat the scenario. **End run** at a trophy wins. The results open with no walk back to a
-  computer: paths finished, right answers, misses, PP and the EP banked, with **Try again** and
+  computer: paths finished, right answers or games solved, misses, PP and the EP banked, with **Try again** and
   **End run**.
-- **No computer needed.** Without a start computer the run starts at the blueprint's start point.
+- **No starting point needed.** Without a starting point the run starts at the blueprint's start point.
 - The start popup says how many misses are allowed, in place of the day and the first-time hint.
 
 ## 2. Scores
@@ -102,10 +116,29 @@ wail), sad (frown, one tear), neutral, happy (smile), very happy (:D and sparkle
 changes once Reputation is more than 2 points in a hundred past a border, so it does not flicker.
 The corner portrait hops when it changes; there is no notice. Outside a run it is neutral.
 
+**Favors** are the sure way to a Reputation or social capital goal. Talks, meeting questions and
+social questions are a matter of chance; a favor pays a fixed amount and takes longer. A person with
+one (`favor` in the setup) offers it beside whatever else they have for the day once the day's
+other goals are met, so only Reputation and social capital are left (on a day that asks for some of
+its goals, once as many of the others are met as can count), and while the run is
+below a goal (not a bonus goal) of today or a later day that it raises: a Reputation goal, or a goal
+for a social capital their type stands for. In a scenario that asks one of their colors to
+be low, their `favorLow` (the same errand, told to fit) takes the place of `favor`. It is a delivery back to them of an item some way off,
+so it cannot fail. It is due the same day at 17:00, and can be asked for again as often as the goal
+is short, one at a time per person. Once nothing is short, nobody offers it. It pays no EP and no PP:
+the task's `reward.reputation`, and `reward.capital` to each social capital of the giver's type
+(a type with none pays Reputation only). The capital moves each color the way the scenario asks for
+it: up, or down where it has a low goal. Favors are not part of a scenario's max PP, and a
+Challenge has none.
+
 **EP bank:** at each day end only the EP above the most ever banked for that scenario's same day is
 added. The results show earned, already banked and added. EP is spent on [perks](#perks). Where
 perks are on, the pool (spent and unspent together) holds at most the price of every offered perk;
 EP past that counts in the run but is not banked, and the day's results say the pool is full.
+
+**EP is paid only where perks are enabled with it** (the Perks element's `enabled`). Elsewhere no
+task, talk, discovery or goal pays any, and no EP is shown or banked: the HUD, rewards, notices and
+results name PP alone, and the Play list shows "–". PP does not change.
 
 ### Completion
 
@@ -127,7 +160,10 @@ gained above the start is slack, so 100 % does not ask for every last point.
 ### Perks
 
 A scenario's Perks element (doc 04) turns perks on and lists them. A perk is enabled with banked EP
-for the whole world (disabling it returns the full EP), and equipped one per tier, all on the
+for the whole world (disabling it returns the full EP), once every listed perk of an earlier tier in
+its theme is enabled; disabling one also disables the later ones that need it. While **+** is off it
+says why: "Not enough EP.", "Requires enabling of perks in earlier tiers.", or both, a line each.
+Perks are equipped one per tier, all on the
 Customize screen (doc 06); a run uses what was equipped when it started. The character sheet's
 **Perks** tab shows the tree with the run's perks bordered. Finishing Friday banks a bonus, 20 % of
 the run's EP unless the world says otherwise, counted only above the scenario's best bonus. With
@@ -137,40 +173,39 @@ perks off, a run has all of the listed perks or none, as the world says; none is
 |---|---|---|---|
 | Movement | Brisk Walk | 1 | Walk 15 % faster, on top of game speed |
 | Movement | Errand Runner (`second-wind`) | 2 | Walk 5 % faster for each task finished in the run; adds to Brisk Walk before game speed applies |
-| Movement | Back to Work | 2 | Teleport to the starting computer |
+| Movement | Back to Work | 2 | Teleport to the starting point |
 | Movement | Room Hop | 3 | Teleport to any room on this floor entered before |
 | Movement | Express Pass | 3 | Teleport to the stairs or elevator of a visited, unlocked floor |
 | Knowledge | Insider's Map | 1 | Every floor's map and every lock's condition known from the start; rooms still pay EP only when entered |
 | Knowledge | Process of Elimination | 1 | Two wrong quiz answers start grayed out; a hint then grays all the other wrong ones |
 | Knowledge | Future Sight (`early-word`) | 2 | The task list always reads *The future says: "…"*, the next step a hint would give; its hint button is off ("You can see the future already.") |
 | Knowledge | Treasure Sense | 2 | The map stars rooms with a collectible not yet found, also undiscovered rooms of floors on the map |
-| Knowledge | Hold the Door | 2 | A door that opened stays open for the whole run |
-| Knowledge | Remote Work | 3 | The mail icon becomes a computer button that opens the computer from anywhere (not during a dialog that covers the screen). The clock holds while it is open, as at the desk. Auto play still walks to the desk |
+| Knowledge | Remote Work | 3 | The mail icon becomes a computer button that opens the starting point from anywhere (not during a dialog that covers the screen). The clock holds while it is open, as at the desk. Auto play still walks to the desk |
 | Focus | Grace Period | 1 | Task offers are due at the end of their day |
 | Focus | Two in the Tank | 1 | Two hint charges, refilling one at a time; both full each morning |
 | Focus | Extra Seconds | 2 | 5 more seconds on a minigame's countdown, drawn in their own color; speed is scored on the original time, so finishing in the bonus counts as using all of it. Inbox Sort shares them over its emails; Coffee Run, a walk of fixed length, has none |
 | Focus | Quick Recharge | 2 | Hints and every teleport recharge in half the time |
 | Focus | Mastermind (`better-hints`) | 3 | A hint on a quiz, Sudoku or minigame finishes it with a perfect score and shows the result |
 | People | First Impression | 1 | Starting Reputation +20 |
-| People | Social Butterfly (`projecting-voice`) | 1 | Social capital never drops: a loss counts as 0 |
-| People | People Greeter | 1 | The Directory lists everyone; **Walk there** walks to an NPC the player has met |
+| People | Social Butterfly (`projecting-voice`) | 1 | Social capital never moves the wrong way: a loss counts as 0, or a gain on a color with a low goal |
+| People | People Greeter | 1 | The Directory lists everyone; **Go here** walks to an NPC the player has met |
 | People | Thick Skin | 2 | Reputation losses are halved, rounded up |
 | People | Networker | 3 | **Teleport** in the Directory jumps to an NPC the player has met, unless a lock is in the way; four scored social questions per NPC instead of three |
 
-Default prices are 25, 50 and 100 EP for tiers 1 to 3. A replaced perk keeps its id, so world files still name it. An owned perk whose price has dropped since it was enabled gives back the difference.
+Default prices are 25, 50 and 100 EP for tiers 1 to 3. A replaced perk keeps its id, so world files still name it. An owned perk whose price has dropped since it was enabled gives back the difference, one enabled without its earlier tiers is given back, and so is one the world no longer sells. A perk the game has removed is left out of a world file that still lists it. The saved pool is brought up to date this way as soon as the Play list shows it, and then held to the most the world can hold.
 
-**Teleports** are used from the map: the room with the starting computer (or its symbol) for Back to
+**Teleports** are used from the map: the room with the starting point (or its symbol) for Back to
 work or, on that floor, Room Hop (either one is enough; a ready one is used, Back to Work first),
 another room for Room Hop, stairs or an elevator for Express Pass. Every teleport by a perk, also
 from the mail icon and the Directory, asks first and says how long the recharge is, with Quick
 Recharge counted. Each recharges for 4 game
 hours, shown on its **Teleport** button, and is ready again each morning. The legend marks what
-teleports. A teleport plays a short effect over the screen (none with reduced motion). A world with perks shows the Teleport and Walk there buttons without the perk
+teleports. A teleport plays a short effect over the screen (none with reduced motion). A world with perks shows the Teleport and Go here buttons without the perk
 too, disabled, with "Unlocks with perk: [perk name]"; perks that only change text or behavior add no
 hint.
 
 **Why it works this way.** Perks give EP a use and a reason to play a week again: one per tier means
-no run has everything, and there are no dependencies, so disabling one never undoes anything else. Tiers
+no run has everything, and a theme is climbed tier by tier, so a later perk costs a real commitment. Tiers
 are set so that the good pairs can be worn together (Quick Recharge with a teleport or Two in the
 tank, Process of Elimination with Mastermind). Walking to rooms
 from the map and seeing NPCs on it are free for everyone, since taking them away would only
@@ -178,9 +213,16 @@ hurt a new player. No objective or lock depends on a perk, and a week that falls
 meant to be played again. A best PP is kept with the perks it was scored with. Auto play walks and
 does not teleport.
 
-## 3. The computer
+## 3. The starting point
 
-Click the computer (within 1.8 m). Its desktop shows its own apps, then a line, then the Menu's
+The **starting point** is what a run starts beside and works from: a computer, unless the world says
+otherwise (`startingPoint` in its `.world`, doc 04). A world may give it its own object, name,
+desktop title, mark and app names and icons; the rules are the same, and every text that would say
+computer, or name an app, uses the world's words. This spec and pages about the game in general say
+starting point (a blueprint's "start points" are another thing: where a run without one begins).
+The names below are a computer's.
+
+Click the starting point (within 1.8 m of its middle, or from its approach point). Its desktop shows its own apps, then a line, then the Menu's
 windows as apps, then another line and **Leave Work** alone:
 
 - **Inbox** (mail, task offers, meeting invitations), **Help!** (short
@@ -192,7 +234,7 @@ windows as apps, then another line and **Leave Work** alone:
   same names. The clock stays stopped.
 
 × and Esc leave an app for the desktop, and the desktop for the game; no app has a Back button. "Go
-here" on the map and Teleport in the Calendar close the computer. Behind the desktop is the
+here" on the map and Teleport in the Calendar close the starting point. Behind the desktop is the
 world's picture (`desktopImageId` of its picture layout), faint, or a plain "9to5" mark.
 
 The Inbox opens with no mail selected, so the newest stays unread until picked. Read or unread is
@@ -201,8 +243,8 @@ press (an offer to take or play, an unanswered invitation) has a **"!"** beside 
 
 A mail icon (a computer with Remote Work) sits left of the player's character, over the button that
 hides the tracker, with a dot while mail is unread. It opens a small popup with the unread count and
-**Teleport to computer** (the Back to Work perk, or Room Hop on the computer's floor; grayed with the reason without them). Mail is read at
-the start computer; with Remote Work the icon opens the computer directly.
+**Teleport to computer** (the Back to Work perk, or Room Hop on the starting point's floor; grayed with the reason without them). Mail is read at
+the starting point; with Remote Work the icon opens the starting point directly.
 
 ## 4. Tasks
 
@@ -267,6 +309,10 @@ answers still open is picked at random, and the window says so. Abandoning a qui
 work talk is over for the day with no EP and no Reputation change; a social question counts toward
 the NPC's limit and scores nothing; a meeting goes on to its next step.
 
+A finished quiz ends on the minigames' result screen (§7), after the last explanation: performance
+and the rewards. If the panel of the person who gave it is open, their line answers how it went,
+right, wrong or in part, from built-in lines.
+
 **Kept items.** A world may put things to take and keep on its objects (`keptItems`, doc 04). Using
 the object takes the item, once a run; it needs no task, carries a "!" until taken, and stays
 through the days. The Inventory lists it under **Carrying now** beside task items, with no limit on
@@ -275,8 +321,8 @@ either, and its log says when and where it was picked up. Holding one unlocks no
 ## 5. Hints
 
 Every task panel has one hint button, a round lightbulb (data and code call it `help`), with a
-confirm dialog naming the effect and cost. It starts one cooldown shared by all tasks and the task
-list: the scenario's `helpCooldownHours` (1–8, default 4), ready again each morning. A recharging
+confirm popup naming the effect and cost (the one auto play uses). It starts one cooldown shared by all tasks and the task
+list: 4 in-game hours in every scenario, ready again each morning. Only perks change it. A recharging
 button is gray with a ring for the time left; pressing it says how long that is. With two charges
 (Two in the Tank) there are two buttons. A hint that would change nothing is off: a quiz question
 with one wrong answer left (none, with Process of Elimination), a Sudoku with fewer than two cells
@@ -298,19 +344,20 @@ weekday and time, from a task's `reward.unlock` when the result is fully right (
 puzzle solved, talk or delivery done), or from a talk or meeting answer's `unlock` when that answer
 pays off. A door with `unlocksOnAccept` also opens as soon as that task is accepted, or at the
 deadline of the task's first offer if it never was; while it waits for a task offered by mail, the
-computer's mark pulses. The offer of such a task says that accepting it unlocks the door. Opened locks stay open for the run, with a notice. A locked door or closed floor refuses
+starting point's mark pulses. The offer of such a task says that accepting it unlocks the door. Opened locks stay open for the run, with a notice. A locked door or closed floor refuses
 with the reason and, if known, when it opens. Walking NPCs ignore locks.
 
 ## 7. Minigames
 
-Each under 30 seconds, playable by touch, mouse and keyboard, opened in the computer window with a
+Each under 30 seconds, playable by touch, mouse and keyboard, opened in the starting point window with a
 one-line instruction. Every step shows what happened (a mark, a flash or a short movement;
 reduced-motion settings cut the movement). A partly right result earns PP in proportion and counts
 as done, not solved.
 
 **Result screen.** Every game, Sudoku included, ends on the same screen: how it went (Solved,
 Partly done, Not solved), **Performance** (the quality), **PP multiplier** (the score; left out
-where the play pays no PP and in a Challenge) and **Rewards**. A game that ends while its window is
+where the play pays no PP and in a Challenge), **EP Rewards** (only where EP is paid) and **PP
+Rewards** as what it paid over the most it could ("+7 / 10"). A game that ends while its window is
 open keeps its board up for about a second, taking no input, and the result screen then takes its
 place. A game opened after it ended, and one solved by Mastermind, shows the screen at once. In its own window, **Done** under it closes the window; a meeting goes on with **Next**. Timed games wait while the hint confirm is open, and show the time left in one shared timer
 bar at the bottom of the game, the seconds written inside it. Meeting Memory deals nothing until
@@ -322,7 +369,9 @@ bar at the bottom of the game, the seconds written inside it. Meeting Memory dea
 both. A task names a game and a difficulty. It draws from the world's own levels of that game and
 difficulty when there are any, else from the built-in ones; a task may also name one level (its own
 first), and may set `seconds`, a shorter time limit (it never lengthens; Inbox Sort divides it over
-its emails). A game without a clock of its own that has a time limit hides its board until **Start**;
+its emails). `extreme` is the fourth difficulty of tasks, questions and
+levels (SCR-1990). There are no built-in extreme levels: unless the world has its own, an extreme
+task plays a hard one with 80 % of its time. A game without a clock of its own that has a time limit hides its board until **Start**;
 when the time runs out, what is on the board is submitted. A level without `seconds` (a world's
 own) gets 30. Every level must be winnable (schema
 `schemas/<game>-puzzles-bank.v1.schema.json`).
@@ -404,8 +453,12 @@ with its EP) and **Practice**.
   lettered answers, each with a Reputation **reward** and **penalty** and their percent chances
   (summing to 100), shown before choosing. A prompt's `insight` (doc 04) adds a fourth answer once
   the player has looked at the picture it names; what they have seen is kept in save points. One seeded roll applies one. The conversation pays its
-  EP, shows a follow-up line and may unlock (§6). Each answer shows the stakes as one bar split by
-  chance: gain at the left ("▲"), loss at the right ("▼", striped part).
+  EP, shows a follow-up line and may unlock (§6). Closing it sounds the points cue, or the
+  `minigame-miss` cue when Reputation was at stake and the answer backfired. Under each answer is one
+  bar split by chance (no percents): the gain's number at its left, the loss's at its right. The
+  picked answer's slider bounces along it, as a social answer's does, and stops in the part rolled;
+  only then does the answer count. The result names the Reputation change, not the chance. A
+  meeting's question is the same.
 - **Starting from the panel:** while a quiz or minigame task this NPC gave is active, their
   panel lists it with **Start now**, which opens the game, or asks the quiz right there. A placed task says where to go instead. A repeatable minigame offered there says **Play** and opens at once.
 - **Chat:** Enter, type, Enter. A person's `manner`, or their personality's label, sets how they
@@ -428,15 +481,21 @@ with its EP) and **Practice**.
   award moves each by −10…+10. There are two sources, counted apart.
   - **Get to know**, with or without an LLM: at most 3 per NPC per run, shown as
     gold circles under the NPC's portrait. It asks a three-answer timed question (§4), and the button goes once
-    the last is used. Under each answer a strip in the four colors shows its chance of landing on
-    each. The colors of the NPC's type together get 70 % from a good answer, 46 % from an okay one
-    and 19 % from a poor one (the answer's `result`; by chance on the run seed when the answers
-    name none), moved by up to 5 points per answer; the other colors share the rest. A neutral
-    type has 25 % each. A hint, before answering, moves 15 points to the NPC's colors on all three
-    (off for a neutral type). On a pick, a slider bounces along that strip, slows and stops within
-    1.8 s, with reduced motion too, since the bounce is how the roll is shown. The strip carries no
-    words or numbers (a screen reader hears them). Only the color it stops on gains, 3 to 8; then the gain
-    and the NPC's reply show, and the award counts.
+    Under each answer, always on a line of its
+    own, a strip in the four colors shows its chance of landing on each, and beside it the number at
+    stake: a green **+n** or a red **−n**. The colors of the NPC's type together get 70 % from a
+    good answer, 46 % from an okay one and 19 % from a poor one (the answer's `result`; by chance
+    on the run seed when the answers name none), moved by up to 5 points per answer; the other
+    colors share the rest. A neutral type has 25 % each. Each answer's number is drawn apart, a
+    whole number from −10 to +10 but never 0, on the run seed: how good the answer is has no part
+    in it, and all three may be losses. A legend of square color dots with the four names sits
+    between the answers and the hint button. A hint, before answering, turns the biggest loss into
+    a gain of the same size (off when there is no loss). Where one of the NPC's colors has a low
+    goal and none has a high one, it turns the biggest gain into a loss instead. On a pick, a slider bounces along that
+    strip, slows and stops within 1.8 s, with reduced motion too, since the bounce is how the roll
+    is shown. Only the color it stops on moves, by the answer's number, with the sound of a right
+    answer for a gain and of a wrong one for a loss; then the change and the NPC's reply show, and
+    the award counts. With Social Butterfly a loss shows as 0 (there, a gain does).
   - **AI chat**, with an LLM: one scored chat per NPC per day. A second call scores the
     player's last message as that NPC would and must return exactly four integers in JSON;
     repeats (word overlap ≥ 0.6) are not scored. An all-positive score has its smallest axis set to
@@ -453,19 +512,30 @@ with its EP) and **Practice**.
 
 ## 9. Daily objectives, leaving work, endings
 
-- A scenario may give each day **goals** (`pp`, `task`, `epic`, `reputation`, `social`), `pick` (how
+- A scenario may give each day **goals** (`pp`, `task`, `epic`, `reputation`, `social`, `social-low`,
+  `collectibles`, `games`), `pick` (how
   many are needed), **bonus** goals paying EP, all-day **limits** (`reputation-floor`, `help` uses)
   and a midday **checkIn** notice. `carryOver` lowers the next day's PP goal by a share of the
   surplus. Objectives show in a popup at the start of a day (the world's name, the weekday under it) and atop
   the task list, with a line between them and the tasks, and in the scorecard. Everywhere each goal,
   limit and bonus goal is one bar with a mark at the target and `value / target`; the task list and
   scorecard color it and add ✓ or ✗. A start popup opens once the office is loaded and drawn (for a later or reloaded day, once that morning has faded in). Until it is closed the clock stands at 9:00:00, the day's mail and meetings wait, and no key or click reaches the game. A day not passed ends the run: retry it from its morning or end (a day lost to the minimum Reputation, §1, cannot be ended this way).
+- **Primary objectives done:** once a day, when the goals and limits are first met, a notice says
+  so: "Primary objectives done. You can leave work early at the <starting point's name>." Where
+  `goHome.tasks` are still open it names the first of them instead, and a second notice says when
+  leaving is possible. A day with no `goHome` says nothing; one with `goHome.auto` says "Objective
+  met." once it is ready. A morning played again says it again.
 - **Leave Work:** every world's desktop has it, grayed with a short reason (hover or tap) while
   it cannot be used. When the objectives are met (and `goHome.tasks` finished) the app lists
-  what would be missed and ends the day at 17:00 as usual.
+  what would be missed and ends the day at 17:00 as usual. A day with `goHome.auto` ends this way by
+  itself, once the player has closed what was open; on the last day the week ends with it.
 - **Endings:** on passing the last day, the first matching headline and every matching line show on
   the scorecard. Conditions: a reputation answer chosen (whatever the roll), a task, an epic,
   Reputation, week PP, social capital.
+- **Goodbye chat:** a headline may name a person and up to six lines (`farewell`). On passing the
+  last day that person speaks them in the interaction panel, one at a time, and the scorecard shows
+  after **Goodbye**, which can be pressed at any line. Auto play reads the chat through by itself. A
+  headline without one, a day not passed and a Challenge go straight to the scorecard.
 - **Reputation and ending bonuses:** passing the last day adds the final Reputation, as a bonus,
   to the week's EP and to its PP (bonus objective EP included), and the shown headline may then
   multiply each sum:
@@ -486,7 +556,16 @@ with its EP) and **Practice**.
 Overhead marks over NPCs, items and rooms: **"!"** something new (an offer, meeting or work
 talk), **a flag** a goal is done here (talk or delivery target, item to fetch, destination room,
 joinable meeting room, placed task), a blue **"i"** something to read that gives no task (an unread
-picture), none when nothing. The flag wins. The start computer always shows **"@"**.
+picture), none when nothing. The flag wins. The starting point always shows **"@"**.
+
+**A reward is felt** (no added text). When PP, EP, Reputation or a social capital rises in a day,
+dots fly from the panel's portrait (else the open window, else the middle of the screen) to its
+bar at the top left, which swells as they land; a bar that falls shakes red. Spending EP does
+neither. The NPC who gave a finished task or a work talk, or with whom social capital moved, cheers
+or slumps: the figure hops or sinks and the panel's portrait with it, once no window covers them.
+The phone buzzes once for a gain and three times for a loss alone, where the browser can
+(iPhone browsers cannot), unless Settings → Game → **Vibrate on rewards** is off; the switch shows
+only where it can. With reduced motion nothing flies, hops or shakes: the bar is outlined.
 
 Every reward, Reputation change, social capital award, unlock, finished meeting and discovery
 is a notification. The chat window has tabs **Chat**, **Events** (notifications and updates
@@ -517,6 +596,9 @@ and after closing a minigame midway. The lines come from the characters file
   with the reason if locked).
 - **Join** from inside the room while starting; a dialog offers it, "Not now" puts the player
   outside and walking in asks again. No late joining, no penalty for missing.
+- **Briefing:** a meeting may give words for any of its steps (`briefing`, doc 04). At that step
+  whoever sent the meeting (the email's sender or the NPC who offered it) says them, with their
+  portrait where they are an NPC: under a task's title and description, or above a question.
 - The meeting dialog cannot be closed, only **Abandon** (confirmed; keeps what was earned; no
   rejoin). It shows opening lines, then the tasks and reputation questions one at a time, each
   paying at once. Then the clock jumps to the scheduled end and the player stands outside the door.
@@ -555,7 +637,7 @@ Updates gets one line, "Your hint is ready again." (not a notification).
 
 ## 14. Character sheet
 
-**Me** (H, or the app on the computer) has these tabs:
+**Me** (H, or the app on the starting point) has these tabs:
 
 - **Identity:** height, size, skin, top, bottom and hair in words ("Blue long shirt", "Dress"; the
   face is in the picture), then EP, PP, **Speed** (walking pace, 100 without perks), Reputation and social capital, with a row of awards per

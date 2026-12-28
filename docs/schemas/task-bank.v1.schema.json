@@ -105,7 +105,8 @@
             "enum": [
               "easy",
               "medium",
-              "hard"
+              "hard",
+              "extreme"
             ]
           },
           "activity": {
@@ -213,7 +214,8 @@
                             "enum": [
                               "easy",
                               "medium",
-                              "hard"
+                              "hard",
+                              "extreme"
                             ]
                           }
                         },
@@ -288,7 +290,8 @@
                             "enum": [
                               "easy",
                               "medium",
-                              "hard"
+                              "hard",
+                              "extreme"
                             ]
                           }
                         },
@@ -334,13 +337,22 @@
             "properties": {
               "ep": {
                 "type": "integer",
-                "minimum": 1
+                "minimum": 0
               },
               "ppMin": {
                 "type": "integer"
               },
               "ppMax": {
                 "type": "integer"
+              },
+              "reputation": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Reputation a fully right result adds."
+              },
+              "capital": {
+                "type": "integer",
+                "description": "Points a fully right result adds to each social capital the offering person's personality type stands for, leaving out colors the scenario asks for the other way. Below 0 takes points off (a favorLow). For tasks a person offers."
               },
               "unlock": {
                 "type": "array",

@@ -1,0 +1,51 @@
+{
+  "format": "9to5-trivia-bank",
+  "version": 1,
+  "simplename": "Trivia",
+  "id": "fst-trivia",
+  "categories": [
+    {
+      "id": "agile",
+      "label": "Agile",
+      "subcategories": [
+        {
+          "id": "sprint-planning",
+          "label": "Sprint Planning"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "sprint-goal-purpose",
+      "categoryId": "agile",
+      "subcategoryId": "sprint-planning",
+      "difficulty": "easy",
+      "question": "Where do you change the rendering style?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Settings, on the Display tab"
+        },
+        {
+          "id": "b",
+          "text": "The Inbox"
+        },
+        {
+          "id": "c",
+          "text": "The Calendar"
+        },
+        {
+          "id": "d",
+          "text": "The Directory"
+        },
+        {
+          "id": "e",
+          "text": "The character sheet"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Settings (G) has the styles and the frame rate limit."
+    }
+  ]
+}

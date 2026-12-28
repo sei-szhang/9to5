@@ -1,3 +1,4 @@
+import type { PerfRecord } from "../session/perf-record";
 import type { FpsCap, StyleId, TextSpeed } from "../../core";
 import { type QualityPreset } from "../../render";
 import { type UiSettings } from "../ui-scale";
@@ -6,7 +7,7 @@ import { type Volumes } from "../sound/player";
 import { type SessionOptions } from "../session/types";
 import { type ChatPort } from "../ComputerScreen";
 import { type SessionScene } from "../workweek-scene";
-import { type World } from "../../workweek";
+import { type Farewell, type World } from "../../workweek";
 import { type TabSpec } from "../../ui";
 import { type ComponentChildren } from "preact";
 import { type LogPort } from "../LogWindow";
@@ -47,6 +48,8 @@ export interface PlayScreenProps {
   readonly speed?: number | undefined;
   /** How fast spoken lines appear in the interaction panel (SCR-1881). */
   readonly textSpeed?: TextSpeed | undefined;
+  /** Buzz the phone on a reward (SCR-2300). */
+  readonly vibrate?: boolean | undefined;
   /** The LLM for the computer station's AI Chat app (issue #40). */
   readonly chat?: ChatPort | undefined;
   /** Work Week furnishings, NPCs and start computer (SCR-033). */
@@ -57,9 +60,19 @@ export interface PlayScreenProps {
    * The settings form shown in the Settings dialog; it puts the given tabs (Saves, Controls)
    * after its own. Saved settings come back as props.
    */
-  readonly renderSettings?: (extraTabs: readonly TabSpec[]) => ComponentChildren;
+  readonly renderSettings?: (
+    extraTabs: readonly TabSpec[],
+    /** The tab to open on. */
+    tab?: string,
+  ) => ComponentChildren;
   /** The app log shown on the Settings dialog's Log tab; without it there is no Log tab. */
   readonly log?: LogPort | undefined;
+  /** Takes a line for the log about how the game is running. */
+  readonly onDiagnostic?: ((text: string) => void) | undefined;
+  /** How far loading has come, by name; undefined once the office has run a while, or on leaving. */
+  readonly onLoadStep?: ((step: string | undefined) => void) | undefined;
+  /** Takes frame timings to keep for working on performance (SCR-2190). */
+  readonly onPerf?: ((record: PerfRecord) => void) | undefined;
   /** More lines for the start menu, after the built-in ones (Map, Tasks, Chat, Log, Settings). */
   readonly menuEntries?: readonly StartMenuEntry[] | undefined;
   /** Records scores between plays (round-3 15, 23, #98). */
@@ -80,6 +93,8 @@ export interface PlayProgress {
   readonly onFound: (id: string) => void;
   /** Fills the EP pool and returns its size; absent where the world sells no perks (/epm). */
   readonly fillEp?: (() => number) | undefined;
+  /** `ms` more of real time was spent in the run. */
+  readonly onPlayed?: ((ms: number) => void) | undefined;
   /** A day ended (its scorecard is up): records it and says what reached the EP bank. */
   readonly onDayEnd: (info: DayEndInfo) => Promise<EpBanking>;
 }
@@ -117,6 +132,10 @@ export interface Recap {
   readonly banking: EpBanking | undefined;
   readonly onDayEnd: (day: number) => void;
   readonly setDayEnd: (day: number | undefined) => void;
+  /** The goodbye chat up before the scorecard (SCR-2220). */
+  readonly farewell: Farewell | undefined;
+  /** Closes the goodbye chat, so that the scorecard shows. */
+  readonly goodbye: () => void;
   /** Resumes a save, or the start of the run with undefined. */
   readonly resume: (save: RunSave | undefined) => void;
   /** Moves on from the scorecard of day `ended` to the next morning. */

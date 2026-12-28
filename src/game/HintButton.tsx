@@ -3,6 +3,7 @@ import { useState } from "preact/hooks";
 import type { WorkWeekRun } from "../workweek";
 import { useRun } from "./ww-hooks";
 import { off } from "../ui";
+import { ConfirmPopup } from "./ConfirmPopup";
 
 /**
  * The one hint button, a lightbulb (SCR-1752). While it recharges it is gray, a ring shows what is
@@ -68,21 +69,21 @@ export function HintButton(props: {
   const cool = `${(run.helpCooldownMinutes / 60).toFixed(run.helpCooldownMinutes % 60 === 0 ? 0 : 1)} h`;
   if (asking && h.ready) {
     return (
-      <Confirm
-        effect={effect}
-        cost={
-          props.free
-            ? undefined
-            : `Cost: hints are unavailable for ${cool} of game time afterwards.`
-        }
-        onUse={() => {
+      <ConfirmPopup
+        label="Confirm hint"
+        confirm="Use hint"
+        testId="hint-confirm"
+        onConfirm={() => {
           setAsking(false);
           props.onConfirm();
         }}
         onCancel={() => {
           setAsking(false);
         }}
-      />
+      >
+        <strong>Use a hint?</strong> {effect}
+        {props.free ? null : ` Cost: hints are unavailable for ${cool} of game time afterwards.`}
+      </ConfirmPopup>
     );
   }
   // One button for each hint held: the ready ones first, each used one with its ring.
@@ -110,34 +111,6 @@ export function HintButton(props: {
         />
       ))}
     </span>
-  );
-}
-
-/** Says what a hint does and costs before it is spent. */
-function Confirm(props: {
-  readonly effect: string;
-  readonly cost: string | undefined;
-  readonly onUse: () => void;
-  readonly onCancel: () => void;
-}): JSX.Element {
-  return (
-    <div class="ww-help__confirm" role="alertdialog" aria-label="Confirm hint">
-      <p>
-        <strong>Use a hint?</strong> {props.effect}
-        {props.cost === undefined ? null : ` ${props.cost}`}
-      </p>
-      <button
-        type="button"
-        class="computer__button ww-offer__accept"
-        data-testid="hint-confirm"
-        onClick={props.onUse}
-      >
-        Use hint
-      </button>{" "}
-      <button type="button" class="computer__button" onClick={props.onCancel}>
-        Cancel
-      </button>
-    </div>
   );
 }
 

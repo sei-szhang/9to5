@@ -1,3 +1,4 @@
+import { type StationWords } from "../workweek";
 import { computerTeleport } from "./computer-teleport";
 import { distance, type BuildingSpec, type Vec2 } from "../core";
 import type { AccessState, PerkId, WorkWeekRun } from "../workweek";
@@ -80,6 +81,8 @@ export interface MapSources {
   readonly floorAccess: (
     floorId: string,
   ) => { readonly locked: boolean; readonly text: string } | undefined;
+  /** The world's starting point words (SCR-2000). */
+  readonly words?: StationWords | undefined;
   /** The run's perks, for the Teleport buttons. */
   readonly perks?: SessionPerks | undefined;
   readonly person: (id: string) =>
@@ -188,6 +191,7 @@ export function mapSources(game: {
   readonly goals?: readonly MapMarker[];
   readonly person: MapSources["person"];
   readonly perks?: SessionPerks | undefined;
+  readonly words?: StationWords | undefined;
 }): MapSources {
   const { floorId, discovery, access, perks } = game;
   // A building with no run has nothing to discover.
@@ -211,6 +215,7 @@ export function mapSources(game: {
     floorAccess: (id) => knownFloorAccess(discovery, access, id),
     person: game.person,
     perks: game.perks,
+    words: game.words,
   };
 }
 
@@ -389,7 +394,9 @@ function roomInfo(
     floorName(s, s.floorId),
     ...(inside.some((m) => m.goal === true) ? ["Task goal"] : []),
     ...(inside.some((m) => m.kind === "meeting") ? ["Meeting room"] : []),
-    ...(inside.some((m) => m.kind === "computer") ? ["Your computer is here."] : []),
+    ...(inside.some((m) => m.kind === "computer")
+      ? [`Your ${s.words?.name ?? "computer"} is here.`]
+      : []),
     ...(!s.known(room.id)
       ? ["Not discovered yet."]
       : here.length > 0

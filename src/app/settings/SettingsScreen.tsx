@@ -112,6 +112,8 @@ export function SettingsForm(props: {
   readonly services: AppServices;
   readonly inRun?: boolean;
   readonly className?: string;
+  /** The tab to open on; the first when unset. */
+  readonly startTab?: string | undefined;
   /** The default style of the world being played. */
   readonly worldStyle?: StyleId | undefined;
   /** More tabs (the in-game dialog adds Saves, Controls and Log). They have no Save buttons. */
@@ -150,7 +152,7 @@ export function SettingsForm(props: {
     ...(inRun ? [] : [data]),
     ...extra,
   ]);
-  const [tab, setTab] = useState(() => tabs[0]?.id ?? "graphics");
+  const [tab, setTab] = useState(() => props.startTab ?? tabs[0]?.id ?? "graphics");
   const onSettingsTab =
     tab === "graphics" || tab === "ui" || tab === "audio" || tab === "llm" || tab === "game";
   return (

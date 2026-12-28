@@ -8,7 +8,7 @@ import { WindowMeshes } from "../windows";
 import { plaqueMeshes } from "../plaques";
 import { PictureMeshes } from "../pictures";
 import { ConnectorLabels } from "../connector-labels";
-import { ceilingMesh } from "../ceiling";
+import { ceilingMesh, showCeilings } from "../ceiling";
 import { styleId } from "../styles/current";
 import { UseMarks } from "../use-marks";
 import { CollectibleSprites } from "../collectibles";
@@ -149,7 +149,20 @@ export abstract class RendererFloor extends RendererDoors {
     });
     this.ceiling = ceilingMesh(rooms, this.elevation + model.wallHeightM, styleId());
     this.ceiling.visible = Boolean(this.firstPerson);
+    this.showCeilingRooms();
     group.add(this.ceiling);
+  }
+
+  /**
+   * Only the ceilings that can be seen are drawn (SCR-2320): the player's room, open areas, rooms
+   * behind an open door and rooms with glass to look in through. A shut room has none.
+   */
+  protected showCeilingRooms(): void {
+    if (!this.ceiling) return;
+    showCeilings(
+      this.ceiling,
+      (roomId) => !this.hiddenRooms.has(roomId) || (this.views.get(roomId)?.length ?? 0) > 0,
+    );
   }
 
   /** Room floors batched by color: a Work Week finish, else the room type's palette color. */

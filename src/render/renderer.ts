@@ -37,6 +37,9 @@ export type { ChatConeShape } from "./chat-cone";
 /** How far a door part reaches from its door's center (a leaf of a 2 m double door). */
 const DOOR_PART_REACH_M = 2;
 
+/** The longest the loading screen waits for shaders. */
+const COMPILE_WAIT_MS = 5000;
+
 /** Creates the Three.js renderer bound to a canvas (doc 07 §8). */
 export function createRenderer(canvas: HTMLCanvasElement, options: RenderOptions): RenderHandle {
   // Before the renderer: its player figure is built with it.
@@ -131,6 +134,23 @@ export class ThreeRenderer extends RendererView implements RenderHandle {
   private playerLook: SceneDecor["playerLook"];
   private playerSpeech: string | undefined;
   private disposed = false;
+
+  /**
+   * Compiles the shaders while the loading screen is still up, so the first frames do not stall on
+   * them (SCR-2322). A browser that never answers is not waited for.
+   */
+  async ready(): Promise<void> {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const late = new Promise<void>((resolve) => {
+      timer = setTimeout(resolve, COMPILE_WAIT_MS);
+    });
+    const compiled = this.renderer.compileAsync(this.scene, this.camera).then(
+      () => undefined,
+      () => undefined,
+    );
+    await Promise.race([compiled, late]);
+    clearTimeout(timer);
+  }
 
   setQuality(q: QualityPreset): void {
     // Each preset has its own materials in some styles, so a change redraws the floor.
@@ -357,6 +377,7 @@ export class ThreeRenderer extends RendererView implements RenderHandle {
 
   setHiddenRooms(hidden: ReadonlySet<string>): void {
     this.hiddenRooms = hidden;
+    this.showCeilingRooms();
     this.furnish.setHidden(hidden, this.views);
     this.useMarks?.setHidden(hidden);
     this.collectibleSprites?.setHidden(hidden);

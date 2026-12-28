@@ -150,6 +150,16 @@ export function useOverlayState(intro: boolean) {
   const openMap = (): void => {
     setBigMap(true);
   };
+  /** The tab Settings opens on; undefined for its first. */
+  const [settingsTab, setSettingsTab] = useState<string | undefined>(undefined);
+  useEffect(() => {
+    if (!paused) setSettingsTab(undefined);
+  }, [paused]);
+  /** Settings on its Display tab, from the slow-game notice (SCR-2323). */
+  const openDisplay = (): void => {
+    setSettingsTab("graphics");
+    setPaused(true);
+  };
   /** Closes Settings and the big map (a resumed save starts clean). */
   const closeAll = (): void => {
     setBigMap(false);
@@ -184,6 +194,8 @@ export function useOverlayState(intro: boolean) {
     startOpen,
     setStartOpen,
     openMap,
+    openDisplay,
+    settingsTab,
   };
 }
 

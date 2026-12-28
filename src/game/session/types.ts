@@ -79,6 +79,8 @@ export interface SessionOptions {
   readonly fpsCap?: FpsCap;
   /** Takes newly counted frame timings to keep (SCR-2190). */
   readonly onPerf?: ((record: PerfRecord) => void) | undefined;
+  /** The frame rate has stayed low at a quality that can be lowered (SCR-2323). */
+  readonly onSlow?: ((fps: number) => void) | undefined;
   /** Rendering style (settings). */
   readonly style?: StyleId;
   readonly seed: number;

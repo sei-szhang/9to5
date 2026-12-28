@@ -180,6 +180,16 @@ The game counts the frames it draws, per style and quality, by the time between 
 50 ms, longer; gaps over 250 ms are pauses). The tally is kept in browser storage under
 `perf-record` for work on performance: it is not shown, never sent, and reset with the settings.
 
+Furnishings that share a shape and a material are one instanced mesh (SCR-2326). In first person only
+the ceilings that can be seen are drawn (SCR-2320): the player's room, open areas, rooms behind an
+open door and rooms with glass to look in through; third person draws none. Shaders are compiled
+while the loading screen is up (SCR-2322), and leaving a run gives its graphics context back at once.
+
+When frames stay under 24 a second for 10 seconds (not counting the first 8 of a run) at High or
+Medium, a notice suggests a lower quality, with a **Display** button that opens Settings on that tab
+(SCR-2323). It comes at most once in 10 minutes. If the browser takes the graphics context away, a
+notice says so. Load time, slow frames and a lost context are written to the log.
+
 ## 10. Rendering styles
 
 The **Style** setting (Settings > Display) chooses how the world and the play screen are drawn:

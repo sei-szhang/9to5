@@ -194,3 +194,33 @@ describe.runIf(HAS_ELEVENLABS)("Topple & Co.'s voices (SCR-1210)", () => {
     expect(plan?.playerVoice(() => 0)).toBe("game-hello-cheery-m");
   });
 });
+
+describe("a sound system that never starts (SCR-2321)", () => {
+  it("has its refusals taken, so none goes unhandled", async () => {
+    const waiting: ((reason: Error) => void)[] = [];
+    const never = (): Promise<void> =>
+      new Promise((_, reject) => {
+        waiting.push(reject);
+      });
+    const ctx = {
+      state: "suspended",
+      resume: never,
+      suspend: never,
+      close: () => Promise.resolve(),
+      createGain: () => ({ gain: { value: 0 }, connect: () => undefined }),
+    } as unknown as AudioContext;
+    const player = new SoundPlayer(
+      soundPlan(undefined, new Map()),
+      { muted: false, music: 1, effects: 1, voices: 1 },
+      { context: () => ctx, now: () => 0, random: () => 0 },
+    );
+    player.unlock();
+    player.unlock();
+    player.setHidden(true);
+    player.dispose();
+    for (const reject of waiting) reject(new Error("AudioContext is closed."));
+    // Vitest fails the run on an unhandled rejection.
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(waiting).toHaveLength(3);
+  });
+});

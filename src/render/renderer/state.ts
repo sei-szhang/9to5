@@ -214,6 +214,9 @@ export abstract class RendererState {
   }
 
   update(frame: FrameInput): void {
+    // A style's extra passes would otherwise leave only the last pass counted (SCR-2327).
+    this.renderer.info.autoReset = false;
+    this.renderer.info.reset();
     const start = performance.now();
     const followed = frame.entities.find((e) => e.id === frame.followId);
     if (followed) {

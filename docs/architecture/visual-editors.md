@@ -3,8 +3,8 @@
 - **Status:** proposal of 2026-12-23, kept as the record of the design. The previewers it starts
   from are built (see [Screens and editor](../spec/06-screens-and-editor.md#5-world-editor)); the
   editors it proposes are not approved for building.
-- **Backlog:** [issue #152](https://github.com/sei-szhang/9to5/issues/152), which asks for
-  read-only viewers first. Options A below match it.
+- **Request:** read-only viewers first ([issue #152](https://github.com/sei-szhang/9to5/issues/152),
+  now closed; the work is in the project's tracker). Options A below match it.
 - **Names:** written with today's names (world, scenario, NPC). Counts of elements and efforts are
   from the day it was written and are relative sizes from reading the code, not tested estimates.
 

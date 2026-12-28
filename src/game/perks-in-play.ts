@@ -26,8 +26,7 @@ export function mapLegend(
 }
 
 /**
- * Sets up a run's perks in its office: the walking pace, held doors (Hold the Door) and, with
- * Insider's Map, every floor and lock known from the start.
+ * Sets up a run's perks in its office: the walking pace and, with Insider's Map, every floor and lock known from the start.
  */
 export function applyPerks(
   office: {
@@ -40,7 +39,6 @@ export function applyPerks(
 ): void {
   const { sim, spec, discovery, access } = office;
   sim.pace = () => perks?.walkPace() ?? 1;
-  sim.doors.keep = perks?.hasPerk("hold-the-door") === true;
   if (perks?.hasPerk("insiders-map") !== true) return;
   for (const floor of spec.floors) {
     discovery.visitFloor(floor.id);
@@ -57,14 +55,13 @@ export function restoreWorld(
   office: Parameters<typeof applyPerks>[0],
   save: {
     readonly discovery?: DiscoveryState | undefined;
-    readonly doors?: readonly string[] | undefined;
   },
   startFloorId: string,
   perks: SessionPerks | undefined,
 ): void {
   if (save.discovery) office.discovery.restore(save.discovery);
   office.discovery.visitFloor(startFloorId);
-  office.sim.doors.reset(save.doors ?? []);
+  office.sim.doors.clear();
   applyPerks(office, perks);
 }
 

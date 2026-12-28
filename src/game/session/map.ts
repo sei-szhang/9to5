@@ -45,11 +45,6 @@ export abstract class SessionMap extends SessionDay {
     this.options.stats?.enteredRoom(key);
   }
 
-  /** The doors Hold the Door has open for good, for a day save. */
-  keptDoors(): readonly string[] {
-    return this.sim.doors.kept();
-  }
-
   /** Puts the explored rooms, locks and doors back to a save, before {@link restartAt}. */
   restoreWorld(save: Parameters<typeof restoreWorld>[1]): void {
     const { access, perks } = this.options;

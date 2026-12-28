@@ -10,6 +10,18 @@
 .ww-assist .ww-bulb {
   margin: 0;
 }
+/* The same round button as the hint beside it, its robot drawn as large as the bulb. */
+.ww-assist .ww-assist__auto {
+  width: 2.75rem;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: var(--radius-pill);
+}
+.ww-assist__auto .roboticon {
+  width: 1.6rem;
+  height: 1.6rem;
+}
 /* At the right of the day's objectives heading (SCR-1783). */
 .ww-objectives__head {
   display: flex;

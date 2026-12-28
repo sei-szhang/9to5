@@ -21,9 +21,7 @@ import {
   filterRows,
   folderById,
   packageOf,
-  capEp,
   perkWaiting,
-  reprice,
   loadProgress,
   rowBadge,
   worldFilter,
@@ -37,6 +35,8 @@ import {
   SourceFilterButtons,
   useWorlds,
   type WorldSummary,
+  settlePool,
+  updateProgress,
 } from "../worlds";
 
 /** Which columns the lobby's table shows; kept while the page is open (SCR-1770). */
@@ -315,7 +315,7 @@ function perksPopup(props: {
           <PerkShop
             config={perks}
             startingPoint={pkg?.startingPoint}
-            progress={capEp(latest, cap)}
+            progress={settlePool(latest, perks)}
             onHelp={(max) => {
               openPerkHelp(modals, max);
             }}
@@ -362,16 +362,23 @@ function RowCells(props: {
   };
   const { perks, cap, openPerks } = perksPopup({ row, storage, modals, onSaved: setProgress });
   const done = worldCompletion(maxPpOf(row.id), progress);
-  // Read as the Perks popup reads it: the pool held to its limit, old prices given back.
-  const offered = offeredPerks(perks);
-  const waiting = cap !== undefined && perkWaiting(reprice(capEp(progress, cap), offered), offered);
+  // Read as the Perks popup reads it: gone perks and old prices given back, the pool in its limit.
+  const pool = settlePool(progress, perks);
+  const waiting = cap !== undefined && perkWaiting(pool, offeredPerks(perks));
+  // The saved pool is brought up to date as soon as it is seen, so no removed perk stays in it.
+  useEffect(() => {
+    if (pool !== progress)
+      void updateProgress(storage, row.id, (p) => settlePool(p, perks)).then((r) => {
+        setProgress(r.progress);
+      });
+  }, [row.id, progress]);
   return (
     <>
       <td class="scn-num" data-label="Completion">
         <strong>{done === undefined ? "–" : `${String(done)}%`}</strong>
       </td>
       <td class="scn-ep scn-num" data-label="EP">
-        {cap === undefined ? "–" : String(capEp(progress, cap).ep)}
+        {cap === undefined ? "–" : String(pool.ep)}
       </td>
       <td data-label="Perks">
         {perks ? (

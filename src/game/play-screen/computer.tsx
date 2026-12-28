@@ -179,6 +179,8 @@ export function DayAndComputer(props: {
   readonly chat: ChatPort | undefined;
   readonly ww: PlayWorkWeek;
   readonly paused: boolean;
+  /** The map opened from the game is up; it does not stop the clock. */
+  readonly mapOpen: boolean;
   /** A start-of-run or start-of-day popup is up. */
   readonly popupOpen: boolean;
   readonly session: { current: GameSession | undefined };
@@ -201,7 +203,9 @@ export function DayAndComputer(props: {
   latest.current = props;
   return (
     <>
-      {props.hud?.clock && !run?.challenge ? <DayClock clock={props.hud.clock} /> : null}
+      {props.hud?.clock && !run?.challenge ? (
+        <DayClock clock={props.hud.clock} front={props.mapOpen && !props.paused} />
+      ) : null}
       {run ? (
         <WorkWeekLayer
           run={run}

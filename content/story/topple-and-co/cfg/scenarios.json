@@ -23,6 +23,7 @@
       "objectives": [
         {
           "day": "mon",
+          "teaser": "Wobbert has to come from somewhere.",
           "goals": [
             {
               "kind": "pp",
@@ -50,6 +51,7 @@
         },
         {
           "day": "tue",
+          "teaser": "There's a second floor, you know.",
           "goals": [
             {
               "kind": "epic",
@@ -76,6 +78,7 @@
         },
         {
           "day": "wed",
+          "teaser": "The first Wobbert is in a box somewhere.",
           "goals": [
             {
               "kind": "pp",
@@ -106,6 +109,7 @@
         },
         {
           "day": "thu",
+          "teaser": "Launch day. The children have questions.",
           "goals": [
             {
               "kind": "pp",
@@ -239,6 +243,7 @@
       "objectives": [
         {
           "day": "mon",
+          "teaser": "Pull a few stitches and count.",
           "goals": [
             {
               "kind": "pp",
@@ -266,6 +271,7 @@
         },
         {
           "day": "tue",
+          "teaser": "The ledger remembers every order.",
           "goals": [
             {
               "kind": "epic",
@@ -297,6 +303,7 @@
         },
         {
           "day": "wed",
+          "teaser": "A new card for a new box.",
           "goals": [
             {
               "kind": "pp",
@@ -323,6 +330,7 @@
         },
         {
           "day": "thu",
+          "teaser": "Wobbert comes back. So do the children.",
           "goals": [
             {
               "kind": "pp",
@@ -443,6 +451,7 @@
       "objectives": [
         {
           "day": "mon",
+          "teaser": "Otto is learning to sew. Quietly.",
           "goals": [
             {
               "kind": "pp",
@@ -470,6 +479,7 @@
         },
         {
           "day": "tue",
+          "teaser": "A banner is hard to hide.",
           "goals": [
             {
               "kind": "pp",
@@ -497,6 +507,7 @@
         },
         {
           "day": "wed",
+          "teaser": "Keep Winifred looking the other way.",
           "goals": [
             {
               "kind": "pp",
@@ -524,6 +535,7 @@
         },
         {
           "day": "thu",
+          "teaser": "Party day. Mind the cake.",
           "goals": [
             {
               "kind": "pp",

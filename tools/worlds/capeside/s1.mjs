@@ -128,6 +128,7 @@ export const S1 = {
   },
   days: [
     {
+      teaser: "Where did that small wrench go?",
       goals: [{ kind: "pp", min: 15 }],
       bonus: 29,
       main: [
@@ -192,6 +193,7 @@ export const S1 = {
       ],
     },
     {
+      teaser: "Parade colors, mind the sprayer.",
       goals: [
         { kind: "pp", min: 13 },
         { kind: "reputation", min: 45 },
@@ -245,6 +247,7 @@ export const S1 = {
       ],
     },
     {
+      teaser: "Something is off in the wiring.",
       goals: [
         { kind: "pp", min: 32 },
         { kind: "reputation", min: 48 },
@@ -344,6 +347,7 @@ export const S1 = {
       },
     },
     {
+      teaser: "Capes on. Is the parade?",
       goals: [
         { kind: "pp", min: 34 },
         { kind: "reputation", min: 59 },

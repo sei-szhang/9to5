@@ -111,6 +111,7 @@ export const S1 = {
   },
   days: [
     {
+      teaser: "An old tin has notes in the margin.",
       goals: [{ kind: "pp", min: 10 }],
       bonus: 22,
       main: [
@@ -225,6 +226,7 @@ export const S1 = {
       ],
     },
     {
+      teaser: "A cake has to get up to the loft.",
       goals: [{ kind: "pp", min: 8 }],
       bonus: 19,
       news: [

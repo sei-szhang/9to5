@@ -148,6 +148,7 @@ export const S1 = {
   },
   days: [
     {
+      teaser: "Zip needs a new route.",
       goals: [pp(24), rep(29)],
       bonus: 40,
       meeting: meet(
@@ -245,6 +246,7 @@ export const S1 = {
       ],
     },
     {
+      teaser: "Gate B has other ideas.",
       goals: [pp(38), rep(37), ...social(PR, [8, 4])],
       bonus: 52,
       meeting: meet(
@@ -342,6 +344,7 @@ export const S1 = {
       ],
     },
     {
+      teaser: "All four pads, all at once.",
       goals: [pp(38), rep(43), ...social(PR, [12, 4])],
       bonus: 52,
       meeting: meet(
@@ -451,6 +454,7 @@ export const S1 = {
       ],
     },
     {
+      teaser: "Fireworks night. Hold on to your hat.",
       goals: [pp(38), rep(52), ...social(PR, [15, 7])],
       bonus: 52,
       meeting: meet(

@@ -27,6 +27,7 @@
        "min": 32
       }
      ],
+     "teaser": "Two tool lists, one office.",
      "bonus": [
       {
        "kind": "pp",
@@ -63,6 +64,7 @@
       }
      ],
      "pick": 2,
+     "teaser": "Has anyone counted the chairs?",
      "bonus": [
       {
        "kind": "pp",
@@ -104,6 +106,7 @@
       }
      ],
      "pick": 2,
+     "teaser": "The partners want a word.",
      "bonus": [
       {
        "kind": "pp",
@@ -145,6 +148,7 @@
       }
      ],
      "pick": 2,
+     "teaser": "A new name needs a new plate.",
      "bonus": [
       {
        "kind": "pp",
@@ -263,6 +267,7 @@
        "min": 32
       }
      ],
+     "teaser": "Two sketches are going on the wall.",
      "bonus": [
       {
        "kind": "pp",
@@ -298,6 +303,7 @@
       }
      ],
      "pick": 2,
+     "teaser": "Somebody should check those figures.",
      "bonus": [
       {
        "kind": "pp",
@@ -340,6 +346,7 @@
       }
      ],
      "pick": 2,
+     "teaser": "Two plans have to become one.",
      "bonus": [
       {
        "kind": "pp",
@@ -382,6 +389,7 @@
       }
      ],
      "pick": 2,
+     "teaser": "Send-off day. Carry carefully.",
      "bonus": [
       {
        "kind": "pp",
@@ -501,6 +509,7 @@
        "min": 46
       }
      ],
+     "teaser": "Everyone has their side to tell.",
      "bonus": [
       {
        "kind": "pp",
@@ -531,6 +540,7 @@
        "min": 34
       }
      ],
+     "teaser": "An offer needs carrying across.",
      "bonus": [
       {
        "kind": "pp",
@@ -585,6 +595,7 @@
       }
      ],
      "pick": 3,
+     "teaser": "Who does what, and who owes what?",
      "bonus": [
       {
        "kind": "pp",
@@ -638,6 +649,7 @@
       }
      ],
      "pick": 3,
+     "teaser": "The client is waiting.",
      "bonus": [
       {
        "kind": "pp",

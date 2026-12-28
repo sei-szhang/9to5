@@ -137,6 +137,7 @@ export const S1 = {
   },
   days: [
     {
+      teaser: "Level one loads. The rest may not.",
       goals: [{ kind: "pp", min: 36 }],
       bonus: 40,
       main: [
@@ -255,6 +256,7 @@ export const S1 = {
       ],
     },
     {
+      teaser: "Something keeps going round and round.",
       goals: [
         { kind: "pp", min: 40 },
         { kind: "reputation", min: 38 },
@@ -386,6 +388,7 @@ export const S1 = {
       },
     },
     {
+      teaser: "The factory is waiting for a form.",
       goals: [
         { kind: "pp", min: 46 },
         { kind: "reputation", min: 40 },

@@ -157,7 +157,7 @@ function dots(c: Ceiling): void {
       const cz = z + (i % 2) * 0.27;
       return Array.from({ length: 8 }, (_, k): Vec2 => {
         const a = (k * Math.PI) / 4;
-        return [x + 0.09 * Math.cos(a), cz + 0.09 * Math.sin(a)];
+        return [x + 0.06 * Math.cos(a), cz + 0.06 * Math.sin(a)];
       });
     }),
   );
@@ -397,13 +397,13 @@ export const CEILING_STYLES: Readonly<Record<StyleId, CeilingStyle>> = {
   comic: { surface: dots, lamps: [burst, bulb], odd: [pow] },
   pixel: { surface: checker, lamps: [blockLamp, cubeLamp], odd: [itemBlock] },
   storybook: {
-    shade: ["#3A2A1E", 0.4],
+    shade: ["#3A2A1E", 0.6],
     surface: timbers,
     lamps: [lantern, candleWheel],
     odd: [herbs],
   },
   sketch: {
-    shade: ["#EFE9D8", 0.6],
+    shade: ["#F6F1E4", 0.9],
     surface: ruled,
     lamps: [scribbleLamp, doodleSun],
     odd: [plane],
@@ -416,5 +416,5 @@ export const CEILING_STYLES: Readonly<Record<StyleId, CeilingStyle>> = {
     odd: [slowFan],
   },
   papercraft: { surface: patchwork, lamps: [paperLantern, paperStar], odd: [bunting, cloud] },
-  cyber: { shade: ["#140A2E", 0.65], surface: seams, lamps: [neonRing, lightBars], odd: [holo] },
+  cyber: { shade: ["#140A2E", 0.88], surface: seams, lamps: [neonRing, lightBars], odd: [holo] },
 };

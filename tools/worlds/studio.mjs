@@ -353,10 +353,11 @@ const noir = {
   },
   defs: () =>
     `<radialGradient id='lamp' cx='.3' cy='.2' r='1'><stop offset='0' stop-color='#fffbe8' stop-opacity='.55'/><stop offset='.55' stop-color='#888' stop-opacity='0'/><stop offset='1' stop-color='#000' stop-opacity='.6'/></radialGradient>`,
-  shape(o) {
+  shape(o, f) {
     const fill = noirColor(o.fill);
     if (o.flat) return pathTag(o.pts, true, `fill='${fill}'`);
-    const id = `n${Math.round(o.pts[0][0] * 7 + o.pts[0][1] * 13 + o.pts.length)}`;
+    // Its own name: two shapes of one name would both be painted like the first.
+    const id = `n${f.next()}`;
     return (
       `<g transform='translate(5 5)'>${pathTag(o.pts, true, "fill='#000' fill-opacity='.45'")}</g>` +
       `<linearGradient id='${id}' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${light(fill, 0.22)}'/><stop offset='.55' stop-color='${fill}'/><stop offset='1' stop-color='${dark(fill, 0.55)}'/></linearGradient>` +

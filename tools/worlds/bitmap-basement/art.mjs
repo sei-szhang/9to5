@@ -1,5 +1,7 @@
 // The pictures of Bitmap Basement: scenes and sprites on one grid of big square pixels.
 import { paper, star } from "../props.mjs";
+import { meetingPicture, figure } from "../meeting-art.mjs";
+import { PEOPLE } from "./people.mjs";
 import { makeStudio } from "../studio.mjs";
 
 const INK = "#16121f";
@@ -256,6 +258,8 @@ const memory = () =>
     a.text(120, 148, "RED = MUSIC COUNT", 12, RED);
     a.text(120, 164, "YELLOW = DO NOT", 12, INK);
   });
+
+const seat = (id, extra) => figure(PEOPLE.find((p) => p.id === id).person, extra);
 
 export const IMAGES = [
   {
@@ -523,4 +527,87 @@ export const IMAGES = [
     }),
   },
   ...Object.keys(SPRITES).map((id) => ({ id, label: id.replace(/-/g, " "), svg: printed(id) })),
+  {
+    id: "meeting-room",
+    label: "The meeting room in the basement",
+    svg: meetingPicture(S, {
+      cast: [
+        seat("vic"),
+        seat("nova"),
+        seat("hex"),
+        seat("lumen"),
+        seat("parity", { glasses: true }),
+        seat("dot"),
+      ],
+      bg: NIGHT,
+      room: (a) => {
+        a.rect(16, 8, 76, 24, GREY);
+        a.rect(20, 12, 68, 16, "#6fb7e0");
+        for (let x = 24; x < 88; x += 10) a.rect(x, 20, 3, 8, GREEN);
+        a.rect(110, 14, 62, 44, PAPER);
+        a.line(
+          [
+            [118, 48],
+            [118, 32],
+            [134, 32],
+            [134, 42],
+            [150, 42],
+            [150, 22],
+            [162, 22],
+          ],
+          RED,
+          3,
+        );
+        a.rect(158, 18, 8, 8, YELLOW);
+        a.rect(186, 22, 40, 34, GREY);
+        a.rect(190, 26, 32, 24, INK);
+        for (const [x, y, w] of [
+          [194, 30, 16],
+          [194, 36, 22],
+          [194, 42, 10],
+        ])
+          a.rect(x, y, w, 3, GREEN);
+        a.line(
+          [
+            [0, 4],
+            [240, 4],
+          ],
+          PURPLE,
+          3,
+        );
+      },
+      table: BROWN,
+      things: (a) => {
+        a.rect(92, 128, 48, 18, PAPER);
+        a.poly(
+          [
+            [98, 131],
+            [134, 131],
+            [116, 144],
+          ],
+          YELLOW,
+        );
+        for (const [x, y] of [
+          [108, 134],
+          [122, 133],
+          [116, 139],
+        ])
+          a.dot(x, y, 2, RED);
+        for (const x of [40, 186]) {
+          a.rect(x, 126, 12, 18, x < 100 ? RED : BLUE);
+          a.rect(x, 130, 12, 3, PAPER);
+        }
+        a.line(
+          [
+            [148, 144],
+            [166, 132],
+            [178, 146],
+            [200, 150],
+          ],
+          INK,
+          2,
+        );
+      },
+    }),
+  },
 ];

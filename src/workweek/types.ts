@@ -675,6 +675,8 @@ export interface TaskBank {
 /** `9to5-schedule-bank`: email texts and meeting definitions. */
 export interface ScheduleBank {
   readonly format: "9to5-schedule-bank";
+  /** The picture of a meeting here, shown while people talk in one (SCR-2460). */
+  readonly meetingImageId?: string;
   readonly emails: readonly {
     readonly id: string;
     readonly sender: string;

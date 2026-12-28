@@ -24,7 +24,8 @@
         "file": "lib/sudoku-puzzles-bank.json"
       }
     ],
-    "questionBank": "lib/question-bank.json"
+    "questionBank": "lib/question-bank.json",
+    "imageBank": "lib/image-bank.json"
   },
   "scenarios": "cfg/scenarios.json",
   "characters": "cfg/characters.json"

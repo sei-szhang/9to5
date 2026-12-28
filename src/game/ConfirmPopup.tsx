@@ -12,6 +12,10 @@ export function ConfirmPopup(props: {
   /** The button that goes ahead. */
   readonly confirm: string;
   readonly testId: string;
+  /** The way back's words. */
+  readonly cancel?: string;
+  /** What goes ahead cannot be undone: its button is red. */
+  readonly danger?: boolean;
   readonly onConfirm: () => void;
   readonly onCancel: () => void;
 }): JSX.Element {
@@ -37,14 +41,14 @@ export function ConfirmPopup(props: {
         <button
           ref={button}
           type="button"
-          class="computer__button ww-offer__accept"
+          class={`computer__button ${props.danger ? "ui-button--danger" : "ww-offer__accept"}`}
           data-testid={props.testId}
           onClick={props.onConfirm}
         >
           {props.confirm}
         </button>{" "}
         <button type="button" class="computer__button" onClick={props.onCancel}>
-          Cancel
+          {props.cancel ?? "Cancel"}
         </button>
       </div>
     </div>

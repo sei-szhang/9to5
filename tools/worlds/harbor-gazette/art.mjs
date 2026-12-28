@@ -1,5 +1,7 @@
 // The pictures of The Harbor Gazette: hard light, deep shadow, and one red thing at a time.
 import { cup, lampost, paper, person } from "../props.mjs";
+import { meetingPicture, figure } from "../meeting-art.mjs";
+import { PEOPLE } from "./people.mjs";
 import { makeStudio } from "../studio.mjs";
 
 const INK = "#1b1b20";
@@ -234,6 +236,8 @@ const countdown = (days) =>
         6,
       );
   });
+
+const seat = (id, extra) => figure(PEOPLE.find((p) => p.id === id).person, extra);
 
 export const IMAGES = [
   {
@@ -691,4 +695,103 @@ export const IMAGES = [
     label: letter ? `Lead letter ${letter}` : "Blank lead block",
     svg: type(letter, i),
   })),
+  {
+    id: "meeting-room",
+    label: "The editor's table, blinds half shut",
+    svg: meetingPicture(S, {
+      cast: [
+        seat("osei"),
+        seat("vance"),
+        seat("ida", { glasses: true }),
+        seat("mina"),
+        seat("joe"),
+        seat("harlan"),
+      ],
+      bg: DARK,
+      room: (a) => {
+        a.rect(14, 8, 112, 72, PAPER);
+        ship(a, 70, 66, 0.7);
+        for (let y = 14; y < 46; y += 8)
+          a.line(
+            [
+              [14, y],
+              [126, y],
+            ],
+            INK,
+            3,
+          );
+        a.line(
+          [
+            [70, 8],
+            [70, 80],
+          ],
+          INK,
+          3,
+        );
+        a.rect(144, 14, 44, 56, PAPER);
+        a.text(166, 28, "GAZETTE", 8, INK, { bold: true });
+        a.line(
+          [
+            [150, 33],
+            [182, 33],
+          ],
+          RED,
+          2,
+        );
+        print(a, 150, 40, 32, 4);
+        a.line(
+          [
+            [214, 0],
+            [214, 24],
+          ],
+          INK,
+          2,
+        );
+        a.poly(
+          [
+            [198, 40],
+            [206, 24],
+            [222, 24],
+            [230, 40],
+          ],
+          RED,
+        );
+        a.poly(
+          [
+            [198, 40],
+            [230, 40],
+            [240, 104],
+            [186, 104],
+          ],
+          "#4a4c52",
+        );
+      },
+      table: WOOD,
+      things: (a) => {
+        a.rect(92, 126, 56, 20, PAPER);
+        a.line(
+          [
+            [98, 131],
+            [142, 131],
+          ],
+          INK,
+          3,
+        );
+        print(a, 98, 136, 20, 2);
+        print(a, 124, 136, 18, 2);
+        a.line(
+          [
+            [154, 144],
+            [174, 134],
+          ],
+          RED,
+          3,
+        );
+        for (const x of [44, 190]) {
+          a.rect(x, 130, 12, 12, PAPER);
+          a.oval(x + 6, 131, 5, 2, INK);
+        }
+      },
+    }),
+  },
 ];

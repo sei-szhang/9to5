@@ -60,6 +60,13 @@ export function checkSchedule(f: WorldFiles, out: Out): void {
 
 /** A meeting's briefing speaks only of the meeting's own steps (SCR-1941). */
 function briefingCheck(f: WorldFiles, out: Out): void {
+  const picture = f.scheduleBank.meetingImageId;
+  if (picture !== undefined && !f.imageBank?.images.some((i) => i.id === picture))
+    out.push({
+      file: f.setup.files.scheduleBank,
+      id: "meetingImageId",
+      message: `Unknown image "${picture}".`,
+    });
   for (const m of f.scheduleBank.meetings) {
     const steps = new Set([...m.taskIds, ...(m.promptIds ?? [])]);
     for (const id of Object.keys(m.briefing ?? {}))

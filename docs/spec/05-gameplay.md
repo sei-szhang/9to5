@@ -405,7 +405,7 @@ counts. Copier Jam and Spot the Typo have **Submit**; Cable Connect and Calendar
 themselves or when the time runs out. A 4×4 Sudoku's keypad has 1 to 4 in two rows over **Erase**
 and **Submit**. **Play again** sits centered at the foot of the window.
 
-**In a meeting** the meeting's lines, the task count, title and description give way while a
+**In a meeting** the task count, title and description give way while a
 game runs and while its result shows, and the time bar never lies over a control.
 
 **Leaving.** Before **Start** the window can be closed. Once a game's clock runs it cannot: it is
@@ -596,12 +596,16 @@ and after closing a minigame midway. The lines come from the characters file
   with the reason if locked).
 - **Join** from inside the room while starting; a dialog offers it, "Not now" puts the player
   outside and walking in asks again. No late joining, no penalty for missing.
-- **Briefing:** a meeting may give words for any of its steps (`briefing`, doc 04). At that step
-  whoever sent the meeting (the email's sender or the NPC who offered it) says them, with their
-  portrait where they are an NPC: under a task's title and description, or above a question.
-- The meeting dialog cannot be closed, only **Abandon** (confirmed; keeps what was earned; no
-  rejoin). It shows opening lines, then the tasks and reputation questions one at a time, each
-  paying at once. Then the clock jumps to the scheduled end and the player stands outside the door.
+- A meeting cannot be closed, only **Abandon** (confirmed in a pop-up; keeps what was earned; no
+  rejoin).
+- **Talk:** people speak one at a time in the interaction panel, with their portrait, and
+  **Continue** is the only choice. A small window above, from the line where dialogs start down to
+  the panel, holds the world's meeting picture (`meetingImageId`, doc 04) and **Abandon**. Before
+  the first step come the meeting's opening lines (`dialogue`); before any step, the sender's words
+  about it (`briefing`: the email's sender or the NPC who offered it, else the first opening
+  speaker who is an NPC).
+- Then the step's window opens: tasks and reputation questions one at a time, each paying at once.
+  After the last, the clock jumps to the scheduled end and the player stands outside the door.
 
 ## 12. Collectibles and discovery
 

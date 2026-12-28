@@ -1,5 +1,7 @@
 // The pictures of Capeside Support, in flat comic colors with heavy ink.
 import { cat, cloud, house, person, star, table } from "../props.mjs";
+import { meetingPicture, figure } from "../meeting-art.mjs";
+import { PEOPLE } from "./people.mjs";
 import { makeStudio } from "../studio.mjs";
 
 const INK = "#1B1B2F";
@@ -361,6 +363,8 @@ const emblem = (a) => {
   star(a, 120, 112, 18, WHITE);
 };
 
+const seat = (id, extra) => figure(PEOPLE.find((p) => p.id === id).person, extra);
+
 export const IMAGES = [
   {
     id: "logo",
@@ -686,6 +690,81 @@ export const IMAGES = [
       a.text(100, 116, "POW!", 44, RED);
       star(a, 46, 62, 9, BLUE);
       star(a, 154, 140, 11, GREEN);
+    }),
+  },
+  {
+    id: "meeting-room",
+    label: "The lounge at Capeside, with tea",
+    svg: meetingPicture(S, {
+      cast: [
+        seat("marigold"),
+        seat("fizz", { glasses: true }),
+        seat("meridian", { cape: RED }),
+        seat("stone"),
+        seat("gust"),
+        seat("pip"),
+      ],
+      bg: YELLOW,
+      room: (a) => {
+        a.rect(10, 8, 150, 74, INK);
+        a.rect(14, 12, 142, 66, SKY);
+        city(a, 78, "#5b6fa8", 142);
+        a.rect(84, 12, 4, 66, INK);
+        burst(a, 196, 34, 27, 17, RED);
+        a.text(196, 40, "HQ", 18, WHITE, { bold: true });
+        a.line(
+          [
+            [196, 62],
+            [196, 84],
+          ],
+          INK,
+          2,
+        );
+        a.poly(
+          [
+            [182, 84],
+            [210, 84],
+            [204, 70],
+            [188, 70],
+          ],
+          PURPLE,
+        );
+      },
+      table: BLUE,
+      things: (a) => {
+        a.oval(120, 136, 17, 11, RED);
+        a.curve(
+          [
+            [136, 134],
+            [148, 128],
+            [146, 122],
+          ],
+          RED,
+          5,
+        );
+        a.curve(
+          [
+            [104, 130],
+            [94, 136],
+            [106, 142],
+          ],
+          RED,
+          4,
+        );
+        a.dot(120, 123, 4, YELLOW);
+        for (const x of [42, 74, 164, 196]) {
+          a.rect(x - 6, 132, 12, 11, WHITE);
+          a.curve(
+            [
+              [x, 129],
+              [x - 3, 124],
+              [x + 1, 119],
+            ],
+            WHITE,
+            2,
+          );
+        }
+      },
     }),
   },
 ];

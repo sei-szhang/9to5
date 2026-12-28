@@ -3,6 +3,7 @@
   "version": 1,
   "simplename": "Events",
   "id": "tutorial-meetings-schedule-bank",
+  "meetingImageId": "meeting-room",
   "emails": [
     {
       "id": "meeting-invite",

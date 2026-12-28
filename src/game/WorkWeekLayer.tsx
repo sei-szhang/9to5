@@ -351,6 +351,7 @@ export function WorkWeekLayer(props: {
             <MeetingDialogs
               run={run}
               modal={modal}
+              images={props.images}
               setModal={setModal}
               onDecline={props.onDeclineMeeting}
               onLeave={props.onLeaveMeeting}
@@ -521,6 +522,7 @@ function ListPanels(props: {
 function MeetingDialogs(props: {
   readonly run: WorkWeekRun;
   readonly modal: WorkWeekModal | undefined;
+  readonly images: ReadonlyMap<string, string> | undefined;
   readonly setModal: (m: WorkWeekModal | undefined) => void;
   readonly onDecline: (id: string) => void;
   readonly onLeave: (id: string) => void;
@@ -544,6 +546,7 @@ function MeetingDialogs(props: {
     <MeetingDialog
       run={run}
       meetingId={modal.id}
+      images={props.images}
       onLeave={() => {
         props.onLeave(modal.id);
       }}

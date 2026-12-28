@@ -2,6 +2,7 @@ import { meetingStatus, type Meeting, type MeetingStatus } from "../meetings";
 import { WEEKDAYS, type DialoguePrompt, type NpcPlacement, type TaskDefinition } from "../types";
 import { boostedProbability, reputationHelpBoost } from "../help";
 import { RunTasks } from "./tasks";
+import { talkLines, type Speaker, type TalkLine } from "../meeting-talk";
 import {
   type CalendarEntry,
   type MeetingDone,
@@ -234,12 +235,17 @@ export abstract class RunMeetings extends RunTasks {
     const flow = st?.flow;
     if (!m || st?.attendance !== "joined" || !flow) return undefined;
     const total = m.taskIds.length + m.promptIds.length;
-    const base = { meeting: m, total, index: flow.step, briefing: this.briefingOf(m, st) };
+    const base = { meeting: m, total, index: flow.step };
     const taskId = m.taskIds[flow.step];
     if (taskId !== undefined) {
       const attempt = this.attempts.get(this.stepAttemptId(id, taskId));
       return attempt
-        ? { ...base, step: { kind: "task", attempt }, stepDone: attempt.status !== "active" }
+        ? {
+            ...base,
+            talk: attempt.status === "active" ? this.talkOf(m, st) : undefined,
+            step: { kind: "task", attempt },
+            stepDone: attempt.status !== "active",
+          }
         : undefined;
     }
     const prompt = this.meetingPrompt(m, flow.step);
@@ -248,23 +254,43 @@ export abstract class RunMeetings extends RunTasks {
     const odds: Record<string, number> = {};
     for (const c of prompt.choices)
       odds[c.id] = Math.round(boostedProbability(c.reward.percent / 100, flow.boost ?? 0) * 100);
+    const stepDone = result !== undefined || flow.skipped === prompt.id;
     return {
       ...base,
+      talk: stepDone ? undefined : this.talkOf(m, st),
       step: { kind: "prompt", prompt, odds, helped: flow.boost !== undefined, result },
-      stepDone: result !== undefined || flow.skipped === prompt.id,
+      stepDone,
     };
   }
 
-  /** What the sender says at the current step, and who that is (SCR-1941). */
-  private briefingOf(m: Meeting, st: MeetingState): MeetingView["briefing"] {
+  /** The next line of the current step's talk, while there is one. */
+  private talkOf(m: Meeting, st: MeetingState): MeetingView["talk"] {
+    const lines = this.talkLinesOf(m, st);
+    const index = st.flow?.heard ?? 0;
+    const line = lines[index];
+    return line && { ...line, index, total: lines.length };
+  }
+
+  /** What is said before the current step, and by whom (SCR-1941, SCR-2460). */
+  private talkLinesOf(m: Meeting, st: MeetingState): TalkLine[] {
     const step = st.flow?.step ?? 0;
     const id = m.taskIds[step] ?? m.promptIds[step - m.taskIds.length] ?? "";
     const text = m.briefing[id];
-    if (text === undefined) return undefined;
     const from = st.acceptedFrom ?? this.words.apps.calendar;
-    const person = this.files.peopleBank.people.find((p) => p.name === from);
-    const npc = this.files.setup.npcPlacements.find((c) => c.personId === person?.id);
-    return { from, npcId: npc?.id, text };
+    const cast: Speaker[] = this.files.setup.npcPlacements.map((c) => ({
+      npcId: c.id,
+      name: this.personOf(c).person?.name ?? c.id,
+    }));
+    return talkLines(cast, m.lines, step, text === undefined ? undefined : { from, text });
+  }
+
+  /** The player has read the line being said; false when nothing is being said. */
+  hearMeetingLine(id: string): boolean {
+    const flow = this.meetingStates.get(id)?.flow;
+    if (!flow || !this.meetingView(id)?.talk) return false;
+    flow.heard = (flow.heard ?? 0) + 1;
+    this.changed();
+    return true;
   }
 
   private meetingPrompt(m: Meeting, step: number): DialoguePrompt | undefined {
@@ -339,6 +365,7 @@ export abstract class RunMeetings extends RunTasks {
     if (!v?.stepDone || !flow || v.index + 1 >= v.total) return false;
     flow.step += 1;
     delete flow.boost;
+    delete flow.heard;
     this.startStep(v.meeting, flow.step);
     this.changed();
     return true;

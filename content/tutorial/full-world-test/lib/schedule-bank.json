@@ -3,6 +3,7 @@
   "version": 1,
   "simplename": "Events",
   "id": "fst-schedule-bank",
+  "meetingImageId": "meeting-room",
   "emails": [
     {
       "id": "welcome",

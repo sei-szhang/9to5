@@ -174,7 +174,7 @@ export abstract class SessionState {
   /** Rooms explored so far; lives as long as the run, so it carries over between days. */
   readonly discovery = new Discovery();
 
-  /** The ids marked "?" overhead, as last sent by {@link setMarks}. */
+  /** The ids flagged overhead, as last sent by {@link setMarks}. */
   protected goals: readonly string[] = [];
 
   protected doorKey = "";

@@ -1,7 +1,7 @@
 import { upgradeAxisNames } from "./axis-names";
 import { STATION_APPS, type StartingPoint } from "./starting-point";
 import { z } from "zod";
-import { BOTTOMS, GENDERS, HEIGHTS, SIZES, STYLE_IDS, TOPS } from "../core";
+import { BOTTOMS, GENDERS, HEIGHTS, SIZES, STYLE_IDS, TOPS, WEEKDAY_KEYS } from "../core";
 import { objectiveDays, startValues, carryOver, DIFFICULTIES } from "./objective-schema";
 import type { StartValues } from "./objective-schema";
 import { SOCIAL_AXES, SOCIAL_MAX, SOCIAL_MIN } from "./social";
@@ -276,6 +276,13 @@ const scenario = z.strictObject({
     ),
   /** A strong day lowers the next day's PP goal (SCR-530). */
   carryOver: carryOver.optional(),
+  /** Social interaction starts on this day (SCR-2420). */
+  socialFrom: z
+    .enum(WEEKDAY_KEYS)
+    .optional()
+    .describe(
+      "The first day people ask social questions and a chat can score social capital. Before it there is neither. Left out, it is Monday.",
+    ),
   /** The start-of-run popup text. */
   intro: intro.optional(),
   config,

@@ -169,7 +169,7 @@ function invite(t: Talk): DockOption[] {
 function getToKnow(t: Talk): DockOption[] {
   const { run, npcId } = t;
   const left = run.socialCap - run.socialCount(npcId);
-  if (run.challenge || left <= 0) return [];
+  if (run.challenge || !run.socialOpen || left <= 0) return [];
   return [
     {
       label: "Get to know",
@@ -184,7 +184,7 @@ function getToKnow(t: Talk): DockOption[] {
 
 /** A dot for each social question answered, and one for today's scored chat (SCR-1561). */
 function Pips({ run, npcId }: { readonly run: WorkWeekRun; readonly npcId: string }) {
-  if (run.challenge) return null;
+  if (run.challenge || !run.socialOpen) return null;
   const count = run.socialCount(npcId);
   const cap = run.socialCap;
   return (
@@ -293,7 +293,7 @@ function Details({ t }: { readonly t: Talk }): JSX.Element {
         const goTo = run.placeToGo(a);
         return goTo === undefined ? null : (
           <p key={a.id} class="ww-place" data-testid="accepted-task">
-            <strong>{a.offer.task.title}</strong>: go {goTo} (marked "?").
+            <strong>{a.offer.task.title}</strong>: go {goTo} (marked with a flag).
           </p>
         );
       })}

@@ -1,4 +1,5 @@
 import type { JSX } from "preact";
+import { FLAG_PATH } from "../../core";
 
 /** A symbol drawn on a map: the Blueprint View's and the in-game map's (SCR-864). */
 export type MapSymbol =
@@ -81,9 +82,7 @@ const SYMBOLS: Readonly<Record<MapSymbol, readonly [string, JSX.Element]>> = {
     "Task goal",
     <>
       {dot("#f2c94c")}
-      <text x="8" y="11.4" fill="#1c1f24" font-size="10" font-weight="800" text-anchor="middle">
-        ?
-      </text>
+      <path d={FLAG_PATH} fill="#1c1f24" transform="translate(3.6 3.8) scale(0.36)" />
     </>,
   ],
   treasure: [

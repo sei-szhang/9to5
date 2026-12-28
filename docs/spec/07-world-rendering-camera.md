@@ -56,7 +56,7 @@ head and each limb are one mesh each with vertex colors, six draw calls a person
 Idle breathing and a distance-driven
 walk cycle. Every figure stands on a flat navigation arrow that points where it faces: the player's
 in the accent color, an NPC's in the personality color. NPCs also have a name and title
-label. Sprites: speech bubbles, thought bubble, quest marks ("!" and "?" yellow `#FFC21C`, "@" cyan
+label. Sprites: speech bubbles, thought bubble, quest marks ("!" and the objective flag, yellow `#FFC21C`, "@" cyan
 `#4FD8FF`, dark outline), the unread-picture mark (a white "i" on a blue `#2563EB` disc), gold social-question circles, the blue AI chat circle, the chat-cone triangle.
 
 - **Facing arrow.** Under every person, the outline of an arrow in their accent color, 75% opaque,
@@ -139,7 +139,7 @@ instead. Faded walls take no clicks.
 **Minimap:** 200 px canvas, north-up, room fills by type, walls, doors, connectors, player arrow,
 view cone and symbols; the floor is named at the top inside its frame and a dark block above shows
 the room. When a task goal waits on another
-floor, a corner badge shows "?" with ▲ (above) and/or ▼ (below). Click opens the full map.
+floor, a corner badge shows a flag with ▲ (above) and/or ▼ (below). Click opens the full map.
 
 **Full map** (M or Tab): one floor, a floor dropdown however many floors there are, live player
 and cone, and a search over the discovered rooms of all floors. A room is **discovered** once the
@@ -150,9 +150,9 @@ rooms, which stay gray. Drag moves the map; a slider, a pinch or the mouse wheel
 times the whole floor, and **↺** shows the whole floor again. On a phone it opens zoomed (at most
 2.2 times) around the player when the whole floor would fill much less than the frame.
 A floor not yet visited is a gray silhouette with "Undiscovered" in the middle and its task goals;
-nothing on it can be picked. A floor with a task goal has a "?" after its name in the dropdown.
+nothing on it can be picked. A floor with a task goal has a ⚑ after its name in the dropdown.
 
-**Task goals** (yellow disc with "?", legend "Task goal") mark exactly what has a "?" overhead
+**Task goals** (yellow disc with a dark flag, legend "Task goal") mark exactly what has a flag overhead
 ([05-gameplay.md](05-gameplay.md) §10): a talk or delivery target (followed as they walk), an item
 still to be fetched, the object a placed task is played at, the delivery room, or the room of a
 meeting that can be joined now. They show whether or not the room is explored or the floor locked,

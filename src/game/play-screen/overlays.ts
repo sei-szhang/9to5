@@ -9,7 +9,7 @@ import { useNewMeetings } from "../new-meetings";
 import { startPopupReady } from "../start-popup";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { codeOf, isKey } from "../keybindings";
-import { openTaskCount } from "../tracker-model";
+import { needsTasksWindow } from "../tracker-model";
 import { type PlayScreenProps, type PlayWorkWeek, type Recap } from "./types";
 
 /** The Menu window on screen, if any: Map, Tasks, Calendar, Directory, Me or Settings. */
@@ -260,10 +260,9 @@ function useStartEntries(d: StartEntryDeps): readonly StartMenuEntry[] {
     },
     {
       id: "tasks",
-      label: ww.run
-        ? `${words.apps.tasks} (${String(openTaskCount(ww.run.attempts.values()))})`
-        : words.apps.tasks,
+      label: words.apps.tasks,
       key: "T",
+      mark: ww.run && needsTasksWindow(ww.run) ? "A task waits in Tasks" : undefined,
       enabled: ww.run !== undefined,
       run: () => {
         ww.setModal({ t: "tasks" });

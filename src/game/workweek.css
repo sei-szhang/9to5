@@ -1077,6 +1077,17 @@
   cursor: pointer;
 }
 
+/* Notices stay at the top while a question is asked and let presses through, so none of them
+   covers an answer (SCR-2421). */
+.app:has(.play .ww-question) .ui-toasts {
+  top: var(--space-4);
+  bottom: auto;
+  pointer-events: none;
+}
+.app:has(.play .ww-question) .ui-toasts button {
+  pointer-events: auto;
+}
+
 .ww-question__who {
   display: flex;
   align-items: center;

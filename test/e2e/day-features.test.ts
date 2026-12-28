@@ -49,7 +49,7 @@ describe("Tutorial: Tasks at a place, Leaving work early and Endings (SCR-570 to
     expect(itemMarks(g.run).has("west-copier")).toBe(false);
     const a = g.accept("mon-unjam-copier");
     expect(a && g.run.placeToGo(a)).toMatch(/^at the copier/);
-    expect(itemMarks(g.run).get("west-copier")).toBe("?");
+    expect(itemMarks(g.run).get("west-copier")).toBe("flag");
     g.playGame("mon-unjam-copier");
     expect(itemMarks(g.run).has("west-copier")).toBe(false);
   });

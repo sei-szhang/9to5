@@ -59,7 +59,7 @@ export interface SessionScene {
   readonly readables: readonly Spot[];
   /** Things to find (SCR-1070): their pictures in the office and the spots to pick them up. */
   readonly collectibles: readonly (CollectibleVisual & Spot)[];
-  /** Rooms a task or meeting can end in: each carries a "?" while it is the player's goal. */
+  /** Rooms a task or meeting can end in: each carries a flag while it is the player's goal. */
   readonly goalRooms: readonly Usable[];
   /** Every NPC's live pose and the walkers' movement (SCR-110). */
   readonly walkers: Walkers;

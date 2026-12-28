@@ -265,7 +265,7 @@ an expired one reads Abandoned (the offer in the Inbox says Expired).
 
 - **Carrying** is logged in the character sheet's Inventory (pick-up, delivery, drop).
 - **Placed tasks** (`placeKey`): accepted as usual but played only after using that object, which
-  shows "?" while the task is active.
+  shows a flag while the task is active.
 - **Repeatable minigames** (`repeatable`): the Inbox offer says **Play** and opens the game at once.
   A finished (not abandoned) attempt offers **Play again** (on the offer and in its window) until the deadline and
   before 17:00, with a newly drawn puzzle and shuffle. Each play pays and counts again; while a
@@ -431,7 +431,7 @@ with its EP) and **Practice**.
 - **Practice** is always there, as often as wanted, with a new level each time, at today's
   difficulty (else the last earlier one, else the first). It pays nothing, and a hint in it is free
   and starts no cooldown.
-- **Marks:** "!" while today's game is not started, "?" while it is under way, none otherwise.
+- **Marks:** "!" while today's game is not started, a flag while it is under way, none otherwise.
 
 ## 8. NPCs
 
@@ -554,9 +554,9 @@ with its EP) and **Practice**.
 ## 10. Marks and notices
 
 Overhead marks over NPCs, items and rooms: **"!"** something new (an offer, meeting or work
-talk), **"?"** a goal is done here (talk or delivery target, item to fetch, destination room,
+talk), **a flag** a goal is done here (talk or delivery target, item to fetch, destination room,
 joinable meeting room, placed task), a blue **"i"** something to read that gives no task (an unread
-picture), none when nothing. "?" wins. The starting point always shows **"@"**.
+picture), none when nothing. The flag wins. The starting point always shows **"@"**.
 
 **A reward is felt** (no added text). When PP, EP, Reputation or a social capital rises in a day,
 dots fly from the panel's portrait (else the open window, else the middle of the screen) to its

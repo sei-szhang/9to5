@@ -56,6 +56,12 @@ const EXEMPT: Readonly<Record<string, string>> = {
   "scenarios/scenarios[]/difficulty = medium": "Two scenarios cannot show all four ratings.",
   "scenarios/scenarios[]/difficulty = extreme": "Two scenarios cannot show all four ratings.",
   ...Object.fromEntries(
+    ["tue", "wed", "thu", "fri"].map((d) => [
+      `scenarios/scenarios[]/socialFrom = ${d}`,
+      "Social interaction is in the whole week here; Topple & Co. samples a later start.",
+    ]),
+  ),
+  ...Object.fromEntries(
     [
       "",
       "/missCost",

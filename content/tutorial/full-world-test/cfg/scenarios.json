@@ -6,6 +6,7 @@
   "scenarios": [
     {
       "id": "alice",
+      "socialFrom": "mon",
       "minReputation": 5,
       "title": "Analyst",
       "startRoom": {

@@ -1,4 +1,4 @@
-import type { DayReport, EpicView, GoalStatus, TaskAttempt } from "../workweek";
+import type { DayReport, EpicView, GoalStatus, TaskAttempt, WorkWeekRun } from "../workweek";
 
 /** A task or epic as the on-screen tracker names it (SCR-1030). */
 export interface TrackerTask {
@@ -9,9 +9,18 @@ export interface TrackerTask {
   readonly nested: boolean;
 }
 
-/** Open tasks: the accepted ones neither finished nor given up. */
-export function openTaskCount(attempts: Iterable<TaskAttempt>): number {
-  return [...attempts].filter((a) => a.status === "active").length;
+/**
+ * Whether an open task is played from the Tasks window: a quiz, game or Sudoku with no place to
+ * go to. A meeting's task is played in the meeting (SCR-2422).
+ */
+export function needsTasksWindow(run: Pick<WorkWeekRun, "attempts" | "placeToGo">): boolean {
+  return [...run.attempts.values()].some(
+    (a) =>
+      a.status === "active" &&
+      !a.id.startsWith("meeting:") &&
+      (a.trivia !== undefined || a.sudoku !== undefined || a.game !== undefined) &&
+      run.placeToGo(a) === undefined,
+  );
 }
 
 /** Open epics, each with its open tasks under it, then the open tasks of no epic. */

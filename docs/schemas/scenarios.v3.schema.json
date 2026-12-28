@@ -705,6 +705,17 @@
             ],
             "additionalProperties": false
           },
+          "socialFrom": {
+            "description": "The first day people ask social questions and a chat can score social capital. Before it there is neither. Left out, it is Monday.",
+            "type": "string",
+            "enum": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ]
+          },
           "intro": {
             "type": "object",
             "properties": {

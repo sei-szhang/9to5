@@ -1,4 +1,4 @@
-import { onDay, type Vec2, type WeekdayKey } from "../core";
+import { FLAG_PATH, onDay, type Vec2, type WeekdayKey } from "../core";
 import type { FloorModel } from "../world";
 
 /** What a map symbol stands for. */
@@ -19,7 +19,7 @@ export interface MapMarker {
   readonly always?: boolean;
   /** The days it is there; every day when unset (SCR-1062). */
   readonly days?: readonly WeekdayKey[] | undefined;
-  /** A goal of an active task or meeting is done here (SCR-1040): drawn as a "?". */
+  /** A goal of an active task or meeting is done here (SCR-1040): drawn as a flag. */
   readonly goal?: boolean;
   /** The starting point's own mark, in place of the computer picture (SCR-2000). */
   readonly glyph?: string | undefined;
@@ -217,7 +217,7 @@ export function drawMarkers(
   }
 }
 
-/** The task goal symbol: a yellow disc with a dark "?". */
+/** The task goal symbol: a yellow disc with a dark flag. */
 function drawGoal(ctx: CanvasRenderingContext2D, q: Vec2, r: number): void {
   ctx.fillStyle = GOAL_FILL;
   ctx.beginPath();
@@ -225,10 +225,12 @@ function drawGoal(ctx: CanvasRenderingContext2D, q: Vec2, r: number): void {
   ctx.fill();
   ctx.stroke();
   ctx.fillStyle = GOAL_INK;
-  ctx.font = `800 ${String(Math.round(r * 1.6))}px sans-serif`;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText("?", q[0], q[1] + r * 0.1);
+  const scale = (r * 1.45) / 20;
+  ctx.save();
+  ctx.translate(q[0] - 12.5 * scale, q[1] - 12 * scale);
+  ctx.scale(scale, scale);
+  ctx.fill(new Path2D(FLAG_PATH));
+  ctx.restore();
 }
 
 const GOAL_FILL = "#f2c94c";
@@ -248,7 +250,7 @@ export function goalDirections(
   };
 }
 
-/** A corner badge on the minimap: a "?" with an arrow toward each floor direction with a goal. */
+/** A corner badge on the minimap: a flag with an arrow toward each floor direction with a goal. */
 export function drawOffFloorGoals(
   ctx: CanvasRenderingContext2D,
   directions: { readonly up: boolean; readonly down: boolean },

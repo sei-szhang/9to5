@@ -5,7 +5,7 @@ NPCs, meetings and short minigames, ending in a score. The building and every pi
 content are data files that an AI can write, so the app is an engine and a **world** is the
 game. It ships as one HTML file that runs offline.
 
-This page links every document in this folder. The specification is **version 2.6** (2026-12-27)
+This page links every document in this folder. The specification is **version 2.7** (2026-12-27)
 and is meant to be enough to build the whole application again.
 
 ## Start here

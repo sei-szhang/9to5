@@ -5,6 +5,32 @@ tables at the end of each version list every commit, oldest first. Behavior deta
 in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 [decisions-log.md](decisions-log.md) (D).
 
+## 2.7 (2026-12-27)
+
+The documents and pictures brought up to date with the feedback wave after 2.6.
+
+### Changes since 2.6
+
+- Story worlds listed by difficulty with their style's icon, time played, no Interact button
+  (`0e107f1`; SCR-2180 to 2182).
+- A goodbye chat before the week's results (`11be677`; SCR-2220).
+- A base library of models that worlds reference (`5e8c242`; SCR-2200).
+- Story world pictures drawn in their world's style (`ef0c049`; D-2250).
+- Ceilings, High graphics by default, a roomier Capeside (`807e890`; SCR-2190 to 2192).
+- Reputation answers look and roll like social ones (`c7349f3`; SCR-2240).
+
+### Commits after 2.6
+
+| Commit | Date | PR | Change | Log entries |
+|---|---|---|---|---|
+| 6927c28 | 2026-12-27 | #428 | Docs: world songs, audio player and credits (2.6) |  |
+| 0e107f1 | 2026-12-27 | #429 | Order story worlds, show style and time played, tidy phone controls | SCR-2180 to 2182, D-2220 |
+| ef0c049 | 2026-12-27 | #430 | Redraw story world pictures in each world's style | D-2250 |
+| 11be677 | 2026-12-27 | #432 | Say goodbye before the week's results | SCR-2220, D-2260 |
+| 5e8c242 | 2026-12-27 | #431 | A base library of models that worlds reference | SCR-2200, D-2240 |
+| 807e890 | 2026-12-27 | #433 | Ceilings, High graphics by default, a roomier Capeside | SCR-2190 to 2192 |
+| c7349f3 | 2026-12-27 | #435 | Match Reputation bars to social answers | SCR-2240 |
+
 ## 2.6 (2026-12-27)
 
 The documents brought up to date with the new music and credits.

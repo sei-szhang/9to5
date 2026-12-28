@@ -238,8 +238,10 @@ try {
   await chat.getByRole("button", { name: "Close chat window" }).click();
   await shot(page, "marks", { clip: { x: 450, y: 210, width: 420, height: 280 }, width: 420 });
   await page.keyboard.press("Enter");
+  // Pinned, or the window fades before a slow machine takes the picture.
+  await chat.getByRole("button", { name: "Pin chat window" }).click();
   await chat.getByLabel("Chat message").fill("Good morning!");
-  await page.keyboard.press("Enter");
+  await chat.getByLabel("Chat message").press("Enter");
   await page.evaluate(() => globalThis.document.activeElement?.blur());
   await page.waitForTimeout(3000);
   if (wanted("screen")) {

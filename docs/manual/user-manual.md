@@ -29,8 +29,9 @@ job, story and difficulty, from Easy to Extreme. A **character** is who you are.
 some suit a scenario better than others. **About** tells you the story and who you are.
 
 - The buttons above the list show **Story** worlds, **Challenge** worlds (pure tests of skill),
-  **Tutorial** worlds (one thing to learn each) or your own (**User**).
-- **Days** says how long the week is. **Completion** is how much of the world's PP you have earned; **EP** is what you have banked, in worlds with perks.
+  **Tutorial** worlds (one thing to learn each) or your own (**User**). Story worlds are listed
+  easiest first, each with an icon of the look it is drawn in.
+- **Days** says how long the week is. **Played** is the time you have spent in a world. **Completion** is how much of the world's PP you have earned; **EP** is what you have banked, in worlds with perks.
 - A scenario with a 🔒 opens once you have finished an earlier one without auto play.
 
 ![The start popup: characters in a row, scenarios at the left, details at the right](screenshots/start-popup.webp)
@@ -54,8 +55,7 @@ run is over. Finish a path and take its trophy to win.
 6. **Menu**: the map, tasks, calendar, directory, you, chat, settings and **Exit** (**X**).
 7. **Clock**: the day and the time.
 
-Stand next to something you can use and a button above the clock names it: press it, **F** or the
-**Interact** button. Every window closes with
+Stand next to something you can use and a button above the clock names it: press it or **F**. Every window closes with
 **×** or **Esc**, except while a timed question or minigame is running. A grayed button says why
 when you press it.
 
@@ -108,7 +108,7 @@ starting point, in windows and in meetings.
 - **Leave Work** on your starting point ends the day early, on days that allow it. Some days end
   by themselves once their goal is met.
 - **Endings:** some weeks end with a story of how you did. A better ending can multiply your EP and
-  PP.
+  PP. Someone may say goodbye first: the results follow after **Goodbye**.
 
 ## Tasks
 
@@ -205,16 +205,16 @@ device**, which saves it unencrypted.
 
 ## Troubleshooting
 
-| Problem                         | What to do                                                           |
-| ------------------------------- | -------------------------------------------------------------------- |
-| The game is slow                | In a run, Settings → **Display**: quality **Low**, **Low walls** on. |
-| It looks different              | Each world has its look. In a run, Settings → Display → **Style**.   |
-| Text is too small or big        | In a run, Settings → **UI**.                                         |
-| There is no sound               | Click once in the page, then check Settings → Audio.                 |
-| A door will not open            | Walk up to it: it says when or how it opens.                         |
-| The AI chat app says no LLM API | Set it up in Settings and press **Test connection**.                 |
-| My worlds are gone              | Connect your folder again, or use the same browser.                  |
-| I found a bug                   | **About** has the version, diagnostics and the log.                  |
+| Problem                         | What to do                                                                         |
+| ------------------------------- | ---------------------------------------------------------------------------------- |
+| The game is slow                | In a run, Settings → **Display**: quality **Medium** or **Low**, **Low walls** on. |
+| It looks different              | Each world has its look. In a run, Settings → Display → **Style**.                 |
+| Text is too small or big        | In a run, Settings → **UI**.                                                       |
+| There is no sound               | Click once in the page, then check Settings → Audio.                               |
+| A door will not open            | Walk up to it: it says when or how it opens.                                       |
+| The AI chat app says no LLM API | Set it up in Settings and press **Test connection**.                               |
+| My worlds are gone              | Connect your folder again, or use the same browser.                                |
+| I found a bug                   | **About** has the version, diagnostics and the log.                                |
 
 ## Make your own world
 

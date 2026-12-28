@@ -3379,7 +3379,7 @@
    "difficulty": "easy",
    "activity": {
     "type": "fetch",
-    "pickupKey": "backup-shelf",
+    "pickupKey": "kitchen-pizza",
     "recipientKey": "hex",
     "itemLabel": "Code printout"
    },
@@ -3417,7 +3417,7 @@
    "difficulty": "easy",
    "activity": {
     "type": "fetch",
-    "pickupKey": "art-shelf",
+    "pickupKey": "backup-shelf",
     "recipientKey": "parity",
     "itemLabel": "Stack of bug cards"
    },
@@ -3436,7 +3436,7 @@
    "difficulty": "easy",
    "activity": {
     "type": "fetch",
-    "pickupKey": "backup-shelf",
+    "pickupKey": "art-shelf",
     "recipientKey": "dot",
     "itemLabel": "Stamp box"
    },
@@ -3455,7 +3455,7 @@
    "difficulty": "easy",
    "activity": {
     "type": "fetch",
-    "pickupKey": "server-reel",
+    "pickupKey": "booth-shelf",
     "recipientKey": "factory",
     "itemLabel": "Phone part"
    },
@@ -3474,7 +3474,7 @@
    "difficulty": "easy",
    "activity": {
     "type": "fetch",
-    "pickupKey": "booth-shelf",
+    "pickupKey": "nap-shelf",
     "recipientKey": "tape",
     "itemLabel": "Snack tin"
    },

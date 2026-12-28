@@ -40,9 +40,9 @@ player, without perks, has nothing required of them.
 
 Hints are ready every 4 hours at every level, in every world; only perks change that.
 
-**Favors** (SCR-2250): everyone who stands still has one, so no week is lost to chance alone on a
-Reputation or social goal. A player who uses them passes those goals every time, so the pass rates
-above are now met mostly through PP goals, minimum Reputation and time.
+**Favors** (SCR-2250, SCR-2270): everyone who stands still has one, offered once the day's other
+goals are met. A player with time left passes a Reputation or social goal with them, so finishing
+the other work early matters. The goals are not retuned for this until more play testing.
 
 A perfect player passes every day at every level with no perks. Idle time alone does not measure
 difficulty: stricter Reputation or social goals make days fail without changing it, so tune both
@@ -58,8 +58,8 @@ of them:
 - **Social questions** move one social color by a random amount, up or down. Each person asks three
   in a run.
 - **The AI chat** is scored once a day per person, mostly on that person's colors.
-- **Favors** are the only sure source. They cost walking time and are offered only while a primary
-  goal they raise is still unmet.
+- **Favors** are the only sure source. They cost walking time and are offered only once the day's
+  other primary goals are met, while a goal they raise is still unmet.
 - **Perks:** First Impression starts you 20 Reputation higher, Thick Skin halves Reputation losses,
   Social Butterfly stops social capital from dropping and Networker adds a social question.
 

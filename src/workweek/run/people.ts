@@ -120,12 +120,27 @@ export abstract class RunPeople extends RunClock {
   }
 
   /**
-   * The NPC's favor, while the run is short of a goal from today on that it raises: one at a time,
-   * and as often as needed (SCR-2250).
+   * Whether today's other primary goals are done, leaving only Reputation and social capital: all
+   * of them, or as many as count on a day that asks for some of its goals (SCR-2270).
+   */
+  private otherGoalsDone(): boolean {
+    const { day } = this.today();
+    const goals = objectiveDay(this.scenarioRules, day)?.goals ?? [];
+    const report = this.dayReport(day);
+    if (!report) return true;
+    const others = goals.flatMap((g, i) =>
+      g.kind === "reputation" || g.kind === "social" ? [] : [report.goals[i]?.met === true],
+    );
+    return others.filter(Boolean).length >= Math.min(report.need, others.length);
+  }
+
+  /**
+   * The NPC's favor, once today's other goals are done, while the run is short of a Reputation or
+   * social goal from today on that it raises: one at a time, and as often as needed (SCR-2250).
    */
   private favorOffer(c: NpcPlacement): Offer | undefined {
     const task = c.favor === undefined ? undefined : this.tasks.get(c.favor);
-    if (!task || this.challenge) return undefined;
+    if (!task || this.challenge || !this.otherGoalsDone()) return undefined;
     const { day } = this.today();
     const raises = this.favorRaises(c.id, task, standingTargets(this.scenarioRules, day));
     if (!raises.reputation && raises.social === 0) return undefined;

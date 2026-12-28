@@ -18,6 +18,8 @@ export interface Player {
   readonly guess: number;
   /** Walks are this many times as long as the direct way. */
   readonly detour: number;
+  /** Never takes a work talk or a social question, so only sure sources are left (SCR-2270). */
+  readonly silent?: boolean;
 }
 
 /** The three measured players. */
@@ -29,6 +31,14 @@ export const PLAYERS: readonly Player[] = [
 
 /** Makes `run` answer as `player` does, whatever auto play hands it. */
 export function handicap(run: WorkWeekRun, player: Player, seed: number): void {
+  if (player.silent) {
+    run.socialQuestion = () => undefined;
+    const view = run.view.bind(run);
+    run.view = (npcId) => {
+      const seen = view(npcId);
+      return seen && { ...seen, prompt: undefined };
+    };
+  }
   if (player.id === "perfect") return;
   const rng = new Rng(seedFromString(`player/${player.id}/${String(seed)}`));
   const chance = (p: number): boolean => rng.next() < p;

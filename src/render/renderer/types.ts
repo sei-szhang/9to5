@@ -135,5 +135,7 @@ export interface RenderHandle {
   setFirstPerson(view: FirstPersonCamera | undefined): void;
   resize(width: number, height: number, pixelRatio: number): void;
   stats(): RenderStats;
+  /** Settles once the shaders of what is on screen are compiled, or soon after at the latest. */
+  ready(): Promise<void>;
   dispose(): void;
 }

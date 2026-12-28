@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { STYLE_IDS } from "../core";
-import { CEILING_DROP_M, ceilingMesh, type CeilingRoom } from "./ceiling";
+import { CEILING_DROP_M, ceilingMesh, showCeilings, type CeilingRoom } from "./ceiling";
 
 /** A 6 by 4 m room whose top left corner is at `x`. */
 const room = (roomId: string, x: number, floor: string): CeilingRoom => ({
@@ -65,5 +65,21 @@ describe("ceiling (SCR-2191, SCR-2260)", () => {
       .toArray();
     expect(Math.abs(r - g)).toBeLessThan(0.02);
     expect(Math.abs(g - b)).toBeLessThan(0.02);
+  });
+
+  it("draws only the rooms it is told to, as one mesh (SCR-2320)", () => {
+    const mesh = ceilingMesh(rooms, 3, "lifelike");
+    const xs = (): number[] => {
+      const at = mesh.geometry.getAttribute("position");
+      return Array.from(mesh.geometry.getIndex()?.array ?? [], (v) => at.getX(v));
+    };
+    showCeilings(mesh, (id) => id === "b");
+    expect(xs().length).toBeGreaterThan(0);
+    expect(Math.min(...xs())).toBeGreaterThanOrEqual(6 - 1e-6);
+    expect(Math.max(...xs())).toBeLessThanOrEqual(12 + 1e-6);
+    showCeilings(mesh, () => true);
+    expect(xs().length).toBe(mesh.geometry.getAttribute("position").count);
+    showCeilings(mesh, () => false);
+    expect(xs()).toEqual([]);
   });
 });

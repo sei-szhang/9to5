@@ -75,12 +75,34 @@ function fittings(c: Ceiling, style: StyleId): void {
   });
 }
 
+/** Where one room's triangles lie among a ceiling mesh's vertices. */
+interface Span {
+  readonly roomId: string;
+  readonly start: number;
+  readonly end: number;
+}
+
+/** Draws only the rooms `shown` picks. The floor stays one mesh, so one draw call. */
+export function showCeilings(mesh: THREE.Mesh, shown: (roomId: string) => boolean): void {
+  const spans = mesh.userData.rooms as readonly Span[];
+  const picked = spans.filter((s) => shown(s.roomId));
+  const key = picked.map((s) => s.start).join();
+  if (key === mesh.userData.shownKey) return;
+  mesh.userData.shownKey = key;
+  const index = new Uint32Array(picked.reduce((n, s) => n + s.end - s.start, 0));
+  let at = 0;
+  for (const s of picked) for (let v = s.start; v < s.end; v += 1) index[at++] = v;
+  mesh.geometry.setIndex(new THREE.BufferAttribute(index, 1));
+}
+
 /** The ceiling of one floor at height `y`. */
 export function ceilingMesh(rooms: readonly CeilingRoom[], y: number, style: StyleId): THREE.Mesh {
   const paint = new Paint();
+  const spans: Span[] = [];
   for (const room of rooms) {
     const tris = trianglesOf(room.slab);
     if (tris.length === 0) continue;
+    const start = paint.positions.length / 3;
     const tones = tonesFor(room, style);
     const c: Ceiling = {
       paint,
@@ -94,6 +116,7 @@ export function ceilingMesh(rooms: readonly CeilingRoom[], y: number, style: Sty
     for (const tri of tris) paint.flat(tri, y, tones.base);
     CEILING_STYLES[style].surface(c);
     fittings(c, style);
+    spans.push({ roomId: room.slab.roomId, start, end: paint.positions.length / 3 });
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(paint.positions, 3));
@@ -104,5 +127,6 @@ export function ceilingMesh(rooms: readonly CeilingRoom[], y: number, style: Sty
     new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }),
   );
   mesh.name = "ceiling";
+  mesh.userData.rooms = spans;
   return mesh;
 }

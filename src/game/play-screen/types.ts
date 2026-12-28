@@ -60,9 +60,15 @@ export interface PlayScreenProps {
    * The settings form shown in the Settings dialog; it puts the given tabs (Saves, Controls)
    * after its own. Saved settings come back as props.
    */
-  readonly renderSettings?: (extraTabs: readonly TabSpec[]) => ComponentChildren;
+  readonly renderSettings?: (
+    extraTabs: readonly TabSpec[],
+    /** The tab to open on. */
+    tab?: string,
+  ) => ComponentChildren;
   /** The app log shown on the Settings dialog's Log tab; without it there is no Log tab. */
   readonly log?: LogPort | undefined;
+  /** Takes a line for the log about how the game is running. */
+  readonly onDiagnostic?: ((text: string) => void) | undefined;
   /** Takes frame timings to keep for working on performance (SCR-2190). */
   readonly onPerf?: ((record: PerfRecord) => void) | undefined;
   /** More lines for the start menu, after the built-in ones (Map, Tasks, Chat, Log, Settings). */

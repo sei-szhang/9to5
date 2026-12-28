@@ -115,6 +115,8 @@ export abstract class RendererView extends RendererFloor {
     this.furnish.dispose();
     this.player.dispose();
     this.renderer.dispose();
+    // Give the graphics context back now: the browser allows few, and each holds GPU memory.
+    this.renderer.forceContextLoss();
   }
 
   protected updateCamera(x: number, z: number, facing: number, moving: boolean, dt: number): void {

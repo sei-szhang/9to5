@@ -306,6 +306,9 @@ export function PlayRoute(props: {
       log={services.logger}
       held={asking}
       onPerf={(record) => void savePerf(services.storage, record)}
+      onDiagnostic={(text) => {
+        services.logger.info("play", text);
+      }}
       onQuit={() => {
         // Quit has asked already.
         navGuard.set(undefined);
@@ -361,9 +364,10 @@ function clip(text: string, max = 4000): string {
 function settingsRenderer(
   services: AppServices,
   worldStyle: StyleId | undefined,
-): (extra: readonly TabSpec[]) => JSX.Element {
-  return (extraTabs) => (
+): (extra: readonly TabSpec[], tab?: string) => JSX.Element {
+  return (extraTabs, tab) => (
     <SettingsForm
+      startTab={tab}
       services={services}
       inRun
       className="play-settings"

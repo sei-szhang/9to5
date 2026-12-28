@@ -51,6 +51,14 @@ const browserHost: SoundHost = {
 };
 
 /**
+ * A browser slow to start its sound leaves every `resume` waiting, and refuses them all when the
+ * run ends and the context closes. Sound is never worth an unhandled error (SCR-2321).
+ */
+function quietly(done: Promise<void> | undefined): void {
+  done?.catch(() => undefined);
+}
+
+/**
  * Plays a world's sounds through Web Audio. Nothing is created until {@link unlock}, which the
  * first click, tap or key calls: browsers allow no sound before one.
  */
@@ -89,13 +97,13 @@ export class SoundPlayer {
       for (const url of new Set(this.plan.songs)) void fetchSong(url);
       this.startMusic();
     }
-    if (this.ctx.state === "suspended") void this.ctx.resume();
+    if (this.ctx.state === "suspended") quietly(this.ctx.resume());
   }
 
   /** Stops the sound while the tab is hidden. */
   setHidden(hidden: boolean): void {
     if (!this.ctx) return;
-    void (hidden ? this.ctx.suspend() : this.ctx.resume());
+    quietly(hidden ? this.ctx.suspend() : this.ctx.resume());
   }
 
   setVolumes(volumes: Volumes): void {
@@ -142,7 +150,7 @@ export class SoundPlayer {
   dispose(): void {
     this.disposed = true;
     this.music = undefined;
-    void this.ctx?.close();
+    if (this.ctx) quietly(this.ctx.close());
     this.ctx = undefined;
   }
 

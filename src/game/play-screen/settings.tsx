@@ -69,7 +69,13 @@ export function Dialogs(p: {
       <RecapCard recap={p.recap} run={p.ww.run} session={p.session} onQuit={p.props.onQuit} />
       <ExitAsk overlays={p.overlays} run={p.ww.run} onExit={p.props.onQuit} />
       {p.paused ? (
-        <SettingsFor props={p.props} setPaused={p.setPaused} recap={p.recap} run={p.ww.run} />
+        <SettingsFor
+          props={p.props}
+          setPaused={p.setPaused}
+          recap={p.recap}
+          run={p.ww.run}
+          tab={p.overlays.settingsTab}
+        />
       ) : null}
     </>
   );
@@ -100,9 +106,11 @@ function SettingsFor(p: {
   readonly setPaused: (on: boolean) => void;
   readonly recap: Recap;
   readonly run: PlayWorkWeek["run"];
+  readonly tab: string | undefined;
 }): JSX.Element {
   return (
     <SettingsDialog
+      startTab={p.tab}
       name={p.props.title ?? p.props.spec.name}
       renderSettings={p.props.renderSettings}
       saves={p.recap.saves.list}
@@ -246,6 +254,7 @@ function SettingsDialog(props: {
   readonly onLoad: (save: RunSave | undefined) => void;
   readonly onClose: () => void;
   readonly log: LogPort | undefined;
+  readonly startTab: string | undefined;
 }): JSX.Element {
   const words = useStationWords();
   const [tab, setTab] = useState("saves");
@@ -288,7 +297,7 @@ function SettingsDialog(props: {
         </div>
         <div class="play__pause-body">
           {props.renderSettings ? (
-            props.renderSettings(extra)
+            props.renderSettings(extra, props.startTab)
           ) : (
             <Tabs label="Settings" tabs={extra} selected={tab} onSelect={setTab} />
           )}

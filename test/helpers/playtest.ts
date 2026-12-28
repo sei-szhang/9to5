@@ -370,8 +370,7 @@ export class Playtest {
       this.stats,
       (d) => {
         const logs = { events: [...this.events.entries], chat: [], ai: [] };
-        const doors = this.sim.doors.kept();
-        const save = daySave(d, this.run, this.stats, this.discovery.toJSON(), logs, doors);
+        const save = daySave(d, this.run, this.stats, this.discovery.toJSON(), logs);
         this.saves.push(save);
       },
       this.progress?.onDayEnd,

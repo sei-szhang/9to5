@@ -29,7 +29,7 @@ import {
   toggleEquip,
 } from "../../src/app/worlds/progress";
 import { Playtest } from "../helpers/playtest";
-import { fixtureWorld, longer } from "../helpers/test-world";
+import { fixtureWorld } from "../helpers/test-world";
 
 const world = fixtureWorld("perks");
 const never = (): Promise<never> => new Promise(() => undefined);
@@ -308,16 +308,6 @@ describe("Tutorial: Perks", () => {
     expect(marks(playing(collectibles, "treasure-sense")).length).toBeGreaterThan(0);
   });
 
-  it("leaves doors open behind with Hold the Door", () => {
-    const openAfter = (...perks: PerkId[]) => {
-      const g = withPerks(...perks);
-      walk(g, otherRoom(g));
-      g.walkToComputer();
-      return g.state().openDoors.length;
-    };
-    expect(openAfter("hold-the-door")).toBeGreaterThan(openAfter());
-  });
-
   it("adds bonus seconds, in their own color, with Extra Seconds", () => {
     expect(bonusSeconds(withPerks().run)).toBe(0);
     expect(bonusSeconds(withPerks("extra-seconds").run)).toBe(5);
@@ -424,17 +414,5 @@ describe("Tutorial: Perks", () => {
       expect(floors.every((id) => g.discovery.visitedFloor(id))).toBe(true);
       expect(g.run.help).toMatchObject({ ready: true, charges: 2 });
     }
-  });
-
-  it("shuts the doors Hold the Door opened since the reloaded morning", () => {
-    const g = playing(longer(world), "hold-the-door");
-    g.endDay();
-    const tuesday = g.saves.at(-1)!;
-    g.nextDay();
-    const before = g.sim.doors.kept().length;
-    walk(g, otherRoom(g));
-    expect(g.sim.doors.kept().length).toBeGreaterThan(before);
-    g.resume(tuesday);
-    expect(g.sim.doors.kept()).toHaveLength(before);
   });
 });

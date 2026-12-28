@@ -54,9 +54,6 @@ export class DoorStates {
   /** Open doors the player has not come near yet: they stay open until then. */
   private readonly held = new Set<string>();
   private version = 0;
-  /** Hold the door (SCR-1300): a door that opened stays open, also over a respawn. */
-  keep = false;
-
   private static key(floorId: string, doorId: string): string {
     return `${floorId}/${doorId}`;
   }
@@ -80,7 +77,6 @@ export class DoorStates {
   /** Leaves a door open from the start: it closes only after the player came by and left. */
   holdOpen(floorId: string, doorId: string): void {
     const k = DoorStates.key(floorId, doorId);
-    if (this.keep && this.open.has(k)) return;
     this.open.add(k);
     this.held.add(k);
     this.version += 1;
@@ -96,7 +92,6 @@ export class DoorStates {
   }
 
   closeDoor(floorId: string, doorId: string): void {
-    if (this.keep) return;
     if (this.open.delete(DoorStates.key(floorId, doorId))) this.version += 1;
   }
 
@@ -115,21 +110,7 @@ export class DoorStates {
     return out;
   }
 
-  /** The doors Hold the door has open for good, to keep in a save. */
-  kept(): string[] {
-    return this.keep ? [...this.open].filter((k) => !this.held.has(k)) : [];
-  }
-
-  /** Back to the start of a saved morning: only the doors the save kept are open. */
-  reset(kept: readonly string[]): void {
-    this.open.clear();
-    this.held.clear();
-    for (const k of kept) this.open.add(k);
-    this.version += 1;
-  }
-
   clear(): void {
-    if (this.keep) return;
     if (this.open.size > 0) this.version += 1;
     this.open.clear();
     this.held.clear();

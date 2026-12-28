@@ -1,10 +1,11 @@
 import { type FpsCap, type StyleId, type Vec2 } from "../core";
 import { type QualityPreset } from "../render";
+import { noKeys } from "./input";
 import { SessionLoop } from "./session/loop";
 
 /**
  * Play mode: composes sim, renderer, input, minimap and HUD for one building (doc 08 §8).
- * Pauses while hidden or while a menu is open, and resumes without a time jump.
+ * Pauses while hidden or while Settings or a dialog is open, and resumes without a time jump.
  */
 export class GameSession extends SessionLoop {
   /** Starts the frame loop. */
@@ -116,12 +117,21 @@ export class GameSession extends SessionLoop {
     };
   }
 
-  /** Pauses or resumes the simulation (pause menu, doc 08 §2). */
   /** How fast the office runs from now on (SCR-1110). */
   setSpeed(speed: number): void {
     this.speed = speed;
   }
 
+  /** While on, the movement keys do nothing and the ones held are let go (SCR-2360). */
+  setKeysLocked(on: boolean): void {
+    this.keysLocked = on;
+    if (!on) return;
+    Object.assign(this.keys, noKeys());
+    this.holding = false;
+    this.pushMoveDir();
+  }
+
+  /** Pauses or resumes the simulation (pause menu, doc 08 §2). */
   setPaused(on: boolean): void {
     this.paused = on;
     if (!on) this.loop.resume();

@@ -372,7 +372,7 @@ export function DayClock({
   front = false,
 }: {
   readonly clock: NonNullable<HudState["clock"]>;
-  /** The map is up and time runs on: the bar stands over its backdrop (SCR-2332). */
+  /** A Menu window is up and time runs on: the bar stands over its backdrop (SCR-2360). */
   readonly front?: boolean;
 }): JSX.Element {
   const pct = Math.floor(clock.progress * 100);

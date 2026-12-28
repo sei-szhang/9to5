@@ -14,7 +14,7 @@ import { PerkShop, perksConfigOf } from "./PerkShop";
 import { pickRandomPlay } from "./random-play";
 import { characterCards, scenarioCards } from "./scenario-cards";
 import { RANDOM, ScenarioSelect } from "./ScenarioSelect";
-import { StyleIcon } from "./StyleIcon";
+import { StyleName } from "./StyleName";
 import {
   EMPTY_TEXT,
   emptyProgress,
@@ -22,6 +22,8 @@ import {
   folderById,
   packageOf,
   capEp,
+  perkWaiting,
+  reprice,
   loadProgress,
   rowBadge,
   worldFilter,
@@ -89,6 +91,8 @@ export function PlayLobby({
   const filter = worldFilter.value;
   const all = useWorlds(storage, version);
   const rows = filterRows(all, filter);
+  // The list runs from the easiest story world up, so its first is where to begin (SCR-2361).
+  const startHere = filterRows(all, "story")[0]?.id;
   const records = useRecords(storage, all);
   const chooseScenario = useScenarioPopup(storage, modals, volumes, styleChoice);
   const bump = (): void => {
@@ -138,7 +142,9 @@ export function PlayLobby({
           detailed={lobbyDetail.value === "detailed"}
           found={new Map([...records].map(([id, p]) => [id, p.found]))}
           played={new Map([...records].map(([id, p]) => [id, totalPlayedMs(p)]))}
-          badge={(row) => <NameMarks row={row} record={records.get(row.id)} />}
+          badge={(row) => (
+            <NameMarks row={row} first={row.id === startHere} record={records.get(row.id)} />
+          )}
         />
       )}
     </div>
@@ -247,18 +253,22 @@ const BADGE_TEXT: Readonly<Record<WorldBadge, { icon: string; label: string; tip
   updated: { icon: "🔄", label: "Updated", tip: "Changed since you last played it" },
 };
 
-/** Beside a world's name: a story world's style, then New or Updated. */
+/** Beside a world's name: Start here!, a story world's style, then New or Updated. */
 function NameMarks({
   row,
+  first,
   record,
 }: {
   readonly row: WorldSummary;
+  /** The easiest story world. */
+  readonly first: boolean;
   readonly record: WorldProgress | undefined;
 }): JSX.Element {
   return (
     <>
+      {first ? <span class="scn-badge scn-badge--start">Start here!</span> : null}
       {row.source === "preset" && row.shelf === "story" ? (
-        <StyleIcon style={row.style ?? DEFAULT_STYLE} />
+        <StyleName style={row.style ?? DEFAULT_STYLE} />
       ) : null}
       <BadgeIcon badge={rowBadge(row, record?.lastPlayed)} loaded={record !== undefined} />
     </>
@@ -352,6 +362,9 @@ function RowCells(props: {
   };
   const { perks, cap, openPerks } = perksPopup({ row, storage, modals, onSaved: setProgress });
   const done = worldCompletion(maxPpOf(row.id), progress);
+  // Read as the Perks popup reads it: the pool held to its limit, old prices given back.
+  const offered = offeredPerks(perks);
+  const waiting = cap !== undefined && perkWaiting(reprice(capEp(progress, cap), offered), offered);
   return (
     <>
       <td class="scn-num" data-label="Completion">
@@ -369,6 +382,11 @@ function RowCells(props: {
             onClick={openPerks}
           >
             Customize
+            {waiting ? (
+              <strong class="scn-perk-mark" title="A perk can be enabled">
+                !<span class="visually-hidden"> A perk can be enabled</span>
+              </strong>
+            ) : null}
           </button>
         ) : (
           "–"

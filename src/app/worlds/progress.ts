@@ -326,6 +326,25 @@ export function ownedPerks(p: WorldProgress): ReadonlySet<string> {
   return new Set(Object.keys(p.perks?.owned ?? {}));
 }
 
+/**
+ * True when the banked EP can enable a perk now, earlier tiers included, while a perk slot (one a
+ * tier) stands empty: what the Play list marks on Customize (SCR-2363).
+ */
+export function perkWaiting(
+  p: WorldProgress,
+  offered: readonly { readonly id: string; readonly tier: number; readonly cost: number }[],
+): boolean {
+  const owned = ownedPerks(p);
+  const equipped = new Set(p.perks?.equipped);
+  const emptySlot = offered.some(
+    (perk) => !offered.some((o) => o.tier === perk.tier && equipped.has(o.id)),
+  );
+  return (
+    emptySlot &&
+    offered.some((o) => !owned.has(o.id) && o.cost <= p.ep && tierOpen(offered, owned, o.id))
+  );
+}
+
 /** Buys a perk with banked EP; nothing changes when it is owned or too dear. */
 export function buyPerk(p: WorldProgress, id: string, cost: number): WorldProgress {
   if (ownedPerks(p).has(id) || p.ep < cost) return p;

@@ -27,9 +27,12 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
   doors, stairs and elevators, first-person turning, on-screen animation and the pace of auto play.
   So a game hour holds the same distance at every speed. Minigame timers, speech bubbles and
   interface transitions keep real time. A change applies as soon as it is saved, also in a run.
-- The clock stops while a dialog, the starting point, a minigame, a meeting, the character sheet, the
-  Calendar or the scorecard is open, and while the tab is hidden. The full map does not stop it, and
-  the time bar stands over the map's backdrop, unfaded.
+- The clock stops while a dialog, the starting point, a minigame, a meeting, a task, Settings or the
+  scorecard is open, and while the tab is hidden. It runs on under every other window of the
+  **Menu** (the full map, Tasks, Calendar, Directory, the character sheet and Exit): the time bar
+  stands over the window's backdrop, unfaded. The movement keys do nothing behind one of these
+  windows, the map apart. Whatever needs an answer takes such a window's place: a meeting to join,
+  the person or thing the player was walking to, the starting point.
 - Clock advances, including jumps, process mail, deadlines, unlocks and meetings crossed, in time
   order. Nothing passes 17:00. An offer can be accepted only strictly before its deadline.
 - At 17:00 the screen holds on the **scorecard**: **End of <day>** with **Success** (green) or
@@ -515,6 +518,11 @@ with its EP) and **Practice**.
   the task list, with a line between them and the tasks, and in the scorecard. Everywhere each goal,
   limit and bonus goal is one bar with a mark at the target and `value / target`; the task list and
   scorecard color it and add ✓ or ✗. A start popup opens once the office is loaded and drawn (for a later or reloaded day, once that morning has faded in). Until it is closed the clock stands at 9:00:00, the day's mail and meetings wait, and no key or click reaches the game. A day not passed ends the run: retry it from its morning or end (a day lost to the minimum Reputation, §1, cannot be ended this way).
+- **Primary objectives done:** once a day, when the goals and limits are first met, a notice says
+  so: "Primary objectives done. You can leave work early at the <starting point's name>." Where
+  `goHome.tasks` are still open it names the first of them instead, and a second notice says when
+  leaving is possible. A day with no `goHome` says nothing; one with `goHome.auto` says "Objective
+  met." once it is ready. A morning played again says it again.
 - **Leave Work:** every world's desktop has it, grayed with a short reason (hover or tap) while
   it cannot be used. When the objectives are met (and `goHome.tasks` finished) the app lists
   what would be missed and ends the day at 17:00 as usual. A day with `goHome.auto` ends this way by

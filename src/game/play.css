@@ -140,7 +140,7 @@
   color: #fff;
   pointer-events: none;
 }
-/* Over the map's backdrop, unfaded, since the clock runs under it (SCR-2332). */
+/* Over a Menu window's backdrop, unfaded, since the clock runs under it (SCR-2360). */
 .play__clock--front {
   z-index: 31;
 }

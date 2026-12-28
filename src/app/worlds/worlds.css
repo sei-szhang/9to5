@@ -332,8 +332,10 @@
 .scn-style {
   display: inline-block;
   margin-left: 0.5rem;
-  vertical-align: middle;
   color: var(--color-ink-muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+  white-space: nowrap;
 }
 .scn-badge {
   display: inline-block;
@@ -346,6 +348,18 @@
   color: #fff;
 }
 
+.scn-badge--start {
+  background: #1f7a45;
+  white-space: nowrap;
+}
+.scn-perk-mark {
+  display: inline-block;
+  min-width: 1.1em;
+  margin-left: 0.35rem;
+  border-radius: 0.6em;
+  background: #d9534f;
+  color: #fff;
+}
 .scn-badge--updated {
   background: #b36b00;
 }

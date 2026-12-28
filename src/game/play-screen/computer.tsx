@@ -4,12 +4,13 @@ import { type GameSession } from "../session";
 import {
   WorkWeekLayer,
   isMeetingModal,
+  isMenuModal,
   type WorkWeekModal,
   type WorkWeekNotify,
   useWorkWeekRun,
   workWeekApps,
 } from "../WorkWeekLayer";
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { type PeopleSource } from "../people";
 import { type BuildingSpec } from "../../core";
 import {
@@ -34,7 +35,10 @@ import { type useOverlayState } from "./overlays";
 import { useCollectibleRecord } from "./use-session";
 import { DayClock, playerCard } from "./hud";
 
-/** The run, the open Work Week panel, and the computer; the clock holds while either is open. */
+/**
+ * The run, the open Work Week panel, and the computer; the clock holds while either is open, but
+ * runs on under the Menu's windows (SCR-2360).
+ */
 export function usePlayWorkWeek(
   props: PlayScreenProps,
   session: { current: GameSession | undefined },
@@ -47,15 +51,42 @@ export function usePlayWorkWeek(
   const [modal, setModal] = useState<WorkWeekModal | undefined>(undefined);
   const [computer, setComputer] = usePausingComputer(
     session,
-    held || o.paused || o.exitOpen || o.sheetOpen || o.popupOpen || modal !== undefined,
+    held || o.paused || o.popupOpen || (modal !== undefined && !isMenuModal(modal)),
     ready,
   );
+  useMenuWindows(session, o, modal, computer, ready);
   const openSpot = (id: string): void => {
     setModal({ t: "npc", id });
   };
   const images = props.world?.images;
   const objectModel = props.scene?.objectModel;
   return { run, modal, setModal, computer, setComputer, images, objectModel, openSpot };
+}
+
+/**
+ * What running time asks of the Menu's windows (SCR-2360): the movement keys do not walk the
+ * player behind one, and whatever needs an answer (a meeting, the person walked up to, the
+ * computer) closes the ones it would open under.
+ */
+function useMenuWindows(
+  session: { current: GameSession | undefined },
+  o: ReturnType<typeof useOverlayState>,
+  modal: WorkWeekModal | undefined,
+  computer: boolean,
+  ready: boolean,
+): void {
+  const covered = o.sheetOpen || o.exitOpen || isMenuModal(modal);
+  // Before the window is painted: an effect waits for a frame, and a key can come first.
+  useLayoutEffect(() => {
+    session.current?.setKeysLocked(covered);
+  }, [covered, ready]);
+  const asks = computer || (modal !== undefined && !isMenuModal(modal));
+  useEffect(() => {
+    if (!asks) return;
+    o.setSheetOpen(false);
+    o.setExitOpen(false);
+    o.setBigMap(false);
+  }, [asks, modal, computer]);
 }
 
 /** What the Work Week layer needs of the open panel. */
@@ -179,8 +210,8 @@ export function DayAndComputer(props: {
   readonly chat: ChatPort | undefined;
   readonly ww: PlayWorkWeek;
   readonly paused: boolean;
-  /** The map opened from the game is up; it does not stop the clock. */
-  readonly mapOpen: boolean;
+  /** A Menu window that lets the clock run is up: the time bar stands over it (SCR-2360). */
+  readonly menuOpen: boolean;
   /** A start-of-run or start-of-day popup is up. */
   readonly popupOpen: boolean;
   readonly session: { current: GameSession | undefined };
@@ -201,10 +232,9 @@ export function DayAndComputer(props: {
   // "Details" on a notification is used later: read the latest screen then.
   const latest = useRef(props);
   latest.current = props;
-  const clock = run?.challenge ? undefined : props.hud?.clock;
   return (
     <>
-      {clock ? <DayClock clock={clock} front={props.mapOpen} /> : null}
+      <Clock {...props} />
       {run ? (
         <WorkWeekLayer
           run={run}
@@ -261,6 +291,13 @@ export function DayAndComputer(props: {
       {props.computer ? <StartComputer {...props} directory={directory} notify={notify} /> : null}
     </>
   );
+}
+
+/** The day's time bar, which stands over a Menu window the clock runs under (SCR-2360). */
+function Clock(props: Parameters<typeof DayAndComputer>[0]): JSX.Element | null {
+  const clock = props.ww.run?.challenge ? undefined : props.hud?.clock;
+  const front = props.menuOpen || isMenuModal(props.ww.modal);
+  return clock ? <DayClock clock={clock} front={front} /> : null;
 }
 
 /** The start computer's screen with its apps. */

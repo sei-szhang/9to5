@@ -5,6 +5,7 @@ import { closeLocked, overlayEsc } from "./close-lock";
 import { PeoplePanel } from "./PeoplePanel";
 import { QuestionHost } from "./QuestionDialog";
 import type { PeopleSource } from "./people";
+import { leaveNews, type LeaveTold } from "./leave-news";
 import { isKey, type KeyAction } from "./keybindings";
 import type { JSX } from "preact";
 import { useEffect, useMemo, useRef } from "preact/hooks";
@@ -75,6 +76,14 @@ export type WorkWeekModal =
 /** True while a meeting dialog is up: the play keys leave it alone. */
 export function isMeetingModal(m: WorkWeekModal | undefined): boolean {
   return m?.t === "meeting-join" || m?.t === "meeting";
+}
+
+/**
+ * True for the Menu's own windows (Tasks, Calendar, Directory): the clock runs under them
+ * (SCR-2360), and anything that needs an answer takes their place.
+ */
+export function isMenuModal(m: WorkWeekModal | undefined): boolean {
+  return m?.t === "tasks" || m?.t === "calendar" || m?.t === "people";
 }
 
 const BADGE_LABEL: Readonly<Record<BadgeKind, string>> = {
@@ -255,7 +264,8 @@ export function workWeekApps(
 /**
  * The Work Week layer of the Play screen: moves the run's time with the clock, raises a
  * notification for new mail, keeps the NPC badges current and shows
- * the NPC, task and task-list panels (the task list opens from the start menu or T) (the clock is paused while one is open).
+ * the NPC, task and task-list panels (the task list opens from the start menu or T). The clock is
+ * paused while one is open, except the Menu's windows (SCR-2360).
  */
 export function WorkWeekLayer(props: {
   readonly run: WorkWeekRun;
@@ -602,7 +612,8 @@ function useTasksHotkey(
 
 /**
  * Offers to join a starting meeting once each time the player is in its room (status turns
- * "starting" while there, or the player walks in during it). Waits while another panel is open.
+ * "starting" while there, or the player walks in during it). Waits while another panel is open,
+ * except one of the Menu's windows, whose place it takes (SCR-2360).
  */
 function useJoinPrompt(
   run: WorkWeekRun,
@@ -615,7 +626,7 @@ function useJoinPrompt(
   const watcher = useRef(new MeetingRoomWatcher());
   useEffect(() => {
     const at = spot();
-    if (busy || modal !== undefined || !at) return;
+    if (busy || (modal !== undefined && !isMenuModal(modal)) || !at) return;
     const id = watcher.current.update(run.calendar(), at.floorId, at.roomId);
     if (id !== undefined) setModal({ t: "meeting-join", id });
   }, [hud, modal, busy]);
@@ -650,28 +661,28 @@ function mailNotice(run: WorkWeekRun, fresh: readonly { readonly subject: string
   return `New ${from}: ${fresh.map((m) => m.subject).join(", ")}`;
 }
 
-/** Says once a day that leaving work early is now possible (SCR-571). */
+/** Says when the primary objectives are met and where to leave early from (SCR-2362). */
 function useLeaveNotice(
   run: WorkWeekRun,
   day: number | undefined,
   send: { readonly current: WorkWeekNotify },
 ): void {
-  const told = useRef<number | undefined>(undefined);
-  const canLeave = run.goHome()?.ready === true;
+  const told = useRef<LeaveTold | undefined>(undefined);
+  const home = run.goHome();
+  const passed = home !== undefined && run.dayReport(Math.floor(run.now / 1440))?.passed !== false;
   useEffect(() => {
-    // Forgotten whenever it stops being true, so a reloaded day says it again.
-    if (!canLeave) told.current = undefined;
-    if (!canLeave || day === undefined || told.current === day) return;
     // A reload moves the run before the clock: say nothing while they are on different days.
-    if (Math.floor(run.now / 1440) !== day) return;
-    told.current = day;
-    send.current(
-      "info",
-      run.goHome()?.auto
-        ? "Objective met."
-        : `You're done for today. You can leave work early from your ${run.words.name}.`,
+    if (!home || day === undefined || Math.floor(run.now / 1440) !== day) return;
+    const { ready, auto, waiting } = home;
+    const now = run.now;
+    const news = leaveNews(
+      told.current,
+      { day, now, passed, ready, auto, waiting },
+      run.words.name,
     );
-  }, [canLeave, day]);
+    told.current = news.told;
+    if (news.text !== undefined) send.current("info", news.text);
+  }, [passed, home?.ready, day]);
 }
 
 /**

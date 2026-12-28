@@ -27,6 +27,7 @@
        "min": 36
       }
      ],
+     "teaser": "Level one loads. The rest may not.",
      "bonus": [
       {
        "kind": "pp",
@@ -58,6 +59,7 @@
        "min": 38
       }
      ],
+     "teaser": "Something keeps going round and round.",
      "bonus": [
       {
        "kind": "pp",
@@ -101,6 +103,7 @@
       }
      ],
      "pick": 3,
+     "teaser": "The factory is waiting for a form.",
      "bonus": [
       {
        "kind": "pp",
@@ -221,6 +224,7 @@
        "min": 36
       }
      ],
+     "teaser": "Everyone wants bytes. Time to measure.",
      "bonus": [
       {
        "kind": "pp",
@@ -253,6 +257,7 @@
        "min": 38
       }
      ],
+     "teaser": "Somebody will have to offer a swap.",
      "bonus": [
       {
        "kind": "pp",
@@ -296,6 +301,7 @@
       }
      ],
      "pick": 3,
+     "teaser": "The box goes to print. Who's on it?",
      "bonus": [
       {
        "kind": "pp",
@@ -420,6 +426,7 @@
        "min": 31
       }
      ],
+     "teaser": "Time to open up the code.",
      "bonus": [
       {
        "kind": "pp",
@@ -457,6 +464,7 @@
        "min": 8
       }
      ],
+     "teaser": "Three fixes, and the order matters.",
      "bonus": [
       {
        "kind": "pp",
@@ -499,6 +507,7 @@
        "min": 12
       }
      ],
+     "teaser": "Ship it, or leave it in the drawer?",
      "bonus": [
       {
        "kind": "pp",

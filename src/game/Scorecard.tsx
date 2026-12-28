@@ -4,6 +4,8 @@ import type { ComponentChildren } from "preact";
 import { Button } from "../ui";
 import type { DayReport, WorkWeekRun } from "../workweek";
 import { ObjectiveList } from "./Objectives";
+import { DayTally } from "./DayTally";
+import "./tally.css";
 import type { DiscoveryState } from "./discovery";
 import {
   bankingText,
@@ -31,6 +33,7 @@ import {
 } from "./run-stats";
 
 const DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri"] as const;
+const WEEKDAY_IDS = ["mon", "tue", "wed", "thu", "fri"] as const;
 const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] as const;
 
 /** "Monday" for 0; days past Friday read as Friday. */
@@ -134,6 +137,8 @@ export function Scorecard(props: {
           </span>
         </h2>
         <p class="play__dialog-sub">{summaryText(day, run, objectives)}</p>
+        <Numbers {...props} failed={failed} />
+        <Teaser day={day} run={run} failed={failed} />
         {isLastDay(day, run?.dayCount) && !failed ? <EndingText run={run} /> : null}
         {props.banking && run?.earnsEp === true ? (
           <p class="scorecard__banked" role="status">
@@ -152,6 +157,30 @@ export function Scorecard(props: {
       </div>
     </div>
   );
+}
+
+/** The day's numbers counting up, with the stamp of a record on a day that was passed. */
+function Numbers(
+  props: Pick<Parameters<typeof Scorecard>[0], "day" | "run" | "stats" | "banking"> & {
+    readonly failed: boolean;
+  },
+): JSX.Element | null {
+  const { day, run, stats, banking, failed } = props;
+  if (!run) return null;
+  const record = !failed && banking?.record === true;
+  return <DayTally day={day} run={run} stats={stats} record={record} />;
+}
+
+/** One line about tomorrow after a passed day that has one, when the world wrote it. */
+function Teaser(props: {
+  readonly day: number;
+  readonly run: WorkWeekRun | undefined;
+  readonly failed: boolean;
+}): JSX.Element | null {
+  if (props.failed || isLastDay(props.day, props.run?.dayCount)) return null;
+  const days = props.run?.scenarioRules.objectives;
+  const text = days?.find((d) => d.day === WEEKDAY_IDS[props.day])?.teaser;
+  return text === undefined ? null : <p class="scorecard__teaser">{text}</p>;
 }
 
 /** The score table's rows; a passed last day adds its bonuses (SCR-1781). */

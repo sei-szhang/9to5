@@ -143,6 +143,7 @@ export const S3 = {
   },
   days: [
     {
+      teaser: "Everyone has their side to tell.",
       goals: [{ kind: "pp", min: 46 }],
       bonus: 62,
       main: [
@@ -270,6 +271,7 @@ export const S3 = {
       },
     },
     {
+      teaser: "An offer needs carrying across.",
       goals: [
         { kind: "pp", min: 52 },
         { kind: "reputation", min: 34 },
@@ -420,6 +422,7 @@ export const S3 = {
       },
     },
     {
+      teaser: "Who does what, and who owes what?",
       goals: [
         { kind: "pp", min: 56 },
         { kind: "reputation", min: 36 },
@@ -556,6 +559,7 @@ export const S3 = {
       },
     },
     {
+      teaser: "The client is waiting.",
       goals: [
         { kind: "pp", min: 56 },
         { kind: "reputation", min: 38 },

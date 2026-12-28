@@ -158,6 +158,7 @@ export const S3 = {
         ],
         briefing: ["Quick one: were you listening?", "Your say on how we bake."],
       },
+      teaser: "Lemon layers, and a seating plan.",
       goals: [{ kind: "pp", min: 56 }],
       bonus: 64,
       news: [
@@ -289,6 +290,7 @@ export const S3 = {
         ],
         briefing: ["One from the chairs, please.", "And the hedge?"],
       },
+      teaser: "Three cakes, one hill.",
       goals: [
         { kind: "pp", min: 56 },
         { kind: "reputation", min: 43 },

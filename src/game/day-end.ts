@@ -43,6 +43,8 @@ export interface DayEndInfo {
   readonly bonus?: number | undefined;
   /** A tester code was used: the run sets no PP record (SCR-1751). */
   readonly noRecord?: boolean | undefined;
+  /** The day was not passed, so no record is celebrated. */
+  readonly failed?: boolean | undefined;
   /** Set when this day finished the week: the scenario is beaten (SCR-1511). */
   readonly finished?: FinishedWeek | undefined;
 }
@@ -83,6 +85,8 @@ export interface EpBanking {
   readonly ending?: number | undefined;
   /** The pool is at its limit, so some of the EP did not go in (SCR-1400). */
   readonly full?: boolean | undefined;
+  /** The run beat the best PP the scenario had before it: the results stamp "New best". */
+  readonly record?: boolean | undefined;
   /** EP of the day that was not banked because Reputation fell below the minimum (SCR-1450). */
   readonly forfeited?: number | undefined;
 }
@@ -145,10 +149,11 @@ export function finishDay(
   const objectives = run?.closeDay(day);
   const lost = run?.belowMinimum === true;
   const last = isLastDay(day, run?.dayCount);
-  if (!last && !lost && objectives?.passed !== false) save(day);
+  const passed = !lost && objectives?.passed !== false;
+  if (!last && passed) save(day);
   if (!run || !recorded(run)) return undefined;
   // A Challenge is beaten only by winning it.
-  return bankDay(day, run, report, finishedIf(run, last && !lost && objectives?.passed !== false));
+  return bankDay(day, run, report, passed, finishedIf(run, last && passed));
 }
 
 /** The goodbye chat a day's end opens with: only a passed last day has one (SCR-2220). */
@@ -203,6 +208,7 @@ function bankDay(
   day: number,
   run: WorkWeekRun,
   report: ((info: DayEndInfo) => Promise<EpBanking>) | undefined,
+  passed: boolean,
   finished: FinishedWeek | undefined,
 ): Promise<EpBanking> | undefined {
   // /win jumps to the last day: what was earned on the day it was typed is that day's EP.
@@ -219,6 +225,7 @@ function bankDay(
     bonus: Math.round(run.ep * share),
     finished,
     ...(noRecord ? { noRecord } : {}),
+    ...(passed ? {} : { failed: true }),
   });
   return forfeit ? banked?.then((b) => ({ ...b, forfeited: dayEp })) : banked;
 }

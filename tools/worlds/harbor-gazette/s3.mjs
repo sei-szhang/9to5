@@ -125,6 +125,7 @@ export const S3 = {
   },
   days: [
     {
+      teaser: "The accounts won't add themselves.",
       goals: [{ kind: "pp", min: 34 }],
       bonus: 43,
       meeting: {
@@ -235,6 +236,7 @@ export const S3 = {
       ],
     },
     {
+      teaser: "The founder left something in writing.",
       goals: [
         { kind: "pp", min: 44 },
         { kind: "reputation", min: 40 },
@@ -333,6 +335,7 @@ export const S3 = {
       ],
     },
     {
+      teaser: "Time to collect signatures.",
       goals: [
         { kind: "pp", min: 54 },
         { kind: "reputation", min: 40 },
@@ -468,6 +471,7 @@ export const S3 = {
       ],
     },
     {
+      teaser: "The last page is still blank.",
       goals: [
         { kind: "pp", min: 60 },
         { kind: "reputation", min: 46 },

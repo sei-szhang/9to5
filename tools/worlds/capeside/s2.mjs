@@ -121,6 +121,7 @@ export const S2 = {
   },
   days: [
     {
+      teaser: "Civvies on, masks out of sight.",
       goals: [{ kind: "pp", min: 40 }],
       bonus: 54,
       main: [
@@ -190,6 +191,7 @@ export const S2 = {
       ],
     },
     {
+      teaser: "That trophy can't stay where it is.",
       goals: [
         { kind: "pp", min: 45 },
         { kind: "reputation", min: 36 },
@@ -286,6 +288,7 @@ export const S2 = {
       },
     },
     {
+      teaser: "Somebody has been printing.",
       goals: [
         { kind: "pp", min: 40 },
         { kind: "reputation", min: 41 },
@@ -372,6 +375,7 @@ export const S2 = {
       ],
     },
     {
+      teaser: "One day left to keep the secret.",
       goals: [
         { kind: "pp", min: 54 },
         { kind: "reputation", min: 47 },

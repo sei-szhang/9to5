@@ -1,3 +1,5 @@
+import type { Reaction } from "./rewards/react";
+import { useRewardFx } from "./rewards/useRewardFx";
 import { APP_NAMES, COMPUTER_WORDS } from "../workweek";
 import { closeLocked, overlayEsc } from "./close-lock";
 import { PeoplePanel } from "./PeoplePanel";
@@ -291,6 +293,10 @@ export function WorkWeekLayer(props: {
   /** A day that ends by itself is ready to (SCR-1972). */
   readonly onAutoEnd: () => void;
   readonly dayOver: boolean;
+  /** Buzz the phone on a reward (SCR-2300). */
+  readonly vibrate: boolean;
+  /** An NPC's figure cheers or slumps (SCR-2300). */
+  readonly react: (npcId: string, kind: Reaction) => void;
 }): JSX.Element {
   const { run, hud, modal, setModal } = props;
   useRun(run);
@@ -353,6 +359,13 @@ function useFeedback(props: Parameters<typeof WorkWeekLayer>[0]): void {
   useNotifications(run, hud, props.notify, props.onShowMeeting, props.holdDay);
   useBadges(run, hud, props.setBadges, props.hintMark);
   useBelowMinimum(run, props.modal, props.dayOver, props.onBelowMinimum);
+  useRewardFx({
+    run,
+    day: hud?.clock?.day,
+    quiet: props.holdDay || props.dayOver,
+    vibrate: props.vibrate,
+    react: props.react,
+  });
   const busy = props.paused || props.keysBusy || props.holdDay || props.dayOver;
   useAutoEnd(run, busy || props.modal !== undefined, props.onAutoEnd);
 }

@@ -70,6 +70,16 @@ const day = z
     pick: z.number().int().min(1).optional(),
     /** Optional, harder goals that pay extra EP. */
     bonus: z.array(bonusGoal).max(4).default([]),
+    /** One line about the next day, shown with this day's results. */
+    teaser: z
+      .string()
+      .trim()
+      .min(1)
+      .max(60)
+      .optional()
+      .describe(
+        "One short line about the next day, shown with this day's results once the day is passed, to make the player want to play on. Spoil nothing. Not shown after the last day.",
+      ),
     /** Rules to keep all day. */
     limits: z.array(limit).max(4).default([]),
     /** A notice at this time of day when the player is behind. */

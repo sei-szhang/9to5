@@ -137,6 +137,7 @@ export const S2 = {
   },
   days: [
     {
+      teaser: "Everyone wants bytes. Time to measure.",
       goals: [{ kind: "pp", min: 36 }],
       bonus: 48,
       main: [
@@ -297,6 +298,7 @@ export const S2 = {
       ],
     },
     {
+      teaser: "Somebody will have to offer a swap.",
       goals: [
         { kind: "pp", min: 54 },
         { kind: "reputation", min: 38 },
@@ -427,6 +429,7 @@ export const S2 = {
       },
     },
     {
+      teaser: "The box goes to print. Who's on it?",
       goals: [
         { kind: "pp", min: 55 },
         { kind: "reputation", min: 38 },

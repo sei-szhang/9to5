@@ -473,6 +473,12 @@
                     ]
                   }
                 },
+                "teaser": {
+                  "description": "One short line about the next day, shown with this day's results once the day is passed, to make the player want to play on. Spoil nothing. Not shown after the last day.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60
+                },
                 "limits": {
                   "default": [],
                   "maxItems": 4,

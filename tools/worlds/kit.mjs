@@ -153,6 +153,13 @@ function spots(world) {
  * Writes content/story/<name>/. `world` is what tools/worlds/<name>/world.mjs exports, with its
  * scenarios.
  */
+/** The line about tomorrow: every day but the last has one. */
+function teaserOf(s, d, n) {
+  if (n === s.days.length - 1) return {};
+  if (!d.teaser) throw new Error(`${s.id}: day ${String(n + 1)} has no teaser`);
+  return { teaser: d.teaser };
+}
+
 export function buildWorld(name, world) {
   const out = new URL(`../../content/story/${name}/`, import.meta.url);
   // All is written again but the songs in lib/audio/, which tools/make-world-music.mjs makes.
@@ -532,7 +539,14 @@ export function buildWorld(name, world) {
   for (const p of people) {
     const favor = FAVORS[name]?.[p.id];
     if (!favor) throw new Error(`no favor for ${p.id}`);
-    tasks.push(favorTask(p.id, favor, errandPickup(middle(p.room), lying), colored(p)));
+    tasks.push(
+      favorTask(
+        p.id,
+        favor,
+        errandPickup(middle(p.room), lying, world.favorFloorMeters),
+        colored(p),
+      ),
+    );
   }
 
   write("lib/task-bank.json", { ...head("task-bank", "Tasks"), epics, tasks });
@@ -768,6 +782,7 @@ export function buildWorld(name, world) {
         day: DAYS[n],
         goals: d.goals,
         ...(d.pick ? { pick: d.pick } : {}),
+        ...teaserOf(s, d, n),
         // Every world asks for more work as a bonus, and for one thing that is its own.
         bonus: [
           { kind: "pp", min: d.bonus, ep: world.bonus ? 2 : 3 },

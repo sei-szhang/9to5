@@ -65,6 +65,7 @@ version 1 store moves a `medium` graphics quality, the old default, to `high`.
 | `game.speed` | `normal` | very-slow, slow, normal, fast, very-fast |
 | `game.seed` | unset (random) | integer ≥ 0 |
 | `game.textSpeed` | `normal` | slow, normal, fast, instant |
+| `game.vibrate` | `true` | A buzz on a reward or loss, where the device can (doc 05 §10) |
 | `ui.scale` | `100` | auto, 60–140 in tens |
 | `ui.areas` | `auto` each | a scale per screen area (doc 09 §6) |
 | `audio.muted` | false | |

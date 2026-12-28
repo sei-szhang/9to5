@@ -132,8 +132,8 @@ The human's own cells (answers, and normally **Verified**) are never overwritten
   and browser smoke test (skipped when only documents changed). One gate, **Lint, test, build**, is
   green only when all pass. Details: [quality, testing and CI](../spec/10-quality-testing-ci.md).
 - A green gate lets the thread merge its own pull request. A large design conflict stops it and goes
-  to the human. GitHub requires a pull request but not a green gate, so waiting for it is a rule the
-  threads follow.
+  to the human. A branch rule on `main` requires both: a pull request, and a passing
+  **Lint, test, build** check.
 - Every commit on main is tested again, analyzed with CodeQL and given a build report. The newest one
   is published to the [live preview](https://sei-szhang.github.io/9to5/).
 

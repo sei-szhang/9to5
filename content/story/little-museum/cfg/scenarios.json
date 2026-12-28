@@ -27,6 +27,7 @@
        "min": 8
       }
      ],
+     "teaser": "Ribs today, tail tomorrow.",
      "bonus": [
       {
        "kind": "pp",
@@ -59,6 +60,7 @@
        "min": 7
       }
      ],
+     "teaser": "Somebody should count those bones.",
      "bonus": [
       {
        "kind": "pp",
@@ -90,6 +92,7 @@
        "min": 7
       }
      ],
+     "teaser": "Almost a whole dinosaur.",
      "bonus": [
       {
        "kind": "pp",
@@ -121,6 +124,7 @@
        "min": 13
       }
      ],
+     "teaser": "Doors open. Polish something.",
      "bonus": [
       {
        "kind": "pp",
@@ -229,6 +233,7 @@
        "min": 28
       }
      ],
+     "teaser": "A clock is on its way.",
      "bonus": [
       {
        "kind": "pp",
@@ -271,6 +276,7 @@
       }
      ],
      "pick": 2,
+     "teaser": "One form deserves a second look.",
      "bonus": [
       {
        "kind": "pp",
@@ -313,6 +319,7 @@
       }
      ],
      "pick": 2,
+     "teaser": "The lender wants a walk round.",
      "bonus": [
       {
        "kind": "pp",
@@ -355,6 +362,7 @@
       }
      ],
      "pick": 2,
+     "teaser": "One case left to fill.",
      "bonus": [
       {
        "kind": "pp",
@@ -472,6 +480,7 @@
        "min": 26
       }
      ],
+     "teaser": "More labels, more trouble.",
      "bonus": [
       {
        "kind": "pp",
@@ -513,6 +522,7 @@
       }
      ],
      "pick": 2,
+     "teaser": "An old photo may know something.",
      "bonus": [
       {
        "kind": "pp",
@@ -555,6 +565,7 @@
       }
      ],
      "pick": 2,
+     "teaser": "Time to compare the marks.",
      "bonus": [
       {
        "kind": "pp",
@@ -597,6 +608,7 @@
       }
      ],
      "pick": 2,
+     "teaser": "Your tour starts soon.",
      "bonus": [
       {
        "kind": "pp",

@@ -155,6 +155,7 @@ export const S3 = {
   },
   days: [
     {
+      teaser: "Decoys need boarding passes too.",
       goals: [pp(24), rep(29)],
       bonus: 40,
       meeting: meet(
@@ -247,6 +248,7 @@ export const S3 = {
       ],
     },
     {
+      teaser: "The lounge is on the move.",
       goals: [pp(38), rep(37), ...social(RV, [4, 5])],
       bonus: 52,
       meeting: meet(
@@ -344,6 +346,7 @@ export const S3 = {
       ],
     },
     {
+      teaser: "Somebody may be talking.",
       goals: [pp(38), rep(42), ...social(RV, [4, 7])],
       bonus: 52,
       meeting: meet(
@@ -466,6 +469,7 @@ export const S3 = {
       ],
     },
     {
+      teaser: "Wheels up, if all goes well.",
       goals: [pp(34), rep(49), ...social(RV, [7, 10])],
       bonus: 48,
       meeting: meet(

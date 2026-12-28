@@ -294,6 +294,7 @@ export function PlayRoute(props: {
       dayLengthMinutes={DAY_MINUTES}
       speed={GAME_SPEED_FACTORS[settings.game.speed]}
       textSpeed={settings.game.textSpeed}
+      vibrate={settings.game.vibrate}
       chat={chatPort(
         services.llm,
         isLlmConfigured(settings),

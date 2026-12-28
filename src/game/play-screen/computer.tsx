@@ -232,6 +232,7 @@ export function DayAndComputer(props: {
           }}
           spot={() => props.session.current?.chatSpot()}
           dayOver={props.recap.dayEnd !== undefined}
+          {...felt(props)}
           onBelowMinimum={() => {
             props.ww.setComputer(false);
             setModal(undefined);
@@ -287,6 +288,19 @@ function StartComputer(
 }
 
 /** What holds the Work Week layer back: busy keys, or a start popup that holds the day. */
+/** How a reward is felt: the phone's buzz and the NPC's figure (SCR-2300). */
+function felt(p: {
+  readonly screen: PlayScreenProps;
+  readonly session: { current: GameSession | undefined };
+}): { vibrate: boolean; react: (npcId: string, kind: "cheer" | "slump") => void } {
+  return {
+    vibrate: p.screen.vibrate ?? true,
+    react: (npcId, kind) => {
+      p.session.current?.react(npcId, kind);
+    },
+  };
+}
+
 function held(p: Parameters<typeof keysBusy>[0]): { keysBusy: boolean; holdDay: boolean } {
   return { keysBusy: keysBusy(p), holdDay: p.popupOpen };
 }

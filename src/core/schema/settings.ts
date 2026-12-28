@@ -141,6 +141,8 @@ export const settingsSchema = z.object({
     .object({
       speed: z.enum(GAME_SPEEDS).default("normal"),
       textSpeed: z.enum(TEXT_SPEEDS).default("normal"),
+      /** A short buzz on a reward or loss, where the device can (SCR-2300). */
+      vibrate: z.boolean().default(true),
       seed: z.number().int().nonnegative().optional(),
     })
     .prefault({}),

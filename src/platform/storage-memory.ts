@@ -79,6 +79,14 @@ export class MemoryStorage implements StoragePort {
     });
   }
 
+  /** Removes everything. */
+  clear(): Promise<void> {
+    this.settings = defaultSettings();
+    this.buildings.clear();
+    this.images.clear();
+    return Promise.resolve();
+  }
+
   private attempt(action: () => void): Promise<void> {
     try {
       action();

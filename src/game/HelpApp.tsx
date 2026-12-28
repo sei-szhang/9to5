@@ -12,7 +12,8 @@ import exploreShot from "../../docs/manual/screenshots/object.webp";
 import marksShot from "../../docs/manual/screenshots/marks.webp";
 import screenShot from "../../docs/manual/screenshots/screen.webp";
 import talkShot from "../../docs/manual/screenshots/npc.webp";
-import { HELP_PAGES, pageAfter, type HelpDiagram, type HelpPage } from "./help-pages";
+import { controlsKind } from "./device-text";
+import { helpPages, pageAfter, type HelpDiagram, type HelpPage } from "./help-pages";
 
 /**
  * One picture per {@link HelpDiagram}: a flow rendered from `diagrams/*.mmd` (`npm run diagrams`),
@@ -34,7 +35,7 @@ export const HELP_DIAGRAMS: Readonly<
 
 /** The Help! app: a short manual with Back and Next (round 3b item 7). */
 export function HelpApp(props: { readonly pages?: readonly HelpPage[] }): JSX.Element {
-  const pages = props.pages ?? HELP_PAGES;
+  const pages = props.pages ?? helpPages(controlsKind());
   const [i, setI] = useState(0);
   const words = useStationWords();
   const page = pages[i];

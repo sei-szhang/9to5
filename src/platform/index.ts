@@ -8,3 +8,4 @@ export { PageRecord, watchPage } from "./page-record";
 export { probeCapabilities } from "./capabilities";
 
 export { openDatabase, requestToPromise } from "./idb";
+export { clearPageData, SPIKES_DB } from "./local-data";

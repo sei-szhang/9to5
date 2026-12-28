@@ -7,6 +7,7 @@ import { placeName } from "../interactions";
 import { IntroPopup } from "../IntroPopup";
 import { StartWait } from "../StartWait";
 import { ControlsCard, ControlsOverlay } from "../ControlsHint";
+import { controlsKind, type ControlsKind } from "../device-text";
 import { type HudState } from "../session/types";
 import { useEffect, useState } from "preact/hooks";
 import { useUiScaleStyle } from "../ui-scale";
@@ -234,41 +235,35 @@ function FloorPicker({
   );
 }
 
-/** Every control, shown on the Settings dialog's Controls tab (human feedback). */
-export const CONTROLS: readonly (readonly [string, string])[] = [
-  ["WASD or arrows", "Move"],
-  ["Q / E", "Sidestep (first person)"],
-  ["Click or tap", "Walk or use"],
-  ["F", "Interact"],
-  ["Right-drag or touch drag", "Turn view"],
-  ["Wheel or pinch", "Zoom"],
-  ["Joystick", "Move (first person)"],
-  ["M or Tab", "{map}"],
-  ["T", "{tasks}"],
-  ["C", "{calendar}"],
-  ["R", "{directory}"],
-  ["H", "{me}"],
-  ["G", "Settings"],
-  ["X", "Exit"],
-  ["Enter", "Chat"],
-  ["Esc", "Menu"],
-];
+type Controls = readonly (readonly [string, string])[];
 
-/** The first-play controls picture, for both kinds of device. */
-function ControlsPictures(): JSX.Element {
-  return (
-    <div class="play__controls-cards">
-      <section>
-        <h3>Mouse and keyboard</h3>
-        <ControlsCard kind="mouse" />
-      </section>
-      <section>
-        <h3>Touchscreen</h3>
-        <ControlsCard kind="touch" />
-      </section>
-    </div>
-  );
-}
+/** Every control of a PC and of a phone, shown on the Settings dialog's Controls tab. */
+export const CONTROLS: Readonly<Record<ControlsKind, Controls>> = {
+  mouse: [
+    ["WASD or arrows", "Move"],
+    ["Q / E", "Sidestep (first person)"],
+    ["Click", "Walk or use"],
+    ["F", "Interact"],
+    ["Right-drag", "Turn view"],
+    ["Wheel", "Zoom"],
+    ["M or Tab", "{map}"],
+    ["T", "{tasks}"],
+    ["C", "{calendar}"],
+    ["R", "{directory}"],
+    ["H", "{me}"],
+    ["G", "Settings"],
+    ["X", "Exit"],
+    ["Enter", "Chat"],
+    ["Esc", "Menu"],
+  ],
+  touch: [
+    ["Tap", "Walk or use"],
+    ["Drag", "Turn view"],
+    ["Pinch", "Zoom"],
+    ["Joystick", "Move (first person)"],
+    ["Menu button", "{map}, {tasks}, {calendar}, and more"],
+  ],
+};
 
 /**
  * The Settings dialog: Saves, Controls, the settings tabs and Log (the start menu's Settings line,
@@ -296,9 +291,9 @@ function SettingsDialog(props: {
       label: "Controls",
       content: (
         <>
-          <ControlsPictures />
+          <ControlsCard kind={controlsKind()} />
           <dl class="play__controls">
-            {CONTROLS.map(([keys, what]) => (
+            {CONTROLS[controlsKind()].map(([keys, what]) => (
               <div key={keys}>
                 <dt>{keys}</dt>
                 <dd>{fillStation(what, words)}</dd>

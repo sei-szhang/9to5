@@ -1552,13 +1552,3 @@ ol.help__points {
     height: 2.5rem;
   }
 }
-.play__controls-cards {
-  display: grid;
-  gap: var(--space-3);
-  margin-bottom: var(--space-3);
-}
-.play__controls-cards h3 {
-  margin: 0 0 var(--space-1);
-  font-size: var(--text-sm);
-  text-align: center;
-}

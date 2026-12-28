@@ -19,10 +19,10 @@ Press the magnifier beside a picture, or the picture itself, to see it larger.
 3. Read the **Welcome** popup and press **Start**. The first time in a world, a picture of the
    basic controls follows: click or tap anywhere. The clock waits until you do. **Settings →
    Controls** shows the picture again.
-4. Click your **starting point**, the thing in front of you: often a computer, and something else in
+4. Click or tap your **starting point**, the thing in front of you: often a computer, and something else in
    some worlds, with its own names for the apps. Open the help app (**Help!**) for a short tour, then
    the mail app (**Inbox**) for your first tasks.
-5. Open the **Menu**, then **Tasks** (or press **T**), do a task, and watch your points grow.
+5. Open the **Menu**, then **Tasks**<!--pc--> (or press **T**)<!--/pc-->, do a task, and watch your points grow.
 
 ## Choosing a world
 
@@ -48,32 +48,32 @@ run is over. Finish a path and take its trophy to win.
 
 ![The screen during a run, with its seven parts numbered](screenshots/screen.webp)
 
-1. **You** (or **H**): your character sheet, named **Me**. Your face shows your Reputation. Beside
+1. **You**<!--pc--> (or **H**)<!--/pc-->: your character sheet, named **Me**. Your face shows your Reputation. Beside
    it are your mail and the button that hides the tracker.
 2. **Scores**: EP (experience points), PP (productivity points), Reputation, and your four social
    capitals.
-3. **Tracker**: today's objectives and your tasks. Click it for the task list.
-4. **Minimap**: click it for the full map. The camera buttons are above it.
+3. **Tracker**: today's objectives and your tasks. Click or tap it for the task list.
+4. **Minimap**: click or tap it for the full map. The camera buttons are above it.
 5. **Chat window**: what was said, what needs you, and what happened.
-6. **Menu**: the map, tasks, calendar, directory, you, chat, settings, and **Exit** (**X**, then **X** again to leave).
+6. **Menu**: the map, tasks, calendar, directory, you, chat, settings, and **Exit**<!--pc--> (**X**, then **X** again to leave)<!--/pc-->.
 7. **Clock**: the day and the time.
 
-Stand next to something you can use and a button above the clock names it: press it or **F**. Every window closes with
-**×** or **Esc**, except while a timed question or minigame is running. A grayed button says why
+Stand next to something you can use and a button above the clock names it: press it<!--pc--> or **F**<!--/pc-->. Every window closes with
+**×**<!--pc--> or **Esc**<!--/pc-->, except while a timed question or minigame is running. A grayed button says why
 when you press it.
 
 ## Moving and looking
 
 <!-- controls -->
 
-The eye button switches to first person. Click stairs or an elevator to change floor. A door opens
+The eye button switches to first person. Click or tap stairs or an elevator to change floor. A door opens
 when you head through it, and a room stays hidden until then.
 
 ## Maps
 
-Press **M**. Click or tap a room, person, or door to see what it is, then **Go here** to walk there.
+Open the map from the **Menu**<!--pc--> (or press **M**)<!--/pc-->. Click or tap a room, person, or door to see what it is, then **Go here** to walk there.
 Search finds rooms you have discovered, and a flag marks your task goals. A room you have not been
-in is gray, with no name. Drag to move the map, and use the slider or pinch to zoom.
+in is gray, with no name. Drag to move the map, and zoom with the slider<!--pc--> or the wheel<!--/pc--><!--phone--> or a pinch<!--/phone-->.
 
 ![The full map with the popup of the stairs: Go to floor, or Go here](screenshots/map.webp)
 
@@ -141,24 +141,25 @@ Press **Start**. Faster is worth more PP, and when time runs out what you have i
 started, a game cannot be closed, only abandoned. The end screen shows how you did, your PP
 multiplier, and what you earned.
 
-| Game            | How to play                                   |
-| --------------- | --------------------------------------------- |
-| Sudoku          | Fill the grid, then submit.                   |
-| Inbox Sort      | Swipe, tap, or use ← → : Urgent or Later.     |
-| Cable Connect   | Join each pair of ports without crossing.     |
-| Stapler Timing  | Press **Staple!** or Space in the green zone. |
-| Spreadsheet Sum | Pick the cells that add up to the target.     |
-| Meeting Memory  | Flip cards to match pairs.                    |
-| Copier Jam      | Slide the sheets into order.                  |
-| Spot the Typo   | Mark every typo, then submit.                 |
-| Coffee Run      | ◀ ▶ or ← → to change lane. One spill ends it. |
-| Calendar Tetris | Fit every meeting into the day.               |
+| Game            | How to play                                                                                 |
+| --------------- | ------------------------------------------------------------------------------------------- |
+| Sudoku          | Fill the grid, then submit.                                                                 |
+| Inbox Sort      | <!--phone-->Swipe or tap<!--/phone--><!--pc-->Click, or use ← →<!--/pc-->: Urgent or Later. |
+| Cable Connect   | Join each pair of ports without crossing.                                                   |
+| Stapler Timing  | Press **Staple!**<!--pc--> or Space<!--/pc--> in the green zone.                            |
+| Spreadsheet Sum | Pick the cells that add up to the target.                                                   |
+| Meeting Memory  | Flip cards to match pairs.                                                                  |
+| Copier Jam      | Slide the sheets into order.                                                                |
+| Spot the Typo   | Mark every typo, then submit.                                                               |
+| Coffee Run      | ◀ ▶<!--pc--> or ← →<!--/pc--> to change lane. One spill ends it.                            |
+| Calendar Tetris | Fit every meeting into the day.                                                             |
 
 ## Talking to people
 
 Click or tap someone to talk. A panel opens above the time bar with their face, what they say, and your
 choices. They may have a **work talk**, a task, a meeting invite, or be waiting for a delivery.
-**Space** shows the whole line at once; number keys pick a choice. Set the pace with
+<!--pc-->**Space** shows the whole line at once; number keys pick a choice. <!--/pc-->Set the pace with
+
 **Interaction text speed** in **Settings**.
 
 ![Talking to a person](screenshots/npc.webp)
@@ -171,9 +172,9 @@ choices. They may have a **work talk**, a task, a meeting invite, or be waiting 
   loss into a gain.
 - **Types:** each person's colors show which capital they can move most. One color moves you a lot,
   two move you less each.
-- **Chat:** press **Enter** and type to whoever is in front of you. Replies need a language model.
+- **Chat:** open it from the **Menu**<!--pc--> (or press **Enter**)<!--/pc--> and type to whoever is in front of you. Replies need a language model.
   The chat window fades when quiet; press **📌** to keep it up.
-- The **Directory** (**R**) lists the people you have talked with and where they are.
+- The **Directory**<!--pc--> (**R**)<!--/pc--> lists the people you have talked with and where they are.
 
 ## Meetings and calendar
 
@@ -206,12 +207,12 @@ when it started.
 Runs are **not saved**: leaving ends the run. In a run, **Settings → Saves** goes back to an earlier
 morning. Your EP, records, settings, and worlds are kept.
 
-Open **Settings** from the main menu, or press **G** during a run. Set the look (**Style**,
+Open **Settings** from the main menu, or from the **Menu** during a run<!--pc--> (**G**)<!--/pc-->. Set the look (**Style**,
 quality), game and text speed, sound, and phone buzzing (**Vibrate on rewards**, not on iPhone).
 **Default** style is each world's own. A run adds **UI**, which sizes the buttons and windows, all
 at once or one screen area at a time.
 
-A language model (LLM) is optional, for chat and **AI Chat**. Enter your server and key under **LLM API**.
+A language model (LLM) is optional, for chat and **AI Chat**. Type your server and key under **LLM API**.
 The key goes only to that server, and is remembered only if you tick **Remember key on this
 device**, which saves it unencrypted.
 
@@ -224,7 +225,7 @@ device**, which saves it unencrypted.
 | The game is slow                | Settings → **Display**: quality **Medium** or **Low**, **Low walls** on. A notice may offer this. |
 | It looks different              | Each world has its look. Change it in Settings → Display → **Style**.                             |
 | Text is too small or big        | In a run, Settings → **UI**.                                                                      |
-| There is no sound               | Click once in the page, then check Settings → Audio.                                              |
+| There is no sound               | Click or tap once in the page, then check Settings → Audio.                                       |
 | A door will not open            | Walk up to it: it says when or how it opens.                                                      |
 | The AI chat app says no LLM API | Set it up in Settings and press **Test connection**.                                              |
 | My worlds are gone              | Connect your folder again, or use the same browser.                                               |

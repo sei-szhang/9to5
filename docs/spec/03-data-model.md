@@ -91,4 +91,6 @@ so the Saves tab can return to it. Nothing of a run survives leaving the world.
 | User worlds | the connected `content/user/` folder, else browser storage |
 | Folder grant | IndexedDB (File System Access handle) |
 
-Settings → Data lists each kind with a reset. Files on disk are never deleted by a reset.
+Settings → Data lists each kind with a reset, and **Reset everything** leaves nothing of the above
+or anything added later (a test lists the places that may keep something). Files on disk are never
+deleted by a reset.

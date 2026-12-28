@@ -11,7 +11,8 @@ export { sessionScene, type SessionScene } from "./workweek-scene";
 
 export type { EpBanking } from "./day-end";
 export { HELP_DIAGRAMS, Points } from "./HelpApp";
-export { HELP_PAGES } from "./help-pages";
+export { HELP_PAGES, helpPages } from "./help-pages";
+export { controlsKind, forDevice, type ControlsKind } from "./device-text";
 export { Character } from "./Character";
 export { PortraitStyle } from "./portrait-style";
 export { PerkIcon } from "./PerkIcon";

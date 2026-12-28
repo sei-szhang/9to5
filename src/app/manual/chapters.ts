@@ -1,6 +1,6 @@
 import { fillStation, GENERAL_WORDS } from "../../workweek";
 import manual from "../../../docs/manual/user-manual.md?raw";
-import { CONTROLS, HELP_PAGES } from "../../game";
+import { CONTROLS, controlsKind, forDevice, helpPages, type ControlsKind } from "../../game";
 
 /** One `##` chapter of the user manual. */
 export interface Chapter {
@@ -20,14 +20,17 @@ const slug = (title: string): string =>
     .replace(/^-|-$/g, "");
 
 /** The shared text a directive comment pulls in, for searching. */
-function sharedText(name: string): string {
-  if (name === "controls") return fillStation(CONTROLS.flat().join(" "), GENERAL_WORDS);
-  const page = HELP_PAGES.find((p) => `help:${p.id}` === name);
+function sharedText(name: string, kind: ControlsKind): string {
+  if (name === "controls") return fillStation(CONTROLS[kind].flat().join(" "), GENERAL_WORDS);
+  const page = helpPages(kind).find((p) => `help:${p.id}` === name);
   return page ? fillStation([page.title, page.lead, ...page.points].join(" "), GENERAL_WORDS) : "";
 }
 
-/** Splits the manual at its `##` headings; the text above the first one is for GitHub readers. */
-export function parseChapters(source: string): readonly Chapter[] {
+/**
+ * Splits the manual at its `##` headings, as a PC or a phone reads it; the text above the first one
+ * is for GitHub readers.
+ */
+export function parseChapters(source: string, kind: ControlsKind = "mouse"): readonly Chapter[] {
   return source
     .split(/^## /m)
     .slice(1)
@@ -35,11 +38,17 @@ export function parseChapters(source: string): readonly Chapter[] {
       const [head = "", ...rest] = part.split(/\r?\n/);
       const title = head.trim();
       const text = rest.join("\n");
-      const shared = [...text.matchAll(/^<!-- (\S+) -->/gm)].map((m) => sharedText(m[1] ?? ""));
+      const shared = [...text.matchAll(/^<!-- (\S+) -->/gm)].map((m) =>
+        sharedText(m[1] ?? "", kind),
+      );
       const search = [title, text, ...shared].join(" ").replace(/[*`|]/g, "").toLowerCase();
       return { id: slug(title), title, text, search };
     });
 }
 
 /** The chapters of the bundled manual, in order. */
-export const CHAPTERS = parseChapters(manual);
+export const chaptersFor = (kind: ControlsKind): readonly Chapter[] =>
+  parseChapters(forDevice(manual, kind), kind);
+
+/** The chapters as this device reads them. */
+export const CHAPTERS = chaptersFor(controlsKind());

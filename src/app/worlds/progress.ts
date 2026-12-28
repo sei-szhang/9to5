@@ -278,6 +278,11 @@ export function fillEp(p: WorldProgress, cap: number): WorldProgress {
   return { ...p, ep: p.ep + room(p, cap) };
 }
 
+/** The EP the world has earned that it still holds: unspent, and spent on perks. */
+export function earnedEp(p: WorldProgress): number {
+  return p.ep + Object.values(p.perks?.owned ?? {}).reduce((sum, paid) => sum + paid, 0);
+}
+
 /** Brings a pool that is above `cap` down to it: the unspent EP gives way. */
 export function capEp(p: WorldProgress, cap: number | undefined): WorldProgress {
   if (cap === undefined) return p;

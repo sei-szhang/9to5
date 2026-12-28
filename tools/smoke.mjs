@@ -84,6 +84,20 @@ try {
   await page.locator('a[href="#/play"]').first().waitFor({ timeout: TIMEOUT });
   await shot("1-menu");
 
+  await begin("menu settings");
+  await page.locator('a[href="#/settings"]').first().click();
+  // Display and Game are set from the main menu too, the style's Default among them (SCR-2431).
+  await page.getByRole("tab", { name: "Game", exact: true }).waitFor({ timeout: TIMEOUT });
+  await page.getByRole("tab", { name: "Display", exact: true }).click();
+  await page
+    .getByRole("radio", { name: "Default" })
+    .waitFor({ state: "attached", timeout: TIMEOUT });
+  if (!(await page.getByRole("radio", { name: "Default" }).isChecked()))
+    throw new Error("the style does not start on Default");
+  await shot("1b-menu-settings");
+  await page.goBack();
+  await page.locator('a[href="#/play"]').first().waitFor({ timeout: TIMEOUT });
+
   await begin("play lobby");
   await page.locator('a[href="#/play"]').first().click();
   // The easiest story world is marked, and each names its style (SCR-2361).

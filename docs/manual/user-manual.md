@@ -206,10 +206,10 @@ when it started.
 Runs are **not saved**: leaving ends the run. In a run, **Settings → Saves** goes back to an earlier
 morning. Your EP, records, settings, and worlds are kept.
 
-Open **Settings** from the main menu, or press **G** during a run. A run adds tabs for the look
-(**Style**, quality), game and text speed, phone buzzing (**Vibrate on rewards**, not on iPhone), and
-**UI**, which sizes the buttons and windows, all at
-once or one screen area at a time.
+Open **Settings** from the main menu, or press **G** during a run. Set the look (**Style**,
+quality), game and text speed, sound, and phone buzzing (**Vibrate on rewards**, not on iPhone).
+**Default** style is each world's own. A run adds **UI**, which sizes the buttons and windows, all
+at once or one screen area at a time.
 
 A language model (LLM) is optional, for chat and **AI Chat**. Enter your server and key under **LLM API**.
 The key goes only to that server, and is remembered only if you tick **Remember key on this
@@ -219,16 +219,16 @@ device**, which saves it unencrypted.
 
 ## Troubleshooting
 
-| Problem                         | What to do                                                                                                  |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| The game is slow                | In a run, Settings → **Display**: quality **Medium** or **Low**, **Low walls** on. A notice may offer this. |
-| It looks different              | Each world has its look. In a run, Settings → Display → **Style**.                                          |
-| Text is too small or big        | In a run, Settings → **UI**.                                                                                |
-| There is no sound               | Click once in the page, then check Settings → Audio.                                                        |
-| A door will not open            | Walk up to it: it says when or how it opens.                                                                |
-| The AI chat app says no LLM API | Set it up in Settings and press **Test connection**.                                                        |
-| My worlds are gone              | Connect your folder again, or use the same browser.                                                         |
-| I found a bug                   | **About** has the version, diagnostics, and the log.                                                        |
+| Problem                         | What to do                                                                                        |
+| ------------------------------- | ------------------------------------------------------------------------------------------------- |
+| The game is slow                | Settings → **Display**: quality **Medium** or **Low**, **Low walls** on. A notice may offer this. |
+| It looks different              | Each world has its look. Change it in Settings → Display → **Style**.                             |
+| Text is too small or big        | In a run, Settings → **UI**.                                                                      |
+| There is no sound               | Click once in the page, then check Settings → Audio.                                              |
+| A door will not open            | Walk up to it: it says when or how it opens.                                                      |
+| The AI chat app says no LLM API | Set it up in Settings and press **Test connection**.                                              |
+| My worlds are gone              | Connect your folder again, or use the same browser.                                               |
+| I found a bug                   | **About** has the version, diagnostics, and the log.                                              |
 
 ## Make your own world
 

@@ -238,7 +238,7 @@ try {
   await start(page, "Full World Test", "Alice");
   const chat = page.getByRole("region", { name: "Chat window" });
   await chat.getByRole("button", { name: "Close chat window" }).click();
-  await shot(page, "marks", { clip: { x: 450, y: 210, width: 420, height: 280 }, width: 420 });
+  await shot(page, "marks", { clip: { x: 512, y: 240, width: 420, height: 280 }, width: 420 });
   await page.keyboard.press("Enter");
   // Pinned, or the window fades before a slow machine takes the picture.
   await chat.getByRole("button", { name: "Pin chat window" }).click();

@@ -165,7 +165,7 @@ choices. They may have a **work talk**, a task, a meeting invite, or be waiting 
 
 - **Work talk:** pick one of three answers. The bar under each shows how likely you gain (green,
   **+**) or lose (red, **−**) Reputation. The slider stops on which one you get.
-- **Get to know:** press it and answer. Each answer shows its chance of landing on each **social
+- **Get to know:** press it and answer (some weeks offer it only from a later day). Each answer shows its chance of landing on each **social
   capital** color (**Skill**, **Vibe**, **Power**, and **Rules**) and a green gain or red loss. The
   color the slider stops on moves by that much. Think about who is asking; a hint turns the worst
   loss into a gain.

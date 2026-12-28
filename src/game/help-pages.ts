@@ -58,7 +58,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
       "Touchscreen: drag to turn, and pinch with two fingers to zoom.",
       "Keyboard: WASD or arrows move, F uses, and Esc opens the Menu.",
       "Eye button: first person. On a touchscreen, a joystick moves you.",
-      "Overhead: ! new, ? finishes a task, i to read, {mark} your {station}.",
+      "Overhead: ! new, ⚑ a task goal, i to read, {mark} your {station}.",
     ],
     diagram: "marks",
   },
@@ -67,7 +67,8 @@ export const HELP_PAGES: readonly HelpPage[] = [
     title: "{tasks}",
     lead: "Quizzes, minigames, and errands, each with a deadline.",
     points: [
-      "Open the Menu, then {tasks} (key T). Whoever gave a task offers Start now.",
+      "A red ! on the Menu: a task waits in {tasks} (key T).",
+      "Whoever gave you a task offers Start now.",
       "Stuck? Press the lightbulb for a hint. It is back in 4 hours.",
       "Auto play in {tasks} plays for the objectives. Nothing is recorded.",
       "Epics are task chains: finish one step to open the next.",

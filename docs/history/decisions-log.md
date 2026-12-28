@@ -1048,3 +1048,71 @@ it, and the Minigames tab shows only the built-in games (and a world's own banks
 The speaker and lines sit on each endings headline, so they follow the ending reached with no new
 conditions. The ending's text and added lines stay on the scorecard. A world without `farewell`
 behaves as before.
+
+## D-2290: How a favor is shaped
+
+- A delivery and no new mechanic: it cannot fail, and its cost is the walk.
+- One per person, paying Reputation and their capital together, so nobody has to choose between two.
+- Offered only while a goal is short, so it cannot be farmed, and Completion needs no change.
+- Fixed pay of 5 Reputation and 6 capital; the item lies about 25 m off.
+- People who walk the building have none (a fetch cannot end with them).
+
+## D-2310: What "the other goals are met" means
+
+- "After the primary objectives" cannot include the Reputation and social goals favors exist for, so
+  it means every other primary goal of the day. Bonus goals and limits do not count.
+- A day with no other goal, or no goals, offers favors for later days' goals straight away.
+
+## D-2320: "New best" is the scenario's best PP
+
+The stamp follows the record Play already keeps and turns into Completion: the best PP of the
+scenario. It compares with the best held before the run, so a first play has nothing to beat and a
+run does not stamp itself day after day.
+
+## D-2330: Daylight choices
+
+- Midday (11 to 1) is each style's light as it was, so the tuned looks stay the reference.
+- The hour follows the style, not the world: Skyport Nine is on a city rooftop, so its sun sets like
+  any other, shown in Cyber as cyan morning haze, amber afternoon and violet dusk.
+- Noir takes half the change, in gray only: its hard contrast swallows a dim floor.
+
+## D-2340: Reward effects watch the values, not the events
+
+- Date: 2026-12-27.
+- Decision: flights, shakes and the buzz come from comparing the HUD's numbers before and after, not from the run's reward events. Only the NPC's reaction uses events, since it needs to know who.
+- Why: every source of points (now and later) is covered at once, and several events in one change make one effect. The numbers in the flight carry no text, so the notice stays the only wording.
+- Consequence: a new day, the start popup and the day's results move nothing.
+
+## D-2360: Performance choices
+
+- The lock-up was not reproduced. The log's "AudioContext is closed" lines are Chrome refusing
+  `resume` calls still waiting when a run's sound closed, which means that run's sound never started;
+  whether that and the lock-up share a cause is unknown.
+- A ceiling is drawn for more than the player's own room, or open doors and glass would look into
+  rooms with no roof.
+- People are still drawn part by part; in the Challenge halls they are most of the draw calls.
+- The notice needs 10 slow seconds and waits 10 minutes before coming again. A limit of 30 frames a
+  second does not count as slow. Automated browsers are left out unless a test asks.
+
+## D-2370: The Play column's heading is left-aligned
+
+- Date / milestone: 2026-12-27, human feedback
+- Decision: "play column header text" is read as the heading of the Play list's last column, "Play".
+  It and its buttons align left, like the other text headings. Columns of numbers (Played,
+  Collectibles, Completion, EP) keep lining up on the right, as the style guide says.
+
+## D-2380: How low goals are shaped
+
+- A goal kind of its own, so each kind keeps one required number.
+- Four scenarios, one for each color, with the old targets mirrored (8 became -8): Capeside "The
+  Villain's Intern" (Skill), Two Names "One Year On" (Power), Skyport "The Mayor's Flight" (Vibe, see below)
+  and Harbor Gazette "Stop the Press" (Rules).
+- "The Mayor's Flight" asks for a low Vibe from Wednesday to Friday and no longer for high Rules.
+  With both, simulated average players passed the week far less often (79 % to 54 %), because one
+  person's answers helped one and hurt the other.
+- Bitmap "The Cursed Cartridge" (Rules) was tried and left as it was: with Skill still wanted high,
+  simulated perfect players went from passing every week to 81 %.
+- Little Museum, Millwheel Bakery and Topple are unchanged: no story there calls for a low end.
+- A second favor text, so the errand reads as the act that costs the color; it pays like the first.
+- Social Butterfly blocks gains, not losses, on a color with a low goal.
+- A hint turns the biggest gain into a loss with a person who has a low-goal color and no high one.

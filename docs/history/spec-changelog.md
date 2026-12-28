@@ -5,7 +5,40 @@ tables at the end of each version list every commit, oldest first. Behavior deta
 in [spec-change-requests.md](spec-change-requests.md) (SCR) and
 [decisions-log.md](decisions-log.md) (D).
 
-## 2.7 (2026-12-27)
+## 2.8 (2026-12-27)
+
+The documents and pictures brought up to date with the feedback and polish waves after 2.7.
+
+### Changes since 2.7
+
+- Favors, offered once the day's other goals are met (`bcce700`, `466e506`; SCR-2250, 2270).
+- A ceiling for each rendering style (`8618689`; SCR-2260).
+- Light follows the clock (`b830347`; SCR-2290).
+- Rewards are felt, with a phone buzz setting (`cfadf89`; SCR-2300).
+- Day results count up, mark a new best and tease tomorrow (`10c2680`; SCR-2280).
+- X leaves from the Exit dialog, Challenge doors start closed, the time bar stays clear over the map
+  (`ae3b63d`; SCR-2330 to 2332).
+- Lighter drawing, a slow-game notice and a load test (`ad7cb9f`; SCR-2320).
+- Goals for a low social result (`b362371`; SCR-2340).
+
+### Commits after 2.7
+
+| Commit | Date | PR | Change | Log entries |
+|---|---|---|---|---|
+| 778b843 | 2026-12-27 | #434 | Docs: the 12-point feedback wave (2.7) |  |
+| bcce700 | 2026-12-27 | #436 | Favors: a sure way to Reputation and social capital | SCR-2250, D-2290 |
+| 8618689 | 2026-12-27 | #437 | Per-style ceilings | SCR-2260 |
+| 616144f | 2026-12-27 | #438 | From idea to verified in best practices |  |
+| b830347 | 2026-12-27 | #439 | Light follows the clock | SCR-2290, D-2330 |
+| 17451e9 | 2026-12-27 | #440 | The CI gate is required to merge |  |
+| cfadf89 | 2026-12-27 | #441 | Felt rewards | SCR-2300, D-2340 |
+| 466e506 | 2026-12-27 | #442 | Favors only after the day's other goals | SCR-2270, D-2310 |
+| 10c2680 | 2026-12-27 | #443 | A bigger end of day | SCR-2280, D-2320 |
+| ae3b63d | 2026-12-27 | #444 | Exit with X, challenge doors closed, time bar over the map | SCR-2330 to 2332, D-2370 |
+| ad7cb9f | 2026-12-27 | #445 | Lighter drawing, slow-game notice, load test | SCR-2320, D-2360 |
+| b362371 | 2026-12-27 | #446 | Goals for a low social result | SCR-2340, D-2380 |
+
+
 
 The documents and pictures brought up to date with the feedback wave after 2.6.
 

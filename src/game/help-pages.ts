@@ -81,6 +81,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
       "Work talk: each bar shows how likely you gain (+) or lose (−) Reputation.",
       "Questions are timed: no answer picks one at random. Abandon is the only way out.",
       "Get to know: each answer shows its color odds and a gain or loss.",
+      "Short of a goal? Meet the day's others, then people offer favors.",
     ],
     diagram: "talk",
   },

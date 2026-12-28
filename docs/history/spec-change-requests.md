@@ -4319,3 +4319,130 @@ base library for the rest.
   `rollMeetingPrompt`), on the same seeded stream, so outcomes are unchanged.
 - Reason: human asked.
 - Impact on other modules / phases: none.
+
+## SCR-2250: Favors, a sure way to Reputation and social capital
+
+- Date / milestone: 2026-12-27, human feedback.
+- Status: implemented-pending-spec
+- Spec sections affected: 04 (setup file, task bank), 05 §2, auto play.
+- Change: a setup person may carry `favor`, a fetch task that ends with them. It is offered, again
+  and again, while the run is below a day's Reputation or social capital goal that it raises. A
+  task's reward may add `reputation` and `capital` (to the colors of the offering person's type),
+  and its `ep` may be 0. Every story world, and three tutorial worlds, have favors.
+- Reason: human request: goals that depend on chance need a deterministic route that takes longer.
+- Impact on other modules / phases: setup and task-bank schemas gain optional fields; world checks,
+  auto play and hints know favors; a social award may come from a task. Average and careless players
+  pass more often.
+
+## SCR-2260: Each rendering style has its own ceiling
+
+- Date / milestone: 2026-12-27, human feedback.
+- Status: implemented-pending-spec
+- Spec sections affected: 07 §10.
+- Change: The ceiling's pattern, lamps and odd pieces follow the rendering style, not only the room; its shade still comes from the room's walls and floor.
+- Reason: human feedback: ceiling decor did not change with the style, unlike everything else.
+- Impact on other modules / phases: `src/render` only; no format or gameplay change.
+
+## SCR-2270: Favors only after the day's other goals
+
+- Date / milestone: 2026-12-27, human feedback.
+- Status: implemented-pending-spec
+- Spec sections affected: 05 §2, auto play.
+- Change: a favor is offered only once the day's goals other than Reputation and social capital are
+  met (on a day that asks for some of its goals, as many of those others as can count). Goals are
+  not retuned until more play testing.
+- Reason: human request.
+- Impact on other modules / phases: Bitmap Basement's favor items stay on the person's own floor, so
+  that two favors still fit a day. Pass rates for slower players fall back a little.
+
+## SCR-2280: A bigger end of day
+
+- Date / milestone: 2026-12-28.
+- Status: implemented.
+- Spec sections affected: 04 (daily objectives: `teaser`), 05 (scorecard).
+- Change: the day results count up PP, EP and Reputation (skipped by any press), stamp "New best"
+  when the run beats the scenario's earlier best PP, and show the day's teaser about tomorrow. A day
+  of `objectives` may carry `teaser`, at most 60 characters; every story scenario has one on each
+  day but its last.
+- Reason: human request, so that players want to start the next day.
+- Impact on other modules / phases: scenarios schema (version unchanged, field optional), the
+  story world kit, run progress.
+
+## SCR-2290: Light follows the clock
+
+- Date / milestone: 2026-12-27, polish wave
+- Status: implemented-pending-spec
+- Spec sections affected: 07 §11 (new)
+- Change: the world is lit for the time on the workday clock: bright morning, golden afternoon,
+  dusk by 5 PM, per rendering style. Challenges keep the midday light.
+- Reason: the human approved it as polish. Days feel different and time visibly runs out, with no
+  added text.
+- Impact on other modules / phases: the renderer gained `setTimeOfDay`. Only colors, light
+  strengths and the sun's height change, so there is no new drawing pass or rebuild.
+
+## SCR-2300: Rewards are felt
+
+- Date / milestone: 2026-12-27, approved polish list.
+- Status: implemented-pending-spec
+- Spec sections affected: 03 §6, 05 §10.
+- Change: Points that rise fly to their bar at the top left and a bar that falls shakes; the NPC involved cheers or slumps, as a figure and a portrait; the phone buzzes where it can. New setting `game.vibrate`, on by default. Reduced motion keeps only an outline on the bar.
+- Reason: human approved "rewards you can feel": points fly to their bar, the NPC reacts, phones buzz.
+- Impact on other modules / phases: `src/game/rewards` (new), the interaction panel, `src/render` figures; settings gain one field with a default; no world format change. The notices are unchanged.
+
+## SCR-2320: Lighter drawing, a slow-game notice and a load test
+
+- Date / milestone: 2026-12-27, performance wave
+- Status: implemented-pending-spec
+- Spec sections affected: 07 §9
+- Change: only ceilings that can be seen are drawn (SCR-2320); sound calls a browser refuses are
+  taken quietly (SCR-2321); shaders compile behind the loading screen (SCR-2322); a slow game is
+  told of, with a way to Display settings (SCR-2323); a lost graphics context is told and logged
+  (SCR-2324); a load test plays world after world (SCR-2325); repeated furnishings are instanced
+  (SCR-2326); draw counts include a style's extra passes (SCR-2327).
+- Reason: the human saw the game lock up or not load properly once, and asked for load tests,
+  optimizing from them, and a notice when performance suffers.
+- Impact on other modules / phases: the renderer gained `ready`; the Settings form takes a tab to
+  open on. Exit now releases the graphics context.
+
+## SCR-2330: X leaves from the Exit dialog
+
+- Date / milestone: 2026-12-27, human feedback
+- Status: implemented-pending-spec
+- Spec sections affected: 05 (Exit)
+- Change: in the Exit dialog, X confirms Exit, and the button shows the key. A held key does not
+  count.
+- Reason: the human wants to quit with Esc, X, X.
+- Impact on other modules / phases: none.
+
+## SCR-2331: Challenge worlds start with their doors closed
+
+- Date / milestone: 2026-12-27, human feedback
+- Status: implemented-pending-spec
+- Spec sections affected: world-designs/challenge (How it plays)
+- Change: in all four Challenge worlds, the doors that stood open at the start are ordinary closed
+  doors. Locked doors are unchanged.
+- Reason: human feedback.
+- Impact on other modules / phases: content only (Access of each Challenge world).
+
+## SCR-2332: The time bar stays unfaded under the map
+
+- Date / milestone: 2026-12-27, human feedback
+- Status: implemented-pending-spec
+- Spec sections affected: 05 (clock)
+- Change: while the map opened from the game is up, the time bar stands in front of its backdrop, as
+  it looks when time is running. Windows that stop the clock still fade it.
+- Reason: the map is the one window that does not stop time, and the faded bar said otherwise.
+- Impact on other modules / phases: none.
+
+## SCR-2340: Goals for a low social result
+
+- Date / milestone: 2026-12-27, human feedback.
+- Status: implemented-pending-spec
+- Spec sections affected: 04 (scenario goals, setup `favorLow`), 05 (goals,
+  favors, social questions, Social Butterfly), auto play.
+- Change: a new goal kind `social-low` (`axis`, `max`): a color at or below a value at the end of a
+  day. One scenario asks a color one way only. A favor's capital moves each color the way the scenario asks; a setup
+  person may carry `favorLow`, offered in place of `favor` where a color of theirs is low. Four story scenarios ask one color to be low.
+- Reason: human request: answers that lose social capital should sometimes be the ones to pick.
+- Impact on other modules / phases: scenarios and setup schemas; favors, hints, Social
+  Butterfly and auto play follow the goal's direction.

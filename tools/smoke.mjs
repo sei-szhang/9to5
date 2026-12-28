@@ -86,6 +86,11 @@ try {
 
   await begin("play lobby");
   await page.locator('a[href="#/play"]').first().click();
+  // The easiest story world is marked, and each names its style (SCR-2361).
+  await page.locator(".scn-badge--start").waitFor({ timeout: TIMEOUT });
+  const first = await page.locator(".scn-table tbody tr").first().innerText();
+  if (!first.includes("Start here!")) throw new Error(`the first world is not marked: ${first}`);
+  await page.locator(".scn-style").first().waitFor({ timeout: TIMEOUT });
   // The list starts on Story; the worlds used here are test ones.
   await page.getByRole("button", { name: "Tutorial", exact: true }).click();
   await page.getByText("Full World Test").first().waitFor({ timeout: TIMEOUT });
@@ -376,6 +381,24 @@ try {
   // A hint pops up over the task list, which stays open (SCR-1563).
   await page.keyboard.press("t");
   const list = page.getByRole("dialog", { name: "Tasks" });
+  await list.waitFor({ timeout: TIMEOUT });
+  // Time runs on under a Menu window, the bar stands over it, and movement keys do nothing
+  // behind it (SCR-2360).
+  const under = () =>
+    page.evaluate(() => ({
+      time: globalThis.document.querySelector(".play__clock").textContent,
+      pos: globalThis.__nineToFiveE2E.playerPos(),
+      front: globalThis.document.querySelector(".play__clock--front") !== null,
+    }));
+  const before = await under();
+  await page.keyboard.down("s");
+  await page.waitForTimeout(1200);
+  await page.keyboard.up("s");
+  const after = await under();
+  if (after.time === before.time) throw new Error(`the clock stopped under Tasks: ${after.time}`);
+  if (!after.front) throw new Error("the time bar is behind the task list");
+  if (JSON.stringify(after.pos) !== JSON.stringify(before.pos))
+    throw new Error("the player walked behind the task list");
   await list.getByTestId("hint-button").click();
   await list.getByTestId("hint-confirm").click();
   await page.getByTestId("task-hint").waitFor({ timeout: TIMEOUT });

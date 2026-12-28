@@ -162,7 +162,7 @@ export abstract class SessionInput extends SessionUse {
       });
     };
     on(window, "keydown", (e) => {
-      if (isTyping(e)) return;
+      if (this.keysLocked || isTyping(e)) return;
       if (applyKey(this.keys, e.code, true, this.fp !== undefined)) {
         e.preventDefault();
         this.pushMoveDir();

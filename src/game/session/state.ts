@@ -86,6 +86,8 @@ export abstract class SessionState {
   protected fps = 0;
   protected tickMs = 0;
   protected holding = false;
+  /** A Menu window is over the game: the movement keys are not the player's (SCR-2360). */
+  protected keysLocked = false;
   protected lastHoldMs = 0;
   protected cursorPlan: Vec2 | undefined;
   /** Screen x of the last right-button drag event, while rotating the camera (SCR-019). */

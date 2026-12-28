@@ -73,7 +73,8 @@ Interfaces in `core/ports`, with in-memory fakes in tests:
 
 - One main thread. `requestAnimationFrame` drives rendering; the simulation advances in fixed 30 Hz
   steps inside the frame and the renderer interpolates.
-- The session pauses while the tab is hidden or a dialog is open.
+- The session pauses while the tab is hidden or a dialog is open; the Menu's windows other than
+  Settings let it run (05 §1).
 - The week run is a plain state object (`WorkWeekRun`) advanced with the HUD clock; the UI
   subscribes to it. The same object is driven headlessly by tests ([harness](../engineering/playtest-harness.md)).
 - All random draws use streams named from the run seed and an event id, so unrelated actions never

@@ -53,9 +53,9 @@ Daily objectives have one tab per day, the first day open, as bars from the char
 The character sheet and the windows of a run are in doc 05.
 
 Story worlds are listed from the lowest total difficulty to the highest (the scenarios' ratings
-added up, easy 1 to extreme 4), here and in the World Inspector; ties go by name. In the lobby each
-shows beside its name the icon of the style it is made in (Lifelike when it names none), before any
-New or Updated mark. **Played** is the real time spent in the world's runs, all scenarios together,
+added up, easy 1 to extreme 4), here and in the World Inspector; ties go by name. In the lobby the first of
+them, the easiest, shows **Start here!** beside its name, and each shows the name of the style it is
+made in (Lifelike when it names none), before any New or Updated mark. **Played** is the real time spent in the world's runs, all scenarios together,
 as `5h39m` (`39m` under an hour, "–" before any). It counts while a run is on screen, menus and
 pauses included, and not while the tab is hidden.
 
@@ -70,7 +70,9 @@ the character and the perks, leaving out what an older save lacks. **EP** has it
 **Source** is Tutorial, Story, Challenge or User. While the list shows a user world, a **Storage** column says
 **Local file** or **Browser cache**. There is no text above the table. A row has no Edit button. The filter is shared with the World Inspector and is kept
 while the page is open, so moving between the two, or back from a world, keeps it. **Perks** has a **Customize**
-button for a world with perks (else "–"). It opens the perk screen. The top line reads
+button for a world with perks (else "–"), with a red **!** after its text while the banked EP can
+enable a perk there and then (earlier tiers included) and a tier has no perk equipped. It opens the
+perk screen. The top line reads
 **EP: N / M** (unspent, and the price of every offered perk), with **+ All** (only when the unspent
 EP covers every disabled perk), **- All** (disable every perk) and **?** (a help page on how
 perks work, short enough not to scroll). The tree has tiers as columns, headed by the tier's price,

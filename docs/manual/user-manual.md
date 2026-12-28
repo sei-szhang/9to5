@@ -99,8 +99,8 @@ answer. Keys, badges and other things you take stay in your **Inventory**.
 <!-- help:objective -->
 
 The day runs from 9 to 5, about 6 real minutes at normal **Game speed**. The clock stops at your
-starting point, in windows and in meetings; the map does not stop it. The light follows it,
-from bright morning to dusk.
+starting point, in talks, tasks, meetings and **Settings**; it runs on under the other **Menu**
+windows. The light follows it, from bright morning to dusk.
 
 - **Objectives:** some days set goals. Meet them by 5 PM or play the day again. **Bonus** goals are
   extra: miss them freely, meet them for more EP. A goal marked **max** wants one social capital low
@@ -108,7 +108,7 @@ from bright morning to dusk.
 - **Minimum Reputation:** where a red tick shows on your Reputation bar, falling below it ends the
   day at once.
 - **Leave Work** on your starting point ends the day early, on days that allow it. Some days end
-  by themselves once their goal is met.
+  by themselves once their goal is met. A notice tells you when the primary objectives are done.
 - **Results:** the day's points count up (press anything to skip), **New best** marks a record, and a
   line hints at tomorrow.
 - **Endings:** some weeks end with a story of how you did. A better ending can multiply your EP and
@@ -194,7 +194,8 @@ are short.
 
 **Perks** change the rules in your favor, in worlds that offer them, and only those worlds pay EP.
 In **Play**, press **Customize** to spend banked EP: **+** enables a perk, **−** gives the EP back.
-A perk needs the earlier tiers of its row. Equip one perk in each tier. A run uses what you equipped
+A **!** on **Customize** means you can enable one while a tier is empty. A perk needs the earlier
+tiers of its row. Equip one perk in each tier. A run uses what you equipped
 when it started.
 
 ## Saving and settings

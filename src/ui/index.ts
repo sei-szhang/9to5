@@ -33,3 +33,4 @@ export { MapLegend, type MapSymbol } from "./components/MapLegend";
 export { MapZoom } from "./components/MapZoom";
 /** The game's logo (doc 09 §8), as an image address. */
 export { default as logoUrl } from "./brand/logo.svg";
+export { holdPageZoom, type ZoomWindow } from "./page-zoom";

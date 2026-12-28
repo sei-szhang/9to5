@@ -3,10 +3,8 @@ import type { JSX } from "preact";
 import {
   defaultSettings,
   parseSettings,
-  DEFAULT_STYLE,
   STYLE_IDS,
   STYLE_NAMES,
-  styleInForce,
   GAME_SPEEDS,
   GAME_SPEED_FACTORS,
   type GameSpeed,
@@ -68,9 +66,7 @@ function sectionTabs({
   update,
   error,
   inRun,
-  worldStyle,
 }: SectionProps & {
-  readonly worldStyle: StyleId | undefined;
   readonly services: AppServices;
   readonly error: string | undefined;
   readonly inRun: boolean;
@@ -83,7 +79,7 @@ function sectionTabs({
   const graphics = {
     id: "graphics",
     label: "Display",
-    content: <GraphicsSection draft={draft} update={update} worldStyle={worldStyle} />,
+    content: <GraphicsSection draft={draft} update={update} />,
   };
   const game = {
     id: "game",
@@ -91,8 +87,10 @@ function sectionTabs({
     content: <GameSection draft={draft} update={update} />,
   };
   return [
-    // These are best judged over the game, so the main menu's Settings leave them out.
-    ...(inRun ? [ui, graphics, game] : []),
+    // The interface scale is best judged over the game, so the main menu's Settings leave it out.
+    ...(inRun ? [ui] : []),
+    graphics,
+    game,
     {
       id: "llm",
       label: "LLM API",
@@ -114,8 +112,6 @@ export function SettingsForm(props: {
   readonly className?: string;
   /** The tab to open on; the first when unset. */
   readonly startTab?: string | undefined;
-  /** The default style of the world being played. */
-  readonly worldStyle?: StyleId | undefined;
   /** More tabs (the in-game dialog adds Saves, Controls and Log). They have no Save buttons. */
   readonly extraTabs?: readonly TabSpec[];
 }): JSX.Element {
@@ -148,7 +144,7 @@ export function SettingsForm(props: {
   const extra = props.extraTabs ?? [];
   const data = { id: "data", label: "Data", content: <DataSection services={services} /> };
   const tabs = orderTabs([
-    ...sectionTabs({ services, draft, update, error, inRun, worldStyle: props.worldStyle }),
+    ...sectionTabs({ services, draft, update, error, inRun }),
     ...(inRun ? [] : [data]),
     ...extra,
   ]);
@@ -207,7 +203,6 @@ function usePreview(services: AppServices, draft: Settings, dirty: boolean): voi
 
 /** Shared props of the settings sections. */
 interface SectionProps {
-  readonly worldStyle?: StyleId | undefined;
   readonly draft: Settings;
   readonly update: (change: (next: Settings) => void) => void;
 }
@@ -349,28 +344,23 @@ const QUALITY_HINTS: Readonly<Record<Settings["graphics"]["quality"], string>> =
   high: "Sharpest on high-resolution screens, with shadows. Slowest.",
 };
 
-/**
- * The rendering style. The world's own style is the colored button; picking it follows each world's
- * again (SCR-1950).
- */
-function StyleAndRate({ draft, update, worldStyle }: SectionProps): JSX.Element {
-  const own = worldStyle ?? DEFAULT_STYLE;
+/** The rendering style. Default is each world's own style (SCR-2431). */
+function StyleAndRate({ draft, update }: SectionProps): JSX.Element {
   return (
     <>
       <div class="ui-field">
         <span class="ui-field__label">Style</span>
-        <Segmented
+        <Segmented<StyleId | "default">
           name="style"
           legend="Style"
           wrap
-          value={styleInForce(draft.graphics.styleChoice, worldStyle)}
-          options={STYLE_IDS.map((id) => ({
-            value: id,
-            label: STYLE_NAMES[id],
-            marked: id === own,
-          }))}
+          value={draft.graphics.styleChoice ?? "default"}
+          options={[
+            { value: "default", label: "Default" },
+            ...STYLE_IDS.map((id) => ({ value: id, label: STYLE_NAMES[id] })),
+          ]}
           onChange={(v) => {
-            update((s) => (s.graphics.styleChoice = v === own ? undefined : v));
+            update((s) => (s.graphics.styleChoice = v === "default" ? undefined : v));
           }}
         />
       </div>
@@ -378,7 +368,7 @@ function StyleAndRate({ draft, update, worldStyle }: SectionProps): JSX.Element 
   );
 }
 
-function GraphicsSection({ draft, update, worldStyle }: SectionProps): JSX.Element {
+function GraphicsSection({ draft, update }: SectionProps): JSX.Element {
   return (
     <Section title="Display">
       <div class="ui-field">
@@ -417,7 +407,7 @@ function GraphicsSection({ draft, update, worldStyle }: SectionProps): JSX.Eleme
           }}
         />
       </div>
-      <StyleAndRate draft={draft} update={update} worldStyle={worldStyle} />
+      <StyleAndRate draft={draft} update={update} />
       <Switch
         id="low-walls"
         label="Low walls: show every wall at knee height"

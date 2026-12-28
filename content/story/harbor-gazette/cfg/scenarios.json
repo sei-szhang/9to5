@@ -27,6 +27,7 @@
        "min": 17
       }
      ],
+     "teaser": "The newsstand has another date.",
      "bonus": [
       {
        "kind": "pp",
@@ -64,6 +65,7 @@
       }
      ],
      "pick": 2,
+     "teaser": "Follow the money.",
      "bonus": [
       {
        "kind": "pp",
@@ -111,6 +113,7 @@
       }
      ],
      "pick": 3,
+     "teaser": "One person still needs convincing.",
      "bonus": [
       {
        "kind": "pp",
@@ -158,6 +161,7 @@
       }
      ],
      "pick": 3,
+     "teaser": "The front page waits for you.",
      "bonus": [
       {
        "kind": "pp",
@@ -282,6 +286,7 @@
        "min": 34
       }
      ],
+     "teaser": "An old deed might settle something.",
      "bonus": [
       {
        "kind": "pp",
@@ -329,6 +334,7 @@
       }
      ],
      "pick": 3,
+     "teaser": "Dates to chase, photos to check.",
      "bonus": [
       {
        "kind": "pp",
@@ -376,6 +382,7 @@
       }
      ],
      "pick": 3,
+     "teaser": "Back to the widow's kitchen table.",
      "bonus": [
       {
        "kind": "pp",
@@ -423,6 +430,7 @@
       }
      ],
      "pick": 3,
+     "teaser": "The reply goes to press.",
      "bonus": [
       {
        "kind": "pp",
@@ -547,6 +555,7 @@
        "min": 34
       }
      ],
+     "teaser": "The accounts won't add themselves.",
      "bonus": [
       {
        "kind": "pp",
@@ -594,6 +603,7 @@
       }
      ],
      "pick": 3,
+     "teaser": "The founder left something in writing.",
      "bonus": [
       {
        "kind": "pp",
@@ -641,6 +651,7 @@
       }
      ],
      "pick": 3,
+     "teaser": "Time to collect signatures.",
      "bonus": [
       {
        "kind": "pp",
@@ -688,6 +699,7 @@
       }
      ],
      "pick": 3,
+     "teaser": "The last page is still blank.",
      "bonus": [
       {
        "kind": "pp",

@@ -27,6 +27,7 @@
        "min": 10
       }
      ],
+     "teaser": "An old tin has notes in the margin.",
      "bonus": [
       {
        "kind": "pp",
@@ -59,6 +60,7 @@
        "min": 8
       }
      ],
+     "teaser": "A cake has to get up to the loft.",
      "bonus": [
       {
        "kind": "pp",
@@ -167,6 +169,7 @@
        "min": 10
       }
      ],
+     "teaser": "The miller may have seen something.",
      "bonus": [
       {
        "kind": "pp",
@@ -199,6 +202,7 @@
        "min": 10
       }
      ],
+     "teaser": "Time to look in the proving cupboard.",
      "bonus": [
       {
        "kind": "pp",
@@ -308,6 +312,7 @@
        "min": 56
       }
      ],
+     "teaser": "Lemon layers, and a seating plan.",
      "bonus": [
       {
        "kind": "pp",
@@ -350,6 +355,7 @@
       }
      ],
      "pick": 2,
+     "teaser": "Three cakes, one hill.",
      "bonus": [
       {
        "kind": "pp",

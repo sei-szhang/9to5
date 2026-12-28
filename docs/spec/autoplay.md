@@ -25,7 +25,8 @@ goals, and break no limit. It is not a collector of points. Work counts when:
   chances, the easiest social goal left is worked on too);
 - it opens a lock that keeps the player from such work.
 
-A person's favor (doc 05, "Favors") comes last: auto play asks for one only while today's goals are
+A person's favor (doc 05, "Favors") comes last: they are offered once the day's other goals are met,
+and auto play asks for one only while today's goals are
 not yet met, it raises one of them and there is nothing else to do right now. It takes one at a
 time, the one that raises the most open goals first, and finishes one the player asked for.
 

@@ -220,7 +220,9 @@ with how and when each opens; the points per day; the ending.
   Set `favor` on people: a fetch task that ends with them, with its item about 25 m away and behind
   no lock, paying `reputation` 5 and, for a person whose type has a color, `capital` 6. Every
   social capital a goal asks for needs a person of that color with a favor. Favors are offered only
-  while a goal is short and cost walking time, so set goals that the chances alone can miss.
+  once the day's other goals are met and cost walking time, so set goals that the chances alone can
+  miss. Leave time for two favors after the other work: where stairs or tunnels are slow, raise the
+  kit world's floor distance for favors (see tools/worlds/favor-rules.mjs) so that items stay on the person's floor.
 - **Document where Reputation and social capital come from.** Each story design carries a table per
   scenario, written from the built world by `test/e2e/standing-docs.test.ts`. After changing a
   world, rewrite it with `WRITE_DOCS=1 npx vitest run test/e2e/standing-docs.test.ts`.

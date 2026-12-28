@@ -109,6 +109,7 @@ export const S2 = {
   },
   days: [
     {
+      teaser: "The miller may have seen something.",
       goals: [{ kind: "pp", min: 10 }],
       bonus: 22,
       main: [
@@ -221,6 +222,7 @@ export const S2 = {
       ],
     },
     {
+      teaser: "Time to look in the proving cupboard.",
       goals: [{ kind: "pp", min: 10 }],
       bonus: 22,
       news: [

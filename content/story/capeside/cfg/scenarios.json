@@ -27,6 +27,7 @@
        "min": 15
       }
      ],
+     "teaser": "Where did that small wrench go?",
      "bonus": [
       {
        "kind": "pp",
@@ -63,6 +64,7 @@
       }
      ],
      "pick": 2,
+     "teaser": "Parade colors, mind the sprayer.",
      "bonus": [
       {
        "kind": "pp",
@@ -99,6 +101,7 @@
       }
      ],
      "pick": 2,
+     "teaser": "Something is off in the wiring.",
      "bonus": [
       {
        "kind": "pp",
@@ -135,6 +138,7 @@
       }
      ],
      "pick": 2,
+     "teaser": "Capes on. Is the parade?",
      "bonus": [
       {
        "kind": "pp",
@@ -247,6 +251,7 @@
        "min": 40
       }
      ],
+     "teaser": "Civvies on, masks out of sight.",
      "bonus": [
       {
        "kind": "pp",
@@ -278,6 +283,7 @@
        "min": 36
       }
      ],
+     "teaser": "That trophy can't stay where it is.",
      "bonus": [
       {
        "kind": "pp",
@@ -320,6 +326,7 @@
       }
      ],
      "pick": 3,
+     "teaser": "Somebody has been printing.",
      "bonus": [
       {
        "kind": "pp",
@@ -362,6 +369,7 @@
       }
      ],
      "pick": 3,
+     "teaser": "One day left to keep the secret.",
      "bonus": [
       {
        "kind": "pp",
@@ -481,6 +489,7 @@
        "min": 28
       }
      ],
+     "teaser": "The intern has a story to tell.",
      "bonus": [
       {
        "kind": "pp",
@@ -512,6 +521,7 @@
        "min": 35
       }
      ],
+     "teaser": "The van and the lab need you.",
      "bonus": [
       {
        "kind": "pp",
@@ -554,6 +564,7 @@
       }
      ],
      "pick": 3,
+     "teaser": "The badge times are worth a look.",
      "bonus": [
       {
        "kind": "pp",
@@ -596,6 +607,7 @@
       }
      ],
      "pick": 3,
+     "teaser": "Robin's keys are on the table.",
      "bonus": [
       {
        "kind": "pp",

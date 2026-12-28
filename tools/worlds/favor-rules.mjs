@@ -27,13 +27,14 @@ export function favorTask(personId, [title, item, desc], pickup, colored, low = 
 /**
  * The pickup for a favor: about {@link ERRAND_M} from the person, so that the errand takes longer
  * than a question does and still fits a busy day. `spots` are `{ key, at: [x, y], level, locked }`;
- * one behind a lock is left out.
+ * one behind a lock is left out. A world whose stairs are slow sets a higher `floorMeters`, so
+ * that items on the person's own floor are preferred.
  */
-export function errandPickup(from, spots) {
+export function errandPickup(from, spots, floorMeters = FLOOR_M) {
   const off = (s) => {
     const meters =
       Math.hypot(s.at[0] - from.at[0], s.at[1] - from.at[1]) +
-      FLOOR_M * Math.abs(s.level - from.level);
+      floorMeters * Math.abs(s.level - from.level);
     return Math.abs(meters - ERRAND_M);
   };
   const open = spots.filter((s) => !s.locked);

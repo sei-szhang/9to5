@@ -108,6 +108,7 @@ export const S2 = {
   },
   days: [
     {
+      teaser: "A clock is on its way.",
       goals: [{ kind: "pp", min: 28 }],
       bonus: 40,
       news: [
@@ -202,6 +203,7 @@ export const S2 = {
       ],
     },
     {
+      teaser: "One form deserves a second look.",
       goals: [
         { kind: "pp", min: 32 },
         { kind: "reputation", min: 49 },
@@ -291,6 +293,7 @@ export const S2 = {
       ],
     },
     {
+      teaser: "The lender wants a walk round.",
       goals: [
         { kind: "pp", min: 30 },
         { kind: "reputation", min: 50 },
@@ -394,6 +397,7 @@ export const S2 = {
       ],
     },
     {
+      teaser: "One case left to fill.",
       goals: [
         { kind: "pp", min: 34 },
         { kind: "reputation", min: 56 },

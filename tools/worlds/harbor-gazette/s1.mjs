@@ -119,6 +119,7 @@ export const S1 = {
   },
   days: [
     {
+      teaser: "The newsstand has another date.",
       goals: [{ kind: "pp", min: 17 }],
       bonus: 30,
       meeting: {
@@ -265,6 +266,7 @@ export const S1 = {
       ],
     },
     {
+      teaser: "Follow the money.",
       goals: [
         { kind: "pp", min: 25 },
         { kind: "reputation", min: 33 },
@@ -398,6 +400,7 @@ export const S1 = {
       ],
     },
     {
+      teaser: "One person still needs convincing.",
       goals: [
         { kind: "pp", min: 16 },
         { kind: "reputation", min: 35 },
@@ -544,6 +547,7 @@ export const S1 = {
       ],
     },
     {
+      teaser: "The front page waits for you.",
       goals: [
         { kind: "pp", min: 25 },
         { kind: "reputation", min: 42 },

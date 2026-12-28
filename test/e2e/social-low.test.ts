@@ -50,6 +50,8 @@ describe("a low social goal", () => {
   it("has a sure way: a favor that takes the color down and pays Reputation", () => {
     const g = new Playtest(intern(), { seed: 7 });
     g.skipTo(4, 9 * 60);
+    // As after Friday's other goals, which this test does not play.
+    Object.assign(g.run, { otherGoalsDone: () => true });
     const id = nan(g);
     // The same person may have their other favor first, for Reputation or their other color.
     const low = g.run.files.taskBank.tasks.find((t) => t.id === "favor-low-nan")!;

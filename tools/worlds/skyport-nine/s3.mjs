@@ -154,6 +154,7 @@ export const S3 = {
   },
   days: [
     {
+      teaser: "Decoys need boarding passes too.",
       goals: [pp(24), rep(29)],
       bonus: 40,
       meeting: meet(
@@ -246,7 +247,8 @@ export const S3 = {
       ],
     },
     {
-      goals: [pp(38), rep(37), ...social(["rules"], [4]), low("vibe", 5)],
+      teaser: "The lounge is on the move.",
+      goals: [pp(38), rep(37), ...social(["rules"], [4])],
       bonus: 52,
       meeting: meet(
         "protocol",
@@ -343,7 +345,8 @@ export const S3 = {
       ],
     },
     {
-      goals: [pp(38), rep(42), ...social(["rules"], [4]), low("vibe", 7)],
+      teaser: "Somebody may be talking.",
+      goals: [pp(38), rep(42), ...social(["rules"], [4]), low("vibe", 6)],
       bonus: 52,
       meeting: meet(
         "press-line",
@@ -465,7 +468,8 @@ export const S3 = {
       ],
     },
     {
-      goals: [pp(34), rep(49), ...social(["rules"], [7]), low("vibe", 10)],
+      teaser: "Wheels up, if all goes well.",
+      goals: [pp(34), rep(49), ...social(["rules"], [7]), low("vibe", 9)],
       bonus: 48,
       meeting: meet(
         "change-plan",
@@ -577,7 +581,7 @@ export const S3 = {
         pp(38),
         rep(55),
         ...social(["rules"], [7]),
-        low("vibe", 11),
+        low("vibe", 10),
         { kind: "task", taskId: "m-announce" },
       ],
       bonus: 52,

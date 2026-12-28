@@ -1,17 +1,12 @@
 /**
  * Favors (SCR-2250): the sure, slower way to a Reputation or social capital goal. In every story
- * world they alone meet what the last day asks, inside one workday of walking.
+ * world, after a day's other work, they alone meet what is left, before the day ends (SCR-2270).
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import {
-  loadPackage,
-  lowAxes,
-  nextStep,
-  reachability,
-  standingTargets,
-  type World,
-} from "../../src/workweek";
+import { loadPackage, nextStep, reachability, type World } from "../../src/workweek";
+import { playWeek } from "../../tools/difficulty/week";
+import { PLAYERS, type Player } from "../../tools/difficulty/players";
 import { Playtest } from "../helpers/playtest";
 
 const WEEK = ["mon", "tue", "wed", "thu", "fri"];
@@ -39,70 +34,37 @@ const scenarios = STORY.flatMap((name) =>
   ).scenarios.map((s) => [name, s.id] as const),
 );
 
-/** Walks one favor to its end; the one that closes the most of what is missing. */
-function walkAFavor(g: Playtest): boolean {
-  const t = standingTargets(g.run.scenarioRules, g.state().day);
-  const low = lowAxes(g.run.scenarioRules);
-  const worth = (npcId: string): number =>
-    g.run.socialColors(npcId).filter((a) => {
-      const target = t.social[a];
-      if (target === undefined) return false;
-      return low.has(a) ? g.run.social[a] > target : g.run.social[a] < target;
-    }).length;
-  const npc = g.run.files.setup.npcPlacements
-    .filter((c) => g.run.view(c.id)?.favor)
-    .sort((a, b) => worth(b.id) - worth(a.id))[0];
-  if (!npc) return false;
-  expect(g.walkToNpc(npc.id), npc.id).toBe(true);
-  const offer = g.run.view(npc.id)!.favor!;
-  const attempt = g.accept(offer.id)!;
-  const act = attempt.offer.task.activity;
-  if (act.type !== "fetch") throw new Error("a favor is a fetch");
-  const item = g.run.files.setup.objectBindings.find((b) => b.key === act.pickupKey)!;
-  expect(g.walkToPickup(item.placementId), item.placementId).toBe(true);
-  expect(g.pickUp(item.placementId)?.length, item.placementId).toBeGreaterThan(0);
-  expect(g.walkToNpc(npc.id), npc.id).toBe(true);
-  expect(g.run.turnIn(npc.id).length).toBe(1);
-  return true;
-}
-
-/** Whether the day's Reputation and social goals are all met. */
-function met(g: Playtest): boolean {
-  const day = g.state().day;
-  const entry = g.run.scenarioRules.objectives?.find((d) => d.day === WEEK[day]);
-  const report = g.run.dayReport(day);
-  return (entry?.goals ?? []).every(
-    (goal, i) =>
-      !["reputation", "social", "social-low"].includes(goal.kind) || report!.goals[i]!.met,
-  );
-}
+// Does the day's other work, answers no random question, and is left with the favors (SCR-2270).
+const SILENT: Player = { ...PLAYERS[0]!, silent: true };
 
 describe.each(scenarios)("favors in %s, %s", (name, scenario) => {
-  // A player who answers no random question at all, and only runs errands.
-  it("alone meet every day's Reputation and social goals, each day in time", () => {
-    const g = new Playtest(load(name, scenario), { seed: 7, dayLengthMinutes: 6 });
-    // The story's own locks open by doing its tasks; they are not what this measures.
-    const access = g.run.files.access;
-    g.run.access.unlock([
-      ...(access?.doors ?? []).map((d) => d.connectionId),
-      ...(access?.floors ?? []).map((f) => f.floorId),
-    ]);
-    for (let day = 0; day < g.run.dayCount; day += 1) {
-      if (day > 0) g.nextDay();
-      for (let i = 0; i < 20 && !met(g); i += 1) if (!walkAFavor(g)) break;
-      expect(met(g), `day ${String(day)}`).toBe(true);
-      expect(g.state().minute, `day ${String(day)}`).toBeLessThan(17 * 60);
-      g.endDay();
-    }
+  it("pass every day with the favors left after the other work, by 17:00", () => {
+    const week = playWeek(load(name, scenario), 7, SILENT);
+    const short = week.days.flatMap((d, day) =>
+      d.passed
+        ? []
+        : [
+            `${WEEK[day]!} ${d.goals.map((g) => `${g.label} ${String(g.value)}/${String(g.target)}`).join(", ")}`,
+          ],
+    );
+    expect(short).toEqual([]);
   });
 });
 
 describe("a favor", () => {
   const world = (): World => load("two-names", "one-year-on");
 
+  it("is not offered before today's other goals are done", () => {
+    const g = new Playtest(world(), { seed: 7 });
+    const offered = () => g.run.files.setup.npcPlacements.some((c) => g.run.view(c.id)?.favor);
+    expect(offered()).toBe(false);
+  });
+
   it("pays fixed Reputation and the giver's capital, and can be asked for again", () => {
     const g = new Playtest(world(), { seed: 7 });
     g.skipTo(4, 9 * 60);
+    // As after Friday's other goals, which this test does not play.
+    Object.assign(g.run, { otherGoalsDone: () => true });
     const sade = g.run.files.setup.npcPlacements.find((c) => c.personId === "sade")!;
     const before = { reputation: g.run.reputation, skill: g.run.social.skill };
     expect(g.walkToNpc(sade.id)).toBe(true);

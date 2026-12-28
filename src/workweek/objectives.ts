@@ -143,13 +143,14 @@ export function lowAxes(rules: ScenarioRules): ReadonlySet<SocialAxis> {
   return new Set(goals.flatMap((g) => (g.kind === "social-low" ? [g.axis] : [])));
 }
 
-/** Colors a scenario asks both to be high and to be low. */
-function bothWays(rules: ScenarioRules): readonly SocialAxis[] {
+/** A problem for each color a scenario asks both to be high and to be low. */
+function bothWays(rules: ScenarioRules): string[] {
   const low = lowAxes(rules);
   const goals = (rules.objectives ?? []).flatMap((d) => [...d.goals, ...d.bonus]);
-  return [
-    ...new Set(goals.flatMap((g) => (g.kind === "social" && low.has(g.axis) ? [g.axis] : []))),
-  ];
+  const both = goals.flatMap((g) => (g.kind === "social" && low.has(g.axis) ? [g.axis] : []));
+  return [...new Set(both)].map(
+    (a) => `objectives: ${SOCIAL_AXIS_INFO[a].label} is asked both high and low; pick one.`,
+  );
 }
 
 /** Problems of one scenario's starting values and objectives against its files. */
@@ -171,8 +172,7 @@ export function checkObjectives(
   if (rules.start?.reputation !== undefined) reputation("start", rules.start.reputation);
   if (rules.minReputation !== undefined) reputation("minReputation", rules.minReputation);
   challengeProblems(files, rules).forEach(add);
-  for (const a of bothWays(rules))
-    add(`objectives: ${SOCIAL_AXIS_INFO[a].label} is asked both high and low; pick one.`);
+  bothWays(rules).forEach(add);
   lateDays(files, rules).forEach((d) => {
     add(`objectives ${d}: the world ends before that day.`);
   });

@@ -179,6 +179,8 @@ export function DayAndComputer(props: {
   readonly chat: ChatPort | undefined;
   readonly ww: PlayWorkWeek;
   readonly paused: boolean;
+  /** The map opened from the game is up; it does not stop the clock. */
+  readonly mapOpen: boolean;
   /** A start-of-run or start-of-day popup is up. */
   readonly popupOpen: boolean;
   readonly session: { current: GameSession | undefined };
@@ -199,9 +201,10 @@ export function DayAndComputer(props: {
   // "Details" on a notification is used later: read the latest screen then.
   const latest = useRef(props);
   latest.current = props;
+  const clock = run?.challenge ? undefined : props.hud?.clock;
   return (
     <>
-      {props.hud?.clock && !run?.challenge ? <DayClock clock={props.hud.clock} /> : null}
+      {clock ? <DayClock clock={clock} front={props.mapOpen} /> : null}
       {run ? (
         <WorkWeekLayer
           run={run}
@@ -228,6 +231,7 @@ export function DayAndComputer(props: {
           }}
           spot={() => props.session.current?.chatSpot()}
           dayOver={props.recap.dayEnd !== undefined}
+          {...felt(props)}
           onBelowMinimum={() => {
             props.ww.setComputer(false);
             setModal(undefined);
@@ -283,6 +287,19 @@ function StartComputer(
 }
 
 /** What holds the Work Week layer back: busy keys, or a start popup that holds the day. */
+/** How a reward is felt: the phone's buzz and the NPC's figure (SCR-2300). */
+function felt(p: {
+  readonly screen: PlayScreenProps;
+  readonly session: { current: GameSession | undefined };
+}): { vibrate: boolean; react: (npcId: string, kind: "cheer" | "slump") => void } {
+  return {
+    vibrate: p.screen.vibrate ?? true,
+    react: (npcId, kind) => {
+      p.session.current?.react(npcId, kind);
+    },
+  };
+}
+
 function held(p: Parameters<typeof keysBusy>[0]): { keysBusy: boolean; holdDay: boolean } {
   return { keysBusy: keysBusy(p), holdDay: p.popupOpen };
 }

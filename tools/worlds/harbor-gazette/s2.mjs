@@ -125,6 +125,7 @@ export const S2 = {
   },
   days: [
     {
+      teaser: "An old deed might settle something.",
       goals: [{ kind: "pp", min: 34 }],
       bonus: 43,
       meeting: {
@@ -276,6 +277,7 @@ export const S2 = {
       ],
     },
     {
+      teaser: "Dates to chase, photos to check.",
       goals: [
         { kind: "pp", min: 40 },
         { kind: "reputation", min: 37 },
@@ -426,6 +428,7 @@ export const S2 = {
       ],
     },
     {
+      teaser: "Back to the widow's kitchen table.",
       goals: [
         { kind: "pp", min: 50 },
         { kind: "reputation", min: 38 },
@@ -565,6 +568,7 @@ export const S2 = {
       ],
     },
     {
+      teaser: "The reply goes to press.",
       goals: [
         { kind: "pp", min: 54 },
         { kind: "reputation", min: 42 },

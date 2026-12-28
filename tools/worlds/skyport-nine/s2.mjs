@@ -152,6 +152,7 @@ export const S2 = {
   },
   days: [
     {
+      teaser: "Follow the bags down the belt.",
       goals: [pp(24), rep(28)],
       bonus: 40,
       meeting: meet(
@@ -247,6 +248,7 @@ export const S2 = {
       ],
     },
     {
+      teaser: "Somewhere cold, something waits.",
       goals: [pp(38), rep(36), ...social(SV, [8, 4])],
       bonus: 52,
       meeting: meet(
@@ -358,6 +360,7 @@ export const S2 = {
       ],
     },
     {
+      teaser: "Is that beeping?",
       goals: [pp(38), rep(42), ...social(SV, [12, 6])],
       bonus: 52,
       meeting: meet(
@@ -470,6 +473,7 @@ export const S2 = {
       ],
     },
     {
+      teaser: "Three deliveries, one last day.",
       goals: [pp(34), rep(50), ...social(SV, [17, 9])],
       bonus: 48,
       meeting: meet(

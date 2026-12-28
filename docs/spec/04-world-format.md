@@ -271,6 +271,7 @@ not passed ends the run.
 | `bonus`   | Optional goals (same kinds) that pay `ep` when met. Missing one never fails the day. |
 | `limits`  | Rules to keep all day: `reputation-floor` (`min`) or `help` (`max` hints; 0 forbids them). |
 | `checkIn` | `{ "at": "HH:MM" }`: a notice at that time if the day is not on track. |
+| `teaser`  | One short line about the next day (60 characters at most), shown with the results of this day once it is passed. It spoils nothing. Never shown after the last day. Story worlds have one on every day but the last. |
 | `goHome`  | Leaving work early: `{ "tasks": [ids] }`. Once the objectives are met and those tasks finished, the starting point offers to end the day. `tasks` may be left out. With `"auto": true` the day ends by itself once the player has closed what was open; it needs a goal or a task. |
 
 ### Minimum Reputation

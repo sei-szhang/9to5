@@ -28,11 +28,18 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
   So a game hour holds the same distance at every speed. Minigame timers, speech bubbles and
   interface transitions keep real time. A change applies as soon as it is saved, also in a run.
 - The clock stops while a dialog, the starting point, a minigame, a meeting, the character sheet, the
-  Calendar or the scorecard is open, and while the tab is hidden. The full map does not stop it.
+  Calendar or the scorecard is open, and while the tab is hidden. The full map does not stop it, and
+  the time bar stands over the map's backdrop, unfaded.
 - Clock advances, including jumps, process mail, deadlines, unlocks and meetings crossed, in time
   order. Nothing passes 17:00. An offer can be accepted only strictly before its deadline.
 - At 17:00 the screen holds on the **scorecard**: **End of <day>** with **Success** (green) or
-  **Failure** (red) beside it, the objective results (§9), then three sections that start closed:
+  **Failure** (red) beside it. Under it the day's **PP** and **EP** (EP only where the run earns it)
+  and the **Reputation** count up one after another; any press or key shows them in full, as does
+  asking the device for less motion. A **New best** stamp lands on the PP when a passed day takes the
+  scenario's best PP above what it was before this run: once when the run first passes it, and again
+  for a finished week above it. Never on a first play or with auto play. A passed day that is not
+  the last also shows the day's **teaser**, one line about tomorrow (04-world-format). Then the
+  objective results (§9) and three sections that start closed:
   **Stats** (one row each for EP, PP, tasks completed and accepted, emails, people talked to,
   distance, rooms visited, floor changes, AI messages, Reputation and the day's change on each of
   the four social capital axes, a column per weekday and a total) and **Encounters**. A day is a Failure when
@@ -52,7 +59,7 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
 - Runs are **not saved**. Leaving the world discards the run; the day-end writes of the EP bank,
   best PP and furthest day stay. The Saves tab can return to any morning of the current run (and to
   Monday 09:00). **Exit** (X, the Menu's last line) always asks, showing the run's EP and PP, then
-  leaves for the menus.
+  leaves for the menus. In that dialog X leaves too, so Esc, X, X quits; Esc stays.
   Returning to a morning also puts the chat window (Chat and the event tabs) and AI Chat back to
   how they were then. So do the explored rooms, the hint and teleport cooldowns and the doors Hold
   the door has open; what a perk gives from the start is there again.
@@ -105,7 +112,9 @@ The corner portrait hops when it changes; there is no notice. Outside a run it i
 
 **Favors** are the sure way to a Reputation or social capital goal. Talks, meeting questions and
 social questions are a matter of chance; a favor pays a fixed amount and takes longer. A person with
-one (`favor` in the setup) offers it beside whatever else they have for the day while the run is
+one (`favor` in the setup) offers it beside whatever else they have for the day once the day's
+other goals are met, so only Reputation and social capital are left (on a day that asks for some of
+its goals, once as many of the others are met as can count), and while the run is
 below a goal (not a bonus goal) of today or a later day that it raises: a Reputation goal, or a goal
 for a social capital their type stands for. In a scenario that asks one of their colors to
 be low, their `favorLow` (the same errand, told to fit) takes the place of `favor`. It is a delivery back to them of an item some way off,
@@ -538,6 +547,15 @@ Overhead marks over NPCs, items and rooms: **"!"** something new (an offer, meet
 talk), **"?"** a goal is done here (talk or delivery target, item to fetch, destination room,
 joinable meeting room, placed task), a blue **"i"** something to read that gives no task (an unread
 picture), none when nothing. "?" wins. The starting point always shows **"@"**.
+
+**A reward is felt** (no added text). When PP, EP, Reputation or a social capital rises in a day,
+dots fly from the panel's portrait (else the open window, else the middle of the screen) to its
+bar at the top left, which swells as they land; a bar that falls shakes red. Spending EP does
+neither. The NPC who gave a finished task or a work talk, or with whom social capital moved, cheers
+or slumps: the figure hops or sinks and the panel's portrait with it, once no window covers them.
+The phone buzzes once for a gain and three times for a loss alone, where the browser can
+(iPhone browsers cannot), unless Settings → Game → **Vibrate on rewards** is off; the switch shows
+only where it can. With reduced motion nothing flies, hops or shakes: the bar is outlined.
 
 Every reward, Reputation change, social capital award, unlock, finished meeting and discovery
 is a notification. The chat window has tabs **Chat**, **Events** (notifications and updates

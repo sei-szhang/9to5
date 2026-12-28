@@ -7,7 +7,7 @@
   "doors": [
     {
       "connectionId": "f1-door-tasting-counter",
-      "state": "open",
+      "state": "closed",
       "access": "unlocked"
     },
     {
@@ -17,7 +17,7 @@
     },
     {
       "connectionId": "f1-door-pantry",
-      "state": "open",
+      "state": "closed",
       "access": "unlocked"
     },
     {
@@ -27,7 +27,7 @@
     },
     {
       "connectionId": "f1-door-prep-station",
-      "state": "open",
+      "state": "closed",
       "access": "unlocked"
     },
     {
@@ -37,7 +37,7 @@
     },
     {
       "connectionId": "f1-door-juice-bar",
-      "state": "open",
+      "state": "closed",
       "access": "unlocked"
     },
     {

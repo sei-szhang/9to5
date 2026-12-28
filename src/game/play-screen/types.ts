@@ -48,6 +48,8 @@ export interface PlayScreenProps {
   readonly speed?: number | undefined;
   /** How fast spoken lines appear in the interaction panel (SCR-1881). */
   readonly textSpeed?: TextSpeed | undefined;
+  /** Buzz the phone on a reward (SCR-2300). */
+  readonly vibrate?: boolean | undefined;
   /** The LLM for the computer station's AI Chat app (issue #40). */
   readonly chat?: ChatPort | undefined;
   /** Work Week furnishings, NPCs and start computer (SCR-033). */

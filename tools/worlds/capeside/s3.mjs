@@ -121,6 +121,7 @@ export const S3 = {
   },
   days: [
     {
+      teaser: "The intern has a story to tell.",
       goals: [{ kind: "pp", min: 28 }],
       bonus: 42,
       main: [
@@ -190,6 +191,7 @@ export const S3 = {
       ],
     },
     {
+      teaser: "The van and the lab need you.",
       goals: [
         { kind: "pp", min: 40 },
         { kind: "reputation", min: 35 },
@@ -290,6 +292,7 @@ export const S3 = {
       },
     },
     {
+      teaser: "The badge times are worth a look.",
       goals: [
         { kind: "pp", min: 33 },
         { kind: "reputation", min: 40 },
@@ -361,6 +364,7 @@ export const S3 = {
       ],
     },
     {
+      teaser: "Robin's keys are on the table.",
       goals: [
         { kind: "pp", min: 48 },
         { kind: "reputation", min: 46 },

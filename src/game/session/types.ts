@@ -89,6 +89,8 @@ export interface SessionOptions {
   readonly start?: { readonly floorId: string; readonly roomId: string } | "random" | undefined;
   /** Real minutes per workday (settings `game.dayLengthMinutes`); undefined = no clock. */
   readonly dayLengthMinutes?: number | undefined;
+  /** False keeps the light still (a Challenge has no time of day). */
+  readonly daylight?: boolean | undefined;
   /** Game speed (SCR-1110): 1 is normal. Change it in a run with `setSpeed`. */
   readonly speed?: number | undefined;
   readonly onHud: (hud: HudState) => void;

@@ -1,4 +1,3 @@
-import { backgroundColor } from "../styles/scene";
 import {
   CAMERA_CONFIG,
   cameraOffset,
@@ -10,7 +9,6 @@ import {
 } from "../camera-math";
 import { type Vec2 } from "../../core";
 import * as THREE from "three";
-import { PALETTE } from "../palette";
 import { CUTAWAY_CONFIG, animateCuts, cutTargets } from "../cutaway";
 import { type FirstPersonCamera, type QualityPreset, type RenderStats } from "./types";
 import { RendererFloor } from "./floor";
@@ -64,7 +62,7 @@ export abstract class RendererView extends RendererFloor {
     if (Boolean(was) === Boolean(view)) return;
     this.player.root.visible = !view;
     // At eye height a window looks out: give it a sky and ground to the horizon (SCR-270).
-    this.renderer.setClearColor(view ? PALETTE.sky : backgroundColor());
+    this.applyDaylight();
     this.outdoors.visible = Boolean(view);
     if (this.ceiling) this.ceiling.visible = Boolean(view);
     this.showWalls();
@@ -168,7 +166,7 @@ export abstract class RendererView extends RendererFloor {
     const texel = 28 / this.sun.shadow.mapSize.x;
     const fx = Math.round(this.follow.x / texel) * texel;
     const fz = Math.round(this.follow.z / texel) * texel;
-    this.sun.position.set(fx + sx, this.elevation + 18, fz + sz);
+    this.sun.position.set(fx + sx, this.elevation + this.sunHeight, fz + sz);
     this.sun.target.position.set(fx, this.elevation, fz);
     const cam = this.sun.shadow.camera;
     cam.left = -14;

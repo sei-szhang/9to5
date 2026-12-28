@@ -71,7 +71,7 @@ Decision records:
 
 | Document | Covers |
 | --- | --- |
-| [Software engineering best practices](engineering/software-engineering-best-practices.md) | Practices and uses of AI in this project, for presentations |
+| [Software engineering best practices](engineering/software-engineering-best-practices.md) | The workflow from idea to verified, practices and uses of AI, for presentations |
 | [Playtest harness](engineering/playtest-harness.md) | Scripted play and the smoke test |
 | [Simulated play testing](engineering/simulated-playtesting.md) | How hard a world is, and numbers to justify design choices (`npm run difficulty`) |
 

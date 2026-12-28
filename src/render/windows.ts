@@ -112,6 +112,15 @@ export class WindowMeshes {
     }
   }
 
+  /** Colors the glass by the sky it looks out on (SCR-2290). */
+  setSky(sky: THREE.Color): void {
+    for (const material of [this.glass, this.fadedOf.get(this.glass)]) {
+      if (!(material instanceof THREE.MeshLambertMaterial)) continue;
+      material.color.copy(sky);
+      material.emissive.copy(sky);
+    }
+  }
+
   get count(): number {
     return this.items.length;
   }

@@ -398,7 +398,7 @@ try {
   if (after.time === before.time) throw new Error(`the clock stopped under Tasks: ${after.time}`);
   if (!after.front) throw new Error("the time bar is behind the task list");
   if (JSON.stringify(after.pos) !== JSON.stringify(before.pos))
-    throw new Error("the player walked behind the task list");
+    throw new Error(`the player walked behind the task list: ${JSON.stringify([before, after])}`);
   await list.getByTestId("hint-button").click();
   await list.getByTestId("hint-confirm").click();
   await page.getByTestId("task-hint").waitFor({ timeout: TIMEOUT });

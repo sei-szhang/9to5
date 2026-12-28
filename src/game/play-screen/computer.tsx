@@ -10,7 +10,7 @@ import {
   useWorkWeekRun,
   workWeekApps,
 } from "../WorkWeekLayer";
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { type PeopleSource } from "../people";
 import { type BuildingSpec } from "../../core";
 import {
@@ -76,7 +76,8 @@ function useMenuWindows(
   ready: boolean,
 ): void {
   const covered = o.sheetOpen || o.exitOpen || isMenuModal(modal);
-  useEffect(() => {
+  // Before the window is painted: an effect waits for a frame, and a key can come first.
+  useLayoutEffect(() => {
     session.current?.setKeysLocked(covered);
   }, [covered, ready]);
   const asks = computer || (modal !== undefined && !isMenuModal(modal));

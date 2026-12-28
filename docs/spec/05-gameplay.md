@@ -28,7 +28,8 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
   So a game hour holds the same distance at every speed. Minigame timers, speech bubbles and
   interface transitions keep real time. A change applies as soon as it is saved, also in a run.
 - The clock stops while a dialog, the starting point, a minigame, a meeting, the character sheet, the
-  Calendar or the scorecard is open, and while the tab is hidden. The full map does not stop it.
+  Calendar or the scorecard is open, and while the tab is hidden. The full map does not stop it, and
+  the time bar stands over the map's backdrop, unfaded.
 - Clock advances, including jumps, process mail, deadlines, unlocks and meetings crossed, in time
   order. Nothing passes 17:00. An offer can be accepted only strictly before its deadline.
 - At 17:00 the screen holds on the **scorecard**: **End of <day>** with **Success** (green) or
@@ -58,7 +59,7 @@ What happens in a run. The files that configure it are in doc 04; the screens ar
 - Runs are **not saved**. Leaving the world discards the run; the day-end writes of the EP bank,
   best PP and furthest day stay. The Saves tab can return to any morning of the current run (and to
   Monday 09:00). **Exit** (X, the Menu's last line) always asks, showing the run's EP and PP, then
-  leaves for the menus.
+  leaves for the menus. In that dialog X leaves too, so Esc, X, X quits; Esc stays.
   Returning to a morning also puts the chat window (Chat and the event tabs) and AI Chat back to
   how they were then. So do the explored rooms, the hint and teleport cooldowns and the doors Hold
   the door has open; what a perk gives from the start is there again.

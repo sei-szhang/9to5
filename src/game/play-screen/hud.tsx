@@ -369,12 +369,19 @@ export function workdayMinutes(props: PlayScreenProps): number | undefined {
 /** The 9to5 clock at the bottom: day, ticking digital time and the workday's progress (#29). */
 export function DayClock({
   clock,
+  front = false,
 }: {
   readonly clock: NonNullable<HudState["clock"]>;
+  /** The map is up and time runs on: the bar stands over its backdrop (SCR-2332). */
+  readonly front?: boolean;
 }): JSX.Element {
   const pct = Math.floor(clock.progress * 100);
   return (
-    <div class="play__clock" role="timer" aria-label={`${clock.dayName} ${clock.labelSeconds}`}>
+    <div
+      class={front ? "play__clock play__clock--front" : "play__clock"}
+      role="timer"
+      aria-label={`${clock.dayName} ${clock.labelSeconds}`}
+    >
       <span class="play__clock-time">
         {clock.dayName} {clock.labelSeconds}
       </span>

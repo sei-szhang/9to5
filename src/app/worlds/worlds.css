@@ -67,10 +67,6 @@
 .scn-actions__end {
   margin-left: auto;
 }
-.scn-table th.scn-table__play,
-.scn-table td.scn-table__play {
-  text-align: right;
-}
 .play-lobby__filters {
   display: flex;
   flex-wrap: wrap;

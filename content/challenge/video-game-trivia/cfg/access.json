@@ -7,7 +7,7 @@
   "doors": [
     {
       "connectionId": "f1-door-arcade",
-      "state": "open",
+      "state": "closed",
       "access": "unlocked"
     },
     {
@@ -17,7 +17,7 @@
     },
     {
       "connectionId": "f1-door-tavern",
-      "state": "open",
+      "state": "closed",
       "access": "unlocked"
     },
     {
@@ -27,7 +27,7 @@
     },
     {
       "connectionId": "f1-door-level-select",
-      "state": "open",
+      "state": "closed",
       "access": "unlocked"
     },
     {
@@ -37,7 +37,7 @@
     },
     {
       "connectionId": "f1-door-workshop",
-      "state": "open",
+      "state": "closed",
       "access": "unlocked"
     },
     {

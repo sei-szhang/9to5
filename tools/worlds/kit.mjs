@@ -532,7 +532,14 @@ export function buildWorld(name, world) {
   for (const p of people) {
     const favor = FAVORS[name]?.[p.id];
     if (!favor) throw new Error(`no favor for ${p.id}`);
-    tasks.push(favorTask(p.id, favor, errandPickup(middle(p.room), lying), colored(p)));
+    tasks.push(
+      favorTask(
+        p.id,
+        favor,
+        errandPickup(middle(p.room), lying, world.favorFloorMeters),
+        colored(p),
+      ),
+    );
   }
 
   write("lib/task-bank.json", { ...head("task-bank", "Tasks"), epics, tasks });

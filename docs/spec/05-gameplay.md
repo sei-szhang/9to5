@@ -105,7 +105,9 @@ The corner portrait hops when it changes; there is no notice. Outside a run it i
 
 **Favors** are the sure way to a Reputation or social capital goal. Talks, meeting questions and
 social questions are a matter of chance; a favor pays a fixed amount and takes longer. A person with
-one (`favor` in the setup) offers it beside whatever else they have for the day while the run is
+one (`favor` in the setup) offers it beside whatever else they have for the day once the day's
+other goals are met, so only Reputation and social capital are left (on a day that asks for some of
+its goals, once as many of the others are met as can count), and while the run is
 below a goal (not a bonus goal) of today or a later day that it raises: a Reputation goal, or a goal
 for a social capital their type stands for. It is a delivery back to them of an item some way off,
 so it cannot fail. It is due the same day at 17:00, and can be asked for again as often as the goal

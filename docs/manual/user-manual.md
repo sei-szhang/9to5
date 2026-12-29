@@ -58,7 +58,7 @@ run is over. Finish a path and take its trophy to win.
 6. **Menu**: the map, tasks, calendar, directory, you, chat, settings, and **Exit**<!--pc--> (**X**, then **X** again to leave)<!--/pc-->.
 7. **Clock**: the day and the time.
 
-Stand next to something you can use and a button above the clock names it: press it<!--pc--> or **F**<!--/pc-->. Every window closes with
+Stand next to something you can use, in the same room, and a button above the clock names it: press it<!--pc--> or **F**<!--/pc-->. Every window closes with
 **×**<!--pc--> or **Esc**<!--/pc-->, except while a timed question or minigame is running. A grayed button says why
 when you press it.
 
@@ -107,7 +107,7 @@ starting point, in talks, tasks, meetings, and **Settings**; it runs on under th
 windows. The light follows it, from bright morning to dusk.
 
 - **Objectives:** some days set goals. Meet them by 5 PM or play the day again. **Bonus** goals are
-  extra: miss them freely, meet them for more EP. A goal marked **max** wants one social capital low
+  extra: miss them freely, meet them for more EP. A goal that says **≤** wants one social capital low
   by 5 PM, so sometimes the answer that loses it is the one to pick.
 - **Minimum Reputation:** where a red tick shows on your Reputation bar, falling below it ends the
   day at once.
@@ -124,7 +124,8 @@ windows. The light follows it, from bright morning to dusk.
 
 Tasks come from your **Inbox**, from people, and from meetings. Some ask you to talk to someone,
 fetch something, answer questions, or play a minigame. Only quizzes and minigames can be abandoned.
-The mail button can teleport you to your starting point, with a perk.
+The mail button can **Go here**, walking you back to your starting point, or teleport you there with
+a perk.
 
 - **Questions are timed.** Press **Start** when you are ready. If time runs out, an answer is
   picked for you.
@@ -175,7 +176,7 @@ choices. They may have a **work talk**, a task, a meeting invite, or be waiting 
   two move you less each.
 - **Chat:** open it from the **Menu**<!--pc--> (or press **Enter**)<!--/pc--> and type to whoever is in front of you. Replies need a language model.
   The chat window fades when quiet; press **📌** to keep it up.
-- The **Directory**<!--pc--> (**R**)<!--/pc--> lists the people you have talked with and where they are.
+- The **Directory**<!--pc--> (**R**)<!--/pc--> lists the people you have talked with and where they are. It also says what each one has for you today.
 
 ## Meetings and calendar
 

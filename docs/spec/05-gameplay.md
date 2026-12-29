@@ -125,7 +125,8 @@ below a goal (not a bonus goal) of today or a later day that it raises: a Reputa
 for a social capital their type stands for. In a scenario that asks one of their colors to
 be low, their `favorLow` (the same errand, told to fit) takes the place of `favor`. It is a delivery back to them of an item some way off,
 so it cannot fail. It is due the same day at 17:00, and can be asked for again as often as the goal
-is short, one at a time per person. Once nothing is short, nobody offers it. It pays no EP and no PP:
+is short, one at a time per person. The panel
+where a task has just been finished does not offer that person's favor again (SCR-2495). Once nothing is short, nobody offers it. It pays no EP and no PP:
 the task's `reward.reputation`, and `reward.capital` to each social capital of the giver's type
 (a type with none pays Reputation only). The capital moves each color the way the scenario asks for
 it: up, or down where it has a low goal. Favors are not part of a scenario's max PP, and a
@@ -243,7 +244,8 @@ press (an offer to take or play, an unanswered invitation) has a **"!"** beside 
 
 A mail icon (a computer with Remote Work) sits left of the player's character, over the button that
 hides the tracker, with a dot while mail is unread. It opens a small popup with the unread count and
-**Teleport to computer** (the Back to Work perk, or Room Hop on the starting point's floor; grayed with the reason without them). Mail is read at
+**Teleport to computer** (the Back to Work perk, or Room Hop on the starting point's floor; grayed with the reason without them), with **Go here** above it, which
+walks back to the starting point across floors and needs no perk (SCR-2494). Mail is read at
 the starting point; with Remote Work the icon opens the starting point directly.
 
 ## 4. Tasks
@@ -282,6 +284,10 @@ an expired one reads Abandoned (the offer in the Inbox says Expired).
   for status (default Open), type, difficulty and text. An epic's heading folds and opens its rows. Minigames show as "Minigame · <name>".
   It only lists accepted tasks, under today's objectives. Tasks and meetings start in the Inbox
   or with an NPC, never here.
+
+**Same room (SCR-2490).** People, objects, pictures, collectibles, the starting point, stairs and
+elevators are used only from the room they stand in, never through a wall: by the use prompt, a click
+or tap and auto play alike. A walk up to something ends inside its room.
 
 **The interaction panel.** Clicking a person, a named object with games, a picture or a
 collectible opens a panel at the bottom center, right above the time bar: the portrait or the
@@ -445,6 +451,9 @@ with its EP) and **Practice**.
 - **Directory** (R): the people the player has **met**, that is talked with (their dialog opened or
   a chat answered), each with their picture. The first talk with a person pays 1 EP ("Met {name}:
   +1 EP."). With People Greeter it lists everyone.
+  Under a person it lists what they have by kind, without names (Active task, Task offer, Meeting
+  invitation, Work talk, Social interaction, Chat); one with a Reputation requirement today says it
+  in parentheses and is grayed while unmet (SCR-2492).
 - Each weekday a placement may offer one of: a work talk, a task offer or a meeting invitation,
   optionally gated by a Reputation minimum or maximum. A gated entry shows a bar with the accepted
   range, "YOU" and "REQ" marks and the day. Otherwise an ambient line.
@@ -518,7 +527,9 @@ with its EP) and **Practice**.
   and a midday **checkIn** notice. `carryOver` lowers the next day's PP goal by a share of the
   surplus. Objectives show in a popup at the start of a day (the world's name, the weekday under it) and atop
   the task list, with a line between them and the tasks, and in the scorecard. Everywhere each goal,
-  limit and bonus goal is one bar with a mark at the target and `value / target`; the task list and
+  limit and bonus goal is one bar with a mark at the target. Beside a Reputation or social capital goal or a
+  limit it says only the bound ("≥ 20", "≤ -20"); a count says `value / target`, and only the target in the
+  scenario picker (SCR-2493). The task list and
   scorecard color it and add ✓ or ✗. With **Show in-game help** on (Settings → Game, default on), a **basic controls** overlay (move, walk or use, turn the camera, zoom; drawn for the mouse or the touchscreen) follows every run's first start popup; a click or tap anywhere off its switch, or Esc, removes it. A short **help dialog** with a picture of the part of the screen also explains, once per run, the first task accepted, collectible picked up, EP, PP, Reputation change, social capital change and primary objective met. Every one carries the setting's switch. The clock waits under them; they open one at a time once no other window is up, and never under auto play. A start popup opens once the office is loaded and drawn (for a later or reloaded day, once that morning has faded in). Until it is closed the clock stands at 9:00:00, the day's mail and meetings wait, and no key or click reaches the game. A day not passed ends the run: retry it from its morning or end (a day lost to the minimum Reputation, §1, cannot be ended this way).
 - **Primary objectives done:** once a day, when the goals and limits are first met, a notice says
   so: "Primary objectives done. You can leave work early at the <starting point's name>." Where
@@ -609,8 +620,9 @@ and after closing a minigame midway. The lines come from the characters file
 
 ## 12. Collectibles and discovery
 
-**Collectibles.** A world may hide things in the building (Collectibles element). One lies low in
-its room as a small picture with sparkles: no overhead mark, no map or minimap symbol. Walking up
+**Collectibles.** A world may hide things in the building (Collectibles element). One lies
+flat on the floor of its room as a small picture with sparkles (one placed inside furniture lies on
+the free floor beside it, SCR-2491): no overhead mark, no map or minimap symbol. Walking up
 and using it picks it up, and it is gone until the next run, when every item lies in its place again.
 A found item is recorded at once in the world's records, across runs, scenarios and characters, even
 if the run is abandoned. The popup marks a first-ever find apart from a refind. The character

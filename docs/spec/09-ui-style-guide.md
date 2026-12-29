@@ -116,8 +116,8 @@ Background `#e9e7e2`; the 3D view fills the window and everything floats 16 px f
 | Where the thumb lands, left half | First-person joystick on touch screens: translucent, gone when let go (SCR-2470) |
 
 **Menu music.** Outside a run the small player (doc 06 §1) sits at the bottom center, above the
-version bar. **Mail.** The mail icon opens a small popup with the unread count and **Teleport to
-computer** (the starting point's own word).
+version bar. **Mail.** The mail icon opens a small popup with the unread count, **Go here** and, under it,
+**Teleport to computer** (the starting point's own word).
 
 **Popup bounds.** Every dialog, window, map and menu starts just below the character and stat box and
 ends above the clock bar at the latest. Its height follows its content up to that line, then it

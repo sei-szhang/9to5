@@ -421,6 +421,7 @@ function Objectives(props: {
               meter={g.meter}
               ep={g.ep}
               unknown={props.unknownStart && g.meter.standing}
+              beforeRun
             />
           ))}
         </div>

@@ -1,7 +1,6 @@
 import type { Vec2 } from "../core";
 import type { Command } from "./commands";
 import type { PathFollower } from "./ecs";
-import { connectorDistance } from "./interaction";
 import type { SimSystem, Simulation } from "./simulation";
 
 /** Default systems in doc 08 §2 order. Phase 2 inserts its own between Interaction and Animation. */
@@ -43,8 +42,7 @@ function applyCommand(sim: Simulation, c: Command): void {
       const zone = c.connectorId
         ? sim.model.connectors.find((z) => z.connectorId === c.connectorId)
         : sim.nearbyConnector();
-      const p = sim.playerTransform().pos;
-      if (zone && connectorDistance(zone, p) <= zone.radius) sim.useConnector(zone.connectorId);
+      if (zone && sim.canUseConnector(zone)) sim.useConnector(zone.connectorId);
       return;
     }
     case "ChooseFloor":

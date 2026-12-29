@@ -12,7 +12,7 @@ import {
 import { SPOT_USE_M, type Spot } from "../workweek-scene";
 import { knownFloorAccess } from "../access-map";
 import { onDay, type Vec2 } from "../../core";
-import { roomAt } from "../../world";
+import { inRoom } from "../../world";
 import { SessionDay } from "./day";
 import { type SessionOptions } from "./types";
 
@@ -127,6 +127,14 @@ export abstract class SessionMap extends SessionDay {
     this.facePoint(npc.position);
   }
 
+  /** From the mail icon: walks back to the computer, across floors (SCR-2494). */
+  walkToComputer(): void {
+    const computer = this.computer;
+    if (!computer) return;
+    this.options.onManual?.();
+    this.walkUpTo(computer);
+  }
+
   /** How the computer can be teleported to from where the player is (SCR-1910). */
   computerTeleport(): ComputerTeleport | undefined {
     const perks = this.options.perks;
@@ -197,16 +205,31 @@ export abstract class SessionMap extends SessionDay {
     return floorId === this.sim.model.floorId || this.discovery.visitedFloor(floorId);
   }
 
+  /** The nearest NPC the player can use from where they stand: in reach and in their room. */
+  protected spotInReach(): Spot | undefined {
+    const pos = this.sim.playerTransform().pos;
+    return this.spotNear(pos, SPOT_USE_M, (s) => inRoom(this.sim.model, pos, s.roomId));
+  }
+
+  /** The nearest thing the player can use from where they stand, likewise. */
+  protected pickupInReach(): Spot | undefined {
+    const pos = this.sim.playerTransform().pos;
+    return this.pickupNear(pos, SPOT_USE_M, (s) => inRoom(this.sim.model, pos, s.roomId));
+  }
+
   /** The nearest pickup within `radius` of `p` on the current floor. */
-  protected pickupNear(p: Vec2, radius: number): Spot | undefined {
+  protected pickupNear(p: Vec2, radius: number, accept?: (s: Spot) => boolean): Spot | undefined {
     let best: { spot: Spot; d: number } | undefined;
     const { pickups = [], readables = [] } = this.options.scene ?? {};
     const hidden = this.lyingCollectibles();
-    for (const spot of [...pickups, ...readables, ...hidden]) {
-      if (spot.floorId !== this.sim.model.floorId || !onDay(spot.days, this.day)) continue;
+    const room = (spot: Spot): boolean => {
       // A picture is looked at from its own room, not through the wall behind it.
       const ownRoom = readables.includes(spot) || hidden.some((h) => h === spot);
-      if (ownRoom && roomAt(this.sim.model, p)?.id !== spot.roomId) continue;
+      return !ownRoom || inRoom(this.sim.model, p, spot.roomId);
+    };
+    for (const spot of [...pickups, ...readables, ...hidden]) {
+      if (spot.floorId !== this.sim.model.floorId || !onDay(spot.days, this.day)) continue;
+      if (!room(spot) || (accept && !accept(spot))) continue;
       const d = Math.hypot(p[0] - spot.position[0], p[1] - spot.position[1]);
       if (d <= radius && (!best || d < best.d)) best = { spot, d };
     }
@@ -244,17 +267,16 @@ export abstract class SessionMap extends SessionDay {
 
   /** Whether a click on an NPC talks from where the player stands. */
   protected withinTalk(spot: Spot): boolean {
-    const p = this.sim.playerTransform().pos;
-    return this.spotNear(p, SPOT_USE_M) === spot;
+    return this.spotInReach() === spot;
   }
 
   /** The nearest spot (NPC) within `radius` of `p` on the current floor. */
-  protected spotNear(p: Vec2, radius: number): Spot | undefined {
+  protected spotNear(p: Vec2, radius: number, accept?: (s: Spot) => boolean): Spot | undefined {
     let best: { spot: Spot; d: number } | undefined;
     for (const spot of this.options.scene?.spots ?? []) {
       if (spot.floorId !== this.sim.model.floorId) continue;
       const d = Math.hypot(p[0] - spot.position[0], p[1] - spot.position[1]);
-      if (d <= radius && (!best || d < best.d)) best = { spot, d };
+      if (d <= radius && (!best || d < best.d) && (accept?.(spot) ?? true)) best = { spot, d };
     }
     return best?.spot;
   }

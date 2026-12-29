@@ -1,5 +1,5 @@
 import { polygonContains, type BuildingSpec, type Vec2 } from "../core";
-import { toGameSpec, type FloorModel } from "../world";
+import { Navigator, roomAt, toGameSpec, type FloorModel } from "../world";
 import { toGame } from "./world-frame";
 import type { Collectible, CollectiblesConfig } from "./types";
 
@@ -23,7 +23,10 @@ export function completeSets(
   );
 }
 
-/** Where a collectible lies on its built floor, game meters; undefined outside its room. */
+/**
+ * Where a collectible lies on its built floor, game meters; undefined outside its room. One set
+ * down inside furniture lies on the free floor beside it, in the same room (SCR-2491).
+ */
 export function collectibleSpot(
   spec: BuildingSpec,
   model: FloorModel,
@@ -41,5 +44,9 @@ export function collectibleSpot(
     const [x, y] = [Math.min(...xs), Math.min(...ys)];
     at = [x + ((Math.max(...xs) - x) * px) / 100, y + ((Math.max(...ys) - y) * py) / 100];
   }
-  return polygonContains(room.polygon, at) ? at : undefined;
+  if (!polygonContains(room.polygon, at)) return undefined;
+  const cell = model.grid.cellOf(at);
+  if (!model.grid.isBlockedIndex(model.grid.index(cell.x, cell.y))) return at;
+  const free = new Navigator(model).nearestStandable(at, 2);
+  return free && roomAt(model, free)?.id === room.id ? free : at;
 }

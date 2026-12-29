@@ -2,6 +2,7 @@ import {
   WEEKDAYS,
   type DialogueLine,
   type DialoguePrompt,
+  type NpcOffer,
   type NpcPlacement,
   type TaskDefinition,
   type WorldFiles,
@@ -20,6 +21,7 @@ import {
   type ReputationGate,
   type TalkReply,
   type TaskAttempt,
+  type NpcRequirement,
 } from "./types";
 import { DAY_END, sample } from "./shared";
 
@@ -285,6 +287,39 @@ export abstract class RunPeople extends RunClock {
       odds[ch.id] = Math.round(boostedProbability(ch.reward.percent / 100, boost) * 100);
     }
     return odds;
+  }
+
+  /**
+   * What this NPC has today behind a Reputation requirement, met or not, for the Directory
+   * (SCR-2492). Only what a met requirement would put on the table: not a talk already had, a task
+   * already taken or a meeting already answered.
+   */
+  requirements(npcId: string): NpcRequirement[] {
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
+    if (!c) return [];
+    const { day } = this.slot(c);
+    const entry = c.days[day % WEEKDAYS.length];
+    const out: NpcRequirement[] = [];
+    const add = (what: NpcRequirement["what"], g: Parameters<typeof this.gateOpen>[0]): void => {
+      if (g) out.push({ what, min: g.min, max: g.max, met: this.gateOpen(g) });
+    };
+    if (entry?.offer && this.stillOpen(c, entry.offer))
+      add(entry.offer.type === "task" ? "task" : "talk", entry.offer.reputation);
+    const invite = entry?.meetingOffer;
+    const m = invite && this.meeting(invite.meetingCandidateId);
+    if (m?.day === day && this.canAcceptMeeting(m.id)) add("meeting", invite?.reputation);
+    return out;
+  }
+
+  /** Whether today's offer or work talk is still to be had, whatever Reputation it asks. */
+  private stillOpen(c: NpcPlacement, offer: NpcOffer): boolean {
+    const { key } = this.slot(c);
+    if (offer.type === "conversation")
+      return !this.talked.has(key) && this.today().minute < DAY_END;
+    const task = this.tasks.get(offer.taskId);
+    if (!task || this.missingRequirements(task).length > 0) return false;
+    const made = this.offers.get(key);
+    return made ? made.status === "open" : deadlineMinute(offer.deadline) > this.now;
   }
 
   /** Today's and the coming days' Reputation requirements with this NPC, in day order. */

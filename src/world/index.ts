@@ -34,7 +34,7 @@ export {
 } from "./windows";
 export { Navigator } from "./navigator";
 
-export { nearestPoi, pathDistance, roomAt, roomsWhere } from "./queries";
+export { nearestPoi, pathDistance, inRoom, roomAt, roomsWhere } from "./queries";
 export { chooseSpawn, mainRegion, roomSpawn, type SpawnPoint } from "./spawn";
 export { solidifyClosedRooms } from "./closed-rooms";
 export { triangulate } from "./triangulate";

@@ -298,6 +298,7 @@ function TalkResult(props: {
         “{r.line?.text ?? "Thanks."}”{" "}
         <span class="ww-delta" data-testid="prompt-result">
           {r.won ? "Paid off" : "Backfired"}: Reputation {signed(r.delta)}
+          {props.run.earnsEp ? "," : ""}
         </span>
         {props.run.earnsEp ? (
           <>

@@ -1,5 +1,5 @@
 import { type ConnectorZone } from "../../world";
-import { SPOT_USE_M } from "../workweek-scene";
+import { type Spot } from "../workweek-scene";
 import { SessionWalkers } from "./walkers";
 import { type HudState } from "./types";
 
@@ -15,6 +15,8 @@ const HUD_INTERVAL_MS = 100;
 export abstract class SessionUse extends SessionWalkers {
   /** Implemented in the loop layer. */
   protected abstract hud(near: ConnectorZone | undefined): HudState;
+  /** Implemented in the map layer. */
+  protected abstract spotInReach(): Spot | undefined;
 
   /**
    * What is usable from where the player stands: the prompt's text, and what a press on it does,
@@ -32,9 +34,9 @@ export abstract class SessionUse extends SessionWalkers {
         },
       };
     }
-    const spot = this.spotNear(pos, SPOT_USE_M);
+    const spot = this.spotInReach();
     if (spot) return { label: spot.label, run: () => void this.clickSpot(spot) };
-    const pickup = this.pickupNear(pos, SPOT_USE_M);
+    const pickup = this.pickupInReach();
     if (pickup) return { label: pickup.label, run: () => void this.clickPickup(pickup) };
     if (!near) return undefined;
     return {

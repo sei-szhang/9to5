@@ -5,30 +5,108 @@
  "id": "capeside-dialogue-bank",
  "linePools": [
   {
-   "id": "meridian-greeting",
+   "id": "meridian-gadget-monday-greeting",
    "personId": "meridian",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "Brief me, {first}. From the left."
+     "text": "{first}! Parade Friday. Which side of me is the float?"
     },
     {
      "id": "line-2",
-     "text": "Ah, support! Stand where I can see my reflection."
+     "text": "Something's off in the wiring. Not my chin.",
+     "days": [
+      "wed"
+     ]
     },
     {
      "id": "line-3",
-     "text": "No crisis is too small for a heroic stance."
+     "text": "That shake! I flexed at it for a full minute.",
+     "after": [
+      "g-shakes"
+     ]
     },
     {
      "id": "line-4",
-     "text": "A parade week! I can feel it in my chin.",
-     "days": [
-      "mon",
-      "tue"
+     "text": "Radios charged. I can hear myself on all of them.",
+     "after": [
+      "g-radios"
      ]
     }
+   ],
+   "scenarios": [
+    "gadget-monday"
+   ]
+  },
+  {
+   "id": "meridian-secret-identities-greeting",
+   "personId": "meridian",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! A reporter. Do I look ordinary?"
+    },
+    {
+     "id": "line-2",
+     "text": "Someone's been printing. Was it flattering?",
+     "days": [
+      "wed"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You warned me. I've removed one cape.",
+     "after": [
+      "s-warn"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "The photo album is hidden. Even from me?",
+     "after": [
+      "s-album"
+     ]
+    }
+   ],
+   "scenarios": [
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "meridian-villains-intern-greeting",
+   "personId": "meridian",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! Gloom's filing clerk. In my tower!"
+    },
+    {
+     "id": "line-2",
+     "text": "Hearing today. I'll be grave. From the left.",
+     "days": [
+      "thu"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "I'm soothed. The toaster ray is not invited.",
+     "after": [
+      "v-soothe"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "You introduced Robin round. Brisk. Heroic, even.",
+     "after": [
+      "v-introduce"
+     ]
+    }
+   ],
+   "scenarios": [
+    "villains-intern"
    ]
   },
   {
@@ -38,16 +116,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "I once saved a tram. I posed with it afterwards."
+     "text": "No technician, five floors, one parade. Heroic!"
     },
     {
      "id": "line-2",
-     "text": "A leader listens. Briefly. Then looks into the distance."
+     "text": "Fizz says the sprayer is fine. It dyed my glove."
     },
     {
      "id": "line-3",
-     "text": "The cape is aerodynamic. The cape is also a lot of laundry."
+     "text": "You reassured me. I needed that. Don't tell Gust.",
+     "after": [
+      "g-reassure"
+     ]
     }
+   ],
+   "scenarios": [
+    "gadget-monday"
+   ]
+  },
+  {
+   "id": "meridian-ambient",
+   "personId": "meridian",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "By day I sell insurance. Heroically."
+    },
+    {
+     "id": "line-2",
+     "text": "Dana Quill smiled at me. Dangerous."
+    },
+    {
+     "id": "line-3",
+     "text": "Rows renamed. I'm now “Staff Member B”. B!",
+     "after": [
+      "s-rows"
+     ]
+    }
+   ],
+   "scenarios": [
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "meridian-ambient",
+   "personId": "meridian",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "The toaster ray went off. It singed my poster."
+    },
+    {
+     "id": "line-2",
+     "text": "Robin alphabetized my press clippings. Suspicious!"
+    },
+    {
+     "id": "line-3",
+     "text": "Badge times! I was posing at all of them.",
+     "after": [
+      "v-times"
+     ]
+    }
+   ],
+   "scenarios": [
+    "villains-intern"
    ]
   },
   {
@@ -66,29 +200,108 @@
    ]
   },
   {
-   "id": "fizz-greeting",
+   "id": "fizz-gadget-monday-greeting",
    "personId": "fizz",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "Careful, {first}. That one bites. Electrically."
+     "text": "{first}. The sprayer is loaded. Do not sneeze."
     },
     {
      "id": "line-2",
-     "text": "Ah, a volunteer. I mean a colleague."
+     "text": "Small wrench is missing. Somewhere. Small.",
+     "days": [
+      "mon"
+     ]
     },
     {
      "id": "line-3",
-     "text": "Have you read the manual? Nobody has. I wrote it."
+     "text": "The small wrench! I could kiss it. I won't.",
+     "after": [
+      "g-wrench"
+     ]
     },
     {
      "id": "line-4",
-     "text": "The sprayer and I are not speaking.",
-     "days": [
-      "wed"
+     "text": "You traced it. The fault was... not mine? Mostly.",
+     "after": [
+      "g-fault"
      ]
     }
+   ],
+   "scenarios": [
+    "gadget-monday"
+   ]
+  },
+  {
+   "id": "fizz-secret-identities-greeting",
+   "personId": "fizz",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. If they ask, I teach piano. Badly."
+    },
+    {
+     "id": "line-2",
+     "text": "That reporter touched a lever. A real lever.",
+     "days": [
+      "tue"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "My glasses! Civilian me can see again.",
+     "after": [
+      "s-glasses"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "The decoy smokes convincingly. Proud.",
+     "after": [
+      "s-build"
+     ]
+    }
+   ],
+   "scenarios": [
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "fizz-villains-intern-greeting",
+   "personId": "fizz",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Someone's touching my wires. Not you?"
+    },
+    {
+     "id": "line-2",
+     "text": "The toaster ray fired on its own. Rude.",
+     "days": [
+      "mon"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Toaster ray behaves. It makes toast. Sad.",
+     "after": [
+      "v-toaster"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Lab rewired. Now any meddling leaves a mark.",
+     "after": [
+      "v-rewire"
+     ]
+    }
+   ],
+   "scenarios": [
+    "villains-intern"
    ]
   },
   {
@@ -98,16 +311,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "If it smokes, it is only thinking."
+     "text": "The last technician labeled nothing. Nothing!"
     },
     {
      "id": "line-2",
-     "text": "Version four works. Versions one to three are now art."
+     "text": "Parade colors and a pressure hose. What could go wrong?"
     },
     {
      "id": "line-3",
-     "text": "I label every wire. The labels are very interesting."
+     "text": "It's full size again. So is my confidence.",
+     "after": [
+      "g-unshrink"
+     ]
     }
+   ],
+   "scenarios": [
+    "gadget-monday"
+   ]
+  },
+  {
+   "id": "fizz-ambient",
+   "personId": "fizz",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "My neighbor thinks the sparks are baking."
+    },
+    {
+     "id": "line-2",
+     "text": "Six inventions to hide, one visitor pass."
+    },
+    {
+     "id": "line-3",
+     "text": "It has a voice now. It won't tell. I asked.",
+     "after": [
+      "s-voice"
+     ]
+    }
+   ],
+   "scenarios": [
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "fizz-ambient",
+   "personId": "fizz",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Gloom's labels were very tidy. I'm jealous."
+    },
+    {
+     "id": "line-2",
+     "text": "Robin knows a capacitor. Intriguing. Alarming."
+    },
+    {
+     "id": "line-3",
+     "text": "The parts count is off by one. One what?",
+     "after": [
+      "v-count"
+     ]
+    }
+   ],
+   "scenarios": [
+    "villains-intern"
    ]
   },
   {
@@ -126,30 +395,108 @@
    ]
   },
   {
-   "id": "pip-greeting",
+   "id": "pip-gadget-monday-greeting",
    "personId": "pip",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "{first}! Watch me do the pose!"
+     "text": "{first}! The van and I are parade ready. Mostly me."
     },
     {
      "id": "line-2",
-     "text": "I polished the van. Twice. Nobody noticed."
+     "text": "Parade day! Capes on! Is mine straight?",
+     "days": [
+      "fri"
+     ]
     },
     {
      "id": "line-3",
-     "text": "Ask me anything about buses. I drive none of them."
+     "text": "Did you read my manual? The margins are mine.",
+     "after": [
+      "g-manual"
+     ]
     },
     {
      "id": "line-4",
-     "text": "Parade week! I have a new wave ready.",
-     "days": [
-      "mon",
-      "tue"
+     "text": "The van shines. I saw my own mask. Future mask.",
+     "after": [
+      "g-polish"
      ]
     }
+   ],
+   "scenarios": [
+    "gadget-monday"
+   ]
+  },
+  {
+   "id": "pip-secret-identities-greeting",
+   "personId": "pip",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! I'm just a normal kid. Normal pose."
+    },
+    {
+     "id": "line-2",
+     "text": "Don't call me Sidekick today. Call me Tuck.",
+     "days": [
+      "mon"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Civvies on. I look so regular it's scary.",
+     "after": [
+      "s-civvies"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "You kept it. Sidekick's honor.",
+     "after": [
+      "s-secret"
+     ]
+    }
+   ],
+   "scenarios": [
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "pip-villains-intern-greeting",
+   "personId": "pip",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! There's someone newer than me!"
+    },
+    {
+     "id": "line-2",
+     "text": "The van's next on the meddler's list. My van!",
+     "days": [
+      "wed"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Your welcome plan had balloons. Robin smiled.",
+     "after": [
+      "v-welcome-plan"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Lunch with Robin! They like buses too. Friend.",
+     "after": [
+      "v-lunch"
+     ]
+    }
+   ],
+   "scenarios": [
+    "villains-intern"
    ]
   },
   {
@@ -159,16 +506,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "One day the mask will have my name on it."
+     "text": "Friday I ride up front. I haven't asked yet."
     },
     {
      "id": "line-2",
-     "text": "Sidekick is a job title. So is hero. Just saying."
+     "text": "The old technician let me hold the big wrench."
     },
     {
      "id": "line-3",
-     "text": "I know where every spare sock in the tower is."
+     "text": "Keys found. I was not sitting on them. Much.",
+     "after": [
+      "g-keys"
+     ]
     }
+   ],
+   "scenarios": [
+    "gadget-monday"
+   ]
+  },
+  {
+   "id": "pip-ambient",
+   "personId": "pip",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Dana asked if I know any heroes. I sweated."
+    },
+    {
+     "id": "line-2",
+     "text": "Meridian waved at me in civvies. Twice."
+    },
+    {
+     "id": "line-3",
+     "text": "I'm fine. Thanks for asking the gentle way.",
+     "after": [
+      "s-ask-pip"
+     ]
+    }
+   ],
+   "scenarios": [
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "pip-ambient",
+   "personId": "pip",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Robin carries bags like a pro. Am I replaceable?"
+    },
+    {
+     "id": "line-2",
+     "text": "I never worked for a villain. Is that a gap?"
+    },
+    {
+     "id": "line-3",
+     "text": "The van lives. Suspects: fewer by one van.",
+     "after": [
+      "v-van"
+     ]
+    }
+   ],
+   "scenarios": [
+    "villains-intern"
    ]
   },
   {
@@ -187,29 +590,108 @@
    ]
   },
   {
-   "id": "nan-greeting",
+   "id": "nan-gadget-monday-greeting",
    "personId": "nan",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "Receipt first, {first}. Story second."
+     "text": "{first}. The technician left. The wall bill stayed."
     },
     {
      "id": "line-2",
-     "text": "Somebody broke a wall. Who is paying for it?"
+     "text": "Blackout or not, receipts are due.",
+     "days": [
+      "thu"
+     ]
     },
     {
      "id": "line-3",
-     "text": "I have a column for everything, including you."
+     "text": "Damage log received. Itemized. I'm moved.",
+     "after": [
+      "g-damage"
+     ]
     },
     {
      "id": "line-4",
-     "text": "Damage reports are due. They are always due.",
+     "text": "The receipt. In the fridge, I assume.",
+     "after": [
+      "g-receipt"
+     ]
+    }
+   ],
+   "scenarios": [
+    "gadget-monday"
+   ]
+  },
+  {
+   "id": "nan-secret-identities-greeting",
+   "personId": "nan",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. A reporter asked about our paint budget."
+    },
+    {
+     "id": "line-2",
+     "text": "One day left. Shred nothing I need.",
+     "days": [
+      "thu"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Names matched to masks. That sheet now burns.",
+     "after": [
+      "s-faces"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Invoices pulled. “Cape repair” was a clue.",
+     "after": [
+      "s-invoices"
+     ]
+    }
+   ],
+   "scenarios": [
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "nan-villains-intern-greeting",
+   "personId": "nan",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. A villain's payslip is on Robin's file."
+    },
+    {
+     "id": "line-2",
+     "text": "Parts are missing. Parts cost money.",
      "days": [
       "tue"
      ]
+    },
+    {
+     "id": "line-3",
+     "text": "Shelves stocked. Every part counted. Twice.",
+     "after": [
+      "v-stock"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Someone owned up. My column is relieved.",
+     "after": [
+      "v-own"
+     ]
     }
+   ],
+   "scenarios": [
+    "villains-intern"
    ]
   },
   {
@@ -219,16 +701,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "A heroic landing costs, on average, four hundred in paving."
+     "text": "Parade confetti is billed by the kilo."
     },
     {
      "id": "line-2",
-     "text": "I depreciated the jet bike. It did not mind."
+     "text": "A shrunk toolbox is still a full-price toolbox."
     },
     {
      "id": "line-3",
-     "text": "The petty cash is very petty."
+     "text": "Badges audited. One extra Meridian.",
+     "after": [
+      "g-audit"
+     ]
     }
+   ],
+   "scenarios": [
+    "gadget-monday"
+   ]
+  },
+  {
+   "id": "nan-ambient",
+   "personId": "nan",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "I've retitled “villain damage” as “weather”."
+    },
+    {
+     "id": "line-2",
+     "text": "Every secret leaves a receipt."
+    },
+    {
+     "id": "line-3",
+     "text": "Logs checked. Someone printed at 2 a.m.",
+     "after": [
+      "s-logs"
+     ]
+    }
+   ],
+   "scenarios": [
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "nan-ambient",
+   "personId": "nan",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Robin files receipts in date order. Unheard of."
+    },
+    {
+     "id": "line-2",
+     "text": "Gloom paid late. That is the true villainy."
+    },
+    {
+     "id": "line-3",
+     "text": "Spares ordered, under “incidents”.",
+     "after": [
+      "v-spares"
+     ]
+    }
+   ],
+   "scenarios": [
+    "villains-intern"
    ]
   },
   {
@@ -247,30 +785,108 @@
    ]
   },
   {
-   "id": "gust-greeting",
+   "id": "gust-gadget-monday-greeting",
    "personId": "gust",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "Done yet? No? Walk faster."
+     "text": "{first}. Parade's Friday. Lamp's still slow."
     },
     {
      "id": "line-2",
-     "text": "{first}. Talk quick."
+     "text": "Planning meeting today. Make it short.",
+     "days": [
+      "wed"
+     ]
     },
     {
      "id": "line-3",
-     "text": "I circled the block while you said hello."
+     "text": "Lamp works. Instantly. Almost.",
+     "after": [
+      "g-lamp-fix"
+     ]
     },
     {
      "id": "line-4",
-     "text": "Friday. Parade. Do not be late. I will not be.",
-     "days": [
-      "mon",
-      "thu"
+     "text": "Radios out. Everyone's late anyway.",
+     "after": [
+      "g-handout"
      ]
     }
+   ],
+   "scenarios": [
+    "gadget-monday"
+   ]
+  },
+  {
+   "id": "gust-secret-identities-greeting",
+   "personId": "gust",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Deadline's Friday. Walk. Normally."
+    },
+    {
+     "id": "line-2",
+     "text": "I jogged past Dana too fast. Oops.",
+     "days": [
+      "tue"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Prepped. I'm slow now. It hurts.",
+     "after": [
+      "s-prep"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Proof sheet's here. My blur's in frame six.",
+     "after": [
+      "s-courier-wed"
+     ]
+    }
+   ],
+   "scenarios": [
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "gust-villains-intern-greeting",
+   "personId": "gust",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Intern. Toaster. Connected? Quick."
+    },
+    {
+     "id": "line-2",
+     "text": "Vote's close. Decide fast.",
+     "days": [
+      "thu"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Lamp tested. Fired on command only.",
+     "after": [
+      "v-lamp"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Binoculars. Now I can see it happen slowly.",
+     "after": [
+      "v-binoculars"
+     ]
+    }
+   ],
+   "scenarios": [
+    "villains-intern"
    ]
   },
   {
@@ -280,16 +896,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "Waiting is the only villain I cannot outrun."
+     "text": "I run the parade route in four seconds."
     },
     {
      "id": "line-2",
-     "text": "I read the first line of every email. It is plenty."
+     "text": "Gadgets break slower than I move. Barely."
     },
     {
      "id": "line-3",
-     "text": "Stairs are for people who like stairs."
+     "text": "New bulb. Bright. Fine. Good.",
+     "after": [
+      "g-bulb"
+     ]
     }
+   ],
+   "scenarios": [
+    "gadget-monday"
+   ]
+  },
+  {
+   "id": "gust-ambient",
+   "personId": "gust",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "By day I deliver parcels. Early."
+    },
+    {
+     "id": "line-2",
+     "text": "The pigeons know who I am. They're loyal."
+    },
+    {
+     "id": "line-3",
+     "text": "Footage blurred. It was already a blur.",
+     "after": [
+      "s-blur"
+     ]
+    }
+   ],
+   "scenarios": [
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "gust-ambient",
+   "personId": "gust",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "I suspected Robin in under a second."
+    },
+    {
+     "id": "line-2",
+     "text": "Robin kept up with me. Once. Huh."
+    },
+    {
+     "id": "line-3",
+     "text": "Ran it. Took forever. Six minutes.",
+     "after": [
+      "v-run"
+     ]
+    }
+   ],
+   "scenarios": [
+    "villains-intern"
    ]
   },
   {
@@ -308,29 +980,108 @@
    ]
   },
   {
-   "id": "marigold-greeting",
+   "id": "marigold-gadget-monday-greeting",
    "personId": "marigold",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "{first}! There is cake. It is somebody's day."
+     "text": "{first}! Parade cake or everyday cake?"
     },
     {
      "id": "line-2",
-     "text": "Hello, love. Who has upset you?"
+     "text": "Parade colors are drying. Sit on nothing.",
+     "days": [
+      "tue"
+     ]
     },
     {
      "id": "line-3",
-     "text": "You look like you need the good biscuits."
+     "text": "Fan mail sorted! Meridian only wrote four of them.",
+     "after": [
+      "g-fanmail"
+     ]
     },
     {
      "id": "line-4",
-     "text": "Phones are ringing. Isn't it lively!",
-     "days": [
-      "mon"
+     "text": "That cake! The candles are still smoking.",
+     "after": [
+      "g-cake"
      ]
     }
+   ],
+   "scenarios": [
+    "gadget-monday"
+   ]
+  },
+  {
+   "id": "marigold-secret-identities-greeting",
+   "personId": "marigold",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! Visitor's here. I've brewed a distraction."
+    },
+    {
+     "id": "line-2",
+     "text": "Last day with Dana. Smile like a dentist.",
+     "days": [
+      "fri"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Dana had three cups. Very chatty. Very slowed.",
+     "after": [
+      "s-tea"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "They left with cake and no scoop. Bravo.",
+     "after": [
+      "s-goodbye"
+     ]
+    }
+   ],
+   "scenarios": [
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "marigold-villains-intern-greeting",
+   "personId": "marigold",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! Robin takes their tea black. Noted."
+    },
+    {
+     "id": "line-2",
+     "text": "Team breakfast! Is there a chair for Robin?",
+     "days": [
+      "fri"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You found a cake. Morale is restored by sponge.",
+     "after": [
+      "v-findcake"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Robin had a proper welcome. I saw them breathe.",
+     "after": [
+      "v-welcome"
+     ]
+    }
+   ],
+   "scenarios": [
+    "villains-intern"
    ]
   },
   {
@@ -340,16 +1091,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "I have nine hundred birthdays in one diary."
+     "text": "The school's coming on Friday. Little capes!"
     },
     {
      "id": "line-2",
-     "text": "Heroes are only people with louder laundry."
+     "text": "The phones keep asking if the parade's on."
     },
     {
      "id": "line-3",
-     "text": "Be nice to the post. The post remembers."
+     "text": "Chairs laid. Sit before Meridian does.",
+     "after": [
+      "g-chairs"
+     ]
     }
+   ],
+   "scenarios": [
+    "gadget-monday"
+   ]
+  },
+  {
+   "id": "marigold-ambient",
+   "personId": "marigold",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "I know everyone's day job. I send cards."
+    },
+    {
+     "id": "line-2",
+     "text": "Mothwing says Dana seems lonely. Is that news?"
+    },
+    {
+     "id": "line-3",
+     "text": "I talked about birthdays for forty minutes.",
+     "after": [
+      "s-distract"
+     ]
+    }
+   ],
+   "scenarios": [
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "marigold-ambient",
+   "personId": "marigold",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Nobody sits next to the intern. I do."
+    },
+    {
+     "id": "line-2",
+     "text": "A villain never once sent Robin a card."
+    },
+    {
+     "id": "line-3",
+     "text": "Group photo! Robin's in it. Blinking.",
+     "after": [
+      "v-photo"
+     ]
+    }
+   ],
+   "scenarios": [
+    "villains-intern"
    ]
   },
   {
@@ -368,30 +1175,108 @@
    ]
   },
   {
-   "id": "stone-greeting",
+   "id": "stone-gadget-monday-greeting",
    "personId": "stone",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "Badge. Visible. Thank you."
+     "text": "{first}. Parade route is under review. By me."
     },
     {
      "id": "line-2",
-     "text": "{first}. Signed in at nine. Correct."
+     "text": "Lights out is not an excuse for no badge.",
+     "days": [
+      "thu"
+     ]
     },
     {
      "id": "line-3",
-     "text": "The vault is closed. It is also open to you, today."
+     "text": "Fuse code. Entered correctly. Once.",
+     "after": [
+      "g-fuse"
+     ]
     },
     {
      "id": "line-4",
-     "text": "Parade routes are under review.",
-     "days": [
-      "mon",
-      "tue"
+     "text": "Sprayer reset. My boots remain green.",
+     "after": [
+      "g-sprayer"
      ]
     }
+   ],
+   "scenarios": [
+    "gadget-monday"
+   ]
+  },
+  {
+   "id": "stone-secret-identities-greeting",
+   "personId": "stone",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Visitor badge: issued. Watched."
+    },
+    {
+     "id": "line-2",
+     "text": "Unattended printing has occurred.",
+     "days": [
+      "wed"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Guest badge is correct. It opens nothing.",
+     "after": [
+      "s-badge"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Door lock repaired. I tried it forty times.",
+     "after": [
+      "s-lockfix"
+     ]
+    }
+   ],
+   "scenarios": [
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "stone-villains-intern-greeting",
+   "personId": "stone",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Intern badge. Visible. Correct so far."
+    },
+    {
+     "id": "line-2",
+     "text": "A door log has a gap. I dislike gaps.",
+     "days": [
+      "tue"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Badge issued. Robin wears it very high.",
+     "after": [
+      "v-badge"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Keys returned. Counted. All of them.",
+     "after": [
+      "v-keys"
+     ]
+    }
+   ],
+   "scenarios": [
+    "villains-intern"
    ]
   },
   {
@@ -401,16 +1286,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "I have never lost a key. I have counted them hourly."
+     "text": "The technician's badge was returned. Properly."
     },
     {
      "id": "line-2",
-     "text": "Rules are only kindness, written down early."
+     "text": "Five floors. Nine doors. One of me."
     },
     {
      "id": "line-3",
-     "text": "A door is a promise."
+     "text": "New badges. Visible. Beautiful.",
+     "after": [
+      "g-badges"
+     ]
     }
+   ],
+   "scenarios": [
+    "gadget-monday"
+   ]
+  },
+  {
+   "id": "stone-ambient",
+   "personId": "stone",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "By day I am also a guard. Nobody suspects."
+    },
+    {
+     "id": "line-2",
+     "text": "Dana asked what is in the vault. I said “air”."
+    },
+    {
+     "id": "line-3",
+     "text": "Report received. I read it. Then again.",
+     "after": [
+      "s-report"
+     ]
+    }
+   ],
+   "scenarios": [
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "stone-ambient",
+   "personId": "stone",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "The intern signs in and out. Every time."
+    },
+    {
+     "id": "line-2",
+     "text": "Gloom never taught them badges. They learned here."
+    },
+    {
+     "id": "line-3",
+     "text": "Log fetched. It is honest. Logs are.",
+     "after": [
+      "v-log"
+     ]
+    }
+   ],
+   "scenarios": [
+    "villains-intern"
    ]
   },
   {
@@ -429,29 +1370,108 @@
    ]
   },
   {
-   "id": "mothwing-greeting",
+   "id": "mothwing-gadget-monday-greeting",
    "personId": "mothwing",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "Sit a moment, {first}. My knees insist."
+     "text": "Sit, {first}. You're the new fixer. Brave."
     },
     {
      "id": "line-2",
-     "text": "In my day the printer was a man named Cecil."
+     "text": "Five floors of broken things. Start with tea.",
+     "days": [
+      "mon"
+     ]
     },
     {
      "id": "line-3",
-     "text": "Ah, the help desk. We never had one. We needed one."
+     "text": "My old cape! It smells of 1970s parades.",
+     "after": [
+      "g-oldcape"
+     ]
     },
     {
      "id": "line-4",
-     "text": "Parades! I led one backwards once.",
+     "text": "You heard my story. Most leave at the backwards bit.",
+     "after": [
+      "g-story"
+     ]
+    }
+   ],
+   "scenarios": [
+    "gadget-monday"
+   ]
+  },
+  {
+   "id": "mothwing-secret-identities-greeting",
+   "personId": "mothwing",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Sit, {first}. In my day reporters wore hats."
+    },
+    {
+     "id": "line-2",
+     "text": "A pass for one week. Plenty of time to slip.",
+     "days": [
+      "mon"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "My diary. You didn't read page forty?",
+     "after": [
+      "s-diary-find"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Still closed. There's a good soul.",
+     "after": [
+      "s-closed"
+     ]
+    }
+   ],
+   "scenarios": [
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "mothwing-villains-intern-greeting",
+   "personId": "mothwing",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Sit, {first}. I knew Gloom. Terrible handwriting."
+    },
+    {
+     "id": "line-2",
+     "text": "Read the old files before you judge the new one.",
      "days": [
       "wed"
      ]
+    },
+    {
+     "id": "line-3",
+     "text": "You asked me. People usually just decide.",
+     "after": [
+      "v-ask-old"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "My hat. Robin sat on it beautifully.",
+     "after": [
+      "v-hat"
+     ]
     }
+   ],
+   "scenarios": [
+    "villains-intern"
    ]
   },
   {
@@ -461,16 +1481,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "A moth finds the light. A good hero checks what it is first."
+     "text": "Every parade, something shrinks. It's tradition."
     },
     {
      "id": "line-2",
-     "text": "Everyone argued then too. We just did it in smaller capes."
+     "text": "The last one left for a circus. Sensible."
     },
     {
      "id": "line-3",
-     "text": "I kept every ticket stub from every rescue."
+     "text": "You waved. A proper wave. Elbow and all.",
+     "after": [
+      "g-wave"
+     ]
     }
+   ],
+   "scenarios": [
+    "gadget-monday"
+   ]
+  },
+  {
+   "id": "mothwing-ambient",
+   "personId": "mothwing",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "I was unmasked once. Nobody cared by Tuesday."
+    },
+    {
+     "id": "line-2",
+     "text": "Dana's mother covered my first rescue."
+    },
+    {
+     "id": "line-3",
+     "text": "That trophy said my real name. Good move.",
+     "after": [
+      "s-trophy"
+     ]
+    }
+   ],
+   "scenarios": [
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "mothwing-ambient",
+   "personId": "mothwing",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "We once voted out a good one. Still sorry."
+    },
+    {
+     "id": "line-2",
+     "text": "The toaster ray did this in '89 too. Alone."
+    },
+    {
+     "id": "line-3",
+     "text": "You rang Gloom? Did he ask about me?",
+     "after": [
+      "v-call"
+     ]
+    }
+   ],
+   "scenarios": [
+    "villains-intern"
    ]
   },
   {

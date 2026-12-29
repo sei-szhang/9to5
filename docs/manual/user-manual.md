@@ -16,9 +16,9 @@ Press the magnifier beside a picture, or the picture itself, to see it larger.
 1. Open `9to5.html` in your browser (Chrome or Edge work best), get past the welcome screen, and
    choose **Play**.
 2. Press **Play** on a world, pick your character and scenario, and then **Start as …**.
-3. Read the **Welcome** popup and press **Start**. The first time in a world, a picture of the
-   basic controls follows: click or tap anywhere. The clock waits until you do. **Settings →
-   Controls** shows the picture again.
+3. Read the **Welcome** popup and press **Start**. A picture of the basic controls follows:
+   click or tap anywhere. Short help also explains each first of a run. The clock waits under
+   both. Turn them off with **Show in-game help**, on them or in **Settings → Game**.
 4. Click or tap your **starting point**, the thing in front of you: often a computer, and something else in
    some worlds, with its own names for the apps. Open the help app (**Help!**) for a short tour, then
    the mail app (**Inbox**) for your first tasks.

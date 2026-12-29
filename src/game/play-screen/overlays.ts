@@ -2,6 +2,7 @@ import { COMPUTER_WORDS } from "../../workweek";
 import { type GameSession } from "../session";
 import { type HudState } from "../session/types";
 import { type SoundPlayer } from "../sound/player";
+import type { HelpTopic } from "../help-watch";
 import { type StartMenuEntry, useEntryHotkeys } from "../StartMenu";
 import { useMenuSounds } from "../sound/hooks";
 import { isMeetingModal } from "../WorkWeekLayer";
@@ -132,14 +133,8 @@ export function startState(
   return { ...o, popupShown: startPopupReady(drawn, o.briefDay, hud?.clock, hud?.fade) };
 }
 
-/** Whether this is the first time the world is played, and how to remember it no longer is. */
-export interface ControlsFirst {
-  readonly due: boolean;
-  readonly seen: () => void;
-}
-
 /** Which dialogs are open: Settings, Log, chat input and full-floor map. */
-export function useOverlayState(intro: boolean, controls?: ControlsFirst) {
+export function useOverlayState(intro: boolean, helpOn = false) {
   const [paused, setPaused] = useState(false);
   const [chatOpen, setChatOpen] = useState(0);
   const [bigMap, setBigMap] = useState(false);
@@ -154,11 +149,20 @@ export function useOverlayState(intro: boolean, controls?: ControlsFirst) {
   /** The objective and task tracker is on screen (SCR-1030). */
   const [shown, setShown] = useState(true);
   /** The basic controls are still to be shown, after the start popup. */
-  const [controlsDue, setControlsDue] = useState(intro && controls?.due === true);
+  const [controlsDue, setControlsDue] = useState(intro && helpOn);
   const dismissControls = (): void => {
-    if (!controlsDue) return;
     setControlsDue(false);
-    controls?.seen();
+  };
+  /** The in-game help dialog on screen (SCR-2480). */
+  const [help, setHelp] = useState<HelpTopic | undefined>(undefined);
+  /** Counts the runs started on this screen: each one explains its firsts anew. */
+  const [runNumber, setRunNumber] = useState(0);
+  const latestHelp = useRef(helpOn);
+  latestHelp.current = helpOn;
+  const startRun = (): void => {
+    setRunNumber((n) => n + 1);
+    setControlsDue(latestHelp.current);
+    setHelp(undefined);
   };
   const openMap = (): void => {
     setBigMap(true);
@@ -180,7 +184,7 @@ export function useOverlayState(intro: boolean, controls?: ControlsFirst) {
     setSheetOpen(false);
     setExitOpen(false);
   };
-  const popupOpen = introOpen || controlsDue || briefDay !== undefined;
+  const popupOpen = introOpen || controlsDue || briefDay !== undefined || help !== undefined;
   // The Menu left open behind a popup would take the popup's Esc.
   useEffect(() => {
     if (popupOpen) setStartOpen(false);
@@ -191,7 +195,11 @@ export function useOverlayState(intro: boolean, controls?: ControlsFirst) {
     setIntroOpen,
     controlsOpen: controlsDue && !introOpen && briefDay === undefined,
     dismissControls,
-    /** A start-of-run or start-of-day popup is up: the clock waits. */
+    help,
+    setHelp,
+    runNumber,
+    startRun,
+    /** A start-of-run or start-of-day popup, or an in-game help dialog, is up: the clock waits. */
     popupOpen,
     briefDay,
     setBriefDay,

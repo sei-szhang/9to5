@@ -51,9 +51,12 @@ export function useStartPopupKeys(onClose: () => void): { current: HTMLDivElemen
         e.preventDefault();
         close.current();
       } else if (e.code === "Tab") {
-        // The focus stays in the popup.
+        // The focus stays in the popup, going round its buttons and switch.
         e.preventDefault();
-        dialog.current?.querySelector("button")?.focus();
+        const stops = [...(dialog.current?.querySelectorAll<HTMLElement>("input, button") ?? [])];
+        const at = stops.indexOf(document.activeElement as HTMLElement);
+        const step = e.shiftKey ? -1 : 1;
+        stops[at < 0 ? 0 : (at + step + stops.length) % stops.length]?.focus();
       }
     };
     window.addEventListener("keydown", onKey, { capture: true });

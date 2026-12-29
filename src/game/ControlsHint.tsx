@@ -1,6 +1,7 @@
 import type { JSX } from "preact";
 import { controlsKind, type ControlsKind } from "./device-text";
 import { useStartPopupKeys } from "./start-popup";
+import { HelpSwitch, type HelpSetting } from "./GameHelp";
 
 type Icon = "keys" | "click" | "turn" | "zoom" | "tap" | "drag" | "pinch";
 
@@ -38,7 +39,7 @@ const STEPS: Readonly<Record<ControlsKind, readonly (readonly [Icon, string, str
   ],
 };
 
-/** The picture of the basic controls, shown at first play and on Settings → Controls. */
+/** The picture of the basic controls, shown as a run starts and on Settings → Controls. */
 export function ControlsCard({ kind }: { readonly kind: ControlsKind }): JSX.Element {
   return (
     <ul class="controls-card">
@@ -58,8 +59,11 @@ export function ControlsCard({ kind }: { readonly kind: ControlsKind }): JSX.Ele
   );
 }
 
-/** Over the office, the first time a world is played: any click, tap, or Esc removes it. */
-export function ControlsOverlay(props: { readonly onClose: () => void }): JSX.Element {
+/** Over the office as a run starts: any click or tap off the switch, or Esc, removes it. */
+export function ControlsOverlay(props: {
+  readonly help: HelpSetting;
+  readonly onClose: () => void;
+}): JSX.Element {
   const dialog = useStartPopupKeys(props.onClose);
   return (
     <div
@@ -73,6 +77,14 @@ export function ControlsOverlay(props: { readonly onClose: () => void }): JSX.El
     >
       <ControlsCard kind={controlsKind()} />
       <p>{controlsKind() === "touch" ? "Tap" : "Click"} anywhere to start</p>
+      <div
+        class="controls-hint__switch"
+        onClick={(e) => {
+          e.stopPropagation();
+        }}
+      >
+        <HelpSwitch help={props.help} />
+      </div>
     </div>
   );
 }

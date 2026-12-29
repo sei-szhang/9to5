@@ -64,16 +64,6 @@ function recordWatch(scenario: string) {
   };
 }
 
-/** The first-play controls overlay: whether it is due, and remembering that it was seen. */
-function firstControls(due: boolean, write: (change: (p: WorldProgress) => WorldProgress) => void) {
-  return {
-    due,
-    seen: () => {
-      write((p) => ({ ...p, controlsSeen: true }));
-    },
-  };
-}
-
 /**
  * What Play keeps of a run, saved when a day ends: the EP that day added to the world bank
  * (only what is above the scenario's best for that day, SCR-311), and the best PP and furthest day
@@ -97,8 +87,6 @@ export function runProgress(
   },
   /** The collectibles found by earlier runs. */
   found: readonly string[] = [],
-  /** This world has not shown its basic controls yet. */
-  controlsDue = false,
 ): PlayProgress & { readonly settled: () => Promise<void> } {
   const { id, scenario, perks = [], offered = [], cap, character } = run;
   const who = character ? { character } : {};
@@ -113,7 +101,6 @@ export function runProgress(
   const isRecord = recordWatch(scenario);
   return {
     found,
-    controls: firstControls(controlsDue, write),
     onPlayed: (ms) => {
       write((p) => addPlayed(p, scenario, ms));
     },

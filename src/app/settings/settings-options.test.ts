@@ -14,6 +14,7 @@ describe("settings options", () => {
       speed: "normal",
       textSpeed: "normal",
       vibrate: true,
+      inGameHelp: true,
       seed: 4,
     });
   });

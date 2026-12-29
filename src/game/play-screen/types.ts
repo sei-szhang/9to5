@@ -1,3 +1,4 @@
+import type { HelpSetting } from "../GameHelp";
 import type { PerfRecord } from "../session/perf-record";
 import type { FpsCap, StyleId, TextSpeed } from "../../core";
 import { type QualityPreset } from "../../render";
@@ -48,6 +49,8 @@ export interface PlayScreenProps {
   readonly speed?: number | undefined;
   /** How fast spoken lines appear in the interaction panel (SCR-1881). */
   readonly textSpeed?: TextSpeed | undefined;
+  /** "Show in-game help" (SCR-2480); off when unset. */
+  readonly help?: HelpSetting | undefined;
   /** Buzz the phone on a reward (SCR-2300). */
   readonly vibrate?: boolean | undefined;
   /** The LLM for the computer station's AI Chat app (issue #40). */
@@ -89,8 +92,6 @@ export interface PlayScreenProps {
 export interface PlayProgress {
   /** The collectibles earlier runs found (SCR-1071). */
   readonly found: readonly string[];
-  /** The first-play controls overlay: due until it has been dismissed in this world. */
-  readonly controls?: { readonly due: boolean; readonly seen: () => void } | undefined;
   /** One was found for the first time: kept at once, whatever becomes of the run. */
   readonly onFound: (id: string) => void;
   /** Fills the EP pool and returns its size; absent where the world sells no perks (/epm). */

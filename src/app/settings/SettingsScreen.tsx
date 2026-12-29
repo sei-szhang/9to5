@@ -595,6 +595,14 @@ function GameSection({ draft, update }: SectionProps): JSX.Element {
           }}
         />
       </div>
+      <Switch
+        id="show-help"
+        label="Show in-game help"
+        checked={draft.game.inGameHelp}
+        onChange={(v) => {
+          update((s) => (s.game.inGameHelp = v));
+        }}
+      />
       {typeof navigator.vibrate === "function" ? (
         <Switch
           id="vibrate"

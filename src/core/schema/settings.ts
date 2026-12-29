@@ -144,6 +144,8 @@ export const settingsSchema = z.object({
       /** A short buzz on a reward or loss, where the device can (SCR-2300). */
       vibrate: z.boolean().default(true),
       seed: z.number().int().nonnegative().optional(),
+      /** The controls overlay and the dialogs that explain each first (SCR-2480). */
+      inGameHelp: z.boolean().default(true),
     })
     .prefault({}),
   /** Sound while playing (SCR-820): a mute switch and a volume, 0 to 1, per kind. */

@@ -688,7 +688,7 @@
        "id": "b-delivery",
        "meetingId": "b-delivery",
        "start": "13:30",
-       "end": "14:15",
+       "end": "14:00",
        "roomKey": "dinosaur-hall"
       }
      ]
@@ -759,7 +759,7 @@
        "id": "b-call",
        "meetingId": "b-call",
        "start": "13:30",
-       "end": "14:15",
+       "end": "14:00",
        "roomKey": "cafe"
       }
      ]
@@ -875,7 +875,7 @@
        "id": "b-signature",
        "meetingId": "b-signature",
        "start": "13:30",
-       "end": "14:15",
+       "end": "14:00",
        "roomKey": "office"
       }
      ]
@@ -961,7 +961,7 @@
        "id": "inspection",
        "meetingId": "inspection",
        "start": "11:00",
-       "end": "11:45",
+       "end": "11:30",
        "roomKey": "great-hall"
       }
      ]
@@ -1057,7 +1057,7 @@
        "id": "b-opening",
        "meetingId": "b-opening",
        "start": "13:30",
-       "end": "14:15",
+       "end": "14:00",
        "roomKey": "great-hall"
       }
      ]

@@ -795,7 +795,7 @@ export function buildWorld(name, world) {
       ...spot.at(room),
       on: "wall",
       side,
-      offsetM: round(offsetM * k),
+      offsetM: offsetM === undefined ? undefined : round(offsetM * k),
       bottomM: 1,
       widthM,
       heightM,

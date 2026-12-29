@@ -145,8 +145,8 @@ Five museums are lending their treasures, each with its own delivery hour and it
 | **Thu: Inspection**          | Walk the lender round (talk, Celeste)<br>The cracked frame (fetch, Bruno)<br>Answer the inspector (quiz)                                                  | Lenders' inspection, 11:00 to 13:00, Great hall, Dr. Amsel invites | Light levels (Cable Connect)<br>Gilly's list (Meeting Memory, Gilly)<br>Find the better spot (quiz) [The Jealous Lender]<br>Reset the alarm (Cable Connect) [Night Shift]                                      |              | 34 PP, one of Reputation 56 or rules 14; bonus 46 PP                         |
 | **Fri: Opening**             | Last case in (fetch, Fitch)<br>The catalogue proof (Spot the Typo, Dr. Amsel)<br>Lock and sign (talk)                                                     | Opening Briefing, 13:30, Great hall, Celeste invites               | Thank the drivers (fetch, Eira)<br>File them (fetch) [Chain of Custody]<br>Move the case (fetch) [The Jealous Lender]<br>Log it (Spot the Typo) [Night Shift]<br>Serve the lender (Coffee Run) [The Cafe]      |              | 28 PP, one of Reputation 58 or rules 16, finish “Lock and sign”; bonus 36 PP |
 
-Each sit-down on Monday, Tuesday, Wednesday and Friday lasts half an hour. They are what keeps a medium
-week half busy in a small building (see [Measured](#measured)).
+Each sit-down on Monday, Tuesday, Wednesday and Friday lasts half an hour. They set how much of a
+medium week is free (see [Measured](#measured)).
 
 **Paths** (each an epic of three steps; the marker in the table says which): Chain of Custody, with Eira; The Jealous Lender, with Celeste; Night Shift, with Dov; The Cafe, with Fitch.
 

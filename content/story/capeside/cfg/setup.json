@@ -11,8 +11,8 @@
    "floorId": "f4-floor",
    "spaceId": "f4-lounge",
    "at": [
-    13.54,
-    8.27
+    15.5,
+    9.47
    ],
    "ambientPoolId": "meridian-ambient",
    "favor": "favor-meridian",
@@ -177,8 +177,8 @@
    "floorId": "f3-floor",
    "spaceId": "f3-lab",
    "at": [
-    10.75,
-    8.25
+    12.31,
+    9.45
    ],
    "ambientPoolId": "fizz-ambient",
    "favor": "favor-fizz",
@@ -359,8 +359,8 @@
    "floorId": "f1-floor",
    "spaceId": "f1-bay",
    "at": [
-    3.75,
-    14
+    4.29,
+    16.03
    ],
    "ambientPoolId": "pip-ambient",
    "favor": "favor-pip",
@@ -556,8 +556,8 @@
    "floorId": "f2-floor",
    "spaceId": "f2-desk",
    "at": [
-    9,
-    7.25
+    10.45,
+    8.34
    ],
    "ambientPoolId": "nan-ambient",
    "favor": "favor-nan",
@@ -726,8 +726,8 @@
    "floorId": "f5-floor",
    "spaceId": "f5-deck",
    "at": [
-    5,
-    9
+    5.73,
+    10.31
    ],
    "ambientPoolId": "gust-ambient",
    "favor": "favor-gust",
@@ -911,8 +911,8 @@
    "floorId": "f2-floor",
    "spaceId": "f2-desk",
    "at": [
-    3.25,
-    11
+    3.79,
+    12.48
    ],
    "ambientPoolId": "marigold-ambient",
    "favor": "favor-marigold",
@@ -1100,8 +1100,8 @@
    "floorId": "f3-floor",
    "spaceId": "f3-vault",
    "at": [
-    10.5,
-    15.75
+    12.02,
+    18.03
    ],
    "ambientPoolId": "stone-ambient",
    "favor": "favor-stone",
@@ -1269,8 +1269,8 @@
    "floorId": "f4-floor",
    "spaceId": "f4-lounge",
    "at": [
-    9.74,
-    10.44
+    11.15,
+    11.95
    ],
    "ambientPoolId": "mothwing-ambient",
    "favor": "favor-mothwing",

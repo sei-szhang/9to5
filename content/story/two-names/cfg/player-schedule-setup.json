@@ -80,7 +80,7 @@
      "id": "all-hands",
      "meetingId": "all-hands",
      "start": "11:00",
-     "end": "12:15",
+     "end": "11:45",
      "roomKey": "commons"
     }
    ]
@@ -146,7 +146,7 @@
      "id": "software",
      "meetingId": "software",
      "start": "14:00",
-     "end": "15:15",
+     "end": "14:45",
      "roomKey": "larkin-meeting"
     }
    ]
@@ -227,7 +227,7 @@
      "id": "chairs",
      "meetingId": "chairs",
      "start": "10:30",
-     "end": "11:45",
+     "end": "11:15",
      "roomKey": "odunsi-meeting"
     }
    ]
@@ -308,7 +308,7 @@
      "id": "name-meeting",
      "meetingId": "name-meeting",
      "start": "15:00",
-     "end": "16:15",
+     "end": "15:45",
      "roomKey": "commons"
     }
    ]
@@ -434,7 +434,7 @@
      "id": "unveiling",
      "meetingId": "unveiling",
      "start": "14:00",
-     "end": "15:15",
+     "end": "14:45",
      "roomKey": "commons"
     }
    ]
@@ -489,7 +489,7 @@
        "id": "kickoff",
        "meetingId": "kickoff",
        "start": "10:00",
-       "end": "11:45",
+       "end": "11:15",
        "roomKey": "commons"
       }
      ]
@@ -555,7 +555,7 @@
        "id": "crit",
        "meetingId": "crit",
        "start": "14:00",
-       "end": "15:45",
+       "end": "15:15",
        "roomKey": "larkin-meeting"
       }
      ]
@@ -651,7 +651,7 @@
        "id": "scheme-review",
        "meetingId": "scheme-review",
        "start": "11:00",
-       "end": "12:45",
+       "end": "12:15",
        "roomKey": "odunsi-meeting"
       }
      ]
@@ -732,7 +732,7 @@
        "id": "decide",
        "meetingId": "decide",
        "start": "14:45",
-       "end": "16:30",
+       "end": "16:00",
        "roomKey": "commons"
       }
      ]
@@ -944,7 +944,7 @@
        "id": "status",
        "meetingId": "status",
        "start": "11:00",
-       "end": "13:00",
+       "end": "12:15",
        "roomKey": "commons"
       }
      ]
@@ -1085,7 +1085,7 @@
        "id": "delay-review",
        "meetingId": "delay-review",
        "start": "14:00",
-       "end": "16:00",
+       "end": "15:15",
        "roomKey": "odunsi-meeting"
       }
      ]
@@ -1241,7 +1241,7 @@
        "id": "partners",
        "meetingId": "partners",
        "start": "14:30",
-       "end": "16:30",
+       "end": "15:45",
        "roomKey": "larkin-office"
       }
      ]
@@ -1352,7 +1352,7 @@
        "id": "all-hands-year",
        "meetingId": "all-hands-year",
        "start": "10:00",
-       "end": "12:00",
+       "end": "11:15",
        "roomKey": "commons"
       }
      ]
@@ -1523,7 +1523,7 @@
        "id": "client-call",
        "meetingId": "client-call",
        "start": "14:00",
-       "end": "16:00",
+       "end": "15:15",
        "roomKey": "commons"
       }
      ]

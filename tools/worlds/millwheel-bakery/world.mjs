@@ -398,6 +398,8 @@ const pictures = [
 ];
 
 export const world = {
+  // About 1900 m2 (story-worlds.md, "Sizes").
+  scale: 1.762,
   tint: "#d99a4e",
   chain: "recipe",
   odds: [
@@ -439,7 +441,7 @@ export const world = {
   building: {
     id: "fb-millwheel",
     notes:
-      "A made-up windmill bakery: a round base 14 m across joined to an oven shed, a round floor of slices and an eight-sided loft.",
+      "A made-up windmill bakery: a round base about 25 m across joined to an oven shed, a round floor of slices and an eight-sided loft.",
   },
   floor: { rooms },
   blueprint: blueprint({
@@ -454,7 +456,11 @@ export const world = {
       { label: "The Loft", description: "Millstones and sails" },
     ],
     rooms,
-    stair: [8, 5.2],
+    stair: [
+      [7.35, 4.2],
+      [7.5, 6],
+      [7.5, 6],
+    ],
     start: [11.8, 3.2],
     exit: { room: "shop", at: [10.2, 0.5], sign: [10.2, 1.0] },
   }),

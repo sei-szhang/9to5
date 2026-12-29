@@ -110,7 +110,7 @@
      "id": "morning",
      "meetingId": "morning",
      "start": "14:00",
-     "end": "15:45",
+     "end": "15:00",
      "roomKey": "editor"
     }
    ]
@@ -191,7 +191,7 @@
      "id": "conference",
      "meetingId": "conference",
      "start": "11:00",
-     "end": "12:45",
+     "end": "12:00",
      "roomKey": "editor"
     }
    ]
@@ -302,7 +302,7 @@
      "id": "budget",
      "meetingId": "budget",
      "start": "14:00",
-     "end": "15:45",
+     "end": "15:00",
      "roomKey": "proof"
     }
    ]
@@ -398,7 +398,7 @@
      "id": "print-or-hold",
      "meetingId": "print-or-hold",
      "start": "14:30",
-     "end": "16:15",
+     "end": "15:30",
      "roomKey": "editor"
     }
    ]
@@ -494,7 +494,7 @@
      "id": "last-call",
      "meetingId": "last-call",
      "start": "14:00",
-     "end": "15:45",
+     "end": "15:00",
      "roomKey": "pressroom"
     }
    ]
@@ -594,7 +594,7 @@
        "id": "emergency",
        "meetingId": "emergency",
        "start": "14:00",
-       "end": "16:30",
+       "end": "15:45",
        "roomKey": "editor"
       }
      ]
@@ -675,7 +675,7 @@
        "id": "war-room",
        "meetingId": "war-room",
        "start": "11:00",
-       "end": "13:30",
+       "end": "12:45",
        "roomKey": "editor"
       }
      ]
@@ -771,7 +771,7 @@
        "id": "legal",
        "meetingId": "legal",
        "start": "14:00",
-       "end": "16:30",
+       "end": "15:45",
        "roomKey": "publisher"
       }
      ]
@@ -867,7 +867,7 @@
        "id": "b-stand",
        "meetingId": "b-stand",
        "start": "14:00",
-       "end": "16:30",
+       "end": "15:45",
        "roomKey": "editor"
       }
      ]
@@ -993,7 +993,7 @@
        "id": "edition",
        "meetingId": "edition",
        "start": "13:30",
-       "end": "16:00",
+       "end": "15:15",
        "roomKey": "pressroom"
       }
      ]
@@ -1093,7 +1093,7 @@
        "id": "huddle",
        "meetingId": "huddle",
        "start": "14:00",
-       "end": "16:30",
+       "end": "16:00",
        "roomKey": "pressroom"
       }
      ]
@@ -1159,7 +1159,7 @@
        "id": "staff-meeting",
        "meetingId": "staff-meeting",
        "start": "10:00",
-       "end": "12:30",
+       "end": "12:00",
        "roomKey": "newsroom"
       }
      ]
@@ -1255,7 +1255,7 @@
        "id": "buyer-visit",
        "meetingId": "buyer-visit",
        "start": "14:00",
-       "end": "16:30",
+       "end": "16:00",
        "roomKey": "publisher"
       }
      ]
@@ -1351,7 +1351,7 @@
        "id": "c-vote",
        "meetingId": "c-vote",
        "start": "14:00",
-       "end": "16:30",
+       "end": "16:00",
        "roomKey": "pressroom"
       }
      ]
@@ -1462,7 +1462,7 @@
        "id": "signing",
        "meetingId": "signing",
        "start": "12:00",
-       "end": "14:30",
+       "end": "14:00",
        "roomKey": "editor"
       }
      ]

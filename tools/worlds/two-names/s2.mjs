@@ -191,7 +191,7 @@ export const S2 = {
         from: "larkin",
         room: "commons",
         start: "10:00",
-        end: "11:45",
+        end: "11:15",
         quizTitle: "Kickoff Notes",
         invite: [
           "Kickoff, 10:00, Commons",
@@ -326,7 +326,7 @@ export const S2 = {
         from: "larkin",
         room: "larkin-meeting",
         start: "14:00",
-        end: "15:45",
+        end: "15:15",
         quizTitle: "Crit Notes",
         invite: ["Crit, 14:00, Beanbag Room", "Both schemes on the wall. Be kind, be exact."],
         lines: [
@@ -426,7 +426,7 @@ export const S2 = {
         from: "odunsi",
         room: "odunsi-meeting",
         start: "11:00",
-        end: "12:45",
+        end: "12:15",
         quizTitle: "Review Notes",
         invite: [
           "Scheme review, 11:00, Agenda Room",
@@ -535,7 +535,7 @@ export const S2 = {
         from: "ambrose",
         room: "commons",
         start: "14:45",
-        end: "16:30",
+        end: "16:00",
         quizTitle: "Before Deciding",
         invite: [
           "Decide, 15:00, Commons",

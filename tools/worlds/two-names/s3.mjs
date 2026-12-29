@@ -236,7 +236,7 @@ export const S3 = {
         from: "ambrose",
         room: "commons",
         start: "11:00",
-        end: "13:00",
+        end: "12:15",
         quizTitle: "Status Notes",
         invite: [
           "Status, 11:00, Commons",
@@ -375,7 +375,7 @@ export const S3 = {
         from: "odunsi",
         room: "odunsi-meeting",
         start: "14:00",
-        end: "16:00",
+        end: "15:15",
         quizTitle: "Delay Review Notes",
         invite: [
           "Delay review, 14:00, Agenda Room",
@@ -524,7 +524,7 @@ export const S3 = {
         from: "ambrose",
         room: "larkin-office",
         start: "14:30",
-        end: "16:30",
+        end: "15:45",
         quizTitle: "Partners' Notes",
         invite: [
           "Partners, 15:00, Larkin's Office",
@@ -652,7 +652,7 @@ export const S3 = {
         from: "larkin",
         room: "commons",
         start: "10:00",
-        end: "12:00",
+        end: "11:15",
         quizTitle: "All Hands Notes",
         invite: ["All hands, 10:00, Commons", "No slides. We say what we are now."],
         lines: [
@@ -834,7 +834,7 @@ export const S3 = {
         from: "pascal",
         room: "commons",
         start: "14:00",
-        end: "16:00",
+        end: "15:15",
         quizTitle: "Call Notes",
         invite: [
           "Client call, 14:00, Commons",

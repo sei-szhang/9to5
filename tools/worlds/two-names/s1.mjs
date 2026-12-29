@@ -196,7 +196,7 @@ export const S1 = {
         from: "ambrose",
         room: "commons",
         start: "11:00",
-        end: "12:15",
+        end: "11:45",
         quizTitle: "Who Said What",
         invite: [
           "First all hands, 11:00",
@@ -310,7 +310,7 @@ export const S1 = {
         from: "pascal",
         room: "larkin-meeting",
         start: "14:00",
-        end: "15:15",
+        end: "14:45",
         quizTitle: "What the Software Meeting Said",
         invite: [
           "Software, 14:00, the Beanbag Room",
@@ -432,7 +432,7 @@ export const S1 = {
         from: "odunsi",
         room: "odunsi-meeting",
         start: "10:30",
-        end: "11:45",
+        end: "11:15",
         quizTitle: "What the Chair Meeting Said",
         invite: [
           "Chairs, 10:30, the Agenda Room",
@@ -563,7 +563,7 @@ export const S1 = {
         from: "larkin",
         room: "commons",
         start: "15:00",
-        end: "16:15",
+        end: "15:45",
         quizTitle: "Before the Vote",
         invite: [
           "The name, 15:00, Commons",
@@ -743,7 +743,7 @@ export const S1 = {
         from: "ambrose",
         room: "commons",
         start: "14:00",
-        end: "15:15",
+        end: "14:45",
         quizTitle: "The Unveiling",
         invite: [
           "Unveiling, 14:00, Commons",

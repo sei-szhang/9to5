@@ -25,7 +25,7 @@ export const LOAN_MEETINGS = [
     "amsel",
     "dinosaur-hall",
     "13:30",
-    "15:30",
+    "14:00",
     "Five vans, five sets of forms. Under the skeleton at half past one.",
     [
       ["Dr. Amsel", "Five lenders. One dock. We will not stack anything."],
@@ -64,7 +64,7 @@ export const LOAN_MEETINGS = [
     "gilly",
     "cafe",
     "13:30",
-    "15:30",
+    "14:00",
     "The lenders want to hear how their things are. We take the call over tea, in the cafe.",
     [
       ["Gilly", "Ashby asked twice about the middle of the hall."],
@@ -103,7 +103,7 @@ export const LOAN_MEETINGS = [
     "celeste",
     "office",
     "13:30",
-    "15:30",
+    "14:00",
     "A form is unsigned and Eira has gone very quiet. Office, half past one.",
     [
       ["Celeste", "It is Lindmere's form, and it is blank at the bottom."],
@@ -136,7 +136,7 @@ export const LOAN_MEETINGS = [
     "celeste",
     "great-hall",
     "13:30",
-    "15:30",
+    "14:00",
     "Tonight we open. One last walk through the hall with everyone.",
     [
       ["Celeste", "Doors at six. Smiles from five."],
@@ -168,7 +168,7 @@ export const LABEL_MEETINGS = [
     "eira",
     "great-hall",
     "13:30",
-    "15:30",
+    "14:00",
     "Every label in one heap on one table. We sort out who takes which room.",
     [
       ["Eira", "Forty-one labels. Forty objects. One is a mystery."],
@@ -207,7 +207,7 @@ export const LABEL_MEETINGS = [
     "dov",
     "sea-gallery",
     "13:30",
-    "15:30",
+    "14:00",
     "Thirty children on Friday. Sit with us under the whale and plan it.",
     [
       ["Dov", "Thirty children, two teachers, one whale."],
@@ -240,7 +240,7 @@ export const LABEL_MEETINGS = [
     "amsel",
     "office",
     "13:30",
-    "15:30",
+    "14:00",
     "We read the old ledgers aloud until somebody finds 1911. Bring patience.",
     [
       ["Dr. Amsel", "Page one. 1911. A gift of the founder."],
@@ -273,7 +273,7 @@ export const LABEL_MEETINGS = [
     "celeste",
     "clock-room",
     "10:30",
-    "12:30",
+    "11:00",
     "A full run of Friday's tour before the doors. Bring your best voice.",
     [
       ["Celeste", "From the top. Smile first."],

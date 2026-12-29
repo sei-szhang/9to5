@@ -37,6 +37,8 @@ The names below are the ones the tables use. All are invented.
 
 ## Building
 
+Built 1.762 times as large as planned here, 1903 m² in all ([sizes](story-worlds.md#sizes)). The stair stands in the middle of the stair room on the ground floor and beside the spiral on the two floors above.
+
 Three floors on one spiral stair, no two alike: a round mill base joined to a brick oven shed, a floor cut into slices like a cake, and an open eight-sided loft. Draw each circle as 24 short straight walls and the loft as an octagon. Plan coordinates: x to the right, y downwards, from the top left corner. Stairs and lift sit at the same place on every floor they serve. Corridors are 3 m wide where there are any, so that the game does not enlarge the plan.
 
 ### Ground floor: shed and round base

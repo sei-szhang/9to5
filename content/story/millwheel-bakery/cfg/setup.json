@@ -11,8 +11,8 @@
    "floorId": "f2-floor",
    "spaceId": "f2-mixing",
    "at": [
-    10.3,
-    3.1
+    18.8,
+    6.07
    ],
    "ambientPoolId": "mabel-ambient",
    "favor": "favor-mabel",
@@ -134,8 +134,8 @@
    "floorId": "f3-floor",
    "spaceId": "f3-loft",
    "at": [
-    4.7,
-    10.3
+    8.28,
+    18.15
    ],
    "ambientPoolId": "osric-ambient",
    "favor": "favor-osric",
@@ -259,8 +259,8 @@
    "floorId": "f1-floor",
    "spaceId": "f1-yard",
    "at": [
-    19.4,
-    10.6
+    34.18,
+    17.69
    ],
    "ambientPoolId": "pim-ambient",
    "favor": "favor-pim",
@@ -388,8 +388,8 @@
    "floorId": "f1-floor",
    "spaceId": "f1-shop",
    "at": [
-    3.4,
-    3.4
+    5.76,
+    7.74
    ],
    "ambientPoolId": "hettie-ambient",
    "favor": "favor-hettie",
@@ -506,8 +506,8 @@
    "floorId": "f1-floor",
    "spaceId": "f1-shed",
    "at": [
-    18.8,
-    4.6
+    33.13,
+    8.11
    ],
    "ambientPoolId": "barnaby-ambient",
    "favor": "favor-barnaby",
@@ -635,8 +635,8 @@
    "floorId": "f2-floor",
    "spaceId": "f2-icing",
    "at": [
-    11.9,
-    9.8
+    20.59,
+    17.84
    ],
    "ambientPoolId": "lark-ambient",
    "favor": "favor-lark",
@@ -764,8 +764,8 @@
    "floorId": "f1-floor",
    "spaceId": "f1-yard",
    "at": [
-    16.9,
-    12.6
+    27.95,
+    23.65
    ],
    "ambientPoolId": "fennel-ambient",
    "favor": "favor-fennel",

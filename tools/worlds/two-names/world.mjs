@@ -391,6 +391,8 @@ const pictures = [
 ];
 
 export const world = {
+  // About 1600 m2 (story-worlds.md, "Sizes").
+  scale: 1.364,
   tint: "#d9c49a",
   // Both sides keep score: the bonus is winning over each of the week's two social scales.
   bonus: (s, d, n) => {
@@ -439,7 +441,7 @@ export const world = {
   building: {
     id: "fb-two-names",
     notes:
-      "A made-up pair of studios on one floor, 48 m by 18 m: a gallery with rooms on both sides.",
+      "A made-up pair of studios on one floor, about 65 m by 25 m: a gallery with rooms on both sides.",
   },
   floor,
   startRoom: "library",

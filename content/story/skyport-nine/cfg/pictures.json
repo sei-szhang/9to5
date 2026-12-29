@@ -57,6 +57,7 @@
    "spaceId": "f2-lounge",
    "on": "wall",
    "side": "north",
+   "offsetM": null,
    "bottomM": 1,
    "widthM": 1.5,
    "heightM": 1.15,
@@ -132,6 +133,7 @@
    "spaceId": "f2-office",
    "on": "wall",
    "side": "east",
+   "offsetM": null,
    "bottomM": 1,
    "widthM": 1.3,
    "heightM": 1
@@ -143,6 +145,7 @@
    "spaceId": "f4-tower",
    "on": "wall",
    "side": "west",
+   "offsetM": null,
    "bottomM": 1,
    "widthM": 1.3,
    "heightM": 1

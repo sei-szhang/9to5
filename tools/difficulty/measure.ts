@@ -202,6 +202,7 @@ export function main(argv: readonly string[]): void {
       players: { type: "string", default: PLAYERS.map((p) => p.id).join(",") },
       patch: { type: "string" },
       perks: { type: "string" },
+      scenario: { type: "string" },
       all: { type: "boolean", default: false },
     },
   });
@@ -211,7 +212,8 @@ export function main(argv: readonly string[]): void {
   const perks = (values.perks ?? "").split(",").filter(Boolean);
   const players = PLAYERS.filter((p) => values.players.split(",").includes(p.id));
   const { scenarios, characters } = idsOf(dir);
-  for (const scenario of scenarios) {
+  const wanted = values.scenario;
+  for (const scenario of scenarios.filter((s) => wanted === undefined || s.id === wanted)) {
     const loaded = characters.map((a): [string, World] => [
       a ?? "-",
       load(dir, scenario.id, a, patch, perks),

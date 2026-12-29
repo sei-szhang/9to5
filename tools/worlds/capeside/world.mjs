@@ -477,6 +477,8 @@ const pictures = [
 ];
 
 export const world = {
+  // About 1800 m2 (story-worlds.md, "Sizes").
+  scale: 1.145,
   tint: "#7f93ad",
   // The parade is on Friday: the bonus that day is leaving every hero a little happier than asked.
   bonus: (s, d, n) =>
@@ -519,14 +521,14 @@ export const world = {
   },
   building: {
     id: "fb-capeside",
-    notes: "A made-up tower of five floors, 20 m by 15 m, on one stair and one lift.",
+    notes: "A made-up tower of five floors, about 23 m by 21 m, on one stair and one lift.",
   },
   floor: { rooms },
   blueprint: blueprint({
     name: NAME,
     building: {
       id: "fb-capeside",
-      notes: "A made-up tower of five floors, 20 m by 15 m, on one stair and one lift.",
+      notes: "A made-up tower of five floors, about 23 m by 21 m, on one stair and one lift.",
     },
     floors,
     rooms,

@@ -11,7 +11,7 @@
    "floorId": "f1-floor",
    "spaceId": "f1-office",
    "at": [
-    30.6,
+    58.26,
     3
    ],
    "ambientPoolId": "amsel-ambient",
@@ -184,8 +184,8 @@
    "floorId": "f1-floor",
    "spaceId": "f1-workshop",
    "at": [
-    23.4,
-    2.4
+    44.55,
+    4.57
    ],
    "ambientPoolId": "bruno-ambient",
    "favor": "favor-bruno",
@@ -382,7 +382,7 @@
    "spaceId": "f1-cafe",
    "at": [
     2.6,
-    3.4
+    9.73
    ],
    "ambientPoolId": "celeste-ambient",
    "favor": "favor-celeste",
@@ -562,8 +562,8 @@
    "floorId": "f1-floor",
    "spaceId": "f1-front-desk",
    "at": [
-    3.3,
-    8.6
+    7.82,
+    14.93
    ],
    "ambientPoolId": "dov-ambient",
    "favor": "favor-dov",
@@ -739,8 +739,8 @@
    "floorId": "f1-floor",
    "spaceId": "f1-loading-dock",
    "at": [
-    28.6,
-    10
+    54.45,
+    19.04
    ],
    "ambientPoolId": "eira-ambient",
    "favor": "favor-eira",
@@ -928,8 +928,8 @@
    "floorId": "f1-floor",
    "spaceId": "f1-great-hall",
    "at": [
-    21.2,
-    9.4
+    40.36,
+    17.9
    ],
    "ambientPoolId": "fitch-ambient",
    "favor": "favor-fitch",
@@ -1125,8 +1125,8 @@
    "floorId": "f1-floor",
    "spaceId": "f1-sea-gallery",
    "at": [
-    16.4,
-    3.6
+    31.23,
+    6.85
    ],
    "ambientPoolId": "gilly-ambient",
    "favor": "favor-gilly",

@@ -38,6 +38,8 @@ The names below are the ones the tables use. All are invented.
 
 ## Building
 
+Built 1.364 times as large as planned here, 1600 m² in all ([sizes](story-worlds.md#sizes)).
+
 One very wide floor in two mirrored halves with a shared commons in the middle. Things move into the commons over the week. Plan coordinates: x to the right, y downwards, from the top left corner. Stairs and lift sit at the same place on every floor they serve. Corridors are 3 m wide where there are any, so that the game does not enlarge the plan.
 
 ### The studio floor
@@ -206,6 +208,7 @@ are the design; where the built world differs, this section says so.
 
 ### Differences
 
+- The building is 1.364 times the plan above, 1600 m² in all ([sizes](story-worlds.md#sizes)).
 - The drafting table stands in the Library. In week one the Commons opens with the first task and the
   Model Shop on Monday at noon, because Monday has an errand for Sade.
 - "Phone the jury" and "Water the plant" arrive by mail. Week three's Thursday choice has a third
@@ -213,7 +216,7 @@ are the design; where the built world differs, this section says so.
 - Week three has a five o'clock courier every day: an errand that arrives by mail at 16:38, pays
   20 PP and is too far to run without perks. No objective needs it. It raises that week's PP by 100,
   so its 100 % Completion takes perks.
-- Meetings last 75 minutes in week one, 105 in week two and 120 in week three.
+- Meetings last 45 minutes in week one and 75 in weeks two and three.
 - Daily goals are higher than in the tables:
 
 | Scenario          | PP goal, Mon to Fri | Reputation, Tue to Fri | Social goal, Tue to Fri |

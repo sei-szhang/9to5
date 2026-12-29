@@ -58,7 +58,8 @@ do the rest (Grace Period, Thick Skin, Social Butterfly, First Impression, extra
 Express Pass, Insider's Map, Treasure Sense, People Greeter and Future Sight change nothing here.
 Teleports are used greedily, so a person who plans them can do a little better.
 
-Other options: `--players average,careless` to measure some players only. With no folder, Topple & Co.
+Other options: `--players average,careless` to measure some players only, and `--scenario <id>` to
+measure one scenario (run several at once, one per processor core). With no folder, Topple & Co.
 is measured. Each player and character takes `--seeds` weeks, 20 by default, and a week takes a few
 seconds. Run at least 100 weeks per player (25 seeds with four characters) before you record a number.
 With 100 weeks, a pass rate is good to about 10 points either way, so do not tune for less than that.

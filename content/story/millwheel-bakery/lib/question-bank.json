@@ -7,6 +7,100 @@
   {
    "id": "mabel-talk-1",
    "personId": "mabel",
+   "question": "The 1978 note is stained where the oven time was.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Ask who was here in 1978.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Guess long. Fairs forgive brown.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Test one small layer first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "mabel-follow-up",
+   "scenarios": [
+    "fair-week"
+   ]
+  },
+  {
+   "id": "mabel-talk-1",
+   "personId": "mabel",
+   "question": "Lemon layers want Barnaby's time, the margin says more.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Meet halfway and watch it.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Cut the time. Three cakes wait.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Bake a test slice first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "mabel-follow-up",
+   "scenarios": [
+    "three-weddings"
+   ]
+  },
+  {
+   "id": "mabel-talk-1",
+   "personId": "mabel",
    "question": "The margin says eight minutes and Barnaby says ten. Which do we follow?",
    "choices": [
     {
@@ -46,7 +140,10 @@
      }
     }
    ],
-   "followUpPoolId": "mabel-follow-up"
+   "followUpPoolId": "mabel-follow-up",
+   "scenarios": [
+    "runaway-starter"
+   ]
   },
   {
    "id": "mabel-talk-2",
@@ -139,6 +236,53 @@
   {
    "id": "mabel-talk-4",
    "personId": "mabel",
+   "question": "If the starter's gone, do we start a new one quietly?",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Start one, but keep looking.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Yes, and tell nobody.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask the village who holds a share.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "mabel-follow-up",
+   "scenarios": [
+    "runaway-starter"
+   ]
+  },
+  {
+   "id": "mabel-talk-4",
+   "personId": "mabel",
    "question": "Who taught you to fold like that?",
    "choices": [
     {
@@ -178,7 +322,11 @@
      }
     }
    ],
-   "followUpPoolId": "mabel-follow-up"
+   "followUpPoolId": "mabel-follow-up",
+   "scenarios": [
+    "fair-week",
+    "three-weddings"
+   ]
   },
   {
    "id": "mabel-talk-5",
@@ -227,6 +375,53 @@
   {
    "id": "osric-talk-1",
    "personId": "osric",
+   "question": "No wind, and the fair cake's flour isn't ground.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Use shop flour. Who'd know?”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Grind half and blend.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Watch the sails an hour and plan.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "osric-follow-up",
+   "scenarios": [
+    "fair-week"
+   ]
+  },
+  {
+   "id": "osric-talk-1",
+   "personId": "osric",
    "question": "The wind has dropped and the fair needs flour.",
    "choices": [
     {
@@ -266,7 +461,58 @@
      }
     }
    ],
-   "followUpPoolId": "osric-follow-up"
+   "followUpPoolId": "osric-follow-up",
+   "scenarios": [
+    "runaway-starter",
+    "three-weddings"
+   ]
+  },
+  {
+   "id": "osric-talk-2",
+   "personId": "osric",
+   "question": "One couple's order says more flour than their guests need.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Make it as ordered.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Weigh it out and check the list.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask them what it's for.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "osric-follow-up",
+   "scenarios": [
+    "three-weddings"
+   ]
   },
   {
    "id": "osric-talk-2",
@@ -310,7 +556,11 @@
      }
     }
    ],
-   "followUpPoolId": "osric-follow-up"
+   "followUpPoolId": "osric-follow-up",
+   "scenarios": [
+    "fair-week",
+    "runaway-starter"
+   ]
   },
   {
    "id": "osric-talk-3",
@@ -359,6 +609,53 @@
   {
    "id": "osric-talk-4",
    "personId": "osric",
+   "question": "Someone's prints by my sacks look like the starter thief's.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Cover them and compare all.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Measure them before talking.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Name the obvious suspect.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    }
+   ],
+   "followUpPoolId": "osric-follow-up",
+   "scenarios": [
+    "runaway-starter"
+   ]
+  },
+  {
+   "id": "osric-talk-4",
+   "personId": "osric",
    "question": "A sack is damp at the bottom.",
    "choices": [
     {
@@ -398,7 +695,11 @@
      }
     }
    ],
-   "followUpPoolId": "osric-follow-up"
+   "followUpPoolId": "osric-follow-up",
+   "scenarios": [
+    "fair-week",
+    "three-weddings"
+   ]
   },
   {
    "id": "osric-talk-5",
@@ -447,6 +748,53 @@
   {
    "id": "pim-talk-1",
    "personId": "pim",
+   "question": "Tall cake and the bun round, same morning, one cart.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Stack both and fly.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask Hettie which can wait.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Cake alone, buns after.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    }
+   ],
+   "followUpPoolId": "pim-follow-up",
+   "scenarios": [
+    "fair-week"
+   ]
+  },
+  {
+   "id": "pim-talk-1",
+   "personId": "pim",
    "question": "Two deliveries, one cart, opposite ends of the valley.",
    "choices": [
     {
@@ -486,7 +834,11 @@
      }
     }
    ],
-   "followUpPoolId": "pim-follow-up"
+   "followUpPoolId": "pim-follow-up",
+   "scenarios": [
+    "runaway-starter",
+    "three-weddings"
+   ]
   },
   {
    "id": "pim-talk-2",
@@ -535,6 +887,53 @@
   {
    "id": "pim-talk-3",
    "personId": "pim",
+   "question": "Each couple wants their cake down first.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Shortest trip order, and say so.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Fastest rolls first.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask both which hour matters.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "pim-follow-up",
+   "scenarios": [
+    "three-weddings"
+   ]
+  },
+  {
+   "id": "pim-talk-3",
+   "personId": "pim",
    "question": "Mrs. Plum says the buns were squashed.",
    "choices": [
     {
@@ -574,7 +973,11 @@
      }
     }
    ],
-   "followUpPoolId": "pim-follow-up"
+   "followUpPoolId": "pim-follow-up",
+   "scenarios": [
+    "fair-week",
+    "runaway-starter"
+   ]
   },
   {
    "id": "pim-talk-4",
@@ -623,6 +1026,53 @@
   {
    "id": "pim-talk-5",
    "personId": "pim",
+   "question": "Customers want to pay extra for the last old loaves.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask Hettie who needs it most.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“One each, same price.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Take it, sell to the highest.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    }
+   ],
+   "followUpPoolId": "pim-follow-up",
+   "scenarios": [
+    "runaway-starter"
+   ]
+  },
+  {
+   "id": "pim-talk-5",
+   "personId": "pim",
    "question": "Someone offered to pay me in eggs.",
    "choices": [
     {
@@ -662,7 +1112,58 @@
      }
     }
    ],
-   "followUpPoolId": "pim-follow-up"
+   "followUpPoolId": "pim-follow-up",
+   "scenarios": [
+    "fair-week",
+    "three-weddings"
+   ]
+  },
+  {
+   "id": "hettie-talk-1",
+   "personId": "hettie",
+   "question": "Mrs. Plum wants to know why her loaf is flat.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Blame the weather.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Say we're sorry and sort it.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask how much she's heard.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "hettie-follow-up",
+   "scenarios": [
+    "runaway-starter"
+   ]
   },
   {
    "id": "hettie-talk-1",
@@ -706,7 +1207,11 @@
      }
     }
    ],
-   "followUpPoolId": "hettie-follow-up"
+   "followUpPoolId": "hettie-follow-up",
+   "scenarios": [
+    "fair-week",
+    "three-weddings"
+   ]
   },
   {
    "id": "hettie-talk-2",
@@ -755,6 +1260,53 @@
   {
    "id": "hettie-talk-3",
    "personId": "hettie",
+   "question": "Folk at the counter say the tall cake will fall.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Say come and see on Wednesday.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask who saw the last one.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Bet them a bun it won't.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    }
+   ],
+   "followUpPoolId": "hettie-follow-up",
+   "scenarios": [
+    "fair-week"
+   ]
+  },
+  {
+   "id": "hettie-talk-3",
+   "personId": "hettie",
    "question": "Somebody wrote “cake is a lie” on the slate.",
    "choices": [
     {
@@ -794,7 +1346,11 @@
      }
     }
    ],
-   "followUpPoolId": "hettie-follow-up"
+   "followUpPoolId": "hettie-follow-up",
+   "scenarios": [
+    "runaway-starter",
+    "three-weddings"
+   ]
   },
   {
    "id": "hettie-talk-4",
@@ -843,6 +1399,53 @@
   {
    "id": "hettie-talk-5",
    "personId": "hettie",
+   "question": "Both feuding mothers want the counter's good table at once.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Hide in the flour store.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Seat them both and pour.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“One now, one after, with buns.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    }
+   ],
+   "followUpPoolId": "hettie-follow-up",
+   "scenarios": [
+    "three-weddings"
+   ]
+  },
+  {
+   "id": "hettie-talk-5",
+   "personId": "hettie",
    "question": "The goose is at the door again.",
    "choices": [
     {
@@ -882,7 +1485,58 @@
      }
     }
    ],
-   "followUpPoolId": "hettie-follow-up"
+   "followUpPoolId": "hettie-follow-up",
+   "scenarios": [
+    "fair-week",
+    "runaway-starter"
+   ]
+  },
+  {
+   "id": "barnaby-talk-1",
+   "personId": "barnaby",
+   "question": "The oven log has a gap the night the starter went.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Leave it and mark it “unknown”.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Fill it in from memory.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask each who was in, then write.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "barnaby-follow-up",
+   "scenarios": [
+    "runaway-starter"
+   ]
   },
   {
    "id": "barnaby-talk-1",
@@ -926,7 +1580,58 @@
      }
     }
    ],
-   "followUpPoolId": "barnaby-follow-up"
+   "followUpPoolId": "barnaby-follow-up",
+   "scenarios": [
+    "fair-week",
+    "three-weddings"
+   ]
+  },
+  {
+   "id": "barnaby-talk-2",
+   "personId": "barnaby",
+   "question": "Left oven runs hot and we need it for the third cake.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Check it with a test layer.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Lower it and bake longer.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Use it and turn often.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    }
+   ],
+   "followUpPoolId": "barnaby-follow-up",
+   "scenarios": [
+    "three-weddings"
+   ]
   },
   {
    "id": "barnaby-talk-2",
@@ -970,7 +1675,11 @@
      }
     }
    ],
-   "followUpPoolId": "barnaby-follow-up"
+   "followUpPoolId": "barnaby-follow-up",
+   "scenarios": [
+    "fair-week",
+    "runaway-starter"
+   ]
   },
   {
    "id": "barnaby-talk-3",
@@ -1019,6 +1728,53 @@
   {
    "id": "barnaby-talk-4",
    "personId": "barnaby",
+   "question": "Cake layers and fair buns both want the hot oven.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Layers first, buns after.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Cram them in together.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Write the hours out before lighting.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "barnaby-follow-up",
+   "scenarios": [
+    "fair-week"
+   ]
+  },
+  {
+   "id": "barnaby-talk-4",
+   "personId": "barnaby",
    "question": "We are behind on buns.",
    "choices": [
     {
@@ -1058,7 +1814,11 @@
      }
     }
    ],
-   "followUpPoolId": "barnaby-follow-up"
+   "followUpPoolId": "barnaby-follow-up",
+   "scenarios": [
+    "runaway-starter",
+    "three-weddings"
+   ]
   },
   {
    "id": "barnaby-talk-5",
@@ -1151,6 +1911,100 @@
   {
    "id": "lark-talk-2",
    "personId": "lark",
+   "question": "I left the proving cupboard open for my sugar. Say so?",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Tell everyone what you did.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Keep quiet till it's found.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Tell Mabel alone.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    }
+   ],
+   "followUpPoolId": "lark-follow-up",
+   "scenarios": [
+    "runaway-starter"
+   ]
+  },
+  {
+   "id": "lark-talk-2",
+   "personId": "lark",
+   "question": "Two feuding brides chose the very same icing.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Tell them both and let them choose.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Say nothing. They'll see at noon.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Change one's ribbons.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    }
+   ],
+   "followUpPoolId": "lark-follow-up",
+   "scenarios": [
+    "three-weddings"
+   ]
+  },
+  {
+   "id": "lark-talk-2",
+   "personId": "lark",
    "question": "The pink came out very, very pink.",
    "choices": [
     {
@@ -1190,7 +2044,10 @@
      }
     }
    ],
-   "followUpPoolId": "lark-follow-up"
+   "followUpPoolId": "lark-follow-up",
+   "scenarios": [
+    "fair-week"
+   ]
   },
   {
    "id": "lark-talk-3",
@@ -1239,6 +2096,53 @@
   {
    "id": "lark-talk-4",
    "personId": "lark",
+   "question": "The fair cake leans, and it's not even iced yet.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Ice it thick and hope.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Put a dowel through it.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Take the top tier off and relevel.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "lark-follow-up",
+   "scenarios": [
+    "fair-week"
+   ]
+  },
+  {
+   "id": "lark-talk-4",
+   "personId": "lark",
    "question": "The top tier leans a finger's width.",
    "choices": [
     {
@@ -1278,7 +2182,11 @@
      }
     }
    ],
-   "followUpPoolId": "lark-follow-up"
+   "followUpPoolId": "lark-follow-up",
+   "scenarios": [
+    "runaway-starter",
+    "three-weddings"
+   ]
   },
   {
    "id": "lark-talk-5",
@@ -1371,6 +2279,53 @@
   {
    "id": "fennel-talk-2",
    "personId": "fennel",
+   "question": "Admiral keeps eyeing the loft where the cake goes.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Shoo him with the broom.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Shut him in the yard for the day.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Feed him first and see.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "fennel-follow-up",
+   "scenarios": [
+    "fair-week"
+   ]
+  },
+  {
+   "id": "fennel-talk-2",
+   "personId": "fennel",
    "question": "Admiral has taken a tea towel.",
    "choices": [
     {
@@ -1410,7 +2365,11 @@
      }
     }
    ],
-   "followUpPoolId": "fennel-follow-up"
+   "followUpPoolId": "fennel-follow-up",
+   "scenarios": [
+    "runaway-starter",
+    "three-weddings"
+   ]
   },
   {
    "id": "fennel-talk-3",
@@ -1459,6 +2418,53 @@
   {
    "id": "fennel-talk-4",
    "personId": "fennel",
+   "question": "I know why the two couples aren't speaking. Tell?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Tell it at the counter.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Tell the one who can mend it.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Keep it, and seat them apart.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    }
+   ],
+   "followUpPoolId": "fennel-follow-up",
+   "scenarios": [
+    "three-weddings"
+   ]
+  },
+  {
+   "id": "fennel-talk-4",
+   "personId": "fennel",
    "question": "I heard the Marshes are not speaking to the Fairleys.",
    "choices": [
     {
@@ -1498,7 +2504,58 @@
      }
     }
    ],
-   "followUpPoolId": "fennel-follow-up"
+   "followUpPoolId": "fennel-follow-up",
+   "scenarios": [
+    "fair-week",
+    "runaway-starter"
+   ]
+  },
+  {
+   "id": "fennel-talk-5",
+   "personId": "fennel",
+   "question": "The yard gate was open the night it vanished. Mine to shut.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Shut it from now on.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 55
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 45
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Tell them, and walk the prints back.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Say it was Pim.”",
+     "reward": {
+      "reputation": 8,
+      "percent": 30
+     },
+     "penalty": {
+      "reputation": -3,
+      "percent": 70
+     }
+    }
+   ],
+   "followUpPoolId": "fennel-follow-up",
+   "scenarios": [
+    "runaway-starter"
+   ]
   },
   {
    "id": "fennel-talk-5",
@@ -1542,7 +2599,11 @@
      }
     }
    ],
-   "followUpPoolId": "fennel-follow-up"
+   "followUpPoolId": "fennel-follow-up",
+   "scenarios": [
+    "fair-week",
+    "three-weddings"
+   ]
   },
   {
    "id": "a-finish",
@@ -1813,6 +2874,34 @@
   {
    "id": "mabel-social-1",
    "personId": "mabel",
+   "question": "“Is the 1978 cake worth making again?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Make a new one.",
+     "reply": "Then why keep the tin?",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "If it wins.",
+     "reply": "It's a fair, not a war.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Yes, because someone still remembers eating it.",
+     "reply": "Osric cried. Don't say I said.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "fair-week"
+   ]
+  },
+  {
+   "id": "mabel-social-1",
+   "personId": "mabel",
    "question": "“What makes a recipe worth keeping?”",
    "answers": [
     {
@@ -1833,6 +2922,10 @@
      "reply": "Yes. That is why we write.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "runaway-starter",
+    "three-weddings"
    ]
   },
   {
@@ -1863,6 +2956,34 @@
   {
    "id": "mabel-social-3",
    "personId": "mabel",
+   "question": "“Who fed the starter last is in four handwritings. Add one?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Keep it clean.",
+     "reply": "Clean margins lose starters.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Yes, date it, and say what happened.",
+     "reply": "So the next fool knows.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Only if we find it.",
+     "reply": "Fair.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "runaway-starter"
+   ]
+  },
+  {
+   "id": "mabel-social-3",
+   "personId": "mabel",
    "question": "“The margin has four handwritings. Should there be a fifth?”",
    "answers": [
     {
@@ -1883,6 +3004,38 @@
      "reply": "There is always room sideways.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "fair-week",
+    "three-weddings"
+   ]
+  },
+  {
+   "id": "mabel-social-4",
+   "personId": "mabel",
+   "question": "“The bride wants a fifth tier. Today. Well?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Ask what she wants it to mean.",
+     "reply": "Flowers. It was only flowers.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "No.",
+     "reply": "Short. Like you.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Yes.",
+     "reply": "Then another groom doesn't eat.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "three-weddings"
    ]
   },
   {
@@ -1908,6 +3061,38 @@
      "reply": "A small five tiers. Why not.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "fair-week",
+    "runaway-starter"
+   ]
+  },
+  {
+   "id": "osric-social-1",
+   "personId": "osric",
+   "question": "“Why would anyone take a sourdough starter?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Spite.",
+     "reply": "Spite rarely carries crocks carefully.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "To sell it.",
+     "reply": "At what weight?",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "To feed it, perhaps. Ask who's been fretting.",
+     "reply": "A kind theft. Possible.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "runaway-starter"
    ]
   },
   {
@@ -1933,6 +3118,38 @@
      "reply": "Precisely. You listen.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "fair-week",
+    "three-weddings"
+   ]
+  },
+  {
+   "id": "osric-social-2",
+   "personId": "osric",
+   "question": "“North wind for noon. Move the green tables?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Move indoors.",
+     "reply": "Three weddings? Where?",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Turn them side on, and weight the cloths.",
+     "reply": "You think like a miller.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Wait and see.",
+     "reply": "Seeing is cake in grass.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "three-weddings"
    ]
   },
   {
@@ -1958,6 +3175,10 @@
      "reply": "A practical answer.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "fair-week",
+    "runaway-starter"
    ]
   },
   {
@@ -1988,6 +3209,34 @@
   {
    "id": "osric-social-4",
    "personId": "osric",
+   "question": "“How should a cake taller than the door be measured?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "After it's baked.",
+     "reply": "After is too late.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "By eye.",
+     "reply": "Your eye and the doorframe disagree.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "In layers, each one that fits through.",
+     "reply": "Sensible. In layers.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "fair-week"
+   ]
+  },
+  {
+   "id": "osric-social-4",
+   "personId": "osric",
    "question": "“How should a thing be measured?”",
    "answers": [
     {
@@ -2008,6 +3257,38 @@
      "reply": "I could shake your hand.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "runaway-starter",
+    "three-weddings"
+   ]
+  },
+  {
+   "id": "pim-social-1",
+   "personId": "pim",
+   "question": "“Fair cake down the hill: fast or first?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Whole. Then as fast as whole allows.",
+     "reply": "Ha. Fine. Walking pace. Ugh.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "First.",
+     "reply": "First to drop it.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Fast.",
+     "reply": "Now you're talking. Probably wrong.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "fair-week"
    ]
   },
   {
@@ -2033,6 +3314,66 @@
      "reply": "Obviously.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "runaway-starter",
+    "three-weddings"
+   ]
+  },
+  {
+   "id": "pim-social-2",
+   "personId": "pim",
+   "question": "“Who decides what I say on the round about the starter?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "The bakery, together, and only what's true.",
+     "reply": "Boring. Fine. True.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "You do.",
+     "reply": "I'll say a dragon.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Say nothing.",
+     "reply": "They'll make one up.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "runaway-starter"
+   ]
+  },
+  {
+   "id": "pim-social-2",
+   "personId": "pim",
+   "question": "“Who decides the order of the three cakes?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "We agree it with all three, today.",
+     "reply": "A meeting. On a cart day. Fine.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Whoever paid first.",
+     "reply": "Then there's a fourth argument.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "You, on the day.",
+     "reply": "I'll pick by hill.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "three-weddings"
    ]
   },
   {
@@ -2058,6 +3399,9 @@
      "reply": "The log has never ridden a cart.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "fair-week"
    ]
   },
   {
@@ -2113,6 +3457,34 @@
   {
    "id": "hettie-social-1",
    "personId": "hettie",
+   "question": "“Someone at the counter remembers 1978. Now what?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Ask them for the recipe.",
+     "reply": "In the queue? Poor dear.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Sit them down with tea and listen.",
+     "reply": "Margin gold, that.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Smile and serve.",
+     "reply": "And lose the only witness.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "fair-week"
+   ]
+  },
+  {
+   "id": "hettie-social-1",
+   "personId": "hettie",
    "question": "“Somebody looks sad at the counter. What do you do?”",
    "answers": [
     {
@@ -2133,6 +3505,38 @@
      "reply": "Poor things. No.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "runaway-starter",
+    "three-weddings"
+   ]
+  },
+  {
+   "id": "hettie-social-2",
+   "personId": "hettie",
+   "question": "“I've heard who was up last night. Bad to pass on?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Hush.",
+     "reply": "Then you'll never know.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Tell me, and we ask them kindly.",
+     "reply": "Kindly. Right. Sit.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Tell everyone.",
+     "reply": "Even I wouldn't.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "runaway-starter"
    ]
   },
   {
@@ -2158,6 +3562,38 @@
      "reply": "The dull half.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "fair-week",
+    "three-weddings"
+   ]
+  },
+  {
+   "id": "hettie-social-3",
+   "personId": "hettie",
+   "question": "“A table on the green for both feuding families?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "One long table, each with a job on it.",
+     "reply": "Nobody fights holding a teapot.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "No tables.",
+     "reply": "They'll fight standing.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Two tables, far apart.",
+     "reply": "Peaceful and sad.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "three-weddings"
    ]
   },
   {
@@ -2183,6 +3619,10 @@
      "reply": "It will. I have asked.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "fair-week",
+    "runaway-starter"
    ]
   },
   {
@@ -2238,6 +3678,34 @@
   {
    "id": "barnaby-social-2",
    "personId": "barnaby",
+   "question": "“New rule for the starter. How many?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Lots.",
+     "reply": "Lots get skipped.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "One: whoever moves it writes it down.",
+     "reply": "One good one. Done.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "None. It's home.",
+     "reply": "Home, says you.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "runaway-starter"
+   ]
+  },
+  {
+   "id": "barnaby-social-2",
+   "personId": "barnaby",
    "question": "“Rules in a kitchen: how many?”",
    "answers": [
     {
@@ -2258,6 +3726,38 @@
      "reply": "Feel the fire brigade.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "fair-week",
+    "three-weddings"
+   ]
+  },
+  {
+   "id": "barnaby-social-3",
+   "personId": "barnaby",
+   "question": "“Up since three for three weddings. Say something.”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "You look tired.",
+     "reply": "I am the oven master. Out.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "What goes in next, and who can help?",
+     "reply": "Lemon. And you. Fine.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Nearly done.",
+     "reply": "Nowhere near.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "three-weddings"
    ]
   },
   {
@@ -2283,6 +3783,38 @@
      "reply": "It is nearly lunch.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "fair-week",
+    "runaway-starter"
+   ]
+  },
+  {
+   "id": "barnaby-social-4",
+   "personId": "barnaby",
+   "question": "“A tall cake. Would you bake it without a timer?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Sure.",
+     "reply": "Out.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Never. Seven layers, seven timers.",
+     "reply": "Good. I have six. Bring one.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "By smell.",
+     "reply": "Your nose isn't in the log.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "fair-week"
    ]
   },
   {
@@ -2308,6 +3840,38 @@
      "reply": "That is a timer with manners.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "runaway-starter",
+    "three-weddings"
+   ]
+  },
+  {
+   "id": "lark-social-1",
+   "personId": "lark",
+   "question": "“I feel it's my fault. Is that too much?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Tell us what you did, then help look.",
+     "reply": "Helping. Yes. Where's my lantern?",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "A bit.",
+     "reply": "A bit is still my bit.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "It probably is.",
+     "reply": "Oh. Oh no.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "runaway-starter"
    ]
   },
   {
@@ -2333,6 +3897,10 @@
      "reply": "You have crushed a rose.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "fair-week",
+    "three-weddings"
    ]
   },
   {
@@ -2363,6 +3931,34 @@
   {
    "id": "lark-social-3",
    "personId": "lark",
+   "question": "“Which cake will they clap for most?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "The tallest.",
+     "reply": "I knew it!",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "They won't clap.",
+     "reply": "Cruel.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "The one that looks most like its couple.",
+     "reply": "Then I'd better meet them.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "three-weddings"
+   ]
+  },
+  {
+   "id": "lark-social-3",
+   "personId": "lark",
    "question": "“Do you think they will clap?”",
    "answers": [
     {
@@ -2383,6 +3979,38 @@
      "reply": "Then I shall wear the good apron.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "fair-week",
+    "runaway-starter"
+   ]
+  },
+  {
+   "id": "lark-social-4",
+   "personId": "lark",
+   "question": "“Who should cut the first slice at the fair?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Whoever remembers the last one.",
+     "reply": "Oh! That's lovely. I hate that.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "The mayor.",
+     "reply": "The mayor wasn't even born.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "You.",
+     "reply": "Me! I'd faint.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "fair-week"
    ]
   },
   {
@@ -2408,6 +4036,38 @@
      "reply": "Traditional.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "runaway-starter",
+    "three-weddings"
+   ]
+  },
+  {
+   "id": "fennel-social-1",
+   "personId": "fennel",
+   "question": "“Could a goose steal a starter, would you say?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Geese don't think.",
+     "reply": "He's thinking about you now.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Easily.",
+     "reply": "He's offended.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "He could knock it. He couldn't shut the lid.",
+     "reply": "Admiral resents and accepts.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "runaway-starter"
    ]
   },
   {
@@ -2433,6 +4093,10 @@
      "reply": "Today it is the cart. Against.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "fair-week",
+    "three-weddings"
    ]
   },
   {
@@ -2463,6 +4127,62 @@
   {
    "id": "fennel-social-3",
    "personId": "fennel",
+   "question": "“Good rumor: the cake's taller than the church. Stop it?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Correct it.",
+     "reply": "Spoilsport. Admiral agrees.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Let it run, and invite them to see.",
+     "reply": "A rumor with a date. Lovely.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Make it bigger.",
+     "reply": "Then Lark will try.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "fair-week"
+   ]
+  },
+  {
+   "id": "fennel-social-3",
+   "personId": "fennel",
+   "question": "“Good rumor for a wedding week, would you say?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Who's rich.",
+     "reply": "Dull. True, though.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "One that makes two people like each other.",
+     "reply": "Ooh. I could start that.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "No rumors.",
+     "reply": "Admiral is disappointed.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "three-weddings"
+   ]
+  },
+  {
+   "id": "fennel-social-3",
+   "personId": "fennel",
    "question": "“What is a good rumor?”",
    "answers": [
     {
@@ -2483,6 +4203,9 @@
      "reply": "Secrets go sour.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "runaway-starter"
    ]
   },
   {

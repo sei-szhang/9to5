@@ -5,30 +5,108 @@
  "id": "millwheel-bakery-dialogue-bank",
  "linePools": [
   {
-   "id": "mabel-greeting",
+   "id": "mabel-fair-week-greeting",
    "personId": "mabel",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "Flour your hands first, {first}."
+     "text": "{first}. Taller than the door, they want it."
     },
     {
      "id": "line-2",
-     "text": "There you are. The book is open."
+     "text": "Find the margin before you find the flour.",
+     "days": [
+      "tue"
+     ]
     },
     {
      "id": "line-3",
-     "text": "Read before you argue. Then argue."
+     "text": "You found the stain. Nutmeg, or tears?",
+     "after": [
+      "a-find-stain"
+     ]
     },
     {
      "id": "line-4",
-     "text": "A crock and four faces. Look on my wall.",
-     "days": [
-      "mon",
-      "tue"
+     "text": "You've read 1978's margin. Now you're dangerous.",
+     "after": [
+      "a-margin"
      ]
     }
+   ],
+   "scenarios": [
+    "fair-week"
+   ]
+  },
+  {
+   "id": "mabel-runaway-starter-greeting",
+   "personId": "mabel",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. A hundred years old and it's walked off."
+    },
+    {
+     "id": "line-2",
+     "text": "No starter, no bread. Look in the warm places.",
+     "days": [
+      "wed"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You saw the crock. Scraped, not spilled.",
+     "after": [
+      "b-crock"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "It was in the cupboard. My knees wept.",
+     "after": [
+      "b-open"
+     ]
+    }
+   ],
+   "scenarios": [
+    "runaway-starter"
+   ]
+  },
+  {
+   "id": "mabel-three-weddings-greeting",
+   "personId": "mabel",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Three weddings, one good oven."
+    },
+    {
+     "id": "line-2",
+     "text": "Two couples not speaking. Cakes don't care.",
+     "days": [
+      "tue"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "No nuts for the Marshes' side. Good lad or lass.",
+     "after": [
+      "c-nuts"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "One cart, two couples' cakes. Peace by bakery.",
+     "after": [
+      "c-together"
+     ]
+    }
+   ],
+   "scenarios": [
+    "three-weddings"
    ]
   },
   {
@@ -38,16 +116,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "My grandmother wrote in the margins so she could not be overruled."
+     "text": "Nobody's made the tall one since 1978. Nobody dared."
     },
     {
      "id": "line-2",
-     "text": "Dough knows when you are in a hurry."
+     "text": "The door is six foot two. I measured."
     },
     {
      "id": "line-3",
-     "text": "I have been baking for fifty-one fairs. Fifty, if you ask Barnaby."
+     "text": "Recipe's whole again. Gran can rest.",
+     "after": [
+      "a-restore"
+     ]
     }
+   ],
+   "scenarios": [
+    "fair-week"
+   ]
+  },
+  {
+   "id": "mabel-ambient",
+   "personId": "mabel",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "My grandmother fed that starter through a flood."
+    },
+    {
+     "id": "line-2",
+     "text": "The margin says: never leave it cold."
+    },
+    {
+     "id": "line-3",
+     "text": "It's bubbling again. Clever hands.",
+     "after": [
+      "b-feed"
+     ]
+    }
+   ],
+   "scenarios": [
+    "runaway-starter"
+   ]
+  },
+  {
+   "id": "mabel-ambient",
+   "personId": "mabel",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "I iced my sister's wedding cake. She never forgave."
+    },
+    {
+     "id": "line-2",
+     "text": "Lemon splits if you rush. So do families."
+    },
+    {
+     "id": "line-3",
+     "text": "They tasted. They argued. Good sign.",
+     "after": [
+      "c-tray"
+     ]
+    }
+   ],
+   "scenarios": [
+    "three-weddings"
    ]
   },
   {
@@ -66,29 +200,108 @@
    ]
   },
   {
-   "id": "osric-greeting",
+   "id": "osric-fair-week-greeting",
    "personId": "osric",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "{first}. Wind is from the west, nine miles an hour."
+     "text": "{first}. The fair's cake needs forty pounds of flour."
     },
     {
      "id": "line-2",
-     "text": "Careful of the shaft. It is turning."
+     "text": "Fair day. Wind holding. So far.",
+     "days": [
+      "wed"
+     ]
     },
     {
      "id": "line-3",
-     "text": "If you have come to weigh, weigh twice."
+     "text": "The shaft runs quiet. That was you.",
+     "after": [
+      "a-grease"
+     ]
     },
     {
      "id": "line-4",
-     "text": "The old scales are honest. Try them.",
-     "days": [
-      "mon"
+     "text": "A whole sack. Sixteen ounces to the pound.",
+     "after": [
+      "a-grind"
      ]
     }
+   ],
+   "scenarios": [
+    "fair-week"
+   ]
+  },
+  {
+   "id": "osric-runaway-starter-greeting",
+   "personId": "osric",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Flour on the stair. Not my size."
+    },
+    {
+     "id": "line-2",
+     "text": "Ask me about last night. Precisely.",
+     "days": [
+      "tue"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You asked me first. Accurate of you.",
+     "after": [
+      "b-miller"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "A weighed share. Now there's a spare. Wise.",
+     "after": [
+      "b-share"
+     ]
+    }
+   ],
+   "scenarios": [
+    "runaway-starter"
+   ]
+  },
+  {
+   "id": "osric-three-weddings-greeting",
+   "personId": "osric",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Three cakes: ninety-six ounces of flour. Each."
+    },
+    {
+     "id": "line-2",
+     "text": "Noon. Three carts' worth. Weigh before you load.",
+     "days": [
+      "wed"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Flour for three, exact. Nobody will thank us.",
+     "after": [
+      "c-flour"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Thanked. That is rare. Rare is nice.",
+     "after": [
+      "c-thank"
+     ]
+    }
+   ],
+   "scenarios": [
+    "three-weddings"
    ]
   },
   {
@@ -98,16 +311,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "A stone dressed badly makes warm flour. Warm flour sulks."
+     "text": "In 1978 the sails lost a slat. Same week."
     },
     {
      "id": "line-2",
-     "text": "Sixteen ounces. Not fifteen and a smile."
+     "text": "A tall cake wants fine flour. Fine wants time."
     },
     {
      "id": "line-3",
-     "text": "The sails hum in a north wind. I like a north wind."
+     "text": "Your weights were exact. I checked. Twice.",
+     "after": [
+      "a-weigh"
+     ]
     }
+   ],
+   "scenarios": [
+    "fair-week"
+   ]
+  },
+  {
+   "id": "osric-ambient",
+   "personId": "osric",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Wind dropped at midnight. I heard a lid."
+    },
+    {
+     "id": "line-2",
+     "text": "Prints go out the door. Some have toes."
+    },
+    {
+     "id": "line-3",
+     "text": "Matched. A print is a measurement.",
+     "after": [
+      "b-match"
+     ]
+    }
+   ],
+   "scenarios": [
+    "runaway-starter"
+   ]
+  },
+  {
+   "id": "osric-ambient",
+   "personId": "osric",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "The Marshes paid me in weights. The Fairleys in talk."
+    },
+    {
+     "id": "line-2",
+     "text": "Weddings are windy. I checked the tent ropes."
+    },
+    {
+     "id": "line-3",
+     "text": "Loaded low and heavy. Good balance.",
+     "after": [
+      "c-load"
+     ]
+    }
+   ],
+   "scenarios": [
+    "three-weddings"
    ]
   },
   {
@@ -126,31 +395,108 @@
    ]
   },
   {
-   "id": "pim-greeting",
+   "id": "pim-fair-week-greeting",
    "personId": "pim",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "Quick one, {first}. Go."
+     "text": "{first}. Cake. Loft. Hill. In that order?"
     },
     {
      "id": "line-2",
-     "text": "Can't stop. Well, stopping."
+     "text": "A cake has to get upstairs. Not by me alone.",
+     "days": [
+      "tue"
+     ]
     },
     {
      "id": "line-3",
-     "text": "Cart's loaded. Are you?"
+     "text": "Change counted. Not one egg in it.",
+     "after": [
+      "a-change"
+     ]
     },
     {
      "id": "line-4",
-     "text": "The morning round's on the chalk. Go see.",
-     "days": [
-      "mon",
-      "tue",
-      "wed"
+     "text": "You rode along! You only screamed once.",
+     "after": [
+      "a-ride"
      ]
     }
+   ],
+   "scenarios": [
+    "fair-week"
+   ]
+  },
+  {
+   "id": "pim-runaway-starter-greeting",
+   "personId": "pim",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. No bread on the round. People are glaring."
+    },
+    {
+     "id": "line-2",
+     "text": "Crock's empty. I didn't take it. I'd have dropped it.",
+     "days": [
+      "mon"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You followed the prints? Where'd they stop?",
+     "after": [
+      "b-prints"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Village knows. My round is friendlier.",
+     "after": [
+      "b-tell"
+     ]
+    }
+   ],
+   "scenarios": [
+    "runaway-starter"
+   ]
+  },
+  {
+   "id": "pim-three-weddings-greeting",
+   "personId": "pim",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Three cakes, one hill, one of me."
+    },
+    {
+     "id": "line-2",
+     "text": "Seating plan first. Then cakes. Then I fly.",
+     "days": [
+      "tue"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Sample delivered. They ate it on the step.",
+     "after": [
+      "c-sample"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "The tall one's down. I didn't breathe.",
+     "after": [
+      "c-tall"
+     ]
+    }
+   ],
+   "scenarios": [
+    "three-weddings"
    ]
   },
   {
@@ -160,16 +506,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "Down the hill is four minutes. With a cake, nine."
+     "text": "Fair field's at the bottom. Cake's at the top."
     },
     {
      "id": "line-2",
-     "text": "Brakes are a suggestion on Fridays."
+     "text": "Nine minutes down with a cake. Eight if brave."
     },
     {
      "id": "line-3",
-     "text": "If it is late it is a different order."
+     "text": "It's in the loft. Now it has to come back. Ha.",
+     "after": [
+      "a-cake-up"
+     ]
     }
+   ],
+   "scenarios": [
+    "fair-week"
+   ]
+  },
+  {
+   "id": "pim-ambient",
+   "personId": "pim",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Left late last night. Saw a lantern. Or a goose."
+    },
+    {
+     "id": "line-2",
+     "text": "Thin loaves. Customers weigh them at me."
+    },
+    {
+     "id": "line-3",
+     "text": "Real bread again! I smelt it from the hill.",
+     "after": [
+      "b-loaf"
+     ]
+    }
+   ],
+   "scenarios": [
+    "runaway-starter"
+   ]
+  },
+  {
+   "id": "pim-ambient",
+   "personId": "pim",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "One couple's at each end of the green."
+    },
+    {
+     "id": "line-2",
+     "text": "If I drop one, which is safest? Asking."
+    },
+    {
+     "id": "line-3",
+     "text": "Last buns gone. Cart's all cake now.",
+     "after": [
+      "c-buns"
+     ]
+    }
+   ],
+   "scenarios": [
+    "three-weddings"
    ]
   },
   {
@@ -188,30 +590,108 @@
    ]
   },
   {
-   "id": "hettie-greeting",
+   "id": "hettie-fair-week-greeting",
    "personId": "hettie",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "{first}! Have you had breakfast?"
+     "text": "{first}! The whole valley's asking about the cake."
     },
     {
      "id": "line-2",
-     "text": "Sit, there is a bun with your name. Nearly."
+     "text": "First day, love. Fair's Wednesday. Eat now.",
+     "days": [
+      "mon"
+     ]
     },
     {
      "id": "line-3",
-     "text": "You will never guess who was in."
+     "text": "That sign! Two people bought buns at it.",
+     "after": [
+      "a-sign"
+     ]
     },
     {
      "id": "line-4",
-     "text": "The 1978 chart by me. Read the pencil.",
-     "days": [
-      "mon",
-      "tue"
+     "text": "You learned who likes what. Now you're family.",
+     "after": [
+      "a-likes"
      ]
     }
+   ],
+   "scenarios": [
+    "fair-week"
+   ]
+  },
+  {
+   "id": "hettie-runaway-starter-greeting",
+   "personId": "hettie",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! Don't say “starter” loudly."
+    },
+    {
+     "id": "line-2",
+     "text": "Try the proving cupboard. I'm only saying.",
+     "days": [
+      "tue"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Its blue ribbon! Where was it, love?",
+     "after": [
+      "b-ribbon"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Night buns. Someone was up baking, eh?",
+     "after": [
+      "b-night-buns"
+     ]
+    }
+   ],
+   "scenarios": [
+    "runaway-starter"
+   ]
+  },
+  {
+   "id": "hettie-three-weddings-greeting",
+   "personId": "hettie",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! Guess who's not speaking to whom."
+    },
+    {
+     "id": "line-2",
+     "text": "Three couples at my counter. Loudly.",
+     "days": [
+      "mon"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Now you know the quarrel. All over a hedge.",
+     "after": [
+      "c-quarrel"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "You seated them! Far apart, I hope.",
+     "after": [
+      "c-feud"
+     ]
+    }
+   ],
+   "scenarios": [
+    "three-weddings"
    ]
   },
   {
@@ -221,16 +701,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "A bun left on the counter is a bun with a story."
+     "text": "Vicar says in 1978 it needed a ladder."
     },
     {
      "id": "line-2",
-     "text": "Everyone in the valley buys bread and sells gossip."
+     "text": "There's money on the slate about the cake's height."
     },
     {
      "id": "line-3",
-     "text": "Half past nine and nobody has had a proper breakfast."
+     "text": "Those berries! Somebody hide them from Lark.",
+     "after": [
+      "a-berries"
+     ]
     }
+   ],
+   "scenarios": [
+    "fair-week"
+   ]
+  },
+  {
+   "id": "hettie-ambient",
+   "personId": "hettie",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Vicar thinks it was foxes. Foxes don't use lids."
+    },
+    {
+     "id": "line-2",
+     "text": "Half the village saw something. All different."
+    },
+    {
+     "id": "line-3",
+     "text": "You read the lock-up list. Interesting, eh?",
+     "after": [
+      "b-lockup"
+     ]
+    }
+   ],
+   "scenarios": [
+    "runaway-starter"
+   ]
+  },
+  {
+   "id": "hettie-ambient",
+   "personId": "hettie",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "One aunt says she'll sit nowhere near the other."
+    },
+    {
+     "id": "line-2",
+     "text": "I've a button jar for guesses on who cries first."
+    },
+    {
+     "id": "line-3",
+     "text": "Your toast! Even the hedge people clapped.",
+     "after": [
+      "c-toast"
+     ]
+    }
+   ],
+   "scenarios": [
+    "three-weddings"
    ]
   },
   {
@@ -249,29 +785,108 @@
    ]
   },
   {
-   "id": "barnaby-greeting",
+   "id": "barnaby-fair-week-greeting",
    "personId": "barnaby",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "{first}. Wipe your feet, then speak."
+     "text": "{first}. Berta takes it sideways or not at all."
     },
     {
      "id": "line-2",
-     "text": "Door shut, please. You are losing my heat."
+     "text": "Fair day. Last layer. Don't open my door.",
+     "days": [
+      "wed"
+     ]
     },
     {
      "id": "line-3",
-     "text": "It is in the log."
+     "text": "You pulled a loaf right. I logged it.",
+     "after": [
+      "a-loaf"
+     ]
     },
     {
      "id": "line-4",
-     "text": "Rules are on the wall. All three.",
-     "days": [
-      "mon"
+     "text": "Last layer's out. In the log in red.",
+     "after": [
+      "a-last-layer"
      ]
     }
+   ],
+   "scenarios": [
+    "fair-week"
+   ]
+  },
+  {
+   "id": "barnaby-runaway-starter-greeting",
+   "personId": "barnaby",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Somebody opened my oven at night."
+    },
+    {
+     "id": "line-2",
+     "text": "No starter in the log since Sunday.",
+     "days": [
+      "wed"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Fire banked right. It stayed in all night.",
+     "after": [
+      "b-bank"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "You read the oven log. Note the gap.",
+     "after": [
+      "b-log"
+     ]
+    }
+   ],
+   "scenarios": [
+    "runaway-starter"
+   ]
+  },
+  {
+   "id": "barnaby-three-weddings-greeting",
+   "personId": "barnaby",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Three cakes. One decent oven. Hours matter."
+    },
+    {
+     "id": "line-2",
+     "text": "It's noon at noon. Not after.",
+     "days": [
+      "wed"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Your oven hours work. I've copied them.",
+     "after": [
+      "c-hours"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "You saved the day. Don't let it be a habit.",
+     "after": [
+      "c-save"
+     ]
+    }
+   ],
+   "scenarios": [
+    "three-weddings"
    ]
   },
   {
@@ -281,16 +896,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "Left oven runs hot. Right oven runs honest."
+     "text": "Seven layers. Two ovens. One me."
     },
     {
      "id": "line-2",
-     "text": "Time, temperature, initials. Then you may talk."
+     "text": "Nobody asks the ovens about tall cakes."
     },
     {
      "id": "line-3",
-     "text": "Big Berta is longer than the doorway. We turn her sideways."
+     "text": "Three rules. You know them. Good.",
+     "after": [
+      "a-rules"
+     ]
     }
+   ],
+   "scenarios": [
+    "fair-week"
+   ]
+  },
+  {
+   "id": "barnaby-ambient",
+   "personId": "barnaby",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Yeast bread. In my ovens. The shame."
+    },
+    {
+     "id": "line-2",
+     "text": "Whoever walked in left floury prints on my peel."
+    },
+    {
+     "id": "line-3",
+     "text": "Ash swept. No crocks in it. Good.",
+     "after": [
+      "b-ash"
+     ]
+    }
+   ],
+   "scenarios": [
+    "runaway-starter"
+   ]
+  },
+  {
+   "id": "barnaby-ambient",
+   "personId": "barnaby",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Right oven takes two tiers. Left one sulks."
+    },
+    {
+     "id": "line-2",
+     "text": "Weddings. Everyone wants to peek."
+    },
+    {
+     "id": "line-3",
+     "text": "Lemon's out, level. I nearly smiled.",
+     "after": [
+      "c-lemon"
+     ]
+    }
+   ],
+   "scenarios": [
+    "three-weddings"
    ]
   },
   {
@@ -309,30 +980,108 @@
    ]
   },
   {
-   "id": "lark-greeting",
+   "id": "lark-fair-week-greeting",
    "personId": "lark",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "{first}! Taller or shinier? Quick!"
+     "text": "{first}! Taller than the door. TALLER."
     },
     {
      "id": "line-2",
-     "text": "Do not breathe on the sugar rose."
+     "text": "1978 had four tiers. I want five.",
+     "days": [
+      "mon"
+     ]
     },
     {
      "id": "line-3",
-     "text": "I have had an idea and it is very high."
+     "text": "You iced from memory! Mabel's memory!",
+     "after": [
+      "a-ice"
+     ]
     },
     {
      "id": "line-4",
-     "text": "Icing's set up. Come and see the tiers.",
-     "days": [
-      "tue",
-      "wed"
+     "text": "Eggs! Royal icing is saved.",
+     "after": [
+      "a-eggs"
      ]
     }
+   ],
+   "scenarios": [
+    "fair-week"
+   ]
+  },
+  {
+   "id": "lark-runaway-starter-greeting",
+   "personId": "lark",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! I did NOT take it for sugar work."
+    },
+    {
+     "id": "line-2",
+     "text": "No starter. No bread. I'll ice crackers.",
+     "days": [
+      "mon"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Jar's scalded. Ready for whatever we find.",
+     "after": [
+      "b-scald"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "That label! Nobody loses a jar with a heart.",
+     "after": [
+      "b-label"
+     ]
+    }
+   ],
+   "scenarios": [
+    "runaway-starter"
+   ]
+  },
+  {
+   "id": "lark-three-weddings-greeting",
+   "personId": "lark",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! Three cakes, three styles, ONE me."
+    },
+    {
+     "id": "line-2",
+     "text": "Lemon layers and a seating plan. Thrilling.",
+     "days": [
+      "mon"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "A spare! I can relax. I won't.",
+     "after": [
+      "c-spare"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "All three iced! Don't breathe near any.",
+     "after": [
+      "c-ice"
+     ]
+    }
+   ],
+   "scenarios": [
+    "three-weddings"
    ]
   },
   {
@@ -342,16 +1091,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "A cake should make people tip their heads back."
+     "text": "The fair judges look up. I'm planning for that."
     },
     {
      "id": "line-2",
-     "text": "Piping is handwriting you can eat."
+     "text": "Sugar windmill on top? Small. Ish."
     },
     {
      "id": "line-3",
-     "text": "Three tiers is a cake. Four is a statement."
+     "text": "In the loft! I can reach the top. Just.",
+     "after": [
+      "a-cake-up"
+     ]
     }
+   ],
+   "scenarios": [
+    "fair-week"
+   ]
+  },
+  {
+   "id": "lark-ambient",
+   "personId": "lark",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "I saw a print shaped like a very small boot."
+    },
+    {
+     "id": "line-2",
+     "text": "The starter's older than the church clock."
+    },
+    {
+     "id": "line-3",
+     "text": "Iced apology sent. Gold lettering. Obviously.",
+     "after": [
+      "b-apology"
+     ]
+    }
+   ],
+   "scenarios": [
+    "runaway-starter"
+   ]
+  },
+  {
+   "id": "lark-ambient",
+   "personId": "lark",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "One couple wants doves. One wants no doves."
+    },
+    {
+     "id": "line-2",
+     "text": "The third couple just wants cake. Bless them."
+    },
+    {
+     "id": "line-3",
+     "text": "Ribbons! Blue for Marsh, green for Fairley.",
+     "after": [
+      "c-ribbons"
+     ]
+    }
+   ],
+   "scenarios": [
+    "three-weddings"
    ]
   },
   {
@@ -370,30 +1175,108 @@
    ]
   },
   {
-   "id": "fennel-greeting",
+   "id": "fennel-fair-week-greeting",
    "personId": "fennel",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "{first}. Admiral says good morning. Probably."
+     "text": "{first}. Admiral wants to see this tall cake."
     },
     {
      "id": "line-2",
-     "text": "Want a blackberry? Do not ask where."
+     "text": "Berries are ready. Fair-ready, mind.",
+     "days": [
+      "tue"
+     ]
     },
     {
      "id": "line-3",
-     "text": "I heard something. You did not hear it from me."
+     "text": "Admiral's fed. He won't eat the cake now. Much.",
+     "after": [
+      "a-goose"
+     ]
     },
     {
      "id": "line-4",
-     "text": "Big flour footprints out here lately.",
-     "days": [
-      "tue",
-      "wed"
+     "text": "Loft's swept. Room for a very tall guest.",
+     "after": [
+      "a-sweep"
      ]
     }
+   ],
+   "scenarios": [
+    "fair-week"
+   ]
+  },
+  {
+   "id": "fennel-runaway-starter-greeting",
+   "personId": "fennel",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Admiral has flour on his feet."
+    },
+    {
+     "id": "line-2",
+     "text": "Prints in the yard. Some are webbed.",
+     "days": [
+      "tue"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Your measuring. Big feet, small feet.",
+     "after": [
+      "b-measure"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Caught the walker! Admiral claims the credit.",
+     "after": [
+      "b-catch"
+     ]
+    }
+   ],
+   "scenarios": [
+    "runaway-starter"
+   ]
+  },
+  {
+   "id": "fennel-three-weddings-greeting",
+   "personId": "fennel",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Admiral expects an invitation."
+    },
+    {
+     "id": "line-2",
+     "text": "I heard the cousins are swapping seats.",
+     "days": [
+      "tue"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Names copied. Three brides, no smudges.",
+     "after": [
+      "c-names"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "The last cousin's seated. Beside a goose?",
+     "after": [
+      "c-cousin"
+     ]
+    }
+   ],
+   "scenarios": [
+    "three-weddings"
    ]
   },
   {
@@ -403,16 +1286,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "Admiral does not care for Mondays."
+     "text": "Old folk say the 1978 cake left in a hay cart."
     },
     {
      "id": "line-2",
-     "text": "The best berries are behind the mill, where no one looks."
+     "text": "A goose and a tall cake. Keep them apart."
     },
     {
      "id": "line-3",
-     "text": "A goose remembers who fed it and who did not."
+     "text": "Heard the first slice sold. Who got it?",
+     "after": [
+      "a-slice"
+     ]
     }
+   ],
+   "scenarios": [
+    "fair-week"
+   ]
+  },
+  {
+   "id": "fennel-ambient",
+   "personId": "fennel",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "I sleep in the loft. I heard shuffling."
+    },
+    {
+     "id": "line-2",
+     "text": "Somebody carried something warm past the gate."
+    },
+    {
+     "id": "line-3",
+     "text": "So Admiral has an alibi. Don't look so shocked.",
+     "after": [
+      "b-alibi"
+     ]
+    }
+   ],
+   "scenarios": [
+    "runaway-starter"
+   ]
+  },
+  {
+   "id": "fennel-ambient",
+   "personId": "fennel",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "The green's mine on Sundays. Borrowed for love."
+    },
+    {
+     "id": "line-2",
+     "text": "Rose petals or blackberries? Petals. Fine."
+    },
+    {
+     "id": "line-3",
+     "text": "Lark's calm. I offered a berry.",
+     "after": [
+      "c-calm"
+     ]
+    }
+   ],
+   "scenarios": [
+    "three-weddings"
    ]
   },
   {

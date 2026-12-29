@@ -1,4 +1,4 @@
-import { type SudokuPuzzle, type TaskDefinition, type WorldFiles } from "../types";
+import { type DialogueBank, type SudokuPuzzle, type TaskDefinition, type WorldFiles } from "../types";
 import {
   drawLevels,
   isMinigameType,
@@ -76,6 +76,19 @@ export function checkPeopleAndDialogue(f: WorldFiles, out: Out): void {
   checkDialogue(f, personalities, out);
 }
 
+/** Every task a line waits for is in the task bank (SCR-2510). */
+function checkAfter(f: WorldFiles, p: DialogueBank["linePools"][number], out: Out): void {
+  const tasks = new Set(f.taskBank.tasks.map((t) => t.id));
+  for (const l of p.lines)
+    for (const id of l.after ?? [])
+      if (!tasks.has(id))
+        out.push({
+          file: f.setup.files.dialogueBank,
+          id: `${p.id}/${l.id}`,
+          message: `Unknown task "${id}" in "after".`,
+        });
+}
+
 function checkDialogue(f: WorldFiles, personalities: ReadonlySet<string>, out: Out): void {
   const file = f.setup.files.dialogueBank;
   const pools = f.dialogueBank.linePools;
@@ -112,8 +125,9 @@ function checkDialogue(f: WorldFiles, personalities: ReadonlySet<string>, out: O
       "line",
       out,
     );
-    if (p.lines.every((l) => l.days))
-      out.push({ file, id: p.id, message: 'Keep one line without "days" for the other days.' });
+    if (p.lines.every((l) => l.days || l.after))
+      out.push({ file, id: p.id, message: 'Keep one line without "days" or "after".' });
+    checkAfter(f, p, out);
   }
   const followUps = new Set(pools.filter((p) => p.use === "follow-up").map((p) => p.id));
   const readable = new Set(f.pictures?.pictures.filter((p) => p.popup).map((p) => p.id));

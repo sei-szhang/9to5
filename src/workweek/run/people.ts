@@ -30,15 +30,15 @@ export const MET_EP = 1;
  * What of `lines` can be said on `day` with the tasks in `done` finished: the lines of that day
  * (SCR-1061) and those earned by finished tasks (SCR-2510), else the ones that ask for neither.
  */
-function linesToday(
+export function linesToday(
   lines: readonly DialogueLine[],
   day: number,
   done: ReadonlySet<string>,
 ): readonly DialogueLine[] {
   const fits = (l: DialogueLine): boolean =>
     (!l.days || onDay(l.days, day)) && (l.after?.every((id) => done.has(id)) ?? true);
-  const timely = lines.filter((l) => (l.days || l.after) && fits(l));
-  return timely.length > 0 ? timely : lines.filter((l) => !l.days && !l.after);
+  const timely = lines.filter((l) => (l.days ?? l.after) !== undefined && fits(l));
+  return timely.length > 0 ? timely : lines.filter((l) => (l.days ?? l.after) === undefined);
 }
 
 /** A work talk answer with Reputation at stake that did not pay off. */

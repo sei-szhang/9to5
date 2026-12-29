@@ -377,7 +377,10 @@ Three small options give players a reason to look around again (SCR-1061 to 1063
   furnishing with `days` is not solid, is no starting point and is used by no task.
 - **`days`** on a line of a line pool: said on these days only, and then before the pool's other
   lines. Use it for a greeting that hints at something the player can go and see. Speech bubbles
-  show 60 characters, the player's name included. Every pool keeps a line without `days`.
+  show 60 characters, the player's name included. Every pool keeps a line without `days` or `after`.
+- **`after`** (`["k-mugs"]`) on a line of a line pool: said only once all these tasks are finished,
+  and then, with the day's lines, before the pool's other lines. Use it so that people speak of what
+  the player has done (SCR-2510).
 - **`insight`** on a prompt: `{ id, pictureId, text, reward, penalty }`, a fourth answer for a player
   who has looked at that picture (it needs a `popup`). Until then the dialog says that a look around
   could give a better answer.
@@ -490,7 +493,7 @@ An NPC placement may add `"greets": true`. Once per game day that NPC says hello
 - The line is drawn from the dialogue bank line pools with `"use": "greeting"` for the person, or else for their personality (all such pools are merged). Each greeter needs at least one of them with lines.
 - Every greeting says the player's first name. A line that does not hold it (write `{first}` to place it) starts with it, as "Juno! Good shoes today."
 - A greeting is not a conversation: no EP, no NPC interaction entry, no social capital.
-- NPCs also greet each other (SCR-1111), with or without `greets`, from the same pools. Only lines without `days` are used (dated lines are hints for the player). `{first}`, `{last}` and `{player}` then name the NPC greeted, and a line without their first name starts with it.
+- NPCs also greet each other (SCR-1111), with or without `greets`, from the same pools. Only lines without `days` and `after` are used (those speak to the player). `{first}`, `{last}` and `{player}` then name the NPC greeted, and a line without their first name starts with it.
 
 ## Library elements
 

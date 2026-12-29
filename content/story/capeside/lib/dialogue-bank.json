@@ -734,7 +734,7 @@
     },
     {
      "id": "line-3",
-     "text": "Logs checked. Someone printed at 2 a.m.",
+     "text": "Logs checked. Now ask who was up.",
      "after": [
       "s-logs"
      ]

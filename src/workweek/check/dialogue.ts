@@ -1,4 +1,9 @@
-import { type DialogueBank, type SudokuPuzzle, type TaskDefinition, type WorldFiles } from "../types";
+import {
+  type DialogueBank,
+  type SudokuPuzzle,
+  type TaskDefinition,
+  type WorldFiles,
+} from "../types";
 import {
   drawLevels,
   isMinigameType,
@@ -125,7 +130,7 @@ function checkDialogue(f: WorldFiles, personalities: ReadonlySet<string>, out: O
       "line",
       out,
     );
-    if (p.lines.every((l) => l.days || l.after))
+    if (p.lines.every((l) => (l.days ?? l.after) !== undefined))
       out.push({ file, id: p.id, message: 'Keep one line without "days" or "after".' });
     checkAfter(f, p, out);
   }

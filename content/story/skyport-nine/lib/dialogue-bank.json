@@ -1227,7 +1227,7 @@
     },
     {
      "id": "line-3",
-     "text": "Tags read! One said “robbot”. Two b's.",
+     "text": "Tags read! Now we know what's whose.",
      "after": [
       "l-read-tags"
      ]
@@ -1734,7 +1734,7 @@
     },
     {
      "id": "line-3",
-     "text": "Names checked. One was plainly false.",
+     "text": "Names checked, one by one. In order.",
      "after": [
       "m-names"
      ]

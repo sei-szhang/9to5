@@ -642,7 +642,7 @@
     },
     {
      "id": "line-3",
-     "text": "Cross-checked. One claim down.",
+     "text": "Cross-checked. Now the next claim.",
      "after": [
       "b-cross"
      ]
@@ -1004,7 +1004,7 @@
     },
     {
      "id": "line-4",
-     "text": "Old Pim remembers T.S., you say? Well!",
+     "text": "You asked my regulars. Tongues are wagging!",
      "after": [
       "a-regulars"
      ]
@@ -1124,7 +1124,7 @@
     },
     {
      "id": "line-3",
-     "text": "You asked again. I remembered a hat.",
+     "text": "You asked again. It's all coming back.",
      "after": [
       "b-lil"
      ]

@@ -7,6 +7,100 @@
   {
    "id": "ida-talk-1",
    "personId": "ida",
+   "question": "Vance wants to call the Tidewire cranks on page one.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Answer the claims, skip the names.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Run it. Hit back hard.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Check whether they're right about anything.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "ida-follow-up",
+   "scenarios": [
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "ida-talk-1",
+   "personId": "ida",
+   "question": "Do we run the story of our own sale on page one?",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Run the facts, hold the opinion.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Run it, names and all.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask Harlan what he's agreed to.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "ida-follow-up",
+   "scenarios": [
+    "final-edition"
+   ]
+  },
+  {
+   "id": "ida-talk-1",
+   "personId": "ida",
    "question": "Vance wants the lead above the fold today, proven or not.",
    "choices": [
     {
@@ -46,7 +140,10 @@
      }
     }
    ],
-   "followUpPoolId": "ida-follow-up"
+   "followUpPoolId": "ida-follow-up",
+   "scenarios": [
+    "stop-the-press"
+   ]
   },
   {
    "id": "ida-talk-2",
@@ -139,6 +236,53 @@
   {
    "id": "ida-talk-4",
    "personId": "ida",
+   "question": "Should the Centennial lead on a benefactor we can't prove?",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Run the rumor, labeled as one.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Run him big. A hundred years!”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask what we can prove by Friday.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "ida-follow-up",
+   "scenarios": [
+    "stop-the-press"
+   ]
+  },
+  {
+   "id": "ida-talk-4",
+   "personId": "ida",
    "question": "Should the Centennial open with a mystery?",
    "choices": [
     {
@@ -178,7 +322,11 @@
      }
     }
    ],
-   "followUpPoolId": "ida-follow-up"
+   "followUpPoolId": "ida-follow-up",
+   "scenarios": [
+    "extra-extra",
+    "final-edition"
+   ]
   },
   {
    "id": "ida-talk-5",
@@ -227,6 +375,53 @@
   {
    "id": "osei-talk-1",
    "personId": "osei",
+   "question": "Ida wants the 1920s file on T.S. There's none. Make one?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Write what everyone says.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“File the clippings, marked unproven.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Search the ledgers before naming it.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "osei-follow-up",
+   "scenarios": [
+    "stop-the-press"
+   ]
+  },
+  {
+   "id": "osei-talk-1",
+   "personId": "osei",
    "question": "The 1926 box is misfiled.",
    "choices": [
     {
@@ -266,7 +461,58 @@
      }
     }
    ],
-   "followUpPoolId": "osei-follow-up"
+   "followUpPoolId": "osei-follow-up",
+   "scenarios": [
+    "extra-extra",
+    "final-edition"
+   ]
+  },
+  {
+   "id": "osei-talk-2",
+   "personId": "osei",
+   "question": "The blogger asks to see the deed. Lend it?",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask what they'd accept as proof.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Never. Turn them away.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Show a copy, at this desk.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "osei-follow-up",
+   "scenarios": [
+    "extra-extra"
+   ]
   },
   {
    "id": "osei-talk-2",
@@ -310,7 +556,11 @@
      }
     }
    ],
-   "followUpPoolId": "osei-follow-up"
+   "followUpPoolId": "osei-follow-up",
+   "scenarios": [
+    "stop-the-press",
+    "final-edition"
+   ]
   },
   {
    "id": "osei-talk-3",
@@ -359,6 +609,53 @@
   {
    "id": "osei-talk-4",
    "personId": "osei",
+   "question": "The buyer takes the archive, or pays less without it.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Sell it. Money saves jobs.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Sell copies, keep the originals.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Find what the founder's words allow.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "osei-follow-up",
+   "scenarios": [
+    "final-edition"
+   ]
+  },
+  {
+   "id": "osei-talk-4",
+   "personId": "osei",
    "question": "Shall we throw out the duplicates?",
    "choices": [
     {
@@ -398,7 +695,11 @@
      }
     }
    ],
-   "followUpPoolId": "osei-follow-up"
+   "followUpPoolId": "osei-follow-up",
+   "scenarios": [
+    "stop-the-press",
+    "extra-extra"
+   ]
   },
   {
    "id": "osei-talk-5",
@@ -447,6 +748,53 @@
   {
    "id": "vance-talk-1",
    "personId": "vance",
+   "question": "A sponsor will pay double if T.S. is on page one.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask Ida what's proven first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Sold. Lead with him.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Sell them the back page instead.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "vance-follow-up",
+   "scenarios": [
+    "stop-the-press"
+   ]
+  },
+  {
+   "id": "vance-talk-1",
+   "personId": "vance",
    "question": "A client wants their ad on the lead story page.",
    "choices": [
     {
@@ -486,7 +834,11 @@
      }
     }
    ],
-   "followUpPoolId": "vance-follow-up"
+   "followUpPoolId": "vance-follow-up",
+   "scenarios": [
+    "extra-extra",
+    "final-edition"
+   ]
   },
   {
    "id": "vance-talk-2",
@@ -535,6 +887,53 @@
   {
    "id": "vance-talk-3",
    "personId": "vance",
+   "question": "The buyer offers ad staff a bonus to back the sale.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Decline until the vote's over.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask the desks what they'd lose.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Take it. A bird in the hand.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "vance-follow-up",
+   "scenarios": [
+    "final-edition"
+   ]
+  },
+  {
+   "id": "vance-talk-3",
+   "personId": "vance",
    "question": "The Centennial needs sponsors.",
    "choices": [
     {
@@ -574,7 +973,11 @@
      }
     }
    ],
-   "followUpPoolId": "vance-follow-up"
+   "followUpPoolId": "vance-follow-up",
+   "scenarios": [
+    "stop-the-press",
+    "extra-extra"
+   ]
   },
   {
    "id": "vance-talk-4",
@@ -623,6 +1026,53 @@
   {
    "id": "vance-talk-5",
    "personId": "vance",
+   "question": "A client wants an ad that answers the blog for us.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Run it as our reply.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Run it, clearly marked as an ad.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Say the paper answers for itself.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "vance-follow-up",
+   "scenarios": [
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "vance-talk-5",
+   "personId": "vance",
    "question": "Someone wants an ad that looks like a story.",
    "choices": [
     {
@@ -662,7 +1112,58 @@
      }
     }
    ],
-   "followUpPoolId": "vance-follow-up"
+   "followUpPoolId": "vance-follow-up",
+   "scenarios": [
+    "stop-the-press",
+    "final-edition"
+   ]
+  },
+  {
+   "id": "mina-talk-1",
+   "personId": "mina",
+   "question": "Lil's story of the rescue is perfect. Too perfect.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Print it with her name on it.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Print it as she tells it.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Find one paper record first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "mina-follow-up",
+   "scenarios": [
+    "stop-the-press"
+   ]
   },
   {
    "id": "mina-talk-1",
@@ -706,7 +1207,58 @@
      }
     }
    ],
-   "followUpPoolId": "mina-follow-up"
+   "followUpPoolId": "mina-follow-up",
+   "scenarios": [
+    "extra-extra",
+    "final-edition"
+   ]
+  },
+  {
+   "id": "mina-talk-2",
+   "personId": "mina",
+   "question": "Our leaflet says they'll burn the archive. Will they?",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Get it in writing either way.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Say the letter doesn't protect it.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Print it. It moves people.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "mina-follow-up",
+   "scenarios": [
+    "final-edition"
+   ]
   },
   {
    "id": "mina-talk-2",
@@ -750,7 +1302,11 @@
      }
     }
    ],
-   "followUpPoolId": "mina-follow-up"
+   "followUpPoolId": "mina-follow-up",
+   "scenarios": [
+    "stop-the-press",
+    "extra-extra"
+   ]
   },
   {
    "id": "mina-talk-3",
@@ -843,6 +1399,53 @@
   {
    "id": "mina-talk-5",
    "personId": "mina",
+   "question": "The blog is right about one of our captions.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Correct it in the reply.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Check every caption before replying.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Say nothing. Fix it quietly.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "mina-follow-up",
+   "scenarios": [
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "mina-talk-5",
+   "personId": "mina",
    "question": "We printed a wrong name yesterday.",
    "choices": [
     {
@@ -882,7 +1485,11 @@
      }
     }
    ],
-   "followUpPoolId": "mina-follow-up"
+   "followUpPoolId": "mina-follow-up",
+   "scenarios": [
+    "stop-the-press",
+    "final-edition"
+   ]
   },
   {
    "id": "joe-talk-1",
@@ -931,6 +1538,53 @@
   {
    "id": "joe-talk-2",
    "personId": "joe",
+   "question": "Front page might change after the plates are cut.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask Ida when she'll truly know.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Cut them anyway.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Hold one plate back till nine.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "joe-follow-up",
+   "scenarios": [
+    "stop-the-press"
+   ]
+  },
+  {
+   "id": "joe-talk-2",
+   "personId": "joe",
    "question": "The editor wants a change after plates are cut.",
    "choices": [
     {
@@ -970,7 +1624,58 @@
      }
     }
    ],
-   "followUpPoolId": "joe-follow-up"
+   "followUpPoolId": "joe-follow-up",
+   "scenarios": [
+    "extra-extra",
+    "final-edition"
+   ]
+  },
+  {
+   "id": "joe-talk-3",
+   "personId": "joe",
+   "question": "The buyer wants the press run stopped during the visit.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Check what the rulebook allows.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Run it loud in their faces.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Run a short one and show them.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "joe-follow-up",
+   "scenarios": [
+    "final-edition"
+   ]
   },
   {
    "id": "joe-talk-3",
@@ -1014,7 +1719,11 @@
      }
     }
    ],
-   "followUpPoolId": "joe-follow-up"
+   "followUpPoolId": "joe-follow-up",
+   "scenarios": [
+    "stop-the-press",
+    "extra-extra"
+   ]
   },
   {
    "id": "joe-talk-4",
@@ -1063,6 +1772,53 @@
   {
    "id": "joe-talk-5",
    "personId": "joe",
+   "question": "The Tidewire wants us short of time. Reply or wait?",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask what Mina still needs.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Leave a space and fill it at nine.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Run today, sourced or not.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "joe-follow-up",
+   "scenarios": [
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "joe-talk-5",
+   "personId": "joe",
    "question": "We are short of red ink.",
    "choices": [
     {
@@ -1102,7 +1858,11 @@
      }
     }
    ],
-   "followUpPoolId": "joe-follow-up"
+   "followUpPoolId": "joe-follow-up",
+   "scenarios": [
+    "stop-the-press",
+    "final-edition"
+   ]
   },
   {
    "id": "lil-talk-1",
@@ -1151,6 +1911,53 @@
   {
    "id": "lil-talk-2",
    "personId": "lil",
+   "question": "Folk want to chip in to save the paper. Small coins.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Take every coin now.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Take names, not money, yet.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask Harlan what's needed first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "lil-follow-up",
+   "scenarios": [
+    "final-edition"
+   ]
+  },
+  {
+   "id": "lil-talk-2",
+   "personId": "lil",
    "question": "The stand is cold and the lamp is out.",
    "choices": [
     {
@@ -1190,7 +1997,105 @@
      }
     }
    ],
-   "followUpPoolId": "lil-follow-up"
+   "followUpPoolId": "lil-follow-up",
+   "scenarios": [
+    "stop-the-press",
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "lil-talk-3",
+   "personId": "lil",
+   "question": "Folk at the stand say the benefactor's made up.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Say read Friday's and judge.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask who they heard it from.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Tell them they're wrong.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "lil-follow-up",
+   "scenarios": [
+    "stop-the-press"
+   ]
+  },
+  {
+   "id": "lil-talk-3",
+   "personId": "lil",
+   "question": "The blog's handle sounds like one of my regulars.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Watch the stand for a day.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask them what upset them.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Name them to Ida now.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "lil-follow-up",
+   "scenarios": [
+    "extra-extra"
+   ]
   },
   {
    "id": "lil-talk-3",
@@ -1234,7 +2139,10 @@
      }
     }
    ],
-   "followUpPoolId": "lil-follow-up"
+   "followUpPoolId": "lil-follow-up",
+   "scenarios": [
+    "final-edition"
+   ]
   },
   {
    "id": "lil-talk-4",
@@ -1327,6 +2235,53 @@
   {
    "id": "harlan-talk-1",
    "personId": "harlan",
+   "question": "The bank wants a retraction by noon to stay calm.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Refuse and hang up.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Offer them the proof as it stands.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask what would truly calm them.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "harlan-follow-up",
+   "scenarios": [
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "harlan-talk-1",
+   "personId": "harlan",
    "question": "The bank wants to see the books early.",
    "choices": [
     {
@@ -1366,7 +2321,58 @@
      }
     }
    ],
-   "followUpPoolId": "harlan-follow-up"
+   "followUpPoolId": "harlan-follow-up",
+   "scenarios": [
+    "stop-the-press",
+    "final-edition"
+   ]
+  },
+  {
+   "id": "harlan-talk-2",
+   "personId": "harlan",
+   "question": "A family offers to pay if we call their man T.S.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Say money waits until we know.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Take it. A century costs money.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Thank them and ask for proof.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "harlan-follow-up",
+   "scenarios": [
+    "stop-the-press"
+   ]
   },
   {
    "id": "harlan-talk-2",
@@ -1410,7 +2416,11 @@
      }
     }
    ],
-   "followUpPoolId": "harlan-follow-up"
+   "followUpPoolId": "harlan-follow-up",
+   "scenarios": [
+    "extra-extra",
+    "final-edition"
+   ]
   },
   {
    "id": "harlan-talk-3",
@@ -1459,6 +2469,53 @@
   {
    "id": "harlan-talk-4",
    "personId": "harlan",
+   "question": "The buyer wants my yes before the staff vote.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Sign early and be done.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Ask them for one week.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Put every term to the staff first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "harlan-follow-up",
+   "scenarios": [
+    "final-edition"
+   ]
+  },
+  {
+   "id": "harlan-talk-4",
+   "personId": "harlan",
    "question": "An old friend wants a debt forgotten.",
    "choices": [
     {
@@ -1498,7 +2555,11 @@
      }
     }
    ],
-   "followUpPoolId": "harlan-follow-up"
+   "followUpPoolId": "harlan-follow-up",
+   "scenarios": [
+    "stop-the-press",
+    "extra-extra"
+   ]
   },
   {
    "id": "harlan-talk-5",
@@ -1547,11 +2608,11 @@
   {
    "id": "widow-talk-1",
    "personId": "widow",
-   "question": "Would you print my name?",
+   "question": "If the benefactor was family of mine, would you print it?",
    "choices": [
     {
      "id": "careful",
-     "text": "“Only if you say yes, and when.”",
+     "text": "“What would you want said?”",
      "reward": {
       "reputation": 3,
       "percent": 90
@@ -1563,7 +2624,7 @@
     },
     {
      "id": "middle",
-     "text": "“Only your first name.”",
+     "text": "“Only as much as you allow.”",
      "reward": {
       "reputation": 4,
       "percent": 65
@@ -1575,7 +2636,7 @@
     },
     {
      "id": "bold",
-     "text": "“Yes, it makes the story.”",
+     "text": "“Yes, on the front page.”",
      "reward": {
       "reputation": 6,
       "percent": 40
@@ -1586,7 +2647,104 @@
      }
     }
    ],
-   "followUpPoolId": "widow-follow-up"
+   "followUpPoolId": "widow-follow-up",
+   "scenarios": [
+    "stop-the-press"
+   ]
+  },
+  {
+   "id": "widow-talk-1",
+   "personId": "widow",
+   "question": "The blog calls my grandmother a liar. Print her name?",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Tell me what you want protected.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Ask me again with the deed in hand.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Yes, and dare them.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "widow-follow-up",
+   "scenarios": [
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "widow-talk-1",
+   "personId": "widow",
+   "question": "Should my name head the petition against the sale?",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“What do you want it to cost you?”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Among the others, if you like.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Yes, at the very top.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "widow-follow-up",
+   "scenarios": [
+    "final-edition"
+   ]
   },
   {
    "id": "widow-talk-2",
@@ -2504,6 +3662,62 @@
   {
    "id": "ida-social-4",
    "personId": "ida",
+   "question": "“Someone says T.S. saved this paper. What do you do?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Print it with “it is said”.",
+     "reply": "Said by whom?",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "It's a lovely story. Run it.",
+     "reply": "So was the slip on my wall.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Find who said it first, and when.",
+     "reply": "Good. Start with Osei.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "stop-the-press"
+   ]
+  },
+  {
+   "id": "ida-social-4",
+   "personId": "ida",
+   "question": "“The blog says our photo is doctored. Your move?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Ignore a blog.",
+     "reply": "Three hundred readers didn't.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Deny it today.",
+     "reply": "And eat it Friday?",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Get the original and look.",
+     "reply": "Obvious. Nobody else said it.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "ida-social-4",
+   "personId": "ida",
    "question": "“What do you do with a rumor?”",
    "answers": [
     {
@@ -2524,6 +3738,37 @@
      "reply": "Good question to ask.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "final-edition"
+   ]
+  },
+  {
+   "id": "ida-social-5",
+   "personId": "ida",
+   "question": "“Why stay late for a paper that may be sold?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Habit.",
+     "reply": "A respectable reason.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "For the severance.",
+     "reply": "Honest. Go home.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "It's ours until the pen touches.",
+     "reply": "Good. Pass the cold coffee.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "final-edition"
    ]
   },
   {
@@ -2549,6 +3794,10 @@
      "reply": "Someone does.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "stop-the-press",
+    "extra-extra"
    ]
   },
   {
@@ -2579,6 +3828,34 @@
   {
    "id": "osei-social-2",
    "personId": "osei",
+   "question": "“The photo's “doctored”. What do you check?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "The frame.",
+     "reply": "The frame is from 1981.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "The negative, then the back of the print.",
+     "reply": "Yes. Backs talk.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "The faces.",
+     "reply": "Faces are what get doctored.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "osei-social-2",
+   "personId": "osei",
    "question": "“What do you check first in a photograph?”",
    "answers": [
     {
@@ -2599,6 +3876,38 @@
      "reply": "Faces lie kindly.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "stop-the-press",
+    "final-edition"
+   ]
+  },
+  {
+   "id": "osei-social-3",
+   "personId": "osei",
+   "question": "“Lil's mother remembered the benefactor. A source?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "No, memory is useless.",
+     "reply": "Then Joe is useless. Don't tell him.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "A lead. We check it against paper.",
+     "reply": "Exactly so. A good lead.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Yes, she sold this paper.",
+     "reply": "Selling is not witnessing.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "stop-the-press"
    ]
   },
   {
@@ -2624,6 +3933,10 @@
      "reply": "Sometimes is honest.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "extra-extra",
+    "final-edition"
    ]
   },
   {
@@ -2654,6 +3967,34 @@
   {
    "id": "osei-social-5",
    "personId": "osei",
+   "question": "“If only one box is saved from the sale, which?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "The first year. It has the promise.",
+     "reply": "The promise. Yes.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Whatever sells.",
+     "reply": "Then take the adverts.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Let them choose.",
+     "reply": "They'd choose shelf space.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "final-edition"
+   ]
+  },
+  {
+   "id": "osei-social-5",
+   "personId": "osei",
    "question": "“What would you save in a fire?”",
    "answers": [
     {
@@ -2674,6 +4015,38 @@
      "reply": "Practical, and unhelpful.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "stop-the-press",
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "vance-social-1",
+   "personId": "vance",
+   "question": "“What sells the hundredth edition?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "A true story, told well.",
+     "reply": "True! Can I sponsor true?",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "A scandal about T.S.",
+     "reply": "Sells once. Then Harlan buries me.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "A big anniversary wrapper.",
+     "reply": "Wrappers! Gold ones.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "stop-the-press"
    ]
   },
   {
@@ -2699,6 +4072,38 @@
      "reply": "Sure, sure.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "extra-extra",
+    "final-edition"
+   ]
+  },
+  {
+   "id": "vance-social-2",
+   "personId": "vance",
+   "question": "“What's the best part of this job, if it's sold?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "The bonus.",
+     "reply": "It's a nice bonus. Hm.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "It was fun while it lasted.",
+     "reply": "Was? Was!",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "The people you sell to by name.",
+     "reply": "Don't. I'll cry on the rate card.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "final-edition"
    ]
   },
   {
@@ -2724,6 +4129,10 @@
      "reply": "Ha! You get it.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "stop-the-press",
+    "extra-extra"
    ]
   },
   {
@@ -2754,6 +4163,34 @@
   {
    "id": "vance-social-4",
    "personId": "vance",
+   "question": "“Should lost ads decide whether we retract?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Weigh both.",
+     "reply": "I brought scales!",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "The proof decides. Ads can wait.",
+     "reply": "Ouch. Right. Ouch.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Yes, keep the money.",
+     "reply": "Even I wouldn't say that aloud.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "vance-social-4",
+   "personId": "vance",
    "question": "“Should ads shape the news?”",
    "answers": [
     {
@@ -2774,6 +4211,10 @@
      "reply": "Even I would not.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "stop-the-press",
+    "final-edition"
    ]
   },
   {
@@ -2804,6 +4245,34 @@
   {
    "id": "mina-social-1",
    "personId": "mina",
+   "question": "“The draft needs a second source on T.S. Why?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "The lawyer likes it.",
+     "reply": "A reason. Not the reason.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "It doesn't. It's old news.",
+     "reply": "Old and unchecked.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "One voice can be wrong alone.",
+     "reply": "Yes. Two rarely err alike.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "stop-the-press"
+   ]
+  },
+  {
+   "id": "mina-social-1",
+   "personId": "mina",
    "question": "“What is a second source for?”",
    "answers": [
     {
@@ -2824,6 +4293,38 @@
      "reply": "Precisely.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "extra-extra",
+    "final-edition"
+   ]
+  },
+  {
+   "id": "mina-social-2",
+   "personId": "mina",
+   "question": "“The blogger and I disagree. How should we?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Claim by claim, with the page shown.",
+     "reply": "That's the only way that ends.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Politely.",
+     "reply": "Politely and wrong is still wrong.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Loudly.",
+     "reply": "Volume is not a source.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "extra-extra"
    ]
   },
   {
@@ -2849,6 +4350,38 @@
      "reply": "Not at my desk.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "stop-the-press",
+    "final-edition"
+   ]
+  },
+  {
+   "id": "mina-social-3",
+   "personId": "mina",
+   "question": "“I have a bad feeling about this buyer. Use it?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "As a reason to read clause by clause.",
+     "reply": "Then it's earning its keep.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Put it in the leaflet.",
+     "reply": "Feelings don't have page numbers.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Ignore it.",
+     "reply": "It's been right before.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "final-edition"
    ]
   },
   {
@@ -2874,6 +4407,10 @@
      "reply": "Then I will check you.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "stop-the-press",
+    "extra-extra"
    ]
   },
   {
@@ -2929,6 +4466,34 @@
   {
    "id": "joe-social-1",
    "personId": "joe",
+   "question": "“What matters on the hundredth night run?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "On time.",
+     "reply": "Half.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "It's on time and it's right.",
+     "reply": "Both. Good.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "The party after.",
+     "reply": "After. Not during.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "stop-the-press"
+   ]
+  },
+  {
+   "id": "joe-social-1",
+   "personId": "joe",
    "question": "“What matters on the night run?”",
    "answers": [
     {
@@ -2949,6 +4514,10 @@
      "reply": "Not while it runs.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "extra-extra",
+    "final-edition"
    ]
   },
   {
@@ -2979,6 +4548,34 @@
   {
    "id": "joe-social-3",
    "personId": "joe",
+   "question": "“Rule says two sources. Editor's tired. Keep it?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Keep it. Tired is when it counts.",
+     "reply": "Aye.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Rules can wait.",
+     "reply": "Not under my roof.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Bend it once.",
+     "reply": "Once is how presses jam.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "joe-social-3",
+   "personId": "joe",
    "question": "“How do you keep a rule?”",
    "answers": [
     {
@@ -2999,6 +4596,10 @@
      "reply": "Mostly bites.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "stop-the-press",
+    "final-edition"
    ]
   },
   {
@@ -3029,6 +4630,34 @@
   {
    "id": "joe-social-5",
    "personId": "joe",
+   "question": "“If the paper's sold, would you retire?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Take the money and rest.",
+     "reply": "Rest. What's that.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Depends on the pay.",
+     "reply": "Hm. Young people.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Not till I see she's looked after.",
+     "reply": "Aye. Same.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "final-edition"
+   ]
+  },
+  {
+   "id": "joe-social-5",
+   "personId": "joe",
    "question": "“Would you retire?”",
    "answers": [
     {
@@ -3049,6 +4678,10 @@
      "reply": "That is the plan.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "stop-the-press",
+    "extra-extra"
    ]
   },
   {
@@ -3079,6 +4712,62 @@
   {
    "id": "lil-social-2",
    "personId": "lil",
+   "question": "“I heard something about T.S. at the stand. Well?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Gossip's not news.",
+     "reply": "Some of it is, love.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Who told you, and how would they know?",
+     "reply": "Her gran was the cook! Oh.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Tell me everything.",
+     "reply": "Where do I start...",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "stop-the-press"
+   ]
+  },
+  {
+   "id": "lil-social-2",
+   "personId": "lil",
+   "question": "“I've heard who writes the Tidewire. Want it?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "No gossip, Lil.",
+     "reply": "Please yourself. It's good.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Only if it helps check the claims.",
+     "reply": "It might. They had an uncle...",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Yes, all of it!",
+     "reply": "Oh, lovely. Sit.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "lil-social-2",
+   "personId": "lil",
    "question": "“What do you do with gossip?”",
    "answers": [
     {
@@ -3099,6 +4788,9 @@
      "reply": "Good start.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "final-edition"
    ]
   },
   {
@@ -3129,6 +4821,34 @@
   {
    "id": "lil-social-4",
    "personId": "lil",
+   "question": "“If someone new owns it, what would you change?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Ask the regulars before changing a thing.",
+     "reply": "Ask at my stand. I'll pour.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "The masthead.",
+     "reply": "A hundred years and you'd fiddle?",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Everything.",
+     "reply": "Then I'll sell comics.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "final-edition"
+   ]
+  },
+  {
+   "id": "lil-social-4",
+   "personId": "lil",
    "question": "“What would you change here?”",
    "answers": [
     {
@@ -3149,6 +4869,10 @@
      "reply": "Over my kettle.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "stop-the-press",
+    "extra-extra"
    ]
   },
   {
@@ -3204,6 +4928,34 @@
   {
    "id": "harlan-social-2",
    "personId": "harlan",
+   "question": "“We promised readers a true centennial. Now?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Keep it, even if it means correcting it.",
+     "reply": "That is keeping it.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Let it fade.",
+     "reply": "Promises don't.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Stand by every word.",
+     "reply": "Every word? Brave.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "harlan-social-2",
+   "personId": "harlan",
    "question": "“How do you keep a promise?”",
    "answers": [
     {
@@ -3224,6 +4976,38 @@
      "reply": "Memory fades.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "stop-the-press",
+    "final-edition"
+   ]
+  },
+  {
+   "id": "harlan-social-3",
+   "personId": "harlan",
+   "question": "“Who should own the Gazette after Friday?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "You, forever.",
+     "reply": "Forever is overdrawn.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Whoever will keep its promises.",
+     "reply": "Then write them down for me.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Whoever pays best.",
+     "reply": "That's the offer on my desk.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "final-edition"
    ]
   },
   {
@@ -3249,6 +5033,38 @@
      "reply": "They usually do.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "stop-the-press",
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "harlan-social-4",
+   "personId": "harlan",
+   "question": "“What do we owe whoever saved this paper?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Nothing now.",
+     "reply": "Debts don't lapse here.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "A nice paragraph.",
+     "reply": "Cheap, for a hundred years.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Their real name, if we can prove it.",
+     "reply": "A fair deal. Yes.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "stop-the-press"
    ]
   },
   {
@@ -3274,6 +5090,10 @@
      "reply": "Both, yes.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "extra-extra",
+    "final-edition"
    ]
   },
   {
@@ -3304,6 +5124,34 @@
   {
    "id": "widow-social-1",
    "personId": "widow",
+   "question": "“Why should I open my drawer for you a second time?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "You did it once.",
+     "reply": "Once was the mistake.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Because I'll show you what I print first.",
+     "reply": "Hm. That's new.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "To clear your name.",
+     "reply": "My name is fine.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "widow-social-1",
+   "personId": "widow",
    "question": "“Why should I trust you?”",
    "answers": [
     {
@@ -3324,6 +5172,38 @@
      "reply": "Careful is a start.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "stop-the-press",
+    "final-edition"
+   ]
+  },
+  {
+   "id": "widow-social-2",
+   "personId": "widow",
+   "question": "“My family kept this quiet. Should it stay so?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "It's yours. I'd like to understand why.",
+     "reply": "You listen. Sit.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Secrets always come out.",
+     "reply": "This one took its time.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "The town deserves it.",
+     "reply": "The town never asked.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "stop-the-press"
    ]
   },
   {
@@ -3349,6 +5229,38 @@
      "reply": "Young.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "extra-extra",
+    "final-edition"
+   ]
+  },
+  {
+   "id": "widow-social-3",
+   "personId": "widow",
+   "question": "“What makes a good ending for an old paper?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "A fair price.",
+     "reply": "Prices. Harlan talks like that.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "A grand last edition.",
+     "reply": "Grand and gone.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "One where it doesn't end.",
+     "reply": "Sit. Let's see about that.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "final-edition"
    ]
   },
   {
@@ -3374,6 +5286,10 @@
      "reply": "Oh, I like you.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "stop-the-press",
+    "extra-extra"
    ]
   },
   {

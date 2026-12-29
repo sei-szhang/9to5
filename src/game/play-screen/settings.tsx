@@ -275,7 +275,7 @@ export const CONTROLS: Readonly<Record<ControlsKind, Controls>> = {
     ["Tap", "Walk or use"],
     ["Drag", "Turn view"],
     ["Pinch", "Zoom"],
-    ["Joystick", "Move (first person)"],
+    ["Left thumb", "Move (first person)"],
     ["Menu button", "{map}, {tasks}, {calendar}, and more"],
   ],
 };

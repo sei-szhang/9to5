@@ -2031,7 +2031,7 @@
     {
       "id": "bea-burnt",
       "personId": "bea",
-      "question": "“Be honest. I burned the edges today. Can you taste it?”",
+      "question": "“Be honest. I burned the penguin cake edges. Can you taste it?”",
       "answers": [
         {
           "id": "a",
@@ -2281,7 +2281,7 @@
     {
       "id": "hana-guess",
       "personId": "hana",
-      "question": "“Before I test the new wing: will it hold? Quick, what do you say?”",
+      "question": "“Before I test Wobbert’s new wing: will it hold? Quick, what do you say?”",
       "answers": [
         {
           "id": "a",
@@ -2484,7 +2484,7 @@
     {
       "id": "marcus-elevator",
       "personId": "marcus",
-      "question": "“You are in the elevator with the biggest buyer in town. Three floors. What do you say?”",
+      "question": "“The biggest toy buyer in town is in our elevator. Three floors. You say?”",
       "answers": [
         {
           "id": "a",
@@ -2509,7 +2509,7 @@
     {
       "id": "marcus-discount",
       "personId": "marcus",
-      "question": "“They want ten percent off or they walk. What do I do?”",
+      "question": "“A shop wants ten percent off Wobbert or they walk. What do I do?”",
       "answers": [
         {
           "id": "a",
@@ -2534,7 +2534,7 @@
     {
       "id": "sol-wrong-crate",
       "personId": "sol",
-      "question": "“Van is running, I have the wrong crate and thirty seconds. Your call.”",
+      "question": "“Van is running, I have the wrong crate of penguins, thirty seconds. Your call.”",
       "answers": [
         {
           "id": "a",
@@ -2584,7 +2584,7 @@
     {
       "id": "sol-coffee-stop",
       "personId": "sol",
-      "question": "“Half the morning gone, no coffee yet. Stop for five, or finish first?”",
+      "question": "“Half the morning gone, Wobbert boxes waiting, no coffee. Stop or finish?”",
       "answers": [
         {
           "id": "a",
@@ -2609,7 +2609,7 @@
     {
       "id": "gus-spare-key",
       "personId": "gus",
-      "question": "“You found the key to the stockroom on the stairs. What did you do with it?”",
+      "question": "“You found Otto’s stockroom key on the stairs. What did you do with it?”",
       "answers": [
         {
           "id": "a",
@@ -2659,7 +2659,7 @@
     {
       "id": "gus-odd-parcel",
       "personId": "gus",
-      "question": "“A parcel with no name on it. It rattles. What is the proper thing to do?”",
+      "question": "“A parcel for Topple with no name. It rattles like a wind-up. What is proper?”",
       "answers": [
         {
           "id": "a",
@@ -2684,7 +2684,7 @@
     {
       "id": "dot-blurry",
       "personId": "dot",
-      "question": "“This photo is blurry, but it is the only one from that day. File it or bin it?”",
+      "question": "“This photo of the first penguin line is blurry, and the only one. File it?”",
       "answers": [
         {
           "id": "a",
@@ -2709,7 +2709,7 @@
     {
       "id": "dot-borrow",
       "personId": "dot",
-      "question": "“Somebody took my good scissors without signing the sheet. What would you do?”",
+      "question": "“Somebody took my good scissors off the archive table, unsigned. You?”",
       "answers": [
         {
           "id": "a",
@@ -2734,7 +2734,7 @@
     {
       "id": "dot-smile",
       "personId": "dot",
-      "question": "“For the staff photo: everyone looks at me, or everyone does what they like?”",
+      "question": "“Staff photo under the big penguin: all look at me, or do as you like?”",
       "answers": [
         {
           "id": "a",

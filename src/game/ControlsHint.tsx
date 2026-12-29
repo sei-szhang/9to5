@@ -35,6 +35,7 @@ const STEPS: Readonly<Record<ControlsKind, readonly (readonly [Icon, string, str
     ["tap", "Use", "Tap a person or a thing"],
     ["drag", "Turn the camera", "Drag with one finger"],
     ["pinch", "Zoom", "Pinch with two fingers"],
+    ["drag", "First person", "Left half moves, right half looks"],
   ],
 };
 

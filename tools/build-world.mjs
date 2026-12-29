@@ -7,7 +7,13 @@ import { buildWorld } from "./worlds/kit.mjs";
 const name = process.argv[2];
 if (!name) throw new Error("usage: node tools/build-world.mjs <world name>");
 const { world } = await import(`./worlds/${name}/world.mjs`);
-const made = buildWorld(name, world);
+const lines = await import(`./worlds/${name}/lines.mjs`).then(
+  (m) => m.LINES,
+  (e) => {
+    if (e.code !== "ERR_MODULE_NOT_FOUND") throw e;
+  },
+);
+const made = buildWorld(name, { ...world, lines });
 execFileSync("npx", ["prettier", "--write", "--log-level=warn", `content/story/${name}`], {
   stdio: "inherit",
 });

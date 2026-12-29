@@ -7,6 +7,53 @@
   {
    "id": "ora-talk-1",
    "personId": "ora",
+   "question": "Fireworks in an hour. Two flights want one pad.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask both pilots what they've got.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Full one lands, other circles.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Land both, tight.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "ora-follow-up",
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "ora-talk-1",
+   "personId": "ora",
    "question": "Two flights want one pad at noon. Who waits?",
    "choices": [
     {
@@ -46,7 +93,105 @@
      }
     }
    ],
-   "followUpPoolId": "ora-follow-up"
+   "followUpPoolId": "ora-follow-up",
+   "scenarios": [
+    "lost-luggage",
+    "mayors-flight"
+   ]
+  },
+  {
+   "id": "ora-talk-2",
+   "personId": "ora",
+   "question": "The announcer may have sent those bags astray.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Switch it off for the week.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Correct it aloud and log each call.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Check the logs before blaming it.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "ora-follow-up",
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "ora-talk-2",
+   "personId": "ora",
+   "question": "Reporters ask the tower which pad is closed Friday.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Say none, flatly.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Say we don't discuss schedules.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask who told them any was closed.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "ora-follow-up",
+   "scenarios": [
+    "mayors-flight"
+   ]
   },
   {
    "id": "ora-talk-2",
@@ -90,7 +235,10 @@
      }
     }
    ],
-   "followUpPoolId": "ora-follow-up"
+   "followUpPoolId": "ora-follow-up",
+   "scenarios": [
+    "festival-rush"
+   ]
   },
   {
    "id": "ora-talk-3",
@@ -227,6 +375,53 @@
   {
    "id": "zip-talk-1",
    "personId": "zip",
+   "question": "Board says hold, fireworks start soon. Festival crowd waiting.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Go. Sky's clear.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Hold two minutes and recheck.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask Ora what the board sees.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "zip-follow-up",
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "zip-talk-1",
+   "personId": "zip",
    "question": "Board says hold. Sky says go. You?",
    "choices": [
     {
@@ -266,7 +461,11 @@
      }
     }
    ],
-   "followUpPoolId": "zip-follow-up"
+   "followUpPoolId": "zip-follow-up",
+   "scenarios": [
+    "lost-luggage",
+    "mayors-flight"
+   ]
   },
   {
    "id": "zip-talk-2",
@@ -359,6 +558,53 @@
   {
    "id": "zip-talk-4",
    "personId": "zip",
+   "question": "Recital's soon. Cello plus a full load?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Strap it all, go.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Cello gets the seat, rest follows.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Weigh it and ask Gearhart.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "zip-follow-up",
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "zip-talk-4",
+   "personId": "zip",
    "question": "Two bags and a tuba. Take all three?",
    "choices": [
     {
@@ -398,7 +644,58 @@
      }
     }
    ],
-   "followUpPoolId": "zip-follow-up"
+   "followUpPoolId": "zip-follow-up",
+   "scenarios": [
+    "festival-rush",
+    "mayors-flight"
+   ]
+  },
+  {
+   "id": "zip-talk-5",
+   "personId": "zip",
+   "question": "I nearly told a reporter the gate. Want to hear?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Forget it. No harm.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Change my route just in case.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Tell Vesper and Ora now.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "zip-follow-up",
+   "scenarios": [
+    "mayors-flight"
+   ]
   },
   {
    "id": "zip-talk-5",
@@ -442,7 +739,58 @@
      }
     }
    ],
-   "followUpPoolId": "zip-follow-up"
+   "followUpPoolId": "zip-follow-up",
+   "scenarios": [
+    "festival-rush",
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "lumi-talk-1",
+   "personId": "lumi",
+   "question": "The lounge is double full and pads are delayed.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Lock the door till it thins.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Share cups and seat by gate.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask who's waiting longest, then plan.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "lumi-follow-up",
+   "scenarios": [
+    "festival-rush"
+   ]
   },
   {
    "id": "lumi-talk-1",
@@ -486,7 +834,58 @@
      }
     }
    ],
-   "followUpPoolId": "lumi-follow-up"
+   "followUpPoolId": "lumi-follow-up",
+   "scenarios": [
+    "lost-luggage",
+    "mayors-flight"
+   ]
+  },
+  {
+   "id": "lumi-talk-2",
+   "personId": "lumi",
+   "question": "The child waiting for the robot is crying again.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask what the robot likes to do.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Sit with them and draw robots.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Say it's definitely coming.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "lumi-follow-up",
+   "scenarios": [
+    "lost-luggage"
+   ]
   },
   {
    "id": "lumi-talk-2",
@@ -530,7 +929,11 @@
      }
     }
    ],
-   "followUpPoolId": "lumi-follow-up"
+   "followUpPoolId": "lumi-follow-up",
+   "scenarios": [
+    "festival-rush",
+    "mayors-flight"
+   ]
   },
   {
    "id": "lumi-talk-3",
@@ -579,6 +982,53 @@
   {
    "id": "lumi-talk-4",
    "personId": "lumi",
+   "question": "A reporter complains the lounge moved. Why?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Tell them it's a secret.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Blame the old kettle.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask what they liked about the old spot.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "lumi-follow-up",
+   "scenarios": [
+    "mayors-flight"
+   ]
+  },
+  {
+   "id": "lumi-talk-4",
+   "personId": "lumi",
    "question": "Someone complained the music is too blue.",
    "choices": [
     {
@@ -618,7 +1068,11 @@
      }
     }
    ],
-   "followUpPoolId": "lumi-follow-up"
+   "followUpPoolId": "lumi-follow-up",
+   "scenarios": [
+    "festival-rush",
+    "lost-luggage"
+   ]
   },
   {
    "id": "lumi-talk-5",
@@ -667,6 +1121,53 @@
   {
    "id": "gearhart-talk-1",
    "personId": "gearhart",
+   "question": "Pad four hums and fireworks night needs all four.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Run it. It'll hold.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Run light loads only.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Shut it and measure first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "gearhart-follow-up",
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "gearhart-talk-1",
+   "personId": "gearhart",
    "question": "Rotor two is humming. Ground it?",
    "choices": [
     {
@@ -706,7 +1207,58 @@
      }
     }
    ],
-   "followUpPoolId": "gearhart-follow-up"
+   "followUpPoolId": "gearhart-follow-up",
+   "scenarios": [
+    "lost-luggage",
+    "mayors-flight"
+   ]
+  },
+  {
+   "id": "gearhart-talk-2",
+   "personId": "gearhart",
+   "question": "Mayor's taxi needs a seal. Ordering it shows which.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Skip the seal.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Check the old seal first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Order two, for two taxis.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "gearhart-follow-up",
+   "scenarios": [
+    "mayors-flight"
+   ]
   },
   {
    "id": "gearhart-talk-2",
@@ -750,7 +1302,11 @@
      }
     }
    ],
-   "followUpPoolId": "gearhart-follow-up"
+   "followUpPoolId": "gearhart-follow-up",
+   "scenarios": [
+    "festival-rush",
+    "lost-luggage"
+   ]
   },
   {
    "id": "gearhart-talk-3",
@@ -799,6 +1355,53 @@
   {
    "id": "gearhart-talk-4",
    "personId": "gearhart",
+   "question": "Someone re-sorted the belt switches. Bags went wrong.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Set them by the drawing.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Note each position before touching.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Flip them all back.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "gearhart-follow-up",
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "gearhart-talk-4",
+   "personId": "gearhart",
    "question": "My tools are sorted by size. Somebody resorted them.",
    "choices": [
     {
@@ -838,7 +1441,11 @@
      }
     }
    ],
-   "followUpPoolId": "gearhart-follow-up"
+   "followUpPoolId": "gearhart-follow-up",
+   "scenarios": [
+    "festival-rush",
+    "mayors-flight"
+   ]
   },
   {
    "id": "gearhart-talk-5",
@@ -887,6 +1494,53 @@
   {
    "id": "sable-talk-1",
    "personId": "sable",
+   "question": "I can get a fifth landing slot for fireworks night.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask whose slot it was.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Ask the price first.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Take it, whatever it costs.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "sable-follow-up",
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "sable-talk-1",
+   "personId": "sable",
    "question": "I can get you a spare pad slot. For a price.",
    "choices": [
     {
@@ -926,7 +1580,58 @@
      }
     }
    ],
-   "followUpPoolId": "sable-follow-up"
+   "followUpPoolId": "sable-follow-up",
+   "scenarios": [
+    "lost-luggage",
+    "mayors-flight"
+   ]
+  },
+  {
+   "id": "sable-talk-2",
+   "personId": "sable",
+   "question": "I know a courier who'd take the dress. Unofficially.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“What's the price, exactly?”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Yes. Friday is Friday.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Is it insured, and recorded?”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "sable-follow-up",
+   "scenarios": [
+    "lost-luggage"
+   ]
   },
   {
    "id": "sable-talk-2",
@@ -970,7 +1675,58 @@
      }
     }
    ],
-   "followUpPoolId": "sable-follow-up"
+   "followUpPoolId": "sable-follow-up",
+   "scenarios": [
+    "festival-rush",
+    "mayors-flight"
+   ]
+  },
+  {
+   "id": "sable-talk-3",
+   "personId": "sable",
+   "question": "I can feed reporters a wrong gate. For a favor.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Yes, any wrong gate.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Only if no one is misled into harm.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask Ora what's allowed.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "sable-follow-up",
+   "scenarios": [
+    "mayors-flight"
+   ]
   },
   {
    "id": "sable-talk-3",
@@ -1014,7 +1770,11 @@
      }
     }
    ],
-   "followUpPoolId": "sable-follow-up"
+   "followUpPoolId": "sable-follow-up",
+   "scenarios": [
+    "festival-rush",
+    "lost-luggage"
+   ]
   },
   {
    "id": "sable-talk-4",
@@ -1107,6 +1867,53 @@
   {
    "id": "tally-talk-1",
    "personId": "tally",
+   "question": "Manifest says 40, Gate A counts 41, engines running.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Let it fly.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Recount the cabin once.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Hold it and reconcile the names.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "tally-follow-up",
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "tally-talk-1",
+   "personId": "tally",
    "question": "The count says forty, the seats say forty-one.",
    "choices": [
     {
@@ -1146,7 +1953,105 @@
      }
     }
    ],
-   "followUpPoolId": "tally-follow-up"
+   "followUpPoolId": "tally-follow-up",
+   "scenarios": [
+    "lost-luggage",
+    "mayors-flight"
+   ]
+  },
+  {
+   "id": "tally-talk-2",
+   "personId": "tally",
+   "question": "Cello's claim form lacks a signature. Recital's Friday.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Walk it to the cellist now.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Sign it for them.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Release with a note, get it signed.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "tally-follow-up",
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "tally-talk-2",
+   "personId": "tally",
+   "question": "A decoy manifest is technically false. Sign it?",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask city hall in writing.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Sign. It's for the mayor.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Mark it “exercise” and seal it.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "tally-follow-up",
+   "scenarios": [
+    "mayors-flight"
+   ]
   },
   {
    "id": "tally-talk-2",
@@ -1190,7 +2095,10 @@
      }
     }
    ],
-   "followUpPoolId": "tally-follow-up"
+   "followUpPoolId": "tally-follow-up",
+   "scenarios": [
+    "festival-rush"
+   ]
   },
   {
    "id": "tally-talk-3",
@@ -1327,6 +2235,53 @@
   {
    "id": "bo-talk-1",
    "personId": "bo",
+   "question": "My porter mis-tagged the dress. Wedding's Friday.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Fix it, and say it was my team.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Sit with the porter first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Tell the tower it was a machine.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "bo-follow-up",
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "bo-talk-1",
+   "personId": "bo",
    "question": "Belt two jammed. Stop everything?",
    "choices": [
     {
@@ -1366,7 +2321,58 @@
      }
     }
    ],
-   "followUpPoolId": "bo-follow-up"
+   "followUpPoolId": "bo-follow-up",
+   "scenarios": [
+    "festival-rush",
+    "mayors-flight"
+   ]
+  },
+  {
+   "id": "bo-talk-2",
+   "personId": "bo",
+   "question": "New porter's lifting wrong, on triple-bag day.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Shout. No time.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Pair them with me for an hour.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Show them once, watch them.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "bo-follow-up",
+   "scenarios": [
+    "festival-rush"
+   ]
   },
   {
    "id": "bo-talk-2",
@@ -1410,7 +2416,11 @@
      }
     }
    ],
-   "followUpPoolId": "bo-follow-up"
+   "followUpPoolId": "bo-follow-up",
+   "scenarios": [
+    "lost-luggage",
+    "mayors-flight"
+   ]
   },
   {
    "id": "bo-talk-3",
@@ -1503,6 +2513,53 @@
   {
    "id": "bo-talk-5",
    "personId": "bo",
+   "question": "My crew guessed about the mayor. Now what?",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Tell them just enough.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask what they've heard and from whom.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Order them to forget.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "bo-follow-up",
+   "scenarios": [
+    "mayors-flight"
+   ]
+  },
+  {
+   "id": "bo-talk-5",
+   "personId": "bo",
    "question": "Team wants a flag for the belt hall.",
    "choices": [
     {
@@ -1542,7 +2599,11 @@
      }
     }
    ],
-   "followUpPoolId": "bo-follow-up"
+   "followUpPoolId": "bo-follow-up",
+   "scenarios": [
+    "festival-rush",
+    "lost-luggage"
+   ]
   },
   {
    "id": "yarrow-talk-1",
@@ -1591,6 +2652,100 @@
   {
    "id": "yarrow-talk-2",
    "personId": "yarrow",
+   "question": "They've lost a bride's dress. I'd lend mine. Should I?",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Offer, and let her choose.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Yes, straight to the lounge.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Tell me about yours first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "yarrow-follow-up",
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "yarrow-talk-2",
+   "personId": "yarrow",
+   "question": "A reporter offered me cake for gossip about gates.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Tell them about old Gate D.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Eat it and say nothing.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“What did they ask first?”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "yarrow-follow-up",
+   "scenarios": [
+    "mayors-flight"
+   ]
+  },
+  {
+   "id": "yarrow-talk-2",
+   "personId": "yarrow",
    "question": "They moved my gate. Why?",
    "choices": [
     {
@@ -1630,7 +2785,10 @@
      }
     }
    ],
-   "followUpPoolId": "yarrow-follow-up"
+   "followUpPoolId": "yarrow-follow-up",
+   "scenarios": [
+    "festival-rush"
+   ]
   },
   {
    "id": "yarrow-talk-3",
@@ -1679,6 +2837,53 @@
   {
    "id": "yarrow-talk-4",
    "personId": "yarrow",
+   "question": "Fireworks start while my flight boards.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Where would you like to watch from?”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Take a later flight.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Board. You'll see them above.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "yarrow-follow-up",
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "yarrow-talk-4",
+   "personId": "yarrow",
    "question": "The festival fireworks frighten my knees.",
    "choices": [
     {
@@ -1718,7 +2923,11 @@
      }
     }
    ],
-   "followUpPoolId": "yarrow-follow-up"
+   "followUpPoolId": "yarrow-follow-up",
+   "scenarios": [
+    "lost-luggage",
+    "mayors-flight"
+   ]
   },
   {
    "id": "yarrow-talk-5",
@@ -1811,6 +3020,53 @@
   {
    "id": "vesper-talk-2",
    "personId": "vesper",
+   "question": "Scanner failed the hour the cello left.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Log the outage now.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“List who boarded, by hand.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Say nothing. It's found soon.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "vesper-follow-up",
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "vesper-talk-2",
+   "personId": "vesper",
    "question": "The scanner is down.",
    "choices": [
     {
@@ -1850,7 +3106,11 @@
      }
     }
    ],
-   "followUpPoolId": "vesper-follow-up"
+   "followUpPoolId": "vesper-follow-up",
+   "scenarios": [
+    "festival-rush",
+    "mayors-flight"
+   ]
   },
   {
    "id": "vesper-talk-3",
@@ -1899,6 +3159,100 @@
   {
    "id": "vesper-talk-4",
    "personId": "vesper",
+   "question": "Announcer sent the festival crowd to the wrong gate.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Board whoever turns up.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Correct it aloud, calmly.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Check the board, then walk the line.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "vesper-follow-up",
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "vesper-talk-4",
+   "personId": "vesper",
+   "question": "A reporter asks me directly if Gate C is closed Friday.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Say no.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "““I announce gates on the day.””",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask to see their pass first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "vesper-follow-up",
+   "scenarios": [
+    "mayors-flight"
+   ]
+  },
+  {
+   "id": "vesper-talk-4",
+   "personId": "vesper",
    "question": "The announcer mixed up gate and time.",
    "choices": [
     {
@@ -1938,7 +3292,10 @@
      }
     }
    ],
-   "followUpPoolId": "vesper-follow-up"
+   "followUpPoolId": "vesper-follow-up",
+   "scenarios": [
+    "lost-luggage"
+   ]
   },
   {
    "id": "vesper-talk-5",
@@ -2649,6 +4006,62 @@
   {
    "id": "ora-social-1",
    "personId": "ora",
+   "question": "“The cello's late. What do we tell the cellist?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Where it is, and when we'll know more.",
+     "reply": "Numbers calm people.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Sorry, sorry, sorry.",
+     "reply": "Once.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "It's on its way.",
+     "reply": "Is it?",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "ora-social-1",
+   "personId": "ora",
+   "question": "“Secret flight means a delay nobody can explain. Announce?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Say how long and what to do, not why.",
+     "reply": "Exactly. No lies, no leaks.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Stay silent.",
+     "reply": "Silence is a headline.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Invent a bird strike.",
+     "reply": "Then a bird expert calls.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "mayors-flight"
+   ]
+  },
+  {
+   "id": "ora-social-1",
+   "personId": "ora",
    "question": "“What makes a good delay announcement?”",
    "answers": [
     {
@@ -2669,6 +4082,9 @@
      "reply": "Once is polite. Five is a song.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "festival-rush"
    ]
   },
   {
@@ -2699,6 +4115,34 @@
   {
    "id": "ora-social-3",
    "personId": "ora",
+   "question": "“A new dispatcher mixed up Gate B on peak day. Now?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Fix it yourself, quietly.",
+     "reply": "Then it happens twice.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Fix it together, then walk through why.",
+     "reply": "Good. It won't happen Friday.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Say it on the loudspeaker.",
+     "reply": "Not in my tower.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "ora-social-3",
+   "personId": "ora",
    "question": "“A new dispatcher made a mistake. Your move?”",
    "answers": [
     {
@@ -2719,6 +4163,10 @@
      "reply": "Not in my room.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "lost-luggage",
+    "mayors-flight"
    ]
   },
   {
@@ -2749,6 +4197,62 @@
   {
    "id": "zip-social-2",
    "personId": "zip",
+   "question": "“Mrs. Yarrow's late for my last hop. Wait?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Check what waiting costs, then tell the tower.",
+     "reply": "Fine. Sensible. Ugh, fine.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Leave. It's festival night.",
+     "reply": "She'll haunt me.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "One minute.",
+     "reply": "One. Counting.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "zip-social-2",
+   "personId": "zip",
+   "question": "“Robot's kid is waiting. Do you wait for one more bag?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "No, fly the robot, send the bag next.",
+     "reply": "Robot first. Obviously.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Fill the hold first.",
+     "reply": "Kid's WAITING.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "One minute.",
+     "reply": "One.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "zip-social-2",
+   "personId": "zip",
    "question": "“Do you ever wait for late people?”",
    "answers": [
     {
@@ -2769,6 +4273,37 @@
      "reply": "Then everyone else is late.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "mayors-flight"
+   ]
+  },
+  {
+   "id": "zip-social-3",
+   "personId": "zip",
+   "question": "“Should the secret flight go in my flight notes?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Post it on the board.",
+     "reply": "You're joking. Please.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "No notes.",
+     "reply": "Tally would faint.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "In the sealed ones, yes.",
+     "reply": "Sealed notes. Spy stuff.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "mayors-flight"
    ]
   },
   {
@@ -2794,6 +4329,66 @@
      "reply": "Short. Right after. Fine.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "festival-rush",
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "lumi-social-1",
+   "personId": "lumi",
+   "question": "“A man's furious his gate moved twice. What now?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Seat him, then find out what he'll miss.",
+     "reply": "His granddaughter's parade. Oh.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Point at the tower.",
+     "reply": "Ora would not thank us.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Give him cake.",
+     "reply": "Sweet, not an answer.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "lumi-social-1",
+   "personId": "lumi",
+   "question": "“The bride's shouting about her dress. What helps?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Listen, then tell her the next step.",
+     "reply": "She wanted a name to trust.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Explain the baggage system.",
+     "reply": "Oh, please don't.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Offer cake.",
+     "reply": "On the dress? No.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "lost-luggage"
    ]
   },
   {
@@ -2819,6 +4414,37 @@
      "reply": "Sometimes. Not all day.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "mayors-flight"
+   ]
+  },
+  {
+   "id": "lumi-social-2",
+   "personId": "lumi",
+   "question": "“I know the mayor's sugar. Is that dangerous?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Only if you serve it in front of them.",
+     "reply": "Separate pot. Done.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Tell the press.",
+     "reply": "You're teasing me.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Forget it.",
+     "reply": "I never forget sugar.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "mayors-flight"
    ]
   },
   {
@@ -2844,6 +4470,10 @@
      "reply": "Speed is nice too.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "festival-rush",
+    "lost-luggage"
    ]
   },
   {
@@ -2874,6 +4504,34 @@
   {
    "id": "gearhart-social-1",
    "personId": "gearhart",
+   "question": "“When is pad four fixed enough for tonight?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "When the hum stops.",
+     "reply": "Hums hide.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "When Ora needs it.",
+     "reply": "Metal doesn't care.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "When it's tested under load and written down.",
+     "reply": "Hmm. Yes.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "gearhart-social-1",
+   "personId": "gearhart",
    "question": "“How do you know a repair is done?”",
    "answers": [
     {
@@ -2894,6 +4552,66 @@
      "reply": "Numbers. Good. You'll do.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "lost-luggage",
+    "mayors-flight"
+   ]
+  },
+  {
+   "id": "gearhart-social-2",
+   "personId": "gearhart",
+   "question": "“The robot's beeping. Fix or explain?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Explain only.",
+     "reply": "Beeping continues.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Fix it, then show the parent what beeped.",
+     "reply": "Good practice.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Just fix.",
+     "reply": "They'll worry at the next beep.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "gearhart-social-2",
+   "personId": "gearhart",
+   "question": "“If reporters ask, explain the pad work?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Explain it all.",
+     "reply": "Then they know the pad.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "“Routine check”, and it must be one.",
+     "reply": "I only do real ones.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Make something up.",
+     "reply": "Metal doesn't fib.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "mayors-flight"
    ]
   },
   {
@@ -2919,6 +4637,9 @@
      "reply": "I lose my place.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "festival-rush"
    ]
   },
   {
@@ -2949,6 +4670,34 @@
   {
    "id": "sable-social-1",
    "personId": "sable",
+   "question": "“Peak week. Is a favor better than money?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Favors, always.",
+     "reply": "Careless. I like you.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Cash, clean and quick.",
+     "reply": "How very brief.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Only if both sides know what's owed.",
+     "reply": "Precisely. Written in my ledger.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "sable-social-1",
+   "personId": "sable",
    "question": "“Are favors better than money?”",
    "answers": [
     {
@@ -2969,6 +4718,38 @@
      "reply": "The size! Nobody gets the size right.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "lost-luggage",
+    "mayors-flight"
+   ]
+  },
+  {
+   "id": "sable-social-2",
+   "personId": "sable",
+   "question": "“The bride said no to my help. How to a yes?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Ask what worries her, and answer that.",
+     "reply": "A creased dress. Easily solved.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Ask again, louder.",
+     "reply": "Crude.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Name a price.",
+     "reply": "To a bride in tears? Cold.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "lost-luggage"
    ]
   },
   {
@@ -2994,6 +4775,38 @@
      "reply": "Loud is for announcers.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "festival-rush",
+    "mayors-flight"
+   ]
+  },
+  {
+   "id": "sable-social-3",
+   "personId": "sable",
+   "question": "“Should a fixer keep records of a secret flight?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Sealed ones, opened after wheels up.",
+     "reply": "Posterity, on a timer.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "All, in the ledger.",
+     "reply": "Ledgers get read.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "None.",
+     "reply": "Then who remembers I helped?",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "mayors-flight"
    ]
   },
   {
@@ -3019,6 +4832,38 @@
      "reply": "My head is busy.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "festival-rush",
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "tally-social-1",
+   "personId": "tally",
+   "question": "“What's the point of records nobody may read yet?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "None.",
+     "reply": "Get out, politely.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Insurance.",
+     "reply": "Partly. Section nine.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "So Friday can be explained on Saturday.",
+     "reply": "Beautiful. Saturday.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "mayors-flight"
    ]
   },
   {
@@ -3044,6 +4889,38 @@
      "reply": "The next shift. Yes. Exactly.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "festival-rush",
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "tally-social-2",
+   "personId": "tally",
+   "question": "“On the busiest night, is a small error worth reporting?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Not if nobody noticed.",
+     "reply": "I noticed.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Yes, one line, today.",
+     "reply": "One line. Exquisite.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "After the festival.",
+     "reply": "After is when it's forgotten.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "festival-rush"
    ]
   },
   {
@@ -3069,6 +4946,38 @@
      "reply": "It repeats if unreported.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "lost-luggage",
+    "mayors-flight"
+   ]
+  },
+  {
+   "id": "tally-social-3",
+   "personId": "tally",
+   "question": "“Rules say 48 hours for claims. The wedding can't. Then?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Ask for a written exception, with reasons.",
+     "reply": "Proper. Delightful.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Ignore the rule.",
+     "reply": "Ignore is not a section.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "The bride waits.",
+     "reply": "Technically. Grim.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "lost-luggage"
    ]
   },
   {
@@ -3094,6 +5003,38 @@
      "reply": "I felt that in my filing.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "festival-rush",
+    "mayors-flight"
+   ]
+  },
+  {
+   "id": "bo-social-1",
+   "personId": "bo",
+   "question": "“What keeps my crew going till the fireworks?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Snacks.",
+     "reply": "Snacks help. Knees first.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Turns at the belt, and somewhere to sit.",
+     "reply": "Rota and a bench. Genius.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Tell them to push.",
+     "reply": "Push who? Me?",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "festival-rush"
    ]
   },
   {
@@ -3119,6 +5060,10 @@
      "reply": "Stricter, he says. She says. Nope.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "lost-luggage",
+    "mayors-flight"
    ]
   },
   {
@@ -3149,6 +5094,62 @@
   {
    "id": "bo-social-3",
    "personId": "bo",
+   "question": "“If we get all three home, who gets the credit?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "You do, boss.",
+     "reply": "I only shouted.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Whoever filed it.",
+     "reply": "Tally'd love that.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Say who did what, by name.",
+     "reply": "Names on the board!",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "bo-social-3",
+   "personId": "bo",
+   "question": "“Crew can't brag about Friday till after. Credit how?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Secret medals.",
+     "reply": "Ha. Secret biscuits, maybe.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "No credit.",
+     "reply": "Ouch.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Name them in Saturday's note.",
+     "reply": "Saturday heroes! Love it.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "mayors-flight"
+   ]
+  },
+  {
+   "id": "bo-social-3",
+   "personId": "bo",
    "question": "“Who gets credit for a good day?”",
    "answers": [
     {
@@ -3169,6 +5170,9 @@
      "reply": "Out loud! Group hug incoming.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "festival-rush"
    ]
   },
   {
@@ -3199,6 +5203,62 @@
   {
    "id": "yarrow-social-2",
    "personId": "yarrow",
+   "question": "“Were lost things found faster when it was all by hand?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Probably.",
+     "reply": "Probably.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "No, scanners win.",
+     "reply": "The scanner lost a cello.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Someone cared whose they were. We can too.",
+     "reply": "Hm. Then do.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "yarrow-social-2",
+   "personId": "yarrow",
+   "question": "“Secrets and cordons. Were the old days better?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Simpler.",
+     "reply": "Simpler.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "No, this is smarter.",
+     "reply": "Smarter. Hm.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Ask who the secret's kind to.",
+     "reply": "The sister city. All right.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "mayors-flight"
+   ]
+  },
+  {
+   "id": "yarrow-social-2",
+   "personId": "yarrow",
    "question": "“Are the old ways better?”",
    "answers": [
     {
@@ -3219,6 +5279,9 @@
      "reply": "Oh. Nobody asks that.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "festival-rush"
    ]
   },
   {
@@ -3249,6 +5312,34 @@
   {
    "id": "vesper-social-1",
    "personId": "vesper",
+   "question": "“Everyone with a claim says theirs is first. Order?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Order of arrival.",
+     "reply": "Tidy. The recital objects.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Loudest first.",
+     "reply": "Then everyone shouts.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "By when it's needed, said out loud.",
+     "reply": "They accept reasons. Usually.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "vesper-social-1",
+   "personId": "vesper",
    "question": "“Why do queues matter?”",
    "answers": [
     {
@@ -3269,6 +5360,66 @@
      "reply": "Relax. That is it exactly.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "festival-rush",
+    "mayors-flight"
+   ]
+  },
+  {
+   "id": "vesper-social-2",
+   "personId": "vesper",
+   "question": "“A child's parade starts soon. Let them jump the line?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Ask the line. They usually say yes.",
+     "reply": "They do. One at a time.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "No exceptions.",
+     "reply": "Orderly. Unkind.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Wave everyone on.",
+     "reply": "No.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "vesper-social-2",
+   "personId": "vesper",
+   "question": "“Is it ever right to break the order for a mayor?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "If safety needs it, and we say so after.",
+     "reply": "After. In order.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Mayors go first.",
+     "reply": "Then everyone knows.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Never.",
+     "reply": "Even for wheels up? Stern.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "mayors-flight"
    ]
   },
   {
@@ -3294,6 +5445,9 @@
      "reply": "Faster for whom?",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "lost-luggage"
    ]
   },
   {

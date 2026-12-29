@@ -127,6 +127,68 @@ async function checkNoPageZoom(context, page, what, errors) {
   await cdp.detach();
 }
 
+/**
+ * First person on a phone, upright and sideways (SCR-2470): a joystick appears under a left thumb,
+ * walks while a right thumb looks, goes when let go and comes back where the next press lands. No
+ * shortcut key shows anywhere (SCR-2471).
+ */
+async function checkStick(context, page, what, out, errors, timeout) {
+  const cdp = await context.newCDPSession(page);
+  const upright = page.viewportSize();
+  const touch = (type, ...points) =>
+    cdp.send("Input.dispatchTouchEvent", {
+      type,
+      touchPoints: points.map(([x, y, id]) => ({ x, y, id })),
+    });
+  const pose = () =>
+    page.evaluate(() => {
+      const h = globalThis.__nineToFiveE2E;
+      return { pos: h.playerPos(), facing: h.facing() };
+    });
+  const stick = page.locator(".play__stick");
+  const on = page.locator(".play__stick--on");
+  await page.getByRole("button", { name: "First-person view" }).tap();
+  for (const size of [upright, { width: upright.height, height: upright.width }]) {
+    const at = `${what} ${size.width > size.height ? "sideways" : "upright"}`;
+    await page.setViewportSize(size);
+    await page.waitForTimeout(300);
+    const left = [size.width * 0.25, size.height * 0.6, 1];
+    const right = [size.width * 0.75, size.height * 0.5, 2];
+    const before = await pose();
+    await touch("touchStart", left);
+    await on.waitFor({ timeout });
+    const box = await stick.boundingBox();
+    const off = Math.hypot(box.x + box.width / 2 - left[0], box.y + box.height / 2 - left[1]);
+    if (off > 2) errors.push(`${at}: the joystick is ${String(off)} px from the thumb`);
+    await touch("touchStart", left, right);
+    const pushed = [left[0], left[1] - 80, 1];
+    await touch("touchMove", pushed, [right[0] + 60, right[1], 2]);
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: join(out, `m-${at.replaceAll(" ", "-").toLowerCase()}.png`) });
+    const after = await pose();
+    const walked = Math.hypot(after.pos[0] - before.pos[0], after.pos[1] - before.pos[1]);
+    if (walked < 0.1 && Math.abs(after.facing - before.facing) < 0.1)
+      errors.push(`${at}: two thumbs neither walked nor looked`);
+    if (Math.abs(after.facing - before.facing) < 0.1) errors.push(`${at}: the view did not turn`);
+    await touch("touchEnd");
+    await on.waitFor({ state: "detached", timeout });
+    await stick.waitFor({ state: "hidden", timeout });
+    const again = [size.width * 0.3, size.height * 0.5, 3];
+    await touch("touchStart", again);
+    await on.waitFor({ timeout });
+    await touch("touchEnd");
+    const keys = await page.evaluate(
+      () =>
+        [...globalThis.document.querySelectorAll("kbd")].filter((k) => k.getClientRects().length)
+          .length,
+    );
+    if (keys > 0) errors.push(`${at}: ${String(keys)} shortcut keys show`);
+  }
+  await page.setViewportSize(upright);
+  await page.getByRole("button", { name: "Third-person view" }).tap();
+  await cdp.detach();
+}
+
 /** Every popup's close button sits in the top right corner of its popup (SCR-370). */
 function closeButtonProblems() {
   const out = [];
@@ -255,6 +317,7 @@ export async function smokeMobile(browser, url, out, errors, timeout) {
       await settings.waitFor({ state: "detached", timeout });
       await check("hud-130");
       await open("KeyT", "Tasks", "tasks-130");
+      await checkStick(context, page, `${name} joystick`, out, errors, timeout);
       // A tap on the map's stairs opens their popup, which must fit too (SCR-230).
       await page.locator(".play__minimap").tap();
       const map = page.getByRole("dialog", { name: "Building map" });

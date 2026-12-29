@@ -5,30 +5,108 @@
  "id": "harbor-gazette-dialogue-bank",
  "linePools": [
   {
-   "id": "ida-greeting",
+   "id": "ida-stop-the-press-greeting",
    "personId": "ida",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "{first}. Sit, or stand and be brief."
+     "text": "{first}. A hundred years on Friday. Is the lead true?"
     },
     {
      "id": "line-2",
-     "text": "Is it true, or is it good?"
+     "text": "Lil's stand has another date. Explain that.",
+     "days": [
+      "tue"
+     ]
     },
     {
      "id": "line-3",
-     "text": "The clock is not on our side."
+     "text": "You read the draft. Smell anything? I do.",
+     "after": [
+      "a-draft"
+     ]
     },
     {
      "id": "line-4",
-     "text": "The front page on the wall has a slip.",
-     "days": [
-      "mon",
-      "tue"
+     "text": "Facts are in. Now I can breathe. Once.",
+     "after": [
+      "a-facts"
      ]
     }
+   ],
+   "scenarios": [
+    "stop-the-press"
+   ]
+  },
+  {
+   "id": "ida-extra-extra-greeting",
+   "personId": "ida",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. The Tidewire says we made it up."
+    },
+    {
+     "id": "line-2",
+     "text": "Legal's done. Stand or retract, soon.",
+     "days": [
+      "thu"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Three claims, listed. Now kill them or keep them.",
+     "after": [
+      "b-claims"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "The reply's proofed. I'd sign that.",
+     "after": [
+      "b-reply"
+     ]
+    }
+   ],
+   "scenarios": [
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "ida-final-edition-greeting",
+   "personId": "ida",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. A buyer. Small print. Read it."
+    },
+    {
+     "id": "line-2",
+     "text": "The vote's today. Say your piece briefly.",
+     "days": [
+      "thu"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You sifted the copy. The buyer's memo stank.",
+     "after": [
+      "c-memos"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "A trust. That could actually hold. Huh.",
+     "after": [
+      "c-trust"
+     ]
+    }
+   ],
+   "scenarios": [
+    "final-edition"
    ]
   },
   {
@@ -38,16 +116,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "A hundred years and we still cannot spell the masthead on the first try."
+     "text": "Our benefactor is on the front page. Maybe."
     },
     {
      "id": "line-2",
-     "text": "Print what you can stand behind."
+     "text": "Osei knows. Osei always knows too late."
     },
     {
      "id": "line-3",
-     "text": "My coffee has been cold since the war on commas."
+     "text": "Your headline fits. Even Mina nodded.",
+     "after": [
+      "a-headline"
+     ]
     }
+   ],
+   "scenarios": [
+    "stop-the-press"
+   ]
+  },
+  {
+   "id": "ida-ambient",
+   "personId": "ida",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Deed. Photo. Man. Two sources each."
+    },
+    {
+     "id": "line-2",
+     "text": "A spare room is calling us liars. Rude room."
+    },
+    {
+     "id": "line-3",
+     "text": "You warned me first. Before the phone did.",
+     "after": [
+      "b-warn"
+     ]
+    }
+   ],
+   "scenarios": [
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "ida-ambient",
+   "personId": "ida",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "They want the masthead. Do they want the morgue?"
+    },
+    {
+     "id": "line-2",
+     "text": "A hundred years, sold by the kilo."
+    },
+    {
+     "id": "line-3",
+     "text": "The page fits. Our case, one column.",
+     "after": [
+      "c-fit"
+     ]
+    }
+   ],
+   "scenarios": [
+    "final-edition"
    ]
   },
   {
@@ -66,29 +200,108 @@
    ]
   },
   {
-   "id": "osei-greeting",
+   "id": "osei-stop-the-press-greeting",
    "personId": "osei",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "{first}. It is the {first} I hoped for."
+     "text": "{first}. The benefactor has no file. Curious."
     },
     {
      "id": "line-2",
-     "text": "Gloves, please."
+     "text": "She will need trust before she needs questions.",
+     "days": [
+      "thu"
+     ]
     },
     {
      "id": "line-3",
-     "text": "Dates first. Names after."
+     "text": "That clipping. Note the date. Gently.",
+     "after": [
+      "a-clipping"
+     ]
     },
     {
      "id": "line-4",
-     "text": "Look at the old photo downstairs. Read its corner.",
+     "text": "The folder is home. In order. Thank you.",
+     "after": [
+      "a-folder"
+     ]
+    }
+   ],
+   "scenarios": [
+    "stop-the-press"
+   ]
+  },
+  {
+   "id": "osei-extra-extra-greeting",
+   "personId": "osei",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. A deed exists. Somewhere dry, I hope."
+    },
+    {
+     "id": "line-2",
+     "text": "Read a deed twice. The second time, slowly.",
      "days": [
       "tue"
      ]
+    },
+    {
+     "id": "line-3",
+     "text": "You found the deed. I could weep, carefully.",
+     "after": [
+      "b-deed"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "All dated. The blog has no dates at all.",
+     "after": [
+      "b-date"
+     ]
     }
+   ],
+   "scenarios": [
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "osei-final-edition-greeting",
+   "personId": "osei",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. The morgue is in clause nine."
+    },
+    {
+     "id": "line-2",
+     "text": "The founder wrote something. I'm nearly sure.",
+     "days": [
+      "tue"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "The charter. Unfold it along the old creases.",
+     "after": [
+      "c-charter"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "You know what the founder wrote. Guard it.",
+     "after": [
+      "c-founder"
+     ]
+    }
+   ],
+   "scenarios": [
+    "final-edition"
    ]
   },
   {
@@ -98,16 +311,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "A paper file remembers the coffee it met."
+     "text": "T.S. appears in one ledger. Once is not often."
     },
     {
      "id": "line-2",
-     "text": "Nineteen twenty-six was a wet year. You can see it in the edges."
+     "text": "Everyone tells the rescue story. Nobody files it."
     },
     {
      "id": "line-3",
-     "text": "Nobody files under R for rumor. They should."
+     "text": "You pulled the ledger. It speaks in shillings.",
+     "after": [
+      "a-ledger"
+     ]
     }
+   ],
+   "scenarios": [
+    "stop-the-press"
+   ]
+  },
+  {
+   "id": "osei-ambient",
+   "personId": "osei",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "The Tidewire quotes a file I never lent."
+    },
+    {
+     "id": "line-2",
+     "text": "Paper outlasts blogs. Usually."
+    },
+    {
+     "id": "line-3",
+     "text": "That crate hadn't moved since a flood.",
+     "after": [
+      "b-crate"
+     ]
+    }
+   ],
+   "scenarios": [
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "osei-ambient",
+   "personId": "osei",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "A buyer who says “digitize” means “bin”."
+    },
+    {
+     "id": "line-2",
+     "text": "Forty years of my handwriting are in those boxes."
+    },
+    {
+     "id": "line-3",
+     "text": "Boxed, by year. In case. I hate “in case”.",
+     "after": [
+      "c-box"
+     ]
+    }
+   ],
+   "scenarios": [
+    "final-edition"
    ]
   },
   {
@@ -126,22 +395,108 @@
    ]
   },
   {
-   "id": "vance-greeting",
+   "id": "vance-stop-the-press-greeting",
    "personId": "vance",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "{first}! The left corner is mine."
+     "text": "{first}! Centennial! Every corner's for sale!"
     },
     {
      "id": "line-2",
-     "text": "Buy a column, make a friend."
+     "text": "Budget day. My ads are the budget.",
+     "days": [
+      "wed"
+     ]
     },
     {
      "id": "line-3",
-     "text": "Is that news? Can it be sponsored?"
+     "text": "Space sold! Right beside the mystery man.",
+     "after": [
+      "a-sell"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Proof delivered. Nobody bit me. Much.",
+     "after": [
+      "a-deliver"
+     ]
     }
+   ],
+   "scenarios": [
+    "stop-the-press"
+   ]
+  },
+  {
+   "id": "vance-extra-extra-greeting",
+   "personId": "vance",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! Advertisers read the Tidewire. Who knew?"
+    },
+    {
+     "id": "line-2",
+     "text": "Widow's table again. Bring biscuits, maybe.",
+     "days": [
+      "wed"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You heard the threat. Two clients wobbling.",
+     "after": [
+      "b-threat"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Account kept! I kissed the fishmonger. Sorry.",
+     "after": [
+      "b-account"
+     ]
+    }
+   ],
+   "scenarios": [
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "vance-final-edition-greeting",
+   "personId": "vance",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! The buyer says ads go national. Gulp."
+    },
+    {
+     "id": "line-2",
+     "text": "Signatures! I can get a fishmonger to sign.",
+     "days": [
+      "wed"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You asked what I think. Nobody had. I'm staying.",
+     "after": [
+      "c-vance"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "The plan has a price. I can sell that!",
+     "after": [
+      "c-price"
+     ]
+    }
+   ],
+   "scenarios": [
+    "final-edition"
    ]
   },
   {
@@ -151,16 +506,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "A front page without an ad is a front page without rent."
+     "text": "“T.S. Tea, brewer of heroes.” No? Too soon?"
     },
     {
      "id": "line-2",
-     "text": "I sold the weather once."
+     "text": "No benefactor, no big ad. Just saying."
     },
     {
      "id": "line-3",
-     "text": "Harlan owes me a lunch and I owe Harlan two."
+     "text": "You fixed my ad copy. “Centenial”. Oh dear.",
+     "after": [
+      "a-adcopy"
+     ]
     }
+   ],
+   "scenarios": [
+    "stop-the-press"
+   ]
+  },
+  {
+   "id": "vance-ambient",
+   "personId": "vance",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "One sponsor wants “allegedly” beside their ad."
+    },
+    {
+     "id": "line-2",
+     "text": "If we retract, I sell apologies."
+    },
+    {
+     "id": "line-3",
+     "text": "Calm now. Mostly. Is it warm in here?",
+     "after": [
+      "b-calm"
+     ]
+    }
+   ],
+   "scenarios": [
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "vance-ambient",
+   "personId": "vance",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "A new owner won't know the fishmonger's name."
+    },
+    {
+     "id": "line-2",
+     "text": "Harlan owes me lunch. Now he may owe me a job."
+    },
+    {
+     "id": "line-3",
+     "text": "That pitch! I'd have bought it twice.",
+     "after": [
+      "c-present"
+     ]
+    }
+   ],
+   "scenarios": [
+    "final-edition"
    ]
   },
   {
@@ -179,22 +590,108 @@
    ]
   },
   {
-   "id": "mina-greeting",
+   "id": "mina-stop-the-press-greeting",
    "personId": "mina",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "{first}. Who says so?"
+     "text": "{first}. T.S. — who says so?"
     },
     {
      "id": "line-2",
-     "text": "Second source?"
+     "text": "Two dates for one rescue. Pick neither yet.",
+     "days": [
+      "tue"
+     ]
     },
     {
      "id": "line-3",
-     "text": "Show me the page number."
+     "text": "Your date comparison. Page numbers and all.",
+     "after": [
+      "a-dates"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "You tested her story. It held. Note that.",
+     "after": [
+      "a-test"
+     ]
     }
+   ],
+   "scenarios": [
+    "stop-the-press"
+   ]
+  },
+  {
+   "id": "mina-extra-extra-greeting",
+   "personId": "mina",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Three claims. Six sources. Count with me."
+    },
+    {
+     "id": "line-2",
+     "text": "Read the blog before you hate it.",
+     "days": [
+      "mon"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Cross-checked. Now the next claim.",
+     "after": [
+      "b-cross"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Every source, again. Now I'm satisfied.",
+     "after": [
+      "b-again"
+     ]
+    }
+   ],
+   "scenarios": [
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "mina-final-edition-greeting",
+   "personId": "mina",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. The buyer “preserves heritage”. Where?"
+    },
+    {
+     "id": "line-2",
+     "text": "Somebody should total the accounts. Twice.",
+     "days": [
+      "mon"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You read the clause. So we know.",
+     "after": [
+      "c-clause"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Their claims tested. Two of five stand.",
+     "after": [
+      "c-claims"
+     ]
+    }
+   ],
+   "scenarios": [
+    "final-edition"
    ]
   },
   {
@@ -204,16 +701,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "I once corrected a date in a love letter. We are fine."
+     "text": "The draft says “famously”. By whom?"
     },
     {
      "id": "line-2",
-     "text": "Almost right is the worst kind of wrong."
+     "text": "One photo, no caption. That's not a source."
     },
     {
      "id": "line-3",
-     "text": "A pencil. Always a pencil."
+     "text": "The discrepancy's noted. Now it can't hide.",
+     "after": [
+      "a-discrepancy"
+     ]
     }
+   ],
+   "scenarios": [
+    "stop-the-press"
+   ]
+  },
+  {
+   "id": "mina-ambient",
+   "personId": "mina",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "The Tidewire got one detail right. Annoying."
+    },
+    {
+     "id": "line-2",
+     "text": "Our own story had one source in places. Hm."
+    },
+    {
+     "id": "line-3",
+     "text": "Her dates agree with the deed. Lovely.",
+     "after": [
+      "b-verify"
+     ]
+    }
+   ],
+   "scenarios": [
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "mina-ambient",
+   "personId": "mina",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "The offer letter has three undefined words."
+    },
+    {
+     "id": "line-2",
+     "text": "A petition needs names that are real."
+    },
+    {
+     "id": "line-3",
+     "text": "The offer letter. Page four is the trick.",
+     "after": [
+      "c-offer"
+     ]
+    }
+   ],
+   "scenarios": [
+    "final-edition"
    ]
   },
   {
@@ -232,29 +785,108 @@
    ]
   },
   {
-   "id": "joe-greeting",
+   "id": "joe-stop-the-press-greeting",
    "personId": "joe",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "{first}. Sleeves up, near the rollers."
+     "text": "{first}. Hundred years Friday. Run's still ten."
     },
     {
      "id": "line-2",
-     "text": "Run is at ten. Ten."
-    },
-    {
-     "id": "line-3",
-     "text": "Mind the ink."
-    },
-    {
-     "id": "line-4",
-     "text": "Old type case upstairs. Do not drop it.",
+     "text": "Plates wait on whether it's true. So do I.",
      "days": [
       "wed"
      ]
+    },
+    {
+     "id": "line-3",
+     "text": "My old man's tale. You wrote it down proper.",
+     "after": [
+      "a-printer"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Plate carried level. You'll do.",
+     "after": [
+      "a-plate"
+     ]
     }
+   ],
+   "scenarios": [
+    "stop-the-press"
+   ]
+  },
+  {
+   "id": "joe-extra-extra-greeting",
+   "personId": "joe",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Somebody says we print fairy tales."
+    },
+    {
+     "id": "line-2",
+     "text": "Edition night. Reply's on the press or it ain't.",
+     "days": [
+      "fri"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You got my memory down. It's better than me.",
+     "after": [
+      "b-memory-joe"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "It's on the rollers. No taking it back.",
+     "after": [
+      "b-press"
+     ]
+    }
+   ],
+   "scenarios": [
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "joe-final-edition-greeting",
+   "personId": "joe",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Buyer prints in another town. So they say."
+    },
+    {
+     "id": "line-2",
+     "text": "Signing day. I've oiled her anyway.",
+     "days": [
+      "fri"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Rulebook. Page two: staff get a say. Ha.",
+     "after": [
+      "c-rulebook"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "All right. You've got the night desk's vote.",
+     "after": [
+      "c-printer"
+     ]
+    }
+   ],
+   "scenarios": [
+    "final-edition"
    ]
   },
   {
@@ -264,16 +896,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "This press has outlived six editors."
+     "text": "This press printed the rescue. If there was one."
     },
     {
      "id": "line-2",
-     "text": "You can hear when the paper is damp."
+     "text": "They can argue till nine. I run at ten."
     },
     {
      "id": "line-3",
-     "text": "Black under my nails since before you."
+     "text": "Paper's loaded. No going soft now.",
+     "after": [
+      "a-load"
+     ]
     }
+   ],
+   "scenarios": [
+    "stop-the-press"
+   ]
+  },
+  {
+   "id": "joe-ambient",
+   "personId": "joe",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "My father ran the page that photo sat on."
+    },
+    {
+     "id": "line-2",
+     "text": "Blogs don't smudge. Don't trust that."
+    },
+    {
+     "id": "line-3",
+     "text": "Ink's mixed. Blacker than usual. Suits it.",
+     "after": [
+      "b-ink"
+     ]
+    }
+   ],
+   "scenarios": [
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "joe-ambient",
+   "personId": "joe",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "If they sell the press, they sell my nights."
+    },
+    {
+     "id": "line-2",
+     "text": "They came to measure her. I stood in the way."
+    },
+    {
+     "id": "line-3",
+     "text": "Stamped. Heavy stamp. Felt good.",
+     "after": [
+      "c-stamp"
+     ]
+    }
+   ],
+   "scenarios": [
+    "final-edition"
    ]
   },
   {
@@ -292,30 +980,108 @@
    ]
   },
   {
-   "id": "lil-greeting",
+   "id": "lil-stop-the-press-greeting",
    "personId": "lil",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "There is my favorite {first}."
+     "text": "{first}! My stand's date says the story's wrong."
     },
     {
      "id": "line-2",
-     "text": "Sit a minute, the kettle is on."
+     "text": "The widow likes her tea strong. So I hear.",
+     "days": [
+      "thu"
+     ]
     },
     {
      "id": "line-3",
-     "text": "Heard anything good? I have."
+     "text": "You came to the stand! The kettle noticed.",
+     "after": [
+      "a-stand"
+     ]
     },
     {
      "id": "line-4",
-     "text": "That ledger picture here. Read it.",
-     "days": [
-      "wed",
-      "thu"
+     "text": "You asked my regulars. Tongues are wagging!",
+     "after": [
+      "a-regulars"
      ]
     }
+   ],
+   "scenarios": [
+    "stop-the-press"
+   ]
+  },
+  {
+   "id": "lil-extra-extra-greeting",
+   "personId": "lil",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! The man at seven asked if we lie."
+    },
+    {
+     "id": "line-2",
+     "text": "I remember more if the kettle's on.",
+     "days": [
+      "tue"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You found my Tidewire reader! Sly, weren't we?",
+     "after": [
+      "b-buys"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "They came in! Even the one who buys two.",
+     "after": [
+      "b-invite"
+     ]
+    }
+   ],
+   "scenarios": [
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "lil-final-edition-greeting",
+   "personId": "lil",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! Is it sold? Everyone's asking me."
+    },
+    {
+     "id": "line-2",
+     "text": "Regulars want to sign something. Anything!",
+     "days": [
+      "tue"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You cheered me. I put your name on a bun.",
+     "after": [
+      "c-cheer"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Leaflets gone by nine. The town's awake.",
+     "after": [
+      "c-hand"
+     ]
+    }
+   ],
+   "scenarios": [
+    "final-edition"
    ]
   },
   {
@@ -325,16 +1091,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "The man at seven buys two and reads neither."
+     "text": "Regulars are asking who saved the Gazette."
     },
     {
      "id": "line-2",
-     "text": "Regulars are better than sales."
+     "text": "Mum said a lady did it. Mum said lots."
     },
     {
      "id": "line-3",
-     "text": "My mother sold this paper. So did hers."
+     "text": "Papers came on time. Mark that day.",
+     "after": [
+      "a-papers"
+     ]
     }
+   ],
+   "scenarios": [
+    "stop-the-press"
+   ]
+  },
+  {
+   "id": "lil-ambient",
+   "personId": "lil",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "I've a notion who runs that blog."
+    },
+    {
+     "id": "line-2",
+     "text": "Sales are up. Everyone wants to see us sweat."
+    },
+    {
+     "id": "line-3",
+     "text": "You asked again. It's all coming back.",
+     "after": [
+      "b-lil"
+     ]
+    }
+   ],
+   "scenarios": [
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "lil-ambient",
+   "personId": "lil",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "No Gazette, no stand. I did the sum."
+    },
+    {
+     "id": "line-2",
+     "text": "The man at seven signed. Twice. I crossed one."
+    },
+    {
+     "id": "line-3",
+     "text": "Pledges in a biscuit tin. It's heavy!",
+     "after": [
+      "c-collect"
+     ]
+    }
+   ],
+   "scenarios": [
+    "final-edition"
    ]
   },
   {
@@ -353,22 +1175,108 @@
    ]
   },
   {
-   "id": "harlan-greeting",
+   "id": "harlan-stop-the-press-greeting",
    "personId": "harlan",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "{first}. Close the door."
+     "text": "{first}. Close the door. Someone paid our debts."
     },
     {
      "id": "line-2",
-     "text": "Who is owed, and what?"
+     "text": "Friday we owe the town a true account.",
+     "days": [
+      "mon"
+     ]
     },
     {
      "id": "line-3",
-     "text": "I never ask twice."
+     "text": "Your answer was measured. I owe you.",
+     "after": [
+      "a-answer"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Report received. Now I know what is owed.",
+     "after": [
+      "a-report"
+     ]
     }
+   ],
+   "scenarios": [
+    "stop-the-press"
+   ]
+  },
+  {
+   "id": "harlan-extra-extra-greeting",
+   "personId": "harlan",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. The bank reads blogs too, it turns out."
+    },
+    {
+     "id": "line-2",
+     "text": "A retraction is a debt paid in public.",
+     "days": [
+      "wed"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Settled. Courteously. My favorite way.",
+     "after": [
+      "b-settle"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "That note was my grandfather's hand.",
+     "after": [
+      "b-note"
+     ]
+    }
+   ],
+   "scenarios": [
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "harlan-final-edition-greeting",
+   "personId": "harlan",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Close the door. I've had an offer."
+    },
+    {
+     "id": "line-2",
+     "text": "They vote today. I owe them a straight answer.",
+     "days": [
+      "thu"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You asked me to my face. Rare. Thank you.",
+     "after": [
+      "c-publisher"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "The accounts add up. Unkindly.",
+     "after": [
+      "c-accounts"
+     ]
+    }
+   ],
+   "scenarios": [
+    "final-edition"
    ]
   },
   {
@@ -378,16 +1286,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "Every subscription is a promise somebody made."
+     "text": "If the rescue is a tale, who do we thank?"
     },
     {
      "id": "line-2",
-     "text": "My grandfather paid his debts in lunches."
+     "text": "The family of T.S. may read Friday's page."
     },
     {
      "id": "line-3",
-     "text": "The roof leaks on the side we owe money to."
+     "text": "The letters are sorted. One was never opened.",
+     "after": [
+      "a-letters"
+     ]
     }
+   ],
+   "scenarios": [
+    "stop-the-press"
+   ]
+  },
+  {
+   "id": "harlan-ambient",
+   "personId": "harlan",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "If we're wrong about the man, we say so."
+    },
+    {
+     "id": "line-2",
+     "text": "The blogger may be owed something. Find out."
+    },
+    {
+     "id": "line-3",
+     "text": "The cost of standing firm is now a number.",
+     "after": [
+      "b-total"
+     ]
+    }
+   ],
+   "scenarios": [
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "harlan-ambient",
+   "personId": "harlan",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "The debts are real. So is the founder's wish."
+    },
+    {
+     "id": "line-2",
+     "text": "Selling is easy to start and hard to unsay."
+    },
+    {
+     "id": "line-3",
+     "text": "Sandwiches. My grandfather paid this way.",
+     "after": [
+      "c-lunch"
+     ]
+    }
+   ],
+   "scenarios": [
+    "final-edition"
    ]
   },
   {
@@ -406,22 +1370,108 @@
    ]
   },
   {
-   "id": "widow-greeting",
+   "id": "widow-stop-the-press-greeting",
    "personId": "widow",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "{first}. Trust me first."
+     "text": "{first}. You've come about T.S. They all do."
     },
     {
      "id": "line-2",
-     "text": "Sit where I can see you."
+     "text": "A hundred years. My husband's gran saw day one.",
+     "days": [
+      "fri"
+     ]
     },
     {
      "id": "line-3",
-     "text": "You ask like somebody who listens."
+     "text": "I trust you. Don't make me regret the tea.",
+     "after": [
+      "a-trust"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Cake. She would have liked cake.",
+     "after": [
+      "a-celebrate"
+     ]
     }
+   ],
+   "scenarios": [
+    "stop-the-press"
+   ]
+  },
+  {
+   "id": "widow-extra-extra-greeting",
+   "personId": "widow",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. They call my family's story invented."
+    },
+    {
+     "id": "line-2",
+     "text": "Do you still believe me, young one?",
+     "days": [
+      "thu"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Flowers. After all that fuss. Sit.",
+     "after": [
+      "b-flowers"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "You remembered it right. Few do.",
+     "after": [
+      "b-memory"
+     ]
+    }
+   ],
+   "scenarios": [
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "widow-final-edition-greeting",
+   "personId": "widow",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Selling her paper, are they?"
+    },
+    {
+     "id": "line-2",
+     "text": "My family saved it once. Quietly.",
+     "days": [
+      "wed"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Thank you for telling me first.",
+     "after": [
+      "c-tell"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "You heard my pledge. Don't print the sum.",
+     "after": [
+      "c-pledge"
+     ]
+    }
+   ],
+   "scenarios": [
+    "final-edition"
    ]
   },
   {
@@ -431,16 +1481,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "Tea goes cold while young people hurry."
+     "text": "The town gave a man the credit. Towns do."
     },
     {
      "id": "line-2",
-     "text": "My husband's family kept one secret for eighty years. Badly."
+     "text": "I have a letter. I have not decided."
     },
     {
      "id": "line-3",
-     "text": "A booth is where a town says what it means."
+     "text": "Your editor has my letter. Is she kind?",
+     "after": [
+      "a-letter"
+     ]
     }
+   ],
+   "scenarios": [
+    "stop-the-press"
+   ]
+  },
+  {
+   "id": "widow-ambient",
+   "personId": "widow",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "I don't have the internet. I have the deed's copy."
+    },
+    {
+     "id": "line-2",
+     "text": "People love a fraud. Better than a kindness."
+    },
+    {
+     "id": "line-3",
+     "text": "You listened the whole way. My tea was cold.",
+     "after": [
+      "b-listen"
+     ]
+    }
+   ],
+   "scenarios": [
+    "extra-extra"
+   ]
+  },
+  {
+   "id": "widow-ambient",
+   "personId": "widow",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "A rescue once a century is plenty. Nearly."
+    },
+    {
+     "id": "line-2",
+     "text": "Who reads the small print? Old women."
+    },
+    {
+     "id": "line-3",
+     "text": "That car! I waved like royalty.",
+     "after": [
+      "c-car"
+     ]
+    }
+   ],
+   "scenarios": [
+    "final-edition"
    ]
   },
   {

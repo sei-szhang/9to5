@@ -374,6 +374,14 @@ export interface GoHome {
 /** The availability badge of an NPC. */
 export type BadgeKind = "ambient" | "conversation" | "task" | "meeting";
 
+/** A Reputation requirement on something an NPC has today (SCR-2492). */
+export interface NpcRequirement {
+  readonly what: "task" | "talk" | "meeting";
+  readonly min?: number | undefined;
+  readonly max?: number | undefined;
+  readonly met: boolean;
+}
+
 /** What the NPC panel shows. */
 export interface NpcView {
   readonly placement: NpcPlacement;

@@ -111,9 +111,9 @@ Background `#e9e7e2`; the 3D view fills the window and everything floats 16 px f
 | Top right | 200 px column: 28 px icon buttons at the very top (first person, reset, lock, hide minimap), then the 200 px minimap with the floor name centered at the top inside its frame and the room name (`#cfc3e3` on dark) at the bottom; with the minimap hidden the room name stays under the buttons |
 | Under the player block | Tracker, 14 rem wide, dark and translucent: "Objectives" over the day's objectives as small bars, then "Tasks" over the open epics (★, bold) with their tasks (◇) indented under them, one line per name. Hidden by its button beside the minimap's; scrolls when long. On phones 9.5 rem |
 | Bottom left | **Menu** button; a start-menu list (240 px) with each entry's hotkey in a key cap; chat window above (≤ 416 × 224 px, dark 80 %) |
-| Bottom center | Clock pill (≤ 480 px, dark 85 %): day and time with seconds, bar with `#f2b84b` fill, percent. Accent button right above it naming what is usable here ("Use the computer (F)"; in the middle of the screen on phones); a press does what a click on the object does, as do F and the **Interact** button in the top right row |
+| Bottom center | Clock pill (≤ 480 px, dark 85 %): day and time with seconds, bar with `#f2b84b` fill, percent. Accent button right above it naming what is usable here ("Use the computer (F)", without the key on phones and tablets, which show no shortcut keys anywhere (SCR-2471); in the middle of the screen on phones); a press does what a click on the object does, as do F and the **Interact** button in the top right row |
 | Bottom right | Toasts, stacked above the clock and never up to the minimap; the oldest drop out of view. Phones too |
-| Bottom left, touch screens | First-person joystick, just above Menu |
+| Where the thumb lands, left half | First-person joystick on touch screens: translucent, gone when let go (SCR-2470) |
 
 **Menu music.** Outside a run the small player (doc 06 §1) sits at the bottom center, above the
 version bar. **Mail.** The mail icon opens a small popup with the unread count and **Teleport to

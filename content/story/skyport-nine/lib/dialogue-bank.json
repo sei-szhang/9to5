@@ -5,29 +5,108 @@
  "id": "skyport-nine-dialogue-bank",
  "linePools": [
   {
-   "id": "ora-greeting",
+   "id": "ora-festival-rush-greeting",
    "personId": "ora",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "{first}. Report, then breathe."
+     "text": "{first}. Triple passengers. Four pads. Breathe once."
     },
     {
      "id": "line-2",
-     "text": "You found the tower. Good start."
+     "text": "Fireworks tonight. All four pads live.",
+     "days": [
+      "thu"
+     ]
     },
     {
      "id": "line-3",
-     "text": "What is late, and why is it not later?"
+     "text": "Zip flew your route. No complaints. Unheard of.",
+     "after": [
+      "f-reroute"
+     ]
     },
     {
      "id": "line-4",
-     "text": "Festival week. Nobody sits.",
-     "days": [
-      "mon"
+     "text": "The announcer got a gate right. Your doing?",
+     "after": [
+      "f-announcer"
      ]
     }
+   ],
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "ora-lost-luggage-greeting",
+   "personId": "ora",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. A cello, a dress, a robot. All lost."
+    },
+    {
+     "id": "line-2",
+     "text": "Recital and wedding today. No delays.",
+     "days": [
+      "fri"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You explained it to the tower. Clearly, too.",
+     "after": [
+      "l-explain"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Cello's airborne to Pier One. Board it clean.",
+     "after": [
+      "l-cello-out"
+     ]
+    }
+   ],
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "ora-mayors-flight-greeting",
+   "personId": "ora",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. The mayor flies Friday. You heard nothing."
+    },
+    {
+     "id": "line-2",
+     "text": "Plans change today. Stay dull.",
+     "days": [
+      "thu"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Vesper's briefed. Quietly. Good.",
+     "after": [
+      "m-brief"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "The mayor's walked. Board stays boring.",
+     "after": [
+      "m-walk"
+     ]
+    }
+   ],
+   "scenarios": [
+    "mayors-flight"
    ]
   },
   {
@@ -37,16 +116,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "The board lies by two minutes. I allow it."
+     "text": "The announcer is wrong hourly. Set your watch."
     },
     {
      "id": "line-2",
-     "text": "I have never once run. I walk early."
+     "text": "Gearhart says pad four hums. Note it."
     },
     {
      "id": "line-3",
-     "text": "Every delay has a first minute."
+     "text": "Your report. Short. I could weep, briefly.",
+     "after": [
+      "f-night-report"
+     ]
     }
+   ],
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "ora-ambient",
+   "personId": "ora",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Three wrong flights. Someone's board was wrong. Mine?"
+    },
+    {
+     "id": "line-2",
+     "text": "A child is waiting on a robot. That sets the clock."
+    },
+    {
+     "id": "line-3",
+     "text": "Belt traced. Now we know where it began.",
+     "after": [
+      "l-trace"
+     ]
+    }
+   ],
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "ora-ambient",
+   "personId": "ora",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Three reporters, one map, my gates on it."
+    },
+    {
+     "id": "line-2",
+     "text": "The sister city was promised. So it will be."
+    },
+    {
+     "id": "line-3",
+     "text": "New time is on the board. In disguise.",
+     "after": [
+      "m-retime"
+     ]
+    }
+   ],
+   "scenarios": [
+    "mayors-flight"
    ]
   },
   {
@@ -65,29 +200,108 @@
    ]
   },
   {
-   "id": "zip-greeting",
+   "id": "zip-festival-rush-greeting",
    "personId": "zip",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "Go? Say go."
+     "text": "{first}! Festival! Four pads! Say go!"
     },
     {
      "id": "line-2",
-     "text": "Engines warm. Feet warmer."
+     "text": "New route? Who drew it? Say it's good.",
+     "days": [
+      "mon"
+     ]
     },
     {
      "id": "line-3",
-     "text": "{first}! Am I cleared? Say yes."
+     "text": "Quick turn! Pickle didn't even cool down.",
+     "after": [
+      "f-quick-turn"
+     ]
     },
     {
      "id": "line-4",
-     "text": "Peak day. I love peak day.",
+     "text": "You saw me fly it. Tell everyone. Slowly.",
+     "after": [
+      "f-fly-it"
+     ]
+    }
+   ],
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "zip-lost-luggage-greeting",
+   "personId": "zip",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! Where's the cello? I'll go!"
+    },
+    {
+     "id": "line-2",
+     "text": "Three drops, one day coming. Plan me.",
      "days": [
       "thu"
      ]
+    },
+    {
+     "id": "line-3",
+     "text": "Gate B run done. Found a sock too.",
+     "after": [
+      "l-gate-b"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "They waved! People wave at Pickle!",
+     "after": [
+      "l-wave"
+     ]
     }
+   ],
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "zip-mayors-flight-greeting",
+   "personId": "zip",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Decoy or real? Which am I?"
+    },
+    {
+     "id": "line-2",
+     "text": "I'm fuelling nothing. Totally normal.",
+     "days": [
+      "tue"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Gloves! Mayor-proof. Don't ask.",
+     "after": [
+      "m-gloves"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Engines on. Mum's the word.",
+     "after": [
+      "m-start-up"
+     ]
+    }
+   ],
+   "scenarios": [
+    "mayors-flight"
    ]
   },
   {
@@ -97,16 +311,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "My taxi's called Pickle. Don't laugh."
+     "text": "Fireworks and flight paths. Don't mix. Probably."
     },
     {
      "id": "line-2",
-     "text": "I once landed before the board knew I left."
+     "text": "Gate B keeps moving. Or I do."
     },
     {
      "id": "line-3",
-     "text": "Waiting is just flying very badly."
+     "text": "Bags at Gate A. You're fast for a desk.",
+     "after": [
+      "f-gate-a"
+     ]
     }
+   ],
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "zip-ambient",
+   "personId": "zip",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "I flew a cello once. It hummed."
+    },
+    {
+     "id": "line-2",
+     "text": "Dress in a taxi. Don't crease it. I'll try."
+    },
+    {
+     "id": "line-3",
+     "text": "Rerouted. That was actually clever.",
+     "after": [
+      "l-reroute"
+     ]
+    }
+   ],
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "zip-ambient",
+   "personId": "zip",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "A reporter asked if I'm flying anyone important. I blushed."
+    },
+    {
+     "id": "line-2",
+     "text": "Secret route. I drew it on my hand. Washed it."
+    },
+    {
+     "id": "line-3",
+     "text": "New time. I can do earlier. Always.",
+     "after": [
+      "m-retime"
+     ]
+    }
+   ],
+   "scenarios": [
+    "mayors-flight"
    ]
   },
   {
@@ -125,29 +395,108 @@
    ]
   },
   {
-   "id": "lumi-greeting",
+   "id": "lumi-festival-rush-greeting",
    "personId": "lumi",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "Sit a second. Have you eaten?"
+     "text": "{first}! Three times the people. Have you eaten?"
     },
     {
      "id": "line-2",
-     "text": "{first}, you look like a person who missed lunch."
-    },
-    {
-     "id": "line-3",
-     "text": "Welcome, welcome. Mind the small suitcase."
-    },
-    {
-     "id": "line-4",
-     "text": "Fireworks tonight. I made too much cake.",
+     "text": "Fireworks over. Eat cake. That's an order, softly.",
      "days": [
       "fri"
      ]
+    },
+    {
+     "id": "line-3",
+     "text": "Snacks arrived. The lounge stopped growling.",
+     "after": [
+      "f-snacks"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "You shared the cake! Even Sable said thanks.",
+     "after": [
+      "f-cake"
+     ]
     }
+   ],
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "lumi-lost-luggage-greeting",
+   "personId": "lumi",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! The bride's in my lounge. Crying softly."
+    },
+    {
+     "id": "line-2",
+     "text": "Rehearsal dinner soon. Is that dress pressed?",
+     "days": [
+      "wed"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Tea went down well. The cellist stopped pacing.",
+     "after": [
+      "l-tea"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "The robot's home. I heard the child squeal.",
+     "after": [
+      "l-robot-out"
+     ]
+    }
+   ],
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "lumi-mayors-flight-greeting",
+   "personId": "lumi",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! Reporters drink so much coffee."
+    },
+    {
+     "id": "line-2",
+     "text": "Someone in my lounge is talking. Not me!",
+     "days": [
+      "wed"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You heard the gossip from me. Only you.",
+     "after": [
+      "m-gossip"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Lounge moved. The reporters face a wall.",
+     "after": [
+      "m-move-lounge"
+     ]
+    }
+   ],
+   "scenarios": [
+    "mayors-flight"
    ]
   },
   {
@@ -157,16 +506,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "Everyone gets a warm cup on a delay. Rule of mine."
+     "text": "I've run out of small cups twice."
     },
     {
      "id": "line-2",
-     "text": "Mrs. Yarrow's seat has a little dent. Leave it."
+     "text": "The announcer just called a soup."
     },
     {
      "id": "line-3",
-     "text": "A lounge is a kitchen that waits."
+     "text": "Clean windows. Best fireworks seats on the roof.",
+     "after": [
+      "f-windows"
+     ]
     }
+   ],
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "lumi-ambient",
+   "personId": "lumi",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "A small robot's parent keeps asking for juice."
+    },
+    {
+     "id": "line-2",
+     "text": "I saved cake for the wedding. It's in peril."
+    },
+    {
+     "id": "line-3",
+     "text": "Cake rescued. One sugar flower short.",
+     "after": [
+      "l-rescue-cake"
+     ]
+    }
+   ],
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "lumi-ambient",
+   "personId": "lumi",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "The mayor takes two sugars. I must not know that."
+    },
+    {
+     "id": "line-2",
+     "text": "They ask me things while I pour."
+    },
+    {
+     "id": "line-3",
+     "text": "Beds made for people who aren't here. Hush.",
+     "after": [
+      "m-beds"
+     ]
+    }
+   ],
+   "scenarios": [
+    "mayors-flight"
    ]
   },
   {
@@ -185,30 +590,108 @@
    ]
   },
   {
-   "id": "gearhart-greeting",
+   "id": "gearhart-festival-rush-greeting",
    "personId": "gearhart",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "Hmm. Mind the wrench."
+     "text": "Hmm. {first}. Pad two first."
     },
     {
      "id": "line-2",
-     "text": "You're not a taxi. Good, I'm full."
+     "text": "All four pads tonight. I listened to each.",
+     "days": [
+      "thu"
+     ]
     },
     {
      "id": "line-3",
-     "text": "Listen. Hear that? Neither do I. Yet."
+     "text": "Pad two's got power. Sounds content.",
+     "after": [
+      "f-pad-power"
+     ]
     },
     {
      "id": "line-4",
-     "text": "Pad four hums today. I don't like it.",
-     "days": [
-      "tue",
-      "wed"
+     "text": "Torque key. Forty newton meters. Peace.",
+     "after": [
+      "f-torque"
      ]
     }
+   ],
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "gearhart-lost-luggage-greeting",
+   "personId": "gearhart",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Hmm. Belt sends things where it likes."
+    },
+    {
+     "id": "line-2",
+     "text": "A battery for something small. Who?",
+     "days": [
+      "tue"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Robot's charged. It thanked me. Polite.",
+     "after": [
+      "l-charge"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Right battery. Small ones matter.",
+     "after": [
+      "l-battery"
+     ]
+    }
+   ],
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "gearhart-mayors-flight-greeting",
+   "personId": "gearhart",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Hmm. Mayor's pad. Don't point."
+    },
+    {
+     "id": "line-2",
+     "text": "A quiet route needs a quiet rotor.",
+     "days": [
+      "mon"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Decoy's fuelled. It'll go nowhere, well.",
+     "after": [
+      "m-fuel"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Pad's live. Sounds right.",
+     "after": [
+      "m-power"
+     ]
+    }
+   ],
+   "scenarios": [
+    "mayors-flight"
    ]
   },
   {
@@ -218,16 +701,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "Forty newton meters. Not forty-one."
+     "text": "Festival loads are heavy. Rotors notice."
     },
     {
      "id": "line-2",
-     "text": "A rotor tells you. You just have to be quiet."
+     "text": "The charger's sulking."
     },
     {
      "id": "line-3",
-     "text": "I name the bolts I drop."
+     "text": "Rotor's tuned. Hear that? Nothing. Lovely.",
+     "after": [
+      "f-rotor"
+     ]
     }
+   ],
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "gearhart-ambient",
+   "personId": "gearhart",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Belt diverter three is two millimeters off."
+    },
+    {
+     "id": "line-2",
+     "text": "The cold store motor's kept a secret. And a box."
+    },
+    {
+     "id": "line-3",
+     "text": "You found the belt fault. I heard it first.",
+     "after": [
+      "l-trace"
+     ]
+    }
+   ],
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "gearhart-ambient",
+   "personId": "gearhart",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "I'm servicing a taxi that isn't special."
+    },
+    {
+     "id": "line-2",
+     "text": "Reporter asked what I was tightening. “A bolt.”"
+    },
+    {
+     "id": "line-3",
+     "text": "New lamp. Green, not ceremonial.",
+     "after": [
+      "m-lamp"
+     ]
+    }
+   ],
+   "scenarios": [
+    "mayors-flight"
    ]
   },
   {
@@ -246,29 +785,108 @@
    ]
   },
   {
-   "id": "sable-greeting",
+   "id": "sable-festival-rush-greeting",
    "personId": "sable",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "Ah. Someone who needs something."
+     "text": "Ah, {first}. Festival prices, festival favors."
     },
     {
      "id": "line-2",
-     "text": "{first}. You owe me nothing. Yet."
-    },
-    {
-     "id": "line-3",
-     "text": "Buy something or tell me a secret."
-    },
-    {
-     "id": "line-4",
-     "text": "Festival prices. Favors too.",
+     "text": "Gate B is popular. I wonder why.",
      "days": [
       "tue"
      ]
+    },
+    {
+     "id": "line-3",
+     "text": "Paid. Now we're merely friends.",
+     "after": [
+      "f-owe-sable"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "You called it in. Elegant.",
+     "after": [
+      "f-call-in"
+     ]
     }
+   ],
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "sable-lost-luggage-greeting",
+   "personId": "sable",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Ah, {first}. Looking for a cello, I hear."
+    },
+    {
+     "id": "line-2",
+     "text": "Lost things have a way of finding me.",
+     "days": [
+      "mon"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You asked nicely. I answered nicely.",
+     "after": [
+      "l-ask-sable"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Paid up. Even I. Mark the date.",
+     "after": [
+      "l-pay"
+     ]
+    }
+   ],
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "sable-mayors-flight-greeting",
+   "personId": "sable",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. A secret. My favorite commodity."
+    },
+    {
+     "id": "line-2",
+     "text": "Change of plan? I didn't sell it. Yet.",
+     "days": [
+      "thu"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You met my price. Discretion included.",
+     "after": [
+      "m-price"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Collected. We never met.",
+     "after": [
+      "m-collect"
+     ]
+    }
+   ],
+   "scenarios": [
+    "mayors-flight"
    ]
   },
   {
@@ -278,16 +896,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "A favor is a coin that grows."
+     "text": "Three times the passengers, three times the lost hats."
     },
     {
      "id": "line-2",
-     "text": "I know which lift sticks. That's worth something."
+     "text": "I have a spare umbrella and a spare pad. Sort of."
     },
     {
      "id": "line-3",
-     "text": "Never ask where the umbrellas come from."
+     "text": "No questions asked. A rare talent.",
+     "after": [
+      "f-no-questions"
+     ]
     }
+   ],
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "sable-ambient",
+   "personId": "sable",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "I never saw a wedding dress. Ivory, was it?"
+    },
+    {
+     "id": "line-2",
+     "text": "The insurer owes me a lunch."
+    },
+    {
+     "id": "line-3",
+     "text": "Customs slip in. No favor charged. Odd.",
+     "after": [
+      "l-courier-mon"
+     ]
+    }
+   ],
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "sable-ambient",
+   "personId": "sable",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "A reporter offered me lunch and a number."
+    },
+    {
+     "id": "line-2",
+     "text": "Quiet costs more than noise. Ask anyone."
+    },
+    {
+     "id": "line-3",
+     "text": "I kept quiet. It hurt. Invoice follows.",
+     "after": [
+      "m-keep-quiet"
+     ]
+    }
+   ],
+   "scenarios": [
+    "mayors-flight"
    ]
   },
   {
@@ -306,30 +980,108 @@
    ]
   },
   {
-   "id": "tally-greeting",
+   "id": "tally-festival-rush-greeting",
    "personId": "tally",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "Name, pass, purpose."
+     "text": "{first}. Festival permit. Show it."
     },
     {
      "id": "line-2",
-     "text": "{first}. Did you sign the visitor line?"
+     "text": "Manifest, seats and passengers. Three numbers.",
+     "days": [
+      "wed"
+     ]
     },
     {
      "id": "line-3",
-     "text": "Section four says hello."
+     "text": "Your count matches. A small festival of my own.",
+     "after": [
+      "f-manifest"
+     ]
     },
     {
      "id": "line-4",
-     "text": "City hall calls Thursday. Tidy everything.",
-     "days": [
-      "wed",
-      "thu"
+     "text": "Records pulled. In order. Bliss.",
+     "after": [
+      "f-records"
      ]
     }
+   ],
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "tally-lost-luggage-greeting",
+   "personId": "tally",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Three items. Three wrong manifests."
+    },
+    {
+     "id": "line-2",
+     "text": "The insurer's form is due. Section four.",
+     "days": [
+      "thu"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Manifests matched. The error has a name.",
+     "after": [
+      "l-match"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Stamped. Dated. Closed. Sigh of joy.",
+     "after": [
+      "l-stamp-one"
+     ]
+    }
+   ],
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "tally-mayors-flight-greeting",
+   "personId": "tally",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Sealed orders. Signed? Show me."
+    },
+    {
+     "id": "line-2",
+     "text": "An embargo is a date with teeth.",
+     "days": [
+      "wed"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Boards swapped, with a form for it.",
+     "after": [
+      "m-swap-boards"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "The leak has been located. Filed under L.",
+     "after": [
+      "m-find-leak"
+     ]
+    }
+   ],
+   "scenarios": [
+    "mayors-flight"
    ]
   },
   {
@@ -339,16 +1091,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "A manifest that matches is a small poem."
+     "text": "City hall wants a note after the fireworks."
     },
     {
      "id": "line-2",
-     "text": "I file the dog's ticket under D. Obviously."
+     "text": "Triple traffic, triple stamps."
     },
     {
      "id": "line-3",
-     "text": "Stamps have dates. Dates have meaning."
+     "text": "Audit signed. Section four is pleased.",
+     "after": [
+      "f-sign"
+     ]
     }
+   ],
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "tally-ambient",
+   "personId": "tally",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "I file the robot under R. Or Child's. Hm."
+    },
+    {
+     "id": "line-2",
+     "text": "A lost cello generates nine pages."
+    },
+    {
+     "id": "line-3",
+     "text": "Stubs pulled. Seat 9C was a cello.",
+     "after": [
+      "l-stubs"
+     ]
+    }
+   ],
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "tally-ambient",
+   "personId": "tally",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "The mayor's ticket is under “Surplus”. Never ask."
+    },
+    {
+     "id": "line-2",
+     "text": "Decoy passes must be voided after. All of them."
+    },
+    {
+     "id": "line-3",
+     "text": "Embargo noted. Timed to the minute.",
+     "after": [
+      "m-courier-wed"
+     ]
+    }
+   ],
+   "scenarios": [
+    "mayors-flight"
    ]
   },
   {
@@ -367,30 +1175,108 @@
    ]
   },
   {
-   "id": "bo-greeting",
+   "id": "bo-festival-rush-greeting",
    "personId": "bo",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "Heyyy, new legs! Grab a strap."
+     "text": "Heyyy {first}! Triple bags! Grab a strap!"
     },
     {
      "id": "line-2",
-     "text": "{first}! Team's short one. That's you."
+     "text": "Bags for Gate A. Or B. Board's vague.",
+     "days": [
+      "tue"
+     ]
     },
     {
      "id": "line-3",
-     "text": "If it beeps, it's mine. If it barks, it's yours."
+     "text": "Belt's moving! I could hug you. I will.",
+     "after": [
+      "f-fix-belt"
+     ]
     },
     {
      "id": "line-4",
-     "text": "Belt two ate a scarf. Moment of silence.",
-     "days": [
-      "mon",
-      "tue"
+     "text": "You cheered my crew. They stood up straighter.",
+     "after": [
+      "f-cheer"
      ]
     }
+   ],
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "bo-lost-luggage-greeting",
+   "personId": "bo",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Heyyy {first}! My belt lost a CELLO."
+    },
+    {
+     "id": "line-2",
+     "text": "Check tags twice, team. You too.",
+     "days": [
+      "tue"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Tags read! Now we know what's whose.",
+     "after": [
+      "l-read-tags"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "One home! I rang the belt bell.",
+     "after": [
+      "l-return-one"
+     ]
+    }
+   ],
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "bo-mayors-flight-greeting",
+   "personId": "bo",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Heyyy {first}. Totally normal bags today."
+    },
+    {
+     "id": "line-2",
+     "text": "Loading day. Gifts stay upright!",
+     "days": [
+      "fri"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "That carpet's... for a normal person. Very.",
+     "after": [
+      "m-unroll"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Got the bag before the press did. Team!",
+     "after": [
+      "m-bag"
+     ]
+    }
+   ],
+   "scenarios": [
+    "mayors-flight"
    ]
   },
   {
@@ -400,16 +1286,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "We lift with the legs and complain with the mouth."
+     "text": "Six porters short of enough. We've got you."
     },
     {
      "id": "line-2",
-     "text": "Nobody goes home with a bag unclaimed."
+     "text": "Festival bags glow. Don't ask."
     },
     {
      "id": "line-3",
-     "text": "I counted the team. All here. Good day."
+     "text": "Hold's balanced. No more sideways Pickle.",
+     "after": [
+      "f-rebalance"
+     ]
     }
+   ],
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "bo-ambient",
+   "personId": "bo",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Crew's gutted. They don't lose things. Much."
+    },
+    {
+     "id": "line-2",
+     "text": "Something beeps in the cold store."
+    },
+    {
+     "id": "line-3",
+     "text": "Cold store checked. Brr. Found it?",
+     "after": [
+      "l-cold"
+     ]
+    }
+   ],
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "bo-ambient",
+   "personId": "bo",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "One porter told their mum. Their mum runs a blog."
+    },
+    {
+     "id": "line-2",
+     "text": "We're hiding a crate shaped like a gift."
+    },
+    {
+     "id": "line-3",
+     "text": "Posts lined up. Looks like any Tuesday.",
+     "after": [
+      "m-posts"
+     ]
+    }
+   ],
+   "scenarios": [
+    "mayors-flight"
    ]
   },
   {
@@ -428,29 +1370,108 @@
    ]
   },
   {
-   "id": "yarrow-greeting",
+   "id": "yarrow-festival-rush-greeting",
    "personId": "yarrow",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "You're new. I'm not."
+     "text": "{first}. Forty festivals. Now it's your turn."
     },
     {
      "id": "line-2",
-     "text": "Is that my seat? It had better not be."
+     "text": "My seat. Window. Pads. You'll manage.",
+     "days": [
+      "mon"
+     ]
     },
     {
      "id": "line-3",
-     "text": "{first}, the taxis were smaller in my day."
+     "text": "Good seat. You listen.",
+     "after": [
+      "f-seat-yarrow"
+     ]
     },
     {
      "id": "line-4",
-     "text": "I've seen forty festivals. This one is loud.",
-     "days": [
-      "wed"
+     "text": "You walked me up. Nobody does, now.",
+     "after": [
+      "f-walk-up"
      ]
     }
+   ],
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "yarrow-lost-luggage-greeting",
+   "personId": "yarrow",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. I lost a trunk here once. It had shoes."
+    },
+    {
+     "id": "line-2",
+     "text": "Is the girl married yet?",
+     "days": [
+      "fri"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "The cellist's calm. You've a way.",
+     "after": [
+      "l-cellist"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "My hat, home. Dented. Like me.",
+     "after": [
+      "l-deliver-hat"
+     ]
+    }
+   ],
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "yarrow-mayors-flight-greeting",
+   "personId": "yarrow",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. The mayor's flying, isn't it? Never mind."
+    },
+    {
+     "id": "line-2",
+     "text": "A gift for the sister city. I recall the first.",
+     "days": [
+      "tue"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "My best hat, on a decoy. It suits them.",
+     "after": [
+      "m-hat"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "You borrowed my story. Did they swallow it?",
+     "after": [
+      "m-story"
+     ]
+    }
+   ],
+   "scenarios": [
+    "mayors-flight"
    ]
   },
   {
@@ -460,16 +1481,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "I always sit where I can see the pads."
+     "text": "The first festival had one pad and a brass band."
     },
     {
      "id": "line-2",
-     "text": "Gate D had lovely lamps."
+     "text": "Three gates. In my day, one, and a rope."
     },
     {
      "id": "line-3",
-     "text": "I never check a bag. I check the weather."
+     "text": "My cushion. Smelling of baggage hall.",
+     "after": [
+      "f-cushion"
+     ]
     }
+   ],
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "yarrow-ambient",
+   "personId": "yarrow",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "In my day a porter remembered your bag's face."
+    },
+    {
+     "id": "line-2",
+     "text": "The cellist practises on an armrest."
+    },
+    {
+     "id": "line-3",
+     "text": "You listened. Most nod and leave.",
+     "after": [
+      "l-listen"
+     ]
+    }
+   ],
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "yarrow-ambient",
+   "personId": "yarrow",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "I knew this mayor at six. Sticky."
+    },
+    {
+     "id": "line-2",
+     "text": "Reporters. They never ask the old woman."
+    },
+    {
+     "id": "line-3",
+     "text": "Walked as my family. Call more often.",
+     "after": [
+      "m-family"
+     ]
+    }
+   ],
+   "scenarios": [
+    "mayors-flight"
    ]
   },
   {
@@ -488,29 +1565,108 @@
    ]
   },
   {
-   "id": "vesper-greeting",
+   "id": "vesper-festival-rush-greeting",
    "personId": "vesper",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "Boarding order, please."
+     "text": "{first}. The festival queue is long. Lovely."
     },
     {
      "id": "line-2",
-     "text": "{first}. One at a time, and that means you."
-    },
-    {
-     "id": "line-3",
-     "text": "The gate is closed until it is open."
-    },
-    {
-     "id": "line-4",
-     "text": "Gate B closes at noon. Please tell Zip. Twice.",
+     "text": "Gate B swap today. In order, please.",
      "days": [
       "wed"
      ]
+    },
+    {
+     "id": "line-3",
+     "text": "First flight boarded in order. A good omen.",
+     "after": [
+      "f-board-first"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Lamps tested. Green means green.",
+     "after": [
+      "f-lamps"
+     ]
     }
+   ],
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "vesper-lost-luggage-greeting",
+   "personId": "vesper",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Claims queue on the left, please."
+    },
+    {
+     "id": "line-2",
+     "text": "The wedding party boards at my gate. Calmly.",
+     "days": [
+      "wed"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You recalled the faces. So did I.",
+     "after": [
+      "l-faces"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "The dress went through Gate C. Flat.",
+     "after": [
+      "l-dress-out"
+     ]
+    }
+   ],
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "vesper-mayors-flight-greeting",
+   "personId": "vesper",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Gate C is an ordinary gate. Repeat."
+    },
+    {
+     "id": "line-2",
+     "text": "Sealed orders. I queue them like any other.",
+     "days": [
+      "mon"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Gate C swept. Nothing to find.",
+     "after": [
+      "m-sweep"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Sealed. My lips also.",
+     "after": [
+      "m-seal"
+     ]
+    }
+   ],
+   "scenarios": [
+    "mayors-flight"
    ]
   },
   {
@@ -520,16 +1676,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "Group one, then group two. Never group one and a half."
+     "text": "Gate B has ideas of its own."
     },
     {
      "id": "line-2",
-     "text": "A rope is a kindness."
+     "text": "I counted three hundred in line. Joyful."
     },
     {
      "id": "line-3",
-     "text": "I have seen what happens without numbers."
+     "text": "Gate B swapped. One person sighed. One.",
+     "after": [
+      "f-swap"
+     ]
     }
+   ],
+   "scenarios": [
+    "festival-rush"
+   ]
+  },
+  {
+   "id": "vesper-ambient",
+   "personId": "vesper",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "I saw the cello board. It had no pass."
+    },
+    {
+     "id": "line-2",
+     "text": "Lost property has forty-one umbrellas."
+    },
+    {
+     "id": "line-3",
+     "text": "Gates locked. Nothing else wanders.",
+     "after": [
+      "l-lock-gates"
+     ]
+    }
+   ],
+   "scenarios": [
+    "lost-luggage"
+   ]
+  },
+  {
+   "id": "vesper-ambient",
+   "personId": "vesper",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "A reporter joined my queue twice."
+    },
+    {
+     "id": "line-2",
+     "text": "Boarding group for a mayor? Group one, unmarked."
+    },
+    {
+     "id": "line-3",
+     "text": "Names checked, one by one. In order.",
+     "after": [
+      "m-names"
+     ]
+    }
+   ],
+   "scenarios": [
+    "mayors-flight"
    ]
   },
   {

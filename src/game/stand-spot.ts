@@ -3,6 +3,8 @@ import type { Vec2 } from "../core";
 
 /** How far in front of a thing to stop, meters. */
 export const STAND_M = 0.9;
+/** Tried in turn when nothing in front of the thing will do: a thing against a wall or a door. */
+const RINGS_M = [STAND_M, 0.6, 1.2, 1.5, 1.7];
 /** A stored approach point closer to the thing than this is on it, not in front. */
 const ON_IT_M = 0.4;
 /** Turns from the side the player comes from, tried in this order. */
@@ -23,8 +25,12 @@ export function standSpot(
   const off = Math.hypot(approach[0] - at[0], approach[1] - at[1]);
   if (off >= ON_IT_M && off <= reach && canStand(approach)) return approach;
   const side = Math.atan2(from[1] - at[1], from[0] - at[0]);
-  return SIDES.map((turn): Vec2 => {
-    const a = side + turn;
-    return [at[0] + STAND_M * Math.cos(a), at[1] + STAND_M * Math.sin(a)];
-  }).find(canStand);
+  return RINGS_M.filter((r) => r <= reach)
+    .flatMap((r) =>
+      SIDES.map((turn): Vec2 => {
+        const a = side + turn;
+        return [at[0] + r * Math.cos(a), at[1] + r * Math.sin(a)];
+      }),
+    )
+    .find(canStand);
 }

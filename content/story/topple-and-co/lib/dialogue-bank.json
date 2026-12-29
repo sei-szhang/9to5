@@ -19,7 +19,7 @@
         },
         {
           "id": "line-3",
-          "text": "Hello, hello! You look like someone who slept well. Or acts well."
+          "text": "Hello! You look like you slept. Or act well."
         },
         {
           "id": "hint-mon",
@@ -40,6 +40,20 @@
           "text": "Garlands! Gus was up at six.",
           "days": [
             "fri"
+          ]
+        },
+        {
+          "id": "after-1",
+          "text": "You did the post! Nobody does it twice by choice.",
+          "after": [
+            "morning-post"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "I hear you met the first Wobbert. Did you bow?",
+          "after": [
+            "first-wobbert"
           ]
         }
       ],
@@ -91,11 +105,11 @@
       "lines": [
         {
           "id": "line-1",
-          "text": "You are just in time. You always are, when there is cake."
+          "text": "Just in time. You always are, for cake."
         },
         {
           "id": "line-2",
-          "text": "Hello, love. Sit, stand, eat something."
+          "text": "Hello, love. You cannot launch a penguin hungry."
         },
         {
           "id": "line-3",
@@ -113,6 +127,20 @@
           "text": "Read the motto in the sitting room.",
           "days": [
             "thu"
+          ]
+        },
+        {
+          "id": "after-1",
+          "text": "Best tea run since 1998. You remembered the sugar.",
+          "after": [
+            "tea-run"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "That cake had a view and you gave it one.",
+          "after": [
+            "party-cake"
           ]
         }
       ],
@@ -172,13 +200,27 @@
         },
         {
           "id": "line-3",
-          "text": "Ah, a pair of hands. Good."
+          "text": "Ah, a pair of hands. He needs winding."
         },
         {
           "id": "hint-tue",
           "text": "Read my parts list. The last line.",
           "days": [
             "tue"
+          ]
+        },
+        {
+          "id": "after-1",
+          "text": "You know a spanner from a spudger now. Good.",
+          "after": [
+            "name-that-tool"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "The bench is wired right. He fell on it beautifully.",
+          "after": [
+            "test-bench"
           ]
         }
       ],
@@ -230,15 +272,29 @@
       "lines": [
         {
           "id": "line-1",
-          "text": "Good day. Right on time, both of us."
+          "text": "Good day. Post is in, penguins are upright. Mostly."
         },
         {
           "id": "line-2",
-          "text": "Hello there. Mail on the left, people on the right."
+          "text": "Wobbert post left, everything else right."
         },
         {
           "id": "line-3",
-          "text": "Good to see you. Third corner, same as yesterday."
+          "text": "Third corner of the loop. Same as yesterday."
+        },
+        {
+          "id": "after-1",
+          "text": "Key is back on its hook. You have my respect.",
+          "after": [
+            "keys-for-otto"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "Copier is unjammed. I adjusted my whole round.",
+          "after": [
+            "copier-jam"
+          ]
         }
       ],
       "scenarios": [
@@ -297,7 +353,21 @@
         },
         {
           "id": "line-3",
-          "text": "Good, you. I need eyes."
+          "text": "Good, you. I need eyes on a beak."
+        },
+        {
+          "id": "after-1",
+          "text": "Your colors! One penguin has opinions now.",
+          "after": [
+            "dream-2"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "You painted the last one. He looks like he means it.",
+          "after": [
+            "dream-4"
+          ]
         }
       ],
       "scenarios": [
@@ -356,7 +426,7 @@
         },
         {
           "id": "line-3",
-          "text": "Hello! I already told someone you said yes."
+          "text": "I told a shop you would bring them a penguin."
         },
         {
           "id": "hint-wed",
@@ -377,6 +447,20 @@
           "text": "The chart has left the paper!",
           "days": [
             "fri"
+          ]
+        },
+        {
+          "id": "after-1",
+          "text": "Fan mail answered! I am putting that on the chart.",
+          "after": [
+            "sell-1"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "You saw the first box. I kissed it. Briefly.",
+          "after": [
+            "the-first-box"
           ]
         }
       ],
@@ -432,11 +516,25 @@
         },
         {
           "id": "line-2",
-          "text": "Good morning. Tuesday light today. You will see what I mean."
+          "text": "Morning. Tuesday light today. You will see."
         },
         {
           "id": "line-3",
           "text": "Hello. Mind the paper, it is in order."
+        },
+        {
+          "id": "after-1",
+          "text": "The card is signed. I photographed the signing.",
+          "after": [
+            "surprise-card"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "Wednesday’s quiz: you passed. Filed.",
+          "after": [
+            "times-wed"
+          ]
         }
       ],
       "scenarios": [
@@ -487,15 +585,29 @@
       "lines": [
         {
           "id": "line-1",
-          "text": "Hello. Stand there. No, there. Thank you, it lands here."
+          "text": "Stand there. No, there. He lands here."
         },
         {
           "id": "line-2",
-          "text": "Good, a witness."
+          "text": "Good, a witness. He is about to walk."
         },
         {
           "id": "line-3",
-          "text": "Morning. Nothing is broken yet, so I have only started."
+          "text": "Nothing broken yet. I have only started."
+        },
+        {
+          "id": "after-1",
+          "text": "Your wobble count matched mine. Suspicious. Good.",
+          "after": [
+            "count-wobbles"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "You carried him up without dropping him. Pity.",
+          "after": [
+            "sample-upstairs"
+          ]
         }
       ],
       "scenarios": [
@@ -554,7 +666,7 @@
         },
         {
           "id": "line-3",
-          "text": "You found the top floor. Most people stop at the cake."
+          "text": "The top floor! Most people stop at cake."
         },
         {
           "id": "hint-thu",
@@ -568,6 +680,20 @@
           "text": "Somebody has left the museum.",
           "days": [
             "fri"
+          ]
+        },
+        {
+          "id": "after-1",
+          "text": "You met my first one. He still leans left.",
+          "after": [
+            "first-wobbert"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "You have read 1962. We could not spell “spring”.",
+          "after": [
+            "the-old-ledger"
           ]
         }
       ],
@@ -635,6 +761,20 @@
           "days": [
             "tue"
           ]
+        },
+        {
+          "id": "after-1",
+          "text": "The good pen, returned. I may trust again.",
+          "after": [
+            "good-pen"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "You went through 1962. It balances, you noticed.",
+          "after": [
+            "the-old-ledger"
+          ]
         }
       ],
       "scenarios": [
@@ -701,6 +841,20 @@
           "days": [
             "mon"
           ]
+        },
+        {
+          "id": "after-1",
+          "text": "You kept up with me. Once.",
+          "after": [
+            "two-minutes-ahead"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "The bear is back. Not a paw bent.",
+          "after": [
+            "borrow-a-bear"
+          ]
         }
       ],
       "scenarios": [
@@ -759,13 +913,27 @@
         },
         {
           "id": "line-3",
-          "text": "Hi! Do you know how to draw a dragon? Someone needs one by Friday."
+          "text": "Can you draw a dragon? Needed by Friday."
         },
         {
           "id": "hint-wed",
           "text": "There’s a dragon in the reading nook.",
           "days": [
             "wed"
+          ]
+        },
+        {
+          "id": "after-1",
+          "text": "That dragon went in the post. He has knees now.",
+          "after": [
+            "draw-a-dragon"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "You sorted the launch mail. Some were in crayon.",
+          "after": [
+            "launch-mail"
           ]
         }
       ],
@@ -820,11 +988,11 @@
       "lines": [
         {
           "id": "line-1",
-          "text": "There you are. Good shoes. You will need them this week."
+          "text": "Good shoes. You will need them this week."
         },
         {
           "id": "line-2",
-          "text": "Morning! The telephone has not stopped, so I have stopped answering it in order."
+          "text": "The telephone has not stopped. Morning!"
         },
         {
           "id": "line-3",
@@ -842,6 +1010,20 @@
           "text": "Ada’s drawing is still in the nook.",
           "days": [
             "thu"
+          ]
+        },
+        {
+          "id": "after-1",
+          "text": "You traced that caller. Good ears, love.",
+          "after": [
+            "r-who-called"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "You read Ada’s letter. Had a little cry? I did.",
+          "after": [
+            "r-read-letter"
           ]
         }
       ]
@@ -894,6 +1076,20 @@
           "days": [
             "tue"
           ]
+        },
+        {
+          "id": "after-1",
+          "text": "Otto drank the tea you took. All of it.",
+          "after": [
+            "r-otto-tea"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "Menders have cake. Menders are mended.",
+          "after": [
+            "r-the-cake"
+          ]
         }
       ]
     },
@@ -929,7 +1125,7 @@
       "lines": [
         {
           "id": "line-1",
-          "text": "Hello. I have checked my stitches twice. I will check them again."
+          "text": "I checked my stitches twice. Again soon."
         },
         {
           "id": "line-2",
@@ -944,6 +1140,20 @@
           "text": "Look at a loose thread. A really close look.",
           "days": [
             "tue"
+          ]
+        },
+        {
+          "id": "after-1",
+          "text": "Your practice stitches hold. I tugged.",
+          "after": [
+            "r-mend-1"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "That flap you sewed closes. I keep opening it.",
+          "after": [
+            "r-sew-flap"
           ]
         }
       ]
@@ -984,11 +1194,25 @@
         },
         {
           "id": "line-2",
-          "text": "Hello there. Mind the parcels on the left. And the right."
+          "text": "Mind the parcels. Left and right."
         },
         {
           "id": "line-3",
           "text": "Right on time. The parcels are not."
+        },
+        {
+          "id": "after-1",
+          "text": "Returns sorted. I can see my trolley again.",
+          "after": [
+            "r-returns-mail"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "Labels printing. Every parcel has a home.",
+          "after": [
+            "r-return-labels"
+          ]
         }
       ]
     },
@@ -1024,7 +1248,7 @@
       "lines": [
         {
           "id": "line-1",
-          "text": "Good, you. I need a pocket that closes and does not look sorry."
+          "text": "I need a pocket that does not look sorry."
         },
         {
           "id": "line-2",
@@ -1039,6 +1263,20 @@
           "text": "The old drawing shows a rounder button.",
           "days": [
             "thu"
+          ]
+        },
+        {
+          "id": "after-1",
+          "text": "Your story reads softer. I drew a moon for it.",
+          "after": [
+            "r-draw-1"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "The lid fits. No sharp words, no sharp corners.",
+          "after": [
+            "r-draw-3"
           ]
         }
       ]
@@ -1083,7 +1321,7 @@
         },
         {
           "id": "line-3",
-          "text": "Hello! I have not promised anybody anything since Monday."
+          "text": "No promises from me since Monday!"
         },
         {
           "id": "hint-mon",
@@ -1097,6 +1335,20 @@
           "text": "My desk drawer has an order form. Ask me.",
           "days": [
             "wed"
+          ]
+        },
+        {
+          "id": "after-1",
+          "text": "Postage both ways. You said it so I did not.",
+          "after": [
+            "r-postage"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "You saw my order form. Let us not frame it.",
+          "after": [
+            "r-order-form"
           ]
         }
       ]
@@ -1149,6 +1401,20 @@
           "days": [
             "tue"
           ]
+        },
+        {
+          "id": "after-1",
+          "text": "You have seen 11:52 PM. So it is shared now.",
+          "after": [
+            "r-dots-photos"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "Ada’s card. I kept a picture of it, leaving.",
+          "after": [
+            "r-thank-ada"
+          ]
         }
       ]
     },
@@ -1200,6 +1466,20 @@
           "days": [
             "tue"
           ]
+        },
+        {
+          "id": "after-1",
+          "text": "The pull tester runs. Your wires, my buttons.",
+          "after": [
+            "r-pull-tester"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "Your sums say the thread holds. I tugged anyway.",
+          "after": [
+            "r-pull-results"
+          ]
         }
       ]
     },
@@ -1235,7 +1515,7 @@
       "lines": [
         {
           "id": "line-1",
-          "text": "Come in, dear. Recall Lead. Such a long name for “the one who minds”."
+          "text": "Recall Lead. A long name for “who minds”."
         },
         {
           "id": "line-2",
@@ -1250,6 +1530,20 @@
           "text": "The archive remembers more than I say.",
           "days": [
             "wed"
+          ]
+        },
+        {
+          "id": "after-1",
+          "text": "Ada’s button. It is a very small thing, is it not?",
+          "after": [
+            "r-adas-button"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "Felix says you found the page. Sit, tell me.",
+          "after": [
+            "r-ledger-index"
           ]
         }
       ]
@@ -1302,6 +1596,20 @@
           "days": [
             "wed"
           ]
+        },
+        {
+          "id": "after-1",
+          "text": "Your refunds add up. I have framed nothing yet.",
+          "after": [
+            "r-win-2"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "The index works. I found 1974 in seconds.",
+          "after": [
+            "r-ledger-index"
+          ]
         }
       ]
     },
@@ -1353,6 +1661,20 @@
           "days": [
             "mon"
           ]
+        },
+        {
+          "id": "after-1",
+          "text": "Your route works. I am nearly on time.",
+          "after": [
+            "r-van-route"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "Two minutes behind, and you still waved.",
+          "after": [
+            "r-late-van"
+          ]
         }
       ]
     },
@@ -1392,7 +1714,7 @@
         },
         {
           "id": "line-2",
-          "text": "Come in. Three hundred letters, and I am answering all of them."
+          "text": "Three hundred letters. I answer them all."
         },
         {
           "id": "line-3",
@@ -1403,6 +1725,20 @@
           "text": "Ada drew the dragon in the reading nook.",
           "days": [
             "mon"
+          ]
+        },
+        {
+          "id": "after-1",
+          "text": "You held Ada’s button. She would like that.",
+          "after": [
+            "r-adas-button"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "The crayon pile is answered. Every single one.",
+          "after": [
+            "r-crayon-mail"
           ]
         }
       ]
@@ -1448,6 +1784,20 @@
         {
           "id": "line-3",
           "text": "The kettle is on and so is the secret."
+        },
+        {
+          "id": "after-1",
+          "text": "Guest list done. I have read it to nobody.",
+          "after": [
+            "s-guest-list"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "Marmalade, {first}. Just testing you.",
+          "after": [
+            "s-code-word"
+          ]
         }
       ]
     },
@@ -1492,6 +1842,20 @@
         {
           "id": "line-3",
           "text": "Flour on my sleeve? Say it is chalk."
+        },
+        {
+          "id": "after-1",
+          "text": "Those tins went past her door and nothing. Genius.",
+          "after": [
+            "s-tins"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "You tasted it. Tell me the truth, after.",
+          "after": [
+            "s-taste-cake"
+          ]
         }
       ]
     },
@@ -1536,6 +1900,20 @@
         {
           "id": "line-3",
           "text": "Twelve of them march. One sulks."
+        },
+        {
+          "id": "after-1",
+          "text": "You saw my first stitch. Hers was worse.",
+          "after": [
+            "s-first-stitch"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "Twelve in a row. The sulky one is third.",
+          "after": [
+            "s-line-up"
+          ]
         }
       ]
     },
@@ -1580,6 +1958,20 @@
         {
           "id": "line-3",
           "text": "Your post, and not a word from me."
+        },
+        {
+          "id": "after-1",
+          "text": "I have told no one. It has been very hard.",
+          "after": [
+            "s-gus-quiet"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "Stamps straight, every one. I checked twice.",
+          "after": [
+            "s-stamps"
+          ]
         }
       ]
     },
@@ -1624,6 +2016,20 @@
         {
           "id": "line-3",
           "text": "Quick, is she coming? No? Carry on."
+        },
+        {
+          "id": "after-1",
+          "text": "Where did you put the banner? Do not tell me.",
+          "after": [
+            "s-hide-banner"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "That stockroom sheet makes a lovely banner.",
+          "after": [
+            "s-banner"
+          ]
         }
       ]
     },
@@ -1668,6 +2074,20 @@
         {
           "id": "line-3",
           "text": "Gerald the buyer sends his regards."
+        },
+        {
+          "id": "after-1",
+          "text": "Speech is two minutes. I feel very light.",
+          "after": [
+            "s-cut-speech"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "You timed me. I have never been so brief.",
+          "after": [
+            "s-time-speech"
+          ]
         }
       ]
     },
@@ -1712,6 +2132,20 @@
         {
           "id": "line-3",
           "text": "You walk like somebody with a plan."
+        },
+        {
+          "id": "after-1",
+          "text": "1962. You found her with both eyes open.",
+          "after": [
+            "s-old-photo"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "Bound. No page upside down. I looked.",
+          "after": [
+            "s-bind-book"
+          ]
         }
       ]
     },
@@ -1756,6 +2190,20 @@
         {
           "id": "line-3",
           "text": "Secret status: intact, for now."
+        },
+        {
+          "id": "after-1",
+          "text": "Confetti passed. It falls at the approved rate.",
+          "after": [
+            "s-test-confetti"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "Lights work. Nothing overhead will drop.",
+          "after": [
+            "s-party-lights"
+          ]
         }
       ]
     },
@@ -1800,6 +2248,20 @@
         {
           "id": "line-3",
           "text": "Is it just me, or does it smell of cake?"
+        },
+        {
+          "id": "after-1",
+          "text": "You took me the long way today. Why, dear?",
+          "after": [
+            "s-steer-away"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "Somebody keeps meeting me on the stairs.",
+          "after": [
+            "s-watch-stairs"
+          ]
         }
       ]
     },
@@ -1844,6 +2306,20 @@
         {
           "id": "line-3",
           "text": "I have not seen a party. I have seen invoices."
+        },
+        {
+          "id": "after-1",
+          "text": "Those dates were not for tax. I gathered.",
+          "after": [
+            "s-ledger-dates"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "Forty chairs. None of them on the invoice.",
+          "after": [
+            "s-count-chairs"
+          ]
         }
       ]
     },
@@ -1888,6 +2364,20 @@
         {
           "id": "line-3",
           "text": "Quick one: is she about?"
+        },
+        {
+          "id": "after-1",
+          "text": "Cake stand moved. Clink-free. Respect.",
+          "after": [
+            "s-move-cake"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "Those stories you got: one is about my van.",
+          "after": [
+            "s-gather-stories"
+          ]
         }
       ]
     },
@@ -1932,6 +2422,20 @@
         {
           "id": "line-3",
           "text": "One more reply for Friday. From abroad."
+        },
+        {
+          "id": "after-1",
+          "text": "Invitations gone. One to abroad, with a duck.",
+          "after": [
+            "s-invitations"
+          ]
+        },
+        {
+          "id": "after-2",
+          "text": "You set their places. I moved none. Well, one.",
+          "after": [
+            "s-set-places"
+          ]
         }
       ]
     },

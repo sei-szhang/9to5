@@ -63,8 +63,10 @@ smoothed by line of sight and recomputed when stuck (15 ticks, at most 3 times).
 | Enter | Chat |
 | Esc | Close the top dialog, else open or close the Menu |
 
-First person: W/S or ↑/↓ forward and back, A/D or ←/→ turn, Q/E strafe (strafing and backing up keep the facing), right-drag looks, a
-joystick on touch screens. Bindings live in `src/game/keybindings.ts`. Open panels swallow keys.
+First person: W/S or ↑/↓ forward and back, A/D or ←/→ turn, Q/E strafe (strafing and backing up keep the facing), right-drag looks. On touch
+screens (SCR-2470) a finger landing on the left half holds a floating joystick there (up and down walk,
+sideways steps sideways (SCR-2472); dead zone 15 %; the base follows a finger past the rim; it fades on release) and any other
+finger looks around; a press under 0.3 s that stays put still counts as a tap. Bindings live in `src/game/keybindings.ts`. Open panels swallow keys.
 
 A walk to something that can be used (by a click, the Directory, a map popup or auto play) ends
 about 0.9 m in front of it, or at its authored approach point, and the player turns to it on

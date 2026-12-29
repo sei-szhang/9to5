@@ -5,29 +5,108 @@
  "id": "little-museum-dialogue-bank",
  "linePools": [
   {
-   "id": "amsel-greeting",
+   "id": "amsel-dinosaur-room-greeting",
    "personId": "amsel",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "Ah, {first}. Is the catalogue matching the room?"
+     "text": "{first}. Eleven crates, no instructions. Item 1 of many."
     },
     {
      "id": "line-2",
-     "text": "Come in. Mind the coffee ring on the floor plan."
+     "text": "Somebody should count those bones. Somebody.",
+     "days": [
+      "tue"
+     ]
     },
     {
      "id": "line-3",
-     "text": "Every object has a number. Even the kettle."
+     "text": "So that bone has a number at last. Thank you.",
+     "after": [
+      "d-whose"
+     ]
     },
     {
      "id": "line-4",
-     "text": "Friday. I have said it. Now we may begin.",
-     "days": [
-      "mon"
+     "text": "You told its story. I've catalogued the telling.",
+     "after": [
+      "d-story"
      ]
     }
+   ],
+   "scenarios": [
+    "dinosaur-room"
+   ]
+  },
+  {
+   "id": "amsel-borrowed-collection-greeting",
+   "personId": "amsel",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Five lenders. Five forms. None alike."
+    },
+    {
+     "id": "line-2",
+     "text": "A form lacks a signature. Item of concern.",
+     "days": [
+      "wed"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Your van times fit. I've numbered them.",
+     "after": [
+      "b-times"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "The catalogue proof is clean. I'm moved.",
+     "after": [
+      "b-proof"
+     ]
+    }
+   ],
+   "scenarios": [
+    "borrowed-collection"
+   ]
+  },
+  {
+   "id": "amsel-shuffled-labels-greeting",
+   "personId": "amsel",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. The kettle is labeled “walrus tusk”."
+    },
+    {
+     "id": "line-2",
+     "text": "The vase question. We answer it honestly.",
+     "days": [
+      "thu"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "The family box. I've waited years to open it.",
+     "after": [
+      "s-box"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "The vase is placed, truthfully labeled.",
+     "after": [
+      "s-place"
+     ]
+    }
+   ],
+   "scenarios": [
+    "shuffled-labels"
    ]
   },
   {
@@ -37,16 +116,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "Item 14 is a spoon. Item 15 is why the spoon matters."
+     "text": "The dinosaur is item 212 (a) through (kk)."
     },
     {
      "id": "line-2",
-     "text": "A label is a promise to the next person."
+     "text": "Friday's room is painted. The floor is crates."
     },
     {
      "id": "line-3",
-     "text": "I have catalogued my own desk. It did not help."
+     "text": "A plaque with room for a name. Very hopeful.",
+     "after": [
+      "d-nameplaque"
+     ]
     }
+   ],
+   "scenarios": [
+    "dinosaur-room"
+   ]
+  },
+  {
+   "id": "amsel-ambient",
+   "personId": "amsel",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Borrowed things get new numbers and old manners."
+    },
+    {
+     "id": "line-2",
+     "text": "One case is still empty. Choose well."
+    },
+    {
+     "id": "line-3",
+     "text": "The lender is calm. What did you say?",
+     "after": [
+      "b-calm"
+     ]
+    }
+   ],
+   "scenarios": [
+    "borrowed-collection"
+   ]
+  },
+  {
+   "id": "amsel-ambient",
+   "personId": "amsel",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "If the vase is not 1700s, item 1 is a fib."
+    },
+    {
+     "id": "line-2",
+     "text": "Numbers were on the objects. Were."
+    },
+    {
+     "id": "line-3",
+     "text": "A fresh list. Each number finds its thing.",
+     "after": [
+      "s-reprint"
+     ]
+    }
+   ],
+   "scenarios": [
+    "shuffled-labels"
    ]
   },
   {
@@ -65,22 +200,108 @@
    ]
   },
   {
-   "id": "bruno-greeting",
+   "id": "bruno-dinosaur-room-greeting",
    "personId": "bruno",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "Careful where you step, {first}. It's drying."
+     "text": "Careful, {first}. That's a rib you're near."
     },
     {
      "id": "line-2",
-     "text": "If it can't be undone, don't do it."
+     "text": "Almost whole. Don't rush the almost.",
+     "days": [
+      "wed"
+     ]
     },
     {
      "id": "line-3",
-     "text": "Smell that? Rabbit-skin glue. Lovely stuff."
+     "text": "Left leg arrived left side up. Good hands.",
+     "after": [
+      "d-left-leg"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "You mended the fern. It barely shows. Perfect.",
+     "after": [
+      "d-fern"
+     ]
     }
+   ],
+   "scenarios": [
+    "dinosaur-room"
+   ]
+  },
+  {
+   "id": "bruno-borrowed-collection-greeting",
+   "personId": "bruno",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Borrowed things: touch them twice as gently."
+    },
+    {
+     "id": "line-2",
+     "text": "That frame cracked in somebody's van.",
+     "days": [
+      "thu"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Condition checked. Every scratch written. Good.",
+     "after": [
+      "b-check"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Mount's polished. It won't mark their silver.",
+     "after": [
+      "b-mount"
+     ]
+    }
+   ],
+   "scenarios": [
+    "borrowed-collection"
+   ]
+  },
+  {
+   "id": "bruno-shuffled-labels-greeting",
+   "personId": "bruno",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Look at the glaze before the label."
+    },
+    {
+     "id": "line-2",
+     "text": "Old photo's got a vase in it. Look close.",
+     "days": [
+      "wed"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "The date that fits isn't the one we liked.",
+     "after": [
+      "s-date"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "You compared the marks. Now we know something.",
+     "after": [
+      "s-marks"
+     ]
+    }
+   ],
+   "scenarios": [
+    "shuffled-labels"
    ]
   },
   {
@@ -90,16 +311,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "Every repair should admit it happened."
+     "text": "Sixty million years, and they want it by Friday."
     },
     {
      "id": "line-2",
-     "text": "I once spent a week on one teacup handle."
+     "text": "That dig diary's writer couldn't count to forty."
     },
     {
      "id": "line-3",
-     "text": "Good glue lets go when you ask nicely."
+     "text": "The crest is on. Don't look at it hard.",
+     "after": [
+      "d-crest"
+     ]
     }
+   ],
+   "scenarios": [
+    "dinosaur-room"
+   ]
+  },
+  {
+   "id": "bruno-ambient",
+   "personId": "bruno",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "If we chip a loan, we chip a friendship."
+    },
+    {
+     "id": "line-2",
+     "text": "Every lender swears it arrived perfect."
+    },
+    {
+     "id": "line-3",
+     "text": "The frame's with the director. I warned it.",
+     "after": [
+      "b-frame"
+     ]
+    }
+   ],
+   "scenarios": [
+    "borrowed-collection"
+   ]
+  },
+  {
+   "id": "bruno-ambient",
+   "personId": "bruno",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "I glued that vase's lip once. Thought nothing."
+    },
+    {
+     "id": "line-2",
+     "text": "Somebody shuffled labels. Not with clean hands."
+    },
+    {
+     "id": "line-3",
+     "text": "Lens went to the director. Handle gently.",
+     "after": [
+      "s-lens"
+     ]
+    }
+   ],
+   "scenarios": [
+    "shuffled-labels"
    ]
   },
   {
@@ -118,30 +395,108 @@
    ]
   },
   {
-   "id": "celeste-greeting",
+   "id": "celeste-dinosaur-room-greeting",
    "personId": "celeste",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "{first}! Smile, a donor might be watching."
+     "text": "{first}! Friday: donors, bunting, dinosaur!"
     },
     {
      "id": "line-2",
-     "text": "Darling, have a scone, they're sponsored."
+     "text": "Eleven crates! Imagine the photographs!",
+     "days": [
+      "mon"
+     ]
     },
     {
      "id": "line-3",
-     "text": "Friday will be glorious. It has to be."
+     "text": "The old pledge! That family owes us a tail.",
+     "after": [
+      "d-pledge"
+     ]
     },
     {
      "id": "line-4",
-     "text": "Three donors confirmed. Two are lovely.",
-     "days": [
-      "tue",
-      "wed"
+     "text": "You opened the doors! I wept into a scone.",
+     "after": [
+      "d-open"
      ]
     }
+   ],
+   "scenarios": [
+    "dinosaur-room"
+   ]
+  },
+  {
+   "id": "celeste-borrowed-collection-greeting",
+   "personId": "celeste",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! Five museums! Five sets of donors!"
+    },
+    {
+     "id": "line-2",
+     "text": "Case room opens today. Teeth! Smile!",
+     "days": [
+      "fri"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "The lender's purring. You're wasted on labels.",
+     "after": [
+      "b-calm"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Drivers thanked. They've asked for the scones.",
+     "after": [
+      "b-drivers"
+     ]
+    }
+   ],
+   "scenarios": [
+    "borrowed-collection"
+   ]
+  },
+  {
+   "id": "celeste-shuffled-labels-greeting",
+   "personId": "celeste",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! Donors love that vase. Oh dear."
+    },
+    {
+     "id": "line-2",
+     "text": "School tour today. Sticky fingers, loose labels!",
+     "days": [
+      "tue"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "The school adored you. One child wants your job.",
+     "after": [
+      "s-tour"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Donors fed before the news. Masterful.",
+     "after": [
+      "s-donors"
+     ]
+    }
+   ],
+   "scenarios": [
+    "shuffled-labels"
    ]
   },
   {
@@ -151,16 +506,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "A donor who is fed is a donor who returns."
+     "text": "Donors want to meet the skull first."
     },
     {
      "id": "line-2",
-     "text": "I never say money before the second cup."
+     "text": "A nameless dinosaur is a fundraising opportunity."
     },
     {
      "id": "line-3",
-     "text": "Put the best thing where people walk in."
+     "text": "Thank-you sent. They'll give a second rib.",
+     "after": [
+      "d-thanks"
+     ]
     }
+   ],
+   "scenarios": [
+    "dinosaur-room"
+   ]
+  },
+  {
+   "id": "celeste-ambient",
+   "personId": "celeste",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "A lender fed is a lender who lends again."
+    },
+    {
+     "id": "line-2",
+     "text": "What hangs in the middle? Something rich."
+    },
+    {
+     "id": "line-3",
+     "text": "The walk-round went well. They laughed twice.",
+     "after": [
+      "b-walk"
+     ]
+    }
+   ],
+   "scenarios": [
+    "borrowed-collection"
+   ]
+  },
+  {
+   "id": "celeste-ambient",
+   "personId": "celeste",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Half our pledges mention the founder's vase."
+    },
+    {
+     "id": "line-2",
+     "text": "A label mix-up is a lovely story. After Friday."
+    },
+    {
+     "id": "line-3",
+     "text": "Your tour! I heard applause and one gasp.",
+     "after": [
+      "s-give"
+     ]
+    }
+   ],
+   "scenarios": [
+    "shuffled-labels"
    ]
   },
   {
@@ -179,22 +590,108 @@
    ]
   },
   {
-   "id": "dov-greeting",
+   "id": "dov-dinosaur-room-greeting",
    "personId": "dov",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "Evening, {first}. I know it's morning."
+     "text": "{first}. Those crates creaked all night."
     },
     {
      "id": "line-2",
-     "text": "Pull up a stool. You've a face for a story."
+     "text": "Lights go on in the hall today. Stand back.",
+     "days": [
+      "thu"
+     ]
     },
     {
      "id": "line-3",
-     "text": "All quiet. The whale didn't move. Much."
+     "text": "My torch is back. It's seen things now.",
+     "after": [
+      "d-torch"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Clock's wound. It'll count us down to Friday.",
+     "after": [
+      "d-clock"
+     ]
     }
+   ],
+   "scenarios": [
+    "dinosaur-room"
+   ]
+  },
+  {
+   "id": "dov-borrowed-collection-greeting",
+   "personId": "dov",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Five vans, five hours. I'm on all of them."
+    },
+    {
+     "id": "line-2",
+     "text": "A clock's coming. Another one to wind.",
+     "days": [
+      "tue"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "The new clock's two minutes off mine. Rivalry.",
+     "after": [
+      "b-clock"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Windows latched. The silver can sleep.",
+     "after": [
+      "b-windows"
+     ]
+    }
+   ],
+   "scenarios": [
+    "borrowed-collection"
+   ]
+  },
+  {
+   "id": "dov-shuffled-labels-greeting",
+   "personId": "dov",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. I swear the labels moved on my shift."
+    },
+    {
+     "id": "line-2",
+     "text": "Whale label's on the umbrella stand.",
+     "days": [
+      "mon"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Clock label's home. It was on a kettle.",
+     "after": [
+      "s-clocklabel"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Heard you ring the bell. Lovely wrist.",
+     "after": [
+      "s-bell"
+     ]
+    }
+   ],
+   "scenarios": [
+    "shuffled-labels"
    ]
   },
   {
@@ -204,16 +701,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "Every object here has a story, and I've checked about half."
+     "text": "I guard a skull now. It doesn't chat."
     },
     {
      "id": "line-2",
-     "text": "Night shift is when the clocks talk loudest."
+     "text": "Fitch swears at noon. You can set clocks by it."
     },
     {
      "id": "line-3",
-     "text": "Never trust a museum with no creaking floor."
+     "text": "Old digger's diary, eh? Read page nine?",
+     "after": [
+      "d-diary"
+     ]
     }
+   ],
+   "scenarios": [
+    "dinosaur-room"
+   ]
+  },
+  {
+   "id": "dov-ambient",
+   "personId": "dov",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Borrowed silver glints at night. Distracting."
+    },
+    {
+     "id": "line-2",
+     "text": "Lender's clock ticks louder. Show-off."
+    },
+    {
+     "id": "line-3",
+     "text": "You kept the sun off them. They don't tan well.",
+     "after": [
+      "b-sun"
+     ]
+    }
+   ],
+   "scenarios": [
+    "borrowed-collection"
+   ]
+  },
+  {
+   "id": "dov-ambient",
+   "personId": "dov",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "I didn't see who did it. I saw a biscuit crumb."
+    },
+    {
+     "id": "line-2",
+     "text": "My gran sold the founder a vase. Or a pot."
+    },
+    {
+     "id": "line-3",
+     "text": "You liked my story? There's a sequel.",
+     "after": [
+      "s-story"
+     ]
+    }
+   ],
+   "scenarios": [
+    "shuffled-labels"
    ]
   },
   {
@@ -232,22 +785,108 @@
    ]
   },
   {
-   "id": "eira-greeting",
+   "id": "eira-dinosaur-room-greeting",
    "personId": "eira",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "Sign here, {first}. And here."
+     "text": "{first}. Eleven crates. I count eleven. Sign."
     },
     {
      "id": "line-2",
-     "text": "Crate count is good. So far."
+     "text": "The tail is in crates seven and eight. Allegedly.",
+     "days": [
+      "tue"
+     ]
     },
     {
      "id": "line-3",
-     "text": "If it isn't written down, it didn't arrive."
+     "text": "Envelopes received. Every one. Ticked.",
+     "after": [
+      "d-envelopes"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Guest list complete. No smudges.",
+     "after": [
+      "d-guests"
+     ]
     }
+   ],
+   "scenarios": [
+    "dinosaur-room"
+   ]
+  },
+  {
+   "id": "eira-borrowed-collection-greeting",
+   "personId": "eira",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Lender one of five. Sign there."
+    },
+    {
+     "id": "line-2",
+     "text": "First van today. Forms in threes.",
+     "days": [
+      "mon"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Slips collected. Every one signed. Every one.",
+     "after": [
+      "b-slips"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "You traced the form. I slept.",
+     "after": [
+      "b-form"
+     ]
+    }
+   ],
+   "scenarios": [
+    "borrowed-collection"
+   ]
+  },
+  {
+   "id": "eira-shuffled-labels-greeting",
+   "personId": "eira",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Zero labels match the list."
+    },
+    {
+     "id": "line-2",
+     "text": "Tour day. Every label checked. Twice.",
+     "days": [
+      "fri"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Three more labels logged. Twelve wrong, total.",
+     "after": [
+      "s-three"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Director's seen it. Signed. Dated.",
+     "after": [
+      "s-show"
+     ]
+    }
+   ],
+   "scenarios": [
+    "shuffled-labels"
    ]
   },
   {
@@ -257,16 +896,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "Loan forms come in threes for a reason."
+     "text": "No instructions also means no packing list."
     },
     {
      "id": "line-2",
-     "text": "I label the labels."
+     "text": "Crate four says “rocks?”. I object to the mark."
     },
     {
      "id": "line-3",
-     "text": "A missing signature is a missing object."
+     "text": "Cups signed into the dock. Forty.",
+     "after": [
+      "d-cups"
+     ]
     }
+   ],
+   "scenarios": [
+    "dinosaur-room"
+   ]
+  },
+  {
+   "id": "eira-ambient",
+   "personId": "eira",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Five lenders spell “received” four ways."
+    },
+    {
+     "id": "line-2",
+     "text": "The empty case is on my list as “empty”."
+    },
+    {
+     "id": "line-3",
+     "text": "Filed by lender, then date. Beautiful.",
+     "after": [
+      "b-file"
+     ]
+    }
+   ],
+   "scenarios": [
+    "borrowed-collection"
+   ]
+  },
+  {
+   "id": "eira-ambient",
+   "personId": "eira",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Whoever did this didn't sign for it."
+    },
+    {
+     "id": "line-2",
+     "text": "The 1911 receipt is missing its second page."
+    },
+    {
+     "id": "line-3",
+     "text": "Story checked. It has fewer holes now.",
+     "after": [
+      "s-checkstory"
+     ]
+    }
+   ],
+   "scenarios": [
+    "shuffled-labels"
    ]
   },
   {
@@ -285,22 +980,108 @@
    ]
   },
   {
-   "id": "fitch-greeting",
+   "id": "fitch-dinosaur-room-greeting",
    "personId": "fitch",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "{first}, hold this. Good."
+     "text": "{first}. Skull's heavy. Frame isn't done."
     },
     {
      "id": "line-2",
-     "text": "Noon. Everything by noon."
+     "text": "Almost a dinosaur. Almost a stand.",
+     "days": [
+      "wed"
+     ]
     },
     {
      "id": "line-3",
-     "text": "No time, plenty of nails."
+     "text": "Coffee. Good. Now I can lift a rib.",
+     "after": [
+      "d-coffee"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Last rib's up. Nobody sneeze.",
+     "after": [
+      "d-rib"
+     ]
     }
+   ],
+   "scenarios": [
+    "dinosaur-room"
+   ]
+  },
+  {
+   "id": "fitch-borrowed-collection-greeting",
+   "personId": "fitch",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Five loans, one case short."
+    },
+    {
+     "id": "line-2",
+     "text": "Lenders' call today. Keep it short.",
+     "days": [
+      "wed"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Case four's level. Don't let anyone lean.",
+     "after": [
+      "b-rehang"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Last case is in. I may sit. Briefly.",
+     "after": [
+      "b-lastcase"
+     ]
+    }
+   ],
+   "scenarios": [
+    "borrowed-collection"
+   ]
+  },
+  {
+   "id": "fitch-shuffled-labels-greeting",
+   "personId": "fitch",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Labels on wrong cases. Screw them down."
+    },
+    {
+     "id": "line-2",
+     "text": "Vase meeting. It's a pot. Sit it somewhere.",
+     "days": [
+      "thu"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Glass eye's back in. Stop it looking at me.",
+     "after": [
+      "s-eye"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Vase carried. In one piece. You breathed wrong.",
+     "after": [
+      "s-carry"
+     ]
+    }
+   ],
+   "scenarios": [
+    "shuffled-labels"
    ]
   },
   {
@@ -310,16 +1091,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "If it wobbles, it isn't done."
+     "text": "Eleven crates, one saw."
     },
     {
      "id": "line-2",
-     "text": "Measure twice, then stop measuring."
+     "text": "Bruno says slow. Friday says no."
     },
     {
      "id": "line-3",
-     "text": "A good plinth is a quiet plinth."
+     "text": "Skull's mounted crooked? No. That's his face.",
+     "after": [
+      "d-skull"
+     ]
     }
+   ],
+   "scenarios": [
+    "dinosaur-room"
+   ]
+  },
+  {
+   "id": "fitch-ambient",
+   "personId": "fitch",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Every lender wants a different height."
+    },
+    {
+     "id": "line-2",
+     "text": "That urn needs a wider plinth. Or luck."
+    },
+    {
+     "id": "line-3",
+     "text": "Silver's in. Fingerprints not mine.",
+     "after": [
+      "b-silver"
+     ]
+    }
+   ],
+   "scenarios": [
+    "borrowed-collection"
+   ]
+  },
+  {
+   "id": "fitch-ambient",
+   "personId": "fitch",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "If it's a copy, it still needs a good plinth."
+    },
+    {
+     "id": "line-2",
+     "text": "Somebody used tape on my cases. Tape!"
+    },
+    {
+     "id": "line-3",
+     "text": "That plinth of yours is quiet. Nice.",
+     "after": [
+      "s-plinth"
+     ]
+    }
+   ],
+   "scenarios": [
+    "shuffled-labels"
    ]
   },
   {
@@ -338,22 +1175,108 @@
    ]
   },
   {
-   "id": "gilly-greeting",
+   "id": "gilly-dinosaur-room-greeting",
    "personId": "gilly",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "{first}! Have you met the gurnard?"
+     "text": "{first}! The dinosaur may have eaten fish!"
     },
     {
      "id": "line-2",
-     "text": "Oh good, someone to tell about fish."
+     "text": "New neighbors in eleven boxes! Fish-jealous.",
+     "days": [
+      "mon"
+     ]
     },
     {
      "id": "line-3",
-     "text": "The herring wants you to know it's fine."
+     "text": "Your fish facts! The gurnard is thrilled.",
+     "after": [
+      "d-fish"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "The whale's dusted. She looks ten years younger.",
+     "after": [
+      "d-dust"
+     ]
     }
+   ],
+   "scenarios": [
+    "dinosaur-room"
+   ]
+  },
+  {
+   "id": "gilly-borrowed-collection-greeting",
+   "personId": "gilly",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! One of the loans is a FISH print!"
+    },
+    {
+     "id": "line-2",
+     "text": "Lender walk today. I've rehearsed quietly.",
+     "days": [
+      "thu"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You asked who signed. I saw them, you know!",
+     "after": [
+      "b-who"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "The lender asked about herring. Best day.",
+     "after": [
+      "b-walk"
+     ]
+    }
+   ],
+   "scenarios": [
+    "borrowed-collection"
+   ]
+  },
+  {
+   "id": "gilly-shuffled-labels-greeting",
+   "personId": "gilly",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! My gurnard is labeled “tea cosy”."
+    },
+    {
+     "id": "line-2",
+     "text": "Ask me about 1911. I've heard things.",
+     "days": [
+      "wed"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You named the fish! I've made a little sign.",
+     "after": [
+      "s-name"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Whale label back. She was so upset.",
+     "after": [
+      "s-whaleback"
+     ]
+    }
+   ],
+   "scenarios": [
+    "shuffled-labels"
    ]
   },
   {
@@ -363,16 +1286,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "That one with the sad mouth is my favorite."
+     "text": "The whale was our biggest thing till Monday."
     },
     {
      "id": "line-2",
-     "text": "Whales are just very large good news."
+     "text": "I'm adding a dinosaur bit to my tour. Short."
     },
     {
      "id": "line-3",
-     "text": "I volunteer on the days the fish need me."
+     "text": "That choir sang to the herring. Herring loved it.",
+     "after": [
+      "d-choir"
+     ]
     }
+   ],
+   "scenarios": [
+    "dinosaur-room"
+   ]
+  },
+  {
+   "id": "gilly-ambient",
+   "personId": "gilly",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Five museums and nobody lent a whale."
+    },
+    {
+     "id": "line-2",
+     "text": "I want the print in the middle. Obviously."
+    },
+    {
+     "id": "line-3",
+     "text": "My list! You read all nine pages?",
+     "after": [
+      "b-list"
+     ]
+    }
+   ],
+   "scenarios": [
+    "borrowed-collection"
+   ]
+  },
+  {
+   "id": "gilly-ambient",
+   "personId": "gilly",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "One herring is wearing the founder's card."
+    },
+    {
+     "id": "line-2",
+     "text": "My great-aunt polished that vase. With jam?"
+    },
+    {
+     "id": "line-3",
+     "text": "You answered them straight. Better than I would.",
+     "after": [
+      "s-visitor"
+     ]
+    }
+   ],
+   "scenarios": [
+    "shuffled-labels"
    ]
   },
   {

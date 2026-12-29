@@ -24,6 +24,8 @@ export function MailIcon(props: {
   /** Opens the computer; set only with Remote Work. */
   readonly onOpen?: (() => void) | undefined;
   readonly teleport: MailTeleport;
+  /** Walks back to the computer (SCR-2494). */
+  readonly onWalk: () => void;
 }): JSX.Element {
   const { unread, onOpen } = props;
   const [open, setOpen] = useState(false);
@@ -70,6 +72,15 @@ export function MailIcon(props: {
       {open && !onOpen ? (
         <div class="mailpop" role="dialog" aria-label={ownInbox(words) ? words.apps.inbox : "Mail"}>
           <p>{inbox}</p>
+          <Button
+            variant="secondary"
+            onClick={() => {
+              setOpen(false);
+              props.onWalk();
+            }}
+          >
+            Go here
+          </Button>
           <Button
             variant="secondary"
             why={props.teleport.why}

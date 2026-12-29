@@ -5,29 +5,108 @@
  "id": "bitmap-basement-dialogue-bank",
  "linePools": [
   {
-   "id": "vic-greeting",
+   "id": "vic-going-gold-greeting",
    "personId": "vic",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "{first}! Thursday. That is all I have to say."
+     "text": "{first}! Level eight. Does it end yet?"
     },
     {
      "id": "line-2",
-     "text": "Walk and talk, {first}."
+     "text": "The factory wants a form. We want an ending.",
+     "days": [
+      "wed"
+     ]
     },
     {
      "id": "line-3",
-     "text": "Is it done? Do not answer that."
+     "text": "You played level one. Fun, right? Say fun.",
+     "after": [
+      "g-level-one"
+     ]
     },
     {
      "id": "line-4",
-     "text": "Four days. Four.",
-     "days": [
-      "mon"
+     "text": "Form's filled. Factory can't say a thing.",
+     "after": [
+      "g-form"
      ]
     }
+   ],
+   "scenarios": [
+    "going-gold"
+   ]
+  },
+  {
+   "id": "vic-box-art-war-greeting",
+   "personId": "vic",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Four free kilobytes. No fighting. Fighting."
+    },
+    {
+     "id": "line-2",
+     "text": "Box goes to print. Whose name's on it?",
+     "days": [
+      "wed"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Your chart. So small, four kilobytes.",
+     "after": [
+      "b-chart"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "It fits! Art, song and code. Who knew?",
+     "after": [
+      "b-fit"
+     ]
+    }
+   ],
+   "scenarios": [
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "vic-cursed-cartridge-greeting",
+   "personId": "vic",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. It passed every test. Then it froze."
+    },
+    {
+     "id": "line-2",
+     "text": "Ship it or drawer it? Risk review's today.",
+     "days": [
+      "wed"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You froze it yourself. So it's real. Great.",
+     "after": [
+      "c-freeze"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "You reached the end. I might actually weep.",
+     "after": [
+      "c-play-end"
+     ]
+    }
+   ],
+   "scenarios": [
+    "cursed-cartridge"
    ]
   },
   {
@@ -37,16 +116,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "I mortgaged a very small car for this."
+     "text": "Square Dragon ships Thursday. With or without sleep."
     },
     {
      "id": "line-2",
-     "text": "A game that ships late does not ship."
+     "text": "Parity says it loops. I say it lingers."
     },
     {
      "id": "line-3",
-     "text": "My first game fit on one tape. So did my lunch."
+     "text": "Hex traced the loop. Somebody kiss Hex.",
+     "after": [
+      "g-trace"
+     ]
     }
+   ],
+   "scenarios": [
+    "going-gold"
+   ]
+  },
+  {
+   "id": "vic-ambient",
+   "personId": "vic",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "The sequel has to beat Square Dragon."
+    },
+    {
+     "id": "line-2",
+     "text": "Lumen, Nova, Hex. One sandwich, three mouths."
+    },
+    {
+     "id": "line-3",
+     "text": "You found bytes. I'd marry a byte today.",
+     "after": [
+      "b-savings"
+     ]
+    }
+   ],
+   "scenarios": [
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "vic-ambient",
+   "personId": "vic",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Three fixes, each fine. Together, a brick."
+    },
+    {
+     "id": "line-2",
+     "text": "Factory presses Thursday. I press my temples."
+    },
+    {
+     "id": "line-3",
+     "text": "Hex has an order for the patches. Praise be.",
+     "after": [
+      "c-order"
+     ]
+    }
+   ],
+   "scenarios": [
+    "cursed-cartridge"
    ]
   },
   {
@@ -65,30 +200,108 @@
    ]
   },
   {
-   "id": "nova-greeting",
+   "id": "nova-going-gold-greeting",
    "personId": "nova",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "Listen. No, listen."
+     "text": "{first}, the dragon's theme. Hum it back."
     },
     {
      "id": "line-2",
-     "text": "{first}, hum this back to me."
+     "text": "The loop on level eight hums in F. Rude.",
+     "days": [
+      "tue"
+     ]
     },
     {
      "id": "line-3",
-     "text": "Three voices, and one of them is noise. I love it."
+     "text": "You heard the channels. The noise one's mine.",
+     "after": [
+      "g-sound"
+     ]
     },
     {
      "id": "line-4",
-     "text": "The boss theme is nearly perfect.",
-     "days": [
-      "mon",
-      "tue"
+     "text": "The fanfare's in. The dragon enters properly.",
+     "after": [
+      "g-cue"
      ]
     }
+   ],
+   "scenarios": [
+    "going-gold"
+   ]
+  },
+  {
+   "id": "nova-box-art-war-greeting",
+   "personId": "nova",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! The sequel deserves a second voice."
+    },
+    {
+     "id": "line-2",
+     "text": "They want to squash my theme. Listen first.",
+     "days": [
+      "tue"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You heard me out. You're the only one.",
+     "after": [
+      "b-hear-nova"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Half the bytes, same tune. I'm furious.",
+     "after": [
+      "b-compress"
+     ]
+    }
+   ],
+   "scenarios": [
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "nova-cursed-cartridge-greeting",
+   "personId": "nova",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. The song stutters before it freezes. Listen."
+    },
+    {
+     "id": "line-2",
+     "text": "Three fixes. My tune hates one of them.",
+     "days": [
+      "tue"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You noted the glitch. Bar nine, yes?",
+     "after": [
+      "c-glitch"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "My name's in the credits. Frozen forever. Good.",
+     "after": [
+      "c-credit"
+     ]
+    }
+   ],
+   "scenarios": [
+    "cursed-cartridge"
    ]
   },
   {
@@ -98,16 +311,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "A boss without a theme is just a large obstacle."
+     "text": "An endless level needs a very patient tune."
     },
     {
      "id": "line-2",
-     "text": "I can fit a whole chorus in one square wave. Nearly."
+     "text": "Lumen painted the dragon green. It sounds purple."
     },
     {
      "id": "line-3",
-     "text": "If you skip the second bar I will know."
+     "text": "Take three. I knew you had ears.",
+     "after": [
+      "g-takes"
+     ]
     }
+   ],
+   "scenarios": [
+    "going-gold"
+   ]
+  },
+  {
+   "id": "nova-ambient",
+   "personId": "nova",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Lumen wants art. Art doesn't get stuck in heads."
+    },
+    {
+     "id": "line-2",
+     "text": "Hex says music is data. Hex is data."
+    },
+    {
+     "id": "line-3",
+     "text": "That take's going in the sequel. Or else.",
+     "after": [
+      "b-record"
+     ]
+    }
+   ],
+   "scenarios": [
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "nova-ambient",
+   "personId": "nova",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "A freeze is a note held too long."
+    },
+    {
+     "id": "line-2",
+     "text": "Under the freeze there's a melody. Not mine."
+    },
+    {
+     "id": "line-3",
+     "text": "I'm calm. That's you. Don't gloat.",
+     "after": [
+      "c-calm"
+     ]
+    }
+   ],
+   "scenarios": [
+    "cursed-cartridge"
    ]
   },
   {
@@ -126,29 +395,108 @@
    ]
   },
   {
-   "id": "hex-greeting",
+   "id": "hex-going-gold-greeting",
    "personId": "hex",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "{first}. You are using a byte of my time."
+     "text": "{first}. Level eight reads one byte too far. Maybe."
     },
     {
      "id": "line-2",
-     "text": "Do not touch the second keyboard."
+     "text": "Gold day. Do not breathe on the burner.",
+     "days": [
+      "thu"
+     ]
     },
     {
      "id": "line-3",
-     "text": "Forty bytes free. It has been a good morning."
+     "text": "Tape's tapes. Correct ones. Unusual.",
+     "after": [
+      "g-tapes"
+     ]
     },
     {
      "id": "line-4",
-     "text": "Save often. I mean it.",
+     "text": "Your report was exact. I kept it.",
+     "after": [
+      "g-report"
+     ]
+    }
+   ],
+   "scenarios": [
+    "going-gold"
+   ]
+  },
+  {
+   "id": "hex-box-art-war-greeting",
+   "personId": "hex",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. 4096 bytes. Three claims of 4096."
+    },
+    {
+     "id": "line-2",
+     "text": "Measure before anyone speaks. Please.",
      "days": [
       "mon"
      ]
+    },
+    {
+     "id": "line-3",
+     "text": "You listened. 1100 bytes well spent.",
+     "after": [
+      "b-hear-hex"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Loader patched. 310 bytes returned.",
+     "after": [
+      "b-loader"
+     ]
     }
+   ],
+   "scenarios": [
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "hex-cursed-cartridge-greeting",
+   "personId": "hex",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. All three fixes write to one address."
+    },
+    {
+     "id": "line-2",
+     "text": "Only cartridges with all three freeze. Think.",
+     "days": [
+      "mon"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Your memory map. There is the collision.",
+     "after": [
+      "c-map"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "The tape. You recovered what we forgot.",
+     "after": [
+      "c-recover"
+     ]
+    }
+   ],
+   "scenarios": [
+    "cursed-cartridge"
    ]
   },
   {
@@ -158,16 +506,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "Every bug is a sentence the machine read correctly."
+     "text": "The dragon respawns because something tells it to."
     },
     {
      "id": "line-2",
-     "text": "I once saved a game by removing the letter e."
+     "text": "Pizza at one. Loop at two. Priorities."
     },
     {
      "id": "line-3",
-     "text": "The stack is not a place to keep things."
+     "text": "The loop was a counter. Of course it was.",
+     "after": [
+      "g-trace"
+     ]
     }
+   ],
+   "scenarios": [
+    "going-gold"
+   ]
+  },
+  {
+   "id": "hex-ambient",
+   "personId": "hex",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Lumen's clouds cost more than my physics."
+    },
+    {
+     "id": "line-2",
+     "text": "A ruling without numbers is a mood."
+    },
+    {
+     "id": "line-3",
+     "text": "You read my code. Nobody does that.",
+     "after": [
+      "b-read-code"
+     ]
+    }
+   ],
+   "scenarios": [
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "hex-ambient",
+   "personId": "hex",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Order matters. Patch B before A eats the stack."
+    },
+    {
+     "id": "line-2",
+     "text": "Something older runs under our code."
+    },
+    {
+     "id": "line-3",
+     "text": "It builds. It runs. I distrust it.",
+     "after": [
+      "c-rebuild"
+     ]
+    }
+   ],
+   "scenarios": [
+    "cursed-cartridge"
    ]
   },
   {
@@ -186,29 +590,108 @@
    ]
   },
   {
-   "id": "lumen-greeting",
+   "id": "lumen-going-gold-greeting",
    "personId": "lumen",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "Hold still, {first}. You would be nine colors."
+     "text": "{first}, the dragon is nine squares. Count them."
     },
     {
      "id": "line-2",
-     "text": "Come and see the dragon's left eye."
-    },
-    {
-     "id": "line-3",
-     "text": "Sixteen. Not fifteen. Not seventeen."
-    },
-    {
-     "id": "line-4",
-     "text": "I drew the map upside down once. Once.",
+     "text": "Level one looks right. After that, who knows.",
      "days": [
       "mon"
      ]
+    },
+    {
+     "id": "line-3",
+     "text": "The dragon's packed. Every square behaves.",
+     "after": [
+      "g-sprites"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "The factory has my art? Flat, I hope.",
+     "after": [
+      "g-deliver-art"
+     ]
     }
+   ],
+   "scenarios": [
+    "going-gold"
+   ]
+  },
+  {
+   "id": "lumen-box-art-war-greeting",
+   "personId": "lumen",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. The sequel's sky deserves a third blue."
+    },
+    {
+     "id": "line-2",
+     "text": "The ruling's today. I brought both palettes.",
+     "days": [
+      "thu"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Same dragon, 600 bytes thinner. It's sulking.",
+     "after": [
+      "b-repack"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "The box proof is lovely. No fingerprints, please.",
+     "after": [
+      "b-box"
+     ]
+    }
+   ],
+   "scenarios": [
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "lumen-cursed-cartridge-greeting",
+   "personId": "lumen",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. The screen freezes mid-dragon. Awful pose."
+    },
+    {
+     "id": "line-2",
+     "text": "If it goes in the drawer, so does the dragon.",
+     "days": [
+      "wed"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Those initials in the art. I never drew them.",
+     "after": [
+      "c-initials"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Palette's fixed. One fix down.",
+     "after": [
+      "c-palette"
+     ]
+    }
+   ],
+   "scenarios": [
+    "cursed-cartridge"
    ]
   },
   {
@@ -218,16 +701,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "One pixel in the right place is a smile."
+     "text": "Level eight's walls are my best blue. Wasted."
     },
     {
      "id": "line-2",
-     "text": "The sky is two blues and a lie."
+     "text": "A looping dragon is at least well drawn."
     },
     {
      "id": "line-3",
-     "text": "I counted the grass. It is very good grass."
+     "text": "Art's signed. No more dragons tonight.",
+     "after": [
+      "g-art"
+     ]
     }
+   ],
+   "scenarios": [
+    "going-gold"
+   ]
+  },
+  {
+   "id": "lumen-ambient",
+   "personId": "lumen",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Nova's song is big. My dragon is quiet and right."
+    },
+    {
+     "id": "line-2",
+     "text": "I could give up the clouds. One cloud."
+    },
+    {
+     "id": "line-3",
+     "text": "The mockup. See how much room a sky needs?",
+     "after": [
+      "b-mockup"
+     ]
+    }
+   ],
+   "scenarios": [
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "lumen-ambient",
+   "personId": "lumen",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "One of the three fixes is mine. I feel sick."
+    },
+    {
+     "id": "line-2",
+     "text": "A frozen frame shows every mistake."
+    },
+    {
+     "id": "line-3",
+     "text": "All signed. My dragon's on it.",
+     "after": [
+      "c-sign"
+     ]
+    }
+   ],
+   "scenarios": [
+    "cursed-cartridge"
    ]
   },
   {
@@ -246,29 +785,108 @@
    ]
   },
   {
-   "id": "parity-greeting",
+   "id": "parity-going-gold-greeting",
    "personId": "parity",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "{first}. Steps to reproduce?"
+     "text": "{first}. Level eight: does not end. Step one, play."
     },
     {
      "id": "line-2",
-     "text": "Welcome to the arcade. Touch nothing, then tell me."
+     "text": "The dragon came back forty-one times. I logged it.",
+     "days": [
+      "tue"
+     ]
     },
     {
      "id": "line-3",
-     "text": "I broke it forty times before breakfast."
+     "text": "Your crash report had steps. I framed it.",
+     "after": [
+      "g-crash"
+     ]
     },
     {
      "id": "line-4",
-     "text": "Level eight. You will see.",
-     "days": [
-      "mon"
+     "text": "Last pass done. Level eight ends. I checked.",
+     "after": [
+      "g-last"
      ]
     }
+   ],
+   "scenarios": [
+    "going-gold"
+   ]
+  },
+  {
+   "id": "parity-box-art-war-greeting",
+   "personId": "parity",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. The new war: 6 memos, 0 numbers."
+    },
+    {
+     "id": "line-2",
+     "text": "Someone should offer a swap. I'm neutral.",
+     "days": [
+      "tue"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "A swap was offered. Nobody left the room.",
+     "after": [
+      "b-swap"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Demo built. All three sides can break it.",
+     "after": [
+      "b-demo-build"
+     ]
+    }
+   ],
+   "scenarios": [
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "parity-cursed-cartridge-greeting",
+   "personId": "parity",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Freeze: level eight, all three fixes. Steps?"
+    },
+    {
+     "id": "line-2",
+     "text": "Ship or scrap. I brought the list.",
+     "days": [
+      "thu"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Your pattern matches mine. Seven of seven.",
+     "after": [
+      "c-pattern"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Checksum signed. My name. My risk.",
+     "after": [
+      "c-checksum"
+     ]
+    }
+   ],
+   "scenarios": [
+    "cursed-cartridge"
    ]
   },
   {
@@ -278,16 +896,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "Step one: it works. Step two: a person arrives."
+     "text": "The dragon dies, then it doesn't. That's the list."
     },
     {
      "id": "line-2",
-     "text": "I keep every crash. I have a drawer."
+     "text": "Vic asks hourly if it's fixed. I log that too."
     },
     {
      "id": "line-3",
-     "text": "A bug you cannot repeat is a rumor."
+     "text": "The new build. I will try to hurt it.",
+     "after": [
+      "g-build"
+     ]
     }
+   ],
+   "scenarios": [
+    "going-gold"
+   ]
+  },
+  {
+   "id": "parity-ambient",
+   "personId": "parity",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "I tested the sequel. It has one level and three owners."
+    },
+    {
+     "id": "line-2",
+     "text": "Lumen and Nova agreed at 3:14. Briefly."
+    },
+    {
+     "id": "line-3",
+     "text": "You read the rules. Rule six helps a lot.",
+     "after": [
+      "b-rules"
+     ]
+    }
+   ],
+   "scenarios": [
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "parity-ambient",
+   "personId": "parity",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "It passed forty-one tests. Forty-two found it."
+    },
+    {
+     "id": "line-2",
+     "text": "I test each fix alone. Alone, they behave."
+    },
+    {
+     "id": "line-3",
+     "text": "Retest done. All green. I'm suspicious.",
+     "after": [
+      "c-retest"
+     ]
+    }
+   ],
+   "scenarios": [
+    "cursed-cartridge"
    ]
   },
   {
@@ -306,30 +980,108 @@
    ]
   },
   {
-   "id": "dot-greeting",
+   "id": "dot-going-gold-greeting",
    "personId": "dot",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "{first}, love! Have you had a slice?"
+     "text": "{first}, love! Eight of us and one dragon. Eat."
     },
     {
      "id": "line-2",
-     "text": "Sign the book, take a biscuit."
+     "text": "Sign the book. First visitor of 1987's worst week.",
+     "days": [
+      "mon"
+     ]
     },
     {
      "id": "line-3",
-     "text": "If it is lost, I have it."
+     "text": "Pizza's ordered. You may stay forever.",
+     "after": [
+      "g-pizza"
+     ]
     },
     {
      "id": "line-4",
-     "text": "Pizza arrives at one. Plan around it.",
-     "days": [
-      "mon",
-      "tue"
+     "text": "Hex drank it! Hex said a whole word after.",
+     "after": [
+      "g-coffee-hex"
      ]
     }
+   ],
+   "scenarios": [
+    "going-gold"
+   ]
+  },
+  {
+   "id": "dot-box-art-war-greeting",
+   "personId": "dot",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}, love. Three camps, one kettle."
+    },
+    {
+     "id": "line-2",
+     "text": "Demo day! Biscuits for all sides, equally.",
+     "days": [
+      "wed"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "They ate together. Frosty, but together.",
+     "after": [
+      "b-lunch"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "My chairs are back in the war room. Ta.",
+     "after": [
+      "b-chairs"
+     ]
+    }
+   ],
+   "scenarios": [
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "dot-cursed-cartridge-greeting",
+   "personId": "dot",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}, love, you look frozen too. Sit."
+    },
+    {
+     "id": "line-2",
+     "text": "Three fixes, one freeze, nine pizzas.",
+     "days": [
+      "tue"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Coffee delivered. Hex said “ta”. Alarming.",
+     "after": [
+      "c-coffee"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "We breathed. I'm putting it on the rota.",
+     "after": [
+      "c-breathe"
+     ]
+    }
+   ],
+   "scenarios": [
+    "cursed-cartridge"
    ]
   },
   {
@@ -339,16 +1091,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "I ran a bakery once. This is louder."
+     "text": "Nobody leaves till the dragon stops coming back."
     },
     {
      "id": "line-2",
-     "text": "Nobody has seen the sun since the weekend."
+     "text": "I keep the factory's number on a pink card."
     },
     {
      "id": "line-3",
-     "text": "Three coffees is a meal, apparently."
+     "text": "Snacks are up. Morale follows, love.",
+     "after": [
+      "g-snack"
+     ]
     }
+   ],
+   "scenarios": [
+    "going-gold"
+   ]
+  },
+  {
+   "id": "dot-ambient",
+   "personId": "dot",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Nova's lot took the sofa. Lumen's took offence."
+    },
+    {
+     "id": "line-2",
+     "text": "I count biscuits like Hex counts bytes."
+    },
+    {
+     "id": "line-3",
+     "text": "Tea round done. Nobody shouted for a minute.",
+     "after": [
+      "b-tea"
+     ]
+    }
+   ],
+   "scenarios": [
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "dot-ambient",
+   "personId": "dot",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "The nap room's full of people who “only rest”."
+    },
+    {
+     "id": "line-2",
+     "text": "The vault key lives in my biscuit tin. Lived."
+    },
+    {
+     "id": "line-3",
+     "text": "Kit's dusted. Maybe that was the ghost.",
+     "after": [
+      "c-dust"
+     ]
+    }
+   ],
+   "scenarios": [
+    "cursed-cartridge"
    ]
   },
   {
@@ -367,29 +1175,108 @@
    ]
   },
   {
-   "id": "factory-greeting",
+   "id": "factory-going-gold-greeting",
    "personId": "factory",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "Factory speaking. Form number, please."
+     "text": "Factory speaking. Square Dragon, I presume?"
     },
     {
      "id": "line-2",
-     "text": "This call may be written down. By me."
+     "text": "Factory speaking. Your form has not arrived.",
+     "days": [
+      "wed"
+     ]
     },
     {
      "id": "line-3",
-     "text": "Good day. Is it signed?"
+     "text": "Ah, {first}. You telephoned. I wrote it down.",
+     "after": [
+      "g-phone"
+     ]
     },
     {
      "id": "line-4",
-     "text": "We close at five. Exactly five.",
-     "days": [
-      "mon"
+     "text": "Samples received. One is slightly crooked.",
+     "after": [
+      "g-samples"
      ]
     }
+   ],
+   "scenarios": [
+    "going-gold"
+   ]
+  },
+  {
+   "id": "factory-box-art-war-greeting",
+   "personId": "factory",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Factory speaking. Is this the sequel?"
+    },
+    {
+     "id": "line-2",
+     "text": "Factory speaking. Files are due today.",
+     "days": [
+      "thu"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Ah, {first}. Your call is in the log.",
+     "after": [
+      "b-call"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Confirmed. In triplicate.",
+     "after": [
+      "b-confirm"
+     ]
+    }
+   ],
+   "scenarios": [
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "factory-cursed-cartridge-greeting",
+   "personId": "factory",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Factory speaking. Does it freeze? Asking formally."
+    },
+    {
+     "id": "line-2",
+     "text": "Factory speaking. We press today.",
+     "days": [
+      "thu"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You rang about a fault. Few do. Noted.",
+     "after": [
+      "c-call"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Thank you for telephoning, {first}. Filed.",
+     "after": [
+      "c-phone-them"
+     ]
+    }
+   ],
+   "scenarios": [
+    "cursed-cartridge"
    ]
   },
   {
@@ -399,16 +1286,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "Ten thousand cartridges do not press themselves."
+     "text": "Thursday is Thursday. The presses agree."
     },
     {
      "id": "line-2",
-     "text": "Blue ink. I cannot say it enough."
+     "text": "Box nine. Always box nine."
     },
     {
      "id": "line-3",
-     "text": "A box unticked is a box of questions."
+     "text": "Somebody thanked us. I have noted the date.",
+     "after": [
+      "g-thanks"
+     ]
     }
+   ],
+   "scenarios": [
+    "going-gold"
+   ]
+  },
+  {
+   "id": "factory-ambient",
+   "personId": "factory",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Your box lists three artists and one title."
+    },
+    {
+     "id": "line-2",
+     "text": "Cartridges are one size. Disputes are not."
+    },
+    {
+     "id": "line-3",
+     "text": "The files arrived. They fit, to the byte.",
+     "after": [
+      "b-ship"
+     ]
+    }
+   ],
+   "scenarios": [
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "factory-ambient",
+   "personId": "factory",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Ten thousand frozen cartridges stack badly."
+    },
+    {
+     "id": "line-2",
+     "text": "Box nine now asks: known faults?"
+    },
+    {
+     "id": "line-3",
+     "text": "A new master. Label it clearly.",
+     "after": [
+      "c-burn"
+     ]
+    }
+   ],
+   "scenarios": [
+    "cursed-cartridge"
    ]
   },
   {
@@ -427,29 +1370,108 @@
    ]
   },
   {
-   "id": "tape-greeting",
+   "id": "tape-going-gold-greeting",
    "personId": "tape",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "Oh. Daylight people."
+     "text": "{first}. Level eight's on tape twelve. And thirteen."
     },
     {
      "id": "line-2",
-     "text": "{first}. Watch the grey cable."
+     "text": "Gold day. I burned a spare. Don't tell.",
+     "days": [
+      "thu"
+     ]
     },
     {
      "id": "line-3",
-     "text": "Is it still the same day?"
+     "text": "You found the old disk. It remembers things.",
+     "after": [
+      "g-old-disk"
+     ]
     },
     {
      "id": "line-4",
-     "text": "Backups are safe. Ask me where.",
+     "text": "Dev kit's rewired. Only one spark.",
+     "after": [
+      "g-kit"
+     ]
+    }
+   ],
+   "scenarios": [
+    "going-gold"
+   ]
+  },
+  {
+   "id": "tape-box-art-war-greeting",
+   "personId": "tape",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. I backed up all three versions of the war."
+    },
+    {
+     "id": "line-2",
+     "text": "The old box. Lumen's first dragon. Look.",
      "days": [
       "mon"
      ]
+    },
+    {
+     "id": "line-3",
+     "text": "Two backups. Nobody can lose the argument now.",
+     "after": [
+      "b-backup"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Tapes shelved. Camps labeled.",
+     "after": [
+      "b-shelve"
+     ]
     }
+   ],
+   "scenarios": [
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "tape-cursed-cartridge-greeting",
+   "personId": "tape",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. It froze at night first. I saw."
+    },
+    {
+     "id": "line-2",
+     "text": "Test cartridge is here. It hums.",
+     "days": [
+      "mon"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "That key opens the vault. You didn't get it from me.",
+     "after": [
+      "c-key"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "You taught me the order. I wrote it on my arm.",
+     "after": [
+      "c-teach"
+     ]
+    }
+   ],
+   "scenarios": [
+    "cursed-cartridge"
    ]
   },
   {
@@ -459,16 +1481,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "The tunnels make a note at night. B flat."
+     "text": "At night the dragon beeps on the test screen."
     },
     {
      "id": "line-2",
-     "text": "I labeled that tape. In a language I forgot."
+     "text": "Daylight people argue about level eight a lot."
     },
     {
      "id": "line-3",
-     "text": "The server likes it when you say good night."
+     "text": "First cartridge. It's still warm.",
+     "after": [
+      "g-burn"
+     ]
     }
+   ],
+   "scenarios": [
+    "going-gold"
+   ]
+  },
+  {
+   "id": "tape-ambient",
+   "personId": "tape",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Nova cries at night. About compression."
+    },
+    {
+     "id": "line-2",
+     "text": "There's room on the old disk. No one asked."
+    },
+    {
+     "id": "line-3",
+     "text": "Tapes check out. One is just Vic shouting.",
+     "after": [
+      "b-check-tapes"
+     ]
+    }
+   ],
+   "scenarios": [
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "tape-ambient",
+   "personId": "tape",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Something in the vault was compiled before we were."
+    },
+    {
+     "id": "line-2",
+     "text": "B flat again. Just before the freeze."
+    },
+    {
+     "id": "line-3",
+     "text": "Bus patched. The server sighed.",
+     "after": [
+      "c-bus"
+     ]
+    }
+   ],
+   "scenarios": [
+    "cursed-cartridge"
    ]
   },
   {

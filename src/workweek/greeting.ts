@@ -186,7 +186,7 @@ export class PeerGreetings {
     const target = this.voices.people.get(to);
     const lines = greetingPoolsFor(this.voices.bank, this.voices.people.get(from))
       .flatMap((p) => p.lines)
-      .filter((l) => !l.days);
+      .filter((l) => !l.days && !l.after);
     if (!target || lines.length === 0) return undefined;
     this.said += 1;
     const rng = new Rng(seedFromString([this.voices.seed, "peer", from, this.said].join("/")));

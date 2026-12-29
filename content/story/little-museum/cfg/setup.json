@@ -386,6 +386,7 @@
    ],
    "ambientPoolId": "celeste-ambient",
    "favor": "favor-celeste",
+   "favorLow": "favor-low-celeste",
    "greets": true,
    "days": [
     {
@@ -933,6 +934,7 @@
    ],
    "ambientPoolId": "fitch-ambient",
    "favor": "favor-fitch",
+   "favorLow": "favor-low-fitch",
    "greets": true,
    "days": [
     {

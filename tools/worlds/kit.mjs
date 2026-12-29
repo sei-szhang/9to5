@@ -15,6 +15,15 @@ import { scaleBlueprint, spread } from "./scale.mjs";
 /** PP each kind of work pays (docs/world-designs/story/story-worlds.md). */
 const PP = { talk: 4, fetch: 6, quiz: 8, game: 10, meeting: 12 };
 const EP = { talk: 3, fetch: 3, quiz: 4, game: 4, meeting: 4 };
+/** EP for a day's extra PP, by how hard the scenario is (story-worlds.md, "Bonus goals"). */
+const BONUS_EP = { easy: 5, medium: 10, hard: 15, extreme: 20 };
+
+/**
+ * What the world's own bonus pays: a step under the extra PP, which asks for more, except for a
+ * whole story cleared.
+ */
+const ownBonusEp = (goal, difficulty) =>
+  goal.kind === "epic" ? BONUS_EP[difficulty] : Math.max(BONUS_EP.easy, BONUS_EP[difficulty] - 5);
 export const DAYS = ["mon", "tue", "wed", "thu", "fri"];
 
 /** A seeded shuffle, so a rebuild writes the same files. */
@@ -897,8 +906,11 @@ export function buildWorld(name, world) {
         ...teaserOf(s, d, n),
         // Every world asks for more work as a bonus, and for one thing that is its own.
         bonus: [
-          { kind: "pp", min: d.bonus, ep: world.bonus ? 2 : 3 },
-          ...(world.bonus?.(s, d, n) ?? []),
+          { kind: "pp", min: d.bonus, ep: BONUS_EP[s.difficulty] },
+          ...(world.bonus?.(s, d, n) ?? []).map((g) => ({
+            ...g,
+            ep: ownBonusEp(g, s.difficulty),
+          })),
         ],
         checkIn: { at: "14:00" },
         goHome: { tasks: d.main.map((t) => t.id) },

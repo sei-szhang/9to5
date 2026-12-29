@@ -487,7 +487,6 @@ export const world = {
           {
             kind: "reputation",
             min: d.goals.find((g) => g.kind === "reputation")?.min + 3 || 50,
-            ep: 1,
           },
         ]
       : [],

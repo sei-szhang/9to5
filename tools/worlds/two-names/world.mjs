@@ -405,8 +405,8 @@ export const world = {
     return ways.map(([axis, kind]) => {
       const at = s.start.social?.[axis] ?? 0;
       return kind === "social"
-        ? { kind, axis, min: at + 4 * (n + 1), ep: 1 }
-        : { kind, axis, max: at - 4 * (n + 1), ep: 1 };
+        ? { kind, axis, min: at + 4 * (n + 1) }
+        : { kind, axis, max: at - 4 * (n + 1) };
     });
   },
 

@@ -408,7 +408,7 @@ export const world = {
     [3, 90, -1],
   ],
   // The bonus is the day's special order: one named job on top of the day's own.
-  bonus: (s, d) => [{ kind: "task", taskId: d.optional[0].id, ep: 1 }],
+  bonus: (s, d) => [{ kind: "task", taskId: d.optional[0].id }],
 
   meta: {
     name: NAME,

@@ -509,7 +509,7 @@ export const world = {
   // The byline: end each day with a little more Reputation than the day asks.
   bonus: (s, d, n) => {
     const asked = d.goals.find((g) => g.kind === "reputation")?.min ?? [32, 34, 36, 40, 42][n];
-    return [{ kind: "reputation", min: Math.max(asked + 4, n === 0 ? 36 : 0), ep: 1 }];
+    return [{ kind: "reputation", min: Math.max(asked + 4, n === 0 ? 36 : 0) }];
   },
   meta: {
     name: NAME,

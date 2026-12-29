@@ -32,12 +32,12 @@
       {
        "kind": "pp",
        "min": 19,
-       "ep": 2
+       "ep": 5
       },
       {
        "kind": "collectibles",
        "min": 1,
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -65,12 +65,12 @@
       {
        "kind": "pp",
        "min": 16,
-       "ep": 2
+       "ep": 5
       },
       {
        "kind": "collectibles",
        "min": 2,
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -97,12 +97,12 @@
       {
        "kind": "pp",
        "min": 16,
-       "ep": 2
+       "ep": 5
       },
       {
        "kind": "collectibles",
        "min": 4,
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -129,12 +129,12 @@
       {
        "kind": "pp",
        "min": 29,
-       "ep": 2
+       "ep": 5
       },
       {
        "kind": "collectibles",
        "min": 5,
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -164,12 +164,12 @@
       {
        "kind": "pp",
        "min": 18,
-       "ep": 2
+       "ep": 5
       },
       {
        "kind": "collectibles",
        "min": 7,
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -238,12 +238,12 @@
       {
        "kind": "pp",
        "min": 40,
-       "ep": 2
+       "ep": 10
       },
       {
        "kind": "collectibles",
        "min": 1,
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -281,12 +281,12 @@
       {
        "kind": "pp",
        "min": 44,
-       "ep": 2
+       "ep": 10
       },
       {
        "kind": "collectibles",
        "min": 2,
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -324,12 +324,12 @@
       {
        "kind": "pp",
        "min": 40,
-       "ep": 2
+       "ep": 10
       },
       {
        "kind": "collectibles",
        "min": 4,
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -367,12 +367,12 @@
       {
        "kind": "pp",
        "min": 46,
-       "ep": 2
+       "ep": 10
       },
       {
        "kind": "collectibles",
        "min": 5,
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -412,12 +412,12 @@
       {
        "kind": "pp",
        "min": 36,
-       "ep": 2
+       "ep": 10
       },
       {
        "kind": "collectibles",
        "min": 7,
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -485,12 +485,12 @@
       {
        "kind": "pp",
        "min": 36,
-       "ep": 2
+       "ep": 10
       },
       {
        "kind": "collectibles",
        "min": 1,
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -519,6 +519,11 @@
        "kind": "social",
        "axis": "vibe",
        "min": 8
+      },
+      {
+       "kind": "social-low",
+       "axis": "power",
+       "max": -6
       }
      ],
      "pick": 2,
@@ -527,12 +532,12 @@
       {
        "kind": "pp",
        "min": 44,
-       "ep": 2
+       "ep": 10
       },
       {
        "kind": "collectibles",
        "min": 2,
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -562,6 +567,11 @@
        "kind": "social",
        "axis": "vibe",
        "min": 10
+      },
+      {
+       "kind": "social-low",
+       "axis": "power",
+       "max": -8
       }
      ],
      "pick": 2,
@@ -570,12 +580,12 @@
       {
        "kind": "pp",
        "min": 42,
-       "ep": 2
+       "ep": 10
       },
       {
        "kind": "collectibles",
        "min": 4,
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -605,6 +615,11 @@
        "kind": "social",
        "axis": "vibe",
        "min": 13
+      },
+      {
+       "kind": "social-low",
+       "axis": "power",
+       "max": -10
       }
      ],
      "pick": 2,
@@ -613,12 +628,12 @@
       {
        "kind": "pp",
        "min": 48,
-       "ep": 2
+       "ep": 10
       },
       {
        "kind": "collectibles",
        "min": 5,
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -649,6 +664,11 @@
        "min": 15
       },
       {
+       "kind": "social-low",
+       "axis": "power",
+       "max": -12
+      },
+      {
        "kind": "task",
        "taskId": "s-give"
       }
@@ -658,12 +678,12 @@
       {
        "kind": "pp",
        "min": 40,
-       "ep": 2
+       "ep": 10
       },
       {
        "kind": "collectibles",
        "min": 7,
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {

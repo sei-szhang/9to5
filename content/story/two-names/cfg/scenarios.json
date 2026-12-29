@@ -32,7 +32,7 @@
       {
        "kind": "pp",
        "min": 46,
-       "ep": 2
+       "ep": 10
       }
      ],
      "checkIn": {
@@ -69,13 +69,13 @@
       {
        "kind": "pp",
        "min": 52,
-       "ep": 2
+       "ep": 10
       },
       {
        "kind": "social",
        "axis": "vibe",
        "min": 8,
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -111,13 +111,13 @@
       {
        "kind": "pp",
        "min": 56,
-       "ep": 2
+       "ep": 10
       },
       {
        "kind": "social",
        "axis": "vibe",
        "min": 12,
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -153,13 +153,13 @@
       {
        "kind": "pp",
        "min": 58,
-       "ep": 2
+       "ep": 10
       },
       {
        "kind": "social",
        "axis": "vibe",
        "min": 16,
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -198,13 +198,13 @@
       {
        "kind": "pp",
        "min": 64,
-       "ep": 2
+       "ep": 10
       },
       {
        "kind": "social",
        "axis": "vibe",
        "min": 20,
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -272,7 +272,7 @@
       {
        "kind": "pp",
        "min": 48,
-       "ep": 2
+       "ep": 10
       }
      ],
      "checkIn": {
@@ -308,13 +308,13 @@
       {
        "kind": "pp",
        "min": 54,
-       "ep": 2
+       "ep": 10
       },
       {
        "kind": "social",
        "axis": "skill",
        "min": 8,
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -351,13 +351,13 @@
       {
        "kind": "pp",
        "min": 60,
-       "ep": 2
+       "ep": 10
       },
       {
        "kind": "social",
        "axis": "skill",
        "min": 12,
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -394,13 +394,13 @@
       {
        "kind": "pp",
        "min": 62,
-       "ep": 2
+       "ep": 10
       },
       {
        "kind": "social",
        "axis": "skill",
        "min": 16,
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -440,13 +440,13 @@
       {
        "kind": "pp",
        "min": 46,
-       "ep": 2
+       "ep": 10
       },
       {
        "kind": "social",
        "axis": "skill",
        "min": 20,
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -514,7 +514,7 @@
       {
        "kind": "pp",
        "min": 62,
-       "ep": 2
+       "ep": 15
       }
      ],
      "checkIn": {
@@ -545,19 +545,19 @@
       {
        "kind": "pp",
        "min": 70,
-       "ep": 2
+       "ep": 15
       },
       {
        "kind": "social-low",
        "axis": "power",
        "max": -8,
-       "ep": 1
+       "ep": 10
       },
       {
        "kind": "social",
        "axis": "vibe",
        "min": 8,
-       "ep": 1
+       "ep": 10
       }
      ],
      "checkIn": {
@@ -600,19 +600,19 @@
       {
        "kind": "pp",
        "min": 74,
-       "ep": 2
+       "ep": 15
       },
       {
        "kind": "social-low",
        "axis": "power",
        "max": -12,
-       "ep": 1
+       "ep": 10
       },
       {
        "kind": "social",
        "axis": "vibe",
        "min": 12,
-       "ep": 1
+       "ep": 10
       }
      ],
      "checkIn": {
@@ -654,19 +654,19 @@
       {
        "kind": "pp",
        "min": 74,
-       "ep": 2
+       "ep": 15
       },
       {
        "kind": "social-low",
        "axis": "power",
        "max": -16,
-       "ep": 1
+       "ep": 10
       },
       {
        "kind": "social",
        "axis": "vibe",
        "min": 16,
-       "ep": 1
+       "ep": 10
       }
      ],
      "checkIn": {
@@ -711,19 +711,19 @@
       {
        "kind": "pp",
        "min": 72,
-       "ep": 2
+       "ep": 15
       },
       {
        "kind": "social-low",
        "axis": "power",
        "max": -20,
-       "ep": 1
+       "ep": 10
       },
       {
        "kind": "social",
        "axis": "vibe",
        "min": 20,
-       "ep": 1
+       "ep": 10
       }
      ],
      "checkIn": {

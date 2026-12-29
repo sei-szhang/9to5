@@ -3354,6 +3354,25 @@
    }
   },
   {
+   "id": "favor-low-vic",
+   "title": "Hand Vic an Empty Folder",
+   "description": "No pitch from you. Bring Vic the folder and let Vic fill it.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "manual-shelf",
+    "recipientKey": "vic",
+    "itemLabel": "Empty folder"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
    "id": "favor-nova",
    "title": "Nova's Tape Reel",
    "description": "Nova's next tune is on a reel somewhere else. Fetch it.",
@@ -3363,6 +3382,25 @@
     "pickupKey": "manual-shelf",
     "recipientKey": "nova",
     "itemLabel": "Tape reel"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-low-nova",
+   "title": "Return Nova's Headphones",
+   "description": "Set them down, say the tune is Nova's call and go.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "manual-shelf",
+    "recipientKey": "nova",
+    "itemLabel": "Headphones"
    },
    "reward": {
     "ep": 0,
@@ -3401,6 +3439,25 @@
     "pickupKey": "manual-shelf",
     "recipientKey": "lumen",
     "itemLabel": "Color chart"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-low-lumen",
+   "title": "Lend Lumen the Deciding Vote",
+   "description": "Carry the token to Lumen. You will take whatever Lumen picks.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "manual-shelf",
+    "recipientKey": "lumen",
+    "itemLabel": "Voting token"
    },
    "reward": {
     "ep": 0,

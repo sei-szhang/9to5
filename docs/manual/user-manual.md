@@ -66,7 +66,8 @@ when you press it.
 
 <!-- controls -->
 
-The eye button switches to first person. Click or tap stairs or an elevator to change floor. A door opens
+The eye button switches to first person.<!--phone--> A joystick appears where you press on the left half
+of the screen, and dragging on the right half looks around.<!--/phone--> Click or tap stairs or an elevator to change floor. A door opens
 when you head through it, and a room stays hidden until then.
 
 ## Maps

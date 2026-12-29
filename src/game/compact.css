@@ -40,9 +40,6 @@
   --ui-scale: var(--ui-master, 1);
   zoom: calc(var(--ui-master, 1) / var(--ui-bl, 1));
 }
-.play .play__joystick {
-  zoom: var(--ui-joystick, 1);
-}
 
 /*
  * Popup bounds (SCR-960): every dialog, window, map and menu starts right below the player's HUD
@@ -322,27 +319,6 @@
   .play:has(.chatwin) .play__hint {
     display: none;
   }
-  .play__joystick {
-    left: var(--space-2);
-    bottom: calc(var(--space-2) + 1.75rem + var(--space-2));
-    width: 112px;
-    height: 112px;
-  }
-  /* In first person the chat window and the hint keep clear of the joystick. */
-  .play:has(.play__joystick) .play__hint {
-    left: max(
-      50%,
-      112px * var(--ui-joystick, 1) / var(--ui-scale, 1) + 2 * var(--space-2) + 4.5rem
-    );
-  }
-  .play:has(.play__joystick) .chatwin {
-    left: calc(112px * var(--ui-joystick, 1) / var(--ui-scale, 1) + 2 * var(--space-2));
-    width: min(
-      26rem,
-      calc(100% - 112px * var(--ui-joystick, 1) / var(--ui-scale, 1) - 3 * var(--space-2))
-    );
-  }
-
   /* Dialogs and windows use the whole width. */
   .play .play__dialog,
   .play .play__dialog:is(.scorecard) {

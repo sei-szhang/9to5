@@ -8,6 +8,7 @@ import {
   type FirstPersonInput,
 } from "../first-person";
 import { firstPersonInput } from "../input";
+import { releaseSticks } from "../touch-controls";
 import { type FirstPersonCamera, type NpcBadge, type OverheadMark } from "../../render";
 import { goalIds } from "../map-info";
 import { type ChatSpot } from "../chat";
@@ -57,6 +58,7 @@ export abstract class SessionView extends SessionInput {
    */
   setFirstPerson(on: boolean): void {
     if (on === Boolean(this.fp)) return;
+    releaseSticks();
     if (on) {
       this.fp = new FirstPersonView(this.sim.playerTransform().facing);
     } else {
@@ -69,11 +71,6 @@ export abstract class SessionView extends SessionInput {
     this.rotateFromY = undefined;
     this.renderer.setFirstPerson(this.fpCamera());
     this.pushMoveDir();
-  }
-
-  /** Touch joystick deflection in first person: x right (turn), y up (forward), each −1..1. */
-  setJoystick(x: number, y: number): void {
-    this.joystick = this.fp ? [x, y] : [0, 0];
   }
 
   /**

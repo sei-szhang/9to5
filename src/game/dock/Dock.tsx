@@ -3,6 +3,7 @@ import { useContext, useEffect, useLayoutEffect, useRef, useState } from "preact
 import { HoldButton, off } from "../../ui";
 import { closeLocked, overlayEsc, useCloseLocked } from "../close-lock";
 import { isKey } from "../keybindings";
+import { releaseSticks } from "../touch-controls";
 import { PausedContext, releaseFocus } from "../ww-hooks";
 import { Speech } from "./Speech";
 import { stageOpen, useDock } from "./stage";
@@ -128,8 +129,10 @@ export function Dock(props: DockProps): JSX.Element {
   const locked = useCloseLocked();
   const ref = useDockHeight();
   // What was focused before the panel opened gives the keys back to it.
+  // A thumb still on the joystick as the panel opens must not leave the player walking.
   useEffect(() => {
     releaseFocus();
+    releaseSticks();
   }, []);
   return (
     <>

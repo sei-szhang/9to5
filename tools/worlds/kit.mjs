@@ -300,16 +300,14 @@ export function buildWorld(name, world) {
     ];
     spread(room, things, k).forEach((at, i) => standing.set(things[i].key, at));
   }
-  const placements = world.placements.map(
-    ([id, furnishingId, room, at, yawDeg = 0, extra = {}]) => ({
-      id,
-      furnishingId,
-      ...spot.at(room),
-      yawDeg,
-      at: standing.get(id),
-      ...extra,
-    }),
-  );
+  const placements = world.placements.map(([id, furnishingId, room, , yawDeg = 0, extra = {}]) => ({
+    id,
+    furnishingId,
+    ...spot.at(room),
+    yawDeg,
+    at: standing.get(id),
+    ...extra,
+  }));
   write("cfg/furnishings.json", {
     ...head("furnishing-layout", "Furnishings"),
     version: 2,

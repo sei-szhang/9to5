@@ -31,6 +31,7 @@ import { startState, useOverlayState, usePlayInput, windowOpen } from "./play-sc
 import { Dialogs, Picker, useApplySettings } from "./play-screen/settings";
 import { DayAndComputer, usePlayWorkWeek } from "./play-screen/computer";
 import { useRecap } from "./play-screen/recap";
+import { useGameHelp } from "./play-screen/help";
 import { Corner, Hud, LoadingScreen, PlayerHud, Popups } from "./play-screen/hud";
 import { PlayChat, chatBlocked, countedChat } from "./play-screen/chat";
 
@@ -42,7 +43,7 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
   const { canvas, minimap, session } = useViewRefs();
   const [hud, setHud] = useState<HudState | undefined>(undefined);
   const { props, events } = useEventfulProps(rawProps, hud);
-  const o = useOverlayState(props.world !== undefined, props.progress?.controls);
+  const o = useOverlayState(props.world !== undefined, props.help?.on === true);
   const uiStyle = useApplySettings(props, session);
   const ww = usePlayWorkWeek(props, session, o, hud !== undefined);
   const [loading, setLoading] = useState<Loading | undefined>(FIRST_LOADING);
@@ -59,6 +60,8 @@ export function PlayScreen(rawProps: PlayScreenProps): JSX.Element {
     ...greet.handlers,
   });
   const entries = usePlayInput(props, session, o, recap, ww, hud, sounds.player);
+  const help = { setting: props.help, auto: assist.active, hidden: !!loading || !!props.held };
+  useGameHelp(ww, o, recap, hud, help);
   return (
     <PlayContexts assist={assist} player={sounds.player} of={props} run={ww.run} style={uiStyle}>
       <canvas ref={canvas} class="play__view" aria-label={`3D view of ${props.spec.name}`} />

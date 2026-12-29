@@ -74,6 +74,8 @@ export function useRecap(
       ww.setComputer(false);
       overlays.closeAll();
       overlays.setIntroOpen(false);
+      // Back to Monday is a new run: its controls and firsts are explained again.
+      if (target.day === 0) overlays.startRun();
       overlays.setBriefDay(target.day);
     },
     startNextDay: (ended) => {

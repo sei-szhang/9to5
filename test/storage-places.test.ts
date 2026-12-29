@@ -58,7 +58,7 @@ describe("Reset everything leaves nothing (SCR-2441)", () => {
   it("empties the database whatever the keys are called, and forgets the folder", async () => {
     const storage = new MemoryStorage();
     await storage.putImage("some:key-added-later", new Blob(["1"]));
-    await storage.putImage("progress:preset/a", new Blob(['{"version":1,"controlsSeen":true}']));
+    await storage.putImage("progress:preset/a", new Blob(['{"version":1}']));
     let forgot = 0;
     let cleared = 0;
     await resetEverything(storage, {

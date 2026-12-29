@@ -7,6 +7,7 @@ import { placeName } from "../interactions";
 import { IntroPopup } from "../IntroPopup";
 import { StartWait } from "../StartWait";
 import { ControlsCard, ControlsOverlay } from "../ControlsHint";
+import { GameHelp } from "../GameHelp";
 import { controlsKind, type ControlsKind } from "../device-text";
 import { type HudState } from "../session/types";
 import { useEffect, useState } from "preact/hooks";
@@ -67,7 +68,7 @@ export function Dialogs(p: {
           p.overlays.setBriefDay(undefined);
         }}
       />
-      <FirstControls overlays={p.overlays} dayOver={p.recap.dayEnd !== undefined} />
+      <RunHelp overlays={p.overlays} help={p.props.help} dayOver={p.recap.dayEnd !== undefined} />
       <StartWait active={p.overlays.popupOpen && !p.overlays.popupShown} />
       <RecapCard recap={p.recap} run={p.ww.run} session={p.session} onQuit={p.props.onQuit} />
       <ExitAsk overlays={p.overlays} run={p.ww.run} onExit={p.props.onQuit} />
@@ -84,13 +85,27 @@ export function Dialogs(p: {
   );
 }
 
-/** The basic controls, over the office the first time a world is played. */
-function FirstControls(p: {
+/** In-game help (SCR-2480): the basic controls as a run starts, then each first's dialog. */
+function RunHelp(p: {
   readonly overlays: StartState;
+  readonly help: PlayScreenProps["help"];
   readonly dayOver: boolean;
 }): JSX.Element | null {
-  if (!p.overlays.controlsOpen || p.dayOver) return null;
-  return <ControlsOverlay onClose={p.overlays.dismissControls} />;
+  const { overlays, help } = p;
+  if (!help || p.dayOver) return null;
+  if (overlays.controlsOpen)
+    return <ControlsOverlay help={help} onClose={overlays.dismissControls} />;
+  if (overlays.help === undefined) return null;
+  return (
+    <GameHelp
+      key={overlays.help}
+      topic={overlays.help}
+      help={help}
+      onClose={() => {
+        overlays.setHelp(undefined);
+      }}
+    />
+  );
 }
 
 /** The Menu's Exit, while it asks. */

@@ -98,7 +98,9 @@ describe("first-person keys (SCR-049)", () => {
     expect(applyKey(keys, "KeyA", true, true)).toBe(true);
     applyKey(keys, "KeyW", true, true);
     expect(firstPersonInput(keys)).toEqual({ forward: 1, strafe: 1, turn: -1 });
-    expect(firstPersonInput(keys, [0.5, 0.5])).toEqual({ forward: 1, strafe: 1, turn: -0.5 });
+    expect(firstPersonInput(keys, [0.5, 0.5])).toEqual({ forward: 1, strafe: 1, turn: -1 });
+    applyKey(keys, "KeyE", false);
+    expect(firstPersonInput(keys, [0.5, 0])).toMatchObject({ strafe: 0.5, turn: -1 });
     applyKey(keys, "KeyE", false);
     expect(keys.strafeRight).toBe(false);
   });

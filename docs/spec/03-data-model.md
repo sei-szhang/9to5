@@ -65,6 +65,7 @@ version 1 store moves a `medium` graphics quality, the old default, to `high`.
 | `game.speed` | `normal` | very-slow, slow, normal, fast, very-fast |
 | `game.seed` | unset (random) | integer ≥ 0 |
 | `game.textSpeed` | `normal` | slow, normal, fast, instant |
+| `game.inGameHelp` | `true` | The controls overlay as a run starts and the help dialog of each first (doc 05 §10) |
 | `game.vibrate` | `true` | A buzz on a reward or loss, where the device can (doc 05 §10) |
 | `ui.scale` | `100` | auto, 60–140 in tens |
 | `ui.areas` | `auto` each | a scale per screen area (doc 09 §6) |
@@ -86,7 +87,7 @@ so the Saves tab can return to it. Nothing of a run survives leaving the world.
 | Data | Where |
 |---|---|
 | Settings | IndexedDB |
-| Progress per world: EP bank, best EP banked per scenario and day, best PP with its date and character, and furthest day per scenario, last played, collectibles ever found (`found`), perks enabled with their EP price and those equipped (`perks`), finish bonus banked per scenario, real time played per scenario in milliseconds (`playedMs`), whether the basic controls were shown (`controlsSeen`) | `content/user/<name>/.progress.json` for a connected user folder, else browser storage `progress:<world id>` |
+| Progress per world: EP bank, best EP banked per scenario and day, best PP with its date and character, and furthest day per scenario, last played, collectibles ever found (`found`), perks enabled with their EP price and those equipped (`perks`), finish bonus banked per scenario, real time played per scenario in milliseconds (`playedMs`) | `content/user/<name>/.progress.json` for a connected user folder, else browser storage `progress:<world id>` |
 | The end of the log and the loading step, for the page after a crash | `localStorage`, key `9to5-last-page` |
 | User worlds | the connected `content/user/` folder, else browser storage |
 | Folder grant | IndexedDB (File System Access handle) |

@@ -171,7 +171,7 @@ function withProgress(
   const run = { id, scenario, perks, offered, cap, character };
   return {
     ...state,
-    progress: runProgress(services.storage, warn, run, had.found, !had.controlsSeen),
+    progress: runProgress(services.storage, warn, run, had.found),
   };
 }
 
@@ -305,6 +305,7 @@ export function PlayRoute(props: {
       dayLengthMinutes={DAY_MINUTES}
       speed={GAME_SPEED_FACTORS[settings.game.speed]}
       textSpeed={settings.game.textSpeed}
+      help={helpSetting(services)}
       vibrate={settings.game.vibrate}
       chat={chatPort(
         services.llm,
@@ -337,6 +338,21 @@ export function PlayRoute(props: {
       }}
     />
   );
+}
+
+/** "Show in-game help", saved as soon as a help dialog's switch changes it. */
+function helpSetting(services: AppServices): { on: boolean; set: (on: boolean) => void } {
+  const settings = services.settings.settings.value;
+  return {
+    on: settings.game.inGameHelp,
+    set: (on) => {
+      const next = structuredClone(services.settings.settings.value);
+      next.game.inGameHelp = on;
+      void services.settings.save(next).catch((e: unknown) => {
+        services.status.notify("error", `Settings were not saved: ${String(e)}`);
+      });
+    },
+  };
 }
 
 /** Notes the screen and the quality a load starts with, for finding out why one failed. */

@@ -67,14 +67,14 @@ export function directionFor(keys: HeldKeys, yawRad: number): Vec2 {
 
 /**
  * First-person input for the held keys (SCR-049): W/S move, A/D (and ←/→) turn, Q/E strafe.
- * `joystick` adds the touch joystick (x right, y up, each −1..1): up moves, sideways turns.
+ * `joystick` adds the touch joystick (x right, y up, each −1..1): up moves, sideways steps sideways (SCR-2472).
  */
 export function firstPersonInput(keys: HeldKeys, joystick: Vec2 = [0, 0]): FirstPersonInput {
   const clamp = (v: number): number => Math.max(-1, Math.min(1, v));
   return {
     forward: clamp((keys.up ? 1 : 0) - (keys.down ? 1 : 0) + joystick[1]),
-    strafe: (keys.strafeRight ? 1 : 0) - (keys.strafeLeft ? 1 : 0),
-    turn: clamp((keys.right ? 1 : 0) - (keys.left ? 1 : 0) + joystick[0]),
+    strafe: clamp((keys.strafeRight ? 1 : 0) - (keys.strafeLeft ? 1 : 0) + joystick[0]),
+    turn: (keys.right ? 1 : 0) - (keys.left ? 1 : 0),
   };
 }
 

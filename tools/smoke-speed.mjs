@@ -79,7 +79,10 @@ export async function smokeSpeed(browser, pageUrl, errors, timeout) {
     await intro.waitFor();
     await page.keyboard.press("Escape");
     await intro.waitFor({ state: "detached" });
-    await page.getByRole("dialog", { name: "Basic controls" }).click();
+    const controls = page.getByRole("dialog", { name: "Basic controls" });
+    // No help dialog may stop the clock being measured.
+    await controls.getByText("Show in-game help").click();
+    await controls.click({ position: { x: 5, y: 5 } });
     await setSpeed(page, 4);
     const veryFast = await clockRate(page);
 

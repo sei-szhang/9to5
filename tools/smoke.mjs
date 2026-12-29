@@ -6,6 +6,7 @@ import { mkdirSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
+import { smokeHelp } from "./smoke-help.mjs";
 import { smokeMobile } from "./smoke-mobile.mjs";
 import { smokeSpeed } from "./smoke-speed.mjs";
 
@@ -156,10 +157,12 @@ try {
     throw new Error("a window opened behind the intro popup");
   await page.keyboard.press("Escape");
   await intro.waitFor({ state: "detached", timeout: TIMEOUT });
-  // The first time in a world, the basic controls come next; a click anywhere removes them.
+  // The basic controls come next; a click anywhere off the switch removes them. Help is turned off
+  // here so that no help dialog stops the steps below: smoke-help.mjs checks those.
   const controls = page.getByRole("dialog", { name: "Basic controls" });
   await controls.waitFor({ timeout: TIMEOUT });
   await shot("3-controls");
+  await controls.getByText("Show in-game help").click();
   await controls.click({ position: { x: 5, y: 5 } });
   await controls.waitFor({ state: "detached", timeout: TIMEOUT });
   await page.waitForTimeout(1500);
@@ -931,6 +934,7 @@ try {
 }
 await smokeMobile(browser, PAGE_URL, OUT, errors, TIMEOUT);
 await smokeSpeed(browser, PAGE_URL, errors, TIMEOUT);
+await smokeHelp(browser, PAGE_URL, errors, TIMEOUT);
 await browser.close();
 
 if (errors.length > 0) {

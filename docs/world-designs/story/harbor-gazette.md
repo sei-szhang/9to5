@@ -233,8 +233,8 @@ The tables above are the design. These are the differences, and the numbers the 
 
 - **Late Wire:** every day of every week has one more optional errand of 20 PP that arrives at 16:36
   and is too far to walk, so 100 % Completion needs perks.
-- **Second bonus, the byline:** each day, 1 EP for ending with a little more Reputation than the day
-  asks. The PP bonus pays 2 EP instead of 3.
+- **Second bonus, the byline:** each day, EP for ending with a little more Reputation than the day
+  asks: 10 in Stop the Press, 15 in the extreme weeks. The PP bonus pays 15 and 20.
 - **Furniture** shared with other worlds is tinted a newsprint grey-green.
 - **Social goals** can be skipped one at a time, also in the extreme weeks.
 - The starting point stands in the Mail Desk, the room upstairs is the Proof Room, the stairs have

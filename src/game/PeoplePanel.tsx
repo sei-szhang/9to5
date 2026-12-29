@@ -140,7 +140,9 @@ function PersonRow(props: {
         </div>
         <ul class="ww-people__actions">
           {p.actions.map((a) => (
-            <li key={a}>{a}</li>
+            <li key={a} class={p.locked.has(a) ? "ww-people__locked" : undefined}>
+              {a}
+            </li>
           ))}
         </ul>
       </div>
@@ -188,7 +190,7 @@ export function PeoplePanel(props: {
             type="search"
             class="ww-people__search"
             aria-label="Search the directory"
-            placeholder="Search name, title, room or task"
+            placeholder="Search name, title or room"
             value={query}
             onInput={(e) => {
               setQuery(e.currentTarget.value);

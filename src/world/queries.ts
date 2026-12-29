@@ -11,6 +11,14 @@ export function roomAt(model: FloorModel, p: Vec2): RoomInfo | undefined {
   return n > 0 ? model.rooms[n - 1] : undefined;
 }
 
+/**
+ * Whether `p` is in the room `roomId`: something there can be used from `p` only then, never
+ * through a wall (SCR-2490). A thing that stands in no room is not held back.
+ */
+export function inRoom(model: FloorModel, p: Vec2, roomId: string | undefined): boolean {
+  return roomId === undefined || roomAt(model, p)?.id === roomId;
+}
+
 /** Rooms matching a predicate. */
 export function roomsWhere(model: FloorModel, selector: (room: RoomInfo) => boolean): RoomInfo[] {
   return model.rooms.filter(selector);

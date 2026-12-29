@@ -10,6 +10,24 @@ import { gainsWords } from "./words";
 import { SocialBars } from "./SocialBars";
 import { StatBar } from "./StatBar";
 
+/** The mail icon and what stands under it. */
+function SideColumn(
+  props: Parameters<typeof CharacterHud>[0] & { readonly run: WorkWeekRun },
+): JSX.Element {
+  const { run } = props;
+  return (
+    <div class="characterhud__side">
+      <MailIcon
+        unread={run.unread()}
+        teleport={{ why: props.teleportWhy(), go: props.onTeleport }}
+        onWalk={props.onWalkBack}
+        onOpen={run.hasPerk("remote-work") ? props.onComputer : undefined}
+      />
+      {props.below}
+    </div>
+  );
+}
+
 /**
  * Top-left player block (round-3 item 22): the mail icon over one button (SCR-1220), then the
  * character (click for the character sheet) beside one box of the same height with three columns
@@ -25,6 +43,8 @@ export function CharacterHud(props: {
   readonly onComputer: () => void;
   /** Back to Work from the mail icon's popup (SCR-1782). */
   readonly onTeleport: () => void;
+  /** Walks back to the computer, from the mail popup (SCR-2494). */
+  readonly onWalkBack: () => void;
   /** Why the computer cannot be teleported to now; undefined when it can. */
   readonly teleportWhy: () => string | undefined;
 }): JSX.Element {
@@ -47,16 +67,7 @@ export function CharacterHud(props: {
   if (!moved && mood !== first) setMoved(true);
   return (
     <div class="characterhud">
-      {run ? (
-        <div class="characterhud__side">
-          <MailIcon
-            unread={run.unread()}
-            teleport={{ why: props.teleportWhy(), go: props.onTeleport }}
-            onOpen={run.hasPerk("remote-work") ? props.onComputer : undefined}
-          />
-          {props.below}
-        </div>
-      ) : null}
+      {run ? <SideColumn {...props} run={run} /> : null}
       <button
         type="button"
         class="characterhud__character"

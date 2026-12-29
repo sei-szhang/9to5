@@ -244,6 +244,8 @@ export interface Meter {
   readonly atMost: boolean;
   /** The lowest Reputation allowed, on the Reputation bars (SCR-1450). */
   readonly minimum?: number | undefined;
+  /** A goal that is done or not, such as one named task: no count to show before a run. */
+  readonly yesNo?: boolean | undefined;
   /** Reputation or social capital: the value depends on what the run starts with. */
   readonly standing: boolean;
 }
@@ -382,7 +384,7 @@ function goalStatus(g: Goal, state: ObjectiveState, day: number, carried: number
         current: met ? "Finished" : "Not finished",
         target: "Finished",
         met,
-        meter: counting(state.names.task(g.taskId) ?? g.taskId, met ? 1 : 0, 1),
+        meter: { ...counting(state.names.task(g.taskId) ?? g.taskId, met ? 1 : 0, 1), yesNo: true },
       };
     }
     case "epic": {

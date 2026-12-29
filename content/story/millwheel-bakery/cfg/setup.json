@@ -264,6 +264,7 @@
    ],
    "ambientPoolId": "pim-ambient",
    "favor": "favor-pim",
+   "favorLow": "favor-low-pim",
    "greets": true,
    "days": [
     {
@@ -640,6 +641,7 @@
    ],
    "ambientPoolId": "lark-ambient",
    "favor": "favor-lark",
+   "favorLow": "favor-low-lark",
    "greets": true,
    "days": [
     {

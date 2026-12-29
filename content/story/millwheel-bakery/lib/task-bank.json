@@ -1786,6 +1786,25 @@
    }
   },
   {
+   "id": "favor-low-pim",
+   "title": "Fetch Pim's Spoon",
+   "description": "Pim is in charge of the bowl. You are in charge of fetching.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "recipe-shelf",
+    "recipientKey": "pim",
+    "itemLabel": "Wooden spoon"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
    "id": "favor-hettie",
    "title": "Hettie's Paper Bags",
    "description": "The counter is out of bags. Bring Hettie more.",
@@ -1833,6 +1852,25 @@
     "pickupKey": "flour-sacks",
     "recipientKey": "lark",
     "itemLabel": "Piping tips"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-low-lark",
+   "title": "Take Lark the Order Slip",
+   "description": "Let Lark choose which cake goes first. Just deliver the slip.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "flour-sacks",
+    "recipientKey": "lark",
+    "itemLabel": "Order slip"
    },
    "reward": {
     "ep": 0,

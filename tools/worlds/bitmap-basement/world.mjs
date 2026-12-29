@@ -500,7 +500,7 @@ export const world = {
   favorFloorMeters: 40,
   tint: "#c8bfa0",
   // Gold day: the bonus is one high score at the machines lying around.
-  bonus: (s, d, n) => (n === 3 ? [{ kind: "games", min: 1, ep: 1 }] : []),
+  bonus: (s, d, n) => (n === 3 ? [{ kind: "games", min: 1 }] : []),
 
   meta: {
     name: "Bitmap Basement",

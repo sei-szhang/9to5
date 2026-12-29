@@ -16,6 +16,7 @@
    ],
    "ambientPoolId": "vic-ambient",
    "favor": "favor-vic",
+   "favorLow": "favor-low-vic",
    "greets": true,
    "days": [
     {
@@ -127,6 +128,7 @@
    ],
    "ambientPoolId": "nova-ambient",
    "favor": "favor-nova",
+   "favorLow": "favor-low-nova",
    "greets": true,
    "days": [
     {
@@ -437,6 +439,7 @@
    ],
    "ambientPoolId": "lumen-ambient",
    "favor": "favor-lumen",
+   "favorLow": "favor-low-lumen",
    "greets": true,
    "days": [
     {

@@ -32,12 +32,12 @@
       {
        "kind": "pp",
        "min": 30,
-       "ep": 2
+       "ep": 15
       },
       {
        "kind": "reputation",
        "min": 36,
-       "ep": 1
+       "ep": 10
       }
      ],
      "checkIn": {
@@ -70,12 +70,12 @@
       {
        "kind": "pp",
        "min": 38,
-       "ep": 2
+       "ep": 15
       },
       {
        "kind": "reputation",
        "min": 37,
-       "ep": 1
+       "ep": 10
       }
      ],
      "checkIn": {
@@ -118,12 +118,12 @@
       {
        "kind": "pp",
        "min": 36,
-       "ep": 2
+       "ep": 15
       },
       {
        "kind": "reputation",
        "min": 39,
-       "ep": 1
+       "ep": 10
       }
      ],
      "checkIn": {
@@ -166,12 +166,12 @@
       {
        "kind": "pp",
        "min": 40,
-       "ep": 2
+       "ep": 15
       },
       {
        "kind": "reputation",
        "min": 46,
-       "ep": 1
+       "ep": 10
       }
      ],
      "checkIn": {
@@ -217,12 +217,12 @@
       {
        "kind": "pp",
        "min": 46,
-       "ep": 2
+       "ep": 15
       },
       {
        "kind": "reputation",
        "min": 50,
-       "ep": 1
+       "ep": 10
       }
      ],
      "checkIn": {
@@ -291,12 +291,12 @@
       {
        "kind": "pp",
        "min": 43,
-       "ep": 2
+       "ep": 20
       },
       {
        "kind": "reputation",
        "min": 36,
-       "ep": 1
+       "ep": 15
       }
      ],
      "checkIn": {
@@ -339,12 +339,12 @@
       {
        "kind": "pp",
        "min": 49,
-       "ep": 2
+       "ep": 20
       },
       {
        "kind": "reputation",
        "min": 41,
-       "ep": 1
+       "ep": 15
       }
      ],
      "checkIn": {
@@ -387,12 +387,12 @@
       {
        "kind": "pp",
        "min": 59,
-       "ep": 2
+       "ep": 20
       },
       {
        "kind": "reputation",
        "min": 42,
-       "ep": 1
+       "ep": 15
       }
      ],
      "checkIn": {
@@ -435,12 +435,12 @@
       {
        "kind": "pp",
        "min": 63,
-       "ep": 2
+       "ep": 20
       },
       {
        "kind": "reputation",
        "min": 46,
-       "ep": 1
+       "ep": 15
       }
      ],
      "checkIn": {
@@ -486,12 +486,12 @@
       {
        "kind": "pp",
        "min": 69,
-       "ep": 2
+       "ep": 20
       },
       {
        "kind": "reputation",
        "min": 51,
-       "ep": 1
+       "ep": 15
       }
      ],
      "checkIn": {
@@ -560,12 +560,12 @@
       {
        "kind": "pp",
        "min": 43,
-       "ep": 2
+       "ep": 20
       },
       {
        "kind": "reputation",
        "min": 36,
-       "ep": 1
+       "ep": 15
       }
      ],
      "checkIn": {
@@ -608,12 +608,12 @@
       {
        "kind": "pp",
        "min": 53,
-       "ep": 2
+       "ep": 20
       },
       {
        "kind": "reputation",
        "min": 44,
-       "ep": 1
+       "ep": 15
       }
      ],
      "checkIn": {
@@ -656,12 +656,12 @@
       {
        "kind": "pp",
        "min": 63,
-       "ep": 2
+       "ep": 20
       },
       {
        "kind": "reputation",
        "min": 44,
-       "ep": 1
+       "ep": 15
       }
      ],
      "checkIn": {
@@ -704,12 +704,12 @@
       {
        "kind": "pp",
        "min": 69,
-       "ep": 2
+       "ep": 20
       },
       {
        "kind": "reputation",
        "min": 50,
-       "ep": 1
+       "ep": 15
       }
      ],
      "checkIn": {
@@ -755,12 +755,12 @@
       {
        "kind": "pp",
        "min": 75,
-       "ep": 2
+       "ep": 20
       },
       {
        "kind": "reputation",
        "min": 51,
-       "ep": 1
+       "ep": 15
       }
      ],
      "checkIn": {

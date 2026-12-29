@@ -32,7 +32,7 @@
       {
        "kind": "pp",
        "min": 29,
-       "ep": 2
+       "ep": 10
       }
      ],
      "checkIn": {
@@ -69,7 +69,7 @@
       {
        "kind": "pp",
        "min": 27,
-       "ep": 2
+       "ep": 10
       }
      ],
      "checkIn": {
@@ -106,7 +106,7 @@
       {
        "kind": "pp",
        "min": 46,
-       "ep": 2
+       "ep": 10
       }
      ],
      "checkIn": {
@@ -143,7 +143,7 @@
       {
        "kind": "pp",
        "min": 48,
-       "ep": 2
+       "ep": 10
       }
      ],
      "checkIn": {
@@ -183,12 +183,12 @@
       {
        "kind": "pp",
        "min": 58,
-       "ep": 2
+       "ep": 10
       },
       {
        "kind": "reputation",
        "min": 67,
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -256,7 +256,7 @@
       {
        "kind": "pp",
        "min": 54,
-       "ep": 2
+       "ep": 15
       }
      ],
      "checkIn": {
@@ -288,7 +288,7 @@
       {
        "kind": "pp",
        "min": 59,
-       "ep": 2
+       "ep": 15
       }
      ],
      "checkIn": {
@@ -331,7 +331,7 @@
       {
        "kind": "pp",
        "min": 54,
-       "ep": 2
+       "ep": 15
       }
      ],
      "checkIn": {
@@ -374,7 +374,7 @@
       {
        "kind": "pp",
        "min": 68,
-       "ep": 2
+       "ep": 15
       }
      ],
      "checkIn": {
@@ -420,12 +420,12 @@
       {
        "kind": "pp",
        "min": 50,
-       "ep": 2
+       "ep": 15
       },
       {
        "kind": "reputation",
        "min": 52,
-       "ep": 1
+       "ep": 10
       }
      ],
      "checkIn": {
@@ -494,7 +494,7 @@
       {
        "kind": "pp",
        "min": 42,
-       "ep": 2
+       "ep": 15
       }
      ],
      "checkIn": {
@@ -526,7 +526,7 @@
       {
        "kind": "pp",
        "min": 54,
-       "ep": 2
+       "ep": 15
       }
      ],
      "checkIn": {
@@ -569,7 +569,7 @@
       {
        "kind": "pp",
        "min": 47,
-       "ep": 2
+       "ep": 15
       }
      ],
      "checkIn": {
@@ -612,7 +612,7 @@
       {
        "kind": "pp",
        "min": 56,
-       "ep": 2
+       "ep": 15
       }
      ],
      "checkIn": {
@@ -658,12 +658,12 @@
       {
        "kind": "pp",
        "min": 36,
-       "ep": 2
+       "ep": 15
       },
       {
        "kind": "reputation",
        "min": 51,
-       "ep": 1
+       "ep": 10
       }
      ],
      "checkIn": {

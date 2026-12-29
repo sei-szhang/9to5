@@ -47,6 +47,31 @@ A world sets `scale` in its `world.mjs`. The kit (`tools/worlds/scale.mjs`) then
 stairs and pictures by that length factor, while furniture keeps its size and stays by its wall or
 with its group. The plans and tables in the world files give the sizes before scaling.
 
+Longer walks take free time, so meetings were shortened with the growth. Measured at the built sizes
+with `npm run difficulty -- content/story/<name> --seeds 8` (32 weeks per player, 2026-12-29). The
+"Measured" tables in the world files are from before.
+
+| World                 | Scenario                | Level   | Idle, average | Passes every day: perfect / average / careless |
+| --------------------- | ----------------------- | ------- | ------------- | ---------------------------------------------- |
+| Two Names on the Door | Integration Coordinator | medium  | 49 %          | 100 / 97 / 31 %                                |
+| Two Names on the Door | Project Coordinator     | medium  | 52 %          | 100 / 88 / 25 %                                |
+| Two Names on the Door | Office Lead             | hard    | 39 %          | 100 / 63 / 0 %                                 |
+| The Little Museum     | Junior Curator          | easy    | 71 %          | 100 / 100 / 100 %                              |
+| The Little Museum     | Registrar for the Week  | medium  | 47 %          | 100 / 97 / 50 %                                |
+| The Little Museum     | Gallery Guide           | medium  | 49 %          | 100 / 100 / 53 %                               |
+| Capeside Support      | Support Technician      | medium  | 52 %          | 100 / 100 / 100 %                              |
+| Capeside Support      | Records Clerk           | hard    | 37 %          | 100 / 100 / 9 %                                |
+| Capeside Support      | Onboarding Lead         | hard    | 37 %          | 100 / 81 / 3 %                                 |
+| The Millwheel Bakery  | New Apprentice          | easy    | 64 %          | 100 / 100 / 100 %                              |
+| The Millwheel Bakery  | Night Baker             | easy    | 75 %          | 100 / 100 / 100 %                              |
+| The Millwheel Bakery  | Head Baker              | medium  | 46 %          | 100 / 97 / 6 %                                 |
+| Bitmap Basement       | Playtester              | hard    | 37 %          | 100 / 100 / 22 %                               |
+| Bitmap Basement       | Producer                | hard    | 37 %          | 100 / 94 / 13 %                                |
+| Bitmap Basement       | Debugger                | extreme | 24 %          | 100 / 75 / 0 %                                 |
+| The Harbor Gazette    | Temporary Copy Editor   | hard    | 40 %          | 100 / 100 / 50 %                               |
+| The Harbor Gazette    | Lead Reporter           | extreme | 22 %          | 100 / 75 / 9 %                                 |
+| The Harbor Gazette    | Night Editor            | extreme | 24 %          | 100 / 75 / 0 %                                 |
+
 A stair or lift icon needs clear floor all round it on every floor it serves (0.75 m), or it shows
 under a wall and can be used from the next room.
 
@@ -151,6 +176,20 @@ seven, and give it its own:
 | Skyport Nine          | angled, four floors  | Friday: a whole story   | free                |
 
 The kit's `chain`, `bonus`, `odds` and `tint` set these (`tools/worlds/kit.mjs`).
+
+## Bonus goals
+
+A bonus goal pays EP by how hard it is to reach:
+
+| Level   | Extra PP | The world's own bonus |
+| ------- | -------- | --------------------- |
+| Easy    | 5        | 5                     |
+| Medium  | 10       | 5                     |
+| Hard    | 15       | 10                    |
+| Extreme | 20       | 15                    |
+
+A whole story cleared pays as much as the extra PP. Topple & Co. pays 5 early in the week and up to 8
+on Friday. Perk prices and the most EP a pool holds (the price of every perk) are unchanged.
 
 ## Starting points
 

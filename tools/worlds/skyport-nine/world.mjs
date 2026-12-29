@@ -294,7 +294,7 @@ const CLEARED = {
 
 export const world = {
   // Friday's bonus is one whole story cleared, on top of the PP.
-  bonus: (s, d, n) => (n === 4 ? [{ kind: "epic", epicId: CLEARED[s.id], ep: 1 }] : []),
+  bonus: (s, d, n) => (n === 4 ? [{ kind: "epic", epicId: CLEARED[s.id] }] : []),
   meta: {
     name: NAME,
     description:

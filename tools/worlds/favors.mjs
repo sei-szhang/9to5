@@ -212,6 +212,47 @@ export const FAVORS = {
 // The second favor of those who stand for a color a scenario asks to be low (SCR-2340): the same
 // errand, done in a way that costs that color.
 export const FAVORS_LOW = {
+  "bitmap-basement": {
+    vic: [
+      "Hand Vic an Empty Folder",
+      "Empty folder",
+      "No pitch from you. Bring Vic the folder and let Vic fill it.",
+    ],
+    nova: [
+      "Return Nova's Headphones",
+      "Headphones",
+      "Set them down, say the tune is Nova's call and go.",
+    ],
+    lumen: [
+      "Lend Lumen the Deciding Vote",
+      "Voting token",
+      "Carry the token to Lumen. You will take whatever Lumen picks.",
+    ],
+  },
+  "little-museum": {
+    celeste: [
+      "Carry Celeste's Clipboard",
+      "Clipboard",
+      "Celeste runs the floor today. You hold what you are handed.",
+    ],
+    fitch: [
+      "Take Fitch the Spare Apron",
+      "Spare apron",
+      "Put it on the hook and ask Fitch how it is done here.",
+    ],
+  },
+  "millwheel-bakery": {
+    pim: [
+      "Fetch Pim's Spoon",
+      "Wooden spoon",
+      "Pim is in charge of the bowl. You are in charge of fetching.",
+    ],
+    lark: [
+      "Take Lark the Order Slip",
+      "Order slip",
+      "Let Lark choose which cake goes first. Just deliver the slip.",
+    ],
+  },
   capeside: {
     fizz: [
       "Fetch the Wrong Coil",

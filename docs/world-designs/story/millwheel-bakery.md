@@ -271,17 +271,17 @@ Starts at Reputation 45, minimum 0. No goal asks for Reputation or a color.
 
 ### Ep. 3: Three Weddings (medium)
 
-Starts at Reputation 40, minimum 10. The highest goals ask Reputation 45, Vibe 8.
+Starts at Reputation 40, minimum 10. The highest goals ask Reputation 45, Vibe 8, Power −8 or lower.
 
-| Source             | What one gives                                                                             | In this week                    |
-| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------- |
-| Work talks         | Reputation +8 (30 %) or −3; +5 (55 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | 6 offered                       |
-| Meeting questions  | Reputation +8 (30 %) or −3; +5 (55 %) or −2; +3 (90 %) or −1                               | up to 3 asked                   |
-| Social questions   | one color, −10 to +10                                                                      | up to 21 (3 each from 7 people) |
-| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person           |
-| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 7 people       |
+| Source             | What one gives                                                                                              | In this week                    |
+| ------------------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| Work talks         | Reputation +8 (30 %) or −3; +5 (55 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick                  | 6 offered                       |
+| Meeting questions  | Reputation +8 (30 %) or −3; +5 (55 %) or −2; +3 (90 %) or −1                                                | up to 3 asked                   |
+| Social questions   | one color, −10 to +10                                                                                       | up to 21 (3 each from 7 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                                    | once a day per person           |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors; on a color a goal wants low it takes that much off instead | repeatable, from 7 people       |
 
-Favors for this week's colors: Vibe from Mabel, Hettie, Lark.
+Favors for this week's colors: Vibe from Mabel, Hettie, Lark; Power down from Pim, Lark.
 
 <!-- standing:end -->
 

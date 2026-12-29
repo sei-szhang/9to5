@@ -404,7 +404,7 @@ export const world = {
     [3, 90, -1],
   ],
   // The bonus is the ticket stubs: more of them found by each evening.
-  bonus: (s, d, n) => [{ kind: "collectibles", min: [1, 2, 4, 5, 7][n], ep: 1 }],
+  bonus: (s, d, n) => [{ kind: "collectibles", min: [1, 2, 4, 5, 7][n] }],
 
   meta: {
     name: "The Little Museum",

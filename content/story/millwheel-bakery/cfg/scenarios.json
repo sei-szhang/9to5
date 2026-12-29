@@ -32,12 +32,12 @@
       {
        "kind": "pp",
        "min": 22,
-       "ep": 2
+       "ep": 5
       },
       {
        "kind": "task",
        "taskId": "a-eggs",
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -65,12 +65,12 @@
       {
        "kind": "pp",
        "min": 19,
-       "ep": 2
+       "ep": 5
       },
       {
        "kind": "task",
        "taskId": "a-buns",
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -100,12 +100,12 @@
       {
        "kind": "pp",
        "min": 24,
-       "ep": 2
+       "ep": 5
       },
       {
        "kind": "task",
        "taskId": "a-goose",
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -174,12 +174,12 @@
       {
        "kind": "pp",
        "min": 22,
-       "ep": 2
+       "ep": 5
       },
       {
        "kind": "task",
        "taskId": "b-cocoa",
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -207,12 +207,12 @@
       {
        "kind": "pp",
        "min": 22,
-       "ep": 2
+       "ep": 5
       },
       {
        "kind": "task",
        "taskId": "b-round",
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -243,12 +243,12 @@
       {
        "kind": "pp",
        "min": 24,
-       "ep": 2
+       "ep": 5
       },
       {
        "kind": "task",
        "taskId": "b-apology",
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -317,12 +317,12 @@
       {
        "kind": "pp",
        "min": 64,
-       "ep": 2
+       "ep": 10
       },
       {
        "kind": "task",
        "taskId": "c-ribbons",
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -352,6 +352,11 @@
        "kind": "social",
        "axis": "vibe",
        "min": 8
+      },
+      {
+       "kind": "social-low",
+       "axis": "power",
+       "max": -6
       }
      ],
      "pick": 2,
@@ -360,12 +365,12 @@
       {
        "kind": "pp",
        "min": 64,
-       "ep": 2
+       "ep": 10
       },
       {
        "kind": "task",
        "taskId": "c-board",
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {
@@ -397,6 +402,11 @@
        "min": 8
       },
       {
+       "kind": "social-low",
+       "axis": "power",
+       "max": -8
+      },
+      {
        "kind": "task",
        "taskId": "c-toast"
       }
@@ -406,12 +416,12 @@
       {
        "kind": "pp",
        "min": 64,
-       "ep": 2
+       "ep": 10
       },
       {
        "kind": "task",
        "taskId": "c-buns",
-       "ep": 1
+       "ep": 5
       }
      ],
      "checkIn": {

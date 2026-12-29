@@ -68,11 +68,11 @@ You must pass each day’s objective to reach the next day. Each day introduces 
 
 | Day       | To pass the day                                                                           | Bonus                       |
 | --------- | ----------------------------------------------------------------------------------------- | --------------------------- |
-| Monday    | Earn 10 PP                                                                                | 25 PP pays 3 EP             |
-| Tuesday   | Complete the chain “Where toys come from”: the keys and the test bench                    | 25 PP pays 3 EP             |
-| Wednesday | One of two: earn 15 PP, or reach Reputation 48                                            | Placemat puzzle pays 3 EP   |
-| Thursday  | Two of six: earn 20 PP, reach Reputation 50, reach Vibe 15, Skill 5, Power 10 or Rules 10 | The surprise card pays 4 EP |
-| Friday    | Finish the launch, up to the children’s questions                                         | Reputation 60 pays 5 EP     |
+| Monday    | Earn 10 PP                                                                                | 25 PP pays 5 EP             |
+| Tuesday   | Complete the chain “Where toys come from”: the keys and the test bench                    | 25 PP pays 5 EP             |
+| Wednesday | One of two: earn 15 PP, or reach Reputation 48                                            | Placemat puzzle pays 5 EP   |
+| Thursday  | Two of six: earn 20 PP, reach Reputation 50, reach Vibe 15, Skill 5, Power 10 or Rules 10 | The surprise card pays 7 EP |
+| Friday    | Finish the launch, up to the children’s questions                                         | Reputation 60 pays 8 EP     |
 
 - **Gentle by design.** Monday passes with just the talk and the delivery. Tuesday and Friday pass even with wrong answers, as long as the tasks are finished.
 - **A warning in time.** If you are behind, a notice comes at 2:00 PM, or at 12:30 PM on Friday, before the launch.

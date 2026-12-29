@@ -36,7 +36,7 @@
       {
        "kind": "pp",
        "min": 40,
-       "ep": 2
+       "ep": 20
       }
      ],
      "checkIn": {
@@ -78,7 +78,7 @@
       {
        "kind": "pp",
        "min": 52,
-       "ep": 2
+       "ep": 20
       }
      ],
      "checkIn": {
@@ -120,7 +120,7 @@
       {
        "kind": "pp",
        "min": 52,
-       "ep": 2
+       "ep": 20
       }
      ],
      "checkIn": {
@@ -162,7 +162,7 @@
       {
        "kind": "pp",
        "min": 52,
-       "ep": 2
+       "ep": 20
       }
      ],
      "checkIn": {
@@ -207,12 +207,12 @@
       {
        "kind": "pp",
        "min": 52,
-       "ep": 2
+       "ep": 20
       },
       {
        "kind": "epic",
        "epicId": "belt-team",
-       "ep": 1
+       "ep": 20
       }
      ],
      "checkIn": {
@@ -285,7 +285,7 @@
       {
        "kind": "pp",
        "min": 40,
-       "ep": 2
+       "ep": 20
       }
      ],
      "checkIn": {
@@ -327,7 +327,7 @@
       {
        "kind": "pp",
        "min": 52,
-       "ep": 2
+       "ep": 20
       }
      ],
      "checkIn": {
@@ -369,7 +369,7 @@
       {
        "kind": "pp",
        "min": 52,
-       "ep": 2
+       "ep": 20
       }
      ],
      "checkIn": {
@@ -411,7 +411,7 @@
       {
        "kind": "pp",
        "min": 48,
-       "ep": 2
+       "ep": 20
       }
      ],
      "checkIn": {
@@ -456,12 +456,12 @@
       {
        "kind": "pp",
        "min": 46,
-       "ep": 2
+       "ep": 20
       },
       {
        "kind": "epic",
        "epicId": "lost-found",
-       "ep": 1
+       "ep": 20
       }
      ],
      "checkIn": {
@@ -534,7 +534,7 @@
       {
        "kind": "pp",
        "min": 40,
-       "ep": 2
+       "ep": 20
       }
      ],
      "checkIn": {
@@ -566,7 +566,7 @@
       {
        "kind": "pp",
        "min": 52,
-       "ep": 2
+       "ep": 20
       }
      ],
      "checkIn": {
@@ -603,7 +603,7 @@
       {
        "kind": "pp",
        "min": 52,
-       "ep": 2
+       "ep": 20
       }
      ],
      "checkIn": {
@@ -640,7 +640,7 @@
       {
        "kind": "pp",
        "min": 48,
-       "ep": 2
+       "ep": 20
       }
      ],
      "checkIn": {
@@ -680,12 +680,12 @@
       {
        "kind": "pp",
        "min": 52,
-       "ep": 2
+       "ep": 20
       },
       {
        "kind": "epic",
        "epicId": "red-carpet",
-       "ep": 1
+       "ep": 20
       }
      ],
      "checkIn": {

@@ -264,17 +264,17 @@ Favors for this week's colors: Rules from Dr., Eira.
 
 ### Ep. 3: The Shuffled Labels (medium)
 
-Starts at Reputation 40, minimum 10. The highest goals ask Reputation 54, Vibe 15.
+Starts at Reputation 40, minimum 10. The highest goals ask Reputation 54, Vibe 15, Power −12 or lower.
 
-| Source             | What one gives                                                                             | In this week                    |
-| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------- |
-| Work talks         | Reputation +5 (50 %) or −5; +3 (80 %) or −2; +3 (90 %) or −1                               | 15 offered                      |
-| Meeting questions  | Reputation +5 (50 %) or −5; +3 (80 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 5 asked                   |
-| Social questions   | one color, −10 to +10                                                                      | up to 21 (3 each from 7 people) |
-| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person           |
-| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 7 people       |
+| Source             | What one gives                                                                                              | In this week                    |
+| ------------------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| Work talks         | Reputation +5 (50 %) or −5; +3 (80 %) or −2; +3 (90 %) or −1                                                | 15 offered                      |
+| Meeting questions  | Reputation +5 (50 %) or −5; +3 (80 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick                  | up to 5 asked                   |
+| Social questions   | one color, −10 to +10                                                                                       | up to 21 (3 each from 7 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                                    | once a day per person           |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors; on a color a goal wants low it takes that much off instead | repeatable, from 7 people       |
 
-Favors for this week's colors: Vibe from Celeste, Dov.
+Favors for this week's colors: Vibe from Celeste, Dov; Power down from Celeste, Fitch.
 
 <!-- standing:end -->
 

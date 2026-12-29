@@ -2771,6 +2771,25 @@
    }
   },
   {
+   "id": "favor-low-celeste",
+   "title": "Carry Celeste's Clipboard",
+   "description": "Celeste runs the floor today. You hold what you are handed.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "office-shelf",
+    "recipientKey": "celeste",
+    "itemLabel": "Clipboard"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
    "id": "favor-dov",
    "title": "Dov's Flashlight Batteries",
    "description": "The night rounds need light. Bring Dov batteries.",
@@ -2818,6 +2837,25 @@
     "pickupKey": "cafe-counter",
     "recipientKey": "fitch",
     "itemLabel": "Wood clamps"
+   },
+   "reward": {
+    "ep": 0,
+    "ppMin": 0,
+    "ppMax": 0,
+    "reputation": 5,
+    "capital": 6
+   }
+  },
+  {
+   "id": "favor-low-fitch",
+   "title": "Take Fitch the Spare Apron",
+   "description": "Put it on the hook and ask Fitch how it is done here.",
+   "difficulty": "easy",
+   "activity": {
+    "type": "fetch",
+    "pickupKey": "cafe-counter",
+    "recipientKey": "fitch",
+    "itemLabel": "Spare apron"
    },
    "reward": {
     "ep": 0,

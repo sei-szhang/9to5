@@ -32,7 +32,7 @@
       {
        "kind": "pp",
        "min": 40,
-       "ep": 2
+       "ep": 15
       }
      ],
      "checkIn": {
@@ -64,7 +64,7 @@
       {
        "kind": "pp",
        "min": 44,
-       "ep": 2
+       "ep": 15
       }
      ],
      "checkIn": {
@@ -108,7 +108,7 @@
       {
        "kind": "pp",
        "min": 50,
-       "ep": 2
+       "ep": 15
       }
      ],
      "checkIn": {
@@ -155,12 +155,12 @@
       {
        "kind": "pp",
        "min": 46,
-       "ep": 2
+       "ep": 15
       },
       {
        "kind": "games",
        "min": 1,
-       "ep": 1
+       "ep": 10
       }
      ],
      "checkIn": {
@@ -229,7 +229,7 @@
       {
        "kind": "pp",
        "min": 48,
-       "ep": 2
+       "ep": 15
       }
      ],
      "checkIn": {
@@ -262,7 +262,7 @@
       {
        "kind": "pp",
        "min": 64,
-       "ep": 2
+       "ep": 15
       }
      ],
      "checkIn": {
@@ -295,9 +295,9 @@
        "min": 8
       },
       {
-       "kind": "social",
+       "kind": "social-low",
        "axis": "power",
-       "min": 8
+       "max": -8
       }
      ],
      "pick": 3,
@@ -306,7 +306,7 @@
       {
        "kind": "pp",
        "min": 62,
-       "ep": 2
+       "ep": 15
       }
      ],
      "checkIn": {
@@ -339,9 +339,9 @@
        "min": 13
       },
       {
-       "kind": "social",
+       "kind": "social-low",
        "axis": "power",
-       "min": 13
+       "max": -13
       },
       {
        "kind": "task",
@@ -353,12 +353,12 @@
       {
        "kind": "pp",
        "min": 62,
-       "ep": 2
+       "ep": 15
       },
       {
        "kind": "games",
        "min": 1,
-       "ep": 1
+       "ep": 10
       }
      ],
      "checkIn": {
@@ -431,7 +431,7 @@
       {
        "kind": "pp",
        "min": 46,
-       "ep": 2
+       "ep": 20
       }
      ],
      "checkIn": {
@@ -469,7 +469,7 @@
       {
        "kind": "pp",
        "min": 54,
-       "ep": 2
+       "ep": 20
       }
      ],
      "checkIn": {
@@ -512,7 +512,7 @@
       {
        "kind": "pp",
        "min": 60,
-       "ep": 2
+       "ep": 20
       }
      ],
      "checkIn": {
@@ -558,12 +558,12 @@
       {
        "kind": "pp",
        "min": 54,
-       "ep": 2
+       "ep": 20
       },
       {
        "kind": "games",
        "min": 1,
-       "ep": 1
+       "ep": 15
       }
      ],
      "checkIn": {

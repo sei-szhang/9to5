@@ -153,6 +153,13 @@ kbd,
   font-size: 0.92em;
 }
 
+/* Phones and tablets have no keyboard: no shortcut keys beside buttons and menu lines. */
+@media (pointer: coarse) {
+  kbd {
+    display: none !important;
+  }
+}
+
 :focus-visible {
   outline: var(--focus-width) solid var(--color-focus);
   outline-offset: 2px;

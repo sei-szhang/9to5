@@ -1,6 +1,6 @@
 import { type FirstPersonInput } from "../first-person";
 import { applyKey, directionFor, noKeys } from "../input";
-import { type Vec2 } from "../../core";
+import { bindTouchControls, releaseSticks } from "../touch-controls";
 import { SessionUse } from "./use";
 
 /** Keyboard, mouse and touch input. */
@@ -93,60 +93,28 @@ export abstract class SessionInput extends SessionUse {
     if (this.fp) this.fp.looking = false;
   }
 
-  /**
-   * Touch (human feedback): a tap walks or uses, as a click does; press and drag turns the camera;
-   * two fingers pinch to zoom.
-   */
+  /** Touch (human feedback): see `touch-controls.ts`. */
   private bindTouch(): void {
-    const canvas = this.options.canvas;
-    const touches = new Map<number, Vec2>();
-    let start: { x: number; y: number; dragging: boolean } | undefined;
-    let pinch: number | undefined;
-    const spread = (): number => {
-      const [a, b] = [...touches.values()];
-      return a && b ? Math.hypot(a[0] - b[0], a[1] - b[1]) : 0;
-    };
-    const listen = <K extends keyof HTMLElementEventMap>(
-      type: K,
-      fn: (e: HTMLElementEventMap[K]) => void,
-    ): void => {
-      canvas.addEventListener(type, fn);
-      this.cleanups.push(() => {
-        canvas.removeEventListener(type, fn);
-      });
-    };
-    listen("pointerdown", (e) => {
-      if (e.pointerType !== "touch") return;
-      touches.set(e.pointerId, [e.clientX, e.clientY]);
-      if (touches.size === 1) start = { x: e.clientX, y: e.clientY, dragging: false };
-      else {
-        start = undefined;
-        pinch = spread();
-      }
-    });
-    listen("pointermove", (e) => {
-      const prev = touches.get(e.pointerId);
-      if (e.pointerType !== "touch" || !prev) return;
-      touches.set(e.pointerId, [e.clientX, e.clientY]);
-      if (touches.size >= 2 && pinch !== undefined) {
-        const now = spread();
-        if (now > 0 && pinch > 0) this.renderer.zoomBy(Math.log(pinch / now) / Math.log(1.1));
-        pinch = now;
-      } else if (start) {
-        if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 10) start.dragging = true;
-        if (start.dragging) this.dragView(e.clientX - prev[0], e.clientY - prev[1]);
-      }
-    });
-    const end = (e: PointerEvent): void => {
-      if (e.pointerType !== "touch") return;
-      touches.delete(e.pointerId);
-      if (e.type === "pointerup" && start && !start.dragging) this.clickAt(e.clientX, e.clientY);
-      if (touches.size < 2) pinch = undefined;
-      if (start?.dragging && this.fp) this.fp.looking = false;
-      start = undefined;
-    };
-    listen("pointerup", end);
-    listen("pointercancel", end);
+    this.cleanups.push(
+      bindTouchControls(this.options.canvas, {
+        firstPerson: () => this.fp !== undefined,
+        tap: (x, y) => {
+          this.clickAt(x, y);
+        },
+        drag: (dx, dy) => {
+          this.dragView(dx, dy);
+        },
+        endDrag: () => {
+          if (this.fp) this.fp.looking = false;
+        },
+        zoom: (steps) => {
+          this.renderer.zoomBy(steps);
+        },
+        joystick: (x, y) => {
+          this.joystick = this.fp ? [x, y] : [0, 0];
+        },
+      }),
+    );
   }
 
   protected bindInput(): void {
@@ -173,6 +141,7 @@ export abstract class SessionInput extends SessionUse {
     });
     on(window, "blur", () => {
       Object.assign(this.keys, noKeys());
+      releaseSticks();
       this.pushMoveDir();
     });
     this.bindRotate();

@@ -863,36 +863,40 @@
 .logwin__line--error .logwin__level {
   color: #b91c1c;
 }
-/* First-person joystick on touch screens (SCR-049): translucent, bottom left. */
-.play__joystick {
+/*
+ * The floating joystick of first person (SCR-2470): translucent, centered where the thumb landed.
+ * It appears at once and fades quickly; the touches go through to the view.
+ */
+.play__stick {
+  --size: calc(120px * var(--ui-joystick, 1));
   position: fixed;
-  left: var(--space-4);
-  /* Bottom left, just above the Menu button (SCR-1192). */
-  bottom: calc(var(--space-4) + 2.75rem + var(--space-2));
-  width: 128px;
-  height: 128px;
+  width: var(--size);
+  height: var(--size);
+  translate: -50% -50%;
   display: grid;
   place-items: center;
   border: 2px solid rgb(255 255 255 / 0.55);
   border-radius: 50%;
   background: rgb(20 24 30 / 0.22);
-  touch-action: none;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s ease-out,
+    visibility 0s linear 0.25s;
   z-index: 5;
 }
-/* A tablet's chat window stands right of the joystick (SCR-1192). */
-.play:has(.play__joystick) .chatwin {
-  left: calc(128px * var(--ui-joystick, 1) / var(--ui-scale, 1) + 2 * var(--space-4));
+.play__stick--on {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
 }
-.play__joystick--hidden {
-  visibility: hidden;
-}
-.play__joystick-knob {
-  width: 56px;
-  height: 56px;
+.play__stick-knob {
+  width: calc(var(--size) * 0.45);
+  height: calc(var(--size) * 0.45);
   border-radius: 50%;
   background: rgb(255 255 255 / 0.5);
   box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
-  pointer-events: none;
 }
 
 /* Character HUD and character sheet (round-3 item 22). */

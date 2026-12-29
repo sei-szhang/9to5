@@ -14,22 +14,21 @@ describe("placeNotices (SCR-1460)", () => {
 
   it("starts in the bottom right corner, level with the Menu button", () => {
     const clock = box(400, 744, 880, 784);
-    expect(placeNotices(desk, menu, [clock], null, 150)).toEqual({
+    expect(placeNotices(desk, menu, [clock], 150)).toEqual({
       right: 16,
       bottom: 16,
       width: 368,
     });
   });
 
-  it("stands above the bottom row when the corner is too narrow, clear of the joystick", () => {
+  it("stands above the bottom row when the corner is too narrow", () => {
     const phone = { width: 390, height: 664 };
     const start = box(6, 634, 54, 658);
     const bars = [box(70, 635, 224, 658), box(6, 583, 288, 629)];
-    const stick = box(6, 500, 118, 612);
-    expect(placeNotices(phone, start, bars, stick, 120)).toEqual({
+    expect(placeNotices(phone, start, bars, 120)).toEqual({
       right: 6,
       bottom: 87,
-      width: 260,
+      width: 378,
     });
   });
 });

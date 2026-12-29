@@ -9,7 +9,7 @@ export const FIRST_PERSON_CONFIG = {
   eyeHeightM: 1.6,
   /** Vertical field of view in first person (third person uses CAMERA_CONFIG.fovDeg). */
   fovDeg: 70,
-  /** Turn speed of A/D, the arrow keys and the joystick's sideways axis (rad/s). */
+  /** Turn speed of A/D and the arrow keys (rad/s). */
   turnRadPerS: 2.4,
   /** Look-around per pixel of right-button (or touch) drag, before the rotation speed setting. */
   lookRadPerPx: 0.004,
@@ -28,9 +28,9 @@ export const FIRST_PERSON_CONFIG = {
 export interface FirstPersonInput {
   /** W / joystick up = +1, S = −1. */
   readonly forward: number;
-  /** E = +1 (right), Q = −1. */
+  /** E / joystick right = +1 (right), Q = −1. */
   readonly strafe: number;
-  /** D / → / joystick right = +1 (turn right), A / ← = −1. */
+  /** D / → = +1 (turn right), A / ← = −1. */
   readonly turn: number;
 }
 

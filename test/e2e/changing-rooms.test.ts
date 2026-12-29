@@ -107,7 +107,7 @@ describe("Checks of day-bound content", () => {
         ),
       },
     }));
-    expect(found).toContain('Keep one line without "days" for the other days.');
+    expect(found).toContain('Keep one line without "days" or "after".');
     expect(found).toContain('The insight\'s picture "logo-lobby" is not a picture with a popup.');
     expect(found.some((m) => m.startsWith("Only a furnishing that is not solid"))).toBe(true);
   });

@@ -51,6 +51,53 @@
   {
    "id": "larkin-talk-2",
    "personId": "larkin",
+   "question": "Odunsi wants a courtyard. It cuts my big roof in half.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Draw both and let the roof look better.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask what the courtyard is for first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Fight for the roof. It is the whole entry.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "larkin-follow-up",
+   "scenarios": [
+    "first-project"
+   ]
+  },
+  {
+   "id": "larkin-talk-2",
+   "personId": "larkin",
    "question": "A client likes the plan but not the roof. I love the roof. Well?",
    "choices": [
     {
@@ -90,7 +137,58 @@
      }
     }
    ],
-   "followUpPoolId": "larkin-follow-up"
+   "followUpPoolId": "larkin-follow-up",
+   "scenarios": [
+    "two-kitchens",
+    "one-year-on"
+   ]
+  },
+  {
+   "id": "larkin-talk-3",
+   "personId": "larkin",
+   "question": "Odunsi wants an agenda for the naming talk. For a name!",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Three lines of agenda, and see how it goes.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Let me write it so you both get a turn.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“No agenda. Say names until one sticks.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "larkin-follow-up",
+   "scenarios": [
+    "two-kitchens"
+   ]
   },
   {
    "id": "larkin-talk-3",
@@ -134,7 +232,11 @@
      }
     }
    ],
-   "followUpPoolId": "larkin-follow-up"
+   "followUpPoolId": "larkin-follow-up",
+   "scenarios": [
+    "first-project",
+    "one-year-on"
+   ]
   },
   {
    "id": "larkin-talk-4",
@@ -183,6 +285,53 @@
   {
    "id": "larkin-talk-5",
    "personId": "larkin",
+   "question": "Odunsi and I both claimed the Quillmere delay is the other's.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Tell Odunsi it was mine and stop there.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask us each what we'd do differently.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Split it: half each, then fix it.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "larkin-follow-up",
+   "scenarios": [
+    "one-year-on"
+   ]
+  },
+  {
+   "id": "larkin-talk-5",
+   "personId": "larkin",
    "question": "I promised two people the desk by the window. Both said yes.",
    "choices": [
     {
@@ -222,7 +371,105 @@
      }
     }
    ],
-   "followUpPoolId": "larkin-follow-up"
+   "followUpPoolId": "larkin-follow-up",
+   "scenarios": [
+    "two-kitchens",
+    "first-project"
+   ]
+  },
+  {
+   "id": "juniper-talk-1",
+   "personId": "juniper",
+   "question": "Nobody from Odunsi's side came to the long table. Now what?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Carry lunch to their desks and sit down there.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Invite Sade and Ren by name for tomorrow.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask Odunsi when their side likes to eat.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "juniper-follow-up",
+   "scenarios": [
+    "two-kitchens"
+   ]
+  },
+  {
+   "id": "juniper-talk-1",
+   "personId": "juniper",
+   "question": "Odunsi's side has gone back to their own kitchen.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Carry lunch over and sit down there.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Invite Ren and Sade by name for Friday.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask what made them stop coming.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "juniper-follow-up",
+   "scenarios": [
+    "one-year-on"
+   ]
   },
   {
    "id": "juniper-talk-1",
@@ -266,7 +513,10 @@
      }
     }
    ],
-   "followUpPoolId": "juniper-follow-up"
+   "followUpPoolId": "juniper-follow-up",
+   "scenarios": [
+    "first-project"
+   ]
   },
   {
    "id": "juniper-talk-2",
@@ -359,6 +609,53 @@
   {
    "id": "juniper-talk-4",
    "personId": "juniper",
+   "question": "Pascal says no studio night until the entry is sent.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Tell him studio night is the work.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask him what would make him come.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Make it one hour, with food at desks.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "juniper-follow-up",
+   "scenarios": [
+    "first-project"
+   ]
+  },
+  {
+   "id": "juniper-talk-4",
+   "personId": "juniper",
    "question": "Pascal says lunch slows the work. Is he right?",
    "choices": [
     {
@@ -398,7 +695,11 @@
      }
     }
    ],
-   "followUpPoolId": "juniper-follow-up"
+   "followUpPoolId": "juniper-follow-up",
+   "scenarios": [
+    "two-kitchens",
+    "one-year-on"
+   ]
   },
   {
    "id": "juniper-talk-5",
@@ -447,6 +748,53 @@
   {
    "id": "pascal-talk-1",
    "personId": "pascal",
+   "question": "The entry leaves Friday and the area sheet is wrong.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Send it now and follow with a fix.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ring Quillmere and ask for one more day.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Fix the sheet tonight and send at nine.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "pascal-follow-up",
+   "scenarios": [
+    "first-project"
+   ]
+  },
+  {
+   "id": "pascal-talk-1",
+   "personId": "pascal",
    "question": "The set goes out tomorrow and one sheet is wrong.",
    "choices": [
     {
@@ -486,7 +834,58 @@
      }
     }
    ],
-   "followUpPoolId": "pascal-follow-up"
+   "followUpPoolId": "pascal-follow-up",
+   "scenarios": [
+    "two-kitchens",
+    "one-year-on"
+   ]
+  },
+  {
+   "id": "pascal-talk-2",
+   "personId": "pascal",
+   "question": "The chairs meeting has run an hour. Still two chair camps.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Write down both options and decide tomorrow.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Ten more minutes and one question: which chairs?”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Stop it. Order the chairs yourself.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "pascal-follow-up",
+   "scenarios": [
+    "two-kitchens"
+   ]
   },
   {
    "id": "pascal-talk-2",
@@ -530,7 +929,11 @@
      }
     }
    ],
-   "followUpPoolId": "pascal-follow-up"
+   "followUpPoolId": "pascal-follow-up",
+   "scenarios": [
+    "first-project",
+    "one-year-on"
+   ]
   },
   {
    "id": "pascal-talk-3",
@@ -579,6 +982,53 @@
   {
    "id": "pascal-talk-4",
    "personId": "pascal",
+   "question": "The new hire drew the Quillmere stair backwards.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Redraw it myself before Ashby calls.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Sit with them and draw it together.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Show them and give them an hour.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "pascal-follow-up",
+   "scenarios": [
+    "one-year-on"
+   ]
+  },
+  {
+   "id": "pascal-talk-4",
+   "personId": "pascal",
    "question": "The intern drew the whole stair backwards.",
    "choices": [
     {
@@ -618,7 +1068,11 @@
      }
     }
    ],
-   "followUpPoolId": "pascal-follow-up"
+   "followUpPoolId": "pascal-follow-up",
+   "scenarios": [
+    "two-kitchens",
+    "first-project"
+   ]
   },
   {
    "id": "pascal-talk-5",
@@ -711,6 +1165,100 @@
   {
    "id": "odunsi-talk-2",
    "personId": "odunsi",
+   "question": "Larkin's team will not sign the chair order sheet.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Order no chairs until they sign.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Explain what a lost order once cost us.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Shorten the sheet to three boxes.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "odunsi-follow-up",
+   "scenarios": [
+    "two-kitchens"
+   ]
+  },
+  {
+   "id": "odunsi-talk-2",
+   "personId": "odunsi",
+   "question": "Since spring, nobody signs the drawing register.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Lock the printer until they do.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Show what the missing entries cost Quillmere.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Shorten it to three boxes.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "odunsi-follow-up",
+   "scenarios": [
+    "one-year-on"
+   ]
+  },
+  {
+   "id": "odunsi-talk-2",
+   "personId": "odunsi",
    "question": "Larkin's team skips the sign-off sheet.",
    "choices": [
     {
@@ -750,7 +1298,57 @@
      }
     }
    ],
-   "followUpPoolId": "odunsi-follow-up"
+   "followUpPoolId": "odunsi-follow-up",
+   "scenarios": [
+    "first-project"
+   ]
+  },
+  {
+   "id": "odunsi-talk-3",
+   "personId": "odunsi",
+   "question": "Quillmere's brief changed after we began drawing.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Note it and price the extra work.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Record it and put it to both sides.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Ignore it. The old brief was approved.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "odunsi-follow-up",
+   "scenarios": [
+    "first-project"
+   ]
   },
   {
    "id": "odunsi-talk-3",
@@ -794,7 +1392,11 @@
      }
     }
    ],
-   "followUpPoolId": "odunsi-follow-up"
+   "followUpPoolId": "odunsi-follow-up",
+   "scenarios": [
+    "two-kitchens",
+    "one-year-on"
+   ]
   },
   {
    "id": "odunsi-talk-4",
@@ -931,6 +1533,53 @@
   {
    "id": "ren-talk-2",
    "personId": "ren",
+   "question": "Pascal sent Ashby a drawing I haven't checked.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask him to wait for me next time.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Check it now and send a correction.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Recall it at once and say why.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "ren-follow-up",
+   "scenarios": [
+    "one-year-on"
+   ]
+  },
+  {
+   "id": "ren-talk-2",
+   "personId": "ren",
    "question": "Pascal sent a drawing I have not checked.",
    "choices": [
     {
@@ -970,7 +1619,58 @@
      }
     }
    ],
-   "followUpPoolId": "ren-follow-up"
+   "followUpPoolId": "ren-follow-up",
+   "scenarios": [
+    "two-kitchens",
+    "first-project"
+   ]
+  },
+  {
+   "id": "ren-talk-3",
+   "personId": "ren",
+   "question": "The roof supplier's price looks too good for Quillmere.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Put it in. Good news is news.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ring them and ask how they got it.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Put it in with a margin.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "ren-follow-up",
+   "scenarios": [
+    "first-project"
+   ]
   },
   {
    "id": "ren-talk-3",
@@ -1014,7 +1714,11 @@
      }
     }
    ],
-   "followUpPoolId": "ren-follow-up"
+   "followUpPoolId": "ren-follow-up",
+   "scenarios": [
+    "two-kitchens",
+    "one-year-on"
+   ]
   },
   {
    "id": "ren-talk-4",
@@ -1063,6 +1767,53 @@
   {
    "id": "ren-talk-5",
    "personId": "ren",
+   "question": "Larkin's side and ours keep different holiday calendars.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Mark one as current and tell both sides.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Compare them day by day first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Delete theirs. Ours has dates on it.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "ren-follow-up",
+   "scenarios": [
+    "two-kitchens"
+   ]
+  },
+  {
+   "id": "ren-talk-5",
+   "personId": "ren",
    "question": "Two versions of the schedule are going round.",
    "choices": [
     {
@@ -1102,7 +1853,58 @@
      }
     }
    ],
-   "followUpPoolId": "ren-follow-up"
+   "followUpPoolId": "ren-follow-up",
+   "scenarios": [
+    "first-project",
+    "one-year-on"
+   ]
+  },
+  {
+   "id": "sade-talk-1",
+   "personId": "sade",
+   "question": "The model's big roof sags over the courtyard.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Cut the courtyard cover off.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Brace it from below.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Check the drawing. The real one may sag too.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "sade-follow-up",
+   "scenarios": [
+    "first-project"
+   ]
   },
   {
    "id": "sade-talk-1",
@@ -1146,7 +1948,58 @@
      }
     }
    ],
-   "followUpPoolId": "sade-follow-up"
+   "followUpPoolId": "sade-follow-up",
+   "scenarios": [
+    "two-kitchens",
+    "one-year-on"
+   ]
+  },
+  {
+   "id": "sade-talk-2",
+   "personId": "sade",
+   "question": "Ashby wants a mended model Friday. Glue wants Saturday.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Tape the fast parts and say nothing.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Say what's mended and what isn't.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Carry it wet.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "sade-follow-up",
+   "scenarios": [
+    "one-year-on"
+   ]
   },
   {
    "id": "sade-talk-2",
@@ -1190,7 +2043,11 @@
      }
     }
    ],
-   "followUpPoolId": "sade-follow-up"
+   "followUpPoolId": "sade-follow-up",
+   "scenarios": [
+    "two-kitchens",
+    "first-project"
+   ]
   },
   {
    "id": "sade-talk-3",
@@ -1239,6 +2096,53 @@
   {
    "id": "sade-talk-4",
    "personId": "sade",
+   "question": "Someone added Larkin's beanbags to my model at night.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Sweep them off.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Photograph them, then move them gently.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Leave them and ask who did it.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "sade-follow-up",
+   "scenarios": [
+    "two-kitchens"
+   ]
+  },
+  {
+   "id": "sade-talk-4",
+   "personId": "sade",
    "question": "Someone added a fountain to my model at night.",
    "choices": [
     {
@@ -1278,7 +2182,11 @@
      }
     }
    ],
-   "followUpPoolId": "sade-follow-up"
+   "followUpPoolId": "sade-follow-up",
+   "scenarios": [
+    "first-project",
+    "one-year-on"
+   ]
   },
   {
    "id": "sade-talk-5",
@@ -1371,6 +2279,53 @@
   {
    "id": "ambrose-talk-2",
    "personId": "ambrose",
+   "question": "One notebook for both studios. Spiral or bound?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Spiral. Decided. Ordered.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Order both and let people pick.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask each side to try them for a week.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "ambrose-follow-up",
+   "scenarios": [
+    "two-kitchens"
+   ]
+  },
+  {
+   "id": "ambrose-talk-2",
+   "personId": "ambrose",
    "question": "I have to order one kind of notebook for thirty people.",
    "choices": [
     {
@@ -1410,7 +2365,58 @@
      }
     }
    ],
-   "followUpPoolId": "ambrose-follow-up"
+   "followUpPoolId": "ambrose-follow-up",
+   "scenarios": [
+    "first-project",
+    "one-year-on"
+   ]
+  },
+  {
+   "id": "ambrose-talk-3",
+   "personId": "ambrose",
+   "question": "Someone wrote “LATE” on the other side's fridge.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Swap it for a kind note.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Pin it up and name names.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Have a quiet word with whoever did it.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "ambrose-follow-up",
+   "scenarios": [
+    "one-year-on"
+   ]
   },
   {
    "id": "ambrose-talk-3",
@@ -1454,7 +2460,58 @@
      }
     }
    ],
-   "followUpPoolId": "ambrose-follow-up"
+   "followUpPoolId": "ambrose-follow-up",
+   "scenarios": [
+    "two-kitchens",
+    "first-project"
+   ]
+  },
+  {
+   "id": "ambrose-talk-4",
+   "personId": "ambrose",
+   "question": "Both partners want to sign the entry first.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Let them sign at the same moment.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Put the order to both of them.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Flip a coin and be done.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "ambrose-follow-up",
+   "scenarios": [
+    "first-project"
+   ]
   },
   {
    "id": "ambrose-talk-4",
@@ -1498,7 +2555,11 @@
      }
     }
    ],
-   "followUpPoolId": "ambrose-follow-up"
+   "followUpPoolId": "ambrose-follow-up",
+   "scenarios": [
+    "two-kitchens",
+    "one-year-on"
+   ]
   },
   {
    "id": "ambrose-talk-5",
@@ -1591,6 +2652,53 @@
   {
    "id": "kit-talk-2",
    "personId": "kit",
+   "question": "Quillmere wants its reading room to look important.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Give them columns. Many columns.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask who in town will feel small beside it.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“One generous door does more.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "kit-follow-up",
+   "scenarios": [
+    "first-project"
+   ]
+  },
+  {
+   "id": "kit-talk-2",
+   "personId": "kit",
    "question": "The client wants it to look important.",
    "choices": [
     {
@@ -1630,7 +2738,58 @@
      }
     }
    ],
-   "followUpPoolId": "kit-follow-up"
+   "followUpPoolId": "kit-follow-up",
+   "scenarios": [
+    "two-kitchens",
+    "one-year-on"
+   ]
+  },
+  {
+   "id": "kit-talk-3",
+   "personId": "kit",
+   "question": "They want me to chair Friday's call. Should I?",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask what they're afraid Ashby will hear.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Sit in and say nothing.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“No. Let them manage alone.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "kit-follow-up",
+   "scenarios": [
+    "one-year-on"
+   ]
   },
   {
    "id": "kit-talk-3",
@@ -1674,7 +2833,58 @@
      }
     }
    ],
-   "followUpPoolId": "kit-follow-up"
+   "followUpPoolId": "kit-follow-up",
+   "scenarios": [
+    "two-kitchens",
+    "first-project"
+   ]
+  },
+  {
+   "id": "kit-talk-4",
+   "personId": "kit",
+   "question": "They ask me which studio was better. What do I say?",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Say it is too early to tell.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask what each of them misses first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Say Larkin's and Odunsi's were both dull alone.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "kit-follow-up",
+   "scenarios": [
+    "two-kitchens"
+   ]
   },
   {
    "id": "kit-talk-4",
@@ -1718,7 +2928,11 @@
      }
     }
    ],
-   "followUpPoolId": "kit-follow-up"
+   "followUpPoolId": "kit-follow-up",
+   "scenarios": [
+    "first-project",
+    "one-year-on"
+   ]
   },
   {
    "id": "kit-talk-5",
@@ -2410,6 +3624,34 @@
   {
    "id": "larkin-social-2",
    "personId": "larkin",
+   "question": "“Juniper wants one mug design for both studios. A vote?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Vote, and drink from whatever wins.",
+     "reply": "A mug parliament. Odunsi will draft rules.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "You pick. They will get used to it.",
+     "reply": "Half of them hate my taste.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Keep two sets, one per side.",
+     "reply": "Two sets. On one table? No.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "two-kitchens"
+   ]
+  },
+  {
+   "id": "larkin-social-2",
+   "personId": "larkin",
    "question": "“My team wants to vote on the new mug color. Should we?”",
    "answers": [
     {
@@ -2430,6 +3672,38 @@
      "reply": "White? In this house?",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "first-project",
+    "one-year-on"
+   ]
+  },
+  {
+   "id": "larkin-social-3",
+   "personId": "larkin",
+   "question": "“We may lose Quillmere to a plainer entry. Thoughts?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Plain often is better.",
+     "reply": "Ouch. In front of the napkins.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Then we learn what Quillmere wanted.",
+     "reply": "Yes. Ask the town, not the jury.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "One jury is luck.",
+     "reply": "Luck. Cruel, rainy luck.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "first-project"
    ]
   },
   {
@@ -2455,6 +3729,38 @@
      "reply": "Luck, yes. Cruel luck.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "two-kitchens",
+    "one-year-on"
+   ]
+  },
+  {
+   "id": "larkin-social-4",
+   "personId": "larkin",
+   "question": "“A year on. Should the door still say what it says?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "It's a fine plate. Leave it.",
+     "reply": "Fine. Plates are fine.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Take it down until Friday.",
+     "reply": "Down? Don't even.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Only if you both still walk through it.",
+     "reply": "Then I'd better walk over there.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "one-year-on"
    ]
   },
   {
@@ -2480,6 +3786,10 @@
      "reply": "That is the right problem. Good.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "two-kitchens",
+    "first-project"
    ]
   },
   {
@@ -2510,6 +3820,34 @@
   {
    "id": "juniper-social-2",
    "personId": "juniper",
+   "question": "“The two sides sit apart at the crit. What would you do?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Ask one side about the other's sketch.",
+     "reply": "Oh, that's sneaky and kind.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Tell them to mingle.",
+     "reply": "Poor things. No.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Wait until the scheme is chosen.",
+     "reply": "That's days of silence.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "first-project"
+   ]
+  },
+  {
+   "id": "juniper-social-2",
+   "personId": "juniper",
    "question": "“The new people hardly speak at the table. What would you do?”",
    "answers": [
     {
@@ -2530,6 +3868,38 @@
      "reply": "A few weeks of silence is long.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "two-kitchens",
+    "one-year-on"
+   ]
+  },
+  {
+   "id": "juniper-social-3",
+   "personId": "juniper",
+   "question": "“I made a cake for the client call. It sank. Serve it?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Serve it. Call it the three-months-late cake.",
+     "reply": "Ha! Even Odunsi's side will laugh.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Bin it. Not this week.",
+     "reply": "That was my whole evening.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Trim it and serve the good bits.",
+     "reply": "Clever and tidy.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "one-year-on"
    ]
   },
   {
@@ -2555,6 +3925,38 @@
      "reply": "Clever and tidy.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "two-kitchens",
+    "first-project"
+   ]
+  },
+  {
+   "id": "juniper-social-4",
+   "personId": "juniper",
+   "question": "“Both kitchens have a kettle. Should one of them go?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Ask Ambrose what mergers usually do.",
+     "reply": "He'd say wait for Friday.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Keep both. It's quicker.",
+     "reply": "Quick, and nobody ever meets.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "One kettle. People wait together.",
+     "reply": "Waiting together! I'll hide one tonight.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "two-kitchens"
    ]
   },
   {
@@ -2580,6 +3982,10 @@
      "reply": "I never thought of the waiting.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "first-project",
+    "one-year-on"
    ]
   },
   {
@@ -2610,6 +4016,62 @@
   {
    "id": "pascal-social-2",
    "personId": "pascal",
+   "question": "“Two drawing programs, one office. Who picks?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Whoever draws with them daily, this week.",
+     "reply": "Done by Friday. Good.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Let each side keep its own.",
+     "reply": "Two offices with one kettle. No.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Ask Ren to compare them.",
+     "reply": "Ren's comparison lands in June.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "two-kitchens"
+   ]
+  },
+  {
+   "id": "pascal-social-2",
+   "personId": "pascal",
+   "question": "“Who should walk the Quillmere slope?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Whoever decides fastest out there. You.",
+     "reply": "Correct. I'll find boots.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Everyone, then we vote.",
+     "reply": "A committee on a hillside. No.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Ren, to measure it.",
+     "reply": "Ren will measure every pebble.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "first-project"
+   ]
+  },
+  {
+   "id": "pascal-social-2",
+   "personId": "pascal",
    "question": "“Who should run the site visit?”",
    "answers": [
     {
@@ -2630,6 +4092,9 @@
      "reply": "That is Ren, and Ren is slow.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "one-year-on"
    ]
   },
   {
@@ -2660,6 +4125,34 @@
   {
    "id": "pascal-social-4",
    "personId": "pascal",
+   "question": "“Larkin still adds ideas to a late project. Thoughts?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Let it run.",
+     "reply": "That's how we got three months.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Say Friday's set is frozen, and hold it.",
+     "reply": "Finally. Somebody.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "One idea, then no more.",
+     "reply": "One becomes five.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "one-year-on"
+   ]
+  },
+  {
+   "id": "pascal-social-4",
+   "personId": "pascal",
    "question": "“Larkin keeps adding ideas after the freeze date.”",
    "answers": [
     {
@@ -2680,6 +4173,38 @@
      "reply": "One becomes five.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "two-kitchens",
+    "first-project"
+   ]
+  },
+  {
+   "id": "odunsi-social-1",
+   "personId": "odunsi",
+   "question": "“Larkin wishes to name the office on a whim. Your view?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Let the whim speak, then write it down.",
+     "reply": "A minuted whim. I can live with that.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Put it on the agenda for later.",
+     "reply": "Later. Friday is rather close.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Ignore it until it passes.",
+     "reply": "Larkin's whims never pass. They get framed.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "two-kitchens"
    ]
   },
   {
@@ -2705,6 +4230,38 @@
      "reply": "And so was everyone who now disagrees.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "first-project",
+    "one-year-on"
+   ]
+  },
+  {
+   "id": "odunsi-social-2",
+   "personId": "odunsi",
+   "question": "“The panel wants twelve pages. Nobody knows why. Obey?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Send twelve. It costs little.",
+     "reply": "Little. Sleep, chiefly.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Send three brilliant ones.",
+     "reply": "And be brilliantly disqualified.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Ask why, then send twelve good ones.",
+     "reply": "Precisely. There is often a reason.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "first-project"
    ]
   },
   {
@@ -2730,6 +4287,10 @@
      "reply": "Precisely. Fences and so on.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "two-kitchens",
+    "one-year-on"
    ]
   },
   {
@@ -2760,6 +4321,34 @@
   {
    "id": "odunsi-social-4",
    "personId": "odunsi",
+   "question": "“A year on, Larkin's side calls me cold. Am I?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "You're clear. They may need to hear you miss them.",
+     "reply": "I shall draft something. Unfiled.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "A little, lately.",
+     "reply": "Lately has been long.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Very. Everyone says so.",
+     "reply": "Everyone might put it in writing.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "one-year-on"
+   ]
+  },
+  {
+   "id": "odunsi-social-4",
+   "personId": "odunsi",
    "question": "“My team thinks I am strict. Am I?”",
    "answers": [
     {
@@ -2780,6 +4369,38 @@
      "reply": "Everyone should put it in writing.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "two-kitchens",
+    "first-project"
+   ]
+  },
+  {
+   "id": "ren-social-1",
+   "personId": "ren",
+   "question": "“The slope survey is rough. Show the panel anyway?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Show it. It's close enough.",
+     "reply": "Close. The river may disagree.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Draw the ground flat.",
+     "reply": "The reading room will roll away.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Yes, marked rough, and say why.",
+     "reply": "Honest error bars. Thank you.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "first-project"
    ]
   },
   {
@@ -2805,6 +4426,38 @@
      "reply": "Yes. Honest error bars.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "two-kitchens",
+    "one-year-on"
+   ]
+  },
+  {
+   "id": "ren-social-2",
+   "personId": "ren",
+   "question": "“Part of the delay is my mistake. Say so Friday?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Only if Ashby asks.",
+     "reply": "Quiet things come back.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Yes, with the fix and a new check.",
+     "reply": "That is what I'll do. Thank you.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Leave it out. It's past.",
+     "reply": "I would not sleep.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "one-year-on"
    ]
   },
   {
@@ -2830,6 +4483,38 @@
      "reply": "I could not sleep.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "two-kitchens",
+    "first-project"
+   ]
+  },
+  {
+   "id": "ren-social-3",
+   "personId": "ren",
+   "question": "“A Larkin invoice says “stuff, various”. Accept it?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Ask what the stuff was, kindly.",
+     "reply": "Card and glue, it turns out. Filed.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Send it back with a red stamp.",
+     "reply": "They would frame the stamp.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Accept it this once.",
+     "reply": "This once, I note. Dated.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "two-kitchens"
    ]
   },
   {
@@ -2855,6 +4540,10 @@
      "reply": "Sometimes. With Sade, yes.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "first-project",
+    "one-year-on"
    ]
   },
   {
@@ -2885,6 +4574,34 @@
   {
    "id": "sade-social-1",
    "personId": "sade",
+   "question": "“My model shows two kitchens. Should it show one?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "One. Show the hope.",
+     "reply": "A model that fibs. Hm.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Leave the kitchens off.",
+     "reply": "Then where do they eat?",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Show what is there, then a second with one.",
+     "reply": "Two studies. Yes. I have card.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "two-kitchens"
+   ]
+  },
+  {
+   "id": "sade-social-1",
+   "personId": "sade",
    "question": "“Do you know the difference between 1:50 and 1:100?”",
    "answers": [
     {
@@ -2905,6 +4622,10 @@
      "reply": "Yes. Good. Few know.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "first-project",
+    "one-year-on"
    ]
   },
   {
@@ -2935,6 +4656,34 @@
   {
    "id": "sade-social-3",
    "personId": "sade",
+   "question": "“The reading room sits on a slope. How to build it?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Layered card, one layer for each contour.",
+     "reply": "Correct. Slow and correct.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Flat board. Nobody checks.",
+     "reply": "The river runs uphill, then.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Foam, it is faster.",
+     "reply": "Faster. Also uglier.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "first-project"
+   ]
+  },
+  {
+   "id": "sade-social-3",
+   "personId": "sade",
    "question": "“Card or foam for a sloping site?”",
    "answers": [
     {
@@ -2955,6 +4704,38 @@
      "reply": "Faster. Also uglier.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "two-kitchens",
+    "one-year-on"
+   ]
+  },
+  {
+   "id": "sade-social-4",
+   "personId": "sade",
+   "question": "“The real site has new trees. Change the model?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "A few, for charm.",
+     "reply": "Charm is allowed. In small amounts.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "No. It's late enough.",
+     "reply": "Late, and wrong.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Yes, at their true height.",
+     "reply": "Honest shade. Good.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "one-year-on"
    ]
   },
   {
@@ -2980,6 +4761,10 @@
      "reply": "You have done this before.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "two-kitchens",
+    "first-project"
    ]
   },
   {
@@ -3010,6 +4795,34 @@
   {
    "id": "ambrose-social-2",
    "personId": "ambrose",
+   "question": "“The two schemes' authors aren't speaking. Step in?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Wait until Friday passes.",
+     "reply": "Friday is what they're not speaking about.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Give them one small thing to build together.",
+     "reply": "A shared bench. The oldest trick.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Order them to agree.",
+     "reply": "Ordered schemes look it.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "first-project"
+   ]
+  },
+  {
+   "id": "ambrose-social-2",
+   "personId": "ambrose",
    "question": "“Two people are not speaking. Do I step in?”",
    "answers": [
     {
@@ -3030,6 +4843,38 @@
      "reply": "Ordered peace lasts an hour.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "two-kitchens",
+    "one-year-on"
+   ]
+  },
+  {
+   "id": "ambrose-social-3",
+   "personId": "ambrose",
+   "question": "“Which do you merge first, the kitchens or the calendars?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Kitchens, at once, no warning.",
+     "reply": "I see you have never lost a kettle.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Calendars on paper, kitchens by invitation.",
+     "reply": "Masterly. Juniper will send the invitations.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Calendars. Kitchens can wait.",
+     "reply": "Sound, if a little dry.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "two-kitchens"
    ]
   },
   {
@@ -3055,6 +4900,38 @@
      "reply": "Sound, if a little dry.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "first-project",
+    "one-year-on"
+   ]
+  },
+  {
+   "id": "ambrose-social-4",
+   "personId": "ambrose",
+   "question": "“The complaint jar is full of late-project notes. Read it?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Read them all on Friday.",
+     "reply": "In front of the client's call? Brave.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Burn them unread.",
+     "reply": "Tempting. No.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Read the themes, never the names.",
+     "reply": "Kind and useful.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "one-year-on"
    ]
   },
   {
@@ -3080,6 +4957,38 @@
      "reply": "Kind and useful.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "two-kitchens",
+    "first-project"
+   ]
+  },
+  {
+   "id": "kit-social-1",
+   "personId": "kit",
+   "question": "“Why put two studios under one door, would you say?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "So one can win.",
+     "reply": "Then you will have one studio and a ghost.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "So each has someone to argue with well.",
+     "reply": "Yes. That is how it began.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "To share the rent.",
+     "reply": "Half of it. The paid half.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "two-kitchens"
    ]
   },
   {
@@ -3105,6 +5014,38 @@
      "reply": "Half of it. The paid half.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "first-project",
+    "one-year-on"
+   ]
+  },
+  {
+   "id": "kit-social-2",
+   "personId": "kit",
+   "question": "“What would make a reading room by a river feel kind?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Being grand.",
+     "reply": "Grand rooms can be very cold.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Light from two sides and a seat to see water.",
+     "reply": "You have been listening.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "A warm color.",
+     "reply": "It helps on wet days.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "first-project"
    ]
   },
   {
@@ -3130,6 +5071,38 @@
      "reply": "It helps on dull days.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "two-kitchens",
+    "one-year-on"
+   ]
+  },
+  {
+   "id": "kit-social-3",
+   "personId": "kit",
+   "question": "“Three months late. Redraw, or finish what's there?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "See what's built, then decide together.",
+     "reply": "Both studios, in one breath.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Redraw. Do it right.",
+     "reply": "Ashby will have retired.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Finish it exactly as drawn.",
+     "reply": "Mistakes and all.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "one-year-on"
    ]
   },
   {
@@ -3155,6 +5128,10 @@
      "reply": "You will be thinking until spring.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "two-kitchens",
+    "first-project"
    ]
   },
   {

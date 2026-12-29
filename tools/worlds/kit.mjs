@@ -153,6 +153,81 @@ function spots(world) {
  * Writes content/story/<name>/. `world` is what tools/worlds/<name>/world.mjs exports, with its
  * scenarios.
  */
+/**
+ * One line of a greeting or small talk pool. A string is said any time; `{ mon: text }` on that
+ * day; `{ "task-id": text }` once that task is finished (several ids with commas).
+ */
+function lineOf(line, i) {
+  const id = `line-${String(i + 1)}`;
+  if (typeof line === "string") return { id, text: line };
+  if (line.text !== undefined) return { id, ...line };
+  const [[key, text]] = Object.entries(line);
+  const keys = key.split(",");
+  return DAYS.includes(key) || keys.every((k) => DAYS.includes(k))
+    ? { id, text, days: keys }
+    : { id, text, after: keys };
+}
+
+/**
+ * The greeting and small talk pools of one person. A scenario with its own lines in
+ * `world.lines` (tools/worlds/<name>/lines.mjs) gets a pool of its own; the others share the
+ * person's.
+ */
+function voicePools(world, sids, p, use, own, shared) {
+  const pool = (lines, scenarios) => ({
+    id: `${p.id}-${use}`,
+    personId: p.id,
+    use,
+    lines: lines.map(lineOf),
+    ...(scenarios.length === sids.length ? {} : { scenarios }),
+  });
+  // Small talk is found by its pool id (`ambientPoolId`), so that one stays the same.
+  const id = (sid) => (use === "ambient" ? `${p.id}-ambient` : `${p.id}-${sid}-greeting`);
+  const written = sids.filter((sid) => world.lines?.[sid]?.[p.id]?.[own]);
+  const rest = sids.filter((sid) => !written.includes(sid));
+  return [
+    ...written.map((sid) => ({ ...pool(world.lines[sid][p.id][own], [sid]), id: id(sid) })),
+    ...(rest.length > 0 ? [pool(shared, rest)] : []),
+  ];
+}
+
+/**
+ * The questions of one kind (`talk` or `ask`) a person asks: theirs from people.mjs, with the
+ * ones a scenario tells its own way in their place. `world.lines` holds them as `[number, ...]`,
+ * counted from 1, under the scenario's id, or under "all" to replace one for every scenario.
+ */
+function questionsOf(world, sids, p, kind, shared) {
+  const find = (key, n) => world.lines?.[key]?.[p.id]?.[kind]?.find(([k]) => k === n)?.slice(1);
+  return shared.flatMap((base, i) => {
+    const own = sids.filter((sid) => find(sid, i + 1));
+    const rest = sids.filter((sid) => !own.includes(sid));
+    const scoped = (entry, scenarios) => ({
+      i,
+      entry,
+      ...(scenarios.length === sids.length ? {} : { scenarios }),
+    });
+    return [
+      ...own.map((sid) => scoped(find(sid, i + 1), [sid])),
+      ...(rest.length > 0 ? [scoped(find("all", i + 1) ?? base, rest)] : []),
+    ];
+  });
+}
+
+/** A line can only wait for a task of the scenario that says it. */
+function checkAfter(scenarios, pools) {
+  const tasksOf = new Map(
+    scenarios.map((s) => [
+      s.id,
+      new Set(s.days.flatMap((d) => [...d.main, ...d.optional].map((t) => t.id))),
+    ]),
+  );
+  for (const pool of pools)
+    for (const sid of pool.scenarios ?? tasksOf.keys())
+      for (const id of pool.lines.flatMap((l) => l.after ?? []))
+        if (!tasksOf.get(sid).has(id)) throw new Error(`${pool.id}: ${sid} has no task ${id}`);
+  return pools;
+}
+
 /** The line about tomorrow: every day but the last has one. */
 function teaserOf(s, d, n) {
   if (n === s.days.length - 1) return {};
@@ -253,22 +328,21 @@ export function buildWorld(name, world) {
       manner,
     })),
   });
-  const linePool = (id, personId, use, lines) => ({
-    id,
-    personId,
-    use,
-    lines: lines.map((l, i) => ({
-      id: `line-${String(i + 1)}`,
-      ...(typeof l === "string" ? { text: l } : l),
-    })),
-  });
   write("lib/dialogue-bank.json", {
     ...head("dialogue-bank", "Dialogue"),
-    linePools: people.flatMap((p) => [
-      linePool(`${p.id}-greeting`, p.id, "greeting", p.greetings),
-      linePool(`${p.id}-ambient`, p.id, "ambient", p.ambient),
-      linePool(`${p.id}-follow-up`, p.id, "follow-up", p.followUps),
-    ]),
+    linePools: checkAfter(
+      scenarios,
+      people.flatMap((p) => [
+        ...voicePools(world, sids, p, "greeting", "hi", p.greetings),
+        ...voicePools(world, sids, p, "ambient", "chat", p.ambient),
+        {
+          id: `${p.id}-follow-up`,
+          personId: p.id,
+          use: "follow-up",
+          lines: p.followUps.map(lineOf),
+        },
+      ]),
+    ),
   });
 
   // A work talk: bold, middle and careful answers.
@@ -278,7 +352,7 @@ export function buildWorld(name, world) {
     [4, 65, -2],
     [3, 90, -1],
   ];
-  const workTalk = (p, [question, ...answers], i) => {
+  const workTalk = (p, { entry: [question, ...answers], i, scenarios: only }) => {
     const id = `${p.id}-talk-${String(i + 1)}`;
     const choices = answers.map((text, k) => {
       const [gain, percent, loss] = odds[k];
@@ -295,6 +369,7 @@ export function buildWorld(name, world) {
       question,
       choices: shuffle(choices, id),
       followUpPoolId: `${p.id}-follow-up`,
+      ...(only ? { scenarios: only } : {}),
     };
   };
 
@@ -574,11 +649,18 @@ export function buildWorld(name, world) {
   write("lib/question-bank.json", {
     ...head("question-bank", "Questions"),
     reputation: [
-      ...people.flatMap((p) => p.talks.map((t, i) => workTalk(p, t, i))),
+      ...people.flatMap((p) =>
+        questionsOf(world, sids, p, "talk", p.talks).map((q) => workTalk(p, q)),
+      ),
       ...meetingPrompts,
     ],
     social: people.flatMap((p) =>
-      p.social.map(([question, ...answers], i) => {
+      questionsOf(world, sids, p, "ask", p.social).map((q) => {
+        const {
+          i,
+          scenarios: only,
+          entry: [question, ...answers],
+        } = q;
         const id = `${p.id}-social-${String(i + 1)}`;
         const marked = answers.map(([text, reply], k) => ({
           text,
@@ -590,6 +672,7 @@ export function buildWorld(name, world) {
           personId: p.id,
           question: `“${question}”`,
           answers: shuffle(marked, id).map((a, k) => ({ id: "abc"[k], ...a })),
+          ...(only ? { scenarios: only } : {}),
         };
       }),
     ),

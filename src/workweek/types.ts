@@ -472,6 +472,8 @@ export interface DialogueLine {
   readonly text: string;
   /** Said on these days only, before the pool's other lines (SCR-1061). */
   readonly days?: readonly Weekday[];
+  /** Said only once all these tasks are finished, before the pool's other lines (SCR-2510). */
+  readonly after?: readonly string[];
 }
 
 /** One possible Reputation result of a work-talk answer: a signed amount and its chance. */

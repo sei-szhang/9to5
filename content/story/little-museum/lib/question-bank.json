@@ -7,6 +7,53 @@
   {
    "id": "amsel-talk-1",
    "personId": "amsel",
+   "question": "Coffee on the dinosaur's floor plan. Bones are out. Now what?",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Build from the picture in your head.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 50
+     },
+     "penalty": {
+      "reputation": -5,
+      "percent": 50
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Dry it and trace what still shows.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 80
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 20
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Lay the bones out and check with Bruno.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "amsel-follow-up",
+   "scenarios": [
+    "dinosaur-room"
+   ]
+  },
+  {
+   "id": "amsel-talk-1",
+   "personId": "amsel",
    "question": "The floor plan has coffee on it. The crates arrive today. What do we use?",
    "choices": [
     {
@@ -46,7 +93,58 @@
      }
     }
    ],
-   "followUpPoolId": "amsel-follow-up"
+   "followUpPoolId": "amsel-follow-up",
+   "scenarios": [
+    "borrowed-collection",
+    "shuffled-labels"
+   ]
+  },
+  {
+   "id": "amsel-talk-2",
+   "personId": "amsel",
+   "question": "A lender wants their piece central, bigger than all.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Offer a fine case near the door.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 80
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 20
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask which object visitors should meet first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Give them the middle of the hall.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 50
+     },
+     "penalty": {
+      "reputation": -5,
+      "percent": 50
+     }
+    }
+   ],
+   "followUpPoolId": "amsel-follow-up",
+   "scenarios": [
+    "borrowed-collection"
+   ]
   },
   {
    "id": "amsel-talk-2",
@@ -90,7 +188,11 @@
      }
     }
    ],
-   "followUpPoolId": "amsel-follow-up"
+   "followUpPoolId": "amsel-follow-up",
+   "scenarios": [
+    "dinosaur-room",
+    "shuffled-labels"
+   ]
   },
   {
    "id": "amsel-talk-3",
@@ -183,6 +285,53 @@
   {
    "id": "amsel-talk-5",
    "personId": "amsel",
+   "question": "The founder's vase may be newer than our label says.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Leave the label until sure.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 50
+     },
+     "penalty": {
+      "reputation": -5,
+      "percent": 50
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Add “date being checked” today.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 80
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 20
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Gather every paper before deciding.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "amsel-follow-up",
+   "scenarios": [
+    "shuffled-labels"
+   ]
+  },
+  {
+   "id": "amsel-talk-5",
+   "personId": "amsel",
    "question": "I may have misdated the clock by forty years.",
    "choices": [
     {
@@ -222,7 +371,58 @@
      }
     }
    ],
-   "followUpPoolId": "amsel-follow-up"
+   "followUpPoolId": "amsel-follow-up",
+   "scenarios": [
+    "dinosaur-room",
+    "borrowed-collection"
+   ]
+  },
+  {
+   "id": "bruno-talk-1",
+   "personId": "bruno",
+   "question": "The dinosaur's crest is cracked and doors open Friday.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Slow glue, and hang it last.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 80
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 20
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Fast glue. It'll hold the day.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 50
+     },
+     "penalty": {
+      "reputation": -5,
+      "percent": 50
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Test both on a scrap first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "bruno-follow-up",
+   "scenarios": [
+    "dinosaur-room"
+   ]
   },
   {
    "id": "bruno-talk-1",
@@ -266,7 +466,58 @@
      }
     }
    ],
-   "followUpPoolId": "bruno-follow-up"
+   "followUpPoolId": "bruno-follow-up",
+   "scenarios": [
+    "borrowed-collection",
+    "shuffled-labels"
+   ]
+  },
+  {
+   "id": "bruno-talk-2",
+   "personId": "bruno",
+   "question": "A lent painting has old overpaint flaking.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Scrape it and surprise them.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 50
+     },
+     "penalty": {
+      "reputation": -5,
+      "percent": 50
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Write to the owner before touching it.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Fix only the loose flakes.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 80
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 20
+     }
+    }
+   ],
+   "followUpPoolId": "bruno-follow-up",
+   "scenarios": [
+    "borrowed-collection"
+   ]
   },
   {
    "id": "bruno-talk-2",
@@ -310,7 +561,11 @@
      }
     }
    ],
-   "followUpPoolId": "bruno-follow-up"
+   "followUpPoolId": "bruno-follow-up",
+   "scenarios": [
+    "dinosaur-room",
+    "shuffled-labels"
+   ]
   },
   {
    "id": "bruno-talk-3",
@@ -359,6 +614,53 @@
   {
    "id": "bruno-talk-4",
    "personId": "bruno",
+   "question": "A test would tell the vase's age but marks its base.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Test a spot already chipped.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 80
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 20
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Try every way that leaves no mark.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Do it. Truth first.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 50
+     },
+     "penalty": {
+      "reputation": -5,
+      "percent": 50
+     }
+    }
+   ],
+   "followUpPoolId": "bruno-follow-up",
+   "scenarios": [
+    "shuffled-labels"
+   ]
+  },
+  {
+   "id": "bruno-talk-4",
+   "personId": "bruno",
    "question": "A visitor touched the whale. There's a thumbprint.",
    "choices": [
     {
@@ -398,7 +700,11 @@
      }
     }
    ],
-   "followUpPoolId": "bruno-follow-up"
+   "followUpPoolId": "bruno-follow-up",
+   "scenarios": [
+    "dinosaur-room",
+    "borrowed-collection"
+   ]
   },
   {
    "id": "bruno-talk-5",
@@ -447,6 +753,53 @@
   {
    "id": "celeste-talk-1",
    "personId": "celeste",
+   "question": "Our biggest donor wants to name the dinosaur himself.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Let him. He paid for crates.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 50
+     },
+     "penalty": {
+      "reputation": -5,
+      "percent": 50
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Give him a say, not the say.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 80
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 20
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask why the name matters to him.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "celeste-follow-up",
+   "scenarios": [
+    "dinosaur-room"
+   ]
+  },
+  {
+   "id": "celeste-talk-1",
+   "personId": "celeste",
    "question": "Our biggest donor wants to open the doors himself.",
    "choices": [
     {
@@ -486,7 +839,58 @@
      }
     }
    ],
-   "followUpPoolId": "celeste-follow-up"
+   "followUpPoolId": "celeste-follow-up",
+   "scenarios": [
+    "borrowed-collection",
+    "shuffled-labels"
+   ]
+  },
+  {
+   "id": "celeste-talk-2",
+   "personId": "celeste",
+   "question": "Lenders' evening before Friday: chairs or standing?",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Chairs for the lenders only.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 80
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 20
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask each how long they can stay.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“All standing, more guests.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 50
+     },
+     "penalty": {
+      "reputation": -5,
+      "percent": 50
+     }
+    }
+   ],
+   "followUpPoolId": "celeste-follow-up",
+   "scenarios": [
+    "borrowed-collection"
+   ]
   },
   {
    "id": "celeste-talk-2",
@@ -530,7 +934,11 @@
      }
     }
    ],
-   "followUpPoolId": "celeste-follow-up"
+   "followUpPoolId": "celeste-follow-up",
+   "scenarios": [
+    "dinosaur-room",
+    "shuffled-labels"
+   ]
   },
   {
    "id": "celeste-talk-3",
@@ -579,6 +987,53 @@
   {
    "id": "celeste-talk-4",
    "personId": "celeste",
+   "question": "A donor gave money “for the founder's vase”.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Say nothing and bank it.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 50
+     },
+     "penalty": {
+      "reputation": -5,
+      "percent": 50
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Tell them now, with what we know.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Tell them after the tour.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 80
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 20
+     }
+    }
+   ],
+   "followUpPoolId": "celeste-follow-up",
+   "scenarios": [
+    "shuffled-labels"
+   ]
+  },
+  {
+   "id": "celeste-talk-4",
+   "personId": "celeste",
    "question": "A donor wants their spoon back on display.",
    "choices": [
     {
@@ -618,7 +1073,11 @@
      }
     }
    ],
-   "followUpPoolId": "celeste-follow-up"
+   "followUpPoolId": "celeste-follow-up",
+   "scenarios": [
+    "dinosaur-room",
+    "borrowed-collection"
+   ]
   },
   {
    "id": "celeste-talk-5",
@@ -755,6 +1214,100 @@
   {
    "id": "dov-talk-3",
    "personId": "dov",
+   "question": "Window by the borrowed cases won't quite latch.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Log it and get it fixed before the next van.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Wedge it and carry on.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 50
+     },
+     "penalty": {
+      "reputation": -5,
+      "percent": 50
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Sit by it tonight.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 80
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 20
+     }
+    }
+   ],
+   "followUpPoolId": "dov-follow-up",
+   "scenarios": [
+    "borrowed-collection"
+   ]
+  },
+  {
+   "id": "dov-talk-3",
+   "personId": "dov",
+   "question": "I left the gallery unlocked the night labels moved.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Tell the director today.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Say nothing. Labels aren't gold.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 50
+     },
+     "penalty": {
+      "reputation": -5,
+      "percent": 50
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Mention it if asked.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 80
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 20
+     }
+    }
+   ],
+   "followUpPoolId": "dov-follow-up",
+   "scenarios": [
+    "shuffled-labels"
+   ]
+  },
+  {
+   "id": "dov-talk-3",
+   "personId": "dov",
    "question": "Someone left the back window open.",
    "choices": [
     {
@@ -794,7 +1347,57 @@
      }
     }
    ],
-   "followUpPoolId": "dov-follow-up"
+   "followUpPoolId": "dov-follow-up",
+   "scenarios": [
+    "dinosaur-room"
+   ]
+  },
+  {
+   "id": "dov-talk-4",
+   "personId": "dov",
+   "question": "Kids ask if the dinosaur's real. Some of it's plaster.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask them what they think first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Say every bit is real.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 50
+     },
+     "penalty": {
+      "reputation": -5,
+      "percent": 50
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Say most, and point to the plaster.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 80
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 20
+     }
+    }
+   ],
+   "followUpPoolId": "dov-follow-up",
+   "scenarios": [
+    "dinosaur-room"
+   ]
   },
   {
    "id": "dov-talk-4",
@@ -838,7 +1441,11 @@
      }
     }
    ],
-   "followUpPoolId": "dov-follow-up"
+   "followUpPoolId": "dov-follow-up",
+   "scenarios": [
+    "borrowed-collection",
+    "shuffled-labels"
+   ]
   },
   {
    "id": "dov-talk-5",
@@ -887,6 +1494,100 @@
   {
    "id": "eira-talk-1",
    "personId": "eira",
+   "question": "A twelfth crate arrived. The dinosaur paperwork says eleven.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Open it now.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 50
+     },
+     "penalty": {
+      "reputation": -5,
+      "percent": 50
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Note it and set it aside.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 80
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 20
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Call the sender before touching it.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "eira-follow-up",
+   "scenarios": [
+    "dinosaur-room"
+   ]
+  },
+  {
+   "id": "eira-talk-1",
+   "personId": "eira",
+   "question": "The third lender's crate has no form. Van's waiting.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Take it and sort it later.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 50
+     },
+     "penalty": {
+      "reputation": -5,
+      "percent": 50
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Take it, log it, lock it unopened.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 80
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 20
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Hold the van and ring the lender.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "eira-follow-up",
+   "scenarios": [
+    "borrowed-collection"
+   ]
+  },
+  {
+   "id": "eira-talk-1",
+   "personId": "eira",
    "question": "A crate arrived with no paperwork.",
    "choices": [
     {
@@ -926,7 +1627,57 @@
      }
     }
    ],
-   "followUpPoolId": "eira-follow-up"
+   "followUpPoolId": "eira-follow-up",
+   "scenarios": [
+    "shuffled-labels"
+   ]
+  },
+  {
+   "id": "eira-talk-2",
+   "personId": "eira",
+   "question": "The catalogue and the receipt disagree about the vase.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Record both and mark it open.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 80
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 20
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Trace which was written first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Trust the catalogue. It's ours.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 50
+     },
+     "penalty": {
+      "reputation": -5,
+      "percent": 50
+     }
+    }
+   ],
+   "followUpPoolId": "eira-follow-up",
+   "scenarios": [
+    "shuffled-labels"
+   ]
   },
   {
    "id": "eira-talk-2",
@@ -970,7 +1721,11 @@
      }
     }
    ],
-   "followUpPoolId": "eira-follow-up"
+   "followUpPoolId": "eira-follow-up",
+   "scenarios": [
+    "dinosaur-room",
+    "borrowed-collection"
+   ]
   },
   {
    "id": "eira-talk-3",
@@ -1107,6 +1862,53 @@
   {
    "id": "fitch-talk-1",
    "personId": "fitch",
+   "question": "New vase case is one finger small. Tour's Friday.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Measure the vase again first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Pad the old case instead.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 80
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 20
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Force it. It's only a copy.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 50
+     },
+     "penalty": {
+      "reputation": -5,
+      "percent": 50
+     }
+    }
+   ],
+   "followUpPoolId": "fitch-follow-up",
+   "scenarios": [
+    "shuffled-labels"
+   ]
+  },
+  {
+   "id": "fitch-talk-1",
+   "personId": "fitch",
    "question": "The plinth is one finger short.",
    "choices": [
     {
@@ -1146,7 +1948,58 @@
      }
     }
    ],
-   "followUpPoolId": "fitch-follow-up"
+   "followUpPoolId": "fitch-follow-up",
+   "scenarios": [
+    "dinosaur-room",
+    "borrowed-collection"
+   ]
+  },
+  {
+   "id": "fitch-talk-2",
+   "personId": "fitch",
+   "question": "Hang the ribs before or after the frame's tested?",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Hang two and give it a shake.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 80
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 20
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Now. Test with ribs on.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 50
+     },
+     "penalty": {
+      "reputation": -5,
+      "percent": 50
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Load the frame with sandbags first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "fitch-follow-up",
+   "scenarios": [
+    "dinosaur-room"
+   ]
   },
   {
    "id": "fitch-talk-2",
@@ -1190,7 +2043,11 @@
      }
     }
    ],
-   "followUpPoolId": "fitch-follow-up"
+   "followUpPoolId": "fitch-follow-up",
+   "scenarios": [
+    "borrowed-collection",
+    "shuffled-labels"
+   ]
   },
   {
    "id": "fitch-talk-3",
@@ -1283,6 +2140,53 @@
   {
    "id": "fitch-talk-5",
    "personId": "fitch",
+   "question": "Two lenders' stands to build, wood for one and a half.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask which piece weighs more.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Build one well, then see.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 80
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 20
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Build two thin ones.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 50
+     },
+     "penalty": {
+      "reputation": -5,
+      "percent": 50
+     }
+    }
+   ],
+   "followUpPoolId": "fitch-follow-up",
+   "scenarios": [
+    "borrowed-collection"
+   ]
+  },
+  {
+   "id": "fitch-talk-5",
+   "personId": "fitch",
    "question": "I've two orders and one saw.",
    "choices": [
     {
@@ -1322,7 +2226,58 @@
      }
     }
    ],
-   "followUpPoolId": "fitch-follow-up"
+   "followUpPoolId": "fitch-follow-up",
+   "scenarios": [
+    "dinosaur-room",
+    "shuffled-labels"
+   ]
+  },
+  {
+   "id": "gilly-talk-1",
+   "personId": "gilly",
+   "question": "A school's coming for the dinosaur and I only know fish.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Borrow facts from Bruno first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Do an hour of fish anyway.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 50
+     },
+     "penalty": {
+      "reputation": -5,
+      "percent": 50
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Say what I know and ask them the rest.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 80
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 20
+     }
+    }
+   ],
+   "followUpPoolId": "gilly-follow-up",
+   "scenarios": [
+    "dinosaur-room"
+   ]
   },
   {
    "id": "gilly-talk-1",
@@ -1366,7 +2321,11 @@
      }
     }
    ],
-   "followUpPoolId": "gilly-follow-up"
+   "followUpPoolId": "gilly-follow-up",
+   "scenarios": [
+    "borrowed-collection",
+    "shuffled-labels"
+   ]
   },
   {
    "id": "gilly-talk-2",
@@ -1415,6 +2374,53 @@
   {
    "id": "gilly-talk-3",
    "personId": "gilly",
+   "question": "A visitor says our famous vase is just a jug.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Say experts differ, move on.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 80
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 20
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask what makes them think so.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Tell them they're wrong.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 50
+     },
+     "penalty": {
+      "reputation": -5,
+      "percent": 50
+     }
+    }
+   ],
+   "followUpPoolId": "gilly-follow-up",
+   "scenarios": [
+    "shuffled-labels"
+   ]
+  },
+  {
+   "id": "gilly-talk-3",
+   "personId": "gilly",
    "question": "Someone says my fish is ugly.",
    "choices": [
     {
@@ -1454,7 +2460,58 @@
      }
     }
    ],
-   "followUpPoolId": "gilly-follow-up"
+   "followUpPoolId": "gilly-follow-up",
+   "scenarios": [
+    "dinosaur-room",
+    "borrowed-collection"
+   ]
+  },
+  {
+   "id": "gilly-talk-4",
+   "personId": "gilly",
+   "question": "The lender's walk is at noon and I run long.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Talk faster, all of it.”",
+     "reward": {
+      "reputation": 5,
+      "percent": 50
+     },
+     "penalty": {
+      "reputation": -5,
+      "percent": 50
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask what they most want to see.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Pick their three pieces.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 80
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 20
+     }
+    }
+   ],
+   "followUpPoolId": "gilly-follow-up",
+   "scenarios": [
+    "borrowed-collection"
+   ]
   },
   {
    "id": "gilly-talk-4",
@@ -1498,7 +2555,11 @@
      }
     }
    ],
-   "followUpPoolId": "gilly-follow-up"
+   "followUpPoolId": "gilly-follow-up",
+   "scenarios": [
+    "dinosaur-room",
+    "shuffled-labels"
+   ]
   },
   {
    "id": "gilly-talk-5",
@@ -2033,6 +3094,34 @@
   {
    "id": "amsel-social-1",
    "personId": "amsel",
+   "question": "“Should a lender's label carry their family joke?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Only if the lender enjoys reading it aloud.",
+     "reply": "A sensible test.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Never a joke.",
+     "reply": "Visitors will miss it, but fine.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Jokes draw crowds.",
+     "reply": "They draw complaints.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "borrowed-collection"
+   ]
+  },
+  {
+   "id": "amsel-social-1",
+   "personId": "amsel",
    "question": "“Should an exhibit label ever contain a joke?”",
    "answers": [
     {
@@ -2053,6 +3142,10 @@
      "reply": "Small harm is still harm. Perhaps.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "dinosaur-room",
+    "shuffled-labels"
    ]
   },
   {
@@ -2083,6 +3176,62 @@
   {
    "id": "amsel-social-3",
    "personId": "amsel",
+   "question": "“A child asked why the dinosaur has no name. Answer?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "It has a number.",
+     "reply": "I tried that. Tears.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Names aren't science.",
+     "reply": "Neither was the tears.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "It's waiting for the town to choose.",
+     "reply": "Lovely. I'll put that on a card.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "dinosaur-room"
+   ]
+  },
+  {
+   "id": "amsel-social-3",
+   "personId": "amsel",
+   "question": "“A visitor asks, “Is the vase fake?” Your reply?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Certainly not.",
+     "reply": "Certainly is a large word.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Ask me Friday.",
+     "reply": "They're here today.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "We're finding out; here's what we know.",
+     "reply": "That, exactly, goes on the card.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "shuffled-labels"
+   ]
+  },
+  {
+   "id": "amsel-social-3",
+   "personId": "amsel",
    "question": "“A child asked why the dinosaur has no name. What would you say?”",
    "answers": [
     {
@@ -2103,6 +3252,9 @@
      "reply": "Lovely. That is going in the guide.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "borrowed-collection"
    ]
   },
   {
@@ -2208,26 +3360,141 @@
   {
    "id": "bruno-social-4",
    "personId": "bruno",
-   "question": "“Is a broken thing still the same thing?”",
+   "question": "“Is a dinosaur with a plaster rib still the dinosaur?”",
    "answers": [
     {
      "id": "a",
-     "text": "No, it's just pieces.",
-     "reply": "Then I've spent my life on pieces.",
+     "text": "No one will know.",
+     "reply": "I'll know.",
      "result": "poor"
     },
     {
      "id": "b",
-     "text": "Yes. The break is part of what happened to it.",
-     "reply": "That's exactly how I see it.",
+     "text": "Yes, if the label says which rib.",
+     "reply": "Honest bone. Good.",
      "result": "good"
     },
     {
      "id": "c",
-     "text": "If most of it is left.",
-     "reply": "Most. Hm. How much is most?",
+     "text": "Near enough.",
+     "reply": "Near enough is how ribs fall.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "dinosaur-room"
+   ]
+  },
+  {
+   "id": "bruno-social-4",
+   "personId": "bruno",
+   "question": "“A loaned cup came chipped. Still the same cup?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Send it back.",
+     "reply": "Back in that van? No.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Yes, with a history we write down.",
+     "reply": "Written. That's the thing.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Mostly.",
+     "reply": "Mostly is a chip.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "borrowed-collection"
+   ]
+  },
+  {
+   "id": "bruno-social-4",
+   "personId": "bruno",
+   "question": "“If the vase is a copy, is it still worth mending?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "No, bin it.",
+     "reply": "Out of my workshop.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Yes. People have loved it for a century.",
+     "reply": "Aye. It earned it.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Depends on the value.",
+     "reply": "Glue doesn't ask price.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "shuffled-labels"
+   ]
+  },
+  {
+   "id": "celeste-social-1",
+   "personId": "celeste",
+   "question": "“A lender wants to be thanked first. Ask nicely?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Skip thanks.",
+     "reply": "I felt that physically.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Thank all five together, by name.",
+     "reply": "Harmony! And one big card.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Thank that one first.",
+     "reply": "Four sulks for one smile.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "borrowed-collection"
+   ]
+  },
+  {
+   "id": "celeste-social-1",
+   "personId": "celeste",
+   "question": "“How do we ask for money if the vase is a copy?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Ask before they hear.",
+     "reply": "Darling. No.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Tell the true story. It's a better one.",
+     "reply": "Honesty, with scones!",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Don't mention it.",
+     "reply": "They'll read it on the wall.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "shuffled-labels"
    ]
   },
   {
@@ -2253,6 +3520,37 @@
      "reply": "Polite is fine. Polite is small.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "dinosaur-room"
+   ]
+  },
+  {
+   "id": "celeste-social-2",
+   "personId": "celeste",
+   "question": "“Rival collectors, one dinosaur. Seat them together?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Side by side. It's one day.",
+     "reply": "One very long day.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Don't invite one.",
+     "reply": "He buys the bunting, darling.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "At opposite ends, meeting at the skull.",
+     "reply": "Diplomacy by bones!",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "dinosaur-room"
    ]
   },
   {
@@ -2278,6 +3576,10 @@
      "reply": "A whale jaw as a peace treaty. Yes!",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "borrowed-collection",
+    "shuffled-labels"
    ]
   },
   {
@@ -2333,6 +3635,34 @@
   {
    "id": "dov-social-1",
    "personId": "dov",
+   "question": "“Want to know what I saw the night of the shuffle?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Is it true?",
+     "reply": "Mostly the true bits.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "No time.",
+     "reply": "And it had a torch in it.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Yes, and then tell it again for Eira.",
+     "reply": "For the record! Fancy.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "shuffled-labels"
+   ]
+  },
+  {
+   "id": "dov-social-1",
+   "personId": "dov",
    "question": "“Want to hear about the night the lights went out?”",
    "answers": [
     {
@@ -2353,6 +3683,38 @@
      "reply": "Settle in. It starts with a candle and a herring.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "dinosaur-room",
+    "borrowed-collection"
+   ]
+  },
+  {
+   "id": "dov-social-2",
+   "personId": "dov",
+   "question": "“If the hall caught fire, which bit do you save?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "The people, then the skull.",
+     "reply": "Right order. I'll bring the torch.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "The donor plaques.",
+     "reply": "Don't let Celeste hear. She'd agree.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "The whole skeleton.",
+     "reply": "It's two crates of skull alone.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "dinosaur-room"
    ]
   },
   {
@@ -2378,6 +3740,10 @@
      "reply": "Practical. Dull, but practical.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "borrowed-collection",
+    "shuffled-labels"
    ]
   },
   {
@@ -2408,6 +3774,34 @@
   {
    "id": "dov-social-4",
    "personId": "dov",
+   "question": "“My torch dies near the loans. What would you do?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Use the big lights.",
+     "reply": "Borrowed things hate big lights.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Know the way in the dark.",
+     "reply": "And the urn's way of falling?",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Carry a spare, and report it.",
+     "reply": "A spare. Genius. Novel.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "borrowed-collection"
+   ]
+  },
+  {
+   "id": "dov-social-4",
+   "personId": "dov",
    "question": "“My sandwich or yours at the break?”",
    "answers": [
     {
@@ -2428,6 +3822,10 @@
      "reply": "That's friendship, that is.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "dinosaur-room",
+    "shuffled-labels"
    ]
   },
   {
@@ -2458,6 +3856,34 @@
   {
    "id": "eira-social-2",
    "personId": "eira",
+   "question": "“Is checking all five forms twice boring?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Once is plenty.",
+     "reply": "Once is how urns vanish.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "A bit.",
+     "reply": "A bit is allowed.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "It's how borrowed things go home.",
+     "reply": "Home. Yes. Well put.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "borrowed-collection"
+   ]
+  },
+  {
+   "id": "eira-social-2",
+   "personId": "eira",
    "question": "“Is a checklist boring?”",
    "answers": [
     {
@@ -2478,6 +3904,38 @@
      "reply": "Exactly. Ticks are peace.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "dinosaur-room",
+    "shuffled-labels"
+   ]
+  },
+  {
+   "id": "eira-social-3",
+   "personId": "eira",
+   "question": "“A late tail or a wrong tail: which is worse?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Neither matters.",
+     "reply": "I'll write that down as concerning.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Late. Friday's Friday.",
+     "reply": "Friday is noted.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Wrong. Nobody checks a tail that's arrived.",
+     "reply": "Exactly. Tick.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "dinosaur-room"
    ]
   },
   {
@@ -2503,6 +3961,38 @@
      "reply": "Right answer. Sit down.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "borrowed-collection",
+    "shuffled-labels"
+   ]
+  },
+  {
+   "id": "eira-social-4",
+   "personId": "eira",
+   "question": "“My files didn't stop the shuffle. New system?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "More ticks.",
+     "reply": "I do love a tick.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Numbers on the objects, not just the cards.",
+     "reply": "Show me yours. I'm listening.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Stop filing.",
+     "reply": "Leave.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "shuffled-labels"
    ]
   },
   {
@@ -2528,6 +4018,10 @@
      "reply": "Your loss. It's color coded.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "dinosaur-room",
+    "borrowed-collection"
    ]
   },
   {
@@ -2558,6 +4052,62 @@
   {
    "id": "fitch-social-2",
    "personId": "fitch",
+   "question": "“Lender says their case is crooked. It isn't. Now?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Tell them to squint.",
+     "reply": "Ha. No.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Show them the level, together.",
+     "reply": "Bubble doesn't lie.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Nudge it for show.",
+     "reply": "Then it IS crooked.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "borrowed-collection"
+   ]
+  },
+  {
+   "id": "fitch-social-2",
+   "personId": "fitch",
+   "question": "“Tour's Friday, the labels are a mess. Now what?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Cancel.",
+     "reply": "I built a stand for that.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Fix the ones on the tour route first.",
+     "reply": "Sense. Hand me a screw.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "All at once.",
+     "reply": "With what hands?",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "shuffled-labels"
+   ]
+  },
+  {
+   "id": "fitch-social-2",
+   "personId": "fitch",
    "question": "“What do you do when a job goes wrong?”",
    "answers": [
     {
@@ -2578,6 +4128,37 @@
      "reply": "Costly.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "dinosaur-room"
+   ]
+  },
+  {
+   "id": "fitch-social-3",
+   "personId": "fitch",
+   "question": "“Who cuts the ribbon for the dinosaur?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "You.",
+     "reply": "I'll be holding the tail.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Someone from town who'll name it.",
+     "reply": "Good. Not a suit.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "The director.",
+     "reply": "Amsel will number the ribbon.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "dinosaur-room"
    ]
   },
   {
@@ -2603,6 +4184,10 @@
      "reply": "Tradition, fine.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "borrowed-collection",
+    "shuffled-labels"
    ]
   },
   {
@@ -2658,6 +4243,62 @@
   {
    "id": "gilly-social-2",
    "personId": "gilly",
+   "question": "“The dinosaur needs a name. What's your way?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Ask Dr. Amsel.",
+     "reply": "We'd get a number.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "It's extinct. Leave it.",
+     "reply": "Poor thing.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Let the town suggest and vote.",
+     "reply": "I'm voting “Gurnard”.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "dinosaur-room"
+   ]
+  },
+  {
+   "id": "gilly-social-2",
+   "personId": "gilly",
+   "question": "“If the tour has a doubtful vase, what do I say?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Skip the vase.",
+     "reply": "Everyone asks.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "The old story.",
+     "reply": "Even if it's soup?",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "The true bits, and what we're checking.",
+     "reply": "Like a fish mystery. I love it.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "shuffled-labels"
+   ]
+  },
+  {
+   "id": "gilly-social-2",
+   "personId": "gilly",
    "question": "“Should the whale have a name?”",
    "answers": [
     {
@@ -2678,6 +4319,37 @@
      "reply": "Little cards! Oh, yes.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "borrowed-collection"
+   ]
+  },
+  {
+   "id": "gilly-social-3",
+   "personId": "gilly",
+   "question": "“For the middle of the hall: guide or curator picks?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "The curator.",
+     "reply": "Fair. Sigh.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Biggest one wins.",
+     "reply": "Then we need a whale loan.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Both, after watching where visitors stop.",
+     "reply": "They stop at fish. Sometimes.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "borrowed-collection"
    ]
   },
   {
@@ -2703,6 +4375,10 @@
      "reply": "Come and be one with me.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "dinosaur-room",
+    "shuffled-labels"
    ]
   },
   {

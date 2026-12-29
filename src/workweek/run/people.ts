@@ -26,10 +26,19 @@ import { DAY_END, sample } from "./shared";
 /** EP for the first talk with a person (SCR-1770). */
 export const MET_EP = 1;
 
-/** What of `lines` can be said on `day`: the lines of that day, else those of every day (SCR-1061). */
-function linesToday(lines: readonly DialogueLine[], day: number): readonly DialogueLine[] {
-  const today = lines.filter((l) => l.days && onDay(l.days, day));
-  return today.length > 0 ? today : lines.filter((l) => !l.days);
+/**
+ * What of `lines` can be said on `day` with the tasks in `done` finished: the lines of that day
+ * (SCR-1061) and those earned by finished tasks (SCR-2510), else the ones that ask for neither.
+ */
+export function linesToday(
+  lines: readonly DialogueLine[],
+  day: number,
+  done: ReadonlySet<string>,
+): readonly DialogueLine[] {
+  const fits = (l: DialogueLine): boolean =>
+    (!l.days || onDay(l.days, day)) && (l.after?.every((id) => done.has(id)) ?? true);
+  const timely = lines.filter((l) => (l.days ?? l.after) !== undefined && fits(l));
+  return timely.length > 0 ? timely : lines.filter((l) => (l.days ?? l.after) === undefined);
 }
 
 /** A work talk answer with Reputation at stake that did not pay off. */
@@ -380,6 +389,7 @@ export abstract class RunPeople extends RunClock {
     const lines = linesToday(
       pools.flatMap((p) => p.lines),
       day,
+      this.finishedTaskIds(),
     );
     return sample(lines, 1, this.rng(`greet:${c.id}:${String(day)}`))[0];
   }
@@ -393,7 +403,8 @@ export abstract class RunPeople extends RunClock {
 
   /** One of a pool's lines for today, drawn on the stream `event`. */
   private lineOf(lines: readonly DialogueLine[] = [], event: string): DialogueLine | undefined {
-    return sample(linesToday(lines, this.today().day), 1, this.rng(event))[0];
+    const today = linesToday(lines, this.today().day, this.finishedTaskIds());
+    return sample(today, 1, this.rng(event))[0];
   }
 
   /**

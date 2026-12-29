@@ -221,9 +221,8 @@ The new hire used to work for the other side, and somebody is meddling with the 
 ## Meetings, errands and locks
 
 - **A meeting every day.** Where the story has none, the day has a short briefing with its own two
-  quiz questions. Ep. 1's meetings take 105 minutes, those of Ep. 2 130 and those of Ep. 3
-  140. Without them a week is far more idle than its level allows.
-- **Five o'clock couriers** (Ep. 2 and 3): a fetch worth 20 PP arrives by mail at 16:46 each day. It
+  quiz questions. Ep. 1's meetings take 105 minutes, those of Ep. 2 130 and those of Ep. 3 140. Without them a week is far more idle than its level allows.
+- **Five o'clock couriers** (Ep. 2 and 3): a fetch worth 20 PP arrives by mail at 16:44 each day. It
   is too far to run without movement perks, so 100 % Completion needs them.
 - **Locks:** only in Ep. 1. The test cell opens Monday at 12:00 and the vault on Tuesday.
 - **The choice of Ep. 1** is made on Thursday in a talk with Captain Meridian.

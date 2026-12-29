@@ -231,7 +231,7 @@ The tables above are the design. These are the differences, and the numbers the 
 | Extra! Extra!  | Emergency meeting  | War room         | Legal check   | Stand or retract | Edition night |
 | Final Edition  | Monday huddle      | Staff meeting    | Buyer's visit | The vote         | Signing       |
 
-- **Late Wire:** every day of every week has one more optional errand of 20 PP that arrives at 16:38
+- **Late Wire:** every day of every week has one more optional errand of 20 PP that arrives at 16:36
   and is too far to walk, so 100 % Completion needs perks.
 - **Second bonus, the byline:** each day, 1 EP for ending with a little more Reputation than the day
   asks. The PP bonus pays 2 EP instead of 3.

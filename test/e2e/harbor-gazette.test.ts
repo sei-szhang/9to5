@@ -17,7 +17,10 @@ const perfect = PLAYERS.find((p) => p.id === "perfect")!;
 const COURIER_PERKS: readonly PerkId[] = ["brisk-walk", "second-wind", "room-hop"];
 
 /** Where the stairs are, on every floor. */
-const STAIRS = [32, 11] as const;
+const PLAN = JSON.parse(readFileSync(`${DIR}bp/blueprint.json`, "utf8")) as {
+  connectors: { stops: { at: [number, number] }[] }[];
+};
+const STAIRS = PLAN.connectors[0]!.stops[0]!.at;
 interface Point {
   readonly floorId: string;
   readonly position: readonly [number, number];

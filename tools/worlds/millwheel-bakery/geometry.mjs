@@ -78,7 +78,10 @@ export function blueprint({ name, building, floors, rooms, stair, start, exit })
         id: "f1-connector-stairs",
         kind: "stairs",
         name: "Spiral stair",
-        stops: floors.map((_, i) => ({ floor: `f${i + 1}-floor`, at: Array.isArray(stair[0]) ? stair[i] : stair })),
+        stops: floors.map((_, i) => ({
+          floor: `f${i + 1}-floor`,
+          at: Array.isArray(stair[0]) ? stair[i] : stair,
+        })),
       },
     ],
     starts: [{ floor: "f1-floor", at: start }],

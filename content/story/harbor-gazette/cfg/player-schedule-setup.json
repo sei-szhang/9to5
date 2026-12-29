@@ -85,7 +85,7 @@
     {
      "id": "mon-mail-a-courier-mon",
      "emailId": "mail-a-courier-mon",
-     "at": "16:38",
+     "at": "16:36",
      "offers": [
       {
        "id": "mon-a-courier-mon",
@@ -166,7 +166,7 @@
     {
      "id": "tue-mail-a-courier-tue",
      "emailId": "mail-a-courier-tue",
-     "at": "16:38",
+     "at": "16:36",
      "offers": [
       {
        "id": "tue-a-courier-tue",
@@ -277,7 +277,7 @@
     {
      "id": "wed-mail-a-courier-wed",
      "emailId": "mail-a-courier-wed",
-     "at": "16:38",
+     "at": "16:36",
      "offers": [
       {
        "id": "wed-a-courier-wed",
@@ -373,7 +373,7 @@
     {
      "id": "thu-mail-a-courier-thu",
      "emailId": "mail-a-courier-thu",
-     "at": "16:38",
+     "at": "16:36",
      "offers": [
       {
        "id": "thu-a-courier-thu",
@@ -469,7 +469,7 @@
     {
      "id": "fri-mail-a-courier-fri",
      "emailId": "mail-a-courier-fri",
-     "at": "16:38",
+     "at": "16:36",
      "offers": [
       {
        "id": "fri-a-courier-fri",
@@ -569,7 +569,7 @@
       {
        "id": "mon-mail-b-courier-mon",
        "emailId": "mail-b-courier-mon",
-       "at": "16:38",
+       "at": "16:36",
        "offers": [
         {
          "id": "mon-b-courier-mon",
@@ -650,7 +650,7 @@
       {
        "id": "tue-mail-b-courier-tue",
        "emailId": "mail-b-courier-tue",
-       "at": "16:38",
+       "at": "16:36",
        "offers": [
         {
          "id": "tue-b-courier-tue",
@@ -746,7 +746,7 @@
       {
        "id": "wed-mail-b-courier-wed",
        "emailId": "mail-b-courier-wed",
-       "at": "16:38",
+       "at": "16:36",
        "offers": [
         {
          "id": "wed-b-courier-wed",
@@ -842,7 +842,7 @@
       {
        "id": "thu-mail-b-courier-thu",
        "emailId": "mail-b-courier-thu",
-       "at": "16:38",
+       "at": "16:36",
        "offers": [
         {
          "id": "thu-b-courier-thu",
@@ -968,7 +968,7 @@
       {
        "id": "fri-mail-b-courier-fri",
        "emailId": "mail-b-courier-fri",
-       "at": "16:38",
+       "at": "16:36",
        "offers": [
         {
          "id": "fri-b-courier-fri",
@@ -1068,7 +1068,7 @@
       {
        "id": "mon-mail-c-courier-mon",
        "emailId": "mail-c-courier-mon",
-       "at": "16:38",
+       "at": "16:36",
        "offers": [
         {
          "id": "mon-c-courier-mon",
@@ -1134,7 +1134,7 @@
       {
        "id": "tue-mail-c-courier-tue",
        "emailId": "mail-c-courier-tue",
-       "at": "16:38",
+       "at": "16:36",
        "offers": [
         {
          "id": "tue-c-courier-tue",
@@ -1230,7 +1230,7 @@
       {
        "id": "wed-mail-c-courier-wed",
        "emailId": "mail-c-courier-wed",
-       "at": "16:38",
+       "at": "16:36",
        "offers": [
         {
          "id": "wed-c-courier-wed",
@@ -1326,7 +1326,7 @@
       {
        "id": "thu-mail-c-courier-thu",
        "emailId": "mail-c-courier-thu",
-       "at": "16:38",
+       "at": "16:36",
        "offers": [
         {
          "id": "thu-c-courier-thu",
@@ -1437,7 +1437,7 @@
       {
        "id": "fri-mail-c-courier-fri",
        "emailId": "mail-c-courier-fri",
-       "at": "16:38",
+       "at": "16:36",
        "offers": [
         {
          "id": "fri-c-courier-fri",

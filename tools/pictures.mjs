@@ -47,6 +47,48 @@ export const PICTURES = [
     take: "npc",
   },
   {
+    file: "src/game/help-shots/task.webp",
+    shows: "The open task under the character (in-game help)",
+    usedIn: ["src/game/GameHelp.tsx"],
+    take: "help-task",
+  },
+  {
+    file: "src/game/help-shots/collectible.webp",
+    shows: "The Collectibles tab of the character sheet (in-game help)",
+    usedIn: ["src/game/GameHelp.tsx"],
+    take: "help-collectible",
+  },
+  {
+    file: "src/game/help-shots/ep.webp",
+    shows: "The EP count, ringed (in-game help)",
+    usedIn: ["src/game/GameHelp.tsx"],
+    take: "help-ep",
+  },
+  {
+    file: "src/game/help-shots/pp.webp",
+    shows: "The PP count, ringed (in-game help)",
+    usedIn: ["src/game/GameHelp.tsx"],
+    take: "help-pp",
+  },
+  {
+    file: "src/game/help-shots/reputation.webp",
+    shows: "The Reputation bar, ringed (in-game help)",
+    usedIn: ["src/game/GameHelp.tsx"],
+    take: "help-reputation",
+  },
+  {
+    file: "src/game/help-shots/social.webp",
+    shows: "The social capital bars (in-game help)",
+    usedIn: ["src/game/GameHelp.tsx"],
+    take: "help-social",
+  },
+  {
+    file: "src/game/help-shots/objective.webp",
+    shows: "An objective with its check mark (in-game help)",
+    usedIn: ["src/game/GameHelp.tsx"],
+    take: "help-objective",
+  },
+  {
     file: "docs/spec/ui/main-menu.jpg",
     shows: "Main menu (style guide)",
     usedIn: ["docs/spec/09-ui-style-guide.md"],

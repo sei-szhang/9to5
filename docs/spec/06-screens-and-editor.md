@@ -41,7 +41,7 @@ saving goes back to the saved ones. Tabs, in order: **Saves** and **Controls** (
 **Display** (quality with a line describing each preset, style **Default**, which is each world's own, or one of eight, low walls, camera turn speed,
 frame rate limit Off, 60, 30 or Auto, performance stats), **UI** (in a run only: the master UI scale and one per area of the screen), **Audio** (mute and volumes), **LLM API** (endpoint, key masked, model dropdown from
 **Get models** or typed, timeout, enable, Test connection), **Game** (game speed slider with
-five steps from Very slow to Very fast, default Normal, and **Vibrate on rewards** where the device can), **Log** (in a run; level filter, Copy, Export) and
+five steps from Very slow to Very fast, default Normal, **Show in-game help**, and **Vibrate on rewards** where the device can), **Log** (in a run; level filter, Copy, Export) and
 **Data** (main menu only; stored categories with per-kind and full reset, each a hold button, doc
 09. **Reset everything** empties all that the browser keeps for the game, whatever its name, forgets
 the folder grant and loads the game again from the welcome screen, as on a first run: the controls

@@ -1,7 +1,8 @@
 /**
  * Retakes the pictures of the game listed in tools/pictures.mjs: drives dist/9to5.html with the
  * bundled tutorial worlds. The manual and Help! pictures are small WebP files in
- * docs/manual/screenshots/, built into 9to5.html; the style guide's, named `ui/…`, are JPEG files
+ * docs/manual/screenshots/, built into 9to5.html; the in-game help's, named `help-…`, are in
+ * src/game/help-shots/; the style guide's, named `ui/…`, are JPEG files
  * in docs/spec/ui/. Run `npm run build && npm run screenshots && npm run build`
  * after a screen changes. Usage: npm run screenshots [name ...] (all pictures when none is named).
  * Env: CHROME_PATH overrides the browser.
@@ -15,6 +16,7 @@ const ROOT = resolve(import.meta.dirname, "..");
 const PAGE_URL = pathToFileURL(join(ROOT, "dist/9to5.html")).href;
 const OUT = join(ROOT, "docs/manual/screenshots");
 const UI_OUT = join(ROOT, "docs/spec/ui");
+const HELP_OUT = join(ROOT, "src/game/help-shots");
 const TIMEOUT = 60_000;
 const QUALITY = 0.72;
 const only = new Set(process.argv.slice(2));
@@ -50,7 +52,12 @@ async function save(name, png, width) {
     { data: png.toString("base64"), width, quality: QUALITY },
   );
   const bytes = Buffer.from(url.split(",")[1], "base64");
-  writeFileSync(join(OUT, `${name}.webp`), bytes);
+  // The in-game help's pictures live with its code; the rest are the manual's too.
+  const help = name.startsWith("help-");
+  const path = help
+    ? join(HELP_OUT, `${name.slice("help-".length)}.webp`)
+    : join(OUT, `${name}.webp`);
+  writeFileSync(path, bytes);
   console.log(`${name}.webp ${String(Math.round(bytes.length / 1024))} kB`);
 }
 
@@ -194,8 +201,87 @@ async function start(page, world, character) {
   await intro.getByRole("button", { name: /^Start/ }).click();
   await intro.waitFor({ state: "detached" });
   const controls = page.getByRole("dialog", { name: "Basic controls" });
-  if ((await controls.count()) > 0) await controls.click();
+  if ((await controls.count()) > 0) {
+    // No help dialog may stand in front of a picture.
+    await controls.getByText("Show in-game help").click();
+    await controls.click({ position: { x: 5, y: 5 } });
+  }
   await page.waitForTimeout(1500);
+}
+
+/** A ring round the part of a picture that it is about. */
+const ring = (target) =>
+  target.evaluate((el) => {
+    el.style.outline = "3px solid #d32f2f";
+    el.style.outlineOffset = "2px";
+    el.style.borderRadius = "4px";
+  });
+const unring = (target) => target.evaluate((el) => (el.style.outline = "none"));
+
+/**
+ * The pictures of the in-game help dialogs (SCR-2480): close crops of the parts of the screen that
+ * each first changes. The scores are filled in by hand, as a fresh run has none.
+ */
+async function helpShots() {
+  // Drawn at twice the size, so that a small part stays sharp.
+  const page = await open(undefined, { deviceScaleFactor: 2 });
+  // With a margin, so that a ring round an edge is whole.
+  const crop = async (name, target, width) => {
+    const box = await target.boundingBox();
+    const clip = { x: box.x - 7, y: box.y - 7, width: box.width + 14, height: box.height + 14 };
+    await shot(page, name, { clip, width });
+  };
+  await start(page, "Full World Test", "Alice");
+  const chat = page.getByRole("region", { name: "Chat window" });
+  await chat.getByRole("button", { name: "Close chat window" }).click();
+  const main = page.locator(".characterhud__main");
+  const scores = [
+    ["help-ep", page.getByTestId("hud-ep"), "8"],
+    ["help-pp", page.getByTestId("hud-pp"), "12"],
+  ];
+  for (const [name, value, sample] of scores) {
+    await value.evaluate((el, text) => (el.textContent = text), sample);
+    const part = value.locator("..");
+    await ring(part);
+    await crop(name, main, 480);
+    await unring(part);
+  }
+  const reputation = main.locator(".statbar").first();
+  await ring(reputation);
+  await crop("help-reputation", main, 480);
+  await unring(reputation);
+  await crop("help-social", page.getByTestId("social-hud"), 480);
+
+  // A task taken from a person, so that the list under the character names it.
+  await talkTo(page, "mira-at-office");
+  await page
+    .getByTestId("dock")
+    .getByRole("button", { name: /Accept$/ })
+    .click();
+  await page.waitForTimeout(1000);
+  for (let i = 0; i < 3 && (await page.getByTestId("dock").count()) > 0; i += 1) await esc(page);
+  const tracker = page.locator(".tracker");
+  const task = tracker.locator(".tracker__task").first();
+  await task.waitFor();
+  await ring(task);
+  await crop("help-task", tracker, 480);
+  await unring(task);
+  const goal = tracker.locator(".objbar").first();
+  await goal.evaluate((el) => {
+    el.classList.add("is-met");
+    const numbers = el.querySelector(".objbar__numbers");
+    numbers.textContent = "✓ 1 / 1";
+    el.querySelector(".objbar__fill").style.width = "100%";
+  });
+  await ring(goal);
+  await crop("help-objective", goal, 480);
+
+  await page.keyboard.press("KeyH");
+  const sheet = page.getByRole("dialog", { name: "Character sheet" });
+  await sheet.getByRole("tab", { name: "Collectibles" }).click();
+  const set = sheet.getByTestId("collection").first();
+  await shot(page, "help-collectible", { of: set, height: 190, width: 640 });
+  await page.context().close();
 }
 
 /** Walks up to an NPC and opens their dialog. */
@@ -312,6 +398,7 @@ try {
   await shot(page, "minigame", { of: page.locator(".computer__screen--task"), width: 700 });
   await page.context().close();
 
+  if (only.size === 0 || [...only].some((n) => n.startsWith("help-"))) await helpShots();
   if (only.size === 0 || [...only].some((n) => n.startsWith("ui/"))) await styleGuide();
 } finally {
   await browser.close();

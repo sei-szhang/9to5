@@ -211,7 +211,9 @@ export async function smokeMobile(browser, url, out, errors, timeout) {
       const controls = page.getByRole("dialog", { name: "Basic controls" });
       await controls.waitFor({ timeout });
       await check("controls");
-      await controls.tap();
+      // No help dialog may stand in the way of the checks below.
+      await controls.getByText("Show in-game help").tap();
+      await controls.tap({ position: { x: 5, y: 5 } });
       await controls.waitFor({ state: "detached", timeout });
       await check("hud");
       await checkClockLetsGo(page, `${name} stale clock`, errors, timeout);

@@ -1484,7 +1484,7 @@ ol.help__points {
   z-index: 32;
 }
 
-/* The basic controls, over the office at first play and on Settings → Controls. */
+/* The basic controls, over the office as a run starts and on Settings → Controls. */
 .controls-hint {
   position: fixed;
   inset: 0;
@@ -1551,4 +1551,41 @@ ol.help__points {
     width: 2.5rem;
     height: 2.5rem;
   }
+}
+
+/* In-game help (SCR-2480): over every window of the game, under the whole-page dialogs. */
+.play__scrim.game-help {
+  z-index: 40;
+}
+.play .play__dialog.game-help__dialog {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: min(26rem, calc(100% - 2 * var(--space-3)));
+  min-width: 0;
+  max-height: calc(100% - 2 * var(--space-3));
+  overflow: auto;
+  text-align: center;
+}
+.game-help__dialog h2,
+.game-help__dialog p {
+  margin: 0;
+}
+.game-help__shot {
+  max-width: 100%;
+  max-height: 40vh;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+}
+.game-help__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+}
+.controls-hint__switch {
+  padding: var(--space-2) var(--space-3);
 }

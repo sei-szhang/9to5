@@ -117,7 +117,7 @@ export const S3 = {
         from: "hettie",
         room: "shop",
         start: "10:00",
-        end: "11:45",
+        end: "10:45",
         quizTitle: "Tasting Notes",
         invite: [
           "Tasting, 10:00, the shop",
@@ -255,7 +255,7 @@ export const S3 = {
         from: "mabel",
         room: "tasting",
         start: "14:00",
-        end: "15:45",
+        end: "14:45",
         quizTitle: "Summit Notes",
         invite: [
           "Seating, 14:00, the tasting nook",
@@ -393,7 +393,7 @@ export const S3 = {
         from: "hettie",
         room: "shed",
         start: "09:30",
-        end: "11:00",
+        end: "10:15",
         quizTitle: "Run Through Notes",
         invite: [
           "Run through, 09:30, the oven shed",

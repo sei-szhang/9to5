@@ -11,8 +11,8 @@
    "floorId": "f2-floor",
    "spaceId": "f2-editor",
    "at": [
-    14,
-    4.6
+    19.18,
+    5.95
    ],
    "ambientPoolId": "ida-ambient",
    "favor": "favor-ida",
@@ -173,8 +173,8 @@
    "floorId": "f3-floor",
    "spaceId": "f3-morgue",
    "at": [
-    12.5,
-    6.2
+    16.75,
+    8.31
    ],
    "ambientPoolId": "osei-ambient",
    "favor": "favor-osei",
@@ -390,8 +390,8 @@
    "floorId": "f2-floor",
    "spaceId": "f2-newsroom",
    "at": [
-    23,
-    9.3
+    31.24,
+    12.39
    ],
    "ambientPoolId": "vance-ambient",
    "favor": "favor-vance",
@@ -599,8 +599,8 @@
    "floorId": "f2-floor",
    "spaceId": "f2-proof",
    "at": [
-    24.5,
-    4
+    32.83,
+    5.36
    ],
    "ambientPoolId": "mina-ambient",
    "favor": "favor-mina",
@@ -809,8 +809,8 @@
    "floorId": "f1-floor",
    "spaceId": "f1-pressroom",
    "at": [
-    18,
-    9
+    24.12,
+    12.06
    ],
    "ambientPoolId": "joe-ambient",
    "favor": "favor-joe",
@@ -1011,8 +1011,8 @@
    "floorId": "f1-floor",
    "spaceId": "f1-newsstand",
    "at": [
-    4.6,
-    11
+    6.16,
+    14.74
    ],
    "ambientPoolId": "lil-ambient",
    "favor": "favor-lil",
@@ -1224,8 +1224,8 @@
    "floorId": "f3-floor",
    "spaceId": "f3-publisher",
    "at": [
-    13.2,
-    15.6
+    17.79,
+    21.18
    ],
    "ambientPoolId": "harlan-ambient",
    "favor": "favor-harlan",
@@ -1385,8 +1385,8 @@
    "floorId": "f1-floor",
    "spaceId": "f1-booth",
    "at": [
-    37.4,
-    16
+    49.9,
+    21.73
    ],
    "ambientPoolId": "widow-ambient",
    "favor": "favor-widow",

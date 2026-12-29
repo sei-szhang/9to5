@@ -128,7 +128,7 @@ export const S1 = {
         from: "harlan",
         room: "editor",
         start: "14:00",
-        end: "15:45",
+        end: "15:00",
         quizTitle: "Conference Notes",
         invite: [
           "Morning conference, 14:00, Editor's office",
@@ -279,7 +279,7 @@ export const S1 = {
         from: "ida",
         room: "editor",
         start: "11:00",
-        end: "12:45",
+        end: "12:00",
         quizTitle: "Conference Questions",
         invite: [
           "Story conference, 11:00, Editor's office",
@@ -415,7 +415,7 @@ export const S1 = {
         from: "mina",
         room: "proof",
         start: "14:00",
-        end: "15:45",
+        end: "15:00",
         quizTitle: "Page Budget Notes",
         invite: [
           "Page budget, 14:00, Proof Room",
@@ -562,7 +562,7 @@ export const S1 = {
         from: "harlan",
         room: "editor",
         start: "14:30",
-        end: "16:15",
+        end: "15:30",
         quizTitle: "What the Widow Holds",
         invite: [
           "Print or hold, 14:30, Editor's office",
@@ -730,7 +730,7 @@ export const S1 = {
         from: "ida",
         room: "pressroom",
         start: "14:00",
-        end: "15:45",
+        end: "15:00",
         quizTitle: "Last Call Notes",
         invite: [
           "Last call, 14:00, Pressroom",

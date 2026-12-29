@@ -517,7 +517,7 @@ export const S2 = {
         from: "amsel",
         room: "great-hall",
         start: "11:00",
-        end: "13:00",
+        end: "11:30",
         quizTitle: "What the Inspector Heard",
         invite: [
           "Lenders' inspection, 11:00, Great hall",

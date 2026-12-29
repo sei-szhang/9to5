@@ -37,6 +37,8 @@ The names below are the ones the tables use. All are invented.
 
 ## Building
 
+Built 1.34 times as large as planned here, 2349 m² in all ([sizes](story-worlds.md#sizes)).
+
 A wedge-shaped corner building with angled walls and a rounded tip pointing west. Draw the rounded tip as 8 short walls. Plan coordinates: x to the right, y downwards, from the top left corner. Stairs and lift sit at the same place on every floor they serve. Corridors are 3 m wide where there are any, so that the game does not enlarge the plan.
 
 ### Ground floor: the pressroom
@@ -221,7 +223,7 @@ The tables above are the design. These are the differences, and the numbers the 
 (sources in `tools/worlds/harbor-gazette/`, record in SCR-2080 and D-2120).
 
 - **Hint** waits the game's default 4 hours in all three weeks.
-- **Meetings** happen every day: 105 minutes in the hard week, 150 in the extreme ones.
+- **Meetings** happen every day: 60 minutes in the hard week, 105 and 120 in the extreme ones.
 
 | Scenario       | Mon                | Tue              | Wed           | Thu              | Fri           |
 | -------------- | ------------------ | ---------------- | ------------- | ---------------- | ------------- |
@@ -229,7 +231,7 @@ The tables above are the design. These are the differences, and the numbers the 
 | Extra! Extra!  | Emergency meeting  | War room         | Legal check   | Stand or retract | Edition night |
 | Final Edition  | Monday huddle      | Staff meeting    | Buyer's visit | The vote         | Signing       |
 
-- **Late Wire:** every day of every week has one more optional errand of 20 PP that arrives at 16:38
+- **Late Wire:** every day of every week has one more optional errand of 20 PP that arrives at 16:36
   and is too far to walk, so 100 % Completion needs perks.
 - **Second bonus, the byline:** each day, 1 EP for ending with a little more Reputation than the day
   asks. The PP bonus pays 2 EP instead of 3.

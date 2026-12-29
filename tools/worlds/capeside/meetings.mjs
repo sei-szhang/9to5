@@ -329,7 +329,7 @@ export const BRIEFINGS = {
 };
 
 /** Game minutes of a meeting, by scenario: they set how idle the week is. */
-const MINUTES = { "gadget-monday": 135, "secret-identities": 160, "villains-intern": 195 };
+const MINUTES = { "gadget-monday": 105, "secret-identities": 130, "villains-intern": 140 };
 
 const after = (start, minutes) => {
   const [h, m] = start.split(":").map(Number);

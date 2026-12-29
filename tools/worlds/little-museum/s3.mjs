@@ -497,7 +497,7 @@ export const S3 = {
         from: "amsel",
         room: "office",
         start: "14:15",
-        end: "16:15",
+        end: "14:45",
         quizTitle: "What Was Said About the Vase",
         invite: [
           "The vase question, 14:15, Office",

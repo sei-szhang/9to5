@@ -134,7 +134,7 @@ export const S2 = {
         from: "harlan",
         room: "editor",
         start: "14:00",
-        end: "16:30",
+        end: "15:45",
         quizTitle: "Emergency Notes",
         invite: [
           "Emergency meeting, 14:00, Editor's office",
@@ -292,7 +292,7 @@ export const S2 = {
         from: "ida",
         room: "editor",
         start: "11:00",
-        end: "13:30",
+        end: "12:45",
         quizTitle: "War Room Notes",
         invite: ["War room, 11:00, Editor's office", "Deed first. Bring what you found."],
         lines: [
@@ -443,7 +443,7 @@ export const S2 = {
         from: "harlan",
         room: "publisher",
         start: "14:00",
-        end: "16:30",
+        end: "15:45",
         quizTitle: "Legal Notes",
         invite: [
           "Legal check, 14:00, Publisher's room",
@@ -583,7 +583,7 @@ export const S2 = {
         from: "ida",
         room: "editor",
         start: "14:00",
-        end: "16:30",
+        end: "15:45",
         quizTitle: "Stand or Retract Notes",
         invite: [
           "Stand or retract, 14:00, Editor's office",
@@ -695,7 +695,7 @@ export const S2 = {
         from: "harlan",
         room: "pressroom",
         start: "13:30",
-        end: "16:00",
+        end: "15:15",
         quizTitle: "Edition Night Notes",
         invite: ["Edition night, 13:30, Pressroom", "Come and watch it go to plate."],
         lines: [

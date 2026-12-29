@@ -26,6 +26,30 @@ its style as the default, and the player can still change it.
 [Night Shift](night-shift.md), [Opening Night](opening-night.md) and [Storm Lodge](storm-lodge.md)
 need new mechanics. They are not part of this set and are not approved for building.
 
+## Sizes
+
+Topple & Co. is the smallest story building and Skyport Nine the largest. The others grow in the
+order below, so that a later world never feels cramped and none is mostly walking. The area is that
+of every room on every floor, and `test/e2e/story-buildings.test.ts` holds the order.
+
+| World                 | Area (m²) | Scale |
+| --------------------- | --------- | ----- |
+| Topple & Co.          | 1482      | 1     |
+| Two Names on the Door | 1600      | 1.364 |
+| The Little Museum     | 1702      | 1.904 |
+| Capeside Support      | 1800      | 1.145 |
+| The Millwheel Bakery  | 1903      | 1.762 |
+| Bitmap Basement       | 2143      | 1     |
+| The Harbor Gazette    | 2349      | 1.34  |
+| Skyport Nine          | 4563      | 1     |
+
+A world sets `scale` in its `world.mjs`. The kit (`tools/worlds/scale.mjs`) then moves walls, doors,
+stairs and pictures by that length factor, while furniture keeps its size and stays by its wall or
+with its group. The plans and tables in the world files give the sizes before scaling.
+
+A stair or lift icon needs clear floor all round it on every floor it serves (0.75 m), or it shows
+under a wall and can be used from the next room.
+
 ## Difficulty levels
 
 E is easy, M medium, H hard and X extreme. Idle time is the share of the week in which an average

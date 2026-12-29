@@ -365,7 +365,7 @@ const pictures = [
     "poster",
     "front-desk",
     "south",
-    1.6,
+    3,
     ["Friday's poster", "New exhibition. The ink is barely dry."],
     1.2,
     0.95,
@@ -393,6 +393,8 @@ const pictures = [
 ];
 
 export const world = {
+  // About 1700 m2 (story-worlds.md, "Sizes").
+  scale: 1.904,
   tint: "#6b3a2a",
   chain: "epics",
   // Curators are careful: little to win and little to lose.
@@ -434,7 +436,8 @@ export const world = {
   },
   building: {
     id: "fb-little-museum",
-    notes: "A made-up town museum on one floor, 34 m by 14 m: galleries that open into each other.",
+    notes:
+      "A made-up town museum on one floor, about 65 m by 27 m: galleries that open into each other.",
   },
   floor,
   startRoom: "front-desk",

@@ -10,6 +10,7 @@ import { errandPickup, favorTask } from "./favor-rules.mjs";
 import { FAVORS, FAVORS_LOW } from "./favors.mjs";
 import { between, polyOf, wallsOf } from "./geometry.mjs";
 import { glb } from "./glb.mjs";
+import { scaleBlueprint, spread } from "./scale.mjs";
 
 /** PP each kind of work pays (docs/world-designs/story/story-worlds.md). */
 const PP = { talk: 4, fetch: 6, quiz: 8, game: 10, meeting: 12 };
@@ -259,7 +260,8 @@ export function buildWorld(name, world) {
   const { people, scenarios } = world;
   const sids = scenarios.map((s) => s.id);
 
-  write("bp/blueprint.json", world.blueprint ?? blueprint(world));
+  const k = world.scale ?? 1;
+  write("bp/blueprint.json", scaleBlueprint(world.blueprint ?? blueprint(world), k));
   const spot = spots(world);
 
   // Furnishings: base library and drawn models, then placements.
@@ -279,16 +281,33 @@ export function buildWorld(name, world) {
     version: 2,
     definitions,
   });
-  const placements = world.placements.map(
-    ([id, furnishingId, room, at, yawDeg = 0, extra = {}]) => ({
-      id,
-      furnishingId,
-      ...spot.at(room),
-      yawDeg,
-      at: place(world, room, at),
-      ...extra,
-    }),
-  );
+  // Where everything and everyone in a room stands once the building is scaled.
+  const sizes = new Map(definitions.map((d) => [d.id, d.sizeM]));
+  const standing = new Map();
+  for (const room of world.floor.rooms) {
+    const things = [
+      ...world.placements
+        .filter(([, , r]) => r === room.id)
+        .map(([id, furnishingId, , at, yawDeg = 0]) => ({
+          key: id,
+          at: place(world, room.id, at),
+          size: sizes.get(furnishingId),
+          yawDeg,
+        })),
+      ...people
+        .filter((p) => p.room === room.id)
+        .map((p) => ({ key: p.id, at: place(world, room.id, p.at), size: [0.6, 0.6], yawDeg: 0 })),
+    ];
+    spread(room, things, k).forEach((at, i) => standing.set(things[i].key, at));
+  }
+  const placements = world.placements.map(([id, furnishingId, room, , yawDeg = 0, extra = {}]) => ({
+    id,
+    furnishingId,
+    ...spot.at(room),
+    yawDeg,
+    at: standing.get(id),
+    ...extra,
+  }));
   write("cfg/furnishings.json", {
     ...head("furnishing-layout", "Furnishings"),
     version: 2,
@@ -706,7 +725,7 @@ export function buildWorld(name, world) {
       id: npc(p.id),
       personId: p.id,
       ...spot.at(p.room),
-      at: place(world, p.room, p.at),
+      at: standing.get(p.id),
       ambientPoolId: `${p.id}-ambient`,
       favor: `favor-${p.id}`,
       ...(low.has(p.id) ? { favorLow: `favor-low-${p.id}` } : {}),
@@ -774,7 +793,7 @@ export function buildWorld(name, world) {
       ...spot.at(room),
       on: "wall",
       side,
-      offsetM,
+      offsetM: offsetM === undefined ? undefined : round(offsetM * k),
       bottomM: 1,
       widthM,
       heightM,

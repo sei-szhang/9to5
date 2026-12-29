@@ -580,7 +580,7 @@
        "id": "tasting-council",
        "meetingId": "tasting-council",
        "start": "10:00",
-       "end": "11:45",
+       "end": "10:45",
        "roomKey": "shop"
       }
      ]
@@ -681,7 +681,7 @@
        "id": "hedge-summit",
        "meetingId": "hedge-summit",
        "start": "14:00",
-       "end": "15:45",
+       "end": "14:45",
        "roomKey": "tasting"
       }
      ]
@@ -762,7 +762,7 @@
        "id": "run-through",
        "meetingId": "run-through",
        "start": "09:30",
-       "end": "11:00",
+       "end": "10:15",
        "roomKey": "shed"
       }
      ]

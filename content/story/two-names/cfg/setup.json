@@ -11,7 +11,7 @@
    "floorId": "f1-floor",
    "spaceId": "f1-larkin-office",
    "at": [
-    3.6,
+    4.54,
     2.4
    ],
    "ambientPoolId": "larkin-ambient",
@@ -165,8 +165,8 @@
    "floorId": "f1-floor",
    "spaceId": "f1-larkin-studio",
    "at": [
-    12.4,
-    2.2
+    16.53,
+    3.21
    ],
    "ambientPoolId": "juniper-ambient",
    "favor": "favor-juniper",
@@ -366,8 +366,8 @@
    "floorId": "f1-floor",
    "spaceId": "f1-larkin-studio",
    "at": [
-    15.2,
-    4.8
+    21.23,
+    6.35
    ],
    "ambientPoolId": "pascal-ambient",
    "favor": "favor-pascal",
@@ -536,7 +536,7 @@
    "floorId": "f1-floor",
    "spaceId": "f1-odunsi-office",
    "at": [
-    44.4,
+    60.93,
     2.6
    ],
    "ambientPoolId": "odunsi-ambient",
@@ -693,8 +693,8 @@
    "floorId": "f1-floor",
    "spaceId": "f1-odunsi-studio",
    "at": [
-    34,
-    5.2
+    46.38,
+    7.09
    ],
    "ambientPoolId": "ren-ambient",
    "favor": "favor-ren",
@@ -886,8 +886,8 @@
    "floorId": "f1-floor",
    "spaceId": "f1-model-shop",
    "at": [
-    22.4,
-    15.9
+    30.19,
+    22.45
    ],
    "ambientPoolId": "sade-ambient",
    "favor": "favor-sade",
@@ -1091,8 +1091,8 @@
    "floorId": "f1-floor",
    "spaceId": "f1-commons",
    "at": [
-    21.6,
-    5.4
+    29.46,
+    7.37
    ],
    "ambientPoolId": "ambrose-ambient",
    "favor": "favor-ambrose",
@@ -1248,8 +1248,8 @@
    "floorId": "f1-floor",
    "spaceId": "f1-library",
    "at": [
-    27.2,
-    16.1
+    37.1,
+    21.96
    ],
    "ambientPoolId": "kit-ambient",
    "favor": "favor-kit",

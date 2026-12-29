@@ -110,7 +110,7 @@
      "id": "g-welcome",
      "meetingId": "g-welcome",
      "start": "14:00",
-     "end": "16:15",
+     "end": "15:45",
      "roomKey": "lounge"
     }
    ]
@@ -176,7 +176,7 @@
      "id": "g-keysbrief",
      "meetingId": "g-keysbrief",
      "start": "13:30",
-     "end": "15:45",
+     "end": "15:15",
      "roomKey": "desk"
     }
    ]
@@ -257,7 +257,7 @@
      "id": "g-parade",
      "meetingId": "g-parade",
      "start": "11:00",
-     "end": "13:15",
+     "end": "12:45",
      "roomKey": "lounge"
     }
    ]
@@ -353,7 +353,7 @@
      "id": "g-blackout",
      "meetingId": "g-blackout",
      "start": "11:00",
-     "end": "13:15",
+     "end": "12:45",
      "roomKey": "lounge"
     }
    ]
@@ -509,7 +509,7 @@
      "id": "g-gonogo",
      "meetingId": "g-gonogo",
      "start": "10:00",
-     "end": "12:15",
+     "end": "11:45",
      "roomKey": "desk"
     }
    ]
@@ -599,7 +599,7 @@
       {
        "id": "mon-mail-s-courier-mon",
        "emailId": "mail-s-courier-mon",
-       "at": "16:46",
+       "at": "16:44",
        "offers": [
         {
          "id": "mon-s-courier-mon",
@@ -624,7 +624,7 @@
        "id": "s-records",
        "meetingId": "s-records",
        "start": "13:00",
-       "end": "15:40",
+       "end": "15:10",
        "roomKey": "desk"
       }
      ]
@@ -680,7 +680,7 @@
       {
        "id": "tue-mail-s-courier-tue",
        "emailId": "mail-s-courier-tue",
-       "at": "16:46",
+       "at": "16:44",
        "offers": [
         {
          "id": "tue-s-courier-tue",
@@ -705,7 +705,7 @@
        "id": "s-cover",
        "meetingId": "s-cover",
        "start": "13:00",
-       "end": "15:40",
+       "end": "15:10",
        "roomKey": "lounge"
       }
      ]
@@ -791,7 +791,7 @@
       {
        "id": "wed-mail-s-courier-wed",
        "emailId": "mail-s-courier-wed",
-       "at": "16:46",
+       "at": "16:44",
        "offers": [
         {
          "id": "wed-s-courier-wed",
@@ -816,7 +816,7 @@
        "id": "s-nearmiss",
        "meetingId": "s-nearmiss",
        "start": "11:00",
-       "end": "13:40",
+       "end": "13:10",
        "roomKey": "lounge"
       }
      ]
@@ -917,7 +917,7 @@
       {
        "id": "thu-mail-s-courier-thu",
        "emailId": "mail-s-courier-thu",
-       "at": "16:46",
+       "at": "16:44",
        "offers": [
         {
          "id": "thu-s-courier-thu",
@@ -942,7 +942,7 @@
        "id": "s-damage",
        "meetingId": "s-damage",
        "start": "11:00",
-       "end": "13:40",
+       "end": "13:10",
        "roomKey": "desk"
       }
      ]
@@ -1103,7 +1103,7 @@
       {
        "id": "fri-mail-s-courier-fri",
        "emailId": "mail-s-courier-fri",
-       "at": "16:46",
+       "at": "16:44",
        "offers": [
         {
          "id": "fri-s-courier-fri",
@@ -1128,7 +1128,7 @@
        "id": "s-sweep",
        "meetingId": "s-sweep",
        "start": "11:00",
-       "end": "13:40",
+       "end": "13:10",
        "roomKey": "desk"
       }
      ]
@@ -1218,7 +1218,7 @@
       {
        "id": "mon-mail-v-courier-mon",
        "emailId": "mail-v-courier-mon",
-       "at": "16:46",
+       "at": "16:44",
        "offers": [
         {
          "id": "mon-v-courier-mon",
@@ -1243,7 +1243,7 @@
        "id": "v-onboard",
        "meetingId": "v-onboard",
        "start": "13:00",
-       "end": "16:15",
+       "end": "15:20",
        "roomKey": "lounge"
       }
      ]
@@ -1314,7 +1314,7 @@
       {
        "id": "tue-mail-v-courier-tue",
        "emailId": "mail-v-courier-tue",
-       "at": "16:46",
+       "at": "16:44",
        "offers": [
         {
          "id": "tue-v-courier-tue",
@@ -1339,7 +1339,7 @@
        "id": "v-concerns",
        "meetingId": "v-concerns",
        "start": "11:00",
-       "end": "14:15",
+       "end": "13:20",
        "roomKey": "desk"
       }
      ]
@@ -1410,7 +1410,7 @@
       {
        "id": "wed-mail-v-courier-wed",
        "emailId": "mail-v-courier-wed",
-       "at": "16:46",
+       "at": "16:44",
        "offers": [
         {
          "id": "wed-v-courier-wed",
@@ -1435,7 +1435,7 @@
        "id": "v-night",
        "meetingId": "v-night",
        "start": "11:00",
-       "end": "14:15",
+       "end": "13:20",
        "roomKey": "desk"
       }
      ]
@@ -1566,7 +1566,7 @@
       {
        "id": "thu-mail-v-courier-thu",
        "emailId": "mail-v-courier-thu",
-       "at": "16:46",
+       "at": "16:44",
        "offers": [
         {
          "id": "thu-v-courier-thu",
@@ -1591,7 +1591,7 @@
        "id": "v-hearing",
        "meetingId": "v-hearing",
        "start": "13:00",
-       "end": "16:15",
+       "end": "15:20",
        "roomKey": "lounge"
       }
      ]
@@ -1722,7 +1722,7 @@
       {
        "id": "fri-mail-v-courier-fri",
        "emailId": "mail-v-courier-fri",
-       "at": "16:46",
+       "at": "16:44",
        "offers": [
         {
          "id": "fri-v-courier-fri",
@@ -1747,7 +1747,7 @@
        "id": "v-team",
        "meetingId": "v-team",
        "start": "11:00",
-       "end": "14:15",
+       "end": "13:20",
        "roomKey": "lounge"
       }
      ]

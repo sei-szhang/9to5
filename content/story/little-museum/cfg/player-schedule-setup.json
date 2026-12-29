@@ -688,7 +688,7 @@
        "id": "b-delivery",
        "meetingId": "b-delivery",
        "start": "13:30",
-       "end": "15:30",
+       "end": "14:00",
        "roomKey": "dinosaur-hall"
       }
      ]
@@ -759,7 +759,7 @@
        "id": "b-call",
        "meetingId": "b-call",
        "start": "13:30",
-       "end": "15:30",
+       "end": "14:00",
        "roomKey": "cafe"
       }
      ]
@@ -875,7 +875,7 @@
        "id": "b-signature",
        "meetingId": "b-signature",
        "start": "13:30",
-       "end": "15:30",
+       "end": "14:00",
        "roomKey": "office"
       }
      ]
@@ -961,7 +961,7 @@
        "id": "inspection",
        "meetingId": "inspection",
        "start": "11:00",
-       "end": "13:00",
+       "end": "11:30",
        "roomKey": "great-hall"
       }
      ]
@@ -1057,7 +1057,7 @@
        "id": "b-opening",
        "meetingId": "b-opening",
        "start": "13:30",
-       "end": "15:30",
+       "end": "14:00",
        "roomKey": "great-hall"
       }
      ]
@@ -1147,7 +1147,7 @@
        "id": "s-shuffle",
        "meetingId": "s-shuffle",
        "start": "13:30",
-       "end": "15:30",
+       "end": "14:00",
        "roomKey": "great-hall"
       }
      ]
@@ -1188,7 +1188,7 @@
        "id": "s-school",
        "meetingId": "s-school",
        "start": "13:30",
-       "end": "15:30",
+       "end": "14:00",
        "roomKey": "sea-gallery"
       }
      ]
@@ -1309,7 +1309,7 @@
        "id": "s-ledger",
        "meetingId": "s-ledger",
        "start": "13:30",
-       "end": "15:30",
+       "end": "14:00",
        "roomKey": "office"
       }
      ]
@@ -1410,7 +1410,7 @@
        "id": "vase",
        "meetingId": "vase",
        "start": "14:15",
-       "end": "16:15",
+       "end": "14:45",
        "roomKey": "office"
       }
      ]
@@ -1541,7 +1541,7 @@
        "id": "s-rehearsal",
        "meetingId": "s-rehearsal",
        "start": "10:30",
-       "end": "12:30",
+       "end": "11:00",
        "roomKey": "clock-room"
       }
      ]

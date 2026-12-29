@@ -134,7 +134,7 @@ export const S3 = {
         from: "joe",
         room: "pressroom",
         start: "14:00",
-        end: "16:30",
+        end: "16:00",
         quizTitle: "Huddle Notes",
         invite: [
           "Monday huddle, 14:00, Pressroom",
@@ -251,7 +251,7 @@ export const S3 = {
         from: "ida",
         room: "newsroom",
         start: "10:00",
-        end: "12:30",
+        end: "12:00",
         quizTitle: "Staff Meeting Notes",
         invite: [
           "Staff meeting, 10:00, Newsroom",
@@ -350,7 +350,7 @@ export const S3 = {
         from: "harlan",
         room: "publisher",
         start: "14:00",
-        end: "16:30",
+        end: "16:00",
         quizTitle: "Buyer's Visit Notes",
         invite: [
           "Buyer's visit, 14:00, Publisher's room",
@@ -486,7 +486,7 @@ export const S3 = {
         from: "ida",
         room: "pressroom",
         start: "14:00",
-        end: "16:30",
+        end: "16:00",
         quizTitle: "Vote Notes",
         invite: ["The vote, 14:00, Pressroom", "Staff vote on the offer. Read the charter first."],
         choiceIds: ["trust", "terms", "hold"],
@@ -614,7 +614,7 @@ export const S3 = {
         from: "harlan",
         room: "editor",
         start: "12:00",
-        end: "14:30",
+        end: "14:00",
         quizTitle: "Signing Notes",
         invite: ["Signing, 12:00, Editor's office", "Papers to sign, whatever was decided."],
         lines: [

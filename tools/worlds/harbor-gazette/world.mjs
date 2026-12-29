@@ -454,7 +454,7 @@ const countdown = (n) =>
   );
 
 const pictures = [
-  wall("first-front", "first-front", "newsroom", "north", 12, [
+  wall("first-front", "first-front", "newsroom", "north", 11, [
     "The first front page",
     "Look at the byline: “by Tobais Sell”. Somebody set his own name wrong, and nobody was allowed to fix it.",
   ]),
@@ -502,6 +502,8 @@ const pictures = [
 ];
 
 export const world = {
+  // About 2350 m2 (story-worlds.md, "Sizes").
+  scale: 1.34,
   // Newsprint grey-green on the shared desks and chairs.
   tint: "#3f4a45",
   // The byline: end each day with a little more Reputation than the day asks.

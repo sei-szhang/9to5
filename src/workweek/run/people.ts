@@ -2,6 +2,7 @@ import {
   WEEKDAYS,
   type DialogueLine,
   type DialoguePrompt,
+  type NpcOffer,
   type NpcPlacement,
   type TaskDefinition,
   type WorldFiles,
@@ -20,16 +21,26 @@ import {
   type ReputationGate,
   type TalkReply,
   type TaskAttempt,
+  type NpcRequirement,
 } from "./types";
 import { DAY_END, sample } from "./shared";
 
 /** EP for the first talk with a person (SCR-1770). */
 export const MET_EP = 1;
 
-/** What of `lines` can be said on `day`: the lines of that day, else those of every day (SCR-1061). */
-function linesToday(lines: readonly DialogueLine[], day: number): readonly DialogueLine[] {
-  const today = lines.filter((l) => l.days && onDay(l.days, day));
-  return today.length > 0 ? today : lines.filter((l) => !l.days);
+/**
+ * What of `lines` can be said on `day` with the tasks in `done` finished: the lines of that day
+ * (SCR-1061) and those earned by finished tasks (SCR-2510), else the ones that ask for neither.
+ */
+export function linesToday(
+  lines: readonly DialogueLine[],
+  day: number,
+  done: ReadonlySet<string>,
+): readonly DialogueLine[] {
+  const fits = (l: DialogueLine): boolean =>
+    (!l.days || onDay(l.days, day)) && (l.after?.every((id) => done.has(id)) ?? true);
+  const timely = lines.filter((l) => (l.days ?? l.after) !== undefined && fits(l));
+  return timely.length > 0 ? timely : lines.filter((l) => (l.days ?? l.after) === undefined);
 }
 
 /** A work talk answer with Reputation at stake that did not pay off. */
@@ -287,6 +298,39 @@ export abstract class RunPeople extends RunClock {
     return odds;
   }
 
+  /**
+   * What this NPC has today behind a Reputation requirement, met or not, for the Directory
+   * (SCR-2492). Only what a met requirement would put on the table: not a talk already had, a task
+   * already taken or a meeting already answered.
+   */
+  requirements(npcId: string): NpcRequirement[] {
+    const c = this.files.setup.npcPlacements.find((x) => x.id === npcId);
+    if (!c) return [];
+    const { day } = this.slot(c);
+    const entry = c.days[day % WEEKDAYS.length];
+    const out: NpcRequirement[] = [];
+    const add = (what: NpcRequirement["what"], g: Parameters<typeof this.gateOpen>[0]): void => {
+      if (g) out.push({ what, min: g.min, max: g.max, met: this.gateOpen(g) });
+    };
+    if (entry?.offer && this.stillOpen(c, entry.offer))
+      add(entry.offer.type === "task" ? "task" : "talk", entry.offer.reputation);
+    const invite = entry?.meetingOffer;
+    const m = invite && this.meeting(invite.meetingCandidateId);
+    if (m?.day === day && this.canAcceptMeeting(m.id)) add("meeting", invite?.reputation);
+    return out;
+  }
+
+  /** Whether today's offer or work talk is still to be had, whatever Reputation it asks. */
+  private stillOpen(c: NpcPlacement, offer: NpcOffer): boolean {
+    const { key } = this.slot(c);
+    if (offer.type === "conversation")
+      return !this.talked.has(key) && this.today().minute < DAY_END;
+    const task = this.tasks.get(offer.taskId);
+    if (!task || this.missingRequirements(task).length > 0) return false;
+    const made = this.offers.get(key);
+    return made ? made.status === "open" : deadlineMinute(offer.deadline) > this.now;
+  }
+
   /** Today's and the coming days' Reputation requirements with this NPC, in day order. */
   private gates(c: NpcPlacement): ReputationGate[] {
     const first = this.today().day % WEEKDAYS.length;
@@ -380,6 +424,7 @@ export abstract class RunPeople extends RunClock {
     const lines = linesToday(
       pools.flatMap((p) => p.lines),
       day,
+      this.finishedTaskIds(),
     );
     return sample(lines, 1, this.rng(`greet:${c.id}:${String(day)}`))[0];
   }
@@ -393,7 +438,8 @@ export abstract class RunPeople extends RunClock {
 
   /** One of a pool's lines for today, drawn on the stream `event`. */
   private lineOf(lines: readonly DialogueLine[] = [], event: string): DialogueLine | undefined {
-    return sample(linesToday(lines, this.today().day), 1, this.rng(event))[0];
+    const today = linesToday(lines, this.today().day, this.finishedTaskIds());
+    return sample(today, 1, this.rng(event))[0];
   }
 
   /**

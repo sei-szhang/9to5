@@ -58,6 +58,7 @@ export {
   type EpicTask,
   type EpicView,
   type RunSnapshot,
+  type NpcRequirement,
   type NpcView,
   type CalendarEntry,
   type InboxMessage,

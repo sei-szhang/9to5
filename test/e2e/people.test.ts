@@ -51,8 +51,10 @@ describe("Directory", () => {
       expect(e.title).not.toBe("");
       expect(e.location).not.toBe("");
       expect(e.actions.at(-1)).toBe("Chat");
-      expect(e.actions.some((a) => a.startsWith("Offers a task"))).toBe(
-        g.run.view(e.id)?.offer !== undefined,
+      expect(e.actions.some((a) => a.startsWith("Task offer"))).toBe(
+        g.run.view(e.id)?.offer !== undefined ||
+          g.run.view(e.id)?.favor !== undefined ||
+          g.run.requirements(e.id).some((r) => r.what === "task" && !r.met),
       );
     }
   });

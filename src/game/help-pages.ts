@@ -60,7 +60,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
       "<!--pc-->WASD or arrows move, F uses, and Esc opens the Menu.<!--/pc-->",
       "<!--pc-->Eye button: first person.<!--/pc-->",
       "<!--phone-->Drag to turn the camera, and pinch with two fingers to zoom.<!--/phone-->",
-      "<!--phone-->Eye button: first person, where a joystick moves you.<!--/phone-->",
+      "<!--phone-->Eye button: first person. Left thumb moves, right thumb looks.<!--/phone-->",
       "Overhead: ! new, ⚑ a task goal, i to read, {mark} your {station}.",
     ],
     diagram: "marks",

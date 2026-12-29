@@ -7,6 +7,53 @@
   {
    "id": "vic-talk-1",
    "personId": "vic",
+   "question": "Factory presses in days and the game freezes. Delay?",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Fix it tonight, decide at nine.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ring the factory and ask for a day.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Ship it. Few will see.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "vic-follow-up",
+   "scenarios": [
+    "cursed-cartridge"
+   ]
+  },
+  {
+   "id": "vic-talk-1",
+   "personId": "vic",
    "question": "The factory wants the form a day early. Do we argue?",
    "choices": [
     {
@@ -46,7 +93,58 @@
      }
     }
    ],
-   "followUpPoolId": "vic-follow-up"
+   "followUpPoolId": "vic-follow-up",
+   "scenarios": [
+    "going-gold",
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "vic-talk-2",
+   "personId": "vic",
+   "question": "Somebody wants a two player mode before the factory gets it.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Note it for the sequel, out loud.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Ship Square Dragon as it is.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask Hex what it costs first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "vic-follow-up",
+   "scenarios": [
+    "going-gold"
+   ]
   },
   {
    "id": "vic-talk-2",
@@ -90,7 +188,11 @@
      }
     }
    ],
-   "followUpPoolId": "vic-follow-up"
+   "followUpPoolId": "vic-follow-up",
+   "scenarios": [
+    "box-art-war",
+    "cursed-cartridge"
+   ]
   },
   {
    "id": "vic-talk-3",
@@ -183,6 +285,53 @@
   {
    "id": "vic-talk-5",
    "personId": "vic",
+   "question": "Three of them want the same four kilobytes. Referee me.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“I decide now, by gut.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Hear all three before anything.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Each gets a week to show savings.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "vic-follow-up",
+   "scenarios": [
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "vic-talk-5",
+   "personId": "vic",
    "question": "The pizza bill is larger than the art budget. Well?",
    "choices": [
     {
@@ -222,7 +371,105 @@
      }
     }
    ],
-   "followUpPoolId": "vic-follow-up"
+   "followUpPoolId": "vic-follow-up",
+   "scenarios": [
+    "going-gold",
+    "cursed-cartridge"
+   ]
+  },
+  {
+   "id": "nova-talk-1",
+   "personId": "nova",
+   "question": "The dragon theme is eight bars too long for the cartridge.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask Hex where eight bars would fit.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Cut the eight bars tonight.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Keep four and loop them cleanly.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "nova-follow-up",
+   "scenarios": [
+    "going-gold"
+   ]
+  },
+  {
+   "id": "nova-talk-1",
+   "personId": "nova",
+   "question": "My theme needs a kilobyte and a half of the four.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask Lumen what art can't shrink.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Take it and dare them.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Offer to squash it to one.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "nova-follow-up",
+   "scenarios": [
+    "box-art-war"
+   ]
   },
   {
    "id": "nova-talk-1",
@@ -266,7 +513,10 @@
      }
     }
    ],
-   "followUpPoolId": "nova-follow-up"
+   "followUpPoolId": "nova-follow-up",
+   "scenarios": [
+    "cursed-cartridge"
+   ]
   },
   {
    "id": "nova-talk-2",
@@ -359,6 +609,53 @@
   {
    "id": "nova-talk-4",
    "personId": "nova",
+   "question": "The booth recorded something odd when the cartridge froze.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Delete it. Creepy.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Save a copy, label it, move on.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Play it for Hex and ask.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "nova-follow-up",
+   "scenarios": [
+    "cursed-cartridge"
+   ]
+  },
+  {
+   "id": "nova-talk-4",
+   "personId": "nova",
    "question": "The booth door squeaks into every recording.",
    "choices": [
     {
@@ -398,7 +695,11 @@
      }
     }
    ],
-   "followUpPoolId": "nova-follow-up"
+   "followUpPoolId": "nova-follow-up",
+   "scenarios": [
+    "going-gold",
+    "box-art-war"
+   ]
   },
   {
    "id": "nova-talk-5",
@@ -447,6 +748,53 @@
   {
    "id": "hex-talk-1",
    "personId": "hex",
+   "question": "I can free 900 bytes, but only I could read the sequel after.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask who maintains it after the ruling.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Free 400 and keep it readable.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Do it. Bytes decide the war.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "hex-follow-up",
+   "scenarios": [
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "hex-talk-1",
+   "personId": "hex",
    "question": "I can save 200 bytes by making the code unreadable.",
    "choices": [
     {
@@ -486,7 +834,58 @@
      }
     }
    ],
-   "followUpPoolId": "hex-follow-up"
+   "followUpPoolId": "hex-follow-up",
+   "scenarios": [
+    "going-gold",
+    "cursed-cartridge"
+   ]
+  },
+  {
+   "id": "hex-talk-2",
+   "personId": "hex",
+   "question": "Level eight loops and the menu has a typo. One hour.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“The loop. Ignore the typo.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask Parity which players see first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Loop first, typo if time allows.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "hex-follow-up",
+   "scenarios": [
+    "going-gold"
+   ]
   },
   {
    "id": "hex-talk-2",
@@ -530,7 +929,58 @@
      }
     }
    ],
-   "followUpPoolId": "hex-follow-up"
+   "followUpPoolId": "hex-follow-up",
+   "scenarios": [
+    "box-art-war",
+    "cursed-cartridge"
+   ]
+  },
+  {
+   "id": "hex-talk-3",
+   "personId": "hex",
+   "question": "Only I understand the three patches that fix the freeze.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Comment the dangerous part.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Good. Ship before anyone asks.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Teach Tape and Parity all of it first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "hex-follow-up",
+   "scenarios": [
+    "cursed-cartridge"
+   ]
   },
   {
    "id": "hex-talk-3",
@@ -574,7 +1024,11 @@
      }
     }
    ],
-   "followUpPoolId": "hex-follow-up"
+   "followUpPoolId": "hex-follow-up",
+   "scenarios": [
+    "going-gold",
+    "box-art-war"
+   ]
   },
   {
    "id": "hex-talk-4",
@@ -667,6 +1121,100 @@
   {
    "id": "lumen-talk-1",
    "personId": "lumen",
+   "question": "The sequel's dragon needs more bytes than Nova's whole theme.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask Nova and Hex to watch it move.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Draw a smaller one too and compare.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Take the bytes. Eyes first.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "lumen-follow-up",
+   "scenarios": [
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "lumen-talk-1",
+   "personId": "lumen",
+   "question": "My palette fix is one of three that freeze the game.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask Hex to show me the clash.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Keep it and test the order.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Pull it. Ugly but safe.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "lumen-follow-up",
+   "scenarios": [
+    "cursed-cartridge"
+   ]
+  },
+  {
+   "id": "lumen-talk-1",
+   "personId": "lumen",
    "question": "The dragon needs a seventeenth color. Just one.",
    "choices": [
     {
@@ -706,7 +1254,57 @@
      }
     }
    ],
-   "followUpPoolId": "lumen-follow-up"
+   "followUpPoolId": "lumen-follow-up",
+   "scenarios": [
+    "going-gold"
+   ]
+  },
+  {
+   "id": "lumen-talk-2",
+   "personId": "lumen",
+   "question": "Vic wants the dragon twice as big on the Square Dragon box.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask what Vic wants people to feel.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Draw it huge and crop the title.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Show two sizes side by side.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "lumen-follow-up",
+   "scenarios": [
+    "going-gold"
+   ]
   },
   {
    "id": "lumen-talk-2",
@@ -750,7 +1348,11 @@
      }
     }
    ],
-   "followUpPoolId": "lumen-follow-up"
+   "followUpPoolId": "lumen-follow-up",
+   "scenarios": [
+    "box-art-war",
+    "cursed-cartridge"
+   ]
   },
   {
    "id": "lumen-talk-3",
@@ -931,6 +1533,53 @@
   {
    "id": "parity-talk-2",
    "personId": "parity",
+   "question": "Vic wants me to sign “no known bugs” with level eight looping.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask what the factory needs signed.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Sign with the loop listed under it.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Refuse in front of everyone.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "parity-follow-up",
+   "scenarios": [
+    "going-gold"
+   ]
+  },
+  {
+   "id": "parity-talk-2",
+   "personId": "parity",
    "question": "Vic wants me to sign that there are no known bugs.",
    "choices": [
     {
@@ -970,7 +1619,11 @@
      }
     }
    ],
-   "followUpPoolId": "parity-follow-up"
+   "followUpPoolId": "parity-follow-up",
+   "scenarios": [
+    "box-art-war",
+    "cursed-cartridge"
+   ]
   },
   {
    "id": "parity-talk-3",
@@ -1019,6 +1672,53 @@
   {
    "id": "parity-talk-4",
    "personId": "parity",
+   "question": "Hex says a slower sequel is “behavior”, not a bug.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Log it with frame counts.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Log it as a bug, loudly.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask Hex what players will notice.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "parity-follow-up",
+   "scenarios": [
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "parity-talk-4",
+   "personId": "parity",
    "question": "Hex says my report is not a bug, it is behavior.",
    "choices": [
     {
@@ -1058,7 +1758,58 @@
      }
     }
    ],
-   "followUpPoolId": "parity-follow-up"
+   "followUpPoolId": "parity-follow-up",
+   "scenarios": [
+    "going-gold",
+    "cursed-cartridge"
+   ]
+  },
+  {
+   "id": "parity-talk-5",
+   "personId": "parity",
+   "question": "The freeze happens once in thirty plays. Ship or not?",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Run thirty more, then advise.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Sign with the odds written down.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Refuse to sign, full stop.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "parity-follow-up",
+   "scenarios": [
+    "cursed-cartridge"
+   ]
   },
   {
    "id": "parity-talk-5",
@@ -1102,7 +1853,11 @@
      }
     }
    ],
-   "followUpPoolId": "parity-follow-up"
+   "followUpPoolId": "parity-follow-up",
+   "scenarios": [
+    "going-gold",
+    "box-art-war"
+   ]
   },
   {
    "id": "dot-talk-1",
@@ -1151,6 +1906,53 @@
   {
    "id": "dot-talk-2",
    "personId": "dot",
+   "question": "Tape has slept in the nap room since the bug mail came.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Take a blanket and ask what's left.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask Vic to set a rota.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Send Tape home, factory or no.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "dot-follow-up",
+   "scenarios": [
+    "going-gold"
+   ]
+  },
+  {
+   "id": "dot-talk-2",
+   "personId": "dot",
    "question": "Tape has been sleeping in the nap room for two nights.",
    "choices": [
     {
@@ -1190,7 +1992,58 @@
      }
     }
    ],
-   "followUpPoolId": "dot-follow-up"
+   "followUpPoolId": "dot-follow-up",
+   "scenarios": [
+    "box-art-war",
+    "cursed-cartridge"
+   ]
+  },
+  {
+   "id": "dot-talk-3",
+   "personId": "dot",
+   "question": "Lumen and Nova both claim the last slice, and the bytes.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Eat it myself. Settled.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Sit them down with one plate.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Halve it and say nothing about bytes.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "dot-follow-up",
+   "scenarios": [
+    "box-art-war"
+   ]
   },
   {
    "id": "dot-talk-3",
@@ -1234,7 +2087,11 @@
      }
     }
    ],
-   "followUpPoolId": "dot-follow-up"
+   "followUpPoolId": "dot-follow-up",
+   "scenarios": [
+    "going-gold",
+    "cursed-cartridge"
+   ]
   },
   {
    "id": "dot-talk-4",
@@ -1283,6 +2140,53 @@
   {
    "id": "dot-talk-5",
    "personId": "dot",
+   "question": "They're all blaming each other's fix for the freeze.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Hide the coffee till they stop.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Feed them at one table.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask each what they're afraid of.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "dot-follow-up",
+   "scenarios": [
+    "cursed-cartridge"
+   ]
+  },
+  {
+   "id": "dot-talk-5",
+   "personId": "dot",
    "question": "I want to put plants in the tunnels.",
    "choices": [
     {
@@ -1322,7 +2226,11 @@
      }
     }
    ],
-   "followUpPoolId": "dot-follow-up"
+   "followUpPoolId": "dot-follow-up",
+   "scenarios": [
+    "going-gold",
+    "box-art-war"
+   ]
   },
   {
    "id": "factory-talk-1",
@@ -1371,6 +2279,53 @@
   {
    "id": "factory-talk-2",
    "personId": "factory",
+   "question": "Your new box art overlaps the legal line by one millimeter.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Print it. Art is art.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“I'll move it and send a proof.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“What does the line require, exactly?”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "factory-follow-up",
+   "scenarios": [
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "factory-talk-2",
+   "personId": "factory",
    "question": "The label art is one millimeter wide of the mark.",
    "choices": [
     {
@@ -1410,7 +2365,11 @@
      }
     }
    ],
-   "followUpPoolId": "factory-follow-up"
+   "followUpPoolId": "factory-follow-up",
+   "scenarios": [
+    "going-gold",
+    "cursed-cartridge"
+   ]
   },
   {
    "id": "factory-talk-3",
@@ -1459,6 +2418,53 @@
   {
    "id": "factory-talk-4",
    "personId": "factory",
+   "question": "Studios have sent us games that never end. Does yours?",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“May I ring back after one last test?”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“It ends now. I'll send proof.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Certainly not. Press it.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "factory-follow-up",
+   "scenarios": [
+    "going-gold"
+   ]
+  },
+  {
+   "id": "factory-talk-4",
+   "personId": "factory",
    "question": "A previous studio sent us a blank chip. Will yours be blank?",
    "choices": [
     {
@@ -1498,7 +2504,58 @@
      }
     }
    ],
-   "followUpPoolId": "factory-follow-up"
+   "followUpPoolId": "factory-follow-up",
+   "scenarios": [
+    "box-art-war",
+    "cursed-cartridge"
+   ]
+  },
+  {
+   "id": "factory-talk-5",
+   "personId": "factory",
+   "question": "Your master may freeze. When will you know?",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“What's your very latest hour?”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“By noon tomorrow, in writing.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“It's fine. Press.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "factory-follow-up",
+   "scenarios": [
+    "cursed-cartridge"
+   ]
   },
   {
    "id": "factory-talk-5",
@@ -1542,7 +2599,58 @@
      }
     }
    ],
-   "followUpPoolId": "factory-follow-up"
+   "followUpPoolId": "factory-follow-up",
+   "scenarios": [
+    "going-gold",
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "tape-talk-1",
+   "personId": "tape",
+   "question": "Vic wants new tapes for the factory master. I have old ones.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Reuse one. It's fine.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Reuse a checked one and label it.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask Hex which tapes matter.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "tape-follow-up",
+   "scenarios": [
+    "going-gold"
+   ]
   },
   {
    "id": "tape-talk-1",
@@ -1586,7 +2694,58 @@
      }
     }
    ],
-   "followUpPoolId": "tape-follow-up"
+   "followUpPoolId": "tape-follow-up",
+   "scenarios": [
+    "box-art-war",
+    "cursed-cartridge"
+   ]
+  },
+  {
+   "id": "tape-talk-2",
+   "personId": "tape",
+   "question": "The old disk in the vault says “do not run”. It's related.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask Vic what it is first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Run it anyway.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Copy it and run the copy.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "tape-follow-up",
+   "scenarios": [
+    "cursed-cartridge"
+   ]
   },
   {
    "id": "tape-talk-2",
@@ -1630,7 +2789,11 @@
      }
     }
    ],
-   "followUpPoolId": "tape-follow-up"
+   "followUpPoolId": "tape-follow-up",
+   "scenarios": [
+    "going-gold",
+    "box-art-war"
+   ]
   },
   {
    "id": "tape-talk-3",
@@ -1723,6 +2886,53 @@
   {
    "id": "tape-talk-5",
    "personId": "tape",
+   "question": "I know a way to save 200 bytes. Nobody asks interns.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Stay quiet. Not my war.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Say it at the meeting, with a disk.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Tell Hex quietly and test it.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "tape-follow-up",
+   "scenarios": [
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "tape-talk-5",
+   "personId": "tape",
    "question": "I have a level idea. Nobody asks interns.",
    "choices": [
     {
@@ -1762,7 +2972,11 @@
      }
     }
    ],
-   "followUpPoolId": "tape-follow-up"
+   "followUpPoolId": "tape-follow-up",
+   "scenarios": [
+    "going-gold",
+    "cursed-cartridge"
+   ]
   },
   {
    "id": "triage-opinion",
@@ -2215,6 +3429,34 @@
   {
    "id": "vic-social-3",
    "personId": "vic",
+   "question": "“My first game sold nine. Will Square Dragon do better?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "If level eight ends, yes.",
+     "reply": "If. I love a small if.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Hard to say.",
+     "reply": "Say something easier.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Ten at least.",
+     "reply": "Ten! Don't get wild.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "going-gold"
+   ]
+  },
+  {
+   "id": "vic-social-3",
+   "personId": "vic",
    "question": "“My first game sold nine copies. Do you believe in this one?”",
    "answers": [
     {
@@ -2235,6 +3477,66 @@
      "reply": "From there. Hm.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "box-art-war",
+    "cursed-cartridge"
+   ]
+  },
+  {
+   "id": "vic-social-4",
+   "personId": "vic",
+   "question": "“Who rules on the four free kilobytes, me or them?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "You, after they've all been heard.",
+     "reply": "Heard. Then me. I like it.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Let them vote.",
+     "reply": "Three people. Three votes. Splendid.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Flip a coin.",
+     "reply": "I've done that. Don't ask.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "vic-social-4",
+   "personId": "vic",
+   "question": "“Who decides if the frozen game ships, me or the team?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "You, with everyone's risks on the table.",
+     "reply": "On the table. Fine. Mine too.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Parity.",
+     "reply": "Parity would never ship anything.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Whoever's loudest.",
+     "reply": "Then I win, sadly.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "cursed-cartridge"
    ]
   },
   {
@@ -2260,6 +3562,37 @@
      "reply": "That is how we got the fishing level.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "going-gold"
+   ]
+  },
+  {
+   "id": "nova-social-1",
+   "personId": "nova",
+   "question": "“I think the freeze is my song's fault. Thoughts?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Test it muted, then we'll know.",
+     "reply": "Science. On my song. Cruel, fair.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Probably not.",
+     "reply": "Probably keeps me up.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Yes, probably.",
+     "reply": "I'll go lie down.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "cursed-cartridge"
    ]
   },
   {
@@ -2285,6 +3618,38 @@
      "reply": "Ouch. That was the best one.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "going-gold",
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "nova-social-2",
+   "personId": "nova",
+   "question": "“Will anyone hear the music while stuck on level eight?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "They'll turn it off.",
+     "reply": "Get out of my booth.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Some will.",
+     "reply": "Some. I'll write for some.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "They'll hum it while they swear.",
+     "reply": "The highest praise there is.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "going-gold"
    ]
   },
   {
@@ -2310,6 +3675,10 @@
      "reply": "You will make me cry into the mixer.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "box-art-war",
+    "cursed-cartridge"
    ]
   },
   {
@@ -2340,6 +3709,34 @@
   {
    "id": "nova-social-4",
    "personId": "nova",
+   "question": "“My name on the sequel's box, under the dragon?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Boxes are for art.",
+     "reply": "Spoken like a box.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "All three names, if all three gave ground.",
+     "reply": "Ugh. Fair. Put mine first.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Ask Vic after the ruling.",
+     "reply": "Vic will forget.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "nova-social-4",
+   "personId": "nova",
    "question": "“I want my name on the title screen. Too much?”",
    "answers": [
     {
@@ -2360,6 +3757,10 @@
      "reply": "Nobody reaches the credits.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "going-gold",
+    "cursed-cartridge"
    ]
   },
   {
@@ -2390,6 +3791,34 @@
   {
    "id": "hex-social-2",
    "personId": "hex",
+   "question": "“Lumen called my loader “clever”. Praise?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "It's an insult.",
+     "reply": "Then the war continues.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Ask which part Lumen liked.",
+     "reply": "The part that saves pixels. Huh.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Sure.",
+     "reply": "Sure is not a measurement.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "hex-social-2",
+   "personId": "hex",
    "question": "“Someone called my code clever. Is that praise?”",
    "answers": [
     {
@@ -2410,6 +3839,66 @@
      "reply": "You have not read it.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "going-gold",
+    "cursed-cartridge"
+   ]
+  },
+  {
+   "id": "hex-social-3",
+   "personId": "hex",
+   "question": "“I have stared at level eight since Monday. Advice?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Coffee.",
+     "reply": "Temporary. But accepted.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Keep staring.",
+     "reply": "It stares back.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Sleep, then read it aloud.",
+     "reply": "Reading aloud found the letter e. Fine.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "going-gold"
+   ]
+  },
+  {
+   "id": "hex-social-3",
+   "personId": "hex",
+   "question": "“I dreamed about the freeze address. Advice?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Coffee.",
+     "reply": "Coffee caused patch two.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Ignore it.",
+     "reply": "It does not ignore me.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Write it down, then sleep properly.",
+     "reply": "Written. In hex.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "cursed-cartridge"
    ]
   },
   {
@@ -2435,6 +3924,9 @@
      "reply": "That is exactly how it goes.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "box-art-war"
    ]
   },
   {
@@ -2465,6 +3957,34 @@
   {
    "id": "lumen-social-1",
    "personId": "lumen",
+   "question": "“Nova wants my clouds' bytes. Do I give them up?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Offer one cloud for one bar.",
+     "reply": "A trade. In clouds. Yes.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Wait for Vic's ruling.",
+     "reply": "Vic rules loudly.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Never give an inch.",
+     "reply": "Then nobody gets a sequel.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "lumen-social-1",
+   "personId": "lumen",
    "question": "“I redrew a tree eleven times. Was that silly?”",
    "answers": [
     {
@@ -2485,6 +4005,10 @@
      "reply": "I will look. Every time.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "going-gold",
+    "cursed-cartridge"
    ]
   },
   {
@@ -2515,6 +4039,34 @@
   {
    "id": "lumen-social-3",
    "personId": "lumen",
+   "question": "“My squares for the dragon: should it have teeth?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Whatever fits.",
+     "reply": "Everything fits, if you're cruel.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Dragons don't need teeth.",
+     "reply": "Then it's a long green sofa.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Two white pixels. Friendly ones.",
+     "reply": "Friendly teeth. Yes, exactly.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "going-gold"
+   ]
+  },
+  {
+   "id": "lumen-social-3",
+   "personId": "lumen",
    "question": "“Someone moved my pens. What is the proper response?”",
    "answers": [
     {
@@ -2535,6 +4087,38 @@
      "reply": "Calm and labeled. Perfect.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "box-art-war",
+    "cursed-cartridge"
+   ]
+  },
+  {
+   "id": "lumen-social-4",
+   "personId": "lumen",
+   "question": "“Should art get a say in shipping a freezing game?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Follow the code.",
+     "reply": "The code is frozen.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Art decides covers only.",
+     "reply": "I see. Covers.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Everyone who fixed it gets a say.",
+     "reply": "Then I'd like to speak softly.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "cursed-cartridge"
    ]
   },
   {
@@ -2560,6 +4144,38 @@
      "reply": "Say that in the meeting. Loudly.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "going-gold",
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "parity-social-1",
+   "personId": "parity",
+   "question": "“I now number my freezes. Questions?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "That's a lot of numbers.",
+     "reply": "Yes. They're numbered.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "How many so far?",
+     "reply": "Forty-one. Next.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Which number taught you the most?",
+     "reply": "Seventeen. Thank you for asking.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "cursed-cartridge"
    ]
   },
   {
@@ -2585,6 +4201,66 @@
      "reply": "Number four. It was gone.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "going-gold",
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "parity-social-2",
+   "personId": "parity",
+   "question": "““The dragon loops on purpose.” Your view?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Maybe it does.",
+     "reply": "Maybe is not a step.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Sounds fine to me.",
+     "reply": "Level eight and I disagree.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Then it should say so on the box.",
+     "reply": "Documented behavior. I'd accept.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "going-gold"
+   ]
+  },
+  {
+   "id": "parity-social-2",
+   "personId": "parity",
+   "question": "““The bytes are fine on my terminal.” Your view?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "I believe them.",
+     "reply": "Belief is not a step.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Ship it, then.",
+     "reply": "I will not sign.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Then try them on the demo machine.",
+     "reply": "Step one. Good.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "box-art-war"
    ]
   },
   {
@@ -2610,6 +4286,9 @@
      "reply": "I will use that line.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "cursed-cartridge"
    ]
   },
   {
@@ -2665,6 +4344,34 @@
   {
    "id": "dot-social-1",
    "personId": "dot",
+   "question": "“Soup for Thursday's ship. Will they eat at desks?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Desk bowls. They're busy.",
+     "reply": "Keyboards will suffer.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Put it on one table and ring a bell.",
+     "reply": "A bell! I have a bicycle bell.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Skip soup this week.",
+     "reply": "This week? Of all weeks?",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "going-gold"
+   ]
+  },
+  {
+   "id": "dot-social-1",
+   "personId": "dot",
    "question": "“I made soup for the whole office. Will they eat at desks?”",
    "answers": [
     {
@@ -2685,6 +4392,38 @@
      "reply": "Soup on a disk drive. No.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "box-art-war",
+    "cursed-cartridge"
+   ]
+  },
+  {
+   "id": "dot-social-2",
+   "personId": "dot",
+   "question": "“Do you think Tape should be alone with that freeze?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Tape likes it.",
+     "reply": "Likes. Hm.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Take the night shift in pairs.",
+     "reply": "Pairs, with sandwiches.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "It's just software.",
+     "reply": "Say that at 3 a.m., love.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "cursed-cartridge"
    ]
   },
   {
@@ -2710,6 +4449,38 @@
      "reply": "Feeding people is exactly my business.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "going-gold",
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "dot-social-3",
+   "personId": "dot",
+   "question": "“What makes a good office, with a war on?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Lunch where nobody may say “byte”.",
+     "reply": "A byte jar! A coin per byte.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "A strong boss.",
+     "reply": "Vic is certainly loud.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Good chairs.",
+     "reply": "You borrowed mine.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "box-art-war"
    ]
   },
   {
@@ -2735,6 +4506,10 @@
      "reply": "Chairs help.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "going-gold",
+    "cursed-cartridge"
    ]
   },
   {
@@ -2790,6 +4565,34 @@
   {
    "id": "factory-social-2",
    "personId": "factory",
+   "question": "“Is blue ink too much to ask for Square Dragon?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Black is clearer.",
+     "reply": "Black goes in the bin.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "We'll try.",
+     "reply": "Trying is not blue.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Not at all. I'll check every box's ink.",
+     "reply": "You are a rare studio.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "going-gold"
+   ]
+  },
+  {
+   "id": "factory-social-2",
+   "personId": "factory",
    "question": "“Is it too much to ask for blue ink?”",
    "answers": [
     {
@@ -2810,6 +4613,38 @@
      "reply": "At last, someone.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "box-art-war",
+    "cursed-cartridge"
+   ]
+  },
+  {
+   "id": "factory-social-3",
+   "personId": "factory",
+   "question": "“Studios hang up when asked about faults. You?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "What faults?",
+     "reply": "Box nine. Unticked.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "I stay on and read you the list.",
+     "reply": "Read slowly. I'm writing.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "I'd call back.",
+     "reply": "They all say that.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "cursed-cartridge"
    ]
   },
   {
@@ -2835,6 +4670,38 @@
      "reply": "I cannot.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "going-gold",
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "factory-social-4",
+   "personId": "factory",
+   "question": "“Your studio is arguing. Rules are rules, though?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Rules bend.",
+     "reply": "Cartridges do not.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Yes, and ours will say who decides.",
+     "reply": "Write it in blue.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Usually.",
+     "reply": "Usually goes in box nine.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "box-art-war"
    ]
   },
   {
@@ -2860,6 +4727,38 @@
      "reply": "Mostly is not a box on the form.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "going-gold",
+    "cursed-cartridge"
+   ]
+  },
+  {
+   "id": "tape-social-1",
+   "personId": "tape",
+   "question": "“Do you believe the cartridge is cursed?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Obviously.",
+     "reply": "Then I'm not staying late. I am.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "I believe in a bug nobody has found.",
+     "reply": "That's a curse with paperwork.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Maybe a little.",
+     "reply": "A little is how it starts.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "cursed-cartridge"
    ]
   },
   {
@@ -2885,6 +4784,38 @@
      "reply": "Probably.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "going-gold",
+    "box-art-war"
+   ]
+  },
+  {
+   "id": "tape-social-2",
+   "personId": "tape",
+   "question": "“The ruling meeting. Should an intern go?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Come. You've seen every version.",
+     "reply": "All thirty. All right.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "If you're awake.",
+     "reply": "That's the trouble.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "It's for leads.",
+     "reply": "Back to the tunnels.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "box-art-war"
    ]
   },
   {
@@ -2910,6 +4841,38 @@
      "reply": "Oh.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "going-gold",
+    "cursed-cartridge"
+   ]
+  },
+  {
+   "id": "tape-social-3",
+   "personId": "tape",
+   "question": "“The disk with level eight needs a name. Ideas?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "No name. You'll remember.",
+     "reply": "I won't. I'm nocturnal.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "“Final”.",
+     "reply": "We have six finals.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Its date, and what's on it.",
+     "reply": "I'll write it in a language I know.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "going-gold"
    ]
   },
   {
@@ -2935,6 +4898,10 @@
      "reply": "Future me says thank you.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "box-art-war",
+    "cursed-cartridge"
    ]
   },
   {

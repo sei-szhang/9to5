@@ -70,7 +70,14 @@
                   },
                   "minItems": 1,
                   "uniqueItems": true
-                }
+                },
+                  "after": {
+                    "description": "Said once all these tasks are finished, and then before the pool's other lines: for a line about what the player has done. Keep one line without days and after in every pool. An NPC greeting another NPC never says one.",
+                    "type": "array",
+                    "items": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$" },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  }
               },
               "required": [
                 "id",

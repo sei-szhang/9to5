@@ -22,13 +22,12 @@ export const MIN_NOTICE_WIDTH = 150;
  * Where the notices of the Play screen go (SCR-1460): the bottom right corner, level with the Menu
  * button. When what stands along the bottom (clock, auto play or hint banner, interaction panel)
  * leaves less than
- * `minWidth` of that corner free, notices stand above them instead, clear of the joystick.
+ * `minWidth` of that corner free, notices stand above them instead.
  */
 export function placeNotices(
   screen: { readonly width: number; readonly height: number },
   menu: Box,
   bars: readonly Box[],
-  joystick: Box | null,
   minWidth: number,
 ): NoticePlace {
   const edge = menu.left;
@@ -36,8 +35,7 @@ export function placeNotices(
   const room = screen.width - end - 2 * edge;
   if (room >= minWidth) return { right: edge, bottom: screen.height - menu.bottom, width: room };
   const top = Math.min(menu.top, ...bars.map((b) => b.top));
-  const left = joystick ? joystick.right + edge : edge;
-  return { right: edge, bottom: screen.height - top + edge, width: screen.width - edge - left };
+  return { right: edge, bottom: screen.height - top + edge, width: screen.width - 2 * edge };
 }
 
 /** Upright phones, as in compact.css: there the clock bar fills what the notices leave. */
@@ -154,7 +152,6 @@ export function useNoticePlacement(scales: string): void {
         { width: window.innerWidth, height: window.innerHeight },
         menu.getBoundingClientRect(),
         bars,
-        find(".play__joystick")?.getBoundingClientRect() ?? null,
         MIN_NOTICE_WIDTH * zoom,
       );
       write(toasts, at);
@@ -163,7 +160,7 @@ export function useNoticePlacement(scales: string): void {
     const watch = (): void => {
       sizes.disconnect();
       const parts = [".play__start", ".play__clock", ".play__assist", ".play__hint", ".dock"];
-      for (const s of [...parts, ".play__joystick"]) {
+      for (const s of parts) {
         const el = find(s);
         if (el) sizes.observe(el);
       }

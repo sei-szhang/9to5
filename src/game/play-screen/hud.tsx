@@ -3,7 +3,7 @@ import { useTeleportAsk } from "../TeleportConfirm";
 import { type JSX } from "preact";
 import { type HudState } from "../session/types";
 import { type GameSession } from "../session";
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useState } from "preact/hooks";
 import { type BuildingSpec } from "../../core";
 import { FloorMap } from "../FloorMap";
 import { type World } from "../../workweek";
@@ -13,6 +13,8 @@ import { Tracker } from "../Tracker";
 import { type Loading, type PlayScreenProps, type PlayWorkWeek } from "./types";
 import { type useOverlayState } from "./overlays";
 import { off } from "../../ui";
+import { releaseSticks, stickView } from "../touch-controls";
+import { controlsKind } from "../device-text";
 
 const MINIMAP_PX = 200;
 const LOADING = "The world is still loading.";
@@ -55,7 +57,7 @@ export function Corner(props: {
   readonly hud: HudState | undefined;
   readonly minimap: { current: HTMLCanvasElement | null };
   readonly session: { current: GameSession | undefined };
-  /** A menu or window is open over the game: the joystick goes out of its way. */
+  /** A menu or window is open over the game: the joystick lets go. */
   readonly covered: boolean;
 }): JSX.Element {
   const [showMap, setShowMap] = useState(true);
@@ -76,54 +78,55 @@ export function Corner(props: {
     props.session.current?.setCameraLock(on);
   };
   return (
-    <div class="play__corner">
-      {firstPerson && ready && TOUCH_SCREEN ? (
-        <Joystick session={props.session} hidden={props.covered} />
-      ) : null}
-      <div class="play__icons">
-        <IconButton
-          label={firstPerson ? "Third-person view" : "First-person view"}
-          pressed={firstPerson}
-          why={why.view}
-          onClick={onFirstPerson}
-          path="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"
+    <>
+      {/* Outside the corner: its zoom would move a joystick placed in screen pixels. */}
+      {firstPerson ? <FloatingStick covered={props.covered} /> : null}
+      <div class="play__corner">
+        <div class="play__icons">
+          <IconButton
+            label={firstPerson ? "Third-person view" : "First-person view"}
+            pressed={firstPerson}
+            why={why.view}
+            onClick={onFirstPerson}
+            path="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"
+          />
+          <IconButton
+            label="Reset camera"
+            why={why.reset}
+            onClick={onReset}
+            path="M4 12a8 8 0 1 1 3 6.2M4 19v-5h5"
+          />
+          <IconButton
+            label={locked ? "Unlock camera" : "Lock camera behind the player"}
+            pressed={locked}
+            why={why.lock}
+            onClick={() => {
+              onLock(!locked);
+            }}
+            path={
+              locked
+                ? "M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z"
+                : "M7 11V8a5 5 0 0 1 9.5-2M5 11h14v9H5z"
+            }
+          />
+          <IconButton
+            label={showMap ? "Hide minimap" : "Show minimap"}
+            pressed={!showMap}
+            onClick={() => {
+              setShowMap((m) => !m);
+            }}
+            path={showMap ? "M3 5h18v14H3zM8 5v14M16 5v14" : "M3 5h18v14H3zM4 4l16 16"}
+          />
+        </div>
+        <Minimap
+          canvas={props.minimap}
+          shown={showMap}
+          floor={props.hud?.floorName}
+          room={props.hud?.roomLabel}
         />
-        <IconButton
-          label="Reset camera"
-          why={why.reset}
-          onClick={onReset}
-          path="M4 12a8 8 0 1 1 3 6.2M4 19v-5h5"
-        />
-        <IconButton
-          label={locked ? "Unlock camera" : "Lock camera behind the player"}
-          pressed={locked}
-          why={why.lock}
-          onClick={() => {
-            onLock(!locked);
-          }}
-          path={
-            locked
-              ? "M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z"
-              : "M7 11V8a5 5 0 0 1 9.5-2M5 11h14v9H5z"
-          }
-        />
-        <IconButton
-          label={showMap ? "Hide minimap" : "Show minimap"}
-          pressed={!showMap}
-          onClick={() => {
-            setShowMap((m) => !m);
-          }}
-          path={showMap ? "M3 5h18v14H3zM8 5v14M16 5v14" : "M3 5h18v14H3zM4 4l16 16"}
-        />
+        {props.hud?.debug ? <DebugOverlay info={props.hud.debug} /> : null}
       </div>
-      <Minimap
-        canvas={props.minimap}
-        shown={showMap}
-        floor={props.hud?.floorName}
-        room={props.hud?.roomLabel}
-      />
-      {props.hud?.debug ? <DebugOverlay info={props.hud.debug} /> : null}
-    </div>
+    </>
   );
 }
 
@@ -270,7 +273,7 @@ export function Hud(props: {
               props.session.current?.useNearby();
             }}
           >
-            {hud.hint} (F)
+            {controlsKind() === "touch" ? hud.hint : `${hud.hint} (F)`}
           </button>
         </div>
       ) : null}
@@ -278,81 +281,25 @@ export function Hud(props: {
   );
 }
 
-/** True on phones and tablets: the first-person view shows a joystick (SCR-049). */
-const TOUCH_SCREEN =
-  typeof window !== "undefined" &&
-  typeof window.matchMedia === "function" &&
-  window.matchMedia("(any-pointer: coarse)").matches;
-
-/** Joystick radius in CSS pixels (the knob travels this far from the center). */
-const JOYSTICK_RADIUS_PX = 48;
-
 /**
- * Translucent joystick bottom left for moving in first person on touch screens (SCR-049): up
- * and down walk forward and back, sideways turns (as W/S and A/D do).
+ * The floating joystick of first person (SCR-2470): it shows where the thumb landed on the left
+ * half and fades when let go. The touches themselves are read in `touch-controls.ts`.
  */
-function Joystick(props: {
-  readonly session: { current: GameSession | undefined };
-  /** Out of sight, keeping its place so that nothing beside it moves. */
-  readonly hidden: boolean;
-}): JSX.Element {
-  const [knob, setKnob] = useState<readonly [number, number]>([0, 0]);
-  const center = useRef<readonly [number, number] | undefined>(undefined);
-  const send = (x: number, y: number): void => {
-    setKnob([x, y]);
-    const r = JOYSTICK_RADIUS_PX;
-    const dead = 0.15;
-    const axis = (v: number): number => (Math.abs(v / r) < dead ? 0 : v / r);
-    props.session.current?.setJoystick(axis(x), -axis(y));
-  };
-  const move = (e: PointerEvent): void => {
-    const c = center.current;
-    if (!c) return;
-    // The UI scale zooms the joystick: screen pixels are not its own.
-    const el = e.currentTarget as HTMLElement;
-    const k = el.clientWidth / Math.max(el.getBoundingClientRect().width, 1);
-    let dx = (e.clientX - c[0]) * k;
-    let dy = (e.clientY - c[1]) * k;
-    const len = Math.hypot(dx, dy);
-    if (len > JOYSTICK_RADIUS_PX) {
-      dx = (dx / len) * JOYSTICK_RADIUS_PX;
-      dy = (dy / len) * JOYSTICK_RADIUS_PX;
-    }
-    send(dx, dy);
-  };
-  const end = (): void => {
-    center.current = undefined;
-    send(0, 0);
-  };
-  useEffect(
-    () => () => {
-      props.session.current?.setJoystick(0, 0);
-    },
-    [],
-  );
+function FloatingStick(props: { readonly covered: boolean }): JSX.Element {
   // A thumb still on it as a window opens must not leave the player walking.
   useEffect(() => {
-    if (props.hidden) end();
-  }, [props.hidden]);
+    if (props.covered) releaseSticks();
+  }, [props.covered]);
+  const { on, base, knob } = stickView.value;
   return (
     <div
-      class={props.hidden ? "play__joystick play__joystick--hidden" : "play__joystick"}
-      role="application"
-      aria-label="Move joystick"
-      onPointerDown={(e) => {
-        const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
-        center.current = [r.left + r.width / 2, r.top + r.height / 2];
-        (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-        move(e);
-      }}
-      onPointerMove={move}
-      onPointerUp={end}
-      onPointerCancel={end}
-      onLostPointerCapture={end}
+      class={on && !props.covered ? "play__stick play__stick--on" : "play__stick"}
+      style={{ left: `${String(base[0])}px`, top: `${String(base[1])}px` }}
+      aria-hidden="true"
     >
       <div
-        class="play__joystick-knob"
-        style={{ transform: `translate(${knob[0]}px, ${knob[1]}px)` }}
+        class="play__stick-knob"
+        style={{ transform: `translate(${String(knob[0])}px, ${String(knob[1])}px)` }}
       />
     </div>
   );
@@ -421,6 +368,9 @@ export function PlayerHud(props: {
         below={run ? <TrackerToggle {...props.o.tracker} /> : null}
         onComputer={() => {
           props.ww.setComputer(true);
+        }}
+        onWalkBack={() => {
+          props.session.current?.walkToComputer();
         }}
         teleportWhy={() => {
           const t = props.session.current?.computerTeleport();

@@ -2,6 +2,7 @@
 import type { Vec2 } from "../core";
 import type { PlanStep, RoomRef, World, WorkWeekRun } from "../workweek";
 import { entranceSpot, reachability } from "../workweek";
+import { inRoom, roomAt } from "../world";
 import type { AutoBody } from "./autopilot";
 import { APPROACH_M, STATION_USE_M } from "./computer";
 import type { GameSession } from "./session";
@@ -26,13 +27,19 @@ const spotTarget = (s: Spot): Target => ({
   thing: s,
 });
 
+function computerThing(session: GameSession, s: NonNullable<SessionScene["station"]>, at: Vec2) {
+  const roomId = roomAt(session.floorModel(s.floorId), s.position)?.id;
+  const thing = { floorId: s.floorId, position: s.position, approach: at };
+  return roomId === undefined ? thing : { ...thing, roomId };
+}
+
 function target(session: GameSession, scene: SessionScene, step: PlanStep): Target | undefined {
   switch (step.kind) {
     case "computer": {
       const s = scene.station;
       if (!s) return undefined;
       const at = scene.spawn.position;
-      const thing = { floorId: s.floorId, position: s.position, approach: at };
+      const thing = computerThing(session, s, at);
       // A big object's approach can lie beyond reach of its middle: standing there counts.
       const far = Math.hypot(at[0] - s.position[0], at[1] - s.position[1]) > STATION_USE_M - 0.2;
       const near = far ? at : s.position;
@@ -104,7 +111,9 @@ export function sessionBody(
       if (!t) return true;
       const p = position();
       return (
-        p.floorId === t.floorId && Math.hypot(t.near[0] - p.pos[0], t.near[1] - p.pos[1]) <= t.reach
+        p.floorId === t.floorId &&
+        Math.hypot(t.near[0] - p.pos[0], t.near[1] - p.pos[1]) <= t.reach &&
+        inRoom(session.floorModel(t.floorId), p.pos, t.thing?.roomId)
       );
     },
     walk: (step) => {

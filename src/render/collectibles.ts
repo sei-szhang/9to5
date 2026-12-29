@@ -12,8 +12,8 @@ export interface CollectibleVisual {
 }
 
 const SIZE_M = 0.45;
-/** The picture's middle above the floor: low, so it is found by looking. */
-const HEIGHT_M = 0.35;
+/** Just clear of the floor and what is painted on it: it lies flat, and is walked over. */
+const HEIGHT_M = 0.03;
 const SPARKLES = 4;
 const SPARKLE_M = 0.26;
 /** Seconds of one glint, and between one glint starting and the next. */
@@ -74,6 +74,20 @@ function itemTexture(url: string): THREE.CanvasTexture {
   });
 }
 
+/** The picture flat on the floor, its top away from the viewer at the start (north). */
+function lying(map: THREE.Texture): THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial> {
+  const material = new THREE.MeshBasicMaterial({
+    map,
+    transparent: true,
+    depthWrite: false,
+    polygonOffset: true,
+    polygonOffsetFactor: -4,
+  });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(SIZE_M, SIZE_M), material);
+  mesh.rotation.x = -Math.PI / 2;
+  return mesh;
+}
+
 const sprite = (map: THREE.Texture, size: number): THREE.Sprite => {
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map, transparent: true }));
   s.scale.set(size, size, 1);
@@ -87,7 +101,7 @@ export class CollectibleSprites {
   private readonly items: {
     v: CollectibleVisual;
     group: THREE.Group;
-    picture: THREE.Sprite;
+    picture: ReturnType<typeof lying>;
     glints: THREE.Sprite[];
   }[] = [];
   private hidden: ReadonlySet<string> = new Set();
@@ -100,13 +114,13 @@ export class CollectibleSprites {
       const g = new THREE.Group();
       g.name = `collectible:${v.id}`;
       g.position.set(v.position[0], elevation + HEIGHT_M, v.position[1]);
-      const picture = sprite(itemTexture(v.url), SIZE_M);
+      const picture = lying(itemTexture(v.url));
       picture.userData.pick = "label";
       picture.userData.anchor = v.position;
       const glints = Array.from({ length: SPARKLES }, (_, i) => {
         const s = sprite(this.glint, SPARKLE_M);
         const a = (i / SPARKLES) * Math.PI * 2 + 0.6;
-        s.position.set(Math.cos(a) * 0.34, 0.12 + Math.sin(a) * 0.28, Math.sin(a * 2) * 0.1);
+        s.position.set(Math.cos(a) * 0.34, 0.3 + Math.sin(a) * 0.24, Math.sin(a * 2) * 0.1);
         return s;
       });
       g.add(picture, ...glints);
@@ -146,6 +160,7 @@ export class CollectibleSprites {
     this.glint.dispose();
     for (const { picture, glints } of this.items) {
       picture.material.map?.dispose();
+      picture.geometry.dispose();
       for (const s of [picture, ...glints]) s.material.dispose();
     }
   }

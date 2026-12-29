@@ -215,7 +215,7 @@
 }
 
 /* The panel takes the place of what stood in its corner, and windows end above it. */
-.app:has(.dock) .play :is(.chatwin, .play__joystick, .play__hint) {
+.app:has(.dock) .play :is(.chatwin, .play__stick, .play__hint) {
   display: none;
 }
 /* The task list stays up, to be read only, and ends above the panel (SCR-1903). */

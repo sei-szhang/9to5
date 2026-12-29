@@ -14,6 +14,7 @@ import {
   type FloorModelCache,
   type RoomInfo,
   type SpawnPoint,
+  inRoom,
 } from "../world";
 import { moveCircle } from "./collision";
 import {
@@ -248,14 +249,21 @@ export class Simulation {
     return roomAt(this.currentModel, this.playerTransform().pos);
   }
 
-  /** The nearest connector zone within reach of the player. */
+  /** Whether the player can use these stairs or this elevator: near, and in its room (SCR-2490). */
+  canUseConnector(z: ConnectorZone): boolean {
+    const p = this.playerTransform().pos;
+    const room = roomAt(this.currentModel, z.spot)?.id;
+    return connectorDistance(z, p) <= z.radius && inRoom(this.currentModel, p, room);
+  }
+
+  /** The nearest connector zone within reach of the player, in the player's room. */
   nearbyConnector(): ConnectorZone | undefined {
     const p = this.playerTransform().pos;
     let best: ConnectorZone | undefined;
     let bestD = Infinity;
     for (const z of this.currentModel.connectors) {
       const d = connectorDistance(z, p);
-      if (d <= z.radius && d < bestD) {
+      if (d < bestD && this.canUseConnector(z)) {
         bestD = d;
         best = z;
       }

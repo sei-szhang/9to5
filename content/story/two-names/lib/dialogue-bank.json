@@ -5,29 +5,108 @@
  "id": "two-names-dialogue-bank",
  "linePools": [
   {
-   "id": "larkin-greeting",
+   "id": "larkin-two-kitchens-greeting",
    "personId": "larkin",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "Come and look at this, {first}!"
+     "text": "{first}! Two studios, one floor. Isn't it marvelous?"
     },
     {
      "id": "line-2",
-     "text": "There is my favorite neutral party."
-    },
-    {
-     "id": "line-3",
-     "text": "Have you eaten? Eat first, then tell me things."
-    },
-    {
-     "id": "line-4",
-     "text": "Read the wall today. It has opinions.",
+     "text": "Boxes everywhere, {first}. Start with Ambrose.",
      "days": [
       "mon"
      ]
+    },
+    {
+     "id": "line-3",
+     "text": "I sat by Ren at lunch. We discussed stairs!",
+     "after": [
+      "k-seat-mixed"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "That model! Odunsi and I agreed for a whole minute.",
+     "after": [
+      "k-show"
+     ]
     }
+   ],
+   "scenarios": [
+    "two-kitchens"
+   ]
+  },
+  {
+   "id": "larkin-first-project-greeting",
+   "personId": "larkin",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! A library by a river. I can see it already!"
+    },
+    {
+     "id": "line-2",
+     "text": "Kickoff day. I brought nine napkins.",
+     "days": [
+      "mon"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You saw my wall! The big roof. You love it, yes?",
+     "after": [
+      "p-wall"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "A roof over a courtyard. Why was I fighting?",
+     "after": [
+      "p-merge"
+     ]
+    }
+   ],
+   "scenarios": [
+    "first-project"
+   ]
+  },
+  {
+   "id": "larkin-one-year-on-greeting",
+   "personId": "larkin",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Three months late. You noticed?"
+    },
+    {
+     "id": "line-2",
+     "text": "All hands today. I've prepared no napkins. None.",
+     "days": [
+      "thu"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You carried my offer over. What did Odunsi's face do?",
+     "after": [
+      "y-offer"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "One table again. I had missed the arguing.",
+     "after": [
+      "y-set-table"
+     ]
+    }
+   ],
+   "scenarios": [
+    "one-year-on"
    ]
   },
   {
@@ -37,16 +116,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "A building should make you want to walk into it."
+     "text": "Odunsi has binders for the chairs. Binders!"
     },
     {
      "id": "line-2",
-     "text": "I drew our first idea on a napkin. I drew most of them on napkins."
+     "text": "Whose name goes on the door? Ask me Thursday."
     },
     {
      "id": "line-3",
-     "text": "Odunsi and I shared a desk at school. It was a very tidy half and my half."
+     "text": "Your recap made my idea sound finished. Lovely.",
+     "after": [
+      "k-recap"
+     ]
     }
+   ],
+   "scenarios": [
+    "two-kitchens"
+   ]
+  },
+  {
+   "id": "larkin-ambient",
+   "personId": "larkin",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Quillmere wants a reading room. I want a roof."
+    },
+    {
+     "id": "line-2",
+     "text": "Odunsi's courtyard is very good. Don't tell."
+    },
+    {
+     "id": "line-3",
+     "text": "Pascal's photos: that slope! That light!",
+     "after": [
+      "p-photos"
+     ]
+    }
+   ],
+   "scenarios": [
+    "first-project"
+   ]
+  },
+  {
+   "id": "larkin-ambient",
+   "personId": "larkin",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Odunsi emails me from twelve meters away."
+    },
+    {
+     "id": "line-2",
+     "text": "Councillor Ashby rings Friday. I rehearse."
+    },
+    {
+     "id": "line-3",
+     "text": "That napkin. We actually promised that?",
+     "after": [
+      "y-napkin"
+     ]
+    }
+   ],
+   "scenarios": [
+    "one-year-on"
    ]
   },
   {
@@ -65,30 +200,109 @@
    ]
   },
   {
-   "id": "juniper-greeting",
+   "id": "juniper-two-kitchens-greeting",
    "personId": "juniper",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "{first}! There is soup."
+     "text": "{first}! Larkin soup or Odunsi crackers?"
     },
     {
      "id": "line-2",
-     "text": "Hello, hello. Sit anywhere, move anything."
-    },
-    {
-     "id": "line-3",
-     "text": "You look like someone who skipped breakfast."
-    },
-    {
-     "id": "line-4",
-     "text": "Lunch is where the two halves meet.",
+     "text": "Odunsi's side eats at twelve sharp. Who knew?",
      "days": [
       "mon",
       "tue"
      ]
+    },
+    {
+     "id": "line-3",
+     "text": "That tablecloth covers both kitchens' crumbs. Ha!",
+     "after": [
+      "k-tablecloth"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "The pot came back empty. Both sides had seconds!",
+     "after": [
+      "k-cook"
+     ]
     }
+   ],
+   "scenarios": [
+    "two-kitchens"
+   ]
+  },
+  {
+   "id": "juniper-first-project-greeting",
+   "personId": "juniper",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! River project fuel: soup."
+    },
+    {
+     "id": "line-2",
+     "text": "Deciding day. I made enough for both schemes.",
+     "days": [
+      "thu"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "The speaker works! Studio night is on.",
+     "after": [
+      "p-speaker"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Everyone's invited. Even Ren said yes. Once.",
+     "after": [
+      "p-invite"
+     ]
+    }
+   ],
+   "scenarios": [
+    "first-project"
+   ]
+  },
+  {
+   "id": "juniper-one-year-on-greeting",
+   "personId": "juniper",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! Two kitchens again. Did you see?"
+    },
+    {
+     "id": "line-2",
+     "text": "Nobody's eating together. I checked twice.",
+     "days": [
+      "mon"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You asked them back. I put out extra bowls.",
+     "after": [
+      "y-invite-back"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "A full table! I cried into the soup a bit.",
+     "after": [
+      "y-set-table"
+     ]
+    }
+   ],
+   "scenarios": [
+    "one-year-on"
    ]
   },
   {
@@ -98,16 +312,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "A table is the best meeting room we have."
+     "text": "Ren eats lunch alone by the plan chest. Not for long."
     },
     {
      "id": "line-2",
-     "text": "I labelled one jar once. It felt very strange."
+     "text": "Two kitchens, two kettles. I am working on it."
     },
     {
      "id": "line-3",
-     "text": "If people eat together they forgive each other faster."
+     "text": "Ambrose has the two mugs. Nobody is jealous yet.",
+     "after": [
+      "k-mugs"
+     ]
     }
+   ],
+   "scenarios": [
+    "two-kitchens"
+   ]
+  },
+  {
+   "id": "juniper-ambient",
+   "personId": "juniper",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Sade forgets to eat when gluing."
+    },
+    {
+     "id": "line-2",
+     "text": "Two sketches on the wall, one pot on the stove."
+    },
+    {
+     "id": "line-3",
+     "text": "Snacks on the model table. Not on the model.",
+     "after": [
+      "p-snacks"
+     ]
+    }
+   ],
+   "scenarios": [
+    "first-project"
+   ]
+  },
+  {
+   "id": "juniper-ambient",
+   "personId": "juniper",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Larkin's side hides the good biscuits now."
+    },
+    {
+     "id": "line-2",
+     "text": "Late projects make people eat standing up."
+    },
+    {
+     "id": "line-3",
+     "text": "Cooking for two sides again. Worth it.",
+     "after": [
+      "y-cook-two"
+     ]
+    }
+   ],
+   "scenarios": [
+    "one-year-on"
    ]
   },
   {
@@ -126,30 +396,108 @@
    ]
   },
   {
-   "id": "pascal-greeting",
+   "id": "pascal-two-kitchens-greeting",
    "personId": "pascal",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "{first}. Short version?"
+     "text": "{first}. Two tool lists. One office. Short version?"
     },
     {
      "id": "line-2",
-     "text": "Good, you are here. We are shipping something."
+     "text": "Chairs today. Count before you argue.",
+     "days": [
+      "wed"
+     ]
     },
     {
      "id": "line-3",
-     "text": "What is blocked? Tell me and I unblock it."
+     "text": "One tool per job. Finally. Next: the name.",
+     "after": [
+      "k-tools"
+     ]
     },
     {
      "id": "line-4",
-     "text": "Ask what gets decided before you sit down.",
-     "days": [
-      "tue",
-      "wed"
+     "text": "The plan's on the wall. People can stop asking.",
+     "after": [
+      "k-pin-up"
      ]
     }
+   ],
+   "scenarios": [
+    "two-kitchens"
+   ]
+  },
+  {
+   "id": "pascal-first-project-greeting",
+   "personId": "pascal",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Entry's due Friday. What's blocked?"
+    },
+    {
+     "id": "line-2",
+     "text": "One plan today. Not two. One.",
+     "days": [
+      "thu"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Merged plan. I could kiss the plotter.",
+     "after": [
+      "p-merge"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "You rang the jury. Good. No surprises.",
+     "after": [
+      "p-phone"
+     ]
+    }
+   ],
+   "scenarios": [
+    "first-project"
+   ]
+  },
+  {
+   "id": "pascal-one-year-on-greeting",
+   "personId": "pascal",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Ashby calls Friday. What's late? All of it."
+    },
+    {
+     "id": "line-2",
+     "text": "Partners meet today. I want one decision.",
+     "days": [
+      "wed"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "The new desk is up. Someone to teach. Me. Great.",
+     "after": [
+      "y-setup-desk"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "You reviewed the drawing. Kinder than I would.",
+     "after": [
+      "y-review"
+     ]
+    }
+   ],
+   "scenarios": [
+    "one-year-on"
    ]
   },
   {
@@ -159,16 +507,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "A drawing that is late is a drawing that does not exist."
+     "text": "Ren wants both lists kept. I want one."
     },
     {
      "id": "line-2",
-     "text": "I like Ren. I would like Ren faster."
+     "text": "Odunsi schedules chats. Larkin never ends them."
     },
     {
      "id": "line-3",
-     "text": "Three options is two too many."
+     "text": "The beanbag truce is holding. Don't touch it.",
+     "after": [
+      "k-beanbag"
+     ]
     }
+   ],
+   "scenarios": [
+    "two-kitchens"
+   ]
+  },
+  {
+   "id": "pascal-ambient",
+   "personId": "pascal",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Two schemes. That's one too many."
+    },
+    {
+     "id": "line-2",
+     "text": "The site slopes. So does our schedule."
+    },
+    {
+     "id": "line-3",
+     "text": "Photos in. The slope is worse than I said.",
+     "after": [
+      "p-photos"
+     ]
+    }
+   ],
+   "scenarios": [
+    "first-project"
+   ]
+  },
+  {
+   "id": "pascal-ambient",
+   "personId": "pascal",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "I stopped asking Ren to hurry. Mistake?"
+    },
+    {
+     "id": "line-2",
+     "text": "Nobody owns the schedule. So nobody moves it."
+    },
+    {
+     "id": "line-3",
+     "text": "New schedule. It has slack in it. Slack!",
+     "after": [
+      "y-rework"
+     ]
+    }
+   ],
+   "scenarios": [
+    "one-year-on"
    ]
   },
   {
@@ -187,29 +591,108 @@
    ]
   },
   {
-   "id": "odunsi-greeting",
+   "id": "odunsi-two-kitchens-greeting",
    "personId": "odunsi",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "Good morning, {first}. You are punctual."
+     "text": "Good morning, {first}. Which half are you in today?"
     },
     {
      "id": "line-2",
-     "text": "Do sit. I have allowed four minutes."
-    },
-    {
-     "id": "line-3",
-     "text": "I have added you to the list. It is a good list."
-    },
-    {
-     "id": "line-4",
-     "text": "The agenda is on the door. Read item three.",
+     "text": "Larkin labelled a box “misc”. I am coping.",
      "days": [
       "mon"
      ]
+    },
+    {
+     "id": "line-3",
+     "text": "The welcome card is filed. Under W, and fondly.",
+     "after": [
+      "k-card"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "You asked us separately. Very wise, {first}.",
+     "after": [
+      "k-ask-partners"
+     ]
     }
+   ],
+   "scenarios": [
+    "two-kitchens"
+   ]
+  },
+  {
+   "id": "odunsi-first-project-greeting",
+   "personId": "odunsi",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Good morning, {first}. Have you read the brief?"
+    },
+    {
+     "id": "line-2",
+     "text": "Scheme review. I have numbered my objections.",
+     "days": [
+      "wed"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You brought me the brief first. Or second. Noted.",
+     "after": [
+      "p-take-brief"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "The entry form, found. Page four was hiding.",
+     "after": [
+      "p-form"
+     ]
+    }
+   ],
+   "scenarios": [
+    "first-project"
+   ]
+  },
+  {
+   "id": "odunsi-one-year-on-greeting",
+   "personId": "odunsi",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Good morning, {first}. Ninety-one days late."
+    },
+    {
+     "id": "line-2",
+     "text": "Delay review. I shall bring the minutes. All.",
+     "days": [
+      "tue"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "The stamped permit. You are a relief.",
+     "after": [
+      "y-courier-mon"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "You asked what we promised. Uncomfortable. Good.",
+     "after": [
+      "y-ask"
+     ]
+    }
+   ],
+   "scenarios": [
+    "one-year-on"
    ]
   },
   {
@@ -219,16 +702,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "A process is a kindness to the person who comes next."
+     "text": "Larkin calls the meeting room the Beanbag Room."
     },
     {
      "id": "line-2",
-     "text": "Larkin's napkins were often very good. Unfiled, but good."
+     "text": "A door plate is ordered once. Choose slowly."
     },
     {
      "id": "line-3",
-     "text": "I keep the minutes of meetings nobody remembers."
+     "text": "Every jar has a label. I slept well.",
+     "after": [
+      "k-jars"
+     ]
     }
+   ],
+   "scenarios": [
+    "two-kitchens"
+   ]
+  },
+  {
+   "id": "odunsi-ambient",
+   "personId": "odunsi",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Larkin's roof is lovely. It will also leak."
+    },
+    {
+     "id": "line-2",
+     "text": "The panel counts pages. So do I."
+    },
+    {
+     "id": "line-3",
+     "text": "The permit is filed where permits live.",
+     "after": [
+      "p-permit"
+     ]
+    }
+   ],
+   "scenarios": [
+    "first-project"
+   ]
+  },
+  {
+   "id": "odunsi-ambient",
+   "personId": "odunsi",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Larkin's side no longer reads my memos."
+    },
+    {
+     "id": "line-2",
+     "text": "Councillor Ashby is punctual. We are not."
+    },
+    {
+     "id": "line-3",
+     "text": "An old client's file. We kept our word, then.",
+     "after": [
+      "y-find-file"
+     ]
+    }
+   ],
+   "scenarios": [
+    "one-year-on"
    ]
   },
   {
@@ -247,30 +786,108 @@
    ]
   },
   {
-   "id": "ren-greeting",
+   "id": "ren-two-kitchens-greeting",
    "personId": "ren",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "{first}. One moment, I am at a total."
+     "text": "{first}. Two budgets. They do not add up yet."
     },
     {
      "id": "line-2",
-     "text": "Hello. The numbers are fine. Mostly."
+     "text": "Today the two budgets become one. In theory.",
+     "days": [
+      "thu"
+     ]
     },
     {
      "id": "line-3",
-     "text": "Good. A second pair of eyes."
+     "text": "One budget. I checked it twice. I smiled once.",
+     "after": [
+      "k-reconcile"
+     ]
     },
     {
      "id": "line-4",
-     "text": "Check the area table. It has two totals.",
-     "days": [
-      "wed",
-      "thu"
+     "text": "You explained the gap. Nobody shouted. Rare.",
+     "after": [
+      "k-gap"
      ]
     }
+   ],
+   "scenarios": [
+    "two-kitchens"
+   ]
+  },
+  {
+   "id": "ren-first-project-greeting",
+   "personId": "ren",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. The site falls two meters. Or three."
+    },
+    {
+     "id": "line-2",
+     "text": "The area figures disagree with each other.",
+     "days": [
+      "wed"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "The figures hold. I can exhale.",
+     "after": [
+      "p-check"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Filed. Every revision, dated. Beautiful.",
+     "after": [
+      "p-file"
+     ]
+    }
+   ],
+   "scenarios": [
+    "first-project"
+   ]
+  },
+  {
+   "id": "ren-one-year-on-greeting",
+   "personId": "ren",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. The money. I have most of it."
+    },
+    {
+     "id": "line-2",
+     "text": "All hands. I will say the number. Once.",
+     "days": [
+      "thu"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "It balances. The hole was rework.",
+     "after": [
+      "y-balance"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Both partners saw the books. Nobody left.",
+     "after": [
+      "y-show-partners"
+     ]
+    }
+   ],
+   "scenarios": [
+    "one-year-on"
    ]
   },
   {
@@ -280,16 +897,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "A wall that is 5 cm out is 5 cm out on every floor."
+     "text": "Larkin's side pays for lunch from “ideas”."
     },
     {
      "id": "line-2",
-     "text": "Pascal is quick. Quick is fine if someone checks."
+     "text": "Count the chairs: twice, then ask who is away."
     },
     {
      "id": "line-3",
-     "text": "I keep a spreadsheet of spreadsheets."
+     "text": "Both tool lists. Fourteen items overlap.",
+     "after": [
+      "k-lists"
+     ]
     }
+   ],
+   "scenarios": [
+    "two-kitchens"
+   ]
+  },
+  {
+   "id": "ren-ambient",
+   "personId": "ren",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Larkin's roof has no dimensions. Only enthusiasm."
+    },
+    {
+     "id": "line-2",
+     "text": "A reading room floods once. Check the levels."
+    },
+    {
+     "id": "line-3",
+     "text": "Friday's date is right. I looked twice.",
+     "after": [
+      "p-dates"
+     ]
+    }
+   ],
+   "scenarios": [
+    "first-project"
+   ]
+  },
+  {
+   "id": "ren-ambient",
+   "personId": "ren",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Two kitchens cost two coffee budgets."
+    },
+    {
+     "id": "line-2",
+     "text": "A lost drawing cost us three weeks."
+    },
+    {
+     "id": "line-3",
+     "text": "Your receipts. One is from a kite shop.",
+     "after": [
+      "y-receipts"
+     ]
+    }
+   ],
+   "scenarios": [
+    "one-year-on"
    ]
   },
   {
@@ -308,29 +981,108 @@
    ]
   },
   {
-   "id": "sade-greeting",
+   "id": "sade-two-kitchens-greeting",
    "personId": "sade",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "{first}. Do not touch the wet one."
+     "text": "{first}. Mind the model. Both halves are wet."
     },
     {
      "id": "line-2",
-     "text": "One to fifty. Always check."
-    },
-    {
-     "id": "line-3",
-     "text": "You may hold this. Carefully."
-    },
-    {
-     "id": "line-4",
-     "text": "The knife has gone to a kitchen. Again.",
+     "text": "My knife is in one of two kitchens.",
      "days": [
       "mon"
      ]
+    },
+    {
+     "id": "line-3",
+     "text": "Roof trimmed. It sits on both sides now.",
+     "after": [
+      "k-trim"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Both partners bent down to look. Same time.",
+     "after": [
+      "k-show"
+     ]
     }
+   ],
+   "scenarios": [
+    "two-kitchens"
+   ]
+  },
+  {
+   "id": "sade-first-project-greeting",
+   "personId": "sade",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Card. River. Slope. Don't lean."
+    },
+    {
+     "id": "line-2",
+     "text": "No roof yet. I can't glue an argument.",
+     "days": [
+      "wed"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Base is done. Now the slope is real.",
+     "after": [
+      "p-base"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "Tiny readers inside. Now it's a library.",
+     "after": [
+      "p-tiny-people"
+     ]
+    }
+   ],
+   "scenarios": [
+    "first-project"
+   ]
+  },
+  {
+   "id": "sade-one-year-on-greeting",
+   "personId": "sade",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. The model fell. Don't ask."
+    },
+    {
+     "id": "line-2",
+     "text": "Shelf gave way. Library's in pieces.",
+     "days": [
+      "mon"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Walls are back up. You saved the river.",
+     "after": [
+      "y-rescue"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "First plant's in. Real scale. Very nice.",
+     "after": [
+      "y-plant"
+     ]
+    }
+   ],
+   "scenarios": [
+    "one-year-on"
    ]
   },
   {
@@ -340,16 +1092,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "A model never lies about a stair."
+     "text": "The model has one kettle. I need to add one."
     },
     {
      "id": "line-2",
-     "text": "I use card, glue and patience. I am low on glue."
+     "text": "Larkin builds curves. Odunsi measures them."
     },
     {
      "id": "line-3",
-     "text": "Tiny people make a building honest."
+     "text": "Glue's back. The east wall can stand again.",
+     "after": [
+      "k-glue"
+     ]
     }
+   ],
+   "scenarios": [
+    "two-kitchens"
+   ]
+  },
+  {
+   "id": "sade-ambient",
+   "personId": "sade",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Larkin keeps lifting the roof to look in."
+    },
+    {
+     "id": "line-2",
+     "text": "The river is blue card. The best part."
+    },
+    {
+     "id": "line-3",
+     "text": "Roof's on. Nobody breathe near it.",
+     "after": [
+      "p-glue-roof"
+     ]
+    }
+   ],
+   "scenarios": [
+    "first-project"
+   ]
+  },
+  {
+   "id": "sade-ambient",
+   "personId": "sade",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Nobody's opened the model shop in weeks."
+    },
+    {
+     "id": "line-2",
+     "text": "The planters by the door are bare. Shame."
+    },
+    {
+     "id": "line-3",
+     "text": "It's on the table. Both sides keep looking.",
+     "after": [
+      "y-put-table"
+     ]
+    }
+   ],
+   "scenarios": [
+    "one-year-on"
    ]
   },
   {
@@ -368,30 +1176,108 @@
    ]
   },
   {
-   "id": "ambrose-greeting",
+   "id": "ambrose-two-kitchens-greeting",
    "personId": "ambrose",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "{first}, still standing? Splendid."
+     "text": "{first}! The only one both sides phone."
     },
     {
      "id": "line-2",
-     "text": "Ah, the only one both sides phone."
+     "text": "Unveiling day. The new plate goes up. Deep breath.",
+     "days": [
+      "fri"
+     ]
     },
     {
      "id": "line-3",
-     "text": "Tea first. Always tea first."
+     "text": "A proofed letterhead! My second merger had typos.",
+     "after": [
+      "k-letterhead"
+     ]
     },
     {
      "id": "line-4",
-     "text": "I drew a chart of my old mergers. See it.",
-     "days": [
-      "mon",
-      "tue"
+     "text": "The plate is here. Hands off until Friday's done.",
+     "after": [
+      "k-plate"
      ]
     }
+   ],
+   "scenarios": [
+    "two-kitchens"
+   ]
+  },
+  {
+   "id": "ambrose-first-project-greeting",
+   "personId": "ambrose",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}! Deadline week. I've hidden the biscuits."
+    },
+    {
+     "id": "line-2",
+     "text": "Send-off day. Carry everything with two hands.",
+     "days": [
+      "fri"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You read the past winners. Lots of benches, eh?",
+     "after": [
+      "p-winners"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "The jury picked up? Marvelous. They never do.",
+     "after": [
+      "p-phone"
+     ]
+    }
+   ],
+   "scenarios": [
+    "first-project"
+   ]
+  },
+  {
+   "id": "ambrose-one-year-on-greeting",
+   "personId": "ambrose",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. A year, and the kettles separated."
+    },
+    {
+     "id": "line-2",
+     "text": "Ashby calls today. Phone's charged. I checked.",
+     "days": [
+      "fri"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "House rules are up. Read twice, mocked once.",
+     "after": [
+      "y-post"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "The set's with the courier. I can feel my legs.",
+     "after": [
+      "y-courier"
+     ]
+    }
+   ],
+   "scenarios": [
+    "one-year-on"
    ]
   },
   {
@@ -401,16 +1287,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "This is my third merger. The second had fewer mugs."
+     "text": "Larkin's mugs and Odunsi's mugs. I count, I weep."
     },
     {
      "id": "line-2",
-     "text": "Never merge the coffee budget on a Monday."
+     "text": "Both partners asked me to pick the name. No."
     },
     {
      "id": "line-3",
-     "text": "Both sides are right. That is the difficulty."
+     "text": "One lunch order for two studios. History, that.",
+     "after": [
+      "k-lunch-order"
+     ]
     }
+   ],
+   "scenarios": [
+    "two-kitchens"
+   ]
+  },
+  {
+   "id": "ambrose-ambient",
+   "personId": "ambrose",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "The panel likes libraries with a stove. I hear."
+    },
+    {
+     "id": "line-2",
+     "text": "One entry, two egos, three kettles. I counted."
+    },
+    {
+     "id": "line-3",
+     "text": "The form is filled. In one pen color, even.",
+     "after": [
+      "p-fill"
+     ]
+    }
+   ],
+   "scenarios": [
+    "first-project"
+   ]
+  },
+  {
+   "id": "ambrose-ambient",
+   "personId": "ambrose",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "My second merger came apart in month thirteen."
+    },
+    {
+     "id": "line-2",
+     "text": "The complaint jar is full. Ominous."
+    },
+    {
+     "id": "line-3",
+     "text": "You watered the plant. It remembers Larkin's side.",
+     "after": [
+      "y-plant-water"
+     ]
+    }
+   ],
+   "scenarios": [
+    "one-year-on"
    ]
   },
   {
@@ -429,31 +1371,109 @@
    ]
   },
   {
-   "id": "kit-greeting",
+   "id": "kit-two-kitchens-greeting",
    "personId": "kit",
    "use": "greeting",
    "lines": [
     {
      "id": "line-1",
-     "text": "{first}. Pull up a chair, if you find one."
+     "text": "{first}. I taught them both. Sit, it's safer here."
     },
     {
      "id": "line-2",
-     "text": "I was just remembering a staircase."
+     "text": "Old photo on the wall. Two students, one desk.",
+     "days": [
+      "mon",
+      "wed"
+     ]
     },
     {
      "id": "line-3",
-     "text": "You walk fast. Who is it for?"
+     "text": "The album! Look how thin their binders were.",
+     "after": [
+      "k-album"
+     ]
     },
     {
      "id": "line-4",
-     "text": "There is an old photo here. Look closely.",
-     "days": [
-      "mon",
-      "wed",
-      "thu"
+     "text": "I hear you told the chapel story. Nearly right.",
+     "after": [
+      "k-retell"
      ]
     }
+   ],
+   "scenarios": [
+    "two-kitchens"
+   ]
+  },
+  {
+   "id": "kit-first-project-greeting",
+   "personId": "kit",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Quillmere. I fished there once."
+    },
+    {
+     "id": "line-2",
+     "text": "Read the brief twice. Towns hide things in it.",
+     "days": [
+      "mon"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "You sketched the slope. Did your legs notice it?",
+     "after": [
+      "p-slope"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "So you walked it. Where did you want to sit?",
+     "after": [
+      "p-report"
+     ]
+    }
+   ],
+   "scenarios": [
+    "first-project"
+   ]
+  },
+  {
+   "id": "kit-one-year-on-greeting",
+   "personId": "kit",
+   "use": "greeting",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "{first}. Late, I hear. The chapel was too."
+    },
+    {
+     "id": "line-2",
+     "text": "They both came to see me. Separately, of course.",
+     "days": [
+      "wed"
+     ]
+    },
+    {
+     "id": "line-3",
+     "text": "Did they take my advice? Half? That's plenty.",
+     "after": [
+      "y-advice"
+     ]
+    },
+    {
+     "id": "line-4",
+     "text": "You read them their own promise. Braver than me.",
+     "after": [
+      "y-read"
+     ]
+    }
+   ],
+   "scenarios": [
+    "one-year-on"
    ]
   },
   {
@@ -463,16 +1483,72 @@
    "lines": [
     {
      "id": "line-1",
-     "text": "A building is for the person waiting inside it for a bus, or a friend."
+     "text": "Larkin and Odunsi split a napkin once. Down the middle."
     },
     {
      "id": "line-2",
-     "text": "I taught both partners. Neither listened. It turned out well."
+     "text": "The old office had one kettle. That was the secret."
     },
     {
      "id": "line-3",
-     "text": "The chapel roof took three winters. Worth all of them."
+     "text": "That drawing is older than both their studios.",
+     "after": [
+      "k-drawing"
+     ]
     }
+   ],
+   "scenarios": [
+    "two-kitchens"
+   ]
+  },
+  {
+   "id": "kit-ambient",
+   "personId": "kit",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "That river rises every spring. Ask anyone old."
+    },
+    {
+     "id": "line-2",
+     "text": "Their first sketches fought. Good sign."
+    },
+    {
+     "id": "line-3",
+     "text": "My boots! They still know the way.",
+     "after": [
+      "p-boots"
+     ]
+    }
+   ],
+   "scenarios": [
+    "first-project"
+   ]
+  },
+  {
+   "id": "kit-ambient",
+   "personId": "kit",
+   "use": "ambient",
+   "lines": [
+    {
+     "id": "line-1",
+     "text": "Every good building was late. So were bad ones."
+    },
+    {
+     "id": "line-2",
+     "text": "A year is when offices find out what they are."
+    },
+    {
+     "id": "line-3",
+     "text": "You walked both kitchens. Which smelled lonely?",
+     "after": [
+      "y-walk"
+     ]
+    }
+   ],
+   "scenarios": [
+    "one-year-on"
    ]
   },
   {

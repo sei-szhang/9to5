@@ -954,6 +954,9 @@
   padding: 0;
   list-style: none;
 }
+.ww-people__locked {
+  color: var(--color-ink-muted);
+}
 .ww-people__row {
   display: flex;
   align-items: start;

@@ -33,6 +33,11 @@
             "thu",
             "fri"
           ]
+        },
+        {
+          "id": "line-planned",
+          "text": "That planning draw you finished is on my board.",
+          "after": ["planning-draw"]
         }
       ],
       "scenarios": [

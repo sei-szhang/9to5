@@ -51,6 +51,100 @@
   {
    "id": "meridian-talk-2",
    "personId": "meridian",
+   "question": "Parade week and no technician. What do I tell the Courant?",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Say we have new help and leave it there.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask what they've already heard.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Tell them the gadgets are perfect.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "meridian-follow-up",
+   "scenarios": [
+    "gadget-monday"
+   ]
+  },
+  {
+   "id": "meridian-talk-2",
+   "personId": "meridian",
+   "question": "Dana Quill asked where I go on weekends.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Say golf and change the subject.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask why they'd like to know.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Tell them a splendid story.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "meridian-follow-up",
+   "scenarios": [
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "meridian-talk-2",
+   "personId": "meridian",
    "question": "A reporter asked about my weaknesses. What do I say?",
    "choices": [
     {
@@ -90,7 +184,10 @@
      }
     }
    ],
-   "followUpPoolId": "meridian-follow-up"
+   "followUpPoolId": "meridian-follow-up",
+   "scenarios": [
+    "villains-intern"
+   ]
   },
   {
    "id": "meridian-talk-3",
@@ -183,6 +280,53 @@
   {
    "id": "meridian-talk-5",
    "personId": "meridian",
+   "question": "Half the team wants Robin out before the vote.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Hold the vote, with the facts up.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask Robin to tell it first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“I'll dismiss them today. Decisive.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "meridian-follow-up",
+   "scenarios": [
+    "villains-intern"
+   ]
+  },
+  {
+   "id": "meridian-talk-5",
+   "personId": "meridian",
    "question": "The team meeting needs a theme song. Thoughts?",
    "choices": [
     {
@@ -222,7 +366,11 @@
      }
     }
    ],
-   "followUpPoolId": "meridian-follow-up"
+   "followUpPoolId": "meridian-follow-up",
+   "scenarios": [
+    "gadget-monday",
+    "secret-identities"
+   ]
   },
   {
    "id": "fizz-talk-1",
@@ -271,6 +419,100 @@
   {
    "id": "fizz-talk-2",
    "personId": "fizz",
+   "question": "Meridian wants a confetti cannon built before the parade.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Build a small one and test it first.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Build it. Test it on the day.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask what Meridian wants people to see.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "fizz-follow-up",
+   "scenarios": [
+    "gadget-monday"
+   ]
+  },
+  {
+   "id": "fizz-talk-2",
+   "personId": "fizz",
+   "question": "Robin knows Gloom's designs. Use that?",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Try one idea with me watching.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Use it all, today.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask Robin what they're comfortable sharing.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "fizz-follow-up",
+   "scenarios": [
+    "villains-intern"
+   ]
+  },
+  {
+   "id": "fizz-talk-2",
+   "personId": "fizz",
    "question": "Meridian wants a jetpack by Friday. It is Wednesday somewhere.",
    "choices": [
     {
@@ -310,7 +552,57 @@
      }
     }
    ],
-   "followUpPoolId": "fizz-follow-up"
+   "followUpPoolId": "fizz-follow-up",
+   "scenarios": [
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "fizz-talk-3",
+   "personId": "fizz",
+   "question": "Dana wants to see “that humming cupboard”.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Say it's a boiler and lock it.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask what they heard it do.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Show them. It's only a prototype.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "fizz-follow-up",
+   "scenarios": [
+    "secret-identities"
+   ]
   },
   {
    "id": "fizz-talk-3",
@@ -354,7 +646,11 @@
      }
     }
    ],
-   "followUpPoolId": "fizz-follow-up"
+   "followUpPoolId": "fizz-follow-up",
+   "scenarios": [
+    "gadget-monday",
+    "villains-intern"
+   ]
   },
   {
    "id": "fizz-talk-4",
@@ -447,6 +743,53 @@
   {
    "id": "pip-talk-1",
    "personId": "pip",
+   "question": "Robin might get the promotion I was after.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask Robin what they're hoping for.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Mention their old boss. Loudly.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Ask for mine and say nothing of theirs.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "pip-follow-up",
+   "scenarios": [
+    "villains-intern"
+   ]
+  },
+  {
+   "id": "pip-talk-1",
+   "personId": "pip",
    "question": "I want to ask for a promotion today. How?",
    "choices": [
     {
@@ -486,7 +829,58 @@
      }
     }
    ],
-   "followUpPoolId": "pip-follow-up"
+   "followUpPoolId": "pip-follow-up",
+   "scenarios": [
+    "gadget-monday",
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "pip-talk-2",
+   "personId": "pip",
+   "question": "The parade van needs a name by Friday. Meridian wants his.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Paint “Pip” on it tonight.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Put three names to the team.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask what Meridian thinks the van does.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "pip-follow-up",
+   "scenarios": [
+    "gadget-monday"
+   ]
   },
   {
    "id": "pip-talk-2",
@@ -530,7 +924,11 @@
      }
     }
    ],
-   "followUpPoolId": "pip-follow-up"
+   "followUpPoolId": "pip-follow-up",
+   "scenarios": [
+    "secret-identities",
+    "villains-intern"
+   ]
   },
   {
    "id": "pip-talk-3",
@@ -623,6 +1021,53 @@
   {
    "id": "pip-talk-5",
    "personId": "pip",
+   "question": "Dana says interns around here “never say anything”.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask what they're really after.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Say something amazing to prove it wrong.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Talk about the bus for an hour.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "pip-follow-up",
+   "scenarios": [
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "pip-talk-5",
+   "personId": "pip",
    "question": "Somebody said sidekicks are decorative.",
    "choices": [
     {
@@ -662,7 +1107,58 @@
      }
     }
    ],
-   "followUpPoolId": "pip-follow-up"
+   "followUpPoolId": "pip-follow-up",
+   "scenarios": [
+    "gadget-monday",
+    "villains-intern"
+   ]
+  },
+  {
+   "id": "nan-talk-1",
+   "personId": "nan",
+   "question": "Dana wants the accounts. “Spandex” is on line four.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Show a summary only.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Check what we're obliged to show.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Hand them over. Nobody reads.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "nan-follow-up",
+   "scenarios": [
+    "secret-identities"
+   ]
   },
   {
    "id": "nan-talk-1",
@@ -706,7 +1202,58 @@
      }
     }
    ],
-   "followUpPoolId": "nan-follow-up"
+   "followUpPoolId": "nan-follow-up",
+   "scenarios": [
+    "gadget-monday",
+    "villains-intern"
+   ]
+  },
+  {
+   "id": "nan-talk-2",
+   "personId": "nan",
+   "question": "The sprayer dyed the lobby. Repainting costs a float.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Check what Fizz's budget still holds.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Cut the float.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Price both and let them vote.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "nan-follow-up",
+   "scenarios": [
+    "gadget-monday"
+   ]
   },
   {
    "id": "nan-talk-2",
@@ -750,7 +1297,11 @@
      }
     }
    ],
-   "followUpPoolId": "nan-follow-up"
+   "followUpPoolId": "nan-follow-up",
+   "scenarios": [
+    "secret-identities",
+    "villains-intern"
+   ]
   },
   {
    "id": "nan-talk-3",
@@ -799,6 +1350,53 @@
   {
    "id": "nan-talk-4",
    "personId": "nan",
+   "question": "The missing parts would cost Robin a month's pay.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Trace each part first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Hold it until the vote.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Deduct it now.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "nan-follow-up",
+   "scenarios": [
+    "villains-intern"
+   ]
+  },
+  {
+   "id": "nan-talk-4",
+   "personId": "nan",
    "question": "The budget is short by one cape.",
    "choices": [
     {
@@ -838,7 +1436,11 @@
      }
     }
    ],
-   "followUpPoolId": "nan-follow-up"
+   "followUpPoolId": "nan-follow-up",
+   "scenarios": [
+    "gadget-monday",
+    "secret-identities"
+   ]
   },
   {
    "id": "nan-talk-5",
@@ -887,6 +1489,53 @@
   {
    "id": "gust-talk-1",
    "personId": "gust",
+   "question": "The log search takes all night. Robin's guilty, surely?",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Skim it, then decide at nine.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Read all of it before anyone speaks.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Call it now. Guilty.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "gust-follow-up",
+   "scenarios": [
+    "villains-intern"
+   ]
+  },
+  {
+   "id": "gust-talk-1",
+   "personId": "gust",
    "question": "The signal lamp takes nine seconds to warm up. Nine!",
    "choices": [
     {
@@ -926,7 +1575,58 @@
      }
     }
    ],
-   "followUpPoolId": "gust-follow-up"
+   "followUpPoolId": "gust-follow-up",
+   "scenarios": [
+    "gadget-monday",
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "gust-talk-2",
+   "personId": "gust",
+   "question": "Dana timed me across the lobby. Twice.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Deny it. Faster.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask what they wrote down.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Walk slowly past them all day.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "gust-follow-up",
+   "scenarios": [
+    "secret-identities"
+   ]
   },
   {
    "id": "gust-talk-2",
@@ -970,7 +1670,11 @@
      }
     }
    ],
-   "followUpPoolId": "gust-follow-up"
+   "followUpPoolId": "gust-follow-up",
+   "scenarios": [
+    "gadget-monday",
+    "villains-intern"
+   ]
   },
   {
    "id": "gust-talk-3",
@@ -1019,6 +1723,53 @@
   {
    "id": "gust-talk-4",
    "personId": "gust",
+   "question": "The parade moves at walking pace. Walking!",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Run it. Let them catch up.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Run ahead, loop back, wave.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask what the route needs from me.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "gust-follow-up",
+   "scenarios": [
+    "gadget-monday"
+   ]
+  },
+  {
+   "id": "gust-talk-4",
+   "personId": "gust",
    "question": "Tuck keeps asking to race me.",
    "choices": [
     {
@@ -1058,7 +1809,11 @@
      }
     }
    ],
-   "followUpPoolId": "gust-follow-up"
+   "followUpPoolId": "gust-follow-up",
+   "scenarios": [
+    "secret-identities",
+    "villains-intern"
+   ]
   },
   {
    "id": "gust-talk-5",
@@ -1195,6 +1950,100 @@
   {
    "id": "marigold-talk-3",
    "personId": "marigold",
+   "question": "Dana eats lunch alone at my desk. Do I invite them?",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask what they're working on first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Yes, at the big table with everyone.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Just the two of us, in reception.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "marigold-follow-up",
+   "scenarios": [
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "marigold-talk-3",
+   "personId": "marigold",
+   "question": "Robin ate lunch in the stairwell today.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask if they'd like company.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“March the whole team to the stairs.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Take two plates and sit there.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "marigold-follow-up",
+   "scenarios": [
+    "villains-intern"
+   ]
+  },
+  {
+   "id": "marigold-talk-3",
+   "personId": "marigold",
    "question": "Mothwing eats lunch alone.",
    "choices": [
     {
@@ -1234,7 +2083,57 @@
      }
     }
    ],
-   "followUpPoolId": "marigold-follow-up"
+   "followUpPoolId": "marigold-follow-up",
+   "scenarios": [
+    "gadget-monday"
+   ]
+  },
+  {
+   "id": "marigold-talk-4",
+   "personId": "marigold",
+   "question": "Three hundred parade fans want a reply before Friday.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Send one card to everybody.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Get each hero to sign ten.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Read some first and see what they ask.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "marigold-follow-up",
+   "scenarios": [
+    "gadget-monday"
+   ]
   },
   {
    "id": "marigold-talk-4",
@@ -1278,7 +2177,11 @@
      }
     }
    ],
-   "followUpPoolId": "marigold-follow-up"
+   "followUpPoolId": "marigold-follow-up",
+   "scenarios": [
+    "secret-identities",
+    "villains-intern"
+   ]
   },
   {
    "id": "marigold-talk-5",
@@ -1371,6 +2274,53 @@
   {
    "id": "stone-talk-2",
    "personId": "stone",
+   "question": "A parade float arrived. No paperwork. It is very large.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Hold it outside and call the sender.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Send it away.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Check today's list again first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "stone-follow-up",
+   "scenarios": [
+    "gadget-monday"
+   ]
+  },
+  {
+   "id": "stone-talk-2",
+   "personId": "stone",
    "question": "A delivery is at the door with no paperwork.",
    "choices": [
     {
@@ -1410,7 +2360,58 @@
      }
     }
    ],
-   "followUpPoolId": "stone-follow-up"
+   "followUpPoolId": "stone-follow-up",
+   "scenarios": [
+    "secret-identities",
+    "villains-intern"
+   ]
+  },
+  {
+   "id": "stone-talk-3",
+   "personId": "stone",
+   "question": "Robin was seen with a key after hours.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Hold the key and ask why.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Take the badge tonight.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Check the sign-out book first.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "stone-follow-up",
+   "scenarios": [
+    "villains-intern"
+   ]
   },
   {
    "id": "stone-talk-3",
@@ -1454,7 +2455,11 @@
      }
     }
    ],
-   "followUpPoolId": "stone-follow-up"
+   "followUpPoolId": "stone-follow-up",
+   "scenarios": [
+    "gadget-monday",
+    "secret-identities"
+   ]
   },
   {
    "id": "stone-talk-4",
@@ -1503,6 +2508,53 @@
   {
    "id": "stone-talk-5",
    "personId": "stone",
+   "question": "Dana Quill says they are cleared for the fourth floor.",
+   "choices": [
+    {
+     "id": "bold",
+     "text": "“Refuse and escort them out.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask who cleared them, and check.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Say wait while I call upstairs.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    }
+   ],
+   "followUpPoolId": "stone-follow-up",
+   "scenarios": [
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "stone-talk-5",
+   "personId": "stone",
    "question": "A visitor says they are your cousin.",
    "choices": [
     {
@@ -1542,7 +2594,58 @@
      }
     }
    ],
-   "followUpPoolId": "stone-follow-up"
+   "followUpPoolId": "stone-follow-up",
+   "scenarios": [
+    "gadget-monday",
+    "villains-intern"
+   ]
+  },
+  {
+   "id": "mothwing-talk-1",
+   "personId": "mothwing",
+   "question": "Meridian and Stone differ on throwing Dana out.",
+   "choices": [
+    {
+     "id": "careful",
+     "text": "“Ask each what they fear gets printed.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    },
+    {
+     "id": "middle",
+     "text": "“Offer to show Dana the costume room, empty.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Side with whoever's louder.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    }
+   ],
+   "followUpPoolId": "mothwing-follow-up",
+   "scenarios": [
+    "secret-identities"
+   ]
   },
   {
    "id": "mothwing-talk-1",
@@ -1586,7 +2689,11 @@
      }
     }
    ],
-   "followUpPoolId": "mothwing-follow-up"
+   "followUpPoolId": "mothwing-follow-up",
+   "scenarios": [
+    "gadget-monday",
+    "villains-intern"
+   ]
   },
   {
    "id": "mothwing-talk-2",
@@ -1635,6 +2742,53 @@
   {
    "id": "mothwing-talk-3",
    "personId": "mothwing",
+   "question": "The young ones want a parade with no old heroes.",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“Offer to wave from the van.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“March in anyway.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask them what the parade is for.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "mothwing-follow-up",
+   "scenarios": [
+    "gadget-monday"
+   ]
+  },
+  {
+   "id": "mothwing-talk-3",
+   "personId": "mothwing",
    "question": "The young ones say the old ways were slow.",
    "choices": [
     {
@@ -1674,7 +2828,58 @@
      }
     }
    ],
-   "followUpPoolId": "mothwing-follow-up"
+   "followUpPoolId": "mothwing-follow-up",
+   "scenarios": [
+    "secret-identities",
+    "villains-intern"
+   ]
+  },
+  {
+   "id": "mothwing-talk-4",
+   "personId": "mothwing",
+   "question": "Should an old villain's clerk get a cape one day?",
+   "choices": [
+    {
+     "id": "middle",
+     "text": "“A trial month, in plain clothes.”",
+     "reward": {
+      "reputation": 4,
+      "percent": 65
+     },
+     "penalty": {
+      "reputation": -2,
+      "percent": 35
+     }
+    },
+    {
+     "id": "bold",
+     "text": "“Never. Not in my tower.”",
+     "reward": {
+      "reputation": 6,
+      "percent": 40
+     },
+     "penalty": {
+      "reputation": -4,
+      "percent": 60
+     }
+    },
+    {
+     "id": "careful",
+     "text": "“Ask what they'd want it for.”",
+     "reward": {
+      "reputation": 3,
+      "percent": 90
+     },
+     "penalty": {
+      "reputation": -1,
+      "percent": 10
+     }
+    }
+   ],
+   "followUpPoolId": "mothwing-follow-up",
+   "scenarios": [
+    "villains-intern"
+   ]
   },
   {
    "id": "mothwing-talk-4",
@@ -1718,7 +2923,11 @@
      }
     }
    ],
-   "followUpPoolId": "mothwing-follow-up"
+   "followUpPoolId": "mothwing-follow-up",
+   "scenarios": [
+    "gadget-monday",
+    "secret-identities"
+   ]
   },
   {
    "id": "mothwing-talk-5",
@@ -2473,6 +3682,62 @@
   {
    "id": "meridian-social-1",
    "personId": "meridian",
+   "question": "“I don't know where the van keys are. Admit it?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Yes, and ask who drove it last.",
+     "reply": "Honesty! Tuck will faint.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Blame the last technician.",
+     "reply": "They're at the circus. Unkind.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Say the keys are classified.",
+     "reply": "Classified keys. Very me.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "gadget-monday"
+   ]
+  },
+  {
+   "id": "meridian-social-1",
+   "personId": "meridian",
+   "question": "“I suspected Robin first. What if I'm wrong?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Say so, in front of everyone.",
+     "reply": "A humble pose. I'll invent one.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "A leader is never wrong.",
+     "reply": "That's on a poster. Hm.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Quietly move on.",
+     "reply": "Robin would notice.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "villains-intern"
+   ]
+  },
+  {
+   "id": "meridian-social-1",
+   "personId": "meridian",
    "question": "“Should a leader admit to not knowing something?”",
    "answers": [
     {
@@ -2493,6 +3758,9 @@
      "reply": "Ha. They are rarely off.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "secret-identities"
    ]
   },
   {
@@ -2548,6 +3816,34 @@
   {
    "id": "meridian-social-4",
    "personId": "meridian",
+   "question": "“I keep posing near the reporter. Do I give us away?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Not at all.",
+     "reply": "Good. Watch this.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Just slouch.",
+     "reply": "Meridian does not slouch.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "A little. Stand like you're tired.",
+     "reply": "Tired. I'll rehearse tired.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "meridian-social-4",
+   "personId": "meridian",
    "question": "“Do you think I talk about myself too much?”",
    "answers": [
     {
@@ -2568,6 +3864,38 @@
      "reply": "One question! I can manage one.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "gadget-monday",
+    "villains-intern"
+   ]
+  },
+  {
+   "id": "fizz-social-1",
+   "personId": "fizz",
+   "question": "“A decoy gadget to fool Dana. Will it work?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Probably.",
+     "reply": "Probably is not data.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "No need to check.",
+     "reply": "Then it'll catch fire on page one.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Test it on Stone first.",
+     "reply": "Stone asked for its badge. Pass.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "secret-identities"
    ]
   },
   {
@@ -2593,6 +3921,38 @@
      "reply": "Yes! You may touch the relay.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "gadget-monday",
+    "villains-intern"
+   ]
+  },
+  {
+   "id": "fizz-social-2",
+   "personId": "fizz",
+   "question": "“The signal lamp works if you thump it. Fixed?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Find out why the thump helps.",
+     "reply": "Loose wire! You have the gift.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Thump it daily.",
+     "reply": "A thumping rota. Hm.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Sure. Fixed.",
+     "reply": "Then it'll die at the parade.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "gadget-monday"
    ]
   },
   {
@@ -2618,6 +3978,38 @@
      "reply": "A true engineer has fewer eyebrows, then.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "secret-identities",
+    "villains-intern"
+   ]
+  },
+  {
+   "id": "fizz-social-3",
+   "personId": "fizz",
+   "question": "“Who fired the ray: a guess or a test?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Test it, then name no one till it shows.",
+     "reply": "Method! Exactly method.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Guess: the intern.",
+     "reply": "A guess wearing goggles.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Who cares, it's off.",
+     "reply": "It'll be on again.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "villains-intern"
    ]
   },
   {
@@ -2643,6 +4035,38 @@
      "reply": "Genius has set two curtains on fire.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "gadget-monday",
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "pip-social-1",
+   "personId": "pip",
+   "question": "“If the parade goes well, am I ready to be a hero?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Heroes don't polish vans.",
+     "reply": "Oh. I'll just... finish the hubcap.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Maybe next parade.",
+     "reply": "Next parade. I'll circle it.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "You've already done a hero's chores.",
+     "reply": "I have! I counted bricks!",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "gadget-monday"
    ]
   },
   {
@@ -2668,6 +4092,38 @@
      "reply": "Oh. I am going to remember that.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "secret-identities",
+    "villains-intern"
+   ]
+  },
+  {
+   "id": "pip-social-2",
+   "personId": "pip",
+   "question": "“If my secret gets out, is being a hero over?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Probably, yes.",
+     "reply": "I'm going to sit under the desk.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "It changes things. We'd still have your back.",
+     "reply": "My back. Okay. Okay.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "It won't get out.",
+     "reply": "You can't know that!",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "secret-identities"
    ]
   },
   {
@@ -2693,6 +4149,38 @@
      "reply": "Practical. Sensible. Fine.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "gadget-monday",
+    "villains-intern"
+   ]
+  },
+  {
+   "id": "pip-social-3",
+   "personId": "pip",
+   "question": "“Is it silly that I like the intern now?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Yes, very.",
+     "reply": "Oh. I'll hide the friendship bracelet.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Not at all. You saw how they work.",
+     "reply": "They restocked the socks. Hero stuff.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Wait for the vote.",
+     "reply": "The vote can't vote on lunch.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "villains-intern"
    ]
   },
   {
@@ -2718,6 +4206,38 @@
      "reply": "Everyone? What do you do?",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "gadget-monday",
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "nan-social-1",
+   "personId": "nan",
+   "question": "“Robin brought receipts from Gloom's. Why keep them?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "People keep receipts to be believed.",
+     "reply": "Yes. So do I.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Evidence of crimes.",
+     "reply": "Itemized crimes. Rare.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "To claim expenses.",
+     "reply": "Then they're optimistic.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "villains-intern"
    ]
   },
   {
@@ -2743,6 +4263,38 @@
      "reply": "Honest. Uninspired.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "gadget-monday",
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "nan-social-2",
+   "personId": "nan",
+   "question": "“The secret fund is two coins out. With Dana here?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Leave it until Saturday.",
+     "reply": "Reporters love two coins.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Add two coins.",
+     "reply": "That is how scandals start.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Chase it quietly, and write it down.",
+     "reply": "Quiet and written. Perfect.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "secret-identities"
    ]
   },
   {
@@ -2768,6 +4320,38 @@
      "reply": "Music. Say it again.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "gadget-monday",
+    "villains-intern"
+   ]
+  },
+  {
+   "id": "nan-social-3",
+   "personId": "nan",
+   "question": "“Who pays for the wall Meridian flexed through?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Meridian, out of pocket.",
+     "reply": "His pockets are decorative.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "The city.",
+     "reply": "The city has stopped answering.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Log how it happened, then decide.",
+     "reply": "A fair ledger. Thank you.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "gadget-monday"
    ]
   },
   {
@@ -2793,6 +4377,38 @@
      "reply": "A report! Bless you.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "secret-identities",
+    "villains-intern"
+   ]
+  },
+  {
+   "id": "gust-social-1",
+   "personId": "gust",
+   "question": "“The van's broken. Plan first or go first?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "One minute of plan, then go.",
+     "reply": "One. I counted. Fine.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Go. Fix it on the way.",
+     "reply": "That's how the lamp happened.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Plan it until Friday.",
+     "reply": "Friday is the parade!",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "gadget-monday"
    ]
   },
   {
@@ -2818,6 +4434,38 @@
      "reply": "I have already left.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "secret-identities",
+    "villains-intern"
+   ]
+  },
+  {
+   "id": "gust-social-2",
+   "personId": "gust",
+   "question": "“The reporter walks so slowly. What do I do?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Carry them.",
+     "reply": "That's... the headline.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Match their pace. It's cover.",
+     "reply": "Cover. Fine. Agony, but fine.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Look busy elsewhere.",
+     "reply": "Elsewhere is where I'm fast.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "secret-identities"
    ]
   },
   {
@@ -2843,6 +4491,38 @@
      "reply": "If. Slow people never ask.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "gadget-monday",
+    "villains-intern"
+   ]
+  },
+  {
+   "id": "gust-social-3",
+   "personId": "gust",
+   "question": "“Who decides about Robin, fast or right?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Meridian, on the spot.",
+     "reply": "He'll pose for an hour first.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Me, now.",
+     "reply": "You're quick. Too quick.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Everyone, at the hearing, with the times.",
+     "reply": "Fine. Read them fast.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "villains-intern"
    ]
   },
   {
@@ -2868,6 +4548,66 @@
      "reply": "Yes. That. Exactly that.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "gadget-monday",
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "marigold-social-1",
+   "personId": "marigold",
+   "question": "“A child's crying: the float's Meridian is bigger.”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Say it's only a float.",
+     "reply": "Tell Meridian that.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Give them confetti.",
+     "reply": "They'll cry in color.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Ask which hero they came to see.",
+     "reply": "It was Mothwing. Oh, lovely.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "gadget-monday"
+   ]
+  },
+  {
+   "id": "marigold-social-1",
+   "personId": "marigold",
+   "question": "“A hero is crying: their neighbor saw the cape.”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Say it'll blow over.",
+     "reply": "Capes don't blow over. Well, they do.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Tell them to move.",
+     "reply": "Move! Over one tea towel?",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Ask what the neighbor actually saw.",
+     "reply": "A tea towel, maybe! Oh, good.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "secret-identities"
    ]
   },
   {
@@ -2893,6 +4633,37 @@
      "reply": "That is it. Tea first.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "villains-intern"
+   ]
+  },
+  {
+   "id": "marigold-social-2",
+   "personId": "marigold",
+   "question": "“Should I put Robin's birthday in the diary now?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "In ink. They work here today.",
+     "reply": "Ink! Eight hundred and one.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Pencil, until the vote.",
+     "reply": "Pencil's so sad.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Wait and see.",
+     "reply": "Birthdays don't wait.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "villains-intern"
    ]
   },
   {
@@ -2918,6 +4689,10 @@
      "reply": "When is it? I shall bake anyway.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "gadget-monday",
+    "secret-identities"
    ]
   },
   {
@@ -2948,6 +4723,34 @@
   {
    "id": "stone-social-1",
    "personId": "stone",
+   "question": "“Is there a good reason to lie to a reporter?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "We can say “I can't discuss that”.",
+     "reply": "True and visible. I like it.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Lie freely.",
+     "reply": "No.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Small ones are fine.",
+     "reply": "Small ones wear badges too.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "stone-social-1",
+   "personId": "stone",
    "question": "“Is there ever a good reason to skip a rule?”",
    "answers": [
     {
@@ -2968,6 +4771,38 @@
      "reply": "Which small ones? Name them.",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "gadget-monday",
+    "villains-intern"
+   ]
+  },
+  {
+   "id": "stone-social-2",
+   "personId": "stone",
+   "question": "“Fizz props the lab door open for fumes. You?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Close it quietly.",
+     "reply": "Then Dr. Fizz turns green.",
+     "result": "okay"
+    },
+    {
+     "id": "b",
+     "text": "Leave it.",
+     "reply": "A door is a promise.",
+     "result": "poor"
+    },
+    {
+     "id": "c",
+     "text": "Ask why, then find a safe way.",
+     "reply": "A vent. I will request a vent.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "gadget-monday"
    ]
   },
   {
@@ -2993,6 +4828,38 @@
      "reply": "Both steps. Correct.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "secret-identities",
+    "villains-intern"
+   ]
+  },
+  {
+   "id": "stone-social-3",
+   "personId": "stone",
+   "question": "“The log says it was not Robin. Do we doubt it?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Check it once more, then trust it.",
+     "reply": "Once more. Then done.",
+     "result": "good"
+    },
+    {
+     "id": "b",
+     "text": "Trust your gut.",
+     "reply": "I do not have rules for guts.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Lose the log.",
+     "reply": "No.",
+     "result": "poor"
+    }
+   ],
+   "scenarios": [
+    "villains-intern"
    ]
   },
   {
@@ -3018,6 +4885,66 @@
      "reply": "I know. I wrote it.",
      "result": "poor"
     }
+   ],
+   "scenarios": [
+    "gadget-monday",
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "mothwing-social-1",
+   "personId": "mothwing",
+   "question": "“Meridian and Fizz aren't speaking before the parade.”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Order them to shake hands.",
+     "reply": "Fizz would electrify it.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Let the parade do it.",
+     "reply": "It might. It might not.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Give them one float to finish together.",
+     "reply": "A shared float. Old magic.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "gadget-monday"
+   ]
+  },
+  {
+   "id": "mothwing-social-1",
+   "personId": "mothwing",
+   "question": "“Gloom and I feuded for years. End it now?”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Villains can't change.",
+     "reply": "Robin's downstairs, dear.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Let him call first.",
+     "reply": "He's stubborn. So am I.",
+     "result": "okay"
+    },
+    {
+     "id": "c",
+     "text": "Ask what he's still sore about.",
+     "reply": "A lamp. It was always the lamp.",
+     "result": "good"
+    }
+   ],
+   "scenarios": [
+    "villains-intern"
    ]
   },
   {
@@ -3043,6 +4970,9 @@
      "reply": "Just so. That is how we did it.",
      "result": "good"
     }
+   ],
+   "scenarios": [
+    "secret-identities"
    ]
   },
   {
@@ -3073,6 +5003,34 @@
   {
    "id": "mothwing-social-3",
    "personId": "mothwing",
+   "question": "“A young one wants to tell Dana everything.”",
+   "answers": [
+    {
+     "id": "a",
+     "text": "Let them.",
+     "reply": "And eight others with them.",
+     "result": "poor"
+    },
+    {
+     "id": "b",
+     "text": "Ask them who else it would expose.",
+     "reply": "Yes. A secret is rarely only yours.",
+     "result": "good"
+    },
+    {
+     "id": "c",
+     "text": "Forbid it.",
+     "reply": "I was forbidden. I did it.",
+     "result": "okay"
+    }
+   ],
+   "scenarios": [
+    "secret-identities"
+   ]
+  },
+  {
+   "id": "mothwing-social-3",
+   "personId": "mothwing",
    "question": "“A new hero is rude to Stone about badges.”",
    "answers": [
     {
@@ -3093,6 +5051,10 @@
      "reply": "Stone can. Should he have to?",
      "result": "okay"
     }
+   ],
+   "scenarios": [
+    "gadget-monday",
+    "villains-intern"
    ]
   }
  ]

@@ -178,6 +178,24 @@ with how and when each opens; the points per day; the ending.
 - **One thing per person per day.** Someone offers a task, a talk or an invitation on a day, not two of
   them. Plan this in a small table of people and days.
 
+## Lines of this week
+
+Do not write filler. Every greeting, chat line and social or work question should make sense only in
+this world and this scenario. Replace a general line; do not add more text.
+
+- **Name what is at stake:** the week's object, its deadline, the rooms and the other people.
+  "Three cakes, one good oven" beats "Busy week!".
+- **Remember what the player did.** A line with `after` is said once that task is finished: "Ambrose
+  has the two mugs. Nobody is jealous yet." Give everyone at least one in each scenario.
+- **Claim only what happened.** A line about something the player did always has `after`. A line
+  about a day ("Demo day!") has `days`.
+- **Plain lines are for anyone.** NPCs say them to each other too, so they must work without the
+  player: no "you did".
+- **One week, one voice.** When scenarios tell different weeks, write each person's greetings, small
+  talk and at least one work talk and one social question for each, so nobody talks about another
+  week. Keep the kind of answer that is best the same, so the balance does not move.
+- A world built with the builder keeps these in `tools/worlds/<name>/lines.mjs`.
+
 ## Quizzes
 
 - **Every question is about this company and this week.** No general knowledge.

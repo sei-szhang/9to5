@@ -1,7 +1,7 @@
 import { SPOT_USE_M, type Spot } from "../workweek-scene";
 import type { knownFloorAccess } from "../access-map";
 import { type Vec2 } from "../../core";
-import { roomAt, type ConnectorZone, type FloorModel } from "../../world";
+import { inRoom, roomAt, type ConnectorZone, type FloorModel } from "../../world";
 import { standSpot } from "../stand-spot";
 import { nextLeg, type RouteLeg } from "../floor-map";
 import { SessionState, type Route, type Thing } from "./state";
@@ -32,6 +32,8 @@ export abstract class SessionTravel extends SessionState {
   protected abstract onStation(p: Vec2): boolean;
   /** Implemented in the map layer. */
   protected abstract pickupNear(p: Vec2, radius: number): Spot | undefined;
+  /** Implemented in the map layer. */
+  protected abstract pickupInReach(): Spot | undefined;
   /** Implemented in the input layer. */
   abstract get walking(): boolean;
   /** Implemented in the session layer. */
@@ -76,11 +78,9 @@ export abstract class SessionTravel extends SessionState {
 
   private inFrontOf(thing: Thing): Vec2 {
     const { nav, model } = this.sim;
-    const room = thing.roomId;
-    const inRoom = (p: Vec2): boolean =>
-      nav.canStand(p) && (room === undefined || roomAt(model, p)?.id === room);
+    const canUseFrom = (p: Vec2): boolean => nav.canStand(p) && inRoom(model, p, thing.roomId);
     return (
-      standSpot(this.sim.playerTransform().pos, thing, SPOT_USE_M, inRoom) ??
+      standSpot(this.sim.playerTransform().pos, thing, SPOT_USE_M, canUseFrom) ??
       nav.nearestStandable(thing.approach, SPOT_USE_M) ??
       thing.approach
     );
@@ -108,7 +108,8 @@ export abstract class SessionTravel extends SessionState {
     if (!this.station) return undefined;
     const { floorId, position } = this.station;
     const approach = this.options.scene?.spawn.position ?? position;
-    return { floorId, position, approach };
+    const roomId = roomAt(this.models.get(floorId), position)?.id;
+    return { floorId, position, approach, ...(roomId !== undefined ? { roomId } : {}) };
   }
 
   /** The usable thing whose map symbol stands at `p` of a floor. */
@@ -265,7 +266,7 @@ export abstract class SessionTravel extends SessionState {
   /** A click on a pickup uses it within reach and walks up to it otherwise (SCR-190). */
   protected clickPickup(pickup: Spot): boolean {
     this.route = undefined;
-    if (this.pickupNear(this.sim.playerTransform().pos, SPOT_USE_M) === pickup) {
+    if (this.pickupInReach() === pickup) {
       this.turnTo(pickup);
       this.options.onPickup?.(pickup.id);
       return true;

@@ -1,5 +1,5 @@
 import type { PersonLookInput } from "../core";
-import type { PersonalityLook, SocialAxis, WorkWeekRun } from "../workweek";
+import type { NpcRequirement, PersonalityLook, SocialAxis, WorkWeekRun } from "../workweek";
 
 /**
  * The Directory (R): the people of the world the player has met, where they sit, where they are now and
@@ -46,21 +46,45 @@ export interface DirectoryEntry {
   readonly met: boolean;
   /** Personality type; undefined until the player has seen them (SCR-670). */
   readonly type: PersonalityLook | undefined;
-  /** What there is to do with them now; always at least "Chat". */
+  /** What there is to do with them now, by kind; always at least "Chat". */
   readonly actions: readonly string[];
+  /** The actions whose Reputation requirement the player does not meet yet. */
+  readonly locked: ReadonlySet<string>;
 }
 
-function actionsFor(run: WorkWeekRun, id: string): string[] {
-  const v = run.view(id);
-  if (!v) return ["Chat"];
-  return [
-    ...v.turnInTasks.map((a) => `Hand in: ${a.offer.task.title}`),
-    ...v.talkTasks.map((a) => `Task talk: ${a.offer.task.title}`),
-    ...(v.offer ? [`Offers a task: ${v.offer.task.title}`] : []),
-    ...(v.meetingOffer ? [`Meeting invitation: ${v.meetingOffer.meeting.title}`] : []),
-    ...(v.prompt ? ["Work talk"] : []),
-    "Chat",
+/** "Task offer (Reputation ≥ 20)": the kind, and what it asks for. */
+function withRequirement(kind: string, r: NpcRequirement | undefined): string {
+  if (!r) return kind;
+  const bounds = [
+    ...(r.min === undefined ? [] : [`≥ ${String(r.min)}`]),
+    ...(r.max === undefined ? [] : [`≤ ${String(r.max)}`]),
   ];
+  return bounds.length === 0 ? kind : `${kind} (Reputation ${bounds.join(", ")})`;
+}
+
+/** The kinds of things to do with an NPC, never their names (SCR-2492). */
+function actionsFor(run: WorkWeekRun, id: string): Pick<DirectoryEntry, "actions" | "locked"> {
+  const v = run.view(id);
+  const actions: string[] = [];
+  const locked = new Set<string>();
+  if (!v) return { actions: ["Chat"], locked };
+  const needs = run.requirements(id);
+  const add = (what: NpcRequirement["what"], kind: string, open: boolean): void => {
+    const need = needs.find((r) => r.what === what);
+    if (!open && (need?.met ?? true)) return;
+    const text = withRequirement(kind, need);
+    actions.push(text);
+    if (!open) locked.add(text);
+  };
+  if (v.turnInTasks.length > 0 || v.talkTasks.length > 0 || run.startableFrom(id).length > 0)
+    actions.push("Active task");
+  add("task", "Task offer", v.offer !== undefined || v.favor !== undefined);
+  add("meeting", "Meeting invitation", v.meetingOffer !== undefined);
+  add("talk", "Work talk", v.prompt !== undefined);
+  if (!run.challenge && run.socialOpen && run.socialCount(id) < run.socialCap)
+    actions.push("Social interaction");
+  actions.push("Chat");
+  return { actions, locked };
 }
 
 /**
@@ -86,7 +110,7 @@ export function directory(
         look: p.look,
         met: run.hasMet(p.id),
         type: run.knownPersonality(p.id),
-        actions: actionsFor(run, p.id),
+        ...actionsFor(run, p.id),
       };
     })
     .sort((a, b) => a.name.localeCompare(b.name));

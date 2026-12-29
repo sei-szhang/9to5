@@ -19,7 +19,7 @@ import { Character } from "../Character";
 import { talkStakes } from "../prompt-parts";
 import { signed } from "../words";
 import { UnlockLine } from "../WorkWeekPanels";
-import { offerChoice, offerRewards, standingRewards } from "../WorkWeekUi";
+import { offerChoice, offerRewards } from "../WorkWeekUi";
 import { useRun } from "../ww-hooks";
 import { onReaction } from "../rewards/react";
 import { Dock, type DockOption, type DockProps } from "./Dock";
@@ -118,15 +118,21 @@ function offerOptions(t: Talk): DockOption[] {
   return "status" in choice ? [] : [{ label: choice.label, onPick: choice.onPick }];
 }
 
+/**
+ * Their favor to offer: not right after a task is finished here, as the same favor back beside its
+ * reward read as the reward to pick (SCR-2495).
+ */
+const favorOf = (t: Talk) => (t.finished.length > 0 ? undefined : t.view.favor);
+
 /** Their favor, while it raises something a goal is short of (SCR-2250). */
 function favorOptions(t: Talk): DockOption[] {
-  const { run, view } = t;
-  const offer = view.favor;
+  const { run } = t;
+  const offer = favorOf(t);
   if (!offer) return [];
   return [
     {
-      label: offer.task.title,
-      tag: standingRewards(run, offer).join(", "),
+      label: "Accept favor",
+      tag: offer.task.title,
       testId: "favor",
       onPick: () => {
         run.accept(offer.id);
@@ -275,6 +281,7 @@ function Details({ t }: { readonly t: Talk }): JSX.Element {
   const offer = view.offer;
   const choice =
     offer && !run.challenge ? offerChoice({ run, offer, onPlay: t.onStart }) : undefined;
+  const favor = favorOf(t);
   return (
     <>
       {offer && !run.challenge ? (
@@ -282,6 +289,12 @@ function Details({ t }: { readonly t: Talk }): JSX.Element {
           <strong>{offer.task.title}</strong>
           <span>{offerRewards(run, offer)}</span>
           {choice && "status" in choice ? <p class="ww-gatehint">{choice.status}</p> : null}
+        </div>
+      ) : null}
+      {favor && !offer ? (
+        <div class="dock__task" data-testid="favor-task">
+          <strong>{favor.task.title}</strong>
+          <span>{offerRewards(run, favor)}</span>
         </div>
       ) : null}
       {view.meetingOffer ? (

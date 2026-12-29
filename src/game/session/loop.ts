@@ -1,7 +1,7 @@
 import { atStation, onStation } from "../computer";
 import { encounterAccess, landingKey } from "../access-map";
 import { CellFlag, type Vec2 } from "../../core";
-import { roomLine, type ConnectorZone } from "../../world";
+import { inRoom, roomAt, roomLine, type ConnectorZone } from "../../world";
 import { drawMinimapBase, drawMinimapPlayer, minimapTransform, toMinimap } from "../../render";
 import { drawMarkers, drawOffFloorGoals, goalDirections } from "../discovery";
 import { SessionMap } from "./map";
@@ -79,7 +79,9 @@ export abstract class SessionLoop extends SessionMap {
   /** True when the player at `p` (current floor) can use the computer station. */
   protected atStation(p: Vec2): boolean {
     const s = this.station;
-    return s?.floorId === this.sim.model.floorId && atStation(s, p);
+    const model = this.sim.model;
+    if (s?.floorId !== model.floorId || !atStation(s, p)) return false;
+    return inRoom(model, p, roomAt(model, s.position)?.id);
   }
 
   /** True when a click at `p` (current floor) is on the station. */

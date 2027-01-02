@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { builtinBytes } from "../game";
-import { bankClips, voiceBytes } from "./voice-preview";
+import { bankClips, voiceSound } from "./voice-preview";
 
 describe("hearing a voice outside a run (SCR-1240)", () => {
   const own = bankClips("lib/audio-bank.json", { clips: [{ id: "mine", file: "a.mp3" }] }, (p) =>
@@ -8,8 +8,8 @@ describe("hearing a voice outside a run (SCR-1240)", () => {
   );
 
   it("plays the named voice, a character's or an NPC's", () => {
-    expect(voiceBytes({ person: { voice: "mine" }, own }, () => 0)).toEqual(new Uint8Array([1]));
-    expect(voiceBytes({ person: { personId: "a", voice: "game-hello-soft-f" } }, () => 0)).toEqual(
+    expect(voiceSound({ person: { voice: "mine" }, own }, () => 0)).toEqual(new Uint8Array([1]));
+    expect(voiceSound({ person: { personId: "a", voice: "game-hello-soft-f" } }, () => 0)).toEqual(
       builtinBytes("game-hello-soft-f"),
     );
   });
@@ -22,7 +22,7 @@ describe("hearing a voice outside a run (SCR-1240)", () => {
       buildingId: "b",
       greetings: { voices: [], people: [{ personId: "a", clipId: "mine" }] },
     } as const;
-    expect(voiceBytes({ person: { personId: "a" }, own, layout }, () => 0)).toEqual(
+    expect(voiceSound({ person: { personId: "a" }, own, layout }, () => 0)).toEqual(
       new Uint8Array([1]),
     );
   });

@@ -82,6 +82,7 @@ through their `index.ts`; `core`, `plan`, `world`, `sim`, `workweek` are DOM-fre
 | `npm run test:perf`                                      | Timing budgets                                                                             |
 | `npm run presets`                                        | Regenerate the preset buildings (CI checks they are current)                               |
 | `npm run build`                                          | `dist/9to5.html`, a single offline file                                                    |
+| `npm run build:web && npm run site-check`                | `dist/web/`, the hosted version: separate files, none over 25 MB                           |
 
 ## Process reminders
 

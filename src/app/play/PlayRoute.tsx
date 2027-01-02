@@ -48,7 +48,7 @@ import { loadPlayable } from "./building-catalog";
 import { usePlayedTime } from "./played-time";
 import { runProgress } from "./run-progress";
 import type { TabSpec } from "../../ui";
-import { SettingsForm } from "../settings/SettingsScreen";
+import { SettingsForm } from "../settings/SettingsForm";
 
 type LoadState =
   | { readonly t: "loading" }

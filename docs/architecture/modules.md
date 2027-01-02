@@ -41,6 +41,25 @@ Read the file for the feature you are changing; you rarely need the others.
 one per file. A new member goes in the file of its feature and new fields go in `state.ts`. A file
 that calls something defined further up the chain declares it `abstract`.
 
+The windows of the week (D-2573):
+
+| Looking for                                            | Go to                                                                |
+| ------------------------------------------------------ | -------------------------------------------------------------------- |
+| Which window is open, and what opens over what         | `game/layer/WorkWeekLayer.tsx`, `modal.ts`, `hotkeys.ts`             |
+| Notifications: when they come, and their words         | `game/layer/use-notifications.ts`, `reward-notices.ts`               |
+| NPC badges and quest marks sent to the 3D view         | `game/layer/badges.ts`                                               |
+| The day ending by itself or for low Reputation         | `game/layer/use-day-end.ts`                                          |
+| The computer's Inbox and Leave Work apps               | `game/layer/apps.tsx`, `game/tasks/InboxApp.tsx`                     |
+| A task offer: its card, its button, what it pays       | `game/tasks/OfferCard.tsx`, `offers.ts`                              |
+| The task list: table, rows, epics, filters             | `game/tasks/` (`TasksList.tsx` puts them together)                   |
+| A timed question: its window, clock and answer buttons | `game/questions/Frame.tsx`, `Asked.tsx`, `roll.tsx` (the slider)     |
+| One kind of question                                   | `game/questions/` `Talk`, `Social`, `Quiz` and `MeetingQuestion`     |
+| One tab of Settings                                    | `app/settings/<Tab>Section.tsx`; `SettingsForm.tsx` holds the draft  |
+| The game's styles                                      | `game/styles/`, one file per window, in the order of `game/game.css` |
+
+A component does not import its own stylesheet: `game/game.css` lists them all, because of two rules
+that are equally specific the later one wins.
+
 The interaction panel is `game/dock/` (`Dock.tsx` the frame, `NpcDock.tsx` people,
 `ThingDocks.tsx` pictures and finds, `Speech.tsx` the word-by-word line, `stage.ts` the windows
 above it); `game/ObjectPanel.tsx` puts an object's games in it. The chat window's pin and fade are
@@ -59,6 +78,7 @@ through their `index.ts`; `core`, `plan`, `world`, `sim`, `workweek` are DOM-fre
 | `npm ci`                                                 | Install (Node ≥ 22; Windows Git Bash: `scripts/build.sh`)                                  |
 | `npm run ci`                                             | Everything CI runs: lint, format, typecheck, boundaries, unit, content, build, size budget |
 | `npx vitest run --project unit src/<module> test/<area>` | One module's tests                                                                         |
+| `npm run unused`                                         | Files, exports and packages nothing uses (knip); `npx knip --fix` removes the `export`s    |
 | `npm run test:perf`                                      | Timing budgets                                                                             |
 | `npm run presets`                                        | Regenerate the preset buildings (CI checks they are current)                               |
 | `npm run build`                                          | `dist/9to5.html`, a single offline file                                                    |

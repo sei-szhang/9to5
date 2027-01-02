@@ -105,7 +105,7 @@ const homeOf = (c: PlacedNpc): SpaceRef => ({
  * A standable point inside a room, away from walls and furniture, drawn with `rng`; the room's
  * interior point when no such point turns up.
  */
-export function stopPoint(model: FloorModel, roomId: string, rng: Rng): Vec2 | undefined {
+function stopPoint(model: FloorModel, roomId: string, rng: Rng): Vec2 | undefined {
   const room = model.rooms.find((r) => r.id === roomId);
   if (!room) return undefined;
   const nav = new Navigator(model, WALK_CONFIG.stopClearance);

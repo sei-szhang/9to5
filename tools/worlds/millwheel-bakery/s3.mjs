@@ -1,5 +1,5 @@
 // Scenario 3, "Three Weddings" (medium): three couples, three cakes and one good oven.
-import { fetch, game, mail, quiz, talk } from "./tasks.mjs";
+import { fetch, game, mail, quiz, talk } from "../parts.mjs";
 
 const HETTIE = "Hettie Bramble";
 const MABEL = "Mabel Thistle";

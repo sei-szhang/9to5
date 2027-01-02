@@ -70,6 +70,7 @@ The built-in worlds use fictional people and synthetic buildings only.
 | `dev`, `build`, `serve`                       | Develop, build the single file, serve `dist/` locally                                   |
 | `lint`, `format`, `format:check`, `typecheck` | ESLint (strict type-checked), Prettier, `tsc --noEmit`                                  |
 | `boundaries`                                  | dependency-cruiser module rules (doc 02 §3)                                             |
+| `unused`                                      | Files, exports and packages nothing uses (knip)                                         |
 | `test`, `test:coverage`, `test:perf`          | Vitest; coverage thresholds per doc 10 §2                                               |
 | `spikes`                                      | Runs spikes SP-1 to SP-4 in Chrome against `dist/9to5.html` → `test-output/spikes.json` |
 | `size-budget`                                 | Fails if `dist/9to5.html` exceeds 100 MB                                                |
@@ -81,7 +82,7 @@ The built-in worlds use fictional people and synthetic buildings only.
 ## Continuous integration
 
 GitHub Actions (`.github/workflows/ci.yml`) runs on every pull request and every push to `main`:
-dependency audit, lint, format, typecheck, module boundaries, presets check, unit and golden tests with coverage,
+dependency audit, lint, format, typecheck, module boundaries, unused code, presets check, unit and golden tests with coverage,
 build and size budget, the same checks as `npm run ci`. They run as parallel jobs
 (lint and checks; the tests in shards, merged into one coverage report; build and smoke test),
 and the final **Lint, test, build** check is green only when all of them are. Each run's summary page shows

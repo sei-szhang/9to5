@@ -35,7 +35,7 @@ import type { DialogueBank, WorldFiles, WorldProblem } from "./types";
 import { buildOffice, windowConfig, type BuiltOffice } from "./office";
 
 /** Surface colors of one floor's rooms (docs/spec/04-world-format.md, "Building finishes"). */
-export interface Finishes {
+interface Finishes {
   readonly defaultFloor: string | undefined;
   readonly defaultWall: string | undefined;
   /** By `floorId/spaceId`. */
@@ -70,7 +70,7 @@ export interface World {
 }
 
 /** The parts of a scenario a run uses. */
-export interface PlayedScenario extends ScenarioRules {
+interface PlayedScenario extends ScenarioRules {
   readonly id: string;
   /** The character played, when the run comes from a package. */
   readonly characterId?: string;
@@ -99,7 +99,7 @@ function doorPaint(fin: WorldFiles["finishes"]): Pick<Finishes, "doors" | "defau
 }
 
 /** Room colors: the room preset's field, then the default preset's, then the renderer's. */
-export function resolveFinishes(files: WorldFiles): Finishes {
+function resolveFinishes(files: WorldFiles): Finishes {
   const presets = new Map((files.decorationBank?.presets ?? []).map((p) => [p.id, p]));
   const fin = files.finishes;
   const def = fin?.defaultPresetId !== undefined ? presets.get(fin.defaultPresetId) : undefined;
@@ -161,7 +161,7 @@ const isChallenge = (v: PlayedScenario | undefined): boolean => v?.challenge !==
  * cross-file rules and the office (footprints, approaches, reachability), and returns the playable
  * world or every problem found.
  */
-export function loadWorld(reader: FileReader, list: LoadList, options: LoadOptions): WorldLoad {
+function loadWorld(reader: FileReader, list: LoadList, options: LoadOptions): WorldLoad {
   const loaded = loadWorldFiles(reader, list);
   const check = loaded.blueprint === undefined ? undefined : validateBlueprint(loaded.blueprint);
   const planFile = loaded.files?.setup.files.blueprint ?? "blueprint";

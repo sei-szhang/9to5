@@ -17,7 +17,7 @@ import {
   chatSpan,
   drawStakes,
   hintedStakes,
-  STAKE_MAX,
+  SOCIAL_DELTA_MAX,
   rollSocial,
   socialOdds,
   WorkWeekRun,
@@ -101,7 +101,9 @@ describe("Social capital model (SCR-090)", () => {
       if (stakes.every((n) => n < 0)) allLose += 1;
     }
     expect([...seen].sort((a, b) => a - b)).toEqual(
-      Array.from({ length: 2 * STAKE_MAX + 1 }, (_, i) => i - STAKE_MAX).filter((n) => n !== 0),
+      Array.from({ length: 2 * SOCIAL_DELTA_MAX + 1 }, (_, i) => i - SOCIAL_DELTA_MAX).filter(
+        (n) => n !== 0,
+      ),
     );
     // Fully random: now and then every answer can only lose.
     expect(allLose).toBeGreaterThan(0);

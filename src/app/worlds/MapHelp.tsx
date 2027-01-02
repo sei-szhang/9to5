@@ -67,7 +67,7 @@ function Contents(props: {
  * The World Editor's help (docs/spec/world-map.md), laid out like the manual: searchable sections
  * on the left (SCR-1790). For the Help buttons of the World Inspector and the World Editor.
  */
-export function MapHelp(): JSX.Element {
+function MapHelp(): JSX.Element {
   const [at, setAt] = useState<string | undefined>();
   const current = SECTIONS.find((c) => c.id === at) ?? SECTIONS[0];
   return (
@@ -84,7 +84,7 @@ export function MapHelp(): JSX.Element {
 }
 
 /** Opens the help, from the World Inspector or the World Editor. */
-export function openWorldHelp(modals: ModalStore): void {
+function openWorldHelp(modals: ModalStore): void {
   void modals.open<boolean>({
     title: "World Editor help",
     dismissResult: false,

@@ -18,15 +18,13 @@ export function gameScore(quality: number, used: number): number {
 }
 
 /** Side of the Cable Connect grid, unless a level sets its own. */
-export const CABLE_SIZE = 5;
+const CABLE_SIZE = 5;
 /** Presses a Stapler Timing game allows, unless a level sets its own. */
-export const STAPLER_PRESSES = 6;
+const STAPLER_PRESSES = 6;
 /** Hits that win Stapler Timing, unless a level sets its own. */
-export const STAPLER_HITS = 3;
-/** Seconds a Stapler Timing game lasts, unless a level or task sets fewer. */
-export const STAPLER_SECONDS = GAME_SECONDS;
+const STAPLER_HITS = 3;
 /** Wrong words Spot the Typo scores: typos marked after that many count for nothing. */
-export const TYPO_MISSES = 3;
+const TYPO_MISSES = 3;
 /** Emails Inbox Sort's help files for the player. */
 export const INBOX_HELPED = 6;
 
@@ -183,10 +181,7 @@ export function solveCables(level: Levels["cable-connect"]): Cell[][] | undefine
 }
 
 /** Cables that are complete and share no cell with another pair's cable or ends. */
-export function goodCables(
-  level: Levels["cable-connect"],
-  paths: Answers["cable-connect"],
-): number {
+function goodCables(level: Levels["cable-connect"], paths: Answers["cable-connect"]): number {
   const { pairs } = level;
   return pairs.filter((pair, i) => {
     const path = paths[i] ?? [];
@@ -322,7 +317,7 @@ export function staplerTargets(level: Levels["stapler-timing"]): {
   return {
     hits: level.hits ?? STAPLER_HITS,
     presses: level.presses ?? STAPLER_PRESSES,
-    seconds: level.seconds ?? STAPLER_SECONDS,
+    seconds: level.seconds ?? GAME_SECONDS,
   };
 }
 
@@ -364,7 +359,7 @@ export function staplerPresses(
 }
 
 /** Press times that hit every time: what a perfect player would do. */
-export function solveStapler(level: Levels["stapler-timing"]): number[] {
+function solveStapler(level: Levels["stapler-timing"]): number[] {
   const { hits, seconds } = staplerTargets(level);
   const times: number[] = [];
   for (let t = 0.3; t < seconds && times.length < hits; t += 0.02) {
@@ -402,7 +397,7 @@ export function coffeeObstacles(level: Levels["coffee-run"], helped: boolean): O
 const SPILL_MOST = 0.95;
 
 /** The obstacle that spilled the cup, if any: the first one met in the cup's lane. */
-export function coffeeSpill(
+function coffeeSpill(
   level: Levels["coffee-run"],
   lanes: Answers["coffee-run"],
   helped: boolean,
@@ -413,10 +408,10 @@ export function coffeeSpill(
 }
 
 /** Seconds a player needs to move one lane over. */
-export const LANE_SECONDS = 0.25;
+const LANE_SECONDS = 0.25;
 
 /** A lane to be in as each obstacle arrives, moving no faster than a player can; else undefined. */
-export function solveCoffee(level: Levels["coffee-run"]): number[] | undefined {
+function solveCoffee(level: Levels["coffee-run"]): number[] | undefined {
   const obstacles = coffeeObstacles(level, false);
   const reach = Math.floor(level.seconds / obstacles.length / LANE_SECONDS);
   const dead = new Set<string>();

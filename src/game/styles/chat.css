@@ -1,0 +1,134 @@
+/* The chat window. */
+
+/* Chat window: Chat, Notifications and Updates tabs over a scrolling history, the input at the bottom; sits just
+   above the start menu's Menu button (WW1.1 round 2, items 4, 10-12). */
+.chatwin {
+  position: absolute;
+  left: var(--space-4);
+  bottom: 3.75rem;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(26rem, 45%);
+  height: 14rem;
+  border-radius: var(--radius-md);
+  background: rgb(20 24 30 / 0.8);
+  color: #fff;
+  font-size: var(--text-sm);
+}
+.chatwin__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgb(255 255 255 / 0.2);
+}
+.chatwin__tabs {
+  display: flex;
+}
+.chatwin__tab,
+.chatwin__pin,
+.chatwin__close {
+  padding: var(--space-1) var(--space-3);
+  border: none;
+  background: none;
+  color: rgb(255 255 255 / 0.7);
+  cursor: pointer;
+}
+.chatwin__pin {
+  display: grid;
+  flex: none;
+  place-items: center;
+  margin-left: auto;
+}
+.chatwin__pin.is-on {
+  color: #fff;
+}
+.chatwin__pin.is-on .chatwin__pin-head {
+  fill: currentColor;
+}
+/* An unpinned window goes away when nothing happens in it, and takes no clicks while gone. */
+.chatwin {
+  transition: opacity 0.6s;
+}
+.chatwin--faded {
+  opacity: 0;
+  pointer-events: none;
+}
+.chatwin__tab.is-on {
+  color: #fff;
+  font-weight: 700;
+  box-shadow: inset 0 -2px 0 var(--color-accent);
+}
+.chatwin__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-2) var(--space-3);
+}
+.chatwin__time {
+  color: rgb(255 255 255 / 0.55);
+}
+.chatwin__input input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  background: rgb(255 255 255 / 0.92);
+  color: #1b1f27;
+  font-size: var(--text-base, 1rem);
+}
+.chat__line {
+  margin: 0 0 var(--space-1);
+  overflow-wrap: anywhere;
+}
+.chat__line--you {
+  color: #ffe08a;
+}
+.chat__line--npc {
+  color: #bfe6ff;
+}
+.chat__line--system {
+  color: #ff9fb0;
+  font-style: italic;
+}
+.chat__line--notifications,
+.chatwin__tab--notifications,
+.chatwin__tab--notifications.is-on {
+  color: #8ecbff;
+}
+.chat__line--updates,
+.chatwin__tab--updates,
+.chatwin__tab--updates.is-on {
+  color: #a8f0ac;
+}
+.chat__action {
+  margin-left: 0.4em;
+  padding: 0 0.4em;
+  border: 1px solid currentcolor;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.computer__button.ww-choice.is-out {
+  color: var(--color-ink-muted);
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+.ww-noticed {
+  color: var(--color-ok);
+  font-size: 0.85em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.is-right .ww-noticed,
+.is-wrong .ww-noticed {
+  color: inherit;
+}
+.ww-choice__letter {
+  display: inline-block;
+  min-width: 1.4em;
+}

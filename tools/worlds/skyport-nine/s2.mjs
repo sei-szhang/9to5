@@ -22,7 +22,7 @@ import {
   social,
   t,
 } from "./shared.mjs";
-import { quiz } from "../two-names/tasks.mjs";
+import { quiz } from "../parts.mjs";
 
 const SV = ["skill", "vibe"];
 

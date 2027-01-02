@@ -34,10 +34,7 @@ export type SaveOutcome =
     };
 
 /** The dirty files' texts, or a message naming the first one that is not valid JSON. */
-export function syntaxChecked(
-  texts: Texts,
-  names: readonly string[],
-): Map<string, string> | string {
+function syntaxChecked(texts: Texts, names: readonly string[]): Map<string, string> | string {
   const out = new Map<string, string>();
   for (const n of names) {
     const text = texts.get(n);

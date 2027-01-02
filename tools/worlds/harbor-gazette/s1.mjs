@@ -1,5 +1,5 @@
 // Scenario 1, "Stop the Press" (hard): the lead story is rumor and the run is Friday.
-import { fetch, game, mail, quiz, talk } from "./tasks.mjs";
+import { fetch, game, mail, quiz, talk } from "../parts.mjs";
 import { addCouriers } from "./courier.mjs";
 
 const IDA = "Ida Kroll";

@@ -1,7 +1,7 @@
 import type { ComponentChildren, JSX } from "preact";
 
 /** One column of a {@link Table}. */
-export interface TableColumn<Row> {
+interface TableColumn<Row> {
   readonly key: string;
   readonly header: string;
   readonly cell: (row: Row) => ComponentChildren;

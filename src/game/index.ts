@@ -1,4 +1,5 @@
 /** Play mode (doc 08): session wiring and the Play screen. */
+import "./game.css";
 export { LoadingScreen } from "./play-screen/hud";
 export { CONTROLS } from "./play-screen/settings";
 export { PlayScreen } from "./PlayScreen";
@@ -11,7 +12,7 @@ export { sessionScene, type SessionScene } from "./workweek-scene";
 
 export type { EpBanking } from "./day-end";
 export { HELP_DIAGRAMS, Points } from "./HelpApp";
-export { HELP_PAGES, helpPages } from "./help-pages";
+export { helpPages } from "./help-pages";
 export { controlsKind, forDevice, type ControlsKind } from "./device-text";
 export { Character } from "./Character";
 export { PortraitStyle } from "./portrait-style";

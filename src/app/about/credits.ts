@@ -4,7 +4,7 @@ import { TRACKS } from "../menu/menu-player";
 import { bundledFolders, type WorldFolder } from "../worlds/bundled";
 
 /** One line of the credits: what, and who made it. */
-export interface Credit {
+interface Credit {
   readonly what: string;
   readonly who?: string;
   readonly href?: string;

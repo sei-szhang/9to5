@@ -1,5 +1,5 @@
 // Scenario 1, "The Dinosaur Room" (easy): eleven crates, no instructions and a vote on a name.
-import { fetch, game, mail, quiz, talk } from "./tasks.mjs";
+import { fetch, game, mail, quiz, talk } from "../parts.mjs";
 
 const AMSEL = "Dr. Amsel";
 const EIRA = "Eira";

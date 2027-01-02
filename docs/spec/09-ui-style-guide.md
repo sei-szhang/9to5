@@ -1,7 +1,7 @@
 # 09 — UI Style Guide
 
 Enough to rebuild an interface that looks like 9to5. Exact values are in `src/ui/theme.css`,
-`src/game/play.css`, `workweek.css`, `compact.css` and `src/app/app.css`. Screenshots are in
+`src/game/styles/`, `src/game/compact.css` and `src/app/app.css`. Screenshots are in
 [`ui/`](ui).
 
 ## 1. Character

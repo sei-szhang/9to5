@@ -64,7 +64,7 @@ export interface StationWords {
 }
 
 /** The character a computer carries overhead when its world sets none. */
-export const COMPUTER_MARK = "@";
+const COMPUTER_MARK = "@";
 
 /** The words of a world whose `.world` file says `config` about its starting point. */
 export function stationWords(config?: StartingPoint): StationWords {

@@ -1,4 +1,3 @@
-import "./minigames.css";
 import type { JSX } from "preact";
 import { createContext } from "preact";
 import { useContext, useEffect, useRef, useState } from "preact/hooks";
@@ -12,7 +11,7 @@ import { DifficultyContext, HelpUseless } from "./shared";
 import { GameWords, useBacking } from "./looks";
 
 /** A replay given up: the task stays as it was finished before, and no result is repeated. */
-export function GaveUp(): JSX.Element {
+function GaveUp(): JSX.Element {
   return (
     <p class="mg__result is-lose" data-testid="minigame-gave-up" role="status">
       Abandoned.

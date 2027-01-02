@@ -153,5 +153,3 @@ export type Limit = z.infer<typeof limit>;
 export type StartValues = z.infer<typeof startValues>;
 /** How PP carries over to the next day. */
 export type CarryOver = z.infer<typeof carryOver>;
-/** An authored difficulty rating. */
-export type Difficulty = (typeof DIFFICULTIES)[number];

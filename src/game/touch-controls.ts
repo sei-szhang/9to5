@@ -8,7 +8,7 @@ import { signal } from "@preact/signals";
 import type { Vec2 } from "../core";
 
 /** The joystick's feel. */
-export const STICK_CONFIG = {
+const STICK_CONFIG = {
   /** How far the knob travels from the base (CSS px, before the UI scale). */
   radiusPx: 48,
   /** Share of the radius within which an axis stays at zero. */

@@ -4,6 +4,9 @@ Tunables are in `src/world/config.ts`, `src/render/camera-math.ts` and `src/rend
 
 ## 1. Floor model
 
+Built floors are shared by everything on the page that loads the same floor (`world/cache.ts`): loading a
+world again builds only floors whose data changed. The dozen used last are kept.
+
 `world.buildFloorModel` turns one floor into game meters and derives: a **nav grid** (0.15 m cells;
 walkable, wall, obstacle, outside, door, connector; walls at least 0.12 m, outside flood-filled), a
 **room index**, **collision geometry** (walls as capsules, obstacle polygons, locked doors, bars

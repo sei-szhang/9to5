@@ -1,6 +1,6 @@
 // Scenario 1, "Going Gold" (hard): the last level loops forever.
 import { DOT, FACTORY, HEX, LUMEN, NOVA, PARITY, TAPE, VIC, courier, m } from "./shared.mjs";
-import { fetch, game, quiz, talk } from "./tasks.mjs";
+import { fetch, game, quiz, talk } from "../parts.mjs";
 
 const epic = (id, name, description, ending, tasks) => ({ id, name, description, ending, tasks });
 

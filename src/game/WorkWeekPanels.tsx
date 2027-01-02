@@ -18,7 +18,8 @@ import { useStage } from "./dock/stage";
 import { useGameSound } from "./sound/context";
 import { GameWords, useBacking } from "./minigames/looks";
 import { HintButton } from "./HintButton";
-import { PausedContext, attemptStatus, useModalKeys, useRun } from "./WorkWeekUi";
+import { PausedContext, useModalKeys, useRun } from "./ww-hooks";
+import { attemptStatus } from "./tasks/task-text";
 import { CloseButton, HoldButton } from "../ui";
 
 /** What a finished task did to the locks its reward names (SCR-331). */
@@ -35,8 +36,6 @@ export function UnlockLine(props: {
     </p>
   );
 }
-
-export { HintButton };
 
 /** A modal panel in the computer's style. */
 export function Panel(props: {

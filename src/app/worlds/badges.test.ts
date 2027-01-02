@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { WorldSummary } from "./analyze";
 import { bundledSummaries } from "./bundled";
 import { DEFAULT_FILTER, easiestStoryFirst, filterRows, rowBadge, worldBadge } from "./badges";
-import { emptyProgress, markPlayed, parseProgress, resetPp } from "./progress";
+import { emptyProgress, markPlayed, parseProgress, resetScores } from "./progress";
 import { pickRandomPlay } from "../play/random-play";
 
 const row = (
@@ -43,7 +43,7 @@ describe("New and Updated badges", () => {
   it("last played is stored with progress and survives resets", () => {
     const p = markPlayed(emptyProgress(), "2026-12-21T10:00:00.000Z");
     expect(parseProgress(JSON.stringify(p)).lastPlayed).toBe("2026-12-21T10:00:00.000Z");
-    expect(resetPp(p).lastPlayed).toBe("2026-12-21T10:00:00.000Z");
+    expect(resetScores(p).lastPlayed).toBe("2026-12-21T10:00:00.000Z");
     expect(
       parseProgress(JSON.stringify({ version: 1, ep: 0, best: {} })).lastPlayed,
     ).toBeUndefined();

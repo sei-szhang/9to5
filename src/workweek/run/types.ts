@@ -68,7 +68,7 @@ export interface MeetingState {
 }
 
 /** Where the player is in a joined meeting. */
-export interface MeetingFlow {
+interface MeetingFlow {
   /** Index into the chain: the tasks, then the reputation questions. */
   step: number;
   /** Lines of the step's talk the player has heard (SCR-2460). */

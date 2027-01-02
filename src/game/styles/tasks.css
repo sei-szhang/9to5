@@ -1,0 +1,158 @@
+/* The task table and the hint button. */
+
+/* Task table: light rules between rows, no cell borders, sticky header. */
+.ww-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.ww-table th,
+.ww-table td {
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+}
+.ww-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--color-surface);
+  border-bottom: 2px solid var(--color-line-strong);
+  white-space: nowrap;
+}
+.ww-epic__head th {
+  border-top: 2px solid var(--color-line-strong);
+  background: var(--color-surface-sunken);
+}
+.ww-epic__fold {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ww-epic__progress {
+  font-variant-numeric: tabular-nums;
+}
+.ww-epic .ww-table__row > th {
+  padding-left: var(--space-5, 24px);
+}
+.ww-epic__next {
+  opacity: 0.65;
+}
+.ww-offer__epic {
+  margin: 0;
+  font-size: var(--text-sm);
+  opacity: 0.8;
+}
+.ww-table__row {
+  border-bottom: 1px solid var(--color-line);
+}
+.ww-table__row:hover {
+  background: color-mix(in srgb, var(--color-ink) 5%, transparent);
+}
+.ww-table__sort {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ww-table__sort.is-on {
+  text-decoration: underline;
+}
+.ww-table__task {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+}
+.ww-table th.ww-table__num,
+.ww-table__num {
+  text-align: right;
+  white-space: nowrap;
+}
+.ww-table .ww-tasks__meta {
+  display: block;
+}
+.ww-tasks__search {
+  flex: 1;
+  min-width: 6em;
+}
+
+/* The hint button (SCR-1752): a round lightbulb; gray with a ring while it recharges. */
+.ww-bulb {
+  position: relative;
+  isolation: isolate;
+  width: 2.75rem;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  margin: 4px 0;
+  padding: 0;
+  font-size: 1.35rem;
+}
+:is(.ui-button, .computer__button).ww-bulb.is-cooling {
+  border: 0;
+  background: conic-gradient(#565f6b calc(var(--left) * 1turn), #c9ced6 0);
+  opacity: 1;
+}
+.ww-bulb.is-cooling::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: #e4e7eb;
+  z-index: -1;
+}
+.ww-bulb.is-cooling .ww-bulb__icon {
+  filter: grayscale(1);
+}
+.ww-future {
+  margin: 0;
+  flex: 1 1 12rem;
+  font-style: italic;
+}
+.ww-bulbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.ww-objectives__rule {
+  margin: var(--space-3) 0;
+  border: 0;
+  border-top: 2px solid var(--color-line);
+}
+.ww-gatehint {
+  font-size: 0.85em;
+  font-style: italic;
+  opacity: 0.8;
+}
+.ww-social__dots {
+  display: inline-flex;
+  gap: 4px;
+  vertical-align: middle;
+}
+.ww-social__dot {
+  width: 10px;
+  height: 10px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.5;
+}
+.ww-social__dot.is-on {
+  background: currentColor;
+  opacity: 1;
+}
+.ww-social__dot--chat {
+  color: var(--color-focus);
+}
+/* Gains with an NPC: a bar per social capital, from the middle (SCR-1560). */
+.ww-social__reply {
+  margin: 0 0 0.5rem;
+  font-style: italic;
+}

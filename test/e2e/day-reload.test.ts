@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { daySave } from "../../src/game/day-end";
-import { mailNeedsAction } from "../../src/game/WorkWeekUi";
+import { mailNeedsAction } from "../../src/game/tasks/InboxApp";
 import { demoWorld } from "../helpers/demo-world";
 import { Playtest } from "../helpers/playtest";
 

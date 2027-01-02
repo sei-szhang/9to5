@@ -170,7 +170,7 @@ function dedupe(points: readonly Vec2[]): Vec2[] {
 }
 
 /** Total length of a polyline. */
-export function pathLength(points: readonly Vec2[]): number {
+function pathLength(points: readonly Vec2[]): number {
   let sum = 0;
   for (let i = 1; i < points.length; i += 1) {
     const a = points[i - 1] ?? [0, 0];

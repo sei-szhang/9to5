@@ -1,0 +1,168 @@
+/* Mail and offer cards. */
+
+/* Work Week panels and HUD (SCR-033). Panels reuse the computer screen's frame. */
+/* Mail, beside the player's bars and in the task list's title bar (SCR-1190). */
+.mailicon {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-accent-soft);
+  color: var(--color-button-ink);
+}
+.mailicon__dot {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e5362b;
+}
+.ww-panel {
+  height: min(560px, 86%);
+}
+.ww-panel__body,
+.computer__app-body {
+  flex: 1;
+  overflow: auto;
+  padding: var(--space-4);
+}
+.computer__app {
+  position: relative;
+}
+.computer__app-icon--plain {
+  background: #1d6fa5;
+  font-size: 1.5rem;
+  color: #fff;
+}
+.computer__app-badge {
+  position: absolute;
+  top: 2px;
+  right: 14px;
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: #d32f2f;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: #fff;
+}
+.ww-inbox {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: var(--space-3);
+  height: 100%;
+}
+.ww-inbox__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: auto;
+}
+.ww-inbox__item {
+  position: relative;
+  display: grid;
+  width: 100%;
+  gap: 2px;
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ww-inbox__item.is-open {
+  background: color-mix(in srgb, var(--color-ink) 9%, transparent);
+}
+.ww-inbox__item.is-unread .ww-inbox__subject {
+  font-weight: 800;
+}
+.ww-inbox__item.is-unread .ww-inbox__subject::before {
+  content: "● ";
+  color: var(--color-warn);
+}
+.ww-inbox__item.is-old .ww-inbox__subject,
+.ww-inbox__item.is-old .ww-inbox__meta {
+  color: var(--color-ink-muted);
+  opacity: 0.75;
+}
+.ww-inbox__mark {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  width: 1.25rem;
+  border-radius: 50%;
+  background: #ffca28;
+  color: #1f2430;
+  font-weight: 800;
+  line-height: 1.25rem;
+  text-align: center;
+}
+/* Room for the mark beside a long subject. */
+.ww-inbox__subject {
+  padding-right: 1.5rem;
+}
+.ww-inbox__meta,
+.ww-tasks__meta {
+  display: block;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+.ww-inbox__body h3 {
+  margin: 0 0 var(--space-1);
+}
+/* A mail keeps the line breaks its author wrote (D-760). */
+.ww-inbox__text {
+  white-space: pre-line;
+}
+.ww-offer {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-3) 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+}
+.ww-offer__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.ww-offer__difficulty {
+  text-transform: capitalize;
+  color: var(--color-ink-muted);
+}
+.ww-offer__desc {
+  margin: 0;
+}
+.ww-offer__facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px var(--space-3);
+  margin: 0;
+}
+.ww-offer__facts dt {
+  font-weight: 700;
+}
+.ww-offer__facts dd {
+  margin: 0;
+}
+.computer__button.ww-offer__accept {
+  justify-self: start;
+}
+.ww-offer__status {
+  font-weight: 700;
+  color: var(--color-warn);
+}
+.ww-person__swatch {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #333;
+  border-radius: 4px;
+}

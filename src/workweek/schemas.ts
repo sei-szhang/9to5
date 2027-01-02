@@ -22,7 +22,7 @@ function onlyRequired(v: unknown): boolean {
  * asset path and a model key together) and `oneOf` of bare `required` lists (exactly one of `at`
  * and `atPct`). {@link checkFieldPairs} applies both rules by hand.
  */
-export function adaptSchema(node: unknown): unknown {
+function adaptSchema(node: unknown): unknown {
   if (Array.isArray(node)) return node.map(adaptSchema);
   if (!isObject(node)) return node;
   const out: Json = {};
@@ -38,7 +38,7 @@ export function adaptSchema(node: unknown): unknown {
 const compiled = new Map<string, z.ZodType>();
 
 /** The validator for `format` at `version` (e.g. "9to5-setup", 2), if its schema is bundled. */
-export function schemaFor(format: string, version: number): z.ZodType | undefined {
+function schemaFor(format: string, version: number): z.ZodType | undefined {
   const name = `${format.replace(/^9to5-/, "")}.v${String(version)}`;
   const cached = compiled.get(name);
   if (cached) return cached;

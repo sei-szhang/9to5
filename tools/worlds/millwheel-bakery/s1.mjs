@@ -1,5 +1,5 @@
 // Scenario 1, "Fair Week" (easy): a cake taller than the door.
-import { fetch, game, mail, quiz, talk } from "./tasks.mjs";
+import { fetch, game, mail, quiz, talk } from "../parts.mjs";
 
 const MABEL = "Mabel Thistle";
 const HETTIE = "Hettie Bramble";

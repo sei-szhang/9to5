@@ -25,7 +25,7 @@ export { InfoTip } from "./components/InfoTip";
 export { ZoomImage } from "./components/ZoomImage";
 export { StatusArea } from "./components/StatusArea";
 export { dismissPopover, holdPopover } from "./popover";
-export { off, watchOff, type OffProps } from "./why";
+export { off, watchOff } from "./why";
 export { ModalHost } from "./components/ModalHost";
 export { StatusStore } from "./status-store";
 export { ModalStore } from "./modal-store";
@@ -33,4 +33,4 @@ export { MapLegend, type MapSymbol } from "./components/MapLegend";
 export { MapZoom } from "./components/MapZoom";
 /** The game's logo (doc 09 §8), as an image address. */
 export { default as logoUrl } from "./brand/logo.svg";
-export { holdPageZoom, type ZoomWindow } from "./page-zoom";
+export { holdPageZoom } from "./page-zoom";

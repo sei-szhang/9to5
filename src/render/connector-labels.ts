@@ -8,7 +8,7 @@ import { CONNECTOR_LABEL_RADIUS_M, type ConnectorZone } from "../world";
  * Once the player knows whether the stairs or elevator lead anywhere open to them, the ring turns
  * green or red.
  */
-export const CONNECTOR_LABEL_COLORS = {
+const CONNECTOR_LABEL_COLORS = {
   open: "#43A047",
   shut: "#E53935",
 } as const;

@@ -9,7 +9,7 @@ import type { GameProps } from "./shared";
 import { CoffeeRun, InboxSort, MeetingMemory, StaplerTiming } from "./timed";
 
 /** The screen of each minigame. */
-export const VIEWS: { readonly [T in MinigameType]: FunctionComponent<GameProps<T>> } = {
+const VIEWS: { readonly [T in MinigameType]: FunctionComponent<GameProps<T>> } = {
   "inbox-sort": InboxSort,
   "cable-connect": CableConnect,
   "stapler-timing": StaplerTiming,

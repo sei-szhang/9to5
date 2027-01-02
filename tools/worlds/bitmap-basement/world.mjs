@@ -9,6 +9,7 @@ import { CHARACTERS, PEOPLE, THOUGHTS } from "./people.mjs";
 import { S1 } from "./s1.mjs";
 import { S2 } from "./s2.mjs";
 import { S3 } from "./s3.mjs";
+import { def, wall } from "../parts.mjs";
 
 const room = (id, label, type, rect, extra = {}) => ({ id, label, type, rect, ...extra });
 const corridor = (id, label, rect, preset, extra = {}) =>
@@ -197,21 +198,6 @@ const ANGLED = {
   ],
 };
 for (const r of basement.rooms) if (ANGLED[r.id]) r.poly = ANGLED[r.id];
-
-const def = (id, label, kind, sizeM, extra = {}) => {
-  const solid = extra.solid ?? true;
-  return {
-    id,
-    label,
-    kind,
-    sizeM,
-    solid,
-    ...(solid && kind !== "seat" && kind !== "decor"
-      ? { interactionOffsetM: [0, sizeM[1] / 2 + 0.55] }
-      : {}),
-    ...extra,
-  };
-};
 
 const furnishings = [
   def("terminal", "Terminal", "workstation", [1.4, 0.8], { model: models.terminal }),
@@ -424,16 +410,6 @@ const collectibles = {
 };
 
 // [id, image, room, wall side, meters along the wall, width, height, extra]
-const wall = (id, image, room_, side, offsetM, popup, widthM = 1.5, heightM = 1.15) => [
-  id,
-  image,
-  room_,
-  side,
-  offsetM,
-  widthM,
-  heightM,
-  popup ? { popup: { title: popup[0], text: popup[1] } } : {},
-];
 
 const pictures = [
   wall("p-logo", "logo", "north", "north", 2.2, undefined, 1.3, 1.3),

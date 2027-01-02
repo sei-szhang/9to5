@@ -1,7 +1,7 @@
 import { domainError, err, ok, type Result } from "../result";
 
 /** Upgrades a document from version `n` to `n + 1`. */
-export type MigrationStep = (doc: Record<string, unknown>) => Record<string, unknown>;
+type MigrationStep = (doc: Record<string, unknown>) => Record<string, unknown>;
 
 /** Ordered migrations for one document kind (FR-BLD-03). `steps[n]` migrates n → n + 1. */
 export interface MigrationChain {

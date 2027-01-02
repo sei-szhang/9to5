@@ -22,7 +22,7 @@ const PHONE_CORNER_HEIGHT = 190;
 const CORNER_SHARE = 0.62;
 
 /** On a phone, 100 % is this much of the desktop size (SCR-861). */
-export const PHONE_SCALE = 0.8;
+const PHONE_SCALE = 0.8;
 
 /**
  * The zoom factor of the Play screen's HUD and windows. "auto" shrinks them a little on very
@@ -63,7 +63,7 @@ export function resolveUiScales(ui: UiSettings, width: number, height: number): 
 }
 
 /** The scales as the style variables that compact.css reads. */
-export function uiScaleStyle(scales: UiScales): Record<string, number> {
+function uiScaleStyle(scales: UiScales): Record<string, number> {
   return {
     "--ui-scale": scales.master,
     "--ui-master": scales.master,

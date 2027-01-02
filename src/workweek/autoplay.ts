@@ -21,7 +21,7 @@ import {
 } from "./types";
 
 /** Game minutes before a meeting's start at which the player heads for its room. */
-export const MEETING_LEAD_MINUTES = 30;
+const MEETING_LEAD_MINUTES = 30;
 const DAY_END = minutesOf("17:00");
 
 /** One thing to do, and where. */
@@ -552,7 +552,7 @@ export function nextStep(run: WorkWeekRun, ctx: PlanContext): PlanStep {
 }
 
 /** Plays an accepted quiz, Sudoku or minigame perfectly. */
-export function solveAttempt(run: WorkWeekRun, attemptId: string): void {
+function solveAttempt(run: WorkWeekRun, attemptId: string): void {
   const a = run.attempts.get(attemptId);
   if (a) solve(run, a);
 }

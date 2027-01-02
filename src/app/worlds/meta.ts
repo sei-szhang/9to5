@@ -9,7 +9,7 @@ export function metaFileOf(id: string): string {
 }
 
 /** The `format` value of the package file. */
-export const META_FORMAT = PACKAGE_FORMAT;
+const META_FORMAT = PACKAGE_FORMAT;
 
 /** Where a new world keeps its blueprint, next to the `.world`. */
 export const BLUEPRINT_FILE = "bp/blueprint.json";

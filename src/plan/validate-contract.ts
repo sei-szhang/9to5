@@ -27,7 +27,7 @@ const problem = (
 });
 
 /** `fb` or `f<n>`: the part of an ID before the first dash. */
-export const idPrefix = (id: string): string => id.slice(0, id.indexOf("-"));
+const idPrefix = (id: string): string => id.slice(0, id.indexOf("-"));
 
 function checkPrefixes(plan: Blueprint, out: Out): void {
   const owners = new Map<string, string>();
@@ -114,7 +114,7 @@ const nearEdge = (poly: readonly P[], p: Vec2): boolean =>
   poly.some((a, i) => distanceToSegment(p, a, poly[(i + 1) % poly.length] ?? a) < OVERLAP_EDGE_M);
 
 /** Approximate shared area in m², sampled on a 0.2 m grid; shared edges count as zero. */
-export function overlapArea(a: readonly P[], b: readonly P[]): number {
+function overlapArea(a: readonly P[], b: readonly P[]): number {
   const [ax0, ay0, ax1, ay1] = bbox(a);
   const [bx0, by0, bx1, by1] = bbox(b);
   const x0 = Math.max(ax0, bx0);

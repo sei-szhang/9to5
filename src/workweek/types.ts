@@ -55,7 +55,7 @@ export type NpcOffer =
  * Where a walking NPC goes (SCR-110): a random room of `rooms` each time, or the next room of
  * `rooms` in order, round and round.
  */
-export type WalkWhere =
+type WalkWhere =
   | { readonly type: "random"; readonly rooms: readonly WalkRoom[] }
   | { readonly type: "route"; readonly rooms: readonly WalkRoom[] };
 
@@ -66,7 +66,7 @@ export type WalkRoom = string | { readonly floorId: string; readonly spaceId: st
  * When a walking NPC sets off (SCR-110): after a random wait of `everyMinutes` game minutes,
  * again and again through the day, or at fixed times of day.
  */
-export type WalkWhen =
+type WalkWhen =
   | {
       readonly type: "random";
       readonly everyMinutes: { readonly min: number; readonly max: number };
@@ -207,7 +207,7 @@ export interface ObjectTask {
 }
 
 /** What a furnishing is for (interaction kind). */
-export type FurnishingKind = "workstation" | "seat" | "pickup" | "decor" | "furniture";
+type FurnishingKind = "workstation" | "seat" | "pickup" | "decor" | "furniture";
 
 /** A reusable furnishing type from the furnishing bank. */
 export interface FurnishingDefinition {
@@ -225,7 +225,7 @@ export interface FurnishingDefinition {
 }
 
 /** `9to5-furnishing-bank`. */
-export interface FurnishingBank {
+interface FurnishingBank {
   readonly format: "9to5-furnishing-bank";
   readonly version: 1 | 2;
   readonly id: string;
@@ -250,7 +250,7 @@ export interface FurnishingPlacement {
 }
 
 /** `9to5-furnishing-layout`. */
-export interface FurnishingLayout {
+interface FurnishingLayout {
   readonly format: "9to5-furnishing-layout";
   readonly version: 1 | 2;
   readonly id: string;
@@ -267,7 +267,7 @@ export interface ImageDef {
 }
 
 /** `9to5-image-bank`: the pictures walls and floors can show. */
-export interface ImageBank {
+interface ImageBank {
   readonly format: "9to5-image-bank";
   readonly version: 1;
   readonly id: string;
@@ -282,7 +282,7 @@ export interface PictureEntry extends PictureSpec {
 }
 
 /** `9to5-picture-layout`: where pictures hang and lie. */
-export interface PictureLayout {
+interface PictureLayout {
   readonly format: "9to5-picture-layout";
   readonly version: 1;
   readonly id: string;
@@ -293,7 +293,7 @@ export interface PictureLayout {
 }
 
 /** `9to5-decoration-bank` v2: floor and wall color presets. */
-export interface DecorationBank {
+interface DecorationBank {
   readonly format: "9to5-decoration-bank";
   readonly version: 2;
   readonly id: string;
@@ -306,7 +306,7 @@ export interface DecorationBank {
 }
 
 /** `9to5-building-finishes`: default and per-room color presets. */
-export interface BuildingFinishes {
+interface BuildingFinishes {
   readonly format: "9to5-building-finishes";
   readonly version: 1;
   readonly id: string;
@@ -397,7 +397,7 @@ export interface Collectible {
 }
 
 /** A group of collectibles; finishing it can add a line to an ending. */
-export interface CollectibleSet {
+interface CollectibleSet {
   readonly id: string;
   readonly name: string;
   readonly items: readonly Collectible[];
@@ -477,7 +477,7 @@ export interface DialogueLine {
 }
 
 /** One possible Reputation result of a work-talk answer: a signed amount and its chance. */
-export interface ReputationOutcome {
+interface ReputationOutcome {
   /** Reputation points (positive for a reward, negative for a penalty). */
   readonly reputation: number;
   /** Chance in percent (0 to 100). The reward and penalty chances of a choice add up to 100. */
@@ -510,7 +510,7 @@ export interface DialoguePrompt {
 }
 
 /** An answer the player has to find out first. */
-export interface DialogueInsight {
+interface DialogueInsight {
   readonly id: string;
   readonly pictureId: string;
   readonly text: string;
@@ -532,7 +532,7 @@ export interface DialogueBank {
 }
 
 /** `9to5-question-bank`: every question NPCs ask, but trivia. */
-export interface QuestionBank {
+interface QuestionBank {
   readonly format: "9to5-question-bank";
   /** Work talks, which change Reputation. */
   readonly reputation: readonly DialoguePrompt[];
@@ -556,7 +556,7 @@ export interface TriviaQuestion {
 }
 
 /** `9to5-trivia-bank`. */
-export interface TriviaBank {
+interface TriviaBank {
   readonly format: "9to5-trivia-bank";
   readonly categories: readonly {
     readonly id: string;
@@ -586,7 +586,7 @@ export interface PuzzleBank {
 }
 
 /** How a trivia task picks its questions. */
-export type TriviaSelection =
+type TriviaSelection =
   | { readonly mode: "fixed"; readonly questionIds: readonly string[] }
   | {
       readonly mode: "draw";
@@ -597,7 +597,7 @@ export type TriviaSelection =
     };
 
 /** How a minigame task picks its puzzles. */
-export type PuzzleSelection =
+type PuzzleSelection =
   | { readonly mode: "fixed"; readonly puzzleIds: readonly string[] }
   | { readonly mode: "draw"; readonly count: number; readonly difficulty?: Difficulty };
 
@@ -668,14 +668,14 @@ export interface EpicDefinition {
 }
 
 /** `9to5-task-bank`. */
-export interface TaskBank {
+interface TaskBank {
   readonly format: "9to5-task-bank";
   readonly epics?: readonly EpicDefinition[];
   readonly tasks: readonly TaskDefinition[];
 }
 
 /** `9to5-schedule-bank`: email texts and meeting definitions. */
-export interface ScheduleBank {
+interface ScheduleBank {
   readonly format: "9to5-schedule-bank";
   /** The picture of a meeting here, shown while people talk in one (SCR-2460). */
   readonly meetingImageId?: string;
@@ -702,7 +702,7 @@ export interface ScheduleBank {
 }
 
 /** A task offer attached to a scheduled email. */
-export interface ScheduledOffer {
+interface ScheduledOffer {
   readonly id: string;
   readonly taskId: string;
   readonly deadline: DayTime;
@@ -732,7 +732,7 @@ export interface MeetingCandidate {
 }
 
 /** `9to5-player-schedule-setup`: the week of mail and meeting pools. */
-export interface PlayerSchedule {
+interface PlayerSchedule {
   readonly format: "9to5-player-schedule-setup";
   readonly days: readonly {
     readonly day: Weekday;
@@ -743,7 +743,7 @@ export interface PlayerSchedule {
 }
 
 /** `9to5-gameplay-rules`: clock and system constants. */
-export interface GameplayRules {
+interface GameplayRules {
   readonly format: "9to5-gameplay-rules";
   readonly clock: {
     readonly dayStart: string;

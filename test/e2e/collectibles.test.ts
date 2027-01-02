@@ -1,4 +1,4 @@
-import { discoveryNotice } from "../../src/game/WorkWeekLayer";
+import { discoveryNotice } from "../../src/game/layer/reward-notices";
 import { describe, expect, it } from "vitest";
 import { itemMarks, DISCOVERY_EP } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";

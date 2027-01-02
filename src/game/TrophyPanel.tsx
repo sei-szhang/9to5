@@ -2,7 +2,7 @@
 import type { JSX } from "preact";
 import { Button } from "../ui";
 import type { WorkWeekRun } from "../workweek";
-import { useModalKeys } from "./WorkWeekUi";
+import { useModalKeys } from "./ww-hooks";
 
 /** Asks whether to end the run here, and says when other paths still hold PP. */
 export function TrophyPanel(props: {

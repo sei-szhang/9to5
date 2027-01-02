@@ -40,7 +40,7 @@ const STATION_OFFSET_M = 1.4;
 /** How close (m) the player must stand to use the station with E. */
 export const STATION_USE_M = 1.8;
 /** How close (m) a click must land to the station to open it. */
-export const STATION_CLICK_M = 1.0;
+const STATION_CLICK_M = 1.0;
 
 /**
  * Picks a standable spot about 1.4 m from the start point (trying eight directions) and adds a

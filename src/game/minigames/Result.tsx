@@ -3,7 +3,7 @@ import { useEffect, useState } from "preact/hooks";
 import { signed } from "../words";
 
 /** Milliseconds a finished board stays up, taking no input, so that its last move is seen. */
-export const RESULT_DELAY_MS = 1200;
+const RESULT_DELAY_MS = 1200;
 
 /**
  * True once the result screen takes the board's place: a moment after a game that was being
@@ -29,7 +29,7 @@ export function useResultDue(active: boolean, onScreen: boolean): boolean {
 const percent = (share: number): string => `${String(Math.round(share * 100))}%`;
 
 /** What a finished play paid. */
-export interface Paid {
+interface Paid {
   readonly ep: number;
   readonly pp: number;
 }

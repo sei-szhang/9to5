@@ -1,0 +1,32 @@
+/*
+ * Every style of the game, in one place because the order matters: where two rules are equally
+ * specific, the later file wins. Components do not import their own styles, so that moving one never
+ * changes which rule that is (D-2573).
+ */
+@import "./perks.css";
+@import "./collect.css";
+@import "./tracker.css";
+@import "./rewards/rewards.css";
+@import "./minigames/minigames.css";
+@import "./tally.css";
+@import "./dock/dock.css";
+@import "./meeting.css";
+@import "./styles/inbox.css";
+@import "./styles/questions.css";
+@import "./styles/chat.css";
+@import "./styles/tasks.css";
+@import "./styles/calendar.css";
+@import "./styles/people.css";
+@import "./styles/things.css";
+@import "./styles/odds.css";
+@import "./styles/hud.css";
+@import "./styles/map.css";
+@import "./styles/windows.css";
+@import "./styles/scorecard.css";
+@import "./styles/menu.css";
+@import "./styles/character.css";
+@import "./styles/help.css";
+@import "./styles/objectives.css";
+@import "./styles/controls.css";
+@import "./compact.css";
+@import "./assist.css";

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "preact/hooks";
 
 /** How long an unpinned chat window stays without anything happening. */
-export const CHAT_IDLE_MS = 6000;
+const CHAT_IDLE_MS = 6000;
 
 /**
  * Whether an unpinned chat window has faded (SCR-1882): after a quiet while, until something new

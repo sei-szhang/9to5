@@ -1,5 +1,5 @@
 // A late errand (docs/world-designs/best-practices.md): too far to make before five without perks.
-import { fetch, mail } from "../two-names/tasks.mjs";
+import { fetch, mail } from "../parts.mjs";
 
 export const courier = (id, title, from, to, item, sender, body) =>
   fetch(id, title, from, to, item, {

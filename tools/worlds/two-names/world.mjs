@@ -8,6 +8,7 @@ import { CHARACTERS, PEOPLE, THOUGHTS } from "./people.mjs";
 import { S1 } from "./s1.mjs";
 import { S2 } from "./s2.mjs";
 import { S3 } from "./s3.mjs";
+import { def, wall } from "../parts.mjs";
 
 const G = "gallery";
 /** A room off the gallery: the west side of the building is Larkin's, the east side Odunsi's. */
@@ -111,21 +112,6 @@ const ANGLED = {
   ],
 };
 for (const r of floor.rooms) if (ANGLED[r.id]) r.poly = ANGLED[r.id];
-
-const def = (id, label, kind, sizeM, extra = {}) => {
-  const solid = extra.solid ?? true;
-  return {
-    id,
-    label,
-    kind,
-    sizeM,
-    solid,
-    ...(solid && kind !== "seat" && kind !== "decor"
-      ? { interactionOffsetM: [0, sizeM[1] / 2 + 0.55] }
-      : {}),
-    ...extra,
-  };
-};
 
 const furnishings = [
   def("drafting-table", "Drafting table", "workstation", [1.6, 0.95], {
@@ -334,16 +320,6 @@ const collectibles = {
 };
 
 // [id, image, room, wall side, meters along the wall, width, height, extra]
-const wall = (id, image, room, side, offsetM, popup, widthM = 1.5, heightM = 1.15) => [
-  id,
-  image,
-  room,
-  side,
-  offsetM,
-  widthM,
-  heightM,
-  popup ? { popup: { title: popup[0], text: popup[1] } } : {},
-];
 
 const pictures = [
   wall("g-logo", "logo", G, "north", 1.2, undefined, 1.3, 1.3),

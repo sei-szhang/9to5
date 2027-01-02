@@ -42,7 +42,7 @@ export function perksConfigOf(
 }
 
 /** Equips or unequips a perk: the others of its tier come off. */
-export function equip(
+function equip(
   progress: WorldProgress,
   perk: OfferedPerk,
   offered: readonly OfferedPerk[],

@@ -12,10 +12,10 @@ rendering** (Play screen and HUD); input and interaction rules touch **Simulatio
 - **Work Week** (SCR-033): `workweek-scene.ts` turns a loaded `World` into a `SessionScene`
   (render decor, the seeded start computer and its spawn, one `Spot` per NPC). With a scene
   the session uses that computer instead of placing a station, and E or a click within 1.8 m of a
-  NPC calls `onSpot`. `WorkWeekLayer.tsx` advances the run with the HUD clock, shows the
+  NPC calls `onSpot`. `layer/WorkWeekLayer.tsx` advances the run with the HUD clock, shows the
   top-left Inbox/Tasks status and the mail toast, and pushes NPC badges to the renderer;
-  `WorkWeekUi.tsx` (Inbox, offer cards, task list) and `WorkWeekPanels.tsx` (NPC, quiz,
-  Sudoku) pause the session while open. Panels swallow keys at the window in the capture phase,
+  `tasks/` (Inbox, offer cards, task list), `questions/` (timed questions) and `WorkWeekPanels.tsx`
+  (a task's own window) pause the session while open. Panels swallow keys at the window in the capture phase,
   so a panel that needs keys (Sudoku digits) listens there too, registered before the panel.
 - **Map symbols** (D-089): `discovery.ts` keeps explored rooms (`Discovery`, serializable via
   `toJSON`) and draws `MapMarker` symbols (start computer, NPCs) on the minimap and full map

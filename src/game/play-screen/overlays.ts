@@ -5,7 +5,7 @@ import { type SoundPlayer } from "../sound/player";
 import type { HelpTopic } from "../help-watch";
 import { type StartMenuEntry, useEntryHotkeys } from "../StartMenu";
 import { useMenuSounds } from "../sound/hooks";
-import { isMeetingModal } from "../WorkWeekLayer";
+import { isMeetingModal } from "../layer/modal";
 import { useNewMeetings } from "../new-meetings";
 import { startPopupReady } from "../start-popup";
 import { useEffect, useRef, useState } from "preact/hooks";

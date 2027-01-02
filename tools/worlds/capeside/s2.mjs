@@ -1,5 +1,5 @@
 // Scenario 2, "Secret Identities" (hard): a reporter is in the tower all week.
-import { fetch, game, mail, talk } from "../two-names/tasks.mjs";
+import { fetch, game, mail, talk } from "../parts.mjs";
 import { courier } from "./courier.mjs";
 
 const NAN = "Nan Ledger";

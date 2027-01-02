@@ -1,0 +1,148 @@
+/* Help pages, the intro and the manual's window. */
+
+/* The start-of-run popup and the Help! app (round 3b item 7). */
+.intro {
+  max-width: 34rem;
+  text-align: left;
+  /* Stretch, or each short section shrinks and is centered, which looks indented. */
+  justify-items: stretch;
+}
+.intro h2,
+.intro .play__pause-actions {
+  justify-content: center;
+  text-align: center;
+}
+/* The day, as a subtitle under the title (SCR-982). */
+.intro__day {
+  margin: -0.25rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--color-ink-muted);
+}
+.intro__section p {
+  margin: 0.15rem 0 0.6rem;
+}
+.intro__hint {
+  font-weight: 600;
+}
+.help {
+  display: grid;
+  gap: 0.5rem;
+  line-height: 1.4;
+}
+/* The manual gets a taller window than the desktop, so a page fits without scrolling. */
+.computer__screen:has(.help) {
+  height: min(600px, 92%);
+}
+.computer__app-body:has(.help) {
+  background: var(--color-surface);
+}
+.help h3 {
+  margin: 0;
+  color: var(--color-heading);
+}
+.help__lead {
+  margin: 0;
+  font-weight: 600;
+}
+.help__diagram img {
+  display: block;
+  max-width: 100%;
+  max-height: 110px;
+  margin: 0 auto;
+}
+/* The frame hugs the screenshot instead of spanning the window. */
+.ui-zoom.help__shot {
+  width: fit-content;
+  max-width: 100%;
+}
+.help__shot {
+  display: block;
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: none;
+}
+.help__shot img {
+  display: block;
+  max-width: 100%;
+  max-height: 140px;
+}
+/* A short screen (a phone held sideways): the picture stands beside the points. */
+@media (max-height: 500px) {
+  .help {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 0.2rem 0.5rem;
+    line-height: 1.25;
+  }
+  .help__nav .ui-button {
+    min-height: 1.75rem;
+    padding-block: 0;
+  }
+  .help h3 {
+    font-size: 1rem;
+  }
+  .help__lead,
+  .help__points {
+    font-size: 0.85rem;
+  }
+  .help > * {
+    grid-column: 1 / -1;
+  }
+  .help > .ui-zoom-row {
+    grid-column: 1;
+    align-self: center;
+  }
+  .help > .ui-zoom-row ~ .help__points {
+    grid-column: 2;
+  }
+}
+.help__points {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.help__points li::marker {
+  color: var(--color-heading);
+}
+/* A long numbered list takes two columns, so the page fits without scrolling. */
+ol.help__points {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  padding-left: 1.4rem;
+  column-gap: 2rem;
+}
+.help__nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+.help__nav > :first-child {
+  justify-self: start;
+}
+.help__nav > :last-child {
+  justify-self: end;
+}
+/* On an upright phone the diagrams would be too small to read; the points say the same. */
+@media (max-width: 40rem) and (orientation: portrait) {
+  .help > .ui-zoom-row:has(.help__diagram) {
+    display: none;
+  }
+}
+/* A phone on its side has little height: smaller diagrams and tighter rows. */
+@media (max-height: 30rem) {
+  .help {
+    gap: 0.25rem;
+    font-size: var(--text-sm);
+  }
+  .help__diagram img {
+    max-height: 56px;
+  }
+}
+.intro-scrim {
+  z-index: 30;
+}

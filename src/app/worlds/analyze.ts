@@ -39,10 +39,10 @@ export type Shelf = (typeof SHELVES)[number];
 export type WorldSource = "preset" | "user";
 
 /** Where one of your worlds is kept: a file in `content/user/`, or this browser. */
-export type WorldLocation = "disk" | "browser";
+type WorldLocation = "disk" | "browser";
 
 /** How big a world is: lines of its JSON files, and bytes of every file in it. */
-export interface WorldSize {
+interface WorldSize {
   readonly lines: number;
   readonly bytes: number;
 }
@@ -101,16 +101,16 @@ export const ELEMENTS: readonly {
 ];
 
 /** A preset's building (a compiled BuildingSpec) stands in for a floor plan spec. */
-export const BUILDING_FILE = "building.json";
+const BUILDING_FILE = "building.json";
 
 /** One file of an element: present in the folder or only named by the setup. */
-export interface ElementFile {
+interface ElementFile {
   readonly name: string;
   readonly present: boolean;
 }
 
 /** Whether a world has an element, and the files that make it up. */
-export interface ElementState {
+interface ElementState {
   readonly id: ElementId;
   readonly present: boolean;
   readonly files: readonly ElementFile[];
@@ -120,7 +120,7 @@ export interface ElementState {
 export type CountGroup = "manifest" | "library";
 
 /** How many of a group's possible files a world has, and the names of those it lacks. */
-export interface GroupCount {
+interface GroupCount {
   readonly have: number;
   readonly total: number;
   readonly missing: readonly string[];
@@ -169,12 +169,12 @@ const isObject = (v: unknown): v is Json =>
   typeof v === "object" && v !== null && !Array.isArray(v);
 
 /** The `format` of a parsed document, or "" when it has none. */
-export function formatOf(doc: unknown): string {
+function formatOf(doc: unknown): string {
   return isObject(doc) && typeof doc.format === "string" ? doc.format : "";
 }
 
 /** "full-world-test" becomes "Full World Test". */
-export function prettyName(id: string): string {
+function prettyName(id: string): string {
   const last = id.slice(id.lastIndexOf("/") + 1);
   return last
     .split(/[-_]+/)
@@ -316,7 +316,7 @@ function countGroup(
 }
 
 /** The `.world` file name of a folder's files: `<folder>.world`, else the only one at the top. */
-export function packageFileIn(id: string, files: ReadonlyMap<string, unknown>): string {
+function packageFileIn(id: string, files: ReadonlyMap<string, unknown>): string {
   const own = packageName(id);
   return files.has(own) ? own : ([...files.keys()].find(isPackageFile) ?? own);
 }
@@ -455,7 +455,7 @@ export function summarizeWorld(args: {
 }
 
 /** Where a file sits in the World Editor: the floor plan, Setup or the Library of banks. */
-export type FileGroup = "blueprint" | "setup" | "library";
+type FileGroup = "blueprint" | "setup" | "library";
 
 /** The file formats that are banks: the repository of things the setup draws on. */
 const BANK_FORMATS: ReadonlySet<string> = new Set([

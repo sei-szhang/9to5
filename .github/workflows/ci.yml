@@ -43,6 +43,8 @@ jobs:
         run: npm run typecheck
       - name: Module boundaries
         run: npm run boundaries
+      - name: Unused files, exports and packages
+        run: npm run unused
       - name: File names safe on case-insensitive disks (Windows, macOS)
         run: npm run paths
       - name: Presets up to date

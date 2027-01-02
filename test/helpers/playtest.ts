@@ -59,8 +59,8 @@ import {
   discoveryNotice,
   meetingDoneNotice,
   unlockNotice,
-  npcBadges,
-} from "../../src/game/WorkWeekLayer";
+} from "../../src/game/layer/reward-notices";
+import { npcBadges } from "../../src/game/layer/badges";
 import {
   goalIds,
   goalMarkers,

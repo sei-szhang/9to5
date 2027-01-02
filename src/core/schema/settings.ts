@@ -3,12 +3,12 @@ import { LLM_CONFIG } from "../config/app-config";
 import { domainError, err, ok, type Result } from "../result";
 
 /** Current `Settings` schema version (doc 03 §5). */
-export const SETTINGS_SCHEMA_VERSION = 2;
+const SETTINGS_SCHEMA_VERSION = 2;
 
 /** Graphics quality presets (doc 07 §6). */
-export const GRAPHICS_QUALITIES = ["low", "medium", "high"] as const;
+const GRAPHICS_QUALITIES = ["low", "medium", "high"] as const;
 /** Frame rate caps: frames a second, none, or 30 while the frame rate is unsteady. */
-export const FPS_CAPS = ["off", "60", "30", "auto"] as const;
+const FPS_CAPS = ["off", "60", "30", "auto"] as const;
 /** A frame rate limit setting. */
 export type FpsCap = (typeof FPS_CAPS)[number];
 /** The rendering styles the game can draw. */

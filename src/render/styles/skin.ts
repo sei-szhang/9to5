@@ -4,7 +4,7 @@
  */
 
 /** Looks of the label over a coworker. */
-export interface BadgeSkin {
+interface BadgeSkin {
   /** By what the badge offers (`NpcBadge.kind`). */
   readonly kind: Readonly<Record<"ambient" | "conversation" | "task" | "meeting", string>>;
   readonly ink: string;

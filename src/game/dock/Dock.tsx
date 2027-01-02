@@ -7,7 +7,6 @@ import { releaseSticks } from "../touch-controls";
 import { PausedContext, releaseFocus } from "../ww-hooks";
 import { Speech } from "./Speech";
 import { stageOpen, useDock } from "./stage";
-import "./dock.css";
 
 /** One choice of the panel's menu. */
 export interface DockOption {

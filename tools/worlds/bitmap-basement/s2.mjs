@@ -1,6 +1,6 @@
 // Scenario 2, "The Box Art War" (hard): art, music and code want the last four kilobytes.
 import { DOT, FACTORY, HEX, LUMEN, NOVA, PARITY, TAPE, VIC, courier, m } from "./shared.mjs";
-import { fetch, game, quiz, talk } from "./tasks.mjs";
+import { fetch, game, quiz, talk } from "../parts.mjs";
 
 const epic = (id, name, description, ending, tasks) => ({ id, name, description, ending, tasks });
 

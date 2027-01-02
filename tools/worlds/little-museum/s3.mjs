@@ -1,5 +1,5 @@
 // Scenario 3, "The Shuffled Labels" (medium): every label on the wrong case, and a doubtful vase.
-import { fetch, game, mail, quiz, talk } from "./tasks.mjs";
+import { fetch, game, mail, quiz, talk } from "../parts.mjs";
 
 const AMSEL = "Dr. Amsel";
 const EIRA = "Eira";

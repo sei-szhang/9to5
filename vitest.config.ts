@@ -1,7 +1,21 @@
 import { defineConfig } from "vitest/config";
 
-/** Modules held to the domain coverage target (doc 10 §3). */
-const DOMAIN_THRESHOLD = { lines: 85 };
+/**
+ * The least share of lines each module's tests must run (doc 10 §3), set just under what they ran
+ * when this was written. Raise one when its tests improve; never lower one to get a green run.
+ */
+const MIN_LINES = {
+  app: 45,
+  core: 97,
+  game: 25.5,
+  plan: 93,
+  platform: 49,
+  render: 49,
+  sim: 96,
+  ui: 22.5,
+  workweek: 94.5,
+  world: 97,
+};
 
 export default defineConfig({
   define: {
@@ -35,40 +49,18 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       reporter: ["text-summary", "text", "cobertura", "html"],
-      include: ["src/**/*.ts"],
-      exclude: [
-        "src/**/*.test.ts",
-        "src/**/index.ts",
-        "src/**/*.d.ts",
-        // Browser-bound code (IndexedDB, WebGL, workers, DOM). Verified in real Chrome by
-        // `npm run spikes` and the smoke checklist; see docs/history/decisions-log.md (D-009).
-        "src/app/main.tsx",
-        "src/app/composition-root.ts",
-        "src/app/download.ts",
-        "src/app/diagnostics/**",
-        "src/platform/capabilities.ts",
-        "src/platform/clock.ts",
-        "src/platform/idb.ts",
-        "src/platform/storage-idb.ts",
-        "src/platform/files.ts",
-        "src/platform/blueprint-folder.ts",
-        // WebGL and DOM wiring of Play mode; verified in Chrome by the play smoke check (D-037).
-        "src/render/renderer.ts",
-        "src/render/meshes.ts",
-        "src/render/props.ts",
-        "src/render/plaques.ts",
-        "src/render/character.ts",
-        "src/game/session.ts",
-      ],
+      include: ["src/**/*.{ts,tsx}"],
+      // Browser-only code (screens, WebGL, IndexedDB) counts too, though the browser smoke test is
+      // what runs most of it: an untested file shows as untested.
+      exclude: ["src/**/*.test.ts", "src/**/index.ts", "src/**/*.d.ts"],
       // Sharded CI runs (SHARDED=1) each see only part of the tests; the merge job enforces these.
       thresholds: process.env.SHARDED
         ? {}
         : {
-            lines: 70,
-            "src/core/**": DOMAIN_THRESHOLD,
-            "src/plan/**": DOMAIN_THRESHOLD,
-            "src/world/**": DOMAIN_THRESHOLD,
-            "src/sim/**": DOMAIN_THRESHOLD,
+            lines: 57,
+            ...Object.fromEntries(
+              Object.entries(MIN_LINES).map(([name, lines]) => [`src/${name}/**`, { lines }]),
+            ),
           },
     },
   },

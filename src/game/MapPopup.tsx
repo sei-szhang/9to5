@@ -10,7 +10,7 @@ const GAP_PX = 14;
 
 /**
  * The info popup of a point of interest on the full-floor map (SCR-230): beside the point on a
- * wide screen, docked at the far edge of the map on a narrow one (`play.css`). Esc closes it before
+ * wide screen, docked at the far edge of the map on a narrow one (`styles/map.css`). Esc closes it before
  * it closes the map.
  */
 export function MapPopup(props: {

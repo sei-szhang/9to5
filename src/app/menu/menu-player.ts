@@ -249,7 +249,7 @@ export const menuPlayer = new MenuPlayer(
 );
 
 /** The menu music as Settings has it. */
-export function menuSound(settings: Settings): MenuSound {
+function menuSound(settings: Settings): MenuSound {
   const { audio } = settings;
   return {
     volume: audio.music,

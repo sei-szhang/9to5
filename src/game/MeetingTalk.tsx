@@ -2,7 +2,6 @@ import type { ComponentChildren, JSX } from "preact";
 import { swatchBackground, type MeetingView, type WorkWeekRun } from "../workweek";
 import { Character } from "./Character";
 import { Dock } from "./dock/Dock";
-import "./meeting.css";
 
 /**
  * People talking before a meeting's task (SCR-2460): the speaker in the interaction panel, as in

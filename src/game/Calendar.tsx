@@ -24,7 +24,7 @@ const HOURS = [9, 10, 11, 12, 13, 14, 15, 16, 17];
 export type TeleportFn = (meetingId: string) => string | undefined;
 
 /** "45 min" or "1 h 30 min". */
-export function durationText(minutes: number): string {
+function durationText(minutes: number): string {
   const h = Math.floor(minutes / 60);
   const m = minutes % 60;
   if (h === 0) return `${String(m)} min`;
@@ -255,7 +255,7 @@ export function InviteCard(props: {
  * A calendar meeting's details (see {@link MeetingFacts}) and, while it is starting, the
  * one-time teleport to the room's door.
  */
-export function MeetingCard(props: {
+function MeetingCard(props: {
   readonly run: WorkWeekRun;
   readonly entry: CalendarEntry;
   readonly onTeleport?: TeleportFn | undefined;
@@ -405,7 +405,7 @@ export function CalendarPanel(props: {
   const { run } = props;
   useRun(run);
   // Like the task list, the calendar has no key trap of its own: C and Esc close it through the
-  // Work Week layer's hotkey (WorkWeekLayer `useTasksHotkey`). With a trap that swallows every key,
+  // Work Week layer's hotkey (`useTasksHotkey` in layer/hotkeys.ts). With a trap that swallows every key,
   // the first key press right after closing was lost on CI's Chrome (G did not open Settings).
   const today = Math.min(run.dayCount - 1, Math.floor(run.now / 1440));
   const nowMinute = run.now % 1440;

@@ -1,5 +1,5 @@
 // Scenario 2, "The Runaway Starter" (easy): an empty crock and floury prints.
-import { fetch, game, mail, quiz, talk } from "./tasks.mjs";
+import { fetch, game, mail, quiz, talk } from "../parts.mjs";
 
 const MABEL = "Mabel Thistle";
 const HETTIE = "Hettie Bramble";

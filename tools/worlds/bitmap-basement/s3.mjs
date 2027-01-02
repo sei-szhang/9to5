@@ -1,7 +1,7 @@
 // Scenario 3, "The Cursed Cartridge" (extreme): a bug that appears only after three others are
 // fixed, and the order of the fixes matters. The quiz questions here are extreme ones.
 import { DOT, FACTORY, HEX, LUMEN, NOVA, PARITY, TAPE, VIC, courier, m } from "./shared.mjs";
-import { fetch, game, quiz, talk } from "./tasks.mjs";
+import { fetch, game, quiz, talk } from "../parts.mjs";
 
 const epic = (id, name, description, ending, tasks) => ({ id, name, description, ending, tasks });
 const x = "extreme";

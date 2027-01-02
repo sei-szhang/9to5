@@ -1,5 +1,5 @@
 // What the three weeks share: the senders, the mail that brings a task, and the courier.
-import { fetch, mail } from "./tasks.mjs";
+import { fetch, mail } from "../parts.mjs";
 
 export const VIC = "Vic";
 export const NOVA = "Nova";

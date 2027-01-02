@@ -10,7 +10,7 @@ export function minutesOf(hhmm: string): number {
 }
 
 /** Index of a weekday, Monday = 0. */
-export function dayIndex(day: Weekday): number {
+function dayIndex(day: Weekday): number {
   return WEEKDAYS.indexOf(day);
 }
 

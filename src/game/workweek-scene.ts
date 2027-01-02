@@ -85,7 +85,7 @@ export interface SessionScene {
  * Picks the run's start computer with the run seed: from those in the scenario's start room when
  * it names one (SCR-050), else from every eligible one.
  */
-export function pickStart(world: World, seed: number): PlacedFurnishing | undefined {
+function pickStart(world: World, seed: number): PlacedFurnishing | undefined {
   const room = world.scenario?.player.startRoom;
   const starts = world.office.starts
     .filter((s) => !room || (s.floorId === room.floorId && s.spaceId === room.spaceId))
@@ -118,7 +118,7 @@ function withBuiltins(
 }
 
 /** The picture model of an object with a task: its own, else its game's built-in prop. */
-export function objectModel(
+function objectModel(
   world: World,
   assets: ReadonlyMap<string, ArrayBuffer>,
   placementId: string,
@@ -345,7 +345,7 @@ function spotLabel(world: World, f: PlacedFurnishing, searched: boolean): string
 }
 
 /** A map symbol on every item a fetch task can use, shown once its room is explored. */
-export function itemMarkers(world: World): MapMarker[] {
+function itemMarkers(world: World): MapMarker[] {
   return boundFurnishings(world).map((f) => ({
     id: f.id,
     floorId: f.floorId,
@@ -501,7 +501,7 @@ function goalRooms(world: World): Usable[] {
 }
 
 /** A map symbol on every room that hosts a meeting, shown from the start (SCR-140). */
-export function meetingRoomMarkers(world: World): MapMarker[] {
+function meetingRoomMarkers(world: World): MapMarker[] {
   const keys = new Set(
     world.files.playerSchedule.days.flatMap((d) => d.meetingCandidates.map((c) => c.roomKey)),
   );

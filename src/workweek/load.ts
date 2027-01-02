@@ -43,7 +43,7 @@ const SHARED_SLOTS = ["access", "playerSchedule", "sounds"] as const;
  * A shared element as one scenario plays it: each field its `scenarios` entry names takes the place
  * of the file's own. `scenarios` stays, so that unknown ids can be reported.
  */
-export function forOwnScenario<T>(doc: T, scenarioId: string | undefined): T {
+function forOwnScenario<T>(doc: T, scenarioId: string | undefined): T {
   const own = (doc as { scenarios?: Record<string, object> } | undefined)?.scenarios;
   const mine = scenarioId === undefined ? undefined : own?.[scenarioId];
   return mine ? { ...doc, ...mine } : doc;

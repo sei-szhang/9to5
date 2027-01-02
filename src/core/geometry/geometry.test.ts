@@ -16,7 +16,7 @@ import {
   segmentsIntersect,
   signedArea,
 } from "./index";
-import { add, cross, distance, dot, length, rotate, scale, sub, type Vec2 } from "./vec2";
+import { cross, distance, dot, rotate, sub, type Vec2 } from "./vec2";
 
 const SQUARE: Vec2[] = [
   [0, 0],
@@ -29,12 +29,9 @@ const point = fc.tuple(coord, coord);
 
 describe("vec2", () => {
   it("does basic arithmetic", () => {
-    expect(add([1, 2], [3, 4])).toEqual([4, 6]);
     expect(sub([1, 2], [3, 4])).toEqual([-2, -2]);
-    expect(scale([1, 2], 3)).toEqual([3, 6]);
     expect(dot([1, 2], [3, 4])).toBe(11);
     expect(cross([1, 0], [0, 1])).toBe(1);
-    expect(length([3, 4])).toBe(5);
     expect(distance([0, 0], [3, 4])).toBe(5);
     expect(rotate([1, 0], Math.PI / 2)[1]).toBeCloseTo(1, 9);
   });
@@ -42,7 +39,7 @@ describe("vec2", () => {
   it("rotation preserves length (property)", () => {
     fc.assert(
       fc.property(point, fc.double({ min: -10, max: 10, noNaN: true }), (p, angle) => {
-        expect(length(rotate(p, angle))).toBeCloseTo(length(p), 6);
+        expect(Math.hypot(...rotate(p, angle))).toBeCloseTo(Math.hypot(...p), 6);
       }),
     );
   });

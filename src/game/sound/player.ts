@@ -13,15 +13,15 @@ export interface Volumes {
 }
 
 /** Seconds a floor's music takes to fade into the next. */
-export const FADE_S = 1.5;
+const FADE_S = 1.5;
 /** The shortest time between two plays of one cue. */
 export const CUE_GAP_MS = 400;
 /** The shortest time between two greetings. */
-export const GREET_GAP_MS = 2500;
+const GREET_GAP_MS = 2500;
 /** The shortest time between two greetings of one NPC to the player (SCR-1211). */
-export const SELF_GREET_GAP_MS = 1500;
+const SELF_GREET_GAP_MS = 1500;
 /** The shortest time between two of the player's own. */
-export const SAY_GAP_MS = 600;
+const SAY_GAP_MS = 600;
 
 /** The shortest time between two plays of one interface sound. */
 export const UI_GAP_MS = 60;

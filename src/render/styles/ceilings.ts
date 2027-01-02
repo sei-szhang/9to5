@@ -36,7 +36,7 @@ export interface Ceiling {
 }
 
 /** A lamp or other piece hung at a spot. */
-export type Fitting = (paint: Paint, at: Vec2, y: number, tones: Tones) => void;
+type Fitting = (paint: Paint, at: Vec2, y: number, tones: Tones) => void;
 
 /** How one rendering style does a ceiling. */
 export interface CeilingStyle {

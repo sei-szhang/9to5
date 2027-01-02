@@ -11,7 +11,7 @@ const GAP_MS = 250;
 const HAND_OVER_MS = 60_000;
 
 /** The frames drawn under one style and quality. */
-export interface PerfTally {
+interface PerfTally {
   readonly frames: number;
   /** Time those frames took to come round. */
   readonly ms: number;
@@ -65,7 +65,7 @@ export function mergePerf(a: PerfRecord, b: PerfRecord): PerfRecord {
 }
 
 /** Under this many frames a second the game feels slow (SCR-2323). */
-export const SLOW_FPS = 24;
+const SLOW_FPS = 24;
 /** Time after a run starts before frames count: the office is still settling in. */
 const SETTLE_MS = 8_000;
 /** How long the frames must stay slow. */

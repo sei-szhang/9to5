@@ -19,7 +19,7 @@ import {
 } from "./schema";
 
 /** A connection must lie within this distance of each space it connects (wall plus slack). */
-export const CONNECTION_REACH_M = 0.5;
+const CONNECTION_REACH_M = 0.5;
 type Out = PlanProblem[];
 type P = readonly [number, number];
 
@@ -49,7 +49,7 @@ function edgeDistance(polygon: readonly P[], p: P): number {
 }
 
 /** True when `p` is inside the space or within `reach` of its outline. */
-export function touchesSpace(space: PlanSpace, p: P, reach = CONNECTION_REACH_M): boolean {
+function touchesSpace(space: PlanSpace, p: P, reach = CONNECTION_REACH_M): boolean {
   return polygonContains(space.polygon, p) || edgeDistance(space.polygon, p) <= reach;
 }
 

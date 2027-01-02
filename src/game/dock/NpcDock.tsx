@@ -19,7 +19,7 @@ import { Character } from "../Character";
 import { talkStakes } from "../prompt-parts";
 import { signed } from "../words";
 import { UnlockLine } from "../WorkWeekPanels";
-import { offerChoice, offerRewards } from "../WorkWeekUi";
+import { offerChoice, offerRewards } from "../tasks/offers";
 import { useRun } from "../ww-hooks";
 import { onReaction } from "../rewards/react";
 import { Dock, type DockOption, type DockProps } from "./Dock";

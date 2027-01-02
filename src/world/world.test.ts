@@ -7,11 +7,9 @@ import {
   chooseSpawn,
   FloorModelCache,
   Navigator,
-  nearestPoi,
   pathDistance,
   roomAt,
   roomSpawn,
-  roomsWhere,
   stairKind,
   triangulate,
 } from "./index";
@@ -47,10 +45,6 @@ describe("FloorModel nav grid (doc 07 §10)", () => {
     expect(roomAt(f1, px("f1", [150, 150]))?.label).toBe("101");
     expect(roomAt(f1, px("f1", [400, 250]))?.type).toBe("corridor");
     expect(roomAt(f2, px("f2", [450, 450]))?.label).toBe("206");
-    expect(roomsWhere(f2, (r) => r.type === "conference").map((r) => r.label)).toEqual([
-      "202",
-      "203",
-    ]);
   });
 
   it("places connector arrival points on standable cells at least 0.8 m from the badge", () => {
@@ -106,9 +100,8 @@ describe("FloorModel nav grid (doc 07 §10)", () => {
     expect(w.length).toBeLessThan(12);
   });
 
-  it("answers nearest POI and walking distance queries", () => {
+  it("answers walking distance queries", () => {
     const from = px("f2", [200, 300]);
-    expect(nearestPoi(f2, "water", from)?.kind).toBe("water");
     const d = pathDistance(f2, from, px("f2", [700, 300]));
     expect(d).toBeGreaterThan(15);
     expect(d).toBeLessThan(25);

@@ -37,7 +37,7 @@ export const NEUTRAL_COLOR = "#888888";
  * The capitals a type stands for, in the order of the bars: one, two or none (neutral). Undefined
  * for a type from before capitals, which has its own color.
  */
-export function capitalsOf(p: Personality | undefined): readonly SocialAxis[] | undefined {
+function capitalsOf(p: Personality | undefined): readonly SocialAxis[] | undefined {
   const named = p?.capital !== undefined ? [p.capital] : p?.capitals;
   return named && SOCIAL_AXES.filter((a) => named.includes(a));
 }

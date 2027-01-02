@@ -2,29 +2,7 @@
 // three answers (bold, middle, careful); a social question has a good, an okay and a poor answer,
 // each with the reply.
 
-const look = (
-  height,
-  size,
-  skinColor,
-  top,
-  clothingColor,
-  bottomColor,
-  hairColor,
-  gender,
-  voice,
-) => ({
-  height,
-  size,
-  skinColor,
-  top,
-  clothingColor,
-  bottom: "pants",
-  bottomColor,
-  hair: hairColor !== null,
-  ...(hairColor === null ? {} : { hairColor }),
-  gender,
-  ...(voice ? { voice: `game-hello-${voice}` } : {}),
-});
+import { look } from "../parts.mjs";
 
 export const PEOPLE = [
   {

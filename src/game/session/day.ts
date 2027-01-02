@@ -16,7 +16,7 @@ const NIGHT_TOTAL_MS = 2 * NIGHT_FADE_MS + NIGHT_DARK_MS;
 const CATCH_UP_STEP_S = 0.2;
 
 /** Screen darkness during the end-of-day transition, `t` ms after 17:00. */
-export function nightOpacity(t: number): number {
+function nightOpacity(t: number): number {
   if (t < NIGHT_FADE_MS) return t / NIGHT_FADE_MS;
   if (t < NIGHT_FADE_MS + NIGHT_DARK_MS) return 1;
   return Math.max(0, 1 - (t - NIGHT_FADE_MS - NIGHT_DARK_MS) / NIGHT_FADE_MS);

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef } from "preact/hooks";
 import { type HudState, type SessionOptions, type SessionSound } from "../session/types";
 import { EventLog } from "../events";
 import { type AssistScreen, type Assistance, useAssist } from "../use-assist";
-import { isMeetingModal } from "../WorkWeekLayer";
+import { isMeetingModal } from "../layer/modal";
 import { type Mood } from "../../core";
 import { GameSession } from "../session";
 import { type SoundPlayer } from "../sound/player";

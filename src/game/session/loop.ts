@@ -167,7 +167,7 @@ export abstract class SessionLoop extends SessionMap {
 }
 
 /** Names of the set cell flags (F3 overlay). */
-export function describeFlags(flags: number): string {
+function describeFlags(flags: number): string {
   const names = Object.entries(CellFlag)
     .filter(([, bit]) => (flags & bit) !== 0)
     .map(([name]) => name.toLowerCase());

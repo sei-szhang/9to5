@@ -5,13 +5,13 @@ import { worldSounds } from "./plan";
 import { SoundPlayer, type Volumes } from "./player";
 
 /** The cue of a finished task: a miss, a game won, or plain work done. */
-export function completionCue(a: TaskAttempt): SoundCue {
+function completionCue(a: TaskAttempt): SoundCue {
   if (a.outcome === "failed" || a.quality === 0) return "minigame-miss";
   return a.game || a.sudoku ? "minigame-win" : "task-done";
 }
 
 /** Plays the cues of what happens in a run: mail, meetings, tasks and points. */
-export function runSounds(run: WorkWeekRun, play: (cue: SoundCue) => void): () => void {
+function runSounds(run: WorkWeekRun, play: (cue: SoundCue) => void): () => void {
   let mail = run.inbox.length;
   const points = (): void => {
     play("points");

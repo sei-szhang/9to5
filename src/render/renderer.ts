@@ -34,8 +34,6 @@ import { compileInTurn } from "./compile";
 import { HANDHELD } from "./device";
 import { RendererView } from "./renderer/view";
 
-export type { ChatConeShape } from "./chat-cone";
-
 /** How far a door part reaches from its door's center (a leaf of a 2 m double door). */
 const DOOR_PART_REACH_M = 2;
 
@@ -55,7 +53,7 @@ export function createRenderer(canvas: HTMLCanvasElement, options: RenderOptions
 }
 
 /**  */
-export class ThreeRenderer extends RendererView implements RenderHandle {
+class ThreeRenderer extends RendererView implements RenderHandle {
   /** First person shows an NPC's labels only while the eye can see them (SCR-630). */
   protected updateSight(): void {
     const walls = this.walls;

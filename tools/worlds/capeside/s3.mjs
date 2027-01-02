@@ -1,5 +1,5 @@
 // Scenario 3, "The Villain's Intern" (hard): the new hire used to work for the other side.
-import { fetch, game, mail, talk } from "../two-names/tasks.mjs";
+import { fetch, game, mail, talk } from "../parts.mjs";
 import { courier } from "./courier.mjs";
 
 const NAN = "Nan Ledger";

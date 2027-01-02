@@ -48,7 +48,7 @@ export interface DayEndInfo {
 }
 
 /** What a passed last day adds for its ending (SCR-1510). */
-export interface FinishedWeek {
+interface FinishedWeek {
   /** The EP the Reputation and ending bonuses add on top of the week's. */
   readonly endingEp: number;
   /** The run's final PP, with both bonuses. */
@@ -90,7 +90,7 @@ export interface EpBanking {
 }
 
 /** Whether a day lost to the minimum Reputation still adds its EP to the bank (SCR-1450). */
-export const BELOW_MINIMUM_BANKS_EP = false as boolean;
+const BELOW_MINIMUM_BANKS_EP = false as boolean;
 
 /** The sentence about the EP bank in the day results. */
 export function bankingText(b: EpBanking, dayName: string): string {

@@ -14,7 +14,6 @@ import {
 import { formatStamp } from "../workweek";
 import type { OfficeContext } from "./llm-context";
 import { eventTab, type EventLog, type EventTab, type GameEvent } from "./events";
-import "./workweek.css";
 
 import { isCompactScreen } from "./ui-scale";
 import { useChatIdle } from "./chat-idle";

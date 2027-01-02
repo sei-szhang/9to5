@@ -21,7 +21,7 @@ export interface PictureSpec {
 }
 
 /** The size and height a picture gets when the layout gives none. */
-export const PICTURE_DEFAULTS = { widthM: 1.0, heightM: 0.7, bottomM: 1.0 } as const;
+const PICTURE_DEFAULTS = { widthM: 1.0, heightM: 0.7, bottomM: 1.0 } as const;
 
 /** How far in front of a wall the player stands to look at a picture. */
 const STAND_M = 0.7;

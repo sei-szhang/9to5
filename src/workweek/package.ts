@@ -27,7 +27,7 @@ export const CHARACTERS_FORMAT = "9to5-characters";
 /** The characters file version this build reads. */
 export const CHARACTERS_VERSION = 2;
 /** File extension of a world package. */
-export const PACKAGE_EXT = ".world";
+const PACKAGE_EXT = ".world";
 
 /** A path inside the world folder: lower-case segments, `/` between them, ending in `.json`. */
 const PATH = /^(?:[a-z0-9][a-z0-9_-]*\/)*[a-z0-9][a-z0-9._-]*\.json$/;
@@ -63,7 +63,7 @@ const library = z.strictObject({
 const color = z.string().regex(/^#[0-9a-fA-F]{6}$/, "must be a color such as #C46A39");
 
 /** Person attributes (SCR-052). Every field is optional; a missing one takes the default figure's. */
-export const personLookSchema = z.strictObject({
+const personLookSchema = z.strictObject({
   height: z.enum(HEIGHTS).optional(),
   size: z.enum(SIZES).optional(),
   skinColor: color.optional(),
@@ -157,7 +157,7 @@ const characterV1 = z.strictObject({
 });
 
 /** A full name as first and last: the last name is what follows the first space. */
-export function splitName(name: string): { firstName: string; lastName?: string } {
+function splitName(name: string): { firstName: string; lastName?: string } {
   const [firstName = "", ...rest] = name.trim().split(/\s+/);
   const lastName = rest.join(" ");
   return { firstName, ...(lastName ? { lastName } : {}) };
@@ -501,7 +501,7 @@ export const packageSchema = z.strictObject({
 });
 
 /** A parsed `.world` file, as stored (the scenarios are only named). */
-export type PackageFile = z.infer<typeof packageSchema>;
+type PackageFile = z.infer<typeof packageSchema>;
 /** A package with its scenarios file read: `scenarios` holds the scenarios themselves. */
 export interface WorldPackage extends Omit<PackageFile, "scenarios" | "characters"> {
   /** Path of the scenarios file, when the package names one. */
@@ -584,7 +584,7 @@ export interface ScenariosRead {
 }
 
 /** Parses and checks a scenarios document; the scenarios, or the problems. */
-export function readScenarios(file: string, doc: unknown): ScenariosRead {
+function readScenarios(file: string, doc: unknown): ScenariosRead {
   const version = (doc as { version?: unknown } | null)?.version;
   const parsed =
     version === 1
@@ -603,7 +603,7 @@ export function readScenarios(file: string, doc: unknown): ScenariosRead {
 }
 
 /** Parses and checks a characters document. */
-export function readCharacters(
+function readCharacters(
   file: string,
   doc: unknown,
 ): {
@@ -835,21 +835,6 @@ export function withPlayerName<T>(value: T, who: PlayerNames): T {
   return Object.fromEntries(
     Object.entries(value).map(([k, x]) => [k, withPlayerName(x, who)]),
   ) as T;
-}
-
-/** Every file a package names (blueprint, library, every scenario's Manifest elements), without repeats. */
-export function packageFiles(pkg: WorldPackage): string[] {
-  const out = new Set<string>([pkg.blueprint]);
-  if (pkg.scenariosFile !== undefined) out.add(pkg.scenariosFile);
-  if (pkg.charactersFile !== undefined) out.add(pkg.charactersFile);
-  if (pkg.library) {
-    const { puzzleBanks, ...banks } = pkg.library;
-    for (const p of Object.values(banks)) if (p !== undefined) out.add(p);
-    for (const p of puzzleBanks) out.add(p.file);
-  }
-  for (const v of pkg.scenarios)
-    for (const p of Object.values(v.config)) if (p !== undefined) out.add(p);
-  return [...out];
 }
 
 /** The file paths one scenario loads with, for {@link loadWorldFiles}. */

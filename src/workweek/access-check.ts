@@ -392,11 +392,7 @@ function timeline(
  * Chain check (SCR-241): every task with requirements that the scenario offers must have an offer
  * that comes late enough for them, even with no locks at all.
  */
-export function checkChainTiming(
-  files: WorldFiles,
-  plan: Blueprint,
-  startRoom?: RoomRef,
-): WorldProblem[] {
+function checkChainTiming(files: WorldFiles, plan: Blueprint, startRoom?: RoomRef): WorldProblem[] {
   const chained = new Map(
     offersOf(files)
       .filter((o) => o.task.requires)
@@ -539,11 +535,7 @@ export function explorableRooms(
  * out of reach whatever the player does: that may be meant, so the author decides. Places the
  * player could not reach without any locks are other checks' business.
  */
-export function checkSoftlocks(
-  files: WorldFiles,
-  plan: Blueprint,
-  startRoom?: RoomRef,
-): WorldProblem[] {
+function checkSoftlocks(files: WorldFiles, plan: Blueprint, startRoom?: RoomRef): WorldProblem[] {
   const config = files.access;
   const file = files.setup.files.access;
   if (!config || file === undefined) return [];
@@ -624,7 +616,7 @@ function acceptProblem(
 }
 
 /** Reference and shape checks of the Access element against the blueprint (SCR-201). */
-export function checkAccessConfig(files: WorldFiles, plan: Blueprint): WorldProblem[] {
+function checkAccessConfig(files: WorldFiles, plan: Blueprint): WorldProblem[] {
   const doors = new Map(plan.floors.flatMap((f) => f.connections.map((c) => [c.id, c.kind])));
   const floors = new Set(plan.floors.map((f) => f.id));
   const out = checkUnlockRewards(files, (id) => doors.has(id) || floors.has(id));

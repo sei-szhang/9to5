@@ -3,7 +3,8 @@ import { describe, expect, it } from "vitest";
 import { defaultSettings } from "../../src/core";
 import { CAMERA_CONFIG } from "../../src/render";
 import { chatIntro } from "../../src/game/ComputerScreen";
-import { rewardNotice, roomLabels } from "../../src/game/WorkWeekLayer";
+import { rewardNotice } from "../../src/game/layer/reward-notices";
+import { roomLabels } from "../../src/game/layer/run";
 import {
   arrangeTasks,
   NO_FILTERS,

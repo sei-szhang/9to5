@@ -4,7 +4,7 @@ import type { CountGroup, WorldSource, WorldSummary } from "./analyze";
 import { playedText } from "./progress";
 
 /** Labels of the world sources. */
-export const SOURCE_LABEL: Readonly<Record<WorldSource, string>> = {
+const SOURCE_LABEL: Readonly<Record<WorldSource, string>> = {
   preset: "Tutorial",
   user: "User",
 };

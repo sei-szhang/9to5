@@ -29,9 +29,9 @@ import { leadsTo, walkRooms } from "./walk-route";
 import { WALK_CONFIG } from "./walk-config";
 
 /** Half the side of the square a standing NPC blocks. */
-export const NPC_HALF_M = 0.25;
+const NPC_HALF_M = 0.25;
 /** How far from an NPC the player may stand to talk. */
-export const NPC_REACH_M = 1.4;
+const NPC_REACH_M = 1.4;
 
 /** A furnishing in game meters (after the world scale; footprints keep their native size). */
 export interface PlacedFurnishing extends Furnishing {

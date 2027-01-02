@@ -1,5 +1,5 @@
 // Scenario 1, "Two Kitchens" (medium): software, chairs, kitchens, and on Friday the new name.
-import { fetch, game, mail, quiz, talk } from "./tasks.mjs";
+import { fetch, game, mail, quiz, talk } from "../parts.mjs";
 
 const AMBROSE = "Ambrose Tull";
 const PASCAL = "Pascal Reyl";

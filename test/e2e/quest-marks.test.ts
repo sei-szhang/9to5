@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { npcBadges } from "../../src/game/WorkWeekLayer";
+import { npcBadges } from "../../src/game/layer/badges";
 import { itemMarks, loadPackage, roomMarkId, type World } from "../../src/workweek";
 import { Playtest } from "../helpers/playtest";
 import { testWorld } from "../helpers/test-world";

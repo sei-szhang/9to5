@@ -9,6 +9,7 @@ import { CHARACTERS, PEOPLE, THOUGHTS } from "./people.mjs";
 import { S1 } from "./s1.mjs";
 import { S2 } from "./s2.mjs";
 import { S3 } from "./s3.mjs";
+import { def, wall } from "../parts.mjs";
 
 const NAME = "The Millwheel Bakery";
 const at = (r, deg) => polar(r, deg);
@@ -155,21 +156,6 @@ function percent(roomId, [x, y]) {
     Math.round(((v - Math.min(...list)) / (Math.max(...list) - Math.min(...list))) * 100);
   return [share(x, xs), share(y, ys)];
 }
-
-const def = (id, label, kind, sizeM, extra = {}) => {
-  const solid = extra.solid ?? true;
-  return {
-    id,
-    label,
-    kind,
-    sizeM,
-    solid,
-    ...(solid && kind !== "seat" && kind !== "decor"
-      ? { interactionOffsetM: [0, sizeM[1] / 2 + 0.55] }
-      : {}),
-    ...extra,
-  };
-};
 
 const furnishings = [
   def("order-board", "Order board", "workstation", [1.3, 0.65], { model: models.orderBoard }),
@@ -352,16 +338,6 @@ const collectibles = {
 };
 
 // [id, image, room, wall side, meters along the wall, width, height, extra]
-const wall = (id, image, roomId, side, offsetM, popup, widthM = 1.5, heightM = 1.15, more = {}) => [
-  id,
-  image,
-  roomId,
-  side,
-  offsetM,
-  widthM,
-  heightM,
-  { ...(popup ? { popup: { title: popup[0], text: popup[1] } } : {}), ...more },
-];
 const countdown = (day, n) =>
   wall(`countdown-${day}`, `countdown-${String(n)}`, "hall", "south", 7.2, undefined, 1.4, 0.93, {
     days: [day],

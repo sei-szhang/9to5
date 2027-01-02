@@ -56,7 +56,7 @@ function arrowRim(): THREE.Mesh {
 }
 
 /** The arrow lets what is under it show through. */
-export const ARROW_OPACITY = 0.75;
+const ARROW_OPACITY = 0.75;
 
 /**
  * An unseen column around a person, so a tap between their legs or beside a slim figure is still

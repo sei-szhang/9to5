@@ -47,7 +47,7 @@ function garment(color: string, piece: string): string {
  * Attribute lines of a look in words: "Height: Tall", "Top: Blue long shirt". The face is left
  * out, as the character picture shows it.
  */
-export function lookLines(person: PersonLookInput | undefined): [string, string][] {
+function lookLines(person: PersonLookInput | undefined): [string, string][] {
   const l = resolveLook(person);
   return [
     ["Height", titleCase(l.height)],
@@ -198,7 +198,7 @@ function IdentityTab(props: {
  * Social capital gained from each NPC (SCR-791): one row each, every award of the run added
  * up, the most recently talked to first, with each row's total (SCR-1560). Nothing before the first.
  */
-export function SocialAwards(props: { readonly run: WorkWeekRun }): JSX.Element | null {
+function SocialAwards(props: { readonly run: WorkWeekRun }): JSX.Element | null {
   const { run } = props;
   const rows = awardTotals(run.socialAwards);
   if (rows.length === 0) return null;

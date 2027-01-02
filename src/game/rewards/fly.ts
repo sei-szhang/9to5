@@ -4,7 +4,6 @@
  */
 import { SOCIAL_AXIS_INFO } from "../../workweek";
 import type { Bar, Moves } from "./values";
-import "./rewards.css";
 
 const DOTS = 4;
 const FLY_MS = 650;

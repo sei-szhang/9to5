@@ -1,0 +1,109 @@
+/* The basic controls and in-game help. */
+
+/* The basic controls, over the office as a run starts and on Settings → Controls. */
+.controls-hint {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: safe center;
+  justify-content: safe center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  overflow: auto;
+  color: #fff;
+  background: rgb(10 16 28 / 82%);
+  cursor: pointer;
+}
+.controls-hint p {
+  margin: 0;
+  font-weight: 700;
+}
+.controls-hint .controls-card {
+  width: min(44rem, 100%);
+}
+.controls-card {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+.controls-card li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.15rem;
+}
+.controls-card svg {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+.controls-card__line {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.controls-card__mark {
+  fill: #ffb703;
+}
+/* Upright phones: two by two. */
+@media (max-width: 40rem) {
+  .controls-card {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+/* Phones on their side: smaller drawings, in one row. */
+@media (max-height: 30rem) {
+  .controls-card {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-template-columns: none;
+    font-size: var(--text-sm);
+  }
+  .controls-card svg {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+/* In-game help (SCR-2480): over every window of the game, under the whole-page dialogs. */
+.play__scrim.game-help {
+  z-index: 40;
+}
+.play .play__dialog.game-help__dialog {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: min(26rem, calc(100% - 2 * var(--space-3)));
+  min-width: 0;
+  max-height: calc(100% - 2 * var(--space-3));
+  overflow: auto;
+  text-align: center;
+}
+.game-help__dialog h2,
+.game-help__dialog p {
+  margin: 0;
+}
+.game-help__shot {
+  max-width: 100%;
+  max-height: 40vh;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+}
+.game-help__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+}
+.controls-hint__switch {
+  padding: var(--space-2) var(--space-3);
+}

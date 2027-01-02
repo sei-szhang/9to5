@@ -30,10 +30,10 @@ export interface BestScore {
 }
 
 /** Scenario id → 1-based day → EP. */
-export type BankedDays = Readonly<Record<string, Readonly<Record<string, number>>>>;
+type BankedDays = Readonly<Record<string, Readonly<Record<string, number>>>>;
 
 /** The perks of a world: what was paid for each one owned, and the ones equipped. */
-export interface PerkRecord {
+interface PerkRecord {
   readonly owned: Readonly<Record<string, number>>;
   readonly equipped: readonly string[];
 }
@@ -440,7 +440,7 @@ export function recordFound(p: WorldProgress, id: string): WorldProgress {
 }
 
 /** Forgets every collectible found. */
-export function resetFound(p: WorldProgress): WorldProgress {
+function resetFound(p: WorldProgress): WorldProgress {
   const { found: _dropped, ...rest } = p;
   return rest;
 }
@@ -455,11 +455,6 @@ export function resetScores(p: WorldProgress): WorldProgress {
 export function resetEp(p: WorldProgress): WorldProgress {
   const { banked: _dropped, ...rest } = p;
   return { ...rest, ep: 0 };
-}
-
-/** Every scenario's best PP back to zero (and its furthest day); the EP bank stays. */
-export function resetPp(p: WorldProgress): WorldProgress {
-  return { ...p, best: {} };
 }
 
 /** A run started at `at` (ISO time): the world's last played time (round-3c, SCR-150). */

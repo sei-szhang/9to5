@@ -18,18 +18,18 @@ things are and what to watch out for. Keep them up to date in the same PR as the
 
 Read the file for the feature you are changing; you rarely need the others.
 
-| Feature                               | Week rules (`workweek/run/`)              | Play session (`game/session/`)       | Play screen (`game/play-screen/`) |
-| ------------------------------------- | ----------------------------------------- | ------------------------------------ | --------------------------------- |
-| State, events, save and restore       | `state.ts`, `../run.ts`                   | `state.ts`, `types.ts`, `prepare.ts` | `types.ts`, `use-session.ts`      |
-| Mail, clock, days                     | `clock.ts`                                | `day.ts`, `loop.ts`                  | `recap.tsx`                       |
-| Tasks, quizzes, object games          | `tasks.ts`, `objects.ts`                  |                                      | `computer.tsx`                    |
-| Epics, unlocks, day report            | `epics.ts`                                |                                      | `recap.tsx`                       |
-| Meetings and calendar                 | `meetings.ts`                             |                                      |                                   |
-| Coworkers, talking, social capital    | `people.ts`, `social.ts`, `reputation.ts` | `walkers.ts`                         | `chat.tsx`                        |
-| Items, places, collectibles, pictures | `items.ts`, `exploration.ts`              | `map.ts`, `use.ts`                   |                                   |
-| Perks, help, Challenge misses         | `perks.ts`, `help.ts`                     |                                      |                                   |
-| Walking, input, camera                |                                           | `travel.ts`, `input.ts`, `view.ts`   | `overlays.ts` (keys, start menu)  |
-| HUD and settings                      |                                           | `loop.ts`                            | `hud.tsx`, `settings.tsx`         |
+| Feature                               | Week rules (`workweek/run/`)              | Play session (`game/session/`)       | Play screen (`game/play-screen/`)          |
+| ------------------------------------- | ----------------------------------------- | ------------------------------------ | ------------------------------------------ |
+| State, events, save and restore       | `state.ts`, `../run.ts`                   | `state.ts`, `types.ts`, `prepare.ts` | `types.ts`, `use-session.ts`, `loading.ts` |
+| Mail, clock, days                     | `clock.ts`                                | `day.ts`, `loop.ts`                  | `recap.tsx`                                |
+| Tasks, quizzes, object games          | `tasks.ts`, `objects.ts`                  |                                      | `computer.tsx`                             |
+| Epics, unlocks, day report            | `epics.ts`                                |                                      | `recap.tsx`                                |
+| Meetings and calendar                 | `meetings.ts`                             |                                      |                                            |
+| Coworkers, talking, social capital    | `people.ts`, `social.ts`, `reputation.ts` | `walkers.ts`                         | `chat.tsx`                                 |
+| Items, places, collectibles, pictures | `items.ts`, `exploration.ts`              | `map.ts`, `use.ts`                   |                                            |
+| Perks, help, Challenge misses         | `perks.ts`, `help.ts`                     |                                      |                                            |
+| Walking, input, camera                |                                           | `travel.ts`, `input.ts`, `view.ts`   | `overlays.ts` (keys, start menu)           |
+| HUD and settings                      |                                           | `loop.ts`                            | `hud.tsx`, `settings.tsx`                  |
 
 | Area                                                      | Files                                                                                                                                                                                                                       |
 | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

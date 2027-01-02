@@ -42,6 +42,15 @@ export class FakeCanvas extends EventTarget {
   }
 }
 
+/** A picture that loads only when a test calls `onload`. */
+export class FakeImage {
+  width = 64;
+  height = 64;
+  onload: (() => void) | null = null;
+  onerror: (() => void) | null = null;
+  src = "";
+}
+
 /** An event with the fields a handler reads. */
 export function event(type: string, fields: Record<string, unknown> = {}): Event {
   return Object.assign(new Event(type, { cancelable: true }), fields);
@@ -54,5 +63,6 @@ export function stubBrowser(): { window: EventTarget; document: { hidden: boolea
   vi.stubGlobal("window", window);
   vi.stubGlobal("document", document);
   vi.stubGlobal("Path2D", Object);
+  vi.stubGlobal("Image", FakeImage);
   return { window, document };
 }

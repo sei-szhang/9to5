@@ -1,8 +1,28 @@
 import type { JSX } from "preact";
-import { useMemo, useState } from "preact/hooks";
+import { useEffect, useMemo, useState } from "preact/hooks";
 import { downloadBytes, downloadText } from "../download";
-import { buildAiPack, type AiScope } from "./ai-pack";
+import { buildAiPack, EXAMPLE_WORLD, type AiScope } from "./ai-pack";
+import { loadFolder } from "./bundled";
 import { makeZip } from "./zip";
+
+/**
+ * Whether the pack's examples, a shipped world's files, are here: the hosted version downloads
+ * them first (SCR-2550).
+ */
+function useExamples(onError: (text: string) => void): boolean {
+  const [here, setHere] = useState(false);
+  useEffect(() => {
+    void loadFolder(EXAMPLE_WORLD).then(
+      () => {
+        setHere(true);
+      },
+      (error: unknown) => {
+        onError(error instanceof Error ? error.message : String(error));
+      },
+    );
+  }, []);
+  return here;
+}
 
 /**
  * Create from AI (SCR-054): two buttons for any AI that writes this JSON, or the whole world.
@@ -17,9 +37,10 @@ export function AiPane(props: {
   readonly what: string;
 }): JSX.Element {
   const [note, setNote] = useState("");
+  const examples = useExamples(setNote);
   const pack = useMemo(
     () => buildAiPack(props.scope, props.files),
-    [props.scope.kind === "file" ? props.scope.name : "all", props.files],
+    [props.scope.kind === "file" ? props.scope.name : "all", props.files, examples],
   );
   if (!pack) {
     return (
@@ -53,6 +74,7 @@ export function AiPane(props: {
         <button
           type="button"
           class="ui-button"
+          disabled={!examples}
           onClick={() => {
             downloadBytes(pack.zipName, makeZip([...pack.entries]), "application/zip");
             setNote(`Downloaded ${pack.zipName}.`);

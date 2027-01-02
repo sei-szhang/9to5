@@ -189,9 +189,12 @@ jobs:
       - name: Browser smoke test
         if: steps.changes.outputs.docs-only != 'true'
         run: npm run smoke
-      # The page published on GitHub Pages, whose songs are files beside it (SCR-1280).
+      # The hosted version: a small page with its worlds, models, pictures and sounds as files
+      # beside it (SCR-2550), none over 25 MB.
       - name: Build the web version
         run: npm run build:web
+      - name: Check the web version fits its host
+        run: npm run site-check
       - name: Test the web version
         if: steps.changes.outputs.docs-only != 'true'
         run: npm run smoke:web
@@ -216,10 +219,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p _site
-          cp dist/web/9to5.html _site/index.html
-          cp -r dist/web/audio _site/audio
-          cp dist/web/apple-touch-icon.png _site/
-          cp dist/9to5.html dist/9to5.html.sha256 _site/
+          cp -r dist/web/. _site/
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true'
         uses: actions/upload-pages-artifact@v5

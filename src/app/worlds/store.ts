@@ -5,7 +5,7 @@ import { deleteBrowserFolder, putBrowserFolder, storedFolder, type StoredFolder 
 import { BLUEPRINT_FILE, metaFileOf, newMeta } from "./meta";
 import { folderName, freeName } from "./names";
 import { newBlueprintText } from "./template";
-import { summarizeFolder, withSongs, type WorldFolder } from "./bundled";
+import { summarizeFolder, withSongs, type WorldFolder, loadFolder } from "./bundled";
 import { allFolders, folderById } from "./useWorlds";
 import {
   refreshUserFolder,
@@ -139,6 +139,7 @@ export async function copyWorld(
   change: (texts: Map<string, string>) => void = () => undefined,
   word = "copy",
 ): Promise<MadeWorld> {
+  await loadFolder(from.id);
   const found = folderById(from.id);
   if (!found) throw new Error(`There is no world called ${from.id}.`);
   const folder = await withSongs(found);

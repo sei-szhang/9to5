@@ -108,6 +108,21 @@ function RunHelp(p: {
   );
 }
 
+/** What leaving keeps (earlier days, banked as each ended) and what it loses (today). */
+function exitAmounts(run: PlayWorkWeek["run"]) {
+  const today = Math.floor((run?.now ?? 0) / 1440);
+  const total = (keep: (day: number) => boolean) => {
+    const own = run?.earnings.filter((e) => keep(e.day)) ?? [];
+    const sum = (key: "ep" | "pp"): number => own.reduce((s, e) => s + e[key], 0);
+    return { ep: run?.earnsEp === true ? sum("ep") : undefined, pp: sum("pp") };
+  };
+  return {
+    kept: total((day) => day < today),
+    lost: total((day) => day >= today),
+    unrecorded: run?.gainsOff === true,
+  };
+}
+
 /** The Menu's Exit, while it asks. */
 function ExitAsk(p: {
   readonly overlays: StartState;
@@ -117,8 +132,7 @@ function ExitAsk(p: {
   if (!p.overlays.exitOpen) return null;
   return (
     <ExitDialog
-      ep={p.run?.earnsEp === true ? p.run.ep : undefined}
-      pp={p.run?.pp ?? 0}
+      {...exitAmounts(p.run)}
       onExit={p.onExit}
       onStay={() => {
         p.overlays.setExitOpen(false);
@@ -276,6 +290,7 @@ export const CONTROLS: Readonly<Record<ControlsKind, Controls>> = {
     ["Drag", "Turn view"],
     ["Pinch", "Zoom"],
     ["Left thumb", "Move (first person)"],
+    ["Right thumb", "Look (first person)"],
     ["Menu button", "Map, Tasks, Calendar, and more"],
   ],
 };

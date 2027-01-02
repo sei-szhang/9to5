@@ -1,7 +1,6 @@
 import type { ComponentChildren, JSX } from "preact";
 import { useLayoutEffect, useRef } from "preact/hooks";
 import type { WorkWeekRun } from "../../workweek";
-import { CloseButton } from "../../ui";
 import { Character } from "../Character";
 import { overlayEsc, useCloseLock } from "../close-lock";
 import { useStage } from "../dock/stage";
@@ -14,7 +13,10 @@ export interface ViewProps {
   readonly onClose: () => void;
 }
 
-/** The window. `onClose` is offered only once the question is answered. */
+/**
+ * The window. `onClose` is offered only once the question is answered, and is what Esc does; the
+ * screen then has its own button, so there is no X.
+ */
 export function Frame(props: {
   readonly title: string;
   readonly theme: "person" | "task";
@@ -49,9 +51,6 @@ export function Frame(props: {
       >
         <div class="computer__bar">
           <span>{props.title}</span>
-          <span class="computer__bar-actions">
-            {props.onClose ? <CloseButton onClose={props.onClose} /> : null}
-          </span>
         </div>
         <div class="ww-panel__body">{props.children}</div>
       </div>

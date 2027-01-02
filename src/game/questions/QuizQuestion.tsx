@@ -66,8 +66,38 @@ function QuizSummary(props: {
         headings={QUIZ_HEADINGS}
       />
       <BelowMinimumLine run={run} action="Close this to see the day results." />
-      <Continue label="Done" onClick={props.onClose} />
+      <p class="mg__done ww-bottom">
+        <button
+          type="button"
+          class="computer__button ww-offer__accept"
+          data-testid="question-continue"
+          onClick={props.onClose}
+        >
+          Done
+        </button>
+      </p>
     </Frame>
+  );
+}
+
+/** Under the answers: how it went and the way on; a quiz that ran out first can only be left. */
+function Answered(props: {
+  readonly question: TriviaQuestion;
+  readonly given: string | undefined;
+  readonly active: boolean;
+  readonly onNext: () => void;
+  readonly onClose: () => void;
+}): JSX.Element | null {
+  const { question: q, given, active } = props;
+  if (given === undefined) return active ? null : <Continue label="Done" onClick={props.onClose} />;
+  return (
+    <>
+      <p class="ww-line">
+        {given === q.correctChoiceId ? "Correct. " : "Not quite. "}
+        {q.explanation}
+      </p>
+      <Continue label={active ? "Next question" : "Continue"} onClick={props.onNext} />
+    </>
   );
 }
 
@@ -116,21 +146,16 @@ export function TriviaQuestionView({ run, id, onClose }: ViewProps): JSX.Element
           choices={quizChoices(q, given, out)}
           lateText={run.challenge ? "Time ran out." : undefined}
         >
-          {given === undefined ? null : (
-            <>
-              <p class="ww-line">
-                {given === q.correctChoiceId ? "Correct. " : "Not quite. "}
-                {q.explanation}
-              </p>
-              <Continue
-                label={active ? "Next question" : "Continue"}
-                onClick={() => {
-                  if (active) setCurrent(open());
-                  else setSummary(true);
-                }}
-              />
-            </>
-          )}
+          <Answered
+            question={q}
+            given={given}
+            active={active}
+            onNext={() => {
+              if (active) setCurrent(open());
+              else setSummary(true);
+            }}
+            onClose={onClose}
+          />
         </Asked>
       </div>
     </Frame>

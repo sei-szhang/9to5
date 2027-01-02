@@ -14,6 +14,7 @@ export abstract class SessionLoop extends SessionMap {
     this.followRoute();
     const night = this.updateNight(now);
     const blocked = this.isBlocked(night);
+    let ran = 0;
     if (blocked) {
       this.loop.resume();
     } else {
@@ -22,7 +23,8 @@ export abstract class SessionLoop extends SessionMap {
       const { steps, alpha } = this.loop.frame(now, this.speed);
       this.alpha = alpha;
       if (steps > 0) this.tickMs = (performance.now() - t0) / steps;
-      this.stepWalkers(steps / this.sim.config.tickHz);
+      ran = steps / this.sim.config.tickHz;
+      this.stepWalkers(ran);
       this.checkGreetings();
       this.checkPeerGreetings();
       this.checkSightings();
@@ -31,7 +33,7 @@ export abstract class SessionLoop extends SessionMap {
     this.syncFloor();
     this.syncDoors();
     if (this.options.access) encounterAccess(this.discovery, this.options.access, this.sim);
-    this.countWalk();
+    this.countWalk(ran);
     for (const n of this.sim.notices.splice(0)) this.options.onNotice(n);
     const snaps = this.sim.snapshots();
     const near = this.sim.transition.phase === "idle" ? this.sim.nearbyConnector() : undefined;

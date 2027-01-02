@@ -12,6 +12,9 @@ import {
   typeLabel,
 } from "../../workweek";
 import { askQuestion } from "../ask";
+import { Mark } from "../StartMenu";
+import { MapSymbolIcon } from "../../ui";
+import { waitsInTasks } from "../tracker-model";
 import { objective, attemptStatus } from "./task-text";
 
 /** The way into an active quiz or game from its row. */
@@ -23,16 +26,41 @@ function OpenTask({
   // A quiz is asked right over the list; elsewhere the row opens its window, which says where.
   const askHere = a.trivia !== undefined && run.placeToGo(a) === undefined;
   return (
-    <button
-      type="button"
-      class="computer__button"
-      onClick={() => {
-        if (askHere) askQuestion({ kind: "trivia", attemptId: a.id });
-        else onOpen(a.id);
-      }}
-    >
-      {askHere ? "Start" : "Open"}
-    </button>
+    <span class="ww-tasks__start">
+      <button
+        type="button"
+        class="computer__button"
+        onClick={() => {
+          if (askHere) askQuestion({ kind: "trivia", attemptId: a.id });
+          else onOpen(a.id);
+        }}
+      >
+        {askHere ? "Start" : "Open"}
+      </button>
+      {/* The Menu's "!" on Tasks leads here (tracker-model). */}
+      {waitsInTasks(run, a) ? <Mark says="Can be started here" /> : null}
+    </span>
+  );
+}
+
+/** What a task unlocks, did unlock or failed to: the map legend's padlock and the places. */
+function Unlocks(props: {
+  readonly attempt: TaskAttempt;
+  readonly names: readonly string[];
+}): JSX.Element | null {
+  if (props.names.length === 0) return null;
+  const { status, quality } = props.attempt;
+  const done = status === "completed";
+  const missed = done && quality !== 1;
+  return (
+    <span class="ww-tasks__meta">
+      <MapSymbolIcon
+        symbol={missed ? "locked" : "unlocked"}
+        label={missed ? "Did not unlock" : done ? "Unlocked" : "Unlocks"}
+      />{" "}
+      {done && !missed ? "✓ " : ""}
+      {props.names.join(", ")}
+    </span>
   );
 }
 
@@ -67,16 +95,7 @@ export function TaskRow(props: {
           <strong>{t.title}</strong>
           <span class="ww-tasks__meta">From {from}</span>
           {a.status === "active" ? <span class="ww-tasks__meta">{objective(a, run)}</span> : null}
-          {unlocks.length > 0 ? (
-            <span class="ww-tasks__meta">
-              {a.status !== "completed"
-                ? "Unlocks"
-                : a.quality === 1
-                  ? "Unlocked"
-                  : "Did not unlock"}{" "}
-              {unlocks.join(", ")}
-            </span>
-          ) : null}
+          <Unlocks attempt={a} names={unlocks} />
           {a.status === "active" && desk ? <OpenTask {...props} /> : null}
         </div>
       </th>

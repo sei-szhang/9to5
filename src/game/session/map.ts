@@ -18,20 +18,27 @@ import { type SessionOptions } from "./types";
 
 /** A jump longer than this within one frame is a teleport, not walking (meters). */
 const MAX_STEP_M = 2;
+/** A player who moved less than this in a frame stood still. */
+const STILL_M = 0.001;
 
 /** Discovery, the maps and what is near the player. */
 export abstract class SessionMap extends SessionDay {
   /** Adds the distance walked since the last frame and the room entered (scorecard). */
-  protected countWalk(): void {
+  /** Counts the way walked and, of the `ran` seconds of the clock, those spent standing still. */
+  protected countWalk(ran: number): void {
     const stats = this.options.stats;
     if (!stats) return;
     const t = this.sim.playerTransform();
     const from = this.walkedFrom;
     // A floor change or a respawn moves the player without walking.
-    if (from?.floorId === t.floorId) {
-      const d = Math.hypot(t.pos[0] - from.pos[0], t.pos[1] - from.pos[1]);
-      if (d < MAX_STEP_M) stats.walk(d);
-    }
+    const d =
+      from?.floorId === t.floorId
+        ? Math.hypot(t.pos[0] - from.pos[0], t.pos[1] - from.pos[1])
+        : undefined;
+    if (d !== undefined && d < MAX_STEP_M) stats.walk(d);
+    // On stairs or in an elevator the player is on the way, though not moving.
+    if (ran > 0)
+      stats.pass(ran, d !== undefined && d < STILL_M && this.sim.transition.phase === "idle");
     this.walkedFrom = { floorId: t.floorId, pos: [t.pos[0], t.pos[1]] };
     this.countRoom();
   }

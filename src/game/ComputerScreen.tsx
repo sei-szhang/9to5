@@ -195,7 +195,6 @@ function Desktop(props: {
             AI
           </span>
           AI Chat
-          {chatOk ? null : <small class="computer__app-sub">No LLM API</small>}
         </button>
         {menu.length > 0 ? <hr class="computer__divider" /> : null}
         {menu.map(tile)}

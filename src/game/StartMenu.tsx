@@ -45,7 +45,8 @@ export function useEntryHotkeys(entries: readonly StartMenuEntry[], blocked: boo
   }, []);
 }
 
-function Mark(props: { readonly says: string }): JSX.Element {
+/** The red "!" of something to do: on the Menu, then on the thing itself. */
+export function Mark(props: { readonly says: string }): JSX.Element {
   return (
     <strong class="play__mark" title={props.says}>
       !<span class="visually-hidden"> {props.says}</span>

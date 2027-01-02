@@ -5,10 +5,6 @@ import type { Difficulty, TaskActivity, TaskDefinition } from "./types";
 
 /** Status filter of the task list. */
 export type StatusFilter = "all" | "open" | "expired" | "completed";
-/** Type filter of the task list. */
-export type TypeFilter = "all" | TaskActivity["type"];
-/** Difficulty filter of the task list. */
-export type DifficultyFilter = "all" | Difficulty;
 /** Sortable columns of the task table. */
 export type TaskSort = "task" | "type" | "difficulty" | "ep" | "pp" | "status" | "due";
 /** Sort direction. */
@@ -16,13 +12,11 @@ export type SortDir = "asc" | "desc";
 /** Quick filters of the task table; a task must match all of them. */
 export interface TaskFilters {
   readonly status: StatusFilter;
-  readonly type: TypeFilter;
-  readonly difficulty: DifficultyFilter;
   /** Case-insensitive text found in the title or the origin; empty matches all. */
   readonly text: string;
 }
 /** The filters that show everything. */
-export const NO_FILTERS: TaskFilters = { status: "all", type: "all", difficulty: "all", text: "" };
+export const NO_FILTERS: TaskFilters = { status: "all", text: "" };
 /** The direction a column starts in when first chosen: soonest and easiest first, richest first. */
 export const DEFAULT_DIR: Readonly<Record<TaskSort, SortDir>> = {
   task: "asc",
@@ -35,7 +29,7 @@ export const DEFAULT_DIR: Readonly<Record<TaskSort, SortDir>> = {
 };
 
 /** Short label of a task type. */
-export const TYPE_LABELS: Readonly<Record<TaskActivity["type"], string>> = {
+const TYPE_LABELS: Readonly<Record<TaskActivity["type"], string>> = {
   talk: "Talk",
   fetch: "Fetch",
   trivia: "Trivia",
@@ -110,8 +104,6 @@ function matchesFilters(a: TaskAttempt, f: TaskFilters): boolean {
   const text = f.text.trim().toLowerCase();
   return (
     (f.status === "all" || statusGroup(a) === f.status) &&
-    (f.type === "all" || a.offer.task.activity.type === f.type) &&
-    (f.difficulty === "all" || a.offer.task.difficulty === f.difficulty) &&
     (text === "" ||
       a.offer.task.title.toLowerCase().includes(text) ||
       (a.offer.origin ?? "").toLowerCase().includes(text))
@@ -174,8 +166,6 @@ function upcomingMatches(t: EpicTask, f: TaskFilters): boolean {
   const text = f.text.trim().toLowerCase();
   return (
     (f.status === "all" || f.status === (t.state === "expired" ? "expired" : "open")) &&
-    (f.type === "all" || t.task.activity.type === f.type) &&
-    (f.difficulty === "all" || t.task.difficulty === f.difficulty) &&
     (text === "" || t.task.title.toLowerCase().includes(text))
   );
 }

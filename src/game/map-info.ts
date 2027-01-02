@@ -51,6 +51,8 @@ export interface MapCommand {
   readonly disabled: boolean;
   /** Why it is disabled. */
   readonly why?: string | undefined;
+  /** `why` counts down. */
+  readonly ticks?: boolean;
 }
 
 /** The content of a popup. */
@@ -251,6 +253,7 @@ function teleportCommand(
     ...(lock === undefined ? {} : { title: lock }),
     disabled: !has || wait > 0,
     why: lock ?? (wait > 0 ? `Teleport is ready in ${String(wait)} min.` : undefined),
+    ticks: wait > 0,
   };
 }
 
@@ -267,6 +270,7 @@ function computerCommand(s: MapSources, target: Vec2): MapCommand | undefined {
     ...(t.lock === undefined ? {} : { title: t.lock }),
     disabled: t.why !== undefined,
     why: t.why,
+    ticks: t.wait > 0,
   };
 }
 

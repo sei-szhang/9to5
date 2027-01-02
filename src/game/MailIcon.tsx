@@ -10,6 +10,8 @@ const COMPUTER = "M3 4h18v12H3zM9 20h6M12 16v4";
 /** The popup's teleport to the computer: why it is off, or what a press does. */
 export interface MailTeleport {
   readonly why: string | undefined;
+  /** `why` counts down. */
+  readonly ticks: boolean;
   readonly go: () => void;
 }
 
@@ -83,6 +85,7 @@ export function MailIcon(props: {
           <Button
             variant="secondary"
             why={props.teleport.why}
+            ticks={props.teleport.ticks}
             onClick={() => {
               setOpen(false);
               props.teleport.go();

@@ -9,6 +9,8 @@ import {
   type WorkWeekRun,
 } from "../workweek";
 import { useRun } from "./ww-hooks";
+import { Mark } from "./StartMenu";
+import { meetingStarting } from "./tracker-model";
 import { CloseButton, off } from "../ui";
 
 /** The calendar's time span: 09:00 to 17:00. */
@@ -113,6 +115,7 @@ function DayStrip(props: {
               props.onSelect({ id: e.meeting.id, minute: clickedMinute(event, s, end) });
             }}
           >
+            {meetingStarting(e) ? <Mark says="Starting" /> : null}
             {e.meeting.title}
           </button>
         );
@@ -156,7 +159,10 @@ export function MeetingFacts(props: { readonly entry: CalendarEntry }): JSX.Elem
   return (
     <>
       <div class="ww-offer__head">
-        <strong>{m.title}</strong>
+        <strong>
+          {m.title}
+          {meetingStarting(entry) ? <Mark says="Starting" /> : null}
+        </strong>
         <span class={`ww-cal__status is-${entry.status}`}>{STATUS_TEXT[entry.status]}</span>
       </div>
       <dl class="ww-offer__facts">

@@ -7,6 +7,11 @@
   border-collapse: collapse;
   font-size: var(--text-sm);
 }
+/* Only as wide as its button, so the World column starts at the same place in every list. */
+.scn-table--lobby .scn-table__play {
+  width: 1%;
+  white-space: nowrap;
+}
 .scn-table th,
 .scn-table td {
   padding: var(--space-2) var(--space-3);

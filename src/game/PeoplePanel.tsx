@@ -21,7 +21,7 @@ import {
   type PeopleSource,
 } from "./people";
 import { isCompactScreen } from "./ui-scale";
-import { releaseFocus, useRun } from "./ww-hooks";
+import { releaseFocus, useRun, useRunMinute } from "./ww-hooks";
 
 /** A person's personality type, hidden until the player has seen them (SCR-670). */
 function PersonType({ type }: { readonly type: PersonalityLook | undefined }): JSX.Element {
@@ -90,6 +90,7 @@ function GoToPerson(props: {
         <Button
           variant="secondary"
           why={lock ?? ((!met && `${label} works for people you have met.`) || blocked())}
+          ticks={run.teleportWait(perk) > 0}
           onClick={() => {
             props.onClose();
             go(id);
@@ -162,6 +163,7 @@ export function PeoplePanel(props: {
   readonly onClose: () => void;
 }): JSX.Element {
   useRun(props.run);
+  useRunMinute(props.run);
   const [query, setQuery] = useState("");
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {

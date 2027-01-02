@@ -6,6 +6,50 @@
  "buildingId": "fb-gazette",
  "placements": [
   {
+   "id": "morgue-cards",
+   "furnishingId": "card-cabinet",
+   "floorId": "f3-floor",
+   "spaceId": "f3-morgue",
+   "yawDeg": 180,
+   "at": [
+    19.83,
+    11.83
+   ]
+  },
+  {
+   "id": "proof-light",
+   "furnishingId": "light-table",
+   "floorId": "f2-floor",
+   "spaceId": "f2-proof",
+   "yawDeg": 90,
+   "at": [
+    26.86,
+    7.98
+   ]
+  },
+  {
+   "id": "stand-crates",
+   "furnishingId": "crates",
+   "floorId": "f1-floor",
+   "spaceId": "f1-newsstand",
+   "yawDeg": 90,
+   "at": [
+    3.48,
+    15.01
+   ]
+  },
+  {
+   "id": "publisher-case",
+   "furnishingId": "bookcase",
+   "floorId": "f3-floor",
+   "spaceId": "f3-publisher",
+   "yawDeg": 90,
+   "at": [
+    23.12,
+    19.03
+   ]
+  },
+  {
    "id": "stairs-1",
    "furnishingId": "flight",
    "floorId": "f1-floor",
@@ -468,5 +512,191 @@
     22.78
    ]
   }
- ]
+ ],
+ "scenarios": {
+  "stop-the-press": {
+   "placements": [
+    {
+     "id": "copy-desk",
+     "furnishingId": "copy-desk",
+     "floorId": "f1-floor",
+     "spaceId": "f1-mail",
+     "yawDeg": 0,
+     "at": [
+      50.6,
+      3.71
+     ],
+     "canStart": true
+    },
+    {
+     "id": "mail-pigeonholes",
+     "furnishingId": "pigeonholes",
+     "floorId": "f1-floor",
+     "spaceId": "f1-mail",
+     "yawDeg": 90,
+     "at": [
+      53.1,
+      4.51
+     ]
+    },
+    {
+     "id": "hundred-bunting",
+     "furnishingId": "bunting",
+     "floorId": "f1-floor",
+     "spaceId": "f1-mail",
+     "yawDeg": 351,
+     "at": [
+      50.6,
+      3.11
+     ],
+     "days": [
+      "thu",
+      "fri"
+     ]
+    }
+   ]
+  },
+  "extra-extra": {
+   "placements": [
+    {
+     "id": "copy-desk",
+     "furnishingId": "copy-desk",
+     "floorId": "f1-floor",
+     "spaceId": "f1-mail",
+     "yawDeg": 180,
+     "at": [
+      48.78,
+      12.6
+     ],
+     "canStart": true
+    },
+    {
+     "id": "mail-pigeonholes",
+     "furnishingId": "pigeonholes",
+     "floorId": "f1-floor",
+     "spaceId": "f1-mail",
+     "yawDeg": 270,
+     "at": [
+      46.06,
+      6.16
+     ]
+    },
+    {
+     "id": "mail-sacks",
+     "furnishingId": "crates",
+     "floorId": "f1-floor",
+     "spaceId": "f1-mail",
+     "yawDeg": 90,
+     "at": [
+      53,
+      3.71
+     ]
+    },
+    {
+     "id": "claims-desk",
+     "furnishingId": "typing-desk",
+     "floorId": "f1-floor",
+     "spaceId": "f1-mail",
+     "yawDeg": 90,
+     "at": [
+      51.72,
+      8.58
+     ]
+    },
+    {
+     "id": "claims-stacks",
+     "furnishingId": "stacks",
+     "floorId": "f1-floor",
+     "spaceId": "f1-mail",
+     "yawDeg": 351,
+     "at": [
+      50.8,
+      3.31
+     ]
+    }
+   ]
+  },
+  "final-edition": {
+   "placements": [
+    {
+     "id": "copy-desk",
+     "furnishingId": "copy-desk",
+     "floorId": "f1-floor",
+     "spaceId": "f1-mail",
+     "yawDeg": 90,
+     "at": [
+      52.4,
+      9.92
+     ],
+     "canStart": true
+    },
+    {
+     "id": "mail-pigeonholes",
+     "furnishingId": "pigeonholes",
+     "floorId": "f1-floor",
+     "spaceId": "f1-mail",
+     "yawDeg": 270,
+     "at": [
+      46.06,
+      5.63
+     ]
+    },
+    {
+     "id": "mail-sacks",
+     "furnishingId": "crates",
+     "floorId": "f1-floor",
+     "spaceId": "f1-mail",
+     "yawDeg": 0,
+     "at": [
+      46.96,
+      12.6
+     ]
+    },
+    {
+     "id": "sale-crates",
+     "furnishingId": "crates",
+     "floorId": "f1-floor",
+     "spaceId": "f1-mail",
+     "yawDeg": 90,
+     "at": [
+      53,
+      4.21
+     ]
+    },
+    {
+     "id": "sale-crates-2",
+     "furnishingId": "crates",
+     "floorId": "f1-floor",
+     "spaceId": "f1-mail",
+     "yawDeg": 90,
+     "at": [
+      53,
+      5.31
+     ]
+    },
+    {
+     "id": "sale-crates-3",
+     "furnishingId": "crates",
+     "floorId": "f1-floor",
+     "spaceId": "f1-mail",
+     "yawDeg": 90,
+     "at": [
+      53,
+      13.94
+     ]
+    },
+    {
+     "id": "sale-safe",
+     "furnishingId": "safe",
+     "floorId": "f1-floor",
+     "spaceId": "f1-mail",
+     "yawDeg": 351,
+     "at": [
+      48.78,
+      4.56
+     ]
+    }
+   ]
+  }
+ }
 }

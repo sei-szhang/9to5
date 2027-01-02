@@ -2,6 +2,7 @@
 // shed on three floors. People are in people.mjs, the three weeks in s1.mjs to s3.mjs.
 //
 //   node tools/build-world.mjs millwheel-bakery
+import { LOOKS, LOOK_PRESETS } from "./looks.mjs";
 import { IMAGES } from "./art.mjs";
 import { arc, blueprint, C, polar } from "./geometry.mjs";
 import * as models from "./models.mjs";
@@ -174,11 +175,13 @@ const furnishings = [
   def("bench", "Bench", "furniture", [1.6, 0.55], { copy: "bench" }),
   def("planter", "Planter", "decor", [1.2, 0.45], { copy: "planter" }),
   def("plant", "Plant", "decor", [0.45, 0.45], { modelKey: "plant" }),
+  def("bunting", "Bunting", "decor", [3.4, 0.19], { copy: "bunting", solid: false }),
 ];
 
 // [id, furnishing, room, [x, y] in plan meters, yaw, extra]
 // Yaw 0 faces south, 90 west, 180 north, 270 east.
 const placements = [
+  ["icing-rack", "proof-rack", "icing", [12.6, 11.2], 0],
   ["order-board", "order-board", "shop", [12.9, 1.2], 0, { canStart: true }],
   ["counter", "counter", "shop", [3.1, 4.5], 180],
   ["shop-bench", "bench", "shop", [14.05, 4.4], 90],
@@ -426,6 +429,7 @@ export const world = {
     { id: "butter", label: "Tasting: butter", floorColor: "#B07D4F", wallColor: "#FCE9A8" },
     { id: "loft", label: "Loft: bare oak", floorColor: "#8F6440", wallColor: "#E9D6B4" },
     { id: "sky", label: "Gallery: open sky", floorColor: "#A8855C", wallColor: "#CDE6F2" },
+    ...LOOK_PRESETS,
   ],
   furnishings,
   placements,
@@ -492,5 +496,5 @@ export const world = {
     title: "Six Turns of the Sail",
     mood: "Accordion and recorder over plucked guitar, hand drum and a creaking mill in three-four time, cozy and bustling.",
   },
-  scenarios: [S1, S2, S3],
+  scenarios: [S1, S2, S3].map((s) => ({ ...s, look: LOOKS[s.id] })),
 };

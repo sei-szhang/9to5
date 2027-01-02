@@ -144,7 +144,7 @@ A departure must stay a surprise, and reporters are working out which gate.
   Briefing), so that the first day is not mostly idle.
 - **Meeting times** are 11:00 or later: the walks are too long for a 10:00 call after the morning
   mail.
-- **Late couriers.** Each day one errand arrives at 16:38 (20 PP, no objective uses it). It is too
+- **Late couriers.** Each day one errand arrives at 16:38 (Lost Luggage's Tuesday one a minute later) (20 PP, no objective uses it). It is too
   far to run, so 100 % Completion needs perks: Brisk Walk, Back to Work and Room Hop reach all of
   them.
 - **Goals.** The day tables above show the designed goals. The built ones are under Target numbers:
@@ -250,6 +250,16 @@ Starts at Reputation 27, minimum 22. The highest goals ask Reputation 55, Vibe â
 Favors for this week's colors: Vibe down from Lumi, Bo.
 
 <!-- standing:end -->
+
+## The look of each week
+
+The building above is week one's. Weeks two and three change it (`tools/worlds/skyport-nine/looks.mjs`).
+
+| Week               | Starting room (arrivals hall)                                                                                                                                     | Rest of the floor | Through the week                                          |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- | --------------------------------------------------------- |
+| Festival Rush      | As built                                                                                                                                                          | As built          | The passenger chart, fireworks, then confetti and bunting |
+| Lost Luggage       | Lost-bag plum. The pylon is at the west end; luggage carts, a rack and lockers of unclaimed bags; the route plan on the floor and last week's rosette on the wall | As built          | Tags without bags from Wednesday                          |
+| The Mayor's Flight | State crimson and gold. The pylon is further in; a red carpet, a second tree and a kiosk; a farewell banner                                                       | As built          | Reporters in the lounge from Wednesday                    |
 
 ## Music brief
 

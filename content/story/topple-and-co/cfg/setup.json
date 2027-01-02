@@ -17,6 +17,7 @@
       "ambientPoolId": "nell-ambient",
       "greets": true,
       "favor": "favor-nell",
+      "wander": true,
       "days": [
         {
           "day": "mon",
@@ -156,6 +157,7 @@
       "ambientPoolId": "bea-ambient",
       "greets": true,
       "favor": "favor-bea",
+      "wander": true,
       "days": [
         {
           "day": "mon",
@@ -329,6 +331,7 @@
       "ambientPoolId": "otto-ambient",
       "greets": true,
       "favor": "favor-otto",
+      "wander": true,
       "days": [
         {
           "day": "mon",
@@ -684,6 +687,7 @@
       "ambientPoolId": "ines-ambient",
       "greets": true,
       "favor": "favor-ines",
+      "wander": true,
       "days": [
         {
           "day": "mon",
@@ -1268,6 +1272,7 @@
       "ambientPoolId": "winifred-ambient",
       "greets": true,
       "favor": "favor-winifred",
+      "wander": true,
       "days": [
         {
           "day": "mon",

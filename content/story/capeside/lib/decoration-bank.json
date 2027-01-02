@@ -81,6 +81,24 @@
    "label": "Huts: planks",
    "floorColor": "#9C7048",
    "wallColor": "#F2C9A0"
+  },
+  {
+   "id": "press",
+   "label": "Press week: violet",
+   "floorColor": "#5E4A80",
+   "wallColor": "#D9C4F2"
+  },
+  {
+   "id": "gloom",
+   "label": "Gloom: bottle green",
+   "floorColor": "#2F4A3C",
+   "wallColor": "#9CC7A0"
+  },
+  {
+   "id": "dusk",
+   "label": "Bay at dusk",
+   "floorColor": "#5A5F72",
+   "wallColor": "#E89B4C"
   }
  ]
 }

@@ -2,6 +2,7 @@
 // pictures and things to find. People are in people.mjs, the three weeks in s1.mjs to s3.mjs.
 //
 //   node tools/build-world.mjs bitmap-basement
+import { LOOKS, LOOK_PRESETS } from "./looks.mjs";
 import { IMAGES } from "./art.mjs";
 import { blueprint } from "./blueprint.mjs";
 import * as models from "./models.mjs";
@@ -232,11 +233,15 @@ const furnishings = [
   def("bench", "Bench", "furniture", [1.6, 0.55], { copy: "bench" }),
   def("planter", "Planter", "decor", [1.2, 0.45], { copy: "planter" }),
   def("plant", "Plant", "decor", [0.45, 0.45], { modelKey: "plant" }),
+  def("bunting", "Bunting", "decor", [3.4, 0.19], { copy: "bunting", solid: false }),
 ];
 
 // [id, furnishing, room, [x, y] from the room's top left corner, yaw, extra]
 // Yaw 0 faces south, 90 west, 180 north, 270 east.
 const placements = [
+  ["east-shelf", "tape-shelf", "east", [2.5, 6], 90],
+  ["east-reel", "cable-reel", "east", [0.6, 11], 0],
+  ["east-boxes", "box-shelf", "east", [2.5, 17], 90],
   ["terminal", "terminal", "front", [2, 1.4], 0, { canStart: true }],
   ["front-desk", "desk", "front", [6.5, 1.8], 0],
   ["front-chair", "chair", "front", [6.5, 1], 0],
@@ -527,6 +532,7 @@ export const world = {
     { id: "server", label: "Server: cold", floorColor: "#20303A", wallColor: "#7AA0B8" },
     { id: "nap", label: "Nap: dusk", floorColor: "#2E2A4A", wallColor: "#A898D0" },
     { id: "vault", label: "Vault: rust", floorColor: "#3A2A20", wallColor: "#B88A60" },
+    ...LOOK_PRESETS,
   ],
   furnishings,
   placements,
@@ -594,5 +600,5 @@ export const world = {
     title: "One More Coin",
     mood: "Friendly 8-bit chiptune, square-wave lead and triangle bass, a hopeful adventure tune that stays soft enough to think over.",
   },
-  scenarios: [S1, S2, S3],
+  scenarios: [S1, S2, S3].map((s) => ({ ...s, look: LOOKS[s.id] })),
 };

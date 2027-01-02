@@ -14,9 +14,13 @@ export const WALK_CONFIG = {
   yieldGiveUpS: 3,
   /** A departure more than this many game minutes old (a clock jump) puts them straight there. */
   snapAfterMinutes: 20,
-  /** Wandering in their own room (SCR-976): a stroll, with a rest of this many seconds between. */
+  /**
+   * Wandering in their own room (SCR-976): a look at one object, or two, then back to their own
+   * spot (SCR-2663). Rests are in seconds: long at their spot, so they are mostly found there.
+   */
   wanderSpeed: 0.8,
   wanderRestS: { min: 4, max: 14 },
+  homeRestS: { min: 60, max: 120 },
   /** Stride used for the walk cycle (the player's is 1.4 m). */
   strideM: 1.2,
   dayStart: 9 * 60,

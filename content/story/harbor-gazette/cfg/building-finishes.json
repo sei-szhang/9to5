@@ -156,5 +156,35 @@
    "spaceId": "f3-stair3",
    "presetId": "stair"
   }
- ]
+ ],
+ "scenarios": {
+  "extra-extra": {
+   "roomOverrides": [
+    {
+     "floorId": "f1-floor",
+     "spaceId": "f1-mail",
+     "presetId": "extra"
+    },
+    {
+     "floorId": "f2-floor",
+     "spaceId": "f2-newsroom",
+     "presetId": "extra"
+    }
+   ]
+  },
+  "final-edition": {
+   "roomOverrides": [
+    {
+     "floorId": "f1-floor",
+     "spaceId": "f1-mail",
+     "presetId": "lastpage"
+    },
+    {
+     "floorId": "f2-floor",
+     "spaceId": "f2-newsroom",
+     "presetId": "lastpage"
+    }
+   ]
+  }
+ }
 }

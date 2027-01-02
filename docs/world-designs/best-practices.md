@@ -147,7 +147,8 @@ with how and when each opens; the points per day; the ending.
 
 ## Doors and movement
 
-- Let a few people who stay in one room `wander`, so the building feels alive. Leave some still.
+- In a story world, everyone who stays in one room may `wander`, so the building feels alive. Put at
+  least two objects in their room to walk to. Challenge worlds keep people still.
 - Paint doors by area or purpose, and use a `window-door` where a glimpse of the room should draw
   the player in, such as a locked room worth earning. Keep secrets behind solid doors.
 

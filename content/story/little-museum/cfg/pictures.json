@@ -114,5 +114,180 @@
     "text": "The Larch Quarry is at the end of the quarry road."
    }
   }
- ]
+ ],
+ "scenarios": {
+  "dinosaur-room": {
+   "pictures": [
+    {
+     "id": "f-soon",
+     "imageId": "lm-soon",
+     "floorId": "f1-floor",
+     "spaceId": "f1-front-desk",
+     "on": "wall",
+     "side": "north",
+     "offsetM": 2.86,
+     "bottomM": 1,
+     "widthM": 1.4,
+     "heightM": 1.1,
+     "days": [
+      "tue",
+      "wed",
+      "thu"
+     ]
+    },
+    {
+     "id": "f-who",
+     "imageId": "lm-name",
+     "floorId": "f1-floor",
+     "spaceId": "f1-front-desk",
+     "on": "wall",
+     "side": "north",
+     "offsetM": 2.86,
+     "bottomM": 1,
+     "widthM": 1.6,
+     "heightM": 1.15,
+     "days": [
+      "fri"
+     ]
+    },
+    {
+     "id": "f-open",
+     "imageId": "lm-crates",
+     "floorId": "f1-floor",
+     "spaceId": "f1-front-desk",
+     "on": "wall",
+     "side": "east",
+     "offsetM": 5.52,
+     "bottomM": 1,
+     "widthM": 1.3,
+     "heightM": 1,
+     "days": [
+      "wed",
+      "thu"
+     ]
+    }
+   ]
+  },
+  "borrowed-collection": {
+   "pictures": [
+    {
+     "id": "f-tracks",
+     "imageId": "lm-tracks",
+     "floorId": "f1-floor",
+     "spaceId": "f1-front-desk",
+     "on": "floor",
+     "atPct": [
+      50,
+      56
+     ],
+     "widthM": 2.2,
+     "heightM": 1.7,
+     "popup": {
+      "title": "Speckle's footprints",
+      "text": "Painted for opening day. Children still walk them backwards."
+     }
+    },
+    {
+     "id": "f-speckle",
+     "imageId": "lm-speckle",
+     "floorId": "f1-floor",
+     "spaceId": "f1-front-desk",
+     "on": "wall",
+     "side": "east",
+     "offsetM": 3.81,
+     "bottomM": 1,
+     "widthM": 1.5,
+     "heightM": 1.15,
+     "popup": {
+      "title": "Speckle",
+      "text": "Drawn by a visitor aged six, who gave the dinosaur eyebrows."
+     }
+    },
+    {
+     "id": "f-loans",
+     "imageId": "lm-loans",
+     "floorId": "f1-floor",
+     "spaceId": "f1-front-desk",
+     "on": "wall",
+     "side": "west",
+     "offsetM": 4.76,
+     "bottomM": 1,
+     "widthM": 1.4,
+     "heightM": 1.1,
+     "days": [
+      "mon",
+      "tue",
+      "wed"
+     ]
+    },
+    {
+     "id": "f-routes",
+     "imageId": "lm-routes",
+     "floorId": "f1-floor",
+     "spaceId": "f1-front-desk",
+     "on": "wall",
+     "side": "south",
+     "offsetM": 2.09,
+     "bottomM": 1,
+     "widthM": 1.5,
+     "heightM": 1.15,
+     "days": [
+      "wed",
+      "thu",
+      "fri"
+     ]
+    }
+   ]
+  },
+  "shuffled-labels": {
+   "pictures": [
+    {
+     "id": "f-labels",
+     "imageId": "lm-labels",
+     "floorId": "f1-floor",
+     "spaceId": "f1-front-desk",
+     "on": "floor",
+     "atPct": [
+      42,
+      44
+     ],
+     "widthM": 2,
+     "heightM": 1.5,
+     "popup": {
+      "title": "Every label",
+      "text": "The whale is currently labelled “teaspoon, silver”."
+     }
+    },
+    {
+     "id": "f-check",
+     "imageId": "lm-mixed",
+     "floorId": "f1-floor",
+     "spaceId": "f1-front-desk",
+     "on": "wall",
+     "side": "north",
+     "offsetM": 2.86,
+     "bottomM": 1,
+     "widthM": 1.5,
+     "heightM": 1.15
+    },
+    {
+     "id": "f-tour",
+     "imageId": "lm-tour",
+     "floorId": "f1-floor",
+     "spaceId": "f1-front-desk",
+     "on": "wall",
+     "side": "east",
+     "offsetM": 10.28,
+     "bottomM": 1,
+     "widthM": 1.3,
+     "heightM": 1,
+     "days": [
+      "wed",
+      "thu",
+      "fri"
+     ]
+    }
+   ]
+  }
+ }
 }

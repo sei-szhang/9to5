@@ -17,6 +17,7 @@
    "ambientPoolId": "meridian-ambient",
    "favor": "favor-meridian",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",
@@ -184,6 +185,7 @@
    "favor": "favor-fizz",
    "favorLow": "favor-low-fizz",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",
@@ -365,6 +367,7 @@
    "ambientPoolId": "pip-ambient",
    "favor": "favor-pip",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",
@@ -563,6 +566,7 @@
    "favor": "favor-nan",
    "favorLow": "favor-low-nan",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",
@@ -732,6 +736,7 @@
    "ambientPoolId": "gust-ambient",
    "favor": "favor-gust",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",
@@ -917,6 +922,7 @@
    "ambientPoolId": "marigold-ambient",
    "favor": "favor-marigold",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",
@@ -1106,6 +1112,7 @@
    "ambientPoolId": "stone-ambient",
    "favor": "favor-stone",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",
@@ -1275,6 +1282,7 @@
    "ambientPoolId": "mothwing-ambient",
    "favor": "favor-mothwing",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",

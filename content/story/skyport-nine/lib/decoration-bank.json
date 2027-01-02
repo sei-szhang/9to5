@@ -117,6 +117,18 @@
    "label": "Mast: rain",
    "floorColor": "#2E3D52",
    "wallColor": "#A7C4D9"
+  },
+  {
+   "id": "lostbags",
+   "label": "Lost bags: plum",
+   "floorColor": "#A24FC9",
+   "wallColor": "#F0A8E8"
+  },
+  {
+   "id": "state",
+   "label": "State visit: crimson",
+   "floorColor": "#C0354F",
+   "wallColor": "#FFD27A"
   }
  ]
 }

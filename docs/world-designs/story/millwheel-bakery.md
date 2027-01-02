@@ -272,6 +272,16 @@ Favors for this week's colors: Vibe from Mabel, Hettie, Lark; Power down from Pi
 
 <!-- standing:end -->
 
+## The look of each week
+
+The building above is week one's. Weeks two and three change it (`tools/worlds/millwheel-bakery/looks.mjs`).
+
+| Week                | Starting room (shop)                                                                                                                                             | Rest of the floor | Through the week                                           |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- | ---------------------------------------------------------- |
+| Fair Week           | As built                                                                                                                                                         | As built          | The fair poster, flags and bunting, then the prize rosette |
+| The Runaway Starter | Dusk blue. The counter and order board moved; the empty crock and sacks are out; floury prints cross the floor; a missing poster and last week's rosette hang up | As built          | The feeding rota on Wednesday                              |
+| Three Weddings      | Blush. The counter and order board moved again; three cake stands and an aisle of petals; a wedding banner and the order list                                    | As built          | Bunting on Tuesday and Wednesday                           |
+
 ## Music brief
 
 The world plays its own song, “Six Turns of the Sail”, made by Claude in code

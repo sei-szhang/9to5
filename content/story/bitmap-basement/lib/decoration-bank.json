@@ -99,6 +99,24 @@
    "label": "Vault: rust",
    "floorColor": "#3A2A20",
    "wallColor": "#B88A60"
+  },
+  {
+   "id": "boxart",
+   "label": "Box art: hot pink",
+   "floorColor": "#4A2048",
+   "wallColor": "#E88AC0"
+  },
+  {
+   "id": "freeze",
+   "label": "Frozen: cold teal",
+   "floorColor": "#16343C",
+   "wallColor": "#6FB8C4"
+  },
+  {
+   "id": "night",
+   "label": "Late nights",
+   "floorColor": "#23233A",
+   "wallColor": "#8B8FB8"
   }
  ]
 }

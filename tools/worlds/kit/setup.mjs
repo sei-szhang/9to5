@@ -14,7 +14,8 @@ const placementsOf = ({ world, spot }, { standing, npcDays, lowFavors }) =>
     favor: `favor-${p.id}`,
     ...(lowFavors.has(p.id) ? { favorLow: `favor-low-${p.id}` } : {}),
     greets: true,
-    ...(p.wander ? { wander: true } : {}),
+    // People who stay in their room stroll about it (SCR-2663).
+    wander: true,
     days: npcDays.get(p.id),
   }));
 

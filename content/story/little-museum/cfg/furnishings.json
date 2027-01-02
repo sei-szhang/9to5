@@ -545,5 +545,200 @@
     26.06
    ]
   }
- ]
+ ],
+ "scenarios": {
+  "dinosaur-room": {
+   "placements": [
+    {
+     "id": "desk-tray",
+     "furnishingId": "parcel-shelf",
+     "floorId": "f1-floor",
+     "spaceId": "f1-front-desk",
+     "yawDeg": 90,
+     "at": [
+      6.88,
+      14.63
+     ]
+    },
+    {
+     "id": "front-tree",
+     "furnishingId": "paper-tree",
+     "floorId": "f1-floor",
+     "spaceId": "f1-front-desk",
+     "yawDeg": 0,
+     "at": [
+      2.78,
+      13.93
+     ]
+    },
+    {
+     "id": "dino-bunting",
+     "furnishingId": "bunting",
+     "floorId": "f1-floor",
+     "spaceId": "f1-front-desk",
+     "yawDeg": 0,
+     "at": [
+      4.78,
+      14.28
+     ],
+     "days": [
+      "fri"
+     ]
+    }
+   ]
+  },
+  "borrowed-collection": {
+   "placements": [
+    {
+     "id": "catalogue-desk",
+     "furnishingId": "catalogue-desk",
+     "floorId": "f1-floor",
+     "spaceId": "f1-front-desk",
+     "yawDeg": 0,
+     "at": [
+      6.92,
+      14.23
+     ],
+     "canStart": true
+    },
+    {
+     "id": "front-drawer",
+     "furnishingId": "wall-cabinet",
+     "floorId": "f1-floor",
+     "spaceId": "f1-front-desk",
+     "yawDeg": 270,
+     "at": [
+      0.45,
+      21.97
+     ]
+    },
+    {
+     "id": "front-shelf",
+     "furnishingId": "bookcase",
+     "floorId": "f1-floor",
+     "spaceId": "f1-front-desk",
+     "yawDeg": 90,
+     "at": [
+      9.12,
+      16.73
+     ]
+    },
+    {
+     "id": "front-tree",
+     "furnishingId": "paper-tree",
+     "floorId": "f1-floor",
+     "spaceId": "f1-front-desk",
+     "yawDeg": 0,
+     "at": [
+      8.92,
+      26.06
+     ]
+    },
+    {
+     "id": "loan-case",
+     "furnishingId": "glass-case",
+     "floorId": "f1-floor",
+     "spaceId": "f1-front-desk",
+     "yawDeg": 0,
+     "at": [
+      1.4,
+      22.77
+     ]
+    },
+    {
+     "id": "loan-crate",
+     "furnishingId": "crate",
+     "floorId": "f1-floor",
+     "spaceId": "f1-front-desk",
+     "yawDeg": 0,
+     "at": [
+      8.12,
+      25.16
+     ]
+    }
+   ]
+  },
+  "shuffled-labels": {
+   "placements": [
+    {
+     "id": "catalogue-desk",
+     "furnishingId": "catalogue-desk",
+     "floorId": "f1-floor",
+     "spaceId": "f1-front-desk",
+     "yawDeg": 90,
+     "at": [
+      6.47,
+      21.71
+     ],
+     "canStart": true
+    },
+    {
+     "id": "front-drawer",
+     "furnishingId": "wall-cabinet",
+     "floorId": "f1-floor",
+     "spaceId": "f1-front-desk",
+     "yawDeg": 270,
+     "at": [
+      2.32,
+      22.46
+     ]
+    },
+    {
+     "id": "front-shelf",
+     "furnishingId": "bookcase",
+     "floorId": "f1-floor",
+     "spaceId": "f1-front-desk",
+     "yawDeg": 90,
+     "at": [
+      9.12,
+      15.23
+     ]
+    },
+    {
+     "id": "desk-tray",
+     "furnishingId": "parcel-shelf",
+     "floorId": "f1-floor",
+     "spaceId": "f1-front-desk",
+     "yawDeg": 270,
+     "at": [
+      2.37,
+      24.26
+     ]
+    },
+    {
+     "id": "front-tree",
+     "furnishingId": "paper-tree",
+     "floorId": "f1-floor",
+     "spaceId": "f1-front-desk",
+     "yawDeg": 0,
+     "at": [
+      8.92,
+      13.93
+     ]
+    },
+    {
+     "id": "the-vase",
+     "furnishingId": "vase-plinth",
+     "floorId": "f1-floor",
+     "spaceId": "f1-front-desk",
+     "yawDeg": 0,
+     "at": [
+      3.47,
+      25.46
+     ]
+    },
+    {
+     "id": "label-cabinet",
+     "furnishingId": "drawer-cabinet",
+     "floorId": "f1-floor",
+     "spaceId": "f1-front-desk",
+     "yawDeg": 180,
+     "at": [
+      5.27,
+      26.16
+     ]
+    }
+   ]
+  }
+ }
 }

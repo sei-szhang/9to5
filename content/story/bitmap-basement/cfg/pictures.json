@@ -162,5 +162,193 @@
     "text": "Somebody has pulled the grey one."
    }
   }
- ]
+ ],
+ "scenarios": {
+  "going-gold": {
+   "pictures": [
+    {
+     "id": "f-gold",
+     "imageId": "bb-gold",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "on": "wall",
+     "side": "north",
+     "offsetM": 4,
+     "bottomM": 1,
+     "widthM": 1.5,
+     "heightM": 1.15,
+     "days": [
+      "mon",
+      "tue",
+      "wed"
+     ]
+    },
+    {
+     "id": "f-bugs",
+     "imageId": "bb-bugs",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "on": "wall",
+     "side": "west",
+     "offsetM": 3,
+     "bottomM": 1,
+     "widthM": 1.4,
+     "heightM": 1.1,
+     "days": [
+      "tue",
+      "wed",
+      "thu"
+     ]
+    },
+    {
+     "id": "f-done",
+     "imageId": "bb-shipped",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "on": "wall",
+     "side": "north",
+     "offsetM": 4,
+     "bottomM": 1,
+     "widthM": 1.5,
+     "heightM": 1.15,
+     "days": [
+      "thu",
+      "fri"
+     ]
+    }
+   ]
+  },
+  "box-art-war": {
+   "pictures": [
+    {
+     "id": "f-shipped",
+     "imageId": "bb-shipped",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "on": "wall",
+     "side": "north",
+     "offsetM": 4.6,
+     "bottomM": 1,
+     "widthM": 1.5,
+     "heightM": 1.15,
+     "popup": {
+      "title": "Square Dragon",
+      "text": "Last week's box, framed. Someone has drawn a ninth level on the glass."
+     }
+    },
+    {
+     "id": "f-title",
+     "imageId": "bb-floor",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "on": "floor",
+     "atPct": [
+      52,
+      58
+     ],
+     "widthM": 2.6,
+     "heightM": 1.9,
+     "popup": {
+      "title": "The title screen",
+      "text": "Lumen laid it out in tape at midnight. Nova trips on it."
+     }
+    },
+    {
+     "id": "f-ideas",
+     "imageId": "bb-boxes",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "on": "wall",
+     "side": "east",
+     "offsetM": 3,
+     "bottomM": 1,
+     "widthM": 1.4,
+     "heightM": 1.1,
+     "days": [
+      "tue",
+      "wed",
+      "thu"
+     ]
+    },
+    {
+     "id": "f-bytes",
+     "imageId": "bb-budget",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "on": "wall",
+     "side": "west",
+     "offsetM": 7,
+     "bottomM": 1,
+     "widthM": 1.4,
+     "heightM": 1.1,
+     "days": [
+      "wed",
+      "thu"
+     ]
+    }
+   ]
+  },
+  "cursed-cartridge": {
+   "pictures": [
+    {
+     "id": "f-burn",
+     "imageId": "bb-burn",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "on": "floor",
+     "atPct": [
+      68,
+      70
+     ],
+     "widthM": 2.2,
+     "heightM": 1.7,
+     "popup": {
+      "title": "Board three",
+      "text": "It smoked at 3 a.m. Parity has chalked an outline round it."
+     }
+    },
+    {
+     "id": "f-frozen",
+     "imageId": "bb-freeze",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "on": "wall",
+     "side": "north",
+     "offsetM": 4,
+     "bottomM": 1,
+     "widthM": 1.5,
+     "heightM": 1.15
+    },
+    {
+     "id": "f-trace",
+     "imageId": "bb-trace",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "on": "wall",
+     "side": "west",
+     "offsetM": 6.6,
+     "bottomM": 1,
+     "widthM": 1.5,
+     "heightM": 1.15
+    },
+    {
+     "id": "f-returns",
+     "imageId": "bb-returns",
+     "floorId": "f2-floor",
+     "spaceId": "f2-front",
+     "on": "wall",
+     "side": "east",
+     "offsetM": 4,
+     "bottomM": 1,
+     "widthM": 1.4,
+     "heightM": 1.1,
+     "days": [
+      "tue",
+      "wed",
+      "thu"
+     ]
+    }
+   ]
+  }
+ }
 }

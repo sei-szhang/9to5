@@ -18,31 +18,7 @@ describe("question timers (SCR-1540)", () => {
   });
 });
 
-describe("giving up and running out of time (SCR-1541)", () => {
-  const DEVON = "devon-at-office";
-
-  it("counts an abandoned social question and scores nothing, across a save", () => {
-    const g = new Playtest(demoWorld());
-    const asked = g.run.socialQuestion(DEVON)?.question.id;
-    g.run.abandonSocial(DEVON);
-    expect(g.run.socialCount(DEVON)).toBe(1);
-    expect(g.run.socialAwards).toEqual([]);
-    expect(g.run.socialQuestion(DEVON)?.question.id).not.toBe(asked);
-    const copy = new Playtest(demoWorld());
-    copy.run.restore(g.run.snapshot());
-    expect(copy.run.socialCount(DEVON)).toBe(1);
-  });
-
-  it("ends an abandoned work talk without a reward or a risk", () => {
-    const g = new Playtest(demoWorld());
-    const id = g.run.files.setup.npcPlacements.find((c) => g.run.view(c.id)?.prompt)?.id;
-    expect(id).toBeDefined();
-    const before = g.run.reputation;
-    g.run.abandonPrompt(id ?? "");
-    expect(g.run.view(id ?? "")?.prompt).toBeUndefined();
-    expect([g.run.ep, g.run.reputation]).toEqual([0, before]);
-  });
-
+describe("help and running out of time (SCR-1541)", () => {
   it("picks one of the open answers when the time is up", () => {
     const g = new Playtest(demoWorld());
     expect(["a", "b"]).toContain(g.run.timeoutChoice("test", ["a", "b"]));

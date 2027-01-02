@@ -103,11 +103,11 @@ describe("Work Week 1.1 run", () => {
     const solB = levelB.solution;
     run.setBoard("mon-puzzle-two", solB);
     expect(run.submitSudoku("mon-puzzle-two")).toBe("solved");
-    // A third attempt abandoned without submitting.
+    // A third attempt never submitted runs out.
     run.advance(1, 540);
     run.accept("tue-puzzle");
-    run.abandon("tue-puzzle");
-    expect(run.attempts.get("tue-puzzle")?.status).toBe("abandoned");
+    run.advance(4, 17 * 60);
+    expect(run.attempts.get("tue-puzzle")?.status).toBe("expired");
   });
 
   it("expires offers at their deadline and refuses acceptance at it", () => {

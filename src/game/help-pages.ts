@@ -84,7 +84,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
     lead: "Click or tap a person to talk. To chat, use the Menu<!--pc--> or Enter<!--/pc-->.",
     points: [
       "Work talk: each bar shows how likely you gain (+) or lose (−) Reputation.",
-      "Questions are timed: no answer picks one at random. Abandon is the only way out.",
+      "Questions are timed: no answer picks one at random. Once asked, you must answer.",
       "Get to know: each answer shows its color odds and a gain or loss.",
       "Short of a goal? Meet the day's others, and then people offer favors.",
     ],
@@ -109,7 +109,7 @@ export const HELP_PAGES: readonly HelpPage[] = [
     points: [
       "Accept an invite ({inbox} or a person) to add a meeting. Meetings can overlap.",
       "Join by being in the room in the first 15 minutes. You can teleport to its door once.",
-      "You cannot close a meeting, only abandon it. You keep rewards for finished tasks.",
+      "A meeting cannot be closed or left: finish it.",
       "Meeting rooms have a purple calendar symbol on the maps.",
     ],
     diagram: "calendar",

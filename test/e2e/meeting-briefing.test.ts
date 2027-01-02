@@ -16,7 +16,7 @@ describe("A meeting's briefing (SCR-1941)", () => {
   it("is said after the opening lines by whoever sent the invitation (SCR-2460)", () => {
     const g = new Playtest(toppleAndCo(), { seed: 1 });
     g.skipTo(TUE, 13 * 60);
-    expect(g.run.respondToInvitation("tue-sample", true)).toBe(true);
+    expect(g.run.acceptInvitation("tue-sample")).toBe(true);
     g.skipTo(TUE, 14 * 60);
     expect(g.run.joinMeeting("tue-sample")).toBe(true);
     const said: { speaker: string; npcId: string | undefined; text: string }[] = [];

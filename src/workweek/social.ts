@@ -31,7 +31,7 @@ export const SOCIAL_MAX = 100;
 /** Largest delta of one award on one axis. */
 export const SOCIAL_DELTA_MAX = 10;
 /** "Test social interaction" awards an NPC gives per run (per run, not per day). */
-export const SOCIAL_AWARD_CAP = 3;
+export const SOCIAL_AWARD_CAP = 1;
 /** What an AI chat may move an axis the NPC's type does not stand for. */
 export const DEFAULT_SOCIAL_RANGE: SocialRange = { min: -1, max: 1 };
 

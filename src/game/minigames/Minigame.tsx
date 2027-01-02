@@ -10,15 +10,6 @@ import { GameResult, useResultDue, type RunPay } from "./Result";
 import { DifficultyContext, HelpUseless } from "./shared";
 import { GameWords, useBacking } from "./looks";
 
-/** A replay given up: the task stays as it was finished before, and no result is repeated. */
-function GaveUp(): JSX.Element {
-  return (
-    <p class="mg__result is-lose" data-testid="minigame-gave-up" role="status">
-      Abandoned.
-    </p>
-  );
-}
-
 /** What a finished attempt paid and could have, for its result screen. */
 export const runPay = (run: WorkWeekRun, attempt: TaskAttempt): RunPay => ({
   paid: run.paidFor(attempt.id) ?? { ep: 0, pp: 0 },
@@ -72,7 +63,7 @@ function EndScreen({ children }: { readonly children: JSX.Element }): JSX.Elemen
 
 /**
  * What takes the board's place once a try has ended (a minigame's or a Sudoku's): the result
- * screen, or that it was given up; undefined while the board shows.
+ * screen; undefined while the board shows.
  */
 export function useEndScreen(run: WorkWeekRun, attempt: TaskAttempt): JSX.Element | undefined {
   const active = attempt.status === "active";
@@ -83,10 +74,10 @@ export function useEndScreen(run: WorkWeekRun, attempt: TaskAttempt): JSX.Elemen
     active,
     played.current && attempt.status === "completed" && !attempt.solvedByHint,
   );
-  if (attempt.gaveUp !== true && !due) return undefined;
+  if (!due) return undefined;
   return (
     <EndScreen>
-      {attempt.gaveUp === true ? <GaveUp /> : <AttemptResult run={run} attempt={attempt} />}
+      <AttemptResult run={run} attempt={attempt} />
     </EndScreen>
   );
 }

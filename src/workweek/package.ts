@@ -208,7 +208,7 @@ const intro = z.strictObject({
 
 /** The rules of a Challenge scenario (SCR-1630): a pure test, with a few lives and no hints. */
 const challenge = z.strictObject({
-  /** Reputation a miss takes: a wrong or late answer, an unsolved minigame, or Abandon. */
+  /** Reputation a miss takes: a wrong or late answer, or an unsolved minigame. */
   missCost: z.number().int().min(1).max(100),
   /** Seconds to answer each quiz question; the word count decides outside a Challenge. */
   seconds: z.number().int().min(5).max(120),

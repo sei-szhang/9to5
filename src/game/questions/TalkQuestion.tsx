@@ -78,14 +78,6 @@ export function TalkQuestion({ run, id, onClose }: ViewProps): JSX.Element | nul
       kind="conversation"
       theme="person"
       onClose={reply ? onClose : undefined}
-      onAbandon={
-        slide.rolled
-          ? undefined
-          : () => {
-              run.abandonPrompt(id);
-              onClose();
-            }
-      }
     >
       <WithWho run={run} id={id} />
       <p class="ww-tasks__meta" data-testid="talk-reward">

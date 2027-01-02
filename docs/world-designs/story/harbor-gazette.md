@@ -274,13 +274,13 @@ Where each comes from, scenario by scenario. The shared rules and perks are in
 
 Starts at Reputation 30, minimum 20. The highest goals ask Reputation 46, Skill 16, Rules −16 or lower.
 
-| Source             | What one gives                                                                                              | In this week                    |
-| ------------------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------- |
-| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                                                | 10 offered                      |
-| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick                  | up to 5 asked                   |
-| Social questions   | one color, −10 to +10                                                                                       | up to 24 (3 each from 8 people) |
-| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                                    | once a day per person           |
-| Favors (sure)      | Reputation +5, +6 to each of the giver's colors; on a color a goal wants low it takes that much off instead | repeatable, from 8 people       |
+| Source             | What one gives                                                                                              | In this week                   |
+| ------------------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                                                | 10 offered                     |
+| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick                  | up to 5 asked                  |
+| Social questions   | one color, −10 to +10                                                                                       | up to 8 (1 each from 8 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                                    | once a day per person          |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors; on a color a goal wants low it takes that much off instead | repeatable, from 8 people      |
 
 Favors for this week's colors: Skill from Osei, Mina, Harlan, The; Rules down from Ida, Mina, Pressman.
 
@@ -288,13 +288,13 @@ Favors for this week's colors: Skill from Osei, Mina, Harlan, The; Rules down fr
 
 Starts at Reputation 27, minimum 22. The highest goals ask Reputation 47, Skill 23, Power 23.
 
-| Source             | What one gives                                                                             | In this week                    |
-| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------- |
-| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                               | 9 offered                       |
-| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 5 asked                   |
-| Social questions   | one color, −10 to +10                                                                      | up to 24 (3 each from 8 people) |
-| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person           |
-| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 8 people       |
+| Source             | What one gives                                                                             | In this week                   |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------ |
+| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                               | 9 offered                      |
+| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 5 asked                  |
+| Social questions   | one color, −10 to +10                                                                      | up to 8 (1 each from 8 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person          |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 8 people      |
 
 Favors for this week's colors: Skill from Osei, Mina, Harlan, The; Power from Ida, Vance, Harlan.
 
@@ -302,13 +302,13 @@ Favors for this week's colors: Skill from Osei, Mina, Harlan, The; Power from Id
 
 Starts at Reputation 27, minimum 22. The highest goals ask Reputation 47, Vibe 19, Power 19.
 
-| Source             | What one gives                                                                             | In this week                    |
-| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------- |
-| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                               | 8 offered                       |
-| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 5 asked                   |
-| Social questions   | one color, −10 to +10                                                                      | up to 24 (3 each from 8 people) |
-| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person           |
-| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 8 people       |
+| Source             | What one gives                                                                             | In this week                   |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------------------------------ |
+| Work talks         | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1                               | 8 offered                      |
+| Meeting questions  | Reputation +6 (40 %) or −4; +4 (65 %) or −2; +3 (90 %) or −1. A few: +3 whichever you pick | up to 5 asked                  |
+| Social questions   | one color, −10 to +10                                                                      | up to 8 (1 each from 8 people) |
+| AI chat (optional) | their own colors, up to +10 (one-color type) or +7 (two)                                   | once a day per person          |
+| Favors (sure)      | Reputation +5, +6 to each of the giver's colors                                            | repeatable, from 8 people      |
 
 Favors for this week's colors: Vibe from Lil, The; Power from Ida, Vance, Harlan.
 

@@ -576,7 +576,7 @@ function solve(run: WorkWeekRun, a: TaskAttempt): void {
 
 function atComputer(run: WorkWeekRun, a: Of<"computer">["action"]): boolean {
   if (a.type === "accept") return run.accept(a.offerId) !== undefined;
-  if (a.type === "invite") return run.respondToInvitation(a.meetingId, true);
+  if (a.type === "invite") return run.acceptInvitation(a.meetingId);
   return run.leaveForToday();
 }
 
@@ -585,7 +585,7 @@ function withNpc(run: WorkWeekRun, id: string, a: Of<"npc">["action"]): boolean 
     case "accept":
       return run.accept(a.offerId) !== undefined;
     case "meeting":
-      return run.respondToMeetingOffer(id, true);
+      return run.acceptMeetingOffer(id);
     case "talk":
       return run.answerPrompt(id, a.choiceId) !== undefined;
     case "social":

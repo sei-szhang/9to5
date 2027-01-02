@@ -1,4 +1,4 @@
-import type { ComponentChildren, JSX } from "preact";
+import type { JSX } from "preact";
 import { swatchBackground, type MeetingView, type WorkWeekRun } from "../workweek";
 import { Character } from "./Character";
 import { Dock } from "./dock/Dock";
@@ -6,16 +6,13 @@ import { Dock } from "./dock/Dock";
 /**
  * People talking before a meeting's task (SCR-2460): the speaker in the interaction panel, as in
  * any chat, with Continue as the only choice. Above it a small window shows the world's meeting
- * picture and holds Abandon.
+ * picture.
  */
 export function MeetingTalk(props: {
   readonly run: WorkWeekRun;
   readonly title: string;
   readonly picture: string | undefined;
   readonly line: NonNullable<MeetingView["talk"]>;
-  /** A pop-up is asking over the panel: Continue waits. */
-  readonly held: boolean;
-  readonly abandon: ComponentChildren;
   readonly onContinue: () => void;
 }): JSX.Element {
   const { line } = props;
@@ -26,7 +23,6 @@ export function MeetingTalk(props: {
       <div class="meeting-scene" role="group" aria-label={props.title} data-testid="meeting-scene">
         <div class="computer__bar">
           <span>{props.title}</span>
-          <span class="computer__bar-actions">{props.abandon}</span>
         </div>
         {props.picture === undefined ? null : (
           <div class="meeting-scene__frame">
@@ -60,7 +56,6 @@ export function MeetingTalk(props: {
           {
             label: "Continue",
             testId: "meeting-continue",
-            off: props.held ? "Answer the question first" : undefined,
             onPick: props.onContinue,
           },
         ]}

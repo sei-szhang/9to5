@@ -88,19 +88,7 @@ export function TriviaQuestionView({ run, id, onClose }: ViewProps): JSX.Element
   const out = trivia.eliminated[q.id] ?? [];
   if (summary) return <QuizSummary run={run} attempt={a} onClose={onClose} />;
   return (
-    <Frame
-      title={a.offer.task.title}
-      theme="task"
-      onClose={active ? undefined : onClose}
-      onAbandon={
-        active
-          ? () => {
-              run.abandon(id);
-              onClose();
-            }
-          : undefined
-      }
-    >
+    <Frame title={a.offer.task.title} theme="task" onClose={active ? undefined : onClose}>
       <div class="ww-quiz">
         {given === undefined ? (
           <HintButton

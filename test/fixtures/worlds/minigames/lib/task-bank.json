@@ -16,8 +16,7 @@
           "mode": "draw",
           "count": 1
         },
-        "repeatable": true,
-        "retryAfterAbandon": true
+        "repeatable": true
       },
       "reward": {
         "ep": 3,
@@ -37,8 +36,7 @@
           "mode": "draw",
           "count": 1
         },
-        "repeatable": true,
-        "retryAfterAbandon": true
+        "repeatable": true
       },
       "reward": {
         "ep": 3,
@@ -58,8 +56,7 @@
           "mode": "draw",
           "count": 1
         },
-        "repeatable": true,
-        "retryAfterAbandon": true
+        "repeatable": true
       },
       "reward": {
         "ep": 3,
@@ -79,8 +76,7 @@
           "mode": "draw",
           "count": 1
         },
-        "repeatable": true,
-        "retryAfterAbandon": true
+        "repeatable": true
       },
       "reward": {
         "ep": 3,
@@ -100,8 +96,7 @@
           "mode": "draw",
           "count": 1
         },
-        "repeatable": true,
-        "retryAfterAbandon": true
+        "repeatable": true
       },
       "reward": {
         "ep": 3,
@@ -121,8 +116,7 @@
           "mode": "draw",
           "count": 1
         },
-        "repeatable": true,
-        "retryAfterAbandon": true
+        "repeatable": true
       },
       "reward": {
         "ep": 3,
@@ -142,8 +136,7 @@
           "mode": "draw",
           "count": 1
         },
-        "repeatable": true,
-        "retryAfterAbandon": true
+        "repeatable": true
       },
       "reward": {
         "ep": 3,
@@ -163,8 +156,7 @@
           "mode": "draw",
           "count": 1
         },
-        "repeatable": true,
-        "retryAfterAbandon": true
+        "repeatable": true
       },
       "reward": {
         "ep": 3,
@@ -184,8 +176,7 @@
           "mode": "draw",
           "count": 1
         },
-        "repeatable": true,
-        "retryAfterAbandon": true
+        "repeatable": true
       },
       "reward": {
         "ep": 3,
@@ -205,8 +196,7 @@
           "mode": "draw",
           "count": 1
         },
-        "repeatable": true,
-        "retryAfterAbandon": true
+        "repeatable": true
       },
       "reward": {
         "ep": 3,

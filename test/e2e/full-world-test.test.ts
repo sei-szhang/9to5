@@ -209,14 +209,13 @@ describe("Task board world", () => {
     const g = new Playtest(demoWorld());
     g.accept("mon-talk");
     g.accept("mon-trivia");
-    const puzzle = g.accept("mon-puzzle");
-    g.run.abandon(puzzle?.id ?? "");
+    g.accept("mon-puzzle");
     g.skipTo(MON, 14 * 60 + 30);
     const all = [...g.run.attempts.values()];
     const names = (f: Partial<TaskFilters>, k: TaskSort, d?: SortDir): string[] =>
       arrangeTasks(all, { ...NO_FILTERS, ...f }, k, d).map((a) => a.id);
-    expect(names({ status: "open" }, "due")).toEqual(["mon-talk"]);
-    expect(names({ status: "abandoned" }, "due")).toHaveLength(2); // abandoned and expired
+    expect(names({ status: "open" }, "due")).toEqual(["mon-talk", "mon-puzzle"]);
+    expect(names({ status: "expired" }, "due")).toHaveLength(1);
     expect(names({ type: "trivia" }, "due")).toEqual(["mon-trivia"]);
     expect(names({}, "due", "asc")[0]).toBe("mon-trivia"); // due 14:30, the others 17:00
     expect(names({}, "due", "desc").at(-1)).toBe("mon-trivia");

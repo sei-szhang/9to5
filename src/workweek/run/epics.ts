@@ -39,8 +39,11 @@ export abstract class RunEpics extends RunItems {
     );
   }
 
-  /** The offers of a task still to come: who or what makes them, and from which week minute. */
-  private laterOffers(taskId: string): { at: number; text: string }[] {
+  /**
+   * The offers of a task still to come: who or what makes them, and from which week minute. With
+   * `anyStanding`, one that today's Reputation still holds back counts too.
+   */
+  private laterOffers(taskId: string, anyStanding = false): { at: number; text: string }[] {
     const today = this.today().day;
     const out: { at: number; text: string }[] = [];
     for (const c of this.files.setup.npcPlacements)
@@ -50,7 +53,7 @@ export abstract class RunEpics extends RunItems {
         const made = this.offers.get(`${c.id}/${String(day)}`);
         if (made && made.status !== "open") continue;
         if (deadlineMinute(d.offer.deadline) <= this.now) continue;
-        if (day === today && !this.gateOpen(d.offer.reputation)) continue;
+        if (day === today && !anyStanding && !this.gateOpen(d.offer.reputation)) continue;
         const room = this.roomOf(c.id);
         const where = room ? ` in room ${room}` : "";
         const name = this.personName(c.id);
@@ -72,6 +75,26 @@ export abstract class RunEpics extends RunItems {
       }
     });
     return out.sort((a, b) => a.at - b.at);
+  }
+
+  /**
+   * Whether a task that is neither finished nor under way can no longer be had this week: nobody
+   * offers it again, or a task it requires has expired.
+   */
+  private expiredTask(task: TaskDefinition, done: ReadonlySet<string>): boolean {
+    const needed = (task.requires ?? []).filter((id) => !done.has(id));
+    const lost = needed.some((id) => {
+      const before = this.tasks.get(id);
+      const underway = this.activeAttempts().some((a) => a.offer.task.id === id);
+      return !!before && !underway && this.expiredTask(before, done);
+    });
+    if (lost) return true;
+    if (this.inInbox(task.id) || this.laterOffers(task.id, true).length > 0) return false;
+    return !this.meetings.some(
+      (m) =>
+        m.taskIds.includes(task.id) &&
+        (this.canAcceptMeeting(m.id) || (this.onCalendar(m.id) && this.statusOf(m.id) !== "done")),
+    );
   }
 
   /** What the player does next to get a task they have not accepted (SCR-360). */
@@ -136,9 +159,11 @@ export abstract class RunEpics extends RunItems {
               ? "done"
               : active
                 ? "active"
-                : waitingFor.length > 0
-                  ? "locked"
-                  : "open";
+                : this.expiredTask(task, done)
+                  ? "expired"
+                  : waitingFor.length > 0
+                    ? "locked"
+                    : "open";
             return { task, state, waitingFor, next: this.whereToGet(task) };
           },
         );

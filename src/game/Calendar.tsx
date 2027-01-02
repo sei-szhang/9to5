@@ -147,7 +147,6 @@ const ATTENDANCE_TEXT = {
   none: "Missed",
   joined: "In the meeting",
   attended: "Attended",
-  abandoned: "Left early",
 } as const;
 
 /** Name, status, day and time, room, tasks, rewards and, once on the calendar, how it went. */
@@ -203,48 +202,31 @@ export function MeetingFacts(props: { readonly entry: CalendarEntry }): JSX.Elem
 }
 
 /**
- * A meeting offered in the Inbox or by an NPC: its details with Accept and
- * Decline, or why it can no longer be accepted (SCR-290). Accepted ones move to the calendar.
+ * A meeting offered in the Inbox: its details with Accept, or why it can no longer be accepted
+ * (SCR-290). Accepted ones move to the calendar.
  */
 export function InviteCard(props: {
   readonly run: WorkWeekRun;
   readonly entry: CalendarEntry;
-  readonly onRespond: (accept: boolean) => void;
+  readonly onAccept: () => void;
 }): JSX.Element {
   const words = useStationWords();
-  const { run, entry, onRespond } = props;
+  const { run, entry, onAccept } = props;
   const open = run.canAcceptMeeting(entry.meeting.id);
   return (
     <div class="ww-offer ww-cal__card" data-meeting={entry.meeting.id}>
       <MeetingFacts entry={entry} />
       {open ? (
         <div class="ww-cal__actions">
-          <button
-            type="button"
-            class="computer__button ww-offer__accept"
-            onClick={() => {
-              onRespond(true);
-            }}
-          >
+          <button type="button" class="computer__button ww-offer__accept" onClick={onAccept}>
             Accept
-          </button>
-          <button
-            type="button"
-            class="computer__button"
-            onClick={() => {
-              onRespond(false);
-            }}
-          >
-            Decline
           </button>
         </div>
       ) : (
         <p class="ww-offer__status">
           {entry.state.rsvp === "accepted"
             ? `On your ${calendarWord(words)}.`
-            : entry.state.rsvp === "declined"
-              ? "Declined."
-              : "This meeting can no longer be accepted."}
+            : "This meeting can no longer be accepted."}
         </p>
       )}
     </div>

@@ -267,7 +267,7 @@ export function DayAndComputer(props: {
             if (!run.leaveForToday()) return;
             props.session.current?.advanceClockTo(minutesOf("17:00"));
           }}
-          onDeclineMeeting={(id) => {
+          onStepOutOfMeeting={(id) => {
             stepOut(run.meeting(id), props.session.current);
             setModal(undefined);
           }}

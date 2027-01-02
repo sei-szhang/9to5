@@ -41,7 +41,3 @@
 .meeting-scene__picture {
   object-fit: contain;
 }
-/* The pop-up lies over the panel too. */
-.play .ww-meeting-confirm .ww-hintpop {
-  z-index: 40;
-}

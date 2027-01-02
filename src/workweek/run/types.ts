@@ -31,8 +31,6 @@ export interface Offer {
   status: "open" | "accepted" | "expired";
   /** A favor, offered while a Reputation or social capital goal is short (SCR-2250). */
   readonly favor?: boolean;
-  /** How often the task was abandoned and offered again (SCR-1551). */
-  abandoned?: number;
 }
 
 /** A delivered Inbox message. */
@@ -52,17 +50,17 @@ export interface InboxMessage {
 /** What the player did about a meeting (round 3 items 27–29). */
 export interface MeetingState {
   /**
-   * Answer to the invitation: none yet, accepted, declined, or deleted from the calendar. Only
-   * accepted meetings are on the calendar (SCR-290).
+   * Answer to the invitation: none yet, or accepted, which puts the meeting on the calendar
+   * (SCR-290).
    */
-  rsvp: "none" | "accepted" | "declined";
+  rsvp: "none" | "accepted";
   /** Week minute the meeting was accepted, and who it was accepted from. */
   acceptedAt?: number;
   acceptedFrom?: string;
   /** The calendar teleport to the entrance was used (once per meeting). */
   teleported: boolean;
-  /** Attendance, set by the meeting flow: joined (in the room), abandoned or attended. */
-  attendance: "none" | "joined" | "abandoned" | "attended";
+  /** Attendance, set by the meeting flow: joined (in the room) or attended. */
+  attendance: "none" | "joined" | "attended";
   /** Progress through the meeting's chain, once joined (SCR-210). */
   flow?: MeetingFlow;
 }
@@ -75,8 +73,6 @@ interface MeetingFlow {
   heard?: number;
   /** Help raised the chances of the current question by this much. */
   boost?: number;
-  /** The question given up, so that the meeting can go on. */
-  skipped?: string;
   /** The outcome of each answered question, by prompt id. */
   readonly answers: Record<string, PromptResult>;
 }
@@ -146,7 +142,7 @@ export type TeleportCheck =
   | { readonly ok: true; readonly meeting: Meeting }
   | {
       readonly ok: false;
-      readonly reason: "unknown" | "not-starting" | "used" | "declined" | "locked";
+      readonly reason: "unknown" | "not-starting" | "used" | "locked";
       readonly message: string;
     };
 
@@ -186,7 +182,7 @@ export interface TaskAttempt {
   solvedByHint?: boolean;
   readonly id: string;
   readonly offer: Offer;
-  status: "active" | "completed" | "abandoned" | "expired";
+  status: "active" | "completed" | "expired";
   /** How many times a repeatable task was started over (SCR-650). */
   readonly plays?: number;
   /** Week minute at which the offer was accepted. */
@@ -197,12 +193,6 @@ export interface TaskAttempt {
   quality?: number;
   /** For a completed minigame: the quality times what speed or misses took off; scales PP. */
   score?: number;
-  /** The finished play a replay started from: abandoning the replay goes back to it. */
-  previous?: TaskAttempt;
-  /** No more replays: a replay was abandoned. */
-  closed?: boolean;
-  /** The play given up last was a replay: this is the finished one it started from. */
-  gaveUp?: boolean;
   /** "solved", "failed" (submitted unsuccessful) or "done". */
   outcome?: "solved" | "failed" | "done";
   readonly trivia?: TriviaState;
@@ -248,8 +238,11 @@ export interface InventoryEntry {
 /** One task of an epic as the task list shows it (SCR-242). */
 export interface EpicTask {
   readonly task: TaskDefinition;
-  /** Locked: a required task is not finished yet. Open: nothing stands in the way. */
-  readonly state: "locked" | "open" | "active" | "done";
+  /**
+   * Locked: a required task is not finished yet. Open: nothing stands in the way. Expired: it can
+   * no longer be taken or finished this week.
+   */
+  readonly state: "locked" | "open" | "active" | "done" | "expired";
   /** Titles of the required tasks still to finish. */
   readonly waitingFor: readonly string[];
   /** Where to get it: "Accept it in your Inbox" (`WorkWeekRun.whereToGet`). */
@@ -330,7 +323,6 @@ export interface RunSnapshot {
   readonly prompts: Map<string, string>;
   readonly promptBoost: Map<string, number>;
   readonly talked: Set<string>;
-  readonly socialSkips: Map<string, number>;
   readonly socialHints: Set<string>;
   readonly ambientCount: Map<string, number>;
   readonly objectGames?: Map<string, TaskAttempt>;

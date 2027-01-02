@@ -118,7 +118,7 @@ export abstract class SessionTravel extends SessionState {
     const all = [
       ...(this.computer ? [this.computer] : []),
       ...spots,
-      ...pickups,
+      ...pickups.filter((s) => !this.options.collected?.(s.id)),
       ...readables,
       ...this.lyingCollectibles(),
     ];

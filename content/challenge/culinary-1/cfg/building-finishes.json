@@ -66,6 +66,26 @@
       "floorId": "f1-hall",
       "spaceId": "f1-shaker-room",
       "presetId": "shaker-room"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-dish-prize",
+      "presetId": "dish-prize"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-ingredients-prize",
+      "presetId": "ingredients-prize"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-technique-prize",
+      "presetId": "technique-prize"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-drinks-prize",
+      "presetId": "drinks-prize"
     }
   ]
 }

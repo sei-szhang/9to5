@@ -1,4 +1,4 @@
-import { type Mood, type StyleId, type Vec2 } from "../../core";
+import { type EmoteId, type Mood, type StyleId, type Vec2 } from "../../core";
 import { type CharacterPose } from "../character";
 import { type FloorModel } from "../../world";
 import { type PickResult } from "../picking";
@@ -110,8 +110,8 @@ export interface RenderHandle {
   setNpcBadges(badges: ReadonlyMap<string, NpcBadge | undefined>): void;
   /** A chat bubble over the player (`"player"`) or an NPC id; undefined clears it. */
   setSpeech(who: string, text: string | undefined): void;
-  /** An NPC hops for joy or sinks for a moment (SCR-2300). */
-  react(npcId: string, kind: "cheer" | "slump"): void;
+  /** The player (`"player"`) or an NPC makes an emote (SCR-2660). */
+  emote(who: string, emote: EmoteId): void;
   /** Shows the flashing chat triangle on the ground (undefined hides it); round-3 item 17. */
   setChatCone(cone: ChatConeShape | undefined): void;
   zoomBy(steps: number): void;
@@ -129,8 +129,8 @@ export interface RenderHandle {
   setCameraLock(locked: boolean): void;
   /**
    * First-person view at head height (SCR-049), or undefined for the third-person camera. The
-   * player's own body and speech bubble are hidden, the rooms get ceilings and every wall stands
-   * at full height, also with Low walls on.
+   * player's head and speech bubble are hidden (looking down shows their body), the rooms get
+   * ceilings and every wall stands at full height, also with Low walls on.
    */
   setFirstPerson(view: FirstPersonCamera | undefined): void;
   resize(width: number, height: number, pixelRatio: number): void;

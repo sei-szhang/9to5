@@ -21,7 +21,7 @@ import { signed } from "../words";
 import { UnlockLine } from "../WorkWeekPanels";
 import { offerChoice, offerRewards } from "../tasks/offers";
 import { useRun } from "../ww-hooks";
-import { onReaction } from "../rewards/react";
+import { announceLeave, onReaction } from "../rewards/react";
 import { Dock, type DockOption, type DockProps } from "./Dock";
 import { answeredQuizzes, triviaReply } from "./trivia-reply";
 import { ReputationBar } from "./ReputationBar";
@@ -346,6 +346,12 @@ export function NpcDock(props: NpcProps): JSX.Element | null {
     awards: run.socialAwards.filter((a) => a.npcId === npcId).length,
   }));
   const reaction = useReaction(npcId);
+  useEffect(
+    () => () => {
+      announceLeave(npcId, run.reputation - start.reputation);
+    },
+    [run, npcId, start],
+  );
   const view = run.view(npcId);
   if (!view) return null;
   const t: Talk = { ...props, view, finished, finish };

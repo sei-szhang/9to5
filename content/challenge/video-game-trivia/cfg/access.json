@@ -64,6 +64,26 @@
       "connectionId": "f1-door-lab",
       "state": "closed",
       "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-arcade-prize",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-quest-prize",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-action-prize",
+      "state": "closed",
+      "access": "locked"
+    },
+    {
+      "connectionId": "f1-door-studio-prize",
+      "state": "closed",
+      "access": "locked"
     }
   ],
   "floors": []

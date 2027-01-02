@@ -1,27 +1,16 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { Character } from "../../render/character";
-import { announceReaction, onReaction } from "./react";
-
-afterEach(() => {
-  vi.restoreAllMocks();
-});
-
-const stand = (c: Character): void => {
-  c.update(0, 0, 0, 0, { state: "idle", phase: 0 }, 0);
-};
+import { describe, expect, it } from "vitest";
+import { announceLeave, announceReaction, onLeave, onReaction } from "./react";
 
 describe("reactions", () => {
-  it("lifts a cheering figure off the floor and sets it down again", () => {
-    const clock = vi.spyOn(performance, "now").mockReturnValue(1000);
-    const c = new Character(undefined, "#888888");
-    c.react("cheer");
-    clock.mockReturnValue(1200);
-    stand(c);
-    expect(c.root.position.y).toBeGreaterThan(0.1);
-    clock.mockReturnValue(3000);
-    stand(c);
-    expect(c.root.position.y).toBe(0);
-    c.dispose();
+  it("claps or facepalms as Reputation rose or fell in the conversation", () => {
+    const heard: string[] = [];
+    const off = onLeave((id, emote) => heard.push(`${id} ${emote}`));
+    announceLeave("a", 3);
+    announceLeave("b", -1);
+    announceLeave("c", 0);
+    off();
+    announceLeave("d", 3);
+    expect(heard).toEqual(["a clap", "b facepalm"]);
   });
 
   it("tells listeners until they leave", () => {

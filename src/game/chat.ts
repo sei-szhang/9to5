@@ -218,14 +218,20 @@ export class ChatController {
     const earlier = [...this.log];
     this.add("you", "You", text);
     this.bubble(PLAYER_ID, text);
-    if (!llm?.available) {
-      this.add("system", "", NO_ONE_HEARS);
+    if (!llm?.available || !person) {
+      this.add("system", "", llm?.available ? NO_ONE_IN_FRONT : NO_ONE_HEARS);
       return;
     }
-    if (!person) {
-      this.add("system", "", NO_ONE_IN_FRONT);
-      return;
-    }
+    if (await this.reply(llm, person, earlier, text)) await this.score(llm, person, text);
+  }
+
+  /** Asks the model for `person`'s answer and shows it; false when there is nothing to score. */
+  private async reply(
+    llm: ChatLlm,
+    person: ChatPerson,
+    earlier: readonly ChatEntry[],
+    text: string,
+  ): Promise<boolean> {
     this.deps.onAddress?.(person.id);
     this.think(person.id);
     try {
@@ -234,15 +240,15 @@ export class ChatController {
       ).trim();
       this.stopThinking(person.id);
       this.deps.onAiMessage();
-      if (reply === "") return;
+      if (reply === "") return false;
       this.answered(person, reply);
+      return true;
     } catch (error) {
       this.stopThinking(person.id);
       const why = error instanceof Error ? error.message : "unknown error";
       this.add("system", "", `${person.name} did not answer (${why}).`);
-      return;
+      return false;
     }
-    await this.score(llm, person, text);
   }
 
   /** An NPC's reply: in the chat and over their head. */
@@ -331,18 +337,23 @@ export class ChatController {
         ),
       );
       this.deps.onAiMessage();
-      const scores = parseScores(reply);
-      if (!scores) {
-        social.note?.(`social: invalid score reply for ${person.name}`);
-        this.add("system", "", `${person.name}'s reaction could not be read; nothing counted.`);
-        return;
-      }
-      const award = social.award(person.id, scores, text);
-      const seen = award ? `noticed: ${socialSummary(award.scores)}` : "saw nothing to judge";
-      this.add("system", "", `${person.name} ${seen}.`);
+      this.judge(social, person, reply, text);
     } catch (error) {
       social.note?.(`social: scoring failed (${error instanceof Error ? error.message : "error"})`);
     }
+  }
+
+  /** Awards what the scoring reply says and reports it; an unreadable reply counts nothing. */
+  private judge(social: ChatSocial, person: ChatPerson, reply: string, text: string): void {
+    const scores = parseScores(reply);
+    if (!scores) {
+      social.note?.(`social: invalid score reply for ${person.name}`);
+      this.add("system", "", `${person.name}'s reaction could not be read; nothing counted.`);
+      return;
+    }
+    const award = social.award(person.id, scores, text);
+    const seen = award ? `noticed: ${socialSummary(award.scores)}` : "saw nothing to judge";
+    this.add("system", "", `${person.name} ${seen}.`);
   }
 
   private add(from: ChatEntry["from"], name: string, text: string): void {

@@ -11,6 +11,8 @@ export function ExitDialog(props: {
   /** Unset where the run pays no EP. */
   readonly ep: number | undefined;
   readonly pp: number;
+  /** A Challenge keeps its PP only by a trophy (SCR-2640). */
+  readonly challenge?: boolean | undefined;
   readonly onExit: () => void;
   readonly onStay: () => void;
 }): JSX.Element {
@@ -33,11 +35,15 @@ export function ExitDialog(props: {
     <div class="play__scrim">
       <div class="play__dialog" role="alertdialog" aria-modal="true" aria-label="Exit?">
         <h2>Exit?</h2>
-        <p>
-          This run has {props.ep === undefined ? "" : `${String(props.ep)} EP and `}
-          {String(props.pp)} PP. The run is not saved: a day's rewards are banked when it ends, so
-          leaving now drops what you earned since.
-        </p>
+        {props.challenge ? (
+          <p>Your {String(props.pp)} PP counts only if you leave with a trophy.</p>
+        ) : (
+          <p>
+            This run has {props.ep === undefined ? "" : `${String(props.ep)} EP and `}
+            {String(props.pp)} PP. The run is not saved: a day's rewards are banked when it ends, so
+            leaving now drops what you earned since.
+          </p>
+        )}
         <div class="play__pause-actions">
           <Button variant="danger" onClick={props.onExit} autoFocus>
             Exit <kbd>X</kbd>

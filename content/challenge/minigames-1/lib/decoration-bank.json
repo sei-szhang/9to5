@@ -29,6 +29,12 @@
       "wallColor": "#D6E4F5"
     },
     {
+      "id": "grid-prize",
+      "label": "The Answer Key",
+      "floorColor": "#B8912F",
+      "wallColor": "#D6E4F5"
+    },
+    {
       "id": "inbox-1",
       "label": "The Mail Room",
       "floorColor": "#8a5a44",
@@ -44,6 +50,12 @@
       "id": "inbox-3",
       "label": "The Postmaster's Desk",
       "floorColor": "#634131",
+      "wallColor": "#F2E2D5"
+    },
+    {
+      "id": "inbox-prize",
+      "label": "The Golden Mailbag",
+      "floorColor": "#B8912F",
       "wallColor": "#F2E2D5"
     },
     {
@@ -65,6 +77,12 @@
       "wallColor": "#F5D8D8"
     },
     {
+      "id": "stapler-prize",
+      "label": "The Golden Staple",
+      "floorColor": "#B8912F",
+      "wallColor": "#F5D8D8"
+    },
+    {
       "id": "cables-1",
       "label": "The Patch Room",
       "floorColor": "#2f6b5e",
@@ -80,6 +98,12 @@
       "id": "cables-3",
       "label": "The Server Vault",
       "floorColor": "#224d44",
+      "wallColor": "#D5EFE8"
+    },
+    {
+      "id": "cables-prize",
+      "label": "The Green Light",
+      "floorColor": "#B8912F",
       "wallColor": "#D5EFE8"
     },
     {
@@ -101,6 +125,12 @@
       "wallColor": "#E2F0D8"
     },
     {
+      "id": "sums-prize",
+      "label": "The Balanced Books",
+      "floorColor": "#B8912F",
+      "wallColor": "#E2F0D8"
+    },
+    {
       "id": "copier-1",
       "label": "The Copy Corner",
       "floorColor": "#555b66",
@@ -116,6 +146,12 @@
       "id": "copier-3",
       "label": "The Great Copier",
       "floorColor": "#3d4249",
+      "wallColor": "#E4E7EC"
+    },
+    {
+      "id": "copier-prize",
+      "label": "The Clean Copy",
+      "floorColor": "#B8912F",
       "wallColor": "#E4E7EC"
     },
     {
@@ -137,6 +173,12 @@
       "wallColor": "#EFE0D2"
     },
     {
+      "id": "coffee-prize",
+      "label": "The Last Drop",
+      "floorColor": "#B8912F",
+      "wallColor": "#EFE0D2"
+    },
+    {
       "id": "typos-1",
       "label": "The Draft Room",
       "floorColor": "#6a4c8c",
@@ -152,6 +194,12 @@
       "id": "typos-3",
       "label": "The Editor's Den",
       "floorColor": "#4c3765",
+      "wallColor": "#E8DDF4"
+    },
+    {
+      "id": "typos-prize",
+      "label": "The Final Proof",
+      "floorColor": "#B8912F",
       "wallColor": "#E8DDF4"
     },
     {
@@ -173,6 +221,12 @@
       "wallColor": "#D8E8F7"
     },
     {
+      "id": "faces-prize",
+      "label": "The Reunion",
+      "floorColor": "#B8912F",
+      "wallColor": "#D8E8F7"
+    },
+    {
       "id": "giant-1",
       "label": "The Wide Grid",
       "floorColor": "#27496d",
@@ -188,6 +242,12 @@
       "id": "giant-3",
       "label": "The Grand Grid",
       "floorColor": "#1c354e",
+      "wallColor": "#CFDFF0"
+    },
+    {
+      "id": "giant-prize",
+      "label": "The Final Square",
+      "floorColor": "#B8912F",
       "wallColor": "#CFDFF0"
     },
     {
@@ -209,6 +269,12 @@
       "wallColor": "#F6E9CC"
     },
     {
+      "id": "blocks-prize",
+      "label": "The Day Off",
+      "floorColor": "#B8912F",
+      "wallColor": "#F6E9CC"
+    },
+    {
       "id": "gauntlet-1",
       "label": "The Warm-Up",
       "floorColor": "#3a3150",
@@ -224,6 +290,12 @@
       "id": "gauntlet-3",
       "label": "The Last Stand",
       "floorColor": "#2a233a",
+      "wallColor": "#DED8EC"
+    },
+    {
+      "id": "gauntlet-prize",
+      "label": "The Winners' Circle",
+      "floorColor": "#B8912F",
       "wallColor": "#DED8EC"
     }
   ]

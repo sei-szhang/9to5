@@ -3,7 +3,15 @@ import { skin, styleId } from "./styles/current";
 import { applyStride, GAITS } from "./styles/gait";
 import { buildLifelikeFigure } from "./styles/lifelike-figure";
 import * as THREE from "three";
-import { lookParams, resolveLook, type Mood, type PersonLookInput, type StyleId } from "../core";
+import {
+  lookParams,
+  resolveLook,
+  type EmoteId,
+  type Mood,
+  type PersonLookInput,
+  type StyleId,
+} from "../core";
+import { Emoter } from "./emotes";
 import { buildComicFigure } from "./styles/comic-figure";
 import { buildPixelFigure } from "./styles/pixel-figure";
 import { buildStorybookFigure } from "./styles/storybook-figure";
@@ -14,13 +22,24 @@ import { buildCyberFigure } from "./styles/cyber-figure";
 import { styledMarker } from "./styles/markers";
 import type { Figure } from "./figure";
 
-/** How long a cheer or a slump takes. */
-const REACTION_MS = 1400;
+/**
+ * How the player's own body stands under their eyes in first person: a little back, and lower, so
+ * that shoulders and raised hands do not fill the view.
+ */
+const OWN_VIEW = { backM: 0.14, height: 0.8 };
 
 /** Animation input of a character (mirrors sim snapshots without depending on `sim`). */
 export interface CharacterPose {
   readonly state: "idle" | "walk" | "hurry";
   readonly phase: number;
+}
+
+/** The styles that draw a person on a card, which has no body to look down at. */
+const CARD_STYLES: ReadonlySet<StyleId> = new Set<StyleId>(["pixel", "papercraft"]);
+
+/** The style of the player's figure as its own eyes see it in first person (SCR-2661). */
+export function ownViewStyle(style: StyleId): StyleId {
+  return CARD_STYLES.has(style) ? "lifelike" : style;
 }
 
 /** A white edge under the facing arrow, reaching a little past both sides of its outline. */
@@ -218,16 +237,27 @@ export class Character {
   readonly root = new THREE.Group();
   /** Everything but the accent ring; scaled by the look's height and size. */
   private readonly body = new THREE.Group();
-  private readonly style = styleId();
+  private readonly style: StyleId;
+  /** How tall the look is, against the plain figure. */
+  private readonly height: number;
   private readonly figure: Figure;
   private time = 0;
-  private reaction: { readonly kind: "cheer" | "slump"; readonly since: number } | undefined;
+  private readonly emoter: Emoter;
+  /** The player's own figure: walking away ends an emote. */
+  private readonly player: boolean;
 
-  /** `mood` is the player's face; NPCs keep their own. */
-  constructor(look: PersonLookInput | undefined, accentColor: string, mood?: Mood) {
+  /** `mood` is the player's face; NPCs keep their own. `style` defaults to the one in use. */
+  constructor(
+    look: PersonLookInput | undefined,
+    accentColor: string,
+    mood?: Mood,
+    style: StyleId = styleId(),
+  ) {
+    this.style = style;
     const params = lookParams(resolveLook(look));
     this.body.scale.set(params.scaleXZ, params.scaleY, params.scaleXZ);
     this.body.userData.size = this.body.scale.clone();
+    this.height = params.scaleY;
     this.figure = FIGURES[this.style](params, mood);
     this.body.add(...this.figure.parts);
     this.body.add(tapTarget());
@@ -235,12 +265,35 @@ export class Character {
     this.root.traverse((o) => {
       o.castShadow = true;
     });
-    this.root.add(floorMarker(accentColor, mood !== undefined));
+    this.player = mood !== undefined;
+    this.emoter = new Emoter(this.figure, this.body);
+    this.root.add(floorMarker(accentColor, this.player));
   }
 
-  /** Hops twice for joy, or sinks for a moment, from now (SCR-2300). */
-  react(kind: "cheer" | "slump"): void {
-    this.reaction = { kind, since: performance.now() };
+  /** Makes an emote (SCR-2660). A dance under way is not cut off by a clap. */
+  emote(id: EmoteId): void {
+    if (id === "clap" && this.emoter.playing === "dance") return;
+    this.emoter.start(id);
+  }
+
+  /** The emote being made, if any. */
+  get emoting(): EmoteId | undefined {
+    return this.emoter.playing;
+  }
+
+  /**
+   * The player's figure as its own eyes see it in first person (SCR-2661): no head or marker, and
+   * out of the way of the view ahead.
+   */
+  setOwnView(on: boolean): void {
+    const head = this.figure.parts.find((p) => p.name === "head");
+    if (head) head.visible = !on;
+    const marker = this.root.getObjectByName("facing-arrow");
+    if (marker) marker.visible = !on;
+    this.body.position.x = on ? -OWN_VIEW.backM : 0;
+    const size = this.body.userData.size as THREE.Vector3;
+    size.y = this.height * (on ? OWN_VIEW.height : 1);
+    this.body.scale.copy(size);
   }
 
   setMood(mood: Mood): void {
@@ -264,6 +317,8 @@ export class Character {
     this.root.position.set(x, y, z);
     this.root.rotation.y = -facing;
     const moving = pose.state !== "idle";
+    if (moving && this.player) this.emoter.stop();
+    this.emoter.reset();
     const gait = GAITS[this.style];
     const phase = pose.phase * gait.cadence;
     const stride = moving ? gait.stride(phase, pose.state === "hurry", this.time) : undefined;
@@ -272,21 +327,7 @@ export class Character {
     const torso = this.figure.torso;
     torso.scale.set(1, moving ? 1 : breathe, 1);
     torso.position.y = torso.userData.restY as number;
-    this.playReaction(y);
-  }
-
-  /** The hop or the slump, by the wall clock so that it plays also while the game waits. */
-  private playReaction(y: number): void {
-    const size = this.body.userData.size as THREE.Vector3;
-    if (!this.reaction) return;
-    const t = (performance.now() - this.reaction.since) / REACTION_MS;
-    const done = t >= 1;
-    if (this.reaction.kind === "cheer") {
-      this.root.position.y = y + (done ? 0 : Math.abs(Math.sin(t * 3 * Math.PI)) * 0.35 * (1 - t));
-    } else {
-      this.body.scale.y = size.y * (done ? 1 : 1 - 0.18 * Math.sin(Math.min(1, t) * Math.PI));
-    }
-    if (done) this.reaction = undefined;
+    this.emoter.apply(dt);
   }
 
   /** Frees GPU resources. */

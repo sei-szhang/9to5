@@ -19,7 +19,7 @@ is open from the start. Stairs go one floor at a time.
 | 4     | Sudoku 6×6, Calendar Tetris, The Gauntlet  |
 
 Each path has its own floor and wall colors, a sign and a picture beside its door, the game's
-machines along its walls and a keepsake beside its trophy.
+machines along its walls and a keepsake in front of its trophy.
 
 ## A path
 
@@ -32,12 +32,16 @@ the room before it is played, solved or not.
 | 2    | three              | medium                                           |
 | 3    | two and the master | hard, then extreme (a hard level with less time) |
 
-The master waits for the eight others, and the trophy waits for the master. A path plays one game,
+The master waits for the eight others, and the door to the trophy room waits for the master's room to be done. A path plays one game,
 from the built-in levels. The Gauntlet plays a different game at each of its nine players.
+
+Each path ends in its own trophy room, in the order of the table: The Answer Key, The Golden Mailbag, The Golden Staple, The Green Light, The Balanced Books,
+The Clean Copy, The Last Drop, The Final Proof, The Reunion, The Final Square, The Day Off and The
+Winners' Circle.
 
 ## Misses and points
 
-A miss is a game not fully solved, whether it timed out, was partly right or was abandoned. A solved
+A miss is a game not fully solved, whether it timed out or was partly right. A solved
 game pays up to 10 PP: all of it within half the time limit, falling to half at the limit. Games
 with a fixed pace pay all of it. **Three Lives** ends on the third miss and **Sudden Death**, opened
 by it, on the first. All 108 games solved quickly is 1,080 PP, which alone is 100%.

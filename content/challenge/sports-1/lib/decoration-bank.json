@@ -81,6 +81,30 @@
       "label": "The Pro Shop",
       "floorColor": "#3D7A8A",
       "wallColor": "#D8EEF3"
+    },
+    {
+      "id": "sport-prize",
+      "label": "The Winners' Podium",
+      "floorColor": "#B8912F",
+      "wallColor": "#D3E3EE"
+    },
+    {
+      "id": "athletes-prize",
+      "label": "The Trophy Cabinet",
+      "floorColor": "#B8912F",
+      "wallColor": "#F6EAC6"
+    },
+    {
+      "id": "rules-prize",
+      "label": "The Medal Table",
+      "floorColor": "#B8912F",
+      "wallColor": "#D8D8E2"
+    },
+    {
+      "id": "gear-prize",
+      "label": "The Prize Shelf",
+      "floorColor": "#B8912F",
+      "wallColor": "#D9CFC4"
     }
   ]
 }

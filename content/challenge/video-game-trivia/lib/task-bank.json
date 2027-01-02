@@ -99,6 +99,54 @@
           "f1-door-studio"
         ]
       }
+    },
+    {
+      "id": "arcade-end",
+      "name": "The High Score Vault",
+      "description": "Answer all three players in The High Score Vault.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-arcade-prize"
+        ]
+      }
+    },
+    {
+      "id": "quest-end",
+      "name": "The Dragon's Keep",
+      "description": "Answer all three players in The Dragon's Keep.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-quest-prize"
+        ]
+      }
+    },
+    {
+      "id": "action-end",
+      "name": "The Boss Arena",
+      "description": "Answer all three players in The Boss Arena.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-action-prize"
+        ]
+      }
+    },
+    {
+      "id": "studio-end",
+      "name": "The Indie Studio",
+      "description": "Answer all three players in The Indie Studio.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-studio-prize"
+        ]
+      }
     }
   ],
   "tasks": [
@@ -193,7 +241,8 @@
         "controllers-quiz",
         "golden-age-quiz",
         "arcade-sports-quiz"
-      ]
+      ],
+      "epicId": "arcade-end"
     },
     {
       "id": "rpg-quiz",
@@ -286,7 +335,8 @@
         "point-click-quiz",
         "monsters-quiz",
         "open-worlds-quiz"
-      ]
+      ],
+      "epicId": "quest-end"
     },
     {
       "id": "platformers-quiz",
@@ -379,7 +429,8 @@
         "horror-quiz",
         "sports-games-quiz",
         "stealth-quiz"
-      ]
+      ],
+      "epicId": "action-end"
     },
     {
       "id": "indie-quiz",
@@ -472,7 +523,8 @@
         "mobile-quiz",
         "sandbox-quiz",
         "story-quiz"
-      ]
+      ],
+      "epicId": "studio-end"
     },
     {
       "id": "home-computers-quiz",
@@ -555,7 +607,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "arcade-end"
     },
     {
       "id": "arcade-sports-quiz",
@@ -575,7 +628,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "arcade-end"
     },
     {
       "id": "jrpg-quiz",
@@ -658,7 +712,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "quest-end"
     },
     {
       "id": "open-worlds-quiz",
@@ -678,7 +733,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "quest-end"
     },
     {
       "id": "fighting-quiz",
@@ -761,7 +817,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "action-end"
     },
     {
       "id": "stealth-quiz",
@@ -781,7 +838,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "action-end"
     },
     {
       "id": "strategy-quiz",
@@ -864,7 +922,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "studio-end"
     },
     {
       "id": "story-quiz",
@@ -884,7 +943,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "studio-end"
     }
   ]
 }

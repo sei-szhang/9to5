@@ -79,6 +79,47 @@ describe.each(ids)("challenge world %s (SCR-1630)", (id) => {
     expect(scenarioCompletion(best(max - 1), max)).toBe(97);
   });
 
+  it("keeps each trophy and its keepsake in a fourth room, shut until the third is done", () => {
+    const { files } = world;
+    const paths = world.scenario?.challenge?.paths ?? [];
+    for (const p of paths) {
+      const trophy = files.furnishingLayout.placements.find((f) => f.id === p.trophy)!;
+      const item = files.collectibles!.sets[0]!.items.find((c) => c.id === p.collectible)!;
+      expect(item.spaceId).toBe(trophy.spaceId);
+      expect(files.setup.npcPlacements.filter((n) => n.spaceId === trophy.spaceId)).toEqual([]);
+      // In front of the trophy, between it and the door.
+      const from = (at: readonly number[]) => Math.hypot(at[0]! - 25, at[1]! - 25);
+      expect(from(item.at!)).toBeLessThan(from(trophy.at!));
+    }
+    const g = new Playtest(world);
+    expect(paths.map((p) => g.run.trophyReady(p.trophy))).toEqual([false, false, false, false]);
+  });
+
+  it("gives up a trophy that is played past, and keeps the last one", () => {
+    const g = new Playtest(world);
+    g.run.advance(0, 9 * 60);
+    for (let open = true; open;) {
+      open = false;
+      for (const npc of g.scene.spots) {
+        if (!g.run.view(npc.id)?.offer || !g.walkToNpc(npc.id)) continue;
+        const offer = g.talkTo(npc.id)?.offer;
+        const attempt = offer && g.accept(offer.id);
+        if (!attempt) continue;
+        g.answerTrivia(attempt.id);
+        open = true;
+      }
+    }
+    const trophies = (world.scenario?.challenge?.paths ?? []).map((p) => p.trophy);
+    const last = trophies.at(-1)!;
+    for (const t of trophies.slice(0, -1)) {
+      expect(g.run.leaveTrophy(t), t).toBe(true);
+      expect(g.run.takeTrophy(t), t).toBe(false);
+    }
+    expect(g.run.leaveTrophy(last)).toBe(false);
+    expect(g.run.takeTrophy(last)).toBe(true);
+    expect(g.run.won).toBe(true);
+  });
+
   it("has 216 questions, six for each asker, harder the deeper the room", () => {
     expect(questions).toHaveLength(216);
     const rank = { easy: 0, medium: 1, hard: 2, extreme: 3 } as const;

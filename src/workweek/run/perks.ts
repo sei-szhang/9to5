@@ -147,15 +147,34 @@ export abstract class RunPerks extends RunMeetings {
   /** True when the trophy at `placementId` can be taken: its path is done and the run goes on. */
   trophyReady(placementId: string): boolean {
     const path = this.trophyPath(placementId);
-    return path !== undefined && !this.over && this.pathDone(path);
+    return path !== undefined && !this.over && !this.trophyGone(placementId) && this.pathDone(path);
+  }
+
+  /** True once the player played on past the trophy at `placementId` (SCR-2640). */
+  trophyGone(placementId: string): boolean {
+    return this.trophiesGone.has(placementId);
+  }
+
+  /** True when another path's trophy is still to be had, so this one may be left behind. */
+  canLeaveTrophy(placementId: string): boolean {
+    return (
+      this.trophyReady(placementId) &&
+      (this.challenge?.paths.some((p) => p.trophy !== placementId && !this.trophyGone(p.trophy)) ??
+        false)
+    );
+  }
+
+  /** Plays on past a ready trophy, which cannot be taken after that. False when it must stay. */
+  leaveTrophy(placementId: string): boolean {
+    if (!this.canLeaveTrophy(placementId)) return false;
+    this.trophiesGone.add(placementId);
+    this.changed();
+    return true;
   }
 
   /** Takes a ready trophy: the Challenge is won and over. False when it is not ready. */
   takeTrophy(placementId: string): boolean {
     if (!this.trophyReady(placementId)) return false;
-    // Finished paths' collectibles come along, so that none is left behind by ending the run.
-    for (const p of this.challenge?.paths ?? [])
-      if (p.collectible !== undefined) this.takeCollectible(p.collectible);
     this.won = true;
     this.changed();
     return true;

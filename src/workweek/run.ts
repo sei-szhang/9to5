@@ -89,6 +89,7 @@ export class WorkWeekRun extends RunEpics {
       lost: this.lost,
       misses: this.misses,
       won: this.won,
+      trophiesGone: this.trophiesGone,
       helpByDay: this.helpByDay,
       helpFullAt: this.helpFullAt,
       teleportReady: this.teleportReady,
@@ -152,6 +153,8 @@ export class WorkWeekRun extends RunEpics {
     this.round += 1;
     this.misses = s.misses ?? 0;
     this.won = s.won ?? false;
+    this.trophiesGone.clear();
+    for (const id of s.trophiesGone ?? []) this.trophiesGone.add(id);
   }
 
   /** Puts back the hint and teleport cooldowns and whether the run is lost. */

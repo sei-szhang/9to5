@@ -5,7 +5,14 @@ import * as THREE from "three";
 import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { Instances } from "./instancing";
 import { offlineGltfLoader } from "./gltf";
-import { onDay, polygonContains, type PersonLookInput, type Vec2, type WeekdayKey } from "../core";
+import {
+  onDay,
+  polygonContains,
+  type EmoteId,
+  type PersonLookInput,
+  type Vec2,
+  type WeekdayKey,
+} from "../core";
 import type { WindowConfig } from "../world";
 import { Character } from "./character";
 import { drawBadge, type NpcBadge } from "./badge";
@@ -330,11 +337,9 @@ export class FurnishingLayer {
     this.paintSpeech(c.id);
   }
 
-  /** Makes an NPC's figure cheer or slump; with reduced motion it stays as it is (SCR-2300). */
-  react(id: string, kind: "cheer" | "slump"): void {
-    if (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches)
-      return;
-    this.people.get(id)?.character.react(kind);
+  /** Makes an NPC's figure do an emote (SCR-2660). */
+  emote(id: string, emote: EmoteId): void {
+    this.people.get(id)?.character.emote(emote);
   }
 
   /** Puts a chat bubble over an NPC (undefined clears it). */

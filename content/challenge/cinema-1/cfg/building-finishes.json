@@ -66,6 +66,26 @@
       "floorId": "f1-hall",
       "spaceId": "f1-backlot",
       "presetId": "backlot"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-movie-prize",
+      "presetId": "movie-prize"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-stars-prize",
+      "presetId": "stars-prize"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-characters-prize",
+      "presetId": "characters-prize"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-places-prize",
+      "presetId": "places-prize"
     }
   ]
 }

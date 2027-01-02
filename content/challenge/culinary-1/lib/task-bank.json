@@ -99,6 +99,54 @@
           "f1-door-top-shelf"
         ]
       }
+    },
+    {
+      "id": "dish-end",
+      "name": "The Chef's Table",
+      "description": "Answer all three players in The Chef's Table.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-dish-prize"
+        ]
+      }
+    },
+    {
+      "id": "ingredients-end",
+      "name": "The Cold Store",
+      "description": "Answer all three players in The Cold Store.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-ingredients-prize"
+        ]
+      }
+    },
+    {
+      "id": "technique-end",
+      "name": "The Pastry Lab",
+      "description": "Answer all three players in The Pastry Lab.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-technique-prize"
+        ]
+      }
+    },
+    {
+      "id": "drinks-end",
+      "name": "The Top Shelf",
+      "description": "Answer all three players in The Top Shelf.",
+      "reward": {
+        "ep": 0,
+        "pp": 0,
+        "unlock": [
+          "f1-door-drinks-prize"
+        ]
+      }
     }
   ],
   "tasks": [
@@ -246,7 +294,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "dish-end"
     },
     {
       "id": "diner-quiz",
@@ -266,7 +315,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "dish-end"
     },
     {
       "id": "dish-boss",
@@ -296,7 +346,8 @@
         "americas-quiz",
         "africa-mideast-quiz",
         "diner-quiz"
-      ]
+      ],
+      "epicId": "dish-end"
     },
     {
       "id": "fruit-veg-quiz",
@@ -442,7 +493,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "ingredients-end"
     },
     {
       "id": "baking-quiz",
@@ -462,7 +514,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "ingredients-end"
     },
     {
       "id": "ingredients-boss",
@@ -492,7 +545,8 @@
         "fish-shellfish-quiz",
         "oils-sauces-quiz",
         "baking-quiz"
-      ]
+      ],
+      "epicId": "ingredients-end"
     },
     {
       "id": "knife-cuts-quiz",
@@ -638,7 +692,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "technique-end"
     },
     {
       "id": "preserving-quiz",
@@ -658,7 +713,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "technique-end"
     },
     {
       "id": "technique-boss",
@@ -688,7 +744,8 @@
         "sauces-quiz",
         "doughs-batters-quiz",
         "preserving-quiz"
-      ]
+      ],
+      "epicId": "technique-end"
     },
     {
       "id": "mocktails-quiz",
@@ -834,7 +891,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "drinks-end"
     },
     {
       "id": "production-quiz",
@@ -854,7 +912,8 @@
         "ep": 1,
         "ppMin": 0,
         "ppMax": 0
-      }
+      },
+      "epicId": "drinks-end"
     },
     {
       "id": "drinks-boss",
@@ -884,7 +943,8 @@
         "classics-ingredients-quiz",
         "countries-quiz",
         "production-quiz"
-      ]
+      ],
+      "epicId": "drinks-end"
     }
   ]
 }

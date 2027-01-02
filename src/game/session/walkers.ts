@@ -1,6 +1,6 @@
 import { dayTime, routeCrosses } from "../../sim";
 import { GreetingWatcher, PeerGreetings, inSameRoom } from "../../workweek";
-import { type Vec2 } from "../../core";
+import { EMOTES, type EmoteId, type Vec2 } from "../../core";
 import { shownRooms } from "../discovery";
 import { connectorStates, doorFrames } from "../access-map";
 import { SessionTravel } from "./travel";
@@ -10,8 +10,22 @@ const WALKER_DOOR_AHEAD_M = 1.2;
 
 const WALKER_DOOR_BEHIND_M = 0.9;
 
-/** Coworkers walking, their greetings, and doors that open and lock. */
+/** How often an NPC waves with a hello (SCR-2662). */
+const WAVE_CHANCE = 0.5;
+
+/** Coworkers walking, their greetings and emotes, and doors that open and lock. */
 export abstract class SessionWalkers extends SessionTravel {
+  /**
+   * The player (`"player"`) or an NPC makes an emote (SCR-2660). An NPC who walks stops for it,
+   * turned to the player when it is meant for them.
+   */
+  emote(who: string, id: EmoteId, toPlayer = true): void {
+    this.renderer.emote(who, id);
+    if (who === "player") return;
+    const face = toPlayer ? this.sim.playerTransform().pos : undefined;
+    this.options.scene?.walkers.pause(who, face, EMOTES[id].seconds);
+  }
+
   /** A door that opened for the player since the last look makes a sound; a walker's does not. */
   private hearDoors(floorId: string, open: ReadonlySet<string>): void {
     const before = this.heardDoors;
@@ -59,6 +73,7 @@ export abstract class SessionWalkers extends SessionTravel {
     for (const id of this.greetings.update(this.day, player, scene.walkers.poses().values())) {
       this.peers?.hold(id, this.sim.gameSeconds);
       onGreet(id);
+      if (this.waves.next() < WAVE_CHANCE) this.emote(id, "wave");
     }
   }
 
@@ -75,6 +90,7 @@ export abstract class SessionWalkers extends SessionTravel {
       // Heard only in the player's own room (SCR-1211).
       const near = here.find((p) => p.id === g.from)?.roomId === room;
       onPeerGreet(g.from, g.text, near);
+      if (this.waves.next() < WAVE_CHANCE) this.emote(g.from, "wave", false);
     }
   }
 

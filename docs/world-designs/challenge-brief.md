@@ -9,13 +9,14 @@ help, instead of a week in an office. It goes on top of the best practices and t
   map), each with its own subject. No starting point: the blueprint's start point is in the start
   room. Pictures on the walls beside each door show the subject behind it.
 - A path is three rooms of three NPCs with a locked door between one room and the next: quiz NPCs
-  only in the first two, and two quiz NPCs and a master in the third, with a trophy behind the
-  master (a `pickup` furnishing with `modelKey` `game-trophy`). Every NPC offers one task on Monday,
+  only in the first two, and two quiz NPCs and a master in the third. Every NPC offers one task on Monday,
   with a deadline of 17:00. A trivia task draws one question; a minigame task works too.
+- Behind the third room, a locked door to a small fourth room with no NPCs: the trophy (a `pickup`
+  furnishing with `modelKey` `game-trophy`) against its far wall.
 - The master's task `requires` the other tasks of the path.
 - A collectible per path (`cfg/collectibles.json`, an original object on its subject), in the end
-  room beside the trophy, named by the path's `collectible`.
-- An epic for each of the first two rooms holds its three tasks and unlocks the next door
+  fourth room, in front of the trophy, named by the path's `collectible`.
+- An epic for each of the three rooms holds its three tasks (the master in the third) and unlocks the next door
   (`reward.unlock`, with `ep` and `pp` of 0). Locked doors have no unlock time.
 - Each scenario has `challenge` (`missCost`, `seconds`, `ppPerRight` of 1, `paths` with each
   master's task as `finalTask` and its `trophy`) and no Perks element. `minReputation` sets the

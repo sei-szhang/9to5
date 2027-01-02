@@ -95,8 +95,12 @@ starting and reset at 22 m, about halfway, critically damped follow (0.15 s). Bu
 person, reset, lock behind the player, hide minimap, in one row.
 
 First person: eye at 1.6 m × the height scale, FOV 70°, ceilings at wall height and every wall full
-height. Right-drag looks up to 60° up or down and turns the body; pitch eases level while moving
-(time constant 0.9 s). The own body is hidden. Windows show sky and ground.
+height. Right-drag looks up to 60° up or 75° down and turns the body; pitch eases level while moving
+(time constant 0.9 s). Windows show sky and ground.
+
+**The own body** shows when looking down, emotes included, without its head or floor marker. It is
+drawn 0.14 m behind the eye and at 0.8 of its height, so a level view is clear of it. The styles
+whose people are flat cards (Pixel, Papercraft) borrow the Lifelike figure for it.
 
 Each room's ceiling is a light shade of its walls with trim in its floor's color, and the rendering
 style in force draws and furnishes it; changing style changes it at once.
@@ -120,6 +124,11 @@ In first person an NPC's labels (name, availability badge, social capital circle
 speech bubble) show only while a sight line from the eye reaches their head or body. Walls,
 lintels, shut doors and columns block it; open doors, windows and furniture do not. The whole set
 shows or hides together, and a hidden label cannot be clicked (`render/sight.ts`).
+
+**Emotes** (`render/emotes.ts`; who makes them is in doc 05): bow, wave, clap, facepalm, dance,
+cheer, shrug, nod, point, salute, think, spin and stretch, 1.4 to 3.2 s each, blending in and out
+over 0.2 s. A figure with limbs moves them, its head and its upper body; one without elbows reaches
+from the shoulder; a card rocks, hops, ducks and flips instead.
 
 ## 6. Windows and pictures
 

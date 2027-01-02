@@ -62,6 +62,33 @@ async function verify(dir: DirEntry, files: ReadonlyMap<string, Uint8Array>): Pr
   }
 }
 
+/** A world's text files for its new id: its own package file takes the new name. */
+function renamedTexts(
+  files: Readonly<Record<string, string>>,
+  from: string,
+  to: string,
+): Map<string, string> {
+  const own = packageName(from);
+  const rename = (path: string): string =>
+    path === own && isPackageFile(path) ? packageName(to) : path;
+  return new Map(Object.entries(files).map(([k, v]) => [rename(k), v]));
+}
+
+/** Writes a world's files into the folder `name` under `root` and reads every one back. */
+async function writeVerified(
+  root: DirEntry,
+  name: string,
+  texts: ReadonlyMap<string, string>,
+  assets: ReadonlyMap<string, Uint8Array>,
+): Promise<void> {
+  await writeWorldFiles(root, name, texts, assets);
+  const enc = new TextEncoder();
+  await verify(
+    await root.getDirectoryHandle(name),
+    new Map([...[...texts].map(([k, v]) => [k, enc.encode(v)] as const), ...assets]),
+  );
+}
+
 /**
  * Moves a world kept in this browser, with its records, into the connected `content/user/`
  * folder. It goes into a new folder (never one that exists), and the browser copy is removed only
@@ -79,19 +106,11 @@ export async function moveToFolder(storage: StoragePort, id: string): Promise<Mo
   try {
     const name = await unusedName(root, id);
     const to = `user/${name}`;
-    const own = packageName(id);
-    const rename = (path: string): string =>
-      path === own && isPackageFile(path) ? packageName(to) : path;
-    const texts = new Map(Object.entries(stored.files).map(([k, v]) => [rename(k), v] as const));
+    const texts = renamedTexts(stored.files, id, to);
     const records = await (await storage.getImage(`${PROGRESS_PREFIX}${id}`))?.text();
     if (records !== undefined) texts.set(PROGRESS_FILE, records);
     made = name;
-    await writeWorldFiles(root, name, texts, folder.assets);
-    const enc = new TextEncoder();
-    await verify(
-      await root.getDirectoryHandle(name),
-      new Map([...[...texts].map(([k, v]) => [k, enc.encode(v)] as const), ...folder.assets]),
-    );
+    await writeVerified(root, name, texts, folder.assets);
     await deleteBrowserFolder(storage, id);
     if (records !== undefined) await storage.deleteImage(`${PROGRESS_PREFIX}${id}`);
     await refreshUserFolder();

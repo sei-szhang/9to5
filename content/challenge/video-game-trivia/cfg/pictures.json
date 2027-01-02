@@ -25,7 +25,7 @@
       "on": "wall",
       "side": "north",
       "offsetM": 6.3,
-      "bottomM": 1.0,
+      "bottomM": 1,
       "widthM": 1.75,
       "heightM": 1.4
     },
@@ -37,7 +37,7 @@
       "on": "wall",
       "side": "west",
       "offsetM": 3.5,
-      "bottomM": 1.0,
+      "bottomM": 1,
       "widthM": 1.75,
       "heightM": 1.4
     },
@@ -45,7 +45,7 @@
       "id": "arcade-end-sign",
       "imageId": "sign-arcade",
       "floorId": "f1-hall",
-      "spaceId": "f1-vault",
+      "spaceId": "f1-arcade-prize",
       "on": "wall",
       "side": "north",
       "offsetM": 4,
@@ -73,7 +73,7 @@
       "on": "wall",
       "side": "east",
       "offsetM": 6.3,
-      "bottomM": 1.0,
+      "bottomM": 1,
       "widthM": 1.75,
       "heightM": 1.4
     },
@@ -85,7 +85,7 @@
       "on": "wall",
       "side": "north",
       "offsetM": 3.5,
-      "bottomM": 1.0,
+      "bottomM": 1,
       "widthM": 1.75,
       "heightM": 1.4
     },
@@ -93,7 +93,7 @@
       "id": "quest-end-sign",
       "imageId": "sign-quest",
       "floorId": "f1-hall",
-      "spaceId": "f1-keep",
+      "spaceId": "f1-quest-prize",
       "on": "wall",
       "side": "east",
       "offsetM": 4,
@@ -121,7 +121,7 @@
       "on": "wall",
       "side": "south",
       "offsetM": 6.3,
-      "bottomM": 1.0,
+      "bottomM": 1,
       "widthM": 1.75,
       "heightM": 1.4
     },
@@ -133,7 +133,7 @@
       "on": "wall",
       "side": "east",
       "offsetM": 3.5,
-      "bottomM": 1.0,
+      "bottomM": 1,
       "widthM": 1.75,
       "heightM": 1.4
     },
@@ -141,7 +141,7 @@
       "id": "action-end-sign",
       "imageId": "sign-action",
       "floorId": "f1-hall",
-      "spaceId": "f1-arena",
+      "spaceId": "f1-action-prize",
       "on": "wall",
       "side": "south",
       "offsetM": 4,
@@ -169,7 +169,7 @@
       "on": "wall",
       "side": "west",
       "offsetM": 6.3,
-      "bottomM": 1.0,
+      "bottomM": 1,
       "widthM": 1.75,
       "heightM": 1.4
     },
@@ -181,7 +181,7 @@
       "on": "wall",
       "side": "south",
       "offsetM": 3.5,
-      "bottomM": 1.0,
+      "bottomM": 1,
       "widthM": 1.75,
       "heightM": 1.4
     },
@@ -189,7 +189,7 @@
       "id": "studio-end-sign",
       "imageId": "sign-studio",
       "floorId": "f1-hall",
-      "spaceId": "f1-studio",
+      "spaceId": "f1-studio-prize",
       "on": "wall",
       "side": "west",
       "offsetM": 4,
@@ -205,7 +205,7 @@
       "on": "wall",
       "side": "west",
       "offsetM": 3.5,
-      "bottomM": 1.0,
+      "bottomM": 1,
       "widthM": 1.75,
       "heightM": 1.4
     },
@@ -217,7 +217,7 @@
       "on": "wall",
       "side": "north",
       "offsetM": 3.5,
-      "bottomM": 1.0,
+      "bottomM": 1,
       "widthM": 1.75,
       "heightM": 1.4
     },
@@ -229,7 +229,7 @@
       "on": "wall",
       "side": "east",
       "offsetM": 3.5,
-      "bottomM": 1.0,
+      "bottomM": 1,
       "widthM": 1.75,
       "heightM": 1.4
     },
@@ -241,7 +241,7 @@
       "on": "wall",
       "side": "south",
       "offsetM": 3.5,
-      "bottomM": 1.0,
+      "bottomM": 1,
       "widthM": 1.75,
       "heightM": 1.4
     }

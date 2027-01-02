@@ -214,7 +214,7 @@ export class Walkers {
   pause(id: string, toward?: Vec2, seconds: number = WALK_CONFIG.pauseSeconds): void {
     const s = this.states.get(id);
     if (!s?.pose.walker) return;
-    s.pausedUntil = this.time + seconds;
+    s.pausedUntil = Math.max(s.pausedUntil, this.time + seconds);
     s.pose.moving = false;
     if (toward) {
       const p = s.pose.position;

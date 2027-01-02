@@ -89,16 +89,23 @@ A scenario with a `challenge` field (doc 04) is a test with a few lives, played 
   minigames are scored elsewhere: all of it within half the time limit, half of it at the limit. A
   game whose pace is fixed pays all of it. Tasks pay their EP as usual.
 - **Trophy.** Once a path's `finalTask` is answered, right or wrong, its trophy shows a "!". Using
-  it asks **End run** or **Keep playing**, and says more PP waits while a path is unfinished. Before
-  that it only says the path is not finished.
+  it asks **Take it** or **Play on**, and says that playing on gives this trophy up and that a lost
+  run counts no PP. A trophy played past cannot be used again. While the choice is there, Esc does
+  not close the dialog. The last trophy still to be had cannot be given up: its dialog has **Take
+  it** and **Not yet**, and Esc closes it. Before the path is done the trophy only says so. Shipped
+  worlds keep each trophy in a room of its own behind the path's third room.
 - **Path collectibles.** A path's collectible appears once its `finalTask` is answered, to show
-  which paths were finished. Like any collectible it stays found between runs.
-- **The end.** Below the minimum the run is over. It keeps its PP for the record, banks no EP and
-  does not beat the scenario. **End run** at a trophy wins. The results open with no walk back to a
-  computer: paths finished, right answers or games solved, misses, PP and the EP banked, with **Try again** and
-  **End run**.
+  which paths were finished. It is picked up like any collectible and stays found between runs.
+- **The end.** **Take it** at a trophy wins, and only then does the run's PP count as a record.
+  Below the minimum the run is over: no PP counts, and it does not beat the scenario. Leaving the
+  run counts no PP either, and the Exit dialog says so. The results open with no walk back to a
+  computer: paths finished, right answers or games solved, misses, PP ("Not counted" for a lost
+  run) and the EP banked, with **Try again** and **End run**.
 - **No starting point needed.** Without a starting point the run starts at the blueprint's start point.
-- The start popup says how many misses are allowed, in place of the day and the first-time hint.
+- **The start popup** lists the scenario's rules in place of the day and the first-time hint: the
+  seconds a question, what a miss is, which miss ends the run, what an answer or game pays, and that
+  PP counts only by a trophy.
+- **In-game help** is the controls only.
 
 ## 2. Scores
 
@@ -339,6 +346,20 @@ the question asked (they stay, grayed out). Sudoku: fills about 75 % of the empt
 every door and floor, and `/auto` lets a run with auto play bank EP and keep its PP. A run that used
 `/epm`, `/win` or `/unl` sets no best PP or furthest day.
 
+**Emotes.** Typing `/bow`, `/wave`, `/clap`, `/facepalm`, `/dance`, `/cheer`, `/shrug`, `/nod`,
+`/point`, `/salute`, `/think`, `/spin` or `/stretch` in chat makes the player do it, in any world;
+it is no tester code and changes no record. Walking or another emote ends it at once. NPCs make some
+by themselves, and one who walks stops until it is done:
+
+| Emote    | When an NPC makes it                                                             |
+| -------- | -------------------------------------------------------------------------------- |
+| wave     | Half the time they say hello, to the player or to each other                     |
+| dance    | A task they gave is finished well                                                |
+| clap     | The player leaves their panel with more Reputation than when it opened           |
+| facepalm | The player leaves their panel with less Reputation than when it opened           |
+
+A clap never cuts off a dance. Dance waits until no window covers the office.
+
 ## 6. Objectives, access and places
 
 Objectives are in §9. **Access:** doors may start locked and floors closed. A lock can open at a
@@ -574,7 +595,7 @@ picture), none when nothing. The flag wins. The starting point always shows **"@
 dots fly from the panel's portrait (else the open window, else the middle of the screen) to its
 bar at the top left, which swells as they land; a bar that falls shakes red. Spending EP does
 neither. The NPC who gave a finished task or a work talk, or with whom social capital moved, cheers
-or slumps: the figure hops or sinks and the panel's portrait with it, once no window covers them.
+or slumps: their portrait in the panel hops or sinks, once no window covers it.
 The phone buzzes once for a gain and three times for a loss alone, where the browser can
 (iPhone browsers cannot), unless Settings → Game → **Vibrate on rewards** is off; the switch shows
 only where it can. The flight, the swell and the shake play also with reduced motion, which many

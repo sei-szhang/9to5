@@ -81,6 +81,30 @@
       "label": "The Shaker Room",
       "floorColor": "#3C5A7D",
       "wallColor": "#DDE7F3"
+    },
+    {
+      "id": "dish-prize",
+      "label": "The Chef's Pass",
+      "floorColor": "#B8912F",
+      "wallColor": "#E9DFD0"
+    },
+    {
+      "id": "ingredients-prize",
+      "label": "The Golden Larder",
+      "floorColor": "#B8912F",
+      "wallColor": "#D8EEF3"
+    },
+    {
+      "id": "technique-prize",
+      "label": "The Cake Stand",
+      "floorColor": "#B8912F",
+      "wallColor": "#F0DDEE"
+    },
+    {
+      "id": "drinks-prize",
+      "label": "The Toasting Room",
+      "floorColor": "#B8912F",
+      "wallColor": "#D8D8E2"
     }
   ]
 }

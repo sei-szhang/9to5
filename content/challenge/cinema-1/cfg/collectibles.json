@@ -15,10 +15,10 @@
           "flavor": "The last frame says The End.",
           "imageId": "small-reel",
           "floorId": "f1-hall",
-          "spaceId": "f1-projection-booth",
+          "spaceId": "f1-movie-prize",
           "at": [
-            23.6,
-            1.6
+            30,
+            2.7
           ]
         },
         {
@@ -28,10 +28,10 @@
           "flavor": "Pinned by nobody in particular.",
           "imageId": "star-badge",
           "floorId": "f1-hall",
-          "spaceId": "f1-awards-hall",
+          "spaceId": "f1-stars-prize",
           "at": [
-            48.4,
-            23.6
+            57.3,
+            30
           ]
         },
         {
@@ -41,10 +41,10 @@
           "flavor": "Who were you meant to be?",
           "imageId": "blank-tag",
           "floorId": "f1-hall",
-          "spaceId": "f1-writers-room",
+          "spaceId": "f1-characters-prize",
           "at": [
-            26.4,
-            48.4
+            30,
+            57.3
           ]
         },
         {
@@ -54,10 +54,10 @@
           "flavor": "Take one. Only one.",
           "imageId": "tiny-clapper",
           "floorId": "f1-hall",
-          "spaceId": "f1-soundstage",
+          "spaceId": "f1-places-prize",
           "at": [
-            1.6,
-            26.4
+            2.7,
+            30
           ]
         }
       ]

@@ -29,7 +29,11 @@ export function useGameHelp(
   const { auto } = opts;
   const on = opts.setting?.on === true;
   const busy = opts.hidden || o.startOpen || windowOpen(o, recap, ww, hud);
-  const watch = useMemo(() => (run ? watchHelp(run) : undefined), [run, o.runNumber]);
+  // A Challenge explains the controls only (SCR-2641).
+  const watch = useMemo(
+    () => (run && !run.challenge ? watchHelp(run) : undefined),
+    [run, o.runNumber],
+  );
   const [queue, setQueue] = useState<readonly HelpTopic[]>([]);
   const [, setChanges] = useState(0);
   useEffect(

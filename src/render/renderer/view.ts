@@ -60,7 +60,7 @@ export abstract class RendererView extends RendererFloor {
     const was = this.firstPerson;
     this.firstPerson = view;
     if (Boolean(was) === Boolean(view)) return;
-    this.player.root.visible = !view;
+    this.player.setOwnView(Boolean(view));
     // At eye height a window looks out: give it a sky and ground to the horizon (SCR-270).
     this.applyDaylight();
     this.outdoors.visible = Boolean(view);

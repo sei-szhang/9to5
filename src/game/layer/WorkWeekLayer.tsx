@@ -1,4 +1,4 @@
-import type { Reaction } from "../rewards/react";
+import type { EmoteId } from "../../core";
 import { useRewardFx } from "../rewards/useRewardFx";
 import { PeoplePanel } from "../PeoplePanel";
 import { QuestionHost } from "../questions/QuestionHost";
@@ -69,8 +69,8 @@ export function WorkWeekLayer(props: {
   readonly dayOver: boolean;
   /** Buzz the phone on a reward (SCR-2300). */
   readonly vibrate: boolean;
-  /** An NPC's figure cheers or slumps (SCR-2300). */
-  readonly react: (npcId: string, kind: Reaction) => void;
+  /** An NPC's figure makes an emote (SCR-2662). */
+  readonly emote: (npcId: string, id: EmoteId) => void;
 }): JSX.Element {
   const { run, hud, modal, setModal } = props;
   useRun(run);
@@ -137,7 +137,7 @@ function useFeedback(props: Parameters<typeof WorkWeekLayer>[0]): void {
     day: hud?.clock?.day,
     quiet: props.holdDay || props.dayOver,
     vibrate: props.vibrate,
-    react: props.react,
+    emote: props.emote,
   });
   const busy = props.paused || props.keysBusy || props.holdDay || props.dayOver;
   useAutoEnd(run, busy || props.modal !== undefined, props.onAutoEnd);

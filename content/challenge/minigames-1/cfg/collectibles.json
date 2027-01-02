@@ -15,10 +15,10 @@
           "flavor": "Sharpened down to a stub.",
           "imageId": "keepsake-grid",
           "floorId": "f1-hall",
-          "spaceId": "f1-grid-3",
+          "spaceId": "f1-grid-prize",
           "at": [
-            23.4,
-            1.6
+            30,
+            2.7
           ]
         },
         {
@@ -28,10 +28,10 @@
           "flavor": "Marked urgent. It was not.",
           "imageId": "keepsake-inbox",
           "floorId": "f1-hall",
-          "spaceId": "f1-inbox-3",
+          "spaceId": "f1-inbox-prize",
           "at": [
-            48.4,
-            23.4
+            57.3,
+            30
           ]
         },
         {
@@ -41,10 +41,10 @@
           "flavor": "Someone has been looking for this.",
           "imageId": "keepsake-stapler",
           "floorId": "f1-hall",
-          "spaceId": "f1-stapler-3",
+          "spaceId": "f1-stapler-prize",
           "at": [
-            1.6,
-            26.6
+            2.7,
+            30
           ]
         },
         {
@@ -54,10 +54,10 @@
           "flavor": "Nobody will ever untie it.",
           "imageId": "keepsake-cables",
           "floorId": "f2-hall",
-          "spaceId": "f2-cables-3",
+          "spaceId": "f2-cables-prize",
           "at": [
-            23.4,
-            1.6
+            30,
+            2.7
           ]
         },
         {
@@ -67,10 +67,10 @@
           "flavor": "It still balances.",
           "imageId": "keepsake-sums",
           "floorId": "f2-hall",
-          "spaceId": "f2-sums-3",
+          "spaceId": "f2-sums-prize",
           "at": [
-            48.4,
-            23.4
+            57.3,
+            30
           ]
         },
         {
@@ -80,10 +80,10 @@
           "flavor": "The one that came out whole.",
           "imageId": "keepsake-copier",
           "floorId": "f2-hall",
-          "spaceId": "f2-copier-3",
+          "spaceId": "f2-copier-prize",
           "at": [
-            1.6,
-            26.6
+            2.7,
+            30
           ]
         },
         {
@@ -93,10 +93,10 @@
           "flavor": "Still warm, somehow.",
           "imageId": "keepsake-coffee",
           "floorId": "f3-hall",
-          "spaceId": "f3-coffee-3",
+          "spaceId": "f3-coffee-prize",
           "at": [
-            23.4,
-            1.6
+            30,
+            2.7
           ]
         },
         {
@@ -106,10 +106,10 @@
           "flavor": "Out of ink from honest work.",
           "imageId": "keepsake-typos",
           "floorId": "f3-hall",
-          "spaceId": "f3-typos-3",
+          "spaceId": "f3-typos-prize",
           "at": [
-            48.4,
-            23.4
+            57.3,
+            30
           ]
         },
         {
@@ -119,10 +119,10 @@
           "flavor": "You will not need it now.",
           "imageId": "keepsake-faces",
           "floorId": "f3-hall",
-          "spaceId": "f3-faces-3",
+          "spaceId": "f3-faces-prize",
           "at": [
-            1.6,
-            26.6
+            2.7,
+            30
           ]
         },
         {
@@ -132,10 +132,10 @@
           "flavor": "Never needed its eraser.",
           "imageId": "keepsake-giant",
           "floorId": "f4-hall",
-          "spaceId": "f4-giant-3",
+          "spaceId": "f4-giant-prize",
           "at": [
-            23.4,
-            1.6
+            30,
+            2.7
           ]
         },
         {
@@ -145,10 +145,10 @@
           "flavor": "A calendar page with nothing on it.",
           "imageId": "keepsake-blocks",
           "floorId": "f4-hall",
-          "spaceId": "f4-blocks-3",
+          "spaceId": "f4-blocks-prize",
           "at": [
-            48.4,
-            23.4
+            57.3,
+            30
           ]
         },
         {
@@ -158,10 +158,10 @@
           "flavor": "World's okayest at everything.",
           "imageId": "keepsake-gauntlet",
           "floorId": "f4-hall",
-          "spaceId": "f4-gauntlet-3",
+          "spaceId": "f4-gauntlet-prize",
           "at": [
-            1.6,
-            26.6
+            2.7,
+            30
           ]
         }
       ]

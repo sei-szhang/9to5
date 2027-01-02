@@ -239,6 +239,9 @@ const furnishings = [
 // [id, furnishing, room, [x, y] from the room's top left corner, yaw, extra]
 // Yaw 0 faces south, 90 west, 180 north, 270 east.
 const placements = [
+  ["east-shelf", "tape-shelf", "east", [2.5, 6], 90],
+  ["east-reel", "cable-reel", "east", [0.6, 11], 0],
+  ["east-boxes", "box-shelf", "east", [2.5, 17], 90],
   ["terminal", "terminal", "front", [2, 1.4], 0, { canStart: true }],
   ["front-desk", "desk", "front", [6.5, 1.8], 0],
   ["front-chair", "chair", "front", [6.5, 1], 0],

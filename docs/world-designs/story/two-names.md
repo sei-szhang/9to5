@@ -210,7 +210,7 @@ are the design; where the built world differs, this section says so.
   Model Shop on Monday at noon, because Monday has an errand for Sade.
 - "Phone the jury" and "Water the plant" arrive by mail. Week three's Thursday choice has a third
   answer that leaves the office unnamed.
-- Week three has a five o'clock courier every day: an errand that arrives by mail at 16:38, pays
+- Week three has a five o'clock courier every day: an errand that arrives by mail at 16:34, pays
   20 PP and is too far to run without perks. No objective needs it. It raises that week's PP by 100,
   so its 100 % Completion takes perks.
 - Meetings last 45 minutes in week one and 75 in weeks two and three.

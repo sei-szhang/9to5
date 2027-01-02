@@ -904,7 +904,7 @@
       {
        "id": "mon-mail-y-courier-mon",
        "emailId": "mail-y-courier-mon",
-       "at": "16:38",
+       "at": "16:34",
        "offers": [
         {
          "id": "mon-y-courier-mon",
@@ -1015,7 +1015,7 @@
       {
        "id": "tue-mail-y-courier-tue",
        "emailId": "mail-y-courier-tue",
-       "at": "16:38",
+       "at": "16:34",
        "offers": [
         {
          "id": "tue-y-courier-tue",
@@ -1126,7 +1126,7 @@
       {
        "id": "wed-mail-y-courier-wed",
        "emailId": "mail-y-courier-wed",
-       "at": "16:38",
+       "at": "16:34",
        "offers": [
         {
          "id": "wed-y-courier-wed",
@@ -1267,7 +1267,7 @@
       {
        "id": "thu-mail-y-courier-thu",
        "emailId": "mail-y-courier-thu",
-       "at": "16:38",
+       "at": "16:34",
        "offers": [
         {
          "id": "thu-y-courier-thu",
@@ -1378,7 +1378,7 @@
       {
        "id": "fri-mail-y-courier-fri",
        "emailId": "mail-y-courier-fri",
-       "at": "16:38",
+       "at": "16:34",
        "offers": [
         {
          "id": "fri-y-courier-fri",

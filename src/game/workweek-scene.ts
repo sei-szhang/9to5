@@ -406,7 +406,7 @@ export function sessionScene(
 ): SessionScene | undefined {
   const start = pickStart(world, seed);
   if (!start && !world.scenario?.challenge) return undefined;
-  const walkers = new Walkers(world.office.npcs, seed);
+  const walkers = new Walkers(world.office.npcs, seed, world.office.furnishings);
   const { files } = world;
   const people = new Map(files.peopleBank.people.map((p) => [p.id, p]));
   const personalities = new Map(files.peopleBank.personalities.map((p) => [p.id, p]));

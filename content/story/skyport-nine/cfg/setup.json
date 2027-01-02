@@ -17,6 +17,7 @@
    "ambientPoolId": "ora-ambient",
    "favor": "favor-ora",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",
@@ -142,6 +143,7 @@
    "ambientPoolId": "zip-ambient",
    "favor": "favor-zip",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",
@@ -336,6 +338,7 @@
    "favor": "favor-lumi",
    "favorLow": "favor-low-lumi",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",
@@ -533,6 +536,7 @@
    "ambientPoolId": "gearhart-ambient",
    "favor": "favor-gearhart",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",
@@ -734,6 +738,7 @@
    "ambientPoolId": "sable-ambient",
    "favor": "favor-sable",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",
@@ -931,6 +936,7 @@
    "ambientPoolId": "tally-ambient",
    "favor": "favor-tally",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",
@@ -1109,6 +1115,7 @@
    "favor": "favor-bo",
    "favorLow": "favor-low-bo",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",
@@ -1318,6 +1325,7 @@
    "ambientPoolId": "yarrow-ambient",
    "favor": "favor-yarrow",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",
@@ -1507,6 +1515,7 @@
    "ambientPoolId": "vesper-ambient",
    "favor": "favor-vesper",
    "greets": true,
+   "wander": true,
    "days": [
     {
      "day": "mon",

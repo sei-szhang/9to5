@@ -6,6 +6,50 @@
  "buildingId": "fb-gazette",
  "placements": [
   {
+   "id": "morgue-cards",
+   "furnishingId": "card-cabinet",
+   "floorId": "f3-floor",
+   "spaceId": "f3-morgue",
+   "yawDeg": 180,
+   "at": [
+    19.83,
+    11.83
+   ]
+  },
+  {
+   "id": "proof-light",
+   "furnishingId": "light-table",
+   "floorId": "f2-floor",
+   "spaceId": "f2-proof",
+   "yawDeg": 90,
+   "at": [
+    26.86,
+    7.98
+   ]
+  },
+  {
+   "id": "stand-crates",
+   "furnishingId": "crates",
+   "floorId": "f1-floor",
+   "spaceId": "f1-newsstand",
+   "yawDeg": 90,
+   "at": [
+    3.48,
+    15.01
+   ]
+  },
+  {
+   "id": "publisher-case",
+   "furnishingId": "bookcase",
+   "floorId": "f3-floor",
+   "spaceId": "f3-publisher",
+   "yawDeg": 90,
+   "at": [
+    23.12,
+    19.03
+   ]
+  },
+  {
    "id": "stairs-1",
    "furnishingId": "flight",
    "floorId": "f1-floor",

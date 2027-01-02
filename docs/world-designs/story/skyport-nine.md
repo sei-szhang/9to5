@@ -144,7 +144,7 @@ A departure must stay a surprise, and reporters are working out which gate.
   Briefing), so that the first day is not mostly idle.
 - **Meeting times** are 11:00 or later: the walks are too long for a 10:00 call after the morning
   mail.
-- **Late couriers.** Each day one errand arrives at 16:38 (20 PP, no objective uses it). It is too
+- **Late couriers.** Each day one errand arrives at 16:38 (Lost Luggage's Tuesday one a minute later) (20 PP, no objective uses it). It is too
   far to run, so 100 % Completion needs perks: Brisk Walk, Back to Work and Room Hop reach all of
   them.
 - **Goals.** The day tables above show the designed goals. The built ones are under Target numbers:

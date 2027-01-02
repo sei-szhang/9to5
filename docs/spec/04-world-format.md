@@ -472,10 +472,14 @@ An NPC placement may add `walk`; without it the NPC stays at `at` all day.
 
 ### Wandering NPCs
 
-An NPC without a `walk` may add `"wander": true`. Instead of standing at `at` all day they stroll
-now and then (every 4 to 14 real seconds, at 0.8 m/s) to another free spot in their own room, never
-leaving it. They start the day at `at`, which must be free floor, do not block the floor, give way to
-the player and stop when clicked, like a walker. An NPC a task sends the player to may wander,
+An NPC without a `walk` may add `"wander": true`. Now and then they stroll (at 0.8 m/s) from `at`
+to an object of their own room, turn to it, and go on to one more or back; they never leave the
+room. They rest 1 to 2 real minutes at `at`, so they are mostly found there, and 4 to 14 seconds at
+an object. The objects are the two nearest `at` among the furnishings and blueprint props in the
+room that day; a room with none has them stroll to any free spot. Give a wanderer's room two objects
+or more. Without `wander` an NPC stands still. They start the day at `at`, which must be free floor,
+do not block the floor, give way to the player and stop when clicked, like a walker. An NPC a task
+sends the player to may wander,
 since they stay in their room. `wander` and `walk` together are an error.
 
 ### Greeting NPCs

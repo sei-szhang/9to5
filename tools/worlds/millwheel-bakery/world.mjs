@@ -181,6 +181,7 @@ const furnishings = [
 // [id, furnishing, room, [x, y] in plan meters, yaw, extra]
 // Yaw 0 faces south, 90 west, 180 north, 270 east.
 const placements = [
+  ["icing-rack", "proof-rack", "icing", [12.6, 11.2], 0],
   ["order-board", "order-board", "shop", [12.9, 1.2], 0, { canStart: true }],
   ["counter", "counter", "shop", [3.1, 4.5], 180],
   ["shop-bench", "bench", "shop", [14.05, 4.4], 90],

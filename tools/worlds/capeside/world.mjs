@@ -228,6 +228,8 @@ const furnishings = [
 // [id, furnishing, room, [x, y], yaw, extra]: from the room's top left corner, or from the tower's
 // middle on the round floor. Yaw 0 faces south, 90 west, 180 north, 270 east.
 const placements = [
+  ["lab-rack", "costume-rack", "lab", [3.9, 0.55], 0],
+  ["vault-shelf", "cupboard", "vault", [4.2, 0.6], 0],
   ["van", "van", "bay", [4, 3], 0],
   ["jet-bike", "jet-bike", "bay", [2.2, 10.6], 180],
   ["bay-rack", "shelf", "bay", [7.5, 11.5], 180],

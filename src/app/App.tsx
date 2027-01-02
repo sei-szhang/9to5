@@ -23,7 +23,7 @@ import { buildLabel } from "./build-info";
 const TITLES: Record<Route, string> = {
   menu: "Directory",
   play: "Play",
-  plans: "World Inspector",
+  plans: "Editor",
   manual: "Manual",
   settings: "Settings",
   about: "About",
@@ -71,21 +71,22 @@ export function App({ services, route, param, spikes }: AppProps): JSX.Element {
   );
 }
 
+/** The screen's name with one world open in the Editor: only your own worlds can be edited. */
+function openWorldTitle(route: Route, param: string | undefined): string | undefined {
+  if (route !== "plans" || param === undefined) return undefined;
+  return param.startsWith("user/") ? "World Editor" : "World Inspector";
+}
+
 /** The bar over every screen but the menu and a run: a link back and the screen's name. */
 function Header({ route, param }: Pick<AppProps, "route" | "param">): JSX.Element {
   const parent = PARENT[route] ?? "menu";
+  const openWorld = openWorldTitle(route, param);
   return (
     <header class="app-header">
-      <a
-        class="app-header__back"
-        href={hrefFor(route === "plans" && param !== undefined ? "plans" : parent)}
-      >
-        <span aria-hidden="true">‹</span>{" "}
-        {route === "plans" && param !== undefined ? TITLES.plans : TITLES[parent]}
+      <a class="app-header__back" href={hrefFor(openWorld === undefined ? parent : "plans")}>
+        <span aria-hidden="true">‹</span> {openWorld === undefined ? TITLES[parent] : TITLES.plans}
       </a>
-      <h1 class="app-header__title">
-        {route === "plans" && param !== undefined ? "World Editor" : TITLES[route]}
-      </h1>
+      <h1 class="app-header__title">{openWorld ?? TITLES[route]}</h1>
       {(route === "play" || route === "plans") && param === undefined ? <WorldStorage /> : null}
       {route === "plans" && param !== undefined ? <EditorRefresh /> : null}
     </header>

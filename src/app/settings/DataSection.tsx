@@ -68,7 +68,7 @@ export function DataSection({ services }: { readonly services: AppServices }): J
   return (
     <Section
       title="Data"
-      description="What 9to5 keeps in this browser. Worlds saved to disk are not touched; the World Inspector manages those."
+      description="What 9to5 keeps in this browser. Worlds saved to disk are not touched; the Editor manages those."
     >
       <DataTable entries={entries} onReset={(c) => void reset([c])} />
       <div class="button-row">

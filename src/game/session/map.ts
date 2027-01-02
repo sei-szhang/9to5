@@ -1,5 +1,5 @@
 import { computerTeleport, type ComputerTeleport } from "../computer-teleport";
-import { restoreWorld, treasureMarkers, useTeleportCommand } from "../perks-in-play";
+import { jumpSpot, restoreWorld, treasureMarkers, useTeleportCommand } from "../perks-in-play";
 import { type MapMarker } from "../discovery";
 import {
   goalMarkers,
@@ -87,6 +87,7 @@ export abstract class SessionMap extends SessionDay {
       ],
       perks: this.options.perks,
       words: scene?.words,
+      testing: this.options.testing,
       day: this.day,
       goals: this.taskGoals(),
       person: (id) => scene?.decor.npcs.find((c) => c.id === id),
@@ -162,6 +163,11 @@ export abstract class SessionMap extends SessionDay {
   /** Runs a map popup's command: walks there, by the named stairs or elevator if it is here. */
   runMapCommand(c: MapCommand): void {
     this.options.onManual?.();
+    if (c.jump) {
+      const spot = jumpSpot(c, this.models, this.sim.config.playerRadius, this.playerFacing());
+      if (spot) this.teleportTo(spot);
+      return;
+    }
     if (c.teleport) {
       const spot = useTeleportCommand(
         { ...c, teleport: c.teleport },
@@ -202,7 +208,8 @@ export abstract class SessionMap extends SessionDay {
 
   /** True once the player has been on the floor: its map can be shown (SCR-350). */
   floorDiscovered(floorId: string): boolean {
-    return floorId === this.sim.model.floorId || this.discovery.visitedFloor(floorId);
+    const here = floorId === this.sim.model.floorId;
+    return here || this.options.testing === true || this.discovery.visitedFloor(floorId);
   }
 
   /** The nearest NPC the player can use from where they stand: in reach and in their room. */

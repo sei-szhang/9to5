@@ -188,6 +188,8 @@ function TabBody(props: {
           onSave={shared.onSave}
           onDiscard={shared.onDiscard}
           worldId={row.id}
+          links={shared.links}
+          onGo={shared.onGo}
           unsaved={props.unsaved}
           onAdd={(name) => {
             d.change(name, newBlueprintText(row.name));

@@ -43,7 +43,7 @@ import {
 } from "../worlds";
 import type { AppServices } from "../composition-root";
 import { navGuard } from "../leave-guard";
-import { hrefFor, playCharacterOf, playStartOf, playScenarioOf } from "../router";
+import { hrefFor, playCharacterOf, playStartOf, playScenarioOf, playTestOf } from "../router";
 import { loadPlayable } from "./building-catalog";
 import { usePlayedTime } from "./played-time";
 import { runProgress } from "./run-progress";
@@ -85,7 +85,8 @@ async function loadState(
   seed: number,
 ): Promise<LoadState> {
   await Promise.all([loadBrowserFolders(services.storage), restoreUserFolder()]);
-  const folder = folderById(buildingId);
+  // A blueprint test plays the raw blueprint, whatever world folder shares its id.
+  const folder = playTestOf(location.hash) ? undefined : folderById(buildingId);
   if (folder) {
     const opened = openFolder(
       folder,
@@ -299,6 +300,7 @@ export function PlayRoute(props: {
       volumes={look.audio}
       seed={seed}
       start={playStartOf(location.hash) ?? "random"}
+      testing={playTestOf(location.hash)}
       scene={state.scene}
       world={state.world}
       progress={state.progress}

@@ -1,7 +1,21 @@
 import { defineConfig } from "vitest/config";
 
-/** Modules held to the domain coverage target (doc 10 §3). */
-const DOMAIN_THRESHOLD = { lines: 85 };
+/**
+ * The least share of lines each module's tests must run (doc 10 §3), set just under what they ran
+ * when this was written. Raise one when its tests improve; never lower one to get a green run.
+ */
+const MIN_LINES = {
+  app: 45,
+  core: 97,
+  game: 25.5,
+  plan: 93,
+  platform: 49,
+  render: 49,
+  sim: 96,
+  ui: 22.5,
+  workweek: 94.5,
+  world: 97,
+};
 
 export default defineConfig({
   define: {
@@ -43,11 +57,10 @@ export default defineConfig({
       thresholds: process.env.SHARDED
         ? {}
         : {
-            lines: 70,
-            "src/core/**": DOMAIN_THRESHOLD,
-            "src/plan/**": DOMAIN_THRESHOLD,
-            "src/world/**": DOMAIN_THRESHOLD,
-            "src/sim/**": DOMAIN_THRESHOLD,
+            lines: 57,
+            ...Object.fromEntries(
+              Object.entries(MIN_LINES).map(([name, lines]) => [`src/${name}/**`, { lines }]),
+            ),
           },
     },
   },

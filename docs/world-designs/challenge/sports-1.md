@@ -23,6 +23,9 @@ the rules that settle it and the things it is played with.
 
 Each table below says what each NPC asks about.
 
+Behind each third room is a trophy room with the keepsake and the trophy: The Winners' Podium
+(north), The Trophy Cabinet (east), The Medal Table (south) and The Prize Shelf (west).
+
 ### Name That Sport
 
 Indoor courts and lane lines. Each clue describes how a sport is played or the words its players use.

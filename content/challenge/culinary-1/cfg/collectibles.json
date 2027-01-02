@@ -15,10 +15,10 @@
           "flavor": "Lift it. Go on.",
           "imageId": "silver-cloche",
           "floorId": "f1-hall",
-          "spaceId": "f1-chefs-table",
+          "spaceId": "f1-dish-prize",
           "at": [
-            23.6,
-            1.6
+            30,
+            2.7
           ]
         },
         {
@@ -28,10 +28,10 @@
           "flavor": "The label has worn off.",
           "imageId": "spice-jar",
           "floorId": "f1-hall",
-          "spaceId": "f1-cold-store",
+          "spaceId": "f1-ingredients-prize",
           "at": [
-            48.4,
-            23.6
+            57.3,
+            30
           ]
         },
         {
@@ -41,10 +41,10 @@
           "flavor": "Still a little meringue on it.",
           "imageId": "balloon-whisk",
           "floorId": "f1-hall",
-          "spaceId": "f1-pastry-lab",
+          "spaceId": "f1-technique-prize",
           "at": [
-            26.4,
-            48.4
+            30,
+            57.3
           ]
         },
         {
@@ -54,10 +54,10 @@
           "flavor": "Survived every glass.",
           "imageId": "paper-umbrella",
           "floorId": "f1-hall",
-          "spaceId": "f1-top-shelf",
+          "spaceId": "f1-drinks-prize",
           "at": [
-            1.6,
-            26.4
+            2.7,
+            30
           ]
         }
       ]

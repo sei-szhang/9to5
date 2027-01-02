@@ -101,6 +101,8 @@ export abstract class RunState {
   misses = 0;
   /** True once a Challenge's trophy was taken. */
   won = false;
+  /** Trophies the player played on past (SCR-2640), by placement id. */
+  protected readonly trophiesGone = new Set<string>();
   /** Counts restores, so that a Challenge tried again draws new questions. */
   protected round = 0;
   /** Help boost (probability points, 0.05 to 0.25) on today's prompt, by `npc/day`. */

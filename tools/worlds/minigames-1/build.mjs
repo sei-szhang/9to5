@@ -18,7 +18,8 @@ const MUSIC = "game-the-door-ajar";
 
 /**
  * The paths, three to a floor. `games` names the game of each of the nine players, the master last;
- * one name is a path of one game. `rooms` are the three room labels, `tone` the floor colors.
+ * one name is a path of one game. `rooms` are the three room labels, `prize` the trophy room's
+ * behind them, `tone` the floor colors.
  */
 const PATHS = [
   {
@@ -26,6 +27,7 @@ const PATHS = [
     label: "Sudoku 4×4",
     games: ["sudoku-4x4"],
     rooms: ["The Small Grid", "The Number Room", "The Grid Master"],
+    prize: "The Answer Key",
     tone: ["#3D5A80", "#D6E4F5"],
     keepsake: ["Silver pencil", "Sharpened down to a stub."],
   },
@@ -34,6 +36,7 @@ const PATHS = [
     label: "Inbox Sort",
     games: ["inbox-sort"],
     rooms: ["The Mail Room", "The Sorting Floor", "The Postmaster's Desk"],
+    prize: "The Golden Mailbag",
     tone: ["#8A5A44", "#F2E2D5"],
     keepsake: ["Golden stamp", "Marked urgent. It was not."],
   },
@@ -42,6 +45,7 @@ const PATHS = [
     label: "Stapler Timing",
     games: ["stapler-timing"],
     rooms: ["The Supply Closet", "The Binding Bench", "The Staple Forge"],
+    prize: "The Golden Staple",
     tone: ["#8C3B3B", "#F5D8D8"],
     keepsake: ["Red stapler", "Someone has been looking for this."],
   },
@@ -50,6 +54,7 @@ const PATHS = [
     label: "Cable Connect",
     games: ["cable-connect"],
     rooms: ["The Patch Room", "The Cable Run", "The Server Vault"],
+    prize: "The Green Light",
     tone: ["#2F6B5E", "#D5EFE8"],
     keepsake: ["Knot of honor", "Nobody will ever untie it."],
   },
@@ -58,6 +63,7 @@ const PATHS = [
     label: "Spreadsheet Sum",
     games: ["spreadsheet-sum"],
     rooms: ["The Ledger Room", "The Audit Floor", "The Totals Office"],
+    prize: "The Balanced Books",
     tone: ["#4F7A3A", "#E2F0D8"],
     keepsake: ["Brass abacus", "It still balances."],
   },
@@ -66,6 +72,7 @@ const PATHS = [
     label: "Copier Jam",
     games: ["copier-jam"],
     rooms: ["The Copy Corner", "The Toner Store", "The Great Copier"],
+    prize: "The Clean Copy",
     tone: ["#555B66", "#E4E7EC"],
     keepsake: ["Unjammed sheet", "The one that came out whole."],
   },
@@ -74,6 +81,7 @@ const PATHS = [
     label: "Coffee Run",
     games: ["coffee-run"],
     rooms: ["The Break Room", "The Long Hallway", "The Espresso Bar"],
+    prize: "The Last Drop",
     tone: ["#6F4A32", "#EFE0D2"],
     keepsake: ["Unspilled cup", "Still warm, somehow."],
   },
@@ -82,6 +90,7 @@ const PATHS = [
     label: "Spot the Typo",
     games: ["spot-the-typo"],
     rooms: ["The Draft Room", "The Proof Desk", "The Editor's Den"],
+    prize: "The Final Proof",
     tone: ["#6A4C8C", "#E8DDF4"],
     keepsake: ["Red pen", "Out of ink from honest work."],
   },
@@ -90,6 +99,7 @@ const PATHS = [
     label: "Meeting Memory",
     games: ["meeting-memory"],
     rooms: ["The Name Tags", "The Mixer", "The Boardroom"],
+    prize: "The Reunion",
     tone: ["#2F5F8F", "#D8E8F7"],
     keepsake: ["Blank name tag", "You will not need it now."],
   },
@@ -98,6 +108,7 @@ const PATHS = [
     label: "Sudoku 6×6",
     games: ["sudoku-6x6"],
     rooms: ["The Wide Grid", "The Deep Numbers", "The Grand Grid"],
+    prize: "The Final Square",
     tone: ["#27496D", "#CFDFF0"],
     keepsake: ["Golden pencil", "Never needed its eraser."],
   },
@@ -106,6 +117,7 @@ const PATHS = [
     label: "Calendar Tetris",
     games: ["calendar-tetris"],
     rooms: ["The Planner Room", "The Booking Desk", "The Full Week"],
+    prize: "The Day Off",
     tone: ["#9A6B1F", "#F6E9CC"],
     keepsake: ["Empty Friday", "A calendar page with nothing on it."],
   },
@@ -124,6 +136,7 @@ const PATHS = [
       "calendar-tetris",
     ],
     rooms: ["The Warm-Up", "The Pressure Room", "The Last Stand"],
+    prize: "The Winners' Circle",
     tone: ["#3A3150", "#DED8EC"],
     keepsake: ["Champion's mug", "World's okayest at everything."],
   },
@@ -203,6 +216,16 @@ const placed = PATHS.map((p, i) => ({
   arm: ARMS[i % ARMS.length],
 }));
 const roomId = (p, k) => `f${p.floor}-${p.id}-${k + 1}`;
+/** The trophy room behind a path's third room, and how deep it is. */
+const prizeId = (p) => `f${p.floor}-${p.id}-prize`;
+const PRIZE_DEPTH = 5;
+const prizeRoom = (arm) => {
+  const corners = [point(arm, -4, 21), point(arm, 4, 21 + PRIZE_DEPTH)];
+  const xs = corners.map((c) => c[0]);
+  const ys = corners.map((c) => c[1]);
+  const [x, y] = [Math.min(...xs), Math.min(...ys)];
+  return square(x, y, Math.max(...xs) - x, Math.max(...ys) - y);
+};
 
 // ---------------------------------------------------------------- blueprint and access
 const doorsLocked = [];
@@ -213,9 +236,10 @@ const planFloors = floorNo.map((n) => {
   const rooms = [
     { id: `${f}-crossroads`, label: "The Crossroads", poly: square(21, 21, 8, 8) },
     { id: `${f}-stairwell`, label: "The Stairwell", type: "stair", poly: square(22, 29, 6, 9) },
-    ...here.flatMap((p) =>
-      p.rooms.map((label, k) => ({ id: roomId(p, k), label, poly: armRoom(p.arm, k) })),
-    ),
+    ...here.flatMap((p) => [
+      ...p.rooms.map((label, k) => ({ id: roomId(p, k), label, poly: armRoom(p.arm, k) })),
+      { id: prizeId(p), label: p.prize, poly: prizeRoom(p.arm) },
+    ]),
   ];
   const byId = new Map(rooms.map((r) => [r.id, r]));
   const door = (id, a, b, locked, kind = "door", width = 1.2) => {
@@ -248,6 +272,7 @@ const planFloors = floorNo.map((n) => {
         door(`${f}-door-${p.id}-1`, `${f}-crossroads`, roomId(p, 0), false),
         door(`${f}-door-${p.id}-2`, roomId(p, 0), roomId(p, 1), true),
         door(`${f}-door-${p.id}-3`, roomId(p, 1), roomId(p, 2), true),
+        door(`${f}-door-${p.id}-prize`, roomId(p, 2), prizeId(p), true),
       ]),
     ],
     obstacles: [],
@@ -407,7 +432,7 @@ placed.forEach((p, pathIndex) => {
         selection: { mode: "draw", count: 1, difficulty: LEVELS[k] },
       },
       reward: { ep: 1, ppMin: 0, ppMax: 0 },
-      ...(master ? {} : { epicId: `${p.id}-room-${room + 1}` }),
+      epicId: `${p.id}-room-${room + 1}`,
       ...(master ? { requires: SPOTS.slice(0, -1).map((_, j) => `${p.id}-${j + 1}`) } : {}),
     });
   });
@@ -419,11 +444,12 @@ placed.forEach((p, pathIndex) => {
       description: `Play all three games in ${p.rooms[room - 1]}.`,
       reward: { ep: 0, pp: 0, unlock: [`f${p.floor}-door-${p.id}-${room + 1}`] },
     });
+  // The last room's three, the master included, open the trophy room.
   epics.push({
     id: `${p.id}-room-3`,
     name: p.rooms[2],
-    description: `Play both games in ${p.rooms[2]}.`,
-    reward: { ep: 0, pp: 0 },
+    description: `Play all three games in ${p.rooms[2]}.`,
+    reward: { ep: 0, pp: 0, unlock: [`f${p.floor}-door-${p.id}-prize`] },
   });
 
   // The path's own look.
@@ -459,7 +485,14 @@ placed.forEach((p, pathIndex) => {
   picture(`${p.id}-door-sign`, `sign-${p.id}`, crossroads, p.arm, 1.7, 1.5, 2.4, 0.75);
   picture(`${p.id}-door-art`, `art-${p.id}`, crossroads, p.arm, 6.3, 1, 1.75, 1.4);
   picture(`${p.id}-room-art`, `art-${p.id}`, roomId(p, 0), SIDE_WALL[p.arm], 3.5, 1, 1.75, 1.4);
-  picture(`${p.id}-end-sign`, `sign-${p.id}`, roomId(p, 2), p.arm, 4, 1.7, 2.4, 0.75);
+  picture(`${p.id}-end-sign`, `sign-${p.id}`, prizeId(p), p.arm, 4, 1.7, 2.4, 0.75);
+  finishPresets.push({
+    id: `${p.id}-prize`,
+    label: p.prize,
+    floorColor: "#B8912F",
+    wallColor: p.tone[1],
+  });
+  roomFinishes.push({ floorId, spaceId: prizeId(p), presetId: `${p.id}-prize` });
 
   // Props: the game by the side walls of each room, the trophy at the end.
   const yaw = YAW[p.arm];
@@ -494,7 +527,12 @@ placed.forEach((p, pathIndex) => {
       prop(`${p.id}-plant-${i + 1}`, "plant", p, roomId(p, room), point(p.arm, l, d), 0),
     );
   });
-  furnishings.push(prop(`${p.id}-trophy`, "trophy", p, roomId(p, 2), point(p.arm, 0, 20), yaw.far));
+  furnishings.push(prop(`${p.id}-trophy`, "trophy", p, prizeId(p), point(p.arm, 0, 25), yaw.far));
+  [-2.6, 2.6].forEach((l, i) => {
+    furnishings.push(
+      prop(`${p.id}-prize-plant-${i + 1}`, "plant", p, prizeId(p), point(p.arm, l, 25), 0),
+    );
+  });
 
   const [name, flavor] = p.keepsake;
   images.push({ id: `keepsake-${p.id}`, label: name, svg: keepsake(pathIndex, p.tone) });
@@ -505,8 +543,8 @@ placed.forEach((p, pathIndex) => {
     flavor,
     imageId: `keepsake-${p.id}`,
     floorId,
-    spaceId: roomId(p, 2),
-    at: point(p.arm, -1.6, 19.4),
+    spaceId: prizeId(p),
+    at: point(p.arm, 0, 23.3),
   });
 });
 
@@ -540,7 +578,7 @@ const scenario = (id, title, difficulty, minReputation, extra, goal) => ({
     })),
   },
   intro: {
-    background: `${placed.length} paths of office minigames on ${floors} floors, three to a floor. Take the stairs for more. Each ends in a master and a trophy.`,
+    background: `${placed.length} paths of office minigames on ${floors} floors, three to a floor. Take the stairs for more. Each ends in a master and a trophy room.`,
     role: "You are {player}, the challenger.",
     goal,
   },
@@ -591,6 +629,19 @@ const definitions = uses.map((id) => {
   };
 });
 
+/** Plans start at 0,0, so the drawing above moves over to make room for the trophy rooms. */
+const shift = (v) => {
+  if (!v || typeof v !== "object") return v;
+  const move = (p) => [round(p[0] + PRIZE_DEPTH), round(p[1] + PRIZE_DEPTH)];
+  for (const [k, x] of Object.entries(v)) {
+    if (k === "at" && Array.isArray(x) && typeof x[0] === "number") v[k] = move(x);
+    else if ((k === "points" || k === "polygon") && Array.isArray(x)) v[k] = x.map(move);
+    else shift(x);
+  }
+  return v;
+};
+for (const v of [blueprint, npcs, furnishings, pictures, keepsakes]) shift(v);
+
 const files = {
   [`${ID}.world`]: {
     format: "9to5-world",
@@ -628,7 +679,7 @@ const files = {
         "medium",
         30,
         {},
-        "Take a trophy to win. A solved game pays up to 10 PP, more when quick. The third miss ends the run.",
+        "Leave with a trophy to keep your PP. A solved game pays up to 10 PP, more when quick. The third miss ends the run.",
       ),
       scenario(
         "sudden-death",
@@ -636,7 +687,7 @@ const files = {
         "hard",
         50,
         { requires: "three-lives" },
-        "Take a trophy to win. A solved game pays up to 10 PP, more when quick. One miss ends the run.",
+        "Leave with a trophy to keep your PP. A solved game pays up to 10 PP, more when quick. One miss ends the run.",
       ),
     ],
   },

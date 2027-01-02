@@ -66,6 +66,26 @@
       "floorId": "f1-hall",
       "spaceId": "f1-pro-shop",
       "presetId": "pro-shop"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-sport-prize",
+      "presetId": "sport-prize"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-athletes-prize",
+      "presetId": "athletes-prize"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-rules-prize",
+      "presetId": "rules-prize"
+    },
+    {
+      "floorId": "f1-hall",
+      "spaceId": "f1-gear-prize",
+      "presetId": "gear-prize"
     }
   ]
 }

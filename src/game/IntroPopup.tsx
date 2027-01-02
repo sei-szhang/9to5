@@ -17,8 +17,8 @@ export function IntroPopup(props: {
   readonly title: string;
   /** The first day's objectives, when the first day has some (SCR-531). */
   readonly objectives?: DayReport | undefined;
-  /** A Challenge's misses that can be survived; it has no day or first-time help to name. */
-  readonly lives?: number | undefined;
+  /** A Challenge's rules, one a line; it has no day or first-time help to name. */
+  readonly rules?: readonly string[] | undefined;
   readonly onClose: () => void;
 }): JSX.Element {
   const words = useStationWords();
@@ -34,16 +34,22 @@ export function IntroPopup(props: {
         aria-label="Welcome"
       >
         <h2>{props.title}</h2>
-        <p class="intro__day">
-          {props.lives === undefined ? weekdayName(0) : livesText(props.lives)}
-        </p>
+        {props.rules ? (
+          <ul class="intro__rules" data-testid="challenge-rules">
+            {props.rules.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        ) : (
+          <p class="intro__day">{weekdayName(0)}</p>
+        )}
         {props.objectives ? (
           <section class="intro__section">
             <ObjectiveList report={props.objectives} view="asked" />
             <p>Miss them and the run ends at 5:00 PM.</p>
           </section>
         ) : null}
-        {props.lives === undefined ? (
+        {props.rules === undefined ? (
           <p class="intro__hint" data-testid="intro-hint">
             {fillStation(words.renamed ? OWN_FIRST_TIME_HINT : FIRST_TIME_HINT, words)}
           </p>
@@ -56,9 +62,4 @@ export function IntroPopup(props: {
       </div>
     </div>
   );
-}
-
-function livesText(misses: number): string {
-  if (misses === 0) return "No misses allowed";
-  return misses === 1 ? "1 miss allowed" : `${String(misses)} misses allowed`;
 }

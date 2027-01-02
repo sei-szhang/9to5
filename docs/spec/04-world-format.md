@@ -283,7 +283,7 @@ A scenario with `challenge` is a Challenge (doc 05 §1): `missCost` (1 to 100) i
 miss takes, `seconds` (5 to 120) the time for each quiz question, `ppPerRight` (0 to 100) the PP of
 a right answer (a solved minigame pays it by speed), and `paths` the ways through, each a `finalTask` and a `trophy`
 (a furnishing placement), and optionally a `collectible` that lies in the building only once that
-path is done; taking the trophy also picks up those of finished paths. The lives are the scenario's start Reputation and `minReputation`. Its
+path is done. The lives are the scenario's start Reputation and `minReputation`. Its
 world has 1 day, an NPC offers every `finalTask`, every `trophy` exists, and it names no Perks
 element; each of these is an error otherwise. A Challenge's layout may have no `canStart`
 workstation: the run then starts at the blueprint's start point. A trivia question's `difficulty`

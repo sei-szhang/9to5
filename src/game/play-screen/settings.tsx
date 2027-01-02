@@ -3,6 +3,7 @@ import { fillStation } from "../../workweek";
 import { type GameSession } from "../session";
 import { type JSX } from "preact";
 import { CharacterSheet } from "../CharacterSheet";
+import { challengeLines } from "../challenge-rules";
 import { placeName } from "../interactions";
 import { IntroPopup } from "../IntroPopup";
 import { StartWait } from "../StartWait";
@@ -52,7 +53,7 @@ export function Dialogs(p: {
         <IntroPopup
           title={p.props.title ?? p.props.spec.name}
           objectives={p.ww.run?.dayReport(0)}
-          lives={p.ww.run?.spareMisses}
+          rules={p.ww.run?.challenge ? challengeLines(p.ww.run) : undefined}
           onClose={() => {
             p.overlays.setIntroOpen(false);
           }}
@@ -118,6 +119,7 @@ function ExitAsk(p: {
   return (
     <ExitDialog
       ep={p.run?.earnsEp === true ? p.run.ep : undefined}
+      challenge={p.run?.challenge !== undefined}
       pp={p.run?.pp ?? 0}
       onExit={p.onExit}
       onStay={() => {

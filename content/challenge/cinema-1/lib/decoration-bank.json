@@ -81,6 +81,30 @@
       "label": "The Backlot",
       "floorColor": "#6FA35B",
       "wallColor": "#CFE6FA"
+    },
+    {
+      "id": "movie-prize",
+      "label": "The Premiere",
+      "floorColor": "#B8912F",
+      "wallColor": "#D8D8E2"
+    },
+    {
+      "id": "stars-prize",
+      "label": "The Winners' Circle",
+      "floorColor": "#B8912F",
+      "wallColor": "#F6EAC6"
+    },
+    {
+      "id": "characters-prize",
+      "label": "The Final Scene",
+      "floorColor": "#B8912F",
+      "wallColor": "#DDEFEA"
+    },
+    {
+      "id": "places-prize",
+      "label": "The Wrap Party",
+      "floorColor": "#B8912F",
+      "wallColor": "#D9D2F2"
     }
   ]
 }

@@ -12,7 +12,7 @@ Each NPC has six questions, easy in a path's first room, medium in its second an
 ## Paths
 
 A path is three rooms of three NPCs with a locked door between one room and the next. Rooms one and
-two hold quiz NPCs. Room three holds two quiz NPCs and the master, with the trophy behind them. Each
+two hold quiz NPCs. Room three holds two quiz NPCs and the master, with the trophy room behind them. Each
 NPC has a subject of their own.
 
 | Path (side)                         | Rooms, in order                                         | Keepsake            |
@@ -32,3 +32,6 @@ NPC has a subject of their own.
 Each path's master asks about the people who made its games. No path needs another, so a player who
 never saw an arcade can win on any of the other three. Characters, rooms and art are original: the
 world names real games in its questions and copies nothing from them.
+
+Behind each third room is a trophy room with the keepsake and the trophy: The Bonus Stage
+(north), The Treasure Hoard (east), The Victory Screen (south) and The Launch Party (west).

@@ -23,6 +23,9 @@ characters they play and the places and things on screen.
 
 Each table below says what each NPC asks about.
 
+Behind each third room is a trophy room with the keepsake and the trophy: The Premiere
+(north), The Winners' Circle (east), The Final Scene (south) and The Wrap Party (west).
+
 ### Name That Movie
 
 Red seats, a ticket booth and a projector. Each clue tells a story or a scene in plain words.

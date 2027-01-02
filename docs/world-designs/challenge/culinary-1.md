@@ -23,6 +23,9 @@ poured beside them.
 
 Each table below says what each NPC asks about.
 
+Behind each third room is a trophy room with the keepsake and the trophy: The Chef's Pass
+(north), The Golden Larder (east), The Cake Stand (south) and The Toasting Room (west).
+
 ### Name That Dish
 
 Set tables, menus and a serving counter. Each clue describes a dish's parts, look or origin.

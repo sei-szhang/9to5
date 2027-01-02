@@ -36,7 +36,9 @@ function runHandlers(
     playerColor: () => leadColor(run?.capitalLead),
     playerMood: () => playerMood(run),
     // Once auto play has been on there is nothing left to find (SCR-1783).
-    collected: (id) => run?.collected(id) === true || run?.gainsOff === true,
+    // A trophy played past is out of reach like a thing picked up (SCR-2640).
+    collected: (id) =>
+      run?.collected(id) === true || run?.trophyGone(id) === true || run?.gainsOff === true,
     explored: (floorId) => run?.exploredOn(floorId),
   };
 }
@@ -370,7 +372,7 @@ function fetchHandlers(
       // A Challenge's trophy ends the run, once its path is done (SCR-1670).
       if (run?.trophyPath(id)) {
         if (run.trophyReady(id)) ww.setModal({ t: "trophy", id });
-        else notify("Finish this path first.");
+        else if (!run.trophyGone(id)) notify("Finish this path first.");
         return;
       }
       const used = run?.useObject(id);

@@ -5,6 +5,16 @@
 - **Difficulty:** Hard, Extreme, Extreme.
 - **Shared rules:** [Story worlds](story-worlds.md): points, objectives, targets, perks and how to build. They are not repeated here.
 
+**Contents:** [The idea](#the-idea) · [Characters](#characters) · [People](#people) ·
+[Building](#building) · [Starting point](#starting-point) ·
+[Things to find and play](#things-to-find-and-play) ·
+[Scenario 1: Stop the Press (Hard)](#scenario-1-stop-the-press-hard) ·
+[Scenario 2: Extra! Extra! (Extreme)](#scenario-2-extra-extra-extreme) ·
+[Scenario 3: Final Edition (Extreme)](#scenario-3-final-edition-extreme) · [Task mix](#task-mix) ·
+[Target numbers](#target-numbers) · [As built](#as-built) ·
+[Reputation and social capital](#reputation-and-social-capital) ·
+[The look of each week](#the-look-of-each-week) · [Music brief](#music-brief)
+
 ## The idea
 
 A hundred-year-old city daily prepares its Centennial Edition. The lead story, about the town's mysterious benefactor, turns out to be rumor. You trace sources and test what people tell you before it goes to print.

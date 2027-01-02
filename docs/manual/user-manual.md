@@ -4,6 +4,30 @@ The game shows this file behind the **Manual** button of the main menu. Comments
 `help:tasks` in angle brackets pull in shared text there (the in-game Help! pages and the controls
 list), so edit those at their source. Making worlds is in [World making](world-making.md).
 
+**Contents:**
+
+- [Welcome](#welcome)
+- [Install and run](#install-and-run)
+- [Quick start](#quick-start)
+- [Choosing a world](#choosing-a-world)
+- [Challenges](#challenges)
+- [The screen](#the-screen)
+- [Moving and looking](#moving-and-looking)
+- [Maps](#maps)
+- [Exploring](#exploring)
+- [A day and a week](#a-day-and-a-week)
+- [Tasks](#tasks)
+- [Minigames](#minigames)
+- [Talking to people](#talking-to-people)
+- [Tips](#tips)
+- [Meetings and calendar](#meetings-and-calendar)
+- [Locked doors and floors](#locked-doors-and-floors)
+- [Scores and perks](#scores-and-perks)
+- [Saving and settings](#saving-and-settings)
+- [Troubleshooting](#troubleshooting)
+- [Studio](#studio)
+- [Make your own world](#make-your-own-world)
+
 ## Welcome
 
 You have a new job. Walk the office, take on tasks, talk to people, go to meetings, and make it to
@@ -172,10 +196,10 @@ started, a game is played to the end. The end screen shows how you did, your PP 
 | Sudoku          | Fill the grid, then submit.                                                                 |
 | Inbox Sort      | <!--phone-->Swipe or tap<!--/phone--><!--pc-->Click, or use ← →<!--/pc-->: Urgent or Later. |
 | Cable Connect   | Join each pair of ports without crossing.                                                   |
-| Stapler Timing  | Press **Staple!**<!--pc--> or Space<!--/pc--> in the green zone. A miss costs a heart.     |
+| Stapler Timing  | Press **Staple!**<!--pc--> or Space<!--/pc--> in the green zone. A miss costs a heart.      |
 | Spreadsheet Sum | Pick the cells that add up to the target.                                                   |
 | Meeting Memory  | Flip cards to match pairs.                                                                  |
-| Copier Jam      | Tap or swipe the sheets into order.                                                         |
+| Copier Jam      | <!--phone-->Tap or swipe<!--/phone--><!--pc-->Click<!--/pc--> the sheets into order.        |
 | Spot the Typo   | Mark every typo, then submit.                                                               |
 | Coffee Run      | ◀ ▶<!--pc--> or ← →<!--/pc--> to change lane. One spill ends it.                            |
 | Calendar Tetris | Fit every meeting into the day.                                                             |
@@ -215,7 +239,7 @@ only **Goodbye** is left, click or tap anywhere.
 <!-- help:tips -->
 
 - A red **!** on the **Menu** or a calendar entry means a meeting or task is waiting.
-- Hover or tap anything grayed to learn why.
+- Press anything grayed to learn why.
 
 ## Meetings and calendar
 

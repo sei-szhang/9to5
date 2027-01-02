@@ -4,6 +4,11 @@ The **Style** setting (Settings > Display) chooses how the world and the play sc
 changed in the middle of a run. A world may name its own default. This is the design as built (SCR-1840 to 1844, 1890 and 1891, 2026-12-26). The
 behavior is specified in [07 §10](../spec/07-world-rendering-camera.md).
 
+**Contents:** [Decisions](#decisions) · [The styles](#the-styles) ·
+[How it is built](#how-it-is-built) · [Quality presets](#quality-presets) ·
+[Motion, effects and portraits](#motion-effects-and-portraits) · [Not built](#not-built) ·
+[Not measured](#not-measured)
+
 ## Decisions
 
 | Question                | Decision (human, 2026-12-26)                                                  |

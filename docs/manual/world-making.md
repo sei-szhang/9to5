@@ -4,6 +4,9 @@ For people who make worlds: the Editor's world list, the World Editor, Create fr
 The in-game [user manual](user-manual.md) is for players. The formats are in
 [04 - World format](../spec/04-world-format.md).
 
+**Contents:** [The world list](#the-world-list) · [The World Editor](#the-world-editor) ·
+[Creating content with AI](#creating-content-with-ai) · [World folders](#world-folders)
+
 ## The world list
 
 **Editor** on the main menu lists every world and whether its parts are there.

@@ -1,5 +1,8 @@
 # 10 — Quality, Testing and CI
 
+**Contents:** [1. Code rules](#1-code-rules) · [2. Tests](#2-tests) · [3. CI](#3-ci) ·
+[4. Workflow and definition of done](#4-workflow-and-definition-of-done)
+
 ## 1. Code rules
 
 `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, no `any` in exported APIs,

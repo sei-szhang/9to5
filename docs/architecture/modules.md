@@ -5,6 +5,10 @@ Start here before working on an issue. Each module has a short guide next to its
 gotchas. The spec (`docs/README.md`) is the source of requirements; these guides only say where
 things are and what to watch out for. Keep them up to date in the same PR as the code.
 
+**Contents:** [Areas](#areas) · [Which file owns a feature](#which-file-owns-a-feature) ·
+[Dependency rules](#dependency-rules) · [Everyday commands](#everyday-commands) ·
+[Process reminders](#process-reminders)
+
 ## Areas
 
 | Area                | Modules                                                                                                                                                        | Spec                   |

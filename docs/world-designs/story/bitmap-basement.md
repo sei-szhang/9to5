@@ -5,6 +5,17 @@
 - **Difficulty:** Hard, Hard, Extreme.
 - **Shared rules:** [Story worlds](story-worlds.md): points, objectives, targets, perks and how to build. They are not repeated here.
 
+**Contents:** [The idea](#the-idea) · [Characters](#characters) · [People](#people) ·
+[Building](#building) · [What sets it apart](#what-sets-it-apart) ·
+[Starting point](#starting-point) · [Things to find and play](#things-to-find-and-play) ·
+[Scenario 1: Going Gold (Hard)](#scenario-1-going-gold-hard) ·
+[Scenario 2: The Box Art War (Hard)](#scenario-2-the-box-art-war-hard) ·
+[Scenario 3: The Cursed Cartridge (Extreme)](#scenario-3-the-cursed-cartridge-extreme) ·
+[Deliveries after half past four](#deliveries-after-half-past-four) ·
+[Built differently](#built-differently) · [Task mix](#task-mix) · [Measured](#measured) ·
+[Reputation and social capital](#reputation-and-social-capital) ·
+[The look of each week](#the-look-of-each-week) · [Music brief](#music-brief)
+
 ## The idea
 
 It is 1987. A tiny game studio must send its cartridge to the factory on Thursday, and the last level does not end. You play, find what breaks and get each fix signed off.

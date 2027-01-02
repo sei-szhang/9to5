@@ -14,6 +14,8 @@ These nine synthetic inputs extend the existing suites. Start with 14; compare 1
 | 21 | 3 | 2 | 1 | 1 | A badge instead obscures an uninterrupted wall segment near a true door. The covered segment blocks traversal. |
 | 22 | 9 | 9 | 0 | 0 | Keep the room footprint fixed and test six single-leaf widths from 10 to 30 px and three paired widths from 26 to 44 px. |
 
+**Contents:** [Expected output](#expected-output) · [Validation](#validation)
+
 ## Expected output
 
 - Score the occupiable rooms separately from the gallery. A box-like bay with its entire front open remains part of the gallery even when shaded and labeled. A room with a wall across its front and two jambs around an unmarked opening remains selectable as a room. These are authored ground-truth assignments for the fixtures.

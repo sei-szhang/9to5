@@ -2,6 +2,10 @@
 
 This package defines the blueprint contract. Use the schema, synthetic example, and authoring instructions together. Keep the format identifier `9to5-blueprint` and the version the schema names.
 
+**Contents:** [Package contents](#package-contents) ·
+[Data boundary and workflow](#data-boundary-and-workflow) · [AI instructions](#ai-instructions) ·
+[Implementation details](#implementation-details)
+
 ## Package contents
 
 | File | Purpose |

@@ -1,5 +1,11 @@
 # 01 — Requirements
 
+**Contents:** [1. Product](#1-product) · [2. Goals](#2-goals) ·
+[3. Operating environment](#3-operating-environment) ·
+[4. Functional requirements](#4-functional-requirements) ·
+[5. Non-functional requirements](#5-non-functional-requirements) · [6. Acceptance](#6-acceptance) ·
+[7. Diagnostics spikes](#7-diagnostics-spikes)
+
 ## 1. Product
 
 Nine to Five (9to5) is a browser game played in an office building. The player is an employee

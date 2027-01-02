@@ -7,6 +7,11 @@ levels, and `npm run difficulty` prints where each day's time goes and how often
 It finds days that cannot be won, days that nobody can lose and numbers that do nothing. It does not
 find out whether the week is fun: a person still has to play it.
 
+**Contents:** [Run it for a world](#run-it-for-a-world) · [The players](#the-players) ·
+[What it prints](#what-it-prints) · [Easy, normal or hard](#easy-normal-or-hard) ·
+[Networking](#networking) · [What it cannot tell](#what-it-cannot-tell) ·
+[Worked example: Topple & Co.](#worked-example-topple--co)
+
 ## Run it for a world
 
 1. **Write the objectives first** in the [world design](../world-designs/README.md), with the

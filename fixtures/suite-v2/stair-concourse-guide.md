@@ -11,6 +11,8 @@ Import the PNG for each case. Match its spaces, door connections and local geome
 | Full floor with stairs, open concourse and compact rooms | 32 | 1 | 2 | 2 | 36 | 3 | 8 | 3 |
 | Tall lobby with upper gallery and lower stair | 2 | 1 | 2 | 2 | 4 | 2 | 6 | 0 |
 
+**Contents:** [Acceptance checks](#acceptance-checks) · [Ground-truth fields](#ground-truth-fields)
+
 ## Acceptance checks
 
 **23 · Single flight behind doors.** A single-leaf entrance and a paired-leaf entrance serve one walled stair enclosure. Both doors should reach its landing. The stair icon and tread field describe one vertical circulation feature.

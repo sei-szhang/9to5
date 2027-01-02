@@ -2,6 +2,12 @@
 
 Two checks play the game beyond unit tests. Neither changes game behavior.
 
+**Contents:**
+[1. Headless playtest (`test/helpers/playtest.ts`)](#1-headless-playtest-testhelpersplaytestts) ·
+[2. Browser smoke test (`tools/smoke.mjs`, `npm run smoke`)](#2-browser-smoke-test-toolssmokemjs-npm-run-smoke) ·
+[Load test (`tools/load-test.mjs`, `npm run load-test`)](#load-test-toolsload-testmjs-npm-run-load-test) ·
+[Timeouts](#timeouts)
+
 ## 1. Headless playtest (`test/helpers/playtest.ts`)
 
 `Playtest` plays a Work Week world the way a person would, with no rendering and no DOM. It

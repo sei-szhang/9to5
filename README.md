@@ -7,6 +7,11 @@ can write. What it is trying to be: the [game vision](docs/vision/game-vision.md
 It ships as one self-contained file, `dist/9to5.html`, that runs from `file://` in Chrome with no
 network and no server.
 
+**Contents:** [Quick start](#quick-start) · [Playing](#playing) ·
+[Rules for worlds and contributions](#rules-for-worlds-and-contributions) · [Scripts](#scripts) ·
+[Continuous integration](#continuous-integration) · [Documentation](#documentation) ·
+[AI credits](#ai-credits) · [License and forking](#license-and-forking) · [Layout](#layout)
+
 ## Quick start
 
 On Windows, use **Git Bash** from the `9to5` folder (Node 22 or newer must be on `PATH`):

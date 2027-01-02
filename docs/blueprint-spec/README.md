@@ -13,6 +13,8 @@ this repo.
 | [`../04-world-format.md`](../spec/04-world-format.md)                      | Where a blueprint goes: one folder per world with a `.world` package file                                                                                                                             |
 | [`../../src/app/worlds/ai-prompts.ts`](../../src/app/worlds/ai-prompts.ts) | The instructions for the AI, copied from Create from AI                                                                                                                                               |
 
+**Contents:** [Workflow](#workflow) · [Format in short](#format-in-short)
+
 ## Workflow
 
 1. Give the AI the floor plans, the schema, the example and the instructions (Create from AI packs them).

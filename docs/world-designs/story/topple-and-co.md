@@ -10,6 +10,35 @@
 Topple & Co. is the first story world: five days at a small toy company, ending in the launch
 of a penguin who can’t stay on his feet. It introduces every main part of the game step by step.
 
+**Contents:**
+
+- [The idea](#the-idea)
+- [Who you play](#who-you-play)
+- [The week at a glance](#the-week-at-a-glance)
+- [Daily objectives](#daily-objectives)
+- [The building](#the-building)
+- [Pictures and props](#pictures-and-props)
+- [The look of each week](#the-look-of-each-week)
+- [What every room is for](#what-every-room-is-for)
+- [The people](#the-people)
+- [Day by day](#day-by-day)
+- [Minigame levels](#minigame-levels)
+- [Music and thoughts](#music-and-thoughts)
+- [Quizzes](#quizzes)
+- [The three paths](#the-three-paths)
+- [Nobody gets stuck](#nobody-gets-stuck)
+- [Points](#points)
+- [Features it relies on](#features-it-relies-on)
+- [Episodes](#episodes)
+- [Ep. 2: Return to Sender](#ep-2-return-to-sender)
+- [Three easy scenarios](#three-easy-scenarios)
+- [Ep. 3: The Secret Send-off](#ep-3-the-secret-send-off)
+- [How hard the three are](#how-hard-the-three-are)
+- [The ending of Ep. 1](#the-ending-of-ep-1)
+- [What it covers](#what-it-covers)
+- [Reputation and social capital](#reputation-and-social-capital)
+- [How it is checked](#how-it-is-checked)
+
 ## The idea
 
 Topple & Co. has made toys since 1962. On Friday it launches **Wobbert**, a wind-up penguin whose box says “Falls down. Gets up.” On Tuesday you learn that he only does the first half.

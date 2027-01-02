@@ -2,6 +2,9 @@
 
 Import the PNG files under `inputs/`. The full-floor extension adds eleven raster inputs made from three invented layouts. Case 11 uses parallel office banks and cross-halls, case 12 uses straight galleries with corner returns around a rectangular courtyard, and case 13 uses five long galleries, short cross-halls and stepped office wings.
 
+**Contents:** [Run order](#run-order) · [Expected results](#expected-results) ·
+[What to compare](#what-to-compare) · [Reference-image validation](#reference-image-validation)
+
 ## Run order
 
 1. Run the native case 13 first and match rooms, bathroom owners, door endpoints, columns and stair assemblies against its JSON. Match individual objects before comparing totals.

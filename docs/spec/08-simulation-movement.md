@@ -1,5 +1,9 @@
 # 08 — Simulation, Movement and Controls
 
+**Contents:** [1. Loop](#1-loop) · [2. Movement and collision](#2-movement-and-collision) ·
+[3. Pathfinding](#3-pathfinding) · [4. Doors and floors](#4-doors-and-floors) ·
+[5. Controls](#5-controls) · [6. Testing](#6-testing)
+
 ## 1. Loop
 
 A small entity-component store (player and NPCs) advanced at a fixed **30 Hz** (at most 5 steps

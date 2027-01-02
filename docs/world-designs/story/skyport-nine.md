@@ -5,6 +5,17 @@
 - **Difficulty:** Extreme, Extreme, Extreme.
 - **Shared rules:** [Story worlds](story-worlds.md): points, objectives, targets, perks and how to build. They are not repeated here.
 
+**Contents:** [The idea](#the-idea) · [Characters](#characters) · [People](#people) ·
+[Building](#building) · [Starting point](#starting-point) ·
+[Things to find and play](#things-to-find-and-play) ·
+[Scenario 1: Festival Rush (Extreme)](#scenario-1-festival-rush-extreme) ·
+[Scenario 2: Lost Luggage (Extreme)](#scenario-2-lost-luggage-extreme) ·
+[Scenario 3: The Mayor's Flight (Extreme)](#scenario-3-the-mayors-flight-extreme) ·
+[Added while building](#added-while-building) · [Task mix](#task-mix) ·
+[Target numbers](#target-numbers) ·
+[Reputation and social capital](#reputation-and-social-capital) ·
+[The look of each week](#the-look-of-each-week) · [Music brief](#music-brief)
+
 ## The idea
 
 A rooftop terminal for flying taxis in a neon city, on the busiest week of the year. The announcer system is polite, automated and wrong about once an hour. You keep people, bags and aircraft going the right way.

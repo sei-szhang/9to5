@@ -15,6 +15,9 @@ Import each PNG at native size. The ten floor plans have invented layouts, ident
 | 09 · Dogleg learning wing | 10 | 3 | 12 | Dogleg circulation, L-shaped bathroom and a neighboring office |
 | 10 · Ring around a conference suite | 12 | 2 | 15 | Two corridor doors and a two-entry conference room provide multiple routes |
 
+**Contents:** [How to score an import](#how-to-score-an-import) ·
+[Whole-room and door checks on fixtures 07–10](#whole-room-and-door-checks-on-fixtures-0710)
+
 ## How to score an import
 
 Each `expected/*.json` uses native image coordinates, with the origin at the upper left. The `rooms` and `open_areas` objects associate names with interior test points. Room totals above count the numbered rooms only. An editor may also list the shared circulation area as a space. Match locations and connections before comparing its totals.

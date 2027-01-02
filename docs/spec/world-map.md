@@ -2,6 +2,11 @@
 
 This page is the World Editor's **Help**. Each `##` heading is one of its sections.
 
+**Contents:** [Start here](#start-here) · [The building](#the-building) · [Manifest](#manifest) ·
+[Library](#library) · [How it fits together](#how-it-fits-together) ·
+[Saving and playing](#saving-and-playing) · [Making content with AI](#making-content-with-ai) ·
+[Working with files](#working-with-files)
+
 ## Start here
 
 A **world** is one office you can play: the building, the people in it, their tasks and the rules.

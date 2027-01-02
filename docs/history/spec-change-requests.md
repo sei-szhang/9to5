@@ -25,6 +25,537 @@ SCR-001 to SCR-012: **folded into spec v1.2**.
 
 From SCR-013 on, entries use the owner's template (2026-12-15).
 
+**Contents:**
+
+- [SCR-013: Remembered blueprint folder outside the app](#scr-013-remembered-blueprint-folder-outside-the-app)
+- [SCR-014: Preset office maps, playable from the main menu](#scr-014-preset-office-maps-playable-from-the-main-menu)
+- [SCR-015: Manager NPC and in-person meetings](#scr-015-manager-npc-and-in-person-meetings)
+- [SCR-016: Collision and clearance against exact geometry, not grid cells](#scr-016-collision-and-clearance-against-exact-geometry-not-grid-cells)
+- [SCR-017: CI runs on GitHub Actions, with a hosted preview of main](#scr-017-ci-runs-on-github-actions-with-a-hosted-preview-of-main)
+- [SCR-018: Importer S1 defaults for dark strokes](#scr-018-importer-s1-defaults-for-dark-strokes)
+- [SCR-019: Rotate the camera with the right mouse button](#scr-019-rotate-the-camera-with-the-right-mouse-button)
+- [SCR-020: Click an object to open its info menu](#scr-020-click-an-object-to-open-its-info-menu)
+- [SCR-021: World scale: enlarge each building evenly so corridors and doors are roomy](#scr-021-world-scale-enlarge-each-building-evenly-so-corridors-and-doors-are-roomy)
+- [SCR-022: Full-floor map for finding rooms](#scr-022-full-floor-map-for-finding-rooms)
+- [SCR-023: Door host-wall check allows the gap beside the door](#scr-023-door-host-wall-check-allows-the-gap-beside-the-door)
+- [SCR-024: Notation from the floor-plan extraction suite](#scr-024-notation-from-the-floor-plan-extraction-suite)
+- [SCR-025: A room with no door is solid](#scr-025-a-room-with-no-door-is-solid)
+- [SCR-026: Phase 1 day clock and rollover](#scr-026-phase-1-day-clock-and-rollover)
+- [SCR-027: Computer station with an AI Chat app](#scr-027-computer-station-with-an-ai-chat-app)
+- [SCR-028: Structured floor-plan input (`9to5-floorplan` v1)](#scr-028-structured-floor-plan-input-9to5-floorplan-v1)
+- [SCR-029: Remove the building editor and the image importer](#scr-029-remove-the-building-editor-and-the-image-importer)
+- [SCR-030: Revised floorplan v1 contract, secure and elevator doors](#scr-030-revised-floorplan-v1-contract-secure-and-elevator-doors)
+- [SCR-031: Usable doors, elevator assemblies, hidden room contents, see-through walls](#scr-031-usable-doors-elevator-assemblies-hidden-room-contents-see-through-walls)
+- [SCR-032: Settings in the pause menu, settings trimmed, HUD layout and controls](#scr-032-settings-in-the-pause-menu-settings-trimmed-hud-layout-and-controls)
+- [SCR-033: Work Week 1.1 content loading, `workweek` module, furnishing obstacles](#scr-033-work-week-11-content-loading-workweek-module-furnishing-obstacles)
+- [SCR-034: Automatic doors, always-run, Q task list, minimap button, click-only interaction](#scr-034-automatic-doors-always-run-q-task-list-minimap-button-click-only-interaction)
+- [SCR-035: Task list details, filters and sort](#scr-035-task-list-details-filters-and-sort)
+- [SCR-036: `content/` layout, Scenario Editor and scenario table](#scr-036-content-layout-scenario-editor-and-scenario-table)
+- [SCR-037: `elevator-door` connection kind, static elevator doors](#scr-037-elevator-door-connection-kind-static-elevator-doors)
+- [SCR-038: Player chat with nearby coworkers](#scr-038-player-chat-with-nearby-coworkers)
+- [SCR-039: End-of-day scorecard, EP/PP awards and in-memory run saves](#scr-039-end-of-day-scorecard-eppp-awards-and-in-memory-run-saves)
+- [SCR-040: Floors load on first visit, loading screen between floors](#scr-040-floors-load-on-first-visit-loading-screen-between-floors)
+- [SCR-041: Start menu, Settings dialog with tabs, Log window and camera buttons](#scr-041-start-menu-settings-dialog-with-tabs-log-window-and-camera-buttons)
+- [SCR-042: Scenario folders (`content/preset/`, `content/user/`), `scenario.json`, Scenario Viewer](#scr-042-scenario-folders-contentpreset-contentuser-scenariojson-scenario-viewer)
+- [SCR-043: Chat window with Events tab, task list layout, no version line](#scr-043-chat-window-with-events-tab-task-list-layout-no-version-line)
+- [SCR-044: Stairs in floorplan specs draw treads and a badge; the schema example](#scr-044-stairs-in-floorplan-specs-draw-treads-and-a-badge-the-schema-example)
+- [SCR-045: Scenario Editor: Setup / Floor Spec / Library tabs, Save and Discard, Create and Import, local write API](#scr-045-scenario-editor-setup--floor-spec--library-tabs-save-and-discard-create-and-import-local-write-api)
+- [SCR-046: Hotkeys T and G, Esc toggles the Menu, seconds on the clock, answer letters, name and title label](#scr-046-hotkeys-t-and-g-esc-toggles-the-menu-seconds-on-the-clock-answer-letters-name-and-title-label)
+- [SCR-048: Task list is a sortable, filterable table](#scr-048-task-list-is-a-sortable-filterable-table)
+- [SCR-047: Remove the needs system; bundle only two presets](#scr-047-remove-the-needs-system-bundle-only-two-presets)
+- [SCR-049: First-person view](#scr-049-first-person-view)
+- [SCR-052: Person attributes on the player and coworkers](#scr-052-person-attributes-on-the-player-and-coworkers)
+- [SCR-051: Chat reaches the nearest coworker in a frontal cone](#scr-051-chat-reaches-the-nearest-coworker-in-a-frontal-cone)
+- [SCR-050: Scenario packages (`.scnr`) with variants, `lib/` and `cfg/`, the content/user folder grant](#scr-050-scenario-packages-scnr-with-variants-lib-and-cfg-the-contentuser-folder-grant)
+- [SCR-054: Scenario Inspector and Editor tabs, Create from AI, version check](#scr-054-scenario-inspector-and-editor-tabs-create-from-ai-version-check)
+- [SCR-056: `.scnr` JSON Schema and a Full Scenario Test that samples every schema feature](#scr-056-scnr-json-schema-and-a-full-scenario-test-that-samples-every-schema-feature)
+- [SCR-053: Variant picker, best PP per variant, scenario EP bank, morning checkpoints that survive a reload](#scr-053-variant-picker-best-pp-per-variant-scenario-ep-bank-morning-checkpoints-that-survive-a-reload)
+- [SCR-055: Avatar HUD, character sheet and NPC interaction log](#scr-055-avatar-hud-character-sheet-and-npc-interaction-log)
+- [SCR-057: Lean in-world LLM prompts, AI Chat state and time stamps](#scr-057-lean-in-world-llm-prompts-ai-chat-state-and-time-stamps)
+- [SCR-058: Help button with a shared cooldown replaces LLM help in tasks](#scr-058-help-button-with-a-shared-cooldown-replaces-llm-help-in-tasks)
+- [SCR-061: Blueprint rename, `bp/` folder, variants file, one Furnishings layout, no Free Play](#scr-061-blueprint-rename-bp-folder-variants-file-one-furnishings-layout-no-free-play)
+- [SCR-070: Sudoku becomes 4×4 (solvable in under 30 seconds)](#scr-070-sudoku-becomes-44-solvable-in-under-30-seconds)
+- [SCR-060: Day-end auto-save, End run, quit confirmation, scenario settings and Data tab](#scr-060-day-end-auto-save-end-run-quit-confirmation-scenario-settings-and-data-tab)
+- [SCR-059: Character sheet tabs, Task Help Request bar, first-person turns the body, HUD polish](#scr-059-character-sheet-tabs-task-help-request-bar-first-person-turns-the-body-hud-polish)
+- [SCR-080: Risky reputation answers and gate hint](#scr-080-risky-reputation-answers-and-gate-hint)
+- [SCR-100: Scenario map page, Blueprint Edit/View tabs and per-section AI packs](#scr-100-scenario-map-page-blueprint-editview-tabs-and-per-section-ai-packs)
+- [SCR-101: Scenario Refresh with a conflict choice](#scr-101-scenario-refresh-with-a-conflict-choice)
+- [SCR-102: Library Assets tab](#scr-102-library-assets-tab)
+- [SCR-103: Saving checks every cross-reference](#scr-103-saving-checks-every-cross-reference)
+- [SCR-090: Social capital (four axes, LLM scoring, preset test rolls, 3 awards per coworker per run)](#scr-090-social-capital-four-axes-llm-scoring-preset-test-rolls-3-awards-per-coworker-per-run)
+- [SCR-120: Start-of-run intro popup and the Help! app](#scr-120-start-of-run-intro-popup-and-the-help-app)
+- [SCR-130: Task Help Request cooldown per variant](#scr-130-task-help-request-cooldown-per-variant)
+- [SCR-131: A JSON file with a syntax error loads into the editor as text](#scr-131-a-json-file-with-a-syntax-error-loads-into-the-editor-as-text)
+- [SCR-150: Play filters, New and Updated marks, focused test presets](#scr-150-play-filters-new-and-updated-marks-focused-test-presets)
+- [SCR-160: Offline social test asks questions; every LLM call counts as AI usage](#scr-160-offline-social-test-asks-questions-every-llm-call-counts-as-ai-usage)
+- [SCR-110: Walking coworkers](#scr-110-walking-coworkers)
+- [SCR-111: "Test: NPC behaviours" preset](#scr-111-test-npc-behaviours-preset)
+- [SCR-180: Windows (procedural and manual)](#scr-180-windows-procedural-and-manual)
+- [SCR-170: NPC greetings](#scr-170-npc-greetings)
+- [SCR-190: Fetch tasks (pick up, carry, turn in)](#scr-190-fetch-tasks-pick-up-carry-turn-in)
+- [SCR-191: "Updated" compares timestamps](#scr-191-updated-compares-timestamps)
+- [SCR-140: Meetings resolved with the run seed, invitations, unannounced meetings and the Calendar](#scr-140-meetings-resolved-with-the-run-seed-invitations-unannounced-meetings-and-the-calendar)
+- [SCR-210: Joining meetings and the meeting dialog](#scr-210-joining-meetings-and-the-meeting-dialog)
+- [SCR-200: Remove secure doors and restricted areas (blueprint v2)](#scr-200-remove-secure-doors-and-restricted-areas-blueprint-v2)
+- [SCR-201: Access config](#scr-201-access-config)
+- [SCR-202: Task reward `unlock`](#scr-202-task-reward-unlock)
+- [SCR-203: Softlock check](#scr-203-softlock-check)
+- [SCR-204: Access state on the maps](#scr-204-access-state-on-the-maps)
+- [SCR-230: Map info popups instead of tooltips](#scr-230-map-info-popups-instead-of-tooltips)
+- [SCR-240: Task chains](#scr-240-task-chains)
+- [SCR-241: Epics](#scr-241-epics)
+- [SCR-242: Epics in the task list](#scr-242-epics-in-the-task-list)
+- [SCR-280: Scenario Editor tab names and help diagrams](#scr-280-scenario-editor-tab-names-and-help-diagrams)
+- [SCR-260: Settings confirmations, model list and graphics presets](#scr-260-settings-confirmations-model-list-and-graphics-presets)
+- [SCR-250: UI scale setting](#scr-250-ui-scale-setting)
+- [SCR-251: Phone layout of the Play screen](#scr-251-phone-layout-of-the-play-screen)
+- [SCR-320: Play table counts config and library files; Play, Record and Settings columns](#scr-320-play-table-counts-config-and-library-files-play-record-and-settings-columns)
+- [SCR-330: Unlocks need a fully right result](#scr-330-unlocks-need-a-fully-right-result)
+- [SCR-331: Answers in talks and meetings can unlock](#scr-331-answers-in-talks-and-meetings-can-unlock)
+- [SCR-332: Softlocks are warnings unless the player is stuck](#scr-332-softlocks-are-warnings-unless-the-player-is-stuck)
+- [SCR-300: Thinking bubble while a coworker replies](#scr-300-thinking-bubble-while-a-coworker-replies)
+- [SCR-301: White dialog bodies with a colored title bar](#scr-301-white-dialog-bodies-with-a-colored-title-bar)
+- [SCR-302: Reputation requirement bar](#scr-302-reputation-requirement-bar)
+- [SCR-303: Portrait header in the coworker dialog](#scr-303-portrait-header-in-the-coworker-dialog)
+- [SCR-304: Every reward and finished activity is a notification](#scr-304-every-reward-and-finished-activity-is-a-notification)
+- [SCR-305: Sudoku without live checking](#scr-305-sudoku-without-live-checking)
+- [SCR-310: Runs are not saved](#scr-310-runs-are-not-saved)
+- [SCR-360: Next-step hints for chained tasks](#scr-360-next-step-hints-for-chained-tasks)
+- [SCR-390: Schema tab and schema validation in the Scenario Editor](#scr-390-schema-tab-and-schema-validation-in-the-scenario-editor)
+- [SCR-270: Windows are see-through openings](#scr-270-windows-are-see-through-openings)
+- [SCR-271: Floor labels at stair and elevator entry points](#scr-271-floor-labels-at-stair-and-elevator-entry-points)
+- [SCR-380: Create from AI prompts rewritten](#scr-380-create-from-ai-prompts-rewritten)
+- [SCR-290: Meetings reach the calendar only when accepted](#scr-290-meetings-reach-the-calendar-only-when-accepted)
+- [SCR-291: Meetings may overlap](#scr-291-meetings-may-overlap)
+- [SCR-420: Ceilings in first person](#scr-420-ceilings-in-first-person)
+- [SCR-421: Floor labels and map symbols for usable items](#scr-421-floor-labels-and-map-symbols-for-usable-items)
+- [SCR-430: People directory (P)](#scr-430-people-directory-p)
+- [SCR-311: The EP bank counts each day once](#scr-311-the-ep-bank-counts-each-day-once)
+- [SCR-272: Windows show from both sides of their wall](#scr-272-windows-show-from-both-sides-of-their-wall)
+- [SCR-370: Close buttons at the top right of every popup](#scr-370-close-buttons-at-the-top-right-of-every-popup)
+- [SCR-371: The log is a tab of the Settings dialog](#scr-371-the-log-is-a-tab-of-the-settings-dialog)
+- [SCR-372: Readable, smaller notices on phones](#scr-372-readable-smaller-notices-on-phones)
+- [SCR-400: The Config section is now the Manifest](#scr-400-the-config-section-is-now-the-manifest)
+- [SCR-340: Inventory tab with a pick-up and delivery log](#scr-340-inventory-tab-with-a-pick-up-and-delivery-log)
+- [SCR-341: Player block in one row of three columns](#scr-341-player-block-in-one-row-of-three-columns)
+- [SCR-342: Character sheet in the Menu, key H](#scr-342-character-sheet-in-the-menu-key-h)
+- [SCR-350: Floor maps are discovered by visiting](#scr-350-floor-maps-are-discovered-by-visiting)
+- [SCR-351: Floor status on the map](#scr-351-floor-status-on-the-map)
+- [SCR-352: A lock not yet met does not refuse from afar](#scr-352-a-lock-not-yet-met-does-not-refuse-from-afar)
+- [SCR-410: Short Help! pages and Inspector source filters](#scr-410-short-help-pages-and-inspector-source-filters)
+- [SCR-460: Exclamation mark over usable items](#scr-460-exclamation-mark-over-usable-items)
+- [SCR-470: The Scenario Inspector table matches the Play table](#scr-470-the-scenario-inspector-table-matches-the-play-table)
+- [SCR-471: Missing manifest and library elements have empty editor tabs](#scr-471-missing-manifest-and-library-elements-have-empty-editor-tabs)
+- [SCR-440: Notifications and Updates tabs replace Events](#scr-440-notifications-and-updates-tabs-replace-events)
+- [SCR-441: Identity tab and dialog separators](#scr-441-identity-tab-and-dialog-separators)
+- [SCR-450: Walking coworkers change floors](#scr-450-walking-coworkers-change-floors)
+- [SCR-490: User manual in the main menu](#scr-490-user-manual-in-the-main-menu)
+- [SCR-510: Test, Premade and User scenario lists](#scr-510-test-premade-and-user-scenario-lists)
+- [SCR-520: Build report for main](#scr-520-build-report-for-main)
+- [SCR-540: Variant popup before a run](#scr-540-variant-popup-before-a-run)
+- [SCR-530: Daily objectives and starting values per variant](#scr-530-daily-objectives-and-starting-values-per-variant)
+- [SCR-531: A day's objectives gate the next day](#scr-531-a-days-objectives-gate-the-next-day)
+- [SCR-560: Quest marks overhead](#scr-560-quest-marks-overhead)
+- [SCR-550: Pictures on walls and floors](#scr-550-pictures-on-walls-and-floors)
+- [SCR-532: Shorter start-of-run popup](#scr-532-shorter-start-of-run-popup)
+- [SCR-533: Larger social capital awards](#scr-533-larger-social-capital-awards)
+- [SCR-500: Nine more minigames](#scr-500-nine-more-minigames)
+- [SCR-570: Tasks played at a place](#scr-570-tasks-played-at-a-place)
+- [SCR-571: Going home early](#scr-571-going-home-early)
+- [SCR-572: Endings](#scr-572-endings)
+- [SCR-600: content/ folders match the list filters](#scr-600-content-folders-match-the-list-filters)
+- [SCR-610: Design spec 2.0](#scr-610-design-spec-20)
+- [SCR-620: Avatars are separate from variants](#scr-620-avatars-are-separate-from-variants)
+- [SCR-630: First person hides the labels of coworkers out of sight](#scr-630-first-person-hides-the-labels-of-coworkers-out-of-sight)
+- [SCR-640: Work talk odds are drawn as a bar](#scr-640-work-talk-odds-are-drawn-as-a-bar)
+- [SCR-641: Start a task from the coworker's dialog](#scr-641-start-a-task-from-the-coworkers-dialog)
+- [SCR-642: The chat triangle stays visible anywhere](#scr-642-the-chat-triangle-stays-visible-anywhere)
+- [SCR-650: Repeatable minigame tasks](#scr-650-repeatable-minigame-tasks)
+- [SCR-651: Preview tab for puzzle banks](#scr-651-preview-tab-for-puzzle-banks)
+- [SCR-652: One Minigames element in the Library](#scr-652-one-minigames-element-in-the-library)
+- [SCR-670: Personality types](#scr-670-personality-types)
+- [SCR-671: One AI chat a day, beside the offline question](#scr-671-one-ai-chat-a-day-beside-the-offline-question)
+- [SCR-672: A circle for today's AI chat](#scr-672-a-circle-for-todays-ai-chat)
+- [SCR-690: Minigames show what happened; Submit in Cable Connect and Spot the Typo](#scr-690-minigames-show-what-happened-submit-in-cable-connect-and-spot-the-typo)
+- [SCR-691: Test: Minigames has one coworker per game](#scr-691-test-minigames-has-one-coworker-per-game)
+- [SCR-692: Coffee Run allows 5 to 20 obstacles](#scr-692-coffee-run-allows-5-to-20-obstacles)
+- [SCR-693: One timer bar for timed minigames](#scr-693-one-timer-bar-for-timed-minigames)
+- [SCR-700: Avatars in their own file](#scr-700-avatars-in-their-own-file)
+- [SCR-701: Visual avatar editor](#scr-701-visual-avatar-editor)
+- [SCR-710: A work talk can name its prompt](#scr-710-a-work-talk-can-name-its-prompt)
+- [SCR-711: Meeting Memory with chosen faces](#scr-711-meeting-memory-with-chosen-faces)
+- [SCR-730: Settings previews, order and the Data tab](#scr-730-settings-previews-order-and-the-data-tab)
+- [SCR-740: Blueprint View and Test tabs rework](#scr-740-blueprint-view-and-test-tabs-rework)
+- [SCR-750: Eleven personality types: pairs and a neutral one](#scr-750-eleven-personality-types-pairs-and-a-neutral-one)
+- [SCR-800: Social answers that depend on what they say](#scr-800-social-answers-that-depend-on-what-they-say)
+- [SCR-720: Section colors, Dependencies order and folder status](#scr-720-section-colors-dependencies-order-and-folder-status)
+- [SCR-760: Built-in minigame levels, time limits and harder mechanics](#scr-760-built-in-minigame-levels-time-limits-and-harder-mechanics)
+- [SCR-761: Create from AI writes no minigame levels](#scr-761-create-from-ai-writes-no-minigame-levels)
+- [SCR-770: Every floor loads at the start](#scr-770-every-floor-loads-at-the-start)
+- [SCR-771: Floor dropdown on the full map](#scr-771-floor-dropdown-on-the-full-map)
+- [SCR-860: The start-of-day popup holds the game](#scr-860-the-start-of-day-popup-holds-the-game)
+- [SCR-861: Phones show the UI at 80%](#scr-861-phones-show-the-ui-at-80)
+- [SCR-862: A facing arrow under every figure](#scr-862-a-facing-arrow-under-every-figure)
+- [SCR-863: Scenario name in Settings, building name on the Map](#scr-863-scenario-name-in-settings-building-name-on-the-map)
+- [SCR-890: A work area behind a door hides like any other room](#scr-890-a-work-area-behind-a-door-hides-like-any-other-room)
+- [SCR-820: Music and sound effects](#scr-820-music-and-sound-effects)
+- [SCR-821: Built-in sounds, menu music player, music in the test scenarios](#scr-821-built-in-sounds-menu-music-player-music-in-the-test-scenarios)
+- [SCR-864: A legend under the maps](#scr-864-a-legend-under-the-maps)
+- [SCR-780: Inbox list, and nothing to start from the task list](#scr-780-inbox-list-and-nothing-to-start-from-the-task-list)
+- [SCR-781: Reloading a day restores the chat window and AI Chat](#scr-781-reloading-a-day-restores-the-chat-window-and-ai-chat)
+- [SCR-782: Events tab in the chat window](#scr-782-events-tab-in-the-chat-window)
+- [SCR-830: Doors open only when someone heads through them](#scr-830-doors-open-only-when-someone-heads-through-them)
+- [SCR-790: Start popup shows bars and a tab per day](#scr-790-start-popup-shows-bars-and-a-tab-per-day)
+- [SCR-791: Social interaction results layout](#scr-791-social-interaction-results-layout)
+- [SCR-792: Daily popup headed by the weekday](#scr-792-daily-popup-headed-by-the-weekday)
+- [SCR-870: The social capitals are Skill, Vibe, Power and Rules](#scr-870-the-social-capitals-are-skill-vibe-power-and-rules)
+- [SCR-871: Tester title and character sheet tab order](#scr-871-tester-title-and-character-sheet-tab-order)
+- [SCR-872: People filters by social capital](#scr-872-people-filters-by-social-capital)
+- [SCR-873: AI chat scores across the coworker's own range](#scr-873-ai-chat-scores-across-the-coworkers-own-range)
+- [SCR-850: Clothes for avatars and coworkers](#scr-850-clothes-for-avatars-and-coworkers)
+- [SCR-851: First and last name; avatars file version 2](#scr-851-first-and-last-name-avatars-file-version-2)
+- [SCR-852: Greetings say the first name](#scr-852-greetings-say-the-first-name)
+- [SCR-853: Portraits on white, adjustment sliders in bar colors](#scr-853-portraits-on-white-adjustment-sliders-in-bar-colors)
+- [SCR-810: Every minigame scores time or accuracy](#scr-810-every-minigame-scores-time-or-accuracy)
+- [SCR-880: Smaller game window and Resume](#scr-880-smaller-game-window-and-resume)
+- [SCR-840: One kind of user scenario, Copy instead of Import](#scr-840-one-kind-of-user-scenario-copy-instead-of-import)
+- [SCR-841: Which element uses which is written in the schemas](#scr-841-which-element-uses-which-is-written-in-the-schemas)
+- [SCR-842: Moving scenarios from the browser to the folder](#scr-842-moving-scenarios-from-the-browser-to-the-folder)
+- [SCR-854: Thought bubbles](#scr-854-thought-bubbles)
+- [SCR-920: Launch Week uses the newer features](#scr-920-launch-week-uses-the-newer-features)
+- [SCR-900: One small test scenario per feature](#scr-900-one-small-test-scenario-per-feature)
+- [SCR-910: The music player on every menu screen](#scr-910-the-music-player-on-every-menu-screen)
+- [SCR-930: Launch Week's own music, and who made a sound](#scr-930-launch-weeks-own-music-and-who-made-a-sound)
+- [SCR-940: MIT license and acceptable-use rules](#scr-940-mit-license-and-acceptable-use-rules)
+- [SCR-980: The clock stands at 9:00:00 behind the first popup](#scr-980-the-clock-stands-at-90000-behind-the-first-popup)
+- [SCR-981: Objectives are bars](#scr-981-objectives-are-bars)
+- [SCR-982: The day is a subtitle of the start popups](#scr-982-the-day-is-a-subtitle-of-the-start-popups)
+- [SCR-983: Character sheet and picker](#scr-983-character-sheet-and-picker)
+- [SCR-984: Settings tabs; no units setting](#scr-984-settings-tabs-no-units-setting)
+- [SCR-985: The code sandbox check is removed](#scr-985-the-code-sandbox-check-is-removed)
+- [SCR-1030: Objectives and tasks are tracked on screen](#scr-1030-objectives-and-tasks-are-tracked-on-screen)
+- [SCR-1031: A new meeting invitation is marked](#scr-1031-a-new-meeting-invitation-is-marked)
+- [SCR-970: Outlined facing arrows and clean wall joints](#scr-970-outlined-facing-arrows-and-clean-wall-joints)
+- [SCR-971: Door borders show what the player knows of a lock](#scr-971-door-borders-show-what-the-player-knows-of-a-lock)
+- [SCR-972: Stairs and elevator icons show access, and are the target](#scr-972-stairs-and-elevator-icons-show-access-and-are-the-target)
+- [SCR-973: Target ring and dotted path for walks](#scr-973-target-ring-and-dotted-path-for-walks)
+- [SCR-974: Window doors](#scr-974-window-doors)
+- [SCR-975: Door colors](#scr-975-door-colors)
+- [SCR-976: Wandering coworkers](#scr-976-wandering-coworkers)
+- [SCR-990: Less text on Play and the Scenario Inspector](#scr-990-less-text-on-play-and-the-scenario-inspector)
+- [SCR-991: Hold to delete or reset](#scr-991-hold-to-delete-or-reset)
+- [SCR-992: Built-in levels in each game's tab](#scr-992-built-in-levels-in-each-games-tab)
+- [SCR-993: Meeting Memory always starts with Start](#scr-993-meeting-memory-always-starts-with-start)
+- [SCR-1020: Auto play planner](#scr-1020-auto-play-planner)
+- [SCR-1021: Text bubbles fit their text](#scr-1021-text-bubbles-fit-their-text)
+- [SCR-960: Popups keep between the player's stats and the clock](#scr-960-popups-keep-between-the-players-stats-and-the-clock)
+- [SCR-961: Tighter phone layout, and 100 % is the default UI scale](#scr-961-tighter-phone-layout-and-100--is-the-default-ui-scale)
+- [SCR-977: The player's color follows the leading social capital](#scr-977-the-players-color-follows-the-leading-social-capital)
+- [SCR-1060: Every room of Launch Week has a purpose](#scr-1060-every-room-of-launch-week-has-a-purpose)
+- [SCR-1050: Objects offer minigames](#scr-1050-objects-offer-minigames)
+- [SCR-1051: Built-in models for the games](#scr-1051-built-in-models-for-the-games)
+- [SCR-1052: Object dialog](#scr-1052-object-dialog)
+- [SCR-1022: Auto play and hints](#scr-1022-auto-play-and-hints)
+- [SCR-1061: Lines of one day](#scr-1061-lines-of-one-day)
+- [SCR-1062: Pictures and decorations of one day](#scr-1062-pictures-and-decorations-of-one-day)
+- [SCR-1063: Insights in work talks](#scr-1063-insights-in-work-talks)
+- [SCR-1064: Objects with minigames in Launch Week](#scr-1064-objects-with-minigames-in-launch-week)
+- [SCR-1065: Pocket toys in Launch Week](#scr-1065-pocket-toys-in-launch-week)
+- [SCR-1066: Launch Week's own look in minigames](#scr-1066-launch-weeks-own-look-in-minigames)
+- [SCR-1040: Task goals on the maps](#scr-1040-task-goals-on-the-maps)
+- [SCR-1041: Silhouette for floors not yet visited](#scr-1041-silhouette-for-floors-not-yet-visited)
+- [SCR-962: Minigames fit the smaller game window on phones](#scr-962-minigames-fit-the-smaller-game-window-on-phones)
+- [SCR-1000: The Menu's windows are apps on the computer](#scr-1000-the-menus-windows-are-apps-on-the-computer)
+- [SCR-1001: A company picture behind the desktop](#scr-1001-a-company-picture-behind-the-desktop)
+- [SCR-1002: Sounds of the computer and the windows](#scr-1002-sounds-of-the-computer-and-the-windows)
+- [SCR-1003: Trivia help grays answers out](#scr-1003-trivia-help-grays-answers-out)
+- [SCR-1004: Song progress on the music player](#scr-1004-song-progress-on-the-music-player)
+- [SCR-1010: A door that opens when a task is accepted](#scr-1010-a-door-that-opens-when-a-task-is-accepted)
+- [SCR-1070: Collectibles hidden in the building](#scr-1070-collectibles-hidden-in-the-building)
+- [SCR-1071: Collectibles are a record across runs](#scr-1071-collectibles-are-a-record-across-runs)
+- [SCR-1072: Exploring rooms pays EP and fills a bar per floor](#scr-1072-exploring-rooms-pays-ep-and-fills-a-bar-per-floor)
+- [SCR-1053: A scenario's own words in minigames](#scr-1053-a-scenarios-own-words-in-minigames)
+- [SCR-1054: The company logo behind minigames](#scr-1054-the-company-logo-behind-minigames)
+- [SCR-1090: Compact controls on phones](#scr-1090-compact-controls-on-phones)
+- [SCR-1091: The map's floors are always a dropdown](#scr-1091-the-maps-floors-are-always-a-dropdown)
+- [SCR-1092: Less text](#scr-1092-less-text)
+- [SCR-1120: Collectible and minigame sounds](#scr-1120-collectible-and-minigame-sounds)
+- [SCR-1121: Picking up a task item is heard and told](#scr-1121-picking-up-a-task-item-is-heard-and-told)
+- [SCR-1100: Auto play works only for the objectives](#scr-1100-auto-play-works-only-for-the-objectives)
+- [SCR-1110: A game speed setting replaces the day length](#scr-1110-a-game-speed-setting-replaces-the-day-length)
+- [SCR-1111: Coworkers greet each other](#scr-1111-coworkers-greet-each-other)
+- [SCR-1122: The audio preview lists music and sounds apart](#scr-1122-the-audio-preview-lists-music-and-sounds-apart)
+- [SCR-1093: The game windows follow light or dark mode](#scr-1093-the-game-windows-follow-light-or-dark-mode)
+- [SCR-1140: Big-headed, more detailed people](#scr-1140-big-headed-more-detailed-people)
+- [SCR-1170: Two menu tracks by Claude](#scr-1170-two-menu-tracks-by-claude)
+- [SCR-1130: Leaving a run asks first](#scr-1130-leaving-a-run-asks-first)
+- [SCR-1131: A window door shows only a little of its room](#scr-1131-a-window-door-shows-only-a-little-of-its-room)
+- [SCR-1132: An offer says it opens a door](#scr-1132-an-offer-says-it-opens-a-door)
+- [SCR-1190: Mail icon instead of the mail line](#scr-1190-mail-icon-instead-of-the-mail-line)
+- [SCR-1191: Collectibles have their own tab](#scr-1191-collectibles-have-their-own-tab)
+- [SCR-1192: Phone notices at the bottom right; floor on the minimap; joystick bottom left](#scr-1192-phone-notices-at-the-bottom-right-floor-on-the-minimap-joystick-bottom-left)
+- [SCR-1193: Social capital shows results only](#scr-1193-social-capital-shows-results-only)
+- [SCR-1210: Gender and greeting voice for every person](#scr-1210-gender-and-greeting-voice-for-every-person)
+- [SCR-1211: When voices are heard](#scr-1211-when-voices-are-heard)
+- [SCR-1212: ElevenLabs voices kept apart from the MIT license](#scr-1212-elevenlabs-voices-kept-apart-from-the-mit-license)
+- [SCR-1240: Voices easy to hear and set](#scr-1240-voices-easy-to-hear-and-set)
+- [SCR-1241: Visualize view for People](#scr-1241-visualize-view-for-people)
+- [SCR-1250: Four more menu tracks, menu music at 80 kbps](#scr-1250-four-more-menu-tracks-menu-music-at-80-kbps)
+- [SCR-1220: Mail icon and tracker button left of the avatar](#scr-1220-mail-icon-and-tracker-button-left-of-the-avatar)
+- [SCR-1221: Auto play banner over the clock; no click hint while auto play runs](#scr-1221-auto-play-banner-over-the-clock-no-click-hint-while-auto-play-runs)
+- [SCR-1222: One-line status bar; N/A for no collectibles](#scr-1222-one-line-status-bar-na-for-no-collectibles)
+- [SCR-1270: The built file may be up to 35 MB](#scr-1270-the-built-file-may-be-up-to-35-mb)
+- [SCR-1280: The web version downloads its songs when they play](#scr-1280-the-web-version-downloads-its-songs-when-they-play)
+- [SCR-1290: Perks bought with EP, set by a Perks element](#scr-1290-perks-bought-with-ep-set-by-a-perks-element)
+- [SCR-1291: Perks column, tree popup and finish bonus; scenario settings dialog removed](#scr-1291-perks-column-tree-popup-and-finish-bonus-scenario-settings-dialog-removed)
+- [SCR-1300: The other twelve perks](#scr-1300-the-other-twelve-perks)
+- [SCR-1310: Coworkers edited visually, with ids that carry their references](#scr-1310-coworkers-edited-visually-with-ids-that-carry-their-references)
+- [SCR-1311: An icon on tabs that have a previewer](#scr-1311-an-icon-on-tabs-that-have-a-previewer)
+- [SCR-1312: The three wordless greeting voices are removed](#scr-1312-the-three-wordless-greeting-voices-are-removed)
+- [SCR-1320: The menu player shows what is really playing](#scr-1320-the-menu-player-shows-what-is-really-playing)
+- [SCR-1340: Unused importer and content-pack code removed](#scr-1340-unused-importer-and-content-pack-code-removed)
+- [SCR-1350: The confirming hold takes 1 second](#scr-1350-the-confirming-hold-takes-1-second)
+- [SCR-1341: Saved-game format and the wasm permission removed](#scr-1341-saved-game-format-and-the-wasm-permission-removed)
+- [SCR-1360: Limits on scenario files](#scr-1360-limits-on-scenario-files)
+- [SCR-1361: Remember key on this device](#scr-1361-remember-key-on-this-device)
+- [SCR-1410: Social questions look like quiz questions](#scr-1410-social-questions-look-like-quiz-questions)
+- [SCR-1411: Test scenarios ask for as little walking as possible](#scr-1411-test-scenarios-ask-for-as-little-walking-as-possible)
+- [SCR-1412: View buttons at the very top, room name in the minimap frame](#scr-1412-view-buttons-at-the-very-top-room-name-in-the-minimap-frame)
+- [SCR-1330: Auto play also works on a social goal beside a Reputation goal](#scr-1330-auto-play-also-works-on-a-social-goal-beside-a-reputation-goal)
+- [SCR-1380: A welcome screen before the main menu](#scr-1380-a-welcome-screen-before-the-main-menu)
+- [SCR-1420: PP Record with its details in a tooltip](#scr-1420-pp-record-with-its-details-in-a-tooltip)
+- [SCR-1421: Leave Work, in every scenario](#scr-1421-leave-work-in-every-scenario)
+- [SCR-1390: A reloaded morning puts back what the perks hold](#scr-1390-a-reloaded-morning-puts-back-what-the-perks-hold)
+- [SCR-1400: Perk screen with icons, an EP cap and equipping on Customize only](#scr-1400-perk-screen-with-icons-an-ep-cap-and-equipping-on-customize-only)
+- [SCR-1401: Remote Work perk](#scr-1401-remote-work-perk)
+- [SCR-1430: Pictures that carry information can be zoomed](#scr-1430-pictures-that-carry-information-can-be-zoomed)
+- [SCR-1431: Help screen page as a numbered list; no grayed buttons](#scr-1431-help-screen-page-as-a-numbered-list-no-grayed-buttons)
+- [SCR-1450: A variant can set a minimum Reputation](#scr-1450-a-variant-can-set-a-minimum-reputation)
+- [SCR-1451: Day results say Success or Failure, and fold away the details](#scr-1451-day-results-say-success-or-failure-and-fold-away-the-details)
+- [SCR-1460: Notices start in the bottom right corner](#scr-1460-notices-start-in-the-bottom-right-corner)
+- [SCR-1461: The prompt near a usable thing is a button](#scr-1461-the-prompt-near-a-usable-thing-is-a-button)
+- [SCR-1462: A UI tab with a scale for each area of the screen](#scr-1462-a-ui-tab-with-a-scale-for-each-area-of-the-screen)
+- [SCR-1470: The player's face follows Reputation](#scr-1470-the-players-face-follows-reputation)
+- [SCR-1480: One logo for the game](#scr-1480-one-logo-for-the-game)
+- [SCR-1490: Units are in the column heading](#scr-1490-units-are-in-the-column-heading)
+- [SCR-1500: The start popup waits for the office](#scr-1500-the-start-popup-waits-for-the-office)
+- [SCR-1510: Endings can multiply a week's EP and PP](#scr-1510-endings-can-multiply-a-weeks-ep-and-pp)
+- [SCR-1511: A variant can require another to be beaten](#scr-1511-a-variant-can-require-another-to-be-beaten)
+- [SCR-1520: episodes of a world](#scr-1520-episodes-of-a-world)
+- [SCR-1521: scenarios of a world share config files](#scr-1521-scenarios-of-a-world-share-config-files)
+- [SCR-1530: new names for the main elements](#scr-1530-new-names-for-the-main-elements)
+- [SCR-1531: a Challenge class of worlds](#scr-1531-a-challenge-class-of-worlds)
+- [SCR-1540: Questions are timed and asked in a window of their own](#scr-1540-questions-are-timed-and-asked-in-a-window-of-their-own)
+- [SCR-1541: What runs on a clock can only be finished or abandoned](#scr-1541-what-runs-on-a-clock-can-only-be-finished-or-abandoned)
+- [SCR-1542: One Help button per charge, off when it would do nothing](#scr-1542-one-help-button-per-charge-off-when-it-would-do-nothing)
+- [SCR-1550: One button style, colored by what a press does](#scr-1550-one-button-style-colored-by-what-a-press-does)
+- [SCR-1551: A minigame task can be offered again after Abandon](#scr-1551-a-minigame-task-can-be-offered-again-after-abandon)
+- [SCR-1552: One Start, Submit, Abandon and Play again for every minigame](#scr-1552-one-start-submit-abandon-and-play-again-for-every-minigame)
+- [SCR-1560: Social gains as bars, and a total per colleague](#scr-1560-social-gains-as-bars-and-a-total-per-colleague)
+- [SCR-1561: The AI chat bonus is a secret](#scr-1561-the-ai-chat-bonus-is-a-secret)
+- [SCR-1562: Talk dialogs are titled by the kind of talk](#scr-1562-talk-dialogs-are-titled-by-the-kind-of-talk)
+- [SCR-1563: A hint keeps the task list open](#scr-1563-a-hint-keeps-the-task-list-open)
+- [SCR-1564: Less help text in the game screens](#scr-1564-less-help-text-in-the-game-screens)
+- [SCR-1585: a world can be 1 to 5 days long](#scr-1585-a-world-can-be-1-to-5-days-long)
+- [SCR-1590: The full map zooms and drags, and opens close on phones](#scr-1590-the-full-map-zooms-and-drags-and-opens-close-on-phones)
+- [SCR-1591: Bottom center, clock bar, camera buttons and tracker headings](#scr-1591-bottom-center-clock-bar-camera-buttons-and-tracker-headings)
+- [SCR-1595: Auto play faces what it acts on](#scr-1595-auto-play-faces-what-it-acts-on)
+- [SCR-1596: The upright phone's clock bar fills its row](#scr-1596-the-upright-phones-clock-bar-fills-its-row)
+- [SCR-1610: Colleague is now NPC](#scr-1610-colleague-is-now-npc)
+- [SCR-1611: Random shows only when there is a choice](#scr-1611-random-shows-only-when-there-is-a-choice)
+- [SCR-1620: The user manual is a short player's guide](#scr-1620-the-user-manual-is-a-short-players-guide)
+- [SCR-1630: Challenge scenarios](#scr-1630-challenge-scenarios)
+- [SCR-1640: The upright phone's clock bar cannot stay short](#scr-1640-the-upright-phones-clock-bar-cannot-stay-short)
+- [SCR-1641: Walking up to something ends in front of it, facing it](#scr-1641-walking-up-to-something-ends-in-front-of-it-facing-it)
+- [SCR-1650: unread pictures get a blue "i" overhead](#scr-1650-unread-pictures-get-a-blue-i-overhead)
+- [SCR-1660: Perk descriptions pop up beside the icon](#scr-1660-perk-descriptions-pop-up-beside-the-icon)
+- [SCR-1670: Challenge paths, a trophy ending and PP per answer](#scr-1670-challenge-paths-a-trophy-ending-and-pp-per-answer)
+- [SCR-1671: A Challenge may have no start computer](#scr-1671-a-challenge-may-have-no-start-computer)
+- [SCR-1672: A collectible at the end of each Challenge path](#scr-1672-a-collectible-at-the-end-of-each-challenge-path)
+- [SCR-1680: An open info button gets room below its table](#scr-1680-an-open-info-button-gets-room-below-its-table)
+- [SCR-1681: Answers read from the left](#scr-1681-answers-read-from-the-left)
+- [SCR-1682: The character sheet's perk tree matches Customize](#scr-1682-the-character-sheets-perk-tree-matches-customize)
+- [SCR-1683: Small test worlds keep the player in the start room](#scr-1683-small-test-worlds-keep-the-player-in-the-start-room)
+- [SCR-1684: A work talk warns that Reputation is at stake](#scr-1684-a-work-talk-warns-that-reputation-is-at-stake)
+- [SCR-1685: A building with no scenario is known from the start](#scr-1685-a-building-with-no-scenario-is-known-from-the-start)
+- [SCR-1690: Every hinged door has knobs](#scr-1690-every-hinged-door-has-knobs)
+- [SCR-1691: Readable room signs, and signs in Topple & Co.](#scr-1691-readable-room-signs-and-signs-in-topple--co)
+- [SCR-1730: every part of a door moves with it](#scr-1730-every-part-of-a-door-moves-with-it)
+- [SCR-1731: a switched-off button says why when pressed](#scr-1731-a-switched-off-button-says-why-when-pressed)
+- [SCR-1732: camera reset, calendar cleanup](#scr-1732-camera-reset-calendar-cleanup)
+- [SCR-1733: phone layout and UI scale](#scr-1733-phone-layout-and-ui-scale)
+- [SCR-1734: smaller batch 1 fixes](#scr-1734-smaller-batch-1-fixes)
+- [SCR-1740: blueprint version 3, labels and descriptions](#scr-1740-blueprint-version-3-labels-and-descriptions)
+- [SCR-1741: one question bank, shared Access, Schedule and Sounds, simple names](#scr-1741-one-question-bank-shared-access-schedule-and-sounds-simple-names)
+- [SCR-1750: one hint button, 4 hour cooldowns and new perks](#scr-1750-one-hint-button-4-hour-cooldowns-and-new-perks)
+- [SCR-1751: tester codes in chat](#scr-1751-tester-codes-in-chat)
+- [SCR-1760: One minigame result screen and batch 4 minigame changes](#scr-1760-one-minigame-result-screen-and-batch-4-minigame-changes)
+- [SCR-1770: map fog, the Directory, discovery EP and the Play table](#scr-1770-map-fog-the-directory-discovery-ep-and-the-play-table)
+- [SCR-1780: Only trivia and minigames can be abandoned; four task statuses](#scr-1780-only-trivia-and-minigames-can-be-abandoned-four-task-statuses)
+- [SCR-1781: Reputation is a bonus on the week's EP and PP](#scr-1781-reputation-is-a-bonus-on-the-weeks-ep-and-pp)
+- [SCR-1782: Exit, mail popup, calendar by day, and other popups](#scr-1782-exit-mail-popup-calendar-by-day-and-other-popups)
+- [SCR-1783: Auto play and hint buttons, and what auto play turns off](#scr-1783-auto-play-and-hint-buttons-and-what-auto-play-turns-off)
+- [SCR-1790: World Editor feedback (batch 7)](#scr-1790-world-editor-feedback-batch-7)
+- [SCR-1800: Video Game 1 has three rooms of three NPCs on each path](#scr-1800-video-game-1-has-three-rooms-of-three-npcs-on-each-path)
+- [SCR-1801: Bigger Reputation swings for Winifred and Bea](#scr-1801-bigger-reputation-swings-for-winifred-and-bea)
+- [SCR-1820: The built file may be up to 100 MB](#scr-1820-the-built-file-may-be-up-to-100-mb)
+- [SCR-1830: The social test shows odds and rolls one color](#scr-1830-the-social-test-shows-odds-and-rolls-one-color)
+- [SCR-1831: The World Editor upgrades worlds of the older format](#scr-1831-the-world-editor-upgrades-worlds-of-the-older-format)
+- [SCR-1840: Frame rate limit and tiled props on big floors](#scr-1840-frame-rate-limit-and-tiled-props-on-big-floors)
+- [SCR-1841: Rendering styles, and Lifelike as the default](#scr-1841-rendering-styles-and-lifelike-as-the-default)
+- [SCR-1842: Comic and Pixel styles](#scr-1842-comic-and-pixel-styles)
+- [SCR-1843: Storybook style](#scr-1843-storybook-style)
+- [SCR-1844: Sketch, Noir, Papercraft and Cyber styles](#scr-1844-sketch-noir-papercraft-and-cyber-styles)
+- [SCR-1870: Completion replaces the PP record](#scr-1870-completion-replaces-the-pp-record)
+- [SCR-1880: a bottom-center panel for people and objects](#scr-1880-a-bottom-center-panel-for-people-and-objects)
+- [SCR-1881: interaction text speed](#scr-1881-interaction-text-speed)
+- [SCR-1882: the chat window fades unless pinned](#scr-1882-the-chat-window-fades-unless-pinned)
+- [SCR-1890: Style feedback: Toybox removed, one typeface, light and dark](#scr-1890-style-feedback-toybox-removed-one-typeface-light-and-dark)
+- [SCR-1891: A walk, particles and a portrait for every style](#scr-1891-a-walk-particles-and-a-portrait-for-every-style)
+- [SCR-1900: pin, buttons and task facts after the first look](#scr-1900-pin-buttons-and-task-facts-after-the-first-look)
+- [SCR-1901: a Done button on a minigame's result screen](#scr-1901-a-done-button-on-a-minigames-result-screen)
+- [SCR-1902: a bare social strip that always bounces](#scr-1902-a-bare-social-strip-that-always-bounces)
+- [SCR-1910: either teleport perk reaches the computer](#scr-1910-either-teleport-perk-reaches-the-computer)
+- [SCR-1911: a perk's teleport asks first](#scr-1911-a-perks-teleport-asks-first)
+- [SCR-1912: Display and Game settings in a run only; performance stats under the minimap](#scr-1912-display-and-game-settings-in-a-run-only-performance-stats-under-the-minimap)
+- [SCR-1913: items to take and keep, with no task](#scr-1913-items-to-take-and-keep-with-no-task)
+- [SCR-1920: Themed worlds are now Story worlds](#scr-1920-themed-worlds-are-now-story-worlds)
+- [SCR-1930: Three more trivia worlds; two scenarios a world](#scr-1930-three-more-trivia-worlds-two-scenarios-a-world)
+- [SCR-1940: A social answer can gain or lose](#scr-1940-a-social-answer-can-gain-or-lose)
+- [SCR-1941: The sender briefs each meeting step](#scr-1941-the-sender-briefs-each-meeting-step)
+- [SCR-1950: A world names its default rendering style](#scr-1950-a-world-names-its-default-rendering-style)
+- [SCR-1951: The hint button asks in the same popup as auto play](#scr-1951-the-hint-button-asks-in-the-same-popup-as-auto-play)
+- [SCR-1952: Buttons at the foot of a dialog stay in view](#scr-1952-buttons-at-the-foot-of-a-dialog-stay-in-view)
+- [SCR-1953: Directory travel buttons, About in character select, small wording](#scr-1953-directory-travel-buttons-about-in-character-select-small-wording)
+- [SCR-1954: Reputation at its minimum flashes](#scr-1954-reputation-at-its-minimum-flashes)
+- [SCR-1956: Play's and the World Inspector's tables are level](#scr-1956-plays-and-the-world-inspectors-tables-are-level)
+- [SCR-1957: Turning to someone happens once; strafing never turns](#scr-1957-turning-to-someone-happens-once-strafing-never-turns)
+- [SCR-1959: An Interact button and the F key](#scr-1959-an-interact-button-and-the-f-key)
+- [SCR-1960: Upgrade a copy wherever an old blueprint is](#scr-1960-upgrade-a-copy-wherever-an-old-blueprint-is)
+- [SCR-1961: a perk needs the earlier tiers of its theme](#scr-1961-a-perk-needs-the-earlier-tiers-of-its-theme)
+- [SCR-1962: EP only where perks are enabled with it](#scr-1962-ep-only-where-perks-are-enabled-with-it)
+- [SCR-1963: quizzes end on a result screen; EP and PP reward lines](#scr-1963-quizzes-end-on-a-result-screen-ep-and-pp-reward-lines)
+- [SCR-1964: people answer how their quiz went](#scr-1964-people-answer-how-their-quiz-went)
+- [SCR-1970: Title-case task and epic names; no blueprint schema world](#scr-1970-title-case-task-and-epic-names-no-blueprint-schema-world)
+- [SCR-1972: A day can end by itself; collectible and game goals](#scr-1972-a-day-can-end-by-itself-collectible-and-game-goals)
+- [SCR-1973: The Test worlds are Tutorial worlds](#scr-1973-the-test-worlds-are-tutorial-worlds)
+- [SCR-1974: Each tutorial world teaches one mechanic](#scr-1974-each-tutorial-world-teaches-one-mechanic)
+- [SCR-1980: Welcome picture in Lifelike](#scr-1980-welcome-picture-in-lifelike)
+- [SCR-1981: Lifelike portraits with a larger head](#scr-1981-lifelike-portraits-with-a-larger-head)
+- [SCR-2000: A world's own starting point](#scr-2000-a-worlds-own-starting-point)
+- [SCR-2001: The starting point may be any shape](#scr-2001-the-starting-point-may-be-any-shape)
+- [SCR-1990: A fourth difficulty, extreme](#scr-1990-a-fourth-difficulty-extreme)
+- [SCR-1991: The difficulty check plays with perks and reports Completion](#scr-1991-the-difficulty-check-plays-with-perks-and-reports-completion)
+- [SCR-1992: Walls at a slant can be slid along, and pictures hang on curves](#scr-1992-walls-at-a-slant-can-be-slid-along-and-pictures-hang-on-curves)
+- [SCR-2020: Topple & Co. is three easy scenarios](#scr-2020-topple--co-is-three-easy-scenarios)
+- [SCR-2030: Two Names on the Door is built, from a world builder](#scr-2030-two-names-on-the-door-is-built-from-a-world-builder)
+- [SCR-2040: The Little Museum is built](#scr-2040-the-little-museum-is-built)
+- [SCR-2041: The Little Museum has more to do on easy](#scr-2041-the-little-museum-has-more-to-do-on-easy)
+- [SCR-2050: Stair treads are drawn in stairwells only](#scr-2050-stair-treads-are-drawn-in-stairwells-only)
+- [SCR-2051: The world builder takes several floors, odd shapes and a choice without a meeting](#scr-2051-the-world-builder-takes-several-floors-odd-shapes-and-a-choice-without-a-meeting)
+- [SCR-2060: Capeside Support is built, with changes to its design](#scr-2060-capeside-support-is-built-with-changes-to-its-design)
+- [SCR-2070: Bitmap Basement, the second story world](#scr-2070-bitmap-basement-the-second-story-world)
+- [SCR-2080: The Harbor Gazette is built](#scr-2080-the-harbor-gazette-is-built)
+- [SCR-2090: One hint cooldown in every scenario](#scr-2090-one-hint-cooldown-in-every-scenario)
+- [SCR-2100: The story worlds differ in bonus goals, task paths, talk, walls and names](#scr-2100-the-story-worlds-differ-in-bonus-goals-task-paths-talk-walls-and-names)
+- [SCR-2120: Skyport Nine built](#scr-2120-skyport-nine-built)
+- [SCR-2140: Each story world ships its own song](#scr-2140-each-story-world-ships-its-own-song)
+- [SCR-2150: The audio preview is a media player](#scr-2150-the-audio-preview-is-a-media-player)
+- [SCR-2160: Credits that scroll, as a game's do](#scr-2160-credits-that-scroll-as-a-games-do)
+- [SCR-2180: Story worlds in order of difficulty, each with its style's icon](#scr-2180-story-worlds-in-order-of-difficulty-each-with-its-styles-icon)
+- [SCR-2181: Real time played, shown in Play](#scr-2181-real-time-played-shown-in-play)
+- [SCR-2182: No Interact button; the joystick gives way to menus](#scr-2182-no-interact-button-the-joystick-gives-way-to-menus)
+- [SCR-2190: High graphics by default, and a local frame record](#scr-2190-high-graphics-by-default-and-a-local-frame-record)
+- [SCR-2191: Ceilings with color and decor](#scr-2191-ceilings-with-color-and-decor)
+- [SCR-2192: Stair treads stay inside their stairwell; Capeside grows](#scr-2192-stair-treads-stay-inside-their-stairwell-capeside-grows)
+- [SCR-2200: A base library of models that worlds reference](#scr-2200-a-base-library-of-models-that-worlds-reference)
+- [SCR-2220: A goodbye chat before the week's results](#scr-2220-a-goodbye-chat-before-the-weeks-results)
+- [SCR-2240: Reputation answers look and roll like social answers](#scr-2240-reputation-answers-look-and-roll-like-social-answers)
+- [SCR-2250: Favors, a sure way to Reputation and social capital](#scr-2250-favors-a-sure-way-to-reputation-and-social-capital)
+- [SCR-2260: Each rendering style has its own ceiling](#scr-2260-each-rendering-style-has-its-own-ceiling)
+- [SCR-2270: Favors only after the day's other goals](#scr-2270-favors-only-after-the-days-other-goals)
+- [SCR-2280: A bigger end of day](#scr-2280-a-bigger-end-of-day)
+- [SCR-2290: Light follows the clock](#scr-2290-light-follows-the-clock)
+- [SCR-2300: Rewards are felt](#scr-2300-rewards-are-felt)
+- [SCR-2320: Lighter drawing, a slow-game notice and a load test](#scr-2320-lighter-drawing-a-slow-game-notice-and-a-load-test)
+- [SCR-2330: X leaves from the Exit dialog](#scr-2330-x-leaves-from-the-exit-dialog)
+- [SCR-2331: Challenge worlds start with their doors closed](#scr-2331-challenge-worlds-start-with-their-doors-closed)
+- [SCR-2332: The time bar stays unfaded under the map](#scr-2332-the-time-bar-stays-unfaded-under-the-map)
+- [SCR-2340: Goals for a low social result](#scr-2340-goals-for-a-low-social-result)
+- [SCR-2360: The clock runs under the Menu's windows](#scr-2360-the-clock-runs-under-the-menus-windows)
+- [SCR-2361: Style names and "Start here!" in the Play list](#scr-2361-style-names-and-start-here-in-the-play-list)
+- [SCR-2362: A notice when the primary objectives are done](#scr-2362-a-notice-when-the-primary-objectives-are-done)
+- [SCR-2363: Customize marks a perk that can be enabled](#scr-2363-customize-marks-a-perk-that-can-be-enabled)
+- [SCR-2370: Hold the Door is removed, and saves drop removed perks](#scr-2370-hold-the-door-is-removed-and-saves-drop-removed-perks)
+- [SCR-2380: A crash while the office loads](#scr-2380-a-crash-while-the-office-loads)
+- [SCR-2390: A Challenge of minigames](#scr-2390-a-challenge-of-minigames)
+- [SCR-2410: Basic controls at first play, and Help! for new players](#scr-2410-basic-controls-at-first-play-and-help-for-new-players)
+- [SCR-2420: a scenario may start social interaction on a later day](#scr-2420-a-scenario-may-start-social-interaction-on-a-later-day)
+- [SCR-2421: the whole answer is the button, and notices stay clear of it](#scr-2421-the-whole-answer-is-the-button-and-notices-stay-clear-of-it)
+- [SCR-2422: "!" for tasks waiting in the Tasks window, in place of the count](#scr-2422--for-tasks-waiting-in-the-tasks-window-in-place-of-the-count)
+- [SCR-2423: a flag marks a task objective, in place of "?"](#scr-2423-a-flag-marks-a-task-objective-in-place-of-)
+- [SCR-2430: the page does not zoom on phones](#scr-2430-the-page-does-not-zoom-on-phones)
+- [SCR-2431: Display and Game in the main menu's Settings again; a Default style](#scr-2431-display-and-game-in-the-main-menus-settings-again-a-default-style)
+- [SCR-2432: the camera starts closer](#scr-2432-the-camera-starts-closer)
+- [SCR-2440: Controls are written for the player's device](#scr-2440-controls-are-written-for-the-players-device)
+- [SCR-2441: Reset everything gives a first run](#scr-2441-reset-everything-gives-a-first-run)
+- [SCR-2442: Customize waits for EP; Play comes first in the list](#scr-2442-customize-waits-for-ep-play-comes-first-in-the-list)
+- [SCR-2450: auto play runs the clock while it waits](#scr-2450-auto-play-runs-the-clock-while-it-waits)
+- [SCR-2451: coworkers walk through skipped time](#scr-2451-coworkers-walk-through-skipped-time)
+- [SCR-2460: People talk in a meeting before its tasks](#scr-2460-people-talk-in-a-meeting-before-its-tasks)
+- [SCR-2470: A floating joystick in first person (human feedback, 12-29)](#scr-2470-a-floating-joystick-in-first-person-human-feedback-12-29)
+- [SCR-2471: No shortcut keys on phones (human feedback, 12-29)](#scr-2471-no-shortcut-keys-on-phones-human-feedback-12-29)
+- [SCR-2472: Sideways on the stick steps sideways](#scr-2472-sideways-on-the-stick-steps-sideways)
+- [SCR-2480: In-game help, with a setting and a dialog for each first](#scr-2480-in-game-help-with-a-setting-and-a-dialog-for-each-first)
+- [SCR-2490: Everything is used from its own room](#scr-2490-everything-is-used-from-its-own-room)
+- [SCR-2491: Collectibles lie on the floor](#scr-2491-collectibles-lie-on-the-floor)
+- [SCR-2492: The Directory lists kinds of offerings and their requirements](#scr-2492-the-directory-lists-kinds-of-offerings-and-their-requirements)
+- [SCR-2493: Objective bars say the bound](#scr-2493-objective-bars-say-the-bound)
+- [SCR-2494: Go here in the mail popup](#scr-2494-go-here-in-the-mail-popup)
+- [SCR-2495: A favor is not offered beside its own reward](#scr-2495-a-favor-is-not-offered-beside-its-own-reward)
+- [SCR-2500: Story worlds grow from Topple to Skyport Nine](#scr-2500-story-worlds-grow-from-topple-to-skyport-nine)
+- [SCR-2501: Bonus goals pay more, and more scenarios ask a social color low](#scr-2501-bonus-goals-pay-more-and-more-scenarios-ask-a-social-color-low)
+- [SCR-2510: A line can wait for finished tasks](#scr-2510-a-line-can-wait-for-finished-tasks)
+- [SCR-2540: No abandoning or declining](#scr-2540-no-abandoning-or-declining)
+- [SCR-2541: Expired tasks say so](#scr-2541-expired-tasks-say-so)
+- [SCR-2542: One social question per person](#scr-2542-one-social-question-per-person)
+- [SCR-2543: Click anywhere to say goodbye](#scr-2543-click-anywhere-to-say-goodbye)
+- [SCR-2544: The same menu and app names in every world](#scr-2544-the-same-menu-and-app-names-in-every-world)
+- [SCR-2550: The hosted version is separate files; the single file stays for local use](#scr-2550-the-hosted-version-is-separate-files-the-single-file-stays-for-local-use)
+- [SCR-2560: The menu says Editor, and plainer screens](#scr-2560-the-menu-says-editor-and-plainer-screens)
+- [SCR-2561: A blueprint test teleports to any room](#scr-2561-a-blueprint-test-teleports-to-any-room)
+- [SCR-2570: Coffee Run has no gentle levels](#scr-2570-coffee-run-has-no-gentle-levels)
+- [SCR-2571: Stapler Timing's hearts and triangles swap meanings](#scr-2571-stapler-timings-hearts-and-triangles-swap-meanings)
+- [SCR-2572: Minigames show instructions, not flavor text](#scr-2572-minigames-show-instructions-not-flavor-text)
+- [SCR-2574: Minigames are laid out in one centered column](#scr-2574-minigames-are-laid-out-in-one-centered-column)
+- [SCR-2580: The bottom center is always in the middle](#scr-2580-the-bottom-center-is-always-in-the-middle)
+- [SCR-2581: A day starts standing](#scr-2581-a-day-starts-standing)
+- [SCR-2582: Rewards fly with reduced motion too](#scr-2582-rewards-fly-with-reduced-motion-too)
+- [SCR-2590: A locked door names the room on the other side](#scr-2590-a-locked-door-names-the-room-on-the-other-side)
+- [SCR-2591: Doors out of the building are for leaving work](#scr-2591-doors-out-of-the-building-are-for-leaving-work)
+- [SCR-2592: Doors out of the building look like exterior doors](#scr-2592-doors-out-of-the-building-look-like-exterior-doors)
+- [SCR-2593: Story world collectibles lie mostly by walls](#scr-2593-story-world-collectibles-lie-mostly-by-walls)
+- [SCR-2600: Decor has a visual editor](#scr-2600-decor-has-a-visual-editor)
+- [SCR-2601: Read-only visual editors show their controls, off](#scr-2601-read-only-visual-editors-show-their-controls-off)
+- [SCR-2610: Perks have their own sounds](#scr-2610-perks-have-their-own-sounds)
+- [SCR-2611: The Studio plays every world's sounds](#scr-2611-the-studio-plays-every-worlds-sounds)
+- [SCR-2620: Line counts by language, folder and file](#scr-2620-line-counts-by-language-folder-and-file)
+- [SCR-2621: CodeQL metrics and coverage in the build report](#scr-2621-codeql-metrics-and-coverage-in-the-build-report)
+- [SCR-2630: A plainer task list](#scr-2630-a-plainer-task-list)
+- [SCR-2631: Future Sight and Remote Work trade places](#scr-2631-future-sight-and-remote-work-trade-places)
+- [SCR-2632: No × on result screens; marks for a starting meeting](#scr-2632-no--on-result-screens-marks-for-a-starting-meeting)
+- [SCR-2633: The Exit dialog's two amounts; idle time](#scr-2633-the-exit-dialogs-two-amounts-idle-time)
+- [SCR-2640: A Challenge's PP counts only by a trophy, which can be played past](#scr-2640-a-challenges-pp-counts-only-by-a-trophy-which-can-be-played-past)
+- [SCR-2641: A Challenge shows the controls help only](#scr-2641-a-challenge-shows-the-controls-help-only)
+- [SCR-2642: A Challenge's start popup states its rules](#scr-2642-a-challenges-start-popup-states-its-rules)
+- [SCR-2650: Finishes, furnishings and pictures per scenario](#scr-2650-finishes-furnishings-and-pictures-per-scenario)
+- [SCR-2660: emotes](#scr-2660-emotes)
+- [SCR-2661: first person shows the own body](#scr-2661-first-person-shows-the-own-body)
+- [SCR-2662: NPC emotes replace the hop and the slump in the office](#scr-2662-npc-emotes-replace-the-hop-and-the-slump-in-the-office)
+- [SCR-2663: people in story worlds walk from object to object](#scr-2663-people-in-story-worlds-walk-from-object-to-object)
+- [SCR-2670: Networking with coworkers](#scr-2670-networking-with-coworkers)
+- [SCR-2671: Characters lean harder on social capital](#scr-2671-characters-lean-harder-on-social-capital)
+
 ## SCR-013: Remembered blueprint folder outside the app
 - Date / milestone: 2026-12-15 / M2.1 (owner feedback on M2, item 4)
 - Status: folded into spec v1.2 (was implemented-pending-spec)
@@ -4446,3 +4977,692 @@ base library for the rest.
 - Reason: human request: answers that lose social capital should sometimes be the ones to pick.
 - Impact on other modules / phases: scenarios and setup schemas; favors, hints, Social
   Butterfly and auto play follow the goal's direction.
+
+## SCR-2360: The clock runs under the Menu's windows
+
+- Date: 2026-12-28
+- Status: implemented
+- Spec sections affected: 05 §1, 02, ADR-015
+- Change: Tasks, Calendar, Directory, the character sheet and Exit no longer pause the game, like
+  the full map already did; Settings still does. The time bar stands over them. Movement keys do
+  nothing behind them (the map apart). A meeting to join, or the person, thing or starting point the
+  player walks up to, takes their place. Dialogs that need an answer, tasks, minigames and the
+  starting point's screen pause as before.
+- Reason: human feedback.
+
+## SCR-2361: Style names and "Start here!" in the Play list
+
+- Date: 2026-12-28
+- Status: implemented
+- Spec sections affected: 06 §3
+- Change: the style icons are replaced by the style's name; the easiest story world shows
+  "Start here!".
+- Reason: human feedback.
+
+## SCR-2362: A notice when the primary objectives are done
+
+- Date: 2026-12-28
+- Status: implemented
+- Spec sections affected: 05 §9
+- Change: once a day, when the day's goals and limits are first met, a notice says so and that the
+  player can leave early at the starting point, by its name; with main tasks still open it names one
+  instead and says later that leaving is possible. It replaces "You're done for today".
+- Reason: human feedback.
+
+## SCR-2363: Customize marks a perk that can be enabled
+
+- Date: 2026-12-28
+- Status: implemented
+- Spec sections affected: 06 §3
+- Change: a red "!" on a world's Customize button while its banked EP can enable a perk at once and
+  a tier has no perk equipped.
+- Reason: human feedback.
+
+## SCR-2370: Hold the Door is removed, and saves drop removed perks
+
+- Date: 2026-12-28
+- Status: implemented
+- Spec sections affected: 05 §2 "Perks", 08 (doors), perks schema
+- Change: the Hold the Door perk is gone, so doors close again once the player is away. Every world
+  that offers all perks now holds 50 EP less (1100 → 1050). A saved pool gets back what was paid
+  for a perk its world no longer sells (also unequipped), is then held to the new most, and is
+  written back when the Play list shows it. A world file that still lists a retired perk loads
+  without it.
+- Reason: human feedback: many doors held open would cost performance.
+
+## SCR-2380: A crash while the office loads
+
+- Date: 2026-12-28
+- Status: implemented
+- Spec sections affected: 03, 07 §9
+- Change: the end of the log is kept in `localStorage`, so the page after a crash can show it with the
+  loading step reached (SCR-2380). After a crash while loading, Graphics quality is saved as Low and a
+  notice says so (SCR-2381). Phones and tablets use a smaller shadow map and picture textures and
+  compile about four shaders at a time; a floor's music waits for the office to be on screen
+  (SCR-2382).
+- Reason: human feedback: on an iPhone the browser showed the loading screen twice, then its "Can't
+  open this page" screen. The browser had ended the page twice, and nothing was left in the log.
+
+## SCR-2390: A Challenge of minigames
+
+- Date: 2026-12-28
+- Status: implemented
+- Spec sections affected: 04 "Challenge scenarios", 05 §1
+- Change: a Challenge of minigames draws a new level each time the run is tried again and plays none
+  twice while there are more. A solved game pays `ppPerRight` scaled by speed, as minigames are
+  scored elsewhere, in place of all or nothing. The trivia bank schema no longer asks for at least
+  one category and one question, so that a world without quizzes holds none.
+- Reason: the minigame Challenge world (human feedback, issue #449).
+
+## SCR-2410: Basic controls at first play, and Help! for new players
+
+- Date / milestone: 2026-12-28
+- Status: implemented
+- Spec sections affected: 03 (world progress), 05 (start popups), 06 (Settings → Controls)
+- Change: the first time each world is played, an overlay shows the basic mouse or touch controls
+  after the start popup. World progress gains `controlsSeen`. Settings → Controls shows the same
+  picture for both. Help! pages are rewritten for new players (EP and PP spelled out, touch
+  controls), and Help! and Manual pictures have a zoom button.
+- Reason: feedback from the first outside player; human asked for the overlay in every world.
+- Impact on other modules / phases: none. Older progress files have no `controlsSeen`, so each
+  world shows the overlay once.
+
+## SCR-2420: a scenario may start social interaction on a later day
+
+- Date / milestone: 2026-12-28, first outside playtest
+- Status: implemented-pending-spec
+- Spec sections affected: docs/spec/04-world-format.md (scenario fields)
+- Change: scenarios file version 3 gains an optional `socialFrom` weekday. Before it no one asks a
+  social question, the NPC panel has no "Get to know" choice and no circles, and an AI chat scores no
+  social capital. Topple & Co.'s first scenario sets `tue`.
+- Reason: a new player could not tell whether the social question was required, and it crowded out
+  the first tasks.
+- Impact: Monday asks for PP only there, and questions are counted per run, so later social goals are
+  as reachable as before.
+
+## SCR-2421: the whole answer is the button, and notices stay clear of it
+
+- Date / milestone: 2026-12-28, first outside playtest
+- Status: implemented-pending-spec
+- Change: an answer of a question window is one block button. While a question is open, notices move to
+  the top of the screen and let presses through, except on their close button.
+- Reason: a player reported that only part of an answer button could be clicked. Notices raised by
+  meeting someone lay over the answers on short screens.
+
+## SCR-2422: "!" for tasks waiting in the Tasks window, in place of the count
+
+- Date / milestone: 2026-12-28, first outside playtest
+- Status: implemented-pending-spec
+- Change: the Menu button and its Tasks entry carry the red "!" while an open quiz, game or Sudoku has
+  no place to go to, so it is played from the Tasks window. A meeting's task is not counted. The entry
+  no longer shows the number of open tasks.
+- Reason: a new player did not know that some tasks are done from the Tasks menu.
+
+## SCR-2423: a flag marks a task objective, in place of "?"
+
+- Date / milestone: 2026-12-28, first outside playtest
+- Status: implemented-pending-spec
+- Spec sections affected: docs/spec/05-gameplay.md (marks), 07-world-rendering-camera.md (marks, maps)
+- Change: the mark over a coworker, item or room that is a goal, the map's task goal symbol and its
+  off-floor badge are a flag. The floor list shows a flag after a floor with a goal. The meaning of the
+  marks is unchanged, and a "?" that opens help stays.
+- Reason: "?" read as help.
+
+## SCR-2430: the page does not zoom on phones
+
+- **Date / milestone:** 2026-12-28
+- **Status:** done
+- **Spec sections affected:** 09
+- **Change:** neither a pinch nor a double tap zooms the page, popups included. The camera, the maps
+  and zoomable pictures keep their own pinch, and popups still scroll. A page the browser zoomed all
+  the same can be pinched back. This ends SCR-961's and SCR-1733's "pinching still does".
+- **Reason:** human feedback from the first outside player: an accidental zoom in a popup is very hard
+  to get out of.
+- **Impact:** `index.html` viewport tag, `theme.css`, `src/ui/page-zoom.ts`. Desktop browser zoom is
+  unchanged. A player who relied on page zoom to read has the UI scale settings instead.
+
+## SCR-2431: Display and Game in the main menu's Settings again; a Default style
+
+- **Date / milestone:** 2026-12-28
+- **Status:** done
+- **Spec sections affected:** 06
+- **Change:** the main menu's Settings have the Display and Game tabs again (undoes that part of
+  SCR-1912; UI stays in a run only). Style has a **Default** choice, selected unless the player picked
+  one, which draws each world in its own style. No style is colored as the default any more (ends
+  SCR-1950's mark). Picking the style a world already has now keeps it for every world.
+- **Reason:** human feedback.
+- **Impact:** game UI only; stored settings are unchanged (no `styleChoice` means Default).
+
+## SCR-2432: the camera starts closer
+
+- **Date / milestone:** 2026-12-28
+- **Status:** done
+- **Spec sections affected:** 07
+- **Change:** the third-person camera starts, and resets, at 22 m instead of fully out at 34 m. The
+  range is still 12 to 34 m.
+- **Reason:** human feedback: the starting room should mostly fill the view.
+- **Impact:** every world. An upright phone shows less width than a desktop at the same distance.
+
+## SCR-2440: Controls are written for the player's device
+
+- Date: 2026-12-28.
+- Status: implemented.
+- Spec sections affected: doc 06 §1.
+- Change: the first-play picture, Help!, the Manual and Settings → Controls name only the controls
+  of the device: touch on a phone or tablet, mouse and keyboard on a PC.
+- Reason: asked for by human.
+
+## SCR-2441: Reset everything gives a first run
+
+- Date: 2026-12-28.
+- Status: implemented.
+- Spec sections affected: doc 03 (stored data), doc 06 §2.
+- Change: Reset everything empties every store of the browser, not only the listed categories, and
+  loads the game again from the welcome screen. The per-kind resets are unchanged.
+- Reason: asked for by human: the first-play controls and the New marks did not come back.
+- Impact: the storage port gains `clear()`.
+
+## SCR-2442: Customize waits for EP; Play comes first in the list
+
+- Date: 2026-12-28.
+- Status: implemented.
+- Spec sections affected: doc 06 §3.
+- Change: in the Play list, a world's Customize button is off until that world has earned EP, and
+  says "Earn some EP by playing!" when pressed. The Play button is the first column.
+- Reason: asked for by human.
+
+## SCR-2450: auto play runs the clock while it waits
+
+- **Date / milestone:** 2026-12-28
+- **Status:** done
+- **Spec sections affected:** autoplay
+- **Change:** with nothing to do until a later time (including a meeting's start and 5:00 PM), auto
+  play shows "Waiting" and the clock runs there in 2 seconds instead of jumping. Stopping it on the
+  way leaves the clock where it got to. The clock stands still while a window is open or the page is
+  hidden.
+- **Reason:** human feedback: the player should have time to interrupt while time advances.
+- **Impact:** live play only. The clock jumps after a finished meeting or leaving work are unchanged.
+
+## SCR-2451: coworkers walk through skipped time
+
+- **Date / milestone:** 2026-12-28
+- **Status:** done
+- **Spec sections affected:** autoplay
+- **Change:** whenever the clock jumps forward (auto play's waiting, the end of a meeting, leaving
+  work), coworkers are moved through the skipped time in short steps, so they end up where they would
+  have been had it passed.
+- **Reason:** human feedback: fast forward should not change where coworkers are.
+- **Impact:** live play. Floors that are not loaded work as in normal play.
+
+## SCR-2460: People talk in a meeting before its tasks
+
+Human feedback, 2026-12-28. What is said in a meeting (opening lines and the sender's briefing) is
+no longer text inside the meeting window. Each speaker talks in the interaction panel, as in a chat,
+with **Continue** as the only choice. A small window above holds the world's meeting picture and
+**Abandon**. The step's window opens after the last line. Abandoning is confirmed in a pop-up, never
+inside a dialog. Changes SCR-1941 (portrait and words inside the window).
+
+## SCR-2470: A floating joystick in first person (human feedback, 12-29)
+
+The joystick fixed in the bottom left corner is gone. In first person on a touchscreen, a finger
+that lands on the left half of the view holds a joystick there, and any other finger looks around.
+It fades quickly on release, and a new press cancels the fade and shows it at the new spot. The
+base follows a finger past the rim, there is a small dead zone, and a press under 0.3 s that stays
+put still counts as a tap. Sideways on the stick still turns, as before (no strafing). The third
+person keeps its controls. Code: `src/game/touch-controls.ts`.
+
+## SCR-2471: No shortcut keys on phones (human feedback, 12-29)
+
+Phones and tablets (the main pointer is a finger) show no shortcut keys beside buttons and menu
+lines: every `kbd` is hidden there, whatever the screen's size, and the prompt above the clock
+drops its "(F)".
+
+## SCR-2472: Sideways on the stick steps sideways
+
+On touchscreens in first person, the joystick's sideways axis now strafes instead of turning, since
+the right half of the view does the looking (SCR-2470), as most phone games do. Keys are unchanged.
+This replaces the "sideways still turns" line of SCR-2470.
+
+## SCR-2480: In-game help, with a setting and a dialog for each first
+
+- Date / milestone: 2026-12-29
+- Status: implemented
+- Spec sections affected: 03 (settings, world progress), 05 (start popups), 06 (Settings → Game)
+- Change: a new setting, Settings → Game → **Show in-game help** (`game.inGameHelp`, default on).
+  With it on, the basic controls show at the start of every run, and a short dialog with a picture
+  explains, once per run, the first task, collectible, EP, PP, Reputation change, social capital
+  change and primary objective met. Each has the setting's switch. The clock waits under them,
+  they open one at a time once no other window is up, and they never show under auto play.
+  World progress no longer keeps `controlsSeen`. Replaces the once-per-world overlay of SCR-2410.
+- Reason: human feedback.
+- Impact on other modules / phases: none. An old `controlsSeen` in a progress file is ignored.
+
+## SCR-2490: Everything is used from its own room
+
+Human feedback, 2026-12-29. NPCs, objects, pictures, collectibles, the starting computer, stairs and
+elevators are used only from the room they stand in, never through a wall. This holds for the use
+prompt, clicks and taps, and auto play. A walk up to something ends inside its room.
+
+## SCR-2491: Collectibles lie on the floor
+
+Human feedback, 2026-12-29. A collectible is a picture lying flat on the floor with its sparkles over
+it, not a picture standing in the air. One placed inside furniture lies on the free floor beside it,
+in the same room. Changes SCR-1070 (drawing only).
+
+## SCR-2492: The Directory lists kinds of offerings and their requirements
+
+Human feedback, 2026-12-29. Under a person the Directory lists what there is by kind (Active task,
+Task offer, Meeting invitation, Work talk, Social interaction, Chat), without names. One that has a
+Reputation requirement today says it in parentheses, and is grayed while the player does not meet it.
+No world has a social capital requirement. The search no longer finds task or meeting names.
+
+## SCR-2493: Objective bars say the bound
+
+Human feedback, 2026-12-29. Beside a Reputation or social capital goal, or a limit, a bar says only
+"≥ 20" or "≤ -20"; the bar itself shows where the player stands. A count (PP, games, collectibles)
+keeps "got / needed" during a run and says only the bound in the scenario picker.
+
+## SCR-2494: Go here in the mail popup
+
+Human feedback, 2026-12-29. The popup of the mail icon has **Go here** above the teleport: it walks
+back to the starting computer, across floors. It needs no perk.
+
+## SCR-2495: A favor is not offered beside its own reward
+
+Human feedback, 2026-12-29. Right after a task is finished in an NPC's panel, the panel no longer
+offers their favor again; it is there the next time they are talked to. The choice reads **Accept
+favor** with the favor's name, and what it pays stands under the line, as for any task offer.
+
+## SCR-2500: Story worlds grow from Topple to Skyport Nine
+
+- Date / milestone: 2026-12-29
+- Status: implemented
+- Spec sections affected: world designs, story-worlds.md "Sizes"
+- Change: every story world is larger than Topple & Co. and no larger than Skyport Nine, in the order
+  given in "Sizes". Stair and lift icons keep 0.75 m of clear floor. Meetings are shorter so that free
+  time stays near each level's range.
+- Reason: human feedback; some worlds were cramped, and the Millwheel Bakery's stairs sat under a wall.
+- Impact on other modules / phases: none on the file formats.
+
+## SCR-2501: Bonus goals pay more, and more scenarios ask a social color low
+
+- Date / milestone: 2026-12-29
+- Status: implemented
+- Spec sections affected: world designs, story-worlds.md "Bonus goals"
+- Change: a story world's bonus goal pays 5 to 20 EP by the scenario's level, up from 1 to 5. The Box
+  Art War asks for low Power instead of high; The Shuffled Labels and Three Weddings offer low Power
+  as one more goal to choose. Perk prices are unchanged.
+- Reason: human feedback.
+- Impact on other modules / phases: none on the file formats. More EP a week means perks are enabled
+  sooner.
+
+## SCR-2510: A line can wait for finished tasks
+
+Human feedback, 2026-12-29: stories should be more engaging without more text, with greetings, chat
+and questions that refer to the world, its people and what the player has done. A dialogue bank line
+gains an optional `after`: task ids that must all be finished before the line is said. Such lines,
+with the day's `days` lines, come before the pool's plain ones. A line with both needs both. Every
+pool keeps a line with neither, and an NPC greeting another NPC says only those. The content check
+reports an `after` task that is not in the task bank. The dialogue bank stays version 1.
+
+## SCR-2540: No abandoning or declining
+
+- Date: 2027-01-02
+- Status: implemented
+- Spec sections affected: 01 FR-MTG-04; 04 minigame activities; 05 tasks, timed questions,
+  minigames, objects, meetings; task bank schema.
+- Change: a task, quiz, work talk, social question, game or meeting, once started, cannot be
+  abandoned, and no task or meeting invitation can be declined. A task is done or expires; an
+  invitation left alone lapses. `retryAfterAbandon` is removed from the task bank. In Challenge
+  worlds a task is finished as it is started.
+- Reason: human feedback. Abandoning no longer had a use, confused players and could leave an
+  objective with no way to finish it.
+- Impact: every timed question and game still ends when its time runs out, so nothing can stick.
+
+## SCR-2541: Expired tasks say so
+
+- Date: 2027-01-02
+- Status: implemented
+- Spec sections affected: 05 tasks.
+- Change: a task past its deadline (or the end of its day) has the status **Expired**. It is not
+  listed as open anywhere, its epic leaves the on-screen tracker when nothing of it can still be
+  done, and the task list can be filtered to expired tasks.
+- Reason: human feedback.
+- Impact: none on saved formats or scoring.
+
+## SCR-2542: One social question per person
+
+- Date: 2027-01-02
+- Status: implemented
+- Spec sections affected: 05 social capital and perks; 04 social questions.
+- Change: each coworker asks one scored social question per run instead of three; Networker gives
+  a second one. Favors stay the sure way to a social capital goal.
+- Reason: human feedback. Three per person was too much.
+- Impact: Topple & Co's social ending lines move down to match (D-2580).
+
+## SCR-2543: Click anywhere to say goodbye
+
+- Date: 2027-01-02
+- Status: implemented
+- Spec sections affected: 05 interaction panel.
+- Change: when the only choice in a person's or object's panel is leaving, a click or tap anywhere
+  closes it.
+- Reason: human feedback.
+- Impact: none.
+
+## SCR-2544: The same menu and app names in every world
+
+- Date: 2027-01-02
+- Status: implemented
+- Spec sections affected: 04 starting point; 05 starting point; world schema.
+- Change: the menu, the desktop apps and the computer desktop carry the same names in every world,
+  those of Topple & Co. A world's `startingPoint` keeps only its `name` and `mark`; `desktop`,
+  `apps` and `icons` are removed, and text tokens are `{station}`, `{Station}` and `{mark}`.
+- Reason: human feedback. Custom names caused more confusion than they were worth.
+- Impact: world files with the removed fields no longer load; the editor shows name and mark only.
+
+## SCR-2550: The hosted version is separate files; the single file stays for local use
+
+- Date / milestone: 2027-01-01 wave, point 33 (refactoring R7, R8)
+- Status: implemented
+- Spec sections affected: doc 02 §6 and §7, doc 10 (CI), ADR-002
+- Change: human decision. `dist/9to5.html` stays one file that opens with a double-click. The hosted
+  version is a small page that downloads worlds, models, pictures, sounds and fonts as files when
+  they are needed, with no file over 25 MB, checked in CI, and it no longer offers the single file.
+  Failed downloads are tried three times, then reported; a reload tries again. The shipped worlds'
+  JSON is minified in both builds, so the sizes the lists show are smaller.
+- Reason: hosts such as Cloudflare Pages limit each file to 25 MiB, and a page that holds every
+  world made every visitor download all of them.
+- Impact on other modules / phases: code that reads a shipped world beyond what the lists show calls
+  `loadFolder` first. The address `/9to5.html` of the Pages site is gone.
+
+## SCR-2560: The menu says Editor, and plainer screens
+
+Human feedback, 2027-01-01 (points 39, 44, 45, 47, 52). The main menu's World Inspector is now
+**Editor**. Its list offers **Inspect** for a built-in world and **Edit** for a user world, and the
+opened world is titled **World Inspector** or **World Editor** to match. Menu descriptions were
+rewritten and the office locations beside them removed. About drops its introduction line and its
+link to the manual, which the menu already has. **Dependencies** and **Used by** are rows of their
+own between a file's name and its buttons, without the `↗` mark. The menu music player is drawn
+over the page's controls, such as the map zoom slider.
+
+## SCR-2561: A blueprint test teleports to any room
+
+Human feedback, 2027-01-01 (point 51). A run started from the Blueprint's **Test** tab shows every
+floor and room on the map, and each room's popup has **Teleport**, with no perk and no wait. The tab
+says in one line that it plays the raw blueprint, and that **Play** at the top of the editor uses all
+configs. The run is marked in its address (`test=blueprint`) and always loads the saved blueprint,
+never a world folder with the same id.
+
+## SCR-2570: Coffee Run has no gentle levels
+
+- Date / milestone: 2027-01-02, feedback wave of 01-01
+- Status: implemented
+- Spec sections affected: doc 05 §7 (shared levels)
+- Change: Coffee Run's ten easy levels are gone. The former medium levels are now easy, the former
+  hard levels medium, and hard has ten new levels of 23 to 28 obstacles in 20 s.
+- Reason: the human found easy too easy.
+- Impact: every world's Coffee Run tasks get harder; extreme tasks draw from the new hard levels.
+
+## SCR-2571: Stapler Timing's hearts and triangles swap meanings
+
+- Date / milestone: 2027-01-02, feedback wave of 01-01
+- Status: implemented
+- Spec sections affected: doc 05 §7
+- Change: triangles are the staples still to land and hearts are the misses left. The game ends when
+  the last heart goes, instead of after a fixed number of presses.
+- Reason: the human asked for a hit to take a triangle and a miss to take a heart.
+- Impact: a level that can no longer be won ends at once, so presses left over earn no partial hits.
+
+## SCR-2572: Minigames show instructions, not flavor text
+
+- Date / milestone: 2027-01-02, feedback wave of 01-01
+- Status: implemented
+- Spec sections affected: doc 04 (setup), doc 05 §7; setup schema
+- Change: the setup's `minigameText` is removed from the format and from every world. A game shows
+  one short instruction (Sudoku gains one), and the interaction panel under it is blank.
+- Reason: flavor text distracts new players.
+- Impact: a world file that still has `minigameText` no longer matches the schema.
+
+## SCR-2574: Minigames are laid out in one centered column
+
+- Date / milestone: 2027-01-02, feedback wave of 01-01
+- Status: implemented, layout approved by human from screenshots
+- Spec sections affected: doc 05 §7 (Window)
+- Change: every game, Sudoku included, reads top to bottom: what to do, its numbers, the board, its
+  buttons, the time bar. The game window uses the height there is. Only a short window (a phone held
+  sideways) puts the text in a column on the left. Memory cards shrink the face, never the name.
+- Reason: on tablets the numbers, the board and the buttons were scattered across the window.
+- Impact: replaces the side column on desktop and tablet; no format change.
+
+## SCR-2580: The bottom center is always in the middle
+
+- Date: 2027-01-02.
+- Status: implemented.
+- Spec sections affected: 09 §3 (bottom center, phone layout, toasts).
+- Change: the time bar, the interact button and the auto play or hint banner are one column across
+  the screen, in the middle at every size. The chat window ends above them. The interact button is
+  no longer hidden while the chat window is open on a phone-sized screen. On upright phones the
+  clock no longer fills its row up to a notice (replaces SCR-1596): notices stand above it.
+- Reason: human feedback. The clock kept a left edge clear of the chat window, so narrowing a
+  window shrank it from the right and pushed it off center, then jumped beside **Menu**. Earlier
+  fixes added an offset for each size and a measured width.
+- Impact: the Menu button has a width of its own, its red mark on the corner; `play-screen/bottom.tsx` is new; `--clock-left` and `--clock-width` are gone. The smoke
+  test narrows and widens the window and fails when either is off center.
+
+## SCR-2581: A day starts standing
+
+- Date: 2027-01-02.
+- Status: implemented.
+- Spec sections affected: 05 (the run).
+- Change: a new day puts the player at the starting point standing still, and drops held keys, the
+  mouse, the joystick and any walk ordered but not begun.
+- Reason: human feedback: after a day that ended in mid walk, the player stood there in a walking
+  pose.
+- Impact: `Simulation.respawn` also resets the animation (teleports use it too);
+  `CommandQueue.clear`.
+
+## SCR-2582: Rewards fly with reduced motion too
+
+- Date: 2027-01-02.
+- Status: implemented.
+- Spec sections affected: 05 §10, 09 §2.
+- Change: the dots that fly to the Reputation and social capital bars, the swell and the shake play
+  also when the device asks for reduced motion.
+- Reason: human feedback: on a phone only a border showed around the bars. That outline was the
+  reduced motion rendering.
+- Impact: `rewards/fly.ts`, `rewards/rewards.css`.
+
+## SCR-2590: A locked door names the room on the other side
+
+- Date / milestone: 2027-01-01 wave, point 1
+- Status: implemented
+- Spec sections affected: doc 05 §6
+- Change: human decision. The refusal at a locked door, and its map label while the player stands beside it,
+  name the room behind the door as seen from where the player is.
+- Reason: the message could say the room the player was in was locked.
+- Impact on other modules / phases: `AccessState.message` takes the name; `beyondDoor` finds it.
+
+## SCR-2591: Doors out of the building are for leaving work
+
+- Date / milestone: 2027-01-01 wave, point 48
+- Status: implemented
+- Spec sections affected: docs 05 §6, 08
+- Change: human decision. Doors to `outside` are locked until the day can be left early, then ask the same
+  Leave Work question as the starting point. Declining keeps the player inside.
+- Reason: a second, natural way to go home.
+- Impact on other modules / phases: no data format change: any connection to `outside` is such a door, so blueprints
+  need no update. Auto play still leaves from the starting point.
+
+## SCR-2592: Doors out of the building look like exterior doors
+
+- Date / milestone: 2027-01-01 wave, point 48
+- Status: implemented
+- Spec sections affected: doc 07
+- Change: dark steel leaves with a daylight window, push bar and kick plate, and a green mat inside.
+- Reason: they must be told apart from room doors.
+- Impact on other modules / phases: every world and rendering style draws them alike.
+
+## SCR-2593: Story world collectibles lie mostly by walls
+
+- Date / milestone: 2027-01-01 wave, point 2
+- Status: implemented
+- Spec sections affected: doc 05 §12
+- Change: human decision. In each of the eight story worlds about six of the eight collectibles lie within
+  half a meter or so of a wall, on varied sides of the room, so that the camera must be turned. The
+  Challenge and tutorial worlds are unchanged.
+- Reason: they were too easy to spot in the middle of rooms.
+- Impact on other modules / phases: `collectibles.json` and the world builders only; a test holds the share.
+
+## SCR-2600: Decor has a visual editor
+
+Asked by: human (2027-01-01), the first of the visual editors in the
+[visual editors proposal](../architecture/visual-editors.md), built one at a time.
+
+Library → Decor opens in **Visualize**: the finishes as color chips, the picked one on a 3D sample
+room beside its name, id and floor and wall color. See
+[Screens and editor](../spec/06-screens-and-editor.md#5-world-editor). No format change.
+
+## SCR-2601: Read-only visual editors show their controls, off
+
+Asked by: human (2027-01-01). A built-in world's visual editor shows the same controls as one of
+your own, turned off. Before, **Characters** and **People** hid Add, Duplicate, Delete, Save and
+Discard there.
+
+## SCR-2610: Perks have their own sounds
+
+Enabling, disabling, equipping and unequipping a perk each play a sound of their own (human
+feedback 53). They are interface sounds (`perk-enable`, `perk-disable`, `perk-equip`,
+`perk-unequip`), made by `tools/make-sounds.mjs`, at the effects volume of Settings. "+ All" plays
+the enable sound once and "- All" the disable sound once.
+
+## SCR-2611: The Studio plays every world's sounds
+
+The main menu has a **Studio** (human feedback 46): every world's own music and sounds, then the
+built-in ones and the game's own, in one list beside the World Editor's player. It filters by kind,
+world and search, names each sound's world, and names no file. A world's sound has a link to that
+world's Library → Audio → Preview. Listing loads no sound file; the hosted version's catalog holds
+each world's sound list, so that no world is downloaded either. Test worlds come last.
+
+## SCR-2620: Line counts by language, folder and file
+
+Asked by: human (2027-01-01). `scripts/sloc.sh` (`tools/sloc.mjs`) counts total lines and lines of
+code for every text file git tracks, by area, language, folder and file. Data (JSON, SVG) and
+documents are listed by language only, so they do not swamp the code totals. `tools/loc.mjs`, which
+needed `cloc`, is gone.
+
+## SCR-2621: CodeQL metrics and coverage in the build report
+
+Asked by: human (2027-01-01). The CodeQL job runs the JavaScript pack's Metrics queries on the
+database it has just analyzed (`tools/codeql-metrics.mjs`), and the build report shows them with
+coverage and code size. The job also runs the code quality queries, not only the security ones.
+CodeQL's duplicated and similar line queries return nothing, so the report leaves them out.
+
+## SCR-2630: A plainer task list
+
+- An epic's row has no "n of m done" and no bar. Its reward stands under the EP and PP columns, with
+  ✓ once earned.
+- The map legend's padlocks replace "Unlocks", "Requires" and the missed-unlock sentence.
+- The search box stands above the status filters; the type and difficulty lists are gone, as the
+  columns sort by both.
+- A task that can be started from the list has a red "!" beside its button.
+- The day's main goals are headed "Primary" there ("Primary: any 2 of 3" where not all count).
+
+## SCR-2631: Future Sight and Remote Work trade places
+
+Remote Work is now the Knowledge perk of tier 2 and Future Sight that of tier 3, with each tier's
+price and "one per tier" rule. Future Sight's line stands at the top of the task list, above the
+search box. Networker's text names its 4 h cooldown.
+
+## SCR-2632: No × on result screens; marks for a starting meeting
+
+- Question and minigame result screens have only their own Continue or Done, which is centered.
+- While a meeting on the calendar is starting, Menu, Calendar and the meeting show a red "!".
+- Countdowns in tooltips change while shown.
+- AI Chat without an LLM is grayed out with a tooltip and no line under it.
+
+## SCR-2633: The Exit dialog's two amounts; idle time
+
+The Exit dialog shows what earlier days keep and what today would lose on a line each. The day's
+stats gain **Idle time**, the share of the running clock's time spent standing still.
+
+## SCR-2640: A Challenge's PP counts only by a trophy, which can be played past
+
+Asked by: human (2027-01-01). Each path of a shipped Challenge world ends in a trophy room behind
+its third room, with the path's collectible in front of the trophy. The trophy asks **Take it** or
+**Play on**; playing on gives that trophy up. A run sets a PP record only when it leaves by a
+trophy. Taking a trophy no longer picks up collectibles on its own: they are picked up as usual.
+The last trophy left cannot be given up, so that no run is left without a way to end.
+
+## SCR-2641: A Challenge shows the controls help only
+
+Asked by: human (2027-01-01). The dialogs that explain each first of a run are not shown in a
+Challenge.
+
+## SCR-2642: A Challenge's start popup states its rules
+
+Asked by: human (2027-01-01). In place of the number of misses allowed, the popup says the seconds a
+question, what a miss is, which miss ends the run, what an answer or game pays, and that PP counts
+only by a trophy. The lines follow from the scenario's rules and the paths' tasks.
+
+## SCR-2650: Finishes, furnishings and pictures per scenario
+
+Asked by: human (2027-01-01): each scenario should look different on the same blueprint, with
+defaults for all scenarios at the top and overrides below.
+
+The building finishes, furnishing layout and picture layout take an optional `scenarios` object, by
+scenario id: list entries replace or add by room, door or id, `remove` drops defaults, and other
+fields replace the file's own. See
+[World format](../spec/04-world-format.md#finishes-furnishings-and-pictures-of-one-scenario).
+Older files load unchanged.
+
+## SCR-2660: emotes
+
+Asked by: human (2027-01-01, points 61). People make emotes. The player types one in chat
+(`/bow`, `/wave`, `/clap`, `/facepalm`, `/dance`); NPCs wave with a greeting, dance for a finished
+task, and clap or facepalm as the player leaves them with more or less Reputation (SCR-2662). Eight
+more commands are proposals for the human to keep or drop: `/cheer`, `/shrug`, `/nod`, `/point`,
+`/salute`, `/think`, `/spin`, `/stretch`. They have no trigger of their own.
+
+## SCR-2661: first person shows the own body
+
+Asked by: human (2027-01-01, point 62). Looking down in first person shows the player's body, emotes
+included. The head is left out and the body stands a little back and lower than it is, so that the
+view ahead stays clear. Looking down now goes to 75°, from 60°.
+
+## SCR-2662: NPC emotes replace the hop and the slump in the office
+
+The figure's hop and slump (SCR-2300) would have played over the new emotes, so the office figure
+now only emotes; the panel's portrait still cheers or slumps. An NPC's emote plays also with reduced
+motion on, like their walking, since many phones have it on without the player knowing.
+
+## SCR-2663: people in story worlds walk from object to object
+
+Asked by: human (2027-01-01, point 60). Everyone in the story worlds who stays in one room now has
+`wander`, and a stroll goes from their own spot to one or both of the two objects nearest it and back,
+instead of to a random point. They rest 1 to 2 minutes at their spot (was 4 to 14 seconds
+everywhere): with shorter rests and any object of a big room, the walk to people made the tight
+scenarios much harder. Rooms with fewer than two objects got more. The default stays standing still, as in Challenge
+worlds.
+
+Because people are not always at their spot, two courier times moved so that the same perks still
+reach every one: Two Names' week three couriers arrive at 16:34 (was 16:38), and Lost Luggage's
+Tuesday one at 16:39 so that it stays too far to run without perks. For the average player the
+tightest scenarios pass 0 to 13 points less often than before (over 100 weeks);
+the perfect player still passes every day of all 24.
+
+## SCR-2670: Networking with coworkers
+
+A payoff for social capital (human, point 50 of the 01-01 wave). The people bank gains an optional
+`network` per person: one or two needs (a social capital at least or at most a value) and a line.
+The world's progress gains `networked`, the ids of the people ever networked. Play gains a Network
+column, and Collectibles moves after it; both open a popup (point 54). Rules: doc 05, Networking.
+
+## SCR-2671: Characters lean harder on social capital
+
+So that different characters are needed to network with everyone, the three other characters of a
+story world start +20 on one social capital and −10 on another (before: +10 and −5), and one of
+them +15 on the capital none of the others leads in. The first character stays balanced.
+Reputation adjustments are unchanged.
+One exception: Nika in Skyport Nine starts +10 Vibe and −15 Rules, because +20 Vibe put the
+"Vibe low" day goals out of reach.

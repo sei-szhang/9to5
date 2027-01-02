@@ -1,5 +1,13 @@
 # Floor plan notation and extraction fixtures
 
+**Contents:** [1. IMAGE](#1-image) · [2. WALLS](#2-walls) · [3. DOORS](#3-doors) ·
+[4. ICONS](#4-icons) · [5. HIGHLIGHTED AREAS](#5-highlighted-areas) ·
+[6. RESTRICTED / SPECIAL BORDERS](#6-restricted--special-borders) · [7. TEXT](#7-text) ·
+[8. OTHER MARKINGS](#8-other-markings) · [9. EXTRACTION CHALLENGES](#9-extraction-challenges) ·
+[10. COLOR TABLE](#10-color-table) · [notation_sheet.svg](#notation_sheetsvg) ·
+[mini_floor.svg](#mini_floorsvg) · [Rendering assumptions](#rendering-assumptions) ·
+[Floor-level acceptance criteria](#floor-level-acceptance-criteria)
+
 ## 1. IMAGE
 
 Use native raster pixels for measurements. A white canvas, flat fills, crisp stroke centers, anti-aliased diagonals and white badge rims form the base style. Fixtures may have different canvas dimensions.

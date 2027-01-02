@@ -3,6 +3,11 @@
 Everything written in this project for another AI to read, and where it lives. Files the app or its
 tests read stay next to the code that uses them; this page is the one list of all of them.
 
+**Contents:** [For an AI that adds content to the game](#for-an-ai-that-adds-content-to-the-game) ·
+[Music briefs](#music-briefs) · [Voice briefs](#voice-briefs) ·
+[For an AI that builds the game](#for-an-ai-that-builds-the-game) ·
+[Keeping this in order](#keeping-this-in-order)
+
 ## For an AI that adds content to the game
 
 | Document                                                                                                      | Brief for                                                            | Where the player gets it                                                                                                      |
@@ -22,23 +27,23 @@ worlds' songs were written as code instead ([`tools/music/`](../../tools/make-wo
 
 Kept as they were sent. The tracks in the repository are compressed further than the briefs ask.
 
-| Brief                                        | Made by                    | Tracks in the game                                                                                                                                                                                                                                             |
-| -------------------------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Main menu theme](main-menu-music.md)        | ChatGPT, Gemini and Claude | Clock In, First Light, Coffee Before the Elevator and The Door Ajar (ChatGPT); Desk Bell Routine, Before the First Cup, Ink and Morning Light and Arrival at Desk Four (Gemini); Paper Trail and Window Seat (Claude, [from code](../../tools/make-music.mjs)) |
-| [Topple & Co. theme](topple-and-co-music.md) | Gemini                     | Wind-up Waltz. The optional floor versions in the brief are not used                                                                                                                                                                                           |
+| Brief                                           | Made by                    | Tracks in the game                                                                                                                                                                                                                                             |
+| ----------------------------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Main menu theme](audio.md#main-menu-music)     | ChatGPT, Gemini and Claude | Clock In, First Light, Coffee Before the Elevator and The Door Ajar (ChatGPT); Desk Bell Routine, Before the First Cup, Ink and Morning Light and Arrival at Desk Four (Gemini); Paper Trail and Window Seat (Claude, [from code](../../tools/make-music.mjs)) |
+| [Topple & Co. theme](audio.md#topple--co-music) | Gemini                     | Wind-up Waltz. The optional floor versions in the brief are not used                                                                                                                                                                                           |
 
 ## Voice briefs
 
-| Brief                                 | For                                       | Voices in the game                                                                        |
-| ------------------------------------- | ----------------------------------------- | ----------------------------------------------------------------------------------------- |
-| [Greeting voices](greeting-voices.md) | Nine more built-in wordless NPC greetings | None from this brief. The eight built-in female and male voices were made with ElevenLabs |
+| Brief                                       | For                                       | Voices in the game                                                                        |
+| ------------------------------------------- | ----------------------------------------- | ----------------------------------------------------------------------------------------- |
+| [Greeting voices](audio.md#greeting-voices) | Nine more built-in wordless NPC greetings | None from this brief. The eight built-in female and male voices were made with ElevenLabs |
 
 ## For an AI that builds the game
 
-| Document                                              | Use                                                                                               |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| [Implementation kickoff](implementation-kickoff.md)   | Given with the whole `docs/` folder to a model that is to build 9to5 again from the specification |
-| [Model comparison rubric](model-comparison-rubric.md) | Scores what different models build from the same kickoff                                          |
+| Document                                                      | Use                                                                                               |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| [Implementation kickoff](rebuild.md#implementation-kickoff)   | Given with the whole `docs/` folder to a model that is to build 9to5 again from the specification |
+| [Model comparison rubric](rebuild.md#model-comparison-rubric) | Scores what different models build from the same kickoff                                          |
 
 Neither has been run against the current specification.
 

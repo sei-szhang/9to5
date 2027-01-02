@@ -5,6 +5,11 @@
 - **For:** players who like talking to people and being in the right place. Difficulty Medium.
 - **Folder, when built:** `content/story/opening-night/`.
 
+**Contents:** [The idea](#the-idea) · [The building](#the-building) · [People](#people) ·
+[The week](#the-week) · [New gameplay: cues](#new-gameplay-cues) ·
+[Other interactions](#other-interactions) · [Scenarios by role](#scenarios-by-role) ·
+[How it differs](#how-it-differs) · [Questions for review](#questions-for-review)
+
 ## The idea
 
 The Marigold is an old neighbourhood theater about to open a new comedy, _The Borrowed Moon_. The

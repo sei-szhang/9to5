@@ -3,6 +3,12 @@
 Authored files (blueprint and world) are in doc 04. This document covers what the app derives,
 runs and stores.
 
+**Contents:** [1. Coordinates and units](#1-coordinates-and-units) ·
+[2. `BuildingSpec` (compiled building)](#2-buildingspec-compiled-building) ·
+[3. Derived models (never persisted)](#3-derived-models-never-persisted) ·
+[4. Settings](#4-settings) · [5. Run state (in memory)](#5-run-state-in-memory) ·
+[6. What is stored](#6-what-is-stored)
+
 ## 1. Coordinates and units
 
 | Space | Units and axes | Used by |

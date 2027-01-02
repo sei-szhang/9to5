@@ -1,5 +1,10 @@
 # Building editor extraction findings
 
+**Contents:** [Decision](#decision) ·
+[Findings from an independent export review](#findings-from-an-independent-export-review) ·
+[Recommended engineering sequence](#recommended-engineering-sequence) ·
+[Run the supplied tools](#run-the-supplied-tools) · [Verification scope](#verification-scope)
+
 ## Decision
 
 Investigate how detected wall segments become separate room polygons first. A parser run found a divider between neighboring offices, yet interior points on opposite sides of that divider belong to the same exported restroom. Fixing the badge classifier alone cannot restore that boundary.

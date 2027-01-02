@@ -2,6 +2,11 @@
 
 The non-play screens. Their look is in doc 09; the Play screen's HUD and windows are in doc 09 §4.
 
+**Contents:** [1. Main menu, About, Manual](#1-main-menu-about-manual) ·
+[2. Settings](#2-settings) · [3. Play lobby](#3-play-lobby) ·
+[4. Editor (the list of worlds)](#4-editor-the-list-of-worlds) ·
+[5. World Editor](#5-world-editor) · [6. Create from AI](#6-create-from-ai)
+
 ## 1. Main menu, About, Manual
 
 Opening the game at the main menu first shows a welcome screen: the name over a picture of the Topple

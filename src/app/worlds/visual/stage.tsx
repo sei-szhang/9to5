@@ -112,13 +112,13 @@ export function Stage<S extends StageScene>(props: {
   const [problem, setProblem] = useState("");
   useEffect(() => {
     const el = host.current;
-    if (!el) return;
+    if (!el) return undefined;
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     } catch {
       setProblem("This browser cannot draw 3D previews.");
-      return;
+      return undefined;
     }
     const made = props.make();
     const stop = run(el, renderer, made);

@@ -1,5 +1,6 @@
 /** Public API of `core`: shared types, schemas, math, config, logging and ports (doc 02 §3). */
 export * from "./result";
+export * from "./never";
 export * from "./config/app-config";
 export * from "./schema";
 export * from "./geometry";

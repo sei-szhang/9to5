@@ -113,7 +113,7 @@ function usePinch(
   act.current = zoom;
   useEffect(() => {
     const el = view.current;
-    if (!el) return;
+    if (!el) return undefined;
     let start: { readonly gap: number; readonly scale: number } | undefined;
     const move = (e: TouchEvent): void => {
       const [a, b] = [e.touches[0], e.touches[1]];

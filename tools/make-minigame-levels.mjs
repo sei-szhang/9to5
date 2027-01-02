@@ -57,10 +57,16 @@ function solutions(board, boxRows, boxColumns, limit = 2) {
     return true;
   };
   const fill = (at) => {
-    if (at === n * n) return void (found += 1);
+    if (at === n * n) {
+      found += 1;
+      return;
+    }
     const r = Math.floor(at / n);
     const c = at % n;
-    if (board[r][c] !== 0) return fill(at + 1);
+    if (board[r][c] !== 0) {
+      fill(at + 1);
+      return;
+    }
     for (let v = 1; v <= n && found < limit; v += 1) {
       if (!free(r, c, v)) continue;
       board[r][c] = v;

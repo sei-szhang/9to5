@@ -16,7 +16,7 @@ scripts/build.sh            # npm ci (only when needed) + npm run build -> dist/
 scripts/build.sh --clean    # always reinstall node_modules first
 scripts/build.sh --ci       # full local CI instead of a plain build
 scripts/test.sh             # unit tests (--coverage, --perf, --all; -- <vitest args>)
-scripts/sloc.sh             # source lines of code, no blank lines or comments (--json)
+scripts/sloc.sh             # total lines and lines of code by area, language and folder (--files, --json)
 ```
 
 The same with npm directly:
@@ -76,8 +76,7 @@ The built-in worlds use fictional people and synthetic buildings only.
 | `size-budget`                                 | Fails if `dist/9to5.html` exceeds 100 MB                                                |
 | `site-check`                                  | Fails if the hosted version has a file over 25 MB or a large first load                 |
 | `smoke`, `load-test`                          | Scripted play of the built file; many worlds loaded in a row (not in CI)                |
-| `loc`                                         | `cloc` report, app and tests separately (needs `cloc` installed)                        |
-| `sloc`                                        | Built-in SLOC count by area and module, no blank lines or comments (no `cloc` needed)   |
+| `sloc`                                        | Total lines and SLOC by area, language, folder and file (`--files`, `--json`)           |
 | `ci`                                          | The CI jobs, locally, in order                                                          |
 
 ## Continuous integration
@@ -88,9 +87,13 @@ build and size budget, the same checks as `npm run ci`. They run as parallel job
 (lint and checks; the tests in shards, merged into one coverage report; build and smoke test),
 and the final **Lint, test, build** check is green only when all of them are. Each run's summary page shows
 the coverage numbers and the lines-of-code table from `scripts/sloc.sh`, and its **Artifacts** section has `9to5-html-<commit>`: download it, unzip,
-and open `9to5.html` in Chrome. Coverage HTML, `junit.xml` and `sloc.json` are in `test-reports`.
+and open `9to5.html` in Chrome. Coverage HTML, `junit.xml`, `sloc.txt` and `sloc.json` are in `test-reports`.
 
-Pushes to `main` also run a CodeQL analysis and a build report.
+Pushes to `main` also run a CodeQL analysis and a build report. The report is on the run's summary
+page and in its `build-report-<commit>` download: tests, coverage by module and the least covered
+files, size by area, language, folder and file, CodeQL's metrics (complexity, functions,
+statements, comments, tests, dependencies), the software bill of materials and the findings. The
+download also has every file and function as `metrics/*.csv`.
 
 **Live preview.** Pushes to `main` publish the hosted version to GitHub Pages at
 <https://sei-szhang.github.io/9to5/> when the repository variable `PAGES_ENABLED` is `true`. It is a

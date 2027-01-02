@@ -56,7 +56,7 @@ export function useTicker(running: boolean, tick: (seconds: number) => void): vo
   latest.current = tick;
   const paused = useContext(PausedContext);
   useEffect(() => {
-    if (!running || paused) return;
+    if (!running || paused) return undefined;
     let last: number | undefined;
     let frame = requestAnimationFrame(function step(now) {
       if (last !== undefined) latest.current(Math.min(0.1, (now - last) / 1000));

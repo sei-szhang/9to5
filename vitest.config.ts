@@ -48,7 +48,7 @@ export default defineConfig({
     outputFile: { junit: "junit.xml" },
     coverage: {
       provider: "v8",
-      reporter: ["text-summary", "text", "cobertura", "html"],
+      reporter: ["text-summary", "text", "cobertura", "html", "json-summary"],
       include: ["src/**/*.{ts,tsx}"],
       // Browser-only code (screens, WebGL, IndexedDB) counts too, though the browser smoke test is
       // what runs most of it: an untested file shows as untested.

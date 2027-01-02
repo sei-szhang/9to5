@@ -54,13 +54,13 @@ describe("short tab names", () => {
 
 describe("presets", () => {
   it("pass the version check", async () => {
-    const { readdirSync, readFileSync, statSync } = await import("node:fs");
+    const { readdirSync, readFileSync } = await import("node:fs");
     const files = new Map<string, string>();
     const walk = (dir: string): void => {
-      for (const n of readdirSync(dir)) {
-        const p = `${dir}/${n}`;
-        if (statSync(p).isDirectory()) walk(p);
-        else if (/\.(json|world)$/.test(n)) files.set(p, readFileSync(p, "utf8"));
+      for (const n of readdirSync(dir, { withFileTypes: true })) {
+        const p = `${dir}/${n.name}`;
+        if (n.isDirectory()) walk(p);
+        else if (/\.(json|world)$/.test(n.name)) files.set(p, readFileSync(p, "utf8"));
       }
     };
     walk("content/tutorial");

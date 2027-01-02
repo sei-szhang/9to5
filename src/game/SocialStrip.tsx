@@ -40,7 +40,7 @@ export function slideAt(t: number, end: number): number {
 function useSlide(end: number | undefined, onStop: (() => void) | undefined): number {
   const [at, setAt] = useState(0);
   useEffect(() => {
-    if (end === undefined) return;
+    if (end === undefined) return undefined;
     const start = performance.now();
     let frame = requestAnimationFrame(function step(now) {
       const t = (now - start) / SLIDE_MS;

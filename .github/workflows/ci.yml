@@ -123,12 +123,12 @@ jobs:
         shell: bash
         run: |
           mkdir -p test-output
-          bash scripts/sloc.sh | tee test-output/sloc.txt
+          bash scripts/sloc.sh --files > test-output/sloc.txt
           bash scripts/sloc.sh --json > test-output/sloc.json
           {
             echo "## Lines of code"
             echo '```'
-            cat test-output/sloc.txt
+            bash scripts/sloc.sh
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload test reports
@@ -140,6 +140,7 @@ jobs:
             coverage/
             junit.xml
             test-output/sloc.json
+            test-output/sloc.txt
           retention-days: 14
           if-no-files-found: ignore
 
@@ -258,20 +259,38 @@ jobs:
       security-events: write
     steps:
       - uses: actions/checkout@v7
-      - uses: github/codeql-action/init@v4
+      - id: init
+        uses: github/codeql-action/init@v4
         with:
           languages: javascript-typescript
           build-mode: none
-      - uses: github/codeql-action/analyze@v4
+          # The security queries and the code quality ones, so both show under the Security tab.
+          queries: security-and-quality
+      - id: analyze
+        uses: github/codeql-action/analyze@v4
         with:
           output: codeql-results
+      # CodeQL's Metrics queries on the database just analysed: complexity, size, comments,
+      # tests and dependencies, per file and per function (SCR-2621).
+      - name: Code metrics
+        env:
+          CODEQL: ${{ steps.init.outputs.codeql-path }}
+          DATABASE: ${{ fromJSON(steps.analyze.outputs.db-locations).javascript }}
+        run: |
+          node tools/codeql-metrics.mjs "$CODEQL" "$DATABASE" codeql-metrics
+      - uses: actions/upload-artifact@v7
+        with:
+          name: codeql-metrics
+          path: codeql-metrics/
+          retention-days: 1
       - uses: actions/upload-artifact@v7
         with:
           name: codeql-sarif
           path: codeql-results/
           retention-days: 1
 
-  # One artifact with the unit test results, an SBOM and the static analysis results (issue #129).
+  # One artifact with the test results, coverage, code size and metrics, an SBOM and the static
+  # analysis results (issue #129).
   build-report:
     name: Build report
     needs: [report, codeql]
@@ -294,6 +313,11 @@ jobs:
         with:
           name: codeql-sarif
           path: build-report/static-analysis
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          name: codeql-metrics
+          path: build-report/metrics
       - name: SBOM (CycloneDX) from the lockfile
         run: |
           mkdir -p build-report

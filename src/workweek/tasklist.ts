@@ -1,3 +1,4 @@
+import { assertNever } from "../core";
 import { gameLabel } from "./minigames";
 import { deadlineMinute } from "./time";
 import type { EpicTask, EpicView, TaskAttempt } from "./run/types";
@@ -146,6 +147,7 @@ export function arrangeTasks(
       case "due":
         return deadlineMinute(a.offer.deadline);
     }
+    return assertNever(sort);
   };
   const sign = dir === "asc" ? 1 : -1;
   const cmp = (x: number | string, y: number | string): number =>

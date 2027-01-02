@@ -62,7 +62,7 @@ export function useNoticePlacement(scales: string): void {
   useLayoutEffect(() => {
     const play = document.querySelector<HTMLElement>(".play");
     const toasts = document.querySelector<HTMLElement>(".ui-toasts");
-    if (!play || !toasts || typeof ResizeObserver !== "function") return;
+    if (!play || !toasts || typeof ResizeObserver !== "function") return undefined;
     const find = (selector: string): Element | null => play.querySelector(selector);
     const place = (): void => {
       const menu = find(".play__start");

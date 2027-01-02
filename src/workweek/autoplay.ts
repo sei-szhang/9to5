@@ -3,6 +3,7 @@
  * Auto play does the step; a hint only says it. It needs nothing from the world's author and
  * never looks at the outcome of a roll that has not happened yet. Pure: no DOM, no movement.
  */
+import { assertNever } from "../core";
 import { fillStation } from "./starting-point";
 import { aimsOf, type Aims } from "./aims";
 import { objectiveDay } from "./objectives";
@@ -594,6 +595,7 @@ function withNpc(run: WorkWeekRun, id: string, a: Of<"npc">["action"]): boolean 
     case "turn-in":
       return run.turnIn(id).length > 0;
   }
+  return assertNever(a);
 }
 
 function atObject(run: WorkWeekRun, step: Of<"object">): boolean {
@@ -647,6 +649,7 @@ export function performStep(run: WorkWeekRun, step: PlanStep): boolean {
     case "day-over":
       return false;
   }
+  return assertNever(step);
 }
 
 const roomText = (run: WorkWeekRun, r: RoomRef): string => {
@@ -699,6 +702,7 @@ function npcText(run: WorkWeekRun, id: string, a: Of<"npc">["action"]): string {
     case "turn-in":
       return `Hand what you carry to ${name}.`;
   }
+  return assertNever(a);
 }
 
 function objectText(run: WorkWeekRun, step: Of<"object">): string {
@@ -759,4 +763,5 @@ export function stepText(run: WorkWeekRun, step: PlanStep): string {
     case "day-over":
       return "The day is over.";
   }
+  return assertNever(step);
 }

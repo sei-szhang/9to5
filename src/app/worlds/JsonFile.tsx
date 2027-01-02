@@ -34,7 +34,7 @@ export function JsonFile(props: {
   const [verdict, setVerdict] = useState<FileVerdict | undefined>();
   useEffect(() => {
     const el = area.current;
-    if (!el) return;
+    if (!el) return undefined;
     el.value = text ?? "";
     el.readOnly = readOnly;
     const onInput = (): void => {
